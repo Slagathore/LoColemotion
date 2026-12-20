@@ -1,0 +1,274 @@
+"""Read the drive timing owner and independently regrade every retained episode."""
+
+import json
+import os
+from pathlib import Path
+import re
+import sys
+
+from check_creature_point_history import D, E, ROOT, require, encode, body_hash, load, git, digest, pin
+from creature_drive_readback import PLAN, DESIGN, grade, source_roles
+
+
+def packets(folder, r, claim, result):
+    summary = r["replay"]
+    route = claim["route"]
+    names = ["reader-part-0", "reader-part-1"] + (["reader-serial"] if route else [])
+    duration = summary["wall_s"]
+    require(set(duration) == set(names) and all(v > 0 for v in duration.values()))
+    require(
+        max(duration[n] for n in names[:2]) <= summary["parallel_s"]
+        and summary["parallel_s"] + duration.get("reader-serial", 0) <= r["wall_by_stage_s"]["reader"] <= 3600
+    )
+    expected = list(source_roles(route))
+    parts = [list(range(k, len(expected), 2)) for k in (0, 1)]
+    require(summary["parts"] == parts)
+    for name, indexes in zip(names[:2], parts, strict=True):
+        p = load(folder / name / "packet.json")
+        require(
+            p["attempt"] == folder.name
+            and p["source"] == body_hash(claim)
+            and p["worlds"] == p["steps"] == 0
+            and p["indices"] == indexes
+            and p["slot"] == indexes[0]
+            and p["digest"] == body_hash(p["data"])
+        )
+        for i, item in zip(indexes, p["data"], strict=True):
+            row = result["decisions"]["reports"][i]
+            require(
+                encode(item)
+                == encode(dict(grade=row, spec=expected[i], details=result["details"][row["cell"]]))
+            )
+    if route:
+        require(
+            summary["serial_agreement"] is True
+            and digest(folder / "reader-serial/result.json") == r["reader_sha256"]
+        )
+    else:
+        require(summary["serial_agreement"] is None and not (folder / "reader-serial").exists())
+    return summary
+
+
+def counts(d, r, plan):
+    stages = r["completed_stages"]
+    sizes = {k: v for k, _, v in plan["gates"]}
+    require(
+        stages
+        == [k + "-gate" for k in sizes] + ["probe"] + (["native", "reader"] if r["physical_started"] else [])
+    )
+    require(set(stages) == set(r["wall_by_stage_s"]) and all(t > 0 for t in r["wall_by_stage_s"].values()))
+    require(sum(r["wall_by_stage_s"].values()) <= r["wall_s"] and r["safety_controls"] == sizes)
+    observed = [stage for stage in stages if stage != "reader"]
+    if "reader" in stages:
+        observed.extend(["reader-part-0", "reader-part-1"])
+        if r["route"]:
+            observed.append("reader-serial")
+    for stage in observed:
+        out = d / stage
+        clean = load(out / "cleanup.json")
+        require(
+            clean["ok"]
+            and not clean["errors"]
+            and clean["stable_handles"]
+            and clean["exact_job_membership"]
+            and clean["pid_reopened_after_job_close"] is False
+            and clean["cleanup_seconds"] == 10.0
+            and not clean["release_authority"]
+            and not clean["physical_acceptance_authority"]
+            and all(m["final_wait"] == 0 for m in clean["members"] if m["member"])
+        )
+        if stage.endswith("-gate"):
+            raw = (out / "stderr.log").read_text(encoding="utf8")
+            require(
+                re.findall(r"Ran (\d+) tests? in ", raw) == [str(sizes[stage[:-5]])]
+                and raw.rstrip().endswith("OK")
+            )
+        else:
+            require(not (out / "stderr.log").read_bytes().strip())
+    probe = (d / "probe/stdout.log").read_text(encoding="utf8")
+    require(
+        probe.count("POINT_GATE ") == 1 and json.loads(probe.partition("POINT_GATE ")[2]) == r["preflight"]
+    )
+    return len(observed)
+
+
+def verify(owner):
+    plan = load(PLAN)
+    require(
+        pin(DESIGN, ROOT) == plan["design"]
+        and plan["experiment"] == load(DESIGN)
+        and digest(DESIGN) == "99e3f19a7fe42ab2aacae257e30a66b9b0da10c41cd235d1095d7c08ec2bb3cb"
+    )
+    require(
+        ROOT.as_posix() == git("rev-parse", "--show-toplevel")
+        and git("remote", "get-url", "origin") == "https://github.com/Slagathore/LoColemotion.git"
+        and git("config", "core.hooksPath") == ".githooks"
+        and (
+            owner in (plan["id"], plan["route"])
+            or re.fullmatch(re.escape(plan["id"]) + r"-gate-[a-f0-9]{32}", owner)
+        )
+    )
+    d = E / owner
+    require(d.resolve() == d and d.is_dir())
+    r = load(d / "receipt.json")
+    route = owner == plan["route"]
+    live = owner in (plan["id"], plan["route"])
+    head = git("rev-parse", "HEAD")
+    require(
+        r["source_commit"] == head == git("rev-parse", "origin/main")
+        and r["plan_sha256"] == digest(PLAN)
+        and r["archive_relative_path"] == owner
+        and r["route"] is route
+        and r["physical_launch_requested"] is live
+        and r["synthetic"] is not live
+        and not any(
+            r[k]
+            for k in (
+                "physical_acceptance_authority",
+                "training_data_authority",
+                "release_authority",
+                "model_trained",
+            )
+        )
+    )
+    if live:
+        require(
+            git("rev-parse", "HEAD^") == plan["source_parent_commit"]
+            and not git("status", "--short")
+            and load(D / "creature_comparison_component_v9.json")["drive_delay"] == pin(PLAN, ROOT)
+        )
+    else:
+        require(head == plan["source_parent_commit"])
+    require(r["runtime_sha256"] == plan["runtime_sha256"] == body_hash(r["bindings"]))
+    require(digest(Path(sys.executable)) == r["bindings"]["interpreter"])
+    for key, env in (("core", "QUADRUPED_TEST_CORE"), ("baseline", "PORTABLE_BATCH_BASELINE_CORE")):
+        require(digest(Path(os.environ[env])) == r["bindings"][key] == plan[key + "_sha256"])
+    for ref in plan["source_pins"]:
+        require(pin(ROOT / ref["path"], ROOT) == ref)
+    paths = {f.relative_to(d).as_posix(): f for f in d.rglob("*") if f.is_file() and f != d / "receipt.json"}
+    require(len(paths) == len(r["artifacts"]))
+    for ref in r["artifacts"]:
+        path = paths.pop(ref["path"])
+        require(path.stat().st_size == ref["bytes"] and digest(path) == ref["sha256"])
+    require(not paths and load(d / "declaration.json")["plan"] == plan)
+    tickets = sorted(x.parent.name for x in d.glob("episodes/*/world-claimed.json"))
+    reports = sorted(x.parent.name for x in d.glob("episodes/*/summary.json"))
+    require((len(tickets), len(reports)) == (r["claimed_worlds"], r["summarized_worlds"]))
+    out = dict(
+        archive_relative_path=owner,
+        source_commit=head,
+        route=route,
+        live=live,
+        complete=False,
+        owner_receipt=pin(d / "receipt.json", d),
+        identity=pin(d / "declaration.json", d),
+        plan=pin(PLAN, ROOT),
+        claimed=tickets,
+        finished=reports,
+        artifact_bytes=sum(x["bytes"] for x in r["artifacts"]),
+        inventory=len(r["artifacts"]),
+        wall_s=r["wall_s"],
+        wall_by_stage_s=r["wall_by_stage_s"],
+        world_build_count=0,
+        solver_steps=0,
+        training_data_authority=False,
+        physical_acceptance_authority=False,
+        release_authority=False,
+    )
+    if not r["ok"]:
+        return dict(out, error=r["error"], physical_started=r["physical_started"])
+    require(r["zero_world_gate_passed"] and r["source_runtime_unchanged"] and r["physical_started"] is live)
+    gate = load(d / "gate-receipt.json")
+    require(
+        gate["zero_world_gate_passed"]
+        and not gate["physical_started"]
+        and gate["safety_controls"] == r["safety_controls"]
+        and gate["preflight"] == r["preflight"]
+        and gate["source_commit"] == head
+        and gate["plan_sha256"] == digest(PLAN)
+    )
+    require(
+        gate["preflight"]["worlds"] == gate["preflight"]["solver_steps"] == 0
+        and gate["preflight"]["profiles"] == 90
+        and gate["preflight"]["anchors"] == 50
+        and gate["preflight"]["timings"] == 85
+        and len(gate["preflight"]["timing_sha256"]) == 64
+    )
+    out.update(
+        cleanup_jobs=counts(d, r, plan),
+        gate=pin(d / "gate-receipt.json", d),
+        preflight=gate["preflight"],
+        tests=sum(r["safety_controls"].values()),
+    )
+    if not live:
+        require(
+            not tickets
+            and not reports
+            and not (d / "consumed.json").exists()
+            and not (d / "episodes").exists()
+        )
+        return dict(out, complete=True, worlds=0, controls=0, steps=0)
+    limit = 13 if route else 72
+    claim = load(d / "consumed.json")
+    require(
+        digest(d / "consumed.json") == r["claim_sha256"]
+        and claim["gate_sha256"] == out["gate"]["sha256"]
+        and claim["route"] is route
+        and claim["world_limit"] == limit
+        and claim["gate_complete"]
+        and claim["attempt_id"] == owner
+        and claim["source_commit"] == head
+        and claim["plan_sha256"] == digest(PLAN)
+        and claim["route_receipt"] == r["route_receipt"]
+        and claim["runtime_sha256"] == plan["runtime_sha256"]
+        and claim["core_sha256"] == plan["core_sha256"]
+        and claim["ledger_scope"] == r["ledger_scope"] == plan["ledger_scope"]
+        and all(
+            claim[k] is False
+            for k in ("physical_acceptance_authority", "training_data_authority", "release_authority")
+        )
+    )
+    if not route:
+        prev = r["route_receipt"]
+        require(
+            prev["source"] == plan["route"]
+            and digest(E / plan["route"] / "receipt.json") == prev["owner_sha256"]
+            and digest(E / prev["verification"] / "receipt.json") == prev["verification_sha256"]
+            and load(E / prev["verification"] / "stdout.log")["complete"]
+        )
+    observed = d / "reader" / "result.json"
+    result = load(observed)
+    require(
+        digest(observed) == r["reader_sha256"]
+        and result["ok"]
+        and tickets == reports == sorted(result["details"])
+        and not any(
+            result[k]
+            for k in (
+                "reader_worlds",
+                "reader_steps",
+                "training_data_authority",
+                "physical_acceptance_authority",
+                "release_authority",
+            )
+        )
+    )
+    out["replay"] = packets(d, r, claim, result)
+    out.update(grade(d / "episodes", route, result))
+    require(
+        out["worlds"] == result["cells"] == len(tickets) == limit
+        and out["controls"] == result["controls"] == (3006 if route else 34560)
+        and out["steps"] == result["steps"] == out["controls"] * 5
+    )
+    return dict(
+        out,
+        complete=True,
+        claim=pin(d / "consumed.json", d),
+        route_binding=r["route_receipt"],
+        reader=pin(observed, d),
+        reader_sha256=digest(observed),
+    )
+
+
+if __name__ == "__main__":
+    print(json.dumps(verify(os.environ["LOCO_DRIVE_AUDIT"]), allow_nan=False, separators=(",", ":")))

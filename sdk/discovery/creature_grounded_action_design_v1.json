@@ -1,0 +1,55 @@
+{
+  "schema_version": "locolemotion_grounded_action_design_v1",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "mujoco_warp",
+    "authority_mode": "development_discovery",
+    "question_class": "finite decision"
+  },
+  "seed": 1061261,
+  "question": "Does changing one supported and unsaturated motor reduce early lean or add a two-sign walking pair on weakened bodies 2 and 4?",
+  "mechanism": "Both fixed controls at both initial velocities on both affected bodies have a driving, force-limited front-left hip on 225 or 226 of the first 240 solves. Front-left knee, rear-right hip and rear-right knee each have at least sixty grounded samples and fewer than one quarter of their grounded samples capped. The prior diagonal changed two hips together, and the previous knee intervention acted on the ungrounded rear left. Each qualifying joint receives its own signed trial.",
+  "intervention": "Preserve profile 27 except on one declared index for the first sixty decisions. Substitute exactly +0.25 or -0.25 rad/s before the public resolver. Return immediately to the ordinary proposal at tick 60 and retain the 0.02 rad/s per-step slew, force limits, clock, expiry, fallback and contact processing. The return time matches the original short pulse to distinguish site selection from timing. No paired change and no new force or provider authority.",
+  "bodies": [
+    2,
+    4,
+    19
+  ],
+  "starts_m_s": [
+    -0.0045,
+    0.0045
+  ],
+  "profiles": [
+    "fixed27",
+    "repeat",
+    "baseline",
+    "frontknee_minus",
+    "frontknee_plus",
+    "rearhip_minus",
+    "rearhip_plus",
+    "rearknee_minus",
+    "rearknee_plus"
+  ],
+  "motor_indices": {
+    "frontknee": 1,
+    "rearhip": 6,
+    "rearknee": 7
+  },
+  "outer_steps": 288,
+  "route_steps": 74,
+  "predecessor": {
+    "path": "sdk/discovery/creature_hip_demand_result_v1.json",
+    "sha256": "c9edecb546b4a66e6b53e6cefafdebaf0b0c0819379fe4dff007597f2cb2f713"
+  },
+  "inputs": "All three original development bodies and both unmodified power vectors. Initial lateral velocity is signed 0.0045 m/s. Each arm uses four slots per body covering both powers and signs. Controls are fixed 27, its same-slot repeat and the absent provider. Keep nominal and weak 19, all nominal controls, the complete denominator and selected roles separate from challenge bodies.",
+  "budget": "Fresh 12-start weak body 2 pilot, 74 controls each through the return and 14 later control intervals inclusive of tick 60. Require both signs of entry for both fixed copies and the absent provider, all six signed interventions, exact initial repeat state, slew and handback. Require independent replay and identical serial and disjoint readback before the full trial. Then 108 fresh starts at 288 decisions, five solves per decision. 31,104 full decisions, 155,520 full solves, 259.2 simulated seconds, 28.8 seconds per arm. Full width-four capture with unchanged 256 MiB per stream, CPU reference route observations and original time bounds.",
+  "decision": "Retain the original six eligibility gates and signs. A lead must pass both signs at both powers on 2 or 4 while neither fixed control nor the absent provider passes its weak pair. Require zero loss of any control pair at either power on all three bodies and no discordant repeat for priority. Require a fresh independent twelve-second comparison of every lead even if a protected pair regresses. No short result substitutes for confirmation. Keep failures and invalid or missing measurements.",
+  "mechanism_test": "Each site and sign must beat both fixed controls and the opposite sign on tilt at sample 300 by more than the absolute fixed-repeat difference and have strictly lower peak tilt through solve 540 than all three. Require all four impaired starts on 2 and 4 for an early signal. Keep every signed delivery, absolute and slew limit, first action change, support and load witness. A claimed mechanism also needs active signed delivery through tick 59 after the slew ramp, an actual changed command at the specified site before response divergence, and no initial condition drift. No post hoc site combining or preference for the expected sign. A mechanism does not establish a paired walking gain.",
+  "stop": "Stop on any incomplete gate, role or mismatched reader before dependent work. Separate delivery failure, early improvement, later support loss and qualified pair gain. If the early test succeeds without eligibility inspect the subsequent loss. Otherwise compare actual joint speed and force response with the delivered command to tell lack of authority from ineffectiveness. Do not lengthen the pulse or increase gain on these results.",
+  "training_data_authority": false,
+  "physical_acceptance_authority": false,
+  "equivalence_authority": false,
+  "release_authority": false,
+  "challenge_execution_authority": false,
+  "replay": "After the native worker exits, assign whole disjoint batches by even and odd index to exactly two contained readers. On the 12-start route also require serial replay of the same artifacts and bitwise agreement before the 108-start run. Limit both reference and concurrent stages and reduction together to the original aggregate reader deadline. Record all times including startup. Keep admission serial and native roles exclusive. No cached simulation, missing samples, mixed stream or engine speed claim."
+}

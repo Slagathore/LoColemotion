@@ -9,8 +9,8 @@ var tick_index := 0
 
 
 func _setup_ok(doc: Dictionary) -> bool:
-	return (doc["feedback_schema"] == "locolemotion_feedback_session_v1"
-		and (doc["decisions"] == 18 or doc["decisions"] == 1440) and doc["arm"] in ["baseline", "joint_population_27"]
+	return (doc["feedback_schema"] == "locolemotion_feedback_session_v2"
+		and (doc["decisions"] == 33 or doc["decisions"] == 1440) and doc["arm"] in ["baseline", "joint_population_27"]
 		and doc["frequency"] == 120 and doc["input_only_controls"] == 8)
 
 
@@ -22,11 +22,24 @@ func _reply_ok(answer: Dictionary, index: int, fingerprint: String) -> bool:
 			or answer["canonical"].size() != 8 or not answer.get("words") is Array
 			or answer["words"].size() != 8):
 		return false
+	if not answer.get("limits") is Dictionary:
+		return false
+	var live: Dictionary = answer["limits"]
+	if (live.size() != 4 or live.get("step") != index
+			or live.get("ids") != packet["morphology"]["ordered_actuator_ids"]
+			or not live.get("resolved") is Array or live["resolved"].size() != 8
+			or not live.get("mapped") is Array or live["mapped"].size() != 8):
+		return false
 	for i in range(8):
+		if not live["mapped"][i] is float or not live["resolved"][i] is float:
+			return false
 		if not answer["targets"][i] is float or not answer["canonical"][i] is float:
 			return false
 		var target: float = answer["targets"][i]
-		var cap: float = packet["frames"][0]["ordered_commands"][i]["maximum_host_target_speed_rad_s"]
+		var cap: float = live["mapped"][i]
+		var maximum: float = packet["morphology"]["morphology_spec"]["actuators"][i]["maximum_target_speed_rad_s"]
+		if not is_finite(cap) or cap <= 0.0 or cap != live["resolved"][i] or cap > maximum or maximum > 3.5:
+			return false
 		if (not is_finite(target) or absf(target) > cap or absf(target) > 3.5
 				or _bits(target) != answer["words"][i] or Wire.word(-target) != Wire.word(answer["canonical"][i])):
 			return false
@@ -35,11 +48,14 @@ func _reply_ok(answer: Dictionary, index: int, fingerprint: String) -> bool:
 
 func _feedback_tests() -> bool:
 	var ok := {"tick":2, "cell_id":packet["cell_id"], "attempt":packet["attempt_id"],
-		"engine":"godot_jolt", "sha256":"x", "canonical":[], "targets":[], "words":[]}
+		"engine":"godot_jolt", "sha256":"x", "canonical":[], "targets":[], "words":[],
+		"limits":{"step":2, "ids":packet["morphology"]["ordered_actuator_ids"], "mapped":[], "resolved":[]}}
 	for i in range(8):
 		# Construct the two zero words explicitly. Equal literals can share a constant.
 		ok["targets"].append(_prior(2147483648) if i == 0 else 0.1)
 		ok["words"].append(_bits(ok["targets"][i]))
+		ok["limits"]["mapped"].append(3.5)
+		ok["limits"]["resolved"].append(3.5)
 		ok["canonical"].append(-float(ok["targets"][i]))
 	if not _setup_ok(packet) or not _reply_ok(ok, 2, "x"):
 		return false
@@ -55,6 +71,25 @@ func _feedback_tests() -> bool:
 			6: bad["sha256"] = "other"
 			7: bad["words"][1] = 0
 		if _reply_ok(bad, 2, "x"):
+			return false
+	var high := ok.duplicate(true)
+	high["targets"][5] = -3.5
+	high["canonical"][5] = 3.5
+	high["words"][5] = _bits(-3.5)
+	if not _reply_ok(high, 2, "x"):
+		return false
+	for idx in range(6):
+		var changed := high.duplicate(true)
+		var env: Dictionary = changed["limits"]
+		match idx:
+			0: env["step"] = 0
+			1: env["ids"][0] = "wrong"
+			2: env["mapped"] = []
+			3, 4:
+				env["resolved"][5] = 3.0 if idx == 3 else 4.0
+				env["mapped"][5] = env["resolved"][5]
+			5: env["resolved"][5] = 3.0
+		if _reply_ok(changed, 2, "x"):
 			return false
 	return true
 
@@ -150,7 +185,7 @@ func _initialize() -> void:
 		if not _tests(packet) or not _feedback_tests():
 			quit(4)
 			return
-		print("LOCO_ROUTE_CHECK ", Transport.stringify({"body":packet["name"],"controls":22,"worlds":0}))
+		print("LOCO_ROUTE_CHECK ", Transport.stringify({"body":packet["name"],"controls":29,"worlds":0}))
 		quit(0)
 		return
 	var leaf := OS.get_environment("LOCO_ROUTE_LEAF")

@@ -12,6 +12,16 @@ and removal of the verified C: backup. It binds the full 874,101-file checksum
 comparison, retained failed attempts, reopened evidence controls, unchanged
 readiness dispositions and a new-write check through the compatibility path.
 
+The [December follow-up](../proof/receipts/legacy-evidence-storage-20261220.json)
+covers old scratch output and application evidence left outside the October
+move. Keep both the sibling directory and the local LabEvidence directory as
+junctions. Neither is a second physical copy. Current creature discovery,
+feedback and drive timing owners verify the recorded relocation receipt,
+junction, physical target and volume before creating output. They use the
+physical path directly. If L is offline or the mapping changes, restore or
+verify the mapping before resuming. Never create an ordinary local replacement.
+See [the archive inventory](EVIDENCE_ARCHIVE.md#december-2026-retirement-of-local-originals).
+
 Historical records address the sibling `SporeSpore_Evidence` directory. When
 moving its storage to another volume, keep that logical path as a directory
 junction to the new ordinary directory. This preserves the recorded paths and

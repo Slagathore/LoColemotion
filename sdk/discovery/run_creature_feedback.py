@@ -31,6 +31,7 @@ from run_creature_command_route import rust_image
 from gpu_measurement_probe import write_new
 from run_contact_sequence_native_v2 import jobs, invoke, validate_cleanup
 from run_creature_host_caps import ROOT, D, ARCHIVE, sha, load, marker
+from creature_archive_location import archive_location
 from run_creature_native import inventory
 from run_residual_native import verify_tests
 
@@ -287,11 +288,12 @@ def run_once(physical, route, review):
     require((route and review is None) or (not route and physical and review), "Wrong feedback role")
     identifier = plan["route"] if route else plan["id"]
     identity = identifier if physical else plan["id"] + "-gate-" + uuid.uuid4().hex
-    folder = ARCHIVE / identity
+    physical_root = archive_location(ARCHIVE)
+    folder = physical_root / identity
     require(
         ARCHIVE.is_dir()
         and not folder.exists()
-        and shutil.disk_usage(ARCHIVE).free >= plan["storage_min_gib"] * 2**30
+        and shutil.disk_usage(physical_root).free >= plan["storage_min_gib"] * 2**30
         and shutil.disk_usage(ROOT).free >= 3 * 2**30,
         "Missing capacity or consumed attempt",
     )
@@ -309,7 +311,7 @@ def run_once(physical, route, review):
         folder.mkdir()
         print(folder, flush=True)
         record = dict(
-            schema_version="locolemotion_feedback_attempt_v1",
+            schema_version="locolemotion_feedback_attempt_v2",
             archive_relative_path=identity,
             ledger_scope=plan["ledger_scope"],
             source_commit=commit,

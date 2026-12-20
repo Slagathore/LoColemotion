@@ -16,10 +16,12 @@ from creature_command_packet import encode
 from creature_command_observation import bits, match64
 from creature_native_model import robot_view
 from gpu_portable_search import cpu_contacts
+from creature_feedback_session import check_speeds, published_bytes
 import r10v_windows_job as jobs
 
 
 def accept(packet, x, k, stamp):
+    check_speeds(packet, x, k)
     controls = x["targets"]
     limits = packet["morphology"]["morphology_spec"]["actuators"]
     require(
@@ -53,6 +55,7 @@ def controls(packet):
         canonical=values,
         targets=values,
         words=[0] * 8,
+        limits=dict(step=1, ids=packet["morphology"]["ordered_actuator_ids"], resolved=[3.5]*8, mapped=[3.5]*8),
     )
     accept(packet, x, 1, "a")
     for key, bad in (
@@ -69,7 +72,19 @@ def controls(packet):
         except ValueError:
             continue
         raise ValueError("CPU accepted changed " + key)
-    return dict(answer, controls=answer["controls"] + 8)
+    high = dict(x, targets=[3.5] * 8, canonical=[3.5] * 8, words=[bits(3.5)] * 8)
+    accept(packet, high, 1, "a")
+    for change in [
+        dict(step=0), dict(ids=[]), dict(mapped=[]),
+        dict(mapped=[3.] * 8, resolved=[3.] * 8),
+        dict(mapped=[4.] * 8, resolved=[4.] * 8), dict(resolved=[3.] * 8),
+    ]:
+        try:
+            accept(packet, dict(high, limits=dict(x["limits"], **change)), 1, "a")
+        except ValueError:
+            continue
+        raise ValueError("CPU accepted wrong live limits")
+    return dict(answer, controls=answer["controls"] + 15)
 
 
 def exchange(folder, k, packet, state):
@@ -87,7 +102,7 @@ def exchange(folder, k, packet, state):
     while not response.is_file():
         require(time.monotonic() < end and not (folder / "abort.txt").exists(), "Controller unavailable")
         time.sleep(0.0005)
-    return accept(packet, json.loads(response.read_bytes()), k, hashlib.sha256(raw).hexdigest())
+    return accept(packet, json.loads(published_bytes(response, end)), k, hashlib.sha256(raw).hexdigest())
 
 
 def execute(packet, folder):
@@ -227,8 +242,8 @@ def main():
     packet = json.loads(raw)
     verify(packet)
     require(
-        packet["feedback_schema"] == "locolemotion_feedback_session_v1"
-        and packet["decisions"] in (18, 1440)
+        packet["feedback_schema"] == "locolemotion_feedback_session_v2"
+        and packet["decisions"] in (33, 1440)
         and packet["frequency"] == 120
         and packet["input_only_controls"] == 8
         and packet["arm"] in ("baseline", "joint_population_27"),

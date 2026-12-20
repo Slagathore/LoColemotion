@@ -225,6 +225,87 @@ def feedback(packet, snapshot):
     return state, support, kin
 
 
+def speed_envelope(packet, delivery, tick):
+    """The setup observations have their own limits. Rebind at each live step."""
+    ordered = packet["morphology"]["ordered_actuator_ids"]
+    resolved = delivery["resolution"]["ordered_commands"]
+    mapping = delivery["baseline_mapping"]
+    mapped = mapping["ordered_commands"]
+    require(
+        len(ordered) == 8
+        and ordered == [v["actuator_id"] for v in resolved] == [v["actuator_id"] for v in mapped]
+        and mapping["semantic_step"] == tick
+        and all(v["valid_through_step"] == tick for v in [*resolved, *mapped]),
+        "Stale or crossed speed envelope",
+    )
+    return dict(
+        step=tick,
+        ids=ordered,
+        resolved=[v["maximum_target_speed_rad_s"] for v in resolved],
+        mapped=[v["maximum_host_target_speed_rad_s"] for v in mapped],
+    )
+
+
+def check_speeds(packet, ack, step):
+    bounds = ack.get("limits")
+    require(
+        type(bounds) is dict
+        and set(bounds) == {"step", "ids", "resolved", "mapped"}
+        and type(bounds["step"]) is int and bounds["step"] == step
+        and bounds["ids"] == packet["morphology"]["ordered_actuator_ids"]
+        and type(bounds["resolved"]) is list and type(bounds["mapped"]) is list
+        and len(bounds["resolved"]) == len(bounds["mapped"]) == len(ack["targets"]) == 8,
+        "Invalid active limits",
+    )
+    motors = packet["morphology"]["morphology_spec"]["actuators"]
+    for value, live, mapped, motor in zip(
+        ack["targets"], bounds["resolved"], bounds["mapped"], motors, strict=True
+    ):
+        require(
+            type(live) in (float, int) and type(mapped) in (float, int)
+            and 0.0 < live == mapped <= motor["maximum_target_speed_rad_s"] <= 3.5
+            and abs(value) <= live,
+            "Active command outside speed envelope",
+        )
+
+
+def published_bytes(path, deadline):
+    """Read an atomically published request. Never retry bad content or extend a deadline."""
+    def identity():
+        state = path.stat()
+        return state.st_dev, state.st_ino, state.st_size, state.st_mtime_ns
+
+    key = identity()
+    rejected = []
+    try:
+        for attempt in range(7):
+            require(time.monotonic() < deadline, "Exchange read expired")
+            try:
+                raw = path.read_bytes()
+            except PermissionError as exc:
+                # Windows denies a read when another handle disallows sharing.
+                code = getattr(exc, "winerror", None)
+                if code not in (5, 32, 33) and not (code is None and exc.errno == 13):
+                    raise
+                rejected.append(dict(attempt=attempt, errno=exc.errno, winerror=code))
+                delay = 0.001 * (2**attempt)
+                if attempt == 6 or time.monotonic() + delay >= deadline:
+                    raise
+                time.sleep(delay)
+                require(identity() == key, "Exchange file replaced after access failure")
+                continue
+            require(
+                key == identity() and len(raw) == key[2] and time.monotonic() < deadline,
+                "Unstable or late exchange",
+            )
+            return raw
+    finally:
+        if rejected:
+            with path.with_suffix(".access.json").open("xb") as log:
+                log.write(encode(dict(file=path.name, failures=rejected)) + b"\n")
+    raise ValueError("No exchange bytes")
+
+
 def reply_bytes(packet, ack):
     return encode(tagged(ack) if packet["host"] == "godot_jolt" else ack)
 
@@ -297,6 +378,7 @@ class Session:
             "Host command disagrees with resolution",
         )
         ack = dict(
+            limits=speed_envelope(p, delivery, n),
             tick=n,
             cell_id=p["cell_id"],
             attempt=p["attempt_id"],
@@ -306,6 +388,7 @@ class Session:
             sha256=ticket,
             words=[bits(u) for u in targets],
         )
+        check_speeds(p, ack, n)
         self.index += 1
         return dict(command=out, delivery=delivery, reply=ack)
 
@@ -332,7 +415,7 @@ def conversation(folder, packet, core, child, limit):
                         break
                     require(timer() < deadline, "Missing observation")
                     time.sleep(0.0005)
-                raw = path.read_bytes()
+                raw = published_bytes(path, deadline)
                 frame = read_request(raw, packet, tick)
                 observed.append(frame)
                 if tick == packet["decisions"]:

@@ -98,7 +98,7 @@ Verified delta inventory:
 The junctions point back to an already archived GP5 source tree. Their exact
 relative paths, link types, and targets are retained in the V2 receipt; the
 copy intentionally did not traverse them and duplicate that source tree.
-All `C:\tmp` originals remain present.
+All `C:\tmp` originals were present when the July delta was verified.
 
 The first generated delta receipt,
 `PRESERVATION_RECEIPT.json`, is intentionally retained with
@@ -109,6 +109,23 @@ which produced a false zero-byte aggregate. No copied file or hash was wrong.
 V2 replaced that aggregation with explicit checked Int64 accumulation,
 retained the failed receipt and its hash, rehashed every file, and is the only
 valid delta preservation receipt.
+
+## December 2026 retirement of local originals
+
+The [storage receipt](../proof/receipts/legacy-evidence-storage-20261220.json)
+binds the inventory, recovery ZIP, live application data and retirement journals.
+The July trees above still resolve through the archive junction to L. The
+December comparison matched all 64,659 ordinary files under the 1,522 retired
+scratch directories to those trees by SHA-256. The 447 additional standalone
+files are in the recovery ZIP. The inventory records the 123 junctions and
+their targets without following them. Excluded source directories, patches
+and checkouts stayed in place.
+
+The same ZIP retains the 8,624 application evidence files at migration time.
+The application's LabEvidence directory now points to the writable copy on L.
+The ZIP and live tree share a volume. They provide no protection against loss
+of that drive. The [storage procedure](REPOSITORY_HYGIENE.md#retained-archive-storage)
+describes the logical paths and checks for new runs.
 
 ## Stale-checkout recovery
 

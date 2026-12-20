@@ -162,7 +162,13 @@ def sources_for(plan, revision):
 def inputs(plan, rev, role, attempt):
     previous = j(verified(P("."), plan["delivery_result"]))
     numeric = j(verified(P("."), plan["initial_result"]))
-    assert numeric["source_commit"] == plan["source_parent_commit"] == previous["source_commit"]
+    assert numeric["source_commit"] == plan["delivery_commit"] == previous["source_commit"]
+    broken = j(verified(P("."), plan["interruption"]))
+    original = j(verified(P("."), broken["plan"]))
+    assert broken["source_commit"] == plan["source_parent_commit"]
+    assert original["source_parent_commit"] == plan["delivery_commit"]
+    assert broken["status"] == "full_feedback_interrupted_three_invalid_nine_unstarted"
+    assert all(original[k] == plan[k] for k in ("eligibility", "delivery_result", "initial_result", "controller_sha256"))
     prior = j(verified(P("."), previous["contract"]))
     assert previous["all_six_verified"] and previous["owner"]["success"]
     for x in (previous["independent"], numeric["first_reader"], numeric["independent"]):
@@ -179,12 +185,12 @@ def inputs(plan, rev, role, attempt):
     )
     prepared = sources_for(prior, rev)
     assert (
-        plan["route_steps"] == 18
+        plan["route_steps"] == 33
         and plan["steps"] == 1440
         and plan["frequency"] == 120
         and plan["worlds_per_role"] == 12
     )
-    assert plan["gate_only_controls"] == dict(mujoco=13, rapier_parry=21, godot_jolt=22)
+    assert plan["gate_only_controls"] == dict(mujoco=20, rapier_parry=28, godot_jolt=29)
     assert plan["profiles"] == ["baseline", "joint_population_27"] and plan["seed"] == 1061250
     assert plan["eligibility"] == j(D / "creature_breadth_v1.json")["selection"]
     packets = {}
@@ -199,9 +205,9 @@ def inputs(plan, rev, role, attempt):
                 seed=1061250,
                 controller_sha256=h(image),
                 input_only_controls=8,
-                feedback_schema="locolemotion_feedback_session_v1",
+                feedback_schema="locolemotion_feedback_session_v2",
                 frequency=120,
-                decisions=18 if role else 1440,
+                decisions=33 if role else 1440,
             )
     assert len(packets) == 12
     library = j(D / "creature_breadth_v1.json")["population_spec"]["profiles"]
@@ -212,7 +218,7 @@ def inspect_feedback(name):
     assert P(name).name == name
     d = E / name
     assert d.resolve().parent == E.resolve()
-    f = D / "creature_feedback_v1.json"
+    f = D / "creature_feedback_v2.json"
     plan = j(f)
     r = j(d / "receipt.json")
     start = j(d / "declaration.json")
@@ -220,7 +226,7 @@ def inspect_feedback(name):
     route = r["route"]
     rev = subprocess.check_output(["git", "rev-parse", "HEAD"]).decode().strip()
     if live:
-        s = j(D / "creature_comparison_component_v8.json")
+        s = j(D / "creature_comparison_component_v9.json")
         assert verified(P("."), s["feedback"]) == f and name == plan["route" if route else "id"]
     else:
         assert route and name.startswith(plan["id"] + "-gate-") and rev == plan["source_parent_commit"]
@@ -315,6 +321,7 @@ def inspect_feedback(name):
         source = E / prv["source"]
         assert prev["success"] and prev["complete"] and prv["verification"] == r["review"]
         assert prev["archive_relative_path"] == prv["source"] == plan["route"]
+        assert prev["worlds"] == 12 and prev["controls"] == 396
         assert prev["route"] and prev["source_commit"] == check["source_commit"] == rev
         assert prev["receipt"]["sha256"] == prv["owner_sha256"] == h(source / "receipt.json")
         assert prev["decision"] == j(source / "receipt.json")["result"]
@@ -323,7 +330,7 @@ def inspect_feedback(name):
     ids = list(packets)
     assert (
         r["safety_controls"] == {k: n for k, _, n in plan["gates"]}
-        and sum(r["safety_controls"].values()) == 248
+        and sum(r["safety_controls"].values()) == 261
     )
     for k, _, count in plan["gates"]:
         verify_tests(d / (k + "-gate"), count)

@@ -244,7 +244,9 @@ def native_godot(m,packet,mark,count=8):
 def assess_one(m,packet,*,count=8):
     """Return the unfiltered samples and every failed predicate, in native units."""
     finite(m)
-    require(type(count) is int and count in (8,18,1440),"Unknown observation protocol")
+    fresh = (packet.get("feedback_schema") == "locolemotion_feedback_session_v2"
+             and packet.get("decisions") == count == 33)
+    require(type(count) is int and (count in (8,18,1440) or fresh),"Unknown observation protocol")
     host=packet["host"];steps=5*count if host=="mujoco" else count
     require(host in HOSTS and m["engine"]==host and m["worlds"]==1 and m["name"]==packet["name"] and
             m["cell_id"]==packet["cell_id"] and m["native_steps"]==steps and

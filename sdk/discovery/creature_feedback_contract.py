@@ -6,21 +6,22 @@ import shutil
 import subprocess
 import sys
 
+from creature_archive_location import archive_location
 from creature_batch import require
 import creature_command_contract as parent
 from creature_command_contract import projection as projection, inherited, sha_bindings
 from creature_command_sources import checked, verification
 from run_creature_host_caps import ROOT, D, ARCHIVE, sha, git, load
 
-PLAN = D / "creature_feedback_v1.json"
-COMPONENT = D / "creature_comparison_component_v8.json"
+PLAN = D / "creature_feedback_v2.json"
+COMPONENT = D / "creature_comparison_component_v9.json"
 PROBE = "sdk/discovery/creature_feedback.gd"
 GATES = parent.GATES + [
     ("controller", "test_creature_batch", 14),
     ("dispatch", "test_creature_host_targets", 15),
-    ("feedback", "test_creature_feedback", 42),
+    ("feedback", "test_creature_feedback", 55),
 ]
-CHECKS = dict(mujoco=13, rapier_parry=21, godot_jolt=22)
+CHECKS = dict(mujoco=20, rapier_parry=28, godot_jolt=29)
 HOSTS = list(CHECKS)
 ARMS = ["baseline", "joint_population_27"]
 NAMES = ["qsdk_r05_generated_s169", "route_shape_b"]
@@ -39,8 +40,8 @@ SELECTION = dict(
 
 def validate_plan(plan):
     require(
-        plan["id"] == "sdk2-feedback-walk-v1"
-        and plan["route"] == "sdk2-feedback-walk-route-v1"
+        plan["id"] == "sdk2-feedback-walk-v2"
+        and plan["route"] == "sdk2-feedback-walk-route-v2"
         and plan["hosts"] == HOSTS
         and plan["bodies"] == [0, 2]
         and plan["body_names"] == NAMES
@@ -48,7 +49,7 @@ def validate_plan(plan):
         and plan["seed"] == 1061250
         and plan["eligibility"] == SELECTION
         and (plan["route_steps"], plan["steps"], plan["frequency"], plan["worlds_per_role"])
-        == (18, 1440, 120, 12)
+        == (33, 1440, 120, 12)
         and plan["worker_limit_s"] == 900
         and plan["storage_min_gib"] == 12
         and sum(g[2] for g in parent.GATES) == 177
@@ -89,11 +90,22 @@ def keys():
 
 def fresh_packets(plan, commit, route, attempt):
     validate_plan(plan)
+    stopped = load(checked(ROOT, plan["interruption"]))
+    prior = load(checked(ROOT, stopped["plan"]))
+    require(
+        stopped["source_commit"] == plan["source_parent_commit"]
+        and stopped["status"] == "full_feedback_interrupted_three_invalid_nine_unstarted"
+        and stopped["failure_analysis"]["reconstructed_answers"] == 781
+        and prior["source_parent_commit"] == plan["delivery_commit"]
+        and prior["eligibility"] == plan["eligibility"]
+        and all(prior[k] == plan[k] for k in ("delivery_result", "initial_result", "controller_sha256")),
+        "Changed predecessor or live scope",
+    )
     previous = load(checked(ROOT, plan["delivery_result"]))
     divergence = load(checked(ROOT, plan["initial_result"]))
     review = verification(previous["independent"])
     require(
-        previous["source_commit"] == divergence["source_commit"] == plan["source_parent_commit"]
+        previous["source_commit"] == divergence["source_commit"] == plan["delivery_commit"]
         and previous["all_six_verified"]
         and previous["owner"] == review
         and review["success"]
@@ -127,7 +139,7 @@ def fresh_packets(plan, commit, route, attempt):
                     seed=plan["seed"],
                     frequency=plan["frequency"],
                     input_only_controls=8,
-                    feedback_schema="locolemotion_feedback_session_v1",
+                    feedback_schema="locolemotion_feedback_session_v2",
                     decisions=plan["route_steps" if route else "steps"],
                 )
             )
@@ -153,6 +165,7 @@ def matches_gate(r):
 
 
 def inputs(plan, run):
+    archive_location(ARCHIVE)
     validate_plan(plan)
     require(
         Path.cwd() == ROOT == Path(git("rev-parse", "--show-toplevel"))
@@ -299,7 +312,7 @@ def linked_route(plan, rev, review):
         and data["source_commit"] == rev
         and data["archive_relative_path"] == source.name
         and data["worlds"] == 12
-        and data["controls"] == 216
+        and data["controls"] == 396
         and data["decision"] == owner["result"],
         "Unverified feedback route",
     )

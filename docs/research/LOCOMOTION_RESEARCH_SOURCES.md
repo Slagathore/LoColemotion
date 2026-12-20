@@ -4015,3 +4015,21 @@ and [hinge settings](https://docs.godotengine.org/en/4.7/classes/class_hingejoin
 A configured ceiling cannot establish delivered effort.
 The [feedback comparison](../../sdk/discovery/creature_feedback_v1.json)
 binds each adapter and preserves unknown fields explicitly.
+
+## 2026-12-20 - Locate the first changed command
+
+When attributing a loss to a switch time, compare the trajectory
+before the switch and repeat the unchanged control. In the
+[pulse comparison](../../sdk/discovery/creature_pulse_clock_result_v1.json)
+all 48 contrasts had already separated by the time the two schedules
+could differ. The [force measurement](../../sdk/discovery/creature_hip_demand_result_v1.json)
+also distinguishes a changed target from additional delivered torque.
+Preserve both signs and both controls in the single-joint trial.
+
+In the [feedback reconstruction](../../sdk/discovery/creature_feedback_result_v1.json)
+the first invalid host checks used a stale speed even though motor
+authority had a valid current limit. Verify each command against the
+same tick's measured envelope and keep a missing request separate
+from a locomotion miss. Require native delivery before evaluating a
+policy. See [the next comparison](../../sdk/discovery/creature_comparison_component_v9.json)
+for the individual gates and their evidence limits.

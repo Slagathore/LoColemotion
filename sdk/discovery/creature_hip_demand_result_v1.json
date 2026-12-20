@@ -1,0 +1,1718 @@
+{
+  "schema_version": "locolemotion_creature_hip_demand_result_v1",
+  "date": "2026-12-20",
+  "source_commit": "50f536bb8f8e74ca6071779351f4941e837ee2c4",
+  "component": {
+    "path": "sdk/discovery/creature_comparison_component_v8.json",
+    "sha256": "75d2b207df8c340b371d6a16f26cb56fd5de41b3dd7b23f8548800830b7603eb",
+    "byte_length": 397448
+  },
+  "ledger_scope": {
+    "authority_mode": "archive_only",
+    "engine_scope": "mujoco_warp",
+    "question_class": "development",
+    "subsystem": "discovery"
+  },
+  "declared": {
+    "owner": [
+      "sdk2-creature-pulse-return-v1-96aed02a11a74205b528e12c0afc49dd",
+      "1f7fb16351b9ceaa2f5403a1bbd6fb145a6e6e1448369cf6743e264188d09c00"
+    ],
+    "plan": {
+      "controls": "Check exact prior solve and controller file bindings, solved clocks, population, starts, contact, force, speed and cap labels and finite arithmetic, prior cap totals and event crossing on every episode. Refuse missing starts, swapped labels, clock gaps, non-finite work, changed cap and power. Use separate reducers and check all integers and signs exactly. No ad hoc tie-breaking or rescue using later samples.",
+      "decision": "Require both signs on both bodies, both fixed copies and at least half the 240 solves capped on front-left hip for a shared mechanism. On that interval call the motor driving or braking only if at least two thirds of its capped observations share the corresponding work sign under both velocity conventions on every critical start. If consistently driving, identify other motors still on the ground with unspent force and tracked velocities. If braking, inspect requested deceleration or direction reversal. For a backup intervention inspect rear-left participation on the same side and the diagonal rear-right versus front-right. A candidate helper must have at least 60 grounded samples and fewer than 25% capped grounded samples in every critical run. Do not increase gain or actuator strength. If no helper qualifies isolate timing or start-state asymmetry with a new paired test. Keep both untreated controls. Do not rank timing effects across different traces.",
+      "exposure": "Describe solves 1 through 120, 121 through 240, 241 through 300 and 301 through 540 separately. Use only the earliest 240 for a mechanistic intervention decision because these are before all eight critical crossings. Summarize the first .20 rad and group contrasts without censoring early failures. Record force, measured and requested velocity, instantaneous signed motor power using both pre- and post-solve velocity, cap sign, local tracking deficit, contact and clamp duty. For matching clock positions compare between-arm signs and report relative numeric drift between repeats and short or held pairs to the switch. Force times speed is motor work rate and does not establish net body torque.",
+      "ledger_scope": {
+        "authority_mode": "archive_only",
+        "engine_scope": "mujoco_warp",
+        "question_class": "development",
+        "subsystem": "discovery"
+      },
+      "question": "What is the front-left hip doing while capped before lateral lean, and is there a controllable opposing change on a second motor before that crossing?",
+      "scope": "Re-read all 132 pulse-return trajectories. Compare both initial speeds in both copies of profile 27 for weak bodies 2 and 4 with their own nominal counterparts and body 19 under both powers. Keep all 48 short versus held comparisons diagnostic because their prefixes differ. Compare each perturbed arm to fixed 27 and the repeat at the same body, power and initial velocity. Pick no individuals by outcome. Do not replay any physical control."
+    },
+    "proof": [
+      "sdk2-duration-main-recount-verification-4f2b09972c0d433bb74d60baa45a2cb1",
+      "c279fe630b40f85f65d69564be5b2d6a0cc41e4c6ac86b797493e6c102d4558e"
+    ],
+    "revision": "50f536bb8f8e74ca6071779351f4941e837ee2c4",
+    "timing": [
+      [
+        "sdk2-duration-clock-a-verification-c5cb4aca79e349ad94db60a805bf61b4",
+        "786c4576350de0829c2322f4f02b32740c5721cd5ae75f2d6ffdd4c94477cbd5"
+      ],
+      [
+        "sdk2-duration-clock-b-verification-6ab2e9877933483391505d9f3e9686cd",
+        "15ce583c6914647e570f755c9ff706f20a4dd0cb8b357fb44385b9693907f31c"
+      ]
+    ]
+  },
+  "archive": "SporeSpore_Evidence",
+  "independent_programs": [
+    {
+      "archive_relative_path": "sdk2-hip-demand-a-verification-eae821f0f1c049d0b697916246bf7487",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "19ead2131f4db1b255d2d2137cc49d9e9722edf6a1ba5ab9d0a75c1fc41b3fae",
+        "byte_length": 1556
+      },
+      "stdout": {
+        "byte_length": 3422860,
+        "path": "stdout.log",
+        "sha256": "ca44d568b694b2a0bc56cb36bd233202b28a836f37af2fed0d039e06c073e396"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invocation": {
+        "byte_length": 20696,
+        "path": "invocation.json",
+        "sha256": "a497e44a3c31167d9066a84221e44339f394d5b1463fe82bb6615c69df0b8160"
+      },
+      "wall_s": 59.83019619999686,
+      "source_commit": "50f536bb8f8e74ca6071779351f4941e837ee2c4"
+    },
+    {
+      "archive_relative_path": "sdk2-hip-demand-b-verification-341299f0902d4e32a4ab6cdbbe768e2d",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "54bfd285137a9844fd77a58e82293449d7a3058bc72af02188cb8ad09ec07e81",
+        "byte_length": 1555
+      },
+      "stdout": {
+        "byte_length": 3422860,
+        "path": "stdout.log",
+        "sha256": "ca44d568b694b2a0bc56cb36bd233202b28a836f37af2fed0d039e06c073e396"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invocation": {
+        "byte_length": 21449,
+        "path": "invocation.json",
+        "sha256": "8afbdb2a5541319b4009570e89d8273859b36d31e3ad295cd0691b6819d65bcc"
+      },
+      "wall_s": 60.0037844000035,
+      "source_commit": "50f536bb8f8e74ca6071779351f4941e837ee2c4"
+    }
+  ],
+  "prior": {
+    "archive_relative_path": "sdk2-duration-main-recount-verification-4f2b09972c0d433bb74d60baa45a2cb1",
+    "receipt": {
+      "path": "receipt.json",
+      "sha256": "c279fe630b40f85f65d69564be5b2d6a0cc41e4c6ac86b797493e6c102d4558e",
+      "byte_length": 1265
+    },
+    "stdout": {
+      "byte_length": 278642,
+      "path": "stdout.log",
+      "sha256": "dde1d68787e7a879cf845a735b33a8cde31e3f858a446878191226cc25d871e6"
+    },
+    "stderr": {
+      "byte_length": 0,
+      "path": "stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "invocation": {
+      "byte_length": 21516,
+      "path": "invocation.json",
+      "sha256": "5cdcb83c254de8d2ac78357e0a50666ff9d01c7d66f605a1441f43b14c22da69"
+    },
+    "wall_s": 39.50916739999957,
+    "source_commit": "50f536bb8f8e74ca6071779351f4941e837ee2c4"
+  },
+  "previous_timing": [
+    {
+      "archive_relative_path": "sdk2-duration-clock-a-verification-c5cb4aca79e349ad94db60a805bf61b4",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "786c4576350de0829c2322f4f02b32740c5721cd5ae75f2d6ffdd4c94477cbd5",
+        "byte_length": 1268
+      },
+      "stdout": {
+        "byte_length": 221420,
+        "path": "stdout.log",
+        "sha256": "707fe14c92e137ad62b4330a4c63e3106b8eca07dee831a418fa7ddd5f26cd86"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invocation": {
+        "byte_length": 19751,
+        "path": "invocation.json",
+        "sha256": "d1e5c3a14ed15f2b94a7c6dc682397a542a6eb42e4624ff50988bd0f9c17c821"
+      },
+      "wall_s": 73.1800269000014,
+      "source_commit": "50f536bb8f8e74ca6071779351f4941e837ee2c4"
+    },
+    {
+      "archive_relative_path": "sdk2-duration-clock-b-verification-6ab2e9877933483391505d9f3e9686cd",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "15ce583c6914647e570f755c9ff706f20a4dd0cb8b357fb44385b9693907f31c",
+        "byte_length": 1269
+      },
+      "stdout": {
+        "byte_length": 221420,
+        "path": "stdout.log",
+        "sha256": "707fe14c92e137ad62b4330a4c63e3106b8eca07dee831a418fa7ddd5f26cd86"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invocation": {
+        "byte_length": 20072,
+        "path": "invocation.json",
+        "sha256": "d7bb860c4eb2447643bce7f1aa0aa4c3f5a7f4bfb02eb006f2604f99ed6c8c3f"
+      },
+      "wall_s": 72.95965710000019,
+      "source_commit": "50f536bb8f8e74ca6071779351f4941e837ee2c4"
+    }
+  ],
+  "status": "negative_direction_driving_at_cap_with_other_grounded_motors",
+  "controls_per_reconstruction": 21,
+  "retained_solves": 190080,
+  "retained_decisions": 38016,
+  "episode_count": 132,
+  "contrast_count": 264,
+  "critical": [
+    "duration_2_1_0_0",
+    "duration_2_1_0_1",
+    "duration_2_1_1_0",
+    "duration_2_1_1_1",
+    "duration_4_1_0_0",
+    "duration_4_1_0_1",
+    "duration_4_1_1_0",
+    "duration_4_1_1_1"
+  ],
+  "comparison_groups": {
+    "2/0": [
+      {
+        "ground": [
+          233,
+          234
+        ],
+        "cap": [
+          10,
+          34
+        ],
+        "load_cap": [
+          8,
+          32
+        ],
+        "brake": [
+          0,
+          0
+        ],
+        "drive": [
+          9,
+          33
+        ],
+        "cap_plus": [
+          0,
+          0
+        ]
+      },
+      {
+        "ground": [
+          233,
+          234
+        ],
+        "cap": [
+          0,
+          0
+        ],
+        "load_cap": [
+          0,
+          0
+        ],
+        "brake": [
+          0,
+          0
+        ],
+        "drive": [
+          0,
+          0
+        ],
+        "cap_plus": [
+          0,
+          0
+        ]
+      },
+      {
+        "ground": [
+          17,
+          18
+        ],
+        "cap": [
+          16,
+          17
+        ],
+        "load_cap": [
+          10,
+          12
+        ],
+        "brake": [
+          0,
+          0
+        ],
+        "drive": [
+          15,
+          16
+        ],
+        "cap_plus": [
+          16,
+          17
+        ]
+      },
+      {
+        "ground": [
+          17,
+          18
+        ],
+        "cap": [
+          0,
+          0
+        ],
+        "load_cap": [
+          0,
+          0
+        ],
+        "brake": [
+          0,
+          0
+        ],
+        "drive": [
+          0,
+          0
+        ],
+        "cap_plus": [
+          0,
+          0
+        ]
+      },
+      {
+        "ground": [
+          27,
+          30
+        ],
+        "cap": [
+          9,
+          9
+        ],
+        "load_cap": [
+          7,
+          8
+        ],
+        "brake": [
+          2,
+          2
+        ],
+        "drive": [
+          6,
+          6
+        ],
+        "cap_plus": [
+          2,
+          2
+        ]
+      },
+      {
+        "ground": [
+          27,
+          30
+        ],
+        "cap": [
+          18,
+          21
+        ],
+        "load_cap": [
+          7,
+          10
+        ],
+        "brake": [
+          9,
+          10
+        ],
+        "drive": [
+          9,
+          11
+        ],
+        "cap_plus": [
+          10,
+          12
+        ]
+      },
+      {
+        "ground": [
+          235,
+          236
+        ],
+        "cap": [
+          1,
+          1
+        ],
+        "load_cap": [
+          0,
+          0
+        ],
+        "brake": [
+          0,
+          0
+        ],
+        "drive": [
+          0,
+          0
+        ],
+        "cap_plus": [
+          1,
+          1
+        ]
+      },
+      {
+        "ground": [
+          235,
+          236
+        ],
+        "cap": [
+          0,
+          0
+        ],
+        "load_cap": [
+          0,
+          0
+        ],
+        "brake": [
+          0,
+          0
+        ],
+        "drive": [
+          0,
+          0
+        ],
+        "cap_plus": [
+          0,
+          0
+        ]
+      }
+    ],
+    "2/1": [
+      {
+        "ground": [
+          236,
+          236
+        ],
+        "cap": [
+          226,
+          226
+        ],
+        "load_cap": [
+          225,
+          225
+        ],
+        "brake": [
+          8,
+          17
+        ],
+        "drive": [
+          208,
+          217
+        ],
+        "cap_plus": [
+          0,
+          0
+        ]
+      },
+      {
+        "ground": [
+          236,
+          236
+        ],
+        "cap": [
+          0,
+          0
+        ],
+        "load_cap": [
+          0,
+          0
+        ],
+        "brake": [
+          0,
+          0
+        ],
+        "drive": [
+          0,
+          0
+        ],
+        "cap_plus": [
+          0,
+          0
+        ]
+      },
+      {
+        "ground": [
+          26,
+          30
+        ],
+        "cap": [
+          30,
+          31
+        ],
+        "load_cap": [
+          23,
+          26
+        ],
+        "brake": [
+          0,
+          1
+        ],
+        "drive": [
+          28,
+          30
+        ],
+        "cap_plus": [
+          29,
+          31
+        ]
+      },
+      {
+        "ground": [
+          26,
+          30
+        ],
+        "cap": [
+          1,
+          2
+        ],
+        "load_cap": [
+          1,
+          2
+        ],
+        "brake": [
+          1,
+          2
+        ],
+        "drive": [
+          0,
+          0
+        ],
+        "cap_plus": [
+          1,
+          2
+        ]
+      },
+      {
+        "ground": [
+          32,
+          38
+        ],
+        "cap": [
+          8,
+          8
+        ],
+        "load_cap": [
+          4,
+          6
+        ],
+        "brake": [
+          0,
+          1
+        ],
+        "drive": [
+          6,
+          7
+        ],
+        "cap_plus": [
+          0,
+          1
+        ]
+      },
+      {
+        "ground": [
+          32,
+          38
+        ],
+        "cap": [
+          16,
+          19
+        ],
+        "load_cap": [
+          5,
+          9
+        ],
+        "brake": [
+          6,
+          8
+        ],
+        "drive": [
+          10,
+          11
+        ],
+        "cap_plus": [
+          10,
+          11
+        ]
+      },
+      {
+        "ground": [
+          236,
+          236
+        ],
+        "cap": [
+          1,
+          1
+        ],
+        "load_cap": [
+          0,
+          0
+        ],
+        "brake": [
+          0,
+          0
+        ],
+        "drive": [
+          0,
+          0
+        ],
+        "cap_plus": [
+          1,
+          1
+        ]
+      },
+      {
+        "ground": [
+          236,
+          236
+        ],
+        "cap": [
+          0,
+          0
+        ],
+        "load_cap": [
+          0,
+          0
+        ],
+        "brake": [
+          0,
+          0
+        ],
+        "drive": [
+          0,
+          0
+        ],
+        "cap_plus": [
+          0,
+          0
+        ]
+      }
+    ],
+    "4/0": [
+      {
+        "ground": [
+          231,
+          233
+        ],
+        "cap": [
+          21,
+          25
+        ],
+        "load_cap": [
+          20,
+          23
+        ],
+        "brake": [
+          0,
+          0
+        ],
+        "drive": [
+          20,
+          24
+        ],
+        "cap_plus": [
+          0,
+          0
+        ]
+      },
+      {
+        "ground": [
+          231,
+          233
+        ],
+        "cap": [
+          0,
+          0
+        ],
+        "load_cap": [
+          0,
+          0
+        ],
+        "brake": [
+          0,
+          0
+        ],
+        "drive": [
+          0,
+          0
+        ],
+        "cap_plus": [
+          0,
+          0
+        ]
+      },
+      {
+        "ground": [
+          19,
+          19
+        ],
+        "cap": [
+          18,
+          18
+        ],
+        "load_cap": [
+          12,
+          12
+        ],
+        "brake": [
+          1,
+          1
+        ],
+        "drive": [
+          16,
+          16
+        ],
+        "cap_plus": [
+          17,
+          17
+        ]
+      },
+      {
+        "ground": [
+          19,
+          19
+        ],
+        "cap": [
+          0,
+          0
+        ],
+        "load_cap": [
+          0,
+          0
+        ],
+        "brake": [
+          0,
+          0
+        ],
+        "drive": [
+          0,
+          0
+        ],
+        "cap_plus": [
+          0,
+          0
+        ]
+      },
+      {
+        "ground": [
+          29,
+          32
+        ],
+        "cap": [
+          7,
+          7
+        ],
+        "load_cap": [
+          6,
+          6
+        ],
+        "brake": [
+          1,
+          1
+        ],
+        "drive": [
+          5,
+          5
+        ],
+        "cap_plus": [
+          1,
+          1
+        ]
+      },
+      {
+        "ground": [
+          29,
+          32
+        ],
+        "cap": [
+          20,
+          21
+        ],
+        "load_cap": [
+          10,
+          11
+        ],
+        "brake": [
+          9,
+          10
+        ],
+        "drive": [
+          11,
+          11
+        ],
+        "cap_plus": [
+          12,
+          12
+        ]
+      },
+      {
+        "ground": [
+          233,
+          234
+        ],
+        "cap": [
+          1,
+          1
+        ],
+        "load_cap": [
+          0,
+          0
+        ],
+        "brake": [
+          0,
+          0
+        ],
+        "drive": [
+          0,
+          0
+        ],
+        "cap_plus": [
+          1,
+          1
+        ]
+      },
+      {
+        "ground": [
+          233,
+          234
+        ],
+        "cap": [
+          0,
+          0
+        ],
+        "load_cap": [
+          0,
+          0
+        ],
+        "brake": [
+          0,
+          0
+        ],
+        "drive": [
+          0,
+          0
+        ],
+        "cap_plus": [
+          0,
+          0
+        ]
+      }
+    ],
+    "4/1": [
+      {
+        "ground": [
+          235,
+          237
+        ],
+        "cap": [
+          225,
+          226
+        ],
+        "load_cap": [
+          224,
+          225
+        ],
+        "brake": [
+          6,
+          13
+        ],
+        "drive": [
+          211,
+          219
+        ],
+        "cap_plus": [
+          0,
+          0
+        ]
+      },
+      {
+        "ground": [
+          235,
+          237
+        ],
+        "cap": [
+          0,
+          1
+        ],
+        "load_cap": [
+          0,
+          1
+        ],
+        "brake": [
+          0,
+          1
+        ],
+        "drive": [
+          0,
+          0
+        ],
+        "cap_plus": [
+          0,
+          0
+        ]
+      },
+      {
+        "ground": [
+          23,
+          31
+        ],
+        "cap": [
+          23,
+          30
+        ],
+        "load_cap": [
+          18,
+          25
+        ],
+        "brake": [
+          0,
+          0
+        ],
+        "drive": [
+          22,
+          29
+        ],
+        "cap_plus": [
+          23,
+          30
+        ]
+      },
+      {
+        "ground": [
+          23,
+          31
+        ],
+        "cap": [
+          1,
+          2
+        ],
+        "load_cap": [
+          1,
+          2
+        ],
+        "brake": [
+          1,
+          2
+        ],
+        "drive": [
+          0,
+          0
+        ],
+        "cap_plus": [
+          1,
+          2
+        ]
+      },
+      {
+        "ground": [
+          33,
+          38
+        ],
+        "cap": [
+          9,
+          9
+        ],
+        "load_cap": [
+          6,
+          7
+        ],
+        "brake": [
+          1,
+          2
+        ],
+        "drive": [
+          6,
+          7
+        ],
+        "cap_plus": [
+          1,
+          2
+        ]
+      },
+      {
+        "ground": [
+          33,
+          38
+        ],
+        "cap": [
+          15,
+          15
+        ],
+        "load_cap": [
+          5,
+          7
+        ],
+        "brake": [
+          6,
+          7
+        ],
+        "drive": [
+          8,
+          9
+        ],
+        "cap_plus": [
+          8,
+          9
+        ]
+      },
+      {
+        "ground": [
+          234,
+          236
+        ],
+        "cap": [
+          1,
+          1
+        ],
+        "load_cap": [
+          0,
+          0
+        ],
+        "brake": [
+          0,
+          0
+        ],
+        "drive": [
+          0,
+          0
+        ],
+        "cap_plus": [
+          1,
+          1
+        ]
+      },
+      {
+        "ground": [
+          234,
+          236
+        ],
+        "cap": [
+          0,
+          0
+        ],
+        "load_cap": [
+          0,
+          0
+        ],
+        "brake": [
+          0,
+          0
+        ],
+        "drive": [
+          0,
+          0
+        ],
+        "cap_plus": [
+          0,
+          0
+        ]
+      }
+    ],
+    "19/0": [
+      {
+        "ground": [
+          229,
+          229
+        ],
+        "cap": [
+          7,
+          13
+        ],
+        "load_cap": [
+          6,
+          12
+        ],
+        "brake": [
+          0,
+          0
+        ],
+        "drive": [
+          6,
+          12
+        ],
+        "cap_plus": [
+          0,
+          0
+        ]
+      },
+      {
+        "ground": [
+          229,
+          229
+        ],
+        "cap": [
+          0,
+          0
+        ],
+        "load_cap": [
+          0,
+          0
+        ],
+        "brake": [
+          0,
+          0
+        ],
+        "drive": [
+          0,
+          0
+        ],
+        "cap_plus": [
+          0,
+          0
+        ]
+      },
+      {
+        "ground": [
+          19,
+          19
+        ],
+        "cap": [
+          15,
+          16
+        ],
+        "load_cap": [
+          10,
+          11
+        ],
+        "brake": [
+          0,
+          1
+        ],
+        "drive": [
+          13,
+          15
+        ],
+        "cap_plus": [
+          14,
+          16
+        ]
+      },
+      {
+        "ground": [
+          19,
+          19
+        ],
+        "cap": [
+          1,
+          1
+        ],
+        "load_cap": [
+          0,
+          0
+        ],
+        "brake": [
+          1,
+          1
+        ],
+        "drive": [
+          0,
+          0
+        ],
+        "cap_plus": [
+          1,
+          1
+        ]
+      },
+      {
+        "ground": [
+          28,
+          31
+        ],
+        "cap": [
+          9,
+          13
+        ],
+        "load_cap": [
+          6,
+          8
+        ],
+        "brake": [
+          2,
+          4
+        ],
+        "drive": [
+          6,
+          8
+        ],
+        "cap_plus": [
+          2,
+          4
+        ]
+      },
+      {
+        "ground": [
+          28,
+          31
+        ],
+        "cap": [
+          17,
+          21
+        ],
+        "load_cap": [
+          7,
+          10
+        ],
+        "brake": [
+          5,
+          9
+        ],
+        "drive": [
+          12,
+          12
+        ],
+        "cap_plus": [
+          12,
+          13
+        ]
+      },
+      {
+        "ground": [
+          234,
+          236
+        ],
+        "cap": [
+          1,
+          1
+        ],
+        "load_cap": [
+          0,
+          0
+        ],
+        "brake": [
+          0,
+          0
+        ],
+        "drive": [
+          0,
+          0
+        ],
+        "cap_plus": [
+          1,
+          1
+        ]
+      },
+      {
+        "ground": [
+          234,
+          236
+        ],
+        "cap": [
+          0,
+          0
+        ],
+        "load_cap": [
+          0,
+          0
+        ],
+        "brake": [
+          0,
+          0
+        ],
+        "drive": [
+          0,
+          0
+        ],
+        "cap_plus": [
+          0,
+          0
+        ]
+      }
+    ],
+    "19/1": [
+      {
+        "ground": [
+          231,
+          236
+        ],
+        "cap": [
+          65,
+          111
+        ],
+        "load_cap": [
+          63,
+          109
+        ],
+        "brake": [
+          0,
+          0
+        ],
+        "drive": [
+          64,
+          110
+        ],
+        "cap_plus": [
+          0,
+          0
+        ]
+      },
+      {
+        "ground": [
+          231,
+          236
+        ],
+        "cap": [
+          0,
+          0
+        ],
+        "load_cap": [
+          0,
+          0
+        ],
+        "brake": [
+          0,
+          0
+        ],
+        "drive": [
+          0,
+          0
+        ],
+        "cap_plus": [
+          0,
+          0
+        ]
+      },
+      {
+        "ground": [
+          23,
+          25
+        ],
+        "cap": [
+          20,
+          23
+        ],
+        "load_cap": [
+          15,
+          18
+        ],
+        "brake": [
+          0,
+          0
+        ],
+        "drive": [
+          19,
+          22
+        ],
+        "cap_plus": [
+          20,
+          23
+        ]
+      },
+      {
+        "ground": [
+          23,
+          25
+        ],
+        "cap": [
+          1,
+          1
+        ],
+        "load_cap": [
+          1,
+          1
+        ],
+        "brake": [
+          1,
+          1
+        ],
+        "drive": [
+          0,
+          0
+        ],
+        "cap_plus": [
+          1,
+          1
+        ]
+      },
+      {
+        "ground": [
+          35,
+          37
+        ],
+        "cap": [
+          8,
+          9
+        ],
+        "load_cap": [
+          4,
+          5
+        ],
+        "brake": [
+          1,
+          2
+        ],
+        "drive": [
+          6,
+          6
+        ],
+        "cap_plus": [
+          1,
+          2
+        ]
+      },
+      {
+        "ground": [
+          35,
+          37
+        ],
+        "cap": [
+          15,
+          18
+        ],
+        "load_cap": [
+          5,
+          7
+        ],
+        "brake": [
+          5,
+          7
+        ],
+        "drive": [
+          10,
+          11
+        ],
+        "cap_plus": [
+          10,
+          11
+        ]
+      },
+      {
+        "ground": [
+          237,
+          237
+        ],
+        "cap": [
+          1,
+          1
+        ],
+        "load_cap": [
+          0,
+          0
+        ],
+        "brake": [
+          0,
+          0
+        ],
+        "drive": [
+          0,
+          0
+        ],
+        "cap_plus": [
+          1,
+          1
+        ]
+      },
+      {
+        "ground": [
+          237,
+          237
+        ],
+        "cap": [
+          0,
+          0
+        ],
+        "load_cap": [
+          0,
+          0
+        ],
+        "brake": [
+          0,
+          0
+        ],
+        "drive": [
+          0,
+          0
+        ],
+        "cap_plus": [
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  "critical_ranges": [
+    {
+      "ground": [
+        235,
+        237
+      ],
+      "cap": [
+        225,
+        226
+      ],
+      "load_cap": [
+        224,
+        225
+      ],
+      "brake": [
+        6,
+        17
+      ],
+      "drive": [
+        208,
+        219
+      ],
+      "cap_plus": [
+        0,
+        0
+      ]
+    },
+    {
+      "ground": [
+        235,
+        237
+      ],
+      "cap": [
+        0,
+        1
+      ],
+      "load_cap": [
+        0,
+        1
+      ],
+      "brake": [
+        0,
+        1
+      ],
+      "drive": [
+        0,
+        0
+      ],
+      "cap_plus": [
+        0,
+        0
+      ]
+    },
+    {
+      "ground": [
+        23,
+        31
+      ],
+      "cap": [
+        23,
+        31
+      ],
+      "load_cap": [
+        18,
+        26
+      ],
+      "brake": [
+        0,
+        1
+      ],
+      "drive": [
+        22,
+        30
+      ],
+      "cap_plus": [
+        23,
+        31
+      ]
+    },
+    {
+      "ground": [
+        23,
+        31
+      ],
+      "cap": [
+        1,
+        2
+      ],
+      "load_cap": [
+        1,
+        2
+      ],
+      "brake": [
+        1,
+        2
+      ],
+      "drive": [
+        0,
+        0
+      ],
+      "cap_plus": [
+        1,
+        2
+      ]
+    },
+    {
+      "ground": [
+        32,
+        38
+      ],
+      "cap": [
+        8,
+        9
+      ],
+      "load_cap": [
+        4,
+        7
+      ],
+      "brake": [
+        0,
+        2
+      ],
+      "drive": [
+        6,
+        7
+      ],
+      "cap_plus": [
+        0,
+        2
+      ]
+    },
+    {
+      "ground": [
+        32,
+        38
+      ],
+      "cap": [
+        15,
+        19
+      ],
+      "load_cap": [
+        5,
+        9
+      ],
+      "brake": [
+        6,
+        8
+      ],
+      "drive": [
+        8,
+        11
+      ],
+      "cap_plus": [
+        8,
+        11
+      ]
+    },
+    {
+      "ground": [
+        234,
+        236
+      ],
+      "cap": [
+        1,
+        1
+      ],
+      "load_cap": [
+        0,
+        0
+      ],
+      "brake": [
+        0,
+        0
+      ],
+      "drive": [
+        0,
+        0
+      ],
+      "cap_plus": [
+        1,
+        1
+      ]
+    },
+    {
+      "ground": [
+        234,
+        236
+      ],
+      "cap": [
+        0,
+        0
+      ],
+      "load_cap": [
+        0,
+        0
+      ],
+      "brake": [
+        0,
+        0
+      ],
+      "drive": [
+        0,
+        0
+      ],
+      "cap_plus": [
+        0,
+        0
+      ]
+    }
+  ],
+  "drive_screen": {
+    "drive": true,
+    "brake": false
+  },
+  "grounded_candidates": [
+    1,
+    6,
+    7
+  ],
+  "before_switch_maxima": {
+    "target": 2.086162567138672e-05,
+    "correction": 4.0210047571598295e-06,
+    "state": 1.7821788787841797e-05,
+    "force": 0.0002219676971435547
+  },
+  "windows": [
+    [
+      0,
+      120
+    ],
+    [
+      120,
+      240
+    ],
+    [
+      240,
+      300
+    ],
+    [
+      300,
+      540
+    ],
+    [
+      0,
+      240
+    ]
+  ],
+  "metrics": "Windows use a zero-based inclusive beginning and exclusive end. Each group contains both initial signs and both fixed copies for body and power (1 indicates weaker left). Each motor record includes cap occupancy and work direction using both pre-solve and post-solve joint velocities, command tracking gaps, support, mean delivered corrections and signed power integrated at 600 Hz. Positive work indicates driving. Linked tables contain all starts, all four windows and the combined first 240 solves.",
+  "decision": "On all eight critical starts the first 240 solves preceded 0.20 rad. The front-left hip was at its negative force limit on 225 or 226 solves. Positive work exceeded two thirds of those solves under both speed conventions on all eight. The front-left knee and both rear-right motors each had at least 60 grounded samples and spent less than one quarter of them at the cap. Both other feet missed that exposure screen.",
+  "next_gate": "Compare signed, isolated front-left knee, rear-right knee and rear-right hip changes at the original authority. Preserve both signs of initial motion, fixed repeats and baseline, nominal power, weak body 19 and all adverse controls. Do not credit the earlier bundled diagonal change with an effect on a single joint.",
+  "limits": [
+    "The exact drift in targets across the first 300 solves is small but present on both repeats and duration pairs. Largest pre-switch differences report mixed physical units separately from target velocity.",
+    "Contact measures exposure. Supporting force remains unknown. Work direction does not determine the whole-body moment.",
+    "The two reducers share pairing, clock and packet checks. Both independently calculated the motor counts and signed work on the same recorded samples."
+  ],
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "physical_acceptance_authority": false,
+  "training_data_authority": false,
+  "release_authority": false
+}

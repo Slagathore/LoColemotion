@@ -104,6 +104,13 @@ def capture(model, d, k, names, before):
     return row
 
 
+def authority(attempt):
+    if attempt in ("sdk2-drive-delay-route-v1", "sdk2-drive-delay-v1"):
+        import creature_drive_permit
+        return creature_drive_permit
+    return permit
+
+
 def episode(root, core, spec, attempt):
     declaration = spec["declaration"]
     key = declaration["cell_id"]
@@ -119,7 +126,7 @@ def episode(root, core, spec, attempt):
         exclusive(dest / "model.xml", xml)
         exclusive(dest / "creature.json", serialize(c))
         require(hashlib.sha256(xml).hexdigest() == c["binding"]["model_xml_sha256"], "Compiler XML digest")
-        before = permit.authorize(root.parent, attempt, True)
+        before = authority(attempt).authorize(root.parent, attempt, True)
         require(
             before["world_limit"] >= sum(1 for _ in root.glob("*/world-claimed.json")) + 1,
             "Prospective world limit",
@@ -238,13 +245,20 @@ def episode(root, core, spec, attempt):
 
 
 def execute(root, core_path, attempt):
-    claim = permit.authorize(root.parent, attempt, True)
+    claim = authority(attempt).authorize(root.parent, attempt, True)
     require(
         root == root.parent / "episodes" and permit.sha(core_path) == claim["core_sha256"],
         "Worker identity",
     )
     core = bridge.LocomotionCore(core_path)
-    report = study.schedule(study.records(), claim["route"], lambda s: episode(root, core, s, attempt))
+    def run(spec):
+        return episode(root, core, spec, attempt)
+
+    if authority(attempt) is permit:
+        report = study.schedule(study.records(), claim["route"], run)
+    else:
+        import creature_drive_delay
+        report = creature_drive_delay.execute(claim["route"], run)
     require(len(report["reports"]) == claim["world_limit"], "Missing native roles")
     exclusive(root / "worker.json", serialize(report))
 

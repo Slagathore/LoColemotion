@@ -1,0 +1,2411 @@
+{
+  "schema_version": "locolemotion_creature_pulse_clock_result_v1",
+  "date": "2026-12-20",
+  "ledger_scope": {
+    "authority_mode": "archive_only",
+    "engine_scope": "mujoco_warp",
+    "question_class": "development",
+    "subsystem": "discovery"
+  },
+  "source_commit": "50f536bb8f8e74ca6071779351f4941e837ee2c4",
+  "component": {
+    "path": "sdk/discovery/creature_comparison_component_v8.json",
+    "sha256": "75d2b207df8c340b371d6a16f26cb56fd5de41b3dd7b23f8548800830b7603eb",
+    "byte_length": 397448
+  },
+  "archive": "SporeSpore_Evidence",
+  "declared": {
+    "comparisons": "Inspect the ordinary clock, nominal contact state, and direction of lean at solved samples 1, 120, 240, 300, 360, 420, 480, 540 and 720. Record first .10, .20 and .60 tilt, last right contact before first sustained 18-sample absence, first right return, torso, lateral roll and fore-aft pitch. Keep absence end and beginning separate. For each motor through solve 540 count force-cap samples overall and before first .20, signed work and differences at matched controls. Reconstruct per-motor applied correction, slew and target, first actual target difference, first changed force and first changed foot support after command 60 in short versus held. Check for earlier differences and repeat variability including both zero-action controls.",
+    "controls": "Independently read controller and solve streams with exact archive bindings. Verify solver clocks, sign and power, role, input state, every command, motor force and cap flags, support masks, previous duration and tilt events and all aggregate denominators. Reject label swaps, off-by-one clocks, wrong order, non-finite data, missing starts, malformed force arrays and mutated episode grades. Any disagreement blocks interpretation.",
+    "decision": "If both signs of bodies 2 and 4 in both profile 27 copies reach .20 before sustained absence and the majority of early solves on the affected motors remain off the force cap, compare a fixed phase redistribution preserving the original period. Use only existing proposal and slew authority. Otherwise inspect saturation, clock observability and impossibility before increasing gain. If the tilt is mainly pitch, target front and rear sequencing separately from lateral balance. Any returned pair already differing before the duration switch is a diagnostic, never timing attribution. If a clock cannot be changed without modifying a frozen provider, seek a bounded matched-action diagnostic instead. No prioritization from only one sign.",
+    "ledger_scope": {
+      "authority_mode": "archive_only",
+      "engine_scope": "mujoco_warp",
+      "question_class": "development",
+      "subsystem": "discovery"
+    },
+    "question": "After 60 or 108 intervals, is there enough actuator delivery for a changed gait phase to matter before the weak-side support loss? Which early contact and phase changes separate the failing and retained starts?",
+    "scope": "All 132 starts of the 2.4 second pulse study. Compare body 2 and 4 weak with nominal and weak 19 on both signs. Preserve every nominal or weak failure, the baseline, both 27 copies, both signs at two sites and both return times. Pair by body, power, sign and intervention. Treat the six failing or preserved control pairs separately. No extension of the .25 proposal."
+  },
+  "status": "early_left_hip_cap_and_preexisting_state_difference",
+  "owner": [
+    "sdk2-creature-pulse-return-v1-96aed02a11a74205b528e12c0afc49dd",
+    "1f7fb16351b9ceaa2f5403a1bbd6fb145a6e6e1448369cf6743e264188d09c00"
+  ],
+  "prior": {
+    "archive_relative_path": "sdk2-duration-main-recount-verification-4f2b09972c0d433bb74d60baa45a2cb1",
+    "receipt": {
+      "path": "receipt.json",
+      "sha256": "c279fe630b40f85f65d69564be5b2d6a0cc41e4c6ac86b797493e6c102d4558e",
+      "byte_length": 1265
+    },
+    "stdout": {
+      "byte_length": 278642,
+      "path": "stdout.log",
+      "sha256": "dde1d68787e7a879cf845a735b33a8cde31e3f858a446878191226cc25d871e6"
+    },
+    "stderr": {
+      "byte_length": 0,
+      "path": "stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "invocation": {
+      "byte_length": 21516,
+      "path": "invocation.json",
+      "sha256": "5cdcb83c254de8d2ac78357e0a50666ff9d01c7d66f605a1441f43b14c22da69"
+    },
+    "wall_s": 39.50916739999957,
+    "source_commit": "50f536bb8f8e74ca6071779351f4941e837ee2c4"
+  },
+  "independent_programs": [
+    {
+      "archive_relative_path": "sdk2-duration-clock-a-verification-c5cb4aca79e349ad94db60a805bf61b4",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "786c4576350de0829c2322f4f02b32740c5721cd5ae75f2d6ffdd4c94477cbd5",
+        "byte_length": 1268
+      },
+      "stdout": {
+        "byte_length": 221420,
+        "path": "stdout.log",
+        "sha256": "707fe14c92e137ad62b4330a4c63e3106b8eca07dee831a418fa7ddd5f26cd86"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invocation": {
+        "byte_length": 19751,
+        "path": "invocation.json",
+        "sha256": "d1e5c3a14ed15f2b94a7c6dc682397a542a6eb42e4624ff50988bd0f9c17c821"
+      },
+      "wall_s": 73.1800269000014,
+      "source_commit": "50f536bb8f8e74ca6071779351f4941e837ee2c4"
+    },
+    {
+      "archive_relative_path": "sdk2-duration-clock-b-verification-6ab2e9877933483391505d9f3e9686cd",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "15ce583c6914647e570f755c9ff706f20a4dd0cb8b357fb44385b9693907f31c",
+        "byte_length": 1269
+      },
+      "stdout": {
+        "byte_length": 221420,
+        "path": "stdout.log",
+        "sha256": "707fe14c92e137ad62b4330a4c63e3106b8eca07dee831a418fa7ddd5f26cd86"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invocation": {
+        "byte_length": 20072,
+        "path": "invocation.json",
+        "sha256": "d7bb860c4eb2447643bce7f1aa0aa4c3f5a7f4bfb02eb006f2604f99ed6c8c3f"
+      },
+      "wall_s": 72.95965710000019,
+      "source_commit": "50f536bb8f8e74ca6071779351f4941e837ee2c4"
+    }
+  ],
+  "matched_reconstructions": 2,
+  "controls_each": 19,
+  "worlds_reviewed": 132,
+  "retained_solves": 190080,
+  "retained_decisions": 38016,
+  "comparisons": 72,
+  "comparisons_by_group": {
+    "short_held/count": 48,
+    "short_held/early": 48,
+    "short_held/attributable": 0,
+    "short_held/identical": 0,
+    "baseline/count": 12,
+    "baseline/early": 12,
+    "baseline/attributable": 0,
+    "baseline/identical": 0,
+    "repeat/count": 12,
+    "repeat/early": 12,
+    "repeat/attributable": 0,
+    "repeat/identical": 0
+  },
+  "counts": {
+    "2/0/fixed27": {
+      "before_absence": 0,
+      "before_absence_end": 0,
+      "low_cap_before": 2,
+      "low_cap_540": 2,
+      "pitch_first": 0,
+      "eligible": 2,
+      "starts": 2
+    },
+    "2/0/all": {
+      "before_absence": 4,
+      "before_absence_end": 4,
+      "low_cap_before": 22,
+      "low_cap_540": 22,
+      "pitch_first": 0,
+      "eligible": 18,
+      "starts": 22
+    },
+    "2/1/fixed27": {
+      "before_absence": 2,
+      "before_absence_end": 2,
+      "low_cap_before": 0,
+      "low_cap_540": 1,
+      "pitch_first": 0,
+      "eligible": 0,
+      "starts": 2
+    },
+    "2/1/all": {
+      "before_absence": 22,
+      "before_absence_end": 22,
+      "low_cap_before": 0,
+      "low_cap_540": 14,
+      "pitch_first": 0,
+      "eligible": 0,
+      "starts": 22
+    },
+    "2/0/repeat": {
+      "before_absence": 0,
+      "before_absence_end": 0,
+      "low_cap_before": 2,
+      "low_cap_540": 2,
+      "pitch_first": 0,
+      "eligible": 2,
+      "starts": 2
+    },
+    "2/1/repeat": {
+      "before_absence": 2,
+      "before_absence_end": 2,
+      "low_cap_before": 0,
+      "low_cap_540": 1,
+      "pitch_first": 0,
+      "eligible": 0,
+      "starts": 2
+    },
+    "2/0/baseline": {
+      "before_absence": 2,
+      "before_absence_end": 2,
+      "low_cap_before": 2,
+      "low_cap_540": 2,
+      "pitch_first": 0,
+      "eligible": 0,
+      "starts": 2
+    },
+    "2/1/baseline": {
+      "before_absence": 2,
+      "before_absence_end": 2,
+      "low_cap_before": 0,
+      "low_cap_540": 2,
+      "pitch_first": 0,
+      "eligible": 0,
+      "starts": 2
+    },
+    "2/0/diagonal_minus": {
+      "before_absence": 0,
+      "before_absence_end": 0,
+      "low_cap_before": 2,
+      "low_cap_540": 2,
+      "pitch_first": 0,
+      "eligible": 2,
+      "starts": 2
+    },
+    "2/1/diagonal_minus": {
+      "before_absence": 2,
+      "before_absence_end": 2,
+      "low_cap_before": 0,
+      "low_cap_540": 2,
+      "pitch_first": 0,
+      "eligible": 0,
+      "starts": 2
+    },
+    "2/0/diagonal_minus_held": {
+      "before_absence": 0,
+      "before_absence_end": 0,
+      "low_cap_before": 2,
+      "low_cap_540": 2,
+      "pitch_first": 0,
+      "eligible": 2,
+      "starts": 2
+    },
+    "2/1/diagonal_minus_held": {
+      "before_absence": 2,
+      "before_absence_end": 2,
+      "low_cap_before": 0,
+      "low_cap_540": 2,
+      "pitch_first": 0,
+      "eligible": 0,
+      "starts": 2
+    },
+    "2/0/diagonal_plus": {
+      "before_absence": 1,
+      "before_absence_end": 1,
+      "low_cap_before": 2,
+      "low_cap_540": 2,
+      "pitch_first": 0,
+      "eligible": 1,
+      "starts": 2
+    },
+    "2/1/diagonal_plus": {
+      "before_absence": 2,
+      "before_absence_end": 2,
+      "low_cap_before": 0,
+      "low_cap_540": 2,
+      "pitch_first": 0,
+      "eligible": 0,
+      "starts": 2
+    },
+    "2/0/diagonal_plus_held": {
+      "before_absence": 1,
+      "before_absence_end": 1,
+      "low_cap_before": 2,
+      "low_cap_540": 2,
+      "pitch_first": 0,
+      "eligible": 1,
+      "starts": 2
+    },
+    "2/1/diagonal_plus_held": {
+      "before_absence": 2,
+      "before_absence_end": 2,
+      "low_cap_before": 0,
+      "low_cap_540": 2,
+      "pitch_first": 0,
+      "eligible": 0,
+      "starts": 2
+    },
+    "2/0/swing_minus": {
+      "before_absence": 0,
+      "before_absence_end": 0,
+      "low_cap_before": 2,
+      "low_cap_540": 2,
+      "pitch_first": 0,
+      "eligible": 2,
+      "starts": 2
+    },
+    "2/1/swing_minus": {
+      "before_absence": 2,
+      "before_absence_end": 2,
+      "low_cap_before": 0,
+      "low_cap_540": 0,
+      "pitch_first": 0,
+      "eligible": 0,
+      "starts": 2
+    },
+    "2/0/swing_minus_held": {
+      "before_absence": 0,
+      "before_absence_end": 0,
+      "low_cap_before": 2,
+      "low_cap_540": 2,
+      "pitch_first": 0,
+      "eligible": 2,
+      "starts": 2
+    },
+    "2/1/swing_minus_held": {
+      "before_absence": 2,
+      "before_absence_end": 2,
+      "low_cap_before": 0,
+      "low_cap_540": 0,
+      "pitch_first": 0,
+      "eligible": 0,
+      "starts": 2
+    },
+    "2/0/swing_plus": {
+      "before_absence": 0,
+      "before_absence_end": 0,
+      "low_cap_before": 2,
+      "low_cap_540": 2,
+      "pitch_first": 0,
+      "eligible": 2,
+      "starts": 2
+    },
+    "2/1/swing_plus": {
+      "before_absence": 2,
+      "before_absence_end": 2,
+      "low_cap_before": 0,
+      "low_cap_540": 1,
+      "pitch_first": 0,
+      "eligible": 0,
+      "starts": 2
+    },
+    "2/0/swing_plus_held": {
+      "before_absence": 0,
+      "before_absence_end": 0,
+      "low_cap_before": 2,
+      "low_cap_540": 2,
+      "pitch_first": 0,
+      "eligible": 2,
+      "starts": 2
+    },
+    "2/1/swing_plus_held": {
+      "before_absence": 2,
+      "before_absence_end": 2,
+      "low_cap_before": 0,
+      "low_cap_540": 1,
+      "pitch_first": 0,
+      "eligible": 0,
+      "starts": 2
+    },
+    "4/0/fixed27": {
+      "before_absence": 0,
+      "before_absence_end": 0,
+      "low_cap_before": 2,
+      "low_cap_540": 2,
+      "pitch_first": 0,
+      "eligible": 2,
+      "starts": 2
+    },
+    "4/0/all": {
+      "before_absence": 2,
+      "before_absence_end": 2,
+      "low_cap_before": 22,
+      "low_cap_540": 22,
+      "pitch_first": 0,
+      "eligible": 22,
+      "starts": 22
+    },
+    "4/1/fixed27": {
+      "before_absence": 2,
+      "before_absence_end": 2,
+      "low_cap_before": 0,
+      "low_cap_540": 2,
+      "pitch_first": 0,
+      "eligible": 0,
+      "starts": 2
+    },
+    "4/1/all": {
+      "before_absence": 22,
+      "before_absence_end": 22,
+      "low_cap_before": 2,
+      "low_cap_540": 19,
+      "pitch_first": 0,
+      "eligible": 0,
+      "starts": 22
+    },
+    "4/0/repeat": {
+      "before_absence": 0,
+      "before_absence_end": 0,
+      "low_cap_before": 2,
+      "low_cap_540": 2,
+      "pitch_first": 0,
+      "eligible": 2,
+      "starts": 2
+    },
+    "4/1/repeat": {
+      "before_absence": 2,
+      "before_absence_end": 2,
+      "low_cap_before": 0,
+      "low_cap_540": 2,
+      "pitch_first": 0,
+      "eligible": 0,
+      "starts": 2
+    },
+    "4/0/baseline": {
+      "before_absence": 0,
+      "before_absence_end": 0,
+      "low_cap_before": 2,
+      "low_cap_540": 2,
+      "pitch_first": 0,
+      "eligible": 2,
+      "starts": 2
+    },
+    "4/1/baseline": {
+      "before_absence": 2,
+      "before_absence_end": 2,
+      "low_cap_before": 0,
+      "low_cap_540": 2,
+      "pitch_first": 0,
+      "eligible": 0,
+      "starts": 2
+    },
+    "4/0/swing_plus_held": {
+      "before_absence": 0,
+      "before_absence_end": 0,
+      "low_cap_before": 2,
+      "low_cap_540": 2,
+      "pitch_first": 0,
+      "eligible": 2,
+      "starts": 2
+    },
+    "4/1/swing_plus_held": {
+      "before_absence": 2,
+      "before_absence_end": 2,
+      "low_cap_before": 0,
+      "low_cap_540": 0,
+      "pitch_first": 0,
+      "eligible": 0,
+      "starts": 2
+    },
+    "4/0/swing_plus": {
+      "before_absence": 0,
+      "before_absence_end": 0,
+      "low_cap_before": 2,
+      "low_cap_540": 2,
+      "pitch_first": 0,
+      "eligible": 2,
+      "starts": 2
+    },
+    "4/1/swing_plus": {
+      "before_absence": 2,
+      "before_absence_end": 2,
+      "low_cap_before": 0,
+      "low_cap_540": 1,
+      "pitch_first": 0,
+      "eligible": 0,
+      "starts": 2
+    },
+    "4/0/swing_minus_held": {
+      "before_absence": 0,
+      "before_absence_end": 0,
+      "low_cap_before": 2,
+      "low_cap_540": 2,
+      "pitch_first": 0,
+      "eligible": 2,
+      "starts": 2
+    },
+    "4/1/swing_minus_held": {
+      "before_absence": 2,
+      "before_absence_end": 2,
+      "low_cap_before": 0,
+      "low_cap_540": 2,
+      "pitch_first": 0,
+      "eligible": 0,
+      "starts": 2
+    },
+    "4/0/swing_minus": {
+      "before_absence": 0,
+      "before_absence_end": 0,
+      "low_cap_before": 2,
+      "low_cap_540": 2,
+      "pitch_first": 0,
+      "eligible": 2,
+      "starts": 2
+    },
+    "4/1/swing_minus": {
+      "before_absence": 2,
+      "before_absence_end": 2,
+      "low_cap_before": 0,
+      "low_cap_540": 2,
+      "pitch_first": 0,
+      "eligible": 0,
+      "starts": 2
+    },
+    "4/0/diagonal_plus_held": {
+      "before_absence": 1,
+      "before_absence_end": 1,
+      "low_cap_before": 2,
+      "low_cap_540": 2,
+      "pitch_first": 0,
+      "eligible": 2,
+      "starts": 2
+    },
+    "4/1/diagonal_plus_held": {
+      "before_absence": 2,
+      "before_absence_end": 2,
+      "low_cap_before": 0,
+      "low_cap_540": 2,
+      "pitch_first": 0,
+      "eligible": 0,
+      "starts": 2
+    },
+    "4/0/diagonal_plus": {
+      "before_absence": 1,
+      "before_absence_end": 1,
+      "low_cap_before": 2,
+      "low_cap_540": 2,
+      "pitch_first": 0,
+      "eligible": 2,
+      "starts": 2
+    },
+    "4/1/diagonal_plus": {
+      "before_absence": 2,
+      "before_absence_end": 2,
+      "low_cap_before": 0,
+      "low_cap_540": 2,
+      "pitch_first": 0,
+      "eligible": 0,
+      "starts": 2
+    },
+    "4/0/diagonal_minus_held": {
+      "before_absence": 0,
+      "before_absence_end": 0,
+      "low_cap_before": 2,
+      "low_cap_540": 2,
+      "pitch_first": 0,
+      "eligible": 2,
+      "starts": 2
+    },
+    "4/1/diagonal_minus_held": {
+      "before_absence": 2,
+      "before_absence_end": 2,
+      "low_cap_before": 1,
+      "low_cap_540": 2,
+      "pitch_first": 0,
+      "eligible": 0,
+      "starts": 2
+    },
+    "4/0/diagonal_minus": {
+      "before_absence": 0,
+      "before_absence_end": 0,
+      "low_cap_before": 2,
+      "low_cap_540": 2,
+      "pitch_first": 0,
+      "eligible": 2,
+      "starts": 2
+    },
+    "4/1/diagonal_minus": {
+      "before_absence": 2,
+      "before_absence_end": 2,
+      "low_cap_before": 1,
+      "low_cap_540": 2,
+      "pitch_first": 0,
+      "eligible": 0,
+      "starts": 2
+    },
+    "19/0/fixed27": {
+      "before_absence": 0,
+      "before_absence_end": 0,
+      "low_cap_before": 2,
+      "low_cap_540": 2,
+      "pitch_first": 0,
+      "eligible": 2,
+      "starts": 2
+    },
+    "19/0/all": {
+      "before_absence": 0,
+      "before_absence_end": 0,
+      "low_cap_before": 22,
+      "low_cap_540": 22,
+      "pitch_first": 0,
+      "eligible": 22,
+      "starts": 22
+    },
+    "19/1/fixed27": {
+      "before_absence": 0,
+      "before_absence_end": 0,
+      "low_cap_before": 2,
+      "low_cap_540": 2,
+      "pitch_first": 0,
+      "eligible": 2,
+      "starts": 2
+    },
+    "19/1/all": {
+      "before_absence": 3,
+      "before_absence_end": 3,
+      "low_cap_before": 22,
+      "low_cap_540": 22,
+      "pitch_first": 0,
+      "eligible": 20,
+      "starts": 22
+    },
+    "19/0/repeat": {
+      "before_absence": 0,
+      "before_absence_end": 0,
+      "low_cap_before": 2,
+      "low_cap_540": 2,
+      "pitch_first": 0,
+      "eligible": 2,
+      "starts": 2
+    },
+    "19/1/repeat": {
+      "before_absence": 0,
+      "before_absence_end": 0,
+      "low_cap_before": 2,
+      "low_cap_540": 2,
+      "pitch_first": 0,
+      "eligible": 2,
+      "starts": 2
+    },
+    "19/0/baseline": {
+      "before_absence": 0,
+      "before_absence_end": 0,
+      "low_cap_before": 2,
+      "low_cap_540": 2,
+      "pitch_first": 0,
+      "eligible": 2,
+      "starts": 2
+    },
+    "19/1/baseline": {
+      "before_absence": 1,
+      "before_absence_end": 1,
+      "low_cap_before": 2,
+      "low_cap_540": 2,
+      "pitch_first": 0,
+      "eligible": 2,
+      "starts": 2
+    },
+    "19/0/swing_plus_held": {
+      "before_absence": 0,
+      "before_absence_end": 0,
+      "low_cap_before": 2,
+      "low_cap_540": 2,
+      "pitch_first": 0,
+      "eligible": 2,
+      "starts": 2
+    },
+    "19/1/swing_plus_held": {
+      "before_absence": 0,
+      "before_absence_end": 0,
+      "low_cap_before": 2,
+      "low_cap_540": 2,
+      "pitch_first": 0,
+      "eligible": 2,
+      "starts": 2
+    },
+    "19/0/swing_plus": {
+      "before_absence": 0,
+      "before_absence_end": 0,
+      "low_cap_before": 2,
+      "low_cap_540": 2,
+      "pitch_first": 0,
+      "eligible": 2,
+      "starts": 2
+    },
+    "19/1/swing_plus": {
+      "before_absence": 0,
+      "before_absence_end": 0,
+      "low_cap_before": 2,
+      "low_cap_540": 2,
+      "pitch_first": 0,
+      "eligible": 2,
+      "starts": 2
+    },
+    "19/0/swing_minus_held": {
+      "before_absence": 0,
+      "before_absence_end": 0,
+      "low_cap_before": 2,
+      "low_cap_540": 2,
+      "pitch_first": 0,
+      "eligible": 2,
+      "starts": 2
+    },
+    "19/1/swing_minus_held": {
+      "before_absence": 0,
+      "before_absence_end": 0,
+      "low_cap_before": 2,
+      "low_cap_540": 2,
+      "pitch_first": 0,
+      "eligible": 2,
+      "starts": 2
+    },
+    "19/0/swing_minus": {
+      "before_absence": 0,
+      "before_absence_end": 0,
+      "low_cap_before": 2,
+      "low_cap_540": 2,
+      "pitch_first": 0,
+      "eligible": 2,
+      "starts": 2
+    },
+    "19/1/swing_minus": {
+      "before_absence": 0,
+      "before_absence_end": 0,
+      "low_cap_before": 2,
+      "low_cap_540": 2,
+      "pitch_first": 0,
+      "eligible": 2,
+      "starts": 2
+    },
+    "19/0/diagonal_plus_held": {
+      "before_absence": 0,
+      "before_absence_end": 0,
+      "low_cap_before": 2,
+      "low_cap_540": 2,
+      "pitch_first": 0,
+      "eligible": 2,
+      "starts": 2
+    },
+    "19/1/diagonal_plus_held": {
+      "before_absence": 1,
+      "before_absence_end": 1,
+      "low_cap_before": 2,
+      "low_cap_540": 2,
+      "pitch_first": 0,
+      "eligible": 1,
+      "starts": 2
+    },
+    "19/0/diagonal_plus": {
+      "before_absence": 0,
+      "before_absence_end": 0,
+      "low_cap_before": 2,
+      "low_cap_540": 2,
+      "pitch_first": 0,
+      "eligible": 2,
+      "starts": 2
+    },
+    "19/1/diagonal_plus": {
+      "before_absence": 1,
+      "before_absence_end": 1,
+      "low_cap_before": 2,
+      "low_cap_540": 2,
+      "pitch_first": 0,
+      "eligible": 1,
+      "starts": 2
+    },
+    "19/0/diagonal_minus_held": {
+      "before_absence": 0,
+      "before_absence_end": 0,
+      "low_cap_before": 2,
+      "low_cap_540": 2,
+      "pitch_first": 0,
+      "eligible": 2,
+      "starts": 2
+    },
+    "19/1/diagonal_minus_held": {
+      "before_absence": 0,
+      "before_absence_end": 0,
+      "low_cap_before": 2,
+      "low_cap_540": 2,
+      "pitch_first": 0,
+      "eligible": 2,
+      "starts": 2
+    },
+    "19/0/diagonal_minus": {
+      "before_absence": 0,
+      "before_absence_end": 0,
+      "low_cap_before": 2,
+      "low_cap_540": 2,
+      "pitch_first": 0,
+      "eligible": 2,
+      "starts": 2
+    },
+    "19/1/diagonal_minus": {
+      "before_absence": 0,
+      "before_absence_end": 0,
+      "low_cap_before": 2,
+      "low_cap_540": 2,
+      "pitch_first": 0,
+      "eligible": 2,
+      "starts": 2
+    }
+  },
+  "critical_starts": [
+    {
+      "body": 2,
+      "weak": true,
+      "arm": "fixed27",
+      "start": 0,
+      "eligible": false,
+      "before_absence": true,
+      "before_absence_end": true,
+      "low_cap_before": false,
+      "low_cap_540": false,
+      "pitch_first": false,
+      "abs_start": 424,
+      "absence": 441,
+      "at20": [
+        0.20032596821791865,
+        0.1342108121251262,
+        -0.1469149290027863,
+        9,
+        [
+          59,
+          59,
+          59,
+          59
+        ]
+      ],
+      "back": 517,
+      "cap540": [
+        274,
+        2,
+        30,
+        1,
+        115,
+        16,
+        1,
+        0
+      ],
+      "clip": [
+        38,
+        13,
+        9,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "early_peak": 0.7255451849926622,
+      "last_right": 423,
+      "mask300": 9,
+      "n_cap": 531,
+      "p10": 217,
+      "p20": 300,
+      "p60": 498,
+      "peak": 1.9750782731989198,
+      "peak301_540": 0.7255451849926622,
+      "pre": 299,
+      "pre_cap": [
+        261,
+        0,
+        30,
+        1,
+        8,
+        16,
+        1,
+        0
+      ],
+      "slew": [
+        23,
+        18,
+        11,
+        4,
+        11,
+        10,
+        5,
+        1
+      ],
+      "steps": 1440,
+      "tilt300": 0.20032596821791865,
+      "torso": 610,
+      "track": [
+        [
+          3.628510774622737e-05,
+          -3.5952037906016234e-05,
+          -4.905099060291654e-06,
+          0,
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          0.02484835402711811,
+          0.01724265316136339,
+          -0.01788867170906109,
+          9,
+          [
+            23,
+            23,
+            23,
+            23
+          ]
+        ],
+        [
+          0.12430643927128662,
+          0.08354797271133148,
+          -0.09161005934081715,
+          9,
+          [
+            47,
+            47,
+            47,
+            47
+          ]
+        ],
+        [
+          0.20032596821791865,
+          0.1342108121251262,
+          -0.1469149290027863,
+          9,
+          [
+            59,
+            59,
+            59,
+            59
+          ]
+        ],
+        [
+          0.2990548011822109,
+          0.19979367877445708,
+          -0.2165218739530712,
+          9,
+          [
+            71,
+            71,
+            71,
+            71
+          ]
+        ],
+        [
+          0.43269680019347445,
+          0.28695761476649795,
+          -0.3057533520096125,
+          13,
+          [
+            83,
+            83,
+            83,
+            83
+          ]
+        ],
+        [
+          0.5610912702847287,
+          0.361335457266156,
+          -0.3906126107423473,
+          4,
+          [
+            95,
+            95,
+            95,
+            95
+          ]
+        ],
+        [
+          0.7255451849926622,
+          0.46849868233827097,
+          -0.4698924219801352,
+          12,
+          [
+            107,
+            107,
+            107,
+            107
+          ]
+        ],
+        [
+          1.2931765469403658,
+          0.7040412353008646,
+          -0.6551435474811915,
+          0,
+          [
+            143,
+            143,
+            143,
+            143
+          ]
+        ]
+      ],
+      "work": [
+        1.0041160044805177,
+        0.09790634618350101,
+        0.21516261168478107,
+        -0.02537720404273921,
+        -1.212354306344336,
+        0.9577109125846145,
+        -0.6551764524693079,
+        -0.06613516477727827
+      ]
+    },
+    {
+      "body": 2,
+      "weak": true,
+      "arm": "fixed27",
+      "start": 1,
+      "eligible": false,
+      "before_absence": true,
+      "before_absence_end": true,
+      "low_cap_before": false,
+      "low_cap_540": true,
+      "pitch_first": false,
+      "abs_start": 432,
+      "absence": 449,
+      "at20": [
+        0.2012650218835769,
+        0.13445567814906245,
+        -0.1479367201366817,
+        9,
+        [
+          62,
+          62,
+          62,
+          62
+        ]
+      ],
+      "back": 516,
+      "cap540": [
+        268,
+        2,
+        31,
+        2,
+        108,
+        19,
+        1,
+        0
+      ],
+      "clip": [
+        36,
+        13,
+        8,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "early_peak": 0.6540882972452715,
+      "last_right": 431,
+      "mask300": 9,
+      "n_cap": 553,
+      "p10": 224,
+      "p20": 311,
+      "p60": 522,
+      "peak": 1.9780058669814882,
+      "peak301_540": 0.6540882972452715,
+      "pre": 310,
+      "pre_cap": [
+        251,
+        0,
+        31,
+        2,
+        8,
+        19,
+        1,
+        0
+      ],
+      "slew": [
+        22,
+        17,
+        11,
+        4,
+        11,
+        9,
+        5,
+        1
+      ],
+      "steps": 1440,
+      "tilt300": 0.1865096187309821,
+      "torso": 633,
+      "track": [
+        [
+          3.628510774622737e-05,
+          -3.5952037906016234e-05,
+          -4.905099060291654e-06,
+          0,
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          0.024188812772569568,
+          0.016700436641339803,
+          -0.017495143312302897,
+          9,
+          [
+            23,
+            23,
+            23,
+            23
+          ]
+        ],
+        [
+          0.11644602328014911,
+          0.07803802015792376,
+          -0.08607302595923005,
+          9,
+          [
+            47,
+            47,
+            47,
+            47
+          ]
+        ],
+        [
+          0.1865096187309821,
+          0.1246312965954903,
+          -0.13730038214316714,
+          9,
+          [
+            59,
+            59,
+            59,
+            59
+          ]
+        ],
+        [
+          0.27617261652447683,
+          0.18430481542219962,
+          -0.20095661590397162,
+          9,
+          [
+            71,
+            71,
+            71,
+            71
+          ]
+        ],
+        [
+          0.3961822739438538,
+          0.2632399461654208,
+          -0.2821753035325839,
+          9,
+          [
+            83,
+            83,
+            83,
+            83
+          ]
+        ],
+        [
+          0.515464991559817,
+          0.33423617513421416,
+          -0.36231964332732647,
+          4,
+          [
+            95,
+            95,
+            95,
+            95
+          ]
+        ],
+        [
+          0.6540882972452715,
+          0.4249231381063152,
+          -0.43547060351937716,
+          12,
+          [
+            107,
+            107,
+            107,
+            107
+          ]
+        ],
+        [
+          1.2752729165254886,
+          0.7204375492427124,
+          -0.6294034842646131,
+          0,
+          [
+            143,
+            143,
+            143,
+            143
+          ]
+        ]
+      ],
+      "work": [
+        0.9950414218292041,
+        0.12086703516892444,
+        0.1960145353242539,
+        -0.024041908577848277,
+        -1.0797301212500763,
+        0.8561468860816368,
+        -0.6675144372021586,
+        -0.06568139518372165
+      ]
+    },
+    {
+      "body": 2,
+      "weak": true,
+      "arm": "repeat",
+      "start": 0,
+      "eligible": false,
+      "before_absence": true,
+      "before_absence_end": true,
+      "low_cap_before": false,
+      "low_cap_540": false,
+      "pitch_first": false,
+      "abs_start": 424,
+      "absence": 441,
+      "at20": [
+        0.200326044214189,
+        0.13421084201735903,
+        -0.14691500356214915,
+        9,
+        [
+          59,
+          59,
+          59,
+          59
+        ]
+      ],
+      "back": 517,
+      "cap540": [
+        274,
+        2,
+        30,
+        1,
+        115,
+        16,
+        1,
+        0
+      ],
+      "clip": [
+        38,
+        13,
+        9,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "early_peak": 0.7255457412586385,
+      "last_right": 423,
+      "mask300": 9,
+      "n_cap": 531,
+      "p10": 217,
+      "p20": 300,
+      "p60": 498,
+      "peak": 1.9750862322045963,
+      "peak301_540": 0.7255457412586385,
+      "pre": 299,
+      "pre_cap": [
+        261,
+        0,
+        30,
+        1,
+        8,
+        16,
+        1,
+        0
+      ],
+      "slew": [
+        23,
+        18,
+        11,
+        4,
+        11,
+        10,
+        5,
+        1
+      ],
+      "steps": 1440,
+      "tilt300": 0.200326044214189,
+      "torso": 610,
+      "track": [
+        [
+          3.628510774622737e-05,
+          -3.5952037906016234e-05,
+          -4.905099060291654e-06,
+          0,
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          0.024848355380125742,
+          0.017242652993590353,
+          -0.017888673746448723,
+          9,
+          [
+            23,
+            23,
+            23,
+            23
+          ]
+        ],
+        [
+          0.12430646098922693,
+          0.08354797952702786,
+          -0.0916100823792097,
+          9,
+          [
+            47,
+            47,
+            47,
+            47
+          ]
+        ],
+        [
+          0.200326044214189,
+          0.13421084201735903,
+          -0.14691500356214915,
+          9,
+          [
+            59,
+            59,
+            59,
+            59
+          ]
+        ],
+        [
+          0.2990549600416297,
+          0.19979380349147186,
+          -0.21652197041582966,
+          9,
+          [
+            71,
+            71,
+            71,
+            71
+          ]
+        ],
+        [
+          0.4326969953140729,
+          0.2869577166468318,
+          -0.30575344226606127,
+          13,
+          [
+            83,
+            83,
+            83,
+            83
+          ]
+        ],
+        [
+          0.5610917401869485,
+          0.36133590524060843,
+          -0.3906127880349304,
+          4,
+          [
+            95,
+            95,
+            95,
+            95
+          ]
+        ],
+        [
+          0.7255457412586385,
+          0.46849913038902946,
+          -0.46989254402210834,
+          12,
+          [
+            107,
+            107,
+            107,
+            107
+          ]
+        ],
+        [
+          1.2931781310107606,
+          0.7040410121631009,
+          -0.6551443234303613,
+          0,
+          [
+            143,
+            143,
+            143,
+            143
+          ]
+        ]
+      ],
+      "work": [
+        1.0041164048121844,
+        0.0979058712274159,
+        0.21516248497077972,
+        -0.02537718235709343,
+        -1.2123536585948915,
+        0.9577104112530421,
+        -0.6551759150185797,
+        -0.0661351604163034
+      ]
+    },
+    {
+      "body": 2,
+      "weak": true,
+      "arm": "repeat",
+      "start": 1,
+      "eligible": false,
+      "before_absence": true,
+      "before_absence_end": true,
+      "low_cap_before": false,
+      "low_cap_540": true,
+      "pitch_first": false,
+      "abs_start": 432,
+      "absence": 449,
+      "at20": [
+        0.20126533888839174,
+        0.13445589906049493,
+        -0.14793694321499085,
+        9,
+        [
+          62,
+          62,
+          62,
+          62
+        ]
+      ],
+      "back": 516,
+      "cap540": [
+        268,
+        2,
+        31,
+        2,
+        108,
+        19,
+        1,
+        0
+      ],
+      "clip": [
+        36,
+        13,
+        8,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "early_peak": 0.6540905401854457,
+      "last_right": 431,
+      "mask300": 9,
+      "n_cap": 553,
+      "p10": 224,
+      "p20": 311,
+      "p60": 522,
+      "peak": 1.978018159259539,
+      "peak301_540": 0.6540905401854457,
+      "pre": 310,
+      "pre_cap": [
+        251,
+        0,
+        31,
+        2,
+        8,
+        19,
+        1,
+        0
+      ],
+      "slew": [
+        22,
+        17,
+        11,
+        4,
+        11,
+        9,
+        5,
+        1
+      ],
+      "steps": 1440,
+      "tilt300": 0.18650989960720413,
+      "torso": 633,
+      "track": [
+        [
+          3.628510774622737e-05,
+          -3.5952037906016234e-05,
+          -4.905099060291654e-06,
+          0,
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          0.024188802155543927,
+          0.016700429934371278,
+          -0.017495135021313696,
+          9,
+          [
+            23,
+            23,
+            23,
+            23
+          ]
+        ],
+        [
+          0.11644612861169497,
+          0.0780380896924952,
+          -0.08607310445451634,
+          9,
+          [
+            47,
+            47,
+            47,
+            47
+          ]
+        ],
+        [
+          0.18650989960720413,
+          0.12463147849678138,
+          -0.13730059283359888,
+          9,
+          [
+            59,
+            59,
+            59,
+            59
+          ]
+        ],
+        [
+          0.2761731883783879,
+          0.18430522963940368,
+          -0.2009569969604506,
+          9,
+          [
+            71,
+            71,
+            71,
+            71
+          ]
+        ],
+        [
+          0.3961832205369899,
+          0.2632405542645524,
+          -0.2821759482405002,
+          9,
+          [
+            83,
+            83,
+            83,
+            83
+          ]
+        ],
+        [
+          0.5154664848548205,
+          0.3342371581348922,
+          -0.3623204696429485,
+          4,
+          [
+            95,
+            95,
+            95,
+            95
+          ]
+        ],
+        [
+          0.6540905401854457,
+          0.4249245149007188,
+          -0.4354718030622413,
+          12,
+          [
+            107,
+            107,
+            107,
+            107
+          ]
+        ],
+        [
+          1.2752790959305493,
+          0.720438529081469,
+          -0.6294049823649521,
+          0,
+          [
+            143,
+            143,
+            143,
+            143
+          ]
+        ]
+      ],
+      "work": [
+        0.9950432346469501,
+        0.12086661141870193,
+        0.1960146781099849,
+        -0.024041896645784832,
+        -1.0797311361764967,
+        0.8561464090787326,
+        -0.6675147529804506,
+        -0.0656815046352837
+      ]
+    },
+    {
+      "body": 4,
+      "weak": true,
+      "arm": "fixed27",
+      "start": 0,
+      "eligible": false,
+      "before_absence": true,
+      "before_absence_end": true,
+      "low_cap_before": false,
+      "low_cap_540": true,
+      "pitch_first": false,
+      "abs_start": 407,
+      "absence": 424,
+      "at20": [
+        0.20008748159003314,
+        0.133949447707508,
+        -0.14683707537050347,
+        9,
+        [
+          59,
+          59,
+          59,
+          59
+        ]
+      ],
+      "back": 492,
+      "cap540": [
+        262,
+        16,
+        30,
+        1,
+        139,
+        18,
+        1,
+        0
+      ],
+      "clip": [
+        34,
+        17,
+        9,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "early_peak": 0.67974874707863,
+      "last_right": 406,
+      "mask300": 9,
+      "n_cap": 532,
+      "p10": 213,
+      "p20": 296,
+      "p60": 514,
+      "peak": 1.7005767282345676,
+      "peak301_540": 0.67974874707863,
+      "pre": 295,
+      "pre_cap": [
+        236,
+        0,
+        30,
+        1,
+        9,
+        15,
+        1,
+        0
+      ],
+      "slew": [
+        27,
+        18,
+        11,
+        4,
+        15,
+        8,
+        5,
+        1
+      ],
+      "steps": 1440,
+      "tilt300": 0.20583730077847007,
+      "torso": 639,
+      "track": [
+        [
+          3.46337255855061e-05,
+          -3.42749677920002e-05,
+          -4.97206968756017e-06,
+          0,
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          0.02657790414022472,
+          0.018289301415394275,
+          -0.019280047718472935,
+          9,
+          [
+            23,
+            23,
+            23,
+            23
+          ]
+        ],
+        [
+          0.12874000045487782,
+          0.0864202490842346,
+          -0.0949429594971466,
+          9,
+          [
+            47,
+            47,
+            47,
+            47
+          ]
+        ],
+        [
+          0.20583730077847007,
+          0.13777893298431892,
+          -0.15096674102908486,
+          9,
+          [
+            59,
+            59,
+            59,
+            59
+          ]
+        ],
+        [
+          0.3059431468941439,
+          0.2041873940565406,
+          -0.22141482663907225,
+          9,
+          [
+            71,
+            71,
+            71,
+            71
+          ]
+        ],
+        [
+          0.42986325716849577,
+          0.2818311468812891,
+          -0.30699981312338537,
+          4,
+          [
+            83,
+            83,
+            83,
+            83
+          ]
+        ],
+        [
+          0.5282640511754485,
+          0.3430275603322863,
+          -0.36930091433800327,
+          5,
+          [
+            95,
+            95,
+            95,
+            95
+          ]
+        ],
+        [
+          0.67974874707863,
+          0.4454646940699496,
+          -0.44350444429205593,
+          4,
+          [
+            107,
+            107,
+            107,
+            107
+          ]
+        ],
+        [
+          1.320170369343069,
+          0.7724813424169783,
+          -0.5846055482024295,
+          0,
+          [
+            143,
+            143,
+            143,
+            143
+          ]
+        ]
+      ],
+      "work": [
+        0.850687624573427,
+        0.2525898421127127,
+        0.20039787733579098,
+        -0.028349153273722828,
+        -1.496449643954028,
+        1.254355144417613,
+        -0.6444669042255565,
+        -0.08358074803991491
+      ]
+    },
+    {
+      "body": 4,
+      "weak": true,
+      "arm": "fixed27",
+      "start": 1,
+      "eligible": false,
+      "before_absence": true,
+      "before_absence_end": true,
+      "low_cap_before": false,
+      "low_cap_540": true,
+      "pitch_first": false,
+      "abs_start": 430,
+      "absence": 447,
+      "at20": [
+        0.20099478776856966,
+        0.13338709038955965,
+        -0.14854526256067613,
+        9,
+        [
+          67,
+          67,
+          67,
+          67
+        ]
+      ],
+      "back": 494,
+      "cap540": [
+        259,
+        5,
+        23,
+        2,
+        114,
+        15,
+        1,
+        0
+      ],
+      "clip": [
+        32,
+        13,
+        7,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "early_peak": 0.4604943727945042,
+      "last_right": 429,
+      "mask300": 9,
+      "n_cap": 591,
+      "p10": 240,
+      "p20": 337,
+      "p60": 619,
+      "peak": 1.7447215542909849,
+      "peak301_540": 0.4604943727945042,
+      "pre": 336,
+      "pre_cap": [
+        226,
+        1,
+        23,
+        2,
+        9,
+        15,
+        1,
+        0
+      ],
+      "slew": [
+        26,
+        18,
+        10,
+        5,
+        10,
+        9,
+        3,
+        1
+      ],
+      "steps": 1440,
+      "tilt300": 0.15860095132562677,
+      "torso": 758,
+      "track": [
+        [
+          3.46337255855061e-05,
+          -3.42749677920002e-05,
+          -4.97206968756017e-06,
+          0,
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          0.019948476574027672,
+          0.013634644867075503,
+          -0.014559720693216746,
+          9,
+          [
+            23,
+            23,
+            23,
+            23
+          ]
+        ],
+        [
+          0.10021257357557474,
+          0.0666486476546255,
+          -0.07461197852347007,
+          9,
+          [
+            47,
+            47,
+            47,
+            47
+          ]
+        ],
+        [
+          0.15860095132562677,
+          0.10525000589596055,
+          -0.11775608424336025,
+          9,
+          [
+            59,
+            59,
+            59,
+            59
+          ]
+        ],
+        [
+          0.23066243573544334,
+          0.15308814598896525,
+          -0.1698006180465379,
+          9,
+          [
+            71,
+            71,
+            71,
+            71
+          ]
+        ],
+        [
+          0.32470083173971326,
+          0.21533409427730948,
+          -0.23538979257134615,
+          9,
+          [
+            83,
+            83,
+            83,
+            83
+          ]
+        ],
+        [
+          0.3899432025210378,
+          0.25493107509048435,
+          -0.2819813123832769,
+          4,
+          [
+            95,
+            95,
+            95,
+            95
+          ]
+        ],
+        [
+          0.4604943727945042,
+          0.30833716656219784,
+          -0.32001813379014377,
+          12,
+          [
+            107,
+            107,
+            107,
+            107
+          ]
+        ],
+        [
+          0.9178053181726855,
+          0.577750498646707,
+          -0.5450408575013402,
+          12,
+          [
+            143,
+            143,
+            143,
+            143
+          ]
+        ]
+      ],
+      "work": [
+        0.8583988707027096,
+        0.23723338029227917,
+        0.1823017661415014,
+        -0.022002491478118457,
+        -0.9973459068093203,
+        0.9543134209309162,
+        -0.6283671484783677,
+        -0.07484287804201775
+      ]
+    },
+    {
+      "body": 4,
+      "weak": true,
+      "arm": "repeat",
+      "start": 0,
+      "eligible": false,
+      "before_absence": true,
+      "before_absence_end": true,
+      "low_cap_before": false,
+      "low_cap_540": true,
+      "pitch_first": false,
+      "abs_start": 407,
+      "absence": 424,
+      "at20": [
+        0.20008718300628084,
+        0.133949261616636,
+        -0.1468368448767231,
+        9,
+        [
+          59,
+          59,
+          59,
+          59
+        ]
+      ],
+      "back": 492,
+      "cap540": [
+        262,
+        16,
+        30,
+        1,
+        139,
+        18,
+        1,
+        0
+      ],
+      "clip": [
+        34,
+        17,
+        9,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "early_peak": 0.6797467835937282,
+      "last_right": 406,
+      "mask300": 9,
+      "n_cap": 532,
+      "p10": 213,
+      "p20": 296,
+      "p60": 514,
+      "peak": 1.7004871912487831,
+      "peak301_540": 0.6797467835937282,
+      "pre": 295,
+      "pre_cap": [
+        236,
+        0,
+        30,
+        1,
+        9,
+        15,
+        1,
+        0
+      ],
+      "slew": [
+        27,
+        18,
+        11,
+        4,
+        15,
+        8,
+        5,
+        1
+      ],
+      "steps": 1440,
+      "tilt300": 0.20583699087145385,
+      "torso": 639,
+      "track": [
+        [
+          3.46337255855061e-05,
+          -3.42749677920002e-05,
+          -4.97206968756017e-06,
+          0,
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          0.026577836865369284,
+          0.01828925620319266,
+          -0.01927999789379292,
+          9,
+          [
+            23,
+            23,
+            23,
+            23
+          ]
+        ],
+        [
+          0.1287397574156068,
+          0.08642008167346613,
+          -0.09494278456082436,
+          9,
+          [
+            47,
+            47,
+            47,
+            47
+          ]
+        ],
+        [
+          0.20583699087145385,
+          0.1377787462372877,
+          -0.15096649618056673,
+          9,
+          [
+            59,
+            59,
+            59,
+            59
+          ]
+        ],
+        [
+          0.30594258095093674,
+          0.20418703015368744,
+          -0.2214144592287417,
+          9,
+          [
+            71,
+            71,
+            71,
+            71
+          ]
+        ],
+        [
+          0.42986239339689136,
+          0.2818305785119559,
+          -0.30699921560865917,
+          4,
+          [
+            83,
+            83,
+            83,
+            83
+          ]
+        ],
+        [
+          0.528262836916294,
+          0.3430267588831404,
+          -0.3693002847893956,
+          5,
+          [
+            95,
+            95,
+            95,
+            95
+          ]
+        ],
+        [
+          0.6797467835937282,
+          0.445463442147724,
+          -0.4435036215875696,
+          4,
+          [
+            107,
+            107,
+            107,
+            107
+          ]
+        ],
+        [
+          1.3201628381897965,
+          0.7724797968829273,
+          -0.5846043380390222,
+          0,
+          [
+            143,
+            143,
+            143,
+            143
+          ]
+        ]
+      ],
+      "work": [
+        0.8506873973021882,
+        0.25259005512655136,
+        0.20039809342330747,
+        -0.028349149113966517,
+        -1.4964486503512444,
+        1.254354925044432,
+        -0.6444682988345165,
+        -0.08358114333792448
+      ]
+    },
+    {
+      "body": 4,
+      "weak": true,
+      "arm": "repeat",
+      "start": 1,
+      "eligible": false,
+      "before_absence": true,
+      "before_absence_end": true,
+      "low_cap_before": false,
+      "low_cap_540": true,
+      "pitch_first": false,
+      "abs_start": 430,
+      "absence": 447,
+      "at20": [
+        0.20099524273288716,
+        0.13338739274906405,
+        -0.14854556425418525,
+        9,
+        [
+          67,
+          67,
+          67,
+          67
+        ]
+      ],
+      "back": 494,
+      "cap540": [
+        259,
+        5,
+        23,
+        2,
+        114,
+        15,
+        1,
+        0
+      ],
+      "clip": [
+        32,
+        13,
+        7,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "early_peak": 0.46049623760524744,
+      "last_right": 429,
+      "mask300": 9,
+      "n_cap": 589,
+      "p10": 240,
+      "p20": 337,
+      "p60": 619,
+      "peak": 1.7447993429322415,
+      "peak301_540": 0.46049623760524744,
+      "pre": 336,
+      "pre_cap": [
+        226,
+        1,
+        23,
+        2,
+        9,
+        15,
+        1,
+        0
+      ],
+      "slew": [
+        26,
+        18,
+        10,
+        5,
+        10,
+        9,
+        3,
+        1
+      ],
+      "steps": 1440,
+      "tilt300": 0.15860128944370275,
+      "torso": 758,
+      "track": [
+        [
+          3.46337255855061e-05,
+          -3.42749677920002e-05,
+          -4.97206968756017e-06,
+          0,
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          0.01994855528347601,
+          0.013634694142324096,
+          -0.014559782376991945,
+          9,
+          [
+            23,
+            23,
+            23,
+            23
+          ]
+        ],
+        [
+          0.1002127911610414,
+          0.06664878344907105,
+          -0.07461214823423329,
+          9,
+          [
+            47,
+            47,
+            47,
+            47
+          ]
+        ],
+        [
+          0.15860128944370275,
+          0.1052502380810838,
+          -0.1177563273042892,
+          9,
+          [
+            59,
+            59,
+            59,
+            59
+          ]
+        ],
+        [
+          0.23066301691681088,
+          0.1530885702803996,
+          -0.16980100774300277,
+          9,
+          [
+            71,
+            71,
+            71,
+            71
+          ]
+        ],
+        [
+          0.32470171952886406,
+          0.21533465789866424,
+          -0.23539039659781047,
+          9,
+          [
+            83,
+            83,
+            83,
+            83
+          ]
+        ],
+        [
+          0.3899444401890728,
+          0.2549317019067986,
+          -0.2819822575887496,
+          4,
+          [
+            95,
+            95,
+            95,
+            95
+          ]
+        ],
+        [
+          0.46049623760524744,
+          0.3083382901312367,
+          -0.32001939251762135,
+          12,
+          [
+            107,
+            107,
+            107,
+            107
+          ]
+        ],
+        [
+          0.9178130107087715,
+          0.5777556985306112,
+          -0.5450420672384662,
+          12,
+          [
+            143,
+            143,
+            143,
+            143
+          ]
+        ]
+      ],
+      "work": [
+        0.85839883996108,
+        0.23723325649355106,
+        0.18230182724846056,
+        -0.02200244159337583,
+        -0.9973505100502531,
+        0.9543147275295075,
+        -0.6283674885986685,
+        -0.07484299097276646
+      ]
+    }
+  ],
+  "sample_steps": [
+    1,
+    120,
+    240,
+    300,
+    360,
+    420,
+    480,
+    540,
+    720
+  ],
+  "fields": "One-based solved samples. The absence starts after right-foot contact and requires 18 consecutive solves. The first event uses the beginning of the completed run. Samples contain tilt in rad, forward and lateral body-axis projections, foot mask and the four gait counters in recorded limb order. Work is actuator force times corresponding joint increment summed through solve 540. Earlier cap counts end before the first tilt above 0.20 rad or after solve 540. The paired comparisons use exact numeric inequality.",
+  "decision": "On all eight weak starts for bodies 2 and 4 with profile 27 and its repeat, lean exceeded 0.20 rad before right support disappeared. The front-left hip was at its force cap on 226 to 261 earlier solves per start, more than half in every case. The other three weakened motors each had fewer than half. Lateral tilt slightly exceeded pitch. Both signs used a front-left and rear-right diagonal at the crossing. The proposed phase change does not pass its screen.",
+  "attribution": "The post-solve state already differed by solve 3 for all 48 duration pairs and all 12 repeats. The next target differed on solve 6 for every pair. Foot masks and clock still matched through solve 300. The duration comparison has no exact shared-state prefix through the switch. Outcomes remain descriptive.",
+  "next_gate": "Measure demand, sign and delivery while the front-left hip is capped. Separate braking from acceleration. Inspect the current joint speeds, contact load and available authority through the first deviation before selecting a bounded command change. Hold the provider, power, slew and clock fixed. Require a matched-state control before assigning an effect to pulse duration.",
+  "limits": [
+    "Exact differences do not measure the size or physical significance of divergence.",
+    "Neither relative cap time nor work establishes a causal mechanism. The weak motors change together.",
+    "The two reconstructions share validation of packet provenance, shape and pairing. Their stream decoders, contact and tilt reducers, work and command checks are separately implemented."
+  ],
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "training_data_authority": false,
+  "physical_acceptance_authority": false,
+  "equivalence_authority": false,
+  "automatic_adoption": false,
+  "release_authority": false
+}

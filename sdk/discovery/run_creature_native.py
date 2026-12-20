@@ -11,6 +11,7 @@ import time
 import uuid
 
 from creature_native import ROOT, HERE, FLAGS, gates, MODEL_SOURCES, declaration, require, sha, capture, retiming, braking_search, contact_search, torso_search, moment_search, handoff_search, exchange_search, sharing_search
+from creature_archive_location import archive_location, RELOCATION
 from gpu_measurement_probe import write_new
 from run_gpu_measurement_probe import source_identity
 from run_gpu_motor_effectiveness import bindings as inherited_bindings
@@ -34,6 +35,7 @@ def source_paths(contract_path, c):
     paths = [contract_path, HERE / ".gitattributes", *[HERE / name for name in MODEL_SOURCES], *torque_search.source_dependencies(c), *response_probe.source_dependencies(c), *response_search.source_dependencies(c),
              *retiming.source_dependencies(c), *braking_search.source_dependencies(c), *contact_search.source_dependencies(c), *torso_search.source_dependencies(c), *moment_search.source_dependencies(c), *handoff_search.source_dependencies(c), *exchange_search.source_dependencies(c), *sharing_search.source_dependencies(c)]
     paths.extend(comparison.dependencies(c))
+    paths.extend((HERE / 'creature_archive_location.py', RELOCATION))
     if "capture_reference" in c:
         reference = (ROOT / c["capture_reference"]["path"]).resolve(strict=True)
         require(reference.is_relative_to(ROOT) and sha(reference) == c["capture_reference"]["sha256"],
@@ -59,10 +61,12 @@ def main():
     c = declaration(contract_path)
     source, original_status = source_identity(args.run), status()
     require(sha(core) == c["core_sha256"] and sha(baseline) == c["baseline_core_sha256"], "Creature frozen core images")
-    evidence = ROOT.parent / "SporeSpore_Evidence"
+    logical = ROOT.parent / "SporeSpore_Evidence"
+    evidence = archive_location(logical)
     require(shutil.disk_usage(evidence).free >= c["minimum_free_storage_bytes"], "Creature evidence storage")
     sources = source_paths(contract_path, c)
     def bindings():
+        require(archive_location(logical) == evidence, "Evidence location drift")
         bound = inherited_bindings(core, baseline)
         bound["source"].update({p.relative_to(ROOT).as_posix(): sha(p) for p in sources})
         return bound
@@ -182,7 +186,7 @@ def main():
             unchanged()
             if clock:
                 clock.mark("freshness")
-            if c.get("study") in ("selector_schedule_v1","distal_loading_v1","wider_repeat_v1","pulse_return_v1"):
+            if c.get("study") in ("selector_schedule_v1","distal_loading_v1","wider_repeat_v1","pulse_return_v1","loaded_repeat_v1","grounded_action_v1"):
                 import creature_post_worker as readers
                 receipt["post_worker"] = readers.launch(command,folder,c,core,contract_path,batch_env)
             else:

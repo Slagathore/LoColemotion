@@ -102,7 +102,7 @@ class Inputs(unittest.TestCase):
         self.assertEqual(len(self.packets), 12)
         self.assertEqual([p["cell_id"] for p in self.packets], list(guard.keys()))
         self.assertEqual([p["arm"] for p in self.packets], (guard.ARMS + guard.ARMS[::-1]) * 3)
-        self.assertTrue(all(p["decisions"] == 18 and p["attempt_id"] == "test" for p in self.packets))
+        self.assertTrue(all(p["decisions"] == 33 and p["attempt_id"] == "test" for p in self.packets))
 
     def test_full_horizon(self):
         full = guard.fresh_packets(self.plan, "1" * 40, False, "test2")
@@ -191,6 +191,116 @@ class Inputs(unittest.TestCase):
                 c.close()
         self.assertEqual(len(seen), 24)
 
+    def speed_reply(self, value):
+        limits = dict(step=1, ids=self.p["morphology"]["ordered_actuator_ids"], resolved=[3.5]*8, mapped=[3.5]*8)
+        x = [0.0]*8
+        x[5] = value
+        return dict(attempt="test", cell_id=self.p["cell_id"], tick=1, engine="mujoco", targets=x, canonical=x,
+                    sha256="q", words=list(map(bits, x)), limits=limits)
+
+    def test_live_higher_than_setup(self):
+        ack = self.speed_reply(3.5)
+        self.p["frames"][0]["ordered_commands"][5]["maximum_host_target_speed_rad_s"] = 3.0
+        self.assertEqual(accept(self.p, ack, 1, "q")[5], 3.5)
+
+    def test_reduced_limit(self):
+        ack = self.speed_reply(3.1078674191476674)
+        ack["limits"]["resolved"][5] = ack["limits"]["mapped"][5] = 3.0
+        with self.assertRaises(ValueError):
+            accept(self.p, ack, 1, "q")
+
+    def test_body_limit(self):
+        self.p["morphology"]["morphology_spec"]["actuators"][5]["maximum_target_speed_rad_s"] = 3.0
+        with self.assertRaises(ValueError):
+            accept(self.p, self.speed_reply(3.2), 1, "q")
+
+    def test_bad_envelope(self):
+        for key, bad in (("step", 2), ("step", True), ("ids", []), ("resolved", []), ("mapped", [3.0]*8)):
+            ack = self.speed_reply(1.0)
+            ack["limits"][key] = bad
+            with self.assertRaises(ValueError):
+                accept(self.p, ack, 1, "q")
+
+    def test_bad_ceiling(self):
+        for bad in (-3.5, math.nan, 3.51, False, "3.5", 0.0):
+            ack = self.speed_reply(0.0)
+            ack["limits"]["resolved"][2] = ack["limits"]["mapped"][2] = bad
+            with self.assertRaises(ValueError):
+                accept(self.p, ack, 1, "q")
+
+    def test_crossed_setup(self):
+        c = session.Session(self.core, self.g)
+        self.addCleanup(c.close)
+        data = c.respond(jolt(self.g), "4"*64)["delivery"]
+        with self.assertRaises(ValueError):
+            session.speed_envelope(self.g, data, 1)
+        data["baseline_mapping"]["ordered_commands"].reverse()
+        with self.assertRaises(ValueError):
+            session.speed_envelope(self.g, data, 0)
+
+    def request_file(self):
+        from unittest.mock import MagicMock
+        from types import SimpleNamespace
+        self.enterContext(patch.object(session.time, "sleep"))
+        f = MagicMock()
+        f.name = "ask_0513.json"
+        f.stat.return_value = SimpleNamespace(st_dev=1, st_ino=3, st_mtime_ns=7, st_size=2)
+        return f
+
+    def test_transient_access(self):
+        f = self.request_file()
+        f.read_bytes.side_effect = [PermissionError(13, "busy"), b"{}"]
+        self.assertEqual(session.published_bytes(f, math.inf), b"{}")
+        self.assertEqual(f.read_bytes.call_count, 2)
+        f.with_suffix.return_value.open.assert_called_once_with("xb")
+
+    def test_permanent_access(self):
+        f = self.request_file()
+        f.read_bytes.side_effect = PermissionError(13, "busy")
+        with self.assertRaises(PermissionError):
+            session.published_bytes(f, math.inf)
+        self.assertEqual(f.read_bytes.call_count, 7)
+
+    def test_late_access(self):
+        f = self.request_file()
+        f.read_bytes.side_effect = PermissionError(13, "busy")
+        with patch.object(session.time, "monotonic", return_value=0):
+            with self.assertRaises(PermissionError):
+                session.published_bytes(f, .0001)
+        self.assertEqual(f.read_bytes.call_count, 1)
+
+    def test_replaced_after_conflict(self):
+        f = self.request_file()
+        state = f.stat.return_value
+        other = deepcopy(state)
+        other.st_ino += 1
+        f.stat.side_effect = [state, other]
+        f.read_bytes.side_effect = [PermissionError(13, "busy"), b"{}"]
+        with self.assertRaises(ValueError):
+            session.published_bytes(f, math.inf)
+        self.assertEqual(f.read_bytes.call_count, 1)
+
+    def test_vanished_after_stat(self):
+        f = self.request_file()
+        f.read_bytes.side_effect = FileNotFoundError("missing")
+        with self.assertRaises(FileNotFoundError):
+            session.published_bytes(f, math.inf)
+        self.assertEqual(f.read_bytes.call_count, 1)
+
+    def test_partial_publication(self):
+        f = self.request_file()
+        f.read_bytes.side_effect = [b"{", b"{}"]
+        with self.assertRaises(ValueError):
+            session.published_bytes(f, math.inf)
+        self.assertEqual(f.read_bytes.call_count, 1)
+
+    def test_v2_horizon(self):
+        m, p = self.extended()
+        with self.assertRaises(ValueError):
+            assess_one(m, dict(p, decisions=18), count=33)
+        with self.assertRaises(ValueError):
+            grade.screen(dict(engine="mujoco"), [None]*19, [None]*18, guard.SELECTION, True)
+
     def test_message(self):
         self.assertEqual(session.read_request(encode(self.msg), self.p, 1), dict(tick=1))
 
@@ -233,6 +343,7 @@ class Inputs(unittest.TestCase):
             targets=[0.0] * 8,
             words=[0] * 8,
             canonical=[0.0] * 8,
+            limits=dict(step=0, ids=self.p["morphology"]["ordered_actuator_ids"], resolved=[3.5]*8, mapped=[3.5]*8),
             sha256="A",
             tick=0,
             attempt="test",
@@ -380,7 +491,7 @@ class Screens(unittest.TestCase):
         self.motor = dict(motors=[dict(impulse=1.0e-9)])
 
     def arguments(self, host="rapier_parry", route=True):
-        n = 18 if route else 1440
+        n = 33 if route else 1440
         history = [self.initial] * (n + 1)
         m = dict(engine=host, samples=[self.motor] * (n + 1))
         return m, history, [self.cmd] * n, guard.SELECTION, route
@@ -407,9 +518,9 @@ class Screens(unittest.TestCase):
                 )
             ],
         )
-        m.update(updates=[row] * 90, bodies=["world", "torso", "foot"], geom_body=[0, 1, 2])
+        m.update(updates=[row] * 165, bodies=["world", "torso", "foot"], geom_body=[0, 1, 2])
         check = lambda: grade.screen(m, views, controls, limits, route)
-        self.assertEqual(check()["metrics"]["nonzero_force_steps"], 90)
+        self.assertEqual(check()["metrics"]["nonzero_force_steps"], 165)
         m["updates"][88] = dict(row, qpos=[0.0, 0.0, 0.24, 1.0, 0.0, 0.0, 0.0])
         self.assertEqual(check()["failures"], dict(height=[89, 600]))
         # The separate low-height row still witnesses one nonzero force.
@@ -418,7 +529,7 @@ class Screens(unittest.TestCase):
         self.assertEqual(check()["failures"], dict(height=[89, 600]))
         m["updates"][88]["actuator_force_nm"] = [0.0] * 8
         self.assertEqual(check()["metrics"]["nonzero_force_steps"], 0)
-        self.assertEqual(check()["failures"], dict(height=[89, 600], no_actuator_force=[90, 600]))
+        self.assertEqual(check()["failures"], dict(height=[89, 600], no_actuator_force=[165, 600]))
 
     def test_unobserved_godot(self):
         r = grade.screen(*self.arguments("godot_jolt", False))
@@ -461,7 +572,7 @@ class Screens(unittest.TestCase):
 
     def test_airborne(self):
         self.initial["ground"] = []
-        self.assertEqual(grade.screen(*self.arguments())["failures"], dict(no_ground_contact=[18, 120]))
+        self.assertEqual(grade.screen(*self.arguments())["failures"], dict(no_ground_contact=[33, 120]))
 
     def test_incomplete(self):
         m, v, c, q, route = self.arguments()

@@ -555,7 +555,20 @@ def replay(p, where, core, profile, views, stamps, raw):
                     )
                     series.append(value)
                 cmd = [u * signs for u in series]
+                live = [v["maximum_target_speed_rad_s"] for v in ordered]
+                mapped = act["baseline_mapping"]["ordered_commands"]
+                limits = [v["maximum_host_target_speed_rad_s"] for v in mapped]
+                assert act["baseline_mapping"]["semantic_step"] == k
+                assert all(v["valid_through_step"] == k for v in ordered + mapped)
+                assert [v["actuator_id"] for v in mapped] == p["morphology"]["ordered_actuator_ids"]
+                envelope = dict(step=k, ids=p["morphology"]["ordered_actuator_ids"], resolved=live, mapped=limits)
+                for speed, a, b, actuator in zip(
+                    cmd, live, limits, p["morphology"]["morphology_spec"]["actuators"], strict=True
+                ):
+                    assert 0 < a == b <= actuator["maximum_target_speed_rad_s"] <= 3.5
+                    assert abs(speed) <= b
                 reply = dict(
+                    limits=envelope,
                     cell_id=p["cell_id"],
                     attempt=p["attempt_id"],
                     engine=p["host"],

@@ -1,0 +1,507 @@
+{
+  "schema_version": "locolemotion_drive_delay_design_v1",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "mujoco_cpu",
+    "authority_mode": "development_discovery",
+    "question_class": "finite decision"
+  },
+  "question": "Does changing the windup to drive transition preserve assigned-side rotation through the old reversal? Can the same program beat its unchanged timing and every fresh reference without losing safety or standing?",
+  "basis": "In the CPU comparison 26 of 28 excursions peaked four to nine solves into drive. All 26 passed the offset plus five degrees before the switch and fell back between 29 and 56 solves after it. The other two peaked on the opposite side during catch. Every turn kept torso contact, but the drive peaks also had positive vertical foot loads. These observations do not establish a timing effect.",
+  "population": "Use the exact eight unique signed program pairs that exceeded the previous starting displacement plus five degrees on both signs. Count duplicates once by pair of program hashes within body. Give seven assigned-side drive cases the primary timing comparison. Keep the one opposite catch pair on body 6 separate as a specificity check. Keep all failures. These are exposed development bodies and selected programs.",
+  "intervention": "Run the reference with the original selected knots. In the second arm extend only the windup interval by 12 decisions and remove 12 decisions from drive. This leaves nominal catch onset and every later requested knot and deadline unchanged. Shift both of the first two phase hold bounds. Keep the original pose advance predicate, controller, powers, solver, velocity and slew limits, guards and brake and standing tail. Record the actual phase boundaries even if the pose predicate changes the precise transition. Do not force a handoff.",
+  "timing": "On each sign observe the same solve 59 samples after the first solve commanded in reference drive. There are 60 solves including drive entry. Require both arms to agree through the previous solve, then locate the first changed action, effort, pose, speed, contact and support. Require a changed action during the handoff, no earlier state change, 11 to 13 intervals of realized delay, and actual catch start within two intervals of reference. Keep all delivery misses and withhold mechanistic credit for an ambiguous pair. A delayed start retains progress only if it attained and continuously kept assigned-side rotation at least five degrees beyond the .05 rad offset from reference drive entry through that sample. Report separately the original peak result, whether the first return shifted with onset, final sign, early load, torso contact and terminal outcome.",
+  "scientific": "Compare on both signs within one and the same program. Priority for handoff investigation requires at least two distinct bodies with a newly retained pair among the seven primary programs, no lost retention pair, no lost eligibility and zero whole-episode joint crossing or model failure on both arms. A retention change is timing evidence only. Preserve every per-start loss and no-gain case. No inference that a delayed phase recovers a body.",
+  "decision": "For a rotation lead require the original five degree peak improvement over the matched opposite arm and all five references on both signs. Report reverse gains by the same rule. Preserve any earlier paired lead and terminal eligibility. Report every pair meeting the original 300 consecutive terminal upright, height, supported, slow and torso-clear samples with zero joint crossings, independently of rotation. New paired rotation or terminal leads require a fresh varied-start twelve-second comparison with new references. Never count a late tail, a one-sign excursion, the pilot or the catch specificity pair toward primary timing evidence. No training, release or adopted controller.",
+  "budget": "One pilot on exposed body 2 with the nominal program in both timings and both signs through all 480 decisions, a shifted start at 98 percent of the first upper joint limit for 18 decisions and a shifted upright release diagnostic for 18 decisions, five references for 18 decisions each and two fresh repeats of the shifted nominal pilot covering both signs. These 13 pilot starts require 3006 decisions. Then 32 full comparison starts plus 40 fresh reference starts at 480 decisions, 120 Hz and five solves per decision. The main comparison gives 64 simulated seconds to each timing, 160 to controls. Every native start has a fresh claim, setup and full capture. Count gates, pilot, worker, both readers, bytes and setup separately.",
+  "stop": "Require exact frozen antecedents, complete control gates and negative controls, clean live owner, unique identity, unchanged inputs, route coverage, numerical replay, paired delivery, order, bounds and cleanup. Withhold dependent work for any execution or verification failure. If the early effect holds but cannot persist, inspect why the later return survives the shift. If reversal timing does not move, inspect support and momentum before changing the pose controller. Retain every outcome. Never retune a consumed trial.",
+  "controls": [
+    "zero_velocity_brake",
+    "side_timed",
+    "response_unchanged",
+    "inward",
+    "incumbent"
+  ],
+  "bodies": [
+    0,
+    1,
+    3,
+    6
+  ],
+  "signs": [
+    1,
+    -1
+  ],
+  "delay_steps": 12,
+  "steps": 480,
+  "solver_hz": 600,
+  "decision_hz": 120,
+  "training_data_authority": false,
+  "qualification_authority": false,
+  "physical_acceptance_authority": false,
+  "release_authority": false,
+  "equivalence_authority": false,
+  "challenge_evaluated": false,
+  "route": "Use the earlier route's nominal upright start and first antithetic draw on the negative start near the positive joint limit of body 2, with the new timing. Require both guards, every anchor, contact feedback, both signs and shifts, exact control and solver repeats, the actual onset delay, brake and stand transitions, continuity of prior velocity and signed impulse. Reject a pilot with ambiguous delivery.",
+  "order": "Order main bodies 0, 1, 3 and 6. Order unique pairs by original program digest within body. Alternate which timing executes first by pair order. Preserve opposite signs interleaved within arm blocks and both signs of every unchanged reference for every body.",
+  "reader_plan": "After the single native worker exits, use two contained replay processes with complete even and odd episode indices. Reduce in original order after all checks under one aggregate reader deadline. On the pilot require a fresh additional contained serial process on the same traces, exact canonical agreement of every result byte, and complete cleanup. Record end-to-end wall durations and ordered inventory. No skipped checks and no reuse of a simulation. This prospective use depends on the two successful reverse-order timing pairs on the earlier frozen pilot. A timing change is never a score.",
+  "retention": "Use assigned roll direction sign*(w*x+y*z)>0 and acos of the negated up projection in degrees >= degrees(.05)+5 on all 60 samples. The first return is the first later solved sample below that assigned threshold after the initial crossing. Report the earliest departure from matching on all 2400 solves and separate continued progress, peak movement, joint safety and hold. Require a drive change at its onset or by the end of the twelfth decision after it, including the first event one interval beyond sample 60 only when actual delay is 13 intervals. No pre-drive divergence, no earlier change in contact, force, preparation or state. Count an unchanged target or absent phase as unresolved. Require original and shifted drive and catch in pilot. The history and comparison reducers independently rebuild the measurements.",
+  "safety": "Report a lead only on clean paired programs, plus any raw peak margins and any terminal pair even when a model warning blocks a clean lead. Retain whole-episode crossings, nonconvergence, losing terminal starts and previously leading comparisons without excluding programs. Priority for retention depends on all seven primary program pairs satisfying the delivery and safety controls. The catch specificity case cannot create primary evidence. Require the safety and eligibility veto across all eight comparisons. Credit a new retained pair only if both delayed signs retained the original assigned threshold and the original pair did not.",
+  "programs": [
+    {
+      "body": 0,
+      "program": "e726c4743d020a53fa863de17dbff646b93ee8aac8817de6b4462c4e550fbf52",
+      "phase": "drive",
+      "knots": [
+        [
+          0.9,
+          0.869548928,
+          -0.071127576,
+          -0.09,
+          84
+        ],
+        [
+          -0.06,
+          0.15,
+          0.77777927,
+          0.64,
+          80
+        ],
+        [
+          0.05005669,
+          -0.1,
+          0.864982751,
+          0.264614429,
+          78
+        ],
+        [
+          0.749631593,
+          0.153883971,
+          0.852000864,
+          -0.09,
+          55
+        ]
+      ],
+      "members": [
+        {
+          "path": "episodes/points_0_fixed_0_2_p_inverted/role.json",
+          "sha256": "de48e1a536eec9cd7c057cf24cbd7443d8e1ec7a905e88f31d38f0549d4a6fbd",
+          "byte_length": 2221
+        },
+        {
+          "path": "episodes/points_0_fixed_0_2_n_inverted/role.json",
+          "sha256": "253be4d3135fd71b9b06b0845748dfc47199f0263a33c251109c0203511ea792",
+          "byte_length": 2221
+        },
+        {
+          "path": "episodes/points_0_teacher_0_2_p_inverted/role.json",
+          "sha256": "0e3d06d41366472f9b84cb82ea6362c092b48bf2b8d482d5ec3371296a2ad774",
+          "byte_length": 2225
+        },
+        {
+          "path": "episodes/points_0_teacher_0_2_n_inverted/role.json",
+          "sha256": "d9068d7c9c7d9196f087fbc189954972845a7a3c6b1659b7c8555ca914c956ea",
+          "byte_length": 2225
+        },
+        {
+          "path": "episodes/points_0_teacher_1_0_p_inverted/role.json",
+          "sha256": "7e45561d67cc46adf01812357150de7a6da27333152e4ab5df8e706f2d274511",
+          "byte_length": 2225
+        },
+        {
+          "path": "episodes/points_0_teacher_1_0_n_inverted/role.json",
+          "sha256": "fbae14c26a407718bca1185cfc909d8a51911d2a2db075756a74637630dee1ed",
+          "byte_length": 2225
+        }
+      ]
+    },
+    {
+      "body": 1,
+      "program": "0dda5382a4f16a02e1721140ff795542e948e1e88c487744a0a4ada7877270fd",
+      "phase": "drive",
+      "knots": [
+        [
+          0.9,
+          0.9,
+          -0.003508273,
+          0.139050371,
+          88
+        ],
+        [
+          0.140769911,
+          0.01819341,
+          0.742467336,
+          0.64,
+          80
+        ],
+        [
+          0.17,
+          0.14,
+          0.855428539,
+          0.28,
+          66
+        ],
+        [
+          0.61,
+          0.16,
+          0.62,
+          0.043847417,
+          63
+        ]
+      ],
+      "members": [
+        {
+          "path": "episodes/points_1_teacher_1_2_p_inverted/role.json",
+          "sha256": "e885383c7d709acd6f5b1dd2ad1b7ac70ef88639eb97427a90b5a57e74602781",
+          "byte_length": 2104
+        },
+        {
+          "path": "episodes/points_1_teacher_1_2_n_inverted/role.json",
+          "sha256": "43d9e71213b1d1a3349201589b9d4e0b3f8012709a99d49ca3a7f30e2c16733e",
+          "byte_length": 2104
+        }
+      ]
+    },
+    {
+      "body": 1,
+      "program": "e57a92a9bfa6034fc1a7f8254a1988b8b86b87434f5e26297f4b392f4d0f8d0f",
+      "phase": "drive",
+      "knots": [
+        [
+          0.9,
+          0.9,
+          0.065955375,
+          0.024359035,
+          96
+        ],
+        [
+          0.020769911,
+          -0.037412196,
+          0.726682337,
+          0.64,
+          84
+        ],
+        [
+          0.17,
+          0.14,
+          0.876450609,
+          0.28,
+          74
+        ],
+        [
+          0.61,
+          0.16,
+          0.639343769,
+          -0.076152583,
+          62
+        ]
+      ],
+      "members": [
+        {
+          "path": "episodes/points_1_fixed_1_2_p_inverted/role.json",
+          "sha256": "e14274bc0521a32c11562bafcbcff19a3a8828df08397690008d2e9921dae3df",
+          "byte_length": 2125
+        },
+        {
+          "path": "episodes/points_1_fixed_1_2_n_inverted/role.json",
+          "sha256": "6e45e20580ff585fe31acaae3b2e538e5b8145fc171c8ddf7c1c4682d6f770c9",
+          "byte_length": 2125
+        }
+      ]
+    },
+    {
+      "body": 3,
+      "program": "94c5eba2ffe622125612041affd72e95ee773c748670886dd02c3fb96b776c65",
+      "phase": "drive",
+      "knots": [
+        [
+          0.9,
+          0.9,
+          -0.007729663,
+          0.15,
+          100
+        ],
+        [
+          0.146928212,
+          -0.09,
+          0.86,
+          0.783403136,
+          79
+        ],
+        [
+          0.068045564,
+          -0.042377587,
+          0.9,
+          0.243788828,
+          72
+        ],
+        [
+          0.73749369,
+          -0.043881689,
+          0.655028017,
+          -0.070075455,
+          54
+        ]
+      ],
+      "members": [
+        {
+          "path": "episodes/points_3_fixed_0_1_p_inverted/role.json",
+          "sha256": "e54962e1b258bf989be90ab82099a77959808aa8c695e0642e30a0f67a231a7b",
+          "byte_length": 2166
+        },
+        {
+          "path": "episodes/points_3_fixed_0_1_n_inverted/role.json",
+          "sha256": "1aa74d3ec4916693386675509ae6fd1bff2e9a6ba692096de15272ee862a5cd9",
+          "byte_length": 2166
+        },
+        {
+          "path": "episodes/points_3_teacher_0_1_p_inverted/role.json",
+          "sha256": "69b374d5fc9b0c509895399ee8d6ca741ef5bdf1929704f8e340f3ce0389960e",
+          "byte_length": 2170
+        },
+        {
+          "path": "episodes/points_3_teacher_0_1_n_inverted/role.json",
+          "sha256": "37344fcca950ae75d170e10ffa515504409236c25f00c1c182758317b6cb77e5",
+          "byte_length": 2170
+        },
+        {
+          "path": "episodes/points_3_teacher_1_0_p_inverted/role.json",
+          "sha256": "db3400b79983c2670d8238920ca8f6af976508606bed1f87b2987815158142cf",
+          "byte_length": 2170
+        },
+        {
+          "path": "episodes/points_3_teacher_1_0_n_inverted/role.json",
+          "sha256": "05ec2301a586c98d4d7a7e1d81ca877f91bc6f006f1accd1725316029c98cf15",
+          "byte_length": 2170
+        }
+      ]
+    },
+    {
+      "body": 6,
+      "program": "2ed96ebf7c8910544fd5ea5b28db740ee36ece869e990fb5595b9ba136b7b85a",
+      "phase": "drive",
+      "knots": [
+        [
+          0.9,
+          0.87125344,
+          -0.082791267,
+          0.082754127,
+          84
+        ],
+        [
+          0.043114145,
+          0.055428719,
+          0.621721989,
+          0.671064472,
+          69
+        ],
+        [
+          -0.07,
+          0.076058415,
+          0.826082189,
+          0.276682663,
+          71
+        ],
+        [
+          0.61,
+          -0.08,
+          0.86,
+          0.15,
+          48
+        ]
+      ],
+      "members": [
+        {
+          "path": "episodes/points_6_fixed_1_2_p_inverted/role.json",
+          "sha256": "826e68bf09557bca8dba301f82863e8075616d04966e94454ff45ff3c6b69d83",
+          "byte_length": 2250
+        },
+        {
+          "path": "episodes/points_6_fixed_1_2_n_inverted/role.json",
+          "sha256": "22d792dd696f35a875a5004a1c4bfa51f4d027acc8f5d0428cd2dc9d23e8daaf",
+          "byte_length": 2250
+        }
+      ]
+    },
+    {
+      "body": 6,
+      "program": "552b8611d384c2d4da7fb3ade3c611470fc231d447848720c8482381ae648dae",
+      "phase": "drive",
+      "knots": [
+        [
+          0.9,
+          0.877376718,
+          0.14,
+          0.116776943,
+          100
+        ],
+        [
+          0.18,
+          0.15,
+          0.688488149,
+          0.64,
+          69
+        ],
+        [
+          0.17,
+          -0.1,
+          0.9,
+          0.215567999,
+          63
+        ],
+        [
+          0.835571908,
+          0.035033094,
+          0.734640975,
+          0.038357159,
+          47
+        ]
+      ],
+      "members": [
+        {
+          "path": "episodes/points_6_fixed_0_1_p_inverted/role.json",
+          "sha256": "a45e1e9ee464fda61656a7afb9d099d25bbd87ac4579f148b4cd4ede6c16d432",
+          "byte_length": 2205
+        },
+        {
+          "path": "episodes/points_6_fixed_0_1_n_inverted/role.json",
+          "sha256": "9bdcaa682954566e13225b07b4bced150d09445c8952a58b06206bd80422c9db",
+          "byte_length": 2205
+        },
+        {
+          "path": "episodes/points_6_teacher_0_1_p_inverted/role.json",
+          "sha256": "2e0edbad0de9b213d5f01dbbd41ea8b66865ae38f4e2e5b63fc3191206623db3",
+          "byte_length": 2209
+        },
+        {
+          "path": "episodes/points_6_teacher_0_1_n_inverted/role.json",
+          "sha256": "8eb706956d23348fe2507296e98fd9786992e23ebbe7c96d69c6f6de957dcece",
+          "byte_length": 2209
+        },
+        {
+          "path": "episodes/points_6_teacher_1_0_p_inverted/role.json",
+          "sha256": "c82f74ad90e1994287f70c1697b8ceaad7e95245078c585e806cec9ddf0705cb",
+          "byte_length": 2209
+        },
+        {
+          "path": "episodes/points_6_teacher_1_0_n_inverted/role.json",
+          "sha256": "8c63145754e8aa5e773df3aefc8701ff0c5c5e45aa2dc1f35e700c4a3c980419",
+          "byte_length": 2209
+        }
+      ]
+    },
+    {
+      "body": 6,
+      "program": "7fe8c89a6418ff22aa6b2bca8a9de4df7e7a402a5c1043c751c93cf9493fbb67",
+      "phase": "drive",
+      "knots": [
+        [
+          0.9,
+          0.9,
+          0.037208733,
+          0.15,
+          92
+        ],
+        [
+          0.163114145,
+          0.15,
+          0.62,
+          0.64,
+          68
+        ],
+        [
+          0.020455779,
+          -0.043941585,
+          0.856082189,
+          0.28,
+          64
+        ],
+        [
+          0.61,
+          -0.08,
+          0.86,
+          0.15,
+          47
+        ]
+      ],
+      "members": [
+        {
+          "path": "episodes/points_6_teacher_1_2_p_inverted/role.json",
+          "sha256": "c829877eec8be594b0ced412b4d3be6b44aa3e770936f9e6f42ab3e2c7a7784f",
+          "byte_length": 2148
+        },
+        {
+          "path": "episodes/points_6_teacher_1_2_n_inverted/role.json",
+          "sha256": "e33746322e1da8cd35f427662d2cda5fbc4e9dfef05ff32ced97baeca2d5b5a7",
+          "byte_length": 2148
+        }
+      ]
+    },
+    {
+      "body": 6,
+      "program": "937e90d962a44bd2ea9d2320c4852e2dad2d6fdb70ceb8082265b0c6b0467aa3",
+      "phase": "catch",
+      "knots": [
+        [
+          0.72,
+          0.70874656,
+          0.122791267,
+          -0.022754127,
+          100
+        ],
+        [
+          0.076885855,
+          0.004571281,
+          0.858278011,
+          0.848935528,
+          83
+        ],
+        [
+          0.17,
+          -0.036058415,
+          0.9,
+          0.043317337,
+          69
+        ],
+        [
+          0.85,
+          0.16,
+          0.62,
+          -0.09,
+          62
+        ]
+      ],
+      "members": [
+        {
+          "path": "episodes/points_6_fixed_1_1_p_inverted/role.json",
+          "sha256": "7d0a0dcfb30d75b27ff5feafb0457fa0f3962e0ef18bdccff34e74e654923d8f",
+          "byte_length": 2231
+        },
+        {
+          "path": "episodes/points_6_fixed_1_1_n_inverted/role.json",
+          "sha256": "021cdecf2f73444a310d024b527d38cc7aca42c197147d35930468af71f84f04",
+          "byte_length": 2231
+        }
+      ]
+    }
+  ],
+  "route_seed": 1061228,
+  "antecedents": [
+    {
+      "path": "sdk/discovery/creature_control_points_result_v1.json",
+      "sha256": "15cb85221fc364ff37fc430ff5775abc6ce2033cb79a739afaf562d58d762f5a"
+    },
+    {
+      "path": "sdk/discovery/creature_point_rotation_loss_result_v1.json",
+      "sha256": "44569e8cc7744bdf17f0eda87db1712836f8e38efd10a6f2fec475da6227a418"
+    },
+    {
+      "path": "sdk/discovery/creature_point_turn_result_v1.json",
+      "sha256": "9afa4f08d9187c43825c2ff61e5d2410cc37e0936c76e4036db8d700af421bf7"
+    },
+    {
+      "path": "sdk/discovery/creature_cpu_point_replay_result_v1.json",
+      "sha256": "2ff2c8c3bd1379f9b43b689af32c89e40704b04a34523bcc545339ec4fe7d885"
+    }
+  ]
+}

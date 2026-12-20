@@ -75,14 +75,18 @@ def candidate(value):
 
 
 def proposal(core, request, value):
-    value = candidate(value)
+    return bounded_action(core, request, candidate(value), PROVIDER, VERSION, KIND, CHANNELS,
+                          "untrained first pulse return trial within declared walk support")
+
+
+def bounded_action(core, request, value, provider, version, kind, channels, diagnostic):
     action.validate_descriptor(request["descriptor"])
     command = request["command"]
     step = request["state"]["semantic_step"]
-    model = dict(kind=KIND, candidate=value, trained=False)
+    model = dict(kind=kind, candidate=value, trained=False)
     require(
-        request["provider_id"] == request["provider_memory"]["provider_id"] == PROVIDER
-        and request["expected_provider_version"] == VERSION
+        request["provider_id"] == request["provider_memory"]["provider_id"] == provider
+        and request["expected_provider_version"] == version
         and request["expected_model_id"] == value["id"]
         and request["expected_model_sha256"] == core.canonicalize_json(model)["sha256"]
         and request["expected_training_corpus_id"] == "untrained_no_training_corpus"
@@ -118,7 +122,7 @@ def proposal(core, request, value):
     for i, (r, k) in enumerate(zip(rows, value["ordered_coefficients"], strict=True)):
         delta = k * r["combined_canonical_target_velocity_rad_s"]
         # Replace only the stated channels before the usual public resolver.
-        if step < pulse["stop"] and i in CHANNELS[pulse["channel"]]:
+        if step < pulse["stop"] and i in channels[pulse["channel"]]:
             delta = 0.25 * pulse["polarity"]
         values.append(dict(actuator_id=r["actuator_id"], canonical_velocity_delta_rad_s=delta))
     memory = copy.deepcopy(request["provider_memory"])
@@ -133,8 +137,8 @@ def proposal(core, request, value):
         ordered_corrections=values,
         next_memory=memory,
         provenance=dict(
-            provider_id=PROVIDER,
-            provider_version=VERSION,
+            provider_id=provider,
+            provider_version=version,
             model_id=request["expected_model_id"],
             model_sha256=request["expected_model_sha256"],
             training_corpus_id=request["expected_training_corpus_id"],
@@ -146,7 +150,7 @@ def proposal(core, request, value):
             physical_acceptance_authority=False,
         ),
         candidate_experience=None,
-        diagnostics=["untrained first pulse return trial within declared walk support"],
+        diagnostics=[diagnostic],
         physical_acceptance_authority=False,
     )
 
@@ -330,23 +334,30 @@ def validate(c):
 
 
 def coverage(folder, c, a):
+    return pulse_coverage(folder, c, a, panel(True), PROFILES, CHANNELS, PROVIDER, 16, 144)
+
+
+def pulse_coverage(folder, c, a, inputs, profiles, channels, provider, size, steps):
+    """Re-read every pilot action including the first ordinary proposal after return."""
+    cells, speeds, names = inputs
+    require(len(cells) == size == len(names) == len(speeds) and c["outer_steps"] == steps,
+            "Pilot coverage shape")
     require(
         c["mode"] == "route_ghost"
         and a["ok"]
         and not a["synthetic"]
-        and a["gpu_worlds"] == 16
-        and a["controller_rows_replayed"] == 2304
-        and a["native_rows_verified"] == 11520
+        and a["gpu_worlds"] == size
+        and a["controller_rows_replayed"] == steps * size
+        and a["native_rows_verified"] == 5 * steps * size
         and a["reader_world_build_count"] == 0
-        and a["readback"]["reference_observations_checked"] == 2304
-        and len(a["metrics"]) == 16
+        and a["readback"]["reference_observations_checked"] == steps * size
+        and len(a["metrics"]) == size
         and [b["cell_indices"] for b in a["batches"]]
-        == [list(range(k, k + WIDTH)) for k in range(0, 16, WIDTH)],
+        == [list(range(k, k + WIDTH)) for k in range(0, size, WIDTH)],
         "Incomplete pulse route",
     )
-    cells, speeds, names = panel(True)
     applied = set()
-    counts = [0] * 16
+    counts = [0] * size
     limited = set()
     absent = set()
     previous = [[0.0] * 8 for _ in cells]
@@ -391,7 +402,7 @@ def coverage(folder, c, a):
                 else:
                     require(
                         reply["provenance"]["provider_id"]
-                        == (PROVIDER if arm in PROFILES[3:] else action.base.PROVIDER_ID),
+                        == (provider if arm in profiles[3:] else action.base.PROVIDER_ID),
                         "Gait provider path",
                     )
                 current = [r["applied_correction_rad_s"] for r in resolved["ordered_commands"]]
@@ -407,11 +418,11 @@ def coverage(folder, c, a):
                         applied.add(i)
                 else:
                     require(not any(current), "Gait fallback command")
-                if arm in PROFILES[3:]:
+                if arm in profiles[3:]:
                     step = row["outer_step"]
                     pulse = cells[i]["profile"]["pulse"]
                     changes = reply["ordered_corrections"]
-                    indices = CHANNELS[pulse["channel"]]
+                    indices = channels[pulse["channel"]]
                     if step == pulse["stop"] - 1 and all(
                         current[k] == 0.25 * pulse["polarity"] for k in indices
                     ):
@@ -437,18 +448,18 @@ def coverage(folder, c, a):
             "Route model drift",
         )
         parent.parent.same_inputs(first[i], first[i + 4])
-    pulses = set(range(6, 16))
+    pulses = set(range(6, size))
     require(
-        counts == [144] * 16
+        counts == [steps] * size
         and absent == {2, 3}
-        and applied == set(range(16)) - absent
+        and applied == set(range(size)) - absent
         and held == returned == pulses
         and pulses <= limited,
         "Missing pulse entry or return",
     )
     return dict(
         complete=True,
-        worlds=16,
+        worlds=size,
         controller_rows=sum(counts),
         fallback_cells=sorted(absent),
         active_cells=sorted(applied),
@@ -509,8 +520,7 @@ def extension(keys, tests, swaps):
     return study
 
 
-def grade(rows):
-    expected = panel(False)[2]
+def compare_signed(rows, expected, profiles):
     require(len(rows) == len(expected), "Incomplete pulse results")
     keys = {}
     for r, s in zip(rows, expected, strict=True):
@@ -530,8 +540,8 @@ def grade(rows):
     def pair(a, b, p):
         return all(keys[a, b, p, t]["eligible"] for t in (0, 1))
 
-    passed = {a: [[b for b in bodies if pair(a, b, p)] for p in (0, 1)] for a in PROFILES}
-    protected = [(b, p) for b in bodies for p in (0, 1) if any(pair(a, b, p) for a in PROFILES[:3])]
+    passed = {a: [[b for b in bodies if pair(a, b, p)] for p in (0, 1)] for a in profiles}
+    protected = [(b, p) for b in bodies for p in (0, 1) if any(pair(a, b, p) for a in profiles[:3])]
     swaps = [
         (b, p, t)
         for b in bodies
@@ -540,8 +550,8 @@ def grade(rows):
         if keys["fixed27", b, p, t]["eligible"] != keys["repeat", b, p, t]["eligible"]
     ]
     tests = {}
-    for n, a in enumerate(PROFILES[3:]):
-        opposite = PROFILES[3 + (n ^ 1)]
+    for n, a in enumerate(profiles[3:]):
+        opposite = profiles[3 + (n ^ 1)]
         gains = [b for b in bodies[:2] if (b, 1) not in protected and pair(a, b, 0) and pair(a, b, 1)]
         losses = [list(index) for index in protected if not pair(a, *index)]
         contrasts = []
@@ -568,6 +578,11 @@ def grade(rows):
             contrasts=contrasts,
             early_signal=all(u["improves"] for u in contrasts),
         )
+    return keys, passed, swaps, tests
+
+
+def grade(rows):
+    keys, passed, swaps, tests = compare_signed(rows, panel(False)[2], PROFILES)
     duration = extension(keys, tests, swaps)
     return dict(
         duration=duration,

@@ -8,7 +8,7 @@ import math
 from creature_batch import require
 from creature_command_observation import assess_one, ground, quaternion, match64, HOSTS, bits
 from creature_command_packet import encode
-from creature_feedback_session import feedback, read_request, reply_bytes
+from creature_feedback_session import feedback, read_request, reply_bytes, speed_envelope, check_speeds
 
 
 def observe(m, views):
@@ -31,7 +31,7 @@ def observe(m, views):
 def screen(m, views, controls, threshold, route):
     engine = m["engine"]
     n = len(controls)
-    require(n == (18 if route else 1440) and len(views) == n + 1, "Wrong feedback horizon")
+    require(n == (33 if route else 1440) and len(views) == n + 1, "Wrong feedback horizon")
     hz = 600 if engine == "mujoco" else 120
     # Missing effort on Jolt stays unknown even if a different predicate fails.
     result = dict(
@@ -131,6 +131,7 @@ def recorded(folder, p):
             cmd, reply, output = [record[name] for name in ("command", "reply", "delivery")]
             require(
                 encode(record) == line
+                and encode(reply["limits"]) == encode(speed_envelope(p, output, k))
                 and encode(cmd["request"]["state"]) == encode(state)
                 and encode([cmd["stability"], cmd["kinematics"]]) == encode([stab, kin])
                 and reply["tick"] == k
@@ -145,6 +146,7 @@ def recorded(folder, p):
                 and reply["words"] == list(map(bits, reply["targets"])),
                 "Observed reply binding",
             )
+            check_speeds(p, reply, k)
             controls.append(record)
     return inputs, controls
 

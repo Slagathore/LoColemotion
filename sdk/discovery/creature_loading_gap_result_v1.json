@@ -1,0 +1,4704 @@
+{
+  "schema_version": "locolemotion_loading_gap_result_v1",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "mujoco_warp",
+    "authority_mode": "archive_only",
+    "question_class": "development"
+  },
+  "status": "loss_precedes_release",
+  "date": "2026-12-20",
+  "source_commit": "50f536bb8f8e74ca6071779351f4941e837ee2c4",
+  "component": {
+    "path": "sdk/discovery/creature_comparison_component_v8.json",
+    "sha256": "75d2b207df8c340b371d6a16f26cb56fd5de41b3dd7b23f8548800830b7603eb",
+    "byte_length": 397448
+  },
+  "parent": {
+    "path": "sdk/discovery/creature_distal_loading_native_result_v2.json",
+    "sha256": "b25fcc8e3244e5d24cffba5c0d08879334b6292c39226421bdeda43865a2d78b",
+    "byte_length": 1100097
+  },
+  "retained_in": "SporeSpore_Evidence",
+  "plan": {
+    "plan": {
+      "checks": "Independently decode every measured stream with two implementations and reproduce the locked score, ordered predicates, earliest event indices, raw prefix before mismatch and successful rows. Test missing, repeated, reordered, incorrect sign and mixed controller data, truncation and grade corruption. Require exact event agreement. Keep two outputs and failed audits. No simulator, DLL or runtime mutation.",
+      "comparisons": "Within sign and body, compare prepared vs reference at 1.45 and 2.1 radians, then delayed vs immediate and braking in the prepared arm at each tilt. Include side lying and pi minus .05 even on failure. Report count by profile and angle. For the prepared delayed 2.10 rad pair on the middle body, match the other four delayed starts, same-body brake and neutral, and reference rows. At 1.45 rad inspect all six strict delayed loading gains separately.",
+      "decision": "If both held starts fail the initial window at the same event, preserve that failure and choose a perturbed test with both a replay of the placed pose and the matched references. If the 1.45 rad loading passes precede the first changed target, prioritize the placement. If the prepared upper-angle delayed arm loses load before the first delayed release in all starts, test posture maintenance through initial load before changing withdrawal. Treat mixed cases as mixed. No strength, duration or ranking adjustment based on one side. No credit for unobserved poses, recovery authority or extra subjects.",
+      "method": "Order each signed row by 1-based solve. Identify the first positive vertical foot load, first interruption through solve foot+29, any torso contact or crossing through that window and first failure with ties. For a complete window assign adverse vertical lever or net moment at the window end. Keep missing load explicit. Report first release, first difference in actual targets, motor force, foot load, foot contact and state. Compare first pre/post command timing with initial load, first unloading, first thorax contact, first crossing and all-feet. Characterize transition from maximum tilt to minimum and final dwell. Do not reinterpret late clean support as an early pass.",
+      "population": "All 144 exposed starts at 87f4909e in four signed groups. Pair by sign, pose class and controller including every miss, both placed holds, all joint violations and all mechanical controls. No route data added.",
+      "purpose": "Find the first loss of the 30-solve loading predicate and the first later transition separating the two holds from misses. Assess confounding with timing and effort rather than attributing order effects."
+    },
+    "result": [
+      "sdk/discovery/creature_distal_loading_native_result_v2.json",
+      "b25fcc8e3244e5d24cffba5c0d08879334b6292c39226421bdeda43865a2d78b"
+    ],
+    "reviewed_on": "50f536bb8f8e74ca6071779351f4941e837ee2c4",
+    "revision": "87f4909e3da74a4aa4fb02b128b37ae481c34a9c",
+    "sources": {
+      "negative_prepared": [
+        "sdk2-creature-distal-loading-negative-prepared-v2-967f542f0f214c69b2b3be722115b578",
+        "71afc818ed43129b028fc6beedfb8b3c3e727d74066c3eaafb2d31f57704cc43",
+        "sdk2-distal7-negative_prepared-recount-verification-232ba48e57714232af153cde66f7aa0b",
+        "dceacdf2f26add8a445cf963b3c8b92864542b439af6dd7d3bf1c1e9022162e1"
+      ],
+      "negative_reference": [
+        "sdk2-creature-distal-loading-negative-reference-v2-89a43922eb684cbf91ac7f2bebb771c3",
+        "bb63c8cb80e150dd7cb84ebe0762a81b80807f2da4c415cc945bcc1cba85879e",
+        "sdk2-distal7-negative_reference-recount-verification-eb58ebe6d7394343bef37dd5b5d80e0d",
+        "6df40ac77b2fa524c8febb75795452f67116abf2bf0e7914f505450a81fa32a3"
+      ],
+      "positive_prepared": [
+        "sdk2-creature-distal-loading-positive-prepared-v2-7ba4d81c82e745438e5b569364accbfd",
+        "12178f16f95cdb8fd5badde14b48e9eeb70a1b9100f4d55f091eb2dd6baf62f2",
+        "sdk2-distal7-positive_prepared-recount-verification-0c7bfef024f3417e94b720d627c1d1d0",
+        "860fd8ead153e7718b0dc553a16ea0ab8ab438691b96d9896e49812d858bedfd"
+      ],
+      "positive_reference": [
+        "sdk2-creature-distal-loading-positive-reference-v2-d578ca21d8ae4207ae2f6ed065749e99",
+        "30b5165a7e6cc8e6904ec23ec9341bfe0262c1556979f52c60eaeb3809887101",
+        "sdk2-distal7-positive_reference-recount-verification-f70ced0311304754b38569dc896d9d6a",
+        "ad959c244f961ed163e41d22df5999d3d42c5ebca7cf54d866a06cc90f3eab98"
+      ]
+    }
+  },
+  "question": "Find the first loss of the 30-solve loading predicate and the first later transition separating the two holds from misses. Assess confounding with timing and effort rather than attributing order effects.",
+  "programs": [
+    {
+      "archive_relative_path": "sdk2-distal-trace-a-verification-a7a1fc96726b4165809fa031375d779e",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "67907ab55e541cd9226d80c9787223f8da739804dba0f1ca2a91ef09a05103b4",
+        "byte_length": 2258
+      },
+      "stdout": {
+        "byte_length": 64077,
+        "path": "stdout.log",
+        "sha256": "8e5d885f3a2d7b645abe27a97b61ec1c721225024a6eea64c1bb0fe01ad744f0"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invocation": {
+        "byte_length": 25036,
+        "path": "invocation.json",
+        "sha256": "2eb6b7f6dceca88980756314f11f2ef1a1ceb9401fbadfb064c06f7e31d26145"
+      },
+      "wall_s": 68.49221740000212,
+      "source_commit": "50f536bb8f8e74ca6071779351f4941e837ee2c4"
+    },
+    {
+      "archive_relative_path": "sdk2-distal-trace-b-verification-0154fb416c324b33bfae7e3951471a1d",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "9c27037156e510b24e28aa0d4b7473bf40093221353ee4eb72a5a3593ce517c5",
+        "byte_length": 2258
+      },
+      "stdout": {
+        "byte_length": 64077,
+        "path": "stdout.log",
+        "sha256": "8e5d885f3a2d7b645abe27a97b61ec1c721225024a6eea64c1bb0fe01ad744f0"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invocation": {
+        "byte_length": 23223,
+        "path": "invocation.json",
+        "sha256": "5379c73dfedd3da9f06f8d1601e00144940bf2daa34707bcd558a1e33c685ae8"
+      },
+      "wall_s": 74.32850389999658,
+      "source_commit": "50f536bb8f8e74ca6071779351f4941e837ee2c4"
+    }
+  ],
+  "checks_per_program": 8,
+  "aggregate": [
+    {
+      "angle_index": 0,
+      "profile_index": 0,
+      "placement": "reference",
+      "clean": 0,
+      "eligible": 0,
+      "crossing": 6,
+      "first_load": [
+        20,
+        20,
+        20,
+        20,
+        20,
+        20
+      ],
+      "first_gap": [
+        398,
+        398,
+        351,
+        351,
+        406,
+        406
+      ]
+    },
+    {
+      "angle_index": 0,
+      "profile_index": 0,
+      "placement": "prepared",
+      "clean": 6,
+      "eligible": 0,
+      "crossing": 6,
+      "first_load": [
+        20,
+        20,
+        20,
+        20,
+        20,
+        20
+      ],
+      "first_gap": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "angle_index": 0,
+      "profile_index": 1,
+      "placement": "reference",
+      "clean": 0,
+      "eligible": 0,
+      "crossing": 0,
+      "first_load": [
+        20,
+        20,
+        20,
+        20,
+        20,
+        20
+      ],
+      "first_gap": [
+        146,
+        146,
+        211,
+        211,
+        74,
+        74
+      ]
+    },
+    {
+      "angle_index": 0,
+      "profile_index": 1,
+      "placement": "prepared",
+      "clean": 6,
+      "eligible": 0,
+      "crossing": 0,
+      "first_load": [
+        20,
+        20,
+        20,
+        20,
+        20,
+        20
+      ],
+      "first_gap": [
+        408,
+        408,
+        125,
+        125,
+        72,
+        72
+      ]
+    },
+    {
+      "angle_index": 0,
+      "profile_index": 2,
+      "placement": "reference",
+      "clean": 0,
+      "eligible": 0,
+      "crossing": 0,
+      "first_load": [
+        20,
+        20,
+        20,
+        20,
+        20,
+        20
+      ],
+      "first_gap": [
+        275,
+        275,
+        250,
+        250,
+        298,
+        298
+      ]
+    },
+    {
+      "angle_index": 0,
+      "profile_index": 2,
+      "placement": "prepared",
+      "clean": 6,
+      "eligible": 0,
+      "crossing": 0,
+      "first_load": [
+        20,
+        20,
+        20,
+        20,
+        20,
+        20
+      ],
+      "first_gap": [
+        null,
+        null,
+        459,
+        459,
+        423,
+        423
+      ]
+    },
+    {
+      "angle_index": 1,
+      "profile_index": 0,
+      "placement": "reference",
+      "clean": 0,
+      "eligible": 0,
+      "crossing": 0,
+      "first_load": [
+        20,
+        20,
+        20,
+        20,
+        20,
+        20
+      ],
+      "first_gap": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "angle_index": 1,
+      "profile_index": 0,
+      "placement": "prepared",
+      "clean": 6,
+      "eligible": 0,
+      "crossing": 6,
+      "first_load": [
+        20,
+        20,
+        20,
+        20,
+        20,
+        20
+      ],
+      "first_gap": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "angle_index": 1,
+      "profile_index": 1,
+      "placement": "reference",
+      "clean": 0,
+      "eligible": 0,
+      "crossing": 0,
+      "first_load": [
+        20,
+        20,
+        20,
+        20,
+        20,
+        20
+      ],
+      "first_gap": [
+        63,
+        63,
+        63,
+        63,
+        62,
+        62
+      ]
+    },
+    {
+      "angle_index": 1,
+      "profile_index": 1,
+      "placement": "prepared",
+      "clean": 0,
+      "eligible": 0,
+      "crossing": 0,
+      "first_load": [
+        20,
+        20,
+        20,
+        20,
+        20,
+        20
+      ],
+      "first_gap": [
+        49,
+        49,
+        49,
+        49,
+        49,
+        49
+      ]
+    },
+    {
+      "angle_index": 1,
+      "profile_index": 2,
+      "placement": "reference",
+      "clean": 0,
+      "eligible": 0,
+      "crossing": 0,
+      "first_load": [
+        20,
+        20,
+        20,
+        20,
+        20,
+        20
+      ],
+      "first_gap": [
+        63,
+        63,
+        63,
+        63,
+        62,
+        62
+      ]
+    },
+    {
+      "angle_index": 1,
+      "profile_index": 2,
+      "placement": "prepared",
+      "clean": 0,
+      "eligible": 0,
+      "crossing": 0,
+      "first_load": [
+        20,
+        20,
+        20,
+        20,
+        20,
+        20
+      ],
+      "first_gap": [
+        49,
+        49,
+        49,
+        49,
+        49,
+        49
+      ]
+    },
+    {
+      "angle_index": 2,
+      "profile_index": 0,
+      "placement": "reference",
+      "clean": 0,
+      "eligible": 0,
+      "crossing": 0,
+      "first_load": [
+        20,
+        20,
+        20,
+        20,
+        20,
+        20
+      ],
+      "first_gap": [
+        68,
+        68,
+        81,
+        81,
+        90,
+        90
+      ]
+    },
+    {
+      "angle_index": 2,
+      "profile_index": 0,
+      "placement": "prepared",
+      "clean": 6,
+      "eligible": 0,
+      "crossing": 6,
+      "first_load": [
+        20,
+        20,
+        20,
+        20,
+        20,
+        20
+      ],
+      "first_gap": [
+        null,
+        null,
+        null,
+        null,
+        457,
+        457
+      ]
+    },
+    {
+      "angle_index": 2,
+      "profile_index": 1,
+      "placement": "reference",
+      "clean": 0,
+      "eligible": 0,
+      "crossing": 0,
+      "first_load": [
+        21,
+        21,
+        21,
+        21,
+        21,
+        21
+      ],
+      "first_gap": [
+        45,
+        45,
+        48,
+        48,
+        64,
+        64
+      ]
+    },
+    {
+      "angle_index": 2,
+      "profile_index": 1,
+      "placement": "prepared",
+      "clean": 0,
+      "eligible": 0,
+      "crossing": 0,
+      "first_load": [
+        23,
+        23,
+        23,
+        23,
+        23,
+        23
+      ],
+      "first_gap": [
+        45,
+        45,
+        44,
+        44,
+        44,
+        44
+      ]
+    },
+    {
+      "angle_index": 2,
+      "profile_index": 2,
+      "placement": "reference",
+      "clean": 0,
+      "eligible": 0,
+      "crossing": 0,
+      "first_load": [
+        21,
+        21,
+        21,
+        21,
+        21,
+        21
+      ],
+      "first_gap": [
+        45,
+        45,
+        48,
+        48,
+        65,
+        65
+      ]
+    },
+    {
+      "angle_index": 2,
+      "profile_index": 2,
+      "placement": "prepared",
+      "clean": 0,
+      "eligible": 2,
+      "crossing": 0,
+      "first_load": [
+        23,
+        23,
+        23,
+        23,
+        23,
+        23
+      ],
+      "first_gap": [
+        45,
+        45,
+        43,
+        43,
+        44,
+        44
+      ]
+    },
+    {
+      "angle_index": 3,
+      "profile_index": 0,
+      "placement": "reference",
+      "clean": 0,
+      "eligible": 0,
+      "crossing": 0,
+      "first_load": [
+        993,
+        993,
+        966,
+        966,
+        960,
+        960
+      ],
+      "first_gap": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "angle_index": 3,
+      "profile_index": 0,
+      "placement": "prepared",
+      "clean": 6,
+      "eligible": 0,
+      "crossing": 0,
+      "first_load": [
+        20,
+        20,
+        20,
+        20,
+        20,
+        20
+      ],
+      "first_gap": [
+        80,
+        80,
+        93,
+        93,
+        89,
+        89
+      ]
+    },
+    {
+      "angle_index": 3,
+      "profile_index": 1,
+      "placement": "reference",
+      "clean": 0,
+      "eligible": 0,
+      "crossing": 0,
+      "first_load": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "first_gap": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "angle_index": 3,
+      "profile_index": 1,
+      "placement": "prepared",
+      "clean": 0,
+      "eligible": 0,
+      "crossing": 0,
+      "first_load": [
+        26,
+        26,
+        26,
+        26,
+        26,
+        26
+      ],
+      "first_gap": [
+        38,
+        38,
+        37,
+        37,
+        36,
+        36
+      ]
+    },
+    {
+      "angle_index": 3,
+      "profile_index": 2,
+      "placement": "reference",
+      "clean": 0,
+      "eligible": 0,
+      "crossing": 0,
+      "first_load": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "first_gap": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "angle_index": 3,
+      "profile_index": 2,
+      "placement": "prepared",
+      "clean": 0,
+      "eligible": 0,
+      "crossing": 0,
+      "first_load": [
+        26,
+        26,
+        26,
+        26,
+        26,
+        26
+      ],
+      "first_gap": [
+        37,
+        37,
+        37,
+        37,
+        36,
+        36
+      ]
+    }
+  ],
+  "results": {
+    "checked_controls": 8,
+    "contrasts": {
+      "negative/prepared/0/0/0|negative/prepared/0/0/2": {
+        "ctrl": 1,
+        "foot_contact": 74,
+        "foot_force": 20,
+        "motor": 1,
+        "state": 1
+      },
+      "negative/prepared/0/0/1|negative/prepared/0/0/2": {
+        "ctrl": 1,
+        "foot_contact": 71,
+        "foot_force": 20,
+        "motor": 1,
+        "state": 1
+      },
+      "negative/prepared/0/1/0|negative/prepared/0/1/2": {
+        "ctrl": 1,
+        "foot_contact": 49,
+        "foot_force": 20,
+        "motor": 1,
+        "state": 1
+      },
+      "negative/prepared/0/1/1|negative/prepared/0/1/2": {
+        "ctrl": 1,
+        "foot_contact": 87,
+        "foot_force": 20,
+        "motor": 1,
+        "state": 1
+      },
+      "negative/prepared/0/2/0|negative/prepared/0/2/2": {
+        "ctrl": 1,
+        "foot_contact": 20,
+        "foot_force": 20,
+        "motor": 1,
+        "state": 1
+      },
+      "negative/prepared/0/2/1|negative/prepared/0/2/2": {
+        "ctrl": 1,
+        "foot_contact": 43,
+        "foot_force": 23,
+        "motor": 1,
+        "state": 1
+      },
+      "negative/prepared/0/3/0|negative/prepared/0/3/2": {
+        "ctrl": 1,
+        "foot_contact": 20,
+        "foot_force": 20,
+        "motor": 1,
+        "state": 1
+      },
+      "negative/prepared/0/3/1|negative/prepared/0/3/2": {
+        "ctrl": 1,
+        "foot_contact": 37,
+        "foot_force": 26,
+        "motor": 1,
+        "state": 1
+      },
+      "negative/prepared/1/0/0|negative/prepared/1/0/2": {
+        "ctrl": 1,
+        "foot_contact": 77,
+        "foot_force": 20,
+        "motor": 1,
+        "state": 1
+      },
+      "negative/prepared/1/0/1|negative/prepared/1/0/2": {
+        "ctrl": 1,
+        "foot_contact": 72,
+        "foot_force": 20,
+        "motor": 1,
+        "state": 1
+      },
+      "negative/prepared/1/1/0|negative/prepared/1/1/2": {
+        "ctrl": 1,
+        "foot_contact": 49,
+        "foot_force": 20,
+        "motor": 1,
+        "state": 1
+      },
+      "negative/prepared/1/1/1|negative/prepared/1/1/2": {
+        "ctrl": 1,
+        "foot_contact": 89,
+        "foot_force": 20,
+        "motor": 1,
+        "state": 1
+      },
+      "negative/prepared/1/2/0|negative/prepared/1/2/2": {
+        "ctrl": 1,
+        "foot_contact": 20,
+        "foot_force": 20,
+        "motor": 1,
+        "state": 1
+      },
+      "negative/prepared/1/2/1|negative/prepared/1/2/2": {
+        "ctrl": 1,
+        "foot_contact": 43,
+        "foot_force": 23,
+        "motor": 1,
+        "state": 1
+      },
+      "negative/prepared/1/3/0|negative/prepared/1/3/2": {
+        "ctrl": 1,
+        "foot_contact": 20,
+        "foot_force": 20,
+        "motor": 1,
+        "state": 1
+      },
+      "negative/prepared/1/3/1|negative/prepared/1/3/2": {
+        "ctrl": 1,
+        "foot_contact": 55,
+        "foot_force": 26,
+        "motor": 1,
+        "state": 1
+      },
+      "negative/prepared/2/0/0|negative/prepared/2/0/2": {
+        "ctrl": 1,
+        "foot_contact": 77,
+        "foot_force": 20,
+        "motor": 1,
+        "state": 1
+      },
+      "negative/prepared/2/0/1|negative/prepared/2/0/2": {
+        "ctrl": 1,
+        "foot_contact": 72,
+        "foot_force": 20,
+        "motor": 1,
+        "state": 1
+      },
+      "negative/prepared/2/1/0|negative/prepared/2/1/2": {
+        "ctrl": 1,
+        "foot_contact": 49,
+        "foot_force": 20,
+        "motor": 1,
+        "state": 1
+      },
+      "negative/prepared/2/1/1|negative/prepared/2/1/2": {
+        "ctrl": 1,
+        "foot_contact": 88,
+        "foot_force": 20,
+        "motor": 1,
+        "state": 1
+      },
+      "negative/prepared/2/2/0|negative/prepared/2/2/2": {
+        "ctrl": 1,
+        "foot_contact": 20,
+        "foot_force": 20,
+        "motor": 1,
+        "state": 1
+      },
+      "negative/prepared/2/2/1|negative/prepared/2/2/2": {
+        "ctrl": 1,
+        "foot_contact": 69,
+        "foot_force": 23,
+        "motor": 1,
+        "state": 1
+      },
+      "negative/prepared/2/3/0|negative/prepared/2/3/2": {
+        "ctrl": 1,
+        "foot_contact": 20,
+        "foot_force": 20,
+        "motor": 1,
+        "state": 1
+      },
+      "negative/prepared/2/3/1|negative/prepared/2/3/2": {
+        "ctrl": 1,
+        "foot_contact": 57,
+        "foot_force": 26,
+        "motor": 1,
+        "state": 1
+      },
+      "negative/reference/0/0/0|negative/prepared/0/0/0": {
+        "ctrl": null,
+        "foot_contact": 390,
+        "foot_force": 20,
+        "motor": 2,
+        "state": 1
+      },
+      "negative/reference/0/0/1|negative/prepared/0/0/1": {
+        "ctrl": 1,
+        "foot_contact": 71,
+        "foot_force": 20,
+        "motor": 1,
+        "state": 1
+      },
+      "negative/reference/0/0/2|negative/prepared/0/0/2": {
+        "ctrl": 1,
+        "foot_contact": 73,
+        "foot_force": 20,
+        "motor": 1,
+        "state": 1
+      },
+      "negative/reference/0/1/0|negative/prepared/0/1/0": {
+        "ctrl": null,
+        "foot_contact": 434,
+        "foot_force": 20,
+        "motor": 2,
+        "state": 1
+      },
+      "negative/reference/0/1/1|negative/prepared/0/1/1": {
+        "ctrl": 1,
+        "foot_contact": 49,
+        "foot_force": 20,
+        "motor": 1,
+        "state": 1
+      },
+      "negative/reference/0/1/2|negative/prepared/0/1/2": {
+        "ctrl": 1,
+        "foot_contact": 49,
+        "foot_force": 20,
+        "motor": 1,
+        "state": 1
+      },
+      "negative/reference/0/2/0|negative/prepared/0/2/0": {
+        "ctrl": null,
+        "foot_contact": 75,
+        "foot_force": 20,
+        "motor": 2,
+        "state": 1
+      },
+      "negative/reference/0/2/1|negative/prepared/0/2/1": {
+        "ctrl": 6,
+        "foot_contact": 21,
+        "foot_force": 21,
+        "motor": 2,
+        "state": 1
+      },
+      "negative/reference/0/2/2|negative/prepared/0/2/2": {
+        "ctrl": 6,
+        "foot_contact": 21,
+        "foot_force": 21,
+        "motor": 2,
+        "state": 1
+      },
+      "negative/reference/0/3/0|negative/prepared/0/3/0": {
+        "ctrl": null,
+        "foot_contact": 20,
+        "foot_force": 20,
+        "motor": 2,
+        "state": 1
+      },
+      "negative/reference/0/3/1|negative/prepared/0/3/1": {
+        "ctrl": 6,
+        "foot_contact": 26,
+        "foot_force": 26,
+        "motor": 2,
+        "state": 1
+      },
+      "negative/reference/0/3/2|negative/prepared/0/3/2": {
+        "ctrl": 6,
+        "foot_contact": 26,
+        "foot_force": 26,
+        "motor": 2,
+        "state": 1
+      },
+      "negative/reference/1/0/0|negative/prepared/1/0/0": {
+        "ctrl": null,
+        "foot_contact": 354,
+        "foot_force": 20,
+        "motor": 2,
+        "state": 1
+      },
+      "negative/reference/1/0/1|negative/prepared/1/0/1": {
+        "ctrl": 1,
+        "foot_contact": 75,
+        "foot_force": 20,
+        "motor": 1,
+        "state": 1
+      },
+      "negative/reference/1/0/2|negative/prepared/1/0/2": {
+        "ctrl": 1,
+        "foot_contact": 74,
+        "foot_force": 20,
+        "motor": 1,
+        "state": 1
+      },
+      "negative/reference/1/1/0|negative/prepared/1/1/0": {
+        "ctrl": null,
+        "foot_contact": 391,
+        "foot_force": 20,
+        "motor": 2,
+        "state": 1
+      },
+      "negative/reference/1/1/1|negative/prepared/1/1/1": {
+        "ctrl": 1,
+        "foot_contact": 49,
+        "foot_force": 20,
+        "motor": 1,
+        "state": 1
+      },
+      "negative/reference/1/1/2|negative/prepared/1/1/2": {
+        "ctrl": 1,
+        "foot_contact": 49,
+        "foot_force": 20,
+        "motor": 1,
+        "state": 1
+      },
+      "negative/reference/1/2/0|negative/prepared/1/2/0": {
+        "ctrl": null,
+        "foot_contact": 87,
+        "foot_force": 20,
+        "motor": 2,
+        "state": 1
+      },
+      "negative/reference/1/2/1|negative/prepared/1/2/1": {
+        "ctrl": 6,
+        "foot_contact": 21,
+        "foot_force": 21,
+        "motor": 2,
+        "state": 1
+      },
+      "negative/reference/1/2/2|negative/prepared/1/2/2": {
+        "ctrl": 6,
+        "foot_contact": 21,
+        "foot_force": 21,
+        "motor": 2,
+        "state": 1
+      },
+      "negative/reference/1/3/0|negative/prepared/1/3/0": {
+        "ctrl": null,
+        "foot_contact": 20,
+        "foot_force": 20,
+        "motor": 2,
+        "state": 1
+      },
+      "negative/reference/1/3/1|negative/prepared/1/3/1": {
+        "ctrl": 6,
+        "foot_contact": 26,
+        "foot_force": 26,
+        "motor": 2,
+        "state": 1
+      },
+      "negative/reference/1/3/2|negative/prepared/1/3/2": {
+        "ctrl": 6,
+        "foot_contact": 26,
+        "foot_force": 26,
+        "motor": 2,
+        "state": 1
+      },
+      "negative/reference/2/0/0|negative/prepared/2/0/0": {
+        "ctrl": null,
+        "foot_contact": 407,
+        "foot_force": 20,
+        "motor": 2,
+        "state": 1
+      },
+      "negative/reference/2/0/1|negative/prepared/2/0/1": {
+        "ctrl": 1,
+        "foot_contact": 72,
+        "foot_force": 20,
+        "motor": 1,
+        "state": 1
+      },
+      "negative/reference/2/0/2|negative/prepared/2/0/2": {
+        "ctrl": 1,
+        "foot_contact": 302,
+        "foot_force": 20,
+        "motor": 1,
+        "state": 1
+      },
+      "negative/reference/2/1/0|negative/prepared/2/1/0": {
+        "ctrl": null,
+        "foot_contact": 440,
+        "foot_force": 20,
+        "motor": 2,
+        "state": 1
+      },
+      "negative/reference/2/1/1|negative/prepared/2/1/1": {
+        "ctrl": 1,
+        "foot_contact": 49,
+        "foot_force": 20,
+        "motor": 1,
+        "state": 1
+      },
+      "negative/reference/2/1/2|negative/prepared/2/1/2": {
+        "ctrl": 1,
+        "foot_contact": 49,
+        "foot_force": 20,
+        "motor": 1,
+        "state": 1
+      },
+      "negative/reference/2/2/0|negative/prepared/2/2/0": {
+        "ctrl": null,
+        "foot_contact": 95,
+        "foot_force": 20,
+        "motor": 2,
+        "state": 1
+      },
+      "negative/reference/2/2/1|negative/prepared/2/2/1": {
+        "ctrl": 6,
+        "foot_contact": 21,
+        "foot_force": 21,
+        "motor": 2,
+        "state": 1
+      },
+      "negative/reference/2/2/2|negative/prepared/2/2/2": {
+        "ctrl": 6,
+        "foot_contact": 21,
+        "foot_force": 21,
+        "motor": 2,
+        "state": 1
+      },
+      "negative/reference/2/3/0|negative/prepared/2/3/0": {
+        "ctrl": null,
+        "foot_contact": 20,
+        "foot_force": 20,
+        "motor": 2,
+        "state": 1
+      },
+      "negative/reference/2/3/1|negative/prepared/2/3/1": {
+        "ctrl": 6,
+        "foot_contact": 26,
+        "foot_force": 26,
+        "motor": 2,
+        "state": 1
+      },
+      "negative/reference/2/3/2|negative/prepared/2/3/2": {
+        "ctrl": 6,
+        "foot_contact": 26,
+        "foot_force": 26,
+        "motor": 2,
+        "state": 1
+      },
+      "positive/prepared/0/0/0|positive/prepared/0/0/2": {
+        "ctrl": 1,
+        "foot_contact": 74,
+        "foot_force": 20,
+        "motor": 1,
+        "state": 1
+      },
+      "positive/prepared/0/0/1|positive/prepared/0/0/2": {
+        "ctrl": 1,
+        "foot_contact": 71,
+        "foot_force": 20,
+        "motor": 1,
+        "state": 1
+      },
+      "positive/prepared/0/1/0|positive/prepared/0/1/2": {
+        "ctrl": 1,
+        "foot_contact": 49,
+        "foot_force": 20,
+        "motor": 1,
+        "state": 1
+      },
+      "positive/prepared/0/1/1|positive/prepared/0/1/2": {
+        "ctrl": 1,
+        "foot_contact": 87,
+        "foot_force": 20,
+        "motor": 1,
+        "state": 1
+      },
+      "positive/prepared/0/2/0|positive/prepared/0/2/2": {
+        "ctrl": 1,
+        "foot_contact": 20,
+        "foot_force": 20,
+        "motor": 1,
+        "state": 1
+      },
+      "positive/prepared/0/2/1|positive/prepared/0/2/2": {
+        "ctrl": 1,
+        "foot_contact": 43,
+        "foot_force": 23,
+        "motor": 1,
+        "state": 1
+      },
+      "positive/prepared/0/3/0|positive/prepared/0/3/2": {
+        "ctrl": 1,
+        "foot_contact": 20,
+        "foot_force": 20,
+        "motor": 1,
+        "state": 1
+      },
+      "positive/prepared/0/3/1|positive/prepared/0/3/2": {
+        "ctrl": 1,
+        "foot_contact": 37,
+        "foot_force": 26,
+        "motor": 1,
+        "state": 1
+      },
+      "positive/prepared/1/0/0|positive/prepared/1/0/2": {
+        "ctrl": 1,
+        "foot_contact": 77,
+        "foot_force": 20,
+        "motor": 1,
+        "state": 1
+      },
+      "positive/prepared/1/0/1|positive/prepared/1/0/2": {
+        "ctrl": 1,
+        "foot_contact": 72,
+        "foot_force": 20,
+        "motor": 1,
+        "state": 1
+      },
+      "positive/prepared/1/1/0|positive/prepared/1/1/2": {
+        "ctrl": 1,
+        "foot_contact": 49,
+        "foot_force": 20,
+        "motor": 1,
+        "state": 1
+      },
+      "positive/prepared/1/1/1|positive/prepared/1/1/2": {
+        "ctrl": 1,
+        "foot_contact": 89,
+        "foot_force": 20,
+        "motor": 1,
+        "state": 1
+      },
+      "positive/prepared/1/2/0|positive/prepared/1/2/2": {
+        "ctrl": 1,
+        "foot_contact": 20,
+        "foot_force": 20,
+        "motor": 1,
+        "state": 1
+      },
+      "positive/prepared/1/2/1|positive/prepared/1/2/2": {
+        "ctrl": 1,
+        "foot_contact": 43,
+        "foot_force": 23,
+        "motor": 1,
+        "state": 1
+      },
+      "positive/prepared/1/3/0|positive/prepared/1/3/2": {
+        "ctrl": 1,
+        "foot_contact": 20,
+        "foot_force": 20,
+        "motor": 1,
+        "state": 1
+      },
+      "positive/prepared/1/3/1|positive/prepared/1/3/2": {
+        "ctrl": 1,
+        "foot_contact": 55,
+        "foot_force": 26,
+        "motor": 1,
+        "state": 1
+      },
+      "positive/prepared/2/0/0|positive/prepared/2/0/2": {
+        "ctrl": 1,
+        "foot_contact": 77,
+        "foot_force": 20,
+        "motor": 1,
+        "state": 1
+      },
+      "positive/prepared/2/0/1|positive/prepared/2/0/2": {
+        "ctrl": 1,
+        "foot_contact": 72,
+        "foot_force": 20,
+        "motor": 1,
+        "state": 1
+      },
+      "positive/prepared/2/1/0|positive/prepared/2/1/2": {
+        "ctrl": 1,
+        "foot_contact": 49,
+        "foot_force": 20,
+        "motor": 1,
+        "state": 1
+      },
+      "positive/prepared/2/1/1|positive/prepared/2/1/2": {
+        "ctrl": 1,
+        "foot_contact": 88,
+        "foot_force": 20,
+        "motor": 1,
+        "state": 1
+      },
+      "positive/prepared/2/2/0|positive/prepared/2/2/2": {
+        "ctrl": 1,
+        "foot_contact": 20,
+        "foot_force": 20,
+        "motor": 1,
+        "state": 1
+      },
+      "positive/prepared/2/2/1|positive/prepared/2/2/2": {
+        "ctrl": 1,
+        "foot_contact": 69,
+        "foot_force": 23,
+        "motor": 1,
+        "state": 1
+      },
+      "positive/prepared/2/3/0|positive/prepared/2/3/2": {
+        "ctrl": 1,
+        "foot_contact": 20,
+        "foot_force": 20,
+        "motor": 1,
+        "state": 1
+      },
+      "positive/prepared/2/3/1|positive/prepared/2/3/2": {
+        "ctrl": 1,
+        "foot_contact": 57,
+        "foot_force": 26,
+        "motor": 1,
+        "state": 1
+      },
+      "positive/reference/0/0/0|positive/prepared/0/0/0": {
+        "ctrl": null,
+        "foot_contact": 390,
+        "foot_force": 20,
+        "motor": 2,
+        "state": 1
+      },
+      "positive/reference/0/0/1|positive/prepared/0/0/1": {
+        "ctrl": 1,
+        "foot_contact": 71,
+        "foot_force": 20,
+        "motor": 1,
+        "state": 1
+      },
+      "positive/reference/0/0/2|positive/prepared/0/0/2": {
+        "ctrl": 1,
+        "foot_contact": 73,
+        "foot_force": 20,
+        "motor": 1,
+        "state": 1
+      },
+      "positive/reference/0/1/0|positive/prepared/0/1/0": {
+        "ctrl": null,
+        "foot_contact": 434,
+        "foot_force": 20,
+        "motor": 2,
+        "state": 1
+      },
+      "positive/reference/0/1/1|positive/prepared/0/1/1": {
+        "ctrl": 1,
+        "foot_contact": 49,
+        "foot_force": 20,
+        "motor": 1,
+        "state": 1
+      },
+      "positive/reference/0/1/2|positive/prepared/0/1/2": {
+        "ctrl": 1,
+        "foot_contact": 49,
+        "foot_force": 20,
+        "motor": 1,
+        "state": 1
+      },
+      "positive/reference/0/2/0|positive/prepared/0/2/0": {
+        "ctrl": null,
+        "foot_contact": 75,
+        "foot_force": 20,
+        "motor": 2,
+        "state": 1
+      },
+      "positive/reference/0/2/1|positive/prepared/0/2/1": {
+        "ctrl": 6,
+        "foot_contact": 21,
+        "foot_force": 21,
+        "motor": 2,
+        "state": 1
+      },
+      "positive/reference/0/2/2|positive/prepared/0/2/2": {
+        "ctrl": 6,
+        "foot_contact": 21,
+        "foot_force": 21,
+        "motor": 2,
+        "state": 1
+      },
+      "positive/reference/0/3/0|positive/prepared/0/3/0": {
+        "ctrl": null,
+        "foot_contact": 20,
+        "foot_force": 20,
+        "motor": 2,
+        "state": 1
+      },
+      "positive/reference/0/3/1|positive/prepared/0/3/1": {
+        "ctrl": 6,
+        "foot_contact": 26,
+        "foot_force": 26,
+        "motor": 2,
+        "state": 1
+      },
+      "positive/reference/0/3/2|positive/prepared/0/3/2": {
+        "ctrl": 6,
+        "foot_contact": 26,
+        "foot_force": 26,
+        "motor": 2,
+        "state": 1
+      },
+      "positive/reference/1/0/0|positive/prepared/1/0/0": {
+        "ctrl": null,
+        "foot_contact": 354,
+        "foot_force": 20,
+        "motor": 2,
+        "state": 1
+      },
+      "positive/reference/1/0/1|positive/prepared/1/0/1": {
+        "ctrl": 1,
+        "foot_contact": 75,
+        "foot_force": 20,
+        "motor": 1,
+        "state": 1
+      },
+      "positive/reference/1/0/2|positive/prepared/1/0/2": {
+        "ctrl": 1,
+        "foot_contact": 74,
+        "foot_force": 20,
+        "motor": 1,
+        "state": 1
+      },
+      "positive/reference/1/1/0|positive/prepared/1/1/0": {
+        "ctrl": null,
+        "foot_contact": 391,
+        "foot_force": 20,
+        "motor": 2,
+        "state": 1
+      },
+      "positive/reference/1/1/1|positive/prepared/1/1/1": {
+        "ctrl": 1,
+        "foot_contact": 49,
+        "foot_force": 20,
+        "motor": 1,
+        "state": 1
+      },
+      "positive/reference/1/1/2|positive/prepared/1/1/2": {
+        "ctrl": 1,
+        "foot_contact": 49,
+        "foot_force": 20,
+        "motor": 1,
+        "state": 1
+      },
+      "positive/reference/1/2/0|positive/prepared/1/2/0": {
+        "ctrl": null,
+        "foot_contact": 87,
+        "foot_force": 20,
+        "motor": 2,
+        "state": 1
+      },
+      "positive/reference/1/2/1|positive/prepared/1/2/1": {
+        "ctrl": 6,
+        "foot_contact": 21,
+        "foot_force": 21,
+        "motor": 2,
+        "state": 1
+      },
+      "positive/reference/1/2/2|positive/prepared/1/2/2": {
+        "ctrl": 6,
+        "foot_contact": 21,
+        "foot_force": 21,
+        "motor": 2,
+        "state": 1
+      },
+      "positive/reference/1/3/0|positive/prepared/1/3/0": {
+        "ctrl": null,
+        "foot_contact": 20,
+        "foot_force": 20,
+        "motor": 2,
+        "state": 1
+      },
+      "positive/reference/1/3/1|positive/prepared/1/3/1": {
+        "ctrl": 6,
+        "foot_contact": 26,
+        "foot_force": 26,
+        "motor": 2,
+        "state": 1
+      },
+      "positive/reference/1/3/2|positive/prepared/1/3/2": {
+        "ctrl": 6,
+        "foot_contact": 26,
+        "foot_force": 26,
+        "motor": 2,
+        "state": 1
+      },
+      "positive/reference/2/0/0|positive/prepared/2/0/0": {
+        "ctrl": null,
+        "foot_contact": 407,
+        "foot_force": 20,
+        "motor": 2,
+        "state": 1
+      },
+      "positive/reference/2/0/1|positive/prepared/2/0/1": {
+        "ctrl": 1,
+        "foot_contact": 72,
+        "foot_force": 20,
+        "motor": 1,
+        "state": 1
+      },
+      "positive/reference/2/0/2|positive/prepared/2/0/2": {
+        "ctrl": 1,
+        "foot_contact": 302,
+        "foot_force": 20,
+        "motor": 1,
+        "state": 1
+      },
+      "positive/reference/2/1/0|positive/prepared/2/1/0": {
+        "ctrl": null,
+        "foot_contact": 440,
+        "foot_force": 20,
+        "motor": 2,
+        "state": 1
+      },
+      "positive/reference/2/1/1|positive/prepared/2/1/1": {
+        "ctrl": 1,
+        "foot_contact": 49,
+        "foot_force": 20,
+        "motor": 1,
+        "state": 1
+      },
+      "positive/reference/2/1/2|positive/prepared/2/1/2": {
+        "ctrl": 1,
+        "foot_contact": 49,
+        "foot_force": 20,
+        "motor": 1,
+        "state": 1
+      },
+      "positive/reference/2/2/0|positive/prepared/2/2/0": {
+        "ctrl": null,
+        "foot_contact": 95,
+        "foot_force": 20,
+        "motor": 2,
+        "state": 1
+      },
+      "positive/reference/2/2/1|positive/prepared/2/2/1": {
+        "ctrl": 6,
+        "foot_contact": 21,
+        "foot_force": 21,
+        "motor": 2,
+        "state": 1
+      },
+      "positive/reference/2/2/2|positive/prepared/2/2/2": {
+        "ctrl": 6,
+        "foot_contact": 21,
+        "foot_force": 21,
+        "motor": 2,
+        "state": 1
+      },
+      "positive/reference/2/3/0|positive/prepared/2/3/0": {
+        "ctrl": null,
+        "foot_contact": 20,
+        "foot_force": 20,
+        "motor": 2,
+        "state": 1
+      },
+      "positive/reference/2/3/1|positive/prepared/2/3/1": {
+        "ctrl": 6,
+        "foot_contact": 26,
+        "foot_force": 26,
+        "motor": 2,
+        "state": 1
+      },
+      "positive/reference/2/3/2|positive/prepared/2/3/2": {
+        "ctrl": 6,
+        "foot_contact": 26,
+        "foot_force": 26,
+        "motor": 2,
+        "state": 1
+      }
+    },
+    "controller_rows": 69120,
+    "events": {
+      "negative/prepared/0/0/0": {
+        "breaks": {},
+        "clean": true,
+        "closest": 397,
+        "crossing": 991,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": 390,
+        "first_broken": null,
+        "first_hold": null,
+        "foot": 20,
+        "gap": null,
+        "loaded": 30,
+        "release": null,
+        "release_solve": null,
+        "torso": null,
+        "torso_force": null,
+        "upper": null,
+        "violations": 1410
+      },
+      "negative/prepared/0/0/1": {
+        "breaks": {},
+        "clean": true,
+        "closest": 224,
+        "crossing": null,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": null,
+        "first_hold": null,
+        "foot": 20,
+        "gap": 408,
+        "loaded": 30,
+        "release": null,
+        "release_solve": null,
+        "torso": 571,
+        "torso_force": 571,
+        "upper": 433,
+        "violations": 0
+      },
+      "negative/prepared/0/0/2": {
+        "breaks": {},
+        "clean": true,
+        "closest": 2400,
+        "crossing": null,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": 719,
+        "first_broken": null,
+        "first_hold": null,
+        "foot": 20,
+        "gap": null,
+        "loaded": 30,
+        "release": 72,
+        "release_solve": 361,
+        "torso": null,
+        "torso_force": null,
+        "upper": null,
+        "violations": 0
+      },
+      "negative/prepared/0/1/0": {
+        "breaks": {},
+        "clean": true,
+        "closest": 443,
+        "crossing": 1392,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": 434,
+        "first_broken": null,
+        "first_hold": null,
+        "foot": 20,
+        "gap": null,
+        "loaded": 30,
+        "release": null,
+        "release_solve": null,
+        "torso": null,
+        "torso_force": null,
+        "upper": null,
+        "violations": 1009
+      },
+      "negative/prepared/0/1/1": {
+        "breaks": {
+          "gap": 49
+        },
+        "clean": false,
+        "closest": 198,
+        "crossing": null,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": 49,
+        "first_hold": null,
+        "foot": 20,
+        "gap": 49,
+        "loaded": 29,
+        "release": null,
+        "release_solve": null,
+        "torso": 481,
+        "torso_force": 481,
+        "upper": 344,
+        "violations": 0
+      },
+      "negative/prepared/0/1/2": {
+        "breaks": {
+          "gap": 49
+        },
+        "clean": false,
+        "closest": 194,
+        "crossing": null,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": 49,
+        "first_hold": null,
+        "foot": 20,
+        "gap": 49,
+        "loaded": 29,
+        "release": 72,
+        "release_solve": 361,
+        "torso": 526,
+        "torso_force": 526,
+        "upper": 409,
+        "violations": 0
+      },
+      "negative/prepared/0/2/0": {
+        "breaks": {},
+        "clean": true,
+        "closest": 520,
+        "crossing": 2028,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": 510,
+        "first_broken": null,
+        "first_hold": null,
+        "foot": 20,
+        "gap": null,
+        "loaded": 30,
+        "release": null,
+        "release_solve": null,
+        "torso": null,
+        "torso_force": null,
+        "upper": null,
+        "violations": 373
+      },
+      "negative/prepared/0/2/1": {
+        "breaks": {
+          "gap": 45
+        },
+        "clean": false,
+        "closest": 214,
+        "crossing": null,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": 45,
+        "first_hold": null,
+        "foot": 23,
+        "gap": 45,
+        "loaded": 22,
+        "release": null,
+        "release_solve": null,
+        "torso": 472,
+        "torso_force": 472,
+        "upper": 279,
+        "violations": 0
+      },
+      "negative/prepared/0/2/2": {
+        "breaks": {
+          "gap": 45
+        },
+        "clean": false,
+        "closest": 233,
+        "crossing": null,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": 45,
+        "first_hold": null,
+        "foot": 23,
+        "gap": 45,
+        "loaded": 22,
+        "release": 72,
+        "release_solve": 361,
+        "torso": 482,
+        "torso_force": 482,
+        "upper": 332,
+        "violations": 0
+      },
+      "negative/prepared/0/3/0": {
+        "breaks": {},
+        "clean": true,
+        "closest": 87,
+        "crossing": null,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": null,
+        "first_hold": null,
+        "foot": 20,
+        "gap": 80,
+        "loaded": 30,
+        "release": null,
+        "release_solve": null,
+        "torso": 75,
+        "torso_force": 75,
+        "upper": null,
+        "violations": 0
+      },
+      "negative/prepared/0/3/1": {
+        "breaks": {
+          "gap": 38
+        },
+        "clean": false,
+        "closest": 71,
+        "crossing": null,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": 38,
+        "first_hold": null,
+        "foot": 26,
+        "gap": 38,
+        "loaded": 12,
+        "release": null,
+        "release_solve": null,
+        "torso": 69,
+        "torso_force": 69,
+        "upper": null,
+        "violations": 0
+      },
+      "negative/prepared/0/3/2": {
+        "breaks": {
+          "gap": 37
+        },
+        "clean": false,
+        "closest": 71,
+        "crossing": null,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": 37,
+        "first_hold": null,
+        "foot": 26,
+        "gap": 37,
+        "loaded": 11,
+        "release": 72,
+        "release_solve": 361,
+        "torso": 69,
+        "torso_force": 69,
+        "upper": null,
+        "violations": 0
+      },
+      "negative/prepared/1/0/0": {
+        "breaks": {},
+        "clean": true,
+        "closest": 414,
+        "crossing": 1051,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": 407,
+        "first_broken": null,
+        "first_hold": null,
+        "foot": 20,
+        "gap": null,
+        "loaded": 30,
+        "release": null,
+        "release_solve": null,
+        "torso": null,
+        "torso_force": null,
+        "upper": null,
+        "violations": 1350
+      },
+      "negative/prepared/1/0/1": {
+        "breaks": {},
+        "clean": true,
+        "closest": 203,
+        "crossing": null,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": null,
+        "first_hold": null,
+        "foot": 20,
+        "gap": 125,
+        "loaded": 30,
+        "release": null,
+        "release_solve": null,
+        "torso": 458,
+        "torso_force": 458,
+        "upper": 371,
+        "violations": 0
+      },
+      "negative/prepared/1/0/2": {
+        "breaks": {},
+        "clean": true,
+        "closest": 243,
+        "crossing": null,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": null,
+        "first_hold": null,
+        "foot": 20,
+        "gap": 459,
+        "loaded": 30,
+        "release": 72,
+        "release_solve": 361,
+        "torso": 565,
+        "torso_force": 565,
+        "upper": 485,
+        "violations": 0
+      },
+      "negative/prepared/1/1/0": {
+        "breaks": {},
+        "clean": true,
+        "closest": 400,
+        "crossing": 1462,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": 391,
+        "first_broken": null,
+        "first_hold": null,
+        "foot": 20,
+        "gap": null,
+        "loaded": 30,
+        "release": null,
+        "release_solve": null,
+        "torso": null,
+        "torso_force": null,
+        "upper": null,
+        "violations": 939
+      },
+      "negative/prepared/1/1/1": {
+        "breaks": {
+          "gap": 49
+        },
+        "clean": false,
+        "closest": 188,
+        "crossing": null,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": 49,
+        "first_hold": null,
+        "foot": 20,
+        "gap": 49,
+        "loaded": 29,
+        "release": null,
+        "release_solve": null,
+        "torso": 420,
+        "torso_force": 420,
+        "upper": 330,
+        "violations": 0
+      },
+      "negative/prepared/1/1/2": {
+        "breaks": {
+          "gap": 49
+        },
+        "clean": false,
+        "closest": 179,
+        "crossing": null,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": 49,
+        "first_hold": null,
+        "foot": 20,
+        "gap": 49,
+        "loaded": 29,
+        "release": 72,
+        "release_solve": 361,
+        "torso": 453,
+        "torso_force": 453,
+        "upper": 382,
+        "violations": 0
+      },
+      "negative/prepared/1/2/0": {
+        "breaks": {},
+        "clean": true,
+        "closest": 367,
+        "crossing": 1783,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": 358,
+        "first_broken": null,
+        "first_hold": null,
+        "foot": 20,
+        "gap": null,
+        "loaded": 30,
+        "release": null,
+        "release_solve": null,
+        "torso": null,
+        "torso_force": null,
+        "upper": null,
+        "violations": 618
+      },
+      "negative/prepared/1/2/1": {
+        "breaks": {
+          "gap": 44
+        },
+        "clean": false,
+        "closest": 262,
+        "crossing": null,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": 44,
+        "first_hold": null,
+        "foot": 23,
+        "gap": 44,
+        "loaded": 21,
+        "release": null,
+        "release_solve": null,
+        "torso": 491,
+        "torso_force": 491,
+        "upper": 392,
+        "violations": 0
+      },
+      "negative/prepared/1/2/2": {
+        "breaks": {
+          "gap": 43
+        },
+        "clean": false,
+        "closest": 2400,
+        "crossing": null,
+        "dwell": 1380,
+        "eligible": true,
+        "first_all": 544,
+        "first_broken": 43,
+        "first_hold": 1320,
+        "foot": 23,
+        "gap": 43,
+        "loaded": 20,
+        "release": 72,
+        "release_solve": 361,
+        "torso": null,
+        "torso_force": null,
+        "upper": null,
+        "violations": 0
+      },
+      "negative/prepared/1/3/0": {
+        "breaks": {},
+        "clean": true,
+        "closest": 106,
+        "crossing": null,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": null,
+        "first_hold": null,
+        "foot": 20,
+        "gap": 93,
+        "loaded": 30,
+        "release": null,
+        "release_solve": null,
+        "torso": 90,
+        "torso_force": 90,
+        "upper": null,
+        "violations": 0
+      },
+      "negative/prepared/1/3/1": {
+        "breaks": {
+          "gap": 37
+        },
+        "clean": false,
+        "closest": 81,
+        "crossing": null,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": 37,
+        "first_hold": null,
+        "foot": 26,
+        "gap": 37,
+        "loaded": 11,
+        "release": null,
+        "release_solve": null,
+        "torso": 80,
+        "torso_force": 80,
+        "upper": null,
+        "violations": 0
+      },
+      "negative/prepared/1/3/2": {
+        "breaks": {
+          "gap": 37
+        },
+        "clean": false,
+        "closest": 83,
+        "crossing": null,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": 37,
+        "first_hold": null,
+        "foot": 26,
+        "gap": 37,
+        "loaded": 12,
+        "release": 72,
+        "release_solve": 361,
+        "torso": 80,
+        "torso_force": 80,
+        "upper": null,
+        "violations": 0
+      },
+      "negative/prepared/2/0/0": {
+        "breaks": {},
+        "clean": true,
+        "closest": 415,
+        "crossing": 1025,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": 407,
+        "first_broken": null,
+        "first_hold": null,
+        "foot": 20,
+        "gap": null,
+        "loaded": 30,
+        "release": null,
+        "release_solve": null,
+        "torso": null,
+        "torso_force": null,
+        "upper": null,
+        "violations": 1376
+      },
+      "negative/prepared/2/0/1": {
+        "breaks": {},
+        "clean": true,
+        "closest": 225,
+        "crossing": null,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": null,
+        "first_hold": null,
+        "foot": 20,
+        "gap": 72,
+        "loaded": 30,
+        "release": null,
+        "release_solve": null,
+        "torso": 488,
+        "torso_force": 488,
+        "upper": 423,
+        "violations": 0
+      },
+      "negative/prepared/2/0/2": {
+        "breaks": {},
+        "clean": true,
+        "closest": 505,
+        "crossing": null,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": null,
+        "first_hold": null,
+        "foot": 20,
+        "gap": 423,
+        "loaded": 30,
+        "release": 72,
+        "release_solve": 361,
+        "torso": 826,
+        "torso_force": 826,
+        "upper": 754,
+        "violations": 0
+      },
+      "negative/prepared/2/1/0": {
+        "breaks": {},
+        "clean": true,
+        "closest": 450,
+        "crossing": 1433,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": 440,
+        "first_broken": null,
+        "first_hold": null,
+        "foot": 20,
+        "gap": null,
+        "loaded": 30,
+        "release": null,
+        "release_solve": null,
+        "torso": null,
+        "torso_force": null,
+        "upper": null,
+        "violations": 968
+      },
+      "negative/prepared/2/1/1": {
+        "breaks": {
+          "gap": 49
+        },
+        "clean": false,
+        "closest": 197,
+        "crossing": null,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": 49,
+        "first_hold": null,
+        "foot": 20,
+        "gap": 49,
+        "loaded": 29,
+        "release": null,
+        "release_solve": null,
+        "torso": 421,
+        "torso_force": 421,
+        "upper": 345,
+        "violations": 0
+      },
+      "negative/prepared/2/1/2": {
+        "breaks": {
+          "gap": 49
+        },
+        "clean": false,
+        "closest": 190,
+        "crossing": null,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": 49,
+        "first_hold": null,
+        "foot": 20,
+        "gap": 49,
+        "loaded": 29,
+        "release": 72,
+        "release_solve": 361,
+        "torso": 479,
+        "torso_force": 479,
+        "upper": 422,
+        "violations": 0
+      },
+      "negative/prepared/2/2/0": {
+        "breaks": {},
+        "clean": true,
+        "closest": 481,
+        "crossing": 1966,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": 472,
+        "first_broken": null,
+        "first_hold": null,
+        "foot": 20,
+        "gap": 457,
+        "loaded": 30,
+        "release": null,
+        "release_solve": null,
+        "torso": null,
+        "torso_force": null,
+        "upper": null,
+        "violations": 435
+      },
+      "negative/prepared/2/2/1": {
+        "breaks": {
+          "gap": 44
+        },
+        "clean": false,
+        "closest": 224,
+        "crossing": null,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": 44,
+        "first_hold": null,
+        "foot": 23,
+        "gap": 44,
+        "loaded": 21,
+        "release": null,
+        "release_solve": null,
+        "torso": 407,
+        "torso_force": 407,
+        "upper": 299,
+        "violations": 0
+      },
+      "negative/prepared/2/2/2": {
+        "breaks": {
+          "gap": 44
+        },
+        "clean": false,
+        "closest": 258,
+        "crossing": null,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": 44,
+        "first_hold": null,
+        "foot": 23,
+        "gap": 44,
+        "loaded": 21,
+        "release": 72,
+        "release_solve": 361,
+        "torso": 488,
+        "torso_force": 488,
+        "upper": 419,
+        "violations": 0
+      },
+      "negative/prepared/2/3/0": {
+        "breaks": {},
+        "clean": true,
+        "closest": 91,
+        "crossing": null,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": null,
+        "first_hold": null,
+        "foot": 20,
+        "gap": 89,
+        "loaded": 30,
+        "release": null,
+        "release_solve": null,
+        "torso": 81,
+        "torso_force": 81,
+        "upper": null,
+        "violations": 0
+      },
+      "negative/prepared/2/3/1": {
+        "breaks": {
+          "gap": 36
+        },
+        "clean": false,
+        "closest": 76,
+        "crossing": null,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": 36,
+        "first_hold": null,
+        "foot": 26,
+        "gap": 36,
+        "loaded": 10,
+        "release": null,
+        "release_solve": null,
+        "torso": 75,
+        "torso_force": 75,
+        "upper": null,
+        "violations": 0
+      },
+      "negative/prepared/2/3/2": {
+        "breaks": {
+          "gap": 36
+        },
+        "clean": false,
+        "closest": 78,
+        "crossing": null,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": 36,
+        "first_hold": null,
+        "foot": 26,
+        "gap": 36,
+        "loaded": 10,
+        "release": 72,
+        "release_solve": 361,
+        "torso": 75,
+        "torso_force": 75,
+        "upper": null,
+        "violations": 0
+      },
+      "negative/reference/0/0/0": {
+        "breaks": {
+          "lever": 49,
+          "moment": 49
+        },
+        "clean": false,
+        "closest": 1,
+        "crossing": 1370,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": 49,
+        "first_hold": null,
+        "foot": 20,
+        "gap": 398,
+        "loaded": 30,
+        "release": null,
+        "release_solve": null,
+        "torso": 423,
+        "torso_force": 423,
+        "upper": 395,
+        "violations": 1031
+      },
+      "negative/reference/0/0/1": {
+        "breaks": {
+          "lever": 49
+        },
+        "clean": false,
+        "closest": 139,
+        "crossing": null,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": 49,
+        "first_hold": null,
+        "foot": 20,
+        "gap": 146,
+        "loaded": 30,
+        "release": null,
+        "release_solve": null,
+        "torso": 403,
+        "torso_force": 403,
+        "upper": 265,
+        "violations": 0
+      },
+      "negative/reference/0/0/2": {
+        "breaks": {
+          "lever": 49
+        },
+        "clean": false,
+        "closest": 93,
+        "crossing": null,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": 49,
+        "first_hold": null,
+        "foot": 20,
+        "gap": 275,
+        "loaded": 30,
+        "release": 72,
+        "release_solve": 361,
+        "torso": 387,
+        "torso_force": 387,
+        "upper": 275,
+        "violations": 0
+      },
+      "negative/reference/0/1/0": {
+        "breaks": {
+          "lever": 49,
+          "moment": 49
+        },
+        "clean": false,
+        "closest": 1,
+        "crossing": null,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": 49,
+        "first_hold": null,
+        "foot": 20,
+        "gap": null,
+        "loaded": 30,
+        "release": null,
+        "release_solve": null,
+        "torso": null,
+        "torso_force": null,
+        "upper": null,
+        "violations": 0
+      },
+      "negative/reference/0/1/1": {
+        "breaks": {
+          "lever": 49
+        },
+        "clean": false,
+        "closest": 171,
+        "crossing": null,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": 49,
+        "first_hold": null,
+        "foot": 20,
+        "gap": 63,
+        "loaded": 30,
+        "release": null,
+        "release_solve": null,
+        "torso": 425,
+        "torso_force": 425,
+        "upper": 287,
+        "violations": 0
+      },
+      "negative/reference/0/1/2": {
+        "breaks": {
+          "lever": 49
+        },
+        "clean": false,
+        "closest": 129,
+        "crossing": null,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": 49,
+        "first_hold": null,
+        "foot": 20,
+        "gap": 63,
+        "loaded": 30,
+        "release": 72,
+        "release_solve": 361,
+        "torso": 439,
+        "torso_force": 439,
+        "upper": 313,
+        "violations": 0
+      },
+      "negative/reference/0/2/0": {
+        "breaks": {
+          "lever": 49,
+          "moment": 49
+        },
+        "clean": false,
+        "closest": 1,
+        "crossing": null,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": 49,
+        "first_hold": null,
+        "foot": 20,
+        "gap": 68,
+        "loaded": 30,
+        "release": null,
+        "release_solve": null,
+        "torso": 152,
+        "torso_force": 152,
+        "upper": 24,
+        "violations": 0
+      },
+      "negative/reference/0/2/1": {
+        "breaks": {
+          "gap": 45,
+          "lever": 50,
+          "moment": 50
+        },
+        "clean": false,
+        "closest": 22,
+        "crossing": null,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": 45,
+        "first_hold": null,
+        "foot": 21,
+        "gap": 45,
+        "loaded": 24,
+        "release": null,
+        "release_solve": null,
+        "torso": 159,
+        "torso_force": 159,
+        "upper": 22,
+        "violations": 0
+      },
+      "negative/reference/0/2/2": {
+        "breaks": {
+          "gap": 45,
+          "lever": 50,
+          "moment": 50
+        },
+        "clean": false,
+        "closest": 22,
+        "crossing": null,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": 45,
+        "first_hold": null,
+        "foot": 21,
+        "gap": 45,
+        "loaded": 24,
+        "release": 72,
+        "release_solve": 361,
+        "torso": 161,
+        "torso_force": 161,
+        "upper": 22,
+        "violations": 0
+      },
+      "negative/reference/0/3/0": {
+        "breaks": {
+          "torso": 20
+        },
+        "clean": false,
+        "closest": 1,
+        "crossing": null,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": 20,
+        "first_hold": null,
+        "foot": 993,
+        "gap": null,
+        "loaded": 30,
+        "release": null,
+        "release_solve": null,
+        "torso": 20,
+        "torso_force": 20,
+        "upper": null,
+        "violations": 0
+      },
+      "negative/reference/0/3/1": {
+        "breaks": {
+          "torso": 20,
+          "unloaded": 2400
+        },
+        "clean": false,
+        "closest": 1,
+        "crossing": null,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": 20,
+        "first_hold": null,
+        "foot": null,
+        "gap": null,
+        "loaded": 0,
+        "release": null,
+        "release_solve": null,
+        "torso": 20,
+        "torso_force": 20,
+        "upper": null,
+        "violations": 0
+      },
+      "negative/reference/0/3/2": {
+        "breaks": {
+          "torso": 20,
+          "unloaded": 2400
+        },
+        "clean": false,
+        "closest": 1,
+        "crossing": null,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": 20,
+        "first_hold": null,
+        "foot": null,
+        "gap": null,
+        "loaded": 0,
+        "release": 72,
+        "release_solve": 361,
+        "torso": 20,
+        "torso_force": 20,
+        "upper": null,
+        "violations": 0
+      },
+      "negative/reference/1/0/0": {
+        "breaks": {
+          "lever": 49,
+          "moment": 49
+        },
+        "clean": false,
+        "closest": 1,
+        "crossing": 1528,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": 49,
+        "first_hold": null,
+        "foot": 20,
+        "gap": 351,
+        "loaded": 30,
+        "release": null,
+        "release_solve": null,
+        "torso": 351,
+        "torso_force": 351,
+        "upper": null,
+        "violations": 873
+      },
+      "negative/reference/1/0/1": {
+        "breaks": {
+          "lever": 49
+        },
+        "clean": false,
+        "closest": 131,
+        "crossing": null,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": 49,
+        "first_hold": null,
+        "foot": 20,
+        "gap": 211,
+        "loaded": 30,
+        "release": null,
+        "release_solve": null,
+        "torso": 336,
+        "torso_force": 336,
+        "upper": 245,
+        "violations": 0
+      },
+      "negative/reference/1/0/2": {
+        "breaks": {
+          "lever": 49
+        },
+        "clean": false,
+        "closest": 87,
+        "crossing": null,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": 49,
+        "first_hold": null,
+        "foot": 20,
+        "gap": 250,
+        "loaded": 30,
+        "release": 72,
+        "release_solve": 361,
+        "torso": 319,
+        "torso_force": 319,
+        "upper": 250,
+        "violations": 0
+      },
+      "negative/reference/1/1/0": {
+        "breaks": {
+          "lever": 49,
+          "moment": 49
+        },
+        "clean": false,
+        "closest": 1,
+        "crossing": null,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": 49,
+        "first_hold": null,
+        "foot": 20,
+        "gap": null,
+        "loaded": 30,
+        "release": null,
+        "release_solve": null,
+        "torso": null,
+        "torso_force": null,
+        "upper": null,
+        "violations": 0
+      },
+      "negative/reference/1/1/1": {
+        "breaks": {
+          "lever": 49
+        },
+        "clean": false,
+        "closest": 154,
+        "crossing": null,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": 49,
+        "first_hold": null,
+        "foot": 20,
+        "gap": 63,
+        "loaded": 30,
+        "release": null,
+        "release_solve": null,
+        "torso": 363,
+        "torso_force": 363,
+        "upper": 269,
+        "violations": 0
+      },
+      "negative/reference/1/1/2": {
+        "breaks": {
+          "lever": 49
+        },
+        "clean": false,
+        "closest": 119,
+        "crossing": null,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": 49,
+        "first_hold": null,
+        "foot": 20,
+        "gap": 63,
+        "loaded": 30,
+        "release": 72,
+        "release_solve": 361,
+        "torso": 375,
+        "torso_force": 375,
+        "upper": 291,
+        "violations": 0
+      },
+      "negative/reference/1/2/0": {
+        "breaks": {
+          "lever": 49,
+          "moment": 49
+        },
+        "clean": false,
+        "closest": 1,
+        "crossing": null,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": 49,
+        "first_hold": null,
+        "foot": 20,
+        "gap": 81,
+        "loaded": 30,
+        "release": null,
+        "release_solve": null,
+        "torso": 88,
+        "torso_force": 88,
+        "upper": 47,
+        "violations": 0
+      },
+      "negative/reference/1/2/1": {
+        "breaks": {
+          "gap": 48,
+          "lever": 50,
+          "moment": 50
+        },
+        "clean": false,
+        "closest": 24,
+        "crossing": null,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": 48,
+        "first_hold": null,
+        "foot": 21,
+        "gap": 48,
+        "loaded": 27,
+        "release": null,
+        "release_solve": null,
+        "torso": 93,
+        "torso_force": 93,
+        "upper": 25,
+        "violations": 0
+      },
+      "negative/reference/1/2/2": {
+        "breaks": {
+          "gap": 48,
+          "lever": 50,
+          "moment": 50
+        },
+        "clean": false,
+        "closest": 24,
+        "crossing": null,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": 48,
+        "first_hold": null,
+        "foot": 21,
+        "gap": 48,
+        "loaded": 27,
+        "release": 72,
+        "release_solve": 361,
+        "torso": 93,
+        "torso_force": 93,
+        "upper": 25,
+        "violations": 0
+      },
+      "negative/reference/1/3/0": {
+        "breaks": {
+          "torso": 20
+        },
+        "clean": false,
+        "closest": 1,
+        "crossing": null,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": 20,
+        "first_hold": null,
+        "foot": 966,
+        "gap": null,
+        "loaded": 30,
+        "release": null,
+        "release_solve": null,
+        "torso": 20,
+        "torso_force": 20,
+        "upper": null,
+        "violations": 0
+      },
+      "negative/reference/1/3/1": {
+        "breaks": {
+          "torso": 20,
+          "unloaded": 2400
+        },
+        "clean": false,
+        "closest": 1,
+        "crossing": null,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": 20,
+        "first_hold": null,
+        "foot": null,
+        "gap": null,
+        "loaded": 0,
+        "release": null,
+        "release_solve": null,
+        "torso": 20,
+        "torso_force": 20,
+        "upper": null,
+        "violations": 0
+      },
+      "negative/reference/1/3/2": {
+        "breaks": {
+          "torso": 20,
+          "unloaded": 2400
+        },
+        "clean": false,
+        "closest": 1,
+        "crossing": null,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": 20,
+        "first_hold": null,
+        "foot": null,
+        "gap": null,
+        "loaded": 0,
+        "release": 72,
+        "release_solve": 361,
+        "torso": 20,
+        "torso_force": 20,
+        "upper": null,
+        "violations": 0
+      },
+      "negative/reference/2/0/0": {
+        "breaks": {
+          "lever": 49,
+          "moment": 49
+        },
+        "clean": false,
+        "closest": 1,
+        "crossing": 1510,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": 2391,
+        "first_broken": 49,
+        "first_hold": null,
+        "foot": 20,
+        "gap": 406,
+        "loaded": 30,
+        "release": null,
+        "release_solve": null,
+        "torso": 406,
+        "torso_force": 406,
+        "upper": null,
+        "violations": 891
+      },
+      "negative/reference/2/0/1": {
+        "breaks": {
+          "lever": 49
+        },
+        "clean": false,
+        "closest": 141,
+        "crossing": null,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": 49,
+        "first_hold": null,
+        "foot": 20,
+        "gap": 74,
+        "loaded": 30,
+        "release": null,
+        "release_solve": null,
+        "torso": 355,
+        "torso_force": 355,
+        "upper": 272,
+        "violations": 0
+      },
+      "negative/reference/2/0/2": {
+        "breaks": {
+          "lever": 49
+        },
+        "clean": false,
+        "closest": 91,
+        "crossing": null,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": 49,
+        "first_hold": null,
+        "foot": 20,
+        "gap": 298,
+        "loaded": 30,
+        "release": 72,
+        "release_solve": 361,
+        "torso": 346,
+        "torso_force": 346,
+        "upper": 298,
+        "violations": 0
+      },
+      "negative/reference/2/1/0": {
+        "breaks": {
+          "lever": 49,
+          "moment": 49
+        },
+        "clean": false,
+        "closest": 1,
+        "crossing": null,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": 49,
+        "first_hold": null,
+        "foot": 20,
+        "gap": null,
+        "loaded": 30,
+        "release": null,
+        "release_solve": null,
+        "torso": null,
+        "torso_force": null,
+        "upper": null,
+        "violations": 0
+      },
+      "negative/reference/2/1/1": {
+        "breaks": {
+          "lever": 49
+        },
+        "clean": false,
+        "closest": 162,
+        "crossing": null,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": 49,
+        "first_hold": null,
+        "foot": 20,
+        "gap": 62,
+        "loaded": 30,
+        "release": null,
+        "release_solve": null,
+        "torso": 374,
+        "torso_force": 374,
+        "upper": 289,
+        "violations": 0
+      },
+      "negative/reference/2/1/2": {
+        "breaks": {
+          "lever": 49
+        },
+        "clean": false,
+        "closest": 128,
+        "crossing": null,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": 49,
+        "first_hold": null,
+        "foot": 20,
+        "gap": 62,
+        "loaded": 30,
+        "release": 72,
+        "release_solve": 361,
+        "torso": 390,
+        "torso_force": 390,
+        "upper": 335,
+        "violations": 0
+      },
+      "negative/reference/2/2/0": {
+        "breaks": {
+          "lever": 49,
+          "moment": 49
+        },
+        "clean": false,
+        "closest": 1,
+        "crossing": null,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": 49,
+        "first_hold": null,
+        "foot": 20,
+        "gap": 90,
+        "loaded": 30,
+        "release": null,
+        "release_solve": null,
+        "torso": 89,
+        "torso_force": 89,
+        "upper": null,
+        "violations": 0
+      },
+      "negative/reference/2/2/1": {
+        "breaks": {
+          "lever": 50,
+          "moment": 50
+        },
+        "clean": false,
+        "closest": 25,
+        "crossing": null,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": 50,
+        "first_hold": null,
+        "foot": 21,
+        "gap": 64,
+        "loaded": 30,
+        "release": null,
+        "release_solve": null,
+        "torso": 78,
+        "torso_force": 78,
+        "upper": 53,
+        "violations": 0
+      },
+      "negative/reference/2/2/2": {
+        "breaks": {
+          "lever": 50,
+          "moment": 50
+        },
+        "clean": false,
+        "closest": 25,
+        "crossing": null,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": 50,
+        "first_hold": null,
+        "foot": 21,
+        "gap": 65,
+        "loaded": 30,
+        "release": 72,
+        "release_solve": 361,
+        "torso": 77,
+        "torso_force": 77,
+        "upper": 53,
+        "violations": 0
+      },
+      "negative/reference/2/3/0": {
+        "breaks": {
+          "torso": 20
+        },
+        "clean": false,
+        "closest": 1,
+        "crossing": null,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": 20,
+        "first_hold": null,
+        "foot": 960,
+        "gap": null,
+        "loaded": 30,
+        "release": null,
+        "release_solve": null,
+        "torso": 20,
+        "torso_force": 20,
+        "upper": null,
+        "violations": 0
+      },
+      "negative/reference/2/3/1": {
+        "breaks": {
+          "torso": 20,
+          "unloaded": 2400
+        },
+        "clean": false,
+        "closest": 1,
+        "crossing": null,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": 20,
+        "first_hold": null,
+        "foot": null,
+        "gap": null,
+        "loaded": 0,
+        "release": null,
+        "release_solve": null,
+        "torso": 20,
+        "torso_force": 20,
+        "upper": null,
+        "violations": 0
+      },
+      "negative/reference/2/3/2": {
+        "breaks": {
+          "torso": 20,
+          "unloaded": 2400
+        },
+        "clean": false,
+        "closest": 1,
+        "crossing": null,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": 20,
+        "first_hold": null,
+        "foot": null,
+        "gap": null,
+        "loaded": 0,
+        "release": 72,
+        "release_solve": 361,
+        "torso": 20,
+        "torso_force": 20,
+        "upper": null,
+        "violations": 0
+      },
+      "positive/prepared/0/0/0": {
+        "breaks": {},
+        "clean": true,
+        "closest": 397,
+        "crossing": 991,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": 390,
+        "first_broken": null,
+        "first_hold": null,
+        "foot": 20,
+        "gap": null,
+        "loaded": 30,
+        "release": null,
+        "release_solve": null,
+        "torso": null,
+        "torso_force": null,
+        "upper": null,
+        "violations": 1410
+      },
+      "positive/prepared/0/0/1": {
+        "breaks": {},
+        "clean": true,
+        "closest": 224,
+        "crossing": null,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": null,
+        "first_hold": null,
+        "foot": 20,
+        "gap": 408,
+        "loaded": 30,
+        "release": null,
+        "release_solve": null,
+        "torso": 571,
+        "torso_force": 571,
+        "upper": 433,
+        "violations": 0
+      },
+      "positive/prepared/0/0/2": {
+        "breaks": {},
+        "clean": true,
+        "closest": 2400,
+        "crossing": null,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": 719,
+        "first_broken": null,
+        "first_hold": null,
+        "foot": 20,
+        "gap": null,
+        "loaded": 30,
+        "release": 72,
+        "release_solve": 361,
+        "torso": null,
+        "torso_force": null,
+        "upper": null,
+        "violations": 0
+      },
+      "positive/prepared/0/1/0": {
+        "breaks": {},
+        "clean": true,
+        "closest": 443,
+        "crossing": 1392,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": 434,
+        "first_broken": null,
+        "first_hold": null,
+        "foot": 20,
+        "gap": null,
+        "loaded": 30,
+        "release": null,
+        "release_solve": null,
+        "torso": null,
+        "torso_force": null,
+        "upper": null,
+        "violations": 1009
+      },
+      "positive/prepared/0/1/1": {
+        "breaks": {
+          "gap": 49
+        },
+        "clean": false,
+        "closest": 198,
+        "crossing": null,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": 49,
+        "first_hold": null,
+        "foot": 20,
+        "gap": 49,
+        "loaded": 29,
+        "release": null,
+        "release_solve": null,
+        "torso": 480,
+        "torso_force": 480,
+        "upper": 344,
+        "violations": 0
+      },
+      "positive/prepared/0/1/2": {
+        "breaks": {
+          "gap": 49
+        },
+        "clean": false,
+        "closest": 194,
+        "crossing": null,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": 49,
+        "first_hold": null,
+        "foot": 20,
+        "gap": 49,
+        "loaded": 29,
+        "release": 72,
+        "release_solve": 361,
+        "torso": 526,
+        "torso_force": 526,
+        "upper": 409,
+        "violations": 0
+      },
+      "positive/prepared/0/2/0": {
+        "breaks": {},
+        "clean": true,
+        "closest": 520,
+        "crossing": 2028,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": 510,
+        "first_broken": null,
+        "first_hold": null,
+        "foot": 20,
+        "gap": null,
+        "loaded": 30,
+        "release": null,
+        "release_solve": null,
+        "torso": null,
+        "torso_force": null,
+        "upper": null,
+        "violations": 373
+      },
+      "positive/prepared/0/2/1": {
+        "breaks": {
+          "gap": 45
+        },
+        "clean": false,
+        "closest": 214,
+        "crossing": null,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": 45,
+        "first_hold": null,
+        "foot": 23,
+        "gap": 45,
+        "loaded": 22,
+        "release": null,
+        "release_solve": null,
+        "torso": 472,
+        "torso_force": 472,
+        "upper": 279,
+        "violations": 0
+      },
+      "positive/prepared/0/2/2": {
+        "breaks": {
+          "gap": 45
+        },
+        "clean": false,
+        "closest": 233,
+        "crossing": null,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": 45,
+        "first_hold": null,
+        "foot": 23,
+        "gap": 45,
+        "loaded": 22,
+        "release": 72,
+        "release_solve": 361,
+        "torso": 482,
+        "torso_force": 482,
+        "upper": 332,
+        "violations": 0
+      },
+      "positive/prepared/0/3/0": {
+        "breaks": {},
+        "clean": true,
+        "closest": 87,
+        "crossing": null,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": null,
+        "first_hold": null,
+        "foot": 20,
+        "gap": 80,
+        "loaded": 30,
+        "release": null,
+        "release_solve": null,
+        "torso": 75,
+        "torso_force": 75,
+        "upper": null,
+        "violations": 0
+      },
+      "positive/prepared/0/3/1": {
+        "breaks": {
+          "gap": 38
+        },
+        "clean": false,
+        "closest": 71,
+        "crossing": null,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": 38,
+        "first_hold": null,
+        "foot": 26,
+        "gap": 38,
+        "loaded": 12,
+        "release": null,
+        "release_solve": null,
+        "torso": 69,
+        "torso_force": 69,
+        "upper": null,
+        "violations": 0
+      },
+      "positive/prepared/0/3/2": {
+        "breaks": {
+          "gap": 37
+        },
+        "clean": false,
+        "closest": 71,
+        "crossing": null,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": 37,
+        "first_hold": null,
+        "foot": 26,
+        "gap": 37,
+        "loaded": 11,
+        "release": 72,
+        "release_solve": 361,
+        "torso": 69,
+        "torso_force": 69,
+        "upper": null,
+        "violations": 0
+      },
+      "positive/prepared/1/0/0": {
+        "breaks": {},
+        "clean": true,
+        "closest": 414,
+        "crossing": 1051,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": 407,
+        "first_broken": null,
+        "first_hold": null,
+        "foot": 20,
+        "gap": null,
+        "loaded": 30,
+        "release": null,
+        "release_solve": null,
+        "torso": null,
+        "torso_force": null,
+        "upper": null,
+        "violations": 1350
+      },
+      "positive/prepared/1/0/1": {
+        "breaks": {},
+        "clean": true,
+        "closest": 203,
+        "crossing": null,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": null,
+        "first_hold": null,
+        "foot": 20,
+        "gap": 125,
+        "loaded": 30,
+        "release": null,
+        "release_solve": null,
+        "torso": 458,
+        "torso_force": 458,
+        "upper": 371,
+        "violations": 0
+      },
+      "positive/prepared/1/0/2": {
+        "breaks": {},
+        "clean": true,
+        "closest": 243,
+        "crossing": null,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": null,
+        "first_hold": null,
+        "foot": 20,
+        "gap": 459,
+        "loaded": 30,
+        "release": 72,
+        "release_solve": 361,
+        "torso": 565,
+        "torso_force": 565,
+        "upper": 485,
+        "violations": 0
+      },
+      "positive/prepared/1/1/0": {
+        "breaks": {},
+        "clean": true,
+        "closest": 400,
+        "crossing": 1462,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": 391,
+        "first_broken": null,
+        "first_hold": null,
+        "foot": 20,
+        "gap": null,
+        "loaded": 30,
+        "release": null,
+        "release_solve": null,
+        "torso": null,
+        "torso_force": null,
+        "upper": null,
+        "violations": 939
+      },
+      "positive/prepared/1/1/1": {
+        "breaks": {
+          "gap": 49
+        },
+        "clean": false,
+        "closest": 188,
+        "crossing": null,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": 49,
+        "first_hold": null,
+        "foot": 20,
+        "gap": 49,
+        "loaded": 29,
+        "release": null,
+        "release_solve": null,
+        "torso": 420,
+        "torso_force": 420,
+        "upper": 330,
+        "violations": 0
+      },
+      "positive/prepared/1/1/2": {
+        "breaks": {
+          "gap": 49
+        },
+        "clean": false,
+        "closest": 179,
+        "crossing": null,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": 49,
+        "first_hold": null,
+        "foot": 20,
+        "gap": 49,
+        "loaded": 29,
+        "release": 72,
+        "release_solve": 361,
+        "torso": 453,
+        "torso_force": 453,
+        "upper": 382,
+        "violations": 0
+      },
+      "positive/prepared/1/2/0": {
+        "breaks": {},
+        "clean": true,
+        "closest": 367,
+        "crossing": 1783,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": 358,
+        "first_broken": null,
+        "first_hold": null,
+        "foot": 20,
+        "gap": null,
+        "loaded": 30,
+        "release": null,
+        "release_solve": null,
+        "torso": null,
+        "torso_force": null,
+        "upper": null,
+        "violations": 618
+      },
+      "positive/prepared/1/2/1": {
+        "breaks": {
+          "gap": 44
+        },
+        "clean": false,
+        "closest": 262,
+        "crossing": null,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": 44,
+        "first_hold": null,
+        "foot": 23,
+        "gap": 44,
+        "loaded": 21,
+        "release": null,
+        "release_solve": null,
+        "torso": 491,
+        "torso_force": 491,
+        "upper": 392,
+        "violations": 0
+      },
+      "positive/prepared/1/2/2": {
+        "breaks": {
+          "gap": 43
+        },
+        "clean": false,
+        "closest": 2400,
+        "crossing": null,
+        "dwell": 1380,
+        "eligible": true,
+        "first_all": 544,
+        "first_broken": 43,
+        "first_hold": 1320,
+        "foot": 23,
+        "gap": 43,
+        "loaded": 20,
+        "release": 72,
+        "release_solve": 361,
+        "torso": null,
+        "torso_force": null,
+        "upper": null,
+        "violations": 0
+      },
+      "positive/prepared/1/3/0": {
+        "breaks": {},
+        "clean": true,
+        "closest": 106,
+        "crossing": null,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": null,
+        "first_hold": null,
+        "foot": 20,
+        "gap": 93,
+        "loaded": 30,
+        "release": null,
+        "release_solve": null,
+        "torso": 90,
+        "torso_force": 90,
+        "upper": null,
+        "violations": 0
+      },
+      "positive/prepared/1/3/1": {
+        "breaks": {
+          "gap": 37
+        },
+        "clean": false,
+        "closest": 81,
+        "crossing": null,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": 37,
+        "first_hold": null,
+        "foot": 26,
+        "gap": 37,
+        "loaded": 11,
+        "release": null,
+        "release_solve": null,
+        "torso": 80,
+        "torso_force": 80,
+        "upper": null,
+        "violations": 0
+      },
+      "positive/prepared/1/3/2": {
+        "breaks": {
+          "gap": 37
+        },
+        "clean": false,
+        "closest": 83,
+        "crossing": null,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": 37,
+        "first_hold": null,
+        "foot": 26,
+        "gap": 37,
+        "loaded": 12,
+        "release": 72,
+        "release_solve": 361,
+        "torso": 80,
+        "torso_force": 80,
+        "upper": null,
+        "violations": 0
+      },
+      "positive/prepared/2/0/0": {
+        "breaks": {},
+        "clean": true,
+        "closest": 415,
+        "crossing": 1025,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": 407,
+        "first_broken": null,
+        "first_hold": null,
+        "foot": 20,
+        "gap": null,
+        "loaded": 30,
+        "release": null,
+        "release_solve": null,
+        "torso": null,
+        "torso_force": null,
+        "upper": null,
+        "violations": 1376
+      },
+      "positive/prepared/2/0/1": {
+        "breaks": {},
+        "clean": true,
+        "closest": 225,
+        "crossing": null,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": null,
+        "first_hold": null,
+        "foot": 20,
+        "gap": 72,
+        "loaded": 30,
+        "release": null,
+        "release_solve": null,
+        "torso": 488,
+        "torso_force": 488,
+        "upper": 423,
+        "violations": 0
+      },
+      "positive/prepared/2/0/2": {
+        "breaks": {},
+        "clean": true,
+        "closest": 505,
+        "crossing": null,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": null,
+        "first_hold": null,
+        "foot": 20,
+        "gap": 423,
+        "loaded": 30,
+        "release": 72,
+        "release_solve": 361,
+        "torso": 826,
+        "torso_force": 826,
+        "upper": 754,
+        "violations": 0
+      },
+      "positive/prepared/2/1/0": {
+        "breaks": {},
+        "clean": true,
+        "closest": 450,
+        "crossing": 1433,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": 440,
+        "first_broken": null,
+        "first_hold": null,
+        "foot": 20,
+        "gap": null,
+        "loaded": 30,
+        "release": null,
+        "release_solve": null,
+        "torso": null,
+        "torso_force": null,
+        "upper": null,
+        "violations": 968
+      },
+      "positive/prepared/2/1/1": {
+        "breaks": {
+          "gap": 49
+        },
+        "clean": false,
+        "closest": 197,
+        "crossing": null,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": 49,
+        "first_hold": null,
+        "foot": 20,
+        "gap": 49,
+        "loaded": 29,
+        "release": null,
+        "release_solve": null,
+        "torso": 421,
+        "torso_force": 421,
+        "upper": 345,
+        "violations": 0
+      },
+      "positive/prepared/2/1/2": {
+        "breaks": {
+          "gap": 49
+        },
+        "clean": false,
+        "closest": 190,
+        "crossing": null,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": 49,
+        "first_hold": null,
+        "foot": 20,
+        "gap": 49,
+        "loaded": 29,
+        "release": 72,
+        "release_solve": 361,
+        "torso": 479,
+        "torso_force": 479,
+        "upper": 422,
+        "violations": 0
+      },
+      "positive/prepared/2/2/0": {
+        "breaks": {},
+        "clean": true,
+        "closest": 481,
+        "crossing": 1966,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": 472,
+        "first_broken": null,
+        "first_hold": null,
+        "foot": 20,
+        "gap": 457,
+        "loaded": 30,
+        "release": null,
+        "release_solve": null,
+        "torso": null,
+        "torso_force": null,
+        "upper": null,
+        "violations": 435
+      },
+      "positive/prepared/2/2/1": {
+        "breaks": {
+          "gap": 44
+        },
+        "clean": false,
+        "closest": 224,
+        "crossing": null,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": 44,
+        "first_hold": null,
+        "foot": 23,
+        "gap": 44,
+        "loaded": 21,
+        "release": null,
+        "release_solve": null,
+        "torso": 407,
+        "torso_force": 407,
+        "upper": 299,
+        "violations": 0
+      },
+      "positive/prepared/2/2/2": {
+        "breaks": {
+          "gap": 44
+        },
+        "clean": false,
+        "closest": 258,
+        "crossing": null,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": 44,
+        "first_hold": null,
+        "foot": 23,
+        "gap": 44,
+        "loaded": 21,
+        "release": 72,
+        "release_solve": 361,
+        "torso": 488,
+        "torso_force": 488,
+        "upper": 419,
+        "violations": 0
+      },
+      "positive/prepared/2/3/0": {
+        "breaks": {},
+        "clean": true,
+        "closest": 91,
+        "crossing": null,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": null,
+        "first_hold": null,
+        "foot": 20,
+        "gap": 89,
+        "loaded": 30,
+        "release": null,
+        "release_solve": null,
+        "torso": 81,
+        "torso_force": 81,
+        "upper": null,
+        "violations": 0
+      },
+      "positive/prepared/2/3/1": {
+        "breaks": {
+          "gap": 36
+        },
+        "clean": false,
+        "closest": 76,
+        "crossing": null,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": 36,
+        "first_hold": null,
+        "foot": 26,
+        "gap": 36,
+        "loaded": 10,
+        "release": null,
+        "release_solve": null,
+        "torso": 75,
+        "torso_force": 75,
+        "upper": null,
+        "violations": 0
+      },
+      "positive/prepared/2/3/2": {
+        "breaks": {
+          "gap": 36
+        },
+        "clean": false,
+        "closest": 78,
+        "crossing": null,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": 36,
+        "first_hold": null,
+        "foot": 26,
+        "gap": 36,
+        "loaded": 10,
+        "release": 72,
+        "release_solve": 361,
+        "torso": 75,
+        "torso_force": 75,
+        "upper": null,
+        "violations": 0
+      },
+      "positive/reference/0/0/0": {
+        "breaks": {
+          "lever": 49,
+          "moment": 49
+        },
+        "clean": false,
+        "closest": 1,
+        "crossing": 1370,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": 49,
+        "first_hold": null,
+        "foot": 20,
+        "gap": 398,
+        "loaded": 30,
+        "release": null,
+        "release_solve": null,
+        "torso": 423,
+        "torso_force": 423,
+        "upper": 395,
+        "violations": 1031
+      },
+      "positive/reference/0/0/1": {
+        "breaks": {
+          "lever": 49
+        },
+        "clean": false,
+        "closest": 139,
+        "crossing": null,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": 49,
+        "first_hold": null,
+        "foot": 20,
+        "gap": 146,
+        "loaded": 30,
+        "release": null,
+        "release_solve": null,
+        "torso": 403,
+        "torso_force": 403,
+        "upper": 265,
+        "violations": 0
+      },
+      "positive/reference/0/0/2": {
+        "breaks": {
+          "lever": 49
+        },
+        "clean": false,
+        "closest": 93,
+        "crossing": null,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": 49,
+        "first_hold": null,
+        "foot": 20,
+        "gap": 275,
+        "loaded": 30,
+        "release": 72,
+        "release_solve": 361,
+        "torso": 387,
+        "torso_force": 387,
+        "upper": 275,
+        "violations": 0
+      },
+      "positive/reference/0/1/0": {
+        "breaks": {
+          "lever": 49,
+          "moment": 49
+        },
+        "clean": false,
+        "closest": 1,
+        "crossing": null,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": 49,
+        "first_hold": null,
+        "foot": 20,
+        "gap": null,
+        "loaded": 30,
+        "release": null,
+        "release_solve": null,
+        "torso": null,
+        "torso_force": null,
+        "upper": null,
+        "violations": 0
+      },
+      "positive/reference/0/1/1": {
+        "breaks": {
+          "lever": 49
+        },
+        "clean": false,
+        "closest": 171,
+        "crossing": null,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": 49,
+        "first_hold": null,
+        "foot": 20,
+        "gap": 63,
+        "loaded": 30,
+        "release": null,
+        "release_solve": null,
+        "torso": 425,
+        "torso_force": 425,
+        "upper": 287,
+        "violations": 0
+      },
+      "positive/reference/0/1/2": {
+        "breaks": {
+          "lever": 49
+        },
+        "clean": false,
+        "closest": 129,
+        "crossing": null,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": 49,
+        "first_hold": null,
+        "foot": 20,
+        "gap": 63,
+        "loaded": 30,
+        "release": 72,
+        "release_solve": 361,
+        "torso": 439,
+        "torso_force": 439,
+        "upper": 313,
+        "violations": 0
+      },
+      "positive/reference/0/2/0": {
+        "breaks": {
+          "lever": 49,
+          "moment": 49
+        },
+        "clean": false,
+        "closest": 1,
+        "crossing": null,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": 49,
+        "first_hold": null,
+        "foot": 20,
+        "gap": 68,
+        "loaded": 30,
+        "release": null,
+        "release_solve": null,
+        "torso": 152,
+        "torso_force": 152,
+        "upper": 24,
+        "violations": 0
+      },
+      "positive/reference/0/2/1": {
+        "breaks": {
+          "gap": 45,
+          "lever": 50,
+          "moment": 50
+        },
+        "clean": false,
+        "closest": 22,
+        "crossing": null,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": 45,
+        "first_hold": null,
+        "foot": 21,
+        "gap": 45,
+        "loaded": 24,
+        "release": null,
+        "release_solve": null,
+        "torso": 159,
+        "torso_force": 159,
+        "upper": 22,
+        "violations": 0
+      },
+      "positive/reference/0/2/2": {
+        "breaks": {
+          "gap": 45,
+          "lever": 50,
+          "moment": 50
+        },
+        "clean": false,
+        "closest": 22,
+        "crossing": null,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": 45,
+        "first_hold": null,
+        "foot": 21,
+        "gap": 45,
+        "loaded": 24,
+        "release": 72,
+        "release_solve": 361,
+        "torso": 161,
+        "torso_force": 161,
+        "upper": 22,
+        "violations": 0
+      },
+      "positive/reference/0/3/0": {
+        "breaks": {
+          "torso": 20
+        },
+        "clean": false,
+        "closest": 1,
+        "crossing": null,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": 20,
+        "first_hold": null,
+        "foot": 993,
+        "gap": null,
+        "loaded": 30,
+        "release": null,
+        "release_solve": null,
+        "torso": 20,
+        "torso_force": 20,
+        "upper": null,
+        "violations": 0
+      },
+      "positive/reference/0/3/1": {
+        "breaks": {
+          "torso": 20,
+          "unloaded": 2400
+        },
+        "clean": false,
+        "closest": 1,
+        "crossing": null,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": 20,
+        "first_hold": null,
+        "foot": null,
+        "gap": null,
+        "loaded": 0,
+        "release": null,
+        "release_solve": null,
+        "torso": 20,
+        "torso_force": 20,
+        "upper": null,
+        "violations": 0
+      },
+      "positive/reference/0/3/2": {
+        "breaks": {
+          "torso": 20,
+          "unloaded": 2400
+        },
+        "clean": false,
+        "closest": 1,
+        "crossing": null,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": 20,
+        "first_hold": null,
+        "foot": null,
+        "gap": null,
+        "loaded": 0,
+        "release": 72,
+        "release_solve": 361,
+        "torso": 20,
+        "torso_force": 20,
+        "upper": null,
+        "violations": 0
+      },
+      "positive/reference/1/0/0": {
+        "breaks": {
+          "lever": 49,
+          "moment": 49
+        },
+        "clean": false,
+        "closest": 1,
+        "crossing": 1528,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": 49,
+        "first_hold": null,
+        "foot": 20,
+        "gap": 351,
+        "loaded": 30,
+        "release": null,
+        "release_solve": null,
+        "torso": 351,
+        "torso_force": 351,
+        "upper": null,
+        "violations": 873
+      },
+      "positive/reference/1/0/1": {
+        "breaks": {
+          "lever": 49
+        },
+        "clean": false,
+        "closest": 131,
+        "crossing": null,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": 49,
+        "first_hold": null,
+        "foot": 20,
+        "gap": 211,
+        "loaded": 30,
+        "release": null,
+        "release_solve": null,
+        "torso": 336,
+        "torso_force": 336,
+        "upper": 245,
+        "violations": 0
+      },
+      "positive/reference/1/0/2": {
+        "breaks": {
+          "lever": 49
+        },
+        "clean": false,
+        "closest": 87,
+        "crossing": null,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": 49,
+        "first_hold": null,
+        "foot": 20,
+        "gap": 250,
+        "loaded": 30,
+        "release": 72,
+        "release_solve": 361,
+        "torso": 319,
+        "torso_force": 319,
+        "upper": 250,
+        "violations": 0
+      },
+      "positive/reference/1/1/0": {
+        "breaks": {
+          "lever": 49,
+          "moment": 49
+        },
+        "clean": false,
+        "closest": 1,
+        "crossing": null,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": 49,
+        "first_hold": null,
+        "foot": 20,
+        "gap": null,
+        "loaded": 30,
+        "release": null,
+        "release_solve": null,
+        "torso": null,
+        "torso_force": null,
+        "upper": null,
+        "violations": 0
+      },
+      "positive/reference/1/1/1": {
+        "breaks": {
+          "lever": 49
+        },
+        "clean": false,
+        "closest": 154,
+        "crossing": null,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": 49,
+        "first_hold": null,
+        "foot": 20,
+        "gap": 63,
+        "loaded": 30,
+        "release": null,
+        "release_solve": null,
+        "torso": 363,
+        "torso_force": 363,
+        "upper": 269,
+        "violations": 0
+      },
+      "positive/reference/1/1/2": {
+        "breaks": {
+          "lever": 49
+        },
+        "clean": false,
+        "closest": 119,
+        "crossing": null,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": 49,
+        "first_hold": null,
+        "foot": 20,
+        "gap": 63,
+        "loaded": 30,
+        "release": 72,
+        "release_solve": 361,
+        "torso": 375,
+        "torso_force": 375,
+        "upper": 291,
+        "violations": 0
+      },
+      "positive/reference/1/2/0": {
+        "breaks": {
+          "lever": 49,
+          "moment": 49
+        },
+        "clean": false,
+        "closest": 1,
+        "crossing": null,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": 49,
+        "first_hold": null,
+        "foot": 20,
+        "gap": 81,
+        "loaded": 30,
+        "release": null,
+        "release_solve": null,
+        "torso": 88,
+        "torso_force": 88,
+        "upper": 47,
+        "violations": 0
+      },
+      "positive/reference/1/2/1": {
+        "breaks": {
+          "gap": 48,
+          "lever": 50,
+          "moment": 50
+        },
+        "clean": false,
+        "closest": 24,
+        "crossing": null,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": 48,
+        "first_hold": null,
+        "foot": 21,
+        "gap": 48,
+        "loaded": 27,
+        "release": null,
+        "release_solve": null,
+        "torso": 93,
+        "torso_force": 93,
+        "upper": 25,
+        "violations": 0
+      },
+      "positive/reference/1/2/2": {
+        "breaks": {
+          "gap": 48,
+          "lever": 50,
+          "moment": 50
+        },
+        "clean": false,
+        "closest": 24,
+        "crossing": null,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": 48,
+        "first_hold": null,
+        "foot": 21,
+        "gap": 48,
+        "loaded": 27,
+        "release": 72,
+        "release_solve": 361,
+        "torso": 93,
+        "torso_force": 93,
+        "upper": 25,
+        "violations": 0
+      },
+      "positive/reference/1/3/0": {
+        "breaks": {
+          "torso": 20
+        },
+        "clean": false,
+        "closest": 1,
+        "crossing": null,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": 20,
+        "first_hold": null,
+        "foot": 966,
+        "gap": null,
+        "loaded": 30,
+        "release": null,
+        "release_solve": null,
+        "torso": 20,
+        "torso_force": 20,
+        "upper": null,
+        "violations": 0
+      },
+      "positive/reference/1/3/1": {
+        "breaks": {
+          "torso": 20,
+          "unloaded": 2400
+        },
+        "clean": false,
+        "closest": 1,
+        "crossing": null,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": 20,
+        "first_hold": null,
+        "foot": null,
+        "gap": null,
+        "loaded": 0,
+        "release": null,
+        "release_solve": null,
+        "torso": 20,
+        "torso_force": 20,
+        "upper": null,
+        "violations": 0
+      },
+      "positive/reference/1/3/2": {
+        "breaks": {
+          "torso": 20,
+          "unloaded": 2400
+        },
+        "clean": false,
+        "closest": 1,
+        "crossing": null,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": 20,
+        "first_hold": null,
+        "foot": null,
+        "gap": null,
+        "loaded": 0,
+        "release": 72,
+        "release_solve": 361,
+        "torso": 20,
+        "torso_force": 20,
+        "upper": null,
+        "violations": 0
+      },
+      "positive/reference/2/0/0": {
+        "breaks": {
+          "lever": 49,
+          "moment": 49
+        },
+        "clean": false,
+        "closest": 1,
+        "crossing": 1510,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": 2391,
+        "first_broken": 49,
+        "first_hold": null,
+        "foot": 20,
+        "gap": 406,
+        "loaded": 30,
+        "release": null,
+        "release_solve": null,
+        "torso": 406,
+        "torso_force": 406,
+        "upper": null,
+        "violations": 891
+      },
+      "positive/reference/2/0/1": {
+        "breaks": {
+          "lever": 49
+        },
+        "clean": false,
+        "closest": 141,
+        "crossing": null,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": 49,
+        "first_hold": null,
+        "foot": 20,
+        "gap": 74,
+        "loaded": 30,
+        "release": null,
+        "release_solve": null,
+        "torso": 355,
+        "torso_force": 355,
+        "upper": 272,
+        "violations": 0
+      },
+      "positive/reference/2/0/2": {
+        "breaks": {
+          "lever": 49
+        },
+        "clean": false,
+        "closest": 91,
+        "crossing": null,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": 49,
+        "first_hold": null,
+        "foot": 20,
+        "gap": 298,
+        "loaded": 30,
+        "release": 72,
+        "release_solve": 361,
+        "torso": 346,
+        "torso_force": 346,
+        "upper": 298,
+        "violations": 0
+      },
+      "positive/reference/2/1/0": {
+        "breaks": {
+          "lever": 49,
+          "moment": 49
+        },
+        "clean": false,
+        "closest": 1,
+        "crossing": null,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": 49,
+        "first_hold": null,
+        "foot": 20,
+        "gap": null,
+        "loaded": 30,
+        "release": null,
+        "release_solve": null,
+        "torso": null,
+        "torso_force": null,
+        "upper": null,
+        "violations": 0
+      },
+      "positive/reference/2/1/1": {
+        "breaks": {
+          "lever": 49
+        },
+        "clean": false,
+        "closest": 162,
+        "crossing": null,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": 49,
+        "first_hold": null,
+        "foot": 20,
+        "gap": 62,
+        "loaded": 30,
+        "release": null,
+        "release_solve": null,
+        "torso": 374,
+        "torso_force": 374,
+        "upper": 289,
+        "violations": 0
+      },
+      "positive/reference/2/1/2": {
+        "breaks": {
+          "lever": 49
+        },
+        "clean": false,
+        "closest": 128,
+        "crossing": null,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": 49,
+        "first_hold": null,
+        "foot": 20,
+        "gap": 62,
+        "loaded": 30,
+        "release": 72,
+        "release_solve": 361,
+        "torso": 390,
+        "torso_force": 390,
+        "upper": 335,
+        "violations": 0
+      },
+      "positive/reference/2/2/0": {
+        "breaks": {
+          "lever": 49,
+          "moment": 49
+        },
+        "clean": false,
+        "closest": 1,
+        "crossing": null,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": 49,
+        "first_hold": null,
+        "foot": 20,
+        "gap": 90,
+        "loaded": 30,
+        "release": null,
+        "release_solve": null,
+        "torso": 89,
+        "torso_force": 89,
+        "upper": null,
+        "violations": 0
+      },
+      "positive/reference/2/2/1": {
+        "breaks": {
+          "lever": 50,
+          "moment": 50
+        },
+        "clean": false,
+        "closest": 25,
+        "crossing": null,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": 50,
+        "first_hold": null,
+        "foot": 21,
+        "gap": 64,
+        "loaded": 30,
+        "release": null,
+        "release_solve": null,
+        "torso": 78,
+        "torso_force": 78,
+        "upper": 53,
+        "violations": 0
+      },
+      "positive/reference/2/2/2": {
+        "breaks": {
+          "lever": 50,
+          "moment": 50
+        },
+        "clean": false,
+        "closest": 25,
+        "crossing": null,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": 50,
+        "first_hold": null,
+        "foot": 21,
+        "gap": 65,
+        "loaded": 30,
+        "release": 72,
+        "release_solve": 361,
+        "torso": 77,
+        "torso_force": 77,
+        "upper": 53,
+        "violations": 0
+      },
+      "positive/reference/2/3/0": {
+        "breaks": {
+          "torso": 20
+        },
+        "clean": false,
+        "closest": 1,
+        "crossing": null,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": 20,
+        "first_hold": null,
+        "foot": 960,
+        "gap": null,
+        "loaded": 30,
+        "release": null,
+        "release_solve": null,
+        "torso": 20,
+        "torso_force": 20,
+        "upper": null,
+        "violations": 0
+      },
+      "positive/reference/2/3/1": {
+        "breaks": {
+          "torso": 20,
+          "unloaded": 2400
+        },
+        "clean": false,
+        "closest": 1,
+        "crossing": null,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": 20,
+        "first_hold": null,
+        "foot": null,
+        "gap": null,
+        "loaded": 0,
+        "release": null,
+        "release_solve": null,
+        "torso": 20,
+        "torso_force": 20,
+        "upper": null,
+        "violations": 0
+      },
+      "positive/reference/2/3/2": {
+        "breaks": {
+          "torso": 20,
+          "unloaded": 2400
+        },
+        "clean": false,
+        "closest": 1,
+        "crossing": null,
+        "dwell": 0,
+        "eligible": false,
+        "first_all": null,
+        "first_broken": 20,
+        "first_hold": null,
+        "foot": null,
+        "gap": null,
+        "loaded": 0,
+        "release": 72,
+        "release_solve": 361,
+        "torso": 20,
+        "torso_force": 20,
+        "upper": null,
+        "violations": 0
+      }
+    },
+    "solver_samples": 345600,
+    "worlds": 0
+  },
+  "layout": "Keys contain sign, placement, zero-based body, angle and controller indices in original declaration order. The six values per group follow body then positive and negative. All solve indices start at one, release counts completed control intervals. A gap may fall outside the first 30 solves. Null means the event was absent. Each vertical bar joins a comparison in recorded order.",
+  "decision": "All six prepared delayed starts at 1.45 rad first loaded at solve 20 and kept the window. Their commands already differed from the references at solve one. The 18 delayed starts at higher tilt first lost load at solve 49, 43 to 45 or 36 to 37, all before release at solve 361. Both eventual holds had only 20 uninterrupted samples. They first had all feet at 544, reached the 300-sample hold at 1320 and kept 1380 terminal samples. No other start held. The brake preserved all 24 prepared windows but later crossed joint limits in 18.",
+  "limitations": "The two held signs belong to one exposed body. A changed command and starting energy accompany the pose. A clean window alone establishes neither later standing nor access to the placement. No inferred causal effect for an individual contact or controller.",
+  "next_gate": "Perturb both signs of the placements. Compare a 12-interval brake followed by the same spread schedule with the three original policies. Preserve the release deadline, report first load and subsequent standing separately and test both 2.10 rad poses for twelve seconds.",
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "physical_acceptance_authority": false,
+  "training_data_authority": false,
+  "equivalence_authority": false,
+  "automatic_adoption": false,
+  "release_authority": false
+}

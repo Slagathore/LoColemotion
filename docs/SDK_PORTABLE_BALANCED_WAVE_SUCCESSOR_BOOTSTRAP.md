@@ -294,12 +294,20 @@ checks. Delayed extension held all twelve primary placements but missed
 the two-body gain requirement. Delayed preparation gained clean loading on three bodies at 1.45 rad and a terminal pair on one body at 2.10 rad. No near-inverted start finished standing. [Earlier hip acceleration](../sdk/discovery/creature_wider_approach_result_v1.json)
 preceded every repeated outward crossing. Keep actuator ceilings fixed.
 
-The [next comparison](../sdk/discovery/creature_comparison_component_v8.json)
-separates an offline search from inversion, a change in walking pulse
-duration and actual feedback on two exposed bodies. Require independent
-replay for each route. The earlier [motion check](../sdk/discovery/creature_motion_initial_result_v1.json)
-reproduced command projections and observed different foot counts.
-There is no basis here for engine equivalence or provider adoption.
+The [eighth comparison](../sdk/discovery/creature_comparison_component_v8.json)
+closed with no paired five-degree gain in the CPU search and no new
+walking pair from a longer pulse. Full [feedback](../sdk/discovery/creature_feedback_result_v1.json)
+stopped before scoring. Two hosts checked setup speed after it changed.
+The cause of one request read failure remains unknown. Do not count
+an unstarted or invalid case as a walking loss.
+
+The [ninth component](../sdk/discovery/creature_comparison_component_v9.json)
+keeps the equal-cost search evidence and the earlier route failures.
+Shift the drive onset on eight exposed programs. Test actual delivery
+with a live speed envelope, then isolate one loaded motor at a time in
+Warp. Test both loading perturbations on fresh starts. Require each
+pilot and its independent replay before that study advances. No
+cross-engine equivalence, provider adoption or release follows.
 
 The [sixth component](../sdk/discovery/creature_comparison_component_v6.json)
 retained the [failed wider route](../sdk/discovery/creature_batch_scope_interruption_v1.json)

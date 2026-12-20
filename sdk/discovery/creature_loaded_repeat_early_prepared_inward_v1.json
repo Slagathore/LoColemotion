@@ -1,0 +1,482 @@
+{
+  "schema_version": "locolemotion_creature_native_v1",
+  "campaign_id": "creature_loaded_repeat_early_prepared_inward_v1",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "mujoco_warp",
+    "authority_mode": "development_discovery",
+    "question_class": "finite decision"
+  },
+  "mode": "development_discovery",
+  "purpose": "Test disturbed loading and extension in early_prepared_inward",
+  "controller_component": {
+    "path": "sdk/discovery/creature_batch_component_v1.json",
+    "sha256": "48641c186f4e33e3386f71d24af522309d567ae2cbdd49fa30c26deb7835bdbc"
+  },
+  "core_sha256": "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99",
+  "baseline_core_sha256": "5fafe9a27578e4fbd642d7dd83599ff221853b095ab628e54a9c4f1e09d5f977",
+  "runtime": {
+    "mujoco": "3.11.0",
+    "mujoco-warp": "3.11.0",
+    "warp-lang": "1.16.0",
+    "numpy": "2.4.6"
+  },
+  "device": "cuda:0",
+  "seed": 1061257,
+  "outer_steps": 74,
+  "internal_steps_per_outer": 5,
+  "timestep_s": 0.0016666666666666668,
+  "naconmax_per_world": 64,
+  "njmax": 128,
+  "njmax_nnz": 1792,
+  "nvmax": 14,
+  "cpu_warning_count": 7,
+  "capture_mode": "full",
+  "native_reads_reduced": true,
+  "maximum_trace_bytes_per_stream": 268435456,
+  "minimum_free_storage_bytes": 34359738368,
+  "maximum_worker_wall_seconds": 3600,
+  "maximum_reader_wall_seconds": 3600,
+  "coverage": [
+    "two roll signs",
+    "both handoffs",
+    "fixed original deadline",
+    "initial roll velocity",
+    "measured contact forces",
+    "four profiles"
+  ],
+  "not_covered": [
+    "acquisition",
+    "unseen bodies",
+    "portability",
+    "continuous tilts",
+    "twelve second standing"
+  ],
+  "physical_acceptance_authority": false,
+  "release_authority": false,
+  "equivalence_authority": false,
+  "training_data_authority": false,
+  "safety_controls": [
+    {
+      "name": "measurement",
+      "module": "test_actuation_measurement",
+      "count": 7
+    },
+    {
+      "name": "quadruped",
+      "module": "test_gpu_quadruped_probe",
+      "count": 10
+    },
+    {
+      "name": "portable",
+      "module": "test_portable_search",
+      "count": 11
+    },
+    {
+      "name": "host-batch",
+      "module": "test_portable_batch",
+      "count": 7
+    },
+    {
+      "name": "graph-execution",
+      "module": "test_gpu_batch_execution",
+      "count": 7
+    },
+    {
+      "name": "motor-task",
+      "module": "test_motor_effectiveness_task",
+      "count": 7
+    },
+    {
+      "name": "motor-route",
+      "module": "test_gpu_motor_effectiveness",
+      "count": 5
+    },
+    {
+      "name": "stage-lifecycle",
+      "module": "test_contained_stage_owner_v2",
+      "count": 17
+    },
+    {
+      "name": "containment",
+      "module": "test_contact_sequence_containment_v2",
+      "count": 1
+    },
+    {
+      "name": "provider",
+      "module": "adaptation_provider.test_conformance",
+      "count": 2
+    },
+    {
+      "name": "creature-controller",
+      "module": "test_creature_batch",
+      "count": 14
+    },
+    {
+      "name": "creature-native",
+      "module": "test_creature_native",
+      "count": 22
+    },
+    {
+      "name": "creature-readback",
+      "module": "test_creature_readback",
+      "count": 12
+    },
+    {
+      "name": "creature-righting",
+      "module": "test_creature_righting",
+      "count": 12
+    },
+    {
+      "name": "creature-contact-reactions",
+      "module": "test_creature_contact_reactions",
+      "count": 8
+    },
+    {
+      "name": "comparison",
+      "module": "test_creature_comparison",
+      "count": 11
+    },
+    {
+      "name": "stand-map",
+      "module": "test_creature_stand",
+      "count": 10
+    },
+    {
+      "name": "spread",
+      "module": "test_creature_spread",
+      "count": 17
+    },
+    {
+      "name": "synthetic-schedule",
+      "module": "test_creature_gate_schedule",
+      "count": 11
+    },
+    {
+      "name": "paired-replay",
+      "module": "test_creature_post_worker",
+      "count": 18
+    },
+    {
+      "name": "distal-loading",
+      "module": "test_creature_distal_loading",
+      "count": 20
+    },
+    {
+      "name": "capture-projection",
+      "module": "test_creature_capture_projection",
+      "count": 20
+    },
+    {
+      "name": "loaded-repeat",
+      "module": "test_creature_loaded_repeat",
+      "count": 25
+    }
+  ],
+  "batch_partition": "body_shape",
+  "production_entrypoints": [
+    "sdk/discovery/run_creature_native.py",
+    "sdk/discovery/creature_native.py",
+    "sdk/discovery/creature_righting.py",
+    "sdk/discovery/creature_comparison.py",
+    "sdk/discovery/creature_stand.py",
+    "sdk/discovery/creature_spread.py",
+    "sdk/discovery/creature_contact_reactions.py",
+    "sdk/discovery/creature_distal_loading.py",
+    "sdk/discovery/creature_capture_projection.py",
+    "sdk/discovery/creature_loaded_repeat.py",
+    "sdk/discovery/creature_post_worker.py"
+  ],
+  "maximum_worlds_per_batch": 4,
+  "righting_spec": {
+    "schema_version": "locolemotion_creature_righting_population_v1",
+    "descriptors": [
+      {
+        "schema_version": "sporespore_bounded_quadruped_descriptor_v1",
+        "morphology_id": "explorer_seed_6119",
+        "torso_length_scale": 0.96862467989992,
+        "torso_width_scale": 0.9000615925062592,
+        "upper_length_fraction": 0.5442827379201266,
+        "hip_span_scale": 1.0212948075778072,
+        "foot_radius_scale": 0.9138043803660675,
+        "front_limb_mass_scale": 0.9144451240111248
+      },
+      {
+        "schema_version": "sporespore_bounded_quadruped_descriptor_v1",
+        "morphology_id": "contact_envelope_corner_000",
+        "torso_length_scale": 0.9,
+        "torso_width_scale": 0.9,
+        "upper_length_fraction": 0.48,
+        "hip_span_scale": 0.9,
+        "foot_radius_scale": 0.9,
+        "front_limb_mass_scale": 0.9
+      },
+      {
+        "schema_version": "sporespore_bounded_quadruped_descriptor_v1",
+        "morphology_id": "explorer_seed_14172",
+        "torso_length_scale": 0.9939835619400218,
+        "torso_width_scale": 1.062695368743198,
+        "upper_length_fraction": 0.516529003609095,
+        "hip_span_scale": 1.0180216283812238,
+        "foot_radius_scale": 1.0284376003612852,
+        "front_limb_mass_scale": 1.0019703288334354
+      }
+    ],
+    "profiles": [
+      {
+        "half_period_steps": 120,
+        "position_gain_s_inv": 6.0,
+        "maximum_speed_rad_s": 2.5,
+        "maximum_slew_rad_s_per_step": 0.1,
+        "id": "zero_velocity_brake",
+        "mode": "zero_velocity_brake",
+        "pose_a": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pose_b": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "half_period_steps": 24,
+        "position_gain_s_inv": 6.0,
+        "maximum_speed_rad_s": 2.5,
+        "maximum_slew_rad_s_per_step": 0.1,
+        "id": "neutral_position_gain_6",
+        "mode": "rock",
+        "pose_a": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pose_b": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "half_period_steps": 72,
+        "position_gain_s_inv": 6.0,
+        "maximum_speed_rad_s": 2.5,
+        "maximum_slew_rad_s_per_step": 0.1,
+        "id": "spread_then_extend",
+        "mode": "rock",
+        "pose_a": [
+          0.75,
+          0.0,
+          0.75,
+          0.0,
+          -0.75,
+          0.0,
+          -0.75,
+          0.0
+        ],
+        "pose_b": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "half_period_steps": 12,
+        "position_gain_s_inv": 6.0,
+        "maximum_speed_rad_s": 2.5,
+        "maximum_slew_rad_s_per_step": 0.1,
+        "id": "brief_brake_then_spread",
+        "mode": "rock",
+        "pose_a": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pose_b": [
+          0.75,
+          0.0,
+          0.75,
+          0.0,
+          -0.75,
+          0.0,
+          -0.75,
+          0.0
+        ]
+      }
+    ],
+    "conditions": [
+      {
+        "id": "nominal",
+        "motor_effectiveness": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    ],
+    "starts": [
+      {
+        "id": "placed_0",
+        "roll_rad": 1.45
+      },
+      {
+        "id": "placed_1",
+        "roll_rad": -1.45
+      },
+      {
+        "id": "placed_2",
+        "roll_rad": 1.5707963267948966
+      },
+      {
+        "id": "placed_3",
+        "roll_rad": -1.5707963267948966
+      }
+    ]
+  },
+  "righting_selection": {
+    "minimum_upright_dot": 0.95,
+    "minimum_height_ratio": 0.75,
+    "maximum_angular_speed_rad_s": 0.5,
+    "required_terminal_dwell_steps": 300,
+    "maximum_joint_limit_violation_steps": 0,
+    "shortlist_per_body_condition": 2,
+    "minimum_mean_pose_distance": 0.15
+  },
+  "covered_code_path_risks": [
+    "start clearance",
+    "signed speed",
+    "per-cell brake",
+    "early handoff and deadline",
+    "joint and load history",
+    "post-worker replay and raw control stream"
+  ],
+  "study": "loaded_repeat_v1",
+  "readback": {
+    "mode": "shared_snapshot",
+    "reference_check": false
+  },
+  "predecessor": {
+    "path": "sdk/discovery/creature_loading_gap_result_v1.json",
+    "sha256": "95de1f93f60645cf3ac3f030d76487ceb654815f282f3cc865f53e969ef7b00e"
+  },
+  "decision": {
+    "schema_version": "locolemotion_loaded_repeat_design_v1",
+    "ledger_scope": {
+      "subsystem": "discovery",
+      "engine_scope": "mujoco_warp",
+      "authority_mode": "development_discovery",
+      "question_class": "finite decision"
+    },
+    "seed": 1061257,
+    "question": "Does delayed extension reproduce the 1.45 rad loading gain and the single 2.10 rad placed hold with fresh perturbations? Does braking for the first twelve intervals before the same delayed program preserve loading at higher tilts without losing that hold?",
+    "mechanism": "All eighteen prepared delayed starts at side lying, 2.10 and pi less .05 had a gap before the first withdrawal command. Braking held all 24 prepared loading windows but had eighteen later crossings. At 2.10 rad two delayed holds missed the early criterion and held for 1,380 terminal solves. An early gap and good later standing can coexist. No fitted sample or reachability claim.",
+    "inputs": "Same three exposed bodies, unchanged signed placements, zero joint speed, five millimetres clearance. Cross both signs with 0.25 rad/s roll inward and outward, matching the earlier wider repeat rate but on new tilts. Same masses, contacts, gravity, power, feedback, work and timing. No route starts in scoring. All reference and prepared arms are fresh.",
+    "programs": [
+      "zero_velocity_brake",
+      "neutral_position_gain_6",
+      "spread_then_extend",
+      "brief_brake_then_spread"
+    ],
+    "intervention": "At decisions 0 to 11 apply the exact zero-velocity brake. From decision 12 use the original delayed extension target and gains with actual command history. Release on the original upright condition or by decision 72, whichever comes first, and never reenter. Do not shift the 72-step deadline. Require no early release on the twelve-step diagnostic prefix. Check when command, force, foot load, contact, state and release differ. Treat any difference before a changed action as unresolved. No force measurement in control.",
+    "angles_rad": [
+      1.45,
+      1.5707963267948966,
+      2.1,
+      3.0915926535897933
+    ],
+    "initial_rate_rad_s": 0.25,
+    "brief_steps": 12,
+    "release_deadline": 72,
+    "early_steps": 74,
+    "full_steps": 1440,
+    "route": "One exposed body at 1.45 rad reference inward, negative side prepared outward, 2.10 prepared inward and negative near inversion prepared outward. Require two original control paths and the 12-step brake handoff, no early exit in the prefix, deadline and no reentry, contact reactions, controller replay and reference snapshots through decision 73. Synthetic checks cover all scored starts, limit and actuator refusals, early upright release and irreversible transition. Require both disjoint and serial audits plus independent verification. No locomotion or withdrawal reachability tested.",
+    "sequence": [
+      "early_reference_inward",
+      "early_prepared_inward",
+      "early_prepared_outward",
+      "early_reference_outward",
+      "long_prepared_outward",
+      "long_reference_outward",
+      "long_reference_inward",
+      "long_prepared_inward"
+    ],
+    "budget": "One route of 16 starts at 74 intervals. Early measured loading uses 24 reference and 72 prepared starts per rate at 74 intervals. Compare placements at 1.45. At side lying and near inversion only the prepared pose is required for the brake contrast. Use 24 full starts per rate and placement at 2.10 rad for the separate twelve-second comparison. All four programs receive 317.6 simulated seconds each in the scored trials including both early and full trials. No terminal or post-gap persistence claim from a short start. Retain all 304 starts and report worker, owner, secondary verification, artifacts and cost per independently confirmed benefit separately.",
+    "loading": "Use the original 30 consecutive solved samples from first positive upward foot load, every sample foot loaded, positive vertical lever, net axial impulse toward upright including torque, upper and torso loads. No torso contact or joint crossing through the window. Report the first failure with ties. Require all four perturbed starts per body. At 1.45, require two new body gains and no losses in delayed prepared versus delayed reference for a repeated loading effect. Report all three original and new policies separately. No two signs or rate averages.",
+    "brief": "For each prepared tilt separately, require at least two new four-start loading gains for brief over delayed, no losses, exact brake delivery for twelve controls, and no first-window joint violations in the brief arm. Require no new whole-episode crossings compared with delayed for priority. Report any early-only signal at the shorter horizon as provisional. No loading result substitutes for the terminal criterion. At 2.10 any loss of an eligible delayed start blocks priority.",
+    "terminal": "Require at least 300 consecutive terminal 600 Hz samples at the unchanged height, all-feet, upright, angular speed and torso-clear thresholds. Zero joint violations over all 7,200 solves. Count both signs and both rates per body. Report the corner 000 hold as repeated only with all four prepared delayed starts eligible. Compare each full placement by program and each program within placement. For terminal priority require two or more four-start body gains, no body losses and no crossing on the new arm, both for delayed prepared versus reference and for brief versus delayed on each placement. Report every other gain, regression, crossing and failure. Retain reverse contrasts. Require fresh disturbed twelve-second confirmation of any new lead.",
+    "cost": "Full capture, width four shaped batches, alternating two disjoint post-worker readers plus serial reference on the route. Keep the fixed 256 MiB stream ceiling, preflights, deadlines, controller cadence and full reactions. Use full serial synthetic admission without carrying timing authority from earlier releases. Prevent overlap under a single native owner. Gate every main role on the same verified route. One development seed across eight scored roles.",
+    "stop": "Reject any drift, incomplete control, native failure, ambiguous route, missing start or unmatched independent verification. Retain all dispositions. If loading repeats without standing, investigate the later support transition. If a brief brake restores loading but loses a placed hold, analyze the tradeoff and keep the incumbent. If loading cannot repeat, measure the first changed predicate before proposing another controller. No parameter sweep or reachable-state claim.",
+    "training_data_authority": false,
+    "physical_acceptance_authority": false,
+    "release_authority": false,
+    "equivalence_authority": false,
+    "challenge_execution_authority": false,
+    "grouping": "In early_reference the 1.45 rad reference pair shares one role with the prepared near inversion pair. In early_prepared the prepared 1.45 rad pair shares a role with the prepared side pair. Each long role has the two 2.10 starts on a single placement. Each role uses one roll direction. Both signs occur per tilt, body and program.",
+    "binding": {
+      "source": "87f4909e3da74a4aa4fb02b128b37ae481c34a9c",
+      "review": "50f536bb8f8e74ca6071779351f4941e837ee2c4",
+      "previous_sha256": "b25fcc8e3244e5d24cffba5c0d08879334b6292c39226421bdeda43865a2d78b",
+      "gap_sha256": "95de1f93f60645cf3ac3f030d76487ceb654815f282f3cc865f53e969ef7b00e"
+    },
+    "sequencing": "If any decision meets the original upright predicate during braking, release to neutral immediately on that observation and never reenter. A shortened brake prefix counts as incomplete delivery for priority even if it improves standing.",
+    "sampling": "Index first control at zero and first solve at one. Measure the first divergence against full brake in prepared short starts through 12 intervals. For brief versus original spread compare command, motor, support, state and release on every match. Interpret a changed pre-action state as unresolved only within a matched placement. Preserve rollout differences when targets agree. For a within-placement gain, withhold priority if the state, contact, load or effort separates before the first target change between the compared profiles. Include equality through the entire record as a null intervention and retain the failure. Keep the pre-brake comparison to zero control separate from the delayed control.",
+    "credit": "Resolve early gain and loss by paired four-start body at each prepared tilt. Keep 2.10 losses at individual level as an additional veto. Require zero fresh turnover to crossing in the brief arm relative to the same start with delayed control. Count joint events on all solves even on immediate failure. Keep the earliest handoff separate from the later terminal hold."
+  },
+  "post_worker": {
+    "width": 2,
+    "assignment": "alternating_complete_batches",
+    "serial_reference": false,
+    "protocol_sha256": "092b8f194b9ce35cd0e3f5501b833497c8f314cf47218b1f08bd8492491fa3c1",
+    "evidence_sha256": "27750bd10b3c71cdd4ef2d78bf66bc709a3339e49e655dfe24de2a3192f26127"
+  },
+  "loaded_role": "early_prepared_inward",
+  "loaded_reactions": {
+    "schema_version": "locolemotion_contact_reactions_v1",
+    "sampling_stage": "completed_step_before_next_prepare",
+    "every_internal_step": true,
+    "coordinate_frame": "mujoco_world_z_up",
+    "ground_geom": 0,
+    "force_on": "geom_1",
+    "decode_float32_ulps": 32,
+    "root_balance_float32_ulps": 128,
+    "controller_input": false,
+    "recovery_authority": false
+  }
+}
