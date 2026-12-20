@@ -11,8 +11,10 @@ earlier decisions stay in the [dated history](SDK_PRODUCT_AND_ADAPTATION_ROADMAP
 At a1ab73c4 the 15-world route and all 528 discovery worlds completed.
 Neither withdrawal produced a qualifying start. Do not rerun either attempt
 or confirm an empty shortlist. Keep this [closure procedure](#resume-and-close-a-decision)
-for successors. Reconstruct the walking split on exposed bodies and isolate
-withdrawal on the progressing reference before scaling recovery search.
+for successors. The exposed walking split has been reconstructed. Next use
+the [selector component](../sdk/discovery/creature_restoring_selector_component_v1.json)
+for the two-interval route and same-freeze comparison. Reserve the challenge
+split before sampling new development bodies.
 
 <a id="current-execution-order---2026-12-18"></a>
 
@@ -130,7 +132,18 @@ intervals applied nonzero targets. The fixed-stopping reference contributed
 all 20 violating worlds and 12,646 braking intervals. The staged result
 cannot establish whether restoration helps that reference.
 
-**Next recovery comparison.** Keep the original negative-roll selector,
+**Next recovery comparison.** The [prospective selector study](../sdk/discovery/creature_restoring_selector_v1.json)
+passed all 290 applicable zero-world controls. Use the [ten-world route](../sdk/discovery/creature_restoring_selector_route_v1.json)
+to demonstrate zero braking, nonzero inward withdrawal and ordinary selection,
+then launch 80 fresh full-capture worlds on that same freeze. Two bodies per
+prior safety and raw-gain combination receive both roll signs, three fresh
+references and both selector arms. Require the same arm to gain five degrees
+over both timed and unchanged references on both starts with zero violations
+or model failures. The finite signal requires a newly served body, no lost
+body, at least one violating start repaired, no added violation and no model
+failure in either arm. Report actual recovery independently.
+
+Keep the original negative-roll selector,
 nine actions, fixed stopping screen, replanning and clamps. Change only
 the withdrawal target. Use fresh matched references, both starting signs
 and a horizon covering delayed failures. Retain all progress and joint

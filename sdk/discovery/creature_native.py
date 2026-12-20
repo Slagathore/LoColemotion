@@ -43,6 +43,7 @@ import creature_contact_reactions as reactions
 import creature_response_probe as response_probe
 import creature_response_search as response_search
 import creature_restoring_search as restoring_search
+import creature_restoring_selector as selector
 
 HERE = Path(__file__).resolve().parent
 MODEL_SOURCES = ["creature_batch.py", "creature_native_model.py", "creature_native.py",
@@ -73,7 +74,8 @@ MODEL_SOURCES = ["creature_batch.py", "creature_native_model.py", "creature_nati
                  "creature_response_search.py", "test_creature_response_search.py",
                  "creature_response_constraints.py", "test_creature_response_constraints.py",
                  "creature_response_confirmation.py", "test_creature_response_confirmation.py",
-                 "creature_restoring_search.py", "test_creature_restoring_search.py"]
+                 "creature_restoring_search.py", "test_creature_restoring_search.py",
+                 "creature_restoring_selector.py", "test_creature_restoring_selector.py"]
 GATES = [
     ("measurement", "test_actuation_measurement", 7),
     ("quadruped", "test_gpu_quadruped_probe", 10),
@@ -141,7 +143,8 @@ def gates(c):
             + ([("creature-joint-braking", "test_creature_joint_braking", 10),
                 ("response-constraints", "test_creature_response_constraints", 22)] if response_search.constrained(c) else [])
             + ([("response-confirmation", "test_creature_response_confirmation", 8)] if response_confirmation.enabled(c) else [])
-            + ([("restoring-trajectory", "test_creature_restoring_search", 24)] if restoring_search.enabled(c) else []))
+            + ([("restoring-trajectory", "test_creature_restoring_search", 24)] if restoring_search.enabled(c) or selector.enabled(c) else [])
+            + ([("restoring-selector", "test_creature_restoring_selector", 18)] if selector.enabled(c) else []))
 
 
 def sequence_enabled(c):
@@ -234,6 +237,7 @@ def declaration(path):
 
 
 def initial_arrays(creatures, c):
+    if selector.enabled(c):return selector.initial_arrays(creatures,c)
     if restoring_search.enabled(c):return restoring_search.initial_arrays(creatures,c)
     if "righting_spec" in c:
         return righting.initial_arrays(creatures, c["initial_roll_angles_rad"])
@@ -762,6 +766,8 @@ def audit(folder, c, core_path, *, synthetic=False):
         result["trajectory_screen"] = trajectory.assess(c, metrics)
     if response_confirmation.enabled(c):
         result["response_confirmation"] = response_confirmation.assess(c, result["trajectory_screen"])
+    if selector.enabled(c):
+        result["restoring_selector"] = selector.assess(c, result["trajectory_screen"])
     if restoring_search.enabled(c):
         result["restoring_trajectory"] = restoring_search.assess(c,result["trajectory_screen"])
     if "trajectory_retiming" in c:

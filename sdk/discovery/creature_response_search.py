@@ -18,6 +18,7 @@ import creature_response_probe as probe
 import creature_response_constraints as constraints
 import creature_response_confirmation as confirmation
 import creature_restoring_search as restoring
+import creature_restoring_selector as selector
 import creature_trajectory_search as trajectory
 from coupled_contact_response import CoupledBody, response, velocity_actuation
 from evaluate_coupled_contact_response import actuator_parameters, settings
@@ -66,11 +67,12 @@ CONSTRAINT_METRICS = ('brakes','constraint_rows','constraint_guarded_rows','cons
 
 
 def constrained(c):
-    return restoring.enabled(c) or c.get('response_search',{}).get('schema_version')==CONSTRAINED_RECIPE['schema_version']
+    return restoring.enabled(c) or selector.enabled(c) or c.get('response_search',{}).get('schema_version')==CONSTRAINED_RECIPE['schema_version']
 
 
 def policy(value):
     require(type(value) is dict,'Response search policy object')
+    if value.get('schema_version')==selector.SCHEMA:return selector.policy(value)
     if value.get('schema_version')==restoring.SCHEMA:return restoring.policy(value)
     modern=value.get('schema_version')==CONSTRAINED_SCHEMA
     default=CONSTRAINED_DEFAULT if modern else DEFAULT
@@ -92,6 +94,7 @@ def policy(value):
 
 def behavior_key(value):
     p=policy(value)
+    if p['schema_version']==selector.SCHEMA:return tuple(p[k] for k in selector.TREATMENT)
     keys=restoring.DEFAULT if p['schema_version']==restoring.SCHEMA else CONSTRAINED_DEFAULT if p['schema_version']==CONSTRAINED_SCHEMA else DEFAULT
     return tuple(p[k] for k in keys)
 
@@ -136,6 +139,9 @@ def validate(c):
     require(opted==('response_search' in c),'Response search declaration required')
     require(not confirmation.enabled(c) or opted,'Response confirmation requires response search')
     if not opted:return
+    if selector.enabled(c):
+        selector.validate(c)
+        return
     if restoring.enabled(c):
         restoring.validate(c)
         return
@@ -174,7 +180,7 @@ def source_dependencies(c):
         ROOT/'sdk/discovery/creature_response_search.py',ROOT/'sdk/discovery/test_creature_response_search.py',
         ROOT/f'sdk/discovery/creature_response_search_route_{version}.json',ROOT/f'sdk/discovery/creature_response_search_{version}.json'] + (
         confirmation.source_dependencies() if confirmation.enabled(c) else []) + (
-        restoring.source_dependencies() if restoring.enabled(c) else [])
+        selector.source_dependencies() if selector.enabled(c) else restoring.source_dependencies() if restoring.enabled(c) else [])
 
 
 def observe(controller,observation,native):
@@ -206,7 +212,7 @@ class SearchController(righting.RightingController):
         staged=p['schema_version']==restoring.SCHEMA
         actions=[None] if staged else probe.candidates(self.creature,self.candidate,state,self.previous,base)
         actions[0]=dict(commands=copy.deepcopy(base['resolution']['ordered_commands']),targets=base['native_targets'][:])
-        if staged or p['schema_version']==CONSTRAINED_SCHEMA:
+        if staged or p['schema_version'] in (CONSTRAINED_SCHEMA,selector.SCHEMA):
             return constraints.plan(self,base,observation,supplied,actions)
         predictions=[];desired=None;selected=0
         if base['resolution']['phase']=='upright_stance':
@@ -263,16 +269,17 @@ class SearchBatch(righting.RightingBatch):
 def initial_metrics(c=None):
     names=('rows','replans','holds','upright','unchanged','failures','nonzero_actions')
     return {'response_search_'+name:0 for name in names+(CONSTRAINT_METRICS if c and constrained(c) else ())
-        +(('restores',) if c and restoring.enabled(c) else ())}
+        +(('restores','nonzero_restores') if c and selector.enabled(c) else ('restores',) if c and restoring.enabled(c) else ())}
 
 
 def measure_control(metric,row):
     decision=row['resolution'].get('response_search')
     if decision is None:return
     staged=decision['schema_version']==restoring.SCHEMA
-    modern=staged or decision['schema_version']==CONSTRAINED_SCHEMA
+    paired=decision['schema_version']==selector.SCHEMA
+    modern=staged or paired or decision['schema_version']==CONSTRAINED_SCHEMA
     reasons=dict(REASONS,braking_withdrawal='brakes') if modern else REASONS
-    if staged:reasons=dict(reasons,position_restoration='restores')
+    if staged or paired:reasons=dict(reasons,position_restoration='restores')
     require(decision['selection_reason'] in reasons and type(decision['applied_action']) is int and
         0<=decision['applied_action']<(10 if modern else 9) and decision['model_ordering_qualified'] is False and
         decision['recovery_benefit_established'] is False,'Response search control accounting')
@@ -286,7 +293,11 @@ def measure_control(metric,row):
         metric['response_search_constraint_guarded_rows']+=int(protection['guarded_joint_count']>0)
         metric['response_search_constraint_infeasible_rows']+=int(any(not p['feasible'] for p in decision['predictions']))
         metric['response_search_constraint_forced_replans']+=int(protection['replan_trigger']=='held_became_infeasible')
-        if staged:
+        if paired:
+            selector.validate_decision(decision,row['native_targets'])
+            if decision['selection_reason']=='position_restoration' and any(row['native_targets']):
+                metric['response_search_nonzero_restores']+=1
+        elif staged:
             restoring.validate_decision(decision,row['native_targets'])
         elif decision['applied_action']==9:
             require(row['native_targets']==[0.]*8,'Response braking withdrawal must be zero target')
@@ -296,18 +307,24 @@ def validate_metrics(c,meta,metric):
     require(all(type(metric[k]) is int and 0<=metric[k]<=c['outer_steps'] for k in initial_metrics(c)),
         'Response search finite control counts')
     p=c['righting_spec']['profiles'][meta['candidate_index']].get('response_search')
-    reasons=list(REASONS.values())+(['brakes'] if constrained(c) else [])+(['restores'] if restoring.enabled(c) else [])
+    reasons=list(REASONS.values())+(['brakes'] if constrained(c) else [])+(['restores'] if restoring.enabled(c) or selector.enabled(c) else [])
     require(metric['response_search_rows']==(c['outer_steps'] if p else 0) and
         sum(metric['response_search_'+k] for k in reasons)==metric['response_search_rows'] and
         metric['response_search_nonzero_actions']<=metric['response_search_rows'], 'Response search control denominator')
     if constrained(c):
-        modern=p is not None and p['schema_version'] in (CONSTRAINED_SCHEMA,restoring.SCHEMA)
+        if selector.enabled(c):
+            require(metric['response_search_nonzero_restores'] <= metric['response_search_restores']
+                and (not metric['response_search_restores'] or p==selector.TREATMENT)
+                and (p!=selector.TREATMENT or not metric['response_search_brakes']),
+                'Restoring selector withdrawal counters')
+        modern=p is not None and p['schema_version'] in (CONSTRAINED_SCHEMA,restoring.SCHEMA,selector.SCHEMA)
         require(metric['response_search_constraint_rows']==(c['outer_steps'] if modern else 0)
             and all(metric['response_search_'+k]<=metric['response_search_constraint_rows'] for k in CONSTRAINT_METRICS),
             'Response constraint denominator')
 
 
 def verify_route(folder,receipt):
+    if selector.enabled(receipt['contract']):return selector.verify_route(receipt)
     if restoring.enabled(receipt['contract']):return restoring.verify_route(receipt)
     if confirmation.enabled(receipt['contract']):return confirmation.verify_route(receipt)
     c=receipt['contract'];audit=receipt['audit']
@@ -340,7 +357,7 @@ def route_receipt(path,c,source_commit,bindings,evidence_root):
     require(path.is_relative_to(evidence_root) and path.name=='receipt.json','Response route evidence boundary')
     raw=path.read_bytes();receipt=json.loads(raw)
     route_worlds=15 if restoring.enabled(c) else 10
-    route_path=restoring.ROUTE if restoring.enabled(c) else confirmation.ROUTE_DECLARATION if confirmation.enabled(c) else (
+    route_path=selector.ROUTE if selector.enabled(c) else restoring.ROUTE if restoring.enabled(c) else confirmation.ROUTE_DECLARATION if confirmation.enabled(c) else (
         'sdk/discovery/creature_response_search_route_v2.json' if constrained(c) else 'sdk/discovery/creature_response_search_route_v1.json')
     require(c['mode']=='development_discovery' and receipt['contract']==declaration(ROOT/route_path) and
         receipt['source_commit']==source_commit and receipt['source_status']==[] and receipt['bindings']==bindings and

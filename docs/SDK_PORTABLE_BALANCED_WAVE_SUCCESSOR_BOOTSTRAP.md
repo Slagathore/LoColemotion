@@ -1,6 +1,6 @@
 # Portable Balanced-Wave Successor Bootstrap
 
-## Current SDK2 native evidence - 2026-11-14
+## Current SDK2 native evidence - 2026-12-19
 
 The [current roadmap](SDK_PRODUCT_AND_ADAPTATION_ROADMAP.md) owns work order.
 The [coupled contact response screen](../sdk/discovery/coupled_contact_response_result_v1.json)
@@ -174,6 +174,15 @@ quaternion conversion leaves the mechanics tolerance unchanged. All 24 new
 controls now pass. Gate duration is 176.843 seconds against 129.016 for the
 prior constrained search; the newly applicable existing sequence gate accounts
 for 49.354 seconds, capture for 3.206 and new controls for 0.715.
+
+The [selector component](../sdk/discovery/creature_restoring_selector_component_v1.json)
+isolates the withdrawal target on the original fixed-stopping selector.
+All 290 applicable controls and an eight-body, 80-world preflight passed
+without physics. Eighteen new controls cover the paired selector, replay
+coverage, unchanged fallback, matched arms and refusals. The first focused
+fixture passed scalar objects of the wrong type. Correcting that fixture
+did not change the validator. The two-interval route and matched twelve-second
+comparison still require a clean published freeze and fresh owner receipts.
 
 The [paired result](../sdk/discovery/creature_restoring_trajectory_native_result_v1.json)
 closes this comparison at a1ab73c4. The 15-world route passed full replay,

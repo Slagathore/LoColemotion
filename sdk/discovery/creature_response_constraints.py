@@ -10,6 +10,7 @@ import numpy as np
 from creature_batch import bridge, require
 from creature_joint_braking import envelope
 import creature_restoring_search as restoring
+import creature_restoring_selector as selector
 from actuation_recovery_mechanics import xyz
 from coupled_contact_response import response, velocity_actuation
 
@@ -73,6 +74,7 @@ def protect(actions, controller, state, acceleration):
 def plan(controller, base, observation, supplied, actions):
     p=controller.candidate['response_search'];state=observation['state']
     staged=p['schema_version']==restoring.SCHEMA
+    paired=p['schema_version']==selector.SCHEMA
     before=copy.deepcopy(controller.response_state);after=copy.deepcopy(before)
     pose=state['base_pose_world'];twist=state['base_twist_world'];joints=state['ordered_joint_observations']
     positions=[j['position_rad'] for j in joints];qd=np.asarray([j['velocity_rad_s'] for j in joints])
@@ -126,12 +128,15 @@ def plan(controller, base, observation, supplied, actions):
         if reason!='held_pattern':after=dict(action_index=selected,next_replan_step=controller.step_index+(1 if staged or upright else p['replan_steps']))
     else:
         selected=9
-        if staged and p['withdrawal']=='restore_position':
+        # The paired selector changes only a converged, infeasible withdrawal.
+        # Retain the zero fallback and the failure if either forecast fails.
+        inward=(staged and p['withdrawal']=='restore_position') or (paired and converged)
+        if inward:
             chosen=restoring.withdrawal(actions[0],controller,state)
             withdrawal_prediction=predict(chosen['targets'])
             converged=converged and withdrawal_prediction['converged']
             reason='position_restoration' if converged else 'model_nonconvergence'
-        else:
+        if not inward or (paired and not converged):
             chosen=copy.deepcopy(actions[0]);chosen['targets']=[0.]*8
             for command in chosen['commands']:
                 command['joint_guard_applied']=command['joint_guard_applied'] or command['canonical_velocity_rad_s']!=0.
@@ -153,7 +158,8 @@ def plan(controller, base, observation, supplied, actions):
             brake_prediction=brake,**estimates,replan_trigger=trigger,
             guarded_joint_count=sum(c['joint_guard_applied'] for c in chosen['commands']),
             stopping_guaranteed=False))
-    if staged:
+    if staged or paired:
         base['resolution']['response_search']['constraints']['withdrawal_prediction']=withdrawal_prediction
+    if staged:
         base['resolution']['response_search']['held_value']='none_current_trajectory_each_interval'
     return base
