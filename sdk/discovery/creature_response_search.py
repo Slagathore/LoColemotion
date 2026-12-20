@@ -72,7 +72,7 @@ def constrained(c):
 
 def policy(value):
     require(type(value) is dict,'Response search policy object')
-    if value.get('schema_version')==selector.SCHEMA:return selector.policy(value)
+    if value.get('schema_version') in selector.INWARD_SCHEMAS:return selector.policy(value)
     if value.get('schema_version')==restoring.SCHEMA:return restoring.policy(value)
     modern=value.get('schema_version')==CONSTRAINED_SCHEMA
     default=CONSTRAINED_DEFAULT if modern else DEFAULT
@@ -94,7 +94,7 @@ def policy(value):
 
 def behavior_key(value):
     p=policy(value)
-    if p['schema_version']==selector.SCHEMA:return tuple(p[k] for k in selector.TREATMENT)
+    if p['schema_version'] in selector.INWARD_SCHEMAS:return tuple(p[k] for k in selector.TREATMENT)
     keys=restoring.DEFAULT if p['schema_version']==restoring.SCHEMA else CONSTRAINED_DEFAULT if p['schema_version']==CONSTRAINED_SCHEMA else DEFAULT
     return tuple(p[k] for k in keys)
 
@@ -212,7 +212,7 @@ class SearchController(righting.RightingController):
         staged=p['schema_version']==restoring.SCHEMA
         actions=[None] if staged else probe.candidates(self.creature,self.candidate,state,self.previous,base)
         actions[0]=dict(commands=copy.deepcopy(base['resolution']['ordered_commands']),targets=base['native_targets'][:])
-        if staged or p['schema_version'] in (CONSTRAINED_SCHEMA,selector.SCHEMA):
+        if staged or p['schema_version'] in (CONSTRAINED_SCHEMA,*selector.INWARD_SCHEMAS):
             return constraints.plan(self,base,observation,supplied,actions)
         predictions=[];desired=None;selected=0
         if base['resolution']['phase']=='upright_stance':
@@ -276,7 +276,7 @@ def measure_control(metric,row):
     decision=row['resolution'].get('response_search')
     if decision is None:return
     staged=decision['schema_version']==restoring.SCHEMA
-    paired=decision['schema_version']==selector.SCHEMA
+    paired=decision['schema_version'] in selector.INWARD_SCHEMAS
     modern=staged or paired or decision['schema_version']==CONSTRAINED_SCHEMA
     reasons=dict(REASONS,braking_withdrawal='brakes') if modern else REASONS
     if staged or paired:reasons=dict(reasons,position_restoration='restores')
@@ -314,16 +314,19 @@ def validate_metrics(c,meta,metric):
     if constrained(c):
         if selector.enabled(c):
             require(metric['response_search_nonzero_restores'] <= metric['response_search_restores']
-                and (not metric['response_search_restores'] or p==selector.TREATMENT)
-                and (p!=selector.TREATMENT or not metric['response_search_brakes']),
+                and (not metric['response_search_restores'] or p in (selector.TREATMENT,selector.SHORT))
+                and (p not in (selector.TREATMENT,selector.SHORT) or not metric['response_search_brakes']),
                 'Restoring selector withdrawal counters')
-        modern=p is not None and p['schema_version'] in (CONSTRAINED_SCHEMA,restoring.SCHEMA,selector.SCHEMA)
+        modern=p is not None and p['schema_version'] in (CONSTRAINED_SCHEMA,restoring.SCHEMA,*selector.INWARD_SCHEMAS)
         require(metric['response_search_constraint_rows']==(c['outer_steps'] if modern else 0)
             and all(metric['response_search_'+k]<=metric['response_search_constraint_rows'] for k in CONSTRAINT_METRICS),
             'Response constraint denominator')
 
 
 def verify_route(folder,receipt):
+    if selector.scheduled(receipt['contract']):
+        import creature_selector_schedule as study
+        return study.coverage(folder,receipt['contract'],receipt['audit'])
     if selector.enabled(receipt['contract']):return selector.verify_route(receipt)
     if restoring.enabled(receipt['contract']):return restoring.verify_route(receipt)
     if confirmation.enabled(receipt['contract']):return confirmation.verify_route(receipt)
@@ -357,7 +360,7 @@ def route_receipt(path,c,source_commit,bindings,evidence_root):
     require(path.is_relative_to(evidence_root) and path.name=='receipt.json','Response route evidence boundary')
     raw=path.read_bytes();receipt=json.loads(raw)
     route_worlds=15 if restoring.enabled(c) else 10
-    route_path='sdk/discovery/creature_controller_timing_route_v2.json' if selector.timing(c) else selector.CONFIRM_ROUTE if selector.confirming(c) else selector.ROUTE if selector.enabled(c) else restoring.ROUTE if restoring.enabled(c) else confirmation.ROUTE_DECLARATION if confirmation.enabled(c) else (
+    route_path='sdk/discovery/creature_selector_schedule_route_v1.json' if selector.scheduled(c) else 'sdk/discovery/creature_controller_timing_route_v2.json' if selector.timing(c) else selector.CONFIRM_ROUTE if selector.confirming(c) else selector.ROUTE if selector.enabled(c) else restoring.ROUTE if restoring.enabled(c) else confirmation.ROUTE_DECLARATION if confirmation.enabled(c) else (
         'sdk/discovery/creature_response_search_route_v2.json' if constrained(c) else 'sdk/discovery/creature_response_search_route_v1.json')
     require(c['mode']=='development_discovery' and receipt['contract']==declaration(ROOT/route_path) and
         receipt['source_commit']==source_commit and receipt['source_status']==[] and receipt['bindings']==bindings and

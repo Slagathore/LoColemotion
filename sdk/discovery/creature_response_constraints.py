@@ -74,7 +74,7 @@ def protect(actions, controller, state, acceleration):
 def plan(controller, base, observation, supplied, actions):
     p=controller.candidate['response_search'];state=observation['state']
     staged=p['schema_version']==restoring.SCHEMA
-    paired=p['schema_version']==selector.SCHEMA
+    paired=p['schema_version'] in selector.INWARD_SCHEMAS
     before=copy.deepcopy(controller.response_state);after=copy.deepcopy(before)
     pose=state['base_pose_world'];twist=state['base_twist_world'];joints=state['ordered_joint_observations']
     positions=[j['position_rad'] for j in joints];qd=np.asarray([j['velocity_rad_s'] for j in joints])

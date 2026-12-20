@@ -1,0 +1,1064 @@
+{
+  "schema_version": "locolemotion_synchronous_preparation_result_v1",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "mujoco_warp",
+    "authority_mode": "archive_only",
+    "question_class": "development"
+  },
+  "source_commit": "521973797386aef2bb7dc4db69316374607d7984",
+  "component": {
+    "path": "sdk/discovery/creature_comparison_component_v4.json",
+    "sha256": "c496cddf1b432a3a1026ea2343dba3a84a6728e56f214db2246b329f977e8782",
+    "byte_length": 197414
+  },
+  "predecessor": "sdk/discovery/creature_support_entry_native_result_v1.json",
+  "plan": {
+    "source_commit": "521973797386aef2bb7dc4db69316374607d7984",
+    "ledger_scope": {
+      "subsystem": "discovery",
+      "engine_scope": "mujoco_warp",
+      "authority_mode": "archive_only",
+      "question_class": "development"
+    },
+    "world_build_count": 0,
+    "solver_steps": 0,
+    "release_authority": false,
+    "training_data_authority": false,
+    "physical_acceptance_authority": false,
+    "schema_version": "locolemotion_synchronous_preparation_v1",
+    "predecessor": "locolemotion_slew_limited_windup_v1",
+    "question": "Can synchronized legal velocities from the same mild pose finish a balanced prepared stance, and is that stance worth carrying farther toward side lying?",
+    "scope": "Development geometry only, no held-out, no physical observation from the upcoming perturbed repeat. Keep all three bodies, both roll signs. Tests are geometrical prerequisites. They cannot certify enough time or movement in a falling body.",
+    "comparison": "First compute the exact shortest integer rest-to-rest duration for the original spread target and one more extended target. Both have straight knees. Front/rear hips are plus/minus 1.20 rad or plus/minus 1.45 rad respectively. Test feasibility in 72 intervals and in 100 intervals. In the 100-interval path use one common trapezoid under 2.5 rad/s, 0.10 rad/s change per interval and the actual motor limits. For n intervals allow v(0)=0 before the first interval and v(n)=0 during the last, with peak available absolute speed min(0.1 i, 0.1(n-i), speed), 1<=i<=n. Scale it by the signed required motion divided by total travel on each hinge. No impulse or actuator load model. No numerical search or angle fitting.",
+    "reference": "Perturb one policy mechanism at a time. Compare the old actual perfect-tracking pose at interval 72 with synchronized exact preparation at the two longer targets separately. Unequal horizons are timing diagnostics. At the endpoints use .90, 1.20, 1.45 and pi/2 radians of roll from upright in both signs. Both prepared poses also start from the same unmirrored mild bend. No change in lateral geometry.",
+    "criterion": "Require exact shape, cap and start, no observed position breach, zero last command, and exact target within absolute 1e-10 rad across every hinge and both independent readers. A static candidate needs a common distal ground pivot and positive signed lever above 1e-10 m on both signs of all three bodies at that tilt with the fore and rear bracketing the COM. Include competing torso and proximal contacts. A prepared pose may proceed to testing at the next tilt only on unanimous static support, without changing the confirmation grade. Prioritize the first untested larger tilt on the original pose if available. If only extended qualifies, carry both poses to the matched contrast. Stop geometric expansion on the first failure and retain higher tilts as diagnostics. If no candidate meets it beyond .90 prioritize a change of contact or body motion.",
+    "checks": "Check residual displacement, one interval too short, endpoint velocity, slew, zero and asymmetric targets, signs and wrong axis. Compare explicit XML against canonical rigid geometry and independently sum or invert the capped triangle in two readers. Reject a numerical discrepancy above 1e-10, missing source, cell or contact mismatch. Reconcile the 438-sample wind-up results. Include all failures. At exactly pi/2 both endpoints of every capsule are equally low. Break ties in the body frame toward the distal endpoint for reporting only. Count such a nonunique point contact as indeterminate for promotion unless the entire support segment has positive lever. To avoid assuming where it loads, require both endpoints and longitudinal bracketing for the entire loaded segment.",
+    "budget": "Two zero-world readers. Three bodies, two signs, four fixed tilts, three terminal poses and 6 manual command histories of 100 intervals. All starts exposed. No step, real force or collision inference."
+  },
+  "primary": {
+    "archive_relative_path": "sdk2-synchronized-preparation-verification-43c7d2f916c34da2b503db9e2c59c5bc",
+    "receipt": {
+      "path": "receipt.json",
+      "sha256": "65e674cb2b59a869952ccbf1e5f2779b4536dcabb9971eb2baee5686478b0d66",
+      "byte_length": 1694
+    },
+    "stdout": {
+      "byte_length": 169860,
+      "path": "stdout.log",
+      "sha256": "0e6f59aed963902a0ab285c87c70f162faed00d828d52cdfee8c1984f8e14f3b"
+    },
+    "stderr": {
+      "byte_length": 0,
+      "path": "stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "invocation": {
+      "byte_length": 15135,
+      "path": "invocation.json",
+      "sha256": "5e8678f653c15cdcb58b52cdc06b7adfe7ea9b04e02c48b30b5b6f4023716fde"
+    },
+    "wall_s": 0.7127304000023287,
+    "source_commit": "521973797386aef2bb7dc4db69316374607d7984"
+  },
+  "verification": {
+    "archive_relative_path": "sdk2-synchronous-xml-verification-26982923cd0649caa3e02ebabaae9e2b",
+    "receipt": {
+      "path": "receipt.json",
+      "sha256": "624e47ecd790a5f0036888b5302b328e4655ffce0a3908a9024228531eba39ad",
+      "byte_length": 1842
+    },
+    "stdout": {
+      "byte_length": 864,
+      "path": "stdout.log",
+      "sha256": "e68b35c156f443dab58c806f224a697ccccdf1daf6ca1b980540ff3011ac1941"
+    },
+    "stderr": {
+      "byte_length": 0,
+      "path": "stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "invocation": {
+      "byte_length": 15747,
+      "path": "invocation.json",
+      "sha256": "bea766fbfcfe5fc46aac889d1ece3d333c819cca7eae72d986c8c9ff68797699"
+    },
+    "wall_s": 0.5403458000000683,
+    "source_commit": "521973797386aef2bb7dc4db69316374607d7984"
+  },
+  "results": {
+    "passes": {
+      "prior": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "original": [
+        6,
+        0,
+        0,
+        0
+      ],
+      "extended": [
+        6,
+        6,
+        0,
+        0
+      ]
+    },
+    "traces": 6,
+    "angles": [
+      0.9,
+      1.2,
+      1.45,
+      1.5707963267948966
+    ],
+    "checked": 72,
+    "intervals": {
+      "original": 85,
+      "extended": 97
+    },
+    "pivot_ranges": {
+      "prior": [
+        {
+          "n": 0,
+          "m": null
+        },
+        {
+          "n": 0,
+          "m": null
+        },
+        {
+          "n": 0,
+          "m": null
+        },
+        {
+          "n": 0,
+          "m": null
+        }
+      ],
+      "original": [
+        {
+          "n": 6,
+          "m": [
+            0.017620949573197375,
+            0.0323561892707075
+          ]
+        },
+        {
+          "n": 6,
+          "m": [
+            -0.04015036296916724,
+            -0.03085449012060544
+          ]
+        },
+        {
+          "n": 6,
+          "m": [
+            -0.08576596144639628,
+            -0.08166039657932615
+          ]
+        },
+        {
+          "n": 6,
+          "m": [
+            -0.10606027223826572,
+            -0.10457482776414086
+          ]
+        }
+      ],
+      "extended": [
+        {
+          "n": 6,
+          "m": [
+            0.07307244559763121,
+            0.08703105030625115
+          ]
+        },
+        {
+          "n": 6,
+          "m": [
+            0.025828427028876833,
+            0.03420022315253768
+          ]
+        },
+        {
+          "n": 6,
+          "m": [
+            -0.015492082431946459,
+            -0.012370749860856362
+          ]
+        },
+        {
+          "n": 6,
+          "m": [
+            -0.035270547867882265,
+            -0.03477656044616415
+          ]
+        }
+      ]
+    },
+    "suggested": "extended"
+  },
+  "controls": 12,
+  "cases": [
+    {
+      "body": "explorer_seed_6119",
+      "mode": "prior",
+      "roll": 0.9,
+      "support": [
+        "rear_right_distal"
+      ],
+      "lever": null,
+      "passes": false,
+      "minimum_height": -0.2875205529826728
+    },
+    {
+      "body": "explorer_seed_6119",
+      "mode": "prior",
+      "roll": -0.9,
+      "support": [
+        "rear_left_distal"
+      ],
+      "lever": null,
+      "passes": false,
+      "minimum_height": -0.2875205529826728
+    },
+    {
+      "body": "explorer_seed_6119",
+      "mode": "prior",
+      "roll": 1.2,
+      "support": [
+        "rear_right_distal"
+      ],
+      "lever": null,
+      "passes": false,
+      "minimum_height": -0.27024650235738656
+    },
+    {
+      "body": "explorer_seed_6119",
+      "mode": "prior",
+      "roll": -1.2,
+      "support": [
+        "rear_left_distal"
+      ],
+      "lever": null,
+      "passes": false,
+      "minimum_height": -0.27024650235738656
+    },
+    {
+      "body": "explorer_seed_6119",
+      "mode": "prior",
+      "roll": 1.45,
+      "support": [
+        "rear_right_distal"
+      ],
+      "lever": null,
+      "passes": false,
+      "minimum_height": -0.2397818312915489
+    },
+    {
+      "body": "explorer_seed_6119",
+      "mode": "prior",
+      "roll": -1.45,
+      "support": [
+        "rear_left_distal"
+      ],
+      "lever": null,
+      "passes": false,
+      "minimum_height": -0.2397818312915489
+    },
+    {
+      "body": "explorer_seed_6119",
+      "mode": "prior",
+      "roll": 1.5707963267948966,
+      "support": [
+        "front_right_distal",
+        "rear_right_distal"
+      ],
+      "lever": null,
+      "passes": false,
+      "minimum_height": -0.220385240578648
+    },
+    {
+      "body": "explorer_seed_6119",
+      "mode": "prior",
+      "roll": -1.5707963267948966,
+      "support": [
+        "front_left_distal",
+        "rear_left_distal"
+      ],
+      "lever": null,
+      "passes": false,
+      "minimum_height": -0.220385240578648
+    },
+    {
+      "body": "explorer_seed_6119",
+      "mode": "original",
+      "roll": 0.9,
+      "support": [
+        "front_right_distal",
+        "rear_right_distal"
+      ],
+      "lever": 0.0323561892707073,
+      "passes": true,
+      "minimum_height": -0.25938937948558227
+    },
+    {
+      "body": "explorer_seed_6119",
+      "mode": "original",
+      "roll": -0.9,
+      "support": [
+        "front_left_distal",
+        "rear_left_distal"
+      ],
+      "lever": 0.0323561892707073,
+      "passes": true,
+      "minimum_height": -0.25938937948558227
+    },
+    {
+      "body": "explorer_seed_6119",
+      "mode": "original",
+      "roll": 1.2,
+      "support": [
+        "front_right_distal",
+        "rear_right_distal"
+      ],
+      "lever": -0.030854490120605736,
+      "passes": false,
+      "minimum_height": -0.2538478772073457
+    },
+    {
+      "body": "explorer_seed_6119",
+      "mode": "original",
+      "roll": -1.2,
+      "support": [
+        "front_left_distal",
+        "rear_left_distal"
+      ],
+      "lever": -0.030854490120605736,
+      "passes": false,
+      "minimum_height": -0.2538478772073457
+    },
+    {
+      "body": "explorer_seed_6119",
+      "mode": "original",
+      "roll": 1.45,
+      "support": [
+        "front_right_distal",
+        "rear_right_distal"
+      ],
+      "lever": -0.08166039657932644,
+      "passes": false,
+      "minimum_height": -0.23432843690441574
+    },
+    {
+      "body": "explorer_seed_6119",
+      "mode": "original",
+      "roll": -1.45,
+      "support": [
+        "front_left_distal",
+        "rear_left_distal"
+      ],
+      "lever": -0.08166039657932644,
+      "passes": false,
+      "minimum_height": -0.23432843690441574
+    },
+    {
+      "body": "explorer_seed_6119",
+      "mode": "original",
+      "roll": 1.5707963267948966,
+      "support": [
+        "front_right_distal",
+        "rear_right_distal"
+      ],
+      "lever": -0.10457482776414119,
+      "passes": false,
+      "minimum_height": -0.220385240578648
+    },
+    {
+      "body": "explorer_seed_6119",
+      "mode": "original",
+      "roll": -1.5707963267948966,
+      "support": [
+        "front_left_distal",
+        "rear_left_distal"
+      ],
+      "lever": -0.10457482776414119,
+      "passes": false,
+      "minimum_height": -0.220385240578648
+    },
+    {
+      "body": "explorer_seed_6119",
+      "mode": "extended",
+      "roll": 0.9,
+      "support": [
+        "front_right_distal",
+        "rear_right_distal"
+      ],
+      "lever": 0.0870310503062513,
+      "passes": true,
+      "minimum_height": -0.2067705651186177
+    },
+    {
+      "body": "explorer_seed_6119",
+      "mode": "extended",
+      "roll": -0.9,
+      "support": [
+        "front_left_distal",
+        "rear_left_distal"
+      ],
+      "lever": 0.0870310503062513,
+      "passes": true,
+      "minimum_height": -0.2067705651186177
+    },
+    {
+      "body": "explorer_seed_6119",
+      "mode": "extended",
+      "roll": 1.2,
+      "support": [
+        "front_right_distal",
+        "rear_right_distal"
+      ],
+      "lever": 0.034200223152537824,
+      "passes": true,
+      "minimum_height": -0.22317456694772636
+    },
+    {
+      "body": "explorer_seed_6119",
+      "mode": "extended",
+      "roll": -1.2,
+      "support": [
+        "front_left_distal",
+        "rear_left_distal"
+      ],
+      "lever": 0.03420022315253783,
+      "passes": true,
+      "minimum_height": -0.22317456694772636
+    },
+    {
+      "body": "explorer_seed_6119",
+      "mode": "extended",
+      "roll": 1.45,
+      "support": [
+        "front_right_distal",
+        "rear_right_distal"
+      ],
+      "lever": -0.012370749860856175,
+      "passes": false,
+      "minimum_height": -0.2241279684825746
+    },
+    {
+      "body": "explorer_seed_6119",
+      "mode": "extended",
+      "roll": -1.45,
+      "support": [
+        "front_left_distal",
+        "rear_left_distal"
+      ],
+      "lever": -0.012370749860856175,
+      "passes": false,
+      "minimum_height": -0.2241279684825746
+    },
+    {
+      "body": "explorer_seed_6119",
+      "mode": "extended",
+      "roll": 1.5707963267948966,
+      "support": [
+        "front_right_distal",
+        "rear_right_distal"
+      ],
+      "lever": -0.03477656044616402,
+      "passes": false,
+      "minimum_height": -0.220385240578648
+    },
+    {
+      "body": "explorer_seed_6119",
+      "mode": "extended",
+      "roll": -1.5707963267948966,
+      "support": [
+        "front_left_distal",
+        "rear_left_distal"
+      ],
+      "lever": -0.03477656044616402,
+      "passes": false,
+      "minimum_height": -0.220385240578648
+    },
+    {
+      "body": "contact_envelope_corner_000",
+      "mode": "prior",
+      "roll": 0.9,
+      "support": [
+        "rear_right_distal"
+      ],
+      "lever": null,
+      "passes": false,
+      "minimum_height": -0.269839273038904
+    },
+    {
+      "body": "contact_envelope_corner_000",
+      "mode": "prior",
+      "roll": -0.9,
+      "support": [
+        "rear_left_distal"
+      ],
+      "lever": null,
+      "passes": false,
+      "minimum_height": -0.269839273038904
+    },
+    {
+      "body": "contact_envelope_corner_000",
+      "mode": "prior",
+      "roll": 1.2,
+      "support": [
+        "rear_right_distal"
+      ],
+      "lever": null,
+      "passes": false,
+      "minimum_height": -0.24932950585540048
+    },
+    {
+      "body": "contact_envelope_corner_000",
+      "mode": "prior",
+      "roll": -1.2,
+      "support": [
+        "rear_left_distal"
+      ],
+      "lever": null,
+      "passes": false,
+      "minimum_height": -0.24932950585540048
+    },
+    {
+      "body": "contact_envelope_corner_000",
+      "mode": "prior",
+      "roll": 1.45,
+      "support": [
+        "rear_right_distal"
+      ],
+      "lever": null,
+      "passes": false,
+      "minimum_height": -0.21755051694033842
+    },
+    {
+      "body": "contact_envelope_corner_000",
+      "mode": "prior",
+      "roll": -1.45,
+      "support": [
+        "rear_left_distal"
+      ],
+      "lever": null,
+      "passes": false,
+      "minimum_height": -0.21755051694033842
+    },
+    {
+      "body": "contact_envelope_corner_000",
+      "mode": "prior",
+      "roll": 1.5707963267948966,
+      "support": [
+        "front_right_distal",
+        "rear_right_distal"
+      ],
+      "lever": null,
+      "passes": false,
+      "minimum_height": -0.19800000000000004
+    },
+    {
+      "body": "contact_envelope_corner_000",
+      "mode": "prior",
+      "roll": -1.5707963267948966,
+      "support": [
+        "front_left_distal",
+        "rear_left_distal"
+      ],
+      "lever": null,
+      "passes": false,
+      "minimum_height": -0.19800000000000004
+    },
+    {
+      "body": "contact_envelope_corner_000",
+      "mode": "original",
+      "roll": 0.9,
+      "support": [
+        "front_right_distal",
+        "rear_right_distal"
+      ],
+      "lever": 0.01762094957319719,
+      "passes": true,
+      "minimum_height": -0.2417347766516585
+    },
+    {
+      "body": "contact_envelope_corner_000",
+      "mode": "original",
+      "roll": -0.9,
+      "support": [
+        "front_left_distal",
+        "rear_left_distal"
+      ],
+      "lever": 0.017620949573197188,
+      "passes": true,
+      "minimum_height": -0.2417347766516585
+    },
+    {
+      "body": "contact_envelope_corner_000",
+      "mode": "original",
+      "roll": 1.2,
+      "support": [
+        "front_right_distal",
+        "rear_right_distal"
+      ],
+      "lever": -0.04015036296916749,
+      "passes": false,
+      "minimum_height": -0.23294643170697282
+    },
+    {
+      "body": "contact_envelope_corner_000",
+      "mode": "original",
+      "roll": -1.2,
+      "support": [
+        "front_left_distal",
+        "rear_left_distal"
+      ],
+      "lever": -0.04015036296916749,
+      "passes": false,
+      "minimum_height": -0.23294643170697282
+    },
+    {
+      "body": "contact_envelope_corner_000",
+      "mode": "original",
+      "roll": 1.45,
+      "support": [
+        "front_right_distal",
+        "rear_right_distal"
+      ],
+      "lever": -0.08576596144639653,
+      "passes": false,
+      "minimum_height": -0.21210229406875222
+    },
+    {
+      "body": "contact_envelope_corner_000",
+      "mode": "original",
+      "roll": -1.45,
+      "support": [
+        "front_left_distal",
+        "rear_left_distal"
+      ],
+      "lever": -0.08576596144639653,
+      "passes": false,
+      "minimum_height": -0.21210229406875222
+    },
+    {
+      "body": "contact_envelope_corner_000",
+      "mode": "original",
+      "roll": 1.5707963267948966,
+      "support": [
+        "front_right_distal",
+        "rear_right_distal"
+      ],
+      "lever": -0.10606027223826603,
+      "passes": false,
+      "minimum_height": -0.19800000000000004
+    },
+    {
+      "body": "contact_envelope_corner_000",
+      "mode": "original",
+      "roll": -1.5707963267948966,
+      "support": [
+        "front_left_distal",
+        "rear_left_distal"
+      ],
+      "lever": -0.10606027223826603,
+      "passes": false,
+      "minimum_height": -0.19800000000000004
+    },
+    {
+      "body": "contact_envelope_corner_000",
+      "mode": "extended",
+      "roll": 0.9,
+      "support": [
+        "front_right_distal",
+        "rear_right_distal"
+      ],
+      "lever": 0.07307244559763136,
+      "passes": true,
+      "minimum_height": -0.1891159622846939
+    },
+    {
+      "body": "contact_envelope_corner_000",
+      "mode": "extended",
+      "roll": -0.9,
+      "support": [
+        "front_left_distal",
+        "rear_left_distal"
+      ],
+      "lever": 0.07307244559763136,
+      "passes": true,
+      "minimum_height": -0.1891159622846939
+    },
+    {
+      "body": "contact_envelope_corner_000",
+      "mode": "extended",
+      "roll": 1.2,
+      "support": [
+        "front_right_distal",
+        "rear_right_distal"
+      ],
+      "lever": 0.025828427028877,
+      "passes": true,
+      "minimum_height": -0.2022731214473535
+    },
+    {
+      "body": "contact_envelope_corner_000",
+      "mode": "extended",
+      "roll": -1.2,
+      "support": [
+        "front_left_distal",
+        "rear_left_distal"
+      ],
+      "lever": 0.025828427028877,
+      "passes": true,
+      "minimum_height": -0.2022731214473535
+    },
+    {
+      "body": "contact_envelope_corner_000",
+      "mode": "extended",
+      "roll": 1.45,
+      "support": [
+        "front_right_distal",
+        "rear_right_distal"
+      ],
+      "lever": -0.015492082431946264,
+      "passes": false,
+      "minimum_height": -0.20190182564691098
+    },
+    {
+      "body": "contact_envelope_corner_000",
+      "mode": "extended",
+      "roll": -1.45,
+      "support": [
+        "front_left_distal",
+        "rear_left_distal"
+      ],
+      "lever": -0.015492082431946264,
+      "passes": false,
+      "minimum_height": -0.20190182564691098
+    },
+    {
+      "body": "contact_envelope_corner_000",
+      "mode": "extended",
+      "roll": 1.5707963267948966,
+      "support": [
+        "front_right_distal",
+        "rear_right_distal"
+      ],
+      "lever": -0.03527054786788212,
+      "passes": false,
+      "minimum_height": -0.19800000000000004
+    },
+    {
+      "body": "contact_envelope_corner_000",
+      "mode": "extended",
+      "roll": -1.5707963267948966,
+      "support": [
+        "front_left_distal",
+        "rear_left_distal"
+      ],
+      "lever": -0.03527054786788212,
+      "passes": false,
+      "minimum_height": -0.19800000000000004
+    },
+    {
+      "body": "explorer_seed_14172",
+      "mode": "prior",
+      "roll": 0.9,
+      "support": [
+        "rear_right_distal"
+      ],
+      "lever": null,
+      "passes": false,
+      "minimum_height": -0.291632849598437
+    },
+    {
+      "body": "explorer_seed_14172",
+      "mode": "prior",
+      "roll": -0.9,
+      "support": [
+        "rear_left_distal"
+      ],
+      "lever": null,
+      "passes": false,
+      "minimum_height": -0.291632849598437
+    },
+    {
+      "body": "explorer_seed_14172",
+      "mode": "prior",
+      "roll": 1.2,
+      "support": [
+        "rear_right_distal"
+      ],
+      "lever": null,
+      "passes": false,
+      "minimum_height": -0.27427598552357824
+    },
+    {
+      "body": "explorer_seed_14172",
+      "mode": "prior",
+      "roll": -1.2,
+      "support": [
+        "rear_left_distal"
+      ],
+      "lever": null,
+      "passes": false,
+      "minimum_height": -0.27427598552357824
+    },
+    {
+      "body": "explorer_seed_14172",
+      "mode": "prior",
+      "roll": 1.45,
+      "support": [
+        "rear_right_distal"
+      ],
+      "lever": null,
+      "passes": false,
+      "minimum_height": -0.24378004836481532
+    },
+    {
+      "body": "explorer_seed_14172",
+      "mode": "prior",
+      "roll": -1.45,
+      "support": [
+        "rear_left_distal"
+      ],
+      "lever": null,
+      "passes": false,
+      "minimum_height": -0.24378004836481532
+    },
+    {
+      "body": "explorer_seed_14172",
+      "mode": "prior",
+      "roll": 1.5707963267948966,
+      "support": [
+        "front_right_distal",
+        "rear_right_distal"
+      ],
+      "lever": null,
+      "passes": false,
+      "minimum_height": -0.2243813971230717
+    },
+    {
+      "body": "explorer_seed_14172",
+      "mode": "prior",
+      "roll": -1.5707963267948966,
+      "support": [
+        "front_left_distal",
+        "rear_left_distal"
+      ],
+      "lever": null,
+      "passes": false,
+      "minimum_height": -0.2243813971230717
+    },
+    {
+      "body": "explorer_seed_14172",
+      "mode": "original",
+      "roll": 0.9,
+      "support": [
+        "front_right_distal",
+        "rear_right_distal"
+      ],
+      "lever": 0.03148758064731391,
+      "passes": true,
+      "minimum_height": -0.26351319380334204
+    },
+    {
+      "body": "explorer_seed_14172",
+      "mode": "original",
+      "roll": -0.9,
+      "support": [
+        "front_left_distal",
+        "rear_left_distal"
+      ],
+      "lever": 0.03148758064731391,
+      "passes": true,
+      "minimum_height": -0.26351319380334204
+    },
+    {
+      "body": "explorer_seed_14172",
+      "mode": "original",
+      "roll": 1.2,
+      "support": [
+        "front_right_distal",
+        "rear_right_distal"
+      ],
+      "lever": -0.03166572853579372,
+      "passes": false,
+      "minimum_height": -0.25788407443676814
+    },
+    {
+      "body": "explorer_seed_14172",
+      "mode": "original",
+      "roll": -1.2,
+      "support": [
+        "front_left_distal",
+        "rear_left_distal"
+      ],
+      "lever": -0.03166572853579372,
+      "passes": false,
+      "minimum_height": -0.25788407443676814
+    },
+    {
+      "body": "explorer_seed_14172",
+      "mode": "original",
+      "roll": 1.45,
+      "support": [
+        "front_right_distal",
+        "rear_right_distal"
+      ],
+      "lever": -0.0823680529156873,
+      "passes": false,
+      "minimum_height": -0.23832888675234487
+    },
+    {
+      "body": "explorer_seed_14172",
+      "mode": "original",
+      "roll": -1.45,
+      "support": [
+        "front_left_distal",
+        "rear_left_distal"
+      ],
+      "lever": -0.0823680529156873,
+      "passes": false,
+      "minimum_height": -0.23832888675234487
+    },
+    {
+      "body": "explorer_seed_14172",
+      "mode": "original",
+      "roll": 1.5707963267948966,
+      "support": [
+        "front_right_distal",
+        "rear_right_distal"
+      ],
+      "lever": -0.10521616061029153,
+      "passes": false,
+      "minimum_height": -0.2243813971230717
+    },
+    {
+      "body": "explorer_seed_14172",
+      "mode": "original",
+      "roll": -1.5707963267948966,
+      "support": [
+        "front_left_distal",
+        "rear_left_distal"
+      ],
+      "lever": -0.10521616061029153,
+      "passes": false,
+      "minimum_height": -0.2243813971230717
+    },
+    {
+      "body": "explorer_seed_14172",
+      "mode": "extended",
+      "roll": 0.9,
+      "support": [
+        "front_right_distal",
+        "rear_right_distal"
+      ],
+      "lever": 0.08649774975833364,
+      "passes": true,
+      "minimum_height": -0.21089437943637737
+    },
+    {
+      "body": "explorer_seed_14172",
+      "mode": "extended",
+      "roll": -0.9,
+      "support": [
+        "front_left_distal",
+        "rear_left_distal"
+      ],
+      "lever": 0.08649774975833364,
+      "passes": true,
+      "minimum_height": -0.21089437943637737
+    },
+    {
+      "body": "explorer_seed_14172",
+      "mode": "extended",
+      "roll": 1.2,
+      "support": [
+        "front_right_distal",
+        "rear_right_distal"
+      ],
+      "lever": 0.03378795000758734,
+      "passes": true,
+      "minimum_height": -0.22721076417714872
+    },
+    {
+      "body": "explorer_seed_14172",
+      "mode": "extended",
+      "roll": -1.2,
+      "support": [
+        "front_left_distal",
+        "rear_left_distal"
+      ],
+      "lever": 0.03378795000758734,
+      "passes": true,
+      "minimum_height": -0.22721076417714872
+    },
+    {
+      "body": "explorer_seed_14172",
+      "mode": "extended",
+      "roll": 1.45,
+      "support": [
+        "front_right_distal",
+        "rear_right_distal"
+      ],
+      "lever": -0.012653469075265147,
+      "passes": false,
+      "minimum_height": -0.22812841833050362
+    },
+    {
+      "body": "explorer_seed_14172",
+      "mode": "extended",
+      "roll": -1.45,
+      "support": [
+        "front_left_distal",
+        "rear_left_distal"
+      ],
+      "lever": -0.012653469075265147,
+      "passes": false,
+      "minimum_height": -0.22812841833050362
+    },
+    {
+      "body": "explorer_seed_14172",
+      "mode": "extended",
+      "roll": 1.5707963267948966,
+      "support": [
+        "front_right_distal",
+        "rear_right_distal"
+      ],
+      "lever": -0.03498983691973909,
+      "passes": false,
+      "minimum_height": -0.2243813971230717
+    },
+    {
+      "body": "explorer_seed_14172",
+      "mode": "extended",
+      "roll": -1.5707963267948966,
+      "support": [
+        "front_left_distal",
+        "rear_left_distal"
+      ],
+      "lever": -0.03498983691973909,
+      "passes": false,
+      "minimum_height": -0.2243813971230717
+    }
+  ],
+  "status": "wider_pose_projects_support",
+  "decision": "The ideal rest-to-rest velocity schedule needs at least 85 intervals for the original 1.20 rad posture and 97 for the 1.45 rad pose. Both 100-interval paths reach their geometric target in the kinematic calculation. Only 1.45 projects a helpful pivot on both sides of all three bodies at 1.20 rad of roll. Neither supports 1.45 rad or side lying under the fixed rule.",
+  "next_gate": "Test both freshly prepared poses at signed 1.20 rad under the same three original controllers, including full loads and original terminal and joint measurements.",
+  "limits": "The 1.45 rad posture is inside the hip limits but outside the 0.90 normalized position target range for this controller. The diagnostic schedules bound velocity and slew only. No velocity schedule is executed in simulation. Actual limb load, motion from inversion, hitting the stance and retention are untested.",
+  "retained_in": "SporeSpore_Evidence",
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "training_data_authority": false,
+  "release_authority": false,
+  "physical_acceptance_authority": false,
+  "equivalence_authority": false
+}

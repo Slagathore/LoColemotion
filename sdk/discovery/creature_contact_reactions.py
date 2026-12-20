@@ -22,8 +22,20 @@ FIELDS = ("contact.dim", "contact.friction", "contact.efc_address", "efc.force",
 
 
 def enabled(c):
+    if c.get("study")=="wider_v1":
+        import creature_wider
+        return creature_wider.validates_capture(c)
+    require("wider_reactions" not in c, "Unbound wider reaction capture")
+    if c.get("study")=="prepared_repeat_v1":
+        import creature_prepared_repeat
+        return creature_prepared_repeat.validates_capture(c)
+    require("repeat_reactions" not in c, "Unbound prepared reaction capture")
     # The full spread comparison has its own prospective capture declaration.
     # Preserve the original contact_reactions key and its route-only gate.
+    if c.get("study")=="selector_schedule_v1":
+        import creature_selector_schedule
+        return creature_selector_schedule.validates_capture(c)
+    require("schedule_reactions" not in c, "Unbound selector reaction capture")
     if c.get("study")=="spread_v1":
         import creature_spread
         return creature_spread.validates_capture(c)

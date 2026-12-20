@@ -218,7 +218,7 @@ def declaration(path):
     require(c["runtime"] == {"mujoco": "3.11.0", "mujoco-warp": "3.11.0", "warp-lang": "1.16.0", "numpy": "2.4.6"}
             and c["ledger_scope"] == dict(subsystem="discovery", engine_scope="mujoco_warp",
                 authority_mode="development_route_ghost" if c["mode"] == "route_ghost" else c["mode"],
-                question_class="finite decision" if confirming or ((response_confirmation.enabled(c) or selector.confirming(c) or c.get("study")=="stand_entry_v1")
+                question_class="finite decision" if confirming or ((response_confirmation.enabled(c) or selector.confirming(c) or c.get("study") in ("stand_entry_v1","prepared_repeat_v1"))
                     and c["mode"] != "route_ghost") else "development"), "Creature runtime or ledger scope")
     require(len(c["initial_lateral_velocities_m_s"]) == len(c["cells"])
             and all(type(v) in (int, float) and math.isfinite(v) and abs(v) <= .005
@@ -241,7 +241,7 @@ def declaration(path):
 
 
 def initial_arrays(creatures, c):
-    if c.get("study") in ("stand_v1","stand_entry_v1","spread_v1"):
+    if c.get("study") in ("stand_v1","stand_entry_v1","spread_v1","prepared_repeat_v1","wider_v1"):
         return comparison.lane(c).initial_arrays(creatures,c)
     if selector.enabled(c):return selector.initial_arrays(creatures,c)
     if restoring_search.enabled(c):return restoring_search.initial_arrays(creatures,c)
@@ -254,10 +254,10 @@ def initial_arrays(creatures, c):
 
 
 def controller_types(c):
-    if c.get("study") == "gait_schedule_v1":
+    if c.get("study") in ("gait_schedule_v1","gait_transfer_v1"):
         actions = comparison.lane(c).action
         return actions.GaitBatch,actions.GaitCell
-    if c.get("study") == "spread_v1":
+    if c.get("study") in ("spread_v1","prepared_repeat_v1","wider_v1"):
         module = comparison.lane(c)
         return module.Batch,module.Cell
     if c.get("study") in ("mass_v1","mass_files_v1"):
@@ -357,6 +357,8 @@ def partition(c, bindings):
         key = binding["body_shape_sha256"] if c["batch_partition"] == "body_shape" else "single"
         groups.setdefault(key, []).append(index)
     chunks = [indices[start:start+limit] for indices in groups.values() for start in range(0, len(indices), limit)]
+    if selector.scheduled(c):
+        chunks = comparison.lane(c).batches(groups,c["righting_metadata"])
     if selector.confirming(c) or selector.timing(c):
         require(limit == 4, "Selector confirmation batch bound")
         chunks = selector.confirmation_chunks(groups, c["righting_metadata"])
@@ -757,7 +759,10 @@ class StreamValidator:
         return copy.deepcopy(self.metrics)
 
 
-def audit(folder, c, core_path, *, synthetic=False):
+def audit(folder, c, core_path, *, synthetic=False, verified_batches=None):
+    require(verified_batches is None or (not synthetic and c.get("study") == "selector_schedule_v1"
+            and c["batch_partition"] == "body_shape" and c["post_worker"]["width"] == 2),
+            "Transferred reports outside the declared replay lane")
     if c["batch_partition"] == "single":
         return audit_batch(folder, c, core_path, synthetic=synthetic)
     pre = preflight(c, core_path)
@@ -768,11 +773,19 @@ def audit(folder, c, core_path, *, synthetic=False):
     summary = group_summary(c, result["groups"], synthetic=synthetic)
     require(all(result[key] == value for key, value in summary.items()), "Creature grouped summary differs")
     reports, metrics, timing, differing = [], [None]*len(c["cells"]), {}, set()
-    for group in result["groups"]:
+    if verified_batches is not None:
+        require(len(verified_batches) == len(result["groups"]), "Missing audited batch")
+    for ordinal,group in enumerate(result["groups"]):
         target = folder / group["batch_id"]
         require(json.loads((target / "worker-result.json").read_text()) == group["result"],
                 "Creature grouped worker binding")
-        report = audit_batch(target, batch_contract(c, group["cell_indices"]), core_path, synthetic=synthetic)
+        if verified_batches is None:
+            report = audit_batch(target, batch_contract(c, group["cell_indices"]), core_path, synthetic=synthetic)
+        else:
+            from creature_post_worker import verify_report
+            packet = verified_batches[ordinal]
+            verify_report(packet,group,c["outer_steps"])
+            report = packet["audit"]
         reports.append(dict(batch_id=group["batch_id"], cell_indices=group["cell_indices"], audit=report))
         for index, metric in zip(group["cell_indices"], report["metrics"], strict=True):
             metrics[index] = metric
@@ -808,7 +821,9 @@ def audit(folder, c, core_path, *, synthetic=False):
         result["trajectory_screen"] = trajectory.assess(c, metrics)
     if response_confirmation.enabled(c):
         result["response_confirmation"] = response_confirmation.assess(c, result["trajectory_screen"])
-    if selector.enabled(c):
+    if selector.scheduled(c):
+        result["selector_schedule"] = comparison.lane(c).assess(c,result["trajectory_screen"],result["assessment"])
+    elif selector.enabled(c):
         result["restoring_selector"] = selector.assess(c, result["trajectory_screen"])
     if restoring_search.enabled(c):
         result["restoring_trajectory"] = restoring_search.assess(c,result["trajectory_screen"])
@@ -949,15 +964,25 @@ def main():
     parser.add_argument("--core", type=Path, required=True)
     parser.add_argument("--check-only", action="store_true")
     parser.add_argument("--audit", action="store_true")
+    parser.add_argument("--reader-packets", help="Digests of two complete post-worker reports")
     parser.add_argument("--output", type=Path)
     parser.add_argument("--folder", type=Path)
     parser.add_argument("--permit", type=Path)
     args = parser.parse_args()
     c = declaration(args.contract)
+    require(args.reader_packets is None or args.audit and not args.check_only, "Invalid report transfer")
     if args.check_only:
         print(json.dumps(preflight(c, args.core)))
     elif args.audit:
-        write_new(args.output, audit(args.folder, c, args.core))
+        reports = None
+        if args.reader_packets is not None:
+            import creature_post_worker as readers
+            root = args.folder.parent
+            require(readers.jobs.current_in_job() and args.folder == root/"native"
+                    and args.output == root/"independent-audit.json" and
+                    (root/"reader/contained.permit").is_file(), "Invalid replay destination")
+            reports = readers.receive(root,args.reader_packets,args.contract,args.core)
+        write_new(args.output, audit(args.folder, c, args.core, verified_batches=reports))
     else:
         run(args.output, args.permit, c, args.contract, args.core)
 

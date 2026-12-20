@@ -102,9 +102,9 @@ def main():
             require(args.response_route is None,'Response route receipt outside broad native discovery')
         if args.run and comparison.requires_route(c):
             require(args.comparison_route is not None,"Missing full comparison route")
-            if c["study"] == "controller_timing_v1":
+            if c["study"] in ("controller_timing_v1","selector_schedule_v1"):
                 require(args.response_route is not None and args.response_route.resolve()==args.comparison_route.resolve(),
-                        "Controller timing needs the same verified response and comparison route")
+                        "Controller study needs the same verified response and comparison route")
             receipt["comparison_route_prerequisite"] = comparison.route_receipt(
                 args.comparison_route,c,source,receipt["bindings"],evidence)
         else:
@@ -169,8 +169,12 @@ def main():
             invoke([*command, "--output", str(target), "--permit", str(target / "contained.permit")],
                    target, c["maximum_worker_wall_seconds"], batch_env)
             unchanged()
-            invoke([*command, "--audit", "--folder", str(target), "--output", str(folder / "independent-audit.json")],
-                   folder / "reader", c["maximum_reader_wall_seconds"], batch_env)
+            if c.get("study") == "selector_schedule_v1":
+                import creature_post_worker as readers
+                receipt["post_worker"] = readers.launch(command,folder,c,core,contract_path,batch_env)
+            else:
+                invoke([*command, "--audit", "--folder", str(target), "--output", str(folder / "independent-audit.json")],
+                       folder / "reader", c["maximum_reader_wall_seconds"], batch_env)
             audit = json.loads((folder / "independent-audit.json").read_text())
             require(audit["ok"] is True and audit["synthetic"] is False and audit["reader_world_build_count"] == 0
                     and audit["gpu_worlds"] == len(c["cells"])

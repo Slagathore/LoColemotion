@@ -1,0 +1,84 @@
+{
+  "schema_version": "locolemotion_gait_transfer_design_v1",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "mujoco_warp",
+    "authority_mode": "development_discovery",
+    "question_class": "development"
+  },
+  "question": "Do the two retained weakened behaviors or their bounded children cover both powers on a receiving body where both fresh copies of fixed 27 and the baseline fail under weakness? Does the chosen clock still reduce tracking error?",
+  "basis": "Development on exposed 2, 4 and 19. Every occupied first-panel bin was 13_0. Only 19 had eligible weakened proposals. Retrieve its top map choice per arm eligible on the same profile and both powers for 2 and 4, also repeat it on 19. Do not read future outcomes. The donor is unique, so distance cannot choose a different body. No score enters the receiving map.",
+  "seed": 1061227,
+  "bodies": [
+    2,
+    4,
+    19
+  ],
+  "starts_m_s": [
+    -0.0045,
+    0.0045
+  ],
+  "outer_steps": 1440,
+  "study_episodes": 84,
+  "main_batches": 42,
+  "maximum_worlds_per_batch": 2,
+  "clock_hz": 120,
+  "solver_steps_per_interval": 5,
+  "duration_s": 12,
+  "study_simulated_s": 1008,
+  "simulated_s_per_search_arm": 288,
+  "measurement": {
+    "solver_hz": 600,
+    "warmup_steps": 1200,
+    "stable_run_steps": 3,
+    "stance_bins_per_unit": 20,
+    "lag_bin_steps": 60,
+    "support_lag": "absolute nearest same-side rear touchdown per front touchdown",
+    "missing_lag": "no_pair",
+    "ignore_startup_for_eligibility": false
+  },
+  "conditions": [
+    {
+      "id": "nominal",
+      "motor_effectiveness": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "left_075",
+      "motor_effectiveness": [
+        0.75,
+        0.75,
+        1,
+        1,
+        0.75,
+        0.75,
+        1,
+        1
+      ]
+    }
+  ],
+  "choice": {
+    "coefficient": "coeff_2",
+    "scheduler": "wave_0"
+  },
+  "children": {
+    "coefficient": "coeff_unload",
+    "scheduler": "wave_delay"
+  },
+  "intervention": "Vary one coordinate per parent. Subtract 0.25 from the left rear hip coefficient. Increase fore lag by twelve controller intervals (90 to 102), holding 348 period, 72 swing and 1835 mrad knee. Test a smaller left rear demand and delayed fore lift, respectively. Keep every actuator envelope and provider condition. This is a correction to a commanded velocity. The clock cannot impose footfall.",
+  "load": "Both earlier unserved bodies oppose left rear hip velocity at tilt. Count right-side absence, left rear hip cap, joint opposition and their coexistence at solves 361 through 540 inclusive (0.6 to 0.9 seconds) regardless of later failure. Also count support from left fore and right feet and first return of a right foot after any right-side absence in this window. Compare each child with its own parent per sign. A load hypothesis warrants priority only if a previously unserved body reduces both cap and absence on both weak signs without new failure on either power. No force inference from membership.",
+  "route": "Ten fresh 18-interval cells. Same-order weakened fixed 27 twice, baseline, coefficient, clock. Require first inputs and state initialization, fallback, application, slew, native execution and independent readback. Record numerical divergence as an outcome. Any unequal model, slot, power, timing, initial state or first command words stops dependent work.",
+  "repeat": "Use two full independent 27 controls per power and body with the same start order and local slot. Report first divergent state, force, target and foot membership, eligibility disagreements, error dispersion, and any different paired dispositions. Never choose the easier control. If repetitions differ, retain the scientific comparison as finite and do not infer an isolated causal effect.",
+  "selection": "Freeze one donor choice per search family before the full run. Credit selected leads only to these two parents. Archive independently measured children in the same arm by the original bins, retain every replacement and failure. Require both starts to clear all six original criteria. Report coverage by body and power. A previously unserved lead needs one profile passing both signs under both powers on 2 or 4, with neither 27 control nor baseline serving its weak pair. Report both directions, joint leads and misses by the proposed selection.",
+  "tracking": "Compare the frozen clock with each 27 repeat and the frozen coefficient. Use the same units for each child versus parent. For each power require common passing pairs, report full and steady medians and means by signed start, paired differences and counts. A clock tracking signal needs common starts under each power, no lost paired coverage and lower mean error in both windows versus both 27 runs. Require a fresh repeat for any new development lead.",
+  "follow_up": "If neither arm gains an exposed pair, revisit action diversity at first stance. If only a child gains, prioritize retrieval after independent 12-second confirmation. No selection, training or adoption on these three bodies. Freeze new families separately. Still require at least two additional weakened pairs over every comparator with zero lost nominal or weakened pairs and no worse common-pass mean error for fresh selection.",
+  "stop": "Require all controls, complete capture, exact source, unique role claims, route and independent reconstruction before interpretation. Stop dependents on any missing prerequisite, invalid run, resource overrun, or replay disagreement. Every miss and inconsistent grade remains. Do not infer transfer, reproducibility, robustness, release or qualification from this panel."
+}

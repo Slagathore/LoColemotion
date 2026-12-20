@@ -87,12 +87,23 @@ def timing(c):
     return c is not None and c.get("response_search",{}).get("schema_version") == "locolemotion_controller_timing_v1"
 
 
+SCHEDULE_STUDY = "locolemotion_selector_schedule_v1"
+SHORT = dict(TREATMENT, schema_version="locolemotion_selector_three_interval_v1", replan_steps=3)
+INWARD_SCHEMAS = (SCHEMA, SHORT["schema_version"])
+
+
+def scheduled(c):
+    return c is not None and c.get("response_search",{}).get("schema_version") == SCHEDULE_STUDY
+
+
 def enabled(c):
-    return timing(c) or confirming(c) or c.get("response_search", {}).get("schema_version") == RECIPE["schema_version"]
+    return scheduled(c) or timing(c) or confirming(c) or c.get("response_search", {}).get("schema_version") == RECIPE["schema_version"]
 
 
 def policy(p):
-    require(p == TREATMENT and all(type(p[k]) is type(v) for k, v in TREATMENT.items()),
+    require(type(p) is dict, "Restoring selector policy type")
+    expected = SHORT if p.get("schema_version")==SHORT["schema_version"] else TREATMENT
+    require(p == expected and all(type(p[k]) is type(v) for k, v in expected.items()),
             "Restoring selector frozen treatment")
     return copy.deepcopy(p)
 
@@ -115,6 +126,10 @@ def spec(route, confirm=False):
 
 
 def validate(c):
+    if scheduled(c):
+        import creature_selector_schedule as study
+        study.expanded(c)
+        return
     if timing(c):
         import creature_controller_timing as cost
         cost.expanded(c)

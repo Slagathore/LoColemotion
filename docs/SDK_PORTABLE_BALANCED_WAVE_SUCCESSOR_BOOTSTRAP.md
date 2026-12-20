@@ -267,6 +267,18 @@ under load and retain opposing reactions. Test gait timing at fixed
 simulator cost. Preserve the challenge reservation and exclude every
 exposed family. No provider or engine default changes.
 
+All five native identities on 52197379 are consumed. The [prepared result](../sdk/discovery/creature_support_entry_native_result_v1.json)
+has three paired delayed leads and zero acquisitions from a mild start.
+The [gait result](../sdk/discovery/creature_gait_schedule_native_result_v1.json)
+retains all 120 episodes. Both arms missed both unserved weakened pairs. The six passing weakened search pairs came from body 19, already served by both controls.
+
+Use the [fifth component](../sdk/discovery/creature_comparison_component_v5.json)
+on a single publication. Keep the [numeric input check](../sdk/discovery/creature_host_numbers_v1.json)
+separate from motion. Require each route and all controls before
+dependent work. The prepared repeat requires 196 controls,
+selector timing 347 and wider starts 192.
+Check the repeated profile 27 inputs before interpreting differences in tracking or support. No native success grants adoption or training.
+
 The [paired result](../sdk/discovery/creature_restoring_trajectory_native_result_v1.json)
 closes this comparison at a1ab73c4. The 15-world route passed full replay,
 phase continuity and compact projection. Its exact receipt authorized both

@@ -3957,3 +3957,14 @@ Hold the process handles during the check and verify creation identities
 against the live job. A parent identifier alone cannot authorize a launch.
 These are local orchestration checks. No external example code or binaries
 are incorporated.
+
+## Godot command precision - 2026-12-20
+
+The [Godot 4.7 packed byte API](https://docs.godotengine.org/en/4.7/classes/class_packedbytearray.html#class-packedbytearray-method-decode-double)
+describes conversion between stored bytes and a double. The
+[numeric input experiment](../../sdk/discovery/creature_host_numbers_v1.json)
+uses a reserved finite representation on an isolated development path.
+Require explicit length, byte order, type, finite value and signed-zero
+round trips. Passing these checks would establish an input property
+only. Preserve the decimal comparison and every previous mismatch.
+No external implementation or asset was imported.
