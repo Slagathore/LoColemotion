@@ -175,11 +175,20 @@ controls now pass. Gate duration is 176.843 seconds against 129.016 for the
 prior constrained search; the newly applicable existing sequence gate accounts
 for 49.354 seconds, capture for 3.206 and new controls for 0.715.
 
-Next run the fifteen-world, two-interval full-capture route, then the declared
-six-second compact cohort on that same clean pushed freeze. Both withdrawals,
-phase continuity and full/compact projection must pass first. Useful joint-clean
-leads require fresh twelve-second full-capture confirmation. Native outcomes
-remain unobserved; original criteria and all negatives stay unchanged.
+The [paired result](../sdk/discovery/creature_restoring_trajectory_native_result_v1.json)
+closes this comparison at a1ab73c4. The 15-world route passed full replay,
+phase continuity and compact projection. Its exact receipt authorized both
+prerequisites for 528 six-second worlds. The compact reader checked 380,160
+decisions and reconstructed 1,900,800 samples. Reopening both inventories
+reproduced all assessment and phase records. No staged variant passed even
+one start. All 96 pairs were neither, all 528 worlds failed recovery and
+none reached upright dwell. There is no confirmation shortlist.
+
+All 384 staged worlds stayed joint-clean. Restoration applied a nonzero
+target on only 12 intervals. All 20 violating worlds and 21,183 violation
+samples came from the original fixed-stopping reference. Isolate withdrawal
+on that reference with matched starts and retain the late safety window.
+Broad compact readback grants no full controller replay or adoption.
 
 The [paired torso-target result](../sdk/discovery/creature_torso_target_native_result_v1.json)
 is complete at source cbf4a77e: 224 fresh twelve-second worlds across sixteen

@@ -5,14 +5,16 @@ self-correcting locomotion in the SDK and live Studio. Detailed experiments
 stay in their result records and the [portable lineage](SDK_PORTABLE_BALANCED_WAVE_SUCCESSOR_BOOTSTRAP.md);
 earlier decisions stay in the [dated history](SDK_PRODUCT_AND_ADAPTATION_ROADMAP_HISTORY_2026-11-01.md).
 
-## Current execution order - 2026-12-18
+## Current execution order - 2026-12-19
 
-**First action on resume.** Reconcile the [paired trajectory component](../sdk/discovery/creature_restoring_trajectory_component_v1.json)
-with the live checkout and retained owner receipts using [Resume and close a decision](#resume-and-close-a-decision).
-At the last published checkpoint (2026-11-14), 291 controls and the
-528-world preflight passed with **zero native worlds**. Unless newer evidence
-changes that state, the next physical action is the [15-world route](#paired-withdrawal-and-recovery).
-The research plan below changes no result, campaign, threshold or authority.
+**Resume from the [verified paired result](../sdk/discovery/creature_restoring_trajectory_native_result_v1.json).**
+At a1ab73c4 the 15-world route and all 528 discovery worlds completed.
+Neither withdrawal produced a qualifying start. Do not rerun either attempt
+or confirm an empty shortlist. Keep this [closure procedure](#resume-and-close-a-decision)
+for successors. Reconstruct the walking split on exposed bodies and isolate
+withdrawal on the progressing reference before scaling recovery search.
+
+<a id="current-execution-order---2026-12-18"></a>
 
 The product question is how often a developer can supply a new supported
 body and obtain useful, unassisted, command-following walking across all
@@ -20,12 +22,12 @@ three engines, how long that takes, and whether experience improves it.
 
 | Priority | Work to take next | Decision that moves work forward |
 | --- | --- | --- |
-| 1 | [Paired withdrawal and recovery](#paired-withdrawal-and-recovery) | Close the route and paired comparison on one freeze. Confirm leads or identify the next failure mechanism. Keep the live handoff open until demonstrated. |
+| 1 | [Paired withdrawal and recovery](#paired-withdrawal-and-recovery) | Staged comparison closed negative. Test withdrawal directly on the fixed-stopping selector. Keep the live handoff open until demonstrated. |
 | 2 | [Throughput and walking](#throughput-and-walking) | Profile the existing loop, isolate the limb-mass lead and test whether gait timing adds useful behavior at equal cost. |
 | 3 | [Transfer and adaptation](#transfer-and-adaptation) | Find portable behaviors early. Measure selection and memory gains separately against strong controls on fresh bodies. |
 | 4 | [100-body challenge](#100-body-challenge) | Reserve the evaluation population before development sampling or fitting. Score the frozen system once after readiness checks. |
 
-After closing the paired comparison, pursue the smallest informative recovery
+Pursue the smallest informative recovery
 successor and advance walking independently. A recovery failure does not
 block gait research. A walking success cannot close recovery. Serialize
 physical work through the shared owner. When a dependency is unavailable,
@@ -82,10 +84,12 @@ freeze. Never substitute that work for the blocked gate.
 
 ## Paired withdrawal and recovery
 
-**Finish the existing experiment first.** All 20 previous first joint
+**Closed at a1ab73c4.** All 20 previous first joint
 crossings occurred during zero-target withdrawal. Nine occurred after six
 seconds. The new recipes and starts differ. A six-second screen cannot
 settle delayed safety.
+
+The following procedure records the original design. Both identities are consumed.
 
 1. Use the [shared owner](../sdk/discovery/run_creature_native.py) on the
    authorized Windows host. Verify clean HEAD equals live origin/main,
@@ -115,6 +119,24 @@ settle delayed safety.
    varied-start full-capture confirmation with fresh references. Retain
    delayed crossings, dwell and both-start outcomes. If none confirm, close
    the negative and branch on the first measured failure.
+
+**Observed decision.** Both owners passed 291 controls. Independent replay
+of the route covered 30 controller rows and 150 native samples. Compact
+readback of the broad run verified 380,160 decisions and reconstructed
+1,900,800 samples. All 528 worlds failed recovery and none reached upright
+dwell. Both variants failed at every start across all 96 body-recipe pairs.
+All 384 staged worlds stayed joint-clean. Just 12 of 268 staged withdrawal
+intervals applied nonzero targets. The fixed-stopping reference contributed
+all 20 violating worlds and 12,646 braking intervals. The staged result
+cannot establish whether restoration helps that reference.
+
+**Next recovery comparison.** Keep the original negative-roll selector,
+nine actions, fixed stopping screen, replanning and clamps. Change only
+the withdrawal target. Use fresh matched references, both starting signs
+and a horizon covering delayed failures. Retain all progress and joint
+outcomes. Test any leads again on distinct starts before considering use.
+The [result record](../sdk/discovery/creature_restoring_trajectory_native_result_v1.json)
+binds the two owners and reopened verification. The broader program follows.
 
 **Recovery successor.** Use hierarchical ANYmal recovery and reverse
 curriculum to map the states from which standing can finish. Measure support
@@ -158,6 +180,18 @@ Reject any speedup that loses fidelity. Keep the existing path unless the
 predeclared end-to-end improvement holds.
 
 ### Recount the walking problem
+
+Reopened on 2026-12-19 against the [frozen work order](https://github.com/Slagathore/LoColemotion/blob/f6fff2279e6724fedb75d29953bcc3a268174476/docs/SDK_PRODUCT_AND_ADAPTATION_ROADMAP.md).
+The independent join reconstructed the 48 short-screen groups and all
+284 expected confirmation keys from the original shortlist and controls.
+It regraded each episode from the six retained eligibility measures and
+reproduced the table below. Eight corruptions covering missing or repeated
+entries, crossed IDs, failure codes and eligibility were refused. No new worlds.
+
+Using zero-based body indices, the choice missed nominal body 4 and weakened
+bodies 0, 13 and 19. Weakened bodies 2, 3, 4, 10, 11, 14, 15, 17, 20, 22 and
+23 had no tested candidate passing both starts. The latter group calls for
+new behavior before further selector fitting. Both groups remain exposed.
 
 For the exploratory split at `a1ab73c4`, join [descriptors](../sdk/discovery/creature_breadth_v1.json)
 and [two-second outcomes](../sdk/discovery/creature_breadth_native_result_v1.json)
