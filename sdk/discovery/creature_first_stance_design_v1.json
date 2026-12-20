@@ -1,0 +1,41 @@
+{
+  "schema_version": "locolemotion_first_stance_v1",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "mujoco_warp",
+    "authority_mode": "development_discovery",
+    "question_class": "development"
+  },
+  "seed": 1061227,
+  "question": "In exposed trials where first loss is diagonal, can an early hip placement or earlier knee return reduce tilt on both weak starts and preserve paired walking? Which misses survive across both controls?",
+  "mechanism": "At the first .20 rad crossing on the earlier panel all 40 weak trials on bodies 2 and 4 had a front-left and rear-right diagonal in contact, left side down and front up. Right contact loss and hip cap did not yet meet the 18-sample runs. Test moving this diagonal rearward under the body versus forward and reducing the rear-left swing knee request versus increasing it. Geometry membership cannot establish force. No pulse is selected by score.",
+  "intervention": "Use 27 unchanged outside the pulse. For intervals 0 through 59 replace the proposed correction on both diagonal hips (front left and rear right), or only the rear left knee, with negative or positive .25 rad/s. Restore all coefficients of 27 at 60 without resetting memory. Retain maximum absolute correction .25, slew .02 and all existing speed limits. Commands, starts, powers and baseline unchanged. The untrained provider receives no power label or ground truth.",
+  "bodies": [
+    2,
+    4,
+    19
+  ],
+  "starts_m_s": [
+    -0.0045,
+    0.0045
+  ],
+  "profiles": [
+    "fixed27",
+    "repeat",
+    "baseline",
+    "diagonal_minus",
+    "diagonal_plus",
+    "swing_minus",
+    "swing_plus"
+  ],
+  "outer_steps": 288,
+  "route_steps": 96,
+  "inputs": "Previously exposed 2 and 4 are the primary diagnostics. Exposed 19 serves as a check for lost capability. Nominal and left .75, both new measured start signs from the transfer trial, one development seed. The two 27 controls use fresh identical models and slots. Compare their first unequal state, force, control, feet and prepared state, any change in eligibility and within-start differences.",
+  "budget": "12 route episodes at 96 intervals covering both 27 controls, provider absent, both pulse sites, both signs, slew and return, then 84 full captures at 288 intervals. Each of the two pulse families gets 57.6 simulated seconds. Use four cells per stream, full observations at 120 Hz and five solves per interval. The earlier four-cell capture covered 768 intervals. Preserve the original 256 MiB ceiling, admission controls and complete serial replay. No training, confirmations or reserved families.",
+  "decision": "Keep all six existing eligibility tests and signs. A lead is a profile passing both powers on both signs of 2 or 4 with neither 27 nor baseline passing its weak pair. Require no loss of any nominal or weak pair passed by a control and no disagreement between 27 copies in eligibility for priority. Require fresh 12-second confirmation of every lead regardless of priority. A 2.4-second pass earns no long-horizon credit. Report each direction separately, including a gain in the unpredicted direction.",
+  "mechanism_test": "For each pulse and each weak start on 2 and 4, require tilt at solved sample 300 (0.5 s) strictly below both 27 controls and the opposite pulse, by more than the absolute 27-repeat difference. Also require lower peak tilt through sample 540 versus each of those three. Count all four starts for priority. This is separate from eligibility. Measure signed axes, mask, first .20 and .60 crossings, first 18-sample right absence after first foot, left hind cap and cap with opposition, and counts from 361 to 540. Report tracking in the full window and after two seconds among eligible cases. Post-warmup is only .4 s. No steady gait inference.",
+  "stop": "Any identity, replay, power, admission, route, capture or resource failure blocks the dependent run. Never discard misses. If no coverage or early signal, check actual corrections and first lost contact before changing action authority. If early tilt falls without paired coverage, separate loss after withdrawal. Never qualify or adopt a controller from this screen.",
+  "training_data_authority": false,
+  "physical_acceptance_authority": false,
+  "release_authority": false
+}

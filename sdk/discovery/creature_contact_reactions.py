@@ -22,6 +22,14 @@ FIELDS = ("contact.dim", "contact.friction", "contact.efc_address", "efc.force",
 
 
 def enabled(c):
+    if c.get("study")=="wider_repeat_v1":
+        import creature_wider_repeat
+        return creature_wider_repeat.validates_capture(c)
+    require("wider_repeat_reactions" not in c, "Unbound wider repeat capture")
+    if c.get("study")=="distal_loading_v1":
+        import creature_distal_loading
+        return creature_distal_loading.validates_capture(c)
+    require("distal_reactions" not in c, "Unbound distal loading capture")
     if c.get("study")=="wider_v1":
         import creature_wider
         return creature_wider.validates_capture(c)

@@ -41,8 +41,12 @@ func _initialize() -> void:
 	if stream == null:
 		quit(6)
 		return
+	var runtime: Dictionary = Engine.get_version_info()
+	var identity := {}
+	for key in ["major", "minor", "patch", "hex", "status", "build", "hash", "string"]:
+		identity[key] = runtime[key]
 	stream.store_string(Transport.stringify({"arm":role,"rows":rows,"worlds":0,"steps":0,
-		"refusals":12,"positive_words":4,"engine":Engine.get_version_info().string}))
+		"refusals":12,"positive_words":4,"engine":runtime["string"],"version":identity}))
 	stream.close()
 	print("LOCO_NUMBER_CHECK ",FileAccess.get_sha256(report))
 	quit(0)

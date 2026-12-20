@@ -1,4 +1,4 @@
-"""A bounded reader experiment for one prospectively declared campaign.
+"""A bounded reader experiment for explicitly declared campaigns.
 
 The native worker has exited before this module is invoked. Each isolated
 child reconstructs whole batches. The original audit reduces them in
@@ -40,7 +40,32 @@ def settings(ghost):
                 protocol_sha256=sha(PROTOCOL), evidence_sha256=sha(BASIS))
 
 
+DISTAL_PLAN = HERE / "creature_post_worker_v2.json"
+DISTAL_BASIS = HERE / "creature_selector_schedule_native_result_v1.json"
+
+
+def distal_settings(ghost):
+    return dict(width=2, assignment="alternating_complete_batches", serial_reference=ghost,
+                protocol_sha256=sha(DISTAL_PLAN), evidence_sha256=sha(DISTAL_BASIS))
+
+
 def check_contract(c):
+    if c.get("study") in ("distal_loading_v1","wider_repeat_v1"):
+        plan=read(DISTAL_PLAN)
+        basis=read(DISTAL_BASIS)
+        ghost=c["mode"]=="route_ghost"
+        selected=plan["wider_repeat"] if c["study"]=="wider_repeat_v1" else plan
+        ids=[selected["route"]] if ghost else selected["main"]
+        require(plan["width"]==2 and selected["study"]==c["study"] and c["campaign_id"] in ids
+                and c["capture_mode"]=="full" and c["batch_partition"]=="body_shape"
+                and c["maximum_reader_wall_seconds"]==(900 if ghost else 3600)
+                and same_bits(c.get("post_worker"),distal_settings(ghost))
+                and basis["source_commit"]==plan["parent_commit"]
+                and basis["verified_all_declared_roles"] is True and basis["independent_native_replay"] is True
+                and basis["all_owners"]["route"]["evidence"]["disjoint_replay"]["exact_reference"] is True
+                and basis["all_owners"]["main"]["evidence"]["disjoint_replay"]["new_worlds"]==0,
+                "Unverified development reader schedule")
+        return True
     if c.get("study") != "selector_schedule_v1":
         require("post_worker" not in c, "Post-worker replay outside its study")
         return False
@@ -214,14 +239,19 @@ def validate_route(folder, receipt):
     r = receipt["post_worker"]
     c = receipt["contract"]
     root = Path(folder).resolve(strict=True)
-    require(c["mode"] == "route_ghost" and c["campaign_id"] == ROUTE and r["width"] == 2 and
+    route = ROUTE
+    if c.get("study")=="distal_loading_v1":
+        route=read(DISTAL_PLAN)["route"]
+    elif c.get("study")=="wider_repeat_v1":
+        route=read(DISTAL_PLAN)["wider_repeat"]["route"]
+    require(c["mode"] == "route_ghost" and c["campaign_id"] == route and r["width"] == 2 and
             r["exact_reference"] is True and r["new_worlds"] == 0 and
             0. < r["serial_s"] < r["total_s"] <= c["maximum_reader_wall_seconds"] and
             0. < r["reduction_s"] < r["parallel_s"] < r["total_s"] and
             [sha(root/f"reader-part-{k}/reports.json") for k in (0,1)] == r["hashes"],
             "Missing or invalid dual-read receipt")
     verify_files(root,c,Path(os.environ["QUADRUPED_TEST_CORE"]).resolve(strict=True),
-                 HERE/(ROUTE+".json"),receipt["audit"])
+                 HERE/(route+".json"),receipt["audit"])
 
 
 if __name__ == "__main__":

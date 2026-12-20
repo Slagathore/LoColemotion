@@ -272,12 +272,29 @@ has three paired delayed leads and zero acquisitions from a mild start.
 The [gait result](../sdk/discovery/creature_gait_schedule_native_result_v1.json)
 retains all 120 episodes. Both arms missed both unserved weakened pairs. The six passing weakened search pairs came from body 19, already served by both controls.
 
-Use the [fifth component](../sdk/discovery/creature_comparison_component_v5.json)
-on a single publication. Keep the [numeric input check](../sdk/discovery/creature_host_numbers_v1.json)
+The [fifth component](../sdk/discovery/creature_comparison_component_v5.json)
+ran on a single publication. Keep the [numeric input check](../sdk/discovery/creature_host_numbers_v1.json)
 separate from motion. Require each route and all controls before
 dependent work. The prepared repeat requires 196 controls,
 selector timing 347 and wider starts 192.
 Check the repeated profile 27 inputs before interpreting differences in tracking or support. No native success grants adoption or training.
+
+All ten native identities on 6f25a44b are consumed. Delayed withdrawal
+held from all twelve prepared starts at 0.925 rad. The shorter planning
+interval missed all four five-degree gains over the longer reference.
+At 1.20 rad the wider placement gained three delayed pairs and two
+immediate pairs. First motion differences preceded applied velocity
+differences within the wider active comparisons. Keep all first events,
+the [runtime display failure](../sdk/discovery/creature_host_numbers_result_v1.json)
+and the [gait transfer panel](../sdk/discovery/creature_gait_transfer_native_result_v1.json).
+
+On the [sixth component](../sdk/discovery/creature_comparison_component_v6.json)
+verify [ingestion](../sdk/discovery/creature_host_numbers_v2.json) before authorizing any
+dependent proposal. Use the new prepared repeat and loading routes on
+unchanged main, with 272 and 243 controls respectively.
+Each requires the same serial and split replay. Preserve all repeated
+inputs, order changes, contact loads and every missed finish. No active
+recovery, engine transfer or trained provider is established.
 
 The [paired result](../sdk/discovery/creature_restoring_trajectory_native_result_v1.json)
 closes this comparison at a1ab73c4. The 15-world route passed full replay,

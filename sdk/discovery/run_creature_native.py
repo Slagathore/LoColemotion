@@ -86,6 +86,7 @@ def main():
     handle = jobs.checked(create(None, False, r"Global\SporeSpore.Locomotion.PhysicalConformance.Serial.v1"))
     acquired, started = False, time.monotonic()
     try:
+        clock = schedule.Clock(started,args.run,receipt) if c.get("study") in ("distal_loading_v1","wider_repeat_v1") else None
         require(jobs.wait(handle, 0) == 0, "Another operation owns the physical mutex")
         acquired = True
         receipt["bindings"] = bindings()
@@ -130,6 +131,8 @@ def main():
             invoke([sys.executable, "-B", "-m", "unittest", "-v", module], target, 900,
                    dict(env if index < 3 else batch_env, EXPLORER_TEST_OUTPUT=str(artifacts)))
             verify_tests(target, count)
+        if clock:
+            clock.mark("source")
         if schedule:
             timer = time.monotonic()
             schedule.execute(plan,run_gate,receipt["safety_controls"],width)
@@ -138,6 +141,8 @@ def main():
             for index, (name, _, count) in enumerate(plan):
                 run_gate(index)
                 receipt["safety_controls"][name] = count
+        if clock:
+            clock.mark("tests")
         command = [sys.executable, "-B", str(HERE / "creature_native.py"),
                    "--contract", str(contract_path), "--core", str(core)]
         invoke([*command, "--check-only"], folder / "runtime-gate", 240, batch_env)
@@ -145,6 +150,8 @@ def main():
         require(preflight["ok"] is True and preflight["world_build_count"] == preflight["solver_steps"] == 0
                 and preflight["planned_gpu_worlds"] == len(c["cells"])
                 and receipt["safety_controls"] == {n:k for n, _, k in gates(c)}, "Creature incomplete safety gate")
+        if clock:
+            clock.mark("runtime")
         def unchanged():
             require(bindings() == receipt["bindings"] and source_identity(args.run) == source
                     and status() == original_status, "Creature source/runtime drift")
@@ -161,6 +168,8 @@ def main():
         receipt.update(zero_world_gate_passed=True, preflight=preflight)
         write_new(folder / "gate-receipt.json", dict(ok=True, source_commit=source, ledger_scope=c["ledger_scope"],
             declaration_sha256=sha(folder / "declaration.json"), safety_controls=receipt["safety_controls"], preflight=preflight))
+        if clock:
+            clock.mark("prelaunch")
         if args.run:
             write_new(folder / "consumed.json", dict(attempt_id=folder.name, source_commit=source,
                 contract_sha256=sha(contract_path), gate_receipt_sha256=sha(folder / "gate-receipt.json")))
@@ -168,13 +177,19 @@ def main():
             receipt["physical_launch_requested"] = True
             invoke([*command, "--output", str(target), "--permit", str(target / "contained.permit")],
                    target, c["maximum_worker_wall_seconds"], batch_env)
+            if clock:
+                clock.mark("worker")
             unchanged()
-            if c.get("study") == "selector_schedule_v1":
+            if clock:
+                clock.mark("freshness")
+            if c.get("study") in ("selector_schedule_v1","distal_loading_v1","wider_repeat_v1"):
                 import creature_post_worker as readers
                 receipt["post_worker"] = readers.launch(command,folder,c,core,contract_path,batch_env)
             else:
                 invoke([*command, "--audit", "--folder", str(target), "--output", str(folder / "independent-audit.json")],
                        folder / "reader", c["maximum_reader_wall_seconds"], batch_env)
+            if clock:
+                clock.mark("replay")
             audit = json.loads((folder / "independent-audit.json").read_text())
             require(audit["ok"] is True and audit["synthetic"] is False and audit["reader_world_build_count"] == 0
                     and audit["gpu_worlds"] == len(c["cells"])
@@ -211,6 +226,10 @@ def main():
             if "torque_map_search" in c and c["mode"] == "route_ghost":
                 receipt["torque_map_route_coverage"] = torque_search.verify_route(folder, receipt)
             unchanged()
+            if clock:
+                clock.mark("assessment")
+        if clock:
+            clock.complete()
         receipt.update(ok=True, source_runtime_unchanged=True)
     except BaseException as exc:
         receipt["error"] = type(exc).__name__ + ": " + str(exc)

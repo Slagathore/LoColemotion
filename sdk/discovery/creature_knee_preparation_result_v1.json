@@ -1,0 +1,3396 @@
+{
+  "schema_version": "locolemotion_knee_preparation_result_v1",
+  "date": "2026-12-20",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "mujoco_warp",
+    "authority_mode": "archive_only",
+    "question_class": "development"
+  },
+  "source_commit": "6f25a44bcfde29ee91051512fead48864c33ae35",
+  "component": {
+    "path": "sdk/discovery/creature_comparison_component_v5.json",
+    "sha256": "6fc89e33659e2d073e7a071b8895ef2c6e8f7e1e86e98998c2f4bd721f34bfaa",
+    "byte_length": 124240
+  },
+  "predecessor": "sdk/discovery/creature_unilateral_preparation_result_v1.json",
+  "plan": {
+    "schema_version": "locolemotion_knee_preparation_v1",
+    "source_commit": "6f25a44bcfde29ee91051512fead48864c33ae35",
+    "ledger_scope": {
+      "subsystem": "discovery",
+      "engine_scope": "mujoco_warp",
+      "authority_mode": "archive_only",
+      "question_class": "development"
+    },
+    "question": "Can aligning the downhill shanks with the unrolled torso longitudinal axis remove the adverse endpoint at side lying, while retaining the favorable cases at smaller sampled angles?",
+    "basis": "The independently reproduced straight knee unilateral pose failed at side lying when the distal endpoint was included. Its proximal lever was favorable. Use only those same three exposed bodies and those fixed tilts. No new trial or challenge data.",
+    "comparison": "Reproduce all 30 unilateral cases, and pair 30 fresh projections changing the downhill knees only. Set front knee to pi/2 minus 1.44 and rear to its negative so each downhill distal lies longitudinally. No parameter sweep. Compute the ideal duration of every target and signed joint trajectory from the mild bend at rest using the 2.5 rad/s and 0.1 rad/s per interval limits at 120 Hz. Explicitly check normalized position targetability at 0.90.",
+    "geometry": "Use the lowest endpoint of each capsule after rotation, subtracting its radius. For any tie within 1e-10 m retain both possible lever arms. Require the original two distal fore and aft capsules only, both downhill and bracketing the longitudinal center at all minimizing points. Require every possible supporting point to have an uphill lever over 1e-10 m with the original roll sign. Include all competing upper segments and torso. Also report the worst lever and COM shift even if a partial gain misses. A tie with another segment prevents credit. Check latched active poses against every joint limit and normalized target separately. Retain both endpoints when the shank lies horizontal. No credit for favorable off-center endpoints alone.",
+    "decision": "A lead needs all six favorable pivots at side lying, all 18 favorable at lower rolls preserved, normalized targets and no increase in the ideal minimum whole-pose duration. Record the first sampled nonunanimous level without interpolation. If successful, isolate knee preparation at that new level in fresh loaded starts under the same controls. A first-contact effect with no standing is a transition problem. If the higher angle still fails, bound its moment under the original constraints or test moving support in a separate design. This cannot establish reachability, physical success, or general coverage.",
+    "controls": "Primary compiled rigid tree and independent XML calculation must agree on all 60 cases to 1e-10 absolute, every minimizing endpoint, pose, interval, passage and normalized limit, and reproduce all 30 retained straight-knee cases. Verify target polarity, tangent cancellation at both ends, a wrong-sign knee, one-tick shortfall, both roll signs, an adverse tied endpoint, and all previous projection controls.",
+    "budget": "Two offline calculations on three exposed geometries, two signs, five fixed magnitudes and two poses each. No native model, solving or training.",
+    "world_build_count": 0,
+    "solver_steps": 0,
+    "physical_acceptance_authority": false,
+    "training_data_authority": false,
+    "release_authority": false,
+    "interruption": {
+      "archive_relative_path": "sdk2-knee-tree-verification-89a6d48a3bee47cdb7cdcdc00956bfe4",
+      "receipt": {
+        "path": "receipt.json",
+        "byte_length": 1696,
+        "sha256": "242196a961c7af7688ce22adc6084ee88060598c80b14b761287bcf2a67a4c95"
+      },
+      "diagnosis": "The first archived profile comparison rejected a Python tuple against a decoded JSON list before any geometric row. The six reference profiles agree after JSON serialization. Compare terminal velocities as lists on output. Keep exact reference comparisons and all thresholds."
+    }
+  },
+  "baseline_primary": {
+    "archive_relative_path": "sdk2-bank-projection-verification-4adfa84e76a2477ca068de322d0235a2",
+    "receipt": {
+      "path": "receipt.json",
+      "sha256": "9817e5948f0a249cabb20d20c161e3f736e4e6af9cbfc48b28acdd1f228adc51",
+      "byte_length": 1420
+    },
+    "stdout": {
+      "byte_length": 66143,
+      "path": "stdout.log",
+      "sha256": "cf3148583bab8f66e4857df92e5b3ca94f567f50a86ca090b92dff752a5cd752"
+    },
+    "stderr": {
+      "byte_length": 0,
+      "path": "stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "invocation": {
+      "byte_length": 15757,
+      "path": "invocation.json",
+      "sha256": "e70053f9c92bf1f96bf9548c211346b0a69d743a416d42e794a2d6c1b70427b3"
+    },
+    "wall_s": 0.8072945000021718,
+    "source_commit": "6f25a44bcfde29ee91051512fead48864c33ae35"
+  },
+  "baseline_verification": {
+    "archive_relative_path": "sdk2-bank-xml-verification-92aa0a636e844f4d817b8c447f0670fa",
+    "receipt": {
+      "path": "receipt.json",
+      "sha256": "a495ebb0cf6fd136f627079ec20487ad30f4931f6731d9bdf8a56cd1e0f6aabd",
+      "byte_length": 1561
+    },
+    "stdout": {
+      "byte_length": 1134,
+      "path": "stdout.log",
+      "sha256": "ad433e41d90f6968956d65e620ee7fd5d58df38f0eb8603ce658af9a0c0ffa9f"
+    },
+    "stderr": {
+      "byte_length": 0,
+      "path": "stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "invocation": {
+      "byte_length": 16080,
+      "path": "invocation.json",
+      "sha256": "e01a5e1311e3d6a64fddcc021bd72c969ade0693a15df80df802d31abaaca24d"
+    },
+    "wall_s": 0.4827736000006553,
+    "source_commit": "6f25a44bcfde29ee91051512fead48864c33ae35"
+  },
+  "interruption": {
+    "archive_relative_path": "sdk2-knee-tree-verification-89a6d48a3bee47cdb7cdcdc00956bfe4",
+    "receipt": {
+      "path": "receipt.json",
+      "byte_length": 1696,
+      "sha256": "242196a961c7af7688ce22adc6084ee88060598c80b14b761287bcf2a67a4c95"
+    },
+    "diagnosis": "The first archived profile comparison rejected a Python tuple against a decoded JSON list before any geometric row. The six reference profiles agree after JSON serialization. Compare terminal velocities as lists on output. Keep exact reference comparisons and all thresholds.",
+    "invocation": {
+      "byte_length": 16777,
+      "path": "invocation.json",
+      "sha256": "95c5c256377740bcfa4eb2df594cddcf253ab6f1008fcf4498962a668d61fa11"
+    },
+    "stdout": {
+      "byte_length": 0,
+      "path": "stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stderr": {
+      "byte_length": 129,
+      "path": "stderr.log",
+      "sha256": "ee5a650c4135268f235e24071d0c12f3ea8456b56557beabd3a714d296fd2ca7"
+    },
+    "exit_code": 1
+  },
+  "primary": {
+    "archive_relative_path": "sdk2-knee-tree-receipt-verification-fb0522924b8f4dde81cf365d4d13588c",
+    "receipt": {
+      "path": "receipt.json",
+      "sha256": "2017d752103da77fca0203f61b733a8f81a7693dfe78b78e517bf485835a1a57",
+      "byte_length": 1833
+    },
+    "stdout": {
+      "byte_length": 44805,
+      "path": "stdout.log",
+      "sha256": "2795c662164ec7ac2e090d9e2be4a28380402ff180e11348dc1d00c2aa89c10f"
+    },
+    "stderr": {
+      "byte_length": 0,
+      "path": "stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "invocation": {
+      "byte_length": 17514,
+      "path": "invocation.json",
+      "sha256": "490200beb3cddda0d20410274509fa71174b0776a3b6a9624493ba14dd4a52d6"
+    },
+    "wall_s": 0.6827725999974064,
+    "source_commit": "6f25a44bcfde29ee91051512fead48864c33ae35"
+  },
+  "verification": {
+    "archive_relative_path": "sdk2-knee-xml-verification-e28c06e41af74dda89c74aaf7467f6f9",
+    "receipt": {
+      "path": "receipt.json",
+      "sha256": "ef95634aa69e626c03eadec7de1eefca3f196c908a79b7276eef85a89f834a94",
+      "byte_length": 1976
+    },
+    "stdout": {
+      "byte_length": 807,
+      "path": "stdout.log",
+      "sha256": "9bd1a863113b84e5f1956a420bdd1ec81a9ae51d7fb331b8b55a0136dc0f6a9c"
+    },
+    "stderr": {
+      "byte_length": 0,
+      "path": "stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "invocation": {
+      "byte_length": 17012,
+      "path": "invocation.json",
+      "sha256": "e7d33178db6051dd3ac815274bf6442a7ff534e77b1d28ea98316ee1c2e84701"
+    },
+    "wall_s": 0.48009620000084396,
+    "source_commit": "6f25a44bcfde29ee91051512fead48864c33ae35"
+  },
+  "results": {
+    "checked": 60,
+    "reference": 30,
+    "passes": {
+      "straight": [
+        6,
+        6,
+        6,
+        0,
+        0
+      ],
+      "tangent": [
+        6,
+        6,
+        6,
+        6,
+        0
+      ]
+    },
+    "durations": {
+      "straight": 97,
+      "tangent": 97
+    },
+    "expanded": true,
+    "minimum_and_maximum_endpoints": {
+      "straight": [
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "tangent": [
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          4
+        ]
+      ]
+    },
+    "signed_lever_m": {
+      "straight": [
+        [
+          0.09031485190225122,
+          0.10570148851657511
+        ],
+        [
+          0.04634425051779037,
+          0.05641518596089232
+        ],
+        [
+          0.006359280677083856,
+          0.011290363183973598
+        ],
+        [
+          -0.013258784844421528,
+          -0.010941763018864209
+        ],
+        [
+          -0.01390711687469557,
+          -0.0104818167978619
+        ]
+      ],
+      "tangent": [
+        [
+          0.10819968262619434,
+          0.1213753848440316
+        ],
+        [
+          0.06762446070302422,
+          0.07506472273415962
+        ],
+        [
+          0.02902479054780926,
+          0.03129959517697589
+        ],
+        [
+          0.00906763042187729,
+          0.009573101184424847
+        ],
+        [
+          -0.014693828338057408,
+          -0.011379500504380032
+        ]
+      ]
+    }
+  },
+  "controls": 46,
+  "profiles": [
+    {
+      "body": "explorer_seed_6119",
+      "sign": 1,
+      "mode": "straight",
+      "per_joint": [
+        14,
+        20,
+        93,
+        20,
+        14,
+        20,
+        97,
+        20
+      ],
+      "intervals": 97,
+      "target": [
+        0.0,
+        0.0,
+        1.44,
+        0.0,
+        0.0,
+        0.0,
+        -1.44,
+        0.0
+      ],
+      "end": [
+        4.515363235223224e-17,
+        -9.030726470446448e-17,
+        1.44,
+        -9.030726470446448e-17,
+        4.515363235223224e-17,
+        -9.030726470446448e-17,
+        -1.4400000000000006,
+        -9.030726470446448e-17
+      ],
+      "velocities": [
+        -0.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "normalized": [
+        0.0,
+        0.0,
+        0.8999999999999999,
+        0.0,
+        0.0,
+        0.0,
+        -0.8999999999999999,
+        0.0
+      ],
+      "targetable": true
+    },
+    {
+      "body": "explorer_seed_6119",
+      "sign": 1,
+      "mode": "tangent",
+      "per_joint": [
+        14,
+        20,
+        93,
+        32,
+        14,
+        20,
+        97,
+        16
+      ],
+      "intervals": 97,
+      "target": [
+        0.0,
+        0.0,
+        1.44,
+        0.1307963267948966,
+        0.0,
+        0.0,
+        -1.44,
+        -0.1307963267948966
+      ],
+      "end": [
+        4.515363235223224e-17,
+        -9.030726470446448e-17,
+        1.44,
+        0.13079632679489664,
+        4.515363235223224e-17,
+        -9.030726470446448e-17,
+        -1.4400000000000006,
+        -0.13079632679489686
+      ],
+      "velocities": [
+        -0.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        -0.0
+      ],
+      "normalized": [
+        0.0,
+        0.0,
+        0.8999999999999999,
+        0.11890575163172418,
+        0.0,
+        0.0,
+        -0.8999999999999999,
+        -0.11890575163172418
+      ],
+      "targetable": true
+    },
+    {
+      "body": "explorer_seed_6119",
+      "sign": -1,
+      "mode": "straight",
+      "per_joint": [
+        93,
+        20,
+        14,
+        20,
+        97,
+        20,
+        14,
+        20
+      ],
+      "intervals": 97,
+      "target": [
+        1.44,
+        0.0,
+        0.0,
+        0.0,
+        -1.44,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "end": [
+        1.44,
+        -9.030726470446448e-17,
+        4.515363235223224e-17,
+        -9.030726470446448e-17,
+        -1.4400000000000006,
+        -9.030726470446448e-17,
+        4.515363235223224e-17,
+        -9.030726470446448e-17
+      ],
+      "velocities": [
+        0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "normalized": [
+        0.8999999999999999,
+        0.0,
+        0.0,
+        0.0,
+        -0.8999999999999999,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "targetable": true
+    },
+    {
+      "body": "explorer_seed_6119",
+      "sign": -1,
+      "mode": "tangent",
+      "per_joint": [
+        93,
+        32,
+        14,
+        20,
+        97,
+        16,
+        14,
+        20
+      ],
+      "intervals": 97,
+      "target": [
+        1.44,
+        0.1307963267948966,
+        0.0,
+        0.0,
+        -1.44,
+        -0.1307963267948966,
+        0.0,
+        0.0
+      ],
+      "end": [
+        1.44,
+        0.13079632679489664,
+        4.515363235223224e-17,
+        -9.030726470446448e-17,
+        -1.4400000000000006,
+        -0.13079632679489686,
+        4.515363235223224e-17,
+        -9.030726470446448e-17
+      ],
+      "velocities": [
+        0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        0.0
+      ],
+      "normalized": [
+        0.8999999999999999,
+        0.11890575163172418,
+        0.0,
+        0.0,
+        -0.8999999999999999,
+        -0.11890575163172418,
+        0.0,
+        0.0
+      ],
+      "targetable": true
+    },
+    {
+      "body": "contact_envelope_corner_000",
+      "sign": 1,
+      "mode": "straight",
+      "per_joint": [
+        14,
+        20,
+        93,
+        20,
+        14,
+        20,
+        97,
+        20
+      ],
+      "intervals": 97,
+      "target": [
+        0.0,
+        0.0,
+        1.44,
+        0.0,
+        0.0,
+        0.0,
+        -1.44,
+        0.0
+      ],
+      "end": [
+        4.515363235223224e-17,
+        -9.030726470446448e-17,
+        1.44,
+        -9.030726470446448e-17,
+        4.515363235223224e-17,
+        -9.030726470446448e-17,
+        -1.4400000000000006,
+        -9.030726470446448e-17
+      ],
+      "velocities": [
+        -0.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "normalized": [
+        0.0,
+        0.0,
+        0.8999999999999999,
+        0.0,
+        0.0,
+        0.0,
+        -0.8999999999999999,
+        0.0
+      ],
+      "targetable": true
+    },
+    {
+      "body": "contact_envelope_corner_000",
+      "sign": 1,
+      "mode": "tangent",
+      "per_joint": [
+        14,
+        20,
+        93,
+        32,
+        14,
+        20,
+        97,
+        16
+      ],
+      "intervals": 97,
+      "target": [
+        0.0,
+        0.0,
+        1.44,
+        0.1307963267948966,
+        0.0,
+        0.0,
+        -1.44,
+        -0.1307963267948966
+      ],
+      "end": [
+        4.515363235223224e-17,
+        -9.030726470446448e-17,
+        1.44,
+        0.13079632679489664,
+        4.515363235223224e-17,
+        -9.030726470446448e-17,
+        -1.4400000000000006,
+        -0.13079632679489686
+      ],
+      "velocities": [
+        -0.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        -0.0
+      ],
+      "normalized": [
+        0.0,
+        0.0,
+        0.8999999999999999,
+        0.11890575163172418,
+        0.0,
+        0.0,
+        -0.8999999999999999,
+        -0.11890575163172418
+      ],
+      "targetable": true
+    },
+    {
+      "body": "contact_envelope_corner_000",
+      "sign": -1,
+      "mode": "straight",
+      "per_joint": [
+        93,
+        20,
+        14,
+        20,
+        97,
+        20,
+        14,
+        20
+      ],
+      "intervals": 97,
+      "target": [
+        1.44,
+        0.0,
+        0.0,
+        0.0,
+        -1.44,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "end": [
+        1.44,
+        -9.030726470446448e-17,
+        4.515363235223224e-17,
+        -9.030726470446448e-17,
+        -1.4400000000000006,
+        -9.030726470446448e-17,
+        4.515363235223224e-17,
+        -9.030726470446448e-17
+      ],
+      "velocities": [
+        0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "normalized": [
+        0.8999999999999999,
+        0.0,
+        0.0,
+        0.0,
+        -0.8999999999999999,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "targetable": true
+    },
+    {
+      "body": "contact_envelope_corner_000",
+      "sign": -1,
+      "mode": "tangent",
+      "per_joint": [
+        93,
+        32,
+        14,
+        20,
+        97,
+        16,
+        14,
+        20
+      ],
+      "intervals": 97,
+      "target": [
+        1.44,
+        0.1307963267948966,
+        0.0,
+        0.0,
+        -1.44,
+        -0.1307963267948966,
+        0.0,
+        0.0
+      ],
+      "end": [
+        1.44,
+        0.13079632679489664,
+        4.515363235223224e-17,
+        -9.030726470446448e-17,
+        -1.4400000000000006,
+        -0.13079632679489686,
+        4.515363235223224e-17,
+        -9.030726470446448e-17
+      ],
+      "velocities": [
+        0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        0.0
+      ],
+      "normalized": [
+        0.8999999999999999,
+        0.11890575163172418,
+        0.0,
+        0.0,
+        -0.8999999999999999,
+        -0.11890575163172418,
+        0.0,
+        0.0
+      ],
+      "targetable": true
+    },
+    {
+      "body": "explorer_seed_14172",
+      "sign": 1,
+      "mode": "straight",
+      "per_joint": [
+        14,
+        20,
+        93,
+        20,
+        14,
+        20,
+        97,
+        20
+      ],
+      "intervals": 97,
+      "target": [
+        0.0,
+        0.0,
+        1.44,
+        0.0,
+        0.0,
+        0.0,
+        -1.44,
+        0.0
+      ],
+      "end": [
+        4.515363235223224e-17,
+        -9.030726470446448e-17,
+        1.44,
+        -9.030726470446448e-17,
+        4.515363235223224e-17,
+        -9.030726470446448e-17,
+        -1.4400000000000006,
+        -9.030726470446448e-17
+      ],
+      "velocities": [
+        -0.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "normalized": [
+        0.0,
+        0.0,
+        0.8999999999999999,
+        0.0,
+        0.0,
+        0.0,
+        -0.8999999999999999,
+        0.0
+      ],
+      "targetable": true
+    },
+    {
+      "body": "explorer_seed_14172",
+      "sign": 1,
+      "mode": "tangent",
+      "per_joint": [
+        14,
+        20,
+        93,
+        32,
+        14,
+        20,
+        97,
+        16
+      ],
+      "intervals": 97,
+      "target": [
+        0.0,
+        0.0,
+        1.44,
+        0.1307963267948966,
+        0.0,
+        0.0,
+        -1.44,
+        -0.1307963267948966
+      ],
+      "end": [
+        4.515363235223224e-17,
+        -9.030726470446448e-17,
+        1.44,
+        0.13079632679489664,
+        4.515363235223224e-17,
+        -9.030726470446448e-17,
+        -1.4400000000000006,
+        -0.13079632679489686
+      ],
+      "velocities": [
+        -0.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        -0.0
+      ],
+      "normalized": [
+        0.0,
+        0.0,
+        0.8999999999999999,
+        0.11890575163172418,
+        0.0,
+        0.0,
+        -0.8999999999999999,
+        -0.11890575163172418
+      ],
+      "targetable": true
+    },
+    {
+      "body": "explorer_seed_14172",
+      "sign": -1,
+      "mode": "straight",
+      "per_joint": [
+        93,
+        20,
+        14,
+        20,
+        97,
+        20,
+        14,
+        20
+      ],
+      "intervals": 97,
+      "target": [
+        1.44,
+        0.0,
+        0.0,
+        0.0,
+        -1.44,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "end": [
+        1.44,
+        -9.030726470446448e-17,
+        4.515363235223224e-17,
+        -9.030726470446448e-17,
+        -1.4400000000000006,
+        -9.030726470446448e-17,
+        4.515363235223224e-17,
+        -9.030726470446448e-17
+      ],
+      "velocities": [
+        0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "normalized": [
+        0.8999999999999999,
+        0.0,
+        0.0,
+        0.0,
+        -0.8999999999999999,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "targetable": true
+    },
+    {
+      "body": "explorer_seed_14172",
+      "sign": -1,
+      "mode": "tangent",
+      "per_joint": [
+        93,
+        32,
+        14,
+        20,
+        97,
+        16,
+        14,
+        20
+      ],
+      "intervals": 97,
+      "target": [
+        1.44,
+        0.1307963267948966,
+        0.0,
+        0.0,
+        -1.44,
+        -0.1307963267948966,
+        0.0,
+        0.0
+      ],
+      "end": [
+        1.44,
+        0.13079632679489664,
+        4.515363235223224e-17,
+        -9.030726470446448e-17,
+        -1.4400000000000006,
+        -0.13079632679489686,
+        4.515363235223224e-17,
+        -9.030726470446448e-17
+      ],
+      "velocities": [
+        0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        0.0
+      ],
+      "normalized": [
+        0.8999999999999999,
+        0.11890575163172418,
+        0.0,
+        0.0,
+        -0.8999999999999999,
+        -0.11890575163172418,
+        0.0,
+        0.0
+      ],
+      "targetable": true
+    }
+  ],
+  "cases": [
+    {
+      "body": "explorer_seed_6119",
+      "roll": 0.9,
+      "mode": "straight",
+      "minimum_height": -0.20892899930123748,
+      "support": [
+        "front_right_distal",
+        "rear_right_distal"
+      ],
+      "points": {
+        "front_right_distal": {
+          "distal": [
+            0.5512693833826517,
+            -0.20892899930123748,
+            0.07851492568021601
+          ]
+        },
+        "rear_right_distal": {
+          "distal": [
+            -0.5512693833826517,
+            -0.20892899930123748,
+            0.07851492568021601
+          ]
+        }
+      },
+      "center": [
+        -0.00897242544268365,
+        -0.02157392814468004,
+        -0.0271865628363591
+      ],
+      "worst": 0.10570148851657511,
+      "bracket": true,
+      "passes": true
+    },
+    {
+      "body": "explorer_seed_6119",
+      "roll": 1.2,
+      "mode": "straight",
+      "minimum_height": -0.2244327922071695,
+      "support": [
+        "front_right_distal",
+        "rear_right_distal"
+      ],
+      "points": {
+        "front_right_distal": {
+          "distal": [
+            0.5512693833826517,
+            -0.2244327922071695,
+            0.02406733876559956
+          ]
+        },
+        "rear_right_distal": {
+          "distal": [
+            -0.5512693833826517,
+            -0.2244327922071695,
+            0.02406733876559956
+          ]
+        }
+      },
+      "center": [
+        -0.00897242544268365,
+        -0.012576182102574393,
+        -0.032347847195292705
+      ],
+      "worst": 0.05641518596089226,
+      "bracket": true,
+      "passes": true
+    },
+    {
+      "body": "explorer_seed_6119",
+      "roll": 1.45,
+      "mode": "straight",
+      "minimum_height": -0.22454639371669122,
+      "support": [
+        "front_right_distal",
+        "rear_right_distal"
+      ],
+      "points": {
+        "front_right_distal": {
+          "distal": [
+            0.5512693833826517,
+            -0.22454639371669122,
+            -0.023163265023626162
+          ]
+        },
+        "rear_right_distal": {
+          "distal": [
+            -0.5512693833826517,
+            -0.22454639371669122,
+            -0.023163265023626162
+          ]
+        }
+      },
+      "center": [
+        -0.00897242544268365,
+        -0.004182233587403695,
+        -0.03445362820759973
+      ],
+      "worst": 0.011290363183973567,
+      "bracket": true,
+      "passes": true
+    },
+    {
+      "body": "explorer_seed_6119",
+      "roll": 1.5707963267948966,
+      "mode": "straight",
+      "minimum_height": -0.220385240578648,
+      "support": [
+        "front_right_distal",
+        "rear_right_distal"
+      ],
+      "points": {
+        "front_right_distal": {
+          "proximal": [
+            0.3931307440161995,
+            -0.220385240578648,
+            -0.024845580648593296
+          ],
+          "distal": [
+            0.5512693833826517,
+            -0.220385240578648,
+            -0.045648298058350995
+          ]
+        },
+        "rear_right_distal": {
+          "proximal": [
+            -0.3931307440161995,
+            -0.220385240578648,
+            -0.024845580648593296
+          ],
+          "distal": [
+            -0.5512693833826517,
+            -0.220385240578648,
+            -0.045648298058350995
+          ]
+        }
+      },
+      "center": [
+        -0.00897242544268365,
+        1.0290732484608176e-17,
+        -0.03470653503948672
+      ],
+      "worst": -0.010941763018864271,
+      "bracket": true,
+      "passes": false
+    },
+    {
+      "body": "explorer_seed_6119",
+      "roll": 1.7,
+      "mode": "straight",
+      "minimum_height": -0.21565174085958866,
+      "support": [
+        "front_right_distal",
+        "rear_right_distal"
+      ],
+      "points": {
+        "front_right_distal": {
+          "proximal": [
+            0.3931307440161995,
+            -0.21565174085958866,
+            -0.048324366366090145
+          ]
+        },
+        "rear_right_distal": {
+          "proximal": [
+            -0.3931307440161995,
+            -0.21565174085958866,
+            -0.048324366366090145
+          ]
+        }
+      },
+      "center": [
+        -0.00897242544268365,
+        0.004471745955912572,
+        -0.03441724949139456
+      ],
+      "worst": -0.013907116874695584,
+      "bracket": true,
+      "passes": false
+    },
+    {
+      "body": "explorer_seed_6119",
+      "roll": 0.9,
+      "mode": "tangent",
+      "minimum_height": -0.1959978227922144,
+      "support": [
+        "front_right_distal",
+        "rear_right_distal"
+      ],
+      "points": {
+        "front_right_distal": {
+          "proximal": [
+            0.3931307440161995,
+            -0.1959978227922144,
+            0.09481025402065535
+          ],
+          "distal": [
+            0.5526317857441552,
+            -0.1959978227922144,
+            0.09481025402065535
+          ]
+        },
+        "rear_right_distal": {
+          "proximal": [
+            -0.3931307440161995,
+            -0.1959978227922144,
+            0.09481025402065535
+          ],
+          "distal": [
+            -0.5526317857441552,
+            -0.1959978227922144,
+            0.09481025402065535
+          ]
+        }
+      },
+      "center": [
+        -0.008976870533725038,
+        -0.021080790057471533,
+        -0.026565130823376238
+      ],
+      "worst": 0.12137538484403158,
+      "bracket": true,
+      "passes": true
+    },
+    {
+      "body": "explorer_seed_6119",
+      "roll": 1.2,
+      "mode": "tangent",
+      "minimum_height": -0.2168947662395569,
+      "support": [
+        "front_right_distal",
+        "rear_right_distal"
+      ],
+      "points": {
+        "front_right_distal": {
+          "proximal": [
+            0.3931307440161995,
+            -0.2168947662395569,
+            0.04345628448582463
+          ],
+          "distal": [
+            0.5526317857441552,
+            -0.2168947662395569,
+            0.043456284485824614
+          ]
+        },
+        "rear_right_distal": {
+          "proximal": [
+            -0.3931307440161995,
+            -0.2168947662395569,
+            0.04345628448582463
+          ],
+          "distal": [
+            -0.5526317857441552,
+            -0.2168947662395569,
+            0.043456284485824614
+          ]
+        }
+      },
+      "center": [
+        -0.008976870533725038,
+        -0.012288715010589167,
+        -0.03160843824833497
+      ],
+      "worst": 0.0750647227341596,
+      "bracket": true,
+      "passes": true
+    },
+    {
+      "body": "explorer_seed_6119",
+      "roll": 1.45,
+      "mode": "tangent",
+      "minimum_height": -0.22203960865844868,
+      "support": [
+        "front_right_distal",
+        "rear_right_distal"
+      ],
+      "points": {
+        "front_right_distal": {
+          "proximal": [
+            0.3931307440161995,
+            -0.22203960865844868,
+            -0.002512137202075885
+          ],
+          "distal": [
+            0.5526317857441552,
+            -0.22203960865844868,
+            -0.002512137202075898
+          ]
+        },
+        "rear_right_distal": {
+          "proximal": [
+            -0.3931307440161995,
+            -0.22203960865844868,
+            -0.002512137202075885
+          ],
+          "distal": [
+            -0.5526317857441552,
+            -0.22203960865844868,
+            -0.002512137202075898
+          ]
+        }
+      },
+      "center": [
+        -0.008976870533725038,
+        -0.004086635852131734,
+        -0.03366608519745587
+      ],
+      "worst": 0.03115394799537997,
+      "bracket": true,
+      "passes": true
+    },
+    {
+      "body": "explorer_seed_6119",
+      "roll": 1.5707963267948966,
+      "mode": "tangent",
+      "minimum_height": -0.220385240578648,
+      "support": [
+        "front_right_distal",
+        "rear_right_distal"
+      ],
+      "points": {
+        "front_right_distal": {
+          "proximal": [
+            0.3931307440161995,
+            -0.220385240578648,
+            -0.0248455806485933
+          ],
+          "distal": [
+            0.5526317857441552,
+            -0.220385240578648,
+            -0.024845580648593314
+          ]
+        },
+        "rear_right_distal": {
+          "proximal": [
+            -0.3931307440161995,
+            -0.220385240578648,
+            -0.0248455806485933
+          ],
+          "distal": [
+            -0.5526317857441552,
+            -0.220385240578648,
+            -0.024845580648593314
+          ]
+        }
+      },
+      "center": [
+        -0.008976870533725038,
+        1.0290732484608176e-17,
+        -0.033913211070470545
+      ],
+      "worst": 0.009067630421877231,
+      "bracket": true,
+      "passes": true
+    },
+    {
+      "body": "explorer_seed_6119",
+      "roll": 1.7,
+      "mode": "tangent",
+      "minimum_height": -0.21565174085958866,
+      "support": [
+        "front_right_distal",
+        "rear_right_distal"
+      ],
+      "points": {
+        "front_right_distal": {
+          "proximal": [
+            0.3931307440161995,
+            -0.21565174085958866,
+            -0.048324366366090145
+          ],
+          "distal": [
+            0.5526317857441552,
+            -0.21565174085958866,
+            -0.04832436636609016
+          ]
+        },
+        "rear_right_distal": {
+          "proximal": [
+            -0.3931307440161995,
+            -0.21565174085958866,
+            -0.048324366366090145
+          ],
+          "distal": [
+            -0.5526317857441552,
+            -0.21565174085958866,
+            -0.04832436636609016
+          ]
+        }
+      },
+      "center": [
+        -0.008976870533725038,
+        0.004369530530312164,
+        -0.03363053802803273
+      ],
+      "worst": -0.014693828338057428,
+      "bracket": true,
+      "passes": false
+    },
+    {
+      "body": "explorer_seed_6119",
+      "roll": -0.9,
+      "mode": "straight",
+      "minimum_height": -0.20892899930123748,
+      "support": [
+        "front_left_distal",
+        "rear_left_distal"
+      ],
+      "points": {
+        "front_left_distal": {
+          "distal": [
+            0.5512693833826517,
+            -0.20892899930123748,
+            -0.07851492568021601
+          ]
+        },
+        "rear_left_distal": {
+          "distal": [
+            -0.5512693833826517,
+            -0.20892899930123748,
+            -0.07851492568021601
+          ]
+        }
+      },
+      "center": [
+        -0.008972425442683646,
+        -0.021573928144680038,
+        0.0271865628363591
+      ],
+      "worst": 0.10570148851657511,
+      "bracket": true,
+      "passes": true
+    },
+    {
+      "body": "explorer_seed_6119",
+      "roll": -1.2,
+      "mode": "straight",
+      "minimum_height": -0.2244327922071695,
+      "support": [
+        "front_left_distal",
+        "rear_left_distal"
+      ],
+      "points": {
+        "front_left_distal": {
+          "distal": [
+            0.5512693833826517,
+            -0.2244327922071695,
+            -0.02406733876559956
+          ]
+        },
+        "rear_left_distal": {
+          "distal": [
+            -0.5512693833826517,
+            -0.2244327922071695,
+            -0.02406733876559956
+          ]
+        }
+      },
+      "center": [
+        -0.008972425442683646,
+        -0.01257618210257439,
+        0.032347847195292705
+      ],
+      "worst": 0.05641518596089226,
+      "bracket": true,
+      "passes": true
+    },
+    {
+      "body": "explorer_seed_6119",
+      "roll": -1.45,
+      "mode": "straight",
+      "minimum_height": -0.22454639371669122,
+      "support": [
+        "front_left_distal",
+        "rear_left_distal"
+      ],
+      "points": {
+        "front_left_distal": {
+          "distal": [
+            0.5512693833826517,
+            -0.22454639371669122,
+            0.023163265023626162
+          ]
+        },
+        "rear_left_distal": {
+          "distal": [
+            -0.5512693833826517,
+            -0.22454639371669122,
+            0.023163265023626162
+          ]
+        }
+      },
+      "center": [
+        -0.008972425442683646,
+        -0.004182233587403696,
+        0.03445362820759973
+      ],
+      "worst": 0.011290363183973567,
+      "bracket": true,
+      "passes": true
+    },
+    {
+      "body": "explorer_seed_6119",
+      "roll": -1.5707963267948966,
+      "mode": "straight",
+      "minimum_height": -0.220385240578648,
+      "support": [
+        "front_left_distal",
+        "rear_left_distal"
+      ],
+      "points": {
+        "front_left_distal": {
+          "proximal": [
+            0.3931307440161995,
+            -0.220385240578648,
+            0.024845580648593296
+          ],
+          "distal": [
+            0.5512693833826517,
+            -0.220385240578648,
+            0.045648298058350995
+          ]
+        },
+        "rear_left_distal": {
+          "proximal": [
+            -0.3931307440161995,
+            -0.220385240578648,
+            0.024845580648593296
+          ],
+          "distal": [
+            -0.5512693833826517,
+            -0.220385240578648,
+            0.045648298058350995
+          ]
+        }
+      },
+      "center": [
+        -0.008972425442683646,
+        1.0290732484608176e-17,
+        0.03470653503948672
+      ],
+      "worst": -0.010941763018864271,
+      "bracket": true,
+      "passes": false
+    },
+    {
+      "body": "explorer_seed_6119",
+      "roll": -1.7,
+      "mode": "straight",
+      "minimum_height": -0.21565174085958866,
+      "support": [
+        "front_left_distal",
+        "rear_left_distal"
+      ],
+      "points": {
+        "front_left_distal": {
+          "proximal": [
+            0.3931307440161995,
+            -0.21565174085958866,
+            0.048324366366090145
+          ]
+        },
+        "rear_left_distal": {
+          "proximal": [
+            -0.3931307440161995,
+            -0.21565174085958866,
+            0.048324366366090145
+          ]
+        }
+      },
+      "center": [
+        -0.008972425442683646,
+        0.004471745955912574,
+        0.03441724949139456
+      ],
+      "worst": -0.013907116874695584,
+      "bracket": true,
+      "passes": false
+    },
+    {
+      "body": "explorer_seed_6119",
+      "roll": -0.9,
+      "mode": "tangent",
+      "minimum_height": -0.1959978227922144,
+      "support": [
+        "front_left_distal",
+        "rear_left_distal"
+      ],
+      "points": {
+        "front_left_distal": {
+          "proximal": [
+            0.3931307440161995,
+            -0.1959978227922144,
+            -0.09481025402065535
+          ],
+          "distal": [
+            0.5526317857441552,
+            -0.1959978227922144,
+            -0.09481025402065535
+          ]
+        },
+        "rear_left_distal": {
+          "proximal": [
+            -0.3931307440161995,
+            -0.1959978227922144,
+            -0.09481025402065535
+          ],
+          "distal": [
+            -0.5526317857441552,
+            -0.1959978227922144,
+            -0.09481025402065535
+          ]
+        }
+      },
+      "center": [
+        -0.00897687053372504,
+        -0.02108079005747153,
+        0.026565130823376238
+      ],
+      "worst": 0.12137538484403158,
+      "bracket": true,
+      "passes": true
+    },
+    {
+      "body": "explorer_seed_6119",
+      "roll": -1.2,
+      "mode": "tangent",
+      "minimum_height": -0.2168947662395569,
+      "support": [
+        "front_left_distal",
+        "rear_left_distal"
+      ],
+      "points": {
+        "front_left_distal": {
+          "proximal": [
+            0.3931307440161995,
+            -0.2168947662395569,
+            -0.04345628448582463
+          ],
+          "distal": [
+            0.5526317857441552,
+            -0.2168947662395569,
+            -0.043456284485824614
+          ]
+        },
+        "rear_left_distal": {
+          "proximal": [
+            -0.3931307440161995,
+            -0.2168947662395569,
+            -0.04345628448582463
+          ],
+          "distal": [
+            -0.5526317857441552,
+            -0.2168947662395569,
+            -0.043456284485824614
+          ]
+        }
+      },
+      "center": [
+        -0.00897687053372504,
+        -0.012288715010589169,
+        0.03160843824833497
+      ],
+      "worst": 0.0750647227341596,
+      "bracket": true,
+      "passes": true
+    },
+    {
+      "body": "explorer_seed_6119",
+      "roll": -1.45,
+      "mode": "tangent",
+      "minimum_height": -0.22203960865844868,
+      "support": [
+        "front_left_distal",
+        "rear_left_distal"
+      ],
+      "points": {
+        "front_left_distal": {
+          "proximal": [
+            0.3931307440161995,
+            -0.22203960865844868,
+            0.002512137202075885
+          ],
+          "distal": [
+            0.5526317857441552,
+            -0.22203960865844868,
+            0.002512137202075898
+          ]
+        },
+        "rear_left_distal": {
+          "proximal": [
+            -0.3931307440161995,
+            -0.22203960865844868,
+            0.002512137202075885
+          ],
+          "distal": [
+            -0.5526317857441552,
+            -0.22203960865844868,
+            0.002512137202075898
+          ]
+        }
+      },
+      "center": [
+        -0.00897687053372504,
+        -0.004086635852131732,
+        0.03366608519745586
+      ],
+      "worst": 0.031153947995379964,
+      "bracket": true,
+      "passes": true
+    },
+    {
+      "body": "explorer_seed_6119",
+      "roll": -1.5707963267948966,
+      "mode": "tangent",
+      "minimum_height": -0.220385240578648,
+      "support": [
+        "front_left_distal",
+        "rear_left_distal"
+      ],
+      "points": {
+        "front_left_distal": {
+          "proximal": [
+            0.3931307440161995,
+            -0.220385240578648,
+            0.0248455806485933
+          ],
+          "distal": [
+            0.5526317857441552,
+            -0.220385240578648,
+            0.024845580648593314
+          ]
+        },
+        "rear_left_distal": {
+          "proximal": [
+            -0.3931307440161995,
+            -0.220385240578648,
+            0.0248455806485933
+          ],
+          "distal": [
+            -0.5526317857441552,
+            -0.220385240578648,
+            0.024845580648593314
+          ]
+        }
+      },
+      "center": [
+        -0.00897687053372504,
+        1.0290732484608176e-17,
+        0.033913211070470545
+      ],
+      "worst": 0.009067630421877231,
+      "bracket": true,
+      "passes": true
+    },
+    {
+      "body": "explorer_seed_6119",
+      "roll": -1.7,
+      "mode": "tangent",
+      "minimum_height": -0.21565174085958866,
+      "support": [
+        "front_left_distal",
+        "rear_left_distal"
+      ],
+      "points": {
+        "front_left_distal": {
+          "proximal": [
+            0.3931307440161995,
+            -0.21565174085958866,
+            0.048324366366090145
+          ],
+          "distal": [
+            0.5526317857441552,
+            -0.21565174085958866,
+            0.04832436636609016
+          ]
+        },
+        "rear_left_distal": {
+          "proximal": [
+            -0.3931307440161995,
+            -0.21565174085958866,
+            0.048324366366090145
+          ],
+          "distal": [
+            -0.5526317857441552,
+            -0.21565174085958866,
+            0.04832436636609016
+          ]
+        }
+      },
+      "center": [
+        -0.00897687053372504,
+        0.0043695305303121665,
+        0.03363053802803272
+      ],
+      "worst": -0.014693828338057435,
+      "bracket": true,
+      "passes": false
+    },
+    {
+      "body": "contact_envelope_corner_000",
+      "roll": 0.9,
+      "mode": "straight",
+      "minimum_height": -0.19127439646731365,
+      "support": [
+        "front_right_distal",
+        "rear_right_distal"
+      ],
+      "points": {
+        "front_right_distal": {
+          "distal": [
+            0.5270104218670902,
+            -0.19127439646731365,
+            0.06494327461204533
+          ]
+        },
+        "rear_right_distal": {
+          "distal": [
+            -0.5270104218670902,
+            -0.19127439646731365,
+            0.06494327461204533
+          ]
+        }
+      },
+      "center": [
+        -0.00940010226714923,
+        -0.020133644281212917,
+        -0.02537157729020585
+      ],
+      "worst": 0.09031485190225118,
+      "bracket": true,
+      "passes": true
+    },
+    {
+      "body": "contact_envelope_corner_000",
+      "roll": 1.2,
+      "mode": "straight",
+      "minimum_height": -0.20353134670679662,
+      "support": [
+        "front_right_distal",
+        "rear_right_distal"
+      ],
+      "points": {
+        "front_right_distal": {
+          "distal": [
+            0.5270104218670902,
+            -0.20353134670679662,
+            0.01615595822695618
+          ]
+        },
+        "rear_right_distal": {
+          "distal": [
+            -0.5270104218670902,
+            -0.20353134670679662,
+            0.01615595822695618
+          ]
+        }
+      },
+      "center": [
+        -0.00940010226714923,
+        -0.011736591276792004,
+        -0.030188292290834164
+      ],
+      "worst": 0.04634425051779034,
+      "bracket": true,
+      "passes": true
+    },
+    {
+      "body": "contact_envelope_corner_000",
+      "roll": 1.45,
+      "mode": "straight",
+      "minimum_height": -0.2023202508810276,
+      "support": [
+        "front_right_distal",
+        "rear_right_distal"
+      ],
+      "points": {
+        "front_right_distal": {
+          "distal": [
+            0.5270104218670902,
+            -0.2023202508810276,
+            -0.025794209863767528
+          ]
+        },
+        "rear_right_distal": {
+          "distal": [
+            -0.5270104218670902,
+            -0.2023202508810276,
+            -0.025794209863767528
+          ]
+        }
+      },
+      "center": [
+        -0.00940010226714923,
+        -0.0039030260407394044,
+        -0.032153490540851364
+      ],
+      "worst": 0.006359280677083835,
+      "bracket": true,
+      "passes": true
+    },
+    {
+      "body": "contact_envelope_corner_000",
+      "roll": 1.5707963267948966,
+      "mode": "straight",
+      "minimum_height": -0.19800000000000004,
+      "support": [
+        "front_right_distal",
+        "rear_right_distal"
+      ],
+      "points": {
+        "front_right_distal": {
+          "proximal": [
+            0.34656500249620337,
+            -0.19800000000000004,
+            -0.021911183068008492
+          ],
+          "distal": [
+            0.5270104218670902,
+            -0.19800000000000004,
+            -0.045648298058350995
+          ]
+        },
+        "rear_right_distal": {
+          "proximal": [
+            -0.34656500249620337,
+            -0.19800000000000004,
+            -0.021911183068008492
+          ],
+          "distal": [
+            -0.5270104218670902,
+            -0.19800000000000004,
+            -0.045648298058350995
+          ]
+        }
+      },
+      "center": [
+        -0.00940010226714923,
+        1.0290732484608176e-17,
+        -0.03238951321392941
+      ],
+      "worst": -0.013258784844421584,
+      "bracket": true,
+      "passes": false
+    },
+    {
+      "body": "contact_envelope_corner_000",
+      "roll": 1.7,
+      "mode": "straight",
+      "minimum_height": -0.1938265639914857,
+      "support": [
+        "front_right_distal",
+        "rear_right_distal"
+      ],
+      "points": {
+        "front_right_distal": {
+          "proximal": [
+            0.34656500249620337,
+            -0.1938265639914857,
+            -0.04260135727980095
+          ]
+        },
+        "rear_right_distal": {
+          "proximal": [
+            -0.34656500249620337,
+            -0.1938265639914857,
+            -0.04260135727980095
+          ]
+        }
+      },
+      "center": [
+        -0.00940010226714923,
+        0.004173210450526948,
+        -0.03211954048193903
+      ],
+      "worst": -0.01048181679786192,
+      "bracket": true,
+      "passes": false
+    },
+    {
+      "body": "contact_envelope_corner_000",
+      "roll": 0.9,
+      "mode": "tangent",
+      "minimum_height": -0.17651916917132976,
+      "support": [
+        "front_right_distal",
+        "rear_right_distal"
+      ],
+      "points": {
+        "front_right_distal": {
+          "proximal": [
+            0.34656500249620337,
+            -0.17651916917132976,
+            0.08353719554090253
+          ],
+          "distal": [
+            0.5285650024962033,
+            -0.17651916917132976,
+            0.08353719554090253
+          ]
+        },
+        "rear_right_distal": {
+          "proximal": [
+            -0.34656500249620337,
+            -0.17651916917132976,
+            0.08353719554090253
+          ],
+          "distal": [
+            -0.5285650024962033,
+            -0.17651916917132976,
+            0.08353719554090253
+          ]
+        }
+      },
+      "center": [
+        -0.009406030752599236,
+        -0.019570944935179635,
+        -0.02466248708529181
+      ],
+      "worst": 0.10819968262619434,
+      "bracket": true,
+      "passes": true
+    },
+    {
+      "body": "contact_envelope_corner_000",
+      "roll": 1.2,
+      "mode": "tangent",
+      "minimum_height": -0.19493001902114154,
+      "support": [
+        "front_right_distal",
+        "rear_right_distal"
+      ],
+      "points": {
+        "front_right_distal": {
+          "proximal": [
+            0.34656500249620337,
+            -0.19493001902114154,
+            0.03827987718605395
+          ],
+          "distal": [
+            0.5285650024962033,
+            -0.19493001902114154,
+            0.03827987718605393
+          ]
+        },
+        "rear_right_distal": {
+          "proximal": [
+            -0.34656500249620337,
+            -0.19493001902114154,
+            0.03827987718605395
+          ],
+          "distal": [
+            -0.5285650024962033,
+            -0.19493001902114154,
+            0.03827987718605393
+          ]
+        }
+      },
+      "center": [
+        -0.009406030752599236,
+        -0.011408574543017021,
+        -0.029344583516970273
+      ],
+      "worst": 0.0676244607030242,
+      "bracket": true,
+      "passes": true
+    },
+    {
+      "body": "contact_envelope_corner_000",
+      "roll": 1.45,
+      "mode": "tangent",
+      "minimum_height": -0.1994598627878997,
+      "support": [
+        "front_right_distal",
+        "rear_right_distal"
+      ],
+      "points": {
+        "front_right_distal": {
+          "proximal": [
+            0.34656500249620337,
+            -0.1994598627878997,
+            -0.00223006744310145
+          ],
+          "distal": [
+            0.5285650024962033,
+            -0.1994598627878997,
+            -0.002230067443101465
+          ]
+        },
+        "rear_right_distal": {
+          "proximal": [
+            -0.34656500249620337,
+            -0.1994598627878997,
+            -0.00223006744310145
+          ],
+          "distal": [
+            -0.5285650024962033,
+            -0.1994598627878997,
+            -0.002230067443101465
+          ]
+        }
+      },
+      "center": [
+        -0.009406030752599236,
+        -0.0037939434439675777,
+        -0.0312548579909107
+      ],
+      "worst": 0.029024790547809234,
+      "bracket": true,
+      "passes": true
+    },
+    {
+      "body": "contact_envelope_corner_000",
+      "roll": 1.5707963267948966,
+      "mode": "tangent",
+      "minimum_height": -0.19800000000000004,
+      "support": [
+        "front_right_distal",
+        "rear_right_distal"
+      ],
+      "points": {
+        "front_right_distal": {
+          "proximal": [
+            0.34656500249620337,
+            -0.19800000000000004,
+            -0.021911183068008495
+          ],
+          "distal": [
+            0.5285650024962033,
+            -0.19800000000000004,
+            -0.02191118306800851
+          ]
+        },
+        "rear_right_distal": {
+          "proximal": [
+            -0.34656500249620337,
+            -0.19800000000000004,
+            -0.021911183068008495
+          ],
+          "distal": [
+            -0.5285650024962033,
+            -0.19800000000000004,
+            -0.02191118306800851
+          ]
+        }
+      },
+      "center": [
+        -0.009406030752599236,
+        1.0290732484608176e-17,
+        -0.0314842842524333
+      ],
+      "worst": 0.009573101184424788,
+      "bracket": true,
+      "passes": true
+    },
+    {
+      "body": "contact_envelope_corner_000",
+      "roll": 1.7,
+      "mode": "tangent",
+      "minimum_height": -0.1938265639914857,
+      "support": [
+        "front_right_distal",
+        "rear_right_distal"
+      ],
+      "points": {
+        "front_right_distal": {
+          "proximal": [
+            0.34656500249620337,
+            -0.1938265639914857,
+            -0.042601357279800946
+          ],
+          "distal": [
+            0.5285650024962033,
+            -0.1938265639914857,
+            -0.04260135727980096
+          ]
+        },
+        "rear_right_distal": {
+          "proximal": [
+            -0.34656500249620337,
+            -0.1938265639914857,
+            -0.042601357279800946
+          ],
+          "distal": [
+            -0.5285650024962033,
+            -0.1938265639914857,
+            -0.04260135727980096
+          ]
+        }
+      },
+      "center": [
+        -0.009406030752599236,
+        0.0040565766827613215,
+        -0.031221856775420907
+      ],
+      "worst": -0.011379500504380052,
+      "bracket": true,
+      "passes": false
+    },
+    {
+      "body": "contact_envelope_corner_000",
+      "roll": -0.9,
+      "mode": "straight",
+      "minimum_height": -0.19127439646731365,
+      "support": [
+        "front_left_distal",
+        "rear_left_distal"
+      ],
+      "points": {
+        "front_left_distal": {
+          "distal": [
+            0.5270104218670902,
+            -0.19127439646731365,
+            -0.06494327461204533
+          ]
+        },
+        "rear_left_distal": {
+          "distal": [
+            -0.5270104218670902,
+            -0.19127439646731365,
+            -0.06494327461204533
+          ]
+        }
+      },
+      "center": [
+        -0.009400102267149225,
+        -0.02013364428121292,
+        0.02537157729020586
+      ],
+      "worst": 0.09031485190225119,
+      "bracket": true,
+      "passes": true
+    },
+    {
+      "body": "contact_envelope_corner_000",
+      "roll": -1.2,
+      "mode": "straight",
+      "minimum_height": -0.20353134670679662,
+      "support": [
+        "front_left_distal",
+        "rear_left_distal"
+      ],
+      "points": {
+        "front_left_distal": {
+          "distal": [
+            0.5270104218670902,
+            -0.20353134670679662,
+            -0.01615595822695618
+          ]
+        },
+        "rear_left_distal": {
+          "distal": [
+            -0.5270104218670902,
+            -0.20353134670679662,
+            -0.01615595822695618
+          ]
+        }
+      },
+      "center": [
+        -0.009400102267149225,
+        -0.011736591276792007,
+        0.030188292290834164
+      ],
+      "worst": 0.04634425051779034,
+      "bracket": true,
+      "passes": true
+    },
+    {
+      "body": "contact_envelope_corner_000",
+      "roll": -1.45,
+      "mode": "straight",
+      "minimum_height": -0.2023202508810276,
+      "support": [
+        "front_left_distal",
+        "rear_left_distal"
+      ],
+      "points": {
+        "front_left_distal": {
+          "distal": [
+            0.5270104218670902,
+            -0.2023202508810276,
+            0.025794209863767528
+          ]
+        },
+        "rear_left_distal": {
+          "distal": [
+            -0.5270104218670902,
+            -0.2023202508810276,
+            0.025794209863767528
+          ]
+        }
+      },
+      "center": [
+        -0.009400102267149225,
+        -0.0039030260407394058,
+        0.03215349054085136
+      ],
+      "worst": 0.006359280677083828,
+      "bracket": true,
+      "passes": true
+    },
+    {
+      "body": "contact_envelope_corner_000",
+      "roll": -1.5707963267948966,
+      "mode": "straight",
+      "minimum_height": -0.19800000000000004,
+      "support": [
+        "front_left_distal",
+        "rear_left_distal"
+      ],
+      "points": {
+        "front_left_distal": {
+          "proximal": [
+            0.34656500249620337,
+            -0.19800000000000004,
+            0.021911183068008492
+          ],
+          "distal": [
+            0.5270104218670902,
+            -0.19800000000000004,
+            0.045648298058350995
+          ]
+        },
+        "rear_left_distal": {
+          "proximal": [
+            -0.34656500249620337,
+            -0.19800000000000004,
+            0.021911183068008492
+          ],
+          "distal": [
+            -0.5270104218670902,
+            -0.19800000000000004,
+            0.045648298058350995
+          ]
+        }
+      },
+      "center": [
+        -0.009400102267149225,
+        8.820627843949865e-18,
+        0.03238951321392941
+      ],
+      "worst": -0.013258784844421584,
+      "bracket": true,
+      "passes": false
+    },
+    {
+      "body": "contact_envelope_corner_000",
+      "roll": -1.7,
+      "mode": "straight",
+      "minimum_height": -0.1938265639914857,
+      "support": [
+        "front_left_distal",
+        "rear_left_distal"
+      ],
+      "points": {
+        "front_left_distal": {
+          "proximal": [
+            0.34656500249620337,
+            -0.1938265639914857,
+            0.04260135727980095
+          ]
+        },
+        "rear_left_distal": {
+          "proximal": [
+            -0.34656500249620337,
+            -0.1938265639914857,
+            0.04260135727980095
+          ]
+        }
+      },
+      "center": [
+        -0.009400102267149225,
+        0.004173210450526951,
+        0.03211954048193903
+      ],
+      "worst": -0.01048181679786192,
+      "bracket": true,
+      "passes": false
+    },
+    {
+      "body": "contact_envelope_corner_000",
+      "roll": -0.9,
+      "mode": "tangent",
+      "minimum_height": -0.17651916917132976,
+      "support": [
+        "front_left_distal",
+        "rear_left_distal"
+      ],
+      "points": {
+        "front_left_distal": {
+          "proximal": [
+            0.34656500249620337,
+            -0.17651916917132976,
+            -0.08353719554090253
+          ],
+          "distal": [
+            0.5285650024962033,
+            -0.17651916917132976,
+            -0.08353719554090253
+          ]
+        },
+        "rear_left_distal": {
+          "proximal": [
+            -0.34656500249620337,
+            -0.17651916917132976,
+            -0.08353719554090253
+          ],
+          "distal": [
+            -0.5285650024962033,
+            -0.17651916917132976,
+            -0.08353719554090253
+          ]
+        }
+      },
+      "center": [
+        -0.009406030752599232,
+        -0.019570944935179635,
+        0.024662487085291812
+      ],
+      "worst": 0.10819968262619434,
+      "bracket": true,
+      "passes": true
+    },
+    {
+      "body": "contact_envelope_corner_000",
+      "roll": -1.2,
+      "mode": "tangent",
+      "minimum_height": -0.19493001902114154,
+      "support": [
+        "front_left_distal",
+        "rear_left_distal"
+      ],
+      "points": {
+        "front_left_distal": {
+          "proximal": [
+            0.34656500249620337,
+            -0.19493001902114154,
+            -0.03827987718605395
+          ],
+          "distal": [
+            0.5285650024962033,
+            -0.19493001902114154,
+            -0.03827987718605393
+          ]
+        },
+        "rear_left_distal": {
+          "proximal": [
+            -0.34656500249620337,
+            -0.19493001902114154,
+            -0.03827987718605395
+          ],
+          "distal": [
+            -0.5285650024962033,
+            -0.19493001902114154,
+            -0.03827987718605393
+          ]
+        }
+      },
+      "center": [
+        -0.009406030752599232,
+        -0.01140857454301702,
+        0.029344583516970266
+      ],
+      "worst": 0.06762446070302419,
+      "bracket": true,
+      "passes": true
+    },
+    {
+      "body": "contact_envelope_corner_000",
+      "roll": -1.45,
+      "mode": "tangent",
+      "minimum_height": -0.1994598627878997,
+      "support": [
+        "front_left_distal",
+        "rear_left_distal"
+      ],
+      "points": {
+        "front_left_distal": {
+          "proximal": [
+            0.34656500249620337,
+            -0.1994598627878997,
+            0.00223006744310145
+          ],
+          "distal": [
+            0.5285650024962033,
+            -0.1994598627878997,
+            0.002230067443101465
+          ]
+        },
+        "rear_left_distal": {
+          "proximal": [
+            -0.34656500249620337,
+            -0.1994598627878997,
+            0.00223006744310145
+          ],
+          "distal": [
+            -0.5285650024962033,
+            -0.1994598627878997,
+            0.002230067443101465
+          ]
+        }
+      },
+      "center": [
+        -0.009406030752599232,
+        -0.003793943443967579,
+        0.031254857990910705
+      ],
+      "worst": 0.02902479054780924,
+      "bracket": true,
+      "passes": true
+    },
+    {
+      "body": "contact_envelope_corner_000",
+      "roll": -1.5707963267948966,
+      "mode": "tangent",
+      "minimum_height": -0.19800000000000004,
+      "support": [
+        "front_left_distal",
+        "rear_left_distal"
+      ],
+      "points": {
+        "front_left_distal": {
+          "proximal": [
+            0.34656500249620337,
+            -0.19800000000000004,
+            0.021911183068008495
+          ],
+          "distal": [
+            0.5285650024962033,
+            -0.19800000000000004,
+            0.02191118306800851
+          ]
+        },
+        "rear_left_distal": {
+          "proximal": [
+            -0.34656500249620337,
+            -0.19800000000000004,
+            0.021911183068008495
+          ],
+          "distal": [
+            -0.5285650024962033,
+            -0.19800000000000004,
+            0.02191118306800851
+          ]
+        }
+      },
+      "center": [
+        -0.009406030752599232,
+        8.820627843949865e-18,
+        0.0314842842524333
+      ],
+      "worst": 0.009573101184424788,
+      "bracket": true,
+      "passes": true
+    },
+    {
+      "body": "contact_envelope_corner_000",
+      "roll": -1.7,
+      "mode": "tangent",
+      "minimum_height": -0.1938265639914857,
+      "support": [
+        "front_left_distal",
+        "rear_left_distal"
+      ],
+      "points": {
+        "front_left_distal": {
+          "proximal": [
+            0.34656500249620337,
+            -0.1938265639914857,
+            0.042601357279800946
+          ],
+          "distal": [
+            0.5285650024962033,
+            -0.1938265639914857,
+            0.04260135727980096
+          ]
+        },
+        "rear_left_distal": {
+          "proximal": [
+            -0.34656500249620337,
+            -0.1938265639914857,
+            0.042601357279800946
+          ],
+          "distal": [
+            -0.5285650024962033,
+            -0.1938265639914857,
+            0.04260135727980096
+          ]
+        }
+      },
+      "center": [
+        -0.009406030752599232,
+        0.0040565766827613215,
+        0.0312218567754209
+      ],
+      "worst": -0.01137950050438006,
+      "bracket": true,
+      "passes": false
+    },
+    {
+      "body": "explorer_seed_14172",
+      "roll": 0.9,
+      "mode": "straight",
+      "minimum_height": -0.21305281361899717,
+      "support": [
+        "front_right_distal",
+        "rear_right_distal"
+      ],
+      "points": {
+        "front_right_distal": {
+          "distal": [
+            0.550614747543335,
+            -0.21305281361899717,
+            0.07814869033324018
+          ]
+        },
+        "rear_right_distal": {
+          "distal": [
+            -0.550614747543335,
+            -0.21305281361899717,
+            0.07814869033324018
+          ]
+        }
+      },
+      "center": [
+        0.00020443619502475026,
+        -0.020952093154876075,
+        -0.0264029523639973
+      ],
+      "worst": 0.10455164269723748,
+      "bracket": true,
+      "passes": true
+    },
+    {
+      "body": "explorer_seed_14172",
+      "roll": 1.2,
+      "mode": "straight",
+      "minimum_height": -0.2284689894365919,
+      "support": [
+        "front_right_distal",
+        "rear_right_distal"
+      ],
+      "points": {
+        "front_right_distal": {
+          "distal": [
+            0.550614747543335,
+            -0.2284689894365919,
+            0.023853847630138286
+          ]
+        },
+        "rear_right_distal": {
+          "distal": [
+            -0.550614747543335,
+            -0.2284689894365919,
+            0.023853847630138286
+          ]
+        }
+      },
+      "center": [
+        0.00020443619502475026,
+        -0.012213693175333969,
+        -0.03141547071308843
+      ],
+      "worst": 0.055269318343226716,
+      "bracket": true,
+      "passes": true
+    },
+    {
+      "body": "explorer_seed_14172",
+      "roll": 1.45,
+      "mode": "straight",
+      "minimum_height": -0.2285468435646203,
+      "support": [
+        "front_right_distal",
+        "rear_right_distal"
+      ],
+      "points": {
+        "front_right_distal": {
+          "distal": [
+            0.550614747543335,
+            -0.2285468435646203,
+            -0.02323426191203447
+          ]
+        },
+        "rear_right_distal": {
+          "distal": [
+            -0.550614747543335,
+            -0.2285468435646203,
+            -0.02323426191203447
+          ]
+        }
+      },
+      "center": [
+        0.00020443619502475026,
+        -0.004061687196281022,
+        -0.03346055585649591
+      ],
+      "worst": 0.01022629394446144,
+      "bracket": true,
+      "passes": true
+    },
+    {
+      "body": "explorer_seed_14172",
+      "roll": 1.5707963267948966,
+      "mode": "straight",
+      "minimum_height": -0.2243813971230717,
+      "support": [
+        "front_right_distal",
+        "rear_right_distal"
+      ],
+      "points": {
+        "front_right_distal": {
+          "proximal": [
+            0.38284527312522454,
+            -0.2243813971230717,
+            -0.023578669912531047
+          ],
+          "distal": [
+            0.550614747543335,
+            -0.2243813971230717,
+            -0.045648298058350995
+          ]
+        },
+        "rear_right_distal": {
+          "proximal": [
+            -0.38284527312522454,
+            -0.2243813971230717,
+            -0.023578669912531047
+          ],
+          "distal": [
+            -0.550614747543335,
+            -0.2243813971230717,
+            -0.045648298058350995
+          ]
+        }
+      },
+      "center": [
+        0.00020443619502475026,
+        1.0290732484608176e-17,
+        -0.033706173041538195
+      ],
+      "worst": -0.011942125016812799,
+      "bracket": true,
+      "passes": false
+    },
+    {
+      "body": "explorer_seed_14172",
+      "roll": 1.7,
+      "mode": "straight",
+      "minimum_height": -0.2198160427395426,
+      "support": [
+        "front_right_distal",
+        "rear_right_distal"
+      ],
+      "points": {
+        "front_right_distal": {
+          "proximal": [
+            0.38284527312522454,
+            -0.2198160427395426,
+            -0.04699210396985474
+          ]
+        },
+        "rear_right_distal": {
+          "proximal": [
+            -0.38284527312522454,
+            -0.2198160427395426,
+            -0.04699210396985474
+          ]
+        }
+      },
+      "center": [
+        0.00020443619502475026,
+        0.004342854820174434,
+        -0.03342522570031508
+      ],
+      "worst": -0.013566878269539659,
+      "bracket": true,
+      "passes": false
+    },
+    {
+      "body": "explorer_seed_14172",
+      "roll": 0.9,
+      "mode": "tangent",
+      "minimum_height": -0.1993341127675287,
+      "support": [
+        "front_right_distal",
+        "rear_right_distal"
+      ],
+      "points": {
+        "front_right_distal": {
+          "proximal": [
+            0.38284527312522454,
+            -0.1993341127675287,
+            0.09543642394533303
+          ],
+          "distal": [
+            0.5520601218620412,
+            -0.1993341127675287,
+            0.09543642394533303
+          ]
+        },
+        "rear_right_distal": {
+          "proximal": [
+            -0.38284527312522454,
+            -0.1993341127675287,
+            0.09543642394533303
+          ],
+          "distal": [
+            -0.5520601218620412,
+            -0.1993341127675287,
+            0.09543642394533303
+          ]
+        }
+      },
+      "center": [
+        0.00020454479995804186,
+        -0.020428922359692955,
+        -0.025743674387264947
+      ],
+      "worst": 0.12118009833259798,
+      "bracket": true,
+      "passes": true
+    },
+    {
+      "body": "explorer_seed_14172",
+      "roll": 1.2,
+      "mode": "tangent",
+      "minimum_height": -0.2204718885395374,
+      "support": [
+        "front_right_distal",
+        "rear_right_distal"
+      ],
+      "points": {
+        "front_right_distal": {
+          "proximal": [
+            0.38284527312522454,
+            -0.2204718885395374,
+            0.044423603674804885
+          ],
+          "distal": [
+            0.5520601218620412,
+            -0.2204718885395374,
+            0.04442360367480487
+          ]
+        },
+        "rear_right_distal": {
+          "proximal": [
+            -0.38284527312522454,
+            -0.2204718885395374,
+            0.044423603674804885
+          ],
+          "distal": [
+            -0.5520601218620412,
+            -0.2204718885395374,
+            0.04442360367480487
+          ]
+        }
+      },
+      "center": [
+        0.00020454479995804186,
+        -0.01190871898858189,
+        -0.030631030863927412
+      ],
+      "worst": 0.07505463453873229,
+      "bracket": true,
+      "passes": true
+    },
+    {
+      "body": "explorer_seed_14172",
+      "roll": 1.45,
+      "mode": "tangent",
+      "minimum_height": -0.225887392254141,
+      "support": [
+        "front_right_distal",
+        "rear_right_distal"
+      ],
+      "points": {
+        "front_right_distal": {
+          "proximal": [
+            0.38284527312522454,
+            -0.225887392254141,
+            -0.001325455344310205
+          ],
+          "distal": [
+            0.5520601218620412,
+            -0.225887392254141,
+            -0.001325455344310219
+          ]
+        },
+        "rear_right_distal": {
+          "proximal": [
+            -0.38284527312522454,
+            -0.225887392254141,
+            -0.001325455344310205
+          ],
+          "distal": [
+            -0.5520601218620412,
+            -0.225887392254141,
+            -0.001325455344310219
+          ]
+        }
+      },
+      "center": [
+        0.00020454479995804186,
+        -0.003960267442915287,
+        -0.03262505052128609
+      ],
+      "worst": 0.03129959517697588,
+      "bracket": true,
+      "passes": true
+    },
+    {
+      "body": "explorer_seed_14172",
+      "roll": 1.5707963267948966,
+      "mode": "tangent",
+      "minimum_height": -0.2243813971230717,
+      "support": [
+        "front_right_distal",
+        "rear_right_distal"
+      ],
+      "points": {
+        "front_right_distal": {
+          "proximal": [
+            0.38284527312522454,
+            -0.2243813971230717,
+            -0.023578669912531047
+          ],
+          "distal": [
+            0.5520601218620412,
+            -0.2243813971230717,
+            -0.02357866991253106
+          ]
+        },
+        "rear_right_distal": {
+          "proximal": [
+            -0.38284527312522454,
+            -0.2243813971230717,
+            -0.023578669912531047
+          ],
+          "distal": [
+            -0.5520601218620412,
+            -0.2243813971230717,
+            -0.02357866991253106
+          ]
+        }
+      },
+      "center": [
+        0.00020454479995804186,
+        1.0290732484608176e-17,
+        -0.03286453468004506
+      ],
+      "worst": 0.009285864767514002,
+      "bracket": true,
+      "passes": true
+    },
+    {
+      "body": "explorer_seed_14172",
+      "roll": 1.7,
+      "mode": "tangent",
+      "minimum_height": -0.2198160427395426,
+      "support": [
+        "front_right_distal",
+        "rear_right_distal"
+      ],
+      "points": {
+        "front_right_distal": {
+          "proximal": [
+            0.38284527312522454,
+            -0.2198160427395426,
+            -0.04699210396985474
+          ],
+          "distal": [
+            0.5520601218620412,
+            -0.2198160427395426,
+            -0.04699210396985475
+          ]
+        },
+        "rear_right_distal": {
+          "proximal": [
+            -0.38284527312522454,
+            -0.2198160427395426,
+            -0.04699210396985474
+          ],
+          "distal": [
+            -0.5520601218620412,
+            -0.2198160427395426,
+            -0.04699210396985475
+          ]
+        }
+      },
+      "center": [
+        0.00020454479995804186,
+        0.004234414351108138,
+        -0.03259060255409546
+      ],
+      "worst": -0.014401501415759292,
+      "bracket": true,
+      "passes": false
+    },
+    {
+      "body": "explorer_seed_14172",
+      "roll": -0.9,
+      "mode": "straight",
+      "minimum_height": -0.21305281361899717,
+      "support": [
+        "front_left_distal",
+        "rear_left_distal"
+      ],
+      "points": {
+        "front_left_distal": {
+          "distal": [
+            0.550614747543335,
+            -0.21305281361899717,
+            -0.07814869033324018
+          ]
+        },
+        "rear_left_distal": {
+          "distal": [
+            -0.550614747543335,
+            -0.21305281361899717,
+            -0.07814869033324018
+          ]
+        }
+      },
+      "center": [
+        0.00020443619502475026,
+        -0.020952093154876075,
+        0.026402952363997305
+      ],
+      "worst": 0.10455164269723749,
+      "bracket": true,
+      "passes": true
+    },
+    {
+      "body": "explorer_seed_14172",
+      "roll": -1.2,
+      "mode": "straight",
+      "minimum_height": -0.2284689894365919,
+      "support": [
+        "front_left_distal",
+        "rear_left_distal"
+      ],
+      "points": {
+        "front_left_distal": {
+          "distal": [
+            0.550614747543335,
+            -0.2284689894365919,
+            -0.023853847630138286
+          ]
+        },
+        "rear_left_distal": {
+          "distal": [
+            -0.550614747543335,
+            -0.2284689894365919,
+            -0.023853847630138286
+          ]
+        }
+      },
+      "center": [
+        0.00020443619502475026,
+        -0.012213693175333967,
+        0.03141547071308842
+      ],
+      "worst": 0.05526931834322671,
+      "bracket": true,
+      "passes": true
+    },
+    {
+      "body": "explorer_seed_14172",
+      "roll": -1.45,
+      "mode": "straight",
+      "minimum_height": -0.2285468435646203,
+      "support": [
+        "front_left_distal",
+        "rear_left_distal"
+      ],
+      "points": {
+        "front_left_distal": {
+          "distal": [
+            0.550614747543335,
+            -0.2285468435646203,
+            0.02323426191203447
+          ]
+        },
+        "rear_left_distal": {
+          "distal": [
+            -0.550614747543335,
+            -0.2285468435646203,
+            0.02323426191203447
+          ]
+        }
+      },
+      "center": [
+        0.00020443619502475026,
+        -0.004061687196281022,
+        0.03346055585649591
+      ],
+      "worst": 0.01022629394446144,
+      "bracket": true,
+      "passes": true
+    },
+    {
+      "body": "explorer_seed_14172",
+      "roll": -1.5707963267948966,
+      "mode": "straight",
+      "minimum_height": -0.2243813971230717,
+      "support": [
+        "front_left_distal",
+        "rear_left_distal"
+      ],
+      "points": {
+        "front_left_distal": {
+          "proximal": [
+            0.38284527312522454,
+            -0.2243813971230717,
+            0.023578669912531047
+          ],
+          "distal": [
+            0.550614747543335,
+            -0.2243813971230717,
+            0.045648298058350995
+          ]
+        },
+        "rear_left_distal": {
+          "proximal": [
+            -0.38284527312522454,
+            -0.2243813971230717,
+            0.023578669912531047
+          ],
+          "distal": [
+            -0.550614747543335,
+            -0.2243813971230717,
+            0.045648298058350995
+          ]
+        }
+      },
+      "center": [
+        0.00020443619502475026,
+        8.820627843949865e-18,
+        0.033706173041538195
+      ],
+      "worst": -0.011942125016812799,
+      "bracket": true,
+      "passes": false
+    },
+    {
+      "body": "explorer_seed_14172",
+      "roll": -1.7,
+      "mode": "straight",
+      "minimum_height": -0.2198160427395426,
+      "support": [
+        "front_left_distal",
+        "rear_left_distal"
+      ],
+      "points": {
+        "front_left_distal": {
+          "proximal": [
+            0.38284527312522454,
+            -0.2198160427395426,
+            0.04699210396985474
+          ]
+        },
+        "rear_left_distal": {
+          "proximal": [
+            -0.38284527312522454,
+            -0.2198160427395426,
+            0.04699210396985474
+          ]
+        }
+      },
+      "center": [
+        0.00020443619502475026,
+        0.004342854820174434,
+        0.03342522570031508
+      ],
+      "worst": -0.013566878269539659,
+      "bracket": true,
+      "passes": false
+    },
+    {
+      "body": "explorer_seed_14172",
+      "roll": -0.9,
+      "mode": "tangent",
+      "minimum_height": -0.1993341127675287,
+      "support": [
+        "front_left_distal",
+        "rear_left_distal"
+      ],
+      "points": {
+        "front_left_distal": {
+          "proximal": [
+            0.38284527312522454,
+            -0.1993341127675287,
+            -0.09543642394533303
+          ],
+          "distal": [
+            0.5520601218620412,
+            -0.1993341127675287,
+            -0.09543642394533303
+          ]
+        },
+        "rear_left_distal": {
+          "proximal": [
+            -0.38284527312522454,
+            -0.1993341127675287,
+            -0.09543642394533303
+          ],
+          "distal": [
+            -0.5520601218620412,
+            -0.1993341127675287,
+            -0.09543642394533303
+          ]
+        }
+      },
+      "center": [
+        0.00020454479995804775,
+        -0.020428922359692958,
+        0.025743674387264947
+      ],
+      "worst": 0.12118009833259798,
+      "bracket": true,
+      "passes": true
+    },
+    {
+      "body": "explorer_seed_14172",
+      "roll": -1.2,
+      "mode": "tangent",
+      "minimum_height": -0.2204718885395374,
+      "support": [
+        "front_left_distal",
+        "rear_left_distal"
+      ],
+      "points": {
+        "front_left_distal": {
+          "proximal": [
+            0.38284527312522454,
+            -0.2204718885395374,
+            -0.044423603674804885
+          ],
+          "distal": [
+            0.5520601218620412,
+            -0.2204718885395374,
+            -0.04442360367480487
+          ]
+        },
+        "rear_left_distal": {
+          "proximal": [
+            -0.38284527312522454,
+            -0.2204718885395374,
+            -0.044423603674804885
+          ],
+          "distal": [
+            -0.5520601218620412,
+            -0.2204718885395374,
+            -0.04442360367480487
+          ]
+        }
+      },
+      "center": [
+        0.00020454479995804775,
+        -0.01190871898858189,
+        0.03063103086392741
+      ],
+      "worst": 0.07505463453873228,
+      "bracket": true,
+      "passes": true
+    },
+    {
+      "body": "explorer_seed_14172",
+      "roll": -1.45,
+      "mode": "tangent",
+      "minimum_height": -0.225887392254141,
+      "support": [
+        "front_left_distal",
+        "rear_left_distal"
+      ],
+      "points": {
+        "front_left_distal": {
+          "proximal": [
+            0.38284527312522454,
+            -0.225887392254141,
+            0.001325455344310205
+          ],
+          "distal": [
+            0.5520601218620412,
+            -0.225887392254141,
+            0.001325455344310219
+          ]
+        },
+        "rear_left_distal": {
+          "proximal": [
+            -0.38284527312522454,
+            -0.225887392254141,
+            0.001325455344310205
+          ],
+          "distal": [
+            -0.5520601218620412,
+            -0.225887392254141,
+            0.001325455344310219
+          ]
+        }
+      },
+      "center": [
+        0.00020454479995804775,
+        -0.003960267442915288,
+        0.03262505052128609
+      ],
+      "worst": 0.03129959517697588,
+      "bracket": true,
+      "passes": true
+    },
+    {
+      "body": "explorer_seed_14172",
+      "roll": -1.5707963267948966,
+      "mode": "tangent",
+      "minimum_height": -0.2243813971230717,
+      "support": [
+        "front_left_distal",
+        "rear_left_distal"
+      ],
+      "points": {
+        "front_left_distal": {
+          "proximal": [
+            0.38284527312522454,
+            -0.2243813971230717,
+            0.023578669912531047
+          ],
+          "distal": [
+            0.5520601218620412,
+            -0.2243813971230717,
+            0.02357866991253106
+          ]
+        },
+        "rear_left_distal": {
+          "proximal": [
+            -0.38284527312522454,
+            -0.2243813971230717,
+            0.023578669912531047
+          ],
+          "distal": [
+            -0.5520601218620412,
+            -0.2243813971230717,
+            0.02357866991253106
+          ]
+        }
+      },
+      "center": [
+        0.00020454479995804775,
+        8.820627843949865e-18,
+        0.03286453468004506
+      ],
+      "worst": 0.009285864767514002,
+      "bracket": true,
+      "passes": true
+    },
+    {
+      "body": "explorer_seed_14172",
+      "roll": -1.7,
+      "mode": "tangent",
+      "minimum_height": -0.2198160427395426,
+      "support": [
+        "front_left_distal",
+        "rear_left_distal"
+      ],
+      "points": {
+        "front_left_distal": {
+          "proximal": [
+            0.38284527312522454,
+            -0.2198160427395426,
+            0.04699210396985474
+          ],
+          "distal": [
+            0.5520601218620412,
+            -0.2198160427395426,
+            0.04699210396985475
+          ]
+        },
+        "rear_left_distal": {
+          "proximal": [
+            -0.38284527312522454,
+            -0.2198160427395426,
+            0.04699210396985474
+          ],
+          "distal": [
+            -0.5520601218620412,
+            -0.2198160427395426,
+            0.04699210396985475
+          ]
+        }
+      },
+      "center": [
+        0.00020454479995804775,
+        0.004234414351108138,
+        0.03259060255409547
+      ],
+      "worst": -0.014401501415759285,
+      "bracket": true,
+      "passes": false
+    }
+  ],
+  "status": "horizontal_shanks_project_support",
+  "decision": "Pointing the two downhill lower legs along the torso preserved all eighteen smaller-angle signs and produced 9.06 to 9.58 mm favorable arm for all six side-lying cases. Each case includes both ends of both supporting capsules. All six at 1.70 rad fail. The rest-to-rest velocity bound stays at 97 intervals.",
+  "next_gate": "Isolate knee geometry under load at side lying. Check the limit beyond side lying under the same normalized target range.",
+  "limits": "Prepared poses and a bound on ideal command speed and slew only. No gravity-driven motion or physical contact simulated. Entry, standing, repeated success and full recovery are unmeasured.",
+  "retained_in": "SporeSpore_Evidence",
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "training_data_authority": false,
+  "challenge_evaluated": false,
+  "release_authority": false,
+  "physical_acceptance_authority": false,
+  "equivalence_authority": false,
+  "parent": {
+    "path": "sdk/discovery/creature_unilateral_preparation_result_v1.json",
+    "sha256": "26a91b025334c0520bb0a453a2f35fa17912876381c9511f7eebbfeb2893ab95",
+    "byte_length": 111271
+  }
+}

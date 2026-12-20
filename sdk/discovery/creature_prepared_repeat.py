@@ -76,15 +76,23 @@ def validate(c):
 
 def initial_arrays(creatures,c):
     require(c["repeat_rule"]==RULE,"Prepared initialization")
+    return release_arrays(creatures,c,START,rate,c["repeat_role"])
+
+
+def release_arrays(creatures,c,start,release_rate,role):
     q,v=righting.initial_arrays(creatures,c["initial_roll_angles_rad"])
     for k,(z,theta) in enumerate(zip(creatures,c["initial_roll_angles_rad"],strict=True)):
-        q[k,2]=.005-righting.ground_clearance(z,theta,START)
-        q[k,7:]=START
-        v[k,3]=rate(c["repeat_role"],theta)
+        q[k,2]=.005-righting.ground_clearance(z,theta,start)
+        q[k,7:]=start
+        v[k,3]=release_rate(role,theta)
     return q,v
 
 
 def coverage(folder,c,audit):
+    return release_route(folder,c,audit,TILTS,START,rate)
+
+
+def release_route(folder,c,audit,angles,start,release_rate):
     require(c["mode"]=="route_ghost" and audit["ok"] and not audit["synthetic"]
             and audit["gpu_worlds"]==6 and audit["controller_rows_replayed"]==444
             and audit["native_rows_verified"]==2220 and audit["reader_world_build_count"]==0
@@ -102,9 +110,9 @@ def coverage(folder,c,audit):
                 require(step==row["outer_step"],"Spread route order")
                 if not step:
                     ob=row["native_observation"]
-                    theta=TILTS[i//3]
-                    require(ob["qvel"]==[0.]*3+[rate("route",theta)]+[0.]*10 and
-                            ob["qpos"][7:]==np.array(START,dtype=np.float32).tolist() and
+                    theta=angles[i//3]
+                    require(ob["qvel"]==[0.]*3+[release_rate("route",theta)]+[0.]*10 and
+                            ob["qpos"][7:]==np.array(start,dtype=np.float32).tolist() and
                             ob["qpos"][3:7]==np.array([math.cos(theta/2),math.sin(theta/2),0.,0.],
                                                      dtype=np.float32).tolist(),"Prepared route fresh start")
                 counts[i]+=1
@@ -127,6 +135,10 @@ def coverage(folder,c,audit):
 
 
 def grade(arms):
+    return release_grade(arms,TILTS,START,rate)
+
+
+def release_grade(arms,angles,start,release_rate):
     require(set(arms)==set(ROLES[1:]) and all(len(v)==18 for v in arms.values()),"Prepared denominator")
     table={}
     for role,rows in arms.items():
@@ -135,8 +147,8 @@ def grade(arms):
             key=(role,b,s,p)
             require(type(b) is int and 0<=b<3 and type(s) is int and s in (0,1)
                     and type(p) is int and 0<=p<3 and row["condition_index"]==0 and key not in table
-                    and row["roll_rad"]==TILTS[s] and row["roll_rate_rad_s"]==rate(role,TILTS[s])
-                    and row["pose"]==START and row["steps"]==row["reactions"]==7200 and row["decisions"]==1440
+                    and row["roll_rad"]==angles[s] and row["roll_rate_rad_s"]==release_rate(role,angles[s])
+                    and row["pose"]==start and row["steps"]==row["reactions"]==7200 and row["decisions"]==1440
                     and all(type(row[k]) is int and 0<=row[k]<=7200 for k in ("terminal","violations")),
                     "Prepared identity, clock or outcome")
             good=row["terminal"]>=300 and row["violations"]==0

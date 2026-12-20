@@ -119,3 +119,52 @@ class Numbers(unittest.TestCase):
     def test_actuator_order(self):
         self.a["imported"]["morphology"]["ordered_actuator_ids"].reverse()
         self.refuse()
+
+class Identity(unittest.TestCase):
+    def setUp(self):
+        self.p,self.b,self.r=sample()
+        self.banners={"decimal":codec.BANNER,"exact":codec.BANNER}
+        for r in self.r.values():
+            r.update(engine="4.7-stable (official)",version=dict(codec.VERSION))
+
+    def read(self):
+        return codec.grade_release(self.p,self.b,self.r,self.banners)
+
+    def test_new_pair(self):
+        self.assertTrue(self.read()["met_criterion"])
+
+    def test_old_refusal(self):
+        with self.assertRaisesRegex(ValueError,"Ingestion controls or runtime"):
+            codec.grade(self.p,self.b,self.r)
+
+    def test_image_build(self):
+        for key,bad in (("build","custom"),("status","rc"),("hash","5b4e0cb0f"),("minor",6),
+                        ("patch",1),("major",3),("hex",0x0407),("string","4.7.stable")):
+            self.r["decimal"]["version"]=dict(codec.VERSION,**{key:bad})
+            with self.assertRaises(ValueError):self.read()
+
+    def test_changed_display(self):
+        self.r["exact"]["engine"]="4.7.stable"
+        with self.assertRaises(ValueError):self.read()
+
+    def test_integer_types(self):
+        for value in (False,0.,None,"0"):
+            self.r["exact"]["version"]["patch"]=value
+            with self.assertRaises(ValueError):self.read()
+
+    def test_unbound(self):
+        for field in codec.VERSION:
+            self.r["decimal"]["version"]={k:v for k,v in codec.VERSION.items() if field!=k}
+            with self.assertRaises(ValueError):self.read()
+
+    def test_banner_drift(self):
+        self.banners["decimal"]=codec.BANNER.replace("official","custom")
+        with self.assertRaises(ValueError):self.read()
+
+    def test_missing_banner(self):
+        self.banners.pop("decimal")
+        with self.assertRaises(ValueError):self.read()
+
+    def test_no_numerical_waiver(self):
+        self.r["exact"]["rows"][1]["target_bits"][0][2]=bits(0.)
+        self.assertFalse(self.read()["met_criterion"])

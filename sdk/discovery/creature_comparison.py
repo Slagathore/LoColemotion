@@ -13,9 +13,18 @@ def lane(c):
     if c.get("study") == "selector_schedule_v1":
         import creature_selector_schedule
         return creature_selector_schedule
+    if c.get("study") == "first_stance_v1":
+        import creature_first_stance
+        return creature_first_stance
     if c.get("study") == "gait_transfer_v1":
         import creature_gait_transfer
         return creature_gait_transfer
+    if c.get("study") == "wider_repeat_v1":
+        import creature_wider_repeat
+        return creature_wider_repeat
+    if c.get("study") == "distal_loading_v1":
+        import creature_distal_loading
+        return creature_distal_loading
     if c.get("study") == "wider_v1":
         import creature_wider
         return creature_wider
@@ -52,10 +61,10 @@ def lane(c):
 
 def validate(c,path):
     module = lane(c)
-    require(c.get("study") == "selector_schedule_v1" or "post_worker" not in c, "Unbound reader schedule")
+    require(c.get("study") in ("selector_schedule_v1","distal_loading_v1","wider_repeat_v1") or "post_worker" not in c, "Unbound reader schedule")
     if module is None:
-        require(not c["campaign_id"].startswith(("creature_gait_transfer_","creature_wider_","creature_prepared_repeat_","creature_selector_schedule_","creature_gait_schedule_","creature_support_entry_","creature_stand_","creature_packed_readback_","creature_mass_","creature_controller_timing_"))
-                and not path.name.startswith(("creature_gait_transfer_","creature_wider_","creature_prepared_repeat_","creature_selector_schedule_","creature_gait_schedule_","creature_support_entry_","creature_stand_","creature_packed_readback_","creature_mass_","creature_controller_timing_")), "Missing comparison identity")
+        require(not c["campaign_id"].startswith(("creature_first_stance_","creature_wider_repeat_","creature_distal_loading_","creature_gait_transfer_","creature_wider_","creature_prepared_repeat_","creature_selector_schedule_","creature_gait_schedule_","creature_support_entry_","creature_stand_","creature_packed_readback_","creature_mass_","creature_controller_timing_"))
+                and not path.name.startswith(("creature_first_stance_","creature_wider_repeat_","creature_distal_loading_","creature_gait_transfer_","creature_wider_","creature_prepared_repeat_","creature_selector_schedule_","creature_gait_schedule_","creature_support_entry_","creature_stand_","creature_packed_readback_","creature_mass_","creature_controller_timing_")), "Missing comparison identity")
         return
     require(c["capture_mode"] == "full" and c["batch_partition"] == "body_shape"
             and c["maximum_worlds_per_batch"] <= 4 and c["readback"]["mode"] == "shared_snapshot"
@@ -65,6 +74,9 @@ def validate(c,path):
 
 
 def schedule(c):
+    if c.get("study") in ("distal_loading_v1","wider_repeat_v1"):
+        import creature_admission
+        return creature_admission
     if c.get("study") in ("stand_entry_v1","mass_files_v1","gait_schedule_v1"):
         import creature_gate_schedule
         return creature_gate_schedule
@@ -109,7 +121,7 @@ def ready(receipt,source,bindings,route,controls):
 def verify_route(folder,receipt):
     c = receipt["contract"]
     require(c["mode"] == "route_ghost" and lane(c) is not None, "Comparison route scope")
-    if c.get("study") == "selector_schedule_v1":
+    if c.get("study") in ("selector_schedule_v1","distal_loading_v1","wider_repeat_v1"):
         import creature_post_worker as readers
         readers.validate_route(folder,receipt)
     return lane(c).coverage(folder,c,receipt["audit"])

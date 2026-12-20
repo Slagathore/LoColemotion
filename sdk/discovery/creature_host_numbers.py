@@ -54,13 +54,42 @@ def compare(src, received, changes, field=""):
     return 0
 
 
+
+VERSION = dict(major=4,minor=7,patch=0,hex=0x040700,status="stable",build="official",
+               hash="5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",string="4.7-stable (official)")
+BANNER = "Godot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org"
+
+
+def release_identity(result):
+    # Version numbers alone cannot distinguish this build from a custom one.
+    # Canonical bytes distinguish booleans and floats from the integer fields.
+    require(type(result.get("version")) is dict and encode(result["version"])==encode(VERSION)
+            and result.get("engine")==VERSION["string"],"Unexpected Godot build")
+
+
+def grade_release(packets, previous, results, banners):
+    require(set(results)==set(banners)=={"decimal","exact"}
+            and all(v==BANNER for v in banners.values()),"Unexpected engine banner")
+    for result in results.values():
+        release_identity(result)
+    agreed=_compare_arms(packets,previous,results)
+    return dict(agreed,version=dict(VERSION),banners=dict(banners))
+
+
 def grade(packets, previous, results):
+    # Historical v1 predicate. Reproduce the original false rejection.
+    for r in results.values():
+        require(r["engine"].startswith("4.7.stable"),"Ingestion controls or runtime")
+    return _compare_arms(packets,previous,results)
+
+
+def _compare_arms(packets, previous, results):
     require(len(packets)==len(previous)==2 and set(results)=={"decimal","exact"}, "Wrong arms")
     checks = {}
     for role,result in results.items():
         require(result["arm"]==role and result["worlds"]==result["steps"]==0 and
                 result["refusals"]==12 and result["positive_words"]==4 and
-                result["engine"].startswith("4.7.stable") and len(result["rows"])==2,
+                len(result["rows"])==2,
                 "Ingestion controls or runtime")
         rows = []
         for packet,old,observed in zip(packets,previous,result["rows"],strict=True):

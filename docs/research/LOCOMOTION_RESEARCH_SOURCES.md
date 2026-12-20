@@ -3968,3 +3968,18 @@ Require explicit length, byte order, type, finite value and signed-zero
 round trips. Passing these checks would establish an input property
 only. Preserve the decimal comparison and every previous mismatch.
 No external implementation or asset was imported.
+
+## Runtime identity and contact reporting - 2026-12-20
+
+The [Godot version fields](https://docs.godotengine.org/en/4.7/classes/class_engine.html#class-engine-method-get-version-info)
+and the [release revision](https://github.com/godotengine/godot/commit/5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88)
+separate release identity from display punctuation. The first ingestion
+owner rejected a display string after both children finished. Its successor
+checks the observed banner and structured fields in addition to binary
+hashes. It retains the same numerical comparison.
+
+The [RigidBody3D contact monitor](https://docs.godotengine.org/en/4.7/classes/class_rigidbody3d.html#class-rigidbody3d-method-get-colliding-bodies)
+updates its collision list before the physics step. A later response trial
+must identify the sample boundary separately for each engine and leave
+unmeasured loads unknown. These are documentation references. No outside
+source code or data was incorporated.

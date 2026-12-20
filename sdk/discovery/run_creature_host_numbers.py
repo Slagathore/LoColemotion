@@ -10,15 +10,15 @@ import json
 
 from creature_batch import require
 from creature_command_packet import encode
-from creature_command_sources import bound_inputs
-from creature_host_numbers import tagged, grade
+from creature_command_sources import bound_inputs, checked, verification
+from creature_host_numbers import tagged, grade_release, VERSION
 from gpu_measurement_probe import write_new
 from run_contact_sequence_native_v2 import jobs, invoke
 from run_creature_host_caps import ROOT, ARCHIVE, D, sha, load, git
 from run_residual_native import verify_tests
 
 PROBE = "sdk/discovery/creature_host_numbers.gd"
-PLAN = D/"creature_host_numbers_v1.json"
+PLAN = D/"creature_host_numbers_v2.json"
 
 def inputs(plan):
     require(Path.cwd() == ROOT == Path(git("rev-parse","--show-toplevel")) and
@@ -29,7 +29,7 @@ def inputs(plan):
     head = git("rev-parse","HEAD")
     require(head == git("rev-parse","origin/main") == git("ls-remote","origin","refs/heads/main").split()[0] and
             git("rev-parse","HEAD^") == plan["source_parent_commit"] and
-            sha(PLAN) == load(D/"creature_comparison_component_v5.json")["numeric_trial"]["sha256"],
+            sha(PLAN) == load(D/"creature_comparison_component_v6.json")["numeric_trial"]["sha256"],
             "Host comparison needs the original publication")
     require(all(sha(ROOT/q["path"]) == q["sha256"] for q in plan["source_pins"]), "Input changed")
     tools = {k:Path(shutil.which(k)) for k in plan["executables"]}
@@ -52,7 +52,7 @@ def project(folder, plan):
             out.write((ROOT/path).read_bytes())
         require(sha(dest) == sha(ROOT/path), "Adapter copy differs")
     with (site/"project.godot").open("x",encoding="utf8",newline="\n") as p:
-        p.write('config_version=5\n[application]\nconfig/name="Locomotion input check v1"\n')
+        p.write('config_version=5\n[application]\nconfig/name="Locomotion input check v2"\n')
     return site
 
 
@@ -67,12 +67,35 @@ def check(folder, plan, tools, commit, record):
 
     controls = run("controls",[sys.executable,"-B","-m","unittest","-v","test_creature_command_packet",
                    "test_creature_host_numbers"],240,{"PYTHONPATH":os.environ["PYTHONPATH"]})
-    verify_tests(controls,20)
-    sources, previous = bound_inputs(plan,commit)
+    verify_tests(controls,29)
+    prior = load(checked(ROOT,plan["invalid_input_trial"]))
+    require(prior["source_commit"] == plan["source_parent_commit"]
+            and prior["status"] == "invalid_runtime_display_check"
+            and prior["report"] == verification(prior["reader"])
+            and prior["report"]["status"] == "invalid"
+            and prior["report"]["archive_relative_path"] == plan["prior_gate"]
+            and prior["contract"] == plan["previous_plan"]
+            and prior["diagnosis"]["independent"] == verification(prior["diagnosis"]["verification"])
+            and prior["diagnosis"]["case"] == verification(prior["diagnosis"]["reader"]),
+            "Unverified first attempt")
+    folder1 = ARCHIVE/plan["prior_gate"]
+    failed = load(checked(folder1,prior["report"]["receipt"]))
+    previous_plan = load(checked(ROOT,plan["previous_plan"]))
+    require(failed["ok"] is False and failed["error"] == prior["owner_error"]
+            and failed["source_commit"] == prior["source_commit"]
+            and previous_plan["source_parent_commit"] == plan["command_source_commit"]
+            and all(previous_plan[k]==plan[k] for k in ("criterion","executables","runtime",
+                "caps","delivery","body_ids","bodies","steps","unit","seed","order"))
+            and encode(VERSION)==encode(plan["version"]),"Runtime or decision rule changed")
+    for item in failed["artifacts"]:
+        checked(folder1,item)
+    origin = dict(plan,source_parent_commit=plan["command_source_commit"])
+    sources, previous = bound_inputs(origin,commit)
     packets = [dict(x,validate_only=True) for x in sources if x["host"]=="godot_jolt"]
     require(len(packets)==2 and plan["order"]==["decimal","exact"], "Inputs or order changed")
     site = project(folder,plan)
     results = {}
+    banners = {}
     for role in plan["order"]:
         path, report = folder/(role+"-input.json"), folder/(role+"-report.json")
         expected = encode(tagged(packets) if role=="exact" else packets)
@@ -93,14 +116,15 @@ def check(folder, plan, tools, commit, record):
                 "ERROR" not in stdout and stdout.splitlines().count("LOCO_NUMBER_CHECK "+sha(report))==1,
                 "Changed packet, runtime error or output mismatch")
         results[role]=load(report)
-    require(encode(bound_inputs(plan,commit))==encode((sources,previous)), "Predecessor changed")
-    return grade(packets,previous,results)
+        banners[role]=stdout.splitlines()[0]
+    require(encode(bound_inputs(origin,commit))==encode((sources,previous)), "Predecessor changed")
+    return grade_release(packets,previous,results,banners)
 
 
 def run_once():
     plan = load(PLAN)
     commit, tools = inputs(plan)
-    require(plan["id"] == "sdk2-host-numbers-v1" and plan["zero_world_only"] is True, "Probe scope")
+    require(plan["id"] == "sdk2-host-numbers-v2" and plan["zero_world_only"] is True, "Probe scope")
     folder = ARCHIVE/plan["id"]
     require(ARCHIVE.is_dir() and not folder.exists(), "Missing archive or consumed attempt")
     create = jobs.api("CreateMutexW",[C.c_void_p,W.BOOL,W.LPCWSTR],W.HANDLE)
@@ -111,7 +135,7 @@ def run_once():
         require(jobs.wait(handle,0) == 0,"Active operation")
         acquired = True
         folder.mkdir()
-        record = dict(schema_version="locolemotion_host_input_attempt_v1",
+        record = dict(schema_version="locolemotion_host_input_attempt_v2",
             ledger_scope=plan["ledger_scope"], source_commit=commit, source_status=[],
             archive_relative_path=folder.name, declaration_sha256=sha(PLAN), ok=False,
             completed_stages=[],wall_by_stage_s={},tool_bindings={k:sha(p) for k,p in tools.items()},

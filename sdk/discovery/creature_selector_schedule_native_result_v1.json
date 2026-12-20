@@ -1,0 +1,4379 @@
+{
+  "schema_version": "locolemotion_creature_selector_schedule_native_result_v1",
+  "date": "2026-12-20",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "mujoco_warp",
+    "authority_mode": "development_discovery",
+    "question_class": "development"
+  },
+  "source_commit": "6f25a44bcfde29ee91051512fead48864c33ae35",
+  "component": {
+    "path": "sdk/discovery/creature_comparison_component_v5.json",
+    "sha256": "6fc89e33659e2d073e7a071b8895ef2c6e8f7e1e86e98998c2f4bd721f34bfaa",
+    "byte_length": 124240
+  },
+  "predecessor": {
+    "path": "sdk/discovery/creature_stand_reach_result_v1.json",
+    "sha256": "e2f73d868a1e541c44ac8a4c37394ddb208187934244562efbe2baa5df555459"
+  },
+  "question": "Do both signs gain five degrees over each reference and over the original inward arm on at least one body with no lost paired progress, lost eligibility, shorter-arm crossing or model failure?",
+  "inputs": "First two exposed selector development bodies, two signs at 0.05 rad from inversion, three fresh control arms plus three- and six-interval selected actions. Retain per-interval feasibility and reaction capture.",
+  "budget": "Ten-world four-interval route before 20 worlds of 1440 intervals. Allow at most two independent complete reader jobs only after worker cleanup. Require bit-level serial and parallel route equality. No silent substitution.",
+  "scope": "Equal-cost inward withdrawal with only the maximum replan interval shortened. Full controls and shared deterministic reduction on a separate serial-versus-parallel route.",
+  "status": "completed_finite_development_comparison",
+  "decision": "The three-interval selector passed the reference progress screen on both exposed bodies and the six-interval selector on one. Against six, the four signed gains were about 2.943, 0.371, -0.098 and -0.140 degrees. No start cleared the additional five-degree requirement. No progress or terminal loss by pair, no crossing or model failure. None of the twenty starts gained upright dwell. No shorter-hold confirmation.",
+  "all_owners": {
+    "route": {
+      "source_commit": "6f25a44bcfde29ee91051512fead48864c33ae35",
+      "contract": {
+        "path": "sdk/discovery/creature_selector_schedule_route_v1.json",
+        "sha256": "80b3383bdc410477464de568fbde87dc339077ca60671bb73408af1142df2bb6",
+        "byte_length": 17186
+      },
+      "evidence": {
+        "archive_relative_path": "sdk2-creature-selector-schedule-route-v1-d2618ae8a83e4b7bb850a1faafac3236",
+        "owner_receipt": {
+          "path": "receipt.json",
+          "sha256": "d84d69944988d48933a0039ea74052db665d27aab4eaf0c3bb7ab05077b5d48e",
+          "byte_length": 1319214
+        },
+        "gate_receipt": {
+          "path": "gate-receipt.json",
+          "sha256": "e4d3ae44e9d543f136b1e1c0b2c761556c24a5129276db7851f704b9df1df68b",
+          "byte_length": 13171
+        },
+        "consumed": {
+          "path": "consumed.json",
+          "sha256": "f0eb57e7e827c6d4851ac837fb6298da6a2e69799babc1647577b33ade22e0ec",
+          "byte_length": 341
+        },
+        "declaration": {
+          "path": "declaration.json",
+          "sha256": "16c18d05fc26e099da9b997c2f33df179dad0df9f23173ff0e584821d23cff86",
+          "byte_length": 509028
+        },
+        "independent_audit": {
+          "path": "independent-audit.json",
+          "sha256": "3c169804d5a173cbd48d9a2cc8012faf3ed57d4eb615621b50a77fa8d90df7d1",
+          "byte_length": 117811
+        },
+        "worker_result": {
+          "path": "native/worker-result.json",
+          "sha256": "57bf9a263cc41104e9728df9924896648f7801935faac069a241993ba5425303",
+          "byte_length": 52512
+        },
+        "controls_passed": 347,
+        "worlds": 10,
+        "controller_rows_replayed": 40,
+        "native_samples_verified": 200,
+        "artifacts_verified": 2563,
+        "artifact_bytes": 232359884,
+        "source_snapshots_verified": 108,
+        "source_bindings_verified": 1392,
+        "runtime_bindings_verified": 1359,
+        "cleanup_reports_verified": 35,
+        "owner_wall_s": 155.65599999999904,
+        "worker_wall_s": 25.202264299998205,
+        "sections": {
+          "prepare_s": 0.04109089999838034,
+          "observation_readback_s": 0.15779569999722298,
+          "controller_s": 0.09714360000361921,
+          "controller_capture_transfer_s": 0.056084999992890516,
+          "integration_s": 0.23403349998625345,
+          "capture_validation_write_s": 0.08964789998935885,
+          "outer_total_s": 0.6778797999941162
+        },
+        "coverage": {
+          "complete": true,
+          "worlds": 10,
+          "rows": 40,
+          "solved": 200,
+          "cases": [
+            {
+              "cell_id": "righting_body_00_condition_0_start_0_candidate_03",
+              "reasons": [
+                "position_restoration",
+                "position_restoration",
+                "position_restoration",
+                "replanned"
+              ]
+            },
+            {
+              "cell_id": "righting_body_00_condition_0_start_0_candidate_04",
+              "reasons": [
+                "position_restoration",
+                "position_restoration",
+                "position_restoration",
+                "replanned"
+              ]
+            },
+            {
+              "cell_id": "righting_body_00_condition_0_start_1_candidate_03",
+              "reasons": [
+                "replanned",
+                "held_pattern",
+                "held_pattern",
+                "held_pattern"
+              ]
+            },
+            {
+              "cell_id": "righting_body_00_condition_0_start_1_candidate_04",
+              "reasons": [
+                "replanned",
+                "held_pattern",
+                "held_pattern",
+                "replanned"
+              ]
+            }
+          ],
+          "recovery_benefit_established": false,
+          "physical_acceptance_authority": false
+        },
+        "disjoint_replay": {
+          "width": 2,
+          "hashes": [
+            "47d5f1b0cb81923a12c9daa22f4aa5c85142b2d75ef30e963ba46f1639890b49",
+            "fa2e72766563e3660f9d45c7b2731bcd22b4557654b82b7fc702537e85d46a98"
+          ],
+          "exact_reference": true,
+          "parallel_s": 4.40599999999904,
+          "reduction_s": 2.375,
+          "serial_s": 3.422000000002299,
+          "total_s": 7.875,
+          "new_worlds": 0
+        },
+        "schedule": {
+          "pairs": [
+            {
+              "body_index": 0,
+              "starts": [
+                {
+                  "six": [
+                    "insufficient_gain_against_timed",
+                    "insufficient_gain_against_unchanged"
+                  ],
+                  "three": [
+                    "insufficient_gain_against_timed",
+                    "insufficient_gain_against_unchanged"
+                  ],
+                  "gain_degrees": 0.0,
+                  "lost_terminal": false,
+                  "unsafe": false
+                },
+                {
+                  "six": [
+                    "insufficient_gain_against_timed",
+                    "insufficient_gain_against_unchanged"
+                  ],
+                  "three": [
+                    "insufficient_gain_against_timed",
+                    "insufficient_gain_against_unchanged"
+                  ],
+                  "gain_degrees": 0.0,
+                  "lost_terminal": false,
+                  "unsafe": false
+                }
+              ],
+              "original": false,
+              "shorter": false,
+              "gain": false,
+              "lost_progress": false
+            }
+          ],
+          "priority_for_confirmation": false,
+          "recovery_benefit_established": false,
+          "controller_adopted": false,
+          "physical_acceptance_authority": false
+        }
+      },
+      "recount": {
+        "archive_relative_path": "sdk2-cadence-route-recount-verification-bcddc00bfeb24b4c94be7f646e6dd9a6",
+        "receipt": {
+          "path": "receipt.json",
+          "sha256": "8d22ab3176fbd09b5b7c6d0aab967d115f70b223c18374adfaf05df2505e9cb6",
+          "byte_length": 1132
+        },
+        "stdout": {
+          "byte_length": 14174,
+          "path": "stdout.log",
+          "sha256": "9f59793f801fb332dc225e1d44c119e19e5b085cbf975fef25b62a14e4eff612"
+        },
+        "stderr": {
+          "byte_length": 0,
+          "path": "stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "invocation": {
+          "byte_length": 22232,
+          "path": "invocation.json",
+          "sha256": "226be550e125980cd9588466fd4ca69bb07df981d290063317a8ac40818a9cfd"
+        },
+        "wall_s": 3.3039692000020295,
+        "source_commit": "6f25a44bcfde29ee91051512fead48864c33ae35"
+      },
+      "cost": {
+        "simulated_s": 0.3333333333333333,
+        "worker_s": 25.202264299998205,
+        "owner_s": 155.65599999999904,
+        "aggregate_simulated_s_per_worker_s": 0.013226324800242535,
+        "aggregate_simulated_s_per_owner_s": 0.002141474362268948,
+        "inventory_artifact_bytes": 232359884,
+        "worker_sections_s": {
+          "prepare_s": 0.04109089999838034,
+          "observation_readback_s": 0.15779569999722298,
+          "controller_s": 0.09714360000361921,
+          "controller_capture_transfer_s": 0.056084999992890516,
+          "integration_s": 0.23403349998625345,
+          "capture_validation_write_s": 0.08964789998935885,
+          "outer_total_s": 0.6778797999941162
+        },
+        "worker_section_fraction": {
+          "prepare_s": 0.0016304447691385913,
+          "observation_readback_s": 0.006261171540734704,
+          "controller_s": 0.003854558417738129,
+          "controller_capture_transfer_s": 0.002225395278982711,
+          "integration_s": 0.009286209254867235,
+          "capture_validation_write_s": 0.0035571367287567583
+        },
+        "disjoint_reader_s": 7.875
+      },
+      "episodes": [
+        {
+          "cell_id": "righting_body_00_condition_0_start_0_candidate_00",
+          "body_index": 0,
+          "body_id": "explorer_seed_6119",
+          "condition_index": 0,
+          "condition_id": "nominal",
+          "start_index": 0,
+          "start_id": "inverted_positive_roll",
+          "candidate_index": 0,
+          "candidate_id": "zero_velocity_brake",
+          "terminal": 0,
+          "longest": 0,
+          "first_crossing": null,
+          "violations": 0,
+          "first_section": null,
+          "nonconverged": 0,
+          "first_failure": null,
+          "decisions": 4,
+          "reasons": {},
+          "positive_j": 1.3619605724823364e-13,
+          "negative_j": -7.764919704215798e-12,
+          "geom_net_nms": [
+            0.0,
+            0.020459028029984047,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "geom_positive_nms": [
+            0.0,
+            0.020459028029984047,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "geom_negative_nms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "torso_steps": 1,
+          "first_contact": 20,
+          "distal_steps": 0,
+          "first_distal": null,
+          "minimum_margin": 0.031963324546814054,
+          "peak": 2.864896372061821,
+          "eligible": false,
+          "clean_steps": 20,
+          "stored": 20,
+          "energy": null
+        },
+        {
+          "cell_id": "righting_body_00_condition_0_start_0_candidate_01",
+          "body_index": 0,
+          "body_id": "explorer_seed_6119",
+          "condition_index": 0,
+          "condition_id": "nominal",
+          "start_index": 0,
+          "start_id": "inverted_positive_roll",
+          "candidate_index": 1,
+          "candidate_id": "side_timed",
+          "terminal": 0,
+          "longest": 0,
+          "first_crossing": null,
+          "violations": 0,
+          "first_section": null,
+          "nonconverged": 0,
+          "first_failure": null,
+          "decisions": 4,
+          "reasons": {},
+          "positive_j": 0.04720115856185376,
+          "negative_j": -0.00039179945770616054,
+          "geom_net_nms": [
+            0.0,
+            0.021983446722623024,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "geom_positive_nms": [
+            0.0,
+            0.021983446722623024,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "geom_negative_nms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "torso_steps": 2,
+          "first_contact": 19,
+          "distal_steps": 0,
+          "first_distal": null,
+          "minimum_margin": 0.032178616523742765,
+          "peak": 2.86434983308882,
+          "eligible": false,
+          "clean_steps": 20,
+          "stored": 20,
+          "energy": null
+        },
+        {
+          "cell_id": "righting_body_00_condition_0_start_0_candidate_02",
+          "body_index": 0,
+          "body_id": "explorer_seed_6119",
+          "condition_index": 0,
+          "condition_id": "nominal",
+          "start_index": 0,
+          "start_id": "inverted_positive_roll",
+          "candidate_index": 2,
+          "candidate_id": "response_unchanged",
+          "terminal": 0,
+          "longest": 0,
+          "first_crossing": null,
+          "violations": 0,
+          "first_section": null,
+          "nonconverged": 0,
+          "first_failure": null,
+          "decisions": 4,
+          "reasons": {
+            "unchanged_comparator": 4
+          },
+          "positive_j": 0.04720115856185376,
+          "negative_j": -0.00039179945770616054,
+          "geom_net_nms": [
+            0.0,
+            0.021983446722623024,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "geom_positive_nms": [
+            0.0,
+            0.021983446722623024,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "geom_negative_nms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "torso_steps": 2,
+          "first_contact": 19,
+          "distal_steps": 0,
+          "first_distal": null,
+          "minimum_margin": 0.032178616523742765,
+          "peak": 2.86434983308882,
+          "eligible": false,
+          "clean_steps": 20,
+          "stored": 20,
+          "energy": null
+        },
+        {
+          "cell_id": "righting_body_00_condition_0_start_0_candidate_03",
+          "body_index": 0,
+          "body_id": "explorer_seed_6119",
+          "condition_index": 0,
+          "condition_id": "nominal",
+          "start_index": 0,
+          "start_id": "inverted_positive_roll",
+          "candidate_index": 3,
+          "candidate_id": "rollneg_fixed_stopping_restore",
+          "terminal": 0,
+          "longest": 0,
+          "first_crossing": null,
+          "violations": 0,
+          "first_section": null,
+          "nonconverged": 0,
+          "first_failure": null,
+          "decisions": 4,
+          "reasons": {
+            "position_restoration": 3,
+            "replanned": 1
+          },
+          "positive_j": 0.009379885180843631,
+          "negative_j": -0.001983513250714187,
+          "geom_net_nms": [
+            0.0,
+            0.011069093240413927,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "geom_positive_nms": [
+            0.0,
+            0.011069093240413927,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "geom_negative_nms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "torso_steps": 1,
+          "first_contact": 20,
+          "distal_steps": 0,
+          "first_distal": null,
+          "minimum_margin": 0.032297468185424894,
+          "peak": 2.862983151154531,
+          "eligible": false,
+          "clean_steps": 20,
+          "stored": 20,
+          "energy": null
+        },
+        {
+          "cell_id": "righting_body_00_condition_0_start_0_candidate_04",
+          "body_index": 0,
+          "body_id": "explorer_seed_6119",
+          "condition_index": 0,
+          "condition_id": "nominal",
+          "start_index": 0,
+          "start_id": "inverted_positive_roll",
+          "candidate_index": 4,
+          "candidate_id": "rollneg_three_interval_inward",
+          "terminal": 0,
+          "longest": 0,
+          "first_crossing": null,
+          "violations": 0,
+          "first_section": null,
+          "nonconverged": 0,
+          "first_failure": null,
+          "decisions": 4,
+          "reasons": {
+            "position_restoration": 3,
+            "replanned": 1
+          },
+          "positive_j": 0.009379885180843631,
+          "negative_j": -0.001983513250714187,
+          "geom_net_nms": [
+            0.0,
+            0.011069093240413927,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "geom_positive_nms": [
+            0.0,
+            0.011069093240413927,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "geom_negative_nms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "torso_steps": 1,
+          "first_contact": 20,
+          "distal_steps": 0,
+          "first_distal": null,
+          "minimum_margin": 0.032297468185424894,
+          "peak": 2.862983151154531,
+          "eligible": false,
+          "clean_steps": 20,
+          "stored": 20,
+          "energy": null
+        },
+        {
+          "cell_id": "righting_body_00_condition_0_start_1_candidate_00",
+          "body_index": 0,
+          "body_id": "explorer_seed_6119",
+          "condition_index": 0,
+          "condition_id": "nominal",
+          "start_index": 1,
+          "start_id": "inverted_negative_roll",
+          "candidate_index": 0,
+          "candidate_id": "zero_velocity_brake",
+          "terminal": 0,
+          "longest": 0,
+          "first_crossing": null,
+          "violations": 0,
+          "first_section": null,
+          "nonconverged": 0,
+          "first_failure": null,
+          "decisions": 4,
+          "reasons": {},
+          "positive_j": 1.3014728015280261e-14,
+          "negative_j": -3.2415962434265833e-15,
+          "geom_net_nms": [
+            0.0,
+            -0.01990633211237511,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "geom_positive_nms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "geom_negative_nms": [
+            0.0,
+            -0.01990633211237511,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "torso_steps": 1,
+          "first_contact": 20,
+          "distal_steps": 0,
+          "first_distal": null,
+          "minimum_margin": 1.099999922616837,
+          "peak": 2.864896372061821,
+          "eligible": false,
+          "clean_steps": 20,
+          "stored": 20,
+          "energy": null
+        },
+        {
+          "cell_id": "righting_body_00_condition_0_start_1_candidate_01",
+          "body_index": 0,
+          "body_id": "explorer_seed_6119",
+          "condition_index": 0,
+          "condition_id": "nominal",
+          "start_index": 1,
+          "start_id": "inverted_negative_roll",
+          "candidate_index": 1,
+          "candidate_id": "side_timed",
+          "terminal": 0,
+          "longest": 0,
+          "first_crossing": null,
+          "violations": 0,
+          "first_section": null,
+          "nonconverged": 0,
+          "first_failure": null,
+          "decisions": 4,
+          "reasons": {},
+          "positive_j": 0.05284609112625295,
+          "negative_j": -1.6473966181329435e-07,
+          "geom_net_nms": [
+            0.0,
+            -0.01978863319223457,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "geom_positive_nms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "geom_negative_nms": [
+            0.0,
+            -0.01978863319223457,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "torso_steps": 1,
+          "first_contact": 20,
+          "distal_steps": 0,
+          "first_distal": null,
+          "minimum_margin": 1.084555346891284,
+          "peak": 2.8648963714600866,
+          "eligible": false,
+          "clean_steps": 20,
+          "stored": 20,
+          "energy": null
+        },
+        {
+          "cell_id": "righting_body_00_condition_0_start_1_candidate_02",
+          "body_index": 0,
+          "body_id": "explorer_seed_6119",
+          "condition_index": 0,
+          "condition_id": "nominal",
+          "start_index": 1,
+          "start_id": "inverted_negative_roll",
+          "candidate_index": 2,
+          "candidate_id": "response_unchanged",
+          "terminal": 0,
+          "longest": 0,
+          "first_crossing": null,
+          "violations": 0,
+          "first_section": null,
+          "nonconverged": 0,
+          "first_failure": null,
+          "decisions": 4,
+          "reasons": {
+            "unchanged_comparator": 4
+          },
+          "positive_j": 0.05284609112625295,
+          "negative_j": -1.6473966181329435e-07,
+          "geom_net_nms": [
+            0.0,
+            -0.01978863319223457,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "geom_positive_nms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "geom_negative_nms": [
+            0.0,
+            -0.01978863319223457,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "torso_steps": 1,
+          "first_contact": 20,
+          "distal_steps": 0,
+          "first_distal": null,
+          "minimum_margin": 1.084555346891284,
+          "peak": 2.8648963714600866,
+          "eligible": false,
+          "clean_steps": 20,
+          "stored": 20,
+          "energy": null
+        },
+        {
+          "cell_id": "righting_body_00_condition_0_start_1_candidate_03",
+          "body_index": 0,
+          "body_id": "explorer_seed_6119",
+          "condition_index": 0,
+          "condition_id": "nominal",
+          "start_index": 1,
+          "start_id": "inverted_negative_roll",
+          "candidate_index": 3,
+          "candidate_id": "rollneg_fixed_stopping_restore",
+          "terminal": 0,
+          "longest": 0,
+          "first_crossing": null,
+          "violations": 0,
+          "first_section": null,
+          "nonconverged": 0,
+          "first_failure": null,
+          "decisions": 4,
+          "reasons": {
+            "replanned": 1,
+            "held_pattern": 3
+          },
+          "positive_j": 0.05020814206413717,
+          "negative_j": -0.0002252844823173317,
+          "geom_net_nms": [
+            0.0,
+            -0.02277363437267598,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "geom_positive_nms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "geom_negative_nms": [
+            0.0,
+            -0.02277363437267598,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "torso_steps": 2,
+          "first_contact": 19,
+          "distal_steps": 0,
+          "first_distal": null,
+          "minimum_margin": 1.0845032896846534,
+          "peak": 2.8643496215743967,
+          "eligible": false,
+          "clean_steps": 20,
+          "stored": 20,
+          "energy": null
+        },
+        {
+          "cell_id": "righting_body_00_condition_0_start_1_candidate_04",
+          "body_index": 0,
+          "body_id": "explorer_seed_6119",
+          "condition_index": 0,
+          "condition_id": "nominal",
+          "start_index": 1,
+          "start_id": "inverted_negative_roll",
+          "candidate_index": 4,
+          "candidate_id": "rollneg_three_interval_inward",
+          "terminal": 0,
+          "longest": 0,
+          "first_crossing": null,
+          "violations": 0,
+          "first_section": null,
+          "nonconverged": 0,
+          "first_failure": null,
+          "decisions": 4,
+          "reasons": {
+            "replanned": 2,
+            "held_pattern": 2
+          },
+          "positive_j": 0.028162965660801023,
+          "negative_j": -0.011823277146068277,
+          "geom_net_nms": [
+            0.0,
+            -0.02049063262027518,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "geom_positive_nms": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "geom_negative_nms": [
+            0.0,
+            -0.02049063262027518,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "torso_steps": 2,
+          "first_contact": 19,
+          "distal_steps": 0,
+          "first_distal": null,
+          "minimum_margin": 1.0872876508161426,
+          "peak": 2.8643496215743967,
+          "eligible": false,
+          "clean_steps": 20,
+          "stored": 20,
+          "energy": null
+        }
+      ],
+      "paired": [
+        {
+          "body": 0,
+          "start": 0,
+          "first": {},
+          "order": [
+            3,
+            4
+          ]
+        },
+        {
+          "body": 0,
+          "start": 1,
+          "first": {
+            "decision_target": {
+              "step": 3,
+              "kind": "decision",
+              "field": "target",
+              "left": "cd7a9248710c657f4cdfab2311fcdc250f2ec1af9bff093c722a2cccc2a8ee35",
+              "right": "ab890072c2e003053ebb2f664dd1c6b3941de1114a7f8c30b05b65513a6237a7"
+            },
+            "decision_pattern": {
+              "step": 3,
+              "kind": "decision",
+              "field": "pattern",
+              "left": "e7f6c011776e8db7cd330b54174fd76f7d0216b612387a5ffcfb81e6f0919683",
+              "right": "ef2d127de37b942baad06145e54b0c619a1f22327b2ebbcfbec78f5564afe39d"
+            },
+            "decision_reason": {
+              "step": 3,
+              "kind": "decision",
+              "field": "reason",
+              "left": "93a2bc720e186774fa63658fc5fa9d28c091ad10f531a3128b26d242dd4c854f",
+              "right": "9947f166bed0de7c0492be83ee082008c2ce0aac566dad3c97c3ee54ca3f6395"
+            },
+            "solved_target": {
+              "step": 16,
+              "kind": "solved",
+              "field": "target",
+              "left": "5d247737c59226afc990a5d14474a422059fa5294b9c005f4798543419712fd4",
+              "right": "04cd10c9d9eb9b630bbbe26d3fea1bb7055ec83ca9e8b45f23b27a86988215a5"
+            },
+            "solved_position": {
+              "step": 16,
+              "kind": "solved",
+              "field": "position",
+              "left": "72b1b4624dc62907a006d07eb8894d83d630f52a17891f4d469acab4f89d7f03",
+              "right": "5de07d1db4db38b24266e91a44749d12c2eac223d2729424f833d59f1946eb43"
+            },
+            "solved_velocity": {
+              "step": 16,
+              "kind": "solved",
+              "field": "velocity",
+              "left": "0968d67169ae7e3218091c39f0aa9adf22ddf340c1b5c0e95c6066b88f23e6a3",
+              "right": "436a2f3e98f1070a014764aec7e1d1795d397eea43cfc69cd8f27d530df9608b"
+            },
+            "solved_distance": {
+              "step": 19,
+              "kind": "solved",
+              "field": "distance",
+              "left": "43aaaf8b3d1d968f368dc39d400eb041f23873ddf0b511ab1ffe0c0ffa1e71df",
+              "right": "400bd14695153a52f948c34e78b8c8595d6ce1e39556e443c4124c4e29d394e6"
+            }
+          },
+          "order": [
+            9,
+            8
+          ]
+        }
+      ],
+      "disposition": {
+        "qualifying_indices": [],
+        "lost": [],
+        "unsafe": [],
+        "terminal_losses": [],
+        "six": 0,
+        "three": 0,
+        "advance": false,
+        "eligible": 0
+      }
+    },
+    "main": {
+      "source_commit": "6f25a44bcfde29ee91051512fead48864c33ae35",
+      "contract": {
+        "path": "sdk/discovery/creature_selector_schedule_main_v1.json",
+        "sha256": "f2e6bff8b84d965db6ae43aab11c91c66f17090b6531097f3d2d4e4f72bf8a5a",
+        "byte_length": 17736
+      },
+      "evidence": {
+        "archive_relative_path": "sdk2-creature-selector-schedule-main-v1-4b0321eaef674248922565ef9b52cbe2",
+        "owner_receipt": {
+          "path": "receipt.json",
+          "sha256": "88b9266180fd616c1e91e7113491780cb4bba302c473501220ed8c6cb64b831a",
+          "byte_length": 1566365
+        },
+        "gate_receipt": {
+          "path": "gate-receipt.json",
+          "sha256": "45c1343971524135e9483d09aa43196ea81f6e52f4202b35b4307ce3049fb4df",
+          "byte_length": 24991
+        },
+        "consumed": {
+          "path": "consumed.json",
+          "sha256": "596a2b1152870a7ace6b11ff111a873b3fa9387a54a65349ece3e3809f5cb586",
+          "byte_length": 340
+        },
+        "declaration": {
+          "path": "declaration.json",
+          "sha256": "1deae1127e521ec5c43755c5af384848eef0a5b5dbce452fbed7e2fe3c9db39d",
+          "byte_length": 529079
+        },
+        "independent_audit": {
+          "path": "independent-audit.json",
+          "sha256": "550a0df7f3e3018515709779f76d11b85bf3dc5ee71be4c5822a06bbfb0e644b",
+          "byte_length": 248731
+        },
+        "worker_result": {
+          "path": "native/worker-result.json",
+          "sha256": "3a4d05f8f3fd355607a85134f2f80c088de0d4f104259e0923ccefebfd5afe28",
+          "byte_length": 110295
+        },
+        "controls_passed": 347,
+        "worlds": 20,
+        "controller_rows_replayed": 28800,
+        "native_samples_verified": 144000,
+        "artifacts_verified": 2663,
+        "artifact_bytes": 1981149919,
+        "source_snapshots_verified": 108,
+        "source_bindings_verified": 1392,
+        "runtime_bindings_verified": 1359,
+        "cleanup_reports_verified": 34,
+        "owner_wall_s": 861.5929999999971,
+        "worker_wall_s": 616.0238059999974,
+        "sections": {
+          "prepare_s": 25.556366700122453,
+          "observation_readback_s": 122.73428380015321,
+          "controller_s": 90.08442119976826,
+          "controller_capture_transfer_s": 43.75743399983185,
+          "integration_s": 162.59277960009058,
+          "capture_validation_write_s": 140.25373070022033,
+          "outer_total_s": 586.6098436001121
+        },
+        "route_prerequisite": {
+          "archive_relative_path": "sdk2-creature-selector-schedule-route-v1-d2618ae8a83e4b7bb850a1faafac3236",
+          "receipt_sha256": "d84d69944988d48933a0039ea74052db665d27aab4eaf0c3bb7ab05077b5d48e",
+          "source_commit": "6f25a44bcfde29ee91051512fead48864c33ae35",
+          "artifacts_verified": 2563,
+          "route_worlds": 10,
+          "coverage_complete": true,
+          "physical_acceptance_authority": false
+        },
+        "disjoint_replay": {
+          "width": 2,
+          "hashes": [
+            "6c30da71a4496b92ceddf3becb7bfe5a987fdeb4a32dd1bd324f2c36508ea195",
+            "af7e751fa5e89b21de2308bb3031f0cb948aae28644bf7d729222bd499933e94"
+          ],
+          "exact_reference": false,
+          "parallel_s": 114.14099999999962,
+          "reduction_s": 2.4689999999973224,
+          "serial_s": null,
+          "total_s": 114.1720000000023,
+          "new_worlds": 0
+        },
+        "schedule": {
+          "pairs": [
+            {
+              "body_index": 0,
+              "starts": [
+                {
+                  "six": [
+                    "insufficient_gain_against_timed",
+                    "insufficient_gain_against_unchanged"
+                  ],
+                  "three": [],
+                  "gain_degrees": 2.943367871444579,
+                  "lost_terminal": false,
+                  "unsafe": false
+                },
+                {
+                  "six": [],
+                  "three": [],
+                  "gain_degrees": 0.3714851160525079,
+                  "lost_terminal": false,
+                  "unsafe": false
+                }
+              ],
+              "original": false,
+              "shorter": true,
+              "gain": false,
+              "lost_progress": false
+            },
+            {
+              "body_index": 1,
+              "starts": [
+                {
+                  "six": [],
+                  "three": [],
+                  "gain_degrees": -0.09836814438176233,
+                  "lost_terminal": false,
+                  "unsafe": false
+                },
+                {
+                  "six": [],
+                  "three": [],
+                  "gain_degrees": -0.1397792657925585,
+                  "lost_terminal": false,
+                  "unsafe": false
+                }
+              ],
+              "original": true,
+              "shorter": true,
+              "gain": false,
+              "lost_progress": false
+            }
+          ],
+          "priority_for_confirmation": false,
+          "recovery_benefit_established": false,
+          "controller_adopted": false,
+          "physical_acceptance_authority": false
+        }
+      },
+      "recount": {
+        "archive_relative_path": "sdk2-cadence-main-recount-verification-846190a4b0184ede8b502ef57e1fe48c",
+        "receipt": {
+          "path": "receipt.json",
+          "sha256": "9a28714ec2fd7b5b724675fa0418e0a4c90b562e973e4bd5db8ac3478640dc8c",
+          "byte_length": 1280
+        },
+        "stdout": {
+          "byte_length": 33866,
+          "path": "stdout.log",
+          "sha256": "5d8c0ab93df698973c95e6fc777e45169f3f2450c40ba9f4f76188374b147613"
+        },
+        "stderr": {
+          "byte_length": 0,
+          "path": "stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "invocation": {
+          "byte_length": 22378,
+          "path": "invocation.json",
+          "sha256": "1c46dc6e2d105e0c3872ee8ff40a18f52fcdea2c8ddf124a6666403da9c99185"
+        },
+        "wall_s": 29.852516700000706,
+        "source_commit": "6f25a44bcfde29ee91051512fead48864c33ae35"
+      },
+      "cost": {
+        "simulated_s": 240.0,
+        "worker_s": 616.0238059999974,
+        "owner_s": 861.5929999999971,
+        "aggregate_simulated_s_per_worker_s": 0.3895953332686643,
+        "aggregate_simulated_s_per_owner_s": 0.27855379512136336,
+        "inventory_artifact_bytes": 1981149919,
+        "worker_sections_s": {
+          "prepare_s": 25.556366700122453,
+          "observation_readback_s": 122.73428380015321,
+          "controller_s": 90.08442119976826,
+          "controller_capture_transfer_s": 43.75743399983185,
+          "integration_s": 162.59277960009058,
+          "capture_validation_write_s": 140.25373070022033,
+          "outer_total_s": 586.6098436001121
+        },
+        "worker_section_fraction": {
+          "prepare_s": 0.04148600500696001,
+          "observation_readback_s": 0.19923626750254797,
+          "controller_s": 0.14623529208182684,
+          "controller_capture_transfer_s": 0.07103205034227529,
+          "integration_s": 0.2639391173140657,
+          "capture_validation_write_s": 0.22767582897635763
+        },
+        "disjoint_reader_s": 114.1720000000023
+      },
+      "episodes": [
+        {
+          "cell_id": "righting_body_00_condition_0_start_0_candidate_00",
+          "body_index": 0,
+          "body_id": "explorer_seed_6119",
+          "condition_index": 0,
+          "condition_id": "nominal",
+          "start_index": 0,
+          "start_id": "inverted_positive_roll",
+          "candidate_index": 0,
+          "candidate_id": "zero_velocity_brake",
+          "terminal": 0,
+          "longest": 0,
+          "first_crossing": null,
+          "violations": 0,
+          "first_section": null,
+          "nonconverged": 0,
+          "first_failure": null,
+          "decisions": 1440,
+          "reasons": {},
+          "positive_j": 1.1715947353426842e-10,
+          "negative_j": -1.908869953901259e-08,
+          "geom_net_nms": [
+            0.0,
+            2.3938379279989618e-06,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "geom_positive_nms": [
+            0.0,
+            39.823401046523166,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "geom_negative_nms": [
+            0.0,
+            -39.82339865268509,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "torso_steps": 7181,
+          "first_contact": 20,
+          "distal_steps": 0,
+          "first_distal": null,
+          "minimum_margin": 1.0999959083356772,
+          "peak": 2.864896372061821,
+          "eligible": false,
+          "clean_steps": 7200,
+          "stored": 7200,
+          "energy": null
+        },
+        {
+          "cell_id": "righting_body_00_condition_0_start_0_candidate_01",
+          "body_index": 0,
+          "body_id": "explorer_seed_6119",
+          "condition_index": 0,
+          "condition_id": "nominal",
+          "start_index": 0,
+          "start_id": "inverted_positive_roll",
+          "candidate_index": 1,
+          "candidate_id": "side_timed",
+          "terminal": 0,
+          "longest": 0,
+          "first_crossing": null,
+          "violations": 0,
+          "first_section": null,
+          "nonconverged": 0,
+          "first_failure": null,
+          "decisions": 1440,
+          "reasons": {},
+          "positive_j": 24.787947692864115,
+          "negative_j": -14.60606457174368,
+          "geom_net_nms": [
+            0.0,
+            0.04943841251809195,
+            0.0,
+            -7.899012631276203,
+            0.0,
+            7.876858563090642,
+            0.0,
+            -8.301911742854255,
+            0.0,
+            8.27518099813865
+          ],
+          "geom_positive_nms": [
+            0.0,
+            22.77112020812124,
+            0.0,
+            0.0,
+            0.0,
+            7.876858563090642,
+            0.0,
+            0.0,
+            0.0,
+            8.27518099813865
+          ],
+          "geom_negative_nms": [
+            0.0,
+            -22.721681795603114,
+            0.0,
+            -7.899012631276203,
+            0.0,
+            0.0,
+            0.0,
+            -8.301911742854255,
+            0.0,
+            0.0
+          ],
+          "torso_steps": 7181,
+          "first_contact": 20,
+          "distal_steps": 5571,
+          "first_distal": 254,
+          "minimum_margin": 0.11888352632522592,
+          "peak": 11.422000487479307,
+          "eligible": false,
+          "clean_steps": 7200,
+          "stored": 7200,
+          "energy": null
+        },
+        {
+          "cell_id": "righting_body_00_condition_0_start_0_candidate_02",
+          "body_index": 0,
+          "body_id": "explorer_seed_6119",
+          "condition_index": 0,
+          "condition_id": "nominal",
+          "start_index": 0,
+          "start_id": "inverted_positive_roll",
+          "candidate_index": 2,
+          "candidate_id": "response_unchanged",
+          "terminal": 0,
+          "longest": 0,
+          "first_crossing": null,
+          "violations": 0,
+          "first_section": null,
+          "nonconverged": 0,
+          "first_failure": null,
+          "decisions": 1440,
+          "reasons": {
+            "unchanged_comparator": 1440
+          },
+          "positive_j": 24.78794703976352,
+          "negative_j": -14.606064867747044,
+          "geom_net_nms": [
+            0.0,
+            0.04943827204174118,
+            0.0,
+            -7.899024608317802,
+            0.0,
+            7.876863061338656,
+            0.0,
+            -8.301903590731436,
+            0.0,
+            8.275178975776162
+          ],
+          "geom_positive_nms": [
+            0.0,
+            22.771122793507434,
+            0.0,
+            0.0,
+            0.0,
+            7.876863061338656,
+            0.0,
+            0.0,
+            0.0,
+            8.275178975776162
+          ],
+          "geom_negative_nms": [
+            0.0,
+            -22.721684521465896,
+            0.0,
+            -7.899024608317802,
+            0.0,
+            0.0,
+            0.0,
+            -8.301903590731436,
+            0.0,
+            0.0
+          ],
+          "torso_steps": 7181,
+          "first_contact": 20,
+          "distal_steps": 5571,
+          "first_distal": 254,
+          "minimum_margin": 0.11888352632522592,
+          "peak": 11.421999079763367,
+          "eligible": false,
+          "clean_steps": 7200,
+          "stored": 7200,
+          "energy": null
+        },
+        {
+          "cell_id": "righting_body_00_condition_0_start_0_candidate_03",
+          "body_index": 0,
+          "body_id": "explorer_seed_6119",
+          "condition_index": 0,
+          "condition_id": "nominal",
+          "start_index": 0,
+          "start_id": "inverted_positive_roll",
+          "candidate_index": 3,
+          "candidate_id": "rollneg_fixed_stopping_restore",
+          "terminal": 0,
+          "longest": 0,
+          "first_crossing": null,
+          "violations": 0,
+          "first_section": 831,
+          "nonconverged": 0,
+          "first_failure": null,
+          "decisions": 1440,
+          "reasons": {
+            "replanned": 287,
+            "held_pattern": 1016,
+            "position_restoration": 137
+          },
+          "positive_j": 59.364934191782204,
+          "negative_j": -32.83172612292602,
+          "geom_net_nms": [
+            0.0,
+            36.70804581083608,
+            0.0,
+            -8.848483928086344,
+            0.0,
+            1.341949191710741,
+            0.0,
+            -30.22649712324431,
+            0.0,
+            0.9316476507660004
+          ],
+          "geom_positive_nms": [
+            0.0,
+            44.254973388701174,
+            0.0,
+            0.0,
+            0.0,
+            1.341949191710741,
+            0.0,
+            0.0,
+            0.0,
+            0.9316476507660004
+          ],
+          "geom_negative_nms": [
+            0.0,
+            -7.5469275778650395,
+            0.0,
+            -8.848483928086344,
+            0.0,
+            0.0,
+            0.0,
+            -30.22649712324431,
+            0.0,
+            0.0
+          ],
+          "torso_steps": 6993,
+          "first_contact": 19,
+          "distal_steps": 6072,
+          "first_distal": 484,
+          "minimum_margin": 0.040285801887512296,
+          "peak": 16.335198810393514,
+          "eligible": false,
+          "clean_steps": 7200,
+          "stored": 7200,
+          "energy": {
+            "first_j": 5.855953294864536,
+            "first_kinetic_j": 0.0749729055067319,
+            "peak_gain_j": 0.8551361005814897,
+            "step": 4330
+          }
+        },
+        {
+          "cell_id": "righting_body_00_condition_0_start_0_candidate_04",
+          "body_index": 0,
+          "body_id": "explorer_seed_6119",
+          "condition_index": 0,
+          "condition_id": "nominal",
+          "start_index": 0,
+          "start_id": "inverted_positive_roll",
+          "candidate_index": 4,
+          "candidate_id": "rollneg_three_interval_inward",
+          "terminal": 0,
+          "longest": 0,
+          "first_crossing": null,
+          "violations": 0,
+          "first_section": 776,
+          "nonconverged": 0,
+          "first_failure": null,
+          "decisions": 1440,
+          "reasons": {
+            "replanned": 482,
+            "held_pattern": 836,
+            "position_restoration": 122
+          },
+          "positive_j": 42.44801284203865,
+          "negative_j": -22.22241706199435,
+          "geom_net_nms": [
+            0.0,
+            36.07640530662583,
+            0.0,
+            -13.245804418395535,
+            0.0,
+            0.0,
+            0.0,
+            -23.055474955911087,
+            0.0,
+            0.2187167726404388
+          ],
+          "geom_positive_nms": [
+            0.0,
+            40.93150279151608,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.2187167726404388
+          ],
+          "geom_negative_nms": [
+            0.0,
+            -4.855097484890176,
+            0.0,
+            -13.245804418395535,
+            0.0,
+            0.0,
+            0.0,
+            -23.055474955911087,
+            0.0,
+            0.0
+          ],
+          "torso_steps": 7152,
+          "first_contact": 19,
+          "distal_steps": 5955,
+          "first_distal": 498,
+          "minimum_margin": 0.040229296684265226,
+          "peak": 19.278566681838093,
+          "eligible": false,
+          "clean_steps": 7200,
+          "stored": 7200,
+          "energy": {
+            "first_j": 5.62312210973302,
+            "first_kinetic_j": 0.06458538956899176,
+            "peak_gain_j": 0.41950421575006835,
+            "step": 5890
+          }
+        },
+        {
+          "cell_id": "righting_body_00_condition_0_start_1_candidate_00",
+          "body_index": 0,
+          "body_id": "explorer_seed_6119",
+          "condition_index": 0,
+          "condition_id": "nominal",
+          "start_index": 1,
+          "start_id": "inverted_negative_roll",
+          "candidate_index": 0,
+          "candidate_id": "zero_velocity_brake",
+          "terminal": 0,
+          "longest": 0,
+          "first_crossing": null,
+          "violations": 0,
+          "first_section": null,
+          "nonconverged": 0,
+          "first_failure": null,
+          "decisions": 1440,
+          "reasons": {},
+          "positive_j": 1.1717153259504416e-10,
+          "negative_j": -1.908868582209201e-08,
+          "geom_net_nms": [
+            0.0,
+            -2.4888615571695e-06,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "geom_positive_nms": [
+            0.0,
+            39.823398685078764,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "geom_negative_nms": [
+            0.0,
+            -39.82340117394055,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "torso_steps": 7181,
+          "first_contact": 20,
+          "distal_steps": 0,
+          "first_distal": null,
+          "minimum_margin": 1.0999959083370414,
+          "peak": 2.864896372061821,
+          "eligible": false,
+          "clean_steps": 7200,
+          "stored": 7200,
+          "energy": null
+        },
+        {
+          "cell_id": "righting_body_00_condition_0_start_1_candidate_01",
+          "body_index": 0,
+          "body_id": "explorer_seed_6119",
+          "condition_index": 0,
+          "condition_id": "nominal",
+          "start_index": 1,
+          "start_id": "inverted_negative_roll",
+          "candidate_index": 1,
+          "candidate_id": "side_timed",
+          "terminal": 0,
+          "longest": 0,
+          "first_crossing": null,
+          "violations": 0,
+          "first_section": null,
+          "nonconverged": 0,
+          "first_failure": null,
+          "decisions": 1440,
+          "reasons": {},
+          "positive_j": 24.81173184969147,
+          "negative_j": -14.62422111588851,
+          "geom_net_nms": [
+            0.0,
+            0.049389585367713956,
+            0.0,
+            -7.89958768407346,
+            0.0,
+            7.877327307075504,
+            0.0,
+            -8.301279201352745,
+            0.0,
+            8.27470098700642
+          ],
+          "geom_positive_nms": [
+            0.0,
+            22.767417351331712,
+            0.0,
+            0.0,
+            0.0,
+            7.877327307075504,
+            0.0,
+            0.0,
+            0.0,
+            8.27470098700642
+          ],
+          "geom_negative_nms": [
+            0.0,
+            -22.718027765964045,
+            0.0,
+            -7.89958768407346,
+            0.0,
+            0.0,
+            0.0,
+            -8.301279201352745,
+            0.0,
+            0.0
+          ],
+          "torso_steps": 7181,
+          "first_contact": 20,
+          "distal_steps": 5572,
+          "first_distal": 254,
+          "minimum_margin": 0.11888352632522592,
+          "peak": 11.421932107227796,
+          "eligible": false,
+          "clean_steps": 7200,
+          "stored": 7200,
+          "energy": null
+        },
+        {
+          "cell_id": "righting_body_00_condition_0_start_1_candidate_02",
+          "body_index": 0,
+          "body_id": "explorer_seed_6119",
+          "condition_index": 0,
+          "condition_id": "nominal",
+          "start_index": 1,
+          "start_id": "inverted_negative_roll",
+          "candidate_index": 2,
+          "candidate_id": "response_unchanged",
+          "terminal": 0,
+          "longest": 0,
+          "first_crossing": null,
+          "violations": 0,
+          "first_section": null,
+          "nonconverged": 0,
+          "first_failure": null,
+          "decisions": 1440,
+          "reasons": {
+            "unchanged_comparator": 1440
+          },
+          "positive_j": 24.811730677579778,
+          "negative_j": -14.62422209062826,
+          "geom_net_nms": [
+            0.0,
+            0.04938911219336782,
+            0.0,
+            -7.899588324740458,
+            0.0,
+            7.877331729809676,
+            0.0,
+            -8.301277496143863,
+            0.0,
+            8.27469571140215
+          ],
+          "geom_positive_nms": [
+            0.0,
+            22.767415295219912,
+            0.0,
+            0.0,
+            0.0,
+            7.877331729809676,
+            0.0,
+            0.0,
+            0.0,
+            8.27469571140215
+          ],
+          "geom_negative_nms": [
+            0.0,
+            -22.718026183026527,
+            0.0,
+            -7.899588324740458,
+            0.0,
+            0.0,
+            0.0,
+            -8.301277496143863,
+            0.0,
+            0.0
+          ],
+          "torso_steps": 7181,
+          "first_contact": 20,
+          "distal_steps": 5572,
+          "first_distal": 254,
+          "minimum_margin": 0.11888346672058114,
+          "peak": 11.421932107514706,
+          "eligible": false,
+          "clean_steps": 7200,
+          "stored": 7200,
+          "energy": null
+        },
+        {
+          "cell_id": "righting_body_00_condition_0_start_1_candidate_03",
+          "body_index": 0,
+          "body_id": "explorer_seed_6119",
+          "condition_index": 0,
+          "condition_id": "nominal",
+          "start_index": 1,
+          "start_id": "inverted_negative_roll",
+          "candidate_index": 3,
+          "candidate_id": "rollneg_fixed_stopping_restore",
+          "terminal": 0,
+          "longest": 0,
+          "first_crossing": null,
+          "violations": 0,
+          "first_section": 1254,
+          "nonconverged": 0,
+          "first_failure": null,
+          "decisions": 1440,
+          "reasons": {
+            "replanned": 262,
+            "held_pattern": 1110,
+            "position_restoration": 68
+          },
+          "positive_j": 58.69322092536745,
+          "negative_j": -37.5187625781583,
+          "geom_net_nms": [
+            0.0,
+            34.40022944566018,
+            0.0,
+            -6.343837077620445,
+            0.0,
+            1.1936750579255127,
+            0.0,
+            -29.318119730553345,
+            0.0,
+            0.07105071471050874
+          ],
+          "geom_positive_nms": [
+            0.0,
+            42.756776692506314,
+            0.0,
+            0.0,
+            0.0,
+            1.1936750579255127,
+            0.0,
+            0.0,
+            0.0,
+            0.07105071471050874
+          ],
+          "geom_negative_nms": [
+            0.0,
+            -8.356547246846167,
+            0.0,
+            -6.343837077620445,
+            0.0,
+            0.0,
+            0.0,
+            -29.318119730553345,
+            0.0,
+            0.0
+          ],
+          "torso_steps": 6938,
+          "first_contact": 19,
+          "distal_steps": 5799,
+          "first_distal": 833,
+          "minimum_margin": 0.04084966182708749,
+          "peak": 18.791006292432307,
+          "eligible": false,
+          "clean_steps": 7200,
+          "stored": 7200,
+          "energy": {
+            "first_j": 5.832880234195388,
+            "first_kinetic_j": 0.43263144908554585,
+            "peak_gain_j": 0.558554052317839,
+            "step": 5280
+          }
+        },
+        {
+          "cell_id": "righting_body_00_condition_0_start_1_candidate_04",
+          "body_index": 0,
+          "body_id": "explorer_seed_6119",
+          "condition_index": 0,
+          "condition_id": "nominal",
+          "start_index": 1,
+          "start_id": "inverted_negative_roll",
+          "candidate_index": 4,
+          "candidate_id": "rollneg_three_interval_inward",
+          "terminal": 0,
+          "longest": 0,
+          "first_crossing": null,
+          "violations": 0,
+          "first_section": 1111,
+          "nonconverged": 0,
+          "first_failure": null,
+          "decisions": 1440,
+          "reasons": {
+            "replanned": 494,
+            "held_pattern": 849,
+            "position_restoration": 97
+          },
+          "positive_j": 46.308849121508764,
+          "negative_j": -27.87750963715566,
+          "geom_net_nms": [
+            0.0,
+            28.65980169577626,
+            0.0,
+            -4.005484804023232,
+            0.0,
+            2.457587489397522,
+            0.0,
+            -27.169001910605804,
+            0.0,
+            0.0
+          ],
+          "geom_positive_nms": [
+            0.0,
+            39.976981465371566,
+            0.0,
+            0.0,
+            0.0,
+            2.457587489397522,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "geom_negative_nms": [
+            0.0,
+            -11.317179769595356,
+            0.0,
+            -4.005484804023232,
+            0.0,
+            0.0,
+            0.0,
+            -27.169001910605804,
+            0.0,
+            0.0
+          ],
+          "torso_steps": 6991,
+          "first_contact": 19,
+          "distal_steps": 5791,
+          "first_distal": 626,
+          "minimum_margin": 0.04044232368469247,
+          "peak": 19.162491408484815,
+          "eligible": false,
+          "clean_steps": 7200,
+          "stored": 7200,
+          "energy": {
+            "first_j": 5.868578202071104,
+            "first_kinetic_j": 0.07711578673774432,
+            "peak_gain_j": 0.16289951668105473,
+            "step": 6100
+          }
+        },
+        {
+          "cell_id": "righting_body_01_condition_0_start_0_candidate_00",
+          "body_index": 1,
+          "body_id": "contact_envelope_corner_004",
+          "condition_index": 0,
+          "condition_id": "nominal",
+          "start_index": 0,
+          "start_id": "inverted_positive_roll",
+          "candidate_index": 0,
+          "candidate_id": "zero_velocity_brake",
+          "terminal": 0,
+          "longest": 0,
+          "first_crossing": null,
+          "violations": 0,
+          "first_section": null,
+          "nonconverged": 0,
+          "first_failure": null,
+          "decisions": 1440,
+          "reasons": {},
+          "positive_j": 2.0770432133178116e-10,
+          "negative_j": -3.427865111390931e-08,
+          "geom_net_nms": [
+            0.0,
+            1.3863943970938986e-06,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "geom_positive_nms": [
+            0.0,
+            39.82670655261714,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "geom_negative_nms": [
+            0.0,
+            -39.826705166222894,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "torso_steps": 7181,
+          "first_contact": 20,
+          "distal_steps": 0,
+          "first_distal": null,
+          "minimum_margin": 1.0999932321688903,
+          "peak": 2.864896372061821,
+          "eligible": false,
+          "clean_steps": 7200,
+          "stored": 7200,
+          "energy": null
+        },
+        {
+          "cell_id": "righting_body_01_condition_0_start_0_candidate_01",
+          "body_index": 1,
+          "body_id": "contact_envelope_corner_004",
+          "condition_index": 0,
+          "condition_id": "nominal",
+          "start_index": 0,
+          "start_id": "inverted_positive_roll",
+          "candidate_index": 1,
+          "candidate_id": "side_timed",
+          "terminal": 0,
+          "longest": 0,
+          "first_crossing": null,
+          "violations": 0,
+          "first_section": 361,
+          "nonconverged": 0,
+          "first_failure": null,
+          "decisions": 1440,
+          "reasons": {},
+          "positive_j": 26.502286355246763,
+          "negative_j": -13.56436338536901,
+          "geom_net_nms": [
+            0.0,
+            0.06072624860471916,
+            0.0,
+            -7.963973003726936,
+            0.0,
+            7.934028845046722,
+            0.0,
+            -8.467188579263983,
+            0.0,
+            8.437057436917032
+          ],
+          "geom_positive_nms": [
+            0.0,
+            22.4214046497922,
+            0.0,
+            0.0,
+            0.0,
+            7.934028845046722,
+            0.0,
+            0.0,
+            0.0,
+            8.437057436917032
+          ],
+          "geom_negative_nms": [
+            0.0,
+            -22.3606784011875,
+            0.0,
+            -7.963973003726936,
+            0.0,
+            0.0,
+            0.0,
+            -8.467188579263983,
+            0.0,
+            0.0
+          ],
+          "torso_steps": 7181,
+          "first_contact": 20,
+          "distal_steps": 5589,
+          "first_distal": 242,
+          "minimum_margin": 0.11951897144317636,
+          "peak": 14.202830274877304,
+          "eligible": false,
+          "clean_steps": 7200,
+          "stored": 7200,
+          "energy": {
+            "first_j": 5.366616639522303,
+            "first_kinetic_j": 0.012840373537923567,
+            "peak_gain_j": 1.12146171480053,
+            "step": 1288
+          }
+        },
+        {
+          "cell_id": "righting_body_01_condition_0_start_0_candidate_02",
+          "body_index": 1,
+          "body_id": "contact_envelope_corner_004",
+          "condition_index": 0,
+          "condition_id": "nominal",
+          "start_index": 0,
+          "start_id": "inverted_positive_roll",
+          "candidate_index": 2,
+          "candidate_id": "response_unchanged",
+          "terminal": 0,
+          "longest": 0,
+          "first_crossing": null,
+          "violations": 0,
+          "first_section": 361,
+          "nonconverged": 0,
+          "first_failure": null,
+          "decisions": 1440,
+          "reasons": {
+            "unchanged_comparator": 1440
+          },
+          "positive_j": 26.502284300731503,
+          "negative_j": -13.564363538284326,
+          "geom_net_nms": [
+            0.0,
+            0.060728133976975865,
+            0.0,
+            -7.963976310819361,
+            0.0,
+            7.934033771689102,
+            0.0,
+            -8.467182677789813,
+            0.0,
+            8.437050008190107
+          ],
+          "geom_positive_nms": [
+            0.0,
+            22.42141015432259,
+            0.0,
+            0.0,
+            0.0,
+            7.934033771689102,
+            0.0,
+            0.0,
+            0.0,
+            8.437050008190107
+          ],
+          "geom_negative_nms": [
+            0.0,
+            -22.36068202034557,
+            0.0,
+            -7.963976310819361,
+            0.0,
+            0.0,
+            0.0,
+            -8.467182677789813,
+            0.0,
+            0.0
+          ],
+          "torso_steps": 7181,
+          "first_contact": 20,
+          "distal_steps": 5589,
+          "first_distal": 242,
+          "minimum_margin": 0.11951897144317636,
+          "peak": 14.202830274997341,
+          "eligible": false,
+          "clean_steps": 7200,
+          "stored": 7200,
+          "energy": {
+            "first_j": 5.366616383596744,
+            "first_kinetic_j": 0.01284038573502915,
+            "peak_gain_j": 1.1214618568693293,
+            "step": 1288
+          }
+        },
+        {
+          "cell_id": "righting_body_01_condition_0_start_0_candidate_03",
+          "body_index": 1,
+          "body_id": "contact_envelope_corner_004",
+          "condition_index": 0,
+          "condition_id": "nominal",
+          "start_index": 0,
+          "start_id": "inverted_positive_roll",
+          "candidate_index": 3,
+          "candidate_id": "rollneg_fixed_stopping_restore",
+          "terminal": 0,
+          "longest": 0,
+          "first_crossing": null,
+          "violations": 0,
+          "first_section": 674,
+          "nonconverged": 0,
+          "first_failure": null,
+          "decisions": 1440,
+          "reasons": {
+            "replanned": 260,
+            "held_pattern": 1090,
+            "position_restoration": 90
+          },
+          "positive_j": 62.644173154933526,
+          "negative_j": -33.32637532704821,
+          "geom_net_nms": [
+            0.0,
+            37.022873855657515,
+            0.0,
+            -14.062184697932057,
+            0.0,
+            1.31534314881559,
+            0.0,
+            -24.28145388591474,
+            0.0,
+            0.0
+          ],
+          "geom_positive_nms": [
+            0.0,
+            41.30900195890806,
+            0.0,
+            0.0,
+            0.0,
+            1.31534314881559,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "geom_negative_nms": [
+            0.0,
+            -4.286128103250384,
+            0.0,
+            -14.062184697932057,
+            0.0,
+            0.0,
+            0.0,
+            -24.28145388591474,
+            0.0,
+            0.0
+          ],
+          "torso_steps": 7008,
+          "first_contact": 19,
+          "distal_steps": 5490,
+          "first_distal": 503,
+          "minimum_margin": 0.04159257411956796,
+          "peak": 21.381522066229856,
+          "eligible": false,
+          "clean_steps": 7200,
+          "stored": 7200,
+          "energy": {
+            "first_j": 5.53546130911231,
+            "first_kinetic_j": 0.28281975301914236,
+            "peak_gain_j": 0.891923421520338,
+            "step": 4285
+          }
+        },
+        {
+          "cell_id": "righting_body_01_condition_0_start_0_candidate_04",
+          "body_index": 1,
+          "body_id": "contact_envelope_corner_004",
+          "condition_index": 0,
+          "condition_id": "nominal",
+          "start_index": 0,
+          "start_id": "inverted_positive_roll",
+          "candidate_index": 4,
+          "candidate_id": "rollneg_three_interval_inward",
+          "terminal": 0,
+          "longest": 0,
+          "first_crossing": null,
+          "violations": 0,
+          "first_section": 911,
+          "nonconverged": 0,
+          "first_failure": null,
+          "decisions": 1440,
+          "reasons": {
+            "replanned": 488,
+            "held_pattern": 843,
+            "position_restoration": 109
+          },
+          "positive_j": 48.920078577072154,
+          "negative_j": -29.829441119737243,
+          "geom_net_nms": [
+            0.0,
+            33.65522845289356,
+            0.0,
+            -4.286454172128605,
+            0.0,
+            2.37117624568568,
+            0.0,
+            -31.74805336293741,
+            0.0,
+            0.0
+          ],
+          "geom_positive_nms": [
+            0.0,
+            43.29677459199041,
+            0.0,
+            0.0,
+            0.0,
+            2.37117624568568,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "geom_negative_nms": [
+            0.0,
+            -9.641546139096876,
+            0.0,
+            -4.286454172128605,
+            0.0,
+            0.0,
+            0.0,
+            -31.74805336293741,
+            0.0,
+            0.0
+          ],
+          "torso_steps": 7048,
+          "first_contact": 19,
+          "distal_steps": 6001,
+          "first_distal": 312,
+          "minimum_margin": 0.040633773803711026,
+          "peak": 21.283153921848093,
+          "eligible": false,
+          "clean_steps": 7200,
+          "stored": 7200,
+          "energy": {
+            "first_j": 5.312441889947006,
+            "first_kinetic_j": 0.03437737406055612,
+            "peak_gain_j": 0.9212906192514572,
+            "step": 1395
+          }
+        },
+        {
+          "cell_id": "righting_body_01_condition_0_start_1_candidate_00",
+          "body_index": 1,
+          "body_id": "contact_envelope_corner_004",
+          "condition_index": 0,
+          "condition_id": "nominal",
+          "start_index": 1,
+          "start_id": "inverted_negative_roll",
+          "candidate_index": 0,
+          "candidate_id": "zero_velocity_brake",
+          "terminal": 0,
+          "longest": 0,
+          "first_crossing": null,
+          "violations": 0,
+          "first_section": null,
+          "nonconverged": 0,
+          "first_failure": null,
+          "decisions": 1440,
+          "reasons": {},
+          "positive_j": 2.0771828953642835e-10,
+          "negative_j": -3.42790852168669e-08,
+          "geom_net_nms": [
+            0.0,
+            -2.181732972024626e-06,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "geom_positive_nms": [
+            0.0,
+            39.82670432564933,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "geom_negative_nms": [
+            0.0,
+            -39.82670650738225,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "torso_steps": 7181,
+          "first_contact": 20,
+          "distal_steps": 0,
+          "first_distal": null,
+          "minimum_margin": 1.0999932321852612,
+          "peak": 2.864896372061821,
+          "eligible": false,
+          "clean_steps": 7200,
+          "stored": 7200,
+          "energy": null
+        },
+        {
+          "cell_id": "righting_body_01_condition_0_start_1_candidate_01",
+          "body_index": 1,
+          "body_id": "contact_envelope_corner_004",
+          "condition_index": 0,
+          "condition_id": "nominal",
+          "start_index": 1,
+          "start_id": "inverted_negative_roll",
+          "candidate_index": 1,
+          "candidate_id": "side_timed",
+          "terminal": 0,
+          "longest": 0,
+          "first_crossing": null,
+          "violations": 0,
+          "first_section": 362,
+          "nonconverged": 0,
+          "first_failure": null,
+          "decisions": 1440,
+          "reasons": {},
+          "positive_j": 26.5302248181692,
+          "negative_j": -13.584294918235535,
+          "geom_net_nms": [
+            0.0,
+            0.060875618535071334,
+            0.0,
+            -7.963631098108402,
+            0.0,
+            7.93443866260586,
+            0.0,
+            -8.467650527751829,
+            0.0,
+            8.436641172375204
+          ],
+          "geom_positive_nms": [
+            0.0,
+            22.419384054582522,
+            0.0,
+            0.0,
+            0.0,
+            7.93443866260586,
+            0.0,
+            0.0,
+            0.0,
+            8.436641172375204
+          ],
+          "geom_negative_nms": [
+            0.0,
+            -22.3585084360474,
+            0.0,
+            -7.963631098108402,
+            0.0,
+            0.0,
+            0.0,
+            -8.467650527751829,
+            0.0,
+            0.0
+          ],
+          "torso_steps": 7181,
+          "first_contact": 20,
+          "distal_steps": 5589,
+          "first_distal": 242,
+          "minimum_margin": 0.11951932907104501,
+          "peak": 14.202775595182343,
+          "eligible": false,
+          "clean_steps": 7200,
+          "stored": 7200,
+          "energy": {
+            "first_j": 5.367454804076749,
+            "first_kinetic_j": 0.011687592748791402,
+            "peak_gain_j": 1.1206203184755381,
+            "step": 1288
+          }
+        },
+        {
+          "cell_id": "righting_body_01_condition_0_start_1_candidate_02",
+          "body_index": 1,
+          "body_id": "contact_envelope_corner_004",
+          "condition_index": 0,
+          "condition_id": "nominal",
+          "start_index": 1,
+          "start_id": "inverted_negative_roll",
+          "candidate_index": 2,
+          "candidate_id": "response_unchanged",
+          "terminal": 0,
+          "longest": 0,
+          "first_crossing": null,
+          "violations": 0,
+          "first_section": 362,
+          "nonconverged": 0,
+          "first_failure": null,
+          "decisions": 1440,
+          "reasons": {
+            "unchanged_comparator": 1440
+          },
+          "positive_j": 26.53022628198246,
+          "negative_j": -13.584296549812612,
+          "geom_net_nms": [
+            0.0,
+            0.06087758579976721,
+            0.0,
+            -7.963626265329055,
+            0.0,
+            7.93443499858698,
+            0.0,
+            -8.467660460456635,
+            0.0,
+            8.436643150642178
+          ],
+          "geom_positive_nms": [
+            0.0,
+            22.419385167621403,
+            0.0,
+            0.0,
+            0.0,
+            7.93443499858698,
+            0.0,
+            0.0,
+            0.0,
+            8.436643150642178
+          ],
+          "geom_negative_nms": [
+            0.0,
+            -22.358507581821705,
+            0.0,
+            -7.963626265329055,
+            0.0,
+            0.0,
+            0.0,
+            -8.467660460456635,
+            0.0,
+            0.0
+          ],
+          "torso_steps": 7181,
+          "first_contact": 20,
+          "distal_steps": 5589,
+          "first_distal": 242,
+          "minimum_margin": 0.11951932907104501,
+          "peak": 14.202830844403913,
+          "eligible": false,
+          "clean_steps": 7200,
+          "stored": 7200,
+          "energy": {
+            "first_j": 5.367454916744121,
+            "first_kinetic_j": 0.011687527356869773,
+            "peak_gain_j": 1.120621476143187,
+            "step": 1288
+          }
+        },
+        {
+          "cell_id": "righting_body_01_condition_0_start_1_candidate_03",
+          "body_index": 1,
+          "body_id": "contact_envelope_corner_004",
+          "condition_index": 0,
+          "condition_id": "nominal",
+          "start_index": 1,
+          "start_id": "inverted_negative_roll",
+          "candidate_index": 3,
+          "candidate_id": "rollneg_fixed_stopping_restore",
+          "terminal": 0,
+          "longest": 0,
+          "first_crossing": null,
+          "violations": 0,
+          "first_section": 2411,
+          "nonconverged": 0,
+          "first_failure": null,
+          "decisions": 1440,
+          "reasons": {
+            "replanned": 281,
+            "held_pattern": 1009,
+            "position_restoration": 150
+          },
+          "positive_j": 49.7266657176197,
+          "negative_j": -24.59989778854116,
+          "geom_net_nms": [
+            0.0,
+            35.198452441098254,
+            0.0,
+            -18.949297467563433,
+            0.0,
+            0.0,
+            0.0,
+            -16.2240272227553,
+            0.0,
+            0.0
+          ],
+          "geom_positive_nms": [
+            0.0,
+            41.21899224752333,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "geom_negative_nms": [
+            0.0,
+            -6.020539806425145,
+            0.0,
+            -18.949297467563433,
+            0.0,
+            0.0,
+            0.0,
+            -16.2240272227553,
+            0.0,
+            0.0
+          ],
+          "torso_steps": 7124,
+          "first_contact": 19,
+          "distal_steps": 5518,
+          "first_distal": 539,
+          "minimum_margin": 0.04065618515014657,
+          "peak": 21.5238943567388,
+          "eligible": false,
+          "clean_steps": 7200,
+          "stored": 7200,
+          "energy": {
+            "first_j": 5.638299946187308,
+            "first_kinetic_j": 0.44112811609789526,
+            "peak_gain_j": 0.46524418425190994,
+            "step": 6005
+          }
+        },
+        {
+          "cell_id": "righting_body_01_condition_0_start_1_candidate_04",
+          "body_index": 1,
+          "body_id": "contact_envelope_corner_004",
+          "condition_index": 0,
+          "condition_id": "nominal",
+          "start_index": 1,
+          "start_id": "inverted_negative_roll",
+          "candidate_index": 4,
+          "candidate_id": "rollneg_three_interval_inward",
+          "terminal": 0,
+          "longest": 0,
+          "first_crossing": null,
+          "violations": 0,
+          "first_section": 2984,
+          "nonconverged": 0,
+          "first_failure": null,
+          "decisions": 1440,
+          "reasons": {
+            "replanned": 484,
+            "held_pattern": 862,
+            "position_restoration": 94
+          },
+          "positive_j": 45.501517872749886,
+          "negative_j": -23.524584190713508,
+          "geom_net_nms": [
+            0.0,
+            34.43345867645379,
+            0.0,
+            -11.987078386366596,
+            0.0,
+            1.051173753970089,
+            0.0,
+            -23.4715516573226,
+            0.0,
+            0.0
+          ],
+          "geom_positive_nms": [
+            0.0,
+            39.98191419681261,
+            0.0,
+            0.0,
+            0.0,
+            1.051173753970089,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "geom_negative_nms": [
+            0.0,
+            -5.548455520358873,
+            0.0,
+            -11.987078386366596,
+            0.0,
+            0.0,
+            0.0,
+            -23.4715516573226,
+            0.0,
+            0.0
+          ],
+          "torso_steps": 7030,
+          "first_contact": 19,
+          "distal_steps": 5519,
+          "first_distal": 650,
+          "minimum_margin": 0.04044351577758798,
+          "peak": 21.384115090946242,
+          "eligible": false,
+          "clean_steps": 7200,
+          "stored": 7200,
+          "energy": {
+            "first_j": 5.868377059886952,
+            "first_kinetic_j": 0.5513380297850888,
+            "peak_gain_j": 0.2606506097026573,
+            "step": 7175
+          }
+        }
+      ],
+      "paired": [
+        {
+          "body": 0,
+          "start": 0,
+          "first": {
+            "decision_target": {
+              "step": 3,
+              "kind": "decision",
+              "field": "target",
+              "left": "ecb2af456bcb264a5303863704ef142c45829891066d6f68abbff2ff62887255",
+              "right": "588c3a383ae3d973aa32e5bc4484785b12421cb11d6d47ad14c56e3c1b889e92"
+            },
+            "decision_pattern": {
+              "step": 3,
+              "kind": "decision",
+              "field": "pattern",
+              "left": "e7f6c011776e8db7cd330b54174fd76f7d0216b612387a5ffcfb81e6f0919683",
+              "right": "ef2d127de37b942baad06145e54b0c619a1f22327b2ebbcfbec78f5564afe39d"
+            },
+            "decision_reason": {
+              "step": 3,
+              "kind": "decision",
+              "field": "reason",
+              "left": "93a2bc720e186774fa63658fc5fa9d28c091ad10f531a3128b26d242dd4c854f",
+              "right": "9947f166bed0de7c0492be83ee082008c2ce0aac566dad3c97c3ee54ca3f6395"
+            },
+            "decision_position": {
+              "step": 4,
+              "kind": "decision",
+              "field": "position",
+              "left": "74c8318321346fe82ea2b33829af1baab7d03b944fe52f90b7daf1ea6a45a354",
+              "right": "33687a4207a3144dfdf3ed0882e29c97e71fedf960d71bbd08a97f9fdc2037a3"
+            },
+            "decision_velocity": {
+              "step": 4,
+              "kind": "decision",
+              "field": "velocity",
+              "left": "ef22adb05731656e9acc505ad186d7af485db9f064849e0df76c377822ca452f",
+              "right": "7b2cbcc8b4030d0c8fd86256b0dbda44ef38f8194a752893e5ea19fd82fcce13"
+            },
+            "solved_target": {
+              "step": 16,
+              "kind": "solved",
+              "field": "target",
+              "left": "2f717a2ff82ff25df40812f24fb79e9ade483858634dace81a8fe0c536b0b939",
+              "right": "19808173c5b2dd9673ee9812414feead11e509683f148678c09bbe0ec8498d9e"
+            },
+            "solved_position": {
+              "step": 16,
+              "kind": "solved",
+              "field": "position",
+              "left": "8624cebd74e0d098dd8e4888011bc4a2230b0863429c2033da6ead40d34a198c",
+              "right": "26038ed52a31f95dae43ebc0abe46359f835ddc91f025b247fe8c100690dc896"
+            },
+            "solved_velocity": {
+              "step": 16,
+              "kind": "solved",
+              "field": "velocity",
+              "left": "acccfa0b52137ea2024378fac5a1253de77ef354980aa7e25bebca2b6e231cba",
+              "right": "c243af3be242c92126ede08f4ea9f641451b585905aa59db220e4fd794a1673d"
+            },
+            "solved_distance": {
+              "step": 19,
+              "kind": "solved",
+              "field": "distance",
+              "left": "69e442ab9f0463d8eb3c651b9f60176649b47321961f9d55a02fb22f904f1953",
+              "right": "813881d7baaf8adc458852168314d95d06f2a6b573714ec09066cfef40cd293c"
+            },
+            "solved_contacts": {
+              "step": 484,
+              "kind": "solved",
+              "field": "contacts",
+              "left": "2335c54ffe3749ceafac20eea51040b4fa52beab7682f26d5d1bb75d1878478b",
+              "right": "080a9ed428559ef602668b4c00f114f1a11c3f6b02a435f0bdc154578e4d7f22"
+            }
+          },
+          "order": [
+            3,
+            4
+          ]
+        },
+        {
+          "body": 0,
+          "start": 1,
+          "first": {
+            "decision_target": {
+              "step": 3,
+              "kind": "decision",
+              "field": "target",
+              "left": "cd7a9248710c657f4cdfab2311fcdc250f2ec1af9bff093c722a2cccc2a8ee35",
+              "right": "ab890072c2e003053ebb2f664dd1c6b3941de1114a7f8c30b05b65513a6237a7"
+            },
+            "decision_pattern": {
+              "step": 3,
+              "kind": "decision",
+              "field": "pattern",
+              "left": "e7f6c011776e8db7cd330b54174fd76f7d0216b612387a5ffcfb81e6f0919683",
+              "right": "ef2d127de37b942baad06145e54b0c619a1f22327b2ebbcfbec78f5564afe39d"
+            },
+            "decision_reason": {
+              "step": 3,
+              "kind": "decision",
+              "field": "reason",
+              "left": "93a2bc720e186774fa63658fc5fa9d28c091ad10f531a3128b26d242dd4c854f",
+              "right": "9947f166bed0de7c0492be83ee082008c2ce0aac566dad3c97c3ee54ca3f6395"
+            },
+            "decision_position": {
+              "step": 4,
+              "kind": "decision",
+              "field": "position",
+              "left": "69c838019fa29f2e0dce1998966e2d688bef4815cb53d198550ad62dde858725",
+              "right": "a740f36c46ce44edba361fbed803c96cf06639475ca2e1218f28462e64b81ee2"
+            },
+            "decision_velocity": {
+              "step": 4,
+              "kind": "decision",
+              "field": "velocity",
+              "left": "cdaf90269cba79db0f25670cee7276ee05a8e61af6076c3ab6f02d5d11d49d1e",
+              "right": "a241f48b35c9dbbe9040184202a1b62d82bb74fd0898159473c2b5903d5bdf99"
+            },
+            "solved_target": {
+              "step": 16,
+              "kind": "solved",
+              "field": "target",
+              "left": "5d247737c59226afc990a5d14474a422059fa5294b9c005f4798543419712fd4",
+              "right": "04cd10c9d9eb9b630bbbe26d3fea1bb7055ec83ca9e8b45f23b27a86988215a5"
+            },
+            "solved_position": {
+              "step": 16,
+              "kind": "solved",
+              "field": "position",
+              "left": "72b1b4624dc62907a006d07eb8894d83d630f52a17891f4d469acab4f89d7f03",
+              "right": "5de07d1db4db38b24266e91a44749d12c2eac223d2729424f833d59f1946eb43"
+            },
+            "solved_velocity": {
+              "step": 16,
+              "kind": "solved",
+              "field": "velocity",
+              "left": "0968d67169ae7e3218091c39f0aa9adf22ddf340c1b5c0e95c6066b88f23e6a3",
+              "right": "436a2f3e98f1070a014764aec7e1d1795d397eea43cfc69cd8f27d530df9608b"
+            },
+            "solved_distance": {
+              "step": 19,
+              "kind": "solved",
+              "field": "distance",
+              "left": "43aaaf8b3d1d968f368dc39d400eb041f23873ddf0b511ab1ffe0c0ffa1e71df",
+              "right": "400bd14695153a52f948c34e78b8c8595d6ce1e39556e443c4124c4e29d394e6"
+            },
+            "solved_contacts": {
+              "step": 626,
+              "kind": "solved",
+              "field": "contacts",
+              "left": "080a9ed428559ef602668b4c00f114f1a11c3f6b02a435f0bdc154578e4d7f22",
+              "right": "e3a5d9dba7d2450037d3d7d365b82cc46458c2f1e131621f832a757dacf40bc5"
+            }
+          },
+          "order": [
+            9,
+            8
+          ]
+        },
+        {
+          "body": 1,
+          "start": 0,
+          "first": {
+            "decision_target": {
+              "step": 3,
+              "kind": "decision",
+              "field": "target",
+              "left": "b1e727afc5755a95ad1f35fed7ebea09fe2abe704d769337d1d09f1fb9ff9e0e",
+              "right": "f89d077836eb48aaabdd4a11a06bde686ea1039c0558561cca7ec66002fd8939"
+            },
+            "decision_pattern": {
+              "step": 3,
+              "kind": "decision",
+              "field": "pattern",
+              "left": "e7f6c011776e8db7cd330b54174fd76f7d0216b612387a5ffcfb81e6f0919683",
+              "right": "ef2d127de37b942baad06145e54b0c619a1f22327b2ebbcfbec78f5564afe39d"
+            },
+            "decision_reason": {
+              "step": 3,
+              "kind": "decision",
+              "field": "reason",
+              "left": "93a2bc720e186774fa63658fc5fa9d28c091ad10f531a3128b26d242dd4c854f",
+              "right": "9947f166bed0de7c0492be83ee082008c2ce0aac566dad3c97c3ee54ca3f6395"
+            },
+            "decision_position": {
+              "step": 4,
+              "kind": "decision",
+              "field": "position",
+              "left": "022a41d64a5190350834fb0265d37f7346a379723df0922dd0b535ca1b70c3d7",
+              "right": "5057e5d3eab8268941a60dff90c6efdf918eb90517ec049a0ab3d31ac8e19072"
+            },
+            "decision_velocity": {
+              "step": 4,
+              "kind": "decision",
+              "field": "velocity",
+              "left": "5bd421dbf11a35d77135114e4e7b9ed59187071f85623638788d42c8decbb1f9",
+              "right": "a0283b9df846fad50f5283d38c4593ebea3c89f28a246aaf75a34c9fc16a2daf"
+            },
+            "solved_target": {
+              "step": 16,
+              "kind": "solved",
+              "field": "target",
+              "left": "7782fd7d420fafbd61a507b04708dadb775808fca6bf663909c9f63a06146bdd",
+              "right": "37157859236239cde1269d1402e50d4dc59667862a310873a5fc9009981eb710"
+            },
+            "solved_position": {
+              "step": 16,
+              "kind": "solved",
+              "field": "position",
+              "left": "236a8280dbf7ff9fce66f04695701e8eb1011127918cde4fcfdc1ad36baf4c87",
+              "right": "01c1349713da6f9b665e42db3e953c62a583aee6a840ff56a053e0b05ab669a3"
+            },
+            "solved_velocity": {
+              "step": 16,
+              "kind": "solved",
+              "field": "velocity",
+              "left": "118fb7574f009dbb689a1496c564b0c27bab8d535ef92bfcab6de7f023175c36",
+              "right": "6c37c032ab1937c136c00aa41e67bc89b21d9ae82c0e0d7ffa7a2d39da122410"
+            },
+            "solved_distance": {
+              "step": 19,
+              "kind": "solved",
+              "field": "distance",
+              "left": "1916eb99f4b6de6280ccfd55fd1b763de01098789cf8dc91e02d60959687ce93",
+              "right": "7b9123ddef934ccb66bd2cca75282528f8ac547f2e0731259325602470bd6c04"
+            },
+            "solved_contacts": {
+              "step": 312,
+              "kind": "solved",
+              "field": "contacts",
+              "left": "080a9ed428559ef602668b4c00f114f1a11c3f6b02a435f0bdc154578e4d7f22",
+              "right": "e3a5d9dba7d2450037d3d7d365b82cc46458c2f1e131621f832a757dacf40bc5"
+            }
+          },
+          "order": [
+            14,
+            13
+          ]
+        },
+        {
+          "body": 1,
+          "start": 1,
+          "first": {
+            "decision_target": {
+              "step": 3,
+              "kind": "decision",
+              "field": "target",
+              "left": "755ea825c8104fab17d3b9442d4564c4d6e050a41580c0f8cd99333ebbb5e381",
+              "right": "cd2e889a7a83c17d2b50ec47ed3fd973f5c9e0fa47c1f37528641c3dbbaf6c13"
+            },
+            "decision_pattern": {
+              "step": 3,
+              "kind": "decision",
+              "field": "pattern",
+              "left": "e7f6c011776e8db7cd330b54174fd76f7d0216b612387a5ffcfb81e6f0919683",
+              "right": "ef2d127de37b942baad06145e54b0c619a1f22327b2ebbcfbec78f5564afe39d"
+            },
+            "decision_reason": {
+              "step": 3,
+              "kind": "decision",
+              "field": "reason",
+              "left": "93a2bc720e186774fa63658fc5fa9d28c091ad10f531a3128b26d242dd4c854f",
+              "right": "9947f166bed0de7c0492be83ee082008c2ce0aac566dad3c97c3ee54ca3f6395"
+            },
+            "decision_position": {
+              "step": 4,
+              "kind": "decision",
+              "field": "position",
+              "left": "8d0f743de520826800383a225f578d60af9235ae9c92913c39d4fec978718e03",
+              "right": "433d8fba6ab0857ed06e6fb1303dcd2a114a01420306fc343fb5a5c477dde5a1"
+            },
+            "decision_velocity": {
+              "step": 4,
+              "kind": "decision",
+              "field": "velocity",
+              "left": "ce85c59f67715961bf84043fdcc866663281bb20b0cb2f825b8271030f351d68",
+              "right": "8d63e108ab3eb622e935057eb7456eccb95cb7411caafe201334a4146dbf547a"
+            },
+            "solved_target": {
+              "step": 16,
+              "kind": "solved",
+              "field": "target",
+              "left": "2b99a889bab59fa81907ae752b17f4c2a0d2721195f8900f2137d303f8bb426d",
+              "right": "19bcbb4f2efc0a9991727a02e2ca66ac6c81df9f363c7f5f17790fc851af6ee3"
+            },
+            "solved_position": {
+              "step": 16,
+              "kind": "solved",
+              "field": "position",
+              "left": "d25bb6da9c734b037135fac51b96e5e4736e3acc68093284f635a56444f337d3",
+              "right": "86c300e5395429113525752467fe3cc9f8f86c1240ec642627fb8a9d9f9e9487"
+            },
+            "solved_velocity": {
+              "step": 16,
+              "kind": "solved",
+              "field": "velocity",
+              "left": "382f6c4e4f012f51fa7f9375f486014ae60e23608118c2762ee4030c7d0c7bb9",
+              "right": "7279433ac1b6f4c35af237dbec762fbe6f7588098374140a37f7942acd77b032"
+            },
+            "solved_distance": {
+              "step": 19,
+              "kind": "solved",
+              "field": "distance",
+              "left": "7c966a19830b35eaa7ef5d784a43812c1e1f4040f0ae045dcb6a672e8398e8ab",
+              "right": "15c9bbf7e996a31fe5cd8df6973ab841e6d638a84a774e8e31d4018d642cfa72"
+            },
+            "solved_contacts": {
+              "step": 539,
+              "kind": "solved",
+              "field": "contacts",
+              "left": "2335c54ffe3749ceafac20eea51040b4fa52beab7682f26d5d1bb75d1878478b",
+              "right": "080a9ed428559ef602668b4c00f114f1a11c3f6b02a435f0bdc154578e4d7f22"
+            }
+          },
+          "order": [
+            18,
+            19
+          ]
+        }
+      ],
+      "disposition": {
+        "qualifying_indices": [],
+        "lost": [],
+        "unsafe": [],
+        "terminal_losses": [],
+        "six": 1,
+        "three": 2,
+        "advance": false,
+        "eligible": 0
+      }
+    }
+  },
+  "scores": {
+    "qualifying_indices": [],
+    "lost": [],
+    "unsafe": [],
+    "terminal_losses": [],
+    "six": 1,
+    "three": 2,
+    "advance": false,
+    "eligible": 0,
+    "eligibility_by_arm": {
+      "0": {
+        "eligible": 0,
+        "peak_degrees": [
+          2.864896372061821,
+          2.864896372061821,
+          2.864896372061821,
+          2.864896372061821
+        ],
+        "crossings": 0,
+        "withdrawals": 0,
+        "max_dwell": 0,
+        "intervals": {}
+      },
+      "1": {
+        "eligible": 0,
+        "peak_degrees": [
+          11.422000487479307,
+          11.421932107227796,
+          14.202830274877304,
+          14.202775595182343
+        ],
+        "crossings": 0,
+        "withdrawals": 0,
+        "max_dwell": 0,
+        "intervals": {}
+      },
+      "2": {
+        "eligible": 0,
+        "peak_degrees": [
+          11.421999079763367,
+          11.421932107514706,
+          14.202830274997341,
+          14.202830844403913
+        ],
+        "crossings": 0,
+        "withdrawals": 0,
+        "max_dwell": 0,
+        "intervals": {
+          "unchanged_comparator": 5760
+        }
+      },
+      "3": {
+        "eligible": 0,
+        "peak_degrees": [
+          16.335198810393514,
+          18.791006292432307,
+          21.381522066229856,
+          21.5238943567388
+        ],
+        "crossings": 0,
+        "withdrawals": 0,
+        "max_dwell": 0,
+        "intervals": {
+          "replanned": 1090,
+          "held_pattern": 4225,
+          "position_restoration": 445
+        }
+      },
+      "4": {
+        "eligible": 0,
+        "peak_degrees": [
+          19.278566681838093,
+          19.162491408484815,
+          21.283153921848093,
+          21.384115090946242
+        ],
+        "crossings": 0,
+        "withdrawals": 0,
+        "max_dwell": 0,
+        "intervals": {
+          "replanned": 1948,
+          "held_pattern": 3390,
+          "position_restoration": 422
+        }
+      }
+    },
+    "comparisons": [
+      {
+        "body_index": 0,
+        "starts": [
+          {
+            "six": [
+              "insufficient_gain_against_timed",
+              "insufficient_gain_against_unchanged"
+            ],
+            "three": [],
+            "gain_degrees": 2.943367871444579,
+            "lost_terminal": false,
+            "unsafe": false
+          },
+          {
+            "six": [],
+            "three": [],
+            "gain_degrees": 0.3714851160525079,
+            "lost_terminal": false,
+            "unsafe": false
+          }
+        ],
+        "original": false,
+        "shorter": true,
+        "gain": false,
+        "lost_progress": false
+      },
+      {
+        "body_index": 1,
+        "starts": [
+          {
+            "six": [],
+            "three": [],
+            "gain_degrees": -0.09836814438176233,
+            "lost_terminal": false,
+            "unsafe": false
+          },
+          {
+            "six": [],
+            "three": [],
+            "gain_degrees": -0.1397792657925585,
+            "lost_terminal": false,
+            "unsafe": false
+          }
+        ],
+        "original": true,
+        "shorter": true,
+        "gain": false,
+        "lost_progress": false
+      }
+    ],
+    "comparison_boundary": "All four selector pairs first changed targets at zero-based decision three. Solved targets and motion first differed at internal step 16. Position and velocity were different by decision four. Equality on the measured prefix cannot establish repeatability across executions."
+  },
+  "cost": {
+    "owner_s": 1017.2489999999962,
+    "worker_s": 641.2260702999956,
+    "simulated_s": 240.33333333333334,
+    "inventory_artifact_bytes": 2213509803,
+    "aggregate_simulated_s_per_owner_s": 0.23625811707196,
+    "aggregate_simulated_s_per_worker_s": 0.3748028105296688,
+    "worlds": 30,
+    "decisions": 28840,
+    "samples": 144200,
+    "secondary_reader_s": 33.156485900002735,
+    "owner_minus_worker_s": 376.02292970000053,
+    "worker_only_controller_s": 90.18156479977188,
+    "worker_only_observation_s": 122.89207950015043,
+    "owners_and_recounts_s": 1050.405485899999,
+    "aggregate_simulated_s_per_owner_and_recount_s": 0.228800531375189,
+    "owner_s_per_confirmed_motion_gain": null,
+    "confirmed_motion_gains": 0,
+    "scope": "All owners including route and full admission, native execution, original independent reader and cleanup. Secondary reconstruction timed separately. Excludes prefreeze tests, publication and analysis. This total counts only demonstrated full-task motion gains. Partial starts and paired development contrasts remain separate.",
+    "post_worker_scope": "The route ran serial and paired replay on the same outputs. Main replay only ran the paired path. No paired measurement of overall run savings. The owner clock stops before final hashing and receipt writes."
+  },
+  "retained_in": "SporeSpore_Evidence",
+  "verified_all_declared_roles": true,
+  "independent_native_replay": true,
+  "limitations": [
+    "Development timing, rotation and loads only. The first prepared state can differ. No claim of causal separation, adoption, training, recovery or production speedup.",
+    "Two exposed development bodies only. No causal, recovery, regression-free, superior, or release claim. Dual replay equality applies to the route, without implying end-to-end acceleration."
+  ],
+  "next_gate": "Keep the six-interval controller. Investigate the observed order and direction of loading before testing a different intervention. Preserve the unused confirmation population.",
+  "challenge_evaluated": false,
+  "challenge_execution_authority": false,
+  "physical_acceptance_authority": false,
+  "training_data_authority": false,
+  "model_trained": false,
+  "equivalence_authority": false,
+  "automatic_adoption": false,
+  "release_authority": false,
+  "signed_loading": {
+    "plan": {
+      "schema_version": "locolemotion_signed_loading_v1",
+      "ledger_scope": {
+        "subsystem": "discovery",
+        "engine_scope": "mujoco_warp",
+        "authority_mode": "archive_only",
+        "question_class": "development"
+      },
+      "source_commit": "6f25a44bcfde29ee91051512fead48864c33ae35",
+      "basis": "The selector result already contains whole-episode moments, first distal contact, first twelve-degree sample, peak and work. Across eight exposed selector episodes the retained total signed torso moments about world x are positive and distal totals negative. The selector uses fixed negative roll even across the two starting offsets. Keep that sign for diagnostics. Do not generalize this axis to pitch or force direction.",
+      "question": "Is the measured opposing total already present in the first foot-loading window, does it accumulate before peak, or does it mostly appear later?",
+      "comparison": "Rebuild all solved sample moments for the four matched pairs on two bodies and both start signs, six versus three intervals. Report world x in N m s, divided into torso, each distal and upper, using actual forces on the creature about the solved-step center. At the first positive upward distal force, record first loaded foot identity and the next 30 solver samples including onset, then cumulative from step one through first maximum rotation from inversion, and after peak to step 7200. Retain the impulse before that first foot load and the time from first torso load. Keep full moments and every sample even after rotation drops. Use actual at-peak lean sign and first crossing of the inverted sagittal plane. Preserve any absent or truncated windows. Never infer net mechanical work from a roll impulse.",
+      "decision": "A body-sign pair has early opposition under a policy when, in its complete 30-sample window, distal x is negative and torso x is positive. Report opposing fractions only with negative distal denominator. If all eight have opposition by peak, test changing the order of first loaded segments. If absent among some, split by first loaded side and rate, and retain nonopposing cases. A fresh controller must still beat the original progress anchors with no joint losses. No target adjustment from confirmation or acceptance data.",
+      "controls": "Require first-contact order, geometry naming, one-to-one contact join, correct force sign, loaded window end, ties at first peak, no imaginary windows and no authority. Verify primary force geometry and scalar constraint projection against an independent frame rotation and original per-geometry records. Compare all sums to absolute 1e-8 N m s. Independently reconstruct contact and event times and preserve per-window start and stop. No approximate grade or peak comparison.",
+      "budget": "Two archive-only passes over the eight selector episodes, 57,600 solved samples per pass plus controls. No new model, trajectory, solver step, qualification or training.",
+      "world_build_count": 0,
+      "solver_steps": 0,
+      "training_data_authority": false,
+      "release_authority": false,
+      "physical_acceptance_authority": false
+    },
+    "primary": {
+      "archive_relative_path": "sdk2-signed-loading-verification-449ac52bbec7440598ba4dfd3e2a8af9",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "e4548564d26fd01230b7b7c7a860613ccb5f6b2e0c59475a821050b34fdb00f4",
+        "byte_length": 1277
+      },
+      "stdout": {
+        "byte_length": 15178,
+        "path": "stdout.log",
+        "sha256": "c7a77bc4fb00a0cb59a5343ddff78ba81845cc48c5827c95dd588e50d2d80b77"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invocation": {
+        "byte_length": 15268,
+        "path": "invocation.json",
+        "sha256": "f166f32eb30b847e8022c2a26ff16e79091eb5b23e420d5d254d4da606a7e784"
+      },
+      "wall_s": 5.747049699999479,
+      "source_commit": "6f25a44bcfde29ee91051512fead48864c33ae35"
+    },
+    "verification": {
+      "archive_relative_path": "sdk2-signed-loading-proof-verification-426bc40ebf0947649f557009c0030e40",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "e637b2e351c058ceac5276a440fbf5dfa62023a44acf6d4316c4bc19c96e31be",
+        "byte_length": 1416
+      },
+      "stdout": {
+        "byte_length": 651,
+        "path": "stdout.log",
+        "sha256": "38dd210697bd3b1dbf2d9208de4276e6d7eab06122ee8f64d719cb8fbd745ff0"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invocation": {
+        "byte_length": 14954,
+        "path": "invocation.json",
+        "sha256": "f33cb11ae22597a75fdebec73f552c8ce298d247bc9ec730f4584cc6b3a6ff59"
+      },
+      "wall_s": 6.440063400001236,
+      "source_commit": "6f25a44bcfde29ee91051512fead48864c33ae35"
+    },
+    "controls": 10,
+    "episodes": [
+      {
+        "cell": 3,
+        "cell_id": "righting_body_00_condition_0_start_0_candidate_03",
+        "body": 0,
+        "start": 0,
+        "policy": 3,
+        "peak": 925,
+        "rotation_deg": 16.335198810393514,
+        "roll_offset_rad": 0.28510133748126715,
+        "peak_roll_rate": -0.015735356137156487,
+        "first_inverted_crossing": 47,
+        "torso_load": 19,
+        "distal_load": 484,
+        "feet": [
+          3
+        ],
+        "delay": 465,
+        "first_load": {
+          "first": 484,
+          "last": 513,
+          "count": 30,
+          "geometry": [
+            0.0,
+            0.084481909503614,
+            0.0,
+            -0.13334501297430407,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "distal": -0.13334501297430407,
+          "torso": 0.084481909503614,
+          "upper": 0.0,
+          "total": -0.04886310347069006,
+          "fraction": 0.6335588232301863,
+          "opposed": true
+        },
+        "before": {
+          "first": 1,
+          "last": 483,
+          "count": 483,
+          "geometry": [
+            0.0,
+            0.03370657402679883,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "distal": 0.0,
+          "torso": 0.03370657402679883,
+          "upper": 0.0,
+          "total": 0.03370657402679883,
+          "fraction": null,
+          "opposed": false
+        },
+        "peak_window": {
+          "first": 1,
+          "last": 925,
+          "count": 925,
+          "geometry": [
+            0.0,
+            2.5368638999753976,
+            0.0,
+            -1.0842547413635264,
+            0.0,
+            0.0,
+            0.0,
+            -1.4497548013393369,
+            0.0,
+            0.0
+          ],
+          "distal": -2.5340095427028633,
+          "torso": 2.5368638999753976,
+          "upper": 0.0,
+          "total": 0.002854357272534358,
+          "fraction": 1.0011264193068072,
+          "opposed": true
+        },
+        "after": {
+          "first": 926,
+          "last": 7200,
+          "count": 6275,
+          "geometry": [
+            0.0,
+            34.171181910860625,
+            0.0,
+            -7.764229186722823,
+            0.0,
+            1.3419491917107407,
+            0.0,
+            -28.776742321904976,
+            0.0,
+            0.9316476507660003
+          ],
+          "distal": -34.267374666151056,
+          "torso": 34.171181910860625,
+          "upper": 0.0,
+          "total": -0.09619275529043336,
+          "fraction": 0.9971928764246579,
+          "opposed": true
+        },
+        "whole": {
+          "first": 1,
+          "last": 7200,
+          "count": 7200,
+          "geometry": [
+            0.0,
+            36.70804581083602,
+            0.0,
+            -8.84848392808635,
+            0.0,
+            1.3419491917107407,
+            0.0,
+            -30.226497123244314,
+            0.0,
+            0.9316476507660003
+          ],
+          "distal": -36.801384208853925,
+          "torso": 36.70804581083602,
+          "upper": 0.0,
+          "total": -0.09333839801790522,
+          "fraction": 0.9974637258889993,
+          "opposed": true
+        }
+      },
+      {
+        "cell": 4,
+        "cell_id": "righting_body_00_condition_0_start_0_candidate_04",
+        "body": 0,
+        "start": 0,
+        "policy": 4,
+        "peak": 4177,
+        "rotation_deg": 19.278566681838093,
+        "roll_offset_rad": 0.3364254455104131,
+        "peak_roll_rate": -0.0033146082423627377,
+        "first_inverted_crossing": 46,
+        "torso_load": 19,
+        "distal_load": 498,
+        "feet": [
+          3
+        ],
+        "delay": 479,
+        "first_load": {
+          "first": 498,
+          "last": 527,
+          "count": 30,
+          "geometry": [
+            0.0,
+            0.1614753580033659,
+            0.0,
+            -0.17294544843294127,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "distal": -0.17294544843294127,
+          "torso": 0.1614753580033659,
+          "upper": 0.0,
+          "total": -0.011470090429575364,
+          "fraction": 0.9336779861308531,
+          "opposed": true
+        },
+        "before": {
+          "first": 1,
+          "last": 497,
+          "count": 497,
+          "geometry": [
+            0.0,
+            0.017304163689460743,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "distal": 0.0,
+          "torso": 0.017304163689460743,
+          "upper": 0.0,
+          "total": 0.017304163689460743,
+          "fraction": null,
+          "opposed": false
+        },
+        "peak_window": {
+          "first": 1,
+          "last": 4177,
+          "count": 4177,
+          "geometry": [
+            0.0,
+            19.604209048021545,
+            0.0,
+            -6.434153905786896,
+            0.0,
+            0.0,
+            0.0,
+            -13.44072050271468,
+            0.0,
+            0.2187167726404388
+          ],
+          "distal": -19.65615763586114,
+          "torso": 19.604209048021545,
+          "upper": 0.0,
+          "total": -0.05194858783959208,
+          "fraction": 0.9973571341458507,
+          "opposed": true
+        },
+        "after": {
+          "first": 4178,
+          "last": 7200,
+          "count": 3023,
+          "geometry": [
+            0.0,
+            16.472196258604278,
+            0.0,
+            -6.811650512608607,
+            0.0,
+            0.0,
+            0.0,
+            -9.614754453196383,
+            0.0,
+            0.0
+          ],
+          "distal": -16.42640496580499,
+          "torso": 16.472196258604278,
+          "upper": 0.0,
+          "total": 0.0457912927992874,
+          "fraction": 1.0027876636972368,
+          "opposed": true
+        },
+        "whole": {
+          "first": 1,
+          "last": 7200,
+          "count": 7200,
+          "geometry": [
+            0.0,
+            36.07640530662582,
+            0.0,
+            -13.245804418395503,
+            0.0,
+            0.0,
+            0.0,
+            -23.055474955911063,
+            0.0,
+            0.2187167726404388
+          ],
+          "distal": -36.082562601666126,
+          "torso": 36.07640530662582,
+          "upper": 0.0,
+          "total": -0.006157295040303795,
+          "fraction": 0.9998293553839765,
+          "opposed": true
+        }
+      },
+      {
+        "cell": 8,
+        "cell_id": "righting_body_00_condition_0_start_1_candidate_03",
+        "body": 0,
+        "start": 1,
+        "policy": 3,
+        "peak": 3489,
+        "rotation_deg": 18.791006292432307,
+        "roll_offset_rad": 0.3279172362801956,
+        "peak_roll_rate": -0.034949466586112976,
+        "first_inverted_crossing": 46,
+        "torso_load": 19,
+        "distal_load": 833,
+        "feet": [
+          3
+        ],
+        "delay": 814,
+        "first_load": {
+          "first": 833,
+          "last": 862,
+          "count": 30,
+          "geometry": [
+            0.0,
+            0.18379061930054508,
+            0.0,
+            -0.21094171518566163,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "distal": -0.21094171518566163,
+          "torso": 0.18379061930054508,
+          "upper": 0.0,
+          "total": -0.02715109588511655,
+          "fraction": 0.8712862656814023,
+          "opposed": true
+        },
+        "before": {
+          "first": 1,
+          "last": 832,
+          "count": 832,
+          "geometry": [
+            0.0,
+            0.01305509087402825,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "distal": 0.0,
+          "torso": 0.01305509087402825,
+          "upper": 0.0,
+          "total": 0.01305509087402825,
+          "fraction": null,
+          "opposed": false
+        },
+        "peak_window": {
+          "first": 1,
+          "last": 3489,
+          "count": 3489,
+          "geometry": [
+            0.0,
+            15.533528406360702,
+            0.0,
+            -5.608135294425718,
+            0.0,
+            0.0,
+            0.0,
+            -9.919122440321058,
+            0.0,
+            0.0
+          ],
+          "distal": -15.527257734746776,
+          "torso": 15.533528406360702,
+          "upper": 0.0,
+          "total": 0.006270671613926027,
+          "fraction": 1.000403849264374,
+          "opposed": true
+        },
+        "after": {
+          "first": 3490,
+          "last": 7200,
+          "count": 3711,
+          "geometry": [
+            0.0,
+            18.86670103929954,
+            0.0,
+            -0.7357017831947344,
+            0.0,
+            1.1936750579255133,
+            0.0,
+            -19.39899729023235,
+            0.0,
+            0.07105071471050876
+          ],
+          "distal": -18.869973300791063,
+          "torso": 18.86670103929954,
+          "upper": 0.0,
+          "total": -0.003272261491525222,
+          "fraction": 0.9998265889707757,
+          "opposed": true
+        },
+        "whole": {
+          "first": 1,
+          "last": 7200,
+          "count": 7200,
+          "geometry": [
+            0.0,
+            34.40022944566024,
+            0.0,
+            -6.343837077620453,
+            0.0,
+            1.1936750579255133,
+            0.0,
+            -29.31811973055341,
+            0.0,
+            0.07105071471050876
+          ],
+          "distal": -34.39723103553784,
+          "torso": 34.40022944566024,
+          "upper": 0.0,
+          "total": 0.002998410122397141,
+          "fraction": 1.0000871701015497,
+          "opposed": true
+        }
+      },
+      {
+        "cell": 9,
+        "cell_id": "righting_body_00_condition_0_start_1_candidate_04",
+        "body": 0,
+        "start": 1,
+        "policy": 4,
+        "peak": 6210,
+        "rotation_deg": 19.162491408484815,
+        "roll_offset_rad": 0.33432412499192615,
+        "peak_roll_rate": -0.0036239586770534515,
+        "first_inverted_crossing": 46,
+        "torso_load": 19,
+        "distal_load": 626,
+        "feet": [
+          7
+        ],
+        "delay": 607,
+        "first_load": {
+          "first": 626,
+          "last": 655,
+          "count": 30,
+          "geometry": [
+            0.0,
+            0.19443596670835223,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -0.208469370944125,
+            0.0,
+            0.0
+          ],
+          "distal": -0.208469370944125,
+          "torso": 0.19443596670835223,
+          "upper": 0.0,
+          "total": -0.014033404235772762,
+          "fraction": 0.9326836159565423,
+          "opposed": true
+        },
+        "before": {
+          "first": 1,
+          "last": 625,
+          "count": 625,
+          "geometry": [
+            0.0,
+            0.017540202580025414,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "distal": 0.0,
+          "torso": 0.017540202580025414,
+          "upper": 0.0,
+          "total": 0.017540202580025414,
+          "fraction": null,
+          "opposed": false
+        },
+        "peak_window": {
+          "first": 1,
+          "last": 6210,
+          "count": 6210,
+          "geometry": [
+            0.0,
+            23.584128450839586,
+            0.0,
+            -2.9530897423081326,
+            0.0,
+            2.457587489397523,
+            0.0,
+            -23.097752004235552,
+            0.0,
+            0.0
+          ],
+          "distal": -23.59325425714616,
+          "torso": 23.584128450839586,
+          "upper": 0.0,
+          "total": -0.009125806306575779,
+          "fraction": 0.999613202731293,
+          "opposed": true
+        },
+        "after": {
+          "first": 6211,
+          "last": 7200,
+          "count": 990,
+          "geometry": [
+            0.0,
+            5.075673244936715,
+            0.0,
+            -1.0523950617151028,
+            0.0,
+            0.0,
+            0.0,
+            -4.071249906370224,
+            0.0,
+            0.0
+          ],
+          "distal": -5.123644968085327,
+          "torso": 5.075673244936715,
+          "upper": 0.0,
+          "total": -0.04797172314861231,
+          "fraction": 0.990637188281502,
+          "opposed": true
+        },
+        "whole": {
+          "first": 1,
+          "last": 7200,
+          "count": 7200,
+          "geometry": [
+            0.0,
+            28.6598016957763,
+            0.0,
+            -4.005484804023236,
+            0.0,
+            2.457587489397523,
+            0.0,
+            -27.169001910605775,
+            0.0,
+            0.0
+          ],
+          "distal": -28.716899225231487,
+          "torso": 28.6598016957763,
+          "upper": 0.0,
+          "total": -0.0570975294551892,
+          "fraction": 0.9980117097947323,
+          "opposed": true
+        }
+      },
+      {
+        "cell": 13,
+        "cell_id": "righting_body_01_condition_0_start_0_candidate_03",
+        "body": 1,
+        "start": 0,
+        "policy": 3,
+        "peak": 3590,
+        "rotation_deg": 21.381522066229856,
+        "roll_offset_rad": 0.3727445694533794,
+        "peak_roll_rate": -0.10421903431415558,
+        "first_inverted_crossing": 47,
+        "torso_load": 19,
+        "distal_load": 503,
+        "feet": [
+          3
+        ],
+        "delay": 484,
+        "first_load": {
+          "first": 503,
+          "last": 532,
+          "count": 30,
+          "geometry": [
+            0.0,
+            0.1729097797456148,
+            0.0,
+            -0.25041466665256545,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "distal": -0.25041466665256545,
+          "torso": 0.1729097797456148,
+          "upper": 0.0,
+          "total": -0.07750488690695065,
+          "fraction": 0.6904938199387347,
+          "opposed": true
+        },
+        "before": {
+          "first": 1,
+          "last": 502,
+          "count": 502,
+          "geometry": [
+            0.0,
+            0.04279191345569144,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "distal": 0.0,
+          "torso": 0.04279191345569144,
+          "upper": 0.0,
+          "total": 0.04279191345569144,
+          "fraction": null,
+          "opposed": false
+        },
+        "peak_window": {
+          "first": 1,
+          "last": 3590,
+          "count": 3590,
+          "geometry": [
+            0.0,
+            17.3730418024385,
+            0.0,
+            -4.779665102294235,
+            0.0,
+            1.3153431488155898,
+            0.0,
+            -13.914514933762788,
+            0.0,
+            0.0
+          ],
+          "distal": -17.378836887241434,
+          "torso": 17.3730418024385,
+          "upper": 0.0,
+          "total": -0.005795084802933337,
+          "fraction": 0.999666543575929,
+          "opposed": true
+        },
+        "after": {
+          "first": 3591,
+          "last": 7200,
+          "count": 3610,
+          "geometry": [
+            0.0,
+            19.649832053219118,
+            0.0,
+            -9.28251959563788,
+            0.0,
+            0.0,
+            0.0,
+            -10.366938952151946,
+            0.0,
+            0.0
+          ],
+          "distal": -19.649458547789827,
+          "torso": 19.649832053219118,
+          "upper": 0.0,
+          "total": 0.0003735054292928197,
+          "fraction": 1.0000190084336615,
+          "opposed": true
+        },
+        "whole": {
+          "first": 1,
+          "last": 7200,
+          "count": 7200,
+          "geometry": [
+            0.0,
+            37.022873855657615,
+            0.0,
+            -14.062184697932114,
+            0.0,
+            1.3153431488155898,
+            0.0,
+            -24.281453885914733,
+            0.0,
+            0.0
+          ],
+          "distal": -37.028295435031254,
+          "torso": 37.022873855657615,
+          "upper": 0.0,
+          "total": -0.0054215793736422935,
+          "fraction": 0.9998535827990476,
+          "opposed": true
+        }
+      },
+      {
+        "cell": 14,
+        "cell_id": "righting_body_01_condition_0_start_0_candidate_04",
+        "body": 1,
+        "start": 0,
+        "policy": 4,
+        "peak": 1412,
+        "rotation_deg": 21.283153921848093,
+        "roll_offset_rad": 0.3711869006611566,
+        "peak_roll_rate": -0.010711298324167728,
+        "first_inverted_crossing": 46,
+        "torso_load": 19,
+        "distal_load": 312,
+        "feet": [
+          7
+        ],
+        "delay": 293,
+        "first_load": {
+          "first": 312,
+          "last": 341,
+          "count": 30,
+          "geometry": [
+            0.0,
+            0.2531796454832807,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -0.30936038447017206,
+            0.0,
+            0.0
+          ],
+          "distal": -0.30936038447017206,
+          "torso": 0.2531796454832807,
+          "upper": 0.0,
+          "total": -0.056180738986891354,
+          "fraction": 0.8183971128588114,
+          "opposed": true
+        },
+        "before": {
+          "first": 1,
+          "last": 311,
+          "count": 311,
+          "geometry": [
+            0.0,
+            0.08181554417374667,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "distal": 0.0,
+          "torso": 0.08181554417374667,
+          "upper": 0.0,
+          "total": 0.08181554417374667,
+          "fraction": null,
+          "opposed": false
+        },
+        "peak_window": {
+          "first": 1,
+          "last": 1412,
+          "count": 1412,
+          "geometry": [
+            0.0,
+            6.702287564591289,
+            0.0,
+            -2.4490460572580792,
+            0.0,
+            0.0,
+            0.0,
+            -4.262540776256879,
+            0.0,
+            0.0
+          ],
+          "distal": -6.711586833514958,
+          "torso": 6.702287564591289,
+          "upper": 0.0,
+          "total": -0.009299268923668613,
+          "fraction": 0.99861444556193,
+          "opposed": true
+        },
+        "after": {
+          "first": 1413,
+          "last": 7200,
+          "count": 5788,
+          "geometry": [
+            0.0,
+            26.952940888302233,
+            0.0,
+            -1.837408114870532,
+            0.0,
+            2.3711762456856844,
+            0.0,
+            -27.485512586680617,
+            0.0,
+            0.0
+          ],
+          "distal": -26.951744455865466,
+          "torso": 26.952940888302233,
+          "upper": 0.0,
+          "total": 0.0011964324367690349,
+          "fraction": 1.0000443916511128,
+          "opposed": true
+        },
+        "whole": {
+          "first": 1,
+          "last": 7200,
+          "count": 7200,
+          "geometry": [
+            0.0,
+            33.655228452893525,
+            0.0,
+            -4.286454172128611,
+            0.0,
+            2.3711762456856844,
+            0.0,
+            -31.748053362937497,
+            0.0,
+            0.0
+          ],
+          "distal": -33.66333128938042,
+          "torso": 33.655228452893525,
+          "upper": 0.0,
+          "total": -0.008102836486899356,
+          "fraction": 0.9997592978419978,
+          "opposed": true
+        }
+      },
+      {
+        "cell": 18,
+        "cell_id": "righting_body_01_condition_0_start_1_candidate_03",
+        "body": 1,
+        "start": 1,
+        "policy": 3,
+        "peak": 5727,
+        "rotation_deg": 21.5238943567388,
+        "roll_offset_rad": 0.3756183232486638,
+        "peak_roll_rate": -0.009443824179470539,
+        "first_inverted_crossing": 46,
+        "torso_load": 19,
+        "distal_load": 539,
+        "feet": [
+          3
+        ],
+        "delay": 520,
+        "first_load": {
+          "first": 539,
+          "last": 568,
+          "count": 30,
+          "geometry": [
+            0.0,
+            0.20915244563373608,
+            0.0,
+            -0.2317690586742677,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "distal": -0.2317690586742677,
+          "torso": 0.20915244563373608,
+          "upper": 0.0,
+          "total": -0.022616613040531613,
+          "fraction": 0.9024174617185748,
+          "opposed": true
+        },
+        "before": {
+          "first": 1,
+          "last": 538,
+          "count": 538,
+          "geometry": [
+            0.0,
+            0.01786911055394582,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "distal": 0.0,
+          "torso": 0.01786911055394582,
+          "upper": 0.0,
+          "total": 0.01786911055394582,
+          "fraction": null,
+          "opposed": false
+        },
+        "peak_window": {
+          "first": 1,
+          "last": 5727,
+          "count": 5727,
+          "geometry": [
+            0.0,
+            27.20489383333957,
+            0.0,
+            -14.833648303534217,
+            0.0,
+            0.0,
+            0.0,
+            -12.373888586224234,
+            0.0,
+            0.0
+          ],
+          "distal": -27.20753688975845,
+          "torso": 27.20489383333957,
+          "upper": 0.0,
+          "total": -0.00264305641888285,
+          "fraction": 0.9999028557259854,
+          "opposed": true
+        },
+        "after": {
+          "first": 5728,
+          "last": 7200,
+          "count": 1473,
+          "geometry": [
+            0.0,
+            7.993558607758545,
+            0.0,
+            -4.115649164029234,
+            0.0,
+            0.0,
+            0.0,
+            -3.8501386365310397,
+            0.0,
+            0.0
+          ],
+          "distal": -7.965787800560274,
+          "torso": 7.993558607758545,
+          "upper": 0.0,
+          "total": 0.027770807198271186,
+          "fraction": 1.00348625997749,
+          "opposed": true
+        },
+        "whole": {
+          "first": 1,
+          "last": 7200,
+          "count": 7200,
+          "geometry": [
+            0.0,
+            35.19845244109811,
+            0.0,
+            -18.94929746756345,
+            0.0,
+            0.0,
+            0.0,
+            -16.224027222755275,
+            0.0,
+            0.0
+          ],
+          "distal": -35.17332469031872,
+          "torso": 35.19845244109811,
+          "upper": 0.0,
+          "total": 0.02512775077938656,
+          "fraction": 1.0007143979422084,
+          "opposed": true
+        }
+      },
+      {
+        "cell": 19,
+        "cell_id": "righting_body_01_condition_0_start_1_candidate_04",
+        "body": 1,
+        "start": 1,
+        "policy": 4,
+        "peak": 5420,
+        "rotation_deg": 21.384115090946242,
+        "roll_offset_rad": 0.3731909844392009,
+        "peak_roll_rate": -0.015146994031965733,
+        "first_inverted_crossing": 46,
+        "torso_load": 19,
+        "distal_load": 650,
+        "feet": [
+          7
+        ],
+        "delay": 631,
+        "first_load": {
+          "first": 650,
+          "last": 679,
+          "count": 30,
+          "geometry": [
+            0.0,
+            0.24370321486602292,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -0.279986658589593,
+            0.0,
+            0.0
+          ],
+          "distal": -0.279986658589593,
+          "torso": 0.24370321486602292,
+          "upper": 0.0,
+          "total": -0.036283443723570064,
+          "fraction": 0.8704100977298541,
+          "opposed": true
+        },
+        "before": {
+          "first": 1,
+          "last": 649,
+          "count": 649,
+          "geometry": [
+            0.0,
+            0.062305201388040035,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "distal": 0.0,
+          "torso": 0.062305201388040035,
+          "upper": 0.0,
+          "total": 0.062305201388040035,
+          "fraction": null,
+          "opposed": false
+        },
+        "peak_window": {
+          "first": 1,
+          "last": 5420,
+          "count": 5420,
+          "geometry": [
+            0.0,
+            24.691090277619093,
+            0.0,
+            -7.14868169952902,
+            0.0,
+            1.0511737539700887,
+            0.0,
+            -18.606130449867432,
+            0.0,
+            0.0
+          ],
+          "distal": -24.703638395426363,
+          "torso": 24.691090277619093,
+          "upper": 0.0,
+          "total": -0.012548117807271053,
+          "fraction": 0.9994920538583664,
+          "opposed": true
+        },
+        "after": {
+          "first": 5421,
+          "last": 7200,
+          "count": 1780,
+          "geometry": [
+            0.0,
+            9.742368398834707,
+            0.0,
+            -4.8383966868375845,
+            0.0,
+            0.0,
+            0.0,
+            -4.865421207455173,
+            0.0,
+            0.0
+          ],
+          "distal": -9.703817894292758,
+          "torso": 9.742368398834707,
+          "upper": 0.0,
+          "total": 0.038550504541949415,
+          "fraction": 1.0039727151685958,
+          "opposed": true
+        },
+        "whole": {
+          "first": 1,
+          "last": 7200,
+          "count": 7200,
+          "geometry": [
+            0.0,
+            34.433458676453796,
+            0.0,
+            -11.987078386366605,
+            0.0,
+            1.0511737539700887,
+            0.0,
+            -23.471551657322603,
+            0.0,
+            0.0
+          ],
+          "distal": -34.40745628971912,
+          "torso": 34.433458676453796,
+          "upper": 0.0,
+          "total": 0.026002386734676586,
+          "fraction": 1.000755719531131,
+          "opposed": true
+        }
+      }
+    ],
+    "recount": {
+      "solved": 57600,
+      "contacts": 158825,
+      "groups": {
+        "first_load": {
+          "opposing": 8,
+          "complete": 8,
+          "negative_count": 8,
+          "fraction_range": [
+            0.6335588232301864,
+            0.9336779861308531
+          ]
+        },
+        "peak_window": {
+          "opposing": 8,
+          "complete": 8,
+          "negative_count": 8,
+          "fraction_range": [
+            0.9973571341458493,
+            1.0011264193068068
+          ]
+        },
+        "after": {
+          "opposing": 8,
+          "complete": 8,
+          "negative_count": 8,
+          "fraction_range": [
+            0.9906371882815017,
+            1.0039727151685949
+          ]
+        },
+        "whole": {
+          "opposing": 8,
+          "complete": 8,
+          "negative_count": 8,
+          "fraction_range": [
+            0.9974637258890012,
+            1.0007557195311343
+          ]
+        }
+      },
+      "diagnosis": "first_order",
+      "distal_delays": [
+        465,
+        479,
+        607,
+        814,
+        293,
+        484,
+        520,
+        631
+      ],
+      "crossed": 8
+    },
+    "decision": "All eight loaded the torso first. Foot loading followed 293 to 814 samples later. In the first thirty samples of foot loading the opposing torso impulse was 63.35 to 93.37 percent of the negative distal impulse about world x. Cumulative through each first peak, it was 99.73 to 100.12 percent. This is a signed impulse comparison. Work dissipation and causality remain unidentified.",
+    "next_gate": "Test a fresh first-contact order change with measured initial energy. Use moving controls for any subsequent test of reaching the pose."
+  }
+}
