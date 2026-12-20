@@ -9,10 +9,11 @@ import creature_prepared_repeat as prepared
 import creature_wider as earlier
 import creature_spread as spread
 import creature_post_worker as pool
+import creature_capture_projection as projection
 from creature_spread import Batch, Cell, HOLD, contact
 
 HERE=Path(__file__).resolve().parent
-ROUTE="creature_wider_repeat_route_v1.json"
+ROUTE="creature_wider_repeat_route_v2.json"
 PRIOR="creature_wider_native_result_v1.json"
 TILTS=(1.225,-1.225)
 START=[1.45,0.]*2+[-1.45,0.]*2
@@ -20,18 +21,18 @@ RULE=json.loads(r'''{"schema_version":"locolemotion_wider_support_confirmation_v
 ROLES=tuple(RULE["roles"])
 GATES=[*prepared.GATES,("wider","test_creature_wider",12),
        ("synthetic-schedule","test_creature_gate_schedule",11),("paired-replay","test_creature_post_worker",18),
-       ("wider-repeat","test_creature_wider_repeat",21)]
+       ("wider-repeat","test_creature_wider_repeat",21),projection.TEST]
 
 
 def file(role):
     require(role in ROLES,"Wider repeat role")
-    return "creature_wider_repeat_"+role+"_v1.json"
+    return "creature_wider_repeat_"+role+"_v2.json"
 
 
 def dependencies():
     names=("creature_wider_repeat.py","test_creature_wider_repeat.py","test_creature_post_worker.py",
            PRIOR,*[file(k) for k in ROLES])
-    return [HERE/name for name in names]+earlier.dependencies()+prepared.dependencies()+[
+    return [HERE/name for name in names]+projection.packages()+earlier.dependencies()+prepared.dependencies()+[
         pool.PROGRAM,pool.PROTOCOL,pool.BASIS,pool.DISTAL_PLAN,pool.DISTAL_BASIS]
 
 
@@ -55,7 +56,7 @@ def validates_capture(c):
     require(not any(k in c for k in ("distal_reactions","distal_rule","wider_reactions","wider_rule","spread_rule","contact_reactions","schedule_reactions",
             "spread_reactions","repeat_reactions","repeat_rule","stand_rule","entry_rule","response_search",
             "compact_capture","trajectory_screen","selection"))
-            and c["study"]=="wider_repeat_v1" and pool.check_contract(c) and c["campaign_id"]+".json"==file(role)
+            and c["study"]=="wider_repeat_v1" and projection.check(c) and c["campaign_id"]+".json"==file(role)
             and c["wider_repeat_rule"]==RULE and c["wider_repeat_reactions"]==contact.POLICY and c["seed"]==1061229
             and c["mode"]==("route_ghost" if route else "development_discovery")
             and c["capture_mode"]=="full" and c["outer_steps"]==(HOLD+2 if route else 1440)
@@ -66,6 +67,7 @@ def validates_capture(c):
 
 
 def validate(c):
+    projection.validate(c)
     validates_capture(c)
     p=HERE/PRIOR
     r=json.loads(p.read_bytes())

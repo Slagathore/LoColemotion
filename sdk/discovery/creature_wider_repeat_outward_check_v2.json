@@ -1,0 +1,452 @@
+{
+  "schema_version": "locolemotion_creature_native_v1",
+  "campaign_id": "creature_wider_repeat_outward_check_v2",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "mujoco_warp",
+    "authority_mode": "development_discovery",
+    "question_class": "finite decision"
+  },
+  "mode": "development_discovery",
+  "purpose": "Confirm the delayed extension lead for twelve seconds at both signs with a fresh outward_check rate",
+  "controller_component": {
+    "path": "sdk/discovery/creature_batch_component_v1.json",
+    "sha256": "48641c186f4e33e3386f71d24af522309d567ae2cbdd49fa30c26deb7835bdbc"
+  },
+  "core_sha256": "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99",
+  "baseline_core_sha256": "5fafe9a27578e4fbd642d7dd83599ff221853b095ab628e54a9c4f1e09d5f977",
+  "runtime": {
+    "mujoco": "3.11.0",
+    "mujoco-warp": "3.11.0",
+    "warp-lang": "1.16.0",
+    "numpy": "2.4.6"
+  },
+  "device": "cuda:0",
+  "seed": 1061229,
+  "outer_steps": 1440,
+  "internal_steps_per_outer": 5,
+  "timestep_s": 0.0016666666666666668,
+  "naconmax_per_world": 64,
+  "njmax": 128,
+  "njmax_nnz": 1792,
+  "nvmax": 14,
+  "cpu_warning_count": 7,
+  "capture_mode": "full",
+  "native_reads_reduced": true,
+  "maximum_trace_bytes_per_stream": 268435456,
+  "minimum_free_storage_bytes": 34359738368,
+  "maximum_worker_wall_seconds": 3600,
+  "maximum_reader_wall_seconds": 3600,
+  "coverage": [
+    "three exposed leads and a separate repeated body",
+    "nominal effectiveness",
+    "both roll signs and signed release",
+    "full 600 Hz reactions and joint history",
+    "all three arms on identical prepared poses"
+  ],
+  "not_covered": [
+    "inversion to entry",
+    "acquisition from mild pose",
+    "unseen geometry",
+    "Studio",
+    "transfer"
+  ],
+  "physical_acceptance_authority": false,
+  "release_authority": false,
+  "equivalence_authority": false,
+  "training_data_authority": false,
+  "safety_controls": [
+    {
+      "name": "measurement",
+      "module": "test_actuation_measurement",
+      "count": 7
+    },
+    {
+      "name": "quadruped",
+      "module": "test_gpu_quadruped_probe",
+      "count": 10
+    },
+    {
+      "name": "portable",
+      "module": "test_portable_search",
+      "count": 11
+    },
+    {
+      "name": "host-batch",
+      "module": "test_portable_batch",
+      "count": 7
+    },
+    {
+      "name": "graph-execution",
+      "module": "test_gpu_batch_execution",
+      "count": 7
+    },
+    {
+      "name": "motor-task",
+      "module": "test_motor_effectiveness_task",
+      "count": 7
+    },
+    {
+      "name": "motor-route",
+      "module": "test_gpu_motor_effectiveness",
+      "count": 5
+    },
+    {
+      "name": "stage-lifecycle",
+      "module": "test_contained_stage_owner_v2",
+      "count": 17
+    },
+    {
+      "name": "containment",
+      "module": "test_contact_sequence_containment_v2",
+      "count": 1
+    },
+    {
+      "name": "provider",
+      "module": "adaptation_provider.test_conformance",
+      "count": 2
+    },
+    {
+      "name": "creature-controller",
+      "module": "test_creature_batch",
+      "count": 14
+    },
+    {
+      "name": "creature-native",
+      "module": "test_creature_native",
+      "count": 22
+    },
+    {
+      "name": "creature-readback",
+      "module": "test_creature_readback",
+      "count": 12
+    },
+    {
+      "name": "creature-righting",
+      "module": "test_creature_righting",
+      "count": 12
+    },
+    {
+      "name": "creature-contact-reactions",
+      "module": "test_creature_contact_reactions",
+      "count": 8
+    },
+    {
+      "name": "comparison",
+      "module": "test_creature_comparison",
+      "count": 11
+    },
+    {
+      "name": "stand-map",
+      "module": "test_creature_stand",
+      "count": 10
+    },
+    {
+      "name": "spread",
+      "module": "test_creature_spread",
+      "count": 17
+    },
+    {
+      "name": "prepared-repeat",
+      "module": "test_creature_prepared_repeat",
+      "count": 16
+    },
+    {
+      "name": "wider",
+      "module": "test_creature_wider",
+      "count": 12
+    },
+    {
+      "name": "synthetic-schedule",
+      "module": "test_creature_gate_schedule",
+      "count": 11
+    },
+    {
+      "name": "paired-replay",
+      "module": "test_creature_post_worker",
+      "count": 18
+    },
+    {
+      "name": "wider-repeat",
+      "module": "test_creature_wider_repeat",
+      "count": 21
+    },
+    {
+      "name": "capture-projection",
+      "module": "test_creature_capture_projection",
+      "count": 20
+    },
+    {
+      "name": "owner-intervals",
+      "module": "test_creature_admission",
+      "count": 14
+    }
+  ],
+  "batch_partition": "body_shape",
+  "production_entrypoints": [
+    "sdk/discovery/run_creature_native.py",
+    "sdk/discovery/creature_native.py",
+    "sdk/discovery/creature_righting.py",
+    "sdk/discovery/creature_comparison.py",
+    "sdk/discovery/creature_stand.py",
+    "sdk/discovery/creature_spread.py",
+    "sdk/discovery/creature_contact_reactions.py",
+    "sdk/discovery/creature_wider_repeat.py",
+    "sdk/discovery/creature_capture_projection.py"
+  ],
+  "maximum_worlds_per_batch": 3,
+  "righting_spec": {
+    "schema_version": "locolemotion_creature_righting_population_v1",
+    "descriptors": [
+      {
+        "schema_version": "sporespore_bounded_quadruped_descriptor_v1",
+        "morphology_id": "contact_envelope_corner_000",
+        "torso_length_scale": 0.9,
+        "torso_width_scale": 0.9,
+        "upper_length_fraction": 0.48,
+        "hip_span_scale": 0.9,
+        "foot_radius_scale": 0.9,
+        "front_limb_mass_scale": 0.9
+      }
+    ],
+    "profiles": [
+      {
+        "half_period_steps": 120,
+        "position_gain_s_inv": 6.0,
+        "maximum_speed_rad_s": 2.5,
+        "maximum_slew_rad_s_per_step": 0.1,
+        "id": "zero_velocity_brake",
+        "mode": "zero_velocity_brake",
+        "pose_a": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pose_b": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "half_period_steps": 24,
+        "position_gain_s_inv": 6.0,
+        "maximum_speed_rad_s": 2.5,
+        "maximum_slew_rad_s_per_step": 0.1,
+        "id": "neutral_position_gain_6",
+        "mode": "rock",
+        "pose_a": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pose_b": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "half_period_steps": 72,
+        "position_gain_s_inv": 6.0,
+        "maximum_speed_rad_s": 2.5,
+        "maximum_slew_rad_s_per_step": 0.1,
+        "id": "spread_then_extend",
+        "mode": "rock",
+        "pose_a": [
+          0.75,
+          0.0,
+          0.75,
+          0.0,
+          -0.75,
+          0.0,
+          -0.75,
+          0.0
+        ],
+        "pose_b": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "conditions": [
+      {
+        "id": "nominal",
+        "motor_effectiveness": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    ],
+    "starts": [
+      {
+        "id": "tilted_0",
+        "roll_rad": 1.225
+      },
+      {
+        "id": "tilted_1",
+        "roll_rad": -1.225
+      }
+    ]
+  },
+  "righting_selection": {
+    "minimum_upright_dot": 0.95,
+    "minimum_height_ratio": 0.75,
+    "maximum_angular_speed_rad_s": 0.5,
+    "required_terminal_dwell_steps": 300,
+    "maximum_joint_limit_violation_steps": 0,
+    "shortlist_per_body_condition": 2,
+    "minimum_mean_pose_distance": 0.15
+  },
+  "covered_code_path_risks": [
+    "grouped reaction capture and independent decoding",
+    "atomic one-way release",
+    "resolved fresh roll, rate and pose",
+    "brake and immediate controls",
+    "original dwell and joint gates"
+  ],
+  "study": "wider_repeat_v1",
+  "readback": {
+    "mode": "shared_snapshot",
+    "reference_check": false
+  },
+  "predecessor": {
+    "path": "sdk/discovery/creature_wider_native_result_v1.json",
+    "sha256": "dd13c1f8ef23121a5a76d2a6f06eba8a227ff4e1c3a5d82e3e15bf4f635b57d0"
+  },
+  "decision": {
+    "schema_version": "locolemotion_wider_support_confirmation_v1",
+    "ledger_scope": {
+      "subsystem": "discovery",
+      "engine_scope": "mujoco_warp",
+      "authority_mode": "development_discovery",
+      "question_class": "finite decision"
+    },
+    "question": "At 1.225 rad, which of the three prepared delayed leads repeat at twelve seconds under both directions of angular motion? Does repeating the sole discordant body at identical inputs change the verdict?",
+    "seed": 1061229,
+    "release_abs_rad": 1.225,
+    "initial_speed_rad_s": 0.25,
+    "clearance_m": 0.005,
+    "reference_roll_rad": 1.2,
+    "candidates": [
+      "brake",
+      "immediate_neutral",
+      "delayed"
+    ],
+    "split": "All three wider leads with unchanged controller targets. Starts with front and rear hip angles of +1.45 and -1.45 rad and zero knees, inside the 1.60 rad limits but beyond the 1.44 rad normalized target bound. Keep 5 mm initial clearance. Vary absolute roll from 1.20 to 1.225 rad. Cross both roll signs with inward and outward rates of 0.25 rad/s. No fitting to this panel or repeats. Retain braking, immediate and delayed controllers and their 1.20 rad target limits for the spread phase.",
+    "unit": "One body and controller. Require all four signed starts with at least 300 consecutive terminal upright samples and no joint limit violation across the full episode. Report individual and all-four outcomes and first losses independently. No recovery inference from initial stance.",
+    "priority": "Require at least two all-four gains over immediate extension, zero paired losses and no new crossing on a successful precursor for continued use as a target posture. Credit each exact repeat separately. Require all three to say the whole lead reproduced. Report the same comparisons against braking and report every nonconfirmation. Do not move thresholds on an inconclusive result.",
+    "budget": "Six fresh route worlds on the first body at 74 intervals covering both roll signs and both rate directions. Then 18 inward and 18 outward, then 6 outward and 6 inward checks, each 1440 intervals. One controller decision per 1/120 s, five solver steps with complete reaction capture. Three worlds per batch and 256 MiB per stream. One route on the unchanged freeze, one exclusive owner per group. Two disjoint reader jobs and serial reference on the route, complete independent reconstruction.",
+    "stop": "Require preflight, route, complete replay and all 36 main and twelve repeat results. Stop dependents on invalid start, changed bindings, missing or extra cells, budget overrun, cleanup failure, telemetry gap, nonfinite or disagreeing readback. Keep failures at the original threshold. No adoption, fitting, held-out, robustness or recovery claim.",
+    "authority": "Partial prepared starts only. No credit for reaching this posture.",
+    "start_abs_hip_rad": 1.45,
+    "controller_goal_abs_hip_rad": 1.2,
+    "roles": [
+      "route",
+      "inward",
+      "outward",
+      "outward_check",
+      "inward_check"
+    ],
+    "replicate": "Repeat both signs, both rates and the three identical policies on the second body alone. It is the only body whose immediate and delayed four-second grades disagreed. Preserve identical local slot, engine input words, shape, controller profiles and clock. Use fresh independent simulations in reverse rate order. Compare first mismatched solved state, action, joint force and support, first command and state equality, first violation, dwell, worst margin and terminal grade. Archive each discrepancy, including ones after early agreement. Require matched first states, actuator settings and commands. Subsequent differences are measured outcomes.",
+    "consistency": "Grade the original twelve starts per arm first. Evaluate all twelve extra episodes separately. The second body only supports a repeated success for a policy if all four primary starts and both signed starts at each rate in the checks pass. No denominator change, cherry-picking or counting repeats as bodies. Report whether any eligibility flips and any whole-body verdict changes. Withhold priority on any changed eligibility in any repeated arm or any extra delayed violation. Keep the original priority, whole lead and discordance fields regardless. This is a diagnostic of finite replay variation, never a causal estimate.",
+    "source_commit": "6f25a44bcfde29ee91051512fead48864c33ae35"
+  },
+  "post_worker": {
+    "width": 2,
+    "assignment": "alternating_complete_batches",
+    "serial_reference": false,
+    "protocol_sha256": "96f6fed40817c22f0387daac2b53ca350e591b602032c164a9b21fadf4a65ab1",
+    "evidence_sha256": "f47fdfde84c0478e20b4270e12e8184ed9206f23016f8562e87e936b2b5214a7"
+  },
+  "admission": {
+    "width": 2,
+    "basis": {
+      "path": "sdk/discovery/creature_gate_schedule_result_v2.json",
+      "sha256": "66f6908f59fd8b0516309d47c2922725ec535fd3a025b3ce4172bda961c00e24"
+    }
+  },
+  "wider_repeat_rule": {
+    "schema_version": "locolemotion_wider_support_confirmation_v1",
+    "ledger_scope": {
+      "subsystem": "discovery",
+      "engine_scope": "mujoco_warp",
+      "authority_mode": "development_discovery",
+      "question_class": "finite decision"
+    },
+    "question": "At 1.225 rad, which of the three prepared delayed leads repeat at twelve seconds under both directions of angular motion? Does repeating the sole discordant body at identical inputs change the verdict?",
+    "seed": 1061229,
+    "release_abs_rad": 1.225,
+    "initial_speed_rad_s": 0.25,
+    "clearance_m": 0.005,
+    "reference_roll_rad": 1.2,
+    "candidates": [
+      "brake",
+      "immediate_neutral",
+      "delayed"
+    ],
+    "split": "All three wider leads with unchanged controller targets. Starts with front and rear hip angles of +1.45 and -1.45 rad and zero knees, inside the 1.60 rad limits but beyond the 1.44 rad normalized target bound. Keep 5 mm initial clearance. Vary absolute roll from 1.20 to 1.225 rad. Cross both roll signs with inward and outward rates of 0.25 rad/s. No fitting to this panel or repeats. Retain braking, immediate and delayed controllers and their 1.20 rad target limits for the spread phase.",
+    "unit": "One body and controller. Require all four signed starts with at least 300 consecutive terminal upright samples and no joint limit violation across the full episode. Report individual and all-four outcomes and first losses independently. No recovery inference from initial stance.",
+    "priority": "Require at least two all-four gains over immediate extension, zero paired losses and no new crossing on a successful precursor for continued use as a target posture. Credit each exact repeat separately. Require all three to say the whole lead reproduced. Report the same comparisons against braking and report every nonconfirmation. Do not move thresholds on an inconclusive result.",
+    "budget": "Six fresh route worlds on the first body at 74 intervals covering both roll signs and both rate directions. Then 18 inward and 18 outward, then 6 outward and 6 inward checks, each 1440 intervals. One controller decision per 1/120 s, five solver steps with complete reaction capture. Three worlds per batch and 256 MiB per stream. One route on the unchanged freeze, one exclusive owner per group. Two disjoint reader jobs and serial reference on the route, complete independent reconstruction.",
+    "stop": "Require preflight, route, complete replay and all 36 main and twelve repeat results. Stop dependents on invalid start, changed bindings, missing or extra cells, budget overrun, cleanup failure, telemetry gap, nonfinite or disagreeing readback. Keep failures at the original threshold. No adoption, fitting, held-out, robustness or recovery claim.",
+    "authority": "Partial prepared starts only. No credit for reaching this posture.",
+    "start_abs_hip_rad": 1.45,
+    "controller_goal_abs_hip_rad": 1.2,
+    "roles": [
+      "route",
+      "inward",
+      "outward",
+      "outward_check",
+      "inward_check"
+    ],
+    "replicate": "Repeat both signs, both rates and the three identical policies on the second body alone. It is the only body whose immediate and delayed four-second grades disagreed. Preserve identical local slot, engine input words, shape, controller profiles and clock. Use fresh independent simulations in reverse rate order. Compare first mismatched solved state, action, joint force and support, first command and state equality, first violation, dwell, worst margin and terminal grade. Archive each discrepancy, including ones after early agreement. Require matched first states, actuator settings and commands. Subsequent differences are measured outcomes.",
+    "consistency": "Grade the original twelve starts per arm first. Evaluate all twelve extra episodes separately. The second body only supports a repeated success for a policy if all four primary starts and both signed starts at each rate in the checks pass. No denominator change, cherry-picking or counting repeats as bodies. Report whether any eligibility flips and any whole-body verdict changes. Withhold priority on any changed eligibility in any repeated arm or any extra delayed violation. Keep the original priority, whole lead and discordance fields regardless. This is a diagnostic of finite replay variation, never a causal estimate.",
+    "source_commit": "6f25a44bcfde29ee91051512fead48864c33ae35"
+  },
+  "wider_repeat_role": "outward_check",
+  "wider_repeat_reactions": {
+    "schema_version": "locolemotion_contact_reactions_v1",
+    "sampling_stage": "completed_step_before_next_prepare",
+    "every_internal_step": true,
+    "coordinate_frame": "mujoco_world_z_up",
+    "ground_geom": 0,
+    "force_on": "geom_1",
+    "decode_float32_ulps": 32,
+    "root_balance_float32_ulps": 128,
+    "controller_input": false,
+    "recovery_authority": false
+  }
+}

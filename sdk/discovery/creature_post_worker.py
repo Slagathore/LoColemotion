@@ -40,7 +40,7 @@ def settings(ghost):
                 protocol_sha256=sha(PROTOCOL), evidence_sha256=sha(BASIS))
 
 
-DISTAL_PLAN = HERE / "creature_post_worker_v2.json"
+DISTAL_PLAN = HERE / "creature_post_worker_v3.json"
 DISTAL_BASIS = HERE / "creature_selector_schedule_native_result_v1.json"
 
 

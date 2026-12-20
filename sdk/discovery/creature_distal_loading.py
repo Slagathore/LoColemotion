@@ -9,12 +9,13 @@ import numpy as np
 from creature_batch import require
 import creature_spread as earlier
 import creature_post_worker as pool
+import creature_capture_projection as projection
 import creature_righting as righting
 from creature_spread import Batch, Cell, HOLD, has_support, contact
 
 HERE=Path(__file__).resolve().parent
 
-ROUTE="creature_distal_loading_route_v1.json"
+ROUTE="creature_distal_loading_route_v2.json"
 PRIOR="creature_opposite_loading_result_v1.json"
 EARLIER=("creature_unilateral_preparation_result_v1.json","creature_knee_preparation_result_v1.json","creature_distal_pivot_limit_result_v1.json",PRIOR)
 RULE=json.loads(r'''{"schema_version":"locolemotion_distal_loading_v1","ledger_scope":{"subsystem":"discovery","engine_scope":"mujoco_warp","authority_mode":"development_discovery","question_class":"development"},"question":"For three projected expansions of the two-leg pivot and a fourth change of contact order near inversion, does the proposed preparation change loaded contact and can delayed extension finish on both signed starts?","mechanism":"At 1.45 rad compare symmetric and downhill-only 1.44 rad hip spreads with straight knees. At pi/2 compare downhill-only spread with straight knees against a longitudinal shank with knee magnitude pi/2 minus 1.44. At 2.10 rad compare that shank against a 0.99 rad knee bend. At pi minus .05 use the opposite bank, keeping the downhill legs neutral and comparing the same two knee angles. Only the first reference has both banks spread. The sign is positive for front and negative for rear. Hold 5 mm initial clearance and zero velocity. Keep brake, immediate neutral and the original 1.20 rad spread command with its unchanged release rule in every pair. Initial pose is the only intervention. All three bodies were exposed before the five-study freeze.","seed":1061227,"angles_rad":[1.45,1.5707963267948966,2.1,3.0915926535897933],"order":["positive_reference","positive_prepared","negative_prepared","negative_reference"],"unit":"Within each angle and each controller, require both roll signs on a body. Grade each transition separately. For delayed extension, prioritize a 12-second perturbed follow-up only for at least two new terminal pairs, no lost pair and no crossing in that prepared arm. Report every other gain, loss and crossing too. Preserve at least 300 consecutive terminal solver samples with the existing upright, height, all four feet, no torso, angular speed and whole-episode joint gates. A placement is never credit for acquiring the pose.","secondary":"The predeclared mechanism is loading before withdrawal. Reproduce the earlier strict clean window starting with the first strictly positive upward foot load. Require all 30 consecutive solved samples loaded, positive vertical lever and positive net roll impulse toward upright including upper and torso loads, no torso contact or crossing through the window. Missing, partial or interrupted windows fail. Prioritize a loading change only for two or more newly paired bodies and no loss for the delayed arm at that angle. Record the same contrasts for brake and immediate neutral regardless of eligibility. Report continuous impulses, first torso and limit crossings, closest tilt and actual support. If loading improves but terminal fails, isolate withdrawal or momentum. Otherwise inspect first load, force direction and loss of support.","budget":"One 12-world route on the first body with four starts and three profiles at 74 intervals. Then four 36-world groups, three profiles, three bodies and four distinct angles in each group at 480 intervals. Each reference and each preparation receives 288 aggregate simulated seconds. One development seed, 120 Hz control, five solver samples per decision, full reactions, width three, per-stream bound 256 MiB. Include full runtime and independent replay in cost.","stop":"Require every synthetic control, exact revision, independent route replay, every episode and all signed comparisons. Any invalid launch, missing data, cleanup failure, changed binding or disagreement blocks dependent interpretation. No tuning or challenge, qualification, cross-engine, reachability, training or release inference.","projection_commit":"6f25a44bcfde29ee91051512fead48864c33ae35","first_support":"At pi minus .05, count first positive vertical load by segment class. Require torso strictly before both other classes in the reference and distal strictly before both others in the preparation for each signed start to count an order change. Keep ties distinct and require all six order changes for the delayed arm to reproduce the projection. Keep this separate from the strict 30-sample and standing rules. Report first-stage center potential from the actual solver mass center and compiled mass with gravity 9.8. The prepared arm starts with more energy. A difference cannot identify the causal effect of contact ordering.","route_scope":"One prepared state at each angle and both roll signs across the four starts. Exercise the opposite and downhill banks, upright handoff command, loads and timing on one exposed body. Synthetic checks cover all eight reference and prepared angle combinations per sign. The route does not compare the variants."}''')
@@ -24,18 +25,18 @@ ANGLES=(1.45,math.pi/2,2.10,math.pi-.05)
 # extension, horizontal shank, full knee bend and both mirrored setups.
 GHOST=(ANGLES[0],-ANGLES[1],ANGLES[2],-ANGLES[3])
 GATES=[*earlier.GATES,("synthetic-schedule","test_creature_gate_schedule",11),("paired-replay","test_creature_post_worker",18),
-       ("distal-loading","test_creature_distal_loading",20)]
+       ("distal-loading","test_creature_distal_loading",20),projection.TEST]
 
 
 def file(role):
     require(role in ROLES,"Distal loading role")
-    return "creature_distal_loading_"+role+"_v1.json"
+    return "creature_distal_loading_"+role+"_v2.json"
 
 
 def dependencies():
     names=("creature_distal_loading.py","test_creature_distal_loading.py",*EARLIER,
            *[file(k) for k in ROLES])
-    return [HERE/name for name in names]+earlier.dependencies()+[
+    return [HERE/name for name in names]+projection.packages()+earlier.dependencies()+[
         pool.PROGRAM,pool.PROTOCOL,pool.BASIS,pool.DISTAL_PLAN,pool.DISTAL_BASIS,
         HERE/"test_creature_post_worker.py"]
 
@@ -72,7 +73,7 @@ def validates_capture(c):
     require(not any(k in c for k in ("wider_reactions","wider_rule","spread_rule","contact_reactions","schedule_reactions",
             "spread_reactions","repeat_reactions","repeat_rule","stand_rule","entry_rule","response_search",
             "compact_capture","trajectory_screen","selection"))
-            and c["study"]=="distal_loading_v1" and pool.check_contract(c) and c["campaign_id"]+".json"==file(role)
+            and c["study"]=="distal_loading_v1" and projection.check(c) and c["campaign_id"]+".json"==file(role)
             and c["distal_rule"]==RULE and c["distal_reactions"]==contact.POLICY and c["seed"]==1061227
             and c["mode"]==("route_ghost" if route else "development_discovery")
             and c["capture_mode"]=="full" and c["outer_steps"]==(HOLD+2 if route else 480)
@@ -84,6 +85,7 @@ def validates_capture(c):
 
 
 def validate(c):
+    projection.validate(c)
     validates_capture(c)
     p=HERE/PRIOR
     require(c["predecessor"]==dict(path="sdk/discovery/"+PRIOR,sha256=hashlib.sha256(p.read_bytes()).hexdigest()),

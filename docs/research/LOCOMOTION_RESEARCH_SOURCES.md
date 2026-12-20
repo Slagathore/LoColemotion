@@ -3983,3 +3983,16 @@ updates its collision list before the physics step. A later response trial
 must identify the sample boundary separately for each engine and leave
 unmeasured loads unknown. These are documentation references. No outside
 source code or data was incorporated.
+
+## Command response boundaries - 2026-12-20
+
+Use the [Godot packed binary64 reader](https://docs.godotengine.org/en/4.7/classes/class_packedbytearray.html#class-packedbytearray-method-decode-double)
+only after verifying packet identity. Keep the [original input rejection](../../sdk/discovery/creature_host_numbers_result_v1.json)
+and the [separate successful check](../../sdk/discovery/creature_host_numbers_result_v2.json).
+[MuJoCo's split-step sequence](https://mujoco.readthedocs.io/en/stable/programming/simulation.html)
+places prepared contacts and the completed solve on different sides of
+command submission. Capture that distinction. The [comparison](../../sdk/discovery/creature_command_route_v1.json)
+keeps the native clocks and measurement limits of the Rapier and Jolt paths.
+Report an unobserved motor load explicitly, even if the configured command
+matches. These references inform the instrumentation. No external assets
+or training inputs enter the comparison.

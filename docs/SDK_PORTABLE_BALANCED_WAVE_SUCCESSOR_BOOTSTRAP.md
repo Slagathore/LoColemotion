@@ -288,13 +288,23 @@ differences within the wider active comparisons. Keep all first events,
 the [runtime display failure](../sdk/discovery/creature_host_numbers_result_v1.json)
 and the [gait transfer panel](../sdk/discovery/creature_gait_transfer_native_result_v1.json).
 
-On the [sixth component](../sdk/discovery/creature_comparison_component_v6.json)
-verify [ingestion](../sdk/discovery/creature_host_numbers_v2.json) before authorizing any
-dependent proposal. Use the new prepared repeat and loading routes on
-unchanged main, with 272 and 243 controls respectively.
-Each requires the same serial and split replay. Preserve all repeated
-inputs, order changes, contact loads and every missed finish. No active
-recovery, engine transfer or trained provider is established.
+The [sixth component](../sdk/discovery/creature_comparison_component_v6.json)
+retained the [failed wider route](../sdk/discovery/creature_batch_scope_interruption_v1.json)
+with all 272 controls and no model construction. Its first reaction
+batch failed the parent-only replay check. The [new freeze](../sdk/discovery/creature_comparison_component_v7.json)
+retains the same scientific designs under fresh campaign names.
+Its routes require 292 and 263 checks respectively, strict input
+projection and identical serial and disjoint audit output. Never use
+a batch as the launch declaration. Keep the 48 long standing episodes
+separate from the 144 short loading episodes and the two short routes.
+
+[Walking](../sdk/discovery/creature_first_stance_native_result_v1.json)
+used both fixed controls, both signs and six exposed body and power
+combinations. No early pulse added a paired walking lead. The [numeric check](../sdk/discovery/creature_host_numbers_result_v2.json)
+preserved the tagged values on both shapes. Require a fresh start and
+eight command updates per host and body in the [motion route](../sdk/discovery/creature_command_route_v1.json).
+No route, numeric result or preparation test demonstrates recovery,
+portability, trained adaptation or release readiness.
 
 The [paired result](../sdk/discovery/creature_restoring_trajectory_native_result_v1.json)
 closes this comparison at a1ab73c4. The 15-world route passed full replay,

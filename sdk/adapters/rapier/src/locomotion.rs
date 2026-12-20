@@ -2968,3 +2968,7 @@ fn run_selected_policy_commissioning_impl(
 #[cfg(test)]
 #[path = "creature_host_caps.rs"]
 mod creature_host_caps;
+
+#[cfg(test)]
+#[path = "development/creature_command_route.rs"]
+mod creature_command_route;

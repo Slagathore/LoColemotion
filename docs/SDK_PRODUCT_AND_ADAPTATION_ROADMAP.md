@@ -9,23 +9,26 @@ earlier decisions stay in the [dated history](SDK_PRODUCT_AND_ADAPTATION_ROADMAP
 
 <a id="current-execution-order---2026-12-19"></a>
 
-**Resume from the [sixth comparison component](../sdk/discovery/creature_comparison_component_v6.json).**
-All ten physical identities on 6f25a44b are consumed. Preserve the
-[invalid numeric trial](../sdk/discovery/creature_host_numbers_result_v1.json),
-the earlier [worker interruption](../sdk/discovery/creature_comparison_interruption_v1.json)
-and both compiler attempts.
+**Resume from the [seventh comparison component](../sdk/discovery/creature_comparison_component_v7.json).**
+Check the [current revision and receipts](#resume-and-close-a-decision).
+On f2ac7292 the [input check](../sdk/discovery/creature_host_numbers_result_v2.json)
+met its bitwise criterion. Run the [two-body motion route](../sdk/discovery/creature_command_route_v1.json)
+on CPU MuJoCo, Rapier and Godot/Jolt under its own owner. Keep failures
+by host, verify every stage and localize the first mismatch before scaling.
 
-[Check ownership, receipts and bindings](#resume-and-close-a-decision).
-First run the [corrected input comparison](../sdk/discovery/creature_host_numbers_v2.json).
-Its result controls only the separate three-engine motion route. For
-[prepared confirmation](../sdk/discovery/creature_wider_repeat_route_v1.json),
-verify the six-world route, run inward then outward, and repeat the second
-body in reverse order. Keep all 48 full episodes out of fitting.
-Next verify the [12-world loading route](../sdk/discovery/creature_distal_loading_route_v1.json)
-before the four 36-world groups. Follow the declared order on unchanged
-main. Both routes require identical serial and split replay on the same
-artifacts. Keep every independent reader and the existing wall limits.
-Finally verify the [pulse route](../sdk/discovery/creature_first_stance_route_v1.json) before the 84 short walking trials. Keep its admission and replay serial.
+The [wider route interruption](../sdk/discovery/creature_batch_scope_interruption_v1.json)
+consumed one identity before any model could load. Retire all ten v1
+standing and loading identities. On the new freeze, verify the
+[six fresh standing starts](../sdk/discovery/creature_wider_repeat_route_v2.json)
+and both route reads before inward, outward, outward check and inward
+check. Keep all 48 full episodes outside fitting. The separate
+[loading route](../sdk/discovery/creature_distal_loading_route_v2.json)
+requires all twelve starts and both reads before the four declared
+groups. Keep main fixed through each receipt and independent reconstruction.
+
+The [short pulse trial](../sdk/discovery/creature_first_stance_native_result_v1.json)
+found no new paired lead. Check actual signed delivery and the first
+loss of right support before changing the intervention.
 
 The [100-body challenge](#100-body-challenge) remains sealed. Neither
 development nor confirmation grants training, adoption or release.
@@ -39,7 +42,7 @@ three engines, how long that takes, and whether experience improves it.
 | Priority | Work to take next | Decision that moves work forward |
 | --- | --- | --- |
 | 1 | [Paired withdrawal and recovery](#paired-withdrawal-and-recovery) | Repeat the wider poses and test the predicted changes in initial loading from tilted and nearly inverted placements. No tested controller has reached these postures from inversion. |
-| 2 | [Throughput and walking](#throughput-and-walking) | Test the first diagonal stance and rear swing with opposite corrections. Preserve both controls. |
+| 2 | [Throughput and walking](#throughput-and-walking) | Check the delivered corrections, first loss of right support and behavior after each pulse ends. |
 | 3 | [Transfer and adaptation](#transfer-and-adaptation) | Find portable behaviors early. Measure selection and memory gains separately against strong controls on fresh bodies. |
 | 4 | [100-body challenge](#100-body-challenge) | Keep the reserved families sealed. Score the frozen system once after readiness checks. |
 
@@ -294,14 +297,14 @@ velocities diverged in all six wider comparisons. Five first differed
 in measured reaction and motion together. On the other, motion differed
 one solve earlier. The internal cause and effect on grades remain unknown.
 
-- [Repeat all three policies](../sdk/discovery/creature_wider_repeat_inward_v1.json)
+- [Repeat all three policies](../sdk/discovery/creature_wider_repeat_inward_v2.json)
   at 1.225 rad with both signs and both rate directions for twelve seconds.
   Keep the prepared 1.45 rad hips and unchanged 1.20 rad goals. The placed
   pose exceeds the 1.44 rad target bound. Require all four primary starts
   per body and at least two gains over immediate neutral, no losses or
   delayed crossing. Repeat both rates on the one discordant body. Any
   eligibility flip there blocks priority. Preserve both readings.
-- Three static projections motivate separate [loaded comparisons](../sdk/discovery/creature_distal_loading_positive_reference_v1.json).
+- Three static projections motivate separate [loaded comparisons](../sdk/discovery/creature_distal_loading_positive_reference_v2.json).
   [Straighten the uphill hips](../sdk/discovery/creature_unilateral_preparation_result_v1.json)
   at 1.45 rad, [align the downhill shanks](../sdk/discovery/creature_knee_preparation_result_v1.json)
   at side lying and [bend the knees](../sdk/discovery/creature_distal_pivot_limit_result_v1.json)
@@ -315,6 +318,16 @@ one solve earlier. The internal cause and effect on grades remain unknown.
   a 31.73 to 43.12 degree gap under the stated pure-roll assumptions.
   Dynamic transitions, other supports and acquiring these poses remain
   open. Confirm leads on fresh perturbed starts before any stronger claim.
+
+The original [failed route](../sdk/discovery/creature_batch_scope_interruption_v1.json)
+passed 272 synthetic checks. Its parent grouped cells by body shape.
+The first group selected its capture streams as a single batch and hit
+a parent-only validation rule. No native model was constructed. Both
+independent checks found the mismatch on 18 standing and 52 loading
+groups. The [successor](../sdk/discovery/creature_post_worker_v3.json)
+adds checks for all 70 groups. Only a complete parent can admit replay.
+A group must match the three assigned records in full, including signed
+zeros and order. The evaluator and original populations remain fixed.
 
 **Recovery successor.** Use hierarchical ANYmal recovery and reverse
 curriculum to map the states from which standing can finish. Measure support
@@ -580,13 +593,27 @@ The lateral component was larger. No eighteen-sample run of right
 absence or rear-left hip capping had ended. At 0.60 rad, right
 absence had already met the run length before either hip marker.
 
-Test the [early pulses](../sdk/discovery/creature_first_stance_design_v1.json).
-Replace two diagonal hip corrections or the rear-left knee correction
-for the first sixty intervals. Test both directions and keep both 27
-controls. Each family gets 57.6 simulated seconds. Measure tilt at
-0.50 s, peak through 0.90 s, marker order and paired coverage. Keep
-the six criteria. The short screen requires a fresh twelve-second
-confirmation for every lead.
+The [repeat reconstruction](../sdk/discovery/creature_gait_origin_result_v1.json)
+checked both full streams for all twelve profile 27 comparisons. Motion
+first differed at the second solve in all twelve, coincident with the first
+reported foot contact. The ordered contact packets still matched across
+both worlds of each batch. Actuator and joint force first differed on
+solve three or four. Commands first differed on solve six. No grade
+changed. Contact membership leaves normal load and internal solve order
+unobserved.
+
+The [pulse trial](../sdk/discovery/creature_first_stance_native_result_v1.json)
+replaced the correction for sixty intervals on either the diagonal hips
+or the left hind knee. Test time was 57.6 simulated seconds per two-sign
+pulse family. Across 84 episodes, 52 passed the short screen. All 32
+misses exceeded the tilt bound and contacted the torso. Twenty-one also
+missed height. No pulse added a pair. The positive diagonal lost nominal
+body 2 and weak 19. The negative knee pulse lowered both tilt measures
+against both controls and its opposite on three of four weak starts.
+It missed on body 2, start zero. No pulse met the four-start rule.
+Inspect delivered corrections and the first loss of right support,
+including the return to 27 at interval 60. Keep the six walking gates
+and fresh twelve-second confirmation for any future lead.
 
 1. Compare the [eight-coefficient correction](../sdk/discovery/creature_batch.py) with a separately
    versioned scheduler inspired by Walk These Ways. A multiplicative
@@ -648,11 +675,16 @@ confirmation for every lead.
   completed both children. Its runtime check expected a period before
   stable in the display name and stopped on the official hyphenated form.
   No scientific grade was issued. Preserve the decimal and tagged results.
-  [Check the same packets again](../sdk/discovery/creature_host_numbers_v2.json)
-  using the structured release fields, full revision, display name,
-  executable hashes and startup banner. Require the original six misses
-  and exact preservation of all numeric inputs in the tagged arm before
-  even a separate command route. That route still needs a new freeze.
+  The [corrected check](../sdk/discovery/creature_host_numbers_result_v2.json)
+  reproduced all six decimal losses. Decimal changed 156 of 1,602
+  numeric values, including 26 targets. One difference survived
+  conversion to binary32. The tagged arm preserved every value and all
+  sixteen limits. No engine stepped. The [motion route](../sdk/discovery/creature_command_route_v1.json)
+  uses the same eight command frames per body. Recheck the starting
+  pose, actuator signs, clocks, actual motion, joint crossings and the
+  engine-specific observation stage. MuJoCo retains five force samples
+  per interval. Rapier exposes the last substep impulse here. Godot
+  exposes configured limits. Keep unmeasured loads unknown.
 
 - **Tier 2.** Use only explicitly admitted data and the
   [training pipeline](../sdk/adaptation_provider/tier2_architecture_v1.json).
