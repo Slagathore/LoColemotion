@@ -5,17 +5,38 @@ self-correcting locomotion in the SDK and live Studio. Detailed experiments
 stay in their result records and the [portable lineage](SDK_PORTABLE_BALANCED_WAVE_SUCCESSOR_BOOTSTRAP.md);
 earlier decisions stay in the [dated history](SDK_PRODUCT_AND_ADAPTATION_ROADMAP_HISTORY_2026-11-01.md).
 
-## Current execution order - 2026-11-14
+## Current execution order - 2026-12-18
 
-**Search many actual bodies and controller trajectories cheaply, then apply
-fresh full-capture scrutiny to useful, diverse leads.** None of the thirteen
-feedback leads passes both fresh starts. The retained diagnosis now locates
-all twenty first joint crossings during zero-target withdrawal. The
-[paired trajectory component](../sdk/discovery/creature_restoring_trajectory_component_v1.json)
-now passes all 291 controls and the 528-world zero-world preflight. Next: its
-small full-capture native route, then broad paired discovery on the same freeze.
+**First action on resume.** Reconcile the [paired trajectory component](../sdk/discovery/creature_restoring_trajectory_component_v1.json)
+with the live checkout and retained owner receipts using [Resume and close a decision](#resume-and-close-a-decision).
+At the last published checkpoint (2026-11-14), 291 controls and the
+528-world preflight passed with **zero native worlds**. Unless newer evidence
+changes that state, the next physical action is the [15-world route](#paired-withdrawal-and-recovery).
+The research plan below changes no result, campaign, threshold or authority.
 
-| Current evidence | Verified result and boundary |
+The product question is how often a developer can supply a new supported
+body and obtain useful, unassisted, command-following walking across all
+three engines, how long that takes, and whether experience improves it.
+
+| Priority | Work to take next | Decision that moves work forward |
+| --- | --- | --- |
+| 1 | [Paired withdrawal and recovery](#paired-withdrawal-and-recovery) | Close the route and paired comparison on one freeze. Confirm leads or identify the next failure mechanism. Keep the live handoff open until demonstrated. |
+| 2 | [Throughput and walking](#throughput-and-walking) | Profile the existing loop, isolate the limb-mass lead and test whether gait timing adds useful behavior at equal cost. |
+| 3 | [Transfer and adaptation](#transfer-and-adaptation) | Find portable behaviors early. Measure selection and memory gains separately against strong controls on fresh bodies. |
+| 4 | [100-body challenge](#100-body-challenge) | Reserve the evaluation population before development sampling or fitting. Score the frozen system once after readiness checks. |
+
+After closing the paired comparison, pursue the smallest informative recovery
+successor and advance walking independently. A recovery failure does not
+block gait research. A walking success cannot close recovery. Serialize
+physical work through the shared owner. When a dependency is unavailable,
+continue independent analysis, declarations or tests outside any active
+freeze. Never substitute that work for the blocked gate.
+
+<a id="current-execution-order---2026-11-14"></a>
+
+## Retained evidence at the November checkpoint
+
+| Retained evidence | Verified result and boundary |
 | --- | --- |
 | [Walking confirmation](../sdk/discovery/creature_confirmation_native_result_v1.json) | 284 fresh twelve-second worlds; 221 eligible, 63 failed. Both-start groups: baseline 30/48, frozen choice 33/48, fixed profile 27 36/48. Both declared choice comparisons fail; no learned Tier 2 |
 | [Recovery cohorts](../sdk/discovery/creature_support_sharing_native_result_v1.json) | The earlier thirteen complete cohorts retain 2,896 valid recovery failures. The later [torque-map v2 search](../sdk/discovery/creature_torque_map_native_failure_v2.json) is separately retained: all 126 completed new-controller worlds lose to fresh references; five joint-violation worlds |
@@ -26,31 +47,286 @@ small full-capture native route, then broad paired discovery on the same freeze.
 | [Studio handoff](../sdk/explorer/studio/live_handoff_native_failure_v2.json) | Fresh measured entry and 240 passive intervals replay. The inverted body times out without active recovery or resumed walking |
 | [Studio startup comparison](../sdk/explorer/studio/startup_native_runtime_result_v1.json) | Four fresh ABBA worlds: original 18.440/18.452 seconds, compiled 17.634/17.620. All 360 frames and 118 full controller rows match. Reductions 4.37%/4.51%, mean 4.44%, miss the frozen 5% threshold. Original default remains active; no further startup tuning grid |
 
-1. **Run paired trajectory discovery from the prospective freeze.**
-   The [component](../sdk/discovery/creature_restoring_trajectory_component_v1.json)
-   passes 291 controls, including 24 new controls, with zero worlds opened.
-   First run the fifteen-world, two-interval full-capture route to verify both
-   withdrawals and phase-state continuity. Then compare zero velocity with
-   bounded inward repositioning across 48 staged trajectories, 24 bodies and
-   both starting signs: 384 candidate and 144 fresh reference episodes, six
-   seconds each, in batches of at most four. The shared compact reader retains
-   response decisions and all native outcome samples. Useful joint-clean leads
-   still require fresh twelve-second full-capture confirmation. Preserve the
-   original criteria and all failures; the proposed remedy remains unproved.
+## Resume and close a decision
 
-2. **Complete the Studio recovery handoff with a useful controller.** Preserve
-   fresh observations, body identity, motor ownership, native clocks and
-   measured work. The required run is walking, fall, active recovery, completed
-   recovery, then 120 resumed walking steps on the same body. No pose reset,
-   invented history or relaxed entry/joint-limit gate is allowed.
-3. **Build learned adaptation with separate training and evaluation.** Keep the
-   four walking-selection misses distinct from eleven weakened-body groups
-   with no candidate passing both starts. Retain fixed profile 27 as comparator.
-   Declare morphology features, training data and untouched evaluation groups
-   before fitting. Tier 3 also requires useful bounded memory with reset,
-   rollback and memory-off controls. Earlier contextual memory passed mechanics
-   but failed benefit; an unobserved alternative cannot earn reward from a
-   selected action's failure.
+1. Read [How work advances](#how-work-advances), the current contract,
+   its predecessor and the newest verified result. Check live main, local
+   changes, active jobs, the evidence archive and consumed attempt IDs.
+   Match each owner's `declaration.json`, `gate-receipt.json`, `consumed.json`,
+   `independent-audit.json` and `receipt.json` to the stage actually reached.
+   Reconcile source and artifact digests before acting. A missing public
+   summary does not imply an unused attempt. Resolve incomplete, interrupted
+   or ambiguous runs with the owner before launching anything dependent.
+2. For each new question, declare the hypothesis, independent unit, splits,
+   controls, budgets, stopping rule, safety limits, evaluator, failure codes
+   and decision rule **before** observing outcomes. Freeze source, runtime,
+   inputs, model and seeds. Use the shared gates, relevant refusal tests and
+   smallest adequate integration check. A plan grants no execution, training,
+   qualification or release authority.
+3. Keep raw streams, full denominators and every attempt, including errors,
+   refusals and negatives. Distinguish an invalid experiment from a valid
+   failure and successful execution from useful behavior. Reconstruct results
+   independently. On a miss, isolate the earliest divergence and test one
+   changed mechanism in a distinct successor. Preserve the old grade. Do not
+   repeat a consumed trial for a better result or weaken a gate.
+4. At a decision boundary, retain the question, exact source and declaration,
+   receipt identities and hashes, counts by disposition, comparison to the
+   frozen rule, claim limits, blockers and next permitted action. During a
+   freeze keep progress outside the checkout and immutable attempt folders.
+   After closure publish the small result and update this work order and
+   applicable bindings under [repository hygiene](REPOSITORY_HYGIENE.md).
+   Run `python sdk/publication/evidence.py verify` and
+   `python sdk/publication/check_publication.py` after updating the index
+   and its publication manifest.
+   Reconstruct the next step from receipts on every restart.
+
+## Paired withdrawal and recovery
+
+**Finish the existing experiment first.** All 20 previous first joint
+crossings occurred during zero-target withdrawal. Nine occurred after six
+seconds. The new recipes and starts differ. A six-second screen cannot
+settle delayed safety.
+
+1. Use the [shared owner](../sdk/discovery/run_creature_native.py) on the
+   authorized Windows host. Verify clean HEAD equals live origin/main,
+   configured hooks and remote, pinned `--core` and `--baseline-core`,
+   runtime, device, storage, containment and exclusive ownership. Check both
+   declarations and their zero-world gates. The owner runs these before
+   native work. Omit `--run` for a preflight alone. A documentation commit
+   also changes HEAD. A stale receipt cannot
+   authorize a new source. If the binding cannot be satisfied, preserve the
+   original and qualify a distinct successor under the existing rules.
+2. With native authority, use `--contract` for the [full route](../sdk/discovery/creature_restoring_trajectory_route_v1.json)
+   and `--run`. Require all 291 controls, 15 worlds of two intervals, full
+   independent replay, actual coverage of both withdrawal modes, phase-state
+   continuity and matching compact projection. Stop the dependent comparison
+   on any discrepancy. A synthetic receipt is ineligible.
+3. **Keep the tree, main, binaries and runtime fixed through both runs.** Supply
+   that same validated `receipt.json` as both `--full-canary` and
+   `--response-route` to the owner with `--run` and the [broad contract](../sdk/discovery/creature_restoring_trajectory_v1.json).
+   Compare zero velocity with bounded inward repositioning across 48 staged
+   trajectories, 24 bodies and both starting signs. Retain 384 candidate
+   and 144 fresh reference episodes of six seconds in batches of at most four.
+   Verify the paired decisions, progress, joint margins and native outcomes
+   with the compact reader. Keep the original five-degree progress test and
+   zero tolerance for joint violations and model failures. Reserve full
+   replay claims for full capture.
+4. For joint-clean useful leads freeze a **distinct** fresh 12-second,
+   varied-start full-capture confirmation with fresh references. Retain
+   delayed crossings, dwell and both-start outcomes. If none confirm, close
+   the negative and branch on the first measured failure.
+
+**Recovery successor.** Use hierarchical ANYmal recovery and reverse
+curriculum to map the states from which standing can finish. Measure support
+contacts, attitude, joint margin and angular velocity at handoff. Perturb
+successful entries, then expand toward side-lying and inverted starts. Check
+reachability on native trajectories. Partial starts are discovery aids.
+
+Compare the staged controller with a small offline predictive-sampling
+teacher (MJPC) at equal simulated cost. Vary bounded wind-up, drive, catch
+and withdrawal control points. Include braking and the next skill in the
+horizon. Reject joint violations before ranking progress. Retain complete
+contact reactions including opposing torso loads. If the teacher wins,
+test a bounded distilled controller independently under the same limits.
+
+**Studio exit.** Demonstrate walking, fall, active recovery, completed
+recovery and 120 resumed walking steps on the same body with fresh observations,
+native clocks, motor ownership and measured work. Preserve the original entry,
+dwell and joint gates. No pose reset, invented history or root assistance.
+Repeat on each engine claimed.
+
+## Throughput and walking
+
+Use the [SDK2 research menu](SDK2_ADAPTATION_RESEARCH_BOOTSTRAP.md)
+and [research-use rules](research/LOCOMOTION_RESEARCH_SOURCES.md#research-use-rules).
+Treat outside methods as hypotheses. Record reviewed sources and licensing
+before reuse. Prototype on exposed bodies, preregister a distinct successor
+and independently test it on fresh bodies. Keep all development populations
+disjoint from the [challenge](#100-body-challenge).
+
+### Measure cost before optimizing
+
+In the [92-world confirmation](../sdk/discovery/creature_response_confirmation_native_result_v1.json)
+the controller took 36.6% of worker wall time,
+observation readback 25.5% and integration 7.4%. These sections include
+synchronization and exclude owner overhead. Profile the controller first.
+Compare packed reusable buffers with the existing shared readback and captured
+graph on identical batches. Require scalar replay, identical decisions,
+refusals and retained measurements. Report worker and owner time, storage,
+simulated seconds per wall second and cost per independently confirmed gain.
+Reject any speedup that loses fidelity. Keep the existing path unless the
+predeclared end-to-end improvement holds.
+
+### Recount the walking problem
+
+For the exploratory split at `a1ab73c4`, join [descriptors](../sdk/discovery/creature_breadth_v1.json)
+and [two-second outcomes](../sdk/discovery/creature_breadth_native_result_v1.json)
+by body and condition. Group the [12-second episodes](../sdk/discovery/creature_confirmation_native_result_v1.json)
+by body, condition and candidate. Require one eligible result from each of
+the two [declared starts](../sdk/discovery/creature_confirmation_v1.json)
+for the same candidate. Check IDs, duplicates and completeness first.
+
+| Front limb scale | Bodies | Nominal 27 | Left 75% baseline | Left 75% profile 27 | Left 75% any tested |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Below 1 | 12 | 12 | 0 | 2 | 2 |
+| Above 1 | 12 | 12 | 8 | 10 | 11 |
+
+Across 48 body-condition groups, 37 have a passing option. The frozen
+selector reaches 33 and fixed profile 27 reaches 36. Separate **four missed
+selections** from **eleven weakened groups without a passing option**.
+Nine of those eleven also failed all five short-screen profiles. The starts
+and shortlists differ. The observed best option is an upper bound for this
+tested set only. The mass split was chosen after viewing six variables on
+exposed bodies. Geometry varies too. It motivates the following intervention.
+
+Track speed independently of eligibility. The median episode displacement
+divided by 12 seconds across 221 eligible episodes is 0.10872 m/s against
+a 0.20 m/s target. That includes startup and uneven profile counts. Preserve
+the score and add a predefined steady-state window, command error and
+paired success counts so survivor speed cannot conceal lost coverage.
+
+### Isolate mass distribution
+
+Propose a separate MuJoCo Warp development screen with **64 worlds**. Freeze
+eight fresh in-domain geometries varying the other five dimensions. Within
+each, cross front/rear limb scales 0.95/1.05 and 1.05/0.95 with nominal and
+75% effectiveness on the four left actuators and two matched opposite-sign
+lateral starts. Run frozen profile 27 for 12 seconds per world. Hold ground,
+clocks, limits and commands fixed. Check [compiled](../sdk/core/src/quadruped.rs)
+identity, gains, masses and inertias before stepping. Record descriptor-driven
+controller changes. The swap moves 86 g between limb pairs at fixed total
+mass and changes segment inertia. It tests the coupled intervention.
+
+- Score each cell 1 only when both starts pass. For each of eight geometry
+  pairs subtract the lighter-front score from the heavier-front score under
+  weakness, then subtract that difference under nominal power. Report all
+  contrasts, raw four-cell totals and wins, ties and losses. Invalid or
+  missing pairs block a complete-cohort decision. Pair speed errors only on
+  common passes.
+- Proposed pilot rule to freeze before running. Prioritize signed mass
+  balance for the next search if at least four weakened pairs improve, none regress
+  and both nominal variants pass for all eight. Replicate before a general
+  claim. If nominal pairs separate, investigate load distribution more
+  broadly. Otherwise keep mass as an ordinary input and stratify by failure.
+- At first failing stance compare roll rate, contact order and duration,
+  target versus measured joint velocity and saturation. Use solved impulses
+  only at the measured solver stage. Mark unavailable channels explicitly.
+
+### Expand the gait repertoire
+
+1. Compare the [eight-coefficient correction](../sdk/discovery/creature_batch.py) with a separately
+   versioned scheduler inspired by Walk These Ways. A multiplicative
+   correction leaves a zero target at zero. Vary cadence, stance fraction,
+   fore/hind phase and swing clearance within declared limits. Reject invalid
+   schedules. Preserve the public provider boundary and every clamp.
+2. Use equal simulator-second budgets, starts, conditions, fresh baseline
+   and profile 27 controls. Use multi-task MAP-Elites to retain diverse
+   eligible gaits by **measured** stance fraction and support timing. Seed
+   proposals from nearby bodies, then remeasure each on its own body.
+   Keep nominal and impaired outcomes separate. Rank by tracking inside
+   eligible cells. Credit only the behavior actually selected.
+3. On fresh bodies count newly served weakened groups, lost nominal groups,
+   speed error, failure types and elapsed cost per confirmed improvement.
+   Require the frozen minimum gain and regression limits. If coverage stalls,
+   revisit action diversity. If good alternatives are missed, prioritize
+   retrieval. Archive size alone earns no adoption.
+
+## Transfer and adaptation
+
+- **Early portability.** Following PolySim's multi-simulator approach, test a
+  small development shortlist early on native CPU MuJoCo, Rapier/Parry and
+  Godot/Jolt. Match descriptors, commands and starts. Preserve adapter,
+  actuator, clock, contact and observation provenance. Report failures per
+  engine and the intersection of successful bodies. Investigate the first
+  divergence before scaling. MuJoCo Warp supplies development leads only.
+- **Tier 1.** Keep the deterministic compiler, versioned behavior library
+  and fallback as the reference. Test unsupported inputs, uncertainty,
+  stale output and loss of provider authority near the recovery boundary.
+  Require reasoned refusal or exact fallback as specified by the
+  [provider contract](../sdk/adaptation_provider/provider_contract_v1.json).
+- **Tier 2.** Use only explicitly admitted data and the
+  [training pipeline](../sdk/adaptation_provider/tier2_architecture_v1.json).
+  Preserve QSDK-R21 interface checks and QSDK-R22 provenance and split
+  checks. Fixture results cannot qualify a learned provider. Split by body
+  family before fitting, keep calibration separate, then freeze retrieval
+  over successful neighbors and compare with fixed 27 and Tier 1. Test a
+  bounded residual with the production clamps in training only if warranted.
+  Start in shadow mode. Require prospective benefit and regression limits
+  on fresh bodies before advancing the candidate.
+- **Hidden dynamics.** When useful alternatives exist, compare an informed
+  development teacher, a fixed policy and an RMA-style estimator using only
+  allowed causal history. Hide injected impairment labels and privileged
+  state from deployment. Compare against shuffled history and measure time
+  to adapt, regressions and fallback frequency on unseen changes.
+- **Tier 3.** Test bounded episode context on frozen weights, drawing on
+  LocoFormer. Compare the same provider with memory on, off, reset and
+  shuffled. Test rollback, stale or corrupt state, isolation across bodies
+  and a return to nominal conditions. Cap time, attempts and memory before
+  running. Require repeatable incremental benefit over memory off within
+  those limits. A selected failure gives no reward to an untried action.
+  Keep proposed lessons separate from accepted knowledge. If benefit fails,
+  retain the negative and the simpler controller.
+
+## 100-body challenge
+
+**Proposed product evaluation.** Before sampling, freeze the supported domain,
+generator, strata, hidden split commitments, exclusion and leakage checks,
+evaluator, budgets, baselines and decision rules. Separate training,
+calibration, development confirmation and a sealed final set of **100 unseen
+supported bodies**. Prevent near-duplicate families crossing splits. Use
+disposable development fixtures for rehearsals. If the holdout leaks, retain
+its history, retire it from final use and register a fresh one.
+
+| Axis | Proposed primary design |
+| --- | --- |
+| Engines | Native CPU MuJoCo, Rapier/Parry, Godot/Jolt |
+| Starts | Five paired perturbations per body across engines and arms |
+| Arms | Deterministic Tier 1, frozen Tier 2 with memory off, identical provider with Tier 3 memory on |
+| Conditions | Nominal and one prospectively specified impairment |
+| Cost | 100 × 3 × 5 × 3 × 2 = **9,000 primary trials**. Budget fixed 27, reset, shuffle and any additional competitive comparator separately. |
+
+1. Freeze one version of the entire pipeline. From a supported descriptor
+   and commands, compile and run without per-body tuning, hand-picked gaits
+   or retraining. Use only permitted joint actuation and physical contacts.
+   Forbid root propulsion, pose writes, hidden assistance and privileged
+   labels. Reset between independent trials. Predeclare the within-trial
+   adaptation window. Score first exposure and post-budget behavior separately.
+2. Freeze the primary arm, horizon, commands, tracking and stability bounds,
+   strict safety gates and start aggregation before unsealing. Proposed
+   scoring requires all five starts for a body to pass an engine and the
+   **same body** to pass all three engines for joint success. Report each
+   engine and the intersection by condition and arm. Three sets of 95 can
+   intersect in only 85 bodies. Keep 100 as the denominator. Report missing,
+   refused, unsupported, invalid and failed trials separately. Never replace
+   a hard case. Incomplete evidence cannot establish a pass.
+3. Compare arms on paired bodies. Report uncertainty by resampling bodies
+   with their repeated trials together, respecting strata. Log setup time,
+   interventions, compute, memory, time to first usable walk, tracking,
+   falls, recovery, latency and sustained real-time factor on named hardware.
+   Proposed joint targets are **95/100 nominal and 90/100 impaired**. Test
+   independent developer setup to first walk within 15 minutes and sustained
+   operation at or above 1× real time separately. These are planning targets.
+4. Lock results before diagnosis. Report the complete matrix, limitations
+   and cost per successful body. Further tuning requires new development
+   data and a fresh final cohort. A challenge score grants no release flag.
+
+**Morphology scope is independent of adaptation tier.** Start with M1, the
+six-axis bounded quadruped with eight actuators. Plan separate domains for
+M2, more independently variable dimensions, M3, asymmetry, M4, varying
+joints, M5, varying leg count, and M6, unseen topologies. Each expansion
+needs its own descriptor, compiler, refusal behavior, controls and native
+evidence. Consider URMA or MetaMorph style representations when topology
+varies. Report only the domain actually tested.
+
+**Qualification remains separate.** Follow the [release contract](../sdk/release/quadruped_release_contract.json)
+and [SDK2 claim targets](SDK_PRODUCT_AND_ADAPTATION_ROADMAP_HISTORY_2026-11-01.md#sdk2-claim-targets).
+R06 requires declared support and explicit exclusions. Sampling 100 bodies
+cannot prove R07 continuous coverage. Preserve contradictory R09 rough
+terrain and R11 sensor noise results until distinct successors are judged,
+and retain them afterward. Test R12 latency separately. R25 equivalence or
+non-inferiority requires prespecified outcomes, margins, adequate cohorts
+and formal inference. Per-engine success and joint counts alone cannot
+establish it.
 
 ## How work advances
 
