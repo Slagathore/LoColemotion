@@ -177,12 +177,16 @@ for 49.354 seconds, capture for 3.206 and new controls for 0.715.
 
 The [selector component](../sdk/discovery/creature_restoring_selector_component_v1.json)
 isolates the withdrawal target on the original fixed-stopping selector.
-All 290 applicable controls and an eight-body, 80-world preflight passed
-without physics. Eighteen new controls cover the paired selector, replay
-coverage, unchanged fallback, matched arms and refusals. The first focused
-fixture passed scalar objects of the wrong type. Correcting that fixture
-did not change the validator. The two-interval route and matched twelve-second
-comparison still require a clean published freeze and fresh owner receipts.
+Its preflight cleared 290 controls after a scalar fixture correction.
+The [native result](../sdk/discovery/creature_restoring_selector_native_result_v1.json)
+replays all ten route and 80 study worlds on 753c064d. Six restore-only
+bodies, one passing both arms and one passing neither meet the predeclared
+progress screen. All eleven first crossings occur under zero braking.
+The inward arm retained a minimum joint margin of 0.040156 radians.
+Both arms have zero model failures and zero upright dwell. In every pair,
+the first observed state difference preceded any effect of a changed
+command. Confirm the seven leads on distinct starts with fresh references
+and paired batch placement before considering the next use.
 
 The [paired result](../sdk/discovery/creature_restoring_trajectory_native_result_v1.json)
 closes this comparison at a1ab73c4. The 15-world route passed full replay,

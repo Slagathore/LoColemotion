@@ -7,14 +7,12 @@ earlier decisions stay in the [dated history](SDK_PRODUCT_AND_ADAPTATION_ROADMAP
 
 ## Current execution order - 2026-12-19
 
-**Resume from the [verified paired result](../sdk/discovery/creature_restoring_trajectory_native_result_v1.json).**
-At a1ab73c4 the 15-world route and all 528 discovery worlds completed.
-Neither withdrawal produced a qualifying start. Do not rerun either attempt
-or confirm an empty shortlist. Keep this [closure procedure](#resume-and-close-a-decision)
-for successors. The exposed walking split has been reconstructed. Next use
-the [selector component](../sdk/discovery/creature_restoring_selector_component_v1.json)
-for the two-interval route and same-freeze comparison. Reserve the challenge
-split before sampling new development bodies.
+**Resume from the [paired selector result](../sdk/discovery/creature_restoring_selector_native_result_v1.json).**
+Both selector attempts at 753c064d are consumed. The seven clean paired
+progress leads require fresh confirmation. No observed world stood up.
+Keep the [closure procedure](#resume-and-close-a-decision) for successors.
+The exposed walking split has been reconstructed. Reserve the challenge
+split before sampling any new development bodies.
 
 <a id="current-execution-order---2026-12-18"></a>
 
@@ -24,7 +22,7 @@ three engines, how long that takes, and whether experience improves it.
 
 | Priority | Work to take next | Decision that moves work forward |
 | --- | --- | --- |
-| 1 | [Paired withdrawal and recovery](#paired-withdrawal-and-recovery) | Staged comparison closed negative. Test withdrawal directly on the fixed-stopping selector. Keep the live handoff open until demonstrated. |
+| 1 | [Paired withdrawal and recovery](#paired-withdrawal-and-recovery) | Staged comparison closed negative. Confirm seven fixed-stopping selector leads on fresh starts. Keep the live handoff open until demonstrated. |
 | 2 | [Throughput and walking](#throughput-and-walking) | Profile the existing loop, isolate the limb-mass lead and test whether gait timing adds useful behavior at equal cost. |
 | 3 | [Transfer and adaptation](#transfer-and-adaptation) | Find portable behaviors early. Measure selection and memory gains separately against strong controls on fresh bodies. |
 | 4 | [100-body challenge](#100-body-challenge) | Reserve the evaluation population before development sampling or fitting. Score the frozen system once after readiness checks. |
@@ -132,24 +130,30 @@ intervals applied nonzero targets. The fixed-stopping reference contributed
 all 20 violating worlds and 12,646 braking intervals. The staged result
 cannot establish whether restoration helps that reference.
 
-**Next recovery comparison.** The [prospective selector study](../sdk/discovery/creature_restoring_selector_v1.json)
-passed all 290 applicable zero-world controls. Use the [ten-world route](../sdk/discovery/creature_restoring_selector_route_v1.json)
-to demonstrate zero braking, nonzero inward withdrawal and ordinary selection,
-then launch 80 fresh full-capture worlds on that same freeze. Two bodies per
-prior safety and raw-gain combination receive both roll signs, three fresh
-references and both selector arms. Require the same arm to gain five degrees
-over both timed and unchanged references on both starts with zero violations
-or model failures. The finite signal requires a newly served body, no lost
-body, at least one violating start repaired, no added violation and no model
-failure in either arm. Report actual recovery independently.
+**Fixed-stopping selector result.** The [prospective comparison](../sdk/discovery/creature_restoring_selector_v1.json)
+kept the same nine actions, velocity bounds, replanning and stopping
+screen. Each owner passed 290 controls. The [route](../sdk/discovery/creature_restoring_selector_route_v1.json)
+exercised ordinary selection, zero braking and nonzero inward withdrawal.
+Full replay of 80 fresh twelve-second episodes verified 115,200 controller
+rows and 576,000 native samples. A separate recount agreed on all grades.
 
-Keep the original negative-roll selector,
-nine actions, fixed stopping screen, replanning and clamps. Change only
-the withdrawal target. Use fresh matched references, both starting signs
-and a horizon covering delayed failures. Retain all progress and joint
-outcomes. Test any leads again on distinct starts before considering use.
-The [result record](../sdk/discovery/creature_restoring_trajectory_native_result_v1.json)
-binds the two owners and reopened verification. The broader program follows.
+| Withdrawal | Clean progress starts | Both signs on the same body | Starts with joint violations | Model failures | Longest upright dwell |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Zero velocity | 4/16 | 1/8 | 11 | 0 | 0 |
+| Bounded inward | 15/16 | 7/8 | 0 | 0 | 0 |
+
+Six bodies passed only with inward withdrawal, one with both and one
+with neither. The original finite screen passes. The sole missed inward
+start on seed 6119 gained 4.913 degrees against the stricter reference.
+Keep the five-degree cutoff. Every matched pair shows a prepared state
+difference before different target commands could affect the motion.
+This limits causal interpretation. No world reached upright dwell.
+
+**Next recovery comparison.** Confirm all seven leads at distinct signed
+angles, using fresh references, unchanged controllers, full twelve-second
+capture and independent replay. Put both arms in one batch per body and
+reverse their order across signs. Recheck first state and target differences,
+delayed joint crossings and actual dwell separately. No deployment or fitting.
 
 **Recovery successor.** Use hierarchical ANYmal recovery and reverse
 curriculum to map the states from which standing can finish. Measure support
@@ -180,6 +184,15 @@ and independently test it on fresh bodies. Keep all development populations
 disjoint from the [challenge](#100-body-challenge).
 
 ### Measure cost before optimizing
+
+At 753c064d the 80-world selector worker took 1,740.69 seconds and its
+owner 2,643.06 seconds for 960 aggregate simulated seconds. The controller
+took 514.89 seconds, integration 395.12 and observation readback 352.72.
+The [controller replay sample](../sdk/discovery/creature_restoring_selector_native_result_v1.json)
+reproduced all 240 rows twice. Deep copies and vector cross products
+accounted for 1.52 and 1.20 inclusive seconds in the instrumented 4.85
+seconds. The unprofiled pass took 1.53 seconds. These are leads
+for exact-output tests. The number of confirmed gains is still zero.
 
 In the [92-world confirmation](../sdk/discovery/creature_response_confirmation_native_result_v1.json)
 the controller took 36.6% of worker wall time,
