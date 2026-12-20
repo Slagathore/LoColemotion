@@ -44,9 +44,10 @@ import creature_response_probe as response_probe
 import creature_response_search as response_search
 import creature_restoring_search as restoring_search
 import creature_restoring_selector as selector
+import creature_comparison as comparison
 
 HERE = Path(__file__).resolve().parent
-MODEL_SOURCES = ["creature_batch.py", "creature_native_model.py", "creature_native.py",
+MODEL_SOURCES = ["creature_comparison.py", "creature_batch.py", "creature_native_model.py", "creature_native.py",
                  "run_creature_native.py", "test_creature_batch.py", "test_creature_native.py",
                  "gpu_batch_execution.py", "creature_population.py", "test_creature_population.py",
                  "creature_readback.py", "test_creature_readback.py",
@@ -145,7 +146,8 @@ def gates(c):
             + ([("response-confirmation", "test_creature_response_confirmation", 8)] if response_confirmation.enabled(c) else [])
             + ([("restoring-trajectory", "test_creature_restoring_search", 24)] if restoring_search.enabled(c) or selector.enabled(c) else [])
             + ([("restoring-selector", "test_creature_restoring_selector", 18)] if selector.enabled(c) else [])
-            + ([("selector-confirmation", "test_creature_selector_confirmation", 10)] if selector.confirming(c) else []))
+            + ([("selector-confirmation", "test_creature_selector_confirmation", 10)] if selector.confirming(c) else [])
+            + comparison.controls(c))
 
 
 def sequence_enabled(c):
@@ -159,6 +161,7 @@ def work_enabled(c):
 def declaration(path):
     require(path.resolve().is_relative_to(ROOT), "Creature declaration outside repository")
     c = json.loads(path.read_text(encoding="utf-8"))
+    comparison.validate(c,path)
     if restoring_search.enabled(c):restoring_search.expand(c)
     if "righting_spec" in c:
         require(c["mode"] in ("route_ghost", "development_discovery") and c["batch_partition"] == "body_shape"
@@ -238,6 +241,8 @@ def declaration(path):
 
 
 def initial_arrays(creatures, c):
+    if c.get("study") == "stand_v1":
+        return comparison.lane(c).initial_arrays(creatures,c)
     if selector.enabled(c):return selector.initial_arrays(creatures,c)
     if restoring_search.enabled(c):return restoring_search.initial_arrays(creatures,c)
     if "righting_spec" in c:
@@ -249,6 +254,9 @@ def initial_arrays(creatures, c):
 
 
 def controller_types(c):
+    if c.get("study") == "mass_v1":
+        m = comparison.lane(c)
+        return m.ControlledBatch,m.ControlledCell
     if 'response_search' in c:return response_search.SearchBatch,response_search.SearchController
     if 'response_probe' in c:return response_probe.ProbeBatch,response_probe.ProbeController
     return (righting.RightingBatch, righting.RightingController) if "righting_spec" in c else (CreatureBatch, CreatureController)
@@ -285,6 +293,8 @@ def preflight(c, core_path):
                 bindings.extend(batch.bindings)
             finally:
                 batch.close()
+        if c.get("study") == "mass_v1":
+            comparison.lane(c).validate_compiled(creatures,c)
         positions, velocities = initial_arrays(creatures, c)
         require(positions.shape == (len(creatures), 15) and velocities.shape == (len(creatures), 14),
                 "Creature initial population")
@@ -309,6 +319,13 @@ def validate_launch(folder, c, contract_path):
     require(claim["attempt_id"] == folder.parent.name and claim["contract_sha256"] == sha(contract_path)
             and claim["gate_receipt_sha256"] == sha(folder.parent / "gate-receipt.json"),
             "Creature single-use native claim")
+    if comparison.requires_route(c):
+        route = owner.get("comparison_route_prerequisite")
+        require(type(route) is dict, "Comparison worker needs a route")
+        root = folder.parent.parent
+        path = root/route["archive_relative_path"]/"receipt.json"
+        require(comparison.route_receipt(path,c,owner["source_commit"],owner["bindings"],root) == route,
+                "Comparison worker route drift")
     if c["capture_mode"] == "compact_v1":
         prerequisite = owner.get("capture_prerequisite")
         require(type(prerequisite) is dict and "receipt_path" in prerequisite, "Compact worker requires full canary")
@@ -334,7 +351,7 @@ def partition(c, bindings):
         key = binding["body_shape_sha256"] if c["batch_partition"] == "body_shape" else "single"
         groups.setdefault(key, []).append(index)
     chunks = [indices[start:start+limit] for indices in groups.values() for start in range(0, len(indices), limit)]
-    if selector.confirming(c):
+    if selector.confirming(c) or selector.timing(c):
         require(limit == 4, "Selector confirmation batch bound")
         chunks = selector.confirmation_chunks(groups, c["righting_metadata"])
     return [dict(batch_id=f"batch_{i:03d}", cell_indices=indices) for i, indices in enumerate(chunks)]
@@ -427,6 +444,11 @@ def run_batch(folder, c, core_path, *, cache=None):
     import warp as wp
     import mujoco_warp as mjw
     read_options = readback.options(c)
+    packed = None
+    if c.get("study") == "packed_readback_v1":
+        trial = comparison.lane(c)
+        if trial.enabled(c):
+            packed = trial.Buffers()
     recording = capture.options(c)
     stream_names = capture.streams(c, read_options["mode"] == "shared_snapshot")
     result = dict(schema_version="locolemotion_creature_worker_v1", ok=False, synthetic=False,
@@ -500,6 +522,10 @@ def run_batch(folder, c, core_path, *, cache=None):
             cones = [int(model.opt.cone) for model in models] if reactions.enabled(c) else None
             reaction_reader = reactions.Reader(c, creatures, cones) if reactions.enabled(c) else None
             with ExitStack() as output:
+                if selector.timing(c):
+                    import sys
+                    cost = comparison.lane(c)
+                    output.enter_context(cost.activate(c["timing_trial"],sys.modules[__name__]))
                 streams = {name: output.enter_context((folder / (name + ".jsonl")).open("x", encoding="utf-8", newline="\n"))
                            for name in stream_names}
                 def append(name, row):
@@ -534,8 +560,11 @@ def run_batch(folder, c, core_path, *, cache=None):
                         for method in order:
                             tick = time.perf_counter()
                             if method == "shared":
-                                with readback.PreparedReadback(wd) as lease:
+                                prepared = packed.begin(wd,outer) if packed else readback.PreparedReadback(wd)
+                                with prepared as lease:
                                     observations, copies, native = observe(lease.data, views, robots)
+                                if packed:
+                                    transfer = packed.finish(wd,lease,outer)
                                 timing["observation_readback_s"] = time.perf_counter() - tick
                             else:
                                 ref_obs, ref_copies, ref_native = observe(wd, reference_views, reference_robots)
@@ -543,6 +572,8 @@ def run_batch(folder, c, core_path, *, cache=None):
                                 reference = [dict(cell=i, observation=o, native_observation=n, contact_compatibility_copy=k)
                                              for i, (o, n, k) in enumerate(zip(ref_obs, ref_native, ref_copies, strict=True))]
                         journal = dict(outer_step=outer, order=order, reference=reference, **lease.report())
+                        if packed:
+                            journal["transfer"] = transfer
                     else:
                         tick = time.perf_counter()
                         observations, copies, native = observe(wd, views, robots)

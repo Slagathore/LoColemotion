@@ -242,6 +242,7 @@ class CreatureController:
 
 class CreatureBatch:
     """Shared mixed-descriptor controller execution; no native world access."""
+    Controller = CreatureController
 
     def __init__(self, core, declarations, *, seed, phase_mode="clocked"):
         require(type(declarations) is list and 1 <= len(declarations) <= 256, "Creature batch size")
@@ -251,7 +252,7 @@ class CreatureBatch:
         self.core, self.controllers, self.closed = core, [], False
         try:
             for row in declarations:
-                self.controllers.append(CreatureController(core, row, seed=seed, phase_mode=phase_mode))
+                self.controllers.append(self.Controller(core, row, seed=seed, phase_mode=phase_mode))
             models = [dict(kind=MODEL_KIND, candidate=c.candidate, trained=False) for c in self.controllers]
             self.static = CanonicalCache(core, [EMPTY_CORPUS, *models])
         except BaseException:

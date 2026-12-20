@@ -39,7 +39,8 @@ class _HostArray:
         self.owner.requests += 1
         if self.path not in self.owner.arrays:
             # Own the bytes even for CPU-backed fixtures; never alias native data.
-            value = self.source.numpy().copy(order="C")
+            source = self.owner.prefetched.pop(self.path) if self.path in self.owner.prefetched else self.source.numpy()
+            value = source.copy(order="C")
             require(value.dtype.kind in "biuf", "Creature readback array dtype")
             value.setflags(write=False)
             self.owner.arrays[self.path] = value
@@ -50,6 +51,7 @@ class PreparedReadback:
     """Single-use lease: callers finish all host observations before leaving it."""
     def __init__(self, data):
         self.active, self.used, self.requests, self.arrays = False, False, 0, {}
+        self.prefetched = {}
         def wrap(value, path):
             if isinstance(value, wp.array):
                 return _HostArray(self, path, value)
@@ -87,6 +89,11 @@ def reference_order(outer):
 
 
 def validate_record(row, c, outer, controls):
+    if c.get("study") == "packed_readback_v1":
+        import creature_packed_readback as packed
+        if packed.enabled(c):
+            require(type(row) is dict and "transfer" in row,"Packed journal missing")
+            row = packed.validate_transfer(row,outer)
     opt = options(c)
     require(opt["mode"] == "shared_snapshot" and type(row) is dict
             and set(row) == {"outer_step", "device_arrays_read", "numpy_requests", "fields", "order", "reference"}

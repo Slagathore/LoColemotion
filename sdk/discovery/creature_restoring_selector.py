@@ -83,8 +83,12 @@ def validate_leads(prior):
             "Selector confirmation lead set")
 
 
+def timing(c):
+    return c is not None and c.get("response_search",{}).get("schema_version") == "locolemotion_controller_timing_v1"
+
+
 def enabled(c):
-    return confirming(c) or c.get("response_search", {}).get("schema_version") == RECIPE["schema_version"]
+    return timing(c) or confirming(c) or c.get("response_search", {}).get("schema_version") == RECIPE["schema_version"]
 
 
 def policy(p):
@@ -111,6 +115,10 @@ def spec(route, confirm=False):
 
 
 def validate(c):
+    if timing(c):
+        import creature_controller_timing as cost
+        cost.expanded(c)
+        return
     import creature_response_search as search
     import creature_trajectory_search as trajectory
     route = c["mode"] == "route_ghost"
@@ -180,7 +188,7 @@ def validate_decision(d, targets):
 def assess(c, screen):
     """Grade each arm before pairing. Validate identity and recompute both margins."""
     route = c["mode"] == "route_ghost"
-    plan = CONFIRM_RECIPE if confirming(c) else RECIPE
+    plan = c["response_search"] if timing(c) else CONFIRM_RECIPE if confirming(c) else RECIPE
     indices = [plan["route_body_index"]] if route else plan["source_body_indices"]
     expected = {(m["body_index"], m["start_index"], m["candidate_index"]): m
                 for m in c["righting_metadata"]}
@@ -235,7 +243,7 @@ def assess(c, screen):
     failures = sum(p[a]["response_model_withdrawals"] for p in found.values() for a in ("zero", "restore"))
     return dict(pairs=pairs, classifications=counts, crossings_removed=repaired, crossings_added=introduced,
                 model_failure_intervals=failures,
-                finite_screen_signal=not route and counts["restore_only"] > 0 and counts["zero_only"] == 0
+                finite_screen_signal=not timing(c) and not route and counts["restore_only"] > 0 and counts["zero_only"] == 0
                 and repaired > 0 and introduced == failures == 0,
                 recovery_benefit_established=False, stopping_guaranteed=False, controller_adopted=False)
 

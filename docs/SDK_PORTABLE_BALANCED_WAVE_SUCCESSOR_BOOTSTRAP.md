@@ -209,6 +209,16 @@ retains 44 passes and four misses including two incorrectly formed resets.
 The [M1 reservation](../sdk/discovery/creature_challenge_reservation_v1.json)
 sealed 100 families. It supplied no trial, training or release authority.
 
+The [provider successor](../sdk/discovery/creature_provider_boundary_result_v2.json)
+at fbeb4cd0 preserved signed zero on the candidate with all reset controls
+and exact matched-build comparisons. Each earlier image retains six
+failures and the previous invalid reset test remains recorded. The
+[comparison component](../sdk/discovery/creature_comparison_component_v1.json)
+binds four independent development studies. Synthetic owners verified 152
+controls for standing, 142 for limb mass, 143 for grouped readback and
+318 for controller timing. Each requires a fresh route before its native
+study. No policy, engine or package inherits the candidate build.
+
 The [paired result](../sdk/discovery/creature_restoring_trajectory_native_result_v1.json)
 closes this comparison at a1ab73c4. The 15-world route passed full replay,
 phase continuity and compact projection. Its exact receipt authorized both

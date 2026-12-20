@@ -1,0 +1,115 @@
+"""Same-freeze route and claim checks for bounded full-capture comparisons."""
+import hashlib
+import json
+from pathlib import Path
+
+from creature_batch import require
+
+ROOT = Path(__file__).resolve().parents[2]
+HERE = Path(__file__).resolve().parent
+
+
+def lane(c):
+    if c.get("study") == "stand_v1":
+        import creature_stand
+        return creature_stand
+    if c.get("study") == "packed_readback_v1":
+        import creature_packed_readback
+        return creature_packed_readback
+    if c.get("study") == "mass_v1":
+        import creature_mass
+        return creature_mass
+    if c.get("study") == "controller_timing_v1":
+        import creature_controller_timing
+        return creature_controller_timing
+    require("study" not in c, "Unknown native comparison")
+    return None
+
+
+def validate(c,path):
+    module = lane(c)
+    if module is None:
+        require(not c["campaign_id"].startswith(("creature_stand_","creature_packed_readback_","creature_mass_","creature_controller_timing_"))
+                and not path.name.startswith(("creature_stand_","creature_packed_readback_","creature_mass_","creature_controller_timing_")), "Missing comparison identity")
+        return
+    require(c["capture_mode"] == "full" and c["batch_partition"] == "body_shape"
+            and c["maximum_worlds_per_batch"] <= 4 and c["readback"]["mode"] == "shared_snapshot"
+            and c["mode"] in ("route_ghost","development_discovery")
+            and path.resolve() == HERE/(c["campaign_id"]+".json"), "Comparison path or capture")
+    module.validate(c)
+
+
+def controls(c):
+    m = lane(c)
+    return [] if m is None else [("comparison","test_creature_comparison",8),*m.GATES]
+
+
+def dependencies(c):
+    module = lane(c)
+    return [] if module is None else [HERE/"test_creature_comparison.py", *module.dependencies()]
+
+
+def requires_route(c):
+    return lane(c) is not None and c["mode"] != "route_ghost"
+
+
+def ready(receipt,source,bindings,route,controls):
+    require(receipt["contract"] == route and receipt["source_commit"] == source
+            and receipt["source_status"] == [] and receipt["bindings"] == bindings
+            and receipt["ok"] is True and receipt["zero_world_gate_passed"] is True
+            and receipt["synthetic"] is False and receipt["physical_launch_requested"] is True
+            and receipt["physical_started"] is True and receipt["source_runtime_unchanged"] is True
+            and receipt["safety_controls"] == controls and route["mode"] == "route_ghost",
+            "Comparison needs completed same-freeze route")
+    audit = receipt["audit"]
+    n = len(route["cells"])
+    require(audit["ok"] is True and audit["synthetic"] is False and audit["reader_world_build_count"] == 0
+            and audit["gpu_worlds"] == n and audit["controller_rows_replayed"] == n*route["outer_steps"]
+            and audit["native_rows_verified"] == n*route["outer_steps"]*5,
+            "Comparison incomplete route replay")
+
+
+def verify_route(folder,receipt):
+    c = receipt["contract"]
+    require(c["mode"] == "route_ghost" and lane(c) is not None, "Comparison route scope")
+    return lane(c).coverage(folder,c,receipt["audit"])
+
+
+def route_receipt(path,c,source,bindings,evidence):
+    from creature_native import declaration, gates
+    from creature_trajectory_diagnosis import Archive
+    from run_contact_sequence_native_v2 import validate_cleanup
+    path = Path(path).resolve(strict=True)
+    evidence = Path(evidence).resolve(strict=True)
+    require(requires_route(c) and path.name == "receipt.json" and path.parent.parent == evidence,
+            "Comparison route archive boundary")
+    raw = path.read_bytes()
+    receipt = json.loads(raw)
+    route_path = HERE/lane(c).ROUTE
+    route = declaration(route_path)
+    counts = {n:k for n,_,k in gates(c)}
+    ready(receipt,source,bindings,route,counts)
+    arc = Archive(path.parent,receipt)
+    for name in arc.inventory:
+        for _ in arc.lines(name):
+            pass
+    claim = arc.document("consumed.json")
+    gate = arc.document("gate-receipt.json")
+    require(claim["attempt_id"] == path.parent.name and claim["source_commit"] == source == gate["source_commit"]
+            and claim["gate_receipt_sha256"] == arc.inventory["gate-receipt.json"]["sha256"]
+            and claim["contract_sha256"] == hashlib.sha256(route_path.read_bytes()).hexdigest()
+            and gate["ok"] is True and gate["safety_controls"] == counts
+            and gate["declaration_sha256"] == arc.inventory["declaration.json"]["sha256"]
+            and gate["preflight"] == receipt["preflight"] and gate["preflight"]["world_build_count"] == 0
+            and gate["preflight"]["solver_steps"] == 0
+            and arc.document("independent-audit.json") == receipt["audit"]
+            and arc.document("native/worker-result.json") == receipt["worker"]
+            and receipt["worker"]["ok"] is True, "Comparison route gate or claim")
+    for name in [*(k+"-gate" for k in counts),"runtime-gate","native","reader"]:
+        validate_cleanup(arc.document(name+"/cleanup.json"))
+    coverage = verify_route(path.parent,receipt)
+    require(receipt.get("comparison_route_coverage") == coverage and coverage["complete"] is True,
+            "Comparison route coverage drift")
+    return dict(archive_relative_path=path.parent.name,receipt_sha256=hashlib.sha256(raw).hexdigest(),
+                source_commit=source,artifacts_verified=len(arc.verified),route_worlds=len(route["cells"]),
+                coverage_complete=True,physical_acceptance_authority=False)

@@ -357,7 +357,7 @@ def route_receipt(path,c,source_commit,bindings,evidence_root):
     require(path.is_relative_to(evidence_root) and path.name=='receipt.json','Response route evidence boundary')
     raw=path.read_bytes();receipt=json.loads(raw)
     route_worlds=15 if restoring.enabled(c) else 10
-    route_path=selector.CONFIRM_ROUTE if selector.confirming(c) else selector.ROUTE if selector.enabled(c) else restoring.ROUTE if restoring.enabled(c) else confirmation.ROUTE_DECLARATION if confirmation.enabled(c) else (
+    route_path='sdk/discovery/creature_controller_timing_route_v1.json' if selector.timing(c) else selector.CONFIRM_ROUTE if selector.confirming(c) else selector.ROUTE if selector.enabled(c) else restoring.ROUTE if restoring.enabled(c) else confirmation.ROUTE_DECLARATION if confirmation.enabled(c) else (
         'sdk/discovery/creature_response_search_route_v2.json' if constrained(c) else 'sdk/discovery/creature_response_search_route_v1.json')
     require(c['mode']=='development_discovery' and receipt['contract']==declaration(ROOT/route_path) and
         receipt['source_commit']==source_commit and receipt['source_status']==[] and receipt['bindings']==bindings and

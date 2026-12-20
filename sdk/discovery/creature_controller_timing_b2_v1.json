@@ -1,0 +1,543 @@
+{
+  "schema_version": "locolemotion_creature_native_v1",
+  "core_sha256": "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99",
+  "baseline_core_sha256": "5fafe9a27578e4fbd642d7dd83599ff221853b095ab628e54a9c4f1e09d5f977",
+  "runtime": {
+    "mujoco": "3.11.0",
+    "mujoco-warp": "3.11.0",
+    "warp-lang": "1.16.0",
+    "numpy": "2.4.6"
+  },
+  "device": "cuda:0",
+  "internal_steps_per_outer": 5,
+  "timestep_s": 0.0016666666666666668,
+  "naconmax_per_world": 64,
+  "njmax": 128,
+  "njmax_nnz": 1792,
+  "nvmax": 14,
+  "cpu_warning_count": 7,
+  "native_reads_reduced": true,
+  "maximum_trace_bytes_per_stream": 268435456,
+  "minimum_free_storage_bytes": 137438953472,
+  "physical_acceptance_authority": false,
+  "release_authority": false,
+  "equivalence_authority": false,
+  "training_data_authority": false,
+  "batch_partition": "body_shape",
+  "readback": {
+    "mode": "shared_snapshot",
+    "reference_check": false
+  },
+  "righting_selection": {
+    "minimum_upright_dot": 0.95,
+    "minimum_height_ratio": 0.75,
+    "maximum_angular_speed_rad_s": 0.5,
+    "required_terminal_dwell_steps": 300,
+    "maximum_joint_limit_violation_steps": 0,
+    "shortlist_per_body_condition": 2,
+    "minimum_mean_pose_distance": 0.15
+  },
+  "retain_planning_state": true,
+  "controller_component": {
+    "path": "sdk/discovery/coupled_contact_response_result_v2.json",
+    "sha256": "ad6ee45268ba59a3604474d3f60074f5b29245120d822ed5c9b3b2c102b9c15d"
+  },
+  "predecessor": {
+    "path": "sdk/discovery/creature_selector_cpu_result_v1.json",
+    "sha256": "e14474c485c492f4376037bb0251e8470c27e4f23cee13fff601e3c5ab3fd10b"
+  },
+  "campaign_id": "creature_controller_timing_b2_v1",
+  "mode": "development_discovery",
+  "capture_mode": "full",
+  "outer_steps": 480,
+  "maximum_worlds_per_batch": 4,
+  "maximum_worker_wall_seconds": 1800,
+  "maximum_reader_wall_seconds": 1800,
+  "seed": 1061175,
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "mujoco_warp",
+    "authority_mode": "development_discovery",
+    "question_class": "development"
+  },
+  "purpose": "Does the replay gain survive worker and full owner cost on new native worlds?",
+  "righting_spec": {
+    "schema_version": "locolemotion_creature_righting_assigned_population_v1",
+    "profiles": [
+      {
+        "half_period_steps": 120,
+        "position_gain_s_inv": 6.0,
+        "maximum_speed_rad_s": 2.5,
+        "maximum_slew_rad_s_per_step": 0.1,
+        "id": "zero_velocity_brake",
+        "mode": "zero_velocity_brake",
+        "pose_a": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pose_b": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "half_period_steps": 240,
+        "position_gain_s_inv": 10.0,
+        "maximum_speed_rad_s": 3.5,
+        "maximum_slew_rad_s_per_step": 0.2,
+        "id": "side_timed",
+        "mode": "rock",
+        "pose_a": [
+          0.9,
+          0.9,
+          0.0,
+          0.0,
+          -0.9,
+          -0.9,
+          0.0,
+          0.0
+        ],
+        "pose_b": [
+          0.0,
+          0.0,
+          0.9,
+          0.9,
+          0.0,
+          0.0,
+          -0.9,
+          -0.9
+        ]
+      },
+      {
+        "half_period_steps": 240,
+        "position_gain_s_inv": 10.0,
+        "maximum_speed_rad_s": 3.5,
+        "maximum_slew_rad_s_per_step": 0.2,
+        "id": "response_unchanged",
+        "mode": "rock",
+        "pose_a": [
+          0.9,
+          0.9,
+          0.0,
+          0.0,
+          -0.9,
+          -0.9,
+          0.0,
+          0.0
+        ],
+        "pose_b": [
+          0.0,
+          0.0,
+          0.9,
+          0.9,
+          0.0,
+          0.0,
+          -0.9,
+          -0.9
+        ],
+        "response_search": {
+          "schema_version": "locolemotion_response_search_policy_v1",
+          "selection": "unchanged",
+          "direction": 1,
+          "maximum_rate_rad_s": 0.75,
+          "replan_steps": 6
+        }
+      },
+      {
+        "half_period_steps": 240,
+        "position_gain_s_inv": 10.0,
+        "maximum_speed_rad_s": 3.5,
+        "maximum_slew_rad_s_per_step": 0.2,
+        "id": "rollneg_fixed_stopping",
+        "mode": "rock",
+        "pose_a": [
+          0.9,
+          0.9,
+          0.0,
+          0.0,
+          -0.9,
+          -0.9,
+          0.0,
+          0.0
+        ],
+        "pose_b": [
+          0.0,
+          0.0,
+          0.9,
+          0.9,
+          0.0,
+          0.0,
+          -0.9,
+          -0.9
+        ],
+        "response_search": {
+          "schema_version": "locolemotion_response_search_policy_v2",
+          "selection": "model",
+          "direction": -1,
+          "maximum_rate_rad_s": 0.75,
+          "replan_steps": 6,
+          "reserve_method": "fixed",
+          "feasibility": "stopping"
+        }
+      },
+      {
+        "half_period_steps": 240,
+        "position_gain_s_inv": 10.0,
+        "maximum_speed_rad_s": 3.5,
+        "maximum_slew_rad_s_per_step": 0.2,
+        "id": "rollneg_fixed_stopping_restore",
+        "mode": "rock",
+        "pose_a": [
+          0.9,
+          0.9,
+          0.0,
+          0.0,
+          -0.9,
+          -0.9,
+          0.0,
+          0.0
+        ],
+        "pose_b": [
+          0.0,
+          0.0,
+          0.9,
+          0.9,
+          0.0,
+          0.0,
+          -0.9,
+          -0.9
+        ],
+        "response_search": {
+          "schema_version": "locolemotion_restoring_selector_policy_v1",
+          "selection": "model",
+          "direction": -1,
+          "maximum_rate_rad_s": 0.75,
+          "replan_steps": 6,
+          "reserve_method": "fixed",
+          "feasibility": "stopping",
+          "withdrawal": "restore_position"
+        }
+      }
+    ],
+    "descriptors": [
+      {
+        "schema_version": "sporespore_bounded_quadruped_descriptor_v1",
+        "morphology_id": "contact_envelope_corner_004",
+        "torso_length_scale": 0.9,
+        "torso_width_scale": 0.9,
+        "upper_length_fraction": 0.48,
+        "hip_span_scale": 1.1,
+        "foot_radius_scale": 0.9,
+        "front_limb_mass_scale": 0.9
+      }
+    ],
+    "profiles_by_body": [
+      [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    ],
+    "conditions": [
+      {
+        "id": "nominal",
+        "motor_effectiveness": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    ],
+    "starts": [
+      {
+        "id": "inverted_positive_roll",
+        "roll_rad": 3.106592653589793
+      },
+      {
+        "id": "inverted_negative_roll",
+        "roll_rad": -3.106592653589793
+      }
+    ]
+  },
+  "production_entrypoints": [
+    "sdk/discovery/run_creature_native.py",
+    "sdk/discovery/creature_native.py",
+    "sdk/discovery/creature_response_search.py",
+    "sdk/discovery/creature_restoring_selector.py",
+    "sdk/discovery/creature_selector_cpu.py",
+    "sdk/discovery/creature_controller_timing.py"
+  ],
+  "code_path_risks_covered": [
+    "inward and zero targeting near a limit and normal release on the opposite sign",
+    "isolated worker alias activation",
+    "scalar replay with unmodified readers",
+    "both route prerequisites",
+    "measured controller and total worker costs",
+    "retained native state and commands"
+  ],
+  "not_covered": [
+    "locomotion benefit",
+    "controller selection",
+    "other engine",
+    "other hardware",
+    "qualification",
+    "deployment"
+  ],
+  "recovery_benefit_established": false,
+  "controller_adopted": false,
+  "safety_controls": [
+    {
+      "name": "measurement",
+      "module": "test_actuation_measurement",
+      "count": 7
+    },
+    {
+      "name": "quadruped",
+      "module": "test_gpu_quadruped_probe",
+      "count": 10
+    },
+    {
+      "name": "portable",
+      "module": "test_portable_search",
+      "count": 11
+    },
+    {
+      "name": "host-batch",
+      "module": "test_portable_batch",
+      "count": 7
+    },
+    {
+      "name": "graph-execution",
+      "module": "test_gpu_batch_execution",
+      "count": 7
+    },
+    {
+      "name": "motor-task",
+      "module": "test_motor_effectiveness_task",
+      "count": 7
+    },
+    {
+      "name": "motor-route",
+      "module": "test_gpu_motor_effectiveness",
+      "count": 5
+    },
+    {
+      "name": "stage-lifecycle",
+      "module": "test_contained_stage_owner_v2",
+      "count": 17
+    },
+    {
+      "name": "containment",
+      "module": "test_contact_sequence_containment_v2",
+      "count": 1
+    },
+    {
+      "name": "provider",
+      "module": "adaptation_provider.test_conformance",
+      "count": 2
+    },
+    {
+      "name": "creature-controller",
+      "module": "test_creature_batch",
+      "count": 14
+    },
+    {
+      "name": "creature-native",
+      "module": "test_creature_native",
+      "count": 22
+    },
+    {
+      "name": "creature-readback",
+      "module": "test_creature_readback",
+      "count": 12
+    },
+    {
+      "name": "creature-righting",
+      "module": "test_creature_righting",
+      "count": 12
+    },
+    {
+      "name": "creature-trajectory",
+      "module": "test_creature_trajectory_search",
+      "count": 6
+    },
+    {
+      "name": "coupled-response",
+      "module": "test_coupled_contact_response",
+      "count": 14
+    },
+    {
+      "name": "actuation-mechanics",
+      "module": "test_actuation_recovery_mechanics",
+      "count": 25
+    },
+    {
+      "name": "response-metric-reader",
+      "module": "test_check_coupled_contact_response",
+      "count": 6
+    },
+    {
+      "name": "coupled-actuator",
+      "module": "test_coupled_actuator_response",
+      "count": 13
+    },
+    {
+      "name": "response-actuator-route",
+      "module": "test_creature_response_actuator",
+      "count": 3
+    },
+    {
+      "name": "response-search",
+      "module": "test_creature_response_search",
+      "count": 15
+    },
+    {
+      "name": "creature-joint-braking",
+      "module": "test_creature_joint_braking",
+      "count": 10
+    },
+    {
+      "name": "response-constraints",
+      "module": "test_creature_response_constraints",
+      "count": 22
+    },
+    {
+      "name": "restoring-trajectory",
+      "module": "test_creature_restoring_search",
+      "count": 24
+    },
+    {
+      "name": "restoring-selector",
+      "module": "test_creature_restoring_selector",
+      "count": 18
+    },
+    {
+      "name": "comparison",
+      "module": "test_creature_comparison",
+      "count": 8
+    },
+    {
+      "name": "controller-replay",
+      "module": "test_creature_selector_cpu",
+      "count": 10
+    },
+    {
+      "name": "controller-timing",
+      "module": "test_creature_controller_timing",
+      "count": 10
+    }
+  ],
+  "predictor_component": {
+    "path": "sdk/discovery/coupled_contact_response_result_v2.json",
+    "sha256": "ad6ee45268ba59a3604474d3f60074f5b29245120d822ed5c9b3b2c102b9c15d"
+  },
+  "response_search": {
+    "schema_version": "locolemotion_controller_timing_v1",
+    "seed": 1061175,
+    "source_body_indices": [
+      1
+    ],
+    "route_body_index": 0,
+    "starts_rad": [
+      3.106592653589793,
+      -3.106592653589793
+    ],
+    "outer_steps": 480,
+    "route_outer_steps": 2,
+    "route_positive_roll_normalized_joints": [
+      0.98,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "route_negative_roll_normalized_joints": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "references": [
+      "zero_velocity_brake",
+      "side_timed",
+      "response_unchanged"
+    ],
+    "zero": "rollneg_fixed_stopping",
+    "restore": "rollneg_fixed_stopping_restore",
+    "nonconvergence": "zero_velocity_and_model_failure",
+    "restoration_margin_rad": 0.08,
+    "restoration_gain_s_inv": 8.0,
+    "restoration_maximum_speed_rad_s": 0.75,
+    "progress_gain_degrees": 5.0,
+    "maximum_joint_violations": 0,
+    "maximum_model_failures": 0,
+    "same_arm_required_at_both_starts": true,
+    "qualification_requires_fresh_confirmation": true,
+    "stopping_guaranteed": false,
+    "controller_adopted": false
+  },
+  "trajectory_screen": {
+    "schema_version": "locolemotion_trajectory_screen_v1",
+    "leads_per_group": 2,
+    "minimum_peak_rotation_gain_degrees": 5.0,
+    "one_lead_per_family": true,
+    "require_zero_joint_limit_violations": true,
+    "qualification_authority": false
+  },
+  "trajectory_reference_by_body": [
+    2
+  ],
+  "study": "controller_timing_v1",
+  "timing_trial": "b2",
+  "timing_rule": {
+    "order": [
+      "route",
+      "a1",
+      "b1",
+      "b2",
+      "a2"
+    ],
+    "treatment": "D",
+    "controller_gain_minimum": 0.1,
+    "worker_gain_minimum": 0.05,
+    "owner_gain_minimum": 0.03,
+    "require_both_pairs": true,
+    "identical_observations_and_decisions": true,
+    "adoption_authority": false,
+    "controller_row_budget": 19200
+  },
+  "evaluation": {
+    "unit": "One same-seed block per owner. First a fresh ten-world two-interval route on an exposed body, then four owners in ABBA order. A is original and B is the replay lead.",
+    "exposure": "One already exposed confirmation body, ten cells in each block. Fresh native construction. Preserve signs, five roles, clock, solver and complete telemetry.",
+    "budget": "Forty full-capture worlds of 480 intervals after ten route worlds. 160 simulated seconds plus route. No extra trials or replacements.",
+    "agreement": "Require exact controller, trace, readback and metric equality across blocks. Full replay for every arm. Compare per-channel digests and identify the first mismatch.",
+    "decision": "Require at least 10% reduction in controller time, 5% worker time and 3% owner time within each pair A1/B1 and A2/B2. No deployment or automatic adoption.",
+    "stop": "Any invalid gate, model withdrawal, loss of completeness or replay failure stops dependents. Retain timing misses and valid scientific failures. No motion conclusions."
+  }
+}

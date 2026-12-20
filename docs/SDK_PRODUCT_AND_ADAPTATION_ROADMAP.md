@@ -7,12 +7,14 @@ earlier decisions stay in the [dated history](SDK_PRODUCT_AND_ADAPTATION_ROADMAP
 
 ## Current execution order - 2026-12-19
 
-**Resume from the [M1 reservation](../sdk/discovery/creature_challenge_reservation_v1.json)
-and [provider boundary result](../sdk/discovery/creature_provider_boundary_result_v1.json).**
-The challenge is sealed. Validate the paired fallback repair next. Then map
-terminal standing, isolate front loading and test end-to-end cost on
-development inputs. Both native identities at bf88630e are consumed. Keep
-the [closure procedure](#resume-and-close-a-decision) for successors.
+**Resume from the [four prospective native comparisons](../sdk/discovery/creature_comparison_component_v1.json).**
+The [provider repair](../sdk/discovery/creature_provider_boundary_result_v2.json)
+passed the finite comparison on the candidate build. Keep the original
+binaries bound to the existing native experiments. The challenge remains
+sealed. Check the archive for claims first. Use the checked freeze for
+standing, limb mass, packed readback and controller cost in that order.
+Keep each route and its dependents on the same revision. Follow the
+[closure procedure](#resume-and-close-a-decision).
 
 <a id="current-execution-order---2026-12-18"></a>
 
@@ -175,6 +177,15 @@ readback 268.86 seconds. This gives 382.59 owner seconds per repeated
 paired progress lead. With zero recoveries there is no cost per recovery.
 The differing sample and host load prevent a speedup claim.
 
+The [standing map](../sdk/discovery/creature_stand_v1.json) begins
+with a four-world [route](../sdk/discovery/creature_stand_route_v1.json)
+on the reference body, including a mild joint bend to exercise feedback.
+Then compare braking and neutral-position feedback in 24 fresh worlds on
+three exposed bodies from both signs of 0.18 and 0.50 rad. Require the same
+arm on both signs, no joint violation and at least 300 consecutive supported
+samples at the end. Any lead needs fresh twelve-second confirmation at
+new angles and angular rates. A partial start leaves reachability open.
+
 **Recovery successor.** Use hierarchical ANYmal recovery and reverse
 curriculum to map the states from which standing can finish. Measure support
 contacts, attitude, joint margin and angular velocity at handoff. Perturb
@@ -245,6 +256,15 @@ passes took 318.35 and 215.44 controller seconds in fixed order. The
 entire offline check took 764.69 seconds. A matched native comparison
 must still demonstrate a worker and owner gain.
 
+Run [grouped readback](../sdk/discovery/creature_packed_readback_route_v1.json)
+and [native control cost](../sdk/discovery/creature_controller_timing_route_v1.json)
+separately. Each needs a verified route, then four fresh blocks in ABBA
+order. Require exact command, observation, solver and metric agreement.
+Readback must save at least 10% of worker and 5% of owner time in both
+pairs. The controller variant must save 10% of controller, 5% of worker
+and 3% of owner time in both pairs. Keep the original path during all
+other work. Neither timing comparison confers adoption authority.
+
 ### Recount the walking problem
 
 Reopened on 2026-12-19 against the [frozen work order](https://github.com/Slagathore/LoColemotion/blob/f6fff2279e6724fedb75d29953bcc3a268174476/docs/SDK_PRODUCT_AND_ADAPTATION_ROADMAP.md).
@@ -287,7 +307,11 @@ paired success counts so survivor speed cannot conceal lost coverage.
 
 ### Isolate mass distribution
 
-Propose a separate MuJoCo Warp development screen with **64 worlds**. Freeze
+The [MuJoCo Warp screen](../sdk/discovery/creature_mass_v1.json) uses
+**64 worlds** after an eight-world [route](../sdk/discovery/creature_mass_route_v1.json).
+Compiled limits depend on mass. The common caps are one binary64 step below
+6.27 and 5.13 N m for hip and knee before effectiveness. Both assignments
+retain their original compiler ranges for inspection. The screen freezes
 eight fresh in-domain geometries varying the other five dimensions. Within
 each, cross front/rear limb scales 0.95/1.05 and 1.05/0.95 with nominal and
 75% effectiveness on the four left actuators and two matched opposite-sign
@@ -303,7 +327,7 @@ mass and changes segment inertia. It tests the coupled intervention.
   contrasts, raw four-cell totals and wins, ties and losses. Invalid or
   missing pairs block a complete-cohort decision. Pair speed errors only on
   common passes.
-- Proposed pilot rule to freeze before running. Prioritize signed mass
+- Under the frozen pilot rule, prioritize signed mass
   balance for the next search if at least four weakened pairs improve, none regress
   and both nominal variants pass for all eight. Replicate before a general
   claim. If nominal pairs separate, investigate load distribution more
@@ -356,6 +380,13 @@ mass and changes segment inertia. It tests the coupled intervention.
   Preserve those misses. The [successor](../sdk/discovery/creature_provider_boundary_v2.json)
   separates all eight reset transitions and tests direct baseline
   preservation on six withdrawals. Keep both original images unchanged.
+  The [four-image result](../sdk/discovery/creature_provider_boundary_result_v2.json)
+  at fbeb4cd0 reproduced six signed-zero misses per earlier image. The
+  candidate passed 36/36 and preserved returned memory and each reason
+  across the reset truth table. All 288 calls were rechecked. Output
+  differences between matched builds were confined to the predicted
+  final velocity signs. No installed image changed. This finite check
+  leaves delivery and engine handoff unverified.
 - **Tier 2.** Use only explicitly admitted data and the
   [training pipeline](../sdk/adaptation_provider/tier2_architecture_v1.json).
   Preserve QSDK-R21 interface checks and QSDK-R22 provenance and split
