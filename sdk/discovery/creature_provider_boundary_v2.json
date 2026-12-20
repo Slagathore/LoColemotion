@@ -1,0 +1,181 @@
+{
+  "schema_version": "locolemotion_provider_fallback_successor_v2",
+  "ledger_scope": {
+    "subsystem": "adaptation",
+    "engine_scope": "core",
+    "authority_mode": "development",
+    "question_class": "finite decision"
+  },
+  "question": "Can the resolver preserve the exact sign of zero on authority loss while rejecting incomplete resets and leaving the applied path unchanged?",
+  "exposure": "Synthetic QSDK-R21 provider requests. Compare the two archived development images with a matched source build before and after changing fallback arithmetic. Keep negative evidence from v1. No runtime replacement.",
+  "predecessor": "0f795288bc4b586acec8622b5af0fe131491c4f67bd934864970cb5d16ba116d",
+  "predecessor_source": "85ec21f4f42ebc1d378a88b9653bc61164e16bbe",
+  "unit": "One input and core image, evaluated twice. Require identical input on all four images and identical independent repeats.",
+  "design": "Retain 24 original inputs including the response called reset that used an ordinary transition. Diagnose it as malformed here only. Cross the three reset requirements in all eight combinations, counting the original. Extend the absent negative-zero case to five additional responses. Compare all binary64 command fields, flags, failure codes and returned memory under the same clamps.",
+  "cases": {
+    "absent": "provider_absent",
+    "unsupported": "provider_unsupported",
+    "uncertain": "provider_uncertain",
+    "refused": "provider_refused",
+    "no_proposal": "provider_no_proposal",
+    "reset": "invalid_provider_response",
+    "low_confidence": "confidence_below_minimum",
+    "far": "outside_supported_domain",
+    "stale_phase": "request_identity_mismatch",
+    "stale_skill": "request_identity_mismatch",
+    "stale_request": "request_identity_mismatch",
+    "wrong_model": "invalid_provider_response",
+    "wrong_order": "invalid_provider_response",
+    "mutated_memory": "invalid_provider_response",
+    "direct_world": "invalid_provider_response",
+    "corrupt_digest": "invalid_provider_response",
+    "safe": "safe_no_actuation",
+    "safe_and_low": "safe_no_actuation",
+    "safe_absent": "provider_absent",
+    "negative_zero": "provider_absent",
+    "at_bounds": "none",
+    "clamp": "none",
+    "invalid_authority": "ACTUATION_INVALID",
+    "invalid_baseline": "ACTUATION_INVALID",
+    "epoch_only": "invalid_provider_response",
+    "zero_sequence_only": "invalid_provider_response",
+    "empty_only": "invalid_provider_response",
+    "missing_epoch": "invalid_provider_response",
+    "missing_empty": "invalid_provider_response",
+    "missing_sequence": "invalid_provider_response",
+    "complete_reset": "provider_reset",
+    "signed_refused": "provider_refused",
+    "signed_invalid": "invalid_provider_response",
+    "signed_stale": "request_identity_mismatch",
+    "signed_proposal": "safe_no_actuation",
+    "signed_reset": "provider_reset"
+  },
+  "zero_sign_faults_expected_on_predecessors": [
+    "negative_zero",
+    "signed_refused",
+    "signed_invalid",
+    "signed_stale",
+    "signed_proposal",
+    "signed_reset"
+  ],
+  "profiles": [
+    "core",
+    "baseline",
+    "before",
+    "after"
+  ],
+  "decision": "Require all 36 inputs on the candidate to meet the reason, memory and exact command rule on both calls. No difference from the paired pre-change build except restoring negative-zero final velocity on the six specified fallbacks. Require the three predecessors to reproduce the sign loss and all eight conformance cells on each image to pass. Any other mismatch blocks the finite repair claim.",
+  "stop": "Require checked binaries, matched source inputs, zero worlds and complete controls before the comparison. Retain every attempted run, refusal and mismatched reason. Missing or invalid cases preclude success.",
+  "budget": "Four images, 144 case-image pairs, 288 resolutions plus the existing A0-A7 suite and synthetic refusal tests. Two locked local development builds, no package or installation.",
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "training_data_authority": false,
+  "physical_acceptance_authority": false,
+  "release_authority": false,
+  "before": {
+    "archive_relative_path": "sdk2-provider-build-before-v2-verification-58bab18ab696495cabee04dfb661b36c",
+    "receipt": {
+      "path": "receipt.json",
+      "sha256": "f66943d83f3a62a46d199a2a5bbd09369706c471eb406e03c2cc3643cd3937c0",
+      "byte_length": 974
+    },
+    "stdout": {
+      "byte_length": 705,
+      "path": "stdout.log",
+      "sha256": "406c230ddfc63316a6207c448461dafa511b1b5f75ec394fd5d2c0818040e819"
+    },
+    "stderr": {
+      "byte_length": 0,
+      "path": "stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "invocation": {
+      "byte_length": 4055,
+      "path": "invocation.json",
+      "sha256": "c6f6f2bee6c50883b94155e7572c4d7d7865ca704febac162cbd7f3121cee469"
+    },
+    "wall_s": 55.95682500000021,
+    "source_commit": "85ec21f4f42ebc1d378a88b9653bc61164e16bbe",
+    "output": {
+      "path": "build-result.json",
+      "sha256": "f238039d6059127c27c3e91bd0a8b219e2a9e8df6b48a2343802eb60731fcb33",
+      "byte_length": 20580
+    },
+    "binary": {
+      "path": "sporespore_locomotion_core.dll",
+      "sha256": "84c87205cbd2401e0b08e4e203a1ca2d596096990b83ca0f9d86ad1529e9f05d",
+      "byte_length": 6371840
+    },
+    "build_bindings": {
+      "path": "build.json",
+      "sha256": "634874856c4cceffed31e04ab497debf4ab1ddb40af832980925aa795bf158bb",
+      "byte_length": 19877
+    }
+  },
+  "predecessor_result": {
+    "path": "sdk/discovery/creature_provider_boundary_result_v1.json",
+    "sha256": "e5de366098f4804b95e3afac20701d9bfd2cf58c5f5538488c00ad8596099cb1",
+    "byte_length": 17678
+  },
+  "source_pins": [
+    {
+      "path": "sdk/discovery/creature_provider_boundary.py",
+      "sha256": "336785f7c3333f553c2c44a0bbce2114667539308f8b2eb9abaa868428db2ece",
+      "byte_length": 6385
+    },
+    {
+      "path": "sdk/discovery/test_creature_provider_boundary.py",
+      "sha256": "4fa75edf8c92d9f21d33ccd87f93cabdb79aff4628b4881f9026455bf5e9d45c",
+      "byte_length": 2757
+    },
+    {
+      "path": "sdk/discovery/creature_provider_boundary_v1.json",
+      "sha256": "a1662e9d7f7d499860937ac23b301e109fd6b40e627945622a799003883defb1",
+      "byte_length": 3362
+    },
+    {
+      "path": "sdk/adaptation_provider/provider_contract_v1.json",
+      "sha256": "b2a24421287a5930312986fb00785c10c0c470b386f668fbd66520daf459de86",
+      "byte_length": 4456
+    },
+    {
+      "path": "sdk/adaptation_provider/conformance.py",
+      "sha256": "4bcf367204cd01df418e802f5c632fb04ddc1b6af3d38e4e226c4058ad4c7f20",
+      "byte_length": 22883
+    },
+    {
+      "path": "sdk/core/src/adaptation.rs",
+      "sha256": "83d19e469e5b4b239ab7b08707cd020fcaf627bb25a40c7dd4a4adaabf27bf0a",
+      "byte_length": 58029
+    },
+    {
+      "path": "sdk/core/src/canonical_actuation.rs",
+      "sha256": "af4fcb7afdf3f74942a322ab1bb6d814b8e78d05825e6c622dc0973a7206bedb",
+      "byte_length": 53283
+    },
+    {
+      "path": "sdk/discovery/creature_provider_boundary_v2.py",
+      "sha256": "199c19753411fd2b19f4f5342d0d3c7869fb1ca837b680ad8a04d361cbda4edc",
+      "byte_length": 5615
+    },
+    {
+      "path": "sdk/discovery/test_creature_provider_boundary_v2.py",
+      "sha256": "f956f1383170dfb17cb0c8fee099b2c010f1db7d38affa65f560e892cce4e5fb",
+      "byte_length": 3667
+    },
+    {
+      "path": "sdk/core/Cargo.toml",
+      "sha256": "8f50490328188f4c09c892f8f1ff995ae12ddc22f774b080a512a17b960164de",
+      "byte_length": 630
+    },
+    {
+      "path": "sdk/Cargo.lock",
+      "sha256": "5256c3872e753693ea18bfb9a97ee47a3cbda56cedde7980f84dd7235d8247db",
+      "byte_length": 19887
+    }
+  ],
+  "before_resolver_sha256": "422f3cc362b04b399884fd2f9f3139cfbf0a1baeff043e17c3344f739166c580",
+  "unchanged_host_clamps": true,
+  "criterion": "Fallback retains the binary64 signed baseline. Applied correction still uses absolute, slew and speed limits. Test reset using the full cross of epoch, sequence and state. Preserve the original failed expectations. The original malformed reset is an explicit negative control in v2.",
+  "candidate_resolver_sha256": "83d19e469e5b4b239ab7b08707cd020fcaf627bb25a40c7dd4a4adaabf27bf0a"
+}

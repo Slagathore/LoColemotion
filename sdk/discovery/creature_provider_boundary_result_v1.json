@@ -1,0 +1,635 @@
+{
+  "schema_version": "locolemotion_provider_boundary_result_v1",
+  "ledger_scope": {
+    "subsystem": "adaptation",
+    "engine_scope": "core",
+    "authority_mode": "development",
+    "question_class": "finite decision"
+  },
+  "date": "2026-12-20",
+  "status": "finite_boundary_check_failed",
+  "source_commit": "85ec21f4f42ebc1d378a88b9653bc61164e16bbe",
+  "predecessor_contract": {
+    "path": "sdk/adaptation_provider/provider_contract_v1.json",
+    "sha256": "b2a24421287a5930312986fb00785c10c0c470b386f668fbd66520daf459de86",
+    "byte_length": 4456
+  },
+  "source_pins": [
+    {
+      "path": "sdk/discovery/creature_provider_boundary.py",
+      "sha256": "336785f7c3333f553c2c44a0bbce2114667539308f8b2eb9abaa868428db2ece",
+      "byte_length": 6385
+    },
+    {
+      "path": "sdk/discovery/test_creature_provider_boundary.py",
+      "sha256": "4fa75edf8c92d9f21d33ccd87f93cabdb79aff4628b4881f9026455bf5e9d45c",
+      "byte_length": 2757
+    },
+    {
+      "path": "sdk/discovery/creature_provider_boundary_v1.json",
+      "sha256": "a1662e9d7f7d499860937ac23b301e109fd6b40e627945622a799003883defb1",
+      "byte_length": 3362
+    },
+    {
+      "path": "sdk/adaptation_provider/provider_contract_v1.json",
+      "sha256": "b2a24421287a5930312986fb00785c10c0c470b386f668fbd66520daf459de86",
+      "byte_length": 4456
+    },
+    {
+      "path": "sdk/adaptation_provider/conformance.py",
+      "sha256": "4bcf367204cd01df418e802f5c632fb04ddc1b6af3d38e4e226c4058ad4c7f20",
+      "byte_length": 22883
+    },
+    {
+      "path": "sdk/core/src/adaptation.rs",
+      "sha256": "422f3cc362b04b399884fd2f9f3139cfbf0a1baeff043e17c3344f739166c580",
+      "byte_length": 55830
+    },
+    {
+      "path": "sdk/core/src/canonical_actuation.rs",
+      "sha256": "af4fcb7afdf3f74942a322ab1bb6d814b8e78d05825e6c622dc0973a7206bedb",
+      "byte_length": 53283
+    }
+  ],
+  "profiles": {
+    "core": "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99",
+    "baseline": "5fafe9a27578e4fbd642d7dd83599ff221853b095ab628e54a9c4f1e09d5f977"
+  },
+  "evidence": {
+    "archive_relative_path": "sdk2-provider-boundary-verification-fc4700a44b794a1dbe9e8917afa85a24",
+    "receipt": {
+      "path": "receipt.json",
+      "sha256": "0f795288bc4b586acec8622b5af0fe131491c4f67bd934864970cb5d16ba116d",
+      "byte_length": 980
+    },
+    "stdout": {
+      "byte_length": 1116625,
+      "path": "stdout.log",
+      "sha256": "00206868d8de3819fa935e1836dce2be507768f177b405b57fed3588b6c99615"
+    },
+    "stderr": {
+      "byte_length": 861,
+      "path": "stderr.log",
+      "sha256": "32ed44b1361858d0ffa58381e2ffe93bc8db3c9d68184b5dc23b9891f8f80f41"
+    },
+    "invocation": {
+      "byte_length": 2199,
+      "path": "invocation.json",
+      "sha256": "fe0ac336746014bf01754c80aa6b815083283c31e65fab22bad606cd8b32cb8e"
+    },
+    "wall_s": 0.892623399999593,
+    "source_commit": "85ec21f4f42ebc1d378a88b9653bc61164e16bbe"
+  },
+  "controls_passed": 8,
+  "case_image_pairs": 48,
+  "repeat_calls_per_pair": 2,
+  "independent_recount": true,
+  "expected": "For each fallback require the expected reason, unchanged actuator order, no new correction and bit-exact velocity including the sign of zero. Applied cases must satisfy the full absolute, slew and actuator clamps. Invalid requests must return the declared typed error. One mismatch fails the finite check. Incomplete execution cannot pass.",
+  "counts": {
+    "passed": 44,
+    "failed": 4
+  },
+  "call_classes": {
+    "fallback": 40,
+    "active": 4,
+    "typed_host_refusal": 4
+  },
+  "rows": [
+    {
+      "profile": "core",
+      "case": "absent",
+      "expected": "provider_absent",
+      "actual": "provider_absent",
+      "faults": [],
+      "velocity_discrepancies": []
+    },
+    {
+      "profile": "core",
+      "case": "unsupported",
+      "expected": "provider_unsupported",
+      "actual": "provider_unsupported",
+      "faults": [],
+      "velocity_discrepancies": []
+    },
+    {
+      "profile": "core",
+      "case": "uncertain",
+      "expected": "provider_uncertain",
+      "actual": "provider_uncertain",
+      "faults": [],
+      "velocity_discrepancies": []
+    },
+    {
+      "profile": "core",
+      "case": "refused",
+      "expected": "provider_refused",
+      "actual": "provider_refused",
+      "faults": [],
+      "velocity_discrepancies": []
+    },
+    {
+      "profile": "core",
+      "case": "no_proposal",
+      "expected": "provider_no_proposal",
+      "actual": "provider_no_proposal",
+      "faults": [],
+      "velocity_discrepancies": []
+    },
+    {
+      "profile": "core",
+      "case": "reset",
+      "expected": "provider_reset",
+      "actual": "invalid_provider_response",
+      "faults": [
+        "reason_or_application"
+      ],
+      "velocity_discrepancies": []
+    },
+    {
+      "profile": "core",
+      "case": "low_confidence",
+      "expected": "confidence_below_minimum",
+      "actual": "confidence_below_minimum",
+      "faults": [],
+      "velocity_discrepancies": []
+    },
+    {
+      "profile": "core",
+      "case": "far",
+      "expected": "outside_supported_domain",
+      "actual": "outside_supported_domain",
+      "faults": [],
+      "velocity_discrepancies": []
+    },
+    {
+      "profile": "core",
+      "case": "stale_phase",
+      "expected": "request_identity_mismatch",
+      "actual": "request_identity_mismatch",
+      "faults": [],
+      "velocity_discrepancies": []
+    },
+    {
+      "profile": "core",
+      "case": "stale_skill",
+      "expected": "request_identity_mismatch",
+      "actual": "request_identity_mismatch",
+      "faults": [],
+      "velocity_discrepancies": []
+    },
+    {
+      "profile": "core",
+      "case": "stale_request",
+      "expected": "request_identity_mismatch",
+      "actual": "request_identity_mismatch",
+      "faults": [],
+      "velocity_discrepancies": []
+    },
+    {
+      "profile": "core",
+      "case": "wrong_model",
+      "expected": "invalid_provider_response",
+      "actual": "invalid_provider_response",
+      "faults": [],
+      "velocity_discrepancies": []
+    },
+    {
+      "profile": "core",
+      "case": "wrong_order",
+      "expected": "invalid_provider_response",
+      "actual": "invalid_provider_response",
+      "faults": [],
+      "velocity_discrepancies": []
+    },
+    {
+      "profile": "core",
+      "case": "mutated_memory",
+      "expected": "invalid_provider_response",
+      "actual": "invalid_provider_response",
+      "faults": [],
+      "velocity_discrepancies": []
+    },
+    {
+      "profile": "core",
+      "case": "direct_world",
+      "expected": "invalid_provider_response",
+      "actual": "invalid_provider_response",
+      "faults": [],
+      "velocity_discrepancies": []
+    },
+    {
+      "profile": "core",
+      "case": "corrupt_digest",
+      "expected": "invalid_provider_response",
+      "actual": "invalid_provider_response",
+      "faults": [],
+      "velocity_discrepancies": []
+    },
+    {
+      "profile": "core",
+      "case": "safe",
+      "expected": "safe_no_actuation",
+      "actual": "safe_no_actuation",
+      "faults": [],
+      "velocity_discrepancies": []
+    },
+    {
+      "profile": "core",
+      "case": "safe_and_low",
+      "expected": "safe_no_actuation",
+      "actual": "safe_no_actuation",
+      "faults": [],
+      "velocity_discrepancies": []
+    },
+    {
+      "profile": "core",
+      "case": "safe_absent",
+      "expected": "provider_absent",
+      "actual": "provider_absent",
+      "faults": [],
+      "velocity_discrepancies": []
+    },
+    {
+      "profile": "core",
+      "case": "negative_zero",
+      "expected": "provider_absent",
+      "actual": "provider_absent",
+      "faults": [
+        "final_bits_0",
+        "final_bits_1",
+        "final_bits_2",
+        "final_bits_3",
+        "final_bits_4",
+        "final_bits_5",
+        "final_bits_6",
+        "final_bits_7"
+      ],
+      "velocity_discrepancies": [
+        [
+          0,
+          "-0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          1,
+          "-0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          2,
+          "-0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          3,
+          "-0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          4,
+          "-0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          5,
+          "-0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          6,
+          "-0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          7,
+          "-0x0.0p+0",
+          "0x0.0p+0"
+        ]
+      ]
+    },
+    {
+      "profile": "core",
+      "case": "at_bounds",
+      "expected": "none",
+      "actual": "none",
+      "faults": [],
+      "velocity_discrepancies": []
+    },
+    {
+      "profile": "core",
+      "case": "clamp",
+      "expected": "none",
+      "actual": "none",
+      "faults": [],
+      "velocity_discrepancies": []
+    },
+    {
+      "profile": "core",
+      "case": "invalid_authority",
+      "expected": "ACTUATION_INVALID",
+      "actual": "ACTUATION_INVALID",
+      "faults": [],
+      "velocity_discrepancies": []
+    },
+    {
+      "profile": "core",
+      "case": "invalid_baseline",
+      "expected": "ACTUATION_INVALID",
+      "actual": "ACTUATION_INVALID",
+      "faults": [],
+      "velocity_discrepancies": []
+    },
+    {
+      "profile": "baseline",
+      "case": "absent",
+      "expected": "provider_absent",
+      "actual": "provider_absent",
+      "faults": [],
+      "velocity_discrepancies": []
+    },
+    {
+      "profile": "baseline",
+      "case": "unsupported",
+      "expected": "provider_unsupported",
+      "actual": "provider_unsupported",
+      "faults": [],
+      "velocity_discrepancies": []
+    },
+    {
+      "profile": "baseline",
+      "case": "uncertain",
+      "expected": "provider_uncertain",
+      "actual": "provider_uncertain",
+      "faults": [],
+      "velocity_discrepancies": []
+    },
+    {
+      "profile": "baseline",
+      "case": "refused",
+      "expected": "provider_refused",
+      "actual": "provider_refused",
+      "faults": [],
+      "velocity_discrepancies": []
+    },
+    {
+      "profile": "baseline",
+      "case": "no_proposal",
+      "expected": "provider_no_proposal",
+      "actual": "provider_no_proposal",
+      "faults": [],
+      "velocity_discrepancies": []
+    },
+    {
+      "profile": "baseline",
+      "case": "reset",
+      "expected": "provider_reset",
+      "actual": "invalid_provider_response",
+      "faults": [
+        "reason_or_application"
+      ],
+      "velocity_discrepancies": []
+    },
+    {
+      "profile": "baseline",
+      "case": "low_confidence",
+      "expected": "confidence_below_minimum",
+      "actual": "confidence_below_minimum",
+      "faults": [],
+      "velocity_discrepancies": []
+    },
+    {
+      "profile": "baseline",
+      "case": "far",
+      "expected": "outside_supported_domain",
+      "actual": "outside_supported_domain",
+      "faults": [],
+      "velocity_discrepancies": []
+    },
+    {
+      "profile": "baseline",
+      "case": "stale_phase",
+      "expected": "request_identity_mismatch",
+      "actual": "request_identity_mismatch",
+      "faults": [],
+      "velocity_discrepancies": []
+    },
+    {
+      "profile": "baseline",
+      "case": "stale_skill",
+      "expected": "request_identity_mismatch",
+      "actual": "request_identity_mismatch",
+      "faults": [],
+      "velocity_discrepancies": []
+    },
+    {
+      "profile": "baseline",
+      "case": "stale_request",
+      "expected": "request_identity_mismatch",
+      "actual": "request_identity_mismatch",
+      "faults": [],
+      "velocity_discrepancies": []
+    },
+    {
+      "profile": "baseline",
+      "case": "wrong_model",
+      "expected": "invalid_provider_response",
+      "actual": "invalid_provider_response",
+      "faults": [],
+      "velocity_discrepancies": []
+    },
+    {
+      "profile": "baseline",
+      "case": "wrong_order",
+      "expected": "invalid_provider_response",
+      "actual": "invalid_provider_response",
+      "faults": [],
+      "velocity_discrepancies": []
+    },
+    {
+      "profile": "baseline",
+      "case": "mutated_memory",
+      "expected": "invalid_provider_response",
+      "actual": "invalid_provider_response",
+      "faults": [],
+      "velocity_discrepancies": []
+    },
+    {
+      "profile": "baseline",
+      "case": "direct_world",
+      "expected": "invalid_provider_response",
+      "actual": "invalid_provider_response",
+      "faults": [],
+      "velocity_discrepancies": []
+    },
+    {
+      "profile": "baseline",
+      "case": "corrupt_digest",
+      "expected": "invalid_provider_response",
+      "actual": "invalid_provider_response",
+      "faults": [],
+      "velocity_discrepancies": []
+    },
+    {
+      "profile": "baseline",
+      "case": "safe",
+      "expected": "safe_no_actuation",
+      "actual": "safe_no_actuation",
+      "faults": [],
+      "velocity_discrepancies": []
+    },
+    {
+      "profile": "baseline",
+      "case": "safe_and_low",
+      "expected": "safe_no_actuation",
+      "actual": "safe_no_actuation",
+      "faults": [],
+      "velocity_discrepancies": []
+    },
+    {
+      "profile": "baseline",
+      "case": "safe_absent",
+      "expected": "provider_absent",
+      "actual": "provider_absent",
+      "faults": [],
+      "velocity_discrepancies": []
+    },
+    {
+      "profile": "baseline",
+      "case": "negative_zero",
+      "expected": "provider_absent",
+      "actual": "provider_absent",
+      "faults": [
+        "final_bits_0",
+        "final_bits_1",
+        "final_bits_2",
+        "final_bits_3",
+        "final_bits_4",
+        "final_bits_5",
+        "final_bits_6",
+        "final_bits_7"
+      ],
+      "velocity_discrepancies": [
+        [
+          0,
+          "-0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          1,
+          "-0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          2,
+          "-0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          3,
+          "-0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          4,
+          "-0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          5,
+          "-0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          6,
+          "-0x0.0p+0",
+          "0x0.0p+0"
+        ],
+        [
+          7,
+          "-0x0.0p+0",
+          "0x0.0p+0"
+        ]
+      ]
+    },
+    {
+      "profile": "baseline",
+      "case": "at_bounds",
+      "expected": "none",
+      "actual": "none",
+      "faults": [],
+      "velocity_discrepancies": []
+    },
+    {
+      "profile": "baseline",
+      "case": "clamp",
+      "expected": "none",
+      "actual": "none",
+      "faults": [],
+      "velocity_discrepancies": []
+    },
+    {
+      "profile": "baseline",
+      "case": "invalid_authority",
+      "expected": "ACTUATION_INVALID",
+      "actual": "ACTUATION_INVALID",
+      "faults": [],
+      "velocity_discrepancies": []
+    },
+    {
+      "profile": "baseline",
+      "case": "invalid_baseline",
+      "expected": "ACTUATION_INVALID",
+      "actual": "ACTUATION_INVALID",
+      "faults": [],
+      "velocity_discrepancies": []
+    }
+  ],
+  "divergences": [
+    {
+      "profile": "core",
+      "case": "reset",
+      "request_epoch": 0,
+      "request_sequence": 0,
+      "response_epoch": 0,
+      "response_sequence": 1,
+      "empty_state": false,
+      "memory_unchanged": true,
+      "first_divergence": "The fixture changed status but kept an ordinary next memory. It did not advance epoch, reset sequence or empty state. The core rejected it as invalid. No valid reset was tested."
+    },
+    {
+      "profile": "core",
+      "case": "negative_zero",
+      "negative_zero_input_commands": 8,
+      "positive_zero_output_commands": 8,
+      "first_divergence": "The request and echoed baseline have negative zero. The applied correction and final velocity have positive zero. The resolver adds the zero correction even during fallback. The speed clamp was inactive."
+    },
+    {
+      "profile": "baseline",
+      "case": "reset",
+      "request_epoch": 0,
+      "request_sequence": 0,
+      "response_epoch": 0,
+      "response_sequence": 1,
+      "empty_state": false,
+      "memory_unchanged": true,
+      "first_divergence": "The fixture changed status but kept an ordinary next memory. It did not advance epoch, reset sequence or empty state. The core rejected it as invalid. No valid reset was tested."
+    },
+    {
+      "profile": "baseline",
+      "case": "negative_zero",
+      "negative_zero_input_commands": 8,
+      "positive_zero_output_commands": 8,
+      "first_divergence": "The request and echoed baseline have negative zero. The applied correction and final velocity have positive zero. The resolver adds the zero correction even during fallback. The speed clamp was inactive."
+    }
+  ],
+  "interpretation": "Both binaries preserved a prior correction only as history. Valid signed-zero baseline inputs lost sign on all eight final commands. The output was numerically zero and failed the exact bit requirement. Both malformed reset inputs received invalid_provider_response. Their original provider_reset expectations remain failed. Valid reset with this outstanding correction remains untested.",
+  "next_gate": "Test the full reset truth table and six signed-zero withdrawals against the pinned binaries and controlled pre-change and successor builds. Require identical clamps, reasoned memory and all commands, with only the predicted sign correction.",
+  "historical_conformance_preserved": true,
+  "universal_fallback_proved": false,
+  "trained": false,
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "physical_acceptance_authority": false,
+  "training_data_authority": false,
+  "release_authority": false
+}

@@ -814,7 +814,13 @@ pub fn resolve_adaptation_v1(
                 // not authority to slew through the fallback path.
                 (0.0, false, false)
             };
-            let unbounded_final = baseline.combined_canonical_target_velocity_rad_s + applied;
+            // The host validated the baseline before resolution. Adding a positive
+            // zero here would erase the sign of a valid negative-zero command.
+            let unbounded_final = if adaptation_applied {
+                baseline.combined_canonical_target_velocity_rad_s + applied
+            } else {
+                baseline.combined_canonical_target_velocity_rad_s
+            };
             let final_velocity = unbounded_final.clamp(
                 -baseline.maximum_target_speed_rad_s,
                 baseline.maximum_target_speed_rad_s,
@@ -1260,6 +1266,45 @@ mod tests {
         assert_eq!(receipt.world_build_count, 0);
         assert!(!receipt.physics_state_modified);
         assert!(!receipt.physical_acceptance_authority);
+    }
+
+    #[test]
+    fn fallback_preserves_negative_zero_with_pending_corrections() {
+        let (compiled, mut resolution) = fixture();
+        let request = &mut resolution.provider_request;
+        for limit in &mut request.safety_envelope.ordered_actuator_limits {
+            limit.previous_applied_correction_rad_s = 0.4;
+        }
+        // A positive zero from the legacy host maps to canonical negative zero.
+        let target = &mut request.deterministic_baseline.ordered_commands[0];
+        target.source_legacy_host_target_velocity_rad_s = 0.0;
+        target.portable_canonical_target_velocity_rad_s = -0.0;
+        target.stability_canonical_velocity_delta_rad_s = -0.0;
+        target.unbounded_canonical_target_velocity_rad_s = -0.0;
+        target.combined_canonical_target_velocity_rad_s = -0.0;
+        target.canonical_speed_saturated = false;
+
+        let refused = response(&resolution, AdaptationProviderStatusV1::Refused, 0.95, 0.2);
+        for value in [None, Some(serde_json::to_value(refused).unwrap())] {
+            resolution.provider_response = value;
+            let receipt = resolve_adaptation_v1(&compiled, &resolution).unwrap();
+            assert!(receipt.deterministic_baseline_fallback_used);
+            assert_eq!(
+                receipt.fallback_reason,
+                if resolution.provider_response.is_none() {
+                    AdaptationFallbackReasonV1::ProviderAbsent
+                } else {
+                    AdaptationFallbackReasonV1::ProviderRefused
+                }
+            );
+            let first = &receipt.ordered_commands[0];
+            assert_eq!(
+                first.final_canonical_target_velocity_rad_s.to_bits(),
+                (-0.0_f64).to_bits()
+            );
+            assert_eq!(first.applied_correction_rad_s.to_bits(), 0.0_f64.to_bits());
+            assert!(!first.final_speed_clamped);
+        }
     }
 
     #[test]

@@ -201,6 +201,14 @@ crossing with restoration and no model failures. Every pair still differs
 in state before changed targets can take effect. Zero upright dwell,
 recovery or authority to adopt. Map terminal support independently.
 
+At 85ec21f4, the [archived CPU replay](../sdk/discovery/creature_selector_cpu_result_v1.json)
+retained a combined copy and vector lead after 40,320 full rows per arm.
+A 35.49% median controller reduction in the eight timed blocks still needs
+native comparison. The [withdrawal check](../sdk/discovery/creature_provider_boundary_result_v1.json)
+retains 44 passes and four misses including two incorrectly formed resets.
+The [M1 reservation](../sdk/discovery/creature_challenge_reservation_v1.json)
+sealed 100 families. It supplied no trial, training or release authority.
+
 The [paired result](../sdk/discovery/creature_restoring_trajectory_native_result_v1.json)
 closes this comparison at a1ab73c4. The 15-world route passed full replay,
 phase continuity and compact projection. Its exact receipt authorized both

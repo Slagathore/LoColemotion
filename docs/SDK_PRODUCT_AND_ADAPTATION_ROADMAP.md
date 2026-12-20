@@ -7,12 +7,12 @@ earlier decisions stay in the [dated history](SDK_PRODUCT_AND_ADAPTATION_ROADMAP
 
 ## Current execution order - 2026-12-19
 
-**Resume from the [fresh selector result](../sdk/discovery/creature_selector_confirmation_native_result_v1.json).**
-Both native identities at bf88630e are consumed. Five leads repeated clean
-progress and no world stood up. Map the terminal skill separately from
-reaching it. Keep the [closure procedure](#resume-and-close-a-decision)
-for successors. The challenge protocol and two zero-world comparisons are
-ready for checked execution. Reserve the challenge before development draws.
+**Resume from the [M1 reservation](../sdk/discovery/creature_challenge_reservation_v1.json)
+and [provider boundary result](../sdk/discovery/creature_provider_boundary_result_v1.json).**
+The challenge is sealed. Validate the paired fallback repair next. Then map
+terminal standing, isolate front loading and test end-to-end cost on
+development inputs. Both native identities at bf88630e are consumed. Keep
+the [closure procedure](#resume-and-close-a-decision) for successors.
 
 <a id="current-execution-order---2026-12-18"></a>
 
@@ -25,7 +25,7 @@ three engines, how long that takes, and whether experience improves it.
 | 1 | [Paired withdrawal and recovery](#paired-withdrawal-and-recovery) | Five selector leads repeated rotation only. Map terminal standing, then check reachability. Keep the live handoff open until demonstrated. |
 | 2 | [Throughput and walking](#throughput-and-walking) | Profile the existing loop, isolate the limb-mass lead and test whether gait timing adds useful behavior at equal cost. |
 | 3 | [Transfer and adaptation](#transfer-and-adaptation) | Find portable behaviors early. Measure selection and memory gains separately against strong controls on fresh bodies. |
-| 4 | [100-body challenge](#100-body-challenge) | Reserve the evaluation population before development sampling or fitting. Score the frozen system once after readiness checks. |
+| 4 | [100-body challenge](#100-body-challenge) | Keep the reserved families sealed. Score the frozen system once after readiness checks. |
 
 Pursue the smallest informative recovery
 successor and advance walking independently. A recovery failure does not
@@ -235,6 +235,16 @@ A lead needs at least seven faster blocks, at least 10% median reduction
 and full-horizon replay against the archived controller. A timing result
 cannot change the production default or select a locomotion policy.
 
+In the [archived replay](../sdk/discovery/creature_selector_cpu_result_v1.json)
+at 85ec21f4, copies alone cut median controller cost by 8.60% and missed
+the rule. Three-vector arithmetic cut it by 26.36% and the combination
+by 35.49%. Each was faster in all eight blocks. All 15,360 timing rows
+matched the archive. On the full 40,320 rows per arm, the original and
+the combined variant matched decisions and planning snapshots. The full
+passes took 318.35 and 215.44 controller seconds in fixed order. The
+entire offline check took 764.69 seconds. A matched native comparison
+must still demonstrate a worker and owner gain.
+
 ### Recount the walking problem
 
 Reopened on 2026-12-19 against the [frozen work order](https://github.com/Slagathore/LoColemotion/blob/f6fff2279e6724fedb75d29953bcc3a268174476/docs/SDK_PRODUCT_AND_ADAPTATION_ROADMAP.md).
@@ -338,6 +348,14 @@ mass and changes segment inertia. It tests the coupled intervention.
   put a previous correction in the request before crossing a synthetic
   recovery boundary. Check immediate fallback, exact binary64 targets,
   reason codes and typed host refusals on both core images.
+  The [finite result](../sdk/discovery/creature_provider_boundary_result_v1.json)
+  retained 44 passes and four misses. Both images changed the sign of all
+  eight negative-zero targets. Both rejected a malformed reset correctly,
+  contrary to the original test expectation. That fixture set the status
+  without clearing state, advancing the epoch or resetting the sequence.
+  Preserve those misses. The [successor](../sdk/discovery/creature_provider_boundary_v2.json)
+  separates all eight reset transitions and tests direct baseline
+  preservation on six withdrawals. Keep both original images unchanged.
 - **Tier 2.** Use only explicitly admitted data and the
   [training pipeline](../sdk/adaptation_provider/tier2_architecture_v1.json).
   Preserve QSDK-R21 interface checks and QSDK-R22 provenance and split
@@ -370,10 +388,13 @@ covers 61 explicit geometries and blocks a conservative range of generator
 indices, corners, reference-axis variations and rehearsal keys. It excludes
 65,138 of 100,000 possible family bins. The remaining capacity includes
 14,002 development, 6,904 training, 3,470 calibration, 3,435 confirmation
-and 7,051 final families. These are capacity counts. Reserve once from
-the checked source before any development draw. Keep the private commitment
-on the evidence volume. Reconcile private history and subsequent exposures
-before any access for evaluation. No training or challenge trial is authorized.
+and 7,051 final families. These are capacity counts. The [one-time reservation](../sdk/discovery/creature_challenge_reservation_v1.json)
+at 85ec21f4 verified 100 distinct families, ten per mass stratum. Nineteen
+controls passed. The owner recomputed the cohort digest independently in
+memory. It exported zero descriptors and ran zero trials. Keep the protected
+seed in the archive. Same-user access remains possible. Reconcile private
+history and subsequent exposures before evaluation and retire the draw on
+leakage or loss of reproducibility. No training or challenge trial is authorized.
 
 **Proposed product evaluation.** Before sampling, freeze the supported domain,
 generator, strata, hidden split commitments, exclusion and leakage checks,
