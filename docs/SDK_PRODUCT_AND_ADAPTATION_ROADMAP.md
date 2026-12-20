@@ -7,12 +7,12 @@ earlier decisions stay in the [dated history](SDK_PRODUCT_AND_ADAPTATION_ROADMAP
 
 ## Current execution order - 2026-12-19
 
-**Resume from the [paired selector result](../sdk/discovery/creature_restoring_selector_native_result_v1.json).**
-Both selector attempts at 753c064d are consumed. The seven clean paired
-progress leads require fresh confirmation. No observed world stood up.
-Keep the [closure procedure](#resume-and-close-a-decision) for successors.
-The exposed walking split has been reconstructed. Reserve the challenge
-split before sampling any new development bodies.
+**Resume from the [fresh selector result](../sdk/discovery/creature_selector_confirmation_native_result_v1.json).**
+Both native identities at bf88630e are consumed. Five leads repeated clean
+progress and no world stood up. Map the terminal skill separately from
+reaching it. Keep the [closure procedure](#resume-and-close-a-decision)
+for successors. The challenge protocol and two zero-world comparisons are
+ready for checked execution. Reserve the challenge before development draws.
 
 <a id="current-execution-order---2026-12-18"></a>
 
@@ -22,7 +22,7 @@ three engines, how long that takes, and whether experience improves it.
 
 | Priority | Work to take next | Decision that moves work forward |
 | --- | --- | --- |
-| 1 | [Paired withdrawal and recovery](#paired-withdrawal-and-recovery) | Staged comparison closed negative. Confirm seven fixed-stopping selector leads on fresh starts. Keep the live handoff open until demonstrated. |
+| 1 | [Paired withdrawal and recovery](#paired-withdrawal-and-recovery) | Five selector leads repeated rotation only. Map terminal standing, then check reachability. Keep the live handoff open until demonstrated. |
 | 2 | [Throughput and walking](#throughput-and-walking) | Profile the existing loop, isolate the limb-mass lead and test whether gait timing adds useful behavior at equal cost. |
 | 3 | [Transfer and adaptation](#transfer-and-adaptation) | Find portable behaviors early. Measure selection and memory gains separately against strong controls on fresh bodies. |
 | 4 | [100-body challenge](#100-body-challenge) | Reserve the evaluation population before development sampling or fitting. Score the frozen system once after readiness checks. |
@@ -149,16 +149,31 @@ Keep the five-degree cutoff. Every matched pair shows a prepared state
 difference before different target commands could affect the motion.
 This limits causal interpretation. No world reached upright dwell.
 
-**Next recovery comparison.** The [confirmation component](../sdk/discovery/creature_selector_confirmation_component_v1.json)
-passed all 300 applicable controls and the zero-world preflight. Run its
-[route](../sdk/discovery/creature_selector_confirmation_route_v1.json)
-and [seventy-world confirmation](../sdk/discovery/creature_selector_confirmation_v1.json)
-on a single verified freeze. Supply the full route receipt as
-`--response-route` for confirmation. Reduce the signed offset from inversion
-to 0.035 radians on each side. Preserve all seven bodies, the five-degree
-progress test and the original safety rules. Both selector arms share a
-batch and reverse slot order across signs. Recheck first differences,
-delayed crossings and supported dwell separately.
+**Fresh confirmation closed at bf88630e.** The [ten-world route](../sdk/discovery/creature_selector_confirmation_route_v1.json)
+and [seventy-world comparison](../sdk/discovery/creature_selector_confirmation_v1.json)
+each passed 300 controls and full scalar replay. The first route request
+lost live revision access before claim, made no world and stays archived
+separately. The completed pair used fresh IDs on the unchanged revision.
+
+| Starting 0.035 rad from inversion | Clean progress starts | Both starts | Joint violations by start | Longest dwell |
+| --- | ---: | ---: | ---: | ---: |
+| Zero braking | 4/14 | 0/7 | 9/14 | 0 |
+| Inward withdrawal | 12/14 | 5/7 | 0/14 | 0 |
+
+All nine first crossings occurred during zero braking, six after six
+seconds. Neither arm recorded a model failure. Corners 012 and 015 each
+missed the five-degree threshold on positive roll with inward targets.
+Their gains against the stricter reference were -2.321 and -3.991 degrees.
+All 70 worlds failed recovery. The finite progress and crossing rule
+passes. Counterbalanced slots in the same batch still produced prepared
+state differences in all 14 pairs before different targets could affect
+motion. Causal isolation remains open. Keep the confirmation out of fitting.
+
+The worker took 1,258.90 seconds and the owner 1,912.95 for 840 aggregate
+simulated seconds. Control took 354.00, integration 289.63 and observation
+readback 268.86 seconds. This gives 382.59 owner seconds per repeated
+paired progress lead. With zero recoveries there is no cost per recovery.
+The differing sample and host load prevent a speedup claim.
 
 **Recovery successor.** Use hierarchical ANYmal recovery and reverse
 curriculum to map the states from which standing can finish. Measure support
@@ -197,7 +212,7 @@ The [controller replay sample](../sdk/discovery/creature_restoring_selector_nati
 reproduced all 240 rows twice. Deep copies and vector cross products
 accounted for 1.52 and 1.20 inclusive seconds in the instrumented 4.85
 seconds. The unprofiled pass took 1.53 seconds. These are leads
-for exact-output tests. The number of confirmed gains is still zero.
+for exact-output tests. That discovery attempt alone established no confirmed gain.
 
 In the [92-world confirmation](../sdk/discovery/creature_response_confirmation_native_result_v1.json)
 the controller took 36.6% of worker wall time,
@@ -209,6 +224,16 @@ refusals and retained measurements. Report worker and owner time, storage,
 simulated seconds per wall second and cost per independently confirmed gain.
 Reject any speedup that loses fidelity. Keep the existing path unless the
 predeclared end-to-end improvement holds.
+
+### Controller replay trial
+
+The [CPU comparison](../sdk/discovery/creature_selector_cpu_v1.json)
+uses the seven exposed confirmation bodies in eight counterbalanced timing
+blocks. Specialize owned copies, three-vector arithmetic or both. Check
+baseline and candidate outputs, planning state, refusals and input ownership.
+A lead needs at least seven faster blocks, at least 10% median reduction
+and full-horizon replay against the archived controller. A timing result
+cannot change the production default or select a locomotion policy.
 
 ### Recount the walking problem
 
@@ -309,6 +334,10 @@ mass and changes segment inertia. It tests the coupled intervention.
   stale output and loss of provider authority near the recovery boundary.
   Require reasoned refusal or exact fallback as specified by the
   [provider contract](../sdk/adaptation_provider/provider_contract_v1.json).
+  The [provider boundary cases](../sdk/discovery/creature_provider_boundary_v1.json)
+  put a previous correction in the request before crossing a synthetic
+  recovery boundary. Check immediate fallback, exact binary64 targets,
+  reason codes and typed host refusals on both core images.
 - **Tier 2.** Use only explicitly admitted data and the
   [training pipeline](../sdk/adaptation_provider/tier2_architecture_v1.json).
   Preserve QSDK-R21 interface checks and QSDK-R22 provenance and split
@@ -333,6 +362,18 @@ mass and changes segment inertia. It tests the coupled intervention.
   retain the negative and the simpler controller.
 
 ## 100-body challenge
+
+The [M1 reservation protocol](../sdk/discovery/creature_challenge_protocol_v1.json)
+groups all masses within the same five-axis geometry family. The
+[public exposure inventory](../sdk/discovery/creature_challenge_exposures_v1.json)
+covers 61 explicit geometries and blocks a conservative range of generator
+indices, corners, reference-axis variations and rehearsal keys. It excludes
+65,138 of 100,000 possible family bins. The remaining capacity includes
+14,002 development, 6,904 training, 3,470 calibration, 3,435 confirmation
+and 7,051 final families. These are capacity counts. Reserve once from
+the checked source before any development draw. Keep the private commitment
+on the evidence volume. Reconcile private history and subsequent exposures
+before any access for evaluation. No training or challenge trial is authorized.
 
 **Proposed product evaluation.** Before sampling, freeze the supported domain,
 generator, strata, hidden split commitments, exclusion and leakage checks,

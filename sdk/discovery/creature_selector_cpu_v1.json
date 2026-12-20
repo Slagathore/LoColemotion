@@ -1,0 +1,67 @@
+{
+  "schema_version": "locolemotion_selector_cpu_replay_v1",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "mujoco_warp",
+    "authority_mode": "archive_only",
+    "question_class": "development"
+  },
+  "question": "Does specializing copies or 3-vector arithmetic merit a native cost comparison without changing any decision or refusal?",
+  "source_commit": "bf88630efd7f7d7c29184ac323dbe4115a3dd0ab",
+  "archive_relative_path": "sdk2-creature-selector-confirmation-v1-a3ff0676d968419ab7ab6b78b8ede581",
+  "receipt_sha256": "164231f8fd12784aa3c24dfe45ea56893a6b3f3ace78d3c4b26bdbf4a9d97607",
+  "contract": "sdk/discovery/creature_selector_confirmation_v1.json",
+  "declaration_sha256": "0cd35f96ffdf94f15ec188ac9cbb6010eb1ee81152efacd8007e0759a628b17b",
+  "prior_profile": "sdk/discovery/creature_restoring_selector_native_result_v1.json",
+  "exposure": "Use only archived inputs on seven previously exposed bodies. No fitting, selection of motion or access to any challenge data.",
+  "arms": {
+    "A": "unchanged",
+    "B": "specialized deep copy for JSON data",
+    "C": "specialized NumPy float64 length-three vector cross",
+    "D": "both"
+  },
+  "body_order": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    0
+  ],
+  "orders": [
+    "ABDC",
+    "BCAD",
+    "CDBA",
+    "DACB",
+    "ABDC",
+    "BCAD",
+    "CDBA",
+    "DACB"
+  ],
+  "timed_outer_steps": 120,
+  "cells_per_block": 4,
+  "clocked_controller_rows": 15360,
+  "clock": "One untimed warmup of each variant on eight intervals of the first listed body. Eight successive balanced ordering blocks. Reuse archived observations, fresh batch per pass. Time contact preparation, owned planning snapshots and the controller with one CPU thread. Exclude I/O, case construction and verification. The last body repeat balances order and is a timing block only.",
+  "refusals": [
+    "Missing contact packet",
+    "Crossed state digest",
+    "Crossed cell binding"
+  ],
+  "agreement": "Exact scalar and decision replay against the retained rows for every arm. Require all refusal types and messages to match. Match the planning snapshots and keep inputs unchanged. Preserve setup, validation and timing failures.",
+  "decision": {
+    "minimum_faster_blocks": 7,
+    "minimum_median_paired_fraction": 0.1,
+    "tie_order": "larger median gain then letter",
+    "full_rows": 40320,
+    "rule": "Require agreement on every timed input. Recheck the baseline and selected speed lead once each on all 1,440 intervals of the four selector cells on all seven bodies. Abort on drift or divergence. No replacement winner after a failed full check. A qualifying speed lead needs an independent end-to-end trial before use."
+  },
+  "cost": "32 measured 480-row passes plus 128 warmup rows, refusal checks and at most 40,320 additional validation rows per arm for A and the selected speed lead. Zero worlds, no deployment.",
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "default_changed": false,
+  "physical_acceptance_authority": false,
+  "training_data_authority": false,
+  "release_authority": false
+}

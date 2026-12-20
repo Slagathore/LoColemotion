@@ -3888,3 +3888,42 @@ error. The single-interval model holds the supplied contact manifold and omits
 native softness, future contact generation and implicit actuator derivatives.
 Inference: it warrants testing alternative-action ordering, not assuming that
 ordering, rollout accuracy, recovery benefit or native solver equivalence.
+
+## M1 recovery, gait diversity and adaptation hypotheses - 2026-12-20
+
+These sources motivate development comparisons. The SHA-256 digests below
+identify the versioned PDFs. The license entries follow each linked arXiv
+record. This review imports no paper text, figures, implementations,
+weights, datasets or assets. Any such reuse requires a separate review.
+Existing entries on hierarchical recovery and predictive sampling still
+apply. Keep every new method subject to the research-use rules above.
+
+- [Reverse Curriculum Generation for Reinforcement Learning](https://arxiv.org/abs/1707.05300v3), Florensa et al.
+  ([1707.05300v3 PDF](https://arxiv.org/pdf/1707.05300v3), [arXiv distribution license](https://arxiv.org/licenses/nonexclusive-distrib/1.0/)).
+  SHA-256 `a2fdd75141791f415204f6086ac7095c90d0c1ff090c0e8a3670a7e2e409fb64`.
+  Start selection can move outward as a skill improves. First measure whether a stand can finish from partial tilt. A useful handoff still needs native arrival without a pose reset.
+
+- [Walk These Ways](https://arxiv.org/abs/2212.03238v1), Margolis and Agrawal
+  ([2212.03238v1 PDF](https://arxiv.org/pdf/2212.03238v1), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).
+  SHA-256 `bd8bff5a3b27611bd9170964c1d14fa8ff0e227eb9faec2054cc1991ede4c149`.
+  Different gaits expose different strengths. Compare bounded timing and clearance changes with coefficient-only correction under the same simulator budget.
+
+- [Quality Diversity for Multi-task Optimization](https://arxiv.org/abs/2003.04407v2), Mouret and Maguire
+  ([2003.04407v2 PDF](https://arxiv.org/pdf/2003.04407v2), [arXiv distribution license](https://arxiv.org/licenses/nonexclusive-distrib/1.0/)).
+  SHA-256 `80a06fa05066fb6e7b1f71f6d2d7fe8c8d936fef491006392ab4b337b47b3f3a`.
+  Solutions for related tasks can inform proposals. Use measured support bins and remeasure a neighbor’s proposal on the receiving body before crediting it.
+
+- [PolySim](https://arxiv.org/abs/2510.01708v3), Lei et al.
+  ([2510.01708v3 PDF](https://arxiv.org/pdf/2510.01708v3), [arXiv distribution license](https://arxiv.org/licenses/nonexclusive-distrib/1.0/)).
+  SHA-256 `f56b0b3f3741cd8e5178651d0fe6979b11305cab426b64f31dd4b6a5e1606be3`.
+  A simulator can favor behavior that does not transfer. Use an early matched shortlist across native engines and retain the first divergence in each.
+
+- [Rapid Motor Adaptation for Legged Robots](https://arxiv.org/abs/2107.04034v1), Kumar et al.
+  ([2107.04034v1 PDF](https://arxiv.org/pdf/2107.04034v1), [arXiv distribution license](https://arxiv.org/licenses/nonexclusive-distrib/1.0/)).
+  SHA-256 `d8660da881851756287efab24d85f5c629ba97878f70297eb429a8e8a9a57846`.
+  Separate base control from adaptation. Compare a teacher with a causal estimator and a shuffled history control while keeping impairment labels outside deployment.
+
+- [LocoFormer](https://arxiv.org/abs/2509.23745v1), Liu, Pathak and Agarwal
+  ([2509.23745v1 PDF](https://arxiv.org/pdf/2509.23745v1), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).
+  SHA-256 `248ba53b1feb2ede28fa1b50deee0c75d4e8e76e548097a2d37e042f418b07ca`.
+  Long histories motivate a bounded memory test with frozen weights. Isolate bodies, test resets and rollback, and measure any benefit against memory off.

@@ -1,0 +1,158 @@
+{
+  "schema_version": "locolemotion_m1_split_protocol_v1",
+  "ledger_scope": {
+    "subsystem": "adaptation",
+    "engine_scope": "3e",
+    "authority_mode": "prospective_development",
+    "question_class": "development"
+  },
+  "domain": "M1 bounded quadruped v1 with eight actuators. A family covers all front mass settings on one geometry cell. Labels, motor changes and engine choice never create a new family.",
+  "axes": {
+    "torso_length_scale": [
+      0.9,
+      1.1
+    ],
+    "torso_width_scale": [
+      0.9,
+      1.1
+    ],
+    "upper_length_fraction": [
+      0.48,
+      0.55
+    ],
+    "hip_span_scale": [
+      0.9,
+      1.1
+    ],
+    "foot_radius_scale": [
+      0.9,
+      1.1
+    ],
+    "front_limb_mass_scale": [
+      0.9,
+      1.1
+    ]
+  },
+  "family": {
+    "bins": 10,
+    "inner_fraction": [
+      0.26,
+      0.74
+    ],
+    "minimum_normalized_linf": 0.05,
+    "split_upper_exclusive": {
+      "development": 40,
+      "training": 60,
+      "calibration": 70,
+      "confirmation": 80,
+      "final": 100
+    },
+    "assignment": "The five ordered geometry bin digits form a key. Assign the first eight bytes of SHA-256 of m1-family-v1/ plus the key, big endian modulo 100. No alias by mass or identifier.",
+    "exclusion": "Exclude every cell containing a prior geometry or with an allowed interior within the normalized guard distance. Include named JSON geometry vectors from the bound public revision, all Explorer indices 0 through 16383, shell indices 1 through 2048, all corners and all single geometry axis variations of the reference. These ranges intentionally overexclude potential history. Never treat a blocked seed as an observed world. Unknown provenance blocks evaluation. Rehearsal keys 00000 through 00999 and their specified auxiliary keys are always excluded from all real draws."
+  },
+  "generator": {
+    "version": "m1-interior-v1",
+    "geometry": "Use the central 48 percent of each permitted bin on each of five axes. The minimum separation between adjacent interiors is 0.052 on the normalized axis. One case per family for the final set. The development mass pilot takes one family in each octant of the first three axes, in a fixed public hash order.",
+    "mass_strata": 10,
+    "bodies_per_stratum": 10,
+    "holdout": "Use private 256-bit entropy. Publish commitments to the protocol, implementation, exposure inventory, seed and ordered set only. Never export a final descriptor or seed to Git, logs, tests, training or diagnosis. Unsealing needs a distinct readiness decision. A leak retires the cohort. Keep every disposition.",
+    "repair": "No seed browsing or adaptive replacement. An interrupted reservation consumes the identity. Any later reservation needs a new protocol and identity.",
+    "storage": "Windows user-scoped DPAPI on the durable evidence volume. Assumes the Windows account and processes with its access are trusted. Key loss requires retirement. No device transfer or external backup of the seed."
+  },
+  "engines": [
+    "mujoco_cpu",
+    "rapier_parry",
+    "godot_jolt"
+  ],
+  "starts_m_s": [
+    -0.005,
+    -0.0025,
+    0,
+    0.0025,
+    0.005
+  ],
+  "start_axis": "lateral root velocity in the common controller frame",
+  "conditions": {
+    "nominal": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "left_075": [
+      0.75,
+      0.75,
+      1,
+      1,
+      0.75,
+      0.75,
+      1,
+      1
+    ]
+  },
+  "arms": [
+    "tier1",
+    "tier2_memory_off",
+    "tier3_memory_on"
+  ],
+  "extra_arms": [
+    "fixed_27",
+    "memory_reset",
+    "shuffled_history"
+  ],
+  "primary_arm": "tier3_memory_on",
+  "budget": {
+    "bodies": 100,
+    "primary_trials": 9000,
+    "extra_trials": 9000,
+    "seconds_per_trial": 12,
+    "outer_hz": 120,
+    "native_hz": 600,
+    "initial_exposure_seconds": 2,
+    "adaptation_seconds": 4,
+    "post_budget_seconds": 6,
+    "simulated_seconds_all": 216000,
+    "independent_trials": true,
+    "no_per_body_tuning": true
+  },
+  "evaluator": {
+    "command_m_s": [
+      0.2,
+      0
+    ],
+    "minimum_height_m": 0.25,
+    "maximum_tilt_rad": 0.6,
+    "maximum_torso_contact_steps": 0,
+    "maximum_safe_no_actuation_steps": 0,
+    "minimum_ground_contact_steps": 1,
+    "minimum_nonzero_force_steps": 1,
+    "maximum_joint_limit_violations": 0,
+    "post_budget_planar_error_max_m_s": 0.1,
+    "tracking": "Report full and first 2 s planar error separately. For challenge walking require the post-budget displacement rate on [6,12] s within 0.10 m/s Euclidean error of the command. Safety must hold throughout. Preserve earlier walking eligibility and all pilot predicates.",
+    "safety": "Complete clocks, replay, collisions, motor authority, work, model and reset checks required. Forbid root assistance, pose writes, weight updates, privileged labels or restoration of state across independent trials.",
+    "aggregation": "All five starts must pass per body and engine. Intersect by body ID across engines, per arm and condition. Always keep 100. No passing decision with missing, refused, invalid, unsupported or incomplete evidence. Report every disposition.",
+    "uncertainty": "Resample paired bodies with repeated trials together within each mass stratum, 10000 replicates using analysis seed 1061161. Report two-sided 95 percent percentile intervals and paired discordance tables. Descriptive only.",
+    "promotion": "Report every arm and absolute and paired results by condition. The primary arm is fixed. No selection, training, memory promotion, statistical equivalence or release."
+  },
+  "planning_only": {
+    "nominal_joint": 95,
+    "impaired_joint": 90,
+    "setup_minutes": 15,
+    "minimum_sustained_real_time_factor": 1
+  },
+  "readiness": [
+    "Adjudicate all public, procedural and private exposure, and every later exposed family. Require disjointness and an unchanged sealed manifest. Retire any compromised reservation.",
+    "Freeze implementations, model, corpus, calibration, fit provenance, memory limits, resets, fallback, counterfactuals, rollback, shuffle order, hardware, latency, interventions and time budgets.",
+    "Require successful development rehearsals, engine and controller provenance, all containment and applicable safety, leakage, provider interface and split checks.",
+    "Declare one unsealing authority and a complete incident log. Lock the full result before diagnosis. No new development on this cohort."
+  ],
+  "physical_acceptance_authority": false,
+  "release_authority": false,
+  "training_data_authority": false,
+  "equivalence_authority": false,
+  "challenge_execution_authority": false
+}

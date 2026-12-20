@@ -185,15 +185,21 @@ progress screen. All eleven first crossings occur under zero braking.
 The inward arm retained a minimum joint margin of 0.040156 radians.
 Both arms have zero model failures and zero upright dwell. In every pair,
 the first observed state difference preceded any effect of a changed
-command. Confirm the seven leads on distinct starts with fresh references
-and paired batch placement before considering the next use.
+command. The following confirmation used new starts and paired placement.
 
 The [fresh selector confirmation](../sdk/discovery/creature_selector_confirmation_component_v1.json)
 keeps all seven prior leads. Its 300-control zero-world gate covers the
 new release angles, predecessor, counterbalanced slot order and grade.
 Both signs of both selectors share a four-world batch for each body.
 Two fresh reference triplets complete the ten worlds per body.
-Native route and full replay remain pending.
+The [native result](../sdk/discovery/creature_selector_confirmation_native_result_v1.json)
+at bf88630e retains a preclaim network refusal and both completed owners.
+All 100,800 confirmation decisions and 504,000 native samples replayed.
+Five of seven paired progress leads repeated. Six of nine first joint
+crossings occurred after six seconds, all nine with zero braking. No
+crossing with restoration and no model failures. Every pair still differs
+in state before changed targets can take effect. Zero upright dwell,
+recovery or authority to adopt. Map terminal support independently.
 
 The [paired result](../sdk/discovery/creature_restoring_trajectory_native_result_v1.json)
 closes this comparison at a1ab73c4. The 15-world route passed full replay,

@@ -1,0 +1,53 @@
+{
+  "schema_version": "locolemotion_provider_boundary_development_v1",
+  "ledger_scope": {
+    "subsystem": "adaptation",
+    "engine_scope": "core",
+    "authority_mode": "development",
+    "question_class": "finite decision"
+  },
+  "question": "At the recovery boundary does loss of provider authority return immediately to the exact deterministic baseline even with an outstanding correction?",
+  "authority": "QSDK-R21 development conformance on synthetic host inputs. No physics, learned proposal, physical recovery, model qualification or deployment.",
+  "fixture": "sdk/adaptation_provider/conformance.py",
+  "contract": "sdk/adaptation_provider/provider_contract_v1.json",
+  "profiles": {
+    "core": "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99",
+    "baseline": "5fafe9a27578e4fbd642d7dd83599ff221853b095ab628e54a9c4f1e09d5f977"
+  },
+  "setup": "Start with the existing conformance request and a prior applied correction of +0.4 rad/s on all limits. Use the recovery skill and entry phase as synthetic context. A signed zero is separately tested using a valid composed zero-authority frame. Invalid host frames must fail closed.",
+  "cases": {
+    "absent": "provider_absent",
+    "unsupported": "provider_unsupported",
+    "uncertain": "provider_uncertain",
+    "refused": "provider_refused",
+    "no_proposal": "provider_no_proposal",
+    "reset": "provider_reset",
+    "low_confidence": "confidence_below_minimum",
+    "far": "outside_supported_domain",
+    "stale_phase": "request_identity_mismatch",
+    "stale_skill": "request_identity_mismatch",
+    "stale_request": "request_identity_mismatch",
+    "wrong_model": "invalid_provider_response",
+    "wrong_order": "invalid_provider_response",
+    "mutated_memory": "invalid_provider_response",
+    "direct_world": "invalid_provider_response",
+    "corrupt_digest": "invalid_provider_response",
+    "safe": "safe_no_actuation",
+    "safe_and_low": "safe_no_actuation",
+    "safe_absent": "provider_absent",
+    "negative_zero": "provider_absent",
+    "at_bounds": "none",
+    "clamp": "none",
+    "invalid_authority": "ACTUATION_INVALID",
+    "invalid_baseline": "ACTUATION_INVALID"
+  },
+  "unit": "Case on one pinned binary, two identical calls per input. Repeat for both binaries. Keep all 48 case-binary pairs and both calls even on disagreement.",
+  "controls": "Check matched valid corrections exactly on the confidence and support thresholds, absolute clamp and slew limit, negative zero, unsupported and stale responses, invalid host authority and safe baseline. Use binary64 comparison. Do not treat memory changes as actuation.",
+  "decision": "For each fallback require the expected reason, unchanged actuator order, no new correction and bit-exact velocity including the sign of zero. Applied cases must satisfy the full absolute, slew and actuator clamps. Invalid requests must return the declared typed error. One mismatch fails the finite check. Incomplete execution cannot pass.",
+  "stop": "Run each case twice in fixed order. Stop before data collection on a binding or test failure. Preserve every outcome and first mismatch. Diagnose a failure against its earliest input and deterministic baseline.",
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "training_data_authority": false,
+  "physical_acceptance_authority": false,
+  "release_authority": false
+}
