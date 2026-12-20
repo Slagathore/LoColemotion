@@ -10,12 +10,18 @@ HERE = Path(__file__).resolve().parent
 
 
 def lane(c):
+    if c.get("study") == "stand_entry_v1":
+        import creature_stand_entry
+        return creature_stand_entry
     if c.get("study") == "stand_v1":
         import creature_stand
         return creature_stand
     if c.get("study") == "packed_readback_v1":
         import creature_packed_readback
         return creature_packed_readback
+    if c.get("study") == "mass_files_v1":
+        import creature_mass_files
+        return creature_mass_files
     if c.get("study") == "mass_v1":
         import creature_mass
         return creature_mass
@@ -39,14 +45,26 @@ def validate(c,path):
     module.validate(c)
 
 
+def schedule(c):
+    if c.get("study") in ("stand_entry_v1","mass_files_v1","gait_schedule_v1"):
+        import creature_gate_schedule
+        return creature_gate_schedule
+    require("admission" not in c, "Gate settings outside scheduled studies")
+    return None
+
+
 def controls(c):
     m = lane(c)
-    return [] if m is None else [("comparison","test_creature_comparison",11),*m.GATES]
+    timing = schedule(c)
+    return [] if m is None else [("comparison","test_creature_comparison",11),*m.GATES,
+                                 *([timing.TESTS] if timing else [])]
 
 
 def dependencies(c):
     module = lane(c)
-    return [] if module is None else [HERE/"test_creature_comparison.py", *module.dependencies()]
+    timing = schedule(c)
+    return [] if module is None else [HERE/"test_creature_comparison.py", *module.dependencies(),
+                                      *(timing.dependencies(c) if timing else [])]
 
 
 def requires_route(c):

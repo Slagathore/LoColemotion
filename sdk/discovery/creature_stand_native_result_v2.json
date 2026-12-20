@@ -1,0 +1,4010 @@
+{
+  "schema_version": "locolemotion_creature_stand_native_result_v2",
+  "date": "2026-12-20",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "mujoco_warp",
+    "authority_mode": "development_discovery",
+    "question_class": "development"
+  },
+  "source_commit": "521e6588b9790369bd89772e63cb16bdcf8ba077",
+  "component": {
+    "path": "sdk/discovery/creature_comparison_component_v2.json",
+    "sha256": "03c431e6596c1d3dbd8acb03609096526cdb5e5da9ea0d28c3a39081591aea4d",
+    "byte_length": 45146
+  },
+  "prior_interruption": {
+    "path": "sdk/discovery/creature_comparison_interruption_v1.json",
+    "sha256": "71f2881bf5867146fd9d790a59c45e14a90a6dbc1c1dd3f2b1309cb6f4a81dfe",
+    "byte_length": 6886
+  },
+  "question": "Can native feedback finish a supported stand from partial tilts without any joint crossing?",
+  "inputs": "Exposed S169 route, then three previously exposed bodies. Start both arms at the same small bend and clearance. Compare braking with the unchanged neutral position feedback on both signs of two tilts.",
+  "budget": "Four fresh worlds of 12 intervals followed by 24 fresh worlds of 240 intervals. Confirm each paired lead separately for twelve seconds at new angles and angular rates.",
+  "scope": "Terminal stance only. A partial release cannot demonstrate arrival from an inversion or authorize a Studio handoff.",
+  "status": "completed_finite_development_comparison",
+  "decision": "Both arms meet the signed-pair rule on the same five of six body and tilt combinations. Neutral feedback adds no covered pair. Neither arm holds terminal support for 300 steps on the wide tilt of corner 000.",
+  "all_owners": {
+    "route": {
+      "source_commit": "521e6588b9790369bd89772e63cb16bdcf8ba077",
+      "contract": {
+        "path": "sdk/discovery/creature_stand_route_v2.json",
+        "sha256": "ed7c9839cbf2c81641f0538422aa539892732df986cabf40fbebb64ac6eeba39",
+        "byte_length": 8237
+      },
+      "evidence": {
+        "archive_relative_path": "sdk2-creature-stand-route-v2-0c0a61e5310f4ecda9329a9f3840c902",
+        "owner_receipt": {
+          "path": "receipt.json",
+          "sha256": "ba8c058f1efaf9bc4665e31f217e399d3d507ae03ecaeb369e42ee66b62ded4e",
+          "byte_length": 1067696
+        },
+        "gate_receipt": {
+          "path": "gate-receipt.json",
+          "sha256": "a0566af63f870ff404547a904a36428584e4553620c92da9cc46e90c086f5ad5",
+          "byte_length": 5554
+        },
+        "consumed": {
+          "path": "consumed.json",
+          "sha256": "9ae1c9cfdb32a33d12a9c64d5d0754c75ef67fa90d57573743727507ddb0d9f8",
+          "byte_length": 329
+        },
+        "declaration": {
+          "path": "declaration.json",
+          "sha256": "3621b77bde86cf48dd995d82f4d6eb90c06eae3293d7f90f0b783b70184ede6b",
+          "byte_length": 479032
+        },
+        "independent_audit": {
+          "path": "independent-audit.json",
+          "sha256": "7793e675cd5f4edbbcf20882de3822691bb973f7d40b98669da023666391ecec",
+          "byte_length": 13469
+        },
+        "worker_result": {
+          "path": "native/worker-result.json",
+          "sha256": "bed3c7baa2c18f7a48af535f87c5e57860b2a8283b9257ce986e0bbc263f2801",
+          "byte_length": 4764
+        },
+        "controls_passed": 155,
+        "worlds": 4,
+        "controller_rows_replayed": 48,
+        "native_samples_verified": 240,
+        "artifacts_verified": 2307,
+        "artifact_bytes": 218340676,
+        "source_snapshots_verified": 88,
+        "source_bindings_verified": 1327,
+        "runtime_bindings_verified": 1359,
+        "cleanup_reports_verified": 19,
+        "owner_wall_s": 129.14000000000033,
+        "worker_wall_s": 28.15185620000011,
+        "sections": {
+          "prepare_s": 0.033710599997903046,
+          "observation_readback_s": 0.1183246999999028,
+          "controller_s": 0.01715779999813094,
+          "controller_capture_transfer_s": 0.08143260000088048,
+          "integration_s": 0.13795309999932215,
+          "capture_validation_write_s": 0.05128120000154013,
+          "reference_readback_s": 0.3174990000006801,
+          "outer_total_s": 0.7585502999982054
+        },
+        "coverage": {
+          "complete": true,
+          "worlds": 4,
+          "nonzero_command_cells": [
+            1,
+            3
+          ],
+          "ground_contact_cells": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "recovery_benefit_established": false,
+          "physical_acceptance_authority": false
+        }
+      },
+      "recount": {
+        "archive_relative_path": "sdk2-stand-route-recount-verification-db0ab1f567da4704a2284746791941c7",
+        "receipt": {
+          "path": "receipt.json",
+          "sha256": "371e014fb9984ac3da61831dfa128b565fe229a9a57e02daab9bc50e19c30d12",
+          "byte_length": 1118
+        },
+        "stdout": {
+          "byte_length": 8210,
+          "path": "stdout.log",
+          "sha256": "38f688218d19ce6ede65f3382d40bfff4b8e04c72d785b4550d2cade459fe34b"
+        },
+        "stderr": {
+          "byte_length": 0,
+          "path": "stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "invocation": {
+          "byte_length": 9491,
+          "path": "invocation.json",
+          "sha256": "92094b08f6e1fc86f17dda1c7168323cc1e2ce2536a2a01d195e30ff7b474b97"
+        },
+        "wall_s": 3.3951546999996935,
+        "source_commit": "521e6588b9790369bd89772e63cb16bdcf8ba077"
+      },
+      "cost": {
+        "simulated_s": 0.4,
+        "worker_s": 28.15185620000011,
+        "owner_s": 129.14000000000033,
+        "aggregate_simulated_s_per_worker_s": 0.014208654561115527,
+        "aggregate_simulated_s_per_owner_s": 0.003097413659594231,
+        "inventory_artifact_bytes": 218340676,
+        "worker_sections_s": {
+          "prepare_s": 0.033710599997903046,
+          "observation_readback_s": 0.1183246999999028,
+          "controller_s": 0.01715779999813094,
+          "controller_capture_transfer_s": 0.08143260000088048,
+          "integration_s": 0.13795309999932215,
+          "capture_validation_write_s": 0.05128120000154013,
+          "reference_readback_s": 0.3174990000006801,
+          "outer_total_s": 0.7585502999982054
+        },
+        "worker_section_fraction": {
+          "prepare_s": 0.0011974556760453654,
+          "observation_readback_s": 0.004203086970865614,
+          "controller_s": 0.0006094731330053779,
+          "controller_capture_transfer_s": 0.0028926192085650167,
+          "integration_s": 0.0049003198588134875,
+          "capture_validation_write_s": 0.0018215921407534017,
+          "reference_readback_s": 0.011278084036273206
+        }
+      },
+      "episodes": [
+        {
+          "cell_id": "righting_body_00_condition_0_start_0_candidate_00",
+          "body_index": 0,
+          "body_id": "qsdk_r05_generated_s169",
+          "condition_index": 0,
+          "condition_id": "nominal",
+          "start_index": 0,
+          "start_id": "tilt_0",
+          "candidate_index": 0,
+          "candidate_id": "zero_velocity_brake",
+          "roll_rad": 0.0,
+          "nonzero_commands": 0,
+          "decisions": 12,
+          "steps": 60,
+          "first_contact": {
+            "step": 20,
+            "feet": [
+              3,
+              5,
+              7,
+              9
+            ],
+            "up": 0.999999999998671,
+            "height_ratio": 0.8843129690318026,
+            "omega": [
+              5.99288174640833e-10,
+              -0.0009782364359125495,
+              2.9037088705718972e-11
+            ],
+            "angular_speed": 0.0009782364359127336,
+            "joint_margin": 1.0199815392494203,
+            "failed": []
+          },
+          "first_all_feet": {
+            "step": 20,
+            "feet": [
+              3,
+              5,
+              7,
+              9
+            ],
+            "up": 0.999999999998671,
+            "height_ratio": 0.8843129690318026,
+            "omega": [
+              5.99288174640833e-10,
+              -0.0009782364359125495,
+              2.9037088705718972e-11
+            ],
+            "angular_speed": 0.0009782364359127336,
+            "joint_margin": 1.0199815392494203,
+            "failed": []
+          },
+          "first_dwell": {
+            "step": 20,
+            "feet": [
+              3,
+              5,
+              7,
+              9
+            ],
+            "up": 0.999999999998671,
+            "height_ratio": 0.8843129690318026,
+            "omega": [
+              5.99288174640833e-10,
+              -0.0009782364359125495,
+              2.9037088705718972e-11
+            ],
+            "angular_speed": 0.0009782364359127336,
+            "joint_margin": 1.0199815392494203,
+            "failed": []
+          },
+          "first_lost_dwell": null,
+          "first_terminal_failure": {
+            "step": 1,
+            "feet": [],
+            "up": 1.0,
+            "height_ratio": 0.8970171476235898,
+            "omega": [
+              1.3948097332700852e-18,
+              6.791942563921793e-10,
+              1.9632916771986848e-17
+            ],
+            "angular_speed": 6.791942563921797e-10,
+            "joint_margin": 1.0200000017881394,
+            "failed": [
+              "unsupported"
+            ]
+          },
+          "first_joint_crossing": null,
+          "terminal": 41,
+          "longest": 41,
+          "minimum_margin": 1.0193123877048493,
+          "violations": 0,
+          "failure_steps": {
+            "unsupported": 19
+          },
+          "final": {
+            "step": 60,
+            "feet": [
+              3,
+              5,
+              7,
+              9
+            ],
+            "up": 0.9999999998427423,
+            "height_ratio": 0.8836086038816101,
+            "omega": [
+              -2.9972113679832546e-08,
+              6.892720648465911e-06,
+              -1.5702654454496923e-10
+            ],
+            "angular_speed": 6.892785814896913e-06,
+            "joint_margin": 1.0193123877048493,
+            "failed": []
+          },
+          "eligible": false
+        },
+        {
+          "cell_id": "righting_body_00_condition_0_start_0_candidate_01",
+          "body_index": 0,
+          "body_id": "qsdk_r05_generated_s169",
+          "condition_index": 0,
+          "condition_id": "nominal",
+          "start_index": 0,
+          "start_id": "tilt_0",
+          "candidate_index": 1,
+          "candidate_id": "neutral_position_gain_6",
+          "roll_rad": 0.0,
+          "nonzero_commands": 12,
+          "decisions": 12,
+          "steps": 60,
+          "first_contact": {
+            "step": 20,
+            "feet": [
+              3,
+              5,
+              7,
+              9
+            ],
+            "up": 0.9999996025339767,
+            "height_ratio": 0.8843438586748578,
+            "omega": [
+              -7.892409392695754e-09,
+              -0.01555522158741951,
+              -1.0288098845068205e-10
+            ],
+            "angular_speed": 0.015555221587421512,
+            "joint_margin": 1.0279228672385217,
+            "failed": []
+          },
+          "first_all_feet": {
+            "step": 20,
+            "feet": [
+              3,
+              5,
+              7,
+              9
+            ],
+            "up": 0.9999996025339767,
+            "height_ratio": 0.8843438586748578,
+            "omega": [
+              -7.892409392695754e-09,
+              -0.01555522158741951,
+              -1.0288098845068205e-10
+            ],
+            "angular_speed": 0.015555221587421512,
+            "joint_margin": 1.0279228672385217,
+            "failed": []
+          },
+          "first_dwell": {
+            "step": 20,
+            "feet": [
+              3,
+              5,
+              7,
+              9
+            ],
+            "up": 0.9999996025339767,
+            "height_ratio": 0.8843438586748578,
+            "omega": [
+              -7.892409392695754e-09,
+              -0.01555522158741951,
+              -1.0288098845068205e-10
+            ],
+            "angular_speed": 0.015555221587421512,
+            "joint_margin": 1.0279228672385217,
+            "failed": []
+          },
+          "first_lost_dwell": null,
+          "first_terminal_failure": {
+            "step": 1,
+            "feet": [],
+            "up": 0.9999999999010655,
+            "height_ratio": 0.8970175540662615,
+            "omega": [
+              5.200325586818266e-11,
+              -0.008439957164227962,
+              -3.981404789188403e-11
+            ],
+            "angular_speed": 0.008439957164227962,
+            "joint_margin": 1.0201076030731202,
+            "failed": [
+              "unsupported"
+            ]
+          },
+          "first_joint_crossing": null,
+          "terminal": 41,
+          "longest": 41,
+          "minimum_margin": 1.0201076030731202,
+          "violations": 0,
+          "failure_steps": {
+            "unsupported": 19
+          },
+          "final": {
+            "step": 60,
+            "feet": [
+              3,
+              5,
+              7,
+              9
+            ],
+            "up": 0.9999999891184015,
+            "height_ratio": 0.884003666158579,
+            "omega": [
+              2.3293156292680806e-10,
+              0.005803775507956743,
+              1.7633429161278968e-09
+            ],
+            "angular_speed": 0.005803775507957016,
+            "joint_margin": 1.0516766853630544,
+            "failed": []
+          },
+          "eligible": false
+        },
+        {
+          "cell_id": "righting_body_00_condition_0_start_1_candidate_00",
+          "body_index": 0,
+          "body_id": "qsdk_r05_generated_s169",
+          "condition_index": 0,
+          "condition_id": "nominal",
+          "start_index": 1,
+          "start_id": "tilt_1",
+          "candidate_index": 0,
+          "candidate_id": "zero_velocity_brake",
+          "roll_rad": 0.5,
+          "nonzero_commands": 0,
+          "decisions": 12,
+          "steps": 60,
+          "first_contact": {
+            "step": 20,
+            "feet": [
+              5,
+              9
+            ],
+            "up": 0.8775876147685578,
+            "height_ratio": 0.9803063282907171,
+            "omega": [
+              -0.006325890775769949,
+              -0.0007650862680748105,
+              0.0006836714455857873
+            ],
+            "angular_speed": 0.006408561285505299,
+            "joint_margin": 1.0199697673320771,
+            "failed": [
+              "unsupported",
+              "tilt"
+            ]
+          },
+          "first_all_feet": null,
+          "first_dwell": null,
+          "first_lost_dwell": null,
+          "first_terminal_failure": {
+            "step": 1,
+            "feet": [],
+            "up": 0.8775825567980386,
+            "height_ratio": 0.9930411933042235,
+            "omega": [
+              -4.4104392360466704e-10,
+              7.552830583179571e-10,
+              -1.3787193609005044e-11
+            ],
+            "angular_speed": 8.747355757246518e-10,
+            "joint_margin": 1.0200000017881394,
+            "failed": [
+              "unsupported",
+              "tilt"
+            ]
+          },
+          "first_joint_crossing": null,
+          "terminal": 0,
+          "longest": 0,
+          "minimum_margin": 1.0188163727521897,
+          "violations": 0,
+          "failure_steps": {
+            "unsupported": 60,
+            "tilt": 60
+          },
+          "final": {
+            "step": 60,
+            "feet": [
+              5,
+              9
+            ],
+            "up": 0.8797057649602247,
+            "height_ratio": 0.9788596633409661,
+            "omega": [
+              -0.10185280442237854,
+              0.00031338189728558064,
+              -0.00022335002722684294
+            ],
+            "angular_speed": 0.10185353141718505,
+            "joint_margin": 1.0188163727521897,
+            "failed": [
+              "unsupported",
+              "tilt"
+            ]
+          },
+          "eligible": false
+        },
+        {
+          "cell_id": "righting_body_00_condition_0_start_1_candidate_01",
+          "body_index": 0,
+          "body_id": "qsdk_r05_generated_s169",
+          "condition_index": 0,
+          "condition_id": "nominal",
+          "start_index": 1,
+          "start_id": "tilt_1",
+          "candidate_index": 1,
+          "candidate_id": "neutral_position_gain_6",
+          "roll_rad": 0.5,
+          "nonzero_commands": 12,
+          "decisions": 12,
+          "steps": 60,
+          "first_contact": {
+            "step": 20,
+            "feet": [
+              5,
+              9
+            ],
+            "up": 0.8775876690888277,
+            "height_ratio": 0.9803338986519528,
+            "omega": [
+              -0.006827935576438904,
+              -0.016482815146446228,
+              -0.003124233102425933
+            ],
+            "angular_speed": 0.0181125572978034,
+            "joint_margin": 1.0279116690158845,
+            "failed": [
+              "unsupported",
+              "tilt"
+            ]
+          },
+          "first_all_feet": null,
+          "first_dwell": null,
+          "first_lost_dwell": null,
+          "first_terminal_failure": {
+            "step": 1,
+            "feet": [],
+            "up": 0.8775825567051598,
+            "height_ratio": 0.99304153200645,
+            "omega": [
+              -1.9699659681293724e-09,
+              -0.008439954370260239,
+              -1.2081841083144695e-09
+            ],
+            "angular_speed": 0.008439954370260554,
+            "joint_margin": 1.0201076030731202,
+            "failed": [
+              "unsupported",
+              "tilt"
+            ]
+          },
+          "first_joint_crossing": null,
+          "terminal": 0,
+          "longest": 0,
+          "minimum_margin": 1.0201076030731202,
+          "violations": 0,
+          "failure_steps": {
+            "unsupported": 60,
+            "tilt": 60
+          },
+          "final": {
+            "step": 60,
+            "feet": [
+              5,
+              9
+            ],
+            "up": 0.8797570757823305,
+            "height_ratio": 0.9792140136103118,
+            "omega": [
+              -0.1029561385512352,
+              0.004463990684598684,
+              -0.002878711326047778
+            ],
+            "angular_speed": 0.10309306793917833,
+            "joint_margin": 1.051276905834675,
+            "failed": [
+              "unsupported",
+              "tilt"
+            ]
+          },
+          "eligible": false
+        }
+      ],
+      "paired": []
+    },
+    "main": {
+      "source_commit": "521e6588b9790369bd89772e63cb16bdcf8ba077",
+      "contract": {
+        "path": "sdk/discovery/creature_stand_v2.json",
+        "sha256": "51eddd7f1be807e13ec362af45d4ab64b5080b3dbb7cdfd49ee9f0dcef8b04f0",
+        "byte_length": 9183
+      },
+      "evidence": {
+        "archive_relative_path": "sdk2-creature-stand-v2-ecab41dd546c41d2825ef8938932f410",
+        "owner_receipt": {
+          "path": "receipt.json",
+          "sha256": "892e7a5f1b98ff054284948adaa2946b91136bf6b6d69ea86857d36f4b2d334a",
+          "byte_length": 1231746
+        },
+        "gate_receipt": {
+          "path": "gate-receipt.json",
+          "sha256": "bd55eb2352cb114ec71ac9cbec1faa33fa91f6ab3bae1bb0614c415c419138b8",
+          "byte_length": 28592
+        },
+        "consumed": {
+          "path": "consumed.json",
+          "sha256": "f760ef037adaf5c3557ca92ba61b885d4c9a7e985a40361a4cb3fdc7ace29f15",
+          "byte_length": 323
+        },
+        "declaration": {
+          "path": "declaration.json",
+          "sha256": "fbbac367b65b95f5fcb529ca2e7dd0b953eb8d2f15cd9809356f6858e0ac3edb",
+          "byte_length": 513861
+        },
+        "independent_audit": {
+          "path": "independent-audit.json",
+          "sha256": "99f63b54a5505428a051b3d94b8e52465c9feb4e672c6ec760f368179277356c",
+          "byte_length": 72319
+        },
+        "worker_result": {
+          "path": "native/worker-result.json",
+          "sha256": "60f75ebc11260d67915677adbe639b4e7953583c48d10643cc660a2eec1e9061",
+          "byte_length": 25682
+        },
+        "controls_passed": 155,
+        "worlds": 24,
+        "controller_rows_replayed": 5760,
+        "native_samples_verified": 28800,
+        "artifacts_verified": 2437,
+        "artifact_bytes": 455993864,
+        "source_snapshots_verified": 88,
+        "source_bindings_verified": 1327,
+        "runtime_bindings_verified": 1359,
+        "cleanup_reports_verified": 19,
+        "owner_wall_s": 187.70299999999952,
+        "worker_wall_s": 70.94975429999977,
+        "sections": {
+          "prepare_s": 2.2721930000125212,
+          "observation_readback_s": 14.29205820000243,
+          "controller_s": 2.134686500011412,
+          "controller_capture_transfer_s": 5.825915499968687,
+          "integration_s": 12.55087309999999,
+          "capture_validation_write_s": 6.357378300021992,
+          "outer_total_s": 43.564662999989196
+        },
+        "route_prerequisite": {
+          "archive_relative_path": "sdk2-creature-stand-route-v2-0c0a61e5310f4ecda9329a9f3840c902",
+          "receipt_sha256": "ba8c058f1efaf9bc4665e31f217e399d3d507ae03ecaeb369e42ee66b62ded4e",
+          "source_commit": "521e6588b9790369bd89772e63cb16bdcf8ba077",
+          "artifacts_verified": 2307,
+          "route_worlds": 4,
+          "coverage_complete": true,
+          "physical_acceptance_authority": false
+        }
+      },
+      "recount": {
+        "archive_relative_path": "sdk2-stand-main-recount-verification-0e9d8b0f1e534712824deb17ce451338",
+        "receipt": {
+          "path": "receipt.json",
+          "sha256": "06aa9231077e1a2321293abaf9a0bceadb3ea7d85e1998aa4fe018b684d156b2",
+          "byte_length": 1249
+        },
+        "stdout": {
+          "byte_length": 47967,
+          "path": "stdout.log",
+          "sha256": "7578f825749ad19cdc248219fbcab9b1ac30b637111dea7573c47534fce3cdc2"
+        },
+        "stderr": {
+          "byte_length": 0,
+          "path": "stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "invocation": {
+          "byte_length": 9617,
+          "path": "invocation.json",
+          "sha256": "1b48ab75ebd7064c37e30e911868e17c9000125b0a4208221f5de67ddc07f10a"
+        },
+        "wall_s": 6.232560299999932,
+        "source_commit": "521e6588b9790369bd89772e63cb16bdcf8ba077"
+      },
+      "cost": {
+        "simulated_s": 48.0,
+        "worker_s": 70.94975429999977,
+        "owner_s": 187.70299999999952,
+        "aggregate_simulated_s_per_worker_s": 0.6765351123985521,
+        "aggregate_simulated_s_per_owner_s": 0.25572313708358485,
+        "inventory_artifact_bytes": 455993864,
+        "worker_sections_s": {
+          "prepare_s": 2.2721930000125212,
+          "observation_readback_s": 14.29205820000243,
+          "controller_s": 2.134686500011412,
+          "controller_capture_transfer_s": 5.825915499968687,
+          "integration_s": 12.55087309999999,
+          "capture_validation_write_s": 6.357378300021992,
+          "outer_total_s": 43.564662999989196
+        },
+        "worker_section_fraction": {
+          "prepare_s": 0.03202538222197238,
+          "observation_readback_s": 0.20143915001552692,
+          "controller_s": 0.030087299400435263,
+          "controller_capture_transfer_s": 0.08211325828324548,
+          "integration_s": 0.17689804882100954,
+          "capture_validation_write_s": 0.0896039508909478
+        }
+      },
+      "episodes": [
+        {
+          "cell_id": "righting_body_00_condition_0_start_0_candidate_00",
+          "body_index": 0,
+          "body_id": "explorer_seed_6119",
+          "condition_index": 0,
+          "condition_id": "nominal",
+          "start_index": 0,
+          "start_id": "tilt_0",
+          "candidate_index": 0,
+          "candidate_id": "zero_velocity_brake",
+          "roll_rad": 0.18,
+          "nonzero_commands": 0,
+          "decisions": 240,
+          "steps": 1200,
+          "first_contact": {
+            "step": 20,
+            "feet": [
+              5,
+              9
+            ],
+            "up": 0.9838589589330259,
+            "height_ratio": 0.9458114982500234,
+            "omega": [
+              -0.05118779093027115,
+              -0.0001474216114729643,
+              0.00024527934147045016
+            ],
+            "angular_speed": 0.05118859087148259,
+            "joint_margin": 1.0199704304337502,
+            "failed": [
+              "unsupported"
+            ]
+          },
+          "first_all_feet": {
+            "step": 129,
+            "feet": [
+              3,
+              5,
+              7,
+              9
+            ],
+            "up": 0.9999919621469815,
+            "height_ratio": 0.882196913150172,
+            "omega": [
+              -1.6866353750228882,
+              -0.0009448532946407795,
+              -0.001791199087165296
+            ],
+            "angular_speed": 1.6866365907985386,
+            "joint_margin": 1.0176024273037911,
+            "failed": [
+              "speed"
+            ]
+          },
+          "first_dwell": {
+            "step": 326,
+            "feet": [
+              3,
+              5,
+              7,
+              9
+            ],
+            "up": 0.9999998259279531,
+            "height_ratio": 0.883113062900763,
+            "omega": [
+              -0.4497618079185486,
+              -0.030639773234725,
+              0.0008672436815686524
+            ],
+            "angular_speed": 0.4508050927813926,
+            "joint_margin": 1.0157954826951028,
+            "failed": []
+          },
+          "first_lost_dwell": {
+            "step": 336,
+            "feet": [
+              3,
+              7,
+              9
+            ],
+            "up": 0.9999891316393954,
+            "height_ratio": 0.8827938441054006,
+            "omega": [
+              -0.11255314946174622,
+              0.0005583116435445845,
+              0.0013096139300614595
+            ],
+            "angular_speed": 0.11256215285030449,
+            "joint_margin": 1.0158047884702683,
+            "failed": [
+              "unsupported"
+            ]
+          },
+          "first_terminal_failure": null,
+          "first_joint_crossing": null,
+          "terminal": 849,
+          "longest": 849,
+          "minimum_margin": 1.0032185152173043,
+          "violations": 0,
+          "failure_steps": {
+            "unsupported": 331,
+            "speed": 170
+          },
+          "final": {
+            "step": 1200,
+            "feet": [
+              3,
+              5,
+              7,
+              9
+            ],
+            "up": 0.9999999990809518,
+            "height_ratio": 0.8833171827036145,
+            "omega": [
+              1.2270199931663228e-06,
+              1.7799924535211176e-05,
+              -7.291237125173211e-07
+            ],
+            "angular_speed": 1.7857057789876744e-05,
+            "joint_margin": 1.0032185152173043,
+            "failed": []
+          },
+          "eligible": true
+        },
+        {
+          "cell_id": "righting_body_00_condition_0_start_0_candidate_01",
+          "body_index": 0,
+          "body_id": "explorer_seed_6119",
+          "condition_index": 0,
+          "condition_id": "nominal",
+          "start_index": 0,
+          "start_id": "tilt_0",
+          "candidate_index": 1,
+          "candidate_id": "neutral_position_gain_6",
+          "roll_rad": 0.18,
+          "nonzero_commands": 240,
+          "decisions": 240,
+          "steps": 1200,
+          "first_contact": {
+            "step": 20,
+            "feet": [
+              5,
+              9
+            ],
+            "up": 0.9838587525198146,
+            "height_ratio": 0.9458532096879975,
+            "omega": [
+              -0.05198534205555916,
+              -0.016773521900177002,
+              -0.002889307914301753
+            ],
+            "angular_speed": 0.05470077628144643,
+            "joint_margin": 1.0279151782393456,
+            "failed": [
+              "unsupported"
+            ]
+          },
+          "first_all_feet": {
+            "step": 129,
+            "feet": [
+              3,
+              5,
+              7,
+              9
+            ],
+            "up": 0.9999915386983365,
+            "height_ratio": 0.8827722715777414,
+            "omega": [
+              -1.6850916147232056,
+              0.00013217158266343176,
+              -0.00046863581519573927
+            ],
+            "angular_speed": 1.6850916850721551,
+            "joint_margin": 1.0756794646382333,
+            "failed": [
+              "speed"
+            ]
+          },
+          "first_dwell": {
+            "step": 325,
+            "feet": [
+              3,
+              5,
+              7,
+              9
+            ],
+            "up": 0.9999999974895498,
+            "height_ratio": 0.8839326824168283,
+            "omega": [
+              -0.46337834000587463,
+              -0.00028414407279342413,
+              -0.00024104853218887
+            ],
+            "angular_speed": 0.46337848982106294,
+            "joint_margin": 1.0967057812027634,
+            "failed": []
+          },
+          "first_lost_dwell": {
+            "step": 339,
+            "feet": [
+              3,
+              5,
+              7
+            ],
+            "up": 0.9999892507305324,
+            "height_ratio": 0.88357038683364,
+            "omega": [
+              -0.026918398216366768,
+              -0.000150729640154168,
+              0.000461258867289871
+            ],
+            "angular_speed": 0.026922771805703294,
+            "joint_margin": 1.097148366412148,
+            "failed": [
+              "unsupported"
+            ]
+          },
+          "first_terminal_failure": null,
+          "first_joint_crossing": null,
+          "terminal": 853,
+          "longest": 853,
+          "minimum_margin": 1.0201075360178948,
+          "violations": 0,
+          "failure_steps": {
+            "unsupported": 323,
+            "speed": 169
+          },
+          "final": {
+            "step": 1200,
+            "feet": [
+              3,
+              5,
+              7,
+              9
+            ],
+            "up": 0.9999999997405493,
+            "height_ratio": 0.8842660325831574,
+            "omega": [
+              -6.126290941210755e-08,
+              1.4463171282841358e-07,
+              -1.6754582247813232e-05
+            ],
+            "angular_speed": 1.6755318492203112e-05,
+            "joint_margin": 1.0999834990831006,
+            "failed": []
+          },
+          "eligible": true
+        },
+        {
+          "cell_id": "righting_body_00_condition_0_start_1_candidate_00",
+          "body_index": 0,
+          "body_id": "explorer_seed_6119",
+          "condition_index": 0,
+          "condition_id": "nominal",
+          "start_index": 1,
+          "start_id": "tilt_1",
+          "candidate_index": 0,
+          "candidate_id": "zero_velocity_brake",
+          "roll_rad": -0.18,
+          "nonzero_commands": 0,
+          "decisions": 240,
+          "steps": 1200,
+          "first_contact": {
+            "step": 20,
+            "feet": [
+              3,
+              7
+            ],
+            "up": 0.9838589589330259,
+            "height_ratio": 0.9458114982500234,
+            "omega": [
+              0.05118779093027115,
+              -0.00014742376515641809,
+              -0.00024528097128495574
+            ],
+            "angular_speed": 0.05118859088549475,
+            "joint_margin": 1.0199704304337502,
+            "failed": [
+              "unsupported"
+            ]
+          },
+          "first_all_feet": {
+            "step": 129,
+            "feet": [
+              3,
+              5,
+              7,
+              9
+            ],
+            "up": 0.999991962182463,
+            "height_ratio": 0.882196913150172,
+            "omega": [
+              1.6866352558135986,
+              -0.0009448732016608119,
+              0.0017912390176206827
+            ],
+            "angular_speed": 1.6866364716428934,
+            "joint_margin": 1.0176024273037911,
+            "failed": [
+              "speed"
+            ]
+          },
+          "first_dwell": {
+            "step": 326,
+            "feet": [
+              3,
+              5,
+              7,
+              9
+            ],
+            "up": 0.9999998259650023,
+            "height_ratio": 0.8831131311682556,
+            "omega": [
+              0.44976240396499634,
+              -0.03064027801156044,
+              -0.0008669732487760484
+            ],
+            "angular_speed": 0.450805721236557,
+            "joint_margin": 1.0157954826951028,
+            "failed": []
+          },
+          "first_lost_dwell": {
+            "step": 336,
+            "feet": [
+              5,
+              7,
+              9
+            ],
+            "up": 0.9999891318526505,
+            "height_ratio": 0.8827939123728932,
+            "omega": [
+              0.11255420744419098,
+              0.0005581005243584514,
+              -0.0013095581671223044
+            ],
+            "angular_speed": 0.11256320905241793,
+            "joint_margin": 1.015804795920849,
+            "failed": [
+              "unsupported"
+            ]
+          },
+          "first_terminal_failure": null,
+          "first_joint_crossing": null,
+          "terminal": 849,
+          "longest": 849,
+          "minimum_margin": 1.0032185524702073,
+          "violations": 0,
+          "failure_steps": {
+            "unsupported": 331,
+            "speed": 170
+          },
+          "final": {
+            "step": 1200,
+            "feet": [
+              3,
+              5,
+              7,
+              9
+            ],
+            "up": 0.9999999990812583,
+            "height_ratio": 0.8833171827036145,
+            "omega": [
+              -1.202058001581463e-06,
+              1.7682768884696998e-05,
+              7.294354986697726e-07
+            ],
+            "angular_speed": 1.7738583230221458e-05,
+            "joint_margin": 1.0032185524702073,
+            "failed": []
+          },
+          "eligible": true
+        },
+        {
+          "cell_id": "righting_body_00_condition_0_start_1_candidate_01",
+          "body_index": 0,
+          "body_id": "explorer_seed_6119",
+          "condition_index": 0,
+          "condition_id": "nominal",
+          "start_index": 1,
+          "start_id": "tilt_1",
+          "candidate_index": 1,
+          "candidate_id": "neutral_position_gain_6",
+          "roll_rad": -0.18,
+          "nonzero_commands": 240,
+          "decisions": 240,
+          "steps": 1200,
+          "first_contact": {
+            "step": 20,
+            "feet": [
+              3,
+              7
+            ],
+            "up": 0.9838587525199247,
+            "height_ratio": 0.9458532096879975,
+            "omega": [
+              0.05198536068201065,
+              -0.01677350141108036,
+              0.0028892995323985815
+            ],
+            "angular_speed": 0.054700787257718445,
+            "joint_margin": 1.0279151782393456,
+            "failed": [
+              "unsupported"
+            ]
+          },
+          "first_all_feet": {
+            "step": 129,
+            "feet": [
+              3,
+              5,
+              7,
+              9
+            ],
+            "up": 0.9999915386202646,
+            "height_ratio": 0.8827722033102487,
+            "omega": [
+              1.6850919723510742,
+              0.00013085106911603361,
+              0.0004683159349951893
+            ],
+            "angular_speed": 1.68509204250802,
+            "joint_margin": 1.0756794571876527,
+            "failed": [
+              "speed"
+            ]
+          },
+          "first_dwell": {
+            "step": 325,
+            "feet": [
+              3,
+              5,
+              7,
+              9
+            ],
+            "up": 0.9999999974546249,
+            "height_ratio": 0.8839324776143505,
+            "omega": [
+              0.46337345242500305,
+              -0.00028383632889017463,
+              0.00024093415413517505
+            ],
+            "angular_speed": 0.4633736019936772,
+            "joint_margin": 1.0967057751491667,
+            "failed": []
+          },
+          "first_lost_dwell": {
+            "step": 339,
+            "feet": [
+              3,
+              5,
+              9
+            ],
+            "up": 0.9999892486494723,
+            "height_ratio": 0.8835704551011326,
+            "omega": [
+              0.026912253350019455,
+              -0.00015040200378280133,
+              -0.0004613944620359689
+            ],
+            "angular_speed": 0.02691662842905799,
+            "joint_margin": 1.097148361755535,
+            "failed": [
+              "unsupported"
+            ]
+          },
+          "first_terminal_failure": null,
+          "first_joint_crossing": null,
+          "terminal": 853,
+          "longest": 853,
+          "minimum_margin": 1.0201075360178948,
+          "violations": 0,
+          "failure_steps": {
+            "unsupported": 323,
+            "speed": 169
+          },
+          "final": {
+            "step": 1200,
+            "feet": [
+              3,
+              5,
+              7,
+              9
+            ],
+            "up": 0.9999999997405722,
+            "height_ratio": 0.8842660325831574,
+            "omega": [
+              1.2773344337801973e-07,
+              -2.717046356792707e-07,
+              1.6755908291088417e-05
+            ],
+            "angular_speed": 1.6758597850087945e-05,
+            "joint_margin": 1.0999834985574126,
+            "failed": []
+          },
+          "eligible": true
+        },
+        {
+          "cell_id": "righting_body_00_condition_0_start_2_candidate_00",
+          "body_index": 0,
+          "body_id": "explorer_seed_6119",
+          "condition_index": 0,
+          "condition_id": "nominal",
+          "start_index": 2,
+          "start_id": "tilt_2",
+          "candidate_index": 0,
+          "candidate_id": "zero_velocity_brake",
+          "roll_rad": 0.5,
+          "nonzero_commands": 0,
+          "decisions": 240,
+          "steps": 1200,
+          "first_contact": {
+            "step": 20,
+            "feet": [
+              5,
+              9
+            ],
+            "up": 0.877589605487872,
+            "height_ratio": 0.9872001675190496,
+            "omega": [
+              -0.008818674832582474,
+              -0.00011469178571132943,
+              0.00029653048841282725
+            ],
+            "angular_speed": 0.00882440424839499,
+            "joint_margin": 1.0199695140123368,
+            "failed": [
+              "unsupported",
+              "tilt"
+            ]
+          },
+          "first_all_feet": {
+            "step": 383,
+            "feet": [
+              3,
+              5,
+              7,
+              9
+            ],
+            "up": 0.9999812818493082,
+            "height_ratio": 0.8817705826589319,
+            "omega": [
+              -2.2959725856781006,
+              -0.0009531407267786562,
+              -0.0023694243282079697
+            ],
+            "angular_speed": 2.295974006132098,
+            "joint_margin": 1.0119985178112985,
+            "failed": [
+              "speed"
+            ]
+          },
+          "first_dwell": {
+            "step": 675,
+            "feet": [
+              3,
+              5,
+              7,
+              9
+            ],
+            "up": 0.9999870317078337,
+            "height_ratio": 0.8820517081934278,
+            "omega": [
+              -0.46556738018989563,
+              0.00031692773336544633,
+              0.00041447707917541265
+            ],
+            "angular_speed": 0.46556767255826537,
+            "joint_margin": 1.0091673195362092,
+            "failed": []
+          },
+          "first_lost_dwell": {
+            "step": 678,
+            "feet": [
+              3,
+              7
+            ],
+            "up": 0.9999753593351993,
+            "height_ratio": 0.8821497403127906,
+            "omega": [
+              -0.3487708866596222,
+              0.000941495003644377,
+              0.0010799700394272804
+            ],
+            "angular_speed": 0.34877382947902924,
+            "joint_margin": 1.0091713577508927,
+            "failed": [
+              "unsupported"
+            ]
+          },
+          "first_terminal_failure": null,
+          "first_joint_crossing": null,
+          "terminal": 483,
+          "longest": 483,
+          "minimum_margin": 1.0013441652059556,
+          "violations": 0,
+          "failure_steps": {
+            "unsupported": 702,
+            "tilt": 268,
+            "speed": 369
+          },
+          "final": {
+            "step": 1200,
+            "feet": [
+              3,
+              5,
+              7,
+              9
+            ],
+            "up": 0.9999999906729441,
+            "height_ratio": 0.8833313823420738,
+            "omega": [
+              3.5917746572522447e-05,
+              1.6364863768103532e-05,
+              4.400525722303428e-05
+            ],
+            "angular_speed": 5.911307764160098e-05,
+            "joint_margin": 1.0013441652059556,
+            "failed": []
+          },
+          "eligible": true
+        },
+        {
+          "cell_id": "righting_body_00_condition_0_start_2_candidate_01",
+          "body_index": 0,
+          "body_id": "explorer_seed_6119",
+          "condition_index": 0,
+          "condition_id": "nominal",
+          "start_index": 2,
+          "start_id": "tilt_2",
+          "candidate_index": 1,
+          "candidate_id": "neutral_position_gain_6",
+          "roll_rad": 0.5,
+          "nonzero_commands": 240,
+          "decisions": 240,
+          "steps": 1200,
+          "first_contact": {
+            "step": 20,
+            "feet": [
+              5,
+              9
+            ],
+            "up": 0.8775896237799888,
+            "height_ratio": 0.9872377829074681,
+            "omega": [
+              -0.009372835978865623,
+              -0.01793668605387211,
+              -0.0037920719478279352
+            ],
+            "angular_speed": 0.020590157127603266,
+            "joint_margin": 1.0279144629836083,
+            "failed": [
+              "unsupported",
+              "tilt"
+            ]
+          },
+          "first_all_feet": {
+            "step": 383,
+            "feet": [
+              3,
+              5,
+              7,
+              9
+            ],
+            "up": 0.9999871150511327,
+            "height_ratio": 0.8829638984294484,
+            "omega": [
+              -2.291874647140503,
+              0.0008714277646504343,
+              3.130642289761454e-05
+            ],
+            "angular_speed": 2.291874813023575,
+            "joint_margin": 1.0981448251055554,
+            "failed": [
+              "speed"
+            ]
+          },
+          "first_dwell": {
+            "step": 676,
+            "feet": [
+              3,
+              5,
+              7,
+              9
+            ],
+            "up": 0.9999887722117878,
+            "height_ratio": 0.8829804874301485,
+            "omega": [
+              -0.4766441583633423,
+              0.0012893156381323934,
+              0.0011783149093389511
+            ],
+            "angular_speed": 0.47664735860249896,
+            "joint_margin": 1.0999006005018601,
+            "failed": []
+          },
+          "first_lost_dwell": {
+            "step": 679,
+            "feet": [
+              3,
+              7
+            ],
+            "up": 0.9999774160792357,
+            "height_ratio": 0.883044385803215,
+            "omega": [
+              -0.3596174716949463,
+              0.0012222598306834698,
+              0.0013362879399210215
+            ],
+            "angular_speed": 0.35962203148975397,
+            "joint_margin": 1.099903514275502,
+            "failed": [
+              "unsupported"
+            ]
+          },
+          "first_terminal_failure": null,
+          "first_joint_crossing": null,
+          "terminal": 481,
+          "longest": 481,
+          "minimum_margin": 1.0201075360178948,
+          "violations": 0,
+          "failure_steps": {
+            "unsupported": 705,
+            "tilt": 268,
+            "speed": 370
+          },
+          "final": {
+            "step": 1200,
+            "feet": [
+              3,
+              5,
+              7,
+              9
+            ],
+            "up": 0.9999999997405931,
+            "height_ratio": 0.8842661691181425,
+            "omega": [
+              3.772672698687529e-07,
+              5.752744414166955e-08,
+              -1.3556995099861524e-06
+            ],
+            "angular_speed": 1.408389562983335e-06,
+            "joint_margin": 1.0999973914216299,
+            "failed": []
+          },
+          "eligible": true
+        },
+        {
+          "cell_id": "righting_body_00_condition_0_start_3_candidate_00",
+          "body_index": 0,
+          "body_id": "explorer_seed_6119",
+          "condition_index": 0,
+          "condition_id": "nominal",
+          "start_index": 3,
+          "start_id": "tilt_3",
+          "candidate_index": 0,
+          "candidate_id": "zero_velocity_brake",
+          "roll_rad": -0.5,
+          "nonzero_commands": 0,
+          "decisions": 240,
+          "steps": 1200,
+          "first_contact": {
+            "step": 20,
+            "feet": [
+              3,
+              7
+            ],
+            "up": 0.877589605487872,
+            "height_ratio": 0.9872001675190496,
+            "omega": [
+              0.008818674832582474,
+              -0.00011468995944596827,
+              -0.00029653104138560593
+            ],
+            "angular_speed": 0.008824404243240814,
+            "joint_margin": 1.0199695140123368,
+            "failed": [
+              "unsupported",
+              "tilt"
+            ]
+          },
+          "first_all_feet": {
+            "step": 383,
+            "feet": [
+              3,
+              5,
+              7,
+              9
+            ],
+            "up": 0.999981281636438,
+            "height_ratio": 0.8817705826589319,
+            "omega": [
+              2.2959718704223633,
+              -0.0009526573121547699,
+              0.0023694545961916447
+            ],
+            "angular_speed": 2.295973290707408,
+            "joint_margin": 1.0119985103607179,
+            "failed": [
+              "speed"
+            ]
+          },
+          "first_dwell": {
+            "step": 675,
+            "feet": [
+              3,
+              5,
+              7,
+              9
+            ],
+            "up": 0.9999870365877118,
+            "height_ratio": 0.8820521177983833,
+            "omega": [
+              0.46557262539863586,
+              0.00031721056438982487,
+              -0.000414407899370417
+            ],
+            "angular_speed": 0.4655729178947458,
+            "joint_margin": 1.0091673120856286,
+            "failed": []
+          },
+          "first_lost_dwell": {
+            "step": 678,
+            "feet": [
+              5,
+              9
+            ],
+            "up": 0.9999753658494998,
+            "height_ratio": 0.8821500133827609,
+            "omega": [
+              0.34877729415893555,
+              0.0009421307477168739,
+              -0.0010798966977745295
+            ],
+            "angular_speed": 0.3487802384138934,
+            "joint_margin": 1.0091713503003121,
+            "failed": [
+              "unsupported"
+            ]
+          },
+          "first_terminal_failure": null,
+          "first_joint_crossing": null,
+          "terminal": 483,
+          "longest": 483,
+          "minimum_margin": 1.0013442099094392,
+          "violations": 0,
+          "failure_steps": {
+            "unsupported": 702,
+            "tilt": 268,
+            "speed": 369
+          },
+          "final": {
+            "step": 1200,
+            "feet": [
+              3,
+              5,
+              7,
+              9
+            ],
+            "up": 0.999999990671416,
+            "height_ratio": 0.8833313823420738,
+            "omega": [
+              -3.513565025059506e-05,
+              1.622388299438171e-05,
+              -4.400709440233186e-05
+            ],
+            "angular_speed": 5.860335020869777e-05,
+            "joint_margin": 1.0013442099094392,
+            "failed": []
+          },
+          "eligible": true
+        },
+        {
+          "cell_id": "righting_body_00_condition_0_start_3_candidate_01",
+          "body_index": 0,
+          "body_id": "explorer_seed_6119",
+          "condition_index": 0,
+          "condition_id": "nominal",
+          "start_index": 3,
+          "start_id": "tilt_3",
+          "candidate_index": 1,
+          "candidate_id": "neutral_position_gain_6",
+          "roll_rad": -0.5,
+          "nonzero_commands": 240,
+          "decisions": 240,
+          "steps": 1200,
+          "first_contact": {
+            "step": 20,
+            "feet": [
+              3,
+              7
+            ],
+            "up": 0.8775896237797743,
+            "height_ratio": 0.9872377829074681,
+            "omega": [
+              0.009372826665639877,
+              -0.017936700955033302,
+              0.003792073577642441
+            ],
+            "angular_speed": 0.020590166169137062,
+            "joint_margin": 1.0279144629836083,
+            "failed": [
+              "unsupported",
+              "tilt"
+            ]
+          },
+          "first_all_feet": {
+            "step": 383,
+            "feet": [
+              3,
+              5,
+              7,
+              9
+            ],
+            "up": 0.9999871150013634,
+            "height_ratio": 0.8829638984294484,
+            "omega": [
+              2.2918736934661865,
+              0.00087439437629655,
+              -3.250944791943766e-05
+            ],
+            "angular_speed": 2.291873860495976,
+            "joint_margin": 1.098144826036878,
+            "failed": [
+              "speed"
+            ]
+          },
+          "first_dwell": {
+            "step": 676,
+            "feet": [
+              3,
+              5,
+              7,
+              9
+            ],
+            "up": 0.9999887741050558,
+            "height_ratio": 0.8829806239651335,
+            "omega": [
+              0.4766470789909363,
+              0.0012899095891043544,
+              -0.0011782365618273616
+            ],
+            "angular_speed": 0.47665028062378767,
+            "joint_margin": 1.0999005987774582,
+            "failed": []
+          },
+          "first_lost_dwell": {
+            "step": 679,
+            "feet": [
+              5,
+              9
+            ],
+            "up": 0.9999774186641079,
+            "height_ratio": 0.8830444540707075,
+            "omega": [
+              0.35962045192718506,
+              0.001222809311002493,
+              -0.001336223678663373
+            ],
+            "angular_speed": 0.35962501331337243,
+            "joint_margin": 1.0999035126093077,
+            "failed": [
+              "unsupported"
+            ]
+          },
+          "first_terminal_failure": null,
+          "first_joint_crossing": null,
+          "terminal": 481,
+          "longest": 481,
+          "minimum_margin": 1.0201075360178948,
+          "violations": 0,
+          "failure_steps": {
+            "unsupported": 705,
+            "tilt": 268,
+            "speed": 370
+          },
+          "final": {
+            "step": 1200,
+            "feet": [
+              3,
+              5,
+              7,
+              9
+            ],
+            "up": 0.9999999997406087,
+            "height_ratio": 0.8842661691181425,
+            "omega": [
+              -7.900785448100578e-08,
+              2.443011055675015e-07,
+              1.357642759103328e-06
+            ],
+            "angular_speed": 1.381708772714747e-06,
+            "joint_margin": 1.0999973903347837,
+            "failed": []
+          },
+          "eligible": true
+        },
+        {
+          "cell_id": "righting_body_01_condition_0_start_0_candidate_00",
+          "body_index": 1,
+          "body_id": "contact_envelope_corner_000",
+          "condition_index": 0,
+          "condition_id": "nominal",
+          "start_index": 0,
+          "start_id": "tilt_0",
+          "candidate_index": 0,
+          "candidate_id": "zero_velocity_brake",
+          "roll_rad": 0.18,
+          "nonzero_commands": 0,
+          "decisions": 240,
+          "steps": 1200,
+          "first_contact": {
+            "step": 20,
+            "feet": [
+              5,
+              9
+            ],
+            "up": 0.9838571329466547,
+            "height_ratio": 0.9367828932377176,
+            "omega": [
+              -0.045058704912662506,
+              -6.740775279467925e-05,
+              0.0002422024408588186
+            ],
+            "angular_speed": 0.045059406279198695,
+            "joint_margin": 1.0199701920151711,
+            "failed": [
+              "unsupported"
+            ]
+          },
+          "first_all_feet": {
+            "step": 136,
+            "feet": [
+              3,
+              5,
+              7,
+              9
+            ],
+            "up": 0.9999985574808361,
+            "height_ratio": 0.882967076170335,
+            "omega": [
+              -1.6212050914764404,
+              -0.0008329240954481065,
+              -0.0013788662618026137
+            ],
+            "angular_speed": 1.6212058918175232,
+            "joint_margin": 1.0170398190617562,
+            "failed": [
+              "speed"
+            ]
+          },
+          "first_dwell": {
+            "step": 373,
+            "feet": [
+              3,
+              5,
+              7,
+              9
+            ],
+            "up": 0.9999982772861037,
+            "height_ratio": 0.882702067904516,
+            "omega": [
+              -0.47418034076690674,
+              -0.0011711926199495792,
+              -0.00047630886547267437
+            ],
+            "angular_speed": 0.4741820263697351,
+            "joint_margin": 1.0144848436117173,
+            "failed": []
+          },
+          "first_lost_dwell": {
+            "step": 380,
+            "feet": [
+              3,
+              7
+            ],
+            "up": 0.9999831043199107,
+            "height_ratio": 0.8827052805401863,
+            "omega": [
+              -0.25401249527931213,
+              0.0009520428138785064,
+              0.001400023465976119
+            ],
+            "angular_speed": 0.2540181375595989,
+            "joint_margin": 1.0144924879074098,
+            "failed": [
+              "unsupported"
+            ]
+          },
+          "first_terminal_failure": null,
+          "first_joint_crossing": null,
+          "terminal": 787,
+          "longest": 787,
+          "minimum_margin": 0.9997519463300706,
+          "violations": 0,
+          "failure_steps": {
+            "unsupported": 393,
+            "speed": 198
+          },
+          "final": {
+            "step": 1200,
+            "feet": [
+              3,
+              5,
+              7,
+              9
+            ],
+            "up": 0.9999999952459323,
+            "height_ratio": 0.8829299599752513,
+            "omega": [
+              -8.97123300092062e-06,
+              4.992165486328304e-05,
+              -1.1530579286045395e-05
+            ],
+            "angular_speed": 5.201546793519537e-05,
+            "joint_margin": 0.9997519463300706,
+            "failed": []
+          },
+          "eligible": true
+        },
+        {
+          "cell_id": "righting_body_01_condition_0_start_0_candidate_01",
+          "body_index": 1,
+          "body_id": "contact_envelope_corner_000",
+          "condition_index": 0,
+          "condition_id": "nominal",
+          "start_index": 0,
+          "start_id": "tilt_0",
+          "candidate_index": 1,
+          "candidate_id": "neutral_position_gain_6",
+          "roll_rad": 0.18,
+          "nonzero_commands": 240,
+          "decisions": 240,
+          "steps": 1200,
+          "first_contact": {
+            "step": 20,
+            "feet": [
+              5,
+              9
+            ],
+            "up": 0.9838569403516251,
+            "height_ratio": 0.9368218549894629,
+            "omega": [
+              -0.04572648927569389,
+              -0.012533131055533886,
+              -0.0026514141354709864
+            ],
+            "angular_speed": 0.047487063422084884,
+            "joint_margin": 1.0279071912169457,
+            "failed": [
+              "unsupported"
+            ]
+          },
+          "first_all_feet": {
+            "step": 136,
+            "feet": [
+              3,
+              5,
+              7,
+              9
+            ],
+            "up": 0.9999984079001525,
+            "height_ratio": 0.8835747427896621,
+            "omega": [
+              -1.6198077201843262,
+              0.0003518470039125532,
+              -0.000127555409562774
+            ],
+            "angular_speed": 1.619807763419919,
+            "joint_margin": 1.0770731553435327,
+            "failed": [
+              "speed"
+            ]
+          },
+          "first_dwell": {
+            "step": 377,
+            "feet": [
+              3,
+              5,
+              7,
+              9
+            ],
+            "up": 0.9999963636592851,
+            "height_ratio": 0.8832227199449451,
+            "omega": [
+              -0.49853086471557617,
+              0.0007763478788547218,
+              0.0006413915543816984
+            ],
+            "angular_speed": 0.49853188180217234,
+            "joint_margin": 1.0980166885070504,
+            "failed": []
+          },
+          "first_lost_dwell": {
+            "step": 383,
+            "feet": [
+              3,
+              7
+            ],
+            "up": 0.9999792285928684,
+            "height_ratio": 0.8832777448750416,
+            "omega": [
+              -0.29951316118240356,
+              0.0009719716617837548,
+              0.0011833227472379804
+            ],
+            "angular_speed": 0.29951707581223463,
+            "joint_margin": 1.0981357449432836,
+            "failed": [
+              "unsupported"
+            ]
+          },
+          "first_terminal_failure": null,
+          "first_joint_crossing": null,
+          "terminal": 778,
+          "longest": 778,
+          "minimum_margin": 1.020107439160347,
+          "violations": 0,
+          "failure_steps": {
+            "unsupported": 403,
+            "speed": 201
+          },
+          "final": {
+            "step": 1200,
+            "feet": [
+              3,
+              5,
+              7,
+              9
+            ],
+            "up": 0.9999999996009565,
+            "height_ratio": 0.8841265642314875,
+            "omega": [
+              8.724378375291053e-08,
+              2.467347428591893e-07,
+              -2.6787633032654412e-05
+            ],
+            "angular_speed": 2.6788911381452123e-05,
+            "joint_margin": 1.099976602884999,
+            "failed": []
+          },
+          "eligible": true
+        },
+        {
+          "cell_id": "righting_body_01_condition_0_start_1_candidate_00",
+          "body_index": 1,
+          "body_id": "contact_envelope_corner_000",
+          "condition_index": 0,
+          "condition_id": "nominal",
+          "start_index": 1,
+          "start_id": "tilt_1",
+          "candidate_index": 0,
+          "candidate_id": "zero_velocity_brake",
+          "roll_rad": -0.18,
+          "nonzero_commands": 0,
+          "decisions": 240,
+          "steps": 1200,
+          "first_contact": {
+            "step": 20,
+            "feet": [
+              3,
+              7
+            ],
+            "up": 0.9838571329466547,
+            "height_ratio": 0.9367828932377176,
+            "omega": [
+              0.045058704912662506,
+              -6.740586104569957e-05,
+              -0.00024220217892434448
+            ],
+            "angular_speed": 0.04505940627496079,
+            "joint_margin": 1.0199701920151711,
+            "failed": [
+              "unsupported"
+            ]
+          },
+          "first_all_feet": {
+            "step": 136,
+            "feet": [
+              3,
+              5,
+              7,
+              9
+            ],
+            "up": 0.9999985574937295,
+            "height_ratio": 0.882967076170335,
+            "omega": [
+              1.6212050914764404,
+              -0.0008329225820489228,
+              0.0013788713840767741
+            ],
+            "angular_speed": 1.621205891821102,
+            "joint_margin": 1.0170398116111756,
+            "failed": [
+              "speed"
+            ]
+          },
+          "first_dwell": {
+            "step": 373,
+            "feet": [
+              3,
+              5,
+              7,
+              9
+            ],
+            "up": 0.9999982774012555,
+            "height_ratio": 0.882702067904516,
+            "omega": [
+              0.474178671836853,
+              -0.0011721609625965357,
+              0.0004767312202602625
+            ],
+            "angular_speed": 0.47418036026278076,
+            "joint_margin": 1.0144848436117173,
+            "failed": []
+          },
+          "first_lost_dwell": {
+            "step": 380,
+            "feet": [
+              5,
+              9
+            ],
+            "up": 0.9999831047827616,
+            "height_ratio": 0.8827052805401863,
+            "omega": [
+              0.2540110945701599,
+              0.000951421563513577,
+              -0.001399913104251027
+            ],
+            "angular_speed": 0.25401673394566293,
+            "joint_margin": 1.0144924879074098,
+            "failed": [
+              "unsupported"
+            ]
+          },
+          "first_terminal_failure": null,
+          "first_joint_crossing": null,
+          "terminal": 787,
+          "longest": 787,
+          "minimum_margin": 0.9997519239783288,
+          "violations": 0,
+          "failure_steps": {
+            "unsupported": 393,
+            "speed": 198
+          },
+          "final": {
+            "step": 1200,
+            "feet": [
+              3,
+              5,
+              7,
+              9
+            ],
+            "up": 0.9999999952459261,
+            "height_ratio": 0.8829299599752513,
+            "omega": [
+              9.034919457917567e-06,
+              4.976685158908367e-05,
+              1.153178254753584e-05
+            ],
+            "angular_speed": 5.187823527669951e-05,
+            "joint_margin": 0.9997519239783288,
+            "failed": []
+          },
+          "eligible": true
+        },
+        {
+          "cell_id": "righting_body_01_condition_0_start_1_candidate_01",
+          "body_index": 1,
+          "body_id": "contact_envelope_corner_000",
+          "condition_index": 0,
+          "condition_id": "nominal",
+          "start_index": 1,
+          "start_id": "tilt_1",
+          "candidate_index": 1,
+          "candidate_id": "neutral_position_gain_6",
+          "roll_rad": -0.18,
+          "nonzero_commands": 240,
+          "decisions": 240,
+          "steps": 1200,
+          "first_contact": {
+            "step": 20,
+            "feet": [
+              3,
+              7
+            ],
+            "up": 0.9838569403516767,
+            "height_ratio": 0.9368218549894629,
+            "omega": [
+              0.04572650045156479,
+              -0.012533126398921013,
+              0.0026514141354709864
+            ],
+            "angular_speed": 0.04748707295460588,
+            "joint_margin": 1.0279071912169457,
+            "failed": [
+              "unsupported"
+            ]
+          },
+          "first_all_feet": {
+            "step": 136,
+            "feet": [
+              3,
+              5,
+              7,
+              9
+            ],
+            "up": 0.9999984079134389,
+            "height_ratio": 0.8835747427896621,
+            "omega": [
+              1.619807481765747,
+              0.0003518367884680629,
+              0.0001275403774343431
+            ],
+            "angular_speed": 1.6198075249979438,
+            "joint_margin": 1.0770731572061778,
+            "failed": [
+              "speed"
+            ]
+          },
+          "first_dwell": {
+            "step": 377,
+            "feet": [
+              3,
+              5,
+              7,
+              9
+            ],
+            "up": 0.9999963636504056,
+            "height_ratio": 0.8832227199449451,
+            "omega": [
+              0.4985309839248657,
+              0.0007764285546727479,
+              -0.0006413773517124355
+            ],
+            "angular_speed": 0.4985320011185867,
+            "joint_margin": 1.098016688739881,
+            "failed": []
+          },
+          "first_lost_dwell": {
+            "step": 383,
+            "feet": [
+              5,
+              9
+            ],
+            "up": 0.9999792285657196,
+            "height_ratio": 0.8832777448750416,
+            "omega": [
+              0.2995132803916931,
+              0.000971999135799706,
+              -0.0011833102907985449
+            ],
+            "angular_speed": 0.29951719505991187,
+            "joint_margin": 1.0981357451761142,
+            "failed": [
+              "unsupported"
+            ]
+          },
+          "first_terminal_failure": null,
+          "first_joint_crossing": null,
+          "terminal": 778,
+          "longest": 778,
+          "minimum_margin": 1.020107439160347,
+          "violations": 0,
+          "failure_steps": {
+            "unsupported": 403,
+            "speed": 201
+          },
+          "final": {
+            "step": 1200,
+            "feet": [
+              3,
+              5,
+              7,
+              9
+            ],
+            "up": 0.9999999996009796,
+            "height_ratio": 0.8841265642314875,
+            "omega": [
+              -2.3711050900487862e-08,
+              1.0640629710678695e-07,
+              2.678859164007008e-05
+            ],
+            "angular_speed": 2.6788813459584796e-05,
+            "joint_margin": 1.0999766022592667,
+            "failed": []
+          },
+          "eligible": true
+        },
+        {
+          "cell_id": "righting_body_01_condition_0_start_2_candidate_00",
+          "body_index": 1,
+          "body_id": "contact_envelope_corner_000",
+          "condition_index": 0,
+          "condition_id": "nominal",
+          "start_index": 2,
+          "start_id": "tilt_2",
+          "candidate_index": 0,
+          "candidate_id": "zero_velocity_brake",
+          "roll_rad": 0.5,
+          "nonzero_commands": 0,
+          "decisions": 240,
+          "steps": 1200,
+          "first_contact": {
+            "step": 20,
+            "feet": [
+              5,
+              9
+            ],
+            "up": 0.8775830139367816,
+            "height_ratio": 0.963176540825345,
+            "omega": [
+              -0.0005676895380020142,
+              -4.100205114809796e-05,
+              0.0003001403820235282
+            ],
+            "angular_speed": 0.00064345693614765,
+            "joint_margin": 1.0199695587158204,
+            "failed": [
+              "unsupported",
+              "tilt"
+            ]
+          },
+          "first_all_feet": {
+            "step": 685,
+            "feet": [
+              3,
+              5,
+              7,
+              9
+            ],
+            "up": 0.9999893490471198,
+            "height_ratio": 0.8818730028397446,
+            "omega": [
+              -2.1267406940460205,
+              -0.0015447441255673766,
+              -0.0028921382036060095
+            ],
+            "angular_speed": 2.1267432215500657,
+            "joint_margin": 0.9999350517988206,
+            "failed": [
+              "speed"
+            ]
+          },
+          "first_dwell": {
+            "step": 1101,
+            "feet": [
+              3,
+              5,
+              7,
+              9
+            ],
+            "up": 0.9999998277339572,
+            "height_ratio": 0.8827970115416639,
+            "omega": [
+              0.4810589551925659,
+              -0.0013861237093806267,
+              0.0021748687140643597
+            ],
+            "angular_speed": 0.48106586842533766,
+            "joint_margin": 0.9945613875985146,
+            "failed": []
+          },
+          "first_lost_dwell": {
+            "step": 1113,
+            "feet": [
+              5,
+              9
+            ],
+            "up": 0.9999825112463115,
+            "height_ratio": 0.882514231248733,
+            "omega": [
+              0.12720225751399994,
+              0.0019173795590177178,
+              -0.0022424382623285055
+            ],
+            "angular_speed": 0.1272364695768931,
+            "joint_margin": 0.993966741859913,
+            "failed": [
+              "unsupported"
+            ]
+          },
+          "first_terminal_failure": {
+            "step": 901,
+            "feet": [
+              3,
+              7
+            ],
+            "up": 0.9999998709146019,
+            "height_ratio": 0.8834480829195144,
+            "omega": [
+              1.5089080333709717,
+              -4.3083247874164954e-05,
+              0.0012680123327299953
+            ],
+            "angular_speed": 1.508908566773645,
+            "joint_margin": 1.0002836048603059,
+            "failed": [
+              "unsupported",
+              "speed"
+            ]
+          },
+          "first_joint_crossing": null,
+          "terminal": 67,
+          "longest": 67,
+          "minimum_margin": 0.9913529664278031,
+          "violations": 0,
+          "failure_steps": {
+            "unsupported": 1107,
+            "tilt": 552,
+            "speed": 411
+          },
+          "final": {
+            "step": 1200,
+            "feet": [
+              3,
+              5,
+              7,
+              9
+            ],
+            "up": 0.9999995915514323,
+            "height_ratio": 0.8829154005838096,
+            "omega": [
+              0.0026044901460409164,
+              -9.659365787229035e-06,
+              0.0004252863291185349
+            ],
+            "angular_speed": 0.002639001835146532,
+            "joint_margin": 0.9913529664278031,
+            "failed": []
+          },
+          "eligible": false
+        },
+        {
+          "cell_id": "righting_body_01_condition_0_start_2_candidate_01",
+          "body_index": 1,
+          "body_id": "contact_envelope_corner_000",
+          "condition_index": 0,
+          "condition_id": "nominal",
+          "start_index": 2,
+          "start_id": "tilt_2",
+          "candidate_index": 1,
+          "candidate_id": "neutral_position_gain_6",
+          "roll_rad": 0.5,
+          "nonzero_commands": 240,
+          "decisions": 240,
+          "steps": 1200,
+          "first_contact": {
+            "step": 20,
+            "feet": [
+              5,
+              9
+            ],
+            "up": 0.8775830538464463,
+            "height_ratio": 0.9632115380479654,
+            "omega": [
+              -0.001043766038492322,
+              -0.01364471111446619,
+              -0.0034534637816250324
+            ],
+            "angular_speed": 0.014113610488862977,
+            "joint_margin": 1.0279066547751428,
+            "failed": [
+              "unsupported",
+              "tilt"
+            ]
+          },
+          "first_all_feet": {
+            "step": 688,
+            "feet": [
+              3,
+              5,
+              7,
+              9
+            ],
+            "up": 0.9999854083567561,
+            "height_ratio": 0.8827324170585071,
+            "omega": [
+              -2.1263821125030518,
+              0.0013266794849187136,
+              7.559408550150692e-05
+            ],
+            "angular_speed": 2.126382527713643,
+            "joint_margin": 1.09991444387706,
+            "failed": [
+              "speed"
+            ]
+          },
+          "first_dwell": {
+            "step": 1111,
+            "feet": [
+              3,
+              5,
+              7,
+              9
+            ],
+            "up": 0.9999999653390386,
+            "height_ratio": 0.8839612160253961,
+            "omega": [
+              0.49174872040748596,
+              0.0016503653023391962,
+              0.0001866658712970093
+            ],
+            "angular_speed": 0.49175152523625026,
+            "joint_margin": 1.0998604264983443,
+            "failed": []
+          },
+          "first_lost_dwell": {
+            "step": 1122,
+            "feet": [
+              3,
+              5,
+              9
+            ],
+            "up": 0.999987348905933,
+            "height_ratio": 0.8835970261775025,
+            "omega": [
+              0.15639956295490265,
+              0.0011583019513636827,
+              -0.0012915501138195395
+            ],
+            "angular_speed": 0.15640918469703624,
+            "joint_margin": 1.0998760377493455,
+            "failed": [
+              "unsupported"
+            ]
+          },
+          "first_terminal_failure": {
+            "step": 901,
+            "feet": [
+              3,
+              7
+            ],
+            "up": 0.9999322721420243,
+            "height_ratio": 0.8882688136275754,
+            "omega": [
+              1.4410706758499146,
+              -8.555678505217656e-05,
+              0.0008196335984393954
+            ],
+            "angular_speed": 1.441070911479976,
+            "joint_margin": 1.0999884785620453,
+            "failed": [
+              "unsupported",
+              "speed"
+            ]
+          },
+          "first_joint_crossing": null,
+          "terminal": 56,
+          "longest": 56,
+          "minimum_margin": 1.020107439160347,
+          "violations": 0,
+          "failure_steps": {
+            "unsupported": 1120,
+            "tilt": 555,
+            "speed": 416
+          },
+          "final": {
+            "step": 1200,
+            "feet": [
+              3,
+              5,
+              7,
+              9
+            ],
+            "up": 0.999999998925609,
+            "height_ratio": 0.8841341515199853,
+            "omega": [
+              0.008084500208497047,
+              -2.7421361664892174e-05,
+              -8.660040475660935e-05
+            ],
+            "angular_speed": 0.00808501052456757,
+            "joint_margin": 1.0999187082066784,
+            "failed": []
+          },
+          "eligible": false
+        },
+        {
+          "cell_id": "righting_body_01_condition_0_start_3_candidate_00",
+          "body_index": 1,
+          "body_id": "contact_envelope_corner_000",
+          "condition_index": 0,
+          "condition_id": "nominal",
+          "start_index": 3,
+          "start_id": "tilt_3",
+          "candidate_index": 0,
+          "candidate_id": "zero_velocity_brake",
+          "roll_rad": -0.5,
+          "nonzero_commands": 0,
+          "decisions": 240,
+          "steps": 1200,
+          "first_contact": {
+            "step": 20,
+            "feet": [
+              3,
+              7
+            ],
+            "up": 0.8775830139367816,
+            "height_ratio": 0.963176540825345,
+            "omega": [
+              0.0005677188164554536,
+              -4.100283331354149e-05,
+              -0.00030014076037332416
+            ],
+            "angular_speed": 0.0006434829935086057,
+            "joint_margin": 1.0199695587158204,
+            "failed": [
+              "unsupported",
+              "tilt"
+            ]
+          },
+          "first_all_feet": {
+            "step": 685,
+            "feet": [
+              3,
+              5,
+              7,
+              9
+            ],
+            "up": 0.9999893461935554,
+            "height_ratio": 0.8818727977778933,
+            "omega": [
+              2.126742362976074,
+              -0.0015417328104376793,
+              0.0028918541502207518
+            ],
+            "angular_speed": 2.126744887906761,
+            "joint_margin": 0.9999350145459176,
+            "failed": [
+              "speed"
+            ]
+          },
+          "first_dwell": {
+            "step": 1100,
+            "feet": [
+              3,
+              5,
+              7,
+              9
+            ],
+            "up": 0.9999998556249391,
+            "height_ratio": 0.8828173126649418,
+            "omega": [
+              -0.4737864136695862,
+              0.0003640523354988545,
+              -0.002480695489794016
+            ],
+            "angular_speed": 0.473793047819514,
+            "joint_margin": 0.994506871700287,
+            "failed": []
+          },
+          "first_lost_dwell": {
+            "step": 1112,
+            "feet": [
+              3,
+              5,
+              7
+            ],
+            "up": 0.9999834804837373,
+            "height_ratio": 0.8825049351114744,
+            "omega": [
+              -0.12193064391613007,
+              0.002043771557509899,
+              0.0023049255833029747
+            ],
+            "angular_speed": 0.1219695519788687,
+            "joint_margin": 0.9939048871397973,
+            "failed": [
+              "unsupported"
+            ]
+          },
+          "first_terminal_failure": {
+            "step": 901,
+            "feet": [
+              5,
+              9
+            ],
+            "up": 0.9999998701276324,
+            "height_ratio": 0.8834486981050683,
+            "omega": [
+              -1.5089019536972046,
+              -4.235733285895549e-05,
+              -0.0012682192027568817
+            ],
+            "angular_speed": 1.5089024872553332,
+            "joint_margin": 1.000283545255661,
+            "failed": [
+              "unsupported",
+              "speed"
+            ]
+          },
+          "first_joint_crossing": null,
+          "terminal": 69,
+          "longest": 69,
+          "minimum_margin": 0.9912534564733506,
+          "violations": 0,
+          "failure_steps": {
+            "unsupported": 1105,
+            "tilt": 552,
+            "speed": 409
+          },
+          "final": {
+            "step": 1200,
+            "feet": [
+              3,
+              5,
+              7,
+              9
+            ],
+            "up": 0.9999995825450103,
+            "height_ratio": 0.8829140335048009,
+            "omega": [
+              -0.002073796698823571,
+              1.1827471098513342e-05,
+              -0.00043076800648123026
+            ],
+            "angular_speed": 0.002118096719352528,
+            "joint_margin": 0.9912534564733506,
+            "failed": []
+          },
+          "eligible": false
+        },
+        {
+          "cell_id": "righting_body_01_condition_0_start_3_candidate_01",
+          "body_index": 1,
+          "body_id": "contact_envelope_corner_000",
+          "condition_index": 0,
+          "condition_id": "nominal",
+          "start_index": 3,
+          "start_id": "tilt_3",
+          "candidate_index": 1,
+          "candidate_id": "neutral_position_gain_6",
+          "roll_rad": -0.5,
+          "nonzero_commands": 240,
+          "decisions": 240,
+          "steps": 1200,
+          "first_contact": {
+            "step": 20,
+            "feet": [
+              3,
+              7
+            ],
+            "up": 0.8775830538466474,
+            "height_ratio": 0.9632115380479654,
+            "omega": [
+              0.0010437590535730124,
+              -0.013644696213304996,
+              0.0034534672740846872
+            ],
+            "angular_speed": 0.014113596420773455,
+            "joint_margin": 1.0279066547751428,
+            "failed": [
+              "unsupported",
+              "tilt"
+            ]
+          },
+          "first_all_feet": {
+            "step": 688,
+            "feet": [
+              3,
+              5,
+              7,
+              9
+            ],
+            "up": 0.9999854083567807,
+            "height_ratio": 0.8827324170585071,
+            "omega": [
+              2.1263821125030518,
+              0.001326714176684618,
+              -7.55677028791979e-05
+            ],
+            "angular_speed": 2.1263825277343504,
+            "joint_margin": 1.099914442523732,
+            "failed": [
+              "speed"
+            ]
+          },
+          "first_dwell": {
+            "step": 1111,
+            "feet": [
+              3,
+              5,
+              7,
+              9
+            ],
+            "up": 0.9999999653428481,
+            "height_ratio": 0.8839612160253961,
+            "omega": [
+              -0.49174875020980835,
+              0.0016503273509442806,
+              -0.00018666067626327276
+            ],
+            "angular_speed": 0.49175155490906364,
+            "joint_margin": 1.0998604269349017,
+            "failed": []
+          },
+          "first_lost_dwell": {
+            "step": 1122,
+            "feet": [
+              3,
+              5,
+              7
+            ],
+            "up": 0.9999873488334607,
+            "height_ratio": 0.8835970261775025,
+            "omega": [
+              -0.15639953315258026,
+              0.0011584736639633775,
+              0.0012915492989122868
+            ],
+            "angular_speed": 0.15640915616154533,
+            "joint_margin": 1.0998760380694876,
+            "failed": [
+              "unsupported"
+            ]
+          },
+          "first_terminal_failure": {
+            "step": 901,
+            "feet": [
+              5,
+              9
+            ],
+            "up": 0.9999322721421215,
+            "height_ratio": 0.8882688136275754,
+            "omega": [
+              -1.4410706758499146,
+              -8.55716280057095e-05,
+              -0.0008195971022360027
+            ],
+            "angular_speed": 1.4410709114601,
+            "joint_margin": 1.0999884782228038,
+            "failed": [
+              "unsupported",
+              "speed"
+            ]
+          },
+          "first_joint_crossing": null,
+          "terminal": 56,
+          "longest": 56,
+          "minimum_margin": 1.020107439160347,
+          "violations": 0,
+          "failure_steps": {
+            "unsupported": 1120,
+            "tilt": 555,
+            "speed": 416
+          },
+          "final": {
+            "step": 1200,
+            "feet": [
+              3,
+              5,
+              7,
+              9
+            ],
+            "up": 0.9999999989257643,
+            "height_ratio": 0.8841341515199853,
+            "omega": [
+              -0.008084576576948166,
+              -2.7335183403920382e-05,
+              8.660153253003955e-05
+            ],
+            "angular_speed": 0.008085086608455545,
+            "joint_margin": 1.099918707246252,
+            "failed": []
+          },
+          "eligible": false
+        },
+        {
+          "cell_id": "righting_body_02_condition_0_start_0_candidate_00",
+          "body_index": 2,
+          "body_id": "explorer_seed_14172",
+          "condition_index": 0,
+          "condition_id": "nominal",
+          "start_index": 0,
+          "start_id": "tilt_0",
+          "candidate_index": 0,
+          "candidate_id": "zero_velocity_brake",
+          "roll_rad": 0.18,
+          "nonzero_commands": 0,
+          "decisions": 240,
+          "steps": 1200,
+          "first_contact": {
+            "step": 20,
+            "feet": [
+              5,
+              9
+            ],
+            "up": 0.9838583886564108,
+            "height_ratio": 0.9461370757498802,
+            "omega": [
+              -0.04926259070634842,
+              -0.0010225055739283562,
+              0.0008667522924952209
+            ],
+            "angular_speed": 0.049280824062574946,
+            "joint_margin": 1.0199709966778756,
+            "failed": [
+              "unsupported"
+            ]
+          },
+          "first_all_feet": {
+            "step": 131,
+            "feet": [
+              3,
+              5,
+              7,
+              9
+            ],
+            "up": 0.999996189237069,
+            "height_ratio": 0.8839071991684322,
+            "omega": [
+              -1.6589076519012451,
+              -0.002069957321509719,
+              -0.0017824937822297215
+            ],
+            "angular_speed": 1.6589099009722919,
+            "joint_margin": 1.017467936873436,
+            "failed": [
+              "speed"
+            ]
+          },
+          "first_dwell": {
+            "step": 334,
+            "feet": [
+              3,
+              5,
+              7,
+              9
+            ],
+            "up": 0.9999999443753254,
+            "height_ratio": 0.8843776723683283,
+            "omega": [
+              -0.46609681844711304,
+              -0.0013137903297320008,
+              -0.0011295288568362594
+            ],
+            "angular_speed": 0.46610003866872823,
+            "joint_margin": 1.0155439361929894,
+            "failed": []
+          },
+          "first_lost_dwell": {
+            "step": 346,
+            "feet": [
+              3,
+              7
+            ],
+            "up": 0.9999876804883339,
+            "height_ratio": 0.8840422474060244,
+            "omega": [
+              -0.08148660510778427,
+              0.00012934494588989764,
+              0.00013751108781434596
+            ],
+            "angular_speed": 0.08148682379014581,
+            "joint_margin": 1.015550708770752,
+            "failed": [
+              "unsupported"
+            ]
+          },
+          "first_terminal_failure": null,
+          "first_joint_crossing": null,
+          "terminal": 840,
+          "longest": 840,
+          "minimum_margin": 1.0017010405659676,
+          "violations": 0,
+          "failure_steps": {
+            "unsupported": 337,
+            "speed": 172
+          },
+          "final": {
+            "step": 1200,
+            "feet": [
+              3,
+              5,
+              7,
+              9
+            ],
+            "up": 0.9999999989406566,
+            "height_ratio": 0.8844552963928374,
+            "omega": [
+              -1.2858122317993548e-06,
+              3.746071524801664e-05,
+              -4.6526160986104514e-06
+            ],
+            "angular_speed": 3.777042939323672e-05,
+            "joint_margin": 1.0017010405659676,
+            "failed": []
+          },
+          "eligible": true
+        },
+        {
+          "cell_id": "righting_body_02_condition_0_start_0_candidate_01",
+          "body_index": 2,
+          "body_id": "explorer_seed_14172",
+          "condition_index": 0,
+          "condition_id": "nominal",
+          "start_index": 0,
+          "start_id": "tilt_0",
+          "candidate_index": 1,
+          "candidate_id": "neutral_position_gain_6",
+          "roll_rad": 0.18,
+          "nonzero_commands": 240,
+          "decisions": 240,
+          "steps": 1200,
+          "first_contact": {
+            "step": 20,
+            "feet": [
+              5,
+              9
+            ],
+            "up": 0.983858235247521,
+            "height_ratio": 0.9461638286773871,
+            "omega": [
+              -0.04997172951698303,
+              -0.014733348041772842,
+              -0.0020348564721643925
+            ],
+            "angular_speed": 0.052138142815992536,
+            "joint_margin": 1.027912011742592,
+            "failed": [
+              "unsupported"
+            ]
+          },
+          "first_all_feet": {
+            "step": 131,
+            "feet": [
+              3,
+              5,
+              7,
+              9
+            ],
+            "up": 0.9999959092151891,
+            "height_ratio": 0.8844855623310272,
+            "omega": [
+              -1.6573517322540283,
+              -0.0007829305832274258,
+              -0.0005374414031393826
+            ],
+            "angular_speed": 1.6573520043216492,
+            "joint_margin": 1.076046282798052,
+            "failed": [
+              "speed"
+            ]
+          },
+          "first_dwell": {
+            "step": 337,
+            "feet": [
+              3,
+              5,
+              7,
+              9
+            ],
+            "up": 0.9999999927434862,
+            "height_ratio": 0.8851824896041646,
+            "omega": [
+              -0.48547059297561646,
+              -0.00011792749137384817,
+              -5.2550753025570884e-05
+            ],
+            "angular_speed": 0.48547061014295345,
+            "joint_margin": 1.0970640421379358,
+            "failed": []
+          },
+          "first_lost_dwell": {
+            "step": 349,
+            "feet": [
+              3,
+              7
+            ],
+            "up": 0.9999871298302909,
+            "height_ratio": 0.884801935966167,
+            "omega": [
+              -0.0958123654127121,
+              -0.00011160524445585907,
+              -9.284301631851122e-05
+            ],
+            "angular_speed": 0.0958124753961369,
+            "joint_margin": 1.0974064393900336,
+            "failed": [
+              "unsupported"
+            ]
+          },
+          "first_terminal_failure": null,
+          "first_joint_crossing": null,
+          "terminal": 835,
+          "longest": 835,
+          "minimum_margin": 1.020107588171959,
+          "violations": 0,
+          "failure_steps": {
+            "unsupported": 342,
+            "speed": 174
+          },
+          "final": {
+            "step": 1200,
+            "feet": [
+              3,
+              5,
+              7,
+              9
+            ],
+            "up": 0.9999999999998382,
+            "height_ratio": 0.8854798119121404,
+            "omega": [
+              -1.8230794296414388e-07,
+              -6.581423406260001e-08,
+              -2.4612452762085013e-05
+            ],
+            "angular_speed": 2.4613215935048782e-05,
+            "joint_margin": 1.0999781711521792,
+            "failed": []
+          },
+          "eligible": true
+        },
+        {
+          "cell_id": "righting_body_02_condition_0_start_1_candidate_00",
+          "body_index": 2,
+          "body_id": "explorer_seed_14172",
+          "condition_index": 0,
+          "condition_id": "nominal",
+          "start_index": 1,
+          "start_id": "tilt_1",
+          "candidate_index": 0,
+          "candidate_id": "zero_velocity_brake",
+          "roll_rad": -0.18,
+          "nonzero_commands": 0,
+          "decisions": 240,
+          "steps": 1200,
+          "first_contact": {
+            "step": 20,
+            "feet": [
+              3,
+              7
+            ],
+            "up": 0.9838583886564108,
+            "height_ratio": 0.9461370757498802,
+            "omega": [
+              0.049262579530477524,
+              -0.001022502314299345,
+              -0.0008667513611726463
+            ],
+            "angular_speed": 0.0492808128068264,
+            "joint_margin": 1.0199709966778756,
+            "failed": [
+              "unsupported"
+            ]
+          },
+          "first_all_feet": {
+            "step": 131,
+            "feet": [
+              3,
+              5,
+              7,
+              9
+            ],
+            "up": 0.9999961892209904,
+            "height_ratio": 0.8839071991684322,
+            "omega": [
+              1.6589077711105347,
+              -0.0020658099092543125,
+              0.0017810026183724403
+            ],
+            "angular_speed": 1.658910013409959,
+            "joint_margin": 1.017467936873436,
+            "failed": [
+              "speed"
+            ]
+          },
+          "first_dwell": {
+            "step": 334,
+            "feet": [
+              3,
+              5,
+              7,
+              9
+            ],
+            "up": 0.9999999443978027,
+            "height_ratio": 0.8843776723683283,
+            "omega": [
+              0.4660963714122772,
+              -0.001311902655288577,
+              0.0011293295538052917
+            ],
+            "angular_speed": 0.46609958583709293,
+            "joint_margin": 1.0155439287424088,
+            "failed": []
+          },
+          "first_lost_dwell": {
+            "step": 346,
+            "feet": [
+              5,
+              9
+            ],
+            "up": 0.999987680823451,
+            "height_ratio": 0.8840422474060244,
+            "omega": [
+              0.0814867690205574,
+              0.00013010017573833466,
+              -0.00013747454795520753
+            ],
+            "angular_speed": 0.08148698884310757,
+            "joint_margin": 1.0155507013201714,
+            "failed": [
+              "unsupported"
+            ]
+          },
+          "first_terminal_failure": null,
+          "first_joint_crossing": null,
+          "terminal": 840,
+          "longest": 840,
+          "minimum_margin": 1.0017010405659676,
+          "violations": 0,
+          "failure_steps": {
+            "unsupported": 337,
+            "speed": 172
+          },
+          "final": {
+            "step": 1200,
+            "feet": [
+              3,
+              5,
+              7,
+              9
+            ],
+            "up": 0.999999998940145,
+            "height_ratio": 0.8844552963928374,
+            "omega": [
+              1.6177472161871265e-06,
+              3.693946200655773e-05,
+              4.65354878542712e-06
+            ],
+            "angular_speed": 3.7266559751173085e-05,
+            "joint_margin": 1.0017010405659676,
+            "failed": []
+          },
+          "eligible": true
+        },
+        {
+          "cell_id": "righting_body_02_condition_0_start_1_candidate_01",
+          "body_index": 2,
+          "body_id": "explorer_seed_14172",
+          "condition_index": 0,
+          "condition_id": "nominal",
+          "start_index": 1,
+          "start_id": "tilt_1",
+          "candidate_index": 1,
+          "candidate_id": "neutral_position_gain_6",
+          "roll_rad": -0.18,
+          "nonzero_commands": 240,
+          "decisions": 240,
+          "steps": 1200,
+          "first_contact": {
+            "step": 20,
+            "feet": [
+              3,
+              7
+            ],
+            "up": 0.9838582352477706,
+            "height_ratio": 0.9461638286773871,
+            "omega": [
+              0.049971695989370346,
+              -0.014733337797224522,
+              0.0020348583348095417
+            ],
+            "angular_speed": 0.052138107859260874,
+            "joint_margin": 1.027912011742592,
+            "failed": [
+              "unsupported"
+            ]
+          },
+          "first_all_feet": {
+            "step": 131,
+            "feet": [
+              3,
+              5,
+              7,
+              9
+            ],
+            "up": 0.999995909223175,
+            "height_ratio": 0.8844855623310272,
+            "omega": [
+              1.6573516130447388,
+              -0.0007830013637430966,
+              0.0005373798194341362
+            ],
+            "angular_speed": 1.6573518851258484,
+            "joint_margin": 1.076046282798052,
+            "failed": [
+              "speed"
+            ]
+          },
+          "first_dwell": {
+            "step": 337,
+            "feet": [
+              3,
+              5,
+              7,
+              9
+            ],
+            "up": 0.9999999927421027,
+            "height_ratio": 0.8851824896041646,
+            "omega": [
+              0.48547065258026123,
+              -0.00011814341996796429,
+              5.247984518064186e-05
+            ],
+            "angular_speed": 0.4854706697924258,
+            "joint_margin": 1.0970640442334116,
+            "failed": []
+          },
+          "first_lost_dwell": {
+            "step": 349,
+            "feet": [
+              5,
+              9
+            ],
+            "up": 0.9999871297712285,
+            "height_ratio": 0.884801935966167,
+            "omega": [
+              0.09581233561038971,
+              -0.00011144334712298587,
+              9.284646512242034e-05
+            ],
+            "angular_speed": 0.09581244540874455,
+            "joint_margin": 1.0974064414855094,
+            "failed": [
+              "unsupported"
+            ]
+          },
+          "first_terminal_failure": null,
+          "first_joint_crossing": null,
+          "terminal": 835,
+          "longest": 835,
+          "minimum_margin": 1.020107588171959,
+          "violations": 0,
+          "failure_steps": {
+            "unsupported": 342,
+            "speed": 174
+          },
+          "final": {
+            "step": 1200,
+            "feet": [
+              3,
+              5,
+              7,
+              9
+            ],
+            "up": 0.9999999999998392,
+            "height_ratio": 0.8854798119121404,
+            "omega": [
+              -1.6246710288214672e-07,
+              -3.58282818524458e-07,
+              2.461225085426122e-05
+            ],
+            "angular_speed": 2.4615394659656603e-05,
+            "joint_margin": 1.0999781721107866,
+            "failed": []
+          },
+          "eligible": true
+        },
+        {
+          "cell_id": "righting_body_02_condition_0_start_2_candidate_00",
+          "body_index": 2,
+          "body_id": "explorer_seed_14172",
+          "condition_index": 0,
+          "condition_id": "nominal",
+          "start_index": 2,
+          "start_id": "tilt_2",
+          "candidate_index": 0,
+          "candidate_id": "zero_velocity_brake",
+          "roll_rad": 0.5,
+          "nonzero_commands": 0,
+          "decisions": 240,
+          "steps": 1200,
+          "first_contact": {
+            "step": 20,
+            "feet": [
+              5,
+              9
+            ],
+            "up": 0.8775889714071585,
+            "height_ratio": 0.9866937707136506,
+            "omega": [
+              -0.008031799457967281,
+              -0.0009925951017066836,
+              0.000841667817439884
+            ],
+            "angular_speed": 0.008136550392140986,
+            "joint_margin": 1.0199702292680741,
+            "failed": [
+              "unsupported",
+              "tilt"
+            ]
+          },
+          "first_all_feet": {
+            "step": 396,
+            "feet": [
+              3,
+              5,
+              7,
+              9
+            ],
+            "up": 0.9999901708623976,
+            "height_ratio": 0.8836277121454611,
+            "omega": [
+              -2.25455379486084,
+              -0.0031105477828532457,
+              -0.0027490516658872366
+            ],
+            "angular_speed": 2.254557616632138,
+            "joint_margin": 1.0111583903431893,
+            "failed": [
+              "speed"
+            ]
+          },
+          "first_dwell": {
+            "step": 704,
+            "feet": [
+              3,
+              5,
+              7,
+              9
+            ],
+            "up": 0.9999849905229502,
+            "height_ratio": 0.8834339560947284,
+            "omega": [
+              -0.4611198306083679,
+              -0.0009630908025428653,
+              -0.000533961458131671
+            ],
+            "angular_speed": 0.46112114551278455,
+            "joint_margin": 1.0078277722001077,
+            "failed": []
+          },
+          "first_lost_dwell": {
+            "step": 706,
+            "feet": [
+              3,
+              7
+            ],
+            "up": 0.9999766655549422,
+            "height_ratio": 0.8835432647732798,
+            "omega": [
+              -0.38832148909568787,
+              -0.0004455838934518397,
+              -0.00017748189566191286
+            ],
+            "angular_speed": 0.3883217852996685,
+            "joint_margin": 1.007830610871315,
+            "failed": [
+              "unsupported"
+            ]
+          },
+          "first_terminal_failure": null,
+          "first_joint_crossing": null,
+          "terminal": 449,
+          "longest": 449,
+          "minimum_margin": 0.9995244204998017,
+          "violations": 0,
+          "failure_steps": {
+            "unsupported": 737,
+            "tilt": 279,
+            "speed": 381
+          },
+          "final": {
+            "step": 1200,
+            "feet": [
+              3,
+              5,
+              7,
+              9
+            ],
+            "up": 0.999999983833824,
+            "height_ratio": 0.8844753610884676,
+            "omega": [
+              5.915331348660402e-05,
+              3.392500730114989e-05,
+              6.98393996572122e-05
+            ],
+            "angular_speed": 9.760923297161664e-05,
+            "joint_margin": 0.9995244204998017,
+            "failed": []
+          },
+          "eligible": true
+        },
+        {
+          "cell_id": "righting_body_02_condition_0_start_2_candidate_01",
+          "body_index": 2,
+          "body_id": "explorer_seed_14172",
+          "condition_index": 0,
+          "condition_id": "nominal",
+          "start_index": 2,
+          "start_id": "tilt_2",
+          "candidate_index": 1,
+          "candidate_id": "neutral_position_gain_6",
+          "roll_rad": 0.5,
+          "nonzero_commands": 240,
+          "decisions": 240,
+          "steps": 1200,
+          "first_contact": {
+            "step": 20,
+            "feet": [
+              5,
+              9
+            ],
+            "up": 0.8775890504137629,
+            "height_ratio": 0.98671775376735,
+            "omega": [
+              -0.008534425869584084,
+              -0.01583019644021988,
+              -0.0029251265805214643
+            ],
+            "angular_speed": 0.0182205353865206,
+            "joint_margin": 1.0279114231467248,
+            "failed": [
+              "unsupported",
+              "tilt"
+            ]
+          },
+          "first_all_feet": {
+            "step": 396,
+            "feet": [
+              3,
+              5,
+              7,
+              9
+            ],
+            "up": 0.9999945055614967,
+            "height_ratio": 0.8848362553782214,
+            "omega": [
+              -2.253272771835327,
+              -6.802950520068407e-05,
+              -3.40173501172103e-05
+            ],
+            "angular_speed": 2.2532727731190585,
+            "joint_margin": 1.0983810934936629,
+            "failed": [
+              "speed"
+            ]
+          },
+          "first_dwell": {
+            "step": 701,
+            "feet": [
+              3,
+              5,
+              7,
+              9
+            ],
+            "up": 0.9999884529842827,
+            "height_ratio": 0.8842507986363632,
+            "omega": [
+              -0.49546578526496887,
+              -3.060808012378402e-05,
+              -2.6635678295861e-05
+            ],
+            "angular_speed": 0.4954657869263489,
+            "joint_margin": 1.099928751953121,
+            "failed": []
+          },
+          "first_lost_dwell": {
+            "step": 704,
+            "feet": [
+              3,
+              7
+            ],
+            "up": 0.9999762334577271,
+            "height_ratio": 0.8843471361985477,
+            "omega": [
+              -0.382152259349823,
+              -2.8374517569318414e-05,
+              -2.9777649615425617e-05
+            ],
+            "angular_speed": 0.382152261563367,
+            "joint_margin": 1.0999309248596547,
+            "failed": [
+              "unsupported"
+            ]
+          },
+          "first_terminal_failure": null,
+          "first_joint_crossing": null,
+          "terminal": 452,
+          "longest": 452,
+          "minimum_margin": 1.020107588171959,
+          "violations": 0,
+          "failure_steps": {
+            "unsupported": 734,
+            "tilt": 279,
+            "speed": 378
+          },
+          "final": {
+            "step": 1200,
+            "feet": [
+              3,
+              5,
+              7,
+              9
+            ],
+            "up": 0.9999999999998949,
+            "height_ratio": 0.8854800145858336,
+            "omega": [
+              2.119249131737888e-08,
+              -5.152071835823335e-08,
+              -1.7657822581895743e-07
+            ],
+            "angular_speed": 1.8515770559648959e-07,
+            "joint_margin": 1.099999390503433,
+            "failed": []
+          },
+          "eligible": true
+        },
+        {
+          "cell_id": "righting_body_02_condition_0_start_3_candidate_00",
+          "body_index": 2,
+          "body_id": "explorer_seed_14172",
+          "condition_index": 0,
+          "condition_id": "nominal",
+          "start_index": 3,
+          "start_id": "tilt_3",
+          "candidate_index": 0,
+          "candidate_id": "zero_velocity_brake",
+          "roll_rad": -0.5,
+          "nonzero_commands": 0,
+          "decisions": 240,
+          "steps": 1200,
+          "first_contact": {
+            "step": 20,
+            "feet": [
+              3,
+              7
+            ],
+            "up": 0.8775889714071585,
+            "height_ratio": 0.9866937707136506,
+            "omega": [
+              0.008031796663999557,
+              -0.0009925946360453963,
+              -0.0008416679920628667
+            ],
+            "angular_speed": 0.008136547595399638,
+            "joint_margin": 1.0199702292680741,
+            "failed": [
+              "unsupported",
+              "tilt"
+            ]
+          },
+          "first_all_feet": {
+            "step": 396,
+            "feet": [
+              3,
+              5,
+              7,
+              9
+            ],
+            "up": 0.9999901708270145,
+            "height_ratio": 0.8836277121454611,
+            "omega": [
+              2.254554033279419,
+              -0.003110775025561452,
+              0.0027490740176290274
+            ],
+            "angular_speed": 2.2545578553910985,
+            "joint_margin": 1.01115839779377,
+            "failed": [
+              "speed"
+            ]
+          },
+          "first_dwell": {
+            "step": 704,
+            "feet": [
+              3,
+              5,
+              7,
+              9
+            ],
+            "up": 0.9999849928344395,
+            "height_ratio": 0.8834341587684216,
+            "omega": [
+              0.4611216187477112,
+              -0.0009633579174987972,
+              0.0005339534254744649
+            ],
+            "angular_speed": 0.461122934195695,
+            "joint_margin": 1.0078278094530106,
+            "failed": []
+          },
+          "first_lost_dwell": {
+            "step": 706,
+            "feet": [
+              5,
+              9
+            ],
+            "up": 0.999976668392495,
+            "height_ratio": 0.883543467446973,
+            "omega": [
+              0.38832345604896545,
+              -0.00044560490641742945,
+              0.00017749199469108135
+            ],
+            "angular_speed": 0.3883237522801736,
+            "joint_margin": 1.007830648124218,
+            "failed": [
+              "unsupported"
+            ]
+          },
+          "first_terminal_failure": null,
+          "first_joint_crossing": null,
+          "terminal": 449,
+          "longest": 449,
+          "minimum_margin": 0.9995244801044465,
+          "violations": 0,
+          "failure_steps": {
+            "unsupported": 737,
+            "tilt": 279,
+            "speed": 381
+          },
+          "final": {
+            "step": 1200,
+            "feet": [
+              3,
+              5,
+              7,
+              9
+            ],
+            "up": 0.9999999838335033,
+            "height_ratio": 0.8844753610884676,
+            "omega": [
+              -5.914756184211001e-05,
+              3.37988167302683e-05,
+              -6.983877392485738e-05
+            ],
+            "angular_speed": 9.756151099465316e-05,
+            "joint_margin": 0.9995244801044465,
+            "failed": []
+          },
+          "eligible": true
+        },
+        {
+          "cell_id": "righting_body_02_condition_0_start_3_candidate_01",
+          "body_index": 2,
+          "body_id": "explorer_seed_14172",
+          "condition_index": 0,
+          "condition_id": "nominal",
+          "start_index": 3,
+          "start_id": "tilt_3",
+          "candidate_index": 1,
+          "candidate_id": "neutral_position_gain_6",
+          "roll_rad": -0.5,
+          "nonzero_commands": 240,
+          "decisions": 240,
+          "steps": 1200,
+          "first_contact": {
+            "step": 20,
+            "feet": [
+              3,
+              7
+            ],
+            "up": 0.8775890504139087,
+            "height_ratio": 0.98671775376735,
+            "omega": [
+              0.008534430526196957,
+              -0.01583019830286503,
+              0.0029251310043036938
+            ],
+            "angular_speed": 0.01822053989614062,
+            "joint_margin": 1.0279114231467248,
+            "failed": [
+              "unsupported",
+              "tilt"
+            ]
+          },
+          "first_all_feet": {
+            "step": 396,
+            "feet": [
+              3,
+              5,
+              7,
+              9
+            ],
+            "up": 0.9999945057174104,
+            "height_ratio": 0.8848362553782214,
+            "omega": [
+              2.2532732486724854,
+              -6.89536173013039e-05,
+              3.418955748202279e-05
+            ],
+            "angular_speed": 2.2532732499869126,
+            "joint_margin": 1.098381091398187,
+            "failed": [
+              "speed"
+            ]
+          },
+          "first_dwell": {
+            "step": 701,
+            "feet": [
+              3,
+              5,
+              7,
+              9
+            ],
+            "up": 0.9999884504375286,
+            "height_ratio": 0.8842507310784655,
+            "omega": [
+              0.49546414613723755,
+              -2.971591311506927e-05,
+              2.6545503715169616e-05
+            ],
+            "angular_speed": 0.49546414773947184,
+            "joint_margin": 1.09992875555472,
+            "failed": []
+          },
+          "first_lost_dwell": {
+            "step": 704,
+            "feet": [
+              5,
+              9
+            ],
+            "up": 0.9999762298650685,
+            "height_ratio": 0.8843472037564454,
+            "omega": [
+              0.3821506202220917,
+              -2.7966276320512407e-05,
+              2.9727159926551394e-05
+            ],
+            "angular_speed": 0.38215062240162057,
+            "joint_margin": 1.099930928250251,
+            "failed": [
+              "unsupported"
+            ]
+          },
+          "first_terminal_failure": null,
+          "first_joint_crossing": null,
+          "terminal": 452,
+          "longest": 452,
+          "minimum_margin": 1.020107588171959,
+          "violations": 0,
+          "failure_steps": {
+            "unsupported": 734,
+            "tilt": 279,
+            "speed": 378
+          },
+          "final": {
+            "step": 1200,
+            "feet": [
+              3,
+              5,
+              7,
+              9
+            ],
+            "up": 0.9999999999998952,
+            "height_ratio": 0.8854800145858336,
+            "omega": [
+              -1.5657319352158083e-07,
+              -2.4327574621452186e-08,
+              1.7149041298125667e-07
+            ],
+            "angular_speed": 2.3348652543774488e-07,
+            "joint_margin": 1.0999993944552444,
+            "failed": []
+          },
+          "eligible": true
+        }
+      ],
+      "paired": [
+        {
+          "body": 0,
+          "tilt_rad": 0.18,
+          "brake": true,
+          "neutral": true,
+          "label": "both"
+        },
+        {
+          "body": 0,
+          "tilt_rad": 0.5,
+          "brake": true,
+          "neutral": true,
+          "label": "both"
+        },
+        {
+          "body": 1,
+          "tilt_rad": 0.18,
+          "brake": true,
+          "neutral": true,
+          "label": "both"
+        },
+        {
+          "body": 1,
+          "tilt_rad": 0.5,
+          "brake": false,
+          "neutral": false,
+          "label": "neither"
+        },
+        {
+          "body": 2,
+          "tilt_rad": 0.18,
+          "brake": true,
+          "neutral": true,
+          "label": "both"
+        },
+        {
+          "body": 2,
+          "tilt_rad": 0.5,
+          "brake": true,
+          "neutral": true,
+          "label": "both"
+        }
+      ]
+    }
+  },
+  "scores": {
+    "eligible": 20,
+    "counts": {
+      "both": 5,
+      "neither": 1
+    },
+    "total_pairs": 6,
+    "leads": [
+      {
+        "body": 0,
+        "tilt_rad": 0.18,
+        "control": "brake"
+      },
+      {
+        "body": 0,
+        "tilt_rad": 0.18,
+        "control": "neutral"
+      },
+      {
+        "body": 0,
+        "tilt_rad": 0.5,
+        "control": "brake"
+      },
+      {
+        "body": 0,
+        "tilt_rad": 0.5,
+        "control": "neutral"
+      },
+      {
+        "body": 1,
+        "tilt_rad": 0.18,
+        "control": "brake"
+      },
+      {
+        "body": 1,
+        "tilt_rad": 0.18,
+        "control": "neutral"
+      },
+      {
+        "body": 2,
+        "tilt_rad": 0.18,
+        "control": "brake"
+      },
+      {
+        "body": 2,
+        "tilt_rad": 0.18,
+        "control": "neutral"
+      },
+      {
+        "body": 2,
+        "tilt_rad": 0.5,
+        "control": "brake"
+      },
+      {
+        "body": 2,
+        "tilt_rad": 0.5,
+        "control": "neutral"
+      }
+    ],
+    "by_arm": {
+      "brake": {
+        "passed": 10,
+        "max_terminal": 849,
+        "any_crossing": 0,
+        "never_supported": 0,
+        "missing_at_end": {}
+      },
+      "neutral": {
+        "passed": 10,
+        "max_terminal": 853,
+        "any_crossing": 0,
+        "never_supported": 0,
+        "missing_at_end": {}
+      }
+    }
+  },
+  "cost": {
+    "owner_s": 316.84299999999985,
+    "worker_s": 99.10161049999988,
+    "simulated_s": 48.4,
+    "inventory_artifact_bytes": 674334540,
+    "aggregate_simulated_s_per_owner_s": 0.15275704370934506,
+    "aggregate_simulated_s_per_worker_s": 0.4883876231254593,
+    "worlds": 28,
+    "decisions": 5808,
+    "samples": 29040,
+    "secondary_reader_s": 9.627714999999625,
+    "owner_minus_worker_s": 217.74138949999997,
+    "worker_only_controller_s": 2.151844300009543,
+    "worker_only_observation_s": 14.410382900002332,
+    "owners_and_recounts_s": 326.4707149999995,
+    "aggregate_simulated_s_per_owner_and_recount_s": 0.14825219468766157,
+    "owner_s_per_confirmed_motion_gain": null,
+    "confirmed_motion_gains": 0,
+    "scope": "All owners including route and full admission, native execution, original independent reader and cleanup. Secondary reconstruction timed separately. Excludes prefreeze tests, publication and analysis. No separately confirmed motion gain in this study."
+  },
+  "retained_in": "SporeSpore_Evidence",
+  "verified_all_declared_roles": true,
+  "independent_native_replay": true,
+  "limitations": [
+    "Two-second partial releases from a fresh pose, mild bend and zero angular speed.",
+    "No evidence that an earlier righting motion reaches any supported pose.",
+    "The native velocity brake is an actuated control. Equal coverage on these pairs cannot establish equivalence, inversion recovery or a reusable policy."
+  ],
+  "next_gate": "Confirm all ten arm-specific leads over twelve seconds at larger tilts and signed roll rates. Probe the original missed pair as a separate diagnostic. Reconstruct arrival geometry on the matching archived bodies before proposing a switch.",
+  "challenge_evaluated": false,
+  "challenge_execution_authority": false,
+  "physical_acceptance_authority": false,
+  "training_data_authority": false,
+  "model_trained": false,
+  "equivalence_authority": false,
+  "automatic_adoption": false,
+  "release_authority": false,
+  "terminal_pairs": [
+    {
+      "body": "explorer_seed_6119",
+      "roll_rad": 0.18,
+      "brake": 849,
+      "neutral": 853,
+      "neutral_minus_brake_steps": 4,
+      "eligible_changed": false
+    },
+    {
+      "body": "explorer_seed_6119",
+      "roll_rad": -0.18,
+      "brake": 849,
+      "neutral": 853,
+      "neutral_minus_brake_steps": 4,
+      "eligible_changed": false
+    },
+    {
+      "body": "explorer_seed_6119",
+      "roll_rad": 0.5,
+      "brake": 483,
+      "neutral": 481,
+      "neutral_minus_brake_steps": -2,
+      "eligible_changed": false
+    },
+    {
+      "body": "explorer_seed_6119",
+      "roll_rad": -0.5,
+      "brake": 483,
+      "neutral": 481,
+      "neutral_minus_brake_steps": -2,
+      "eligible_changed": false
+    },
+    {
+      "body": "contact_envelope_corner_000",
+      "roll_rad": 0.18,
+      "brake": 787,
+      "neutral": 778,
+      "neutral_minus_brake_steps": -9,
+      "eligible_changed": false
+    },
+    {
+      "body": "contact_envelope_corner_000",
+      "roll_rad": -0.18,
+      "brake": 787,
+      "neutral": 778,
+      "neutral_minus_brake_steps": -9,
+      "eligible_changed": false
+    },
+    {
+      "body": "contact_envelope_corner_000",
+      "roll_rad": 0.5,
+      "brake": 67,
+      "neutral": 56,
+      "neutral_minus_brake_steps": -11,
+      "eligible_changed": false
+    },
+    {
+      "body": "contact_envelope_corner_000",
+      "roll_rad": -0.5,
+      "brake": 69,
+      "neutral": 56,
+      "neutral_minus_brake_steps": -13,
+      "eligible_changed": false
+    },
+    {
+      "body": "explorer_seed_14172",
+      "roll_rad": 0.18,
+      "brake": 840,
+      "neutral": 835,
+      "neutral_minus_brake_steps": -5,
+      "eligible_changed": false
+    },
+    {
+      "body": "explorer_seed_14172",
+      "roll_rad": -0.18,
+      "brake": 840,
+      "neutral": 835,
+      "neutral_minus_brake_steps": -5,
+      "eligible_changed": false
+    },
+    {
+      "body": "explorer_seed_14172",
+      "roll_rad": 0.5,
+      "brake": 449,
+      "neutral": 452,
+      "neutral_minus_brake_steps": 3,
+      "eligible_changed": false
+    },
+    {
+      "body": "explorer_seed_14172",
+      "roll_rad": -0.5,
+      "brake": 449,
+      "neutral": 452,
+      "neutral_minus_brake_steps": 3,
+      "eligible_changed": false
+    }
+  ],
+  "neutral_only_pairs": 0,
+  "brake_only_pairs": 0,
+  "first_divergence": "All four misses lack foot support and exceed the angular speed limit at sample 901, the first required terminal sample. Each later loses simultaneous foot contact after briefly meeting all predicates. All four finish upright with only 56 to 69 consecutive samples. All 24 preserve the joint limits.",
+  "criterion": "Pair signs within a body, absolute tilt and arm. Both must preserve all joint limits and end with 300 consecutive original supported upright samples at 600 Hz.",
+  "recovery_established": false,
+  "paired_confirmation_required": true
+}

@@ -9,18 +9,18 @@ earlier decisions stay in the [dated history](SDK_PRODUCT_AND_ADAPTATION_ROADMAP
 
 <a id="current-execution-order---2026-12-19"></a>
 
-**Resume from the [repaired comparisons](../sdk/discovery/creature_comparison_component_v2.json).**
-The [first standing route](../sdk/discovery/creature_comparison_interruption_v1.json)
-opened four worlds and stopped before recording any observation. All
-fourteen v1 identities are retired. The v2 worker keeps the physics model
-and readback buffers separate. Three new controls reproduce the old fault
-and exercise the corrected handoff.
+**Resume from the [entry and mass comparisons](../sdk/discovery/creature_comparison_component_v3.json).**
+All fourteen v2 identities at 521e6588 are consumed. Preserve the first
+[worker failure](../sdk/discovery/creature_comparison_interruption_v1.json)
+and its [v2 successor](../sdk/discovery/creature_comparison_component_v2.json).
 
-Check claims first. Use the checked v2 freeze for standing, limb mass,
-grouped readback and controller cost in order. Keep each route and its
-dependents on the same revision. Use the original binaries, preserve the
-[provider result](../sdk/discovery/creature_provider_boundary_result_v2.json)
-and leave the challenge sealed. Follow the [closure procedure](#resume-and-close-a-decision).
+Reconcile claims and [the latest receipts](#resume-and-close-a-decision)
+before any run. On the same published revision, complete the archive
+reachability screen and compile-only check, then run the standing
+entry route, inward and outward. Use the separate mass route before
+its original and fresh cohorts. Keep each route and both dependents
+on one freeze. Preserve the original binaries, [provider result](../sdk/discovery/creature_provider_boundary_result_v2.json)
+and sealed challenge. No controller or transport default changed.
 
 <a id="current-execution-order---2026-12-18"></a>
 
@@ -30,8 +30,8 @@ three engines, how long that takes, and whether experience improves it.
 
 | Priority | Work to take next | Decision that moves work forward |
 | --- | --- | --- |
-| 1 | [Paired withdrawal and recovery](#paired-withdrawal-and-recovery) | Five selector leads repeated rotation only. Map terminal standing, then check reachability. Keep the live handoff open until demonstrated. |
-| 2 | [Throughput and walking](#throughput-and-walking) | Profile the existing loop, isolate the limb-mass lead and test whether gait timing adds useful behavior at equal cost. |
+| 1 | [Paired withdrawal and recovery](#paired-withdrawal-and-recovery) | Five of six partial standing pairs worked with both arms. Check reachability and twelve-second retention before extending toward side-lying. |
+| 2 | [Throughput and walking](#throughput-and-walking) | Resolve the interrupted mass comparison. Test whether gait timing adds useful behavior at equal simulated cost. |
 | 3 | [Transfer and adaptation](#transfer-and-adaptation) | Find portable behaviors early. Measure selection and memory gains separately against strong controls on fresh bodies. |
 | 4 | [100-body challenge](#100-body-challenge) | Keep the reserved families sealed. Score the frozen system once after readiness checks. |
 
@@ -183,14 +183,26 @@ readback 268.86 seconds. This gives 382.59 owner seconds per repeated
 paired progress lead. With zero recoveries there is no cost per recovery.
 The differing sample and host load prevent a speedup claim.
 
-The [standing map](../sdk/discovery/creature_stand_v2.json) begins
-with a four-world [route](../sdk/discovery/creature_stand_route_v2.json)
-on the reference body, including a mild joint bend to exercise feedback.
-Then compare braking and neutral-position feedback in 24 fresh worlds on
-three exposed bodies from both signs of 0.18 and 0.50 rad. Require the same
-arm on both signs, no joint violation and at least 300 consecutive supported
-samples at the end. Any lead needs fresh twelve-second confirmation at
-new angles and angular rates. A partial start leaves reachability open.
+The [partial standing map](../sdk/discovery/creature_stand_native_result_v2.json)
+at 521e6588 found **20 eligible starts out of 24** after the four-world
+route. Braking and neutral feedback each held both roll signs for five of
+six body and tilt pairs. Neither gained a pair over the other. No joint
+limit was crossed. At 0.50 rad, corner 000 failed on both signs and both
+arms. All four missed support and speed at the first required terminal
+sample. Later losses of foot support left only 56 to 69 consecutive
+samples at the end, below 300, even though each ended upright.
+
+[Check earlier approaches](../sdk/discovery/creature_stand_reach_v1.json)
+against these fixed angles on the same bodies. Keep the angular test
+separate from support, velocity and actual terminal retention. After an
+[eight-world route](../sdk/discovery/creature_stand_entry_route_v1.json),
+confirm both arms from both signs of 0.205 and 0.525 rad with a 0.25 rad/s
+initial rate [toward upright](../sdk/discovery/creature_stand_entry_inward_v1.json)
+and [away](../sdk/discovery/creature_stand_entry_outward_v1.json).
+Require all four starts per prior paired lead for each arm at twelve
+seconds with zero joint crossings and 300 consecutive supported terminal
+samples. Retain the earlier miss separately. This tests perturbed
+standing on three exposed bodies. A native handoff remains open.
 
 **Recovery successor.** Use hierarchical ANYmal recovery and reverse
 curriculum to map the states from which standing can finish. Measure support
@@ -262,14 +274,34 @@ passes took 318.35 and 215.44 controller seconds in fixed order. The
 entire offline check took 764.69 seconds. A matched native comparison
 must still demonstrate a worker and owner gain.
 
-Run [grouped readback](../sdk/discovery/creature_packed_readback_route_v2.json)
-and [native control cost](../sdk/discovery/creature_controller_timing_route_v2.json)
-separately. Each needs a verified route, then four fresh blocks in ABBA
-order. Require exact command, observation, solver and metric agreement.
-Readback must save at least 10% of worker and 5% of owner time in both
-pairs. The controller variant must save 10% of controller, 5% of worker
-and 3% of owner time in both pairs. Keep the original path during all
-other work. Neither timing comparison confers adoption authority.
+The [grouped readback comparison](../sdk/discovery/creature_packed_readback_native_result_v2.json)
+at 521e6588 saved 55.32%/55.45% of observation time and 13.36%/10.94%
+of worker time. Owner savings of 5.68%/4.30% missed the second 5% floor.
+All 36 cell comparisons first disagree at the first ground contact,
+including repeats of the same arm. Solved position and velocity differ
+before the first grouped transfer. The matched incoming state and recorded
+contacts do not establish the cause. Exact retained agreement failed.
+
+In the [native controller comparison](../sdk/discovery/creature_controller_timing_native_result_v2.json),
+variant D saved 32.89%/32.72% of controller time. Worker savings of
+9.45%/3.26% and owner savings of 4.17%/1.33% miss the second 5% and
+3% floors. Each of six pairings differs in eight of ten cells, including
+both same-arm repeats. The first disagreement comes at solved sample
+39, after contact. In 38 of 48 differing cases the solved state changes
+first. Ten first differ in batch contact accounting after another cell
+changed. Their local contacts still match once the batch index is removed.
+The exact-output rule fails independently of timing.
+
+Keep the original control and transfer paths. The [sensor compile check](../sdk/discovery/creature_warp_compile_v1.json)
+asks whether the installed build supports one prerequisite for studying
+deterministic reductions. Compilation cannot prove physics repeatability.
+
+The [zero-world scheduling comparison](../sdk/discovery/creature_gate_schedule_result_v1.json)
+paired only independent CPU tests in the common prefix under one owner.
+Gate savings were 31.06%/30.16% and owner savings 29.85%/28.80%.
+Only these successor declarations opt into two at a time for the tested prefix.
+Keep lifecycle and containment tests, the remaining modules, runtime
+preflight and physical work serial. Require every control each time.
 
 ### Recount the walking problem
 
@@ -313,12 +345,23 @@ paired success counts so survivor speed cannot conceal lost coverage.
 
 ### Isolate mass distribution
 
-The [MuJoCo Warp screen](../sdk/discovery/creature_mass_v2.json) uses
-**64 worlds** after an eight-world [route](../sdk/discovery/creature_mass_route_v2.json).
+The [v2 capture interruption](../sdk/discovery/creature_mass_native_result_v2.json)
+at 521e6588 followed a verified eight-world route. Four cells opened.
+The first controller stream crossed 256 MiB by 42,289 bytes during
+interval 954. One of 3,817 retained controller records was never applied.
+All 19,080 solver samples remain in the archive. No study world completed
+and all eight geometry contrasts remain unresolved.
+
+The [v3 route](../sdk/discovery/creature_mass_route_v3.json) exercises
+two worlds per file with the same capture ceiling and full telemetry.
+Repeat the [eight declared geometries](../sdk/discovery/creature_mass_declared_v3.json)
+as exposed development, then use [eight other families](../sdk/discovery/creature_mass_fresh_v3.json)
+for the primary decision. Score **64 fresh worlds per cohort** separately.
+Keep a replicated development signal only if both complete cohorts pass.
 Compiled limits depend on mass. The common caps are one binary64 step below
 6.27 and 5.13 N m for hip and knee before effectiveness. Both assignments
-retain their original compiler ranges for inspection. The screen freezes
-eight fresh in-domain geometries varying the other five dimensions. Within
+retain their original compiler ranges for inspection. Each cohort uses
+eight in-domain geometries varying the other five dimensions. Within
 each, cross front/rear limb scales 0.95/1.05 and 1.05/0.95 with nominal and
 75% effectiveness on the four left actuators and two matched opposite-sign
 lateral starts. Run frozen profile 27 for 12 seconds per world. Hold ground,

@@ -1,0 +1,3965 @@
+{
+  "schema_version": "locolemotion_creature_packed_readback_native_result_v2",
+  "date": "2026-12-20",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "mujoco_warp",
+    "authority_mode": "development_discovery",
+    "question_class": "development"
+  },
+  "source_commit": "521e6588b9790369bd89772e63cb16bdcf8ba077",
+  "component": {
+    "path": "sdk/discovery/creature_comparison_component_v2.json",
+    "sha256": "03c431e6596c1d3dbd8acb03609096526cdb5e5da9ea0d28c3a39081591aea4d",
+    "byte_length": 45146
+  },
+  "prior_interruption": {
+    "path": "sdk/discovery/creature_comparison_interruption_v1.json",
+    "sha256": "71f2881bf5867146fd9d790a59c45e14a90a6dbc1c1dd3f2b1309cb6f4a81dfe",
+    "byte_length": 6886
+  },
+  "question": "Does packing copied device fields into pinned reusable buffers save worker and owner time without any data loss?",
+  "inputs": "Same six exposed replay cells and solver timing. Verify the first 24 intervals against the original observation path. Use a fresh lease for every observation and never carry state across worlds.",
+  "budget": "One six-world route of 24 intervals then four fresh six-world blocks of 480 intervals in ABBA order. Require at least 10% worker and 5% owner savings in each pair with exact observations, controller rows, native measurements and metrics.",
+  "scope": "No change to the default, no walk selection and no gain inferred from copy counts.",
+  "status": "completed_finite_development_comparison",
+  "decision": "Grouped readback fails the required retained data identity. Timing cannot establish a usable gain.",
+  "all_owners": {
+    "route": {
+      "source_commit": "521e6588b9790369bd89772e63cb16bdcf8ba077",
+      "contract": {
+        "path": "sdk/discovery/creature_packed_readback_route_v2.json",
+        "sha256": "08d4c4f7e3b8d1e34b7c2e64974f3cca01fec43db88763060a435ce19562475c",
+        "byte_length": 11021
+      },
+      "evidence": {
+        "archive_relative_path": "sdk2-creature-packed-readback-route-v2-fbb5340f76ad468e8af6a2b2840ddf77",
+        "owner_receipt": {
+          "path": "receipt.json",
+          "sha256": "72dfa71cb07f6a0cafcdf2bef5c99b910f2773d1a2fba66fbd46feb748acc675",
+          "byte_length": 1066623
+        },
+        "gate_receipt": {
+          "path": "gate-receipt.json",
+          "sha256": "2a7f2c30af55fcfaff8c04241fc5067f293f1ddca880cb17a9d58db0088c3cdb",
+          "byte_length": 6491
+        },
+        "consumed": {
+          "path": "consumed.json",
+          "sha256": "6fd494a10515b29a073953f7d79a2601a75c2938b7ea14954b131061abe6b240",
+          "byte_length": 339
+        },
+        "declaration": {
+          "path": "declaration.json",
+          "sha256": "37e337f778903e911cbf0a3ec6e8135d3e56b30577313c92eed9423110652a46",
+          "byte_length": 475183
+        },
+        "independent_audit": {
+          "path": "independent-audit.json",
+          "sha256": "57c1e62e56b1511350e44c06d168ce832b282c45f77b5c66fe95ab51a5d1ee22",
+          "byte_length": 11911
+        },
+        "worker_result": {
+          "path": "native/worker-result.json",
+          "sha256": "798f4610bd4602391ecc6a0efcfa6f16ef995f4ffaeda6c8ccac3979ba053413",
+          "byte_length": 8158
+        },
+        "controls_passed": 146,
+        "worlds": 6,
+        "controller_rows_replayed": 144,
+        "native_samples_verified": 720,
+        "artifacts_verified": 2315,
+        "artifact_bytes": 231324454,
+        "source_snapshots_verified": 89,
+        "source_bindings_verified": 1328,
+        "runtime_bindings_verified": 1359,
+        "cleanup_reports_verified": 18,
+        "owner_wall_s": 111.65599999999995,
+        "worker_wall_s": 28.672428599999876,
+        "sections": {
+          "prepare_s": 0.14361840000128723,
+          "observation_readback_s": 0.33834680000018125,
+          "controller_s": 0.4901577000000543,
+          "controller_capture_transfer_s": 0.3277808999919216,
+          "integration_s": 0.939461999996638,
+          "capture_validation_write_s": 0.2187395999990258,
+          "reference_readback_s": 0.9758514999984982,
+          "outer_total_s": 3.4472575000063443
+        },
+        "coverage": {
+          "complete": true,
+          "worlds": 6,
+          "paired_original_observations": 144,
+          "packed_intervals": 92,
+          "physical_acceptance_authority": false,
+          "adoption_authority": false
+        }
+      },
+      "recount": {
+        "archive_relative_path": "sdk2-pack-route-recount-verification-f3f97c3356e84a00bf002bb923df02ef",
+        "receipt": {
+          "path": "receipt.json",
+          "sha256": "54f267b672a002356a1268a99fa9a766e7bfef9d5419ea5ea5e30e85eb136650",
+          "byte_length": 1127
+        },
+        "stdout": {
+          "byte_length": 4724,
+          "path": "stdout.log",
+          "sha256": "effa5a6c16cb649806bcff7787cdc597127998ee3cebb46f9cc0e8e22134196d"
+        },
+        "stderr": {
+          "byte_length": 0,
+          "path": "stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "invocation": {
+          "byte_length": 7344,
+          "path": "invocation.json",
+          "sha256": "6ee7102d39cce638f77cb127f3c8fed2802d4a2afd8ff04f935174cecd3b6601"
+        },
+        "wall_s": 3.216779499999575,
+        "source_commit": "521e6588b9790369bd89772e63cb16bdcf8ba077"
+      },
+      "cost": {
+        "simulated_s": 1.2,
+        "worker_s": 28.672428599999876,
+        "owner_s": 111.65599999999995,
+        "aggregate_simulated_s_per_worker_s": 0.04185205295096646,
+        "aggregate_simulated_s_per_owner_s": 0.010747295264025224,
+        "inventory_artifact_bytes": 231324454,
+        "worker_sections_s": {
+          "prepare_s": 0.14361840000128723,
+          "observation_readback_s": 0.33834680000018125,
+          "controller_s": 0.4901577000000543,
+          "controller_capture_transfer_s": 0.3277808999919216,
+          "integration_s": 0.939461999996638,
+          "capture_validation_write_s": 0.2187395999990258,
+          "reference_readback_s": 0.9758514999984982,
+          "outer_total_s": 3.4472575000063443
+        },
+        "worker_section_fraction": {
+          "prepare_s": 0.005008937401322463,
+          "observation_readback_s": 0.011800423491164704,
+          "controller_s": 0.017095088345605174,
+          "controller_capture_transfer_s": 0.011431919652314455,
+          "integration_s": 0.032765344474400125,
+          "capture_validation_write_s": 0.007628917768027044,
+          "reference_readback_s": 0.034034490541847665
+        }
+      },
+      "projection": {
+        "batch_000": {
+          "cells": [
+            0
+          ],
+          "controller": "a5139cb1948a4a804411f33a540e3f7de00cba51bc999b4d4bca69d697dfbac5",
+          "trace": "5d5460bcaaf64c0bd28df568163a4584d334d8fa0f462b5c5209a0520afd3192",
+          "readback": "6483f3a10d609d5faf2eab4123edc3e6829f89a5db79db1cec1de890b9affb48",
+          "metrics": [
+            {
+              "minimum_height_m": 0.4388786852359772,
+              "maximum_tilt_rad": 0.012001954030879159,
+              "torso_contact_steps": 0,
+              "safe_no_actuation_steps": 0,
+              "ground_contact_steps": 119,
+              "nonzero_force_steps": 120,
+              "forward_displacement_m": 0.005821756552904844,
+              "lateral_displacement_m": 0.002007785253226757
+            }
+          ]
+        },
+        "batch_001": {
+          "cells": [
+            1,
+            3
+          ],
+          "controller": "f34aa29dec1ddd9de0441996f5dcad3d4786ff2ab25fcca335b6ef5cd3ab5dba",
+          "trace": "dcbb12ceb09f54cb52e761e7e4594a8c59564e80d6029fd77535e1a90275cda9",
+          "readback": "6f4350e2d68453956c2fb0feed682726be315b390ba1415fcbfaedb3140b14f6",
+          "metrics": [
+            {
+              "minimum_height_m": 0.4347715675830841,
+              "maximum_tilt_rad": 0.01588801324656105,
+              "torso_contact_steps": 0,
+              "safe_no_actuation_steps": 0,
+              "ground_contact_steps": 116,
+              "nonzero_force_steps": 120,
+              "forward_displacement_m": -0.00390456011518836,
+              "lateral_displacement_m": 0.00437217066064477
+            },
+            {
+              "minimum_height_m": 0.4349049925804138,
+              "maximum_tilt_rad": 0.016280139428755086,
+              "torso_contact_steps": 0,
+              "safe_no_actuation_steps": 0,
+              "ground_contact_steps": 119,
+              "nonzero_force_steps": 120,
+              "forward_displacement_m": -0.00047058009658940136,
+              "lateral_displacement_m": 0.004701240453869104
+            }
+          ]
+        },
+        "batch_002": {
+          "cells": [
+            4,
+            5
+          ],
+          "controller": "6b6b91f264704c5a5b2b763f31b8df30bfdfbb5108b50faafc5e7b711b6fc08b",
+          "trace": "b7afe9894cd23d39782ed478224525494994c169bb28fbd719fdbfc78c4055ce",
+          "readback": "feee6fd3c7a4cca2fc45b8c5367a94cc01693fb41b8dd61ea23bb8068d4aa32b",
+          "metrics": [
+            {
+              "minimum_height_m": 0.4346221089363098,
+              "maximum_tilt_rad": 0.013404033686436095,
+              "torso_contact_steps": 0,
+              "safe_no_actuation_steps": 0,
+              "ground_contact_steps": 117,
+              "nonzero_force_steps": 120,
+              "forward_displacement_m": 0.0007484356756322086,
+              "lateral_displacement_m": 0.0029711415991187096
+            },
+            {
+              "minimum_height_m": 0.4349239468574524,
+              "maximum_tilt_rad": 0.01482984800871782,
+              "torso_contact_steps": 0,
+              "safe_no_actuation_steps": 0,
+              "ground_contact_steps": 119,
+              "nonzero_force_steps": 120,
+              "forward_displacement_m": -0.002021182794123888,
+              "lateral_displacement_m": 0.00440507847815752
+            }
+          ]
+        },
+        "batch_003": {
+          "cells": [
+            2
+          ],
+          "controller": "44398d3e0ba0c3678647968fe5a7212c26b225348702c5a9ba9f4baa083135fb",
+          "trace": "c52e9ee6ac71cc309d0d3a4829449dc84a7e18a62fa1b19828577426be43b9ff",
+          "readback": "000970a192b189e0b31efcfb6604616c00bfbca350115c7e9398a2fc6bba74a2",
+          "metrics": [
+            {
+              "minimum_height_m": 0.44296759366989136,
+              "maximum_tilt_rad": 0.027481750341813736,
+              "torso_contact_steps": 0,
+              "safe_no_actuation_steps": 0,
+              "ground_contact_steps": 119,
+              "nonzero_force_steps": 120,
+              "forward_displacement_m": -0.007978689856827259,
+              "lateral_displacement_m": 0.008730958215892315
+            }
+          ]
+        }
+      },
+      "transfers": {
+        "requests": 17163,
+        "logical_arrays": 10074,
+        "logical_bytes": 4213248,
+        "grouped_steps": 92,
+        "copies": 920,
+        "grouped_arrays": 7636,
+        "grouped_bytes": 2810048
+      },
+      "trial": "route"
+    },
+    "a1": {
+      "source_commit": "521e6588b9790369bd89772e63cb16bdcf8ba077",
+      "contract": {
+        "path": "sdk/discovery/creature_packed_readback_a1_v2.json",
+        "sha256": "9775aa98d67d0d1834702c1af82f2b77bcc96c124cdb8c934f6b1d04fee4a025",
+        "byte_length": 11057
+      },
+      "evidence": {
+        "archive_relative_path": "sdk2-creature-packed-readback-a1-v2-594ddc1d0d75478f89a039e0989e55b6",
+        "owner_receipt": {
+          "path": "receipt.json",
+          "sha256": "4d057b9fd2d8fe4fb54a002cc88ad4dd18197b417bf1be01588a061ae6bce3c2",
+          "byte_length": 1066537
+        },
+        "gate_receipt": {
+          "path": "gate-receipt.json",
+          "sha256": "dd50a4c216ef29f67e9bdef95a0d7dc59eea79e9437c2eaec6e2a8aba180fea7",
+          "byte_length": 6489
+        },
+        "consumed": {
+          "path": "consumed.json",
+          "sha256": "57d4d69ecf7654cace15279e72a48189c02a52bb1e46100d6f3a676aa5703422",
+          "byte_length": 336
+        },
+        "declaration": {
+          "path": "declaration.json",
+          "sha256": "04f9e50d5dfe75dfbb42ef198bca88ee0546ef01ececfd387911f159d2affb97",
+          "byte_length": 475647
+        },
+        "independent_audit": {
+          "path": "independent-audit.json",
+          "sha256": "83e8511a0f9402a84a9a020cc07d8d7d87e2642e8f1db24e2e51a1920dbc34c0",
+          "byte_length": 11594
+        },
+        "worker_result": {
+          "path": "native/worker-result.json",
+          "sha256": "4b711480be3f70ed2fde4501200c5f1feed88a5b6ff3f993c44b263b01f0a263",
+          "byte_length": 8147
+        },
+        "controls_passed": 146,
+        "worlds": 6,
+        "controller_rows_replayed": 2880,
+        "native_samples_verified": 14400,
+        "artifacts_verified": 2315,
+        "artifact_bytes": 471340778,
+        "source_snapshots_verified": 89,
+        "source_bindings_verified": 1328,
+        "runtime_bindings_verified": 1359,
+        "cleanup_reports_verified": 18,
+        "owner_wall_s": 183.125,
+        "worker_wall_s": 73.64140770000085,
+        "sections": {
+          "prepare_s": 2.2962561999966056,
+          "observation_readback_s": 13.047645599970565,
+          "controller_s": 9.800592699970366,
+          "controller_capture_transfer_s": 4.967310399983035,
+          "integration_s": 14.445164399964597,
+          "capture_validation_write_s": 4.290297299984559,
+          "outer_total_s": 49.23076459999629
+        },
+        "route_prerequisite": {
+          "archive_relative_path": "sdk2-creature-packed-readback-route-v2-fbb5340f76ad468e8af6a2b2840ddf77",
+          "receipt_sha256": "72dfa71cb07f6a0cafcdf2bef5c99b910f2773d1a2fba66fbd46feb748acc675",
+          "source_commit": "521e6588b9790369bd89772e63cb16bdcf8ba077",
+          "artifacts_verified": 2315,
+          "route_worlds": 6,
+          "coverage_complete": true,
+          "physical_acceptance_authority": false
+        }
+      },
+      "recount": {
+        "archive_relative_path": "sdk2-pack-a1-recount-verification-b452321d3faf409dbabbd38df8d94e8b",
+        "receipt": {
+          "path": "receipt.json",
+          "sha256": "256a4ce94013150944c89e2da84b355400a970598acee63aba2147fc4cf2471a",
+          "byte_length": 1271
+        },
+        "stdout": {
+          "byte_length": 4784,
+          "path": "stdout.log",
+          "sha256": "2bb80811deed2d66f20bdf21041d6448cb7cadf921ade05608808dcb9bd79183"
+        },
+        "stderr": {
+          "byte_length": 0,
+          "path": "stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "invocation": {
+          "byte_length": 7482,
+          "path": "invocation.json",
+          "sha256": "d2ea2b24d820f26a69e081a59f5e8f11cd766a6a511694b765fc77038026f517"
+        },
+        "wall_s": 4.464129800000592,
+        "source_commit": "521e6588b9790369bd89772e63cb16bdcf8ba077"
+      },
+      "cost": {
+        "simulated_s": 24.0,
+        "worker_s": 73.64140770000085,
+        "owner_s": 183.125,
+        "aggregate_simulated_s_per_worker_s": 0.32590360164991417,
+        "aggregate_simulated_s_per_owner_s": 0.1310580204778157,
+        "inventory_artifact_bytes": 471340778,
+        "worker_sections_s": {
+          "prepare_s": 2.2962561999966056,
+          "observation_readback_s": 13.047645599970565,
+          "controller_s": 9.800592699970366,
+          "controller_capture_transfer_s": 4.967310399983035,
+          "integration_s": 14.445164399964597,
+          "capture_validation_write_s": 4.290297299984559,
+          "outer_total_s": 49.23076459999629
+        },
+        "worker_section_fraction": {
+          "prepare_s": 0.031181590245409972,
+          "observation_readback_s": 0.17717811225341926,
+          "controller_s": 0.13308535246767494,
+          "controller_capture_transfer_s": 0.06745268124448112,
+          "integration_s": 0.19615546268223263,
+          "capture_validation_write_s": 0.05825930592557791
+        }
+      },
+      "projection": {
+        "batch_000": {
+          "cells": [
+            0
+          ],
+          "controller": "30ef01f7443f6ae55ea4baf0412626740919adfcd7865e8cdcab8d95de58a06a",
+          "trace": "0c03f792e4299bf52ea2a844a1f8f8809d71a1049206eaa35ed512a2ed5951b6",
+          "readback": "1c368ff50eb40ff4ea22d6efdbdd02a39b2b228b87d666b02f0e17049ce40f1b",
+          "metrics": [
+            {
+              "minimum_height_m": 0.4241860508918762,
+              "maximum_tilt_rad": 0.07302923011419436,
+              "torso_contact_steps": 0,
+              "safe_no_actuation_steps": 0,
+              "ground_contact_steps": 2399,
+              "nonzero_force_steps": 2400,
+              "forward_displacement_m": 0.4174700975418091,
+              "lateral_displacement_m": 0.006558879744261503
+            }
+          ]
+        },
+        "batch_001": {
+          "cells": [
+            1,
+            3
+          ],
+          "controller": "6108de5512c58ae500b46f1477e94963df654abe925ce894b2bbf7825c33e440",
+          "trace": "fe273a86c238964f36a34facdb47821bc3e806aa1b31b69a6ff64416ef6d44a8",
+          "readback": "c10bcdc1448a114dbcfb4a5d6fcba8485fd172d3974f0843d54721294f5313c0",
+          "metrics": [
+            {
+              "minimum_height_m": 0.419971227645874,
+              "maximum_tilt_rad": 0.06613422348301659,
+              "torso_contact_steps": 0,
+              "safe_no_actuation_steps": 0,
+              "ground_contact_steps": 2396,
+              "nonzero_force_steps": 2400,
+              "forward_displacement_m": 0.3671962022781372,
+              "lateral_displacement_m": 0.01427648589015007
+            },
+            {
+              "minimum_height_m": 0.4211205244064331,
+              "maximum_tilt_rad": 0.05981166489261371,
+              "torso_contact_steps": 0,
+              "safe_no_actuation_steps": 0,
+              "ground_contact_steps": 2399,
+              "nonzero_force_steps": 2400,
+              "forward_displacement_m": 0.40987640619277954,
+              "lateral_displacement_m": 0.0051705501973629
+            }
+          ]
+        },
+        "batch_002": {
+          "cells": [
+            4,
+            5
+          ],
+          "controller": "0987af9232e4691dae09998246d8f97c83986a717b83b0a22ecd48ca0b54c14b",
+          "trace": "f99b6177affc7acdcce1b8b671007af46ef269563aeb98a43b94c09a79cd3b2a",
+          "readback": "c10bcdc1448a114dbcfb4a5d6fcba8485fd172d3974f0843d54721294f5313c0",
+          "metrics": [
+            {
+              "minimum_height_m": 0.4210043251514435,
+              "maximum_tilt_rad": 0.05901376472613484,
+              "torso_contact_steps": 0,
+              "safe_no_actuation_steps": 0,
+              "ground_contact_steps": 2397,
+              "nonzero_force_steps": 2400,
+              "forward_displacement_m": 0.38782426714897156,
+              "lateral_displacement_m": 0.003469478338956833
+            },
+            {
+              "minimum_height_m": 0.4202440679073334,
+              "maximum_tilt_rad": 0.06342676619423686,
+              "torso_contact_steps": 0,
+              "safe_no_actuation_steps": 0,
+              "ground_contact_steps": 2398,
+              "nonzero_force_steps": 2400,
+              "forward_displacement_m": 0.41130557656288147,
+              "lateral_displacement_m": 0.0043119159527122974
+            }
+          ]
+        },
+        "batch_003": {
+          "cells": [
+            2
+          ],
+          "controller": "fcfd40e1a337849991ab3f90002350c9f1261e98b736e84494d0929f5d9c528d",
+          "trace": "e74a9255d25390f7614409e5e4b56760a57e8c84dc702d935ed310adb34338fb",
+          "readback": "cc06857aa9b92b477e1d0c6de6b9cc67b1e912aa6621d062ff0d6aeb4a8573f4",
+          "metrics": [
+            {
+              "minimum_height_m": 0.1534351408481598,
+              "maximum_tilt_rad": 1.9771848688375113,
+              "torso_contact_steps": 1268,
+              "safe_no_actuation_steps": 0,
+              "ground_contact_steps": 2396,
+              "nonzero_force_steps": 2400,
+              "forward_displacement_m": -0.278713196516037,
+              "lateral_displacement_m": 0.599906325340271
+            }
+          ]
+        }
+      },
+      "transfers": {
+        "requests": 343659,
+        "logical_arrays": 201594,
+        "logical_bytes": 85140480
+      },
+      "trial": "a1"
+    },
+    "b1": {
+      "source_commit": "521e6588b9790369bd89772e63cb16bdcf8ba077",
+      "contract": {
+        "path": "sdk/discovery/creature_packed_readback_b1_v2.json",
+        "sha256": "73c09e1606bb5be7965f2ae3788c21826bab982e000f96f05a4e50fb7310ea80",
+        "byte_length": 11057
+      },
+      "evidence": {
+        "archive_relative_path": "sdk2-creature-packed-readback-b1-v2-4377bad2fd9e45829ee09ca13715908d",
+        "owner_receipt": {
+          "path": "receipt.json",
+          "sha256": "faf9f9e6a89fd9bc5de779c4b85b7c2518ef05cd2ae6d173447b6171061fb73d",
+          "byte_length": 1066568
+        },
+        "gate_receipt": {
+          "path": "gate-receipt.json",
+          "sha256": "0c76decab63fdb097a73d2a1cd77188ef966b51f2f60378f03745c77286ec040",
+          "byte_length": 6489
+        },
+        "consumed": {
+          "path": "consumed.json",
+          "sha256": "004741442a17106feb4236a7645359c66e6bc6be7cd59dcdb53e1d21d37a0883",
+          "byte_length": 336
+        },
+        "declaration": {
+          "path": "declaration.json",
+          "sha256": "ed4505ee42ef9f9afbb0b51901540952a0be88f9e372a479765c75fab5f8f97c",
+          "byte_length": 475647
+        },
+        "independent_audit": {
+          "path": "independent-audit.json",
+          "sha256": "fbf00acd208fbc58d7d9f46d6ab073824106fbadc90f68647a183c457a2022fb",
+          "byte_length": 11610
+        },
+        "worker_result": {
+          "path": "native/worker-result.json",
+          "sha256": "1bd5f4b4ef895b132eb0667af7c10afb4ef4a4054971e25b80827f2eceb14dab",
+          "byte_length": 8152
+        },
+        "controls_passed": 146,
+        "worlds": 6,
+        "controller_rows_replayed": 2880,
+        "native_samples_verified": 14400,
+        "artifacts_verified": 2315,
+        "artifact_bytes": 473426048,
+        "source_snapshots_verified": 89,
+        "source_bindings_verified": 1328,
+        "runtime_bindings_verified": 1359,
+        "cleanup_reports_verified": 18,
+        "owner_wall_s": 172.71800000000076,
+        "worker_wall_s": 63.800493099999585,
+        "sections": {
+          "prepare_s": 1.9966427999606822,
+          "observation_readback_s": 5.829835600028673,
+          "controller_s": 9.725764100003289,
+          "controller_capture_transfer_s": 4.846964400014258,
+          "integration_s": 11.406073699972694,
+          "capture_validation_write_s": 4.242917400031729,
+          "outer_total_s": 38.500939399955314
+        },
+        "route_prerequisite": {
+          "archive_relative_path": "sdk2-creature-packed-readback-route-v2-fbb5340f76ad468e8af6a2b2840ddf77",
+          "receipt_sha256": "72dfa71cb07f6a0cafcdf2bef5c99b910f2773d1a2fba66fbd46feb748acc675",
+          "source_commit": "521e6588b9790369bd89772e63cb16bdcf8ba077",
+          "artifacts_verified": 2315,
+          "route_worlds": 6,
+          "coverage_complete": true,
+          "physical_acceptance_authority": false
+        }
+      },
+      "recount": {
+        "archive_relative_path": "sdk2-pack-b1-recount-verification-fb927f34bf864735a8af9d796466cb00",
+        "receipt": {
+          "path": "receipt.json",
+          "sha256": "b6e141a3e8938925f72f0c8c62e0577118df30bc9af7d8d1c6af55005d2406ed",
+          "byte_length": 1272
+        },
+        "stdout": {
+          "byte_length": 4888,
+          "path": "stdout.log",
+          "sha256": "fa17d8329040353b7dd8b02df38d3d19ad2910afcc801173b0e7f7ffba1f3297"
+        },
+        "stderr": {
+          "byte_length": 0,
+          "path": "stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "invocation": {
+          "byte_length": 7482,
+          "path": "invocation.json",
+          "sha256": "735541ff2aef5a5ce8a659bd9ac4208c218924abdf3c70803e80aafc1591ca4c"
+        },
+        "wall_s": 4.6963713000004645,
+        "source_commit": "521e6588b9790369bd89772e63cb16bdcf8ba077"
+      },
+      "cost": {
+        "simulated_s": 24.0,
+        "worker_s": 63.800493099999585,
+        "owner_s": 172.71800000000076,
+        "aggregate_simulated_s_per_worker_s": 0.3761726412111407,
+        "aggregate_simulated_s_per_owner_s": 0.13895482810129747,
+        "inventory_artifact_bytes": 473426048,
+        "worker_sections_s": {
+          "prepare_s": 1.9966427999606822,
+          "observation_readback_s": 5.829835600028673,
+          "controller_s": 9.725764100003289,
+          "controller_capture_transfer_s": 4.846964400014258,
+          "integration_s": 11.406073699972694,
+          "capture_validation_write_s": 4.242917400031729,
+          "outer_total_s": 38.500939399955314
+        },
+        "worker_section_fraction": {
+          "prepare_s": 0.03129509981735071,
+          "observation_readback_s": 0.09137602731206337,
+          "controller_s": 0.1524402653872804,
+          "controller_capture_transfer_s": 0.07597064167540564,
+          "integration_s": 0.17877720289865234,
+          "capture_validation_write_s": 0.06650289353377672
+        }
+      },
+      "projection": {
+        "batch_000": {
+          "cells": [
+            0
+          ],
+          "controller": "8ab63f7e5392172b9695811b15d6d8af51eb28c98ec9ca81cc1a1ef1d96530c9",
+          "trace": "ae93d18c32880e946fcb48523af1ea9674138648605bcfbe692692b57f7e6a57",
+          "readback": "1c368ff50eb40ff4ea22d6efdbdd02a39b2b228b87d666b02f0e17049ce40f1b",
+          "metrics": [
+            {
+              "minimum_height_m": 0.4241860508918762,
+              "maximum_tilt_rad": 0.07302911037663068,
+              "torso_contact_steps": 0,
+              "safe_no_actuation_steps": 0,
+              "ground_contact_steps": 2399,
+              "nonzero_force_steps": 2400,
+              "forward_displacement_m": 0.41747021675109863,
+              "lateral_displacement_m": 0.006558939348906279
+            }
+          ]
+        },
+        "batch_001": {
+          "cells": [
+            1,
+            3
+          ],
+          "controller": "1d748616bf1cf9680ab9a1e3948d36247f300bdc12db243e0b91d046b7e08714",
+          "trace": "fa9ca6e7383ca51226d6ba3b3e8de97cc8a4d4b1b01c3d84fab65a8a283bd659",
+          "readback": "c10bcdc1448a114dbcfb4a5d6fcba8485fd172d3974f0843d54721294f5313c0",
+          "metrics": [
+            {
+              "minimum_height_m": 0.4198484718799591,
+              "maximum_tilt_rad": 0.06613153508524183,
+              "torso_contact_steps": 0,
+              "safe_no_actuation_steps": 0,
+              "ground_contact_steps": 2396,
+              "nonzero_force_steps": 2400,
+              "forward_displacement_m": 0.3662150204181671,
+              "lateral_displacement_m": 0.013499139808118343
+            },
+            {
+              "minimum_height_m": 0.4211205244064331,
+              "maximum_tilt_rad": 0.059811761341409864,
+              "torso_contact_steps": 0,
+              "safe_no_actuation_steps": 0,
+              "ground_contact_steps": 2399,
+              "nonzero_force_steps": 2400,
+              "forward_displacement_m": 0.40987488627433777,
+              "lateral_displacement_m": 0.005171246826648712
+            }
+          ]
+        },
+        "batch_002": {
+          "cells": [
+            4,
+            5
+          ],
+          "controller": "6b046658d8952c1314617e01820e0b4661a2565d82a5226f7594cdf71c2f0078",
+          "trace": "cbfe30e188e8d4a6cf551d881b4811cf140fad4b044cdbac563d070cb05712cb",
+          "readback": "c10bcdc1448a114dbcfb4a5d6fcba8485fd172d3974f0843d54721294f5313c0",
+          "metrics": [
+            {
+              "minimum_height_m": 0.4210042953491211,
+              "maximum_tilt_rad": 0.05901383408906176,
+              "torso_contact_steps": 0,
+              "safe_no_actuation_steps": 0,
+              "ground_contact_steps": 2397,
+              "nonzero_force_steps": 2400,
+              "forward_displacement_m": 0.38782450556755066,
+              "lateral_displacement_m": 0.003469477640464902
+            },
+            {
+              "minimum_height_m": 0.420244038105011,
+              "maximum_tilt_rad": 0.0634267589324369,
+              "torso_contact_steps": 0,
+              "safe_no_actuation_steps": 0,
+              "ground_contact_steps": 2398,
+              "nonzero_force_steps": 2400,
+              "forward_displacement_m": 0.41130542755126953,
+              "lateral_displacement_m": 0.004311786498874426
+            }
+          ]
+        },
+        "batch_003": {
+          "cells": [
+            2
+          ],
+          "controller": "eeb7f829bfd3c0a17c114311d3b42cffb5110c3022eb7f01e3c2a565de5b2af3",
+          "trace": "d36f607f53f5d49d76c7c84eca5e9f5f10d11e38fcda99053aff0eaf94044e50",
+          "readback": "cc06857aa9b92b477e1d0c6de6b9cc67b1e912aa6621d062ff0d6aeb4a8573f4",
+          "metrics": [
+            {
+              "minimum_height_m": 0.15343521535396576,
+              "maximum_tilt_rad": 1.9771907997762554,
+              "torso_contact_steps": 1268,
+              "safe_no_actuation_steps": 0,
+              "ground_contact_steps": 2396,
+              "nonzero_force_steps": 2400,
+              "forward_displacement_m": -0.27871161699295044,
+              "lateral_displacement_m": 0.5999036431312561
+            }
+          ]
+        }
+      },
+      "transfers": {
+        "requests": 343659,
+        "logical_arrays": 201594,
+        "logical_bytes": 85140480,
+        "grouped_steps": 1916,
+        "copies": 19160,
+        "grouped_arrays": 159028,
+        "grouped_bytes": 58522304
+      },
+      "trial": "b1"
+    },
+    "b2": {
+      "source_commit": "521e6588b9790369bd89772e63cb16bdcf8ba077",
+      "contract": {
+        "path": "sdk/discovery/creature_packed_readback_b2_v2.json",
+        "sha256": "eaf03d3a144d69a7a9b488384eabbdc8be4a5d43dd100930dcff6cf7a8ec98a4",
+        "byte_length": 11057
+      },
+      "evidence": {
+        "archive_relative_path": "sdk2-creature-packed-readback-b2-v2-df7002bcea4f4e209c71aff30e34dc6b",
+        "owner_receipt": {
+          "path": "receipt.json",
+          "sha256": "869c45c0d3a9cd2f26c3872671dcdf77e59d45c8854cfeb63f4eed53cd5e7ef0",
+          "byte_length": 1066550
+        },
+        "gate_receipt": {
+          "path": "gate-receipt.json",
+          "sha256": "fd812821b8ee5c83d738db2bf92f773d44fae362f5aeaa243b67ec50859daee0",
+          "byte_length": 6489
+        },
+        "consumed": {
+          "path": "consumed.json",
+          "sha256": "492ae0476dd41cc8be36dc5cc1786f9c60878905f0d4ea976a9815d33d495d0e",
+          "byte_length": 336
+        },
+        "declaration": {
+          "path": "declaration.json",
+          "sha256": "c4a515ddf6ce2dc303495350e18ebcad0be3c1cf920ff14d0117f92b694acdf6",
+          "byte_length": 475647
+        },
+        "independent_audit": {
+          "path": "independent-audit.json",
+          "sha256": "ed14cac259adb6f3b40aa8aba0d533fb1026f36a049c875ed26fdfcf8296ee9d",
+          "byte_length": 11597
+        },
+        "worker_result": {
+          "path": "native/worker-result.json",
+          "sha256": "a829a87c5c3b898e8282cf42e74cbde092da1bb14d62ab0fceece307c434173a",
+          "byte_length": 8147
+        },
+        "controls_passed": 146,
+        "worlds": 6,
+        "controller_rows_replayed": 2880,
+        "native_samples_verified": 14400,
+        "artifacts_verified": 2315,
+        "artifact_bytes": 473452045,
+        "source_snapshots_verified": 89,
+        "source_bindings_verified": 1328,
+        "runtime_bindings_verified": 1359,
+        "cleanup_reports_verified": 18,
+        "owner_wall_s": 173.10899999999856,
+        "worker_wall_s": 64.21120689999952,
+        "sections": {
+          "prepare_s": 2.02727820002292,
+          "observation_readback_s": 5.8634038000109285,
+          "controller_s": 9.81336029994418,
+          "controller_capture_transfer_s": 5.044857299975774,
+          "integration_s": 11.453056699961962,
+          "capture_validation_write_s": 4.256984799972997,
+          "outer_total_s": 38.84426220001296
+        },
+        "route_prerequisite": {
+          "archive_relative_path": "sdk2-creature-packed-readback-route-v2-fbb5340f76ad468e8af6a2b2840ddf77",
+          "receipt_sha256": "72dfa71cb07f6a0cafcdf2bef5c99b910f2773d1a2fba66fbd46feb748acc675",
+          "source_commit": "521e6588b9790369bd89772e63cb16bdcf8ba077",
+          "artifacts_verified": 2315,
+          "route_worlds": 6,
+          "coverage_complete": true,
+          "physical_acceptance_authority": false
+        }
+      },
+      "recount": {
+        "archive_relative_path": "sdk2-pack-b2-recount-verification-0c24d8cc98ec4ee2add31d2133c67773",
+        "receipt": {
+          "path": "receipt.json",
+          "sha256": "abe726f96bdf21b24644285a3fe1705075b99dc7d504be39be501967cadb0c08",
+          "byte_length": 1270
+        },
+        "stdout": {
+          "byte_length": 4878,
+          "path": "stdout.log",
+          "sha256": "e4ccc6af1606ab7f515ea28e8dfe76f6ef9b92c84a45b95751d425a8fb1755dd"
+        },
+        "stderr": {
+          "byte_length": 0,
+          "path": "stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "invocation": {
+          "byte_length": 7482,
+          "path": "invocation.json",
+          "sha256": "0539bbbe6af0be4dc44148529bfbd73a235bdd85479291fd6583d2c17627638e"
+        },
+        "wall_s": 4.57023079999999,
+        "source_commit": "521e6588b9790369bd89772e63cb16bdcf8ba077"
+      },
+      "cost": {
+        "simulated_s": 24.0,
+        "worker_s": 64.21120689999952,
+        "owner_s": 173.10899999999856,
+        "aggregate_simulated_s_per_worker_s": 0.37376653015379124,
+        "aggregate_simulated_s_per_owner_s": 0.13864097187321398,
+        "inventory_artifact_bytes": 473452045,
+        "worker_sections_s": {
+          "prepare_s": 2.02727820002292,
+          "observation_readback_s": 5.8634038000109285,
+          "controller_s": 9.81336029994418,
+          "controller_capture_transfer_s": 5.044857299975774,
+          "integration_s": 11.453056699961962,
+          "capture_validation_write_s": 4.256984799972997,
+          "outer_total_s": 38.84426220001296
+        },
+        "worker_section_fraction": {
+          "prepare_s": 0.03157203076995793,
+          "observation_readback_s": 0.09131433721752662,
+          "controller_s": 0.152829401185796,
+          "controller_capture_transfer_s": 0.07856661700554038,
+          "integration_s": 0.1783653859333089,
+          "capture_validation_write_s": 0.06629660156680577
+        }
+      },
+      "projection": {
+        "batch_000": {
+          "cells": [
+            0
+          ],
+          "controller": "d4990fa7548a598757ca926e2a1bc5f0f1611014420d8bd48d78cf82ce2d49cc",
+          "trace": "ebb75c4d81d08b55ec7d90df2dba633d2f5a37cf75ad644df779df0c7e73c2ca",
+          "readback": "1c368ff50eb40ff4ea22d6efdbdd02a39b2b228b87d666b02f0e17049ce40f1b",
+          "metrics": [
+            {
+              "minimum_height_m": 0.4241860508918762,
+              "maximum_tilt_rad": 0.07302916087059644,
+              "torso_contact_steps": 0,
+              "safe_no_actuation_steps": 0,
+              "ground_contact_steps": 2399,
+              "nonzero_force_steps": 2400,
+              "forward_displacement_m": 0.4174705445766449,
+              "lateral_displacement_m": 0.006558952387422323
+            }
+          ]
+        },
+        "batch_001": {
+          "cells": [
+            1,
+            3
+          ],
+          "controller": "3e9ab046a581b6bc23032574c3a066b9cfe9e80bee6c69184e2bc572aecfb954",
+          "trace": "3727d1ad7bed758d51201fa0bbae8f37fdf67578af198e6c44fd5ecbc78b34c1",
+          "readback": "c10bcdc1448a114dbcfb4a5d6fcba8485fd172d3974f0843d54721294f5313c0",
+          "metrics": [
+            {
+              "minimum_height_m": 0.419971227645874,
+              "maximum_tilt_rad": 0.06613437311090571,
+              "torso_contact_steps": 0,
+              "safe_no_actuation_steps": 0,
+              "ground_contact_steps": 2396,
+              "nonzero_force_steps": 2400,
+              "forward_displacement_m": 0.3671964704990387,
+              "lateral_displacement_m": 0.014276562258601189
+            },
+            {
+              "minimum_height_m": 0.4211205244064331,
+              "maximum_tilt_rad": 0.05981174212872256,
+              "torso_contact_steps": 0,
+              "safe_no_actuation_steps": 0,
+              "ground_contact_steps": 2399,
+              "nonzero_force_steps": 2400,
+              "forward_displacement_m": 0.4098760485649109,
+              "lateral_displacement_m": 0.005170687101781368
+            }
+          ]
+        },
+        "batch_002": {
+          "cells": [
+            4,
+            5
+          ],
+          "controller": "a687b4dcc24876345db9bd16c1fafa06a0b18a37678cb369313194afcfab3a23",
+          "trace": "4c7582f4cbe49ca919b33e3e8873ed67029a4bff0132e4edfcf161a61439ed63",
+          "readback": "c10bcdc1448a114dbcfb4a5d6fcba8485fd172d3974f0843d54721294f5313c0",
+          "metrics": [
+            {
+              "minimum_height_m": 0.4210042953491211,
+              "maximum_tilt_rad": 0.05901390274685502,
+              "torso_contact_steps": 0,
+              "safe_no_actuation_steps": 0,
+              "ground_contact_steps": 2397,
+              "nonzero_force_steps": 2400,
+              "forward_displacement_m": 0.38782447576522827,
+              "lateral_displacement_m": 0.003469528630375862
+            },
+            {
+              "minimum_height_m": 0.4202440679073334,
+              "maximum_tilt_rad": 0.06342681844810717,
+              "torso_contact_steps": 0,
+              "safe_no_actuation_steps": 0,
+              "ground_contact_steps": 2398,
+              "nonzero_force_steps": 2400,
+              "forward_displacement_m": 0.41130563616752625,
+              "lateral_displacement_m": 0.004311921074986458
+            }
+          ]
+        },
+        "batch_003": {
+          "cells": [
+            2
+          ],
+          "controller": "8e753e66f2e7d1dbfea9b0dcd502d77e50e1989981a9c4f9cb1cb36278694bb5",
+          "trace": "672e1d60cb7f1e64069b6291074a47bc357dfa3d9ccbcd1557386dfaa4f8bc4d",
+          "readback": "cc06857aa9b92b477e1d0c6de6b9cc67b1e912aa6621d062ff0d6aeb4a8573f4",
+          "metrics": [
+            {
+              "minimum_height_m": 0.1534368246793747,
+              "maximum_tilt_rad": 1.97725395201548,
+              "torso_contact_steps": 1258,
+              "safe_no_actuation_steps": 0,
+              "ground_contact_steps": 2396,
+              "nonzero_force_steps": 2400,
+              "forward_displacement_m": -0.2787177860736847,
+              "lateral_displacement_m": 0.5998867154121399
+            }
+          ]
+        }
+      },
+      "transfers": {
+        "requests": 343659,
+        "logical_arrays": 201594,
+        "logical_bytes": 85140480,
+        "grouped_steps": 1916,
+        "copies": 19160,
+        "grouped_arrays": 159028,
+        "grouped_bytes": 58522304
+      },
+      "trial": "b2"
+    },
+    "a2": {
+      "source_commit": "521e6588b9790369bd89772e63cb16bdcf8ba077",
+      "contract": {
+        "path": "sdk/discovery/creature_packed_readback_a2_v2.json",
+        "sha256": "515a1e12cfac8d8a13b0cf93a329fcb9ee8fe8102b1cd2e9a6e782257549320b",
+        "byte_length": 11057
+      },
+      "evidence": {
+        "archive_relative_path": "sdk2-creature-packed-readback-a2-v2-409b3727a08b480c9f34af2d43236b27",
+        "owner_receipt": {
+          "path": "receipt.json",
+          "sha256": "65b5b0d2e0e5376947c8614669e90edd3ee13d5065c1c6c45feed1355206e45c",
+          "byte_length": 1066552
+        },
+        "gate_receipt": {
+          "path": "gate-receipt.json",
+          "sha256": "1f050d2f7326f5d64b0e2fb88aba54f8a7723428eee7140832cfc69cd21a06cf",
+          "byte_length": 6489
+        },
+        "consumed": {
+          "path": "consumed.json",
+          "sha256": "c534c5435d5ac6103c51c624beb29faad094b8005f60aaf47fa00bbe2c0ff250",
+          "byte_length": 336
+        },
+        "declaration": {
+          "path": "declaration.json",
+          "sha256": "a0e2b8eefc1905c3c38bb87f7e0b457a16d7d91856db3c3560eb6b72844b57c2",
+          "byte_length": 475647
+        },
+        "independent_audit": {
+          "path": "independent-audit.json",
+          "sha256": "d49f3b34359eba2ce890ef5e04bc7a5530adaeeeacbde99a3435f5c74e20d18e",
+          "byte_length": 11596
+        },
+        "worker_result": {
+          "path": "native/worker-result.json",
+          "sha256": "8258a9f3825e251464f76471f67cb1c21930b97f45260c2910dbafd4e0499503",
+          "byte_length": 8149
+        },
+        "controls_passed": 146,
+        "worlds": 6,
+        "controller_rows_replayed": 2880,
+        "native_samples_verified": 14400,
+        "artifacts_verified": 2315,
+        "artifact_bytes": 471343582,
+        "source_snapshots_verified": 89,
+        "source_bindings_verified": 1328,
+        "runtime_bindings_verified": 1359,
+        "cleanup_reports_verified": 18,
+        "owner_wall_s": 180.88999999999942,
+        "worker_wall_s": 72.10010420000071,
+        "sections": {
+          "prepare_s": 2.3801680999677046,
+          "observation_readback_s": 13.16254469998421,
+          "controller_s": 9.815981499998088,
+          "controller_capture_transfer_s": 4.765773499972056,
+          "integration_s": 14.726176599886458,
+          "capture_validation_write_s": 4.31297529999938,
+          "outer_total_s": 49.55211809996945
+        },
+        "route_prerequisite": {
+          "archive_relative_path": "sdk2-creature-packed-readback-route-v2-fbb5340f76ad468e8af6a2b2840ddf77",
+          "receipt_sha256": "72dfa71cb07f6a0cafcdf2bef5c99b910f2773d1a2fba66fbd46feb748acc675",
+          "source_commit": "521e6588b9790369bd89772e63cb16bdcf8ba077",
+          "artifacts_verified": 2315,
+          "route_worlds": 6,
+          "coverage_complete": true,
+          "physical_acceptance_authority": false
+        }
+      },
+      "recount": {
+        "archive_relative_path": "sdk2-pack-a2-recount-verification-592824ce53be4c0094a31ac1278424ed",
+        "receipt": {
+          "path": "receipt.json",
+          "sha256": "d9bdb2a8470851e1d5639d4af12c9873873818f804a2a726dd5572e34c7b9a97",
+          "byte_length": 1271
+        },
+        "stdout": {
+          "byte_length": 4795,
+          "path": "stdout.log",
+          "sha256": "10a3c08eebae31b488ff7c8d5f611d49747bdc464dc778a17ffd80f2ce7aeeae"
+        },
+        "stderr": {
+          "byte_length": 0,
+          "path": "stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "invocation": {
+          "byte_length": 7482,
+          "path": "invocation.json",
+          "sha256": "49efefedfdc3e840e845f42e50e572205054f7e898e7eef048eb3cef609e9ce4"
+        },
+        "wall_s": 4.561336400000073,
+        "source_commit": "521e6588b9790369bd89772e63cb16bdcf8ba077"
+      },
+      "cost": {
+        "simulated_s": 24.0,
+        "worker_s": 72.10010420000071,
+        "owner_s": 180.88999999999942,
+        "aggregate_simulated_s_per_worker_s": 0.3328705314131815,
+        "aggregate_simulated_s_per_owner_s": 0.13267731770689412,
+        "inventory_artifact_bytes": 471343582,
+        "worker_sections_s": {
+          "prepare_s": 2.3801680999677046,
+          "observation_readback_s": 13.16254469998421,
+          "controller_s": 9.815981499998088,
+          "controller_capture_transfer_s": 4.765773499972056,
+          "integration_s": 14.726176599886458,
+          "capture_validation_write_s": 4.31297529999938,
+          "outer_total_s": 49.55211809996945
+        },
+        "worker_section_fraction": {
+          "prepare_s": 0.033011992512039685,
+          "observation_readback_s": 0.1825593020430625,
+          "controller_s": 0.13614379076026342,
+          "controller_capture_transfer_s": 0.06609939823043985,
+          "integration_s": 0.20424625960369017,
+          "capture_validation_write_s": 0.05981926583677998
+        }
+      },
+      "projection": {
+        "batch_000": {
+          "cells": [
+            0
+          ],
+          "controller": "e3b0a82be314bf338099fd48ab96be1d84a10493fc14599d6bf4b05219dc3c2f",
+          "trace": "01fb5b413f2aeaa0cc82cc5c1fefca318d3249e90f66542ed053956c0cabdd8a",
+          "readback": "1c368ff50eb40ff4ea22d6efdbdd02a39b2b228b87d666b02f0e17049ce40f1b",
+          "metrics": [
+            {
+              "minimum_height_m": 0.4241860508918762,
+              "maximum_tilt_rad": 0.07302923455470847,
+              "torso_contact_steps": 0,
+              "safe_no_actuation_steps": 0,
+              "ground_contact_steps": 2399,
+              "nonzero_force_steps": 2400,
+              "forward_displacement_m": 0.4174703061580658,
+              "lateral_displacement_m": 0.006558702327311039
+            }
+          ]
+        },
+        "batch_001": {
+          "cells": [
+            1,
+            3
+          ],
+          "controller": "4aea5048414da5833c85e45c9d0039f5225578bfe8e7bbd19ec2c11047a3bfe2",
+          "trace": "c56b274665e34beddce1f5a13e557b66be204a809fd9d71d74303d0359e1df0d",
+          "readback": "c10bcdc1448a114dbcfb4a5d6fcba8485fd172d3974f0843d54721294f5313c0",
+          "metrics": [
+            {
+              "minimum_height_m": 0.4198484718799591,
+              "maximum_tilt_rad": 0.06613145541160231,
+              "torso_contact_steps": 0,
+              "safe_no_actuation_steps": 0,
+              "ground_contact_steps": 2396,
+              "nonzero_force_steps": 2400,
+              "forward_displacement_m": 0.3664567470550537,
+              "lateral_displacement_m": 0.013534829951822758
+            },
+            {
+              "minimum_height_m": 0.4211205244064331,
+              "maximum_tilt_rad": 0.05981173860782579,
+              "torso_contact_steps": 0,
+              "safe_no_actuation_steps": 0,
+              "ground_contact_steps": 2399,
+              "nonzero_force_steps": 2400,
+              "forward_displacement_m": 0.4098762571811676,
+              "lateral_displacement_m": 0.005170484073460102
+            }
+          ]
+        },
+        "batch_002": {
+          "cells": [
+            4,
+            5
+          ],
+          "controller": "f49ebf4ea92b529cf09861df8ba6fd9a9874aa85f088dd2ebbfae8dcd63e2100",
+          "trace": "5f039a9f45ac85c0dd2f8c79320343c6e12b6d1cea11aed7afa06e250c0b836a",
+          "readback": "c10bcdc1448a114dbcfb4a5d6fcba8485fd172d3974f0843d54721294f5313c0",
+          "metrics": [
+            {
+              "minimum_height_m": 0.4210042953491211,
+              "maximum_tilt_rad": 0.059013915368625464,
+              "torso_contact_steps": 0,
+              "safe_no_actuation_steps": 0,
+              "ground_contact_steps": 2397,
+              "nonzero_force_steps": 2400,
+              "forward_displacement_m": 0.3878245949745178,
+              "lateral_displacement_m": 0.003469544230028987
+            },
+            {
+              "minimum_height_m": 0.420244038105011,
+              "maximum_tilt_rad": 0.06342680941786237,
+              "torso_contact_steps": 0,
+              "safe_no_actuation_steps": 0,
+              "ground_contact_steps": 2398,
+              "nonzero_force_steps": 2400,
+              "forward_displacement_m": 0.4113057553768158,
+              "lateral_displacement_m": 0.004311863798648119
+            }
+          ]
+        },
+        "batch_003": {
+          "cells": [
+            2
+          ],
+          "controller": "135f8f0e7657d4dc56243a34cdd289f84708d8a885ea9de434dd141e6bbc01da",
+          "trace": "67ff65b5880336cbb1ba506419e4da132c38ccbb7516a4f3fcd559cfea669c44",
+          "readback": "cc06857aa9b92b477e1d0c6de6b9cc67b1e912aa6621d062ff0d6aeb4a8573f4",
+          "metrics": [
+            {
+              "minimum_height_m": 0.15341991186141968,
+              "maximum_tilt_rad": 1.9774173083292212,
+              "torso_contact_steps": 1260,
+              "safe_no_actuation_steps": 0,
+              "ground_contact_steps": 2396,
+              "nonzero_force_steps": 2400,
+              "forward_displacement_m": -0.278712660074234,
+              "lateral_displacement_m": 0.5998899936676025
+            }
+          ]
+        }
+      },
+      "transfers": {
+        "requests": 343659,
+        "logical_arrays": 201594,
+        "logical_bytes": 85140480
+      },
+      "trial": "a2"
+    }
+  },
+  "scores": {
+    "paired_reductions": [
+      {
+        "worker": 0.1336328963195682,
+        "owner": 0.05683003412968868,
+        "target_section": 0.5531886917558655
+      },
+      {
+        "worker": 0.10941589318814204,
+        "owner": 0.043015092044894065,
+        "target_section": 0.5545387359620544
+      }
+    ],
+    "full_replay_equal": false,
+    "signal": false,
+    "default_changed": false,
+    "release_authority": false,
+    "measured": {
+      "a1": {
+        "worker": 73.64140770000085,
+        "owner": 183.125,
+        "controller": 9.800592699970366
+      },
+      "b1": {
+        "worker": 63.800493099999585,
+        "owner": 172.71800000000076,
+        "controller": 9.725764100003289
+      },
+      "b2": {
+        "worker": 64.21120689999952,
+        "owner": 173.10899999999856,
+        "controller": 9.81336029994418
+      },
+      "a2": {
+        "worker": 72.10010420000071,
+        "owner": 180.88999999999942,
+        "controller": 9.815981499998088
+      }
+    },
+    "first_differences": [
+      {
+        "trial": "b1",
+        "batch": "batch_000",
+        "channel": "controller",
+        "zero_based_line": 1,
+        "differing_fields": [
+          "request",
+          "output",
+          "stability",
+          "kinematics",
+          "composition",
+          "resolution_request",
+          "resolution",
+          "native_targets",
+          "native_observation"
+        ]
+      },
+      {
+        "trial": "b1",
+        "batch": "batch_000",
+        "channel": "trace",
+        "zero_based_line": 0,
+        "differing_fields": [
+          "qpos",
+          "qvel"
+        ]
+      },
+      {
+        "trial": "b1",
+        "batch": "batch_000",
+        "channel": "metrics"
+      },
+      {
+        "trial": "b1",
+        "batch": "batch_001",
+        "channel": "controller",
+        "zero_based_line": 2,
+        "differing_fields": [
+          "request",
+          "output",
+          "stability",
+          "kinematics",
+          "composition",
+          "resolution_request",
+          "resolution",
+          "native_targets",
+          "native_observation"
+        ]
+      },
+      {
+        "trial": "b1",
+        "batch": "batch_001",
+        "channel": "trace",
+        "zero_based_line": 2,
+        "differing_fields": [
+          "qpos",
+          "qvel"
+        ]
+      },
+      {
+        "trial": "b1",
+        "batch": "batch_001",
+        "channel": "metrics"
+      },
+      {
+        "trial": "b1",
+        "batch": "batch_002",
+        "channel": "controller",
+        "zero_based_line": 2,
+        "differing_fields": [
+          "request",
+          "output",
+          "stability",
+          "kinematics",
+          "composition",
+          "resolution_request",
+          "resolution",
+          "native_targets",
+          "native_observation"
+        ]
+      },
+      {
+        "trial": "b1",
+        "batch": "batch_002",
+        "channel": "trace",
+        "zero_based_line": 2,
+        "differing_fields": [
+          "qpos",
+          "qvel"
+        ]
+      },
+      {
+        "trial": "b1",
+        "batch": "batch_002",
+        "channel": "metrics"
+      },
+      {
+        "trial": "b1",
+        "batch": "batch_003",
+        "channel": "controller",
+        "zero_based_line": 1,
+        "differing_fields": [
+          "request",
+          "output",
+          "stability",
+          "kinematics",
+          "composition",
+          "resolution_request",
+          "resolution",
+          "native_targets",
+          "native_observation"
+        ]
+      },
+      {
+        "trial": "b1",
+        "batch": "batch_003",
+        "channel": "trace",
+        "zero_based_line": 1,
+        "differing_fields": [
+          "qpos",
+          "qvel"
+        ]
+      },
+      {
+        "trial": "b1",
+        "batch": "batch_003",
+        "channel": "metrics"
+      },
+      {
+        "trial": "b2",
+        "batch": "batch_000",
+        "channel": "controller",
+        "zero_based_line": 1,
+        "differing_fields": [
+          "request",
+          "output",
+          "stability",
+          "kinematics",
+          "composition",
+          "resolution_request",
+          "resolution",
+          "native_targets",
+          "native_observation"
+        ]
+      },
+      {
+        "trial": "b2",
+        "batch": "batch_000",
+        "channel": "trace",
+        "zero_based_line": 0,
+        "differing_fields": [
+          "qpos",
+          "qvel"
+        ]
+      },
+      {
+        "trial": "b2",
+        "batch": "batch_000",
+        "channel": "metrics"
+      },
+      {
+        "trial": "b2",
+        "batch": "batch_001",
+        "channel": "controller",
+        "zero_based_line": 2,
+        "differing_fields": [
+          "request",
+          "output",
+          "stability",
+          "kinematics",
+          "composition",
+          "resolution_request",
+          "resolution",
+          "native_targets",
+          "native_observation"
+        ]
+      },
+      {
+        "trial": "b2",
+        "batch": "batch_001",
+        "channel": "trace",
+        "zero_based_line": 2,
+        "differing_fields": [
+          "qpos",
+          "qvel"
+        ]
+      },
+      {
+        "trial": "b2",
+        "batch": "batch_001",
+        "channel": "metrics"
+      },
+      {
+        "trial": "b2",
+        "batch": "batch_002",
+        "channel": "controller",
+        "zero_based_line": 2,
+        "differing_fields": [
+          "request",
+          "output",
+          "stability",
+          "kinematics",
+          "composition",
+          "resolution_request",
+          "resolution",
+          "native_targets",
+          "native_observation"
+        ]
+      },
+      {
+        "trial": "b2",
+        "batch": "batch_002",
+        "channel": "trace",
+        "zero_based_line": 2,
+        "differing_fields": [
+          "qpos",
+          "qvel"
+        ]
+      },
+      {
+        "trial": "b2",
+        "batch": "batch_002",
+        "channel": "metrics"
+      },
+      {
+        "trial": "b2",
+        "batch": "batch_003",
+        "channel": "controller",
+        "zero_based_line": 1,
+        "differing_fields": [
+          "request",
+          "output",
+          "stability",
+          "kinematics",
+          "composition",
+          "resolution_request",
+          "resolution",
+          "native_targets",
+          "native_observation"
+        ]
+      },
+      {
+        "trial": "b2",
+        "batch": "batch_003",
+        "channel": "trace",
+        "zero_based_line": 1,
+        "differing_fields": [
+          "qpos",
+          "qvel"
+        ]
+      },
+      {
+        "trial": "b2",
+        "batch": "batch_003",
+        "channel": "metrics"
+      },
+      {
+        "trial": "a2",
+        "batch": "batch_000",
+        "channel": "controller",
+        "zero_based_line": 1,
+        "differing_fields": [
+          "request",
+          "output",
+          "stability",
+          "kinematics",
+          "composition",
+          "resolution_request",
+          "resolution",
+          "native_targets",
+          "native_observation"
+        ]
+      },
+      {
+        "trial": "a2",
+        "batch": "batch_000",
+        "channel": "trace",
+        "zero_based_line": 0,
+        "differing_fields": [
+          "qpos",
+          "qvel"
+        ]
+      },
+      {
+        "trial": "a2",
+        "batch": "batch_000",
+        "channel": "metrics"
+      },
+      {
+        "trial": "a2",
+        "batch": "batch_001",
+        "channel": "controller",
+        "zero_based_line": 2,
+        "differing_fields": [
+          "request",
+          "output",
+          "stability",
+          "kinematics",
+          "composition",
+          "resolution_request",
+          "resolution",
+          "native_targets",
+          "native_observation"
+        ]
+      },
+      {
+        "trial": "a2",
+        "batch": "batch_001",
+        "channel": "trace",
+        "zero_based_line": 2,
+        "differing_fields": [
+          "qpos",
+          "qvel"
+        ]
+      },
+      {
+        "trial": "a2",
+        "batch": "batch_001",
+        "channel": "metrics"
+      },
+      {
+        "trial": "a2",
+        "batch": "batch_002",
+        "channel": "controller",
+        "zero_based_line": 2,
+        "differing_fields": [
+          "request",
+          "output",
+          "stability",
+          "kinematics",
+          "composition",
+          "resolution_request",
+          "resolution",
+          "native_targets",
+          "native_observation"
+        ]
+      },
+      {
+        "trial": "a2",
+        "batch": "batch_002",
+        "channel": "trace",
+        "zero_based_line": 2,
+        "differing_fields": [
+          "qpos",
+          "qvel"
+        ]
+      },
+      {
+        "trial": "a2",
+        "batch": "batch_002",
+        "channel": "metrics"
+      },
+      {
+        "trial": "a2",
+        "batch": "batch_003",
+        "channel": "controller",
+        "zero_based_line": 1,
+        "differing_fields": [
+          "request",
+          "output",
+          "stability",
+          "kinematics",
+          "composition",
+          "resolution_request",
+          "resolution",
+          "native_targets",
+          "native_observation"
+        ]
+      },
+      {
+        "trial": "a2",
+        "batch": "batch_003",
+        "channel": "trace",
+        "zero_based_line": 1,
+        "differing_fields": [
+          "qpos",
+          "qvel"
+        ]
+      },
+      {
+        "trial": "a2",
+        "batch": "batch_003",
+        "channel": "metrics"
+      }
+    ],
+    "target_section": "observation_readback_s",
+    "thresholds_only": false
+  },
+  "cost": {
+    "owner_s": 821.4979999999987,
+    "worker_s": 302.42564050000055,
+    "simulated_s": 97.2,
+    "inventory_artifact_bytes": 2120886907,
+    "aggregate_simulated_s_per_owner_s": 0.11832043413374124,
+    "aggregate_simulated_s_per_worker_s": 0.3214013198064131,
+    "worlds": 30,
+    "decisions": 11664,
+    "samples": 58320,
+    "secondary_reader_s": 21.508847800000694,
+    "owner_minus_worker_s": 519.0723594999981,
+    "worker_only_controller_s": 39.64585629991598,
+    "worker_only_observation_s": 38.24177649999456,
+    "owners_and_recounts_s": 843.0068477999994,
+    "aggregate_simulated_s_per_owner_and_recount_s": 0.11530155449349373,
+    "owner_s_per_confirmed_motion_gain": null,
+    "confirmed_motion_gains": 0,
+    "scope": "All owners including route and full admission, native execution, original independent reader and cleanup. Secondary reconstruction timed separately. Excludes prefreeze tests, publication and analysis. No separately confirmed motion gain in this study."
+  },
+  "retained_in": "SporeSpore_Evidence",
+  "verified_all_declared_roles": true,
+  "independent_native_replay": true,
+  "limitations": [
+    "ABBA on one local machine, two time pairs, identical exposed development cells and fixed binary bindings.",
+    "Timing differences cannot establish a locomotion gain or justify a changed default.",
+    "Full projected readback identity excludes only the separate transfer accounting. Native controller and trace streams require exact bytes."
+  ],
+  "next_gate": "Retain the existing path. Investigate the earliest differing stage and channel before further comparisons.",
+  "challenge_evaluated": false,
+  "challenge_execution_authority": false,
+  "physical_acceptance_authority": false,
+  "training_data_authority": false,
+  "model_trained": false,
+  "equivalence_authority": false,
+  "automatic_adoption": false,
+  "release_authority": false,
+  "transfer_rule": {
+    "order": [
+      "route",
+      "a1",
+      "b1",
+      "b2",
+      "a2"
+    ],
+    "reference": "shared_snapshot",
+    "candidate": "grouped_pinned_copy",
+    "worker_gain_minimum": 0.1,
+    "owner_gain_minimum": 0.05,
+    "require_both_pairs": true,
+    "exact_rows": true,
+    "adoption_authority": false,
+    "maximum_bytes_per_lease": 16777216
+  },
+  "missed_thresholds": [
+    {
+      "pair": 2,
+      "field": "owner",
+      "minimum_saving": 0.05,
+      "observed_saving": 0.043015092044894065
+    }
+  ],
+  "default_changed": false,
+  "total_roles_including_route": 5,
+  "exact_channels": [
+    "controller",
+    "trace",
+    "readback",
+    "metrics"
+  ],
+  "divergence_reconstruction": {
+    "archive_relative_path": "sdk2-pack-divergence-verification-e6268dfe8eac4adc9d3f8b2fca45cf0e",
+    "receipt": {
+      "path": "receipt.json",
+      "sha256": "099770e16c11951a26a33307e9a008129d8aac60756ca022e2f879058ca43333",
+      "byte_length": 2127
+    },
+    "stdout": {
+      "byte_length": 24090,
+      "path": "stdout.log",
+      "sha256": "9339c07b2744ce755392ab1fdd90db4a45680e1f23561608b12e6b27465378e0"
+    },
+    "stderr": {
+      "byte_length": 0,
+      "path": "stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "invocation": {
+      "byte_length": 11622,
+      "path": "invocation.json",
+      "sha256": "4e3908ab415d11f5fa1c8b8cbc0fe3876610740431689f73dcbb54029f1b4591"
+    },
+    "wall_s": 1.8539150999986305,
+    "source_commit": "521e6588b9790369bd89772e63cb16bdcf8ba077"
+  },
+  "divergence_by_cell": [
+    {
+      "first_controller": {
+        "step": 1,
+        "fields": [
+          "request",
+          "output",
+          "stability",
+          "kinematics",
+          "composition",
+          "resolution_request",
+          "resolution",
+          "native_targets",
+          "native_observation"
+        ]
+      },
+      "first_solve": {
+        "step": 1,
+        "fields": [
+          "qpos",
+          "qvel"
+        ],
+        "before_equal": true,
+        "applied_equal": true,
+        "contacts_equal": true,
+        "contact_pairs": [
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            0,
+            9
+          ]
+        ],
+        "max_qpos_delta": 2.3283064365386963e-10,
+        "max_qvel_delta": 1.1920928955078125e-07
+      },
+      "first_contact": 1,
+      "batch": "batch_000",
+      "comparison": [
+        "a1",
+        "b1"
+      ],
+      "cell": 0,
+      "controller_differences": 479,
+      "solver_differences": 2400,
+      "metric_differences": [
+        "maximum_tilt_rad",
+        "forward_displacement_m",
+        "lateral_displacement_m"
+      ]
+    },
+    {
+      "first_controller": {
+        "step": 1,
+        "fields": [
+          "request",
+          "output",
+          "stability",
+          "kinematics",
+          "composition",
+          "resolution_request",
+          "resolution",
+          "native_targets",
+          "native_observation"
+        ]
+      },
+      "first_solve": {
+        "step": 1,
+        "fields": [
+          "qpos",
+          "qvel"
+        ],
+        "before_equal": true,
+        "applied_equal": true,
+        "contacts_equal": true,
+        "contact_pairs": [
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            0,
+            9
+          ]
+        ],
+        "max_qpos_delta": 2.2118911147117615e-09,
+        "max_qvel_delta": 1.605600118637085e-06
+      },
+      "first_contact": 1,
+      "batch": "batch_000",
+      "comparison": [
+        "a1",
+        "b2"
+      ],
+      "cell": 0,
+      "controller_differences": 479,
+      "solver_differences": 2400,
+      "metric_differences": [
+        "maximum_tilt_rad",
+        "forward_displacement_m",
+        "lateral_displacement_m"
+      ]
+    },
+    {
+      "first_controller": {
+        "step": 1,
+        "fields": [
+          "request",
+          "output",
+          "stability",
+          "kinematics",
+          "composition",
+          "resolution_request",
+          "resolution",
+          "native_targets",
+          "native_observation"
+        ]
+      },
+      "first_solve": {
+        "step": 1,
+        "fields": [
+          "qpos",
+          "qvel"
+        ],
+        "before_equal": true,
+        "applied_equal": true,
+        "contacts_equal": true,
+        "contact_pairs": [
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            0,
+            9
+          ]
+        ],
+        "max_qpos_delta": 2.2118911147117615e-09,
+        "max_qvel_delta": 1.605600118637085e-06
+      },
+      "first_contact": 1,
+      "batch": "batch_000",
+      "comparison": [
+        "a1",
+        "a2"
+      ],
+      "cell": 0,
+      "controller_differences": 479,
+      "solver_differences": 2400,
+      "metric_differences": [
+        "maximum_tilt_rad",
+        "forward_displacement_m",
+        "lateral_displacement_m"
+      ]
+    },
+    {
+      "first_controller": {
+        "step": 1,
+        "fields": [
+          "request",
+          "output",
+          "stability",
+          "kinematics",
+          "composition",
+          "resolution_request",
+          "resolution",
+          "native_targets",
+          "native_observation"
+        ]
+      },
+      "first_solve": {
+        "step": 1,
+        "fields": [
+          "qpos",
+          "qvel"
+        ],
+        "before_equal": true,
+        "applied_equal": true,
+        "contacts_equal": true,
+        "contact_pairs": [
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            0,
+            9
+          ]
+        ],
+        "max_qpos_delta": 1.979060471057892e-09,
+        "max_qvel_delta": 1.6093254089355469e-06
+      },
+      "first_contact": 1,
+      "batch": "batch_000",
+      "comparison": [
+        "b1",
+        "b2"
+      ],
+      "cell": 0,
+      "controller_differences": 479,
+      "solver_differences": 2400,
+      "metric_differences": [
+        "maximum_tilt_rad",
+        "forward_displacement_m",
+        "lateral_displacement_m"
+      ]
+    },
+    {
+      "first_controller": {
+        "step": 1,
+        "fields": [
+          "request",
+          "output",
+          "stability",
+          "kinematics",
+          "composition",
+          "resolution_request",
+          "resolution",
+          "native_targets",
+          "native_observation"
+        ]
+      },
+      "first_solve": {
+        "step": 1,
+        "fields": [
+          "qpos",
+          "qvel"
+        ],
+        "before_equal": true,
+        "applied_equal": true,
+        "contacts_equal": true,
+        "contact_pairs": [
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            0,
+            9
+          ]
+        ],
+        "max_qpos_delta": 1.979060471057892e-09,
+        "max_qvel_delta": 1.6093254089355469e-06
+      },
+      "first_contact": 1,
+      "batch": "batch_000",
+      "comparison": [
+        "b1",
+        "a2"
+      ],
+      "cell": 0,
+      "controller_differences": 479,
+      "solver_differences": 2400,
+      "metric_differences": [
+        "maximum_tilt_rad",
+        "forward_displacement_m",
+        "lateral_displacement_m"
+      ]
+    },
+    {
+      "first_controller": {
+        "step": 1,
+        "fields": [
+          "request",
+          "output",
+          "stability",
+          "kinematics",
+          "composition",
+          "resolution_request",
+          "resolution",
+          "native_targets",
+          "native_observation"
+        ]
+      },
+      "first_solve": {
+        "step": 1,
+        "fields": [
+          "qpos",
+          "qvel"
+        ],
+        "before_equal": true,
+        "applied_equal": true,
+        "contacts_equal": true,
+        "contact_pairs": [
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            0,
+            9
+          ]
+        ],
+        "max_qpos_delta": 8.731149137020111e-11,
+        "max_qvel_delta": 4.470348358154297e-08
+      },
+      "first_contact": 1,
+      "batch": "batch_000",
+      "comparison": [
+        "b2",
+        "a2"
+      ],
+      "cell": 0,
+      "controller_differences": 479,
+      "solver_differences": 2400,
+      "metric_differences": [
+        "maximum_tilt_rad",
+        "forward_displacement_m",
+        "lateral_displacement_m"
+      ]
+    },
+    {
+      "first_controller": {
+        "step": 1,
+        "fields": [
+          "request",
+          "output",
+          "stability",
+          "kinematics",
+          "composition",
+          "resolution_request",
+          "resolution",
+          "native_targets",
+          "native_observation"
+        ]
+      },
+      "first_solve": {
+        "step": 2,
+        "fields": [
+          "qpos",
+          "qvel"
+        ],
+        "before_equal": true,
+        "applied_equal": true,
+        "contacts_equal": true,
+        "contact_pairs": [
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            0,
+            9
+          ]
+        ],
+        "max_qpos_delta": 1.1641532182693481e-10,
+        "max_qvel_delta": 5.960464477539063e-08
+      },
+      "first_contact": 2,
+      "batch": "batch_001",
+      "comparison": [
+        "a1",
+        "b1"
+      ],
+      "cell": 1,
+      "controller_differences": 479,
+      "solver_differences": 2399,
+      "metric_differences": [
+        "minimum_height_m",
+        "maximum_tilt_rad",
+        "forward_displacement_m",
+        "lateral_displacement_m"
+      ]
+    },
+    {
+      "first_controller": {
+        "step": 1,
+        "fields": [
+          "request",
+          "output",
+          "stability",
+          "kinematics",
+          "composition",
+          "resolution_request",
+          "resolution",
+          "native_targets",
+          "native_observation"
+        ]
+      },
+      "first_solve": {
+        "step": 2,
+        "fields": [
+          "qpos",
+          "qvel"
+        ],
+        "before_equal": true,
+        "applied_equal": true,
+        "contacts_equal": true,
+        "contact_pairs": [
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            0,
+            9
+          ]
+        ],
+        "max_qpos_delta": 5.820766091346741e-11,
+        "max_qvel_delta": 2.9802322387695312e-08
+      },
+      "first_contact": 2,
+      "batch": "batch_001",
+      "comparison": [
+        "a1",
+        "b1"
+      ],
+      "cell": 3,
+      "controller_differences": 479,
+      "solver_differences": 2399,
+      "metric_differences": [
+        "maximum_tilt_rad",
+        "forward_displacement_m",
+        "lateral_displacement_m"
+      ]
+    },
+    {
+      "first_controller": {
+        "step": 1,
+        "fields": [
+          "request",
+          "output",
+          "stability",
+          "kinematics",
+          "composition",
+          "resolution_request",
+          "resolution",
+          "native_targets",
+          "native_observation"
+        ]
+      },
+      "first_solve": {
+        "step": 2,
+        "fields": [
+          "qpos",
+          "qvel"
+        ],
+        "before_equal": true,
+        "applied_equal": true,
+        "contacts_equal": true,
+        "contact_pairs": [
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            0,
+            9
+          ]
+        ],
+        "max_qpos_delta": 2.3283064365386963e-10,
+        "max_qvel_delta": 5.960464477539063e-08
+      },
+      "first_contact": 2,
+      "batch": "batch_001",
+      "comparison": [
+        "a1",
+        "b2"
+      ],
+      "cell": 1,
+      "controller_differences": 479,
+      "solver_differences": 2399,
+      "metric_differences": [
+        "maximum_tilt_rad",
+        "forward_displacement_m",
+        "lateral_displacement_m"
+      ]
+    },
+    {
+      "first_controller": {
+        "step": 1,
+        "fields": [
+          "request",
+          "output",
+          "stability",
+          "kinematics",
+          "composition",
+          "resolution_request",
+          "resolution",
+          "native_targets",
+          "native_observation"
+        ]
+      },
+      "first_solve": {
+        "step": 2,
+        "fields": [
+          "qpos",
+          "qvel"
+        ],
+        "before_equal": true,
+        "applied_equal": true,
+        "contacts_equal": true,
+        "contact_pairs": [
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            0,
+            9
+          ]
+        ],
+        "max_qpos_delta": 2.9103830456733704e-11,
+        "max_qvel_delta": 1.4901161193847656e-08
+      },
+      "first_contact": 2,
+      "batch": "batch_001",
+      "comparison": [
+        "a1",
+        "b2"
+      ],
+      "cell": 3,
+      "controller_differences": 479,
+      "solver_differences": 2399,
+      "metric_differences": [
+        "maximum_tilt_rad",
+        "forward_displacement_m",
+        "lateral_displacement_m"
+      ]
+    },
+    {
+      "first_controller": {
+        "step": 1,
+        "fields": [
+          "request",
+          "output",
+          "stability",
+          "kinematics",
+          "composition",
+          "resolution_request",
+          "resolution",
+          "native_targets",
+          "native_observation"
+        ]
+      },
+      "first_solve": {
+        "step": 2,
+        "fields": [
+          "qpos",
+          "qvel"
+        ],
+        "before_equal": true,
+        "applied_equal": true,
+        "contacts_equal": true,
+        "contact_pairs": [
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            0,
+            9
+          ]
+        ],
+        "max_qpos_delta": 1.1641532182693481e-10,
+        "max_qvel_delta": 5.960464477539063e-08
+      },
+      "first_contact": 2,
+      "batch": "batch_001",
+      "comparison": [
+        "a1",
+        "a2"
+      ],
+      "cell": 1,
+      "controller_differences": 479,
+      "solver_differences": 2399,
+      "metric_differences": [
+        "minimum_height_m",
+        "maximum_tilt_rad",
+        "forward_displacement_m",
+        "lateral_displacement_m"
+      ]
+    },
+    {
+      "first_controller": {
+        "step": 1,
+        "fields": [
+          "request",
+          "output",
+          "stability",
+          "kinematics",
+          "composition",
+          "resolution_request",
+          "resolution",
+          "native_targets",
+          "native_observation"
+        ]
+      },
+      "first_solve": {
+        "step": 2,
+        "fields": [
+          "qpos",
+          "qvel"
+        ],
+        "before_equal": true,
+        "applied_equal": true,
+        "contacts_equal": true,
+        "contact_pairs": [
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            0,
+            9
+          ]
+        ],
+        "max_qpos_delta": 2.3283064365386963e-10,
+        "max_qvel_delta": 5.960464477539063e-08
+      },
+      "first_contact": 2,
+      "batch": "batch_001",
+      "comparison": [
+        "a1",
+        "a2"
+      ],
+      "cell": 3,
+      "controller_differences": 479,
+      "solver_differences": 2399,
+      "metric_differences": [
+        "maximum_tilt_rad",
+        "forward_displacement_m",
+        "lateral_displacement_m"
+      ]
+    },
+    {
+      "first_controller": {
+        "step": 1,
+        "fields": [
+          "request",
+          "output",
+          "stability",
+          "kinematics",
+          "composition",
+          "resolution_request",
+          "resolution",
+          "native_targets",
+          "native_observation"
+        ]
+      },
+      "first_solve": {
+        "step": 2,
+        "fields": [
+          "qpos",
+          "qvel"
+        ],
+        "before_equal": true,
+        "applied_equal": true,
+        "contacts_equal": true,
+        "contact_pairs": [
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            0,
+            9
+          ]
+        ],
+        "max_qpos_delta": 2.3283064365386963e-10,
+        "max_qvel_delta": 5.960464477539063e-08
+      },
+      "first_contact": 2,
+      "batch": "batch_001",
+      "comparison": [
+        "b1",
+        "b2"
+      ],
+      "cell": 1,
+      "controller_differences": 479,
+      "solver_differences": 2399,
+      "metric_differences": [
+        "minimum_height_m",
+        "maximum_tilt_rad",
+        "forward_displacement_m",
+        "lateral_displacement_m"
+      ]
+    },
+    {
+      "first_controller": {
+        "step": 1,
+        "fields": [
+          "request",
+          "output",
+          "stability",
+          "kinematics",
+          "composition",
+          "resolution_request",
+          "resolution",
+          "native_targets",
+          "native_observation"
+        ]
+      },
+      "first_solve": {
+        "step": 2,
+        "fields": [
+          "qpos",
+          "qvel"
+        ],
+        "before_equal": true,
+        "applied_equal": true,
+        "contacts_equal": true,
+        "contact_pairs": [
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            0,
+            9
+          ]
+        ],
+        "max_qpos_delta": 2.9103830456733704e-11,
+        "max_qvel_delta": 2.9802322387695312e-08
+      },
+      "first_contact": 2,
+      "batch": "batch_001",
+      "comparison": [
+        "b1",
+        "b2"
+      ],
+      "cell": 3,
+      "controller_differences": 479,
+      "solver_differences": 2399,
+      "metric_differences": [
+        "maximum_tilt_rad",
+        "forward_displacement_m",
+        "lateral_displacement_m"
+      ]
+    },
+    {
+      "first_controller": {
+        "step": 1,
+        "fields": [
+          "request",
+          "output",
+          "stability",
+          "kinematics",
+          "composition",
+          "resolution_request",
+          "resolution",
+          "native_targets",
+          "native_observation"
+        ]
+      },
+      "first_solve": {
+        "step": 2,
+        "fields": [
+          "qpos",
+          "qvel"
+        ],
+        "before_equal": true,
+        "applied_equal": true,
+        "contacts_equal": true,
+        "contact_pairs": [
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            0,
+            9
+          ]
+        ],
+        "max_qpos_delta": 5.820766091346741e-11,
+        "max_qvel_delta": 4.470348358154297e-08
+      },
+      "first_contact": 2,
+      "batch": "batch_001",
+      "comparison": [
+        "b1",
+        "a2"
+      ],
+      "cell": 1,
+      "controller_differences": 479,
+      "solver_differences": 2399,
+      "metric_differences": [
+        "maximum_tilt_rad",
+        "forward_displacement_m",
+        "lateral_displacement_m"
+      ]
+    },
+    {
+      "first_controller": {
+        "step": 1,
+        "fields": [
+          "request",
+          "output",
+          "stability",
+          "kinematics",
+          "composition",
+          "resolution_request",
+          "resolution",
+          "native_targets",
+          "native_observation"
+        ]
+      },
+      "first_solve": {
+        "step": 2,
+        "fields": [
+          "qpos",
+          "qvel"
+        ],
+        "before_equal": true,
+        "applied_equal": true,
+        "contacts_equal": true,
+        "contact_pairs": [
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            0,
+            9
+          ]
+        ],
+        "max_qpos_delta": 2.3283064365386963e-10,
+        "max_qvel_delta": 5.960464477539063e-08
+      },
+      "first_contact": 2,
+      "batch": "batch_001",
+      "comparison": [
+        "b1",
+        "a2"
+      ],
+      "cell": 3,
+      "controller_differences": 479,
+      "solver_differences": 2399,
+      "metric_differences": [
+        "maximum_tilt_rad",
+        "forward_displacement_m",
+        "lateral_displacement_m"
+      ]
+    },
+    {
+      "first_controller": {
+        "step": 1,
+        "fields": [
+          "request",
+          "output",
+          "stability",
+          "kinematics",
+          "composition",
+          "resolution_request",
+          "resolution",
+          "native_targets",
+          "native_observation"
+        ]
+      },
+      "first_solve": {
+        "step": 2,
+        "fields": [
+          "qpos",
+          "qvel"
+        ],
+        "before_equal": true,
+        "applied_equal": true,
+        "contacts_equal": true,
+        "contact_pairs": [
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            0,
+            9
+          ]
+        ],
+        "max_qpos_delta": 2.3283064365386963e-10,
+        "max_qvel_delta": 5.960464477539063e-08
+      },
+      "first_contact": 2,
+      "batch": "batch_001",
+      "comparison": [
+        "b2",
+        "a2"
+      ],
+      "cell": 1,
+      "controller_differences": 479,
+      "solver_differences": 2399,
+      "metric_differences": [
+        "minimum_height_m",
+        "maximum_tilt_rad",
+        "forward_displacement_m",
+        "lateral_displacement_m"
+      ]
+    },
+    {
+      "first_controller": {
+        "step": 1,
+        "fields": [
+          "request",
+          "output",
+          "stability",
+          "kinematics",
+          "composition",
+          "resolution_request",
+          "resolution",
+          "native_targets",
+          "native_observation"
+        ]
+      },
+      "first_solve": {
+        "step": 2,
+        "fields": [
+          "qpos",
+          "qvel"
+        ],
+        "before_equal": true,
+        "applied_equal": true,
+        "contacts_equal": true,
+        "contact_pairs": [
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            0,
+            9
+          ]
+        ],
+        "max_qpos_delta": 2.3283064365386963e-10,
+        "max_qvel_delta": 5.960464477539063e-08
+      },
+      "first_contact": 2,
+      "batch": "batch_001",
+      "comparison": [
+        "b2",
+        "a2"
+      ],
+      "cell": 3,
+      "controller_differences": 479,
+      "solver_differences": 2399,
+      "metric_differences": [
+        "maximum_tilt_rad",
+        "forward_displacement_m",
+        "lateral_displacement_m"
+      ]
+    },
+    {
+      "first_controller": {
+        "step": 1,
+        "fields": [
+          "request",
+          "output",
+          "stability",
+          "kinematics",
+          "composition",
+          "resolution_request",
+          "resolution",
+          "native_targets",
+          "native_observation"
+        ]
+      },
+      "first_solve": {
+        "step": 2,
+        "fields": [
+          "qpos",
+          "qvel"
+        ],
+        "before_equal": true,
+        "applied_equal": true,
+        "contacts_equal": true,
+        "contact_pairs": [
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            0,
+            9
+          ]
+        ],
+        "max_qpos_delta": 1.862645149230957e-09,
+        "max_qvel_delta": 1.2479722499847412e-06
+      },
+      "first_contact": 2,
+      "batch": "batch_002",
+      "comparison": [
+        "a1",
+        "b1"
+      ],
+      "cell": 4,
+      "controller_differences": 479,
+      "solver_differences": 2399,
+      "metric_differences": [
+        "minimum_height_m",
+        "maximum_tilt_rad",
+        "forward_displacement_m",
+        "lateral_displacement_m"
+      ]
+    },
+    {
+      "first_controller": {
+        "step": 1,
+        "fields": [
+          "request",
+          "output",
+          "stability",
+          "kinematics",
+          "composition",
+          "resolution_request",
+          "resolution",
+          "native_targets",
+          "native_observation"
+        ]
+      },
+      "first_solve": {
+        "step": 2,
+        "fields": [
+          "qpos",
+          "qvel"
+        ],
+        "before_equal": true,
+        "applied_equal": true,
+        "contacts_equal": true,
+        "contact_pairs": [
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            0,
+            9
+          ]
+        ],
+        "max_qpos_delta": 5.820766091346741e-11,
+        "max_qvel_delta": 2.9802322387695312e-08
+      },
+      "first_contact": 2,
+      "batch": "batch_002",
+      "comparison": [
+        "a1",
+        "b1"
+      ],
+      "cell": 5,
+      "controller_differences": 479,
+      "solver_differences": 2399,
+      "metric_differences": [
+        "minimum_height_m",
+        "maximum_tilt_rad",
+        "forward_displacement_m",
+        "lateral_displacement_m"
+      ]
+    },
+    {
+      "first_controller": {
+        "step": 1,
+        "fields": [
+          "request",
+          "output",
+          "stability",
+          "kinematics",
+          "composition",
+          "resolution_request",
+          "resolution",
+          "native_targets",
+          "native_observation"
+        ]
+      },
+      "first_solve": {
+        "step": 2,
+        "fields": [
+          "qpos",
+          "qvel"
+        ],
+        "before_equal": true,
+        "applied_equal": true,
+        "contacts_equal": true,
+        "contact_pairs": [
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            0,
+            9
+          ]
+        ],
+        "max_qpos_delta": 1.1641532182693481e-10,
+        "max_qvel_delta": 5.960464477539063e-08
+      },
+      "first_contact": 2,
+      "batch": "batch_002",
+      "comparison": [
+        "a1",
+        "b2"
+      ],
+      "cell": 4,
+      "controller_differences": 479,
+      "solver_differences": 2399,
+      "metric_differences": [
+        "minimum_height_m",
+        "maximum_tilt_rad",
+        "forward_displacement_m",
+        "lateral_displacement_m"
+      ]
+    },
+    {
+      "first_controller": {
+        "step": 1,
+        "fields": [
+          "request",
+          "output",
+          "stability",
+          "kinematics",
+          "composition",
+          "resolution_request",
+          "resolution",
+          "native_targets",
+          "native_observation"
+        ]
+      },
+      "first_solve": {
+        "step": 2,
+        "fields": [
+          "qpos",
+          "qvel"
+        ],
+        "before_equal": true,
+        "applied_equal": true,
+        "contacts_equal": true,
+        "contact_pairs": [
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            0,
+            9
+          ]
+        ],
+        "max_qpos_delta": 5.820766091346741e-11,
+        "max_qvel_delta": 1.4901161193847656e-08
+      },
+      "first_contact": 2,
+      "batch": "batch_002",
+      "comparison": [
+        "a1",
+        "b2"
+      ],
+      "cell": 5,
+      "controller_differences": 479,
+      "solver_differences": 2399,
+      "metric_differences": [
+        "maximum_tilt_rad",
+        "forward_displacement_m",
+        "lateral_displacement_m"
+      ]
+    },
+    {
+      "first_controller": {
+        "step": 1,
+        "fields": [
+          "request",
+          "output",
+          "stability",
+          "kinematics",
+          "composition",
+          "resolution_request",
+          "resolution",
+          "native_targets",
+          "native_observation"
+        ]
+      },
+      "first_solve": {
+        "step": 2,
+        "fields": [
+          "qpos",
+          "qvel"
+        ],
+        "before_equal": true,
+        "applied_equal": true,
+        "contacts_equal": true,
+        "contact_pairs": [
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            0,
+            9
+          ]
+        ],
+        "max_qpos_delta": 1.862645149230957e-09,
+        "max_qvel_delta": 1.2461096048355103e-06
+      },
+      "first_contact": 2,
+      "batch": "batch_002",
+      "comparison": [
+        "a1",
+        "a2"
+      ],
+      "cell": 4,
+      "controller_differences": 479,
+      "solver_differences": 2399,
+      "metric_differences": [
+        "minimum_height_m",
+        "maximum_tilt_rad",
+        "forward_displacement_m",
+        "lateral_displacement_m"
+      ]
+    },
+    {
+      "first_controller": {
+        "step": 1,
+        "fields": [
+          "request",
+          "output",
+          "stability",
+          "kinematics",
+          "composition",
+          "resolution_request",
+          "resolution",
+          "native_targets",
+          "native_observation"
+        ]
+      },
+      "first_solve": {
+        "step": 2,
+        "fields": [
+          "qpos",
+          "qvel"
+        ],
+        "before_equal": true,
+        "applied_equal": true,
+        "contacts_equal": true,
+        "contact_pairs": [
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            0,
+            9
+          ]
+        ],
+        "max_qpos_delta": 1.8189894035458565e-12,
+        "max_qvel_delta": 2.9802322387695312e-08
+      },
+      "first_contact": 2,
+      "batch": "batch_002",
+      "comparison": [
+        "a1",
+        "a2"
+      ],
+      "cell": 5,
+      "controller_differences": 479,
+      "solver_differences": 2399,
+      "metric_differences": [
+        "minimum_height_m",
+        "maximum_tilt_rad",
+        "forward_displacement_m",
+        "lateral_displacement_m"
+      ]
+    },
+    {
+      "first_controller": {
+        "step": 1,
+        "fields": [
+          "request",
+          "output",
+          "stability",
+          "kinematics",
+          "composition",
+          "resolution_request",
+          "resolution",
+          "native_targets",
+          "native_observation"
+        ]
+      },
+      "first_solve": {
+        "step": 2,
+        "fields": [
+          "qpos",
+          "qvel"
+        ],
+        "before_equal": true,
+        "applied_equal": true,
+        "contacts_equal": true,
+        "contact_pairs": [
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            0,
+            9
+          ]
+        ],
+        "max_qpos_delta": 1.862645149230957e-09,
+        "max_qvel_delta": 1.2400560081005096e-06
+      },
+      "first_contact": 2,
+      "batch": "batch_002",
+      "comparison": [
+        "b1",
+        "b2"
+      ],
+      "cell": 4,
+      "controller_differences": 479,
+      "solver_differences": 2399,
+      "metric_differences": [
+        "maximum_tilt_rad",
+        "forward_displacement_m",
+        "lateral_displacement_m"
+      ]
+    },
+    {
+      "first_controller": {
+        "step": 1,
+        "fields": [
+          "request",
+          "output",
+          "stability",
+          "kinematics",
+          "composition",
+          "resolution_request",
+          "resolution",
+          "native_targets",
+          "native_observation"
+        ]
+      },
+      "first_solve": {
+        "step": 2,
+        "fields": [
+          "qpos",
+          "qvel"
+        ],
+        "before_equal": true,
+        "applied_equal": true,
+        "contacts_equal": true,
+        "contact_pairs": [
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            0,
+            9
+          ]
+        ],
+        "max_qpos_delta": 1.8189894035458565e-12,
+        "max_qvel_delta": 2.9802322387695312e-08
+      },
+      "first_contact": 2,
+      "batch": "batch_002",
+      "comparison": [
+        "b1",
+        "b2"
+      ],
+      "cell": 5,
+      "controller_differences": 479,
+      "solver_differences": 2399,
+      "metric_differences": [
+        "minimum_height_m",
+        "maximum_tilt_rad",
+        "forward_displacement_m",
+        "lateral_displacement_m"
+      ]
+    },
+    {
+      "first_controller": {
+        "step": 1,
+        "fields": [
+          "request",
+          "output",
+          "stability",
+          "kinematics",
+          "composition",
+          "resolution_request",
+          "resolution",
+          "native_targets",
+          "native_observation"
+        ]
+      },
+      "first_solve": {
+        "step": 2,
+        "fields": [
+          "qpos",
+          "qvel"
+        ],
+        "before_equal": true,
+        "applied_equal": true,
+        "contacts_equal": true,
+        "contact_pairs": [
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            0,
+            9
+          ]
+        ],
+        "max_qpos_delta": 5.820766091346741e-11,
+        "max_qvel_delta": 5.960464477539063e-08
+      },
+      "first_contact": 2,
+      "batch": "batch_002",
+      "comparison": [
+        "b1",
+        "a2"
+      ],
+      "cell": 4,
+      "controller_differences": 479,
+      "solver_differences": 2399,
+      "metric_differences": [
+        "maximum_tilt_rad",
+        "forward_displacement_m",
+        "lateral_displacement_m"
+      ]
+    },
+    {
+      "first_controller": {
+        "step": 1,
+        "fields": [
+          "request",
+          "output",
+          "stability",
+          "kinematics",
+          "composition",
+          "resolution_request",
+          "resolution",
+          "native_targets",
+          "native_observation"
+        ]
+      },
+      "first_solve": {
+        "step": 2,
+        "fields": [
+          "qpos",
+          "qvel"
+        ],
+        "before_equal": true,
+        "applied_equal": true,
+        "contacts_equal": true,
+        "contact_pairs": [
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            0,
+            9
+          ]
+        ],
+        "max_qpos_delta": 5.820766091346741e-11,
+        "max_qvel_delta": 1.4901161193847656e-08
+      },
+      "first_contact": 2,
+      "batch": "batch_002",
+      "comparison": [
+        "b1",
+        "a2"
+      ],
+      "cell": 5,
+      "controller_differences": 479,
+      "solver_differences": 2399,
+      "metric_differences": [
+        "maximum_tilt_rad",
+        "forward_displacement_m",
+        "lateral_displacement_m"
+      ]
+    },
+    {
+      "first_controller": {
+        "step": 1,
+        "fields": [
+          "request",
+          "output",
+          "stability",
+          "kinematics",
+          "composition",
+          "resolution_request",
+          "resolution",
+          "native_targets",
+          "native_observation"
+        ]
+      },
+      "first_solve": {
+        "step": 2,
+        "fields": [
+          "qpos",
+          "qvel"
+        ],
+        "before_equal": true,
+        "applied_equal": true,
+        "contacts_equal": true,
+        "contact_pairs": [
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            0,
+            9
+          ]
+        ],
+        "max_qpos_delta": 1.862645149230957e-09,
+        "max_qvel_delta": 1.2381933629512787e-06
+      },
+      "first_contact": 2,
+      "batch": "batch_002",
+      "comparison": [
+        "b2",
+        "a2"
+      ],
+      "cell": 4,
+      "controller_differences": 479,
+      "solver_differences": 2399,
+      "metric_differences": [
+        "maximum_tilt_rad",
+        "forward_displacement_m",
+        "lateral_displacement_m"
+      ]
+    },
+    {
+      "first_controller": {
+        "step": 1,
+        "fields": [
+          "request",
+          "output",
+          "stability",
+          "kinematics",
+          "composition",
+          "resolution_request",
+          "resolution",
+          "native_targets",
+          "native_observation"
+        ]
+      },
+      "first_solve": {
+        "step": 2,
+        "fields": [
+          "qpos",
+          "qvel"
+        ],
+        "before_equal": true,
+        "applied_equal": true,
+        "contacts_equal": true,
+        "contact_pairs": [
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            0,
+            9
+          ]
+        ],
+        "max_qpos_delta": 5.820766091346741e-11,
+        "max_qvel_delta": 2.9802322387695312e-08
+      },
+      "first_contact": 2,
+      "batch": "batch_002",
+      "comparison": [
+        "b2",
+        "a2"
+      ],
+      "cell": 5,
+      "controller_differences": 479,
+      "solver_differences": 2399,
+      "metric_differences": [
+        "minimum_height_m",
+        "maximum_tilt_rad",
+        "forward_displacement_m",
+        "lateral_displacement_m"
+      ]
+    },
+    {
+      "first_controller": {
+        "step": 1,
+        "fields": [
+          "request",
+          "output",
+          "stability",
+          "kinematics",
+          "composition",
+          "resolution_request",
+          "resolution",
+          "native_targets",
+          "native_observation"
+        ]
+      },
+      "first_solve": {
+        "step": 2,
+        "fields": [
+          "qpos",
+          "qvel"
+        ],
+        "before_equal": true,
+        "applied_equal": true,
+        "contacts_equal": true,
+        "contact_pairs": [
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            0,
+            9
+          ]
+        ],
+        "max_qpos_delta": 1.1641532182693481e-10,
+        "max_qvel_delta": 5.960464477539063e-08
+      },
+      "first_contact": 2,
+      "batch": "batch_003",
+      "comparison": [
+        "a1",
+        "b1"
+      ],
+      "cell": 2,
+      "controller_differences": 479,
+      "solver_differences": 2399,
+      "metric_differences": [
+        "minimum_height_m",
+        "maximum_tilt_rad",
+        "forward_displacement_m",
+        "lateral_displacement_m"
+      ]
+    },
+    {
+      "first_controller": {
+        "step": 1,
+        "fields": [
+          "request",
+          "output",
+          "stability",
+          "kinematics",
+          "composition",
+          "resolution_request",
+          "resolution",
+          "native_targets",
+          "native_observation"
+        ]
+      },
+      "first_solve": {
+        "step": 2,
+        "fields": [
+          "qpos",
+          "qvel"
+        ],
+        "before_equal": true,
+        "applied_equal": true,
+        "contacts_equal": true,
+        "contact_pairs": [
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            0,
+            9
+          ]
+        ],
+        "max_qpos_delta": 1.1641532182693481e-10,
+        "max_qvel_delta": 5.960464477539063e-08
+      },
+      "first_contact": 2,
+      "batch": "batch_003",
+      "comparison": [
+        "a1",
+        "b2"
+      ],
+      "cell": 2,
+      "controller_differences": 479,
+      "solver_differences": 2399,
+      "metric_differences": [
+        "minimum_height_m",
+        "maximum_tilt_rad",
+        "torso_contact_steps",
+        "forward_displacement_m",
+        "lateral_displacement_m"
+      ]
+    },
+    {
+      "first_controller": {
+        "step": 1,
+        "fields": [
+          "request",
+          "output",
+          "stability",
+          "kinematics",
+          "composition",
+          "resolution_request",
+          "resolution",
+          "native_targets",
+          "native_observation"
+        ]
+      },
+      "first_solve": {
+        "step": 2,
+        "fields": [
+          "qpos",
+          "qvel"
+        ],
+        "before_equal": true,
+        "applied_equal": true,
+        "contacts_equal": true,
+        "contact_pairs": [
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            0,
+            9
+          ]
+        ],
+        "max_qpos_delta": 1.1641532182693481e-10,
+        "max_qvel_delta": 5.960464477539063e-08
+      },
+      "first_contact": 2,
+      "batch": "batch_003",
+      "comparison": [
+        "a1",
+        "a2"
+      ],
+      "cell": 2,
+      "controller_differences": 479,
+      "solver_differences": 2399,
+      "metric_differences": [
+        "minimum_height_m",
+        "maximum_tilt_rad",
+        "torso_contact_steps",
+        "forward_displacement_m",
+        "lateral_displacement_m"
+      ]
+    },
+    {
+      "first_controller": {
+        "step": 1,
+        "fields": [
+          "request",
+          "output",
+          "stability",
+          "kinematics",
+          "composition",
+          "resolution_request",
+          "resolution",
+          "native_targets",
+          "native_observation"
+        ]
+      },
+      "first_solve": {
+        "step": 2,
+        "fields": [
+          "qpos",
+          "qvel"
+        ],
+        "before_equal": true,
+        "applied_equal": true,
+        "contacts_equal": true,
+        "contact_pairs": [
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            0,
+            9
+          ]
+        ],
+        "max_qpos_delta": 1.1641532182693481e-10,
+        "max_qvel_delta": 5.960464477539063e-08
+      },
+      "first_contact": 2,
+      "batch": "batch_003",
+      "comparison": [
+        "b1",
+        "b2"
+      ],
+      "cell": 2,
+      "controller_differences": 479,
+      "solver_differences": 2399,
+      "metric_differences": [
+        "minimum_height_m",
+        "maximum_tilt_rad",
+        "torso_contact_steps",
+        "forward_displacement_m",
+        "lateral_displacement_m"
+      ]
+    },
+    {
+      "first_controller": {
+        "step": 1,
+        "fields": [
+          "request",
+          "output",
+          "stability",
+          "kinematics",
+          "composition",
+          "resolution_request",
+          "resolution",
+          "native_targets",
+          "native_observation"
+        ]
+      },
+      "first_solve": {
+        "step": 2,
+        "fields": [
+          "qpos",
+          "qvel"
+        ],
+        "before_equal": true,
+        "applied_equal": true,
+        "contacts_equal": true,
+        "contact_pairs": [
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            0,
+            9
+          ]
+        ],
+        "max_qpos_delta": 1.1641532182693481e-10,
+        "max_qvel_delta": 5.960464477539063e-08
+      },
+      "first_contact": 2,
+      "batch": "batch_003",
+      "comparison": [
+        "b1",
+        "a2"
+      ],
+      "cell": 2,
+      "controller_differences": 479,
+      "solver_differences": 2399,
+      "metric_differences": [
+        "minimum_height_m",
+        "maximum_tilt_rad",
+        "torso_contact_steps",
+        "forward_displacement_m",
+        "lateral_displacement_m"
+      ]
+    },
+    {
+      "first_controller": {
+        "step": 1,
+        "fields": [
+          "request",
+          "output",
+          "stability",
+          "kinematics",
+          "composition",
+          "resolution_request",
+          "resolution",
+          "native_targets",
+          "native_observation"
+        ]
+      },
+      "first_solve": {
+        "step": 2,
+        "fields": [
+          "qpos",
+          "qvel"
+        ],
+        "before_equal": true,
+        "applied_equal": true,
+        "contacts_equal": true,
+        "contact_pairs": [
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            0,
+            9
+          ]
+        ],
+        "max_qpos_delta": 1.1641532182693481e-10,
+        "max_qvel_delta": 2.9802322387695312e-08
+      },
+      "first_contact": 2,
+      "batch": "batch_003",
+      "comparison": [
+        "b2",
+        "a2"
+      ],
+      "cell": 2,
+      "controller_differences": 479,
+      "solver_differences": 2399,
+      "metric_differences": [
+        "minimum_height_m",
+        "maximum_tilt_rad",
+        "torso_contact_steps",
+        "forward_displacement_m",
+        "lateral_displacement_m"
+      ]
+    }
+  ],
+  "divergence_summary": {
+    "a1_b1": {
+      "cells": 6,
+      "differing": 6,
+      "first_contact_divergences": 6,
+      "identical_inputs_at_divergence": 6,
+      "within_first_interval": 6,
+      "state_only": 6,
+      "still_same_controller_at_first_solve": 6
+    },
+    "a1_b2": {
+      "cells": 6,
+      "differing": 6,
+      "first_contact_divergences": 6,
+      "identical_inputs_at_divergence": 6,
+      "within_first_interval": 6,
+      "state_only": 6,
+      "still_same_controller_at_first_solve": 6
+    },
+    "a1_a2": {
+      "cells": 6,
+      "differing": 6,
+      "first_contact_divergences": 6,
+      "identical_inputs_at_divergence": 6,
+      "within_first_interval": 6,
+      "state_only": 6,
+      "still_same_controller_at_first_solve": 6
+    },
+    "b1_b2": {
+      "cells": 6,
+      "differing": 6,
+      "first_contact_divergences": 6,
+      "identical_inputs_at_divergence": 6,
+      "within_first_interval": 6,
+      "state_only": 6,
+      "still_same_controller_at_first_solve": 6
+    },
+    "b1_a2": {
+      "cells": 6,
+      "differing": 6,
+      "first_contact_divergences": 6,
+      "identical_inputs_at_divergence": 6,
+      "within_first_interval": 6,
+      "state_only": 6,
+      "still_same_controller_at_first_solve": 6
+    },
+    "b2_a2": {
+      "cells": 6,
+      "differing": 6,
+      "first_contact_divergences": 6,
+      "identical_inputs_at_divergence": 6,
+      "within_first_interval": 6,
+      "state_only": 6,
+      "still_same_controller_at_first_solve": 6
+    }
+  },
+  "first_divergence": "The first change in each of 36 cell comparisons occurs at its first ground contact, step one or two. Incoming positions and velocities, controller targets, recorded contacts and other fields agree. Only solved positions and velocities differ at that instant. This precedes the first grouped transfer, including on matched-controller repeats. No causal attribution to either implementation.",
+  "max_position_difference_at_first_disagreement": 2.2118911147117615e-09,
+  "max_velocity_difference_at_first_disagreement": 1.6093254089355469e-06,
+  "follow_up": "Test deterministic-mode compilation against the installed sensor module without building a world. Keep the exact-output rule and the shared default."
+}

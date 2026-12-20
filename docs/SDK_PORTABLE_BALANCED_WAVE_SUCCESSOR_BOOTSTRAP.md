@@ -234,6 +234,24 @@ the old error before the repair. The four new synthetic owners verified
 155, 145, 146 and 321 controls respectively. The physical comparisons
 retain the original populations, timings, controls and decision rules.
 
+All fourteen contracts on 521e6588 are consumed. The [standing map](../sdk/discovery/creature_stand_native_result_v2.json)
+closed at 20/24, with the same ten eligible starts per arm and no crossed
+joint limits. All four misses lost terminal support. The [mass attempt](../sdk/discovery/creature_mass_native_result_v2.json)
+verified its eight-world route and stopped four cells at the 256 MiB
+stream cap. It earned no estimate. The [transfer trial](../sdk/discovery/creature_packed_readback_native_result_v2.json)
+saved 5.68% and 4.30% on owner time and failed exact agreement. The
+[controller trial](../sdk/discovery/creature_controller_timing_native_result_v2.json)
+retains both timing pairs and each differing channel. No new default.
+
+The [synthetic schedule](../sdk/discovery/creature_gate_schedule_result_v1.json)
+measured 31.06%/30.16% gate savings and 29.85%/28.80% owner savings.
+Only these successor declarations opt into two at a time for the tested prefix.
+The [v3 component](../sdk/discovery/creature_comparison_component_v3.json)
+requires fresh routes and all 168 standing or 166 mass checks
+per owner. Grade the two standing directions together within each arm.
+Report the two mass cohorts separately. The new development families
+are primary. Keep the challenge, training and acceptance gates closed.
+
 The [paired result](../sdk/discovery/creature_restoring_trajectory_native_result_v1.json)
 closes this comparison at a1ab73c4. The 15-world route passed full replay,
 phase continuity and compact projection. Its exact receipt authorized both

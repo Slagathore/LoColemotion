@@ -218,7 +218,7 @@ def declaration(path):
     require(c["runtime"] == {"mujoco": "3.11.0", "mujoco-warp": "3.11.0", "warp-lang": "1.16.0", "numpy": "2.4.6"}
             and c["ledger_scope"] == dict(subsystem="discovery", engine_scope="mujoco_warp",
                 authority_mode="development_route_ghost" if c["mode"] == "route_ghost" else c["mode"],
-                question_class="finite decision" if confirming or ((response_confirmation.enabled(c) or selector.confirming(c))
+                question_class="finite decision" if confirming or ((response_confirmation.enabled(c) or selector.confirming(c) or c.get("study")=="stand_entry_v1")
                     and c["mode"] != "route_ghost") else "development"), "Creature runtime or ledger scope")
     require(len(c["initial_lateral_velocities_m_s"]) == len(c["cells"])
             and all(type(v) in (int, float) and math.isfinite(v) and abs(v) <= .005
@@ -241,7 +241,7 @@ def declaration(path):
 
 
 def initial_arrays(creatures, c):
-    if c.get("study") == "stand_v1":
+    if c.get("study") in ("stand_v1","stand_entry_v1"):
         return comparison.lane(c).initial_arrays(creatures,c)
     if selector.enabled(c):return selector.initial_arrays(creatures,c)
     if restoring_search.enabled(c):return restoring_search.initial_arrays(creatures,c)
@@ -254,7 +254,7 @@ def initial_arrays(creatures, c):
 
 
 def controller_types(c):
-    if c.get("study") == "mass_v1":
+    if c.get("study") in ("mass_v1","mass_files_v1"):
         m = comparison.lane(c)
         return m.ControlledBatch,m.ControlledCell
     if 'response_search' in c:return response_search.SearchBatch,response_search.SearchController
@@ -293,7 +293,7 @@ def preflight(c, core_path):
                 bindings.extend(batch.bindings)
             finally:
                 batch.close()
-        if c.get("study") == "mass_v1":
+        if c.get("study") in ("mass_v1","mass_files_v1"):
             comparison.lane(c).validate_compiled(creatures,c)
         positions, velocities = initial_arrays(creatures, c)
         require(positions.shape == (len(creatures), 15) and velocities.shape == (len(creatures), 14),

@@ -3927,3 +3927,18 @@ apply. Keep every new method subject to the research-use rules above.
   ([2509.23745v1 PDF](https://arxiv.org/pdf/2509.23745v1), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).
   SHA-256 `248ba53b1feb2ede28fa1b50deee0c75d4e8e76e548097a2d37e042f418b07ca`.
   Long histories motivate a bounded memory test with frozen weights. Isolate bodies, test resets and rollback, and measure any benefit against memory off.
+
+## Contact repeatability and compiler compatibility - 2026-12-20
+
+The [Warp 1.16.0 deterministic execution guide](https://github.com/NVIDIA/warp/blob/v1.16.0/docs/user_guide/execution_and_performance/deterministic_execution.rst)
+describes the scope of deterministic reductions and graph capture restrictions.
+The [MuJoCo Warp discussion on determinism](https://github.com/google-deepmind/mujoco_warp/issues/562)
+reports a sensor compilation error with the same three package versions.
+Treat this as a hypothesis for a local compile-only experiment. It does
+not establish the cause of any recorded difference. The installed
+[warp-lang 1.16.0](https://pypi.org/project/warp-lang/1.16.0/) and
+[mujoco-warp 3.11.0](https://pypi.org/project/mujoco-warp/3.11.0/)
+metadata identify Apache-2.0 and include package notices. Keep any bundled
+component terms separate. No vendor code, issue text or artifacts are
+copied into the repository. The [compiler plan](../../sdk/discovery/creature_warp_compile_v1.json)
+pins the local inputs. No compilation result implies trajectory identity.

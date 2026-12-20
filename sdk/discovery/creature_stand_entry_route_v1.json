@@ -1,0 +1,346 @@
+{
+  "schema_version": "locolemotion_creature_native_v1",
+  "campaign_id": "creature_stand_entry_route_v1",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "mujoco_warp",
+    "authority_mode": "development_route_ghost",
+    "question_class": "development"
+  },
+  "mode": "route_ghost",
+  "purpose": "Check initialization and both rate signs",
+  "controller_component": {
+    "path": "sdk/discovery/creature_batch_component_v1.json",
+    "sha256": "48641c186f4e33e3386f71d24af522309d567ae2cbdd49fa30c26deb7835bdbc"
+  },
+  "core_sha256": "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99",
+  "baseline_core_sha256": "5fafe9a27578e4fbd642d7dd83599ff221853b095ab628e54a9c4f1e09d5f977",
+  "runtime": {
+    "mujoco": "3.11.0",
+    "mujoco-warp": "3.11.0",
+    "warp-lang": "1.16.0",
+    "numpy": "2.4.6"
+  },
+  "device": "cuda:0",
+  "seed": 1061181,
+  "outer_steps": 12,
+  "internal_steps_per_outer": 5,
+  "timestep_s": 0.0016666666666666668,
+  "naconmax_per_world": 64,
+  "njmax": 128,
+  "njmax_nnz": 1792,
+  "nvmax": 14,
+  "cpu_warning_count": 7,
+  "capture_mode": "full",
+  "native_reads_reduced": true,
+  "maximum_trace_bytes_per_stream": 268435456,
+  "minimum_free_storage_bytes": 34359738368,
+  "maximum_worker_wall_seconds": 900,
+  "maximum_reader_wall_seconds": 900,
+  "coverage": [
+    "M1 nominal power",
+    "same eight joint starts",
+    "fresh clearance",
+    "all native substeps",
+    "four foot contact and torso checks",
+    "signed initial roll rates"
+  ],
+  "not_covered": [
+    "inversion",
+    "arrival reachability",
+    "all perturbation combinations on route",
+    "impaired recovery",
+    "transfer between engines",
+    "training",
+    "release"
+  ],
+  "physical_acceptance_authority": false,
+  "release_authority": false,
+  "equivalence_authority": false,
+  "training_data_authority": false,
+  "safety_controls": [
+    {
+      "name": "measurement",
+      "module": "test_actuation_measurement",
+      "count": 7
+    },
+    {
+      "name": "quadruped",
+      "module": "test_gpu_quadruped_probe",
+      "count": 10
+    },
+    {
+      "name": "portable",
+      "module": "test_portable_search",
+      "count": 11
+    },
+    {
+      "name": "host-batch",
+      "module": "test_portable_batch",
+      "count": 7
+    },
+    {
+      "name": "graph-execution",
+      "module": "test_gpu_batch_execution",
+      "count": 7
+    },
+    {
+      "name": "motor-task",
+      "module": "test_motor_effectiveness_task",
+      "count": 7
+    },
+    {
+      "name": "motor-route",
+      "module": "test_gpu_motor_effectiveness",
+      "count": 5
+    },
+    {
+      "name": "stage-lifecycle",
+      "module": "test_contained_stage_owner_v2",
+      "count": 17
+    },
+    {
+      "name": "containment",
+      "module": "test_contact_sequence_containment_v2",
+      "count": 1
+    },
+    {
+      "name": "provider",
+      "module": "adaptation_provider.test_conformance",
+      "count": 2
+    },
+    {
+      "name": "creature-controller",
+      "module": "test_creature_batch",
+      "count": 14
+    },
+    {
+      "name": "creature-native",
+      "module": "test_creature_native",
+      "count": 22
+    },
+    {
+      "name": "creature-readback",
+      "module": "test_creature_readback",
+      "count": 12
+    },
+    {
+      "name": "creature-righting",
+      "module": "test_creature_righting",
+      "count": 12
+    },
+    {
+      "name": "comparison",
+      "module": "test_creature_comparison",
+      "count": 11
+    },
+    {
+      "name": "entry-stand",
+      "module": "test_creature_stand_entry",
+      "count": 12
+    },
+    {
+      "name": "synthetic-schedule",
+      "module": "test_creature_gate_schedule",
+      "count": 11
+    }
+  ],
+  "batch_partition": "body_shape",
+  "production_entrypoints": [
+    "sdk/discovery/run_creature_native.py",
+    "sdk/discovery/creature_native.py",
+    "sdk/discovery/creature_righting.py",
+    "sdk/discovery/creature_comparison.py",
+    "sdk/discovery/creature_stand_entry.py"
+  ],
+  "maximum_worlds_per_batch": 4,
+  "righting_spec": {
+    "schema_version": "locolemotion_creature_righting_population_v1",
+    "descriptors": [
+      {
+        "schema_version": "sporespore_bounded_quadruped_descriptor_v1",
+        "morphology_id": "qsdk_r05_generated_s169",
+        "torso_length_scale": 1.0041015625,
+        "torso_width_scale": 1.0031893004115227,
+        "upper_length_fraction": 0.5219571428571428,
+        "hip_span_scale": 0.9856413994169096,
+        "foot_radius_scale": 0.9987180691209617,
+        "front_limb_mass_scale": 0.975022758306782
+      }
+    ],
+    "profiles": [
+      {
+        "half_period_steps": 120,
+        "position_gain_s_inv": 6.0,
+        "maximum_speed_rad_s": 2.5,
+        "maximum_slew_rad_s_per_step": 0.1,
+        "id": "zero_velocity_brake",
+        "mode": "zero_velocity_brake",
+        "pose_a": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pose_b": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "half_period_steps": 24,
+        "position_gain_s_inv": 6.0,
+        "maximum_speed_rad_s": 2.5,
+        "maximum_slew_rad_s_per_step": 0.1,
+        "id": "neutral_position_gain_6",
+        "mode": "rock",
+        "pose_a": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pose_b": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "conditions": [
+      {
+        "id": "nominal",
+        "motor_effectiveness": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    ],
+    "starts": [
+      {
+        "id": "release_0",
+        "roll_rad": 0.205
+      },
+      {
+        "id": "release_1",
+        "roll_rad": -0.205
+      },
+      {
+        "id": "release_2",
+        "roll_rad": 0.525
+      },
+      {
+        "id": "release_3",
+        "roll_rad": -0.525
+      }
+    ]
+  },
+  "righting_selection": {
+    "minimum_upright_dot": 0.95,
+    "minimum_height_ratio": 0.75,
+    "maximum_angular_speed_rad_s": 0.5,
+    "required_terminal_dwell_steps": 300,
+    "maximum_joint_limit_violation_steps": 0,
+    "shortlist_per_body_condition": 2,
+    "minimum_mean_pose_distance": 0.15
+  },
+  "covered_code_path_risks": [
+    "fresh inward and outward roll velocity",
+    "signed angle and new absolute tilt",
+    "zero brake and neutral position",
+    "joint bounds",
+    "full replay",
+    "feedback command",
+    "ground contact",
+    "group partition"
+  ],
+  "study": "stand_entry_v1",
+  "readback": {
+    "mode": "shared_snapshot",
+    "reference_check": true
+  },
+  "predecessor": {
+    "path": "sdk/discovery/creature_stand_native_result_v2.json",
+    "sha256": "84ae36e59ae87b919083fead1904722b59f1f305eeecba8e7f6af7f64566fc1a"
+  },
+  "decision": {
+    "unit": "One prior paired lead per body, initial magnitude and arm. Two signs by two rate directions per lead.",
+    "exclusions": "No omitted cells. Four fresh starts per arm at the previously failed corner and high tilt remain diagnostic. They cannot enter the denominator of five prior paired leads per arm.",
+    "stop": "Require the complete shared route, then inward and outward in order at the same source. Stop at invalid coverage or a failed launch, containment or replay.",
+    "question": "Can either arm retain the five paired stands for twelve seconds after a 0.025 rad increase and a 0.25 rad/s velocity in either direction?",
+    "alternatives": "Report each lead and both controls, losses and gains. No superiority or equivalence claim.",
+    "screen": "Confirm each arm only when all four starts on a prior paired lead have zero crossings over 7200 solved steps and at least 300 consecutive original terminal support samples each. Keep the prior miss separate.",
+    "next": "Compare the retained geometric reachability screen with confirmed entry states. If there is a gap, move the initial orientation toward side-lying with one new bounded skill. Never claim a handoff from separate episodes.",
+    "budgets": "Eight fresh route worlds of twelve intervals, two independent groups of 24 worlds of 1440 intervals each. Five solves at 600 Hz per interval. No resets or root assistance.",
+    "authority": "Partial standing only. No inversion recovery, loaded handoff, adaptation, transfer or release."
+  },
+  "admission": {
+    "width": 2,
+    "basis": {
+      "path": "sdk/discovery/creature_gate_schedule_result_v1.json",
+      "sha256": "4f474128637bfd9f8cadab89f177685e675f1f2a2e7bd08e1b0bdf558a3d38e8"
+    }
+  },
+  "entry_rule": {
+    "initial_bend": [
+      0.04,
+      -0.08,
+      0.04,
+      -0.08,
+      0.04,
+      -0.08,
+      0.04,
+      -0.08
+    ],
+    "clearance_m": 0.005,
+    "fresh_absolute_roll_rad": [
+      0.205,
+      0.525
+    ],
+    "speed_rad_s": 0.25,
+    "roles": [
+      "route",
+      "inward",
+      "outward"
+    ],
+    "both_signs_and_rates": true,
+    "minimum_terminal_samples": 300,
+    "maximum_joint_crossings": 0,
+    "body_tilt_pairs": 6,
+    "paired_leads": 5,
+    "negative_controls": [
+      [
+        1,
+        1
+      ]
+    ],
+    "maximum_worlds_per_batch": 4,
+    "physical_recovery_established": false
+  },
+  "entry_role": "route"
+}

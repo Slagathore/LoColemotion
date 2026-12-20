@@ -52,6 +52,8 @@ def main():
     parser.add_argument("--full-canary", type=Path, help="Verified same-freeze full-capture owner receipt for compact native execution")
     parser.add_argument("--response-route", type=Path, help="Completed same-freeze response route receipt for closed-loop discovery")
     parser.add_argument("--comparison-route", type=Path, help="Completed same-freeze full comparison route")
+    parser.add_argument("--gate-trial", choices=("a1","b1","b2","a2"),
+                        help="Synthetic scheduling comparison only. Cannot launch physics.")
     args = parser.parse_args()
     contract_path, core, baseline = [p.resolve(strict=True) for p in (args.contract, args.core, args.baseline_core)]
     c = declaration(contract_path)
@@ -64,13 +66,21 @@ def main():
         bound = inherited_bindings(core, baseline)
         bound["source"].update({p.relative_to(ROOT).as_posix(): sha(p) for p in sources})
         return bound
-    folder = evidence / ("sdk2-" + c["campaign_id"].replace("_", "-") + "-" + uuid.uuid4().hex)
+    schedule = comparison.schedule(c)
+    plan = gates(c)
+    require(args.gate_trial is None or (not args.run and schedule is not None), "Invalid synthetic gate request")
+    width = schedule.mode(c,plan,args.run,args.gate_trial) if schedule else 1
+    identity = (schedule.trial_id(args.gate_trial) if args.gate_trial else
+                "sdk2-" + c["campaign_id"].replace("_", "-") + "-" + uuid.uuid4().hex)
+    folder = evidence / identity
     folder.mkdir()
     print(str(folder), flush=True)
     receipt = dict(schema_version="locolemotion_creature_owner_v1", ledger_scope=c["ledger_scope"],
         source_commit=source, source_status=original_status, contract=c, synthetic=not args.run,
         ok=False, physical_launch_requested=False, physical_started=False, safety_controls={},
         **{k: False for k in FLAGS})
+    if schedule:
+        receipt["admission"] = dict(trial=args.gate_trial,width=width)
     create = jobs.api("CreateMutexW", [C.c_void_p, W.BOOL, W.LPCWSTR], W.HANDLE)
     release = jobs.api("ReleaseMutex", [W.HANDLE])
     handle = jobs.checked(create(None, False, r"Global\SporeSpore.Locomotion.PhysicalConformance.Serial.v1"))
@@ -111,7 +121,8 @@ def main():
             SPORESPORE_LOCOMOTION_LIBRARY=str(baseline), PYTHONIOENCODING="utf-8",
             OPENBLAS_NUM_THREADS="1", OMP_NUM_THREADS="1", MKL_NUM_THREADS="1")
         batch_env = dict(env, QUADRUPED_TEST_CORE=str(core), SPORESPORE_LOCOMOTION_LIBRARY=str(core))
-        for index, (name, module, count) in enumerate(gates(c)):
+        def run_gate(index):
+            name, module, count = plan[index]
             print(json.dumps(dict(stage=name, controls=count)), flush=True)
             artifacts = folder / (name + "-artifacts")
             artifacts.mkdir()
@@ -119,7 +130,14 @@ def main():
             invoke([sys.executable, "-B", "-m", "unittest", "-v", module], target, 900,
                    dict(env if index < 3 else batch_env, EXPLORER_TEST_OUTPUT=str(artifacts)))
             verify_tests(target, count)
-            receipt["safety_controls"][name] = count
+        if schedule:
+            timer = time.monotonic()
+            schedule.execute(plan,run_gate,receipt["safety_controls"],width)
+            receipt["gate_wall_s"] = time.monotonic()-timer
+        else:
+            for index, (name, _, count) in enumerate(plan):
+                run_gate(index)
+                receipt["safety_controls"][name] = count
         command = [sys.executable, "-B", str(HERE / "creature_native.py"),
                    "--contract", str(contract_path), "--core", str(core)]
         invoke([*command, "--check-only"], folder / "runtime-gate", 240, batch_env)

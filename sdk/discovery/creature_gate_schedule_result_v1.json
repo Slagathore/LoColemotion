@@ -1,0 +1,465 @@
+{
+  "schema_version": "locolemotion_synthetic_admission_result_v1",
+  "date": "2026-12-20",
+  "ledger_scope": {
+    "subsystem": "runtime",
+    "engine_scope": "mujoco_warp",
+    "authority_mode": "synthetic_development",
+    "question_class": "development"
+  },
+  "source_parent_commit": "521e6588b9790369bd89772e63cb16bdcf8ba077",
+  "prospective_tree": "3f81aff14215b6642b0c23c8494b2b5468678f86",
+  "plan": {
+    "path": "sdk/discovery/creature_gate_schedule_v1.json",
+    "sha256": "5922c5be35a8ee0292ba47a019ea9699bc0a35dba8a83d21ad85048e64a0c114"
+  },
+  "implementation": [
+    {
+      "path": "sdk/discovery/creature_gate_schedule.py",
+      "sha256": "52037480efd96927fb18d8f0e61b4653de26835a96c127351de2b017ebdc4140"
+    },
+    {
+      "path": "sdk/discovery/test_creature_gate_schedule.py",
+      "sha256": "d6e6440b44c8f779bcef7da6abe09ff260f9635c330003e38d9d9c0bdfa155b9"
+    },
+    {
+      "path": "sdk/discovery/creature_comparison.py",
+      "sha256": "ef69cd525ca233350e4722df3b9da10846bee5a63697e476bcadf5d07b49e88f"
+    },
+    {
+      "path": "sdk/discovery/run_creature_native.py",
+      "sha256": "cb1e103af7a1d2c1fcc6207e540555fb49c200a6597ed538d9218d806c2f2c05"
+    },
+    {
+      "path": "sdk/discovery/creature_native.py",
+      "sha256": "c33e42c7e9a593164045fa99399c75d86ad13b56c6c6873c585cfba4967aa320"
+    },
+    {
+      "path": "sdk/discovery/run_contact_sequence_native_v2.py",
+      "sha256": "d7ea038ebf5031cfbe107b78d856f9ff8903dde73be2c074f23625c0e1cd0ad6"
+    },
+    {
+      "path": "sdk/discovery/contained_stage_owner_v2.py",
+      "sha256": "3b5081db40a1f2187470eaa9893b153824e9dc41fc8a1189bb88ff815f773590"
+    },
+    {
+      "path": "sdk/discovery/run_residual_native.py",
+      "sha256": "dff4a72b0a7702d250f600dbd17419edf1c48673a5be6eba6ac66c523415c288"
+    },
+    {
+      "path": "sdk/discovery/creature_batch.py",
+      "sha256": "998accf64d129ac289d00a3d3eba7624b6a46ebdef3904b5b3a6198bd732e316"
+    },
+    {
+      "path": "sdk/discovery/test_creature_batch.py",
+      "sha256": "68c1d464e8781667f601c1139ff4ab4ca5ece63665c6af7ba69fbb081b98d8f4"
+    },
+    {
+      "path": "sdk/discovery/test_actuation_measurement.py",
+      "sha256": "87bd53a3862649a526e66e4d44a1ddcc082bab69fd13eae7d343fb6cc5a1dfaf"
+    },
+    {
+      "path": "sdk/discovery/test_gpu_quadruped_probe.py",
+      "sha256": "6b407e3ad9b786120c9e119d0ff3e49b23dba4e0f29a4cac9e2d7127e2178a5c"
+    },
+    {
+      "path": "sdk/discovery/test_portable_search.py",
+      "sha256": "f8a8bd4ca897f4bb6e569f2100433328a38f0a3da4ccd847dd202f61af5411fa"
+    },
+    {
+      "path": "sdk/discovery/test_portable_batch.py",
+      "sha256": "ff633c01106ad6c33850deac83fb071fb1fbe7fe18f40fa5077cb1cf56584fe2"
+    },
+    {
+      "path": "sdk/discovery/test_gpu_batch_execution.py",
+      "sha256": "d227fc8ec229cf05cc8758fa74fa14bfa997a9b12be657d22f458c130b7760a9"
+    },
+    {
+      "path": "sdk/discovery/test_motor_effectiveness_task.py",
+      "sha256": "3ab5f08661f5e6a7a7ac02e0c706b0bfd380eaa8eff3c57ae8ed24029feb2998"
+    },
+    {
+      "path": "sdk/discovery/test_gpu_motor_effectiveness.py",
+      "sha256": "f570f86acb31fa190446f8b630e6eed24d47e85eab6ff3e1364e7470a33c29dd"
+    },
+    {
+      "path": "sdk/discovery/test_contained_stage_owner_v2.py",
+      "sha256": "4e2d55e85f9414610b48931b4e5fdb60bda2f3a588ec820476fba69e5c1e9d41"
+    },
+    {
+      "path": "sdk/discovery/test_contact_sequence_containment_v2.py",
+      "sha256": "fafcccd3dae26b6e8f71a853fb7c7db9c1d61672b1492b78540bd1f3cf3c8b09"
+    },
+    {
+      "path": "sdk/discovery/test_creature_native.py",
+      "sha256": "1e068ce75fdab1e7e55aa11f43d804bc984cde83fd93df6f8832049b7be287a4"
+    }
+  ],
+  "fixture": {
+    "path": "sdk/discovery/creature_stand_entry_inward_v1.json",
+    "sha256": "b643cf0bc0b8269d37072f038c031db945e88a989501eb705457d5ffbc09fe9e",
+    "byte_length": 10133
+  },
+  "intervention": "Only the shared test prefix can overlap in groups of at most two. The lifecycle, containment, specialized suites and runtime preflight run alone.",
+  "safety": "Fresh contained processes and output folders under the operation mutex. No skipped tests, cached output, control changes or physical overlap.",
+  "controls": [
+    [
+      "measurement",
+      "test_actuation_measurement",
+      7
+    ],
+    [
+      "quadruped",
+      "test_gpu_quadruped_probe",
+      10
+    ],
+    [
+      "portable",
+      "test_portable_search",
+      11
+    ],
+    [
+      "host-batch",
+      "test_portable_batch",
+      7
+    ],
+    [
+      "graph-execution",
+      "test_gpu_batch_execution",
+      7
+    ],
+    [
+      "motor-task",
+      "test_motor_effectiveness_task",
+      7
+    ],
+    [
+      "motor-route",
+      "test_gpu_motor_effectiveness",
+      5
+    ],
+    [
+      "stage-lifecycle",
+      "test_contained_stage_owner_v2",
+      17
+    ],
+    [
+      "containment",
+      "test_contact_sequence_containment_v2",
+      1
+    ],
+    [
+      "provider",
+      "adaptation_provider.test_conformance",
+      2
+    ],
+    [
+      "creature-controller",
+      "test_creature_batch",
+      14
+    ],
+    [
+      "creature-native",
+      "test_creature_native",
+      22
+    ]
+  ],
+  "owners": {
+    "a1": {
+      "archive_relative_path": "sdk2-development-admission-a1-v1",
+      "owner_receipt": {
+        "path": "receipt.json",
+        "sha256": "68a8b7292424041d8a77ab7130d169d821d379de796e6dd7c348d5e4d93b8c85",
+        "byte_length": 1106612
+      },
+      "gate_receipt": {
+        "path": "gate-receipt.json",
+        "sha256": "33170fafe836d37c9a034c8a9bac510e849d80d0bcae3ea7e953d53ce6b6099c",
+        "byte_length": 28628
+      },
+      "declaration": {
+        "path": "declaration.json",
+        "sha256": "262e13f80d81c2c5b4fdca5034d8272a31e3401de5f4a218ed3f2bc4648fbe59",
+        "byte_length": 518334
+      },
+      "controls_passed": 168,
+      "controls": {
+        "measurement": 7,
+        "quadruped": 10,
+        "portable": 11,
+        "host-batch": 7,
+        "graph-execution": 7,
+        "motor-task": 7,
+        "motor-route": 5,
+        "stage-lifecycle": 17,
+        "containment": 1,
+        "provider": 2,
+        "creature-controller": 14,
+        "creature-native": 22,
+        "creature-readback": 12,
+        "creature-righting": 12,
+        "comparison": 11,
+        "entry-stand": 12,
+        "synthetic-schedule": 11
+      },
+      "planned": 24,
+      "shapes": 3,
+      "batches": 6,
+      "artifacts_verified": 2282,
+      "artifact_bytes": 212998213,
+      "source_snapshots_verified": 97,
+      "source_bindings_verified": 1346,
+      "runtime_bindings_verified": 1359,
+      "cleanup_reports_verified": 18,
+      "owner_wall_s": 93.73400000000038,
+      "suite_names_and_tests_sha256": "9888be06f148fde24648020d572df4ed6a7140e487c86bdebcfe70be20caba5a",
+      "ordered_test_count": 168,
+      "controls_and_environment_sha256": "4d3327664499d6370f102ded5f12125846f531c55020b17f7b6d5bbcfefb73ad",
+      "preflight_sha256": "7074fa1d2fdb74da086786dc99fd2fa179ddbe5e0e8867a1ff51d9212f1086f5",
+      "sources_sha256": "9c9038d8d253676ab95a4c2bb0381cda167e0a41c6605d34081c18410ad6b940",
+      "bindings_sha256": "0e815433fbd615509efc09a74723a21afc3ad4ce1e53647e662cce315bf953a9"
+    },
+    "b1": {
+      "archive_relative_path": "sdk2-development-admission-b1-v1",
+      "owner_receipt": {
+        "path": "receipt.json",
+        "sha256": "e029e3e86adfdf061359e3045462914caa3483211a93c4e9666efcd5d30899e9",
+        "byte_length": 1106601
+      },
+      "gate_receipt": {
+        "path": "gate-receipt.json",
+        "sha256": "3e483dbe4189270291649f4f2231a89aaccfc407cea8a5087ab8b2b6cdfa2501",
+        "byte_length": 28628
+      },
+      "declaration": {
+        "path": "declaration.json",
+        "sha256": "3493f78597a21194ab7b16e389a3214e129ddb95661db695ffdd61cfb2fb8f27",
+        "byte_length": 518334
+      },
+      "controls_passed": 168,
+      "controls": {
+        "measurement": 7,
+        "quadruped": 10,
+        "portable": 11,
+        "host-batch": 7,
+        "graph-execution": 7,
+        "motor-task": 7,
+        "motor-route": 5,
+        "stage-lifecycle": 17,
+        "containment": 1,
+        "provider": 2,
+        "creature-controller": 14,
+        "creature-native": 22,
+        "creature-readback": 12,
+        "creature-righting": 12,
+        "comparison": 11,
+        "entry-stand": 12,
+        "synthetic-schedule": 11
+      },
+      "planned": 24,
+      "shapes": 3,
+      "batches": 6,
+      "artifacts_verified": 2282,
+      "artifact_bytes": 212998366,
+      "source_snapshots_verified": 97,
+      "source_bindings_verified": 1346,
+      "runtime_bindings_verified": 1359,
+      "cleanup_reports_verified": 18,
+      "owner_wall_s": 65.75,
+      "suite_names_and_tests_sha256": "9888be06f148fde24648020d572df4ed6a7140e487c86bdebcfe70be20caba5a",
+      "ordered_test_count": 168,
+      "controls_and_environment_sha256": "4d3327664499d6370f102ded5f12125846f531c55020b17f7b6d5bbcfefb73ad",
+      "preflight_sha256": "7074fa1d2fdb74da086786dc99fd2fa179ddbe5e0e8867a1ff51d9212f1086f5",
+      "sources_sha256": "9c9038d8d253676ab95a4c2bb0381cda167e0a41c6605d34081c18410ad6b940",
+      "bindings_sha256": "0e815433fbd615509efc09a74723a21afc3ad4ce1e53647e662cce315bf953a9"
+    },
+    "b2": {
+      "archive_relative_path": "sdk2-development-admission-b2-v1",
+      "owner_receipt": {
+        "path": "receipt.json",
+        "sha256": "d14e5e79dc9ba53afec13c4728904736c136b682e3cbb34e899081514e1d2100",
+        "byte_length": 1106601
+      },
+      "gate_receipt": {
+        "path": "gate-receipt.json",
+        "sha256": "cd2e79b70c1be4d290a30fc40d08f8d4c039e099b8221a21c2094c0f5e5e3d46",
+        "byte_length": 28628
+      },
+      "declaration": {
+        "path": "declaration.json",
+        "sha256": "4269e02835ba445bd29795c13b20331b4f227f4af581f8111f31396c49e0f378",
+        "byte_length": 518334
+      },
+      "controls_passed": 168,
+      "controls": {
+        "measurement": 7,
+        "quadruped": 10,
+        "portable": 11,
+        "host-batch": 7,
+        "graph-execution": 7,
+        "motor-task": 7,
+        "motor-route": 5,
+        "stage-lifecycle": 17,
+        "containment": 1,
+        "provider": 2,
+        "creature-controller": 14,
+        "creature-native": 22,
+        "creature-readback": 12,
+        "creature-righting": 12,
+        "comparison": 11,
+        "entry-stand": 12,
+        "synthetic-schedule": 11
+      },
+      "planned": 24,
+      "shapes": 3,
+      "batches": 6,
+      "artifacts_verified": 2282,
+      "artifact_bytes": 212997998,
+      "source_snapshots_verified": 97,
+      "source_bindings_verified": 1346,
+      "runtime_bindings_verified": 1359,
+      "cleanup_reports_verified": 18,
+      "owner_wall_s": 65.54700000000048,
+      "suite_names_and_tests_sha256": "9888be06f148fde24648020d572df4ed6a7140e487c86bdebcfe70be20caba5a",
+      "ordered_test_count": 168,
+      "controls_and_environment_sha256": "4d3327664499d6370f102ded5f12125846f531c55020b17f7b6d5bbcfefb73ad",
+      "preflight_sha256": "7074fa1d2fdb74da086786dc99fd2fa179ddbe5e0e8867a1ff51d9212f1086f5",
+      "sources_sha256": "9c9038d8d253676ab95a4c2bb0381cda167e0a41c6605d34081c18410ad6b940",
+      "bindings_sha256": "0e815433fbd615509efc09a74723a21afc3ad4ce1e53647e662cce315bf953a9"
+    },
+    "a2": {
+      "archive_relative_path": "sdk2-development-admission-a2-v1",
+      "owner_receipt": {
+        "path": "receipt.json",
+        "sha256": "919ce6b61164b0d655440767c79dc5305a6b260ac91c7423f32fae5269f9fc45",
+        "byte_length": 1106612
+      },
+      "gate_receipt": {
+        "path": "gate-receipt.json",
+        "sha256": "a3b2904d9469e834d4c51815e068f27b9867dd9d4d6d64985c19d098d36d9892",
+        "byte_length": 28628
+      },
+      "declaration": {
+        "path": "declaration.json",
+        "sha256": "7b2eedb329d73bf6f6afefa120e4c2ec582ddeda2a539ecaf0955ab05192bb29",
+        "byte_length": 518334
+      },
+      "controls_passed": 168,
+      "controls": {
+        "measurement": 7,
+        "quadruped": 10,
+        "portable": 11,
+        "host-batch": 7,
+        "graph-execution": 7,
+        "motor-task": 7,
+        "motor-route": 5,
+        "stage-lifecycle": 17,
+        "containment": 1,
+        "provider": 2,
+        "creature-controller": 14,
+        "creature-native": 22,
+        "creature-readback": 12,
+        "creature-righting": 12,
+        "comparison": 11,
+        "entry-stand": 12,
+        "synthetic-schedule": 11
+      },
+      "planned": 24,
+      "shapes": 3,
+      "batches": 6,
+      "artifacts_verified": 2282,
+      "artifact_bytes": 212998207,
+      "source_snapshots_verified": 97,
+      "source_bindings_verified": 1346,
+      "runtime_bindings_verified": 1359,
+      "cleanup_reports_verified": 18,
+      "owner_wall_s": 92.0630000000001,
+      "suite_names_and_tests_sha256": "9888be06f148fde24648020d572df4ed6a7140e487c86bdebcfe70be20caba5a",
+      "ordered_test_count": 168,
+      "controls_and_environment_sha256": "4d3327664499d6370f102ded5f12125846f531c55020b17f7b6d5bbcfefb73ad",
+      "preflight_sha256": "7074fa1d2fdb74da086786dc99fd2fa179ddbe5e0e8867a1ff51d9212f1086f5",
+      "sources_sha256": "9c9038d8d253676ab95a4c2bb0381cda167e0a41c6605d34081c18410ad6b940",
+      "bindings_sha256": "0e815433fbd615509efc09a74723a21afc3ad4ce1e53647e662cce315bf953a9"
+    }
+  },
+  "measurements": {
+    "a1": {
+      "width": 1,
+      "owner": 93.73400000000038,
+      "gate": 89.79600000000028,
+      "complete": true,
+      "fingerprint": "7a07bedcbdad5221056cdf7ad74c2fdeaa8c5047afa0867f360d5212bff6b397"
+    },
+    "b1": {
+      "width": 2,
+      "owner": 65.75,
+      "gate": 61.90600000000086,
+      "complete": true,
+      "fingerprint": "7a07bedcbdad5221056cdf7ad74c2fdeaa8c5047afa0867f360d5212bff6b397"
+    },
+    "b2": {
+      "width": 2,
+      "owner": 65.54700000000048,
+      "gate": 61.625,
+      "complete": true,
+      "fingerprint": "7a07bedcbdad5221056cdf7ad74c2fdeaa8c5047afa0867f360d5212bff6b397"
+    },
+    "a2": {
+      "width": 1,
+      "owner": 92.0630000000001,
+      "gate": 88.23499999999876,
+      "complete": true,
+      "fingerprint": "7a07bedcbdad5221056cdf7ad74c2fdeaa8c5047afa0867f360d5212bff6b397"
+    }
+  },
+  "decision": {
+    "signal": true,
+    "paired_reductions": [
+      {
+        "owner": 0.2985469520131464,
+        "gate": 0.310592899460993
+      },
+      {
+        "owner": 0.2880201601077479,
+        "gate": 0.30158100527000775
+      }
+    ],
+    "physical_acceptance_authority": false,
+    "release_authority": false
+  },
+  "eligible": true,
+  "checks_complete": true,
+  "unresolved_errors": [],
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "training_data_authority": false,
+  "physical_acceptance_authority": false,
+  "release_authority": false,
+  "automatic_adoption": false,
+  "limits": "Four complete synthetic admissions on the same host, binaries, source tree and fixture. No evidence of a worker or motion gain. No claim across other machines or gate versions.",
+  "independent_reconstruction": {
+    "archive_relative_path": "sdk2-admission-recount-verification-0613616cae8a4872bc1528f93cd6baef",
+    "receipt": {
+      "path": "receipt.json",
+      "sha256": "8b71c7fd1566ebdd29bad24e5f4638ed517810d29c07be11985065e05cb9abe3",
+      "byte_length": 1480
+    },
+    "stdout": {
+      "byte_length": 12257,
+      "path": "stdout.log",
+      "sha256": "f1089f4f07fc8ef2af6bb3ec84de21470cf97cfafd98cb413f1fac8ae3e5fd19"
+    },
+    "stderr": {
+      "byte_length": 0,
+      "path": "stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "invocation": {
+      "byte_length": 13855,
+      "path": "invocation.json",
+      "sha256": "9ae689510fd54d2f40c5599c9844ed4a8db53aa915dd8cc71879f7e18362b3f4"
+    },
+    "wall_s": 9.673769099999845,
+    "source_commit": "521e6588b9790369bd89772e63cb16bdcf8ba077"
+  }
+}

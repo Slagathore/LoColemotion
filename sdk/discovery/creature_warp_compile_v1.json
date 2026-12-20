@@ -1,0 +1,69 @@
+{
+  "schema_version": "locolemotion_warp_compiler_comparison_v1",
+  "ledger_scope": {
+    "subsystem": "runtime",
+    "engine_scope": "mujoco_warp",
+    "authority_mode": "zero_world_development",
+    "question_class": "development"
+  },
+  "id": "sdk2-warp-sensor-compile-v1",
+  "mode_order": [
+    "NOT_GUARANTEED",
+    "RUN_TO_RUN"
+  ],
+  "device": "cuda:0",
+  "modules": [
+    "mujoco_warp._src.sensor"
+  ],
+  "packages": {
+    "warp-lang": "1.16.0",
+    "mujoco": "3.11.0",
+    "mujoco-warp": "3.11.0"
+  },
+  "interpreter": "21bb438c0d4a6f1f164b9a646f6ee000340185e5871180aec06db8d3f07c0082",
+  "package_files": {
+    "mujoco_warp/_src/sensor.py": "921230eb341cb3056cded2c2f0b3c3afd42cbe9cd76ff2cae82d1c7e6b4be779",
+    "mujoco_warp/_src/types.py": "712e76f495d3dedcb45acc7c248e226f56144b5fef5d9841d5e04d279fa7fd4f",
+    "warp/config.py": "f0cade7c3899cdd63cdfbd6d19b8336f170e59d560de9e454e64932b2ca292b6",
+    "warp/_src/context.py": "1ef32ace4bb46fffda232f8a099fa36945a14b671e1c0774f1286de89a37ba90",
+    "warp/_src/codegen.py": "33e17ff9aa0b6ae8764dba199dc6a5af661b6a0a960f8dcd168cef82f3f44e86",
+    "mujoco_warp-3.11.0.dist-info/METADATA": "f2bc4dbb0e5cba107218ff3fa314bcefb567f9be12420cf33aca00a726911200",
+    "warp_lang-1.16.0.dist-info/METADATA": "3648264c8f25472fbf2506789077b92511b4e60e497b098ac4eca8aa84c190eb"
+  },
+  "question": "After first-contact disagreement in both baseline and candidate, does the installed sensor module compile with globally repeatable Warp reductions on this GPU?",
+  "design": "Compare a fresh default compile against a separate run-to-run compile. Set the global option before the engine import, read back the module option, and force compilation using ordinary Warp module loading. The sensor module contains mixed reductions on a shared output. No models, kernels launched by the experiment, physics state or dynamics.",
+  "control": "Require a working default compile in the same interpreter, engine, device and source. Use an empty independent cache per process. Stop on any unsuccessful gate or missing binding. Retain compiler refusals with stage and original diagnostics.",
+  "decision": "Only a successful default compile followed by a recognized mixed-reduction error on the second compile isolates this compatibility barrier. Two successes warrant a separate native repeatability probe. Other cases are inconclusive. Neither arm tests trajectory identity.",
+  "timeout_s": 600,
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "physical_acceptance_authority": false,
+  "training_data_authority": false,
+  "release_authority": false,
+  "engine_modified": false,
+  "controls": 8,
+  "entrypoint": "sdk/discovery/creature_warp_compile.py",
+  "prerequisite": "sdk/discovery/creature_packed_readback_native_result_v2.json",
+  "scope": "Compiler compatibility only. Independent child jobs, clean source, same pinned binaries, operation mutex, fresh cache per arm, full logs. Preserve and report all failures.",
+  "source_refs": [
+    "https://github.com/NVIDIA/warp/blob/v1.16.0/docs/user_guide/execution_and_performance/deterministic_execution.rst",
+    "https://github.com/google-deepmind/mujoco_warp/issues/562"
+  ],
+  "source_pins": [
+    {
+      "path": "sdk/discovery/creature_warp_compile.py",
+      "sha256": "c85a977a762d35ee7eed7300d7e95691eb1b7717e8bf1f3ff10dce6dbd6b3744",
+      "byte_length": 9206
+    },
+    {
+      "path": "sdk/discovery/test_creature_warp_compile.py",
+      "sha256": "2b3690f03cd2e52577caf50d550b2a76b787bf0ddf2b711af64755f1781280f4",
+      "byte_length": 2785
+    },
+    {
+      "path": "sdk/discovery/creature_packed_readback_native_result_v2.json",
+      "sha256": "4c326e159bf90973e2af9dccea555adca7fbb63c78c6661370ed3567c33ebe28",
+      "byte_length": 108373
+    }
+  ]
+}
