@@ -50,6 +50,9 @@ def distal_settings(ghost):
 
 
 def check_contract(c):
+    if c.get("study")=="pulse_return_v1":
+        from creature_pulse_return import check_schedule
+        return check_schedule(c)
     if c.get("study") in ("distal_loading_v1","wider_repeat_v1"):
         plan=read(DISTAL_PLAN)
         basis=read(DISTAL_BASIS)
@@ -240,6 +243,9 @@ def validate_route(folder, receipt):
     c = receipt["contract"]
     root = Path(folder).resolve(strict=True)
     route = ROUTE
+    if c.get("study")=="pulse_return_v1":
+        from creature_pulse_return import ROUTE as pulse
+        route=Path(pulse).stem
     if c.get("study")=="distal_loading_v1":
         route=read(DISTAL_PLAN)["route"]
     elif c.get("study")=="wider_repeat_v1":

@@ -3996,3 +3996,22 @@ keeps the native clocks and measurement limits of the Rapier and Jolt paths.
 Report an unobserved motor load explicitly, even if the configured command
 matches. These references inform the instrumentation. No external assets
 or training inputs enter the comparison.
+
+## Sampling and feedback observations - 2026-12-20
+
+Algorithm 4 in [MuJoCo MPC](https://arxiv.org/abs/2212.00541)
+motivates the [control point trial](../../sdk/discovery/creature_control_points_v1.json).
+Here the comparison isolates one update of the sampling center.
+Both arms start with the same paired programs and use independent
+fresh trajectories. This is an offline experiment. No upstream
+implementation, models or controller weights enter the build.
+
+Keep [split steps](https://mujoco.readthedocs.io/en/stable/programming/simulation.html)
+and [contact force](https://mujoco.readthedocs.io/en/stable/APIreference/APIfunctions.html#mj-contactforce)
+aligned with the solve that produced each reaction. On the other
+hosts, retain the distinction between [Rapier rigid body observations](https://rapier.rs/docs/user_guides/rust/rigid_bodies/),
+[Godot body contact callbacks](https://docs.godotengine.org/en/4.7/classes/class_physicsdirectbodystate3d.html)
+and [hinge settings](https://docs.godotengine.org/en/4.7/classes/class_hingejoint3d.html).
+A configured ceiling cannot establish delivered effort.
+The [feedback comparison](../../sdk/discovery/creature_feedback_v1.json)
+binds each adapter and preserves unknown fields explicitly.

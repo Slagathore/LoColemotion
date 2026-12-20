@@ -254,7 +254,7 @@ def initial_arrays(creatures, c):
 
 
 def controller_types(c):
-    if c.get("study")=="first_stance_v1":
+    if c.get("study") in ("first_stance_v1","pulse_return_v1"):
         study=comparison.lane(c)
         return study.Batch,study.Cell
     if c.get("study") in ("gait_schedule_v1","gait_transfer_v1"):
@@ -764,7 +764,7 @@ class StreamValidator:
 
 def audit(folder, c, core_path, *, synthetic=False, verified_batches=None):
     require(verified_batches is None or (not synthetic and
-            c.get("study") in ("selector_schedule_v1","distal_loading_v1","wider_repeat_v1")
+            c.get("study") in ("selector_schedule_v1","distal_loading_v1","wider_repeat_v1","pulse_return_v1")
             and c["batch_partition"] == "body_shape" and c["post_worker"]["width"] == 2),
             "Transferred reports outside the declared replay lane")
     if c["batch_partition"] == "single":

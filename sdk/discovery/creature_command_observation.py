@@ -99,10 +99,10 @@ def ground(row,bodies,geom_body):
     return sorted(hit)
 
 
-def native_mujoco(m,packet,mark):
+def native_mujoco(m,packet,mark,count=8):
     samples=m["samples"]
     updates=m["updates"]
-    require(len(updates)==40 and m["version"]=="3.11.0" and m["dt"]==1/600
+    require(len(updates)==5*count and m["version"]=="3.11.0" and m["dt"]==1/600
             and len(m["bodies"])==len(m["geom_body"])==10 and m["geom_body"]==list(range(10)),
             "CPU clock or geometry")
     spec=packet["morphology"]["morphology_spec"]
@@ -114,8 +114,9 @@ def native_mujoco(m,packet,mark):
          "motor_configuration",0)
     result=[];ratios=[]
     prior=None
+    cpu_clock=0.
     for t,row in enumerate(samples):
-        require(abs(row["time_s"]-t/120)<1e-13 and row["warnings"] and not any(row["warnings"]),
+        require((abs(row["time_s"]-t/120)<1e-13 if count==8 else row["time_s"]==cpu_clock) and row["warnings"] and not any(row["warnings"]),
                 "CPU boundary clock or warning")
         q=vec(row["qpos"],15);v=vec(row["qvel"],14)
         if prior:
@@ -127,11 +128,12 @@ def native_mujoco(m,packet,mark):
         require(len(poses)==len(row["segments"])==9 and poses["torso"]["p"]==canonical(q[:3]),"CPU body join")
         contacts=ground(row,m["bodies"],m["geom_body"])
         result.append(dict(segments=poses,angle=q[7:],rate=v[6:],ground=contacts,command=None))
-        if t==8:
+        if t==count:
             break
         group=updates[t*5:(t+1)*5]
         for step,r in enumerate(group,t*5+1):
-            require(r["step"]==step and abs(r["time_s"]-step/600)<1e-13 and
+            cpu_clock+=m["dt"]
+            require(r["step"]==step and (abs(r["time_s"]-step/600)<1e-13 if count==8 else r["time_s"]==cpu_clock) and
                     r["before_qpos"]==q and r["before_qvel"]==v and r["warnings"] and
                     not any(r["warnings"]),"Unjoined CPU update")
             new=ground(r,m["bodies"],m["geom_body"])
@@ -148,10 +150,10 @@ def native_mujoco(m,packet,mark):
                 mark(joints[i][0]<=q[i+7]<=joints[i][1],"angle",step,i)
             prior=r
         result[-1]["command"]=group[0]["ctrl"]
-    return result,dict(channel="All 40 solved actuator forces and joint sensors",observed=320,peak_fraction=max(ratios))
+    return result,dict(channel=f"All {5*count} solved actuator forces and joint sensors",observed=len(ratios),peak_fraction=max(ratios))
 
-def native_rapier(m,packet,mark):
-    require(len(m["updates"])==8 and m["descriptor_sha256"]==packet["descriptor_sha256"],"Rapier identity")
+def native_rapier(m,packet,mark,count=8):
+    require(len(m["updates"])==count and m["descriptor_sha256"]==packet["descriptor_sha256"],"Rapier identity")
     spec=packet["morphology"]["morphology_spec"]
     joints=spec["joints"]
     dt=rounded(1/120)
@@ -197,12 +199,12 @@ def native_rapier(m,packet,mark):
         if t:
             mark(m["updates"][t-1]==dict(applications=8,impulse_violations=0),"solver_application",t)
             result[t-1]["command"]=applied
-    return result,dict(channel="Last solver substep motor impulse only",observed=64,peak_fraction=max(ratios),
+    return result,dict(channel="Last solver substep motor impulse only",observed=len(ratios),peak_fraction=max(ratios),
         peak_authored_share=max(authored),configured_outer_delta_nms=configured,
         all_substep_impulses_observed=False)
 
 
-def native_godot(m,packet,mark):
+def native_godot(m,packet,mark,count=8):
     from creature_host_numbers import VERSION
     require(m["version"]==VERSION and m["backend"],"Godot runtime identity")
     mark(m["gravity"]==9.8,"settings",0)
@@ -239,14 +241,15 @@ def native_godot(m,packet,mark):
     return result,dict(channel="Configured motor impulse only",observed=0,peak_fraction=None,
                        configured_outer_delta_nms=configured,measured_impulse_available=False)
 
-def assess_one(m,packet):
+def assess_one(m,packet,*,count=8):
     """Return the unfiltered samples and every failed predicate, in native units."""
     finite(m)
-    host=packet["host"];steps=40 if host=="mujoco" else 8
+    require(type(count) is int and count in (8,18,1440),"Unknown observation protocol")
+    host=packet["host"];steps=5*count if host=="mujoco" else count
     require(host in HOSTS and m["engine"]==host and m["worlds"]==1 and m["name"]==packet["name"] and
             m["cell_id"]==packet["cell_id"] and m["native_steps"]==steps and
             m["contact_stage"]==STAGES[HOSTS.index(host)] and
-            [r["tick"] for r in m["samples"]]==list(range(9)),"Route population or stage")
+            [r["tick"] for r in m["samples"]]==list(range(count+1)),"Route population or stage")
     failures={}
     def mark(value,field,tick,index=None):
         if value:
@@ -255,13 +258,13 @@ def assess_one(m,packet):
     start=reference(packet)
     spec=packet["morphology"]["morphology_spec"]
     survey=(native_mujoco,native_rapier,native_godot)[HOSTS.index(host)]
-    samples,load=survey(m,packet,mark)
+    samples,load=survey(m,packet,mark,count)
     initial=samples[0]
     tol=1e-6 if host!="mujoco" else 1e-12
     worst=0.;margin=math.inf;motion=[];support=[]
     for tick,r in enumerate(samples):
         require(set(r["segments"])==set(start) and set(r["ground"])<=set(start),"Body identity")
-        if tick<8:
+        if tick<count:
             vec(r["command"],8)
         for i,(j,a) in enumerate(zip(spec["joints"],vec(r["angle"],8),strict=True)):
             b=min(a-j["lower_limit_rad"],j["upper_limit_rad"]-a)
@@ -280,11 +283,11 @@ def assess_one(m,packet):
             mark(error<=tol,"initial_"+field,0,name)
             worst=max(worst,error)
     mark(all(abs(x)<=tol for x in initial["angle"]+initial["rate"]),"initial_joints",0)
-    mark(max(motion)>0,"no_joint_response",8)
+    mark(max(motion)>0,"no_joint_response",count)
     return samples,dict(cell_id=m["cell_id"],host=host,body=m["name"],complete=True,eligible=not failures,
             failed=failures,failure_clock=("1-based solve for control, force and angle, boundary otherwise"
                     if host=="mujoco" else "boundary with initial sample 0"),
-            boundaries=9,native_steps=steps,contact_stage=m["contact_stage"],
+            boundaries=count+1,native_steps=steps,contact_stage=m["contact_stage"],
             initial_max_component_error=worst,min_boundary_joint_margin_rad=margin,
             max_boundary_joint_change_rad=max(motion),first_ground_tick=min(support,default=None),
             first_motion_tick=next((i+1 for i,z in enumerate(motion) if z>0),None),

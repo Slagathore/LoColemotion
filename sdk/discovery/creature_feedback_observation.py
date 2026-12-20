@@ -1,0 +1,337 @@
+"""Grade complete native histories at the observed cadence. No synthetic effort."""
+
+from itertools import combinations
+import hashlib
+import json
+import math
+
+from creature_batch import require
+from creature_command_observation import assess_one, ground, quaternion, match64, HOSTS, bits
+from creature_command_packet import encode
+from creature_feedback_session import feedback, read_request, reply_bytes
+
+
+def observe(m, views):
+    if m["engine"] == "mujoco":
+        for update in m["updates"]:
+            x, y, z, w, i, j, k = update["qpos"][:7]
+            quaternion([i, j, k, w])
+            contacts = ground(update, m["bodies"], m["geom_body"])
+            require(all(0 in c["geom"] for c in update["contacts"]), "Unexpected CPU non-floor contact")
+            yield z, i * i + j * j, contacts, any(f != 0 for f in update["actuator_force_nm"])
+    else:
+        rap = m["engine"] == "rapier_parry"
+        for t, v in enumerate(views[1:], 1):
+            torso = v["segments"]["torso"]
+            i, j, k, w = torso["q"]
+            effort = any(z["impulse"] != 0 for z in m["samples"][t]["motors"]) if rap else None
+            yield torso["p"][1], i * i + k * k, v["ground"], effort
+
+
+def screen(m, views, controls, threshold, route):
+    engine = m["engine"]
+    n = len(controls)
+    require(n == (18 if route else 1440) and len(views) == n + 1, "Wrong feedback horizon")
+    hz = 600 if engine == "mujoco" else 120
+    # Missing effort on Jolt stays unknown even if a different predicate fails.
+    result = dict(
+        minimum_height_m=math.inf,
+        maximum_tilt_rad=0.0,
+        torso_contact_steps=0,
+        ground_contact_steps=0,
+        nonzero_force_steps=None if engine == "godot_jolt" else 0,
+        safe_no_actuation_steps=0,
+    )
+    first = {}
+    evidence = {}
+    partial = []
+    for tick, c in enumerate(controls):
+        res = c["command"]["resolution"]
+        if res["safe_no_actuation"]:
+            result["safe_no_actuation_steps"] += 1
+            first.setdefault("safe_no_actuation", [tick, 120])
+    samples = 0
+    for k, (height, sq, contacts, effort) in enumerate(observe(m, views), 1):
+        samples = k
+        tilt = math.acos(max(-1.0, min(1.0, 1 - 2 * sq)))
+        result["minimum_height_m"] = min(result["minimum_height_m"], height)
+        result["maximum_tilt_rad"] = max(result["maximum_tilt_rad"], tilt)
+        result["ground_contact_steps"] += int(bool(contacts))
+        result["torso_contact_steps"] += int("torso" in contacts)
+        for kind, bad in (
+            ("height", height < threshold["minimum_height_m"]),
+            ("tilt", tilt > threshold["maximum_tilt_rad"]),
+            ("torso_contact", "torso" in contacts),
+        ):
+            if bad:
+                first.setdefault(kind, [k, hz])
+        if contacts:
+            evidence.setdefault("ground", k)
+        if effort:
+            result["nonzero_force_steps"] += 1
+            evidence.setdefault("effort", k)
+    require(samples == hz * n // 120, "Incomplete screen")
+    if "ground" not in evidence:
+        first["no_ground_contact"] = [samples, hz]
+    if "effort" not in evidence:
+        if engine != "mujoco":
+            # Zero on only the last substep cannot exclude impulses earlier.
+            partial.append("nonzero_force")
+        else:
+            first["no_actuator_force"] = [samples, hz]
+    estimated = {}
+    if not route:
+        pos = [x["segments"]["torso"]["p"] for x in views]
+        for key, at in (("full", 0), ("post_two_seconds", 240)):
+            duration = (n - at) / 120
+            vel = [(pos[-1][0] - pos[at][0]) / duration, (pos[at][2] - pos[-1][2]) / duration]
+            estimated[key] = dict(
+                velocity_m_s=vel, error_m_s=math.dist(vel, threshold["target_planar_velocity_m_s"])
+            )
+    return dict(
+        disposition="miss" if first else "unknown" if partial else "route_only" if route else "eligible",
+        observed_hz=hz,
+        observed_samples=samples,
+        metrics=result,
+        failures=first,
+        unknown=partial,
+        first_witness=evidence,
+        raw_tracking=estimated,
+        first_clock="step and Hz, control starts at 0",
+        effort="all_solved_forces"
+        if engine == "mujoco"
+        else "last_substep_impulse"
+        if engine == "rapier_parry"
+        else "configured_only",
+    )
+
+
+def recorded(folder, p):
+    """Read every request and its corresponding full transaction in order."""
+    n = p["decisions"]
+    logs = (folder / "control.jsonl").read_bytes()
+    require(
+        logs.endswith(b"\n")
+        and len(logs.splitlines()) == n
+        and len(list(folder.glob("ask_*.json"))) == n + 1
+        and len(list(folder.glob("reply_*.json"))) == n
+        and not list(folder.glob("*.writing"))
+        and not (folder / "abort.txt").exists(),
+        "Feedback count or abort",
+    )
+    inputs = []
+    controls = []
+    for k, line in enumerate([*logs.splitlines(), None]):
+        raw = (folder / f"ask_{k:04d}.json").read_bytes()
+        s = read_request(raw, p, k)
+        inputs.append(s)
+        state, stab, kin = feedback(p, s)
+        if k < n:
+            record = json.loads(line)
+            cmd, reply, output = [record[name] for name in ("command", "reply", "delivery")]
+            require(
+                encode(record) == line
+                and encode(cmd["request"]["state"]) == encode(state)
+                and encode([cmd["stability"], cmd["kinematics"]]) == encode([stab, kin])
+                and reply["tick"] == k
+                and reply["attempt"] == p["attempt_id"]
+                and reply["engine"] == p["host"]
+                and reply["cell_id"] == p["cell_id"]
+                and hashlib.sha256(raw).hexdigest() == reply["sha256"]
+                and reply_bytes(p, reply) == (folder / f"reply_{k:04d}.json").read_bytes()
+                and encode(cmd["resolution"]) == encode(output["resolution"])
+                and match64(reply["canonical"], cmd["native_targets"])
+                and match64(reply["targets"], output["targets"])
+                and reply["words"] == list(map(bits, reply["targets"])),
+                "Observed reply binding",
+            )
+            controls.append(record)
+    return inputs, controls
+
+
+def capture(folder, p, metadata):
+    frames, controls = recorded(folder, p)
+    if p["host"] == "mujoco":
+        decoded = (json.loads(x) for x in (folder / "samples.jsonl").read_bytes().splitlines())
+        updates = []
+        for tick, s in enumerate(frames):
+            require(encode(next(decoded)) == encode(dict(snapshot=s)), "CPU boundary journal diverged")
+            if tick < p["decisions"]:
+                for _ in range(5):
+                    u = next(decoded)
+                    require(list(u) == ["update"], "CPU update journal out of order")
+                    updates.append(u["update"])
+        require(next(decoded, None) is None, "Surplus CPU recording")
+    elif p["host"] == "rapier_parry":
+        require(frames[0]["previous_update"] is None, "Prior Rapier state")
+        updates = [s["previous_update"] for s in frames[1:]]
+    else:
+        updates = []
+    return dict(metadata, samples=frames, updates=updates), controls
+
+
+def project(views, controls):
+    signals = {
+        key: []
+        for key in (
+            "height",
+            "angle",
+            "rate",
+            "ground",
+            "orientation",
+            "baseline",
+            "proposal",
+            "applied",
+            "canonical",
+            "delivered",
+            "host_words",
+        )
+    }
+    for k, row in enumerate(views):
+        signals["height"].append(row["segments"]["torso"]["p"][1])
+        signals["orientation"].append(row["segments"]["torso"]["q"])
+        for key in ("angle", "rate", "ground"):
+            signals[key].append(row[key])
+        if k < len(controls):
+            rec = controls[k]
+            for key, field in (
+                ("baseline", "baseline_canonical_target_velocity_rad_s"),
+                ("proposal", "proposed_correction_rad_s"),
+                ("applied", "applied_correction_rad_s"),
+            ):
+                signals[key].append(
+                    [cmd[field] for cmd in rec["command"]["resolution"]["ordered_commands"]]
+                )
+            signals["canonical"].append(rec["reply"]["canonical"])
+            signals["delivered"].append(row["command"])
+            signals["host_words"].append(rec["reply"]["words"])
+    return signals
+
+
+def case(folder, p, metadata, plan, route):
+    m, controls = capture(folder, p, metadata)
+    # The legacy eight commands check construction. Only these just-recorded
+    # replies are used for readback and all timing, angle and load predicates.
+    n = plan["route_steps" if route else "steps"]
+    require(p["decisions"] == n, "Role substitution")
+    dynamic = dict(
+        p,
+        targets=[r["reply"]["targets"] for r in controls],
+        target_bits=[r["reply"]["words"] for r in controls],
+    )
+    views, delivery = assess_one(m, dynamic, count=n)
+    responses = [r["command"]["resolution"] for r in controls]
+    path = "provider_absent" if p["arm"] == "baseline" else "none"
+    require(
+        all(q["fallback_reason"] in (path, "safe_no_actuation") for q in responses), "Wrong provider route"
+    )
+    grade = screen(m, views, controls, plan["eligibility"], route)
+    signals = project(views, controls)
+    first = next((k for k, z in enumerate(signals["applied"]) if any(z)), None)
+    witness = grade["first_witness"]
+    failures = [
+        k
+        for k, v in (
+            ("delivery", not delivery["eligible"]),
+            ("contact", "ground" not in witness),
+            ("effort", p["host"] != "godot_jolt" and "effort" not in witness),
+            ("provider", not any(q["fallback_reason"] == path for q in responses)),
+            ("adaptation", p["arm"] != "baseline" and first is None),
+        )
+        if v
+    ]
+    require(p["arm"] != "baseline" or first is None, "Correction on absent provider")
+    for k in ("ground_by_boundary", "height_by_boundary"):
+        delivery.pop(k)
+    valid = not failures
+    return dict(
+        metadata=metadata,
+        delivery=delivery,
+        gate_failures=failures,
+        delivery_eligible=valid,
+        eligible=valid and grade["disposition"] == "eligible",
+        screen=grade,
+        first_nonzero_correction=first,
+        adapted_count=sum(r["adaptation_applied"] for r in responses),
+        observed=n + 1,
+        profile=p["arm"],
+    ), signals
+
+
+def differences(left, right):
+    # Compare signed zeros in commands as well as magnitudes.
+    def changed(key, a, b):
+        if key in ("baseline", "proposal", "applied", "canonical", "delivered"):
+            return not match64(a, b)
+        return a != b
+
+    require(set(left) == set(right), "Crossed signals")
+    return {
+        k: next(
+            (t for t, (x, y) in enumerate(zip(left[k], right[k], strict=True)) if changed(k, x, y)), None
+        )
+        for k in left
+    }
+
+
+def summarize(packets, cases, signals, route):
+    index = {(p["name"], p["host"], p["arm"]): p["cell_id"] for p in packets}
+    require(
+        len(index) == len(packets) == 12 and set(index.values()) == set(cases) == set(signals),
+        "Feedback denominator",
+    )
+    by_host = {k: [] for k in HOSTS}
+    shared = []
+    pairings = []
+
+    def pair(a, b, kind):
+        first = differences(signals[a], signals[b])
+        together = cases[a]["eligible"] and cases[b]["eligible"]
+        gain = None
+        if kind == "profiles" and together:
+            lhs = cases[a]["screen"]["raw_tracking"]
+            rhs = cases[b]["screen"]["raw_tracking"]
+            gain = {k: lhs[k]["error_m_s"] - rhs[k]["error_m_s"] for k in lhs}
+        before = None
+        if kind == "profiles":
+            affected = first["applied"]
+            before = any(
+                first[k] is not None and (affected is None or first[k] <= affected)
+                for k in ("height", "angle", "rate", "ground", "orientation", "baseline")
+            )
+        pairings.append(
+            dict(
+                left=a,
+                right=b,
+                comparison=kind,
+                first=first,
+                both_eligible=together,
+                before_response=before,
+                paired_error_reduction_m_s=gain,
+            )
+        )
+
+    for body in sorted({v[0] for v in index}):
+        for arm in ("baseline", "joint_population_27"):
+            keys = [index[body, h, arm] for h in HOSTS]
+            for left, right in combinations(keys, 2):
+                pair(left, right, "hosts")
+            for host, key in zip(HOSTS, keys, strict=True):
+                if cases[key]["eligible"]:
+                    by_host[host].append([body, arm])
+            if all(cases[k]["eligible"] for k in keys):
+                shared.append([body, arm])
+        for host in HOSTS:
+            pair(index[body, host, "baseline"], index[body, host, "joint_population_27"], "profiles")
+    return dict(
+        worlds=12,
+        paired=pairings,
+        measured_eligible=by_host,
+        common=shared,
+        route=route,
+        all_delivered=all(x["delivery_eligible"] for x in cases.values()),
+        observed_before_response=any(p["before_response"] for p in pairings),
+        physical_acceptance_authority=False,
+        training_data_authority=False,
+        release_authority=False,
+    )

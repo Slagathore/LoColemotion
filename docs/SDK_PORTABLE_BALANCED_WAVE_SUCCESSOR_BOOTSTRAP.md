@@ -288,6 +288,19 @@ differences within the wider active comparisons. Keep all first events,
 the [runtime display failure](../sdk/discovery/creature_host_numbers_result_v1.json)
 and the [gait transfer panel](../sdk/discovery/creature_gait_transfer_native_result_v1.json).
 
+The [seventh component](../sdk/discovery/creature_comparison_component_v7.json)
+closed 54 standing and 156 loading starts, including separate route
+checks. Delayed extension held all twelve primary placements but missed
+the two-body gain requirement. Delayed preparation gained clean loading on three bodies at 1.45 rad and a terminal pair on one body at 2.10 rad. No near-inverted start finished standing. [Earlier hip acceleration](../sdk/discovery/creature_wider_approach_result_v1.json)
+preceded every repeated outward crossing. Keep actuator ceilings fixed.
+
+The [next comparison](../sdk/discovery/creature_comparison_component_v8.json)
+separates an offline search from inversion, a change in walking pulse
+duration and actual feedback on two exposed bodies. Require independent
+replay for each route. The earlier [motion check](../sdk/discovery/creature_motion_initial_result_v1.json)
+reproduced command projections and observed different foot counts.
+There is no basis here for engine equivalence or provider adoption.
+
 The [sixth component](../sdk/discovery/creature_comparison_component_v6.json)
 retained the [failed wider route](../sdk/discovery/creature_batch_scope_interruption_v1.json)
 with all 272 controls and no model construction. Its first reaction

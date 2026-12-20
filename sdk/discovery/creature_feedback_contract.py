@@ -1,0 +1,312 @@
+"""Frozen development inputs for the finite three-host feedback comparison."""
+
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+
+from creature_batch import require
+import creature_command_contract as parent
+from creature_command_contract import projection as projection, inherited, sha_bindings
+from creature_command_sources import checked, verification
+from run_creature_host_caps import ROOT, D, ARCHIVE, sha, git, load
+
+PLAN = D / "creature_feedback_v1.json"
+COMPONENT = D / "creature_comparison_component_v8.json"
+PROBE = "sdk/discovery/creature_feedback.gd"
+GATES = parent.GATES + [
+    ("controller", "test_creature_batch", 14),
+    ("dispatch", "test_creature_host_targets", 15),
+    ("feedback", "test_creature_feedback", 42),
+]
+CHECKS = dict(mujoco=13, rapier_parry=21, godot_jolt=22)
+HOSTS = list(CHECKS)
+ARMS = ["baseline", "joint_population_27"]
+NAMES = ["qsdk_r05_generated_s169", "route_shape_b"]
+SELECTION = dict(
+    minimum_height_m=0.25,
+    maximum_tilt_rad=0.6,
+    maximum_torso_contact_steps=0,
+    maximum_safe_no_actuation_steps=0,
+    minimum_ground_contact_steps=1,
+    minimum_nonzero_force_steps=1,
+    target_planar_velocity_m_s=[0.2, 0],
+    shortlist_per_body_condition=2,
+    minimum_mean_absolute_coefficient_distance=0.1,
+)
+
+
+def validate_plan(plan):
+    require(
+        plan["id"] == "sdk2-feedback-walk-v1"
+        and plan["route"] == "sdk2-feedback-walk-route-v1"
+        and plan["hosts"] == HOSTS
+        and plan["bodies"] == [0, 2]
+        and plan["body_names"] == NAMES
+        and plan["profiles"] == ARMS
+        and plan["seed"] == 1061250
+        and plan["eligibility"] == SELECTION
+        and (plan["route_steps"], plan["steps"], plan["frequency"], plan["worlds_per_role"])
+        == (18, 1440, 120, 12)
+        and plan["worker_limit_s"] == 900
+        and plan["storage_min_gib"] == 12
+        and sum(g[2] for g in parent.GATES) == 177
+        and plan["gates"] == [list(g) for g in GATES]
+        and len({n for n, _, _ in GATES}) == len(GATES)
+        and plan["gate_only_controls"] == CHECKS
+        and all(
+            plan[k] is False
+            for k in (
+                "training_data_authority",
+                "physical_acceptance_authority",
+                "challenge_evaluated",
+                "equivalence_authority",
+                "release_authority",
+            )
+        ),
+        "Unexpected feedback plan",
+    )
+
+
+def controller_image(plan):
+    build = load(checked(ROOT, plan["provider"]))["postbuild"]
+    require(
+        plan["controller_sha256"]
+        == build["binary"]["sha256"]
+        == "dea0c355f417b4bb6186a448135e8be4a0f996828f19dc4dfbaafbf7e8a34b2e"
+        and verification(build)["image"] == build["binary"],
+        "Unverified signed fallback image",
+    )
+    return checked(ARCHIVE / build["archive_relative_path"], build["binary"])
+
+
+def keys():
+    return {
+        f"{h}_{i}_{a}": CHECKS[h] for h in HOSTS for i in (0, 2) for a in (ARMS if i == 0 else ARMS[::-1])
+    }
+
+
+def fresh_packets(plan, commit, route, attempt):
+    validate_plan(plan)
+    previous = load(checked(ROOT, plan["delivery_result"]))
+    divergence = load(checked(ROOT, plan["initial_result"]))
+    review = verification(previous["independent"])
+    require(
+        previous["source_commit"] == divergence["source_commit"] == plan["source_parent_commit"]
+        and previous["all_six_verified"]
+        and previous["owner"] == review
+        and review["success"]
+        and divergence["status"] == "exact_host_projection_distinct_contact_samples"
+        and checked(ROOT, previous["contract"]) == parent.PLAN.resolve(),
+        "Incomplete motion predecessor",
+    )
+    for k in ("first_reader", "independent"):
+        verification(divergence[k])
+    base = load(parent.PLAN)
+    parent.validate_plan(base)
+    sources = parent.fresh_packets(base, commit)
+    packets = []
+    for entry in sources:
+        require(
+            entry["name"] in NAMES
+            and entry["validate_only"] is False
+            and entry["source_commit"] == commit
+            and entry["lateral_velocity_m_s"] == 0.001
+            and len(entry["frames"]) == 8,
+            "Predecessor motion inputs",
+        )
+        for arm in ARMS if entry["name"] == NAMES[0] else ARMS[::-1]:
+            packets.append(
+                dict(
+                    entry,
+                    cell_id=entry["cell_id"] + "_" + arm,
+                    attempt_id=attempt,
+                    arm=arm,
+                    controller_sha256=plan["controller_sha256"],
+                    seed=plan["seed"],
+                    frequency=plan["frequency"],
+                    input_only_controls=8,
+                    feedback_schema="locolemotion_feedback_session_v1",
+                    decisions=plan["route_steps" if route else "steps"],
+                )
+            )
+    require([p["cell_id"] for p in packets] == list(keys()), "Incomplete or unordered feedback cases")
+    return packets
+
+
+def matches_gate(r):
+    require(
+        r["safety_controls"] == {k: n for k, _, n in GATES}
+        and r["adapter_controls"] == keys()
+        and r["zero_world_gate_passed"] is True
+        and set(r["packets"]) == set(keys())
+        and all(
+            type(v) is str and len(v) == 64 and set(v) <= set("0123456789abcdef")
+            for v in r["packets"].values()
+        )
+        and not r["physical_started"]
+        and not r["started_cells"]
+        and not r["observations"],
+        "Incomplete gate",
+    )
+
+
+def inputs(plan, run):
+    validate_plan(plan)
+    require(
+        Path.cwd() == ROOT == Path(git("rev-parse", "--show-toplevel"))
+        and git("config", "core.hooksPath") == ".githooks"
+        and git("remote", "get-url", "origin") == "https://github.com/Slagathore/LoColemotion.git",
+        "Unexpected checkout",
+    )
+    head = git("rev-parse", "HEAD")
+    require(
+        head == git("rev-parse", "origin/main") == git("ls-remote", "origin", "refs/heads/main").split()[0],
+        "Route source drift",
+    )
+    if run:
+        require(
+            not git("status", "--short")
+            and git("branch", "--show-current") == "main"
+            and git("rev-parse", "HEAD^") == plan["source_parent_commit"]
+            and checked(ROOT, load(COMPONENT)["feedback"]) == PLAN.resolve(),
+            "Route requires the original clean publication",
+        )
+    else:
+        require(
+            head == plan["source_parent_commit"]
+            and git("branch", "--show-current").startswith("review/")
+            and not git("diff", "--name-only")
+            and not git("ls-files", "--others", "--exclude-standard"),
+            "Stage the prospective sources before validation",
+        )
+    require(all(checked(ROOT, q) for q in plan["source_pins"]) and plan["source_pins"], "Input changed")
+    require(
+        not any(
+            os.environ.get(k)
+            for k in (
+                "RUSTFLAGS",
+                "CARGO_ENCODED_RUSTFLAGS",
+                "RUSTC_WRAPPER",
+                "RUSTC_WORKSPACE_WRAPPER",
+                "RUSTC",
+            )
+        ),
+        "Unexpected compiler override",
+    )
+    tools = {k: Path(shutil.which(k)) for k in plan["executables"]}
+    require({k: sha(v) for k, v in tools.items()} == plan["executables"], "Tool image changed")
+    for what in ("rustc", "cargo"):
+        path = subprocess.check_output(["rustup", "which", what], cwd=ROOT).decode().strip()
+        tools["resolved_" + what] = Path(path)
+    tools["python"] = Path(sys.executable)
+    tools["core"] = Path(os.environ["QUADRUPED_TEST_CORE"])
+    tools["baseline"] = Path(os.environ["PORTABLE_BATCH_BASELINE_CORE"])
+    require(
+        {k: sha(v) for k, v in tools.items() if k not in plan["executables"]} == plan["runtime"],
+        "Compiler, interpreter or core changed",
+    )
+    runtime = inherited(tools["core"], tools["baseline"])
+    require(sha_bindings(runtime) == plan["binding_digest"], "Inherited qualification changed")
+    tools["feedback"] = controller_image(plan)
+    return head, tools, runtime
+
+
+def evidence_files(folder, receipt):
+    rows = {q["path"]: q for q in receipt["artifacts"]}
+    require(
+        len(rows) == len(receipt["artifacts"])
+        and set(rows)
+        == {
+            p.relative_to(folder).as_posix()
+            for p in folder.rglob("*")
+            if p.is_file() and p != folder / "receipt.json"
+        },
+        "Missing or extra owner files",
+    )
+    for path, ref in rows.items():
+        checked(folder, dict(path=path, byte_length=ref["bytes"], sha256=ref["sha256"]))
+
+
+def linked_route(plan, rev, review):
+    require(
+        review
+        and Path(review).name == review
+        and review.startswith(plan["route"] + "-verification-")
+        and len(review) == len(plan["route"] + "-verification-") + 32,
+        "Provide a fresh feedback route review",
+    )
+    base = ARCHIVE.resolve()
+    source = base / plan["route"]
+    check = base / review
+    require(
+        source.resolve().parent == check.resolve().parent == base
+        and source.resolve() == source
+        and check.resolve() == check,
+        "Crossed route evidence",
+    )
+    owner = load(source / "receipt.json")
+    proof = load(check / "receipt.json")
+    gate = load(source / "gate-receipt.json")
+    claim = load(source / "consumed.json")
+    matches_gate(gate)
+    require(
+        proof["ok"] is True
+        and proof["source_and_input_receipts_unchanged"] is True
+        and proof["exit_code"] == proof["world_build_count"] == proof["solver_steps"] == 0
+        and proof["input_receipts"] == {source.name: sha(source / "receipt.json")}
+        and owner["ok"] is True
+        and owner["source_runtime_unchanged"] is True
+        and owner["route"] is True
+        and owner["physical_started"] is True
+        and owner["zero_world_gate_passed"] is True
+        and owner["declaration_sha256"]
+        == claim["declaration_sha256"]
+        == gate["declaration_sha256"]
+        == sha(PLAN)
+        and owner["source_commit"]
+        == proof["source_commit"]
+        == claim["source_commit"]
+        == gate["source_commit"]
+        == rev
+        and owner["archive_relative_path"]
+        == claim["attempt_id"]
+        == gate["archive_relative_path"]
+        == source.name
+        and claim["gate_receipt_sha256"] == sha(source / "gate-receipt.json")
+        and claim["packets"] == gate["packets"] == owner["packets"]
+        and owner["started_cells"] == list(keys())
+        and len(owner["claimed_worlds"]) == 12
+        and owner["result"]["all_delivered"] is True
+        and owner["result"]["observed_before_response"] is False,
+        "Incomplete feedback route",
+    )
+    for name in ("invocation", "stdout", "stderr"):
+        checked(check, proof[name])
+    request = load(check / "invocation.json")
+    require(
+        request["program"] == (D / "check_creature_feedback.py").read_text(encoding="utf8")
+        and request["executable_sha256"] == sha(Path(sys.executable))
+        and request["additional_bindings"] == dict(attempt_id=source.name, route=True, plan=sha(PLAN)),
+        "Crossed feedback verifier",
+    )
+    data = load(check / "stdout.log")
+    require(
+        data["complete"] is True
+        and data["route"] is True
+        and data["success"] is True
+        and data["source_commit"] == rev
+        and data["archive_relative_path"] == source.name
+        and data["worlds"] == 12
+        and data["controls"] == 216
+        and data["decision"] == owner["result"],
+        "Unverified feedback route",
+    )
+    evidence_files(source, owner)
+    return dict(
+        source=source.name,
+        owner_sha256=sha(source / "receipt.json"),
+        verification=review,
+        verification_sha256=sha(check / "receipt.json"),
+    )

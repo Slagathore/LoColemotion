@@ -9,29 +9,32 @@ earlier decisions stay in the [dated history](SDK_PRODUCT_AND_ADAPTATION_ROADMAP
 
 <a id="current-execution-order---2026-12-19"></a>
 
-**Resume from the [seventh comparison component](../sdk/discovery/creature_comparison_component_v7.json).**
+**Resume from the [eighth comparison component](../sdk/discovery/creature_comparison_component_v8.json).**
 Check the [current revision and receipts](#resume-and-close-a-decision).
-On f2ac7292 the [input check](../sdk/discovery/creature_host_numbers_result_v2.json)
-met its bitwise criterion. Run the [two-body motion route](../sdk/discovery/creature_command_route_v1.json)
-on CPU MuJoCo, Rapier and Godot/Jolt under its own owner. Keep failures
-by host, verify every stage and localize the first mismatch before scaling.
+The previous [standing](../sdk/discovery/creature_wider_repeat_native_result_v2.json)
+and [loading](../sdk/discovery/creature_distal_loading_native_result_v2.json)
+studies closed on 87f4909e. Delayed preparation gained clean loading on three bodies at 1.45 rad and a terminal pair on one body at 2.10 rad. No near-inverted start finished standing.
 
-The [wider route interruption](../sdk/discovery/creature_batch_scope_interruption_v1.json)
-consumed one identity before any model could load. Retire all ten v1
-standing and loading identities. On the new freeze, verify the
-[six fresh standing starts](../sdk/discovery/creature_wider_repeat_route_v2.json)
-and both route reads before inward, outward, outward check and inward
-check. Keep all 48 full episodes outside fitting. The separate
-[loading route](../sdk/discovery/creature_distal_loading_route_v2.json)
-requires all twelve starts and both reads before the four declared
-groups. Keep main fixed through each receipt and independent reconstruction.
+Run the three studies separately on the same checked main. Begin each
+with its own fresh route. Require the original gates, both reads of
+that route and verified cleanup before its main run. A refused route
+stops its dependents. Record the exact failure and continue independent
+work. Keep the checkout fixed until all roles and reconstructions close.
 
-The [short pulse trial](../sdk/discovery/creature_first_stance_native_result_v1.json)
-found no new paired lead. Check actual signed delivery and the first
-loss of right support before changing the intervention.
+1. Compare the [offline teacher](../sdk/discovery/creature_control_points_v1.json)
+   and a fixed center search from inversion on CPU MuJoCo. Verify
+   19 route starts before 136 full starts. Keep the five fresh controls
+   and require new confirmation of any lead.
+2. Carry the same signed [walking changes](../sdk/discovery/creature_pulse_return_design_v1.json)
+   through the observed loss window. Check 16 starts including serial
+   and disjoint replay before 132 full starts on Warp.
+3. Run [closed-loop commands](../sdk/discovery/creature_feedback_v1.json)
+   for both exposed bodies and both controllers on each native host.
+   Require the 12 short starts before 12 fresh twelve-second starts.
+   Preserve each engine's measurement gaps.
 
-The [100-body challenge](#100-body-challenge) remains sealed. Neither
-development nor confirmation grants training, adoption or release.
+The [100-body challenge](#100-body-challenge) remains sealed. No result
+from these development comparisons grants fitting, adoption or release.
 
 <a id="current-execution-order---2026-12-18"></a>
 
@@ -41,9 +44,9 @@ three engines, how long that takes, and whether experience improves it.
 
 | Priority | Work to take next | Decision that moves work forward |
 | --- | --- | --- |
-| 1 | [Paired withdrawal and recovery](#paired-withdrawal-and-recovery) | Repeat the wider poses and test the predicted changes in initial loading from tilted and nearly inverted placements. No tested controller has reached these postures from inversion. |
-| 2 | [Throughput and walking](#throughput-and-walking) | Check the delivered corrections, first loss of right support and behavior after each pulse ends. |
-| 3 | [Transfer and adaptation](#transfer-and-adaptation) | Find portable behaviors early. Measure selection and memory gains separately against strong controls on fresh bodies. |
+| 1 | [Paired withdrawal and recovery](#paired-withdrawal-and-recovery) | Test a single predictive update against a fixed search from inversion at equal cost. Keep partial placement, active rotation and completed recovery separate. |
+| 2 | [Throughput and walking](#throughput-and-walking) | Test a later return to profile 27 through the loss window. Compare both signs, both sites and both unchanged controls. |
+| 3 | [Transfer and adaptation](#transfer-and-adaptation) | Measure baseline and fixed 27 under native feedback. Localize differences before adding bodies or fitting any selector. |
 | 4 | [100-body challenge](#100-body-challenge) | Keep the reserved families sealed. Score the frozen system once after readiness checks. |
 
 Pursue the smallest informative recovery
@@ -329,11 +332,57 @@ adds checks for all 70 groups. Only a complete parent can admit replay.
 A group must match the three assigned records in full, including signed
 zeros and order. The evaluator and original populations remain fixed.
 
+The [standing repeat](../sdk/discovery/creature_wider_repeat_native_result_v2.json)
+retained 22 eligible primary starts out of 36 at 1.225 rad. Delayed
+extension passed twelve, immediate neutral ten and braking none.
+Only one body gained all four starts over immediate neutral. Two were
+required. All twelve fresh replacements agreed on eligibility despite
+different [trajectories](../sdk/discovery/creature_wider_variation_result_v1.json).
+In sixteen contrasts, first velocity differences coincided with a
+difference in tangential load and generalized constraint force.
+Measured geometry and motor effort changed later.
+
+The [four front hip crossings](../sdk/discovery/creature_wider_approach_result_v1.json)
+on outward immediate starts occurred at solve 374. In all four, positive
+outward motion persisted against the negative motor cap for 31 complete
+control intervals before the crossing interval. The delayed comparison
+kept that hip inward. Test support timing before the outward acceleration.
+Acquiring the 1.45 rad initial pose under the 1.44 rad command bound
+remains a separate question.
+
+The [four loading comparisons](../sdk/discovery/creature_distal_loading_native_result_v2.json)
+kept all 144 starts. Across profiles, 36 clean early windows, 24
+starts with crossings and two eligible finishes were observed.
+Delayed preparation at 1.45 rad gained all three pairs on the
+strict 30-sample test, with no eligible finish. Prioritize this
+loading result for a perturbed comparison. At 2.10 rad, only
+contact_envelope_corner_000 finished standing under delayed
+preparation on both signs. Both missed the early test. This
+single gain misses the two-body terminal rule. Trace the first
+broken loading condition and subsequent transition. Require
+fresh twelve-second confirmation of the placed lead.
+
+Near inversion, moving to the opposite bank changed the first
+positive vertical load from torso to foot in all 18 contrasts.
+Braking then met the clean loading test on all six prepared starts.
+The two active policies met it on none. No start finished standing.
+The measured initial potential change of 2.38 to 3.30 J precludes
+attributing the result to load order alone.
+
 **Recovery successor.** Use hierarchical ANYmal recovery and reverse
 curriculum to map the states from which standing can finish. Measure support
 contacts, attitude, joint margin and angular velocity at handoff. Perturb
 successful entries, then expand toward side-lying and inverted starts. Check
 reachability on native trajectories. Partial starts are discovery aids.
+
+The [bounded CPU trial](../sdk/discovery/creature_control_points_v1.json)
+starts at 0.05 rad from inversion on four exposed bodies. Each arm gets
+two rounds of three programs, both signs and 192 simulated seconds.
+Only the teacher may recenter for the second round. Both arms keep
+the same perturbations, fresh centers, five common references and the
+same full terminal screen. Require safe comparisons and retain every
+unsafe start. A paired five-degree gain over every reference requires
+independent twelve-second confirmation, even without a study win.
 
 Compare the staged controller with a small offline predictive-sampling
 teacher (MJPC) at equal simulated cost. Vary bounded wind-up, drive, catch
@@ -611,9 +660,19 @@ missed height. No pulse added a pair. The positive diagonal lost nominal
 body 2 and weak 19. The negative knee pulse lowered both tilt measures
 against both controls and its opposite on three of four weak starts.
 It missed on body 2, start zero. No pulse met the four-start rule.
-Inspect delivered corrections and the first loss of right support,
-including the return to 27 at interval 60. Keep the six walking gates
-and fresh twelve-second confirmation for any future lead.
+All 72 [affected target histories](../sdk/discovery/creature_pulse_delivery_result_v1.json)
+reached the signed bound by control 13. Ordinary proposals returned at
+60, yet the first exact return took another 5 to 29 intervals. For
+all sixteen impaired signed cases on bodies 2 and 4, the first sustained
+right absence began between solves 405 and 439. All reached 0.20 rad of
+tilt by solve 345.
+
+The [duration comparison](../sdk/discovery/creature_pulse_return_design_v1.json)
+keeps the same pulse rule for the first sixty control intervals. Change the return
+from interval 60 to 108. Identify any earlier differences and baseline
+repeat spread. Keep both signs, both sites, the body 19 check, the six
+gates and fresh twelve-second confirmation of any lead. A timing change
+alone earns no walking credit.
 
 1. Compare the [eight-coefficient correction](../sdk/discovery/creature_batch.py) with a separately
    versioned scheduler inspired by Walk These Ways. A multiplicative
@@ -679,12 +738,31 @@ and fresh twelve-second confirmation for any future lead.
   reproduced all six decimal losses. Decimal changed 156 of 1,602
   numeric values, including 26 targets. One difference survived
   conversion to binary32. The tagged arm preserved every value and all
-  sixteen limits. No engine stepped. The [motion route](../sdk/discovery/creature_command_route_v1.json)
-  uses the same eight command frames per body. Recheck the starting
-  pose, actuator signs, clocks, actual motion, joint crossings and the
-  engine-specific observation stage. MuJoCo retains five force samples
-  per interval. Rapier exposes the last substep impulse here. Godot
-  exposes configured limits. Keep unmeasured loads unknown.
+  sixteen limits. No engine stepped in that check.
+  The [next six starts](../sdk/discovery/creature_command_route_result_v1.json)
+  delivered eight motion commands each with native movement. All three
+  host pairs first differed in angle, rate and attitude at tick one.
+  The [initial boundary check](../sdk/discovery/creature_motion_initial_result_v1.json)
+  reproduced both height changes and all commanded words on each
+  binary32 host. Just 11 of 128 words per host retained the exact
+  binary64 input after sign correction. Both CPU starts reported four
+  feet before the second solve, then three and two at the first control
+  boundary. Rapier and Jolt reported four there. Keep their observation
+  stages separate.
+
+  The first feedback gate stopped before constructing a world. A
+  signed-zero mutation reused the original word in all four Godot
+  checks. The [retained recount](../sdk/discovery/creature_comparison_component_v8.json)
+  compared both literals with explicitly constructed binary words.
+  The corrected fixture tests both signs.
+
+  The [feedback trial](../sdk/discovery/creature_feedback_v1.json)
+  compares baseline and fixed 27 on those two shapes. Retain all six
+  eligibility predicates. Report missing effort as unknown and count
+  each observed miss. Identify the first divergence in inputs, commands
+  and observations. Report fully graded outcomes by engine and across
+  all three before expanding the shortlist. Confirm new leads on fresh
+  twelve-second starts.
 
 - **Tier 2.** Use only explicitly admitted data and the
   [training pipeline](../sdk/adaptation_provider/tier2_architecture_v1.json).

@@ -1,0 +1,244 @@
+"""Controlled CPU session. The five inner solves share one live response."""
+
+import hashlib
+import json
+import math
+import os
+from pathlib import Path
+import time
+
+import mujoco as mj
+
+from actuation_measurement import named_force_samples
+from creature_batch import bridge, compile_creature, require
+from creature_command_cpu import verify, only_checks, snapshot
+from creature_command_packet import encode
+from creature_command_observation import bits, match64
+from creature_native_model import robot_view
+from gpu_portable_search import cpu_contacts
+import r10v_windows_job as jobs
+
+
+def accept(packet, x, k, stamp):
+    controls = x["targets"]
+    limits = packet["morphology"]["morphology_spec"]["actuators"]
+    require(
+        type(x["tick"]) is int
+        and type(x["targets"]) is list
+        and all(type(v) in (int, float) and math.isfinite(v) for v in controls + x["canonical"])
+        and all(type(w) is int for w in x["words"])
+        and x["attempt"] == packet["attempt_id"]
+        and x["cell_id"] == packet["cell_id"]
+        and x["tick"] == k
+        and x["engine"] == "mujoco"
+        and x["sha256"] == stamp
+        and len(controls) == 8
+        and match64(controls, x["canonical"])
+        and x["words"] == [bits(t) for t in controls]
+        and all(abs(v) <= a["maximum_target_speed_rad_s"] for a, v in zip(limits, controls, strict=True)),
+        "CPU feedback response refused",
+    )
+    return controls
+
+
+def controls(packet):
+    answer = only_checks(packet)
+    values = [0.0] * 8
+    x = dict(
+        attempt=packet["attempt_id"],
+        cell_id=packet["cell_id"],
+        engine="mujoco",
+        tick=1,
+        sha256="a",
+        canonical=values,
+        targets=values,
+        words=[0] * 8,
+    )
+    accept(packet, x, 1, "a")
+    for key, bad in (
+        ("attempt", ""),
+        ("cell_id", "other"),
+        ("engine", "rapier_parry"),
+        ("tick", 3),
+        ("sha256", "stale"),
+        ("targets", [-0.0] * 8),
+        ("words", []),
+    ):
+        try:
+            accept(packet, dict(x, **{key: bad}), 1, "a")
+        except ValueError:
+            continue
+        raise ValueError("CPU accepted changed " + key)
+    return dict(answer, controls=answer["controls"] + 8)
+
+
+def exchange(folder, k, packet, state):
+    path = folder / f"ask_{k:04d}.json"
+    raw = encode(dict(attempt=packet["attempt_id"], cell_id=packet["cell_id"], snapshot=state))
+    pending = path.with_suffix(".json.writing")
+    require(not path.exists(), "Unexpected observation")
+    with pending.open("xb") as stream:
+        stream.write(raw)
+    pending.rename(path)
+    if k == packet["decisions"]:
+        return None
+    end = time.monotonic() + 30
+    response = folder / f"reply_{k:04d}.json"
+    while not response.is_file():
+        require(time.monotonic() < end and not (folder / "abort.txt").exists(), "Controller unavailable")
+        time.sleep(0.0005)
+    return accept(packet, json.loads(response.read_bytes()), k, hashlib.sha256(raw).hexdigest())
+
+
+def execute(packet, folder):
+    require(packet["validate_only"] is False, "Test data cannot claim a world")
+    image = Path(os.environ["LOCO_FEEDBACK_CORE"])
+    digest = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
+    require(
+        digest(folder.parent / "consumed.json") == os.environ["LOCO_FEEDBACK_CLAIM"]
+        and digest(image) == packet["controller_sha256"],
+        "CPU image or claim mismatch",
+    )
+    core = bridge.LocomotionCore(image)
+    creature = compile_creature(core, packet["descriptor"])
+    require(
+        creature["model_xml"] == packet["xml"]
+        and creature["compiled"]["morphology"] == packet["morphology"],
+        "CPU feedback model mismatch",
+    )
+    claim = json.loads((folder.parent / "consumed.json").read_bytes())
+    require(
+        claim["gate_complete"] is True
+        and claim["source_commit"] == packet["source_commit"]
+        and claim["attempt_id"] == packet["attempt_id"]
+        and claim["packets"][packet["cell_id"]] == os.environ["LOCO_ROUTE_SHA256"]
+        and jobs.current_in_job(),
+        "Missing single-use claim",
+    )
+    with (folder / "world-claimed.txt").open("x", encoding="ascii") as f:
+        f.write(packet["name"])
+    model = mj.MjModel.from_xml_string(packet["xml"])
+    data = mj.MjData(model)
+    morphology = packet["morphology"]
+    motors, joints = morphology["ordered_actuator_ids"], morphology["ordered_joint_ids"]
+    require(
+        (model.nq, model.nv, model.nu, model.nbody, model.nsensor) == (15, 14, 8, 10, 16)
+        and model.opt.timestep == 1.0 / 600.0
+        and model.opt.gravity.tolist() == [0.0, 0.0, -9.8]
+        and model.qpos0.tolist() == [0.0, 0.0, packet["height"], 1.0, 0.0, 0.0, 0.0] + [0.0] * 8,
+        "Unexpected CPU initialization",
+    )
+    for i, (motor, joint) in enumerate(zip(motors, joints, strict=True)):
+        require(
+            model.actuator(i).name == motor
+            and model.joint(i + 1).name == joint
+            and [
+                int(model.sensor_adr[model.sensor(motor + "_force").id]),
+                int(model.sensor_adr[model.sensor(joint + "_actuator_force").id]),
+            ]
+            == [2 * i, 2 * i + 1],
+            "Sensor or actuator permutation",
+        )
+    data.qvel[1] = packet["lateral_velocity_m_s"]
+    view = robot_view(core, creature, model, data)
+    origin = bridge._mujoco_to_canonical(model.qpos0[:3])
+    # Journal each integration before any later state preparation.
+    with (folder / "samples.jsonl").open("xb") as journal:
+        for tick in range(packet["decisions"] + 1):
+            mj.mj_step1(model, data)
+            state = snapshot(model, data, tick)
+            support = view.stability_state(tick)
+            state.update(
+                state=view.state_frame(tick, origin),
+                stability=support,
+                kinematics=view.endpoint_kinematics(support),
+            )
+            journal.write(encode(dict(snapshot=state)) + b"\n")
+            journal.flush()
+            response = exchange(folder, tick, packet, state)
+            if response is None:
+                break
+            data.ctrl[:] = response
+            for sub in range(5):
+                if sub:
+                    mj.mj_step1(model, data)
+                before = dict(before_qpos=data.qpos.tolist(), before_qvel=data.qvel.tolist())
+                mj.mj_step2(model, data)
+                row = dict(
+                    **before,
+                    step=tick * 5 + sub + 1,
+                    time_s=float(data.time),
+                    qpos=data.qpos.tolist(),
+                    qvel=data.qvel.tolist(),
+                    ctrl=data.ctrl.tolist(),
+                    contacts=cpu_contacts(data, 0),
+                    ncon=int(data.ncon),
+                    nefc=int(data.nefc),
+                    actuator_force_nm=data.actuator_force.tolist(),
+                    generalized=data.qfrc_actuator.tolist(),
+                    sensors=data.sensordata.tolist(),
+                    warnings=[int(w.number) for w in data.warning],
+                )
+                for i, (motor, joint) in enumerate(zip(motors, joints, strict=True)):
+                    sensed = named_force_samples(model, data, motor, joint)
+                    require(
+                        sensed["actuator_force_nm"] == row["actuator_force_nm"][i]
+                        and sensed["joint_actuator_force_nm"] == row["generalized"][6 + i],
+                        "Declared CPU sensor channel changed",
+                    )
+                journal.write(encode(dict(update=row)) + b"\n")
+                journal.flush()
+                require(
+                    not any(row["warnings"]) and match64(row["ctrl"], response), "Unsafe CPU observation"
+                )
+    return dict(
+        engine="mujoco",
+        name=packet["name"],
+        cell_id=packet["cell_id"],
+        worlds=1,
+        descriptor_sha256=packet["descriptor_sha256"],
+        native_steps=5 * packet["decisions"],
+        contact_stage="before_control_and_retained_through_step2",
+        dt=float(model.opt.timestep),
+        ranges=model.actuator_forcerange.tolist(),
+        forcelimited=model.actuator_forcelimited.tolist(),
+        ctrllimited=model.actuator_ctrllimited.tolist(),
+        ctrlrange=model.actuator_ctrlrange.tolist(),
+        joint_ranges=model.jnt_range[1:].tolist(),
+        gain=model.actuator_gainprm[:, 0].tolist(),
+        geom_body=model.geom_bodyid.tolist(),
+        bodies=[model.body(i).name for i in range(model.nbody)],
+        gravity=model.opt.gravity.tolist(),
+        friction=model.geom_friction.tolist(),
+        integrator=int(model.opt.integrator),
+        version=mj.__version__,
+    )
+
+
+def main():
+    leaf = Path(os.environ["LOCO_ROUTE_LEAF"])
+    raw = Path(os.environ["LOCO_ROUTE_INPUT"]).read_bytes()
+    require(
+        jobs.current_in_job()
+        and (leaf / "contained.permit").is_file()
+        and hashlib.sha256(raw).hexdigest() == os.environ["LOCO_ROUTE_SHA256"],
+        "Uncontained CPU",
+    )
+    packet = json.loads(raw)
+    verify(packet)
+    require(
+        packet["feedback_schema"] == "locolemotion_feedback_session_v1"
+        and packet["decisions"] in (18, 1440)
+        and packet["frequency"] == 120
+        and packet["input_only_controls"] == 8
+        and packet["arm"] in ("baseline", "joint_population_27"),
+        "CPU feedback scope",
+    )
+    if packet["validate_only"] is True:
+        print("LOCO_ROUTE_CHECK", encode(controls(packet)).decode(), flush=True)
+    else:
+        print("LOCO_ROUTE_RESULT", encode(execute(packet, leaf)).decode(), flush=True)
+
+
+if __name__ == "__main__":
+    main()
