@@ -9,8 +9,8 @@ from creature_batch import CreatureBatch, CreatureController, require
 import creature_challenge as challenge
 
 HERE = Path(__file__).resolve().parent
-ROUTE = "creature_mass_route_v1.json"
-MAIN = "creature_mass_v1.json"
+ROUTE = "creature_mass_route_v2.json"
+MAIN = "creature_mass_v2.json"
 PRIOR = "creature_confirmation_native_result_v1.json"
 GATES = [("mass","test_creature_mass",12)]
 SCALES = [.95,1.05]

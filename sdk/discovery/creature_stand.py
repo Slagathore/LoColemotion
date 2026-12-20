@@ -10,8 +10,8 @@ import creature_righting as righting
 from showcase_model import S169,generated
 
 HERE = Path(__file__).resolve().parent
-ROUTE = "creature_stand_route_v1.json"
-MAIN = "creature_stand_v1.json"
+ROUTE = "creature_stand_route_v2.json"
+MAIN = "creature_stand_v2.json"
 GATES = [("stand-map","test_creature_stand",10)]
 PRIOR = "creature_selector_confirmation_native_result_v1.json"
 START = [.04,-.08]*4

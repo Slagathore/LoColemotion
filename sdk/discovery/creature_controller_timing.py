@@ -14,7 +14,7 @@ HERE=Path(__file__).resolve().parent
 GATES=[("controller-replay","test_creature_selector_cpu",10),
        ("controller-timing","test_creature_controller_timing",10)]
 TRIALS=("route","a1","b1","b2","a2")
-ROUTE="creature_controller_timing_route_v1.json"
+ROUTE="creature_controller_timing_route_v2.json"
 SOURCE="creature_selector_cpu_result_v1.json"
 TREATMENT="D"
 RULE=dict(order=list(TRIALS),treatment=TREATMENT,controller_gain_minimum=.10,worker_gain_minimum=.05,
@@ -27,7 +27,7 @@ RECIPE.pop("prior_strata")
 
 def file(trial):
     require(trial in TRIALS,"Controller timing trial")
-    return f"creature_controller_timing_{trial}_v1.json"
+    return f"creature_controller_timing_{trial}_v2.json"
 
 
 def dependencies():

@@ -444,11 +444,12 @@ def run_batch(folder, c, core_path, *, cache=None):
     import warp as wp
     import mujoco_warp as mjw
     read_options = readback.options(c)
-    packed = None
+    # Batch-local transfer state must stay separate from the packed engine model.
+    transfer_buffers = None
     if c.get("study") == "packed_readback_v1":
         trial = comparison.lane(c)
         if trial.enabled(c):
-            packed = trial.Buffers()
+            transfer_buffers = trial.Buffers()
     recording = capture.options(c)
     stream_names = capture.streams(c, read_options["mode"] == "shared_snapshot")
     result = dict(schema_version="locolemotion_creature_worker_v1", ok=False, synthetic=False,
@@ -560,11 +561,11 @@ def run_batch(folder, c, core_path, *, cache=None):
                         for method in order:
                             tick = time.perf_counter()
                             if method == "shared":
-                                prepared = packed.begin(wd,outer) if packed else readback.PreparedReadback(wd)
+                                prepared = transfer_buffers.begin(wd, outer) if transfer_buffers is not None else readback.PreparedReadback(wd)
                                 with prepared as lease:
                                     observations, copies, native = observe(lease.data, views, robots)
-                                if packed:
-                                    transfer = packed.finish(wd,lease,outer)
+                                if transfer_buffers is not None:
+                                    transfer = transfer_buffers.finish(wd, lease, outer)
                                 timing["observation_readback_s"] = time.perf_counter() - tick
                             else:
                                 ref_obs, ref_copies, ref_native = observe(wd, reference_views, reference_robots)
@@ -572,7 +573,7 @@ def run_batch(folder, c, core_path, *, cache=None):
                                 reference = [dict(cell=i, observation=o, native_observation=n, contact_compatibility_copy=k)
                                              for i, (o, n, k) in enumerate(zip(ref_obs, ref_native, ref_copies, strict=True))]
                         journal = dict(outer_step=outer, order=order, reference=reference, **lease.report())
-                        if packed:
+                        if transfer_buffers is not None:
                             journal["transfer"] = transfer
                     else:
                         tick = time.perf_counter()

@@ -41,7 +41,7 @@ def validate(c,path):
 
 def controls(c):
     m = lane(c)
-    return [] if m is None else [("comparison","test_creature_comparison",8),*m.GATES]
+    return [] if m is None else [("comparison","test_creature_comparison",11),*m.GATES]
 
 
 def dependencies(c):

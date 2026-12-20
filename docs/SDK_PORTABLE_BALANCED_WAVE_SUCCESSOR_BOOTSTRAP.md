@@ -219,6 +219,21 @@ controls for standing, 142 for limb mass, 143 for grouped readback and
 318 for controller timing. Each requires a fresh route before its native
 study. No policy, engine or package inherits the candidate build.
 
+The [v1 route interruption](../sdk/discovery/creature_comparison_interruption_v1.json)
+at 478efa44 followed all 152 controls. Four worlds opened. The model
+replaced the transfer buffer reference before the first shared read.
+All four data streams remained empty. An independent check verified 2,300
+artifacts and the native job cleanup. The other thirteen contracts share
+the same faulty path and were retired unlaunched.
+
+The [v2 component](../sdk/discovery/creature_comparison_component_v2.json)
+keeps the physics model and transfer buffers separate. The new controls
+exercise standing, the transfer baseline and the grouped candidate through
+the first observation journal with inert engine doubles. All three reproduced
+the old error before the repair. The four new synthetic owners verified
+155, 145, 146 and 321 controls respectively. The physical comparisons
+retain the original populations, timings, controls and decision rules.
+
 The [paired result](../sdk/discovery/creature_restoring_trajectory_native_result_v1.json)
 closes this comparison at a1ab73c4. The 15-world route passed full replay,
 phase continuity and compact projection. Its exact receipt authorized both

@@ -1,0 +1,188 @@
+{
+  "schema_version": "locolemotion_native_comparison_interruption_v1",
+  "date": "2026-12-20",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "mujoco_warp",
+    "authority_mode": "development_route_ghost",
+    "question_class": "development"
+  },
+  "source_commit": "478efa4436da4d70b189110f78491ea3fd71d5e7",
+  "component": {
+    "path": "sdk/discovery/creature_comparison_component_v1.json",
+    "sha256": "6061192010a2009beb3beaa1b75db8c1704a91d821b5d3977f06d954a4d069f5",
+    "byte_length": 44945
+  },
+  "contract": {
+    "path": "sdk/discovery/creature_stand_route_v1.json",
+    "sha256": "5c823d0f6b0775273a939491e4ec41d949449a034afa0cc58d61bc4cebb576e3",
+    "byte_length": 8236
+  },
+  "decision": "Can the shared route open and acquire prepared state for feedback and independent replay?",
+  "status": "invalid_native_execution_before_first_observation",
+  "native_attempt": {
+    "archive_relative_path": "sdk2-creature-stand-route-v1-bedd93be379848ec88b4f81ad05479d8",
+    "owner_receipt": {
+      "path": "receipt.json",
+      "sha256": "fb8ba934907fab1159645978506b9c010b337449e74a4d3f7e97ebd197ba65ed",
+      "byte_length": 1048991
+    },
+    "gate_receipt": {
+      "path": "gate-receipt.json",
+      "sha256": "1d9cbf4b5926569fbf43226d78a2ca610ef1947cc4f68dc596907c8ab851f84b",
+      "byte_length": 5553
+    },
+    "declaration": {
+      "path": "declaration.json",
+      "sha256": "7c99c03c9d73189cfabd7451a74db3831f7cf5539fe0eda1542541835723f079",
+      "byte_length": 479031
+    },
+    "controls_passed": 152,
+    "controls": {
+      "measurement": 7,
+      "quadruped": 10,
+      "portable": 11,
+      "host-batch": 7,
+      "graph-execution": 7,
+      "motor-task": 7,
+      "motor-route": 5,
+      "stage-lifecycle": 17,
+      "containment": 1,
+      "provider": 2,
+      "creature-controller": 14,
+      "creature-native": 22,
+      "creature-readback": 12,
+      "creature-righting": 12,
+      "comparison": 8,
+      "stand-map": 10
+    },
+    "planned": 4,
+    "shapes": 1,
+    "batches": 1,
+    "artifacts_verified": 2300,
+    "artifact_bytes": 215375848,
+    "source_snapshots_verified": 88,
+    "source_bindings_verified": 1327,
+    "runtime_bindings_verified": 1359,
+    "cleanup_reports_verified": 17,
+    "consumed": {
+      "path": "consumed.json",
+      "sha256": "21c94dda5ade26072124fc8d12a8773897a40499ebd3c7c01da7cc891a5ad6d6",
+      "byte_length": 329
+    },
+    "native_worker": {
+      "path": "native/worker-result.json",
+      "sha256": "ff392f949345a978ff7883ccd2989859d4e4b6c5dadffbdec13154a63327157a",
+      "byte_length": 1654
+    },
+    "logs": [
+      {
+        "path": "native/stdout.log",
+        "sha256": "e5bd08e4b3ece20cace3f5f09ab74f52d1d419351c20a984ad90ccdc6568d59d",
+        "byte_length": 3832
+      },
+      {
+        "path": "native/stderr.log",
+        "sha256": "8d01dc43bb52c67467f3ecbada09f8ed1b91b7eb6fb3d992884f001e78234f4e",
+        "byte_length": 780
+      }
+    ],
+    "worker_wall_s": 23.772916399999303,
+    "failed_stage": "outer_0",
+    "cause": "AttributeError: 'Model' object has no attribute 'begin'",
+    "worlds_opened": 4,
+    "native_models": 4,
+    "controller_rows": 0,
+    "native_rows": 0,
+    "independent_native_audit": false,
+    "owner_wall_s": 119.07799999999952
+  },
+  "reconstruction": {
+    "archive_relative_path": "sdk2-readback-failure-verification-69d24f1f12cc49f98df258e742e6507d",
+    "receipt": {
+      "path": "receipt.json",
+      "sha256": "9b925e9984a50b8b40ae38c6c6c954a9f3ad76129dd4fd919ad2606eae050726",
+      "byte_length": 1118
+    },
+    "stdout": {
+      "byte_length": 2439,
+      "path": "stdout.log",
+      "sha256": "236d21e9fc63ddd21538d8b23c63e944a6bd1b1a80d128bf301b4a092b639d72"
+    },
+    "stderr": {
+      "byte_length": 0,
+      "path": "stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "invocation": {
+      "byte_length": 7432,
+      "path": "invocation.json",
+      "sha256": "4bd034021acd77b5560d4d016512f8927b1878412cac3df89ebe794147d24ee3"
+    },
+    "wall_s": 3.5208323999995628,
+    "source_commit": "478efa4436da4d70b189110f78491ea3fd71d5e7"
+  },
+  "cleanup_reports": {
+    "admission": 17,
+    "native": 1,
+    "total": 18,
+    "note": "Recount includes the separate native job cleanup omitted from the reader summary count."
+  },
+  "first_divergence": "The batch reused packed for transfer buffers and the physics model. The first shared observation called begin on the model. No journal, controller or solver row was recorded.",
+  "rejected_fixture": {
+    "archive_relative_path": "sdk2-readback-regression-before-verification-b64e731133424ab38b7a95ddd2cca87a",
+    "receipt": {
+      "path": "receipt.json",
+      "sha256": "603c139523d2e9fc38a6ee3d8d18d41da530b1b17c555b9ed6d57c1d80311ecf",
+      "byte_length": 1118
+    },
+    "stdout": {
+      "byte_length": 1298,
+      "path": "stdout.log",
+      "sha256": "2c18c094d92c319e55da41dfabdce38bee467155d861200dca5daca551536582"
+    },
+    "stderr": {
+      "byte_length": 0,
+      "path": "stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "invocation": {
+      "byte_length": 5586,
+      "path": "invocation.json",
+      "sha256": "682d0a2badd4cadb5cb31ff6ba8e123ed212c4287055f63e0f4561dbd5bacf81"
+    },
+    "wall_s": 1.0353064000000813,
+    "source_commit": "478efa4436da4d70b189110f78491ea3fd71d5e7"
+  },
+  "fixture_cases": [
+    "__main__.WorkerReadbackChecks.test_stand_shared_lease",
+    "__main__.WorkerReadbackChecks.test_transfer_candidate",
+    "__main__.WorkerReadbackChecks.test_transfer_common_control"
+  ],
+  "matched_failure_count": 3,
+  "fixture_interpretation": "All three inert workers reproduced the missing method at the original revision. The diagnostic reader completed. None of the workers reached its intended journal.",
+  "unused_retired": [
+    "creature_stand_v1",
+    "creature_mass_route_v1",
+    "creature_mass_v1",
+    "creature_packed_readback_route_v1",
+    "creature_packed_readback_a1_v1",
+    "creature_packed_readback_b1_v1",
+    "creature_packed_readback_b2_v1",
+    "creature_packed_readback_a2_v1",
+    "creature_controller_timing_route_v1",
+    "creature_controller_timing_a1_v1",
+    "creature_controller_timing_b1_v1",
+    "creature_controller_timing_b2_v1",
+    "creature_controller_timing_a2_v1"
+  ],
+  "other_native_attempts": 0,
+  "scientific_result_available": false,
+  "comparison_route_verified": false,
+  "independent_replay_available": false,
+  "next_action": "Retire these fourteen identities. Separate transfer ownership from model transport, require the worker junction controls, then start with a new four-world standing route. Keep every outcome rule fixed.",
+  "physical_acceptance_authority": false,
+  "release_authority": false,
+  "equivalence_authority": false,
+  "training_data_authority": false
+}

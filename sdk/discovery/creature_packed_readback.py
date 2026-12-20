@@ -16,7 +16,7 @@ from creature_readback import PreparedReadback
 
 HERE = Path(__file__).resolve().parent
 TRIALS = ("route","a1","b1","b2","a2")
-ROUTE = "creature_packed_readback_route_v1.json"
+ROUTE = "creature_packed_readback_route_v2.json"
 BASE = "creature_readback_v1.json"
 GATES = [("packed-readback","test_creature_packed_readback",13)]
 RULE = dict(order=list(TRIALS),reference="shared_snapshot",candidate="grouped_pinned_copy",
@@ -26,7 +26,7 @@ RULE = dict(order=list(TRIALS),reference="shared_snapshot",candidate="grouped_pi
 
 def file(trial):
     require(trial in TRIALS,"Unknown packed trial")
-    return f"creature_packed_readback_{trial}_v1.json"
+    return f"creature_packed_readback_{trial}_v2.json"
 
 
 def dependencies():
