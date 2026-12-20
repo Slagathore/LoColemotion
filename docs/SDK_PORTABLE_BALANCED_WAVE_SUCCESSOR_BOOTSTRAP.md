@@ -188,6 +188,13 @@ the first observed state difference preceded any effect of a changed
 command. Confirm the seven leads on distinct starts with fresh references
 and paired batch placement before considering the next use.
 
+The [fresh selector confirmation](../sdk/discovery/creature_selector_confirmation_component_v1.json)
+keeps all seven prior leads. Its 300-control zero-world gate covers the
+new release angles, predecessor, counterbalanced slot order and grade.
+Both signs of both selectors share a four-world batch for each body.
+Two fresh reference triplets complete the ten worlds per body.
+Native route and full replay remain pending.
+
 The [paired result](../sdk/discovery/creature_restoring_trajectory_native_result_v1.json)
 closes this comparison at a1ab73c4. The 15-world route passed full replay,
 phase continuity and compact projection. Its exact receipt authorized both

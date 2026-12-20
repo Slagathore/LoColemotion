@@ -149,11 +149,16 @@ Keep the five-degree cutoff. Every matched pair shows a prepared state
 difference before different target commands could affect the motion.
 This limits causal interpretation. No world reached upright dwell.
 
-**Next recovery comparison.** Confirm all seven leads at distinct signed
-angles, using fresh references, unchanged controllers, full twelve-second
-capture and independent replay. Put both arms in one batch per body and
-reverse their order across signs. Recheck first state and target differences,
-delayed joint crossings and actual dwell separately. No deployment or fitting.
+**Next recovery comparison.** The [confirmation component](../sdk/discovery/creature_selector_confirmation_component_v1.json)
+passed all 300 applicable controls and the zero-world preflight. Run its
+[route](../sdk/discovery/creature_selector_confirmation_route_v1.json)
+and [seventy-world confirmation](../sdk/discovery/creature_selector_confirmation_v1.json)
+on a single verified freeze. Supply the full route receipt as
+`--response-route` for confirmation. Reduce the signed offset from inversion
+to 0.035 radians on each side. Preserve all seven bodies, the five-degree
+progress test and the original safety rules. Both selector arms share a
+batch and reverse slot order across signs. Recheck first differences,
+delayed crossings and supported dwell separately.
 
 **Recovery successor.** Use hierarchical ANYmal recovery and reverse
 curriculum to map the states from which standing can finish. Measure support

@@ -35,8 +35,56 @@ RECIPE = dict(schema_version="locolemotion_restoring_selector_search_v1", seed=1
               stopping_guaranteed=False, controller_adopted=False)
 
 
+def confirmation_chunks(groups, metadata):
+    """Both selector arms share one native batch. Alternate their slots."""
+    chunks = []
+    require(len(groups) in (1, 7) and len(metadata) == 10*len(groups), "Confirmation shape population")
+    for bi, indices in enumerate(groups.values()):
+        require(indices == list(range(10*bi,10*bi+10)) and all(
+            (metadata[i]["body_index"], metadata[i]["start_index"], metadata[i]["candidate_index"])
+            == (bi, j//5, j%5) for j,i in enumerate(indices)), "Confirmation crossed shape or role")
+        # All three fresh references travel together for each signed start.
+        # Keep the earlier four-world cap and the same number of batches.
+        slots = (3,4,9,8) if bi%2 == 0 else (4,3,8,9)
+        chunks.extend([indices[:3], indices[5:8], [indices[j] for j in slots]])
+    require(sorted(i for batch in chunks for i in batch) == list(range(len(metadata))),
+            "Confirmation incomplete partition")
+    return chunks
+
+
+CONFIRM_SOURCE = dict(path="sdk/discovery/creature_restoring_selector_native_result_v1.json",
+                      sha256="1220accd8ea1e0decd875edfe5840d595b5ecd21f16d07e595961b7cf26c2e88")
+CONFIRM_ROUTE = "sdk/discovery/creature_selector_confirmation_route_v1.json"
+CONFIRM = "sdk/discovery/creature_selector_confirmation_v1.json"
+CONFIRM_RECIPE = {k:copy.deepcopy(v) for k,v in RECIPE.items() if k != "prior_strata"}
+CONFIRM_RECIPE.update(schema_version="locolemotion_selector_confirmation_v1", seed=1061153,
+    source_body_indices=[1,2,3,4,6,8,16], starts_rad=[math.pi-.035, -math.pi+.035],
+    prior_both=[4], prior_restore_only=[1,2,3,6,8,16], complete_lead_population=True)
+
+
+def confirming(c):
+    return c is not None and c.get("response_search", {}).get("schema_version") == CONFIRM_RECIPE["schema_version"]
+
+
+def validate_leads(prior):
+    # Every clean prior pair enters. Discovery grades and control outcomes
+    # stay on their original source. Do not let a filtered shortlist substitute.
+    require(prior["source_commit"] == "753c064d2d739a79c92f05bed60576e0adf59bdf"
+            and prior["evidence"]["study"]["owner_receipt"]["sha256"] ==
+                "16f0e1ab52c7526b43a234dfe028241b635476601be73e6ec7457681470b0bd7"
+            and prior["full_controller_replay"] and prior["outcomes"]["finite_screen_signal"]
+            and prior["outcomes"]["worlds"] == 80, "Selector predecessor receipt or denominator")
+    rows = prior["body_coverage"]
+    require([v["source_body_index"] for v in rows] == RECIPE["source_body_indices"]
+            and [v["source_body_index"] for v in rows if v["classification"] != "neither"] ==
+                CONFIRM_RECIPE["source_body_indices"]
+            and all(v["classification"] == ("both" if v["source_body_index"] == 4 else
+                    "neither" if v["source_body_index"] == 0 else "restore_only") for v in rows),
+            "Selector confirmation lead set")
+
+
 def enabled(c):
-    return c.get("response_search", {}).get("schema_version") == RECIPE["schema_version"]
+    return confirming(c) or c.get("response_search", {}).get("schema_version") == RECIPE["schema_version"]
 
 
 def policy(p):
@@ -45,10 +93,11 @@ def policy(p):
     return copy.deepcopy(p)
 
 
-def spec(route):
+def spec(route, confirm=False):
+    plan = CONFIRM_RECIPE if confirm else RECIPE
     import creature_response_search as search
     original = search.spec(protected=True)
-    indices = [RECIPE["route_body_index"]] if route else RECIPE["source_body_indices"]
+    indices = [plan["route_body_index"]] if route else plan["source_body_indices"]
     profiles = [copy.deepcopy(original["profiles"][i]) for i in (0, 1, 2, 6)]
     require([p["id"] for p in profiles] == RECIPE["references"] + [RECIPE["zero"]]
             and dict(profiles[3]["response_search"], schema_version=SCHEMA,
@@ -57,21 +106,25 @@ def spec(route):
     return dict(schema_version=original["schema_version"], profiles=profiles,
                 descriptors=[copy.deepcopy(original["descriptors"][i]) for i in indices],
                 profiles_by_body=[list(range(5)) for _ in indices], conditions=original["conditions"],
-                starts=[dict(id="inverted_positive_roll", roll_rad=RECIPE["starts_rad"][0]),
-                        dict(id="inverted_negative_roll", roll_rad=RECIPE["starts_rad"][1])])
+                starts=[dict(id="inverted_positive_roll", roll_rad=plan["starts_rad"][0]),
+                        dict(id="inverted_negative_roll", roll_rad=plan["starts_rad"][1])])
 
 
 def validate(c):
     import creature_response_search as search
     import creature_trajectory_search as trajectory
     route = c["mode"] == "route_ghost"
+    confirm = confirming(c)
+    plan = CONFIRM_RECIPE if confirm else RECIPE
+    study, canary, previous = (CONFIRM, CONFIRM_ROUTE, CONFIRM_SOURCE) if confirm else (SEARCH, ROUTE, SOURCE)
+    n = 1 if route else len(plan["source_body_indices"])
     require(c["mode"] in ("route_ghost", "development_discovery")
-            and c["campaign_id"] == Path(ROUTE if route else SEARCH).stem
-            and c["response_search"] == RECIPE and c["predecessor"] == SOURCE
+            and c["campaign_id"] == Path(canary if route else study).stem
+            and c["response_search"] == plan and c["predecessor"] == previous
             and c["predictor_component"] == search.probe.ACTUATOR_COMPONENT
-            and c["righting_spec"] == spec(route) and c["seed"] == RECIPE["seed"]
-            and c["trajectory_screen"] == trajectory.POLICY and c["trajectory_reference_by_body"] == [2]*(1 if route else 8)
-            and len(c["cells"]) == (10 if route else 80) and c["outer_steps"] == (2 if route else 1440)
+            and c["righting_spec"] == spec(route, confirm) and c["seed"] == plan["seed"]
+            and c["trajectory_screen"] == trajectory.POLICY and c["trajectory_reference_by_body"] == [2]*n
+            and len(c["cells"]) == 10*n and c["outer_steps"] == (2 if route else 1440)
             and c["maximum_worlds_per_batch"] == 4 and c["capture_mode"] == "full"
             and c["readback"] == dict(mode="shared_snapshot", reference_check=False)
             and c["retain_planning_state"] is True and c["minimum_free_storage_bytes"] >= 128*2**30
@@ -79,12 +132,16 @@ def validate(c):
                 "response_confirmation", "post_native_path_screen", "contact_reactions")),
             "Restoring selector frozen comparison or scope")
     search.source_document(SOURCE)
+    if confirm:
+        validate_leads(search.source_document(previous))
     for pin in search.source_document(search.probe.ACTUATOR_COMPONENT)["source_pins"]:
         search.source_document_bytes(pin)
 
 
-def source_dependencies():
-    return staged.source_dependencies() + [ROOT/p for p in (ROUTE, SEARCH, SOURCE["path"],
+def source_dependencies(c=None):
+    extra = [ROOT/p for p in (CONFIRM_ROUTE, CONFIRM, CONFIRM_SOURCE["path"],
+        "sdk/discovery/test_creature_selector_confirmation.py")] if confirming(c) else []
+    return extra + staged.source_dependencies() + [ROOT/p for p in (ROUTE, SEARCH, SOURCE["path"],
         "sdk/discovery/creature_restoring_selector.py", "sdk/discovery/test_creature_restoring_selector.py")]
 
 
@@ -123,7 +180,8 @@ def validate_decision(d, targets):
 def assess(c, screen):
     """Grade each arm before pairing. Validate identity and recompute both margins."""
     route = c["mode"] == "route_ghost"
-    indices = [RECIPE["route_body_index"]] if route else RECIPE["source_body_indices"]
+    plan = CONFIRM_RECIPE if confirming(c) else RECIPE
+    indices = [plan["route_body_index"]] if route else plan["source_body_indices"]
     expected = {(m["body_index"], m["start_index"], m["candidate_index"]): m
                 for m in c["righting_metadata"]}
     require(len(expected) == len(c["righting_metadata"]) == 10*len(indices), "Selector metadata denominator")
