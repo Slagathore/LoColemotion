@@ -205,6 +205,12 @@ class CreatureController:
         return dict(memory=self.memory, state=observation["state"],
             command=bridge._motion_command(observation["state"]["semantic_step"], self.contract["phase_mode"]))
 
+    def proposal_input(self, core, request, baseline):
+        return provider_request(core, self, request, baseline)
+
+    def proposal_output(self, core, packet):
+        return provider_response(core, packet, self.candidate)
+
     def commit(self, baseline, resolution):
         self.memory = copy.deepcopy(baseline["output"]["next_memory"])
         self.composition_memory = bridge.CompositionMemory(**copy.deepcopy(baseline["next_composition_memory"]))
@@ -231,9 +237,9 @@ class CreatureController:
         composition = bridge.compose_bw19v_step(self.context, output["actuation"],
             observation["stability"], observation["kinematics"], limbs, memory)
         baseline = dict(output=output, composition=composition, next_composition_memory=asdict(memory))
-        provider = provider_request(self.core, self, request, baseline)
+        provider = self.proposal_input(self.core, request, baseline)
         resolution_request = dict(schema_version="sporespore_adaptation_resolution_request_v1",
-            provider_request=provider, provider_response=provider_response(self.core, provider, self.candidate))
+            provider_request=provider, provider_response=self.proposal_output(self.core, provider))
         resolution = self.core.resolve_adaptation_v1(resolution_request)
         record = self.record(observation, request, baseline, resolution_request, resolution)
         self.commit(baseline, resolution)
@@ -253,7 +259,7 @@ class CreatureBatch:
         try:
             for row in declarations:
                 self.controllers.append(self.Controller(core, row, seed=seed, phase_mode=phase_mode))
-            models = [dict(kind=MODEL_KIND, candidate=c.candidate, trained=False) for c in self.controllers]
+            models = [dict(kind=c.contract["provider"]["kind"], candidate=c.candidate, trained=False) for c in self.controllers]
             self.static = CanonicalCache(core, [EMPTY_CORPUS, *models])
         except BaseException:
             self.close()
@@ -283,11 +289,11 @@ class CreatureBatch:
                 "Creature composition batch schema")
         baselines = values(receipt, ids)
         cache = CanonicalCache(self.core, [b["output"]["next_memory"] for b in baselines], self.static)
-        providers = [provider_request(cache, c, request, b)
+        providers = [c.proposal_input(cache, request, b)
                      for c, request, b in zip(self.controllers, requests, baselines, strict=True)]
         cache = CanonicalCache(self.core, providers, cache)
         resolutions_in = [dict(schema_version="sporespore_adaptation_resolution_request_v1",
-            provider_request=p, provider_response=provider_response(cache, p, c.candidate))
+            provider_request=p, provider_response=c.proposal_output(cache, p))
             for c, p in zip(self.controllers, providers, strict=True)]
         resolutions = pure_batch(self.core, "resolve_adaptation_v1", resolutions_in)
         records = [c.record(o, request, b, ri, r) for c, o, request, b, ri, r in zip(

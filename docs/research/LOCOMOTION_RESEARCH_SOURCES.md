@@ -3942,3 +3942,18 @@ metadata identify Apache-2.0 and include package notices. Keep any bundled
 component terms separate. No vendor code, issue text or artifacts are
 copied into the repository. The [compiler plan](../../sdk/discovery/creature_warp_compile_v1.json)
 pins the local inputs. No compilation result implies trajectory identity.
+
+## Compiler process verification - 2026-12-20
+
+After the [interrupted probe](../../sdk/discovery/creature_warp_compile_result_v1.json),
+the [successor](../../sdk/discovery/creature_warp_compile_v2.json) requires
+a live wrapper-to-leaf witness before any sensor import. The owner checks
+membership in its specific job with
+[IsProcessInJob](https://learn.microsoft.com/en-us/windows/win32/api/jobapi/nf-jobapi-isprocessinjob).
+It reads parent identifiers for job members from the
+[process snapshot](https://learn.microsoft.com/en-us/windows/win32/api/tlhelp32/nf-tlhelp32-createtoolhelp32snapshot)
+using the [Windows entry layout](https://learn.microsoft.com/en-us/windows/win32/api/tlhelp32/ns-tlhelp32-processentry32w).
+Hold the process handles during the check and verify creation identities
+against the live job. A parent identifier alone cannot authorize a launch.
+These are local orchestration checks. No external example code or binaries
+are incorporated.

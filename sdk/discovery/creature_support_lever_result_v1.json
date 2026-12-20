@@ -1,0 +1,722 @@
+{
+  "schema_version": "locolemotion_support_lever_result_v1",
+  "date": "2026-12-20",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "mujoco_warp",
+    "authority_mode": "archive_only",
+    "question_class": "development"
+  },
+  "source_commit": "f0c833e354ef43cbe6f86ddd94c421c583e6a942",
+  "retained_in": "SporeSpore_Evidence",
+  "query": {
+    "schema_version": "locolemotion_support_lever_query_v1",
+    "ledger_scope": {
+      "subsystem": "discovery",
+      "engine_scope": "mujoco_warp",
+      "authority_mode": "archive_only",
+      "question_class": "development"
+    },
+    "question": "At an intermediate orientation, can sagittal leg spread move the lower pair of foot contacts beyond the gravitational projection of the center of mass along the roll axis?",
+    "basis": "Three exposed descriptors from the paired two-second standing map. No sensor histories from the new twelve-second confirmation. Every projected pose is fresh geometry only.",
+    "experiment": "Both signs of 0.90 rad from upright with no velocity. Compare the standing map hip and knee pairs (.04,-.08) against front hips +1.20, rear hips -1.20, zero knees, using all compiled masses and box and capsule extents. No search or angle selection.",
+    "roll_rad": [
+      0.9,
+      -0.9
+    ],
+    "poses": [
+      [
+        0.04,
+        -0.08,
+        0.04,
+        -0.08,
+        0.04,
+        -0.08,
+        0.04,
+        -0.08
+      ],
+      [
+        1.2,
+        0,
+        1.2,
+        0,
+        -1.2,
+        0,
+        -1.2,
+        0
+      ]
+    ],
+    "units": "Six signed cases on three exposed bodies. Torque direction from the projected center of mass about the longitudinal line through the lowest distal contact pair. Positive lever points toward upright. Include all 12 pose observations, including unsupported and indeterminate observations.",
+    "criterion": "A reversal requires exactly two lowest distal feet, fore and rear on one side, bracketing the longitudinal COM, a nonpositive original lever and strictly positive new lever. Require all six reversals to advance this mechanism. No favorable subset.",
+    "tolerance": "Absolute 1e-10 m for coincident contacts and independent formula agreement. Signed levers must lie outside that tolerance for a reversal.",
+    "stop": "Missing bodies, mismatched frozen evidence, changed morphology, range violation, unknown shape, invalid geometry, failed controls or independent mismatch block interpretation. Mechanical screen only. No solver, standing, dynamic reachability, recovery or performance authority.",
+    "next": "On six reversals, test the actual transition from both fresh poses with a matched neutral controller and a delayed extension stage. Otherwise diagnose the failed support or leverage condition before proposing any native comparison.",
+    "world_build_count": 0,
+    "solver_steps": 0,
+    "physical_acceptance_authority": false,
+    "training_data_authority": false,
+    "release_authority": false
+  },
+  "control_count": 14,
+  "reference": {
+    "path": "sdk/discovery/creature_stand_native_result_v2.json",
+    "sha256": "84ae36e59ae87b919083fead1904722b59f1f305eeecba8e7f6af7f64566fc1a",
+    "byte_length": 117820
+  },
+  "reachability": {
+    "path": "sdk/discovery/creature_stand_reach_result_v1.json",
+    "sha256": "e2f73d868a1e541c44ac8a4c37394ddb208187934244562efbe2baa5df555459",
+    "byte_length": 216669
+  },
+  "primary": {
+    "archive_relative_path": "sdk2-standing-lever-verification-e43ef33acc534e219735c7d6577b1a73",
+    "receipt": {
+      "path": "receipt.json",
+      "sha256": "d65172a1e50fff7be137bcc72ed7284565f6f93942390951da99fd7e1abc6d89",
+      "byte_length": 1398
+    },
+    "stdout": {
+      "byte_length": 12481,
+      "path": "stdout.log",
+      "sha256": "b1579407a809d104e1771926313c10f20332cb085c8f58d6a1e5ced0d883fb6c"
+    },
+    "stderr": {
+      "byte_length": 0,
+      "path": "stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "invocation": {
+      "byte_length": 11562,
+      "path": "invocation.json",
+      "sha256": "bcc4ae2f76fa4da1eb2aae7dea797503d3210af37a8fe22458c5c69409172cb2"
+    },
+    "wall_s": 0.6492847999998048,
+    "source_commit": "f0c833e354ef43cbe6f86ddd94c421c583e6a942"
+  },
+  "verification": {
+    "archive_relative_path": "sdk2-standing-xml-verification-3ee2571548004f52bf87408fabf58fb2",
+    "receipt": {
+      "path": "receipt.json",
+      "sha256": "15a6f176a6001d3eedf13019baf7e70a4f285793f229024257e2b9c43f8fe1e9",
+      "byte_length": 1537
+    },
+    "stdout": {
+      "byte_length": 547,
+      "path": "stdout.log",
+      "sha256": "959662762cb849725228bed8bc5bf889663ae8784f954c5b06b549c6ddca6acc"
+    },
+    "stderr": {
+      "byte_length": 0,
+      "path": "stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "invocation": {
+      "byte_length": 12919,
+      "path": "invocation.json",
+      "sha256": "672846c24a5ce0ac47a970a70c499bcc317061cd23e1d2efcf025950c1cc63ab"
+    },
+    "wall_s": 0.5370162999988679,
+    "source_commit": "f0c833e354ef43cbe6f86ddd94c421c583e6a942"
+  },
+  "records": [
+    {
+      "body": "explorer_seed_6119",
+      "sources": {
+        "creature.json": {
+          "path": "native/batch_000/cell_0/creature.json",
+          "sha256": "470c229c9cd37d4dcf96e50334a681f33cc96126c2615d8bd1494896471d2303",
+          "byte_length": 86431
+        },
+        "model.xml": {
+          "path": "native/batch_000/cell_0/model.xml",
+          "sha256": "60fa533faeebf3d31a64df41f5e03e37ac11a777cdc6857e4948e67ce355600a",
+          "byte_length": 8832
+        }
+      },
+      "standing": {
+        "roll_rad": 0.9,
+        "center_sdk_m": [
+          -0.0048855793305742886,
+          -0.038139099766977755,
+          -0.04806129998132924
+        ],
+        "lowest_m": -0.39794302350272737,
+        "support": [
+          "front_right_distal",
+          "rear_right_distal"
+        ],
+        "pivot_m": -0.15967265014955012,
+        "lever_m": -0.11161135016822088,
+        "feet": {
+          "front_left_distal": [
+            0.2054985475593324,
+            -0.10994024954486051,
+            -0.3882175820055867
+          ],
+          "front_right_distal": [
+            0.2054985475593324,
+            -0.39794302350272737,
+            -0.15967265014955012
+          ],
+          "rear_left_distal": [
+            -0.2030193754717905,
+            -0.10994024954486051,
+            -0.3882175820055867
+          ],
+          "rear_right_distal": [
+            -0.2030193754717905,
+            -0.39794302350272737,
+            -0.15967265014955012
+          ]
+        }
+      },
+      "spread": {
+        "roll_rad": 0.9,
+        "center_sdk_m": [
+          -0.011264558586737887,
+          -0.013831061923628195,
+          -0.017429326340507676
+        ],
+        "lowest_m": -0.2593893794855821,
+        "support": [
+          "front_right_distal",
+          "rear_right_distal"
+        ],
+        "pivot_m": 0.014926862930199802,
+        "lever_m": 0.03235618927070748,
+        "feet": {
+          "front_left_distal": [
+            0.5304726416040907,
+            0.02861339447228474,
+            -0.21361806892583682
+          ],
+          "front_right_distal": [
+            0.5304726416040907,
+            -0.2593893794855821,
+            0.014926862930199802
+          ],
+          "rear_left_distal": [
+            -0.5304726416040907,
+            0.02861339447228474,
+            -0.21361806892583682
+          ],
+          "rear_right_distal": [
+            -0.5304726416040907,
+            -0.2593893794855821,
+            0.014926862930199802
+          ]
+        }
+      },
+      "reversal": true
+    },
+    {
+      "body": "explorer_seed_6119",
+      "sources": {
+        "creature.json": {
+          "path": "native/batch_000/cell_0/creature.json",
+          "sha256": "470c229c9cd37d4dcf96e50334a681f33cc96126c2615d8bd1494896471d2303",
+          "byte_length": 86431
+        },
+        "model.xml": {
+          "path": "native/batch_000/cell_0/model.xml",
+          "sha256": "60fa533faeebf3d31a64df41f5e03e37ac11a777cdc6857e4948e67ce355600a",
+          "byte_length": 8832
+        }
+      },
+      "standing": {
+        "roll_rad": -0.9,
+        "center_sdk_m": [
+          -0.0048855793305742886,
+          -0.03813909976697775,
+          0.04806129998132924
+        ],
+        "lowest_m": -0.39794302350272737,
+        "support": [
+          "front_left_distal",
+          "rear_left_distal"
+        ],
+        "pivot_m": 0.15967265014955012,
+        "lever_m": -0.11161135016822088,
+        "feet": {
+          "front_left_distal": [
+            0.2054985475593324,
+            -0.39794302350272737,
+            0.15967265014955012
+          ],
+          "front_right_distal": [
+            0.2054985475593324,
+            -0.10994024954486051,
+            0.3882175820055867
+          ],
+          "rear_left_distal": [
+            -0.2030193754717905,
+            -0.39794302350272737,
+            0.15967265014955012
+          ],
+          "rear_right_distal": [
+            -0.2030193754717905,
+            -0.10994024954486051,
+            0.3882175820055867
+          ]
+        }
+      },
+      "spread": {
+        "roll_rad": -0.9,
+        "center_sdk_m": [
+          -0.011264558586737887,
+          -0.013831061923628195,
+          0.017429326340507676
+        ],
+        "lowest_m": -0.2593893794855821,
+        "support": [
+          "front_left_distal",
+          "rear_left_distal"
+        ],
+        "pivot_m": -0.014926862930199802,
+        "lever_m": 0.03235618927070748,
+        "feet": {
+          "front_left_distal": [
+            0.5304726416040907,
+            -0.2593893794855821,
+            -0.014926862930199802
+          ],
+          "front_right_distal": [
+            0.5304726416040907,
+            0.02861339447228474,
+            0.21361806892583682
+          ],
+          "rear_left_distal": [
+            -0.5304726416040907,
+            -0.2593893794855821,
+            -0.014926862930199802
+          ],
+          "rear_right_distal": [
+            -0.5304726416040907,
+            0.02861339447228474,
+            0.21361806892583682
+          ]
+        }
+      },
+      "reversal": true
+    },
+    {
+      "body": "contact_envelope_corner_000",
+      "sources": {
+        "creature.json": {
+          "path": "native/batch_002/cell_0/creature.json",
+          "sha256": "0db2dd38ae8bd76a58b49287782f1b9b7d16968f228716928bc47a3246ea6a2e",
+          "byte_length": 84068
+        },
+        "model.xml": {
+          "path": "native/batch_002/cell_0/model.xml",
+          "sha256": "7b6350cb60602a0155475bfcf21e3aba3e0f3c26a6c1b3e7f488fb582030258d",
+          "byte_length": 8806
+        }
+      },
+      "standing": {
+        "roll_rad": 0.9,
+        "center_sdk_m": [
+          -0.005377942212079601,
+          -0.03559291858044747,
+          -0.04485270883575103
+        ],
+        "lowest_m": -0.38028842066880353,
+        "support": [
+          "front_right_distal",
+          "rear_right_distal"
+        ],
+        "pivot_m": -0.1732443012177208,
+        "lever_m": -0.1283915923819698,
+        "feet": {
+          "front_left_distal": [
+            0.17944014932138716,
+            -0.1264905019494989,
+            -0.3746459309374161
+          ],
+          "front_right_distal": [
+            0.17944014932138716,
+            -0.38028842066880353,
+            -0.1732443012177208
+          ],
+          "rear_left_distal": [
+            -0.18055985067861288,
+            -0.1264905019494989,
+            -0.3746459309374161
+          ],
+          "rear_right_distal": [
+            -0.18055985067861288,
+            -0.38028842066880353,
+            -0.1732443012177208
+          ]
+        }
+      },
+      "spread": {
+        "roll_rad": 0.9,
+        "center_sdk_m": [
+          -0.01190037991466983,
+          -0.012907694831199622,
+          -0.016265737711168245
+        ],
+        "lowest_m": -0.24173477665165832,
+        "support": [
+          "front_right_distal",
+          "rear_right_distal"
+        ],
+        "pivot_m": 0.0013552118620291306,
+        "lever_m": 0.017620949573197375,
+        "feet": {
+          "front_left_distal": [
+            0.5062136800885292,
+            0.012063142067646332,
+            -0.20004641785766614
+          ],
+          "front_right_distal": [
+            0.5062136800885292,
+            -0.24173477665165832,
+            0.0013552118620291306
+          ],
+          "rear_left_distal": [
+            -0.5062136800885292,
+            0.012063142067646332,
+            -0.20004641785766614
+          ],
+          "rear_right_distal": [
+            -0.5062136800885292,
+            -0.24173477665165832,
+            0.0013552118620291306
+          ]
+        }
+      },
+      "reversal": true
+    },
+    {
+      "body": "contact_envelope_corner_000",
+      "sources": {
+        "creature.json": {
+          "path": "native/batch_002/cell_0/creature.json",
+          "sha256": "0db2dd38ae8bd76a58b49287782f1b9b7d16968f228716928bc47a3246ea6a2e",
+          "byte_length": 84068
+        },
+        "model.xml": {
+          "path": "native/batch_002/cell_0/model.xml",
+          "sha256": "7b6350cb60602a0155475bfcf21e3aba3e0f3c26a6c1b3e7f488fb582030258d",
+          "byte_length": 8806
+        }
+      },
+      "standing": {
+        "roll_rad": -0.9,
+        "center_sdk_m": [
+          -0.005377942212079601,
+          -0.03559291858044746,
+          0.04485270883575103
+        ],
+        "lowest_m": -0.38028842066880353,
+        "support": [
+          "front_left_distal",
+          "rear_left_distal"
+        ],
+        "pivot_m": 0.1732443012177208,
+        "lever_m": -0.1283915923819698,
+        "feet": {
+          "front_left_distal": [
+            0.17944014932138716,
+            -0.38028842066880353,
+            0.1732443012177208
+          ],
+          "front_right_distal": [
+            0.17944014932138716,
+            -0.1264905019494989,
+            0.3746459309374161
+          ],
+          "rear_left_distal": [
+            -0.18055985067861288,
+            -0.38028842066880353,
+            0.1732443012177208
+          ],
+          "rear_right_distal": [
+            -0.18055985067861288,
+            -0.1264905019494989,
+            0.3746459309374161
+          ]
+        }
+      },
+      "spread": {
+        "roll_rad": -0.9,
+        "center_sdk_m": [
+          -0.01190037991466983,
+          -0.012907694831199624,
+          0.016265737711168248
+        ],
+        "lowest_m": -0.24173477665165832,
+        "support": [
+          "front_left_distal",
+          "rear_left_distal"
+        ],
+        "pivot_m": -0.0013552118620291306,
+        "lever_m": 0.01762094957319738,
+        "feet": {
+          "front_left_distal": [
+            0.5062136800885292,
+            -0.24173477665165832,
+            -0.0013552118620291306
+          ],
+          "front_right_distal": [
+            0.5062136800885292,
+            0.012063142067646332,
+            0.20004641785766614
+          ],
+          "rear_left_distal": [
+            -0.5062136800885292,
+            -0.24173477665165832,
+            -0.0013552118620291306
+          ],
+          "rear_right_distal": [
+            -0.5062136800885292,
+            0.012063142067646332,
+            0.20004641785766614
+          ]
+        }
+      },
+      "reversal": true
+    },
+    {
+      "body": "explorer_seed_14172",
+      "sources": {
+        "creature.json": {
+          "path": "native/batch_004/cell_0/creature.json",
+          "sha256": "f8dacb317ac84408d94ba4cd70312b40fae7c27e9a9419c8d98ddf5069468e8d",
+          "byte_length": 86543
+        },
+        "model.xml": {
+          "path": "native/batch_004/cell_0/model.xml",
+          "sha256": "6f1141308be6b251c2d4a682a785b62c5b47db7743ab8fb93d7ea6844bffef9b",
+          "byte_length": 8836
+        }
+      },
+      "standing": {
+        "roll_rad": 0.9,
+        "center_sdk_m": [
+          0.001498713330094274,
+          -0.03703979941909099,
+          -0.0466760076143838
+        ],
+        "lowest_m": -0.4020668378204871,
+        "support": [
+          "front_right_distal",
+          "rear_right_distal"
+        ],
+        "pivot_m": -0.16003888549652598,
+        "lever_m": -0.11336287788214218,
+        "feet": {
+          "front_left_distal": [
+            0.2040670143706121,
+            -0.11498709282671818,
+            -0.3878513466586109
+          ],
+          "front_right_distal": [
+            0.2040670143706121,
+            -0.4020668378204871,
+            -0.16003888549652598
+          ],
+          "rear_left_distal": [
+            -0.20314163698187743,
+            -0.11498709282671818,
+            -0.3878513466586109
+          ],
+          "rear_right_distal": [
+            -0.20314163698187743,
+            -0.4020668378204871,
+            -0.16003888549652598
+          ]
+        }
+      },
+      "spread": {
+        "roll_rad": 0.9,
+        "center_sdk_m": [
+          0.0002557024952064091,
+          -0.013432403033481753,
+          -0.016926953064090144
+        ],
+        "lowest_m": -0.2635131938033418,
+        "support": [
+          "front_right_distal",
+          "rear_right_distal"
+        ],
+        "pivot_m": 0.014560627583223958,
+        "lever_m": 0.031487580647314106,
+        "feet": {
+          "front_left_distal": [
+            0.5298180057647739,
+            0.02356655119042702,
+            -0.213251833578861
+          ],
+          "front_right_distal": [
+            0.5298180057647739,
+            -0.2635131938033418,
+            0.014560627583223958
+          ],
+          "rear_left_distal": [
+            -0.5298180057647739,
+            0.02356655119042702,
+            -0.213251833578861
+          ],
+          "rear_right_distal": [
+            -0.5298180057647739,
+            -0.2635131938033418,
+            0.014560627583223958
+          ]
+        }
+      },
+      "reversal": true
+    },
+    {
+      "body": "explorer_seed_14172",
+      "sources": {
+        "creature.json": {
+          "path": "native/batch_004/cell_0/creature.json",
+          "sha256": "f8dacb317ac84408d94ba4cd70312b40fae7c27e9a9419c8d98ddf5069468e8d",
+          "byte_length": 86543
+        },
+        "model.xml": {
+          "path": "native/batch_004/cell_0/model.xml",
+          "sha256": "6f1141308be6b251c2d4a682a785b62c5b47db7743ab8fb93d7ea6844bffef9b",
+          "byte_length": 8836
+        }
+      },
+      "standing": {
+        "roll_rad": -0.9,
+        "center_sdk_m": [
+          0.001498713330094274,
+          -0.037039799419090996,
+          0.0466760076143838
+        ],
+        "lowest_m": -0.4020668378204871,
+        "support": [
+          "front_left_distal",
+          "rear_left_distal"
+        ],
+        "pivot_m": 0.16003888549652598,
+        "lever_m": -0.11336287788214218,
+        "feet": {
+          "front_left_distal": [
+            0.2040670143706121,
+            -0.4020668378204871,
+            0.16003888549652598
+          ],
+          "front_right_distal": [
+            0.2040670143706121,
+            -0.11498709282671818,
+            0.3878513466586109
+          ],
+          "rear_left_distal": [
+            -0.20314163698187743,
+            -0.4020668378204871,
+            0.16003888549652598
+          ],
+          "rear_right_distal": [
+            -0.20314163698187743,
+            -0.11498709282671818,
+            0.3878513466586109
+          ]
+        }
+      },
+      "spread": {
+        "roll_rad": -0.9,
+        "center_sdk_m": [
+          0.0002557024952064091,
+          -0.013432403033481744,
+          0.01692695306409014
+        ],
+        "lowest_m": -0.2635131938033418,
+        "support": [
+          "front_left_distal",
+          "rear_left_distal"
+        ],
+        "pivot_m": -0.014560627583223958,
+        "lever_m": 0.0314875806473141,
+        "feet": {
+          "front_left_distal": [
+            0.5298180057647739,
+            -0.2635131938033418,
+            -0.014560627583223958
+          ],
+          "front_right_distal": [
+            0.5298180057647739,
+            0.02356655119042702,
+            0.213251833578861
+          ],
+          "rear_left_distal": [
+            -0.5298180057647739,
+            -0.2635131938033418,
+            -0.014560627583223958
+          ],
+          "rear_right_distal": [
+            -0.5298180057647739,
+            0.02356655119042702,
+            0.213251833578861
+          ]
+        }
+      },
+      "reversal": true
+    }
+  ],
+  "xml_reconstruction": {
+    "independent_xml": [
+      [
+        "explorer_seed_6119",
+        0.9,
+        -0.11161135016822092,
+        0.0323561892707075,
+        true
+      ],
+      [
+        "explorer_seed_6119",
+        -0.9,
+        -0.11161135016822092,
+        0.0323561892707075,
+        true
+      ],
+      [
+        "contact_envelope_corner_000",
+        0.9,
+        -0.12839159238196982,
+        0.017620949573197375,
+        true
+      ],
+      [
+        "contact_envelope_corner_000",
+        -0.9,
+        -0.12839159238196982,
+        0.017620949573197375,
+        true
+      ],
+      [
+        "explorer_seed_14172",
+        0.9,
+        -0.11336287788214222,
+        0.03148758064731412,
+        true
+      ],
+      [
+        "explorer_seed_14172",
+        -0.9,
+        -0.11336287788214222,
+        0.03148758064731412,
+        true
+      ]
+    ],
+    "reversals": 6,
+    "advance": true
+  },
+  "status": "all_six_signed_levers_reversed",
+  "decision": "At 0.90 rad in either direction, shifting both front legs forward and both rear legs backward reduced the distance below the torso. Both downhill feet bracket the longitudinal center of mass. The restorative lever changed from minus 112 to minus 128 mm to plus 18 to plus 32 mm across the three bodies.",
+  "next_gate": "On six reversals, test the actual transition from both fresh poses with a matched neutral controller and a delayed extension stage. Otherwise diagnose the failed support or leverage condition before proposing any native comparison.",
+  "limits": "Static gravity projection at first support. No measured reaction force, slipping, extension under load, terminal support or transition from inversion.",
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "training_data_authority": false,
+  "physical_acceptance_authority": false,
+  "automatic_adoption": false,
+  "release_authority": false,
+  "equivalence_authority": false
+}

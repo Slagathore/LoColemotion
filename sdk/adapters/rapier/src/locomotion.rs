@@ -2964,3 +2964,7 @@ fn run_selected_policy_commissioning_impl(
     report["rapier_selected_policy_physical_c6"] = json!(false);
     Ok(report)
 }
+
+#[cfg(test)]
+#[path = "creature_host_caps.rs"]
+mod creature_host_caps;

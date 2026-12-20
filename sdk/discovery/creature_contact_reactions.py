@@ -22,6 +22,12 @@ FIELDS = ("contact.dim", "contact.friction", "contact.efc_address", "efc.force",
 
 
 def enabled(c):
+    # The full spread comparison has its own prospective capture declaration.
+    # Preserve the original contact_reactions key and its route-only gate.
+    if c.get("study")=="spread_v1":
+        import creature_spread
+        return creature_spread.validates_capture(c)
+    require("spread_reactions" not in c, "Unbound spread reaction capture")
     if "contact_reactions" not in c:
         return False
     require(c["contact_reactions"] == POLICY and c.get("mode") == "route_ghost"

@@ -1,0 +1,96 @@
+{
+  "schema_version": "locolemotion_gait_initial_reservoir_v1",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "mujoco_warp",
+    "authority_mode": "development_discovery",
+    "question_class": "development"
+  },
+  "question": "Do controlled timing changes offer coverage or tracking tradeoffs that the multiplicative velocity corrections alone fail to expose under the same sensing and command clamps?",
+  "development_basis": "Three exposed bodies from creature_breadth_v1, two with no previously served weakened pair and one with a previous selector miss. No held-out, challenge, simulator-transfer or training data. Keep the earlier 12-second decisions unchanged.",
+  "bodies": [
+    2,
+    4,
+    19
+  ],
+  "power": [
+    "nominal",
+    "left_75"
+  ],
+  "starts_m_s": [
+    -0.0035,
+    0.0035
+  ],
+  "seed": 1061201,
+  "design": "Both signs on every body and condition for every profile. Controls are fresh baseline and profile 27, excluded from arm budget ratios. Four deterministic coefficient perturbations of profile 27 versus four clock schedules on the same profile. No early stopping or baseline cache.",
+  "arms": {
+    "coefficient": {
+      "profiles": 4,
+      "episodes": 48
+    },
+    "scheduler": {
+      "profiles": 4,
+      "episodes": 48
+    },
+    "controls": {
+      "profiles": 2,
+      "episodes": 24
+    }
+  },
+  "outer_steps": 768,
+  "solver_steps_per_interval": 5,
+  "clock_hz": 120,
+  "duration_s": 6.4,
+  "study_episodes": 120,
+  "study_simulated_s": 768,
+  "simulated_s_per_search_arm": 307.2,
+  "maximum_worlds_per_batch": 4,
+  "evaluation": "Require both starts to pass the original full six criteria in the same body, condition and profile. Count every miss. Report coverage of each arm on each body and power. Report median planar tracking errors only on common passes, with the paired denominator. Both full and post-2 s windows. Never use steady data to waive an earlier failure.",
+  "behavior": "Start after exactly 1200 solves. Stance is the mean of contact samples for the four distal feet. Support timing is the median nearest same-side rear to front touchdown distance in solved samples. Require three clear samples and three supported samples around each onset. Average the two starts equally in 5 percentage point and 60-sample bins. Label missing timing separately.",
+  "score": "A map per body, power and arm. Retain one winner per measured bin by minimum worst full tracking error, mean full error, worst steady error and identifier. Carry all failures and replaced records in the ledger. A borrowed score cannot occupy a bin.",
+  "screen": "A unique weakened discovery lead requires one same profile passing both signed starts in both conditions on one of bodies 2 or 4, where neither profile 27 nor any coefficient candidate does so. Preserve both arm directions and count ties. No new coverage credit from this exposed screen or from a map alone.",
+  "follow_up": "Propose a neighboring eligible behavior per arm and bounded child to an independently declared step. Remeasure on the receiving body. If no successful alternative exists, revisit the effective action and first failing stance. Before measuring selection on fresh bodies freeze one choice common to both power conditions for each arm. Require full twelve-second episodes, at least two additional weakened pairs over every comparator, no weakened or nominal regressions and no worse common-pass mean error. Missing cohorts block the decision.",
+  "safety": "No fallback or actuator bypass. Preserve the public resolver, absolute 0.25 rad/s and 0.02 rad/s per step slew limits, decimal clocks and full solver records. Any owner error, incomplete denominator, failed route, missing gate, overrun or failed replay stops the dependent arm. Keep the old results immutable.",
+  "authority": "Bounded development only. No training, adoption, adaptation, qualification, cross-engine, robustness or release claim.",
+  "conditions": [
+    {
+      "id": "nominal",
+      "motor_effectiveness": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "left_075",
+      "motor_effectiveness": [
+        0.75,
+        0.75,
+        1,
+        1,
+        0.75,
+        0.75,
+        1,
+        1
+      ]
+    }
+  ],
+  "measurement": {
+    "solver_hz": 600,
+    "warmup_steps": 1200,
+    "stable_run_steps": 3,
+    "stance_bins_per_unit": 20,
+    "lag_bin_steps": 60,
+    "support_lag": "absolute nearest same-side rear touchdown per front touchdown",
+    "missing_lag": "no_pair",
+    "ignore_startup_for_eligibility": false
+  },
+  "paired_tracking": "For each search or control proposal against fixed 27, and scheduler against coefficient, compare only body-condition cells where both profiles passed both starts. Take the median of per-start errors and of matched differences (first minus comparator), separately by condition over all eligible signed starts, for full and steady windows. Report denominators and null for empty sets. This proposed choice is derived on the same episodes and cannot earn selected benefit. When the nominal map is empty use fixed 27 as the explicit fallback.",
+  "main_batches": 30,
+  "layout": "Use both signed starts together. Preserve all per-file bounds and every solver sample. The capture forecast governs grouping before the first route. No runtime or fidelity assumption."
+}

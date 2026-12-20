@@ -10,9 +10,15 @@ HERE = Path(__file__).resolve().parent
 
 
 def lane(c):
+    if c.get("study") == "spread_v1":
+        import creature_spread
+        return creature_spread
     if c.get("study") == "stand_entry_v1":
         import creature_stand_entry
         return creature_stand_entry
+    if c.get("study") == "gait_schedule_v1":
+        import creature_gait_schedule
+        return creature_gait_schedule
     if c.get("study") == "stand_v1":
         import creature_stand
         return creature_stand
@@ -35,8 +41,8 @@ def lane(c):
 def validate(c,path):
     module = lane(c)
     if module is None:
-        require(not c["campaign_id"].startswith(("creature_stand_","creature_packed_readback_","creature_mass_","creature_controller_timing_"))
-                and not path.name.startswith(("creature_stand_","creature_packed_readback_","creature_mass_","creature_controller_timing_")), "Missing comparison identity")
+        require(not c["campaign_id"].startswith(("creature_gait_schedule_","creature_support_entry_","creature_stand_","creature_packed_readback_","creature_mass_","creature_controller_timing_"))
+                and not path.name.startswith(("creature_gait_schedule_","creature_support_entry_","creature_stand_","creature_packed_readback_","creature_mass_","creature_controller_timing_")), "Missing comparison identity")
         return
     require(c["capture_mode"] == "full" and c["batch_partition"] == "body_shape"
             and c["maximum_worlds_per_batch"] <= 4 and c["readback"]["mode"] == "shared_snapshot"

@@ -1,0 +1,132 @@
+{
+  "schema_version": "locolemotion_warp_sensor_compile_plan_v2",
+  "ledger_scope": {
+    "subsystem": "runtime",
+    "engine_scope": "mujoco_warp",
+    "authority_mode": "zero_world_development",
+    "question_class": "development"
+  },
+  "id": "sdk2-warp-sensor-compile-v2",
+  "mode_order": [
+    "NOT_GUARANTEED",
+    "RUN_TO_RUN"
+  ],
+  "device": "cuda:0",
+  "modules": [
+    "mujoco_warp._src.sensor"
+  ],
+  "packages": {
+    "warp-lang": "1.16.0",
+    "mujoco": "3.11.0",
+    "mujoco-warp": "3.11.0"
+  },
+  "interpreter": "21bb438c0d4a6f1f164b9a646f6ee000340185e5871180aec06db8d3f07c0082",
+  "package_files": {
+    "mujoco_warp/_src/sensor.py": "921230eb341cb3056cded2c2f0b3c3afd42cbe9cd76ff2cae82d1c7e6b4be779",
+    "mujoco_warp/_src/types.py": "712e76f495d3dedcb45acc7c248e226f56144b5fef5d9841d5e04d279fa7fd4f",
+    "warp/config.py": "f0cade7c3899cdd63cdfbd6d19b8336f170e59d560de9e454e64932b2ca292b6",
+    "warp/_src/context.py": "1ef32ace4bb46fffda232f8a099fa36945a14b671e1c0774f1286de89a37ba90",
+    "warp/_src/codegen.py": "33e17ff9aa0b6ae8764dba199dc6a5af661b6a0a960f8dcd168cef82f3f44e86",
+    "mujoco_warp-3.11.0.dist-info/METADATA": "f2bc4dbb0e5cba107218ff3fa314bcefb567f9be12420cf33aca00a726911200",
+    "warp_lang-1.16.0.dist-info/METADATA": "3648264c8f25472fbf2506789077b92511b4e60e497b098ac4eca8aa84c190eb"
+  },
+  "question": "After first-contact disagreement in both baseline and candidate, does the installed sensor module compile with globally repeatable Warp reductions on this GPU?",
+  "design": "Compare a fresh default compile against a separate run-to-run compile. Set the global option before the engine import, read back the module option, and force compilation using ordinary Warp module loading. The sensor module contains mixed reductions on a shared output. No models, kernels launched by the experiment, physics state or dynamics.",
+  "control": "Require a working default compile in the same interpreter, engine, device and source. Use an empty independent cache per process. Stop on any unsuccessful gate or missing binding. Retain compiler refusals with stage and original diagnostics.",
+  "decision": "Only a successful default compile followed by a recognized mixed-reduction error on the second compile isolates this compatibility barrier. Two successes warrant a separate native repeatability probe. Other cases are inconclusive. Neither arm tests trajectory identity.",
+  "timeout_s": 600,
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "physical_acceptance_authority": false,
+  "training_data_authority": false,
+  "release_authority": false,
+  "engine_modified": false,
+  "controls": 18,
+  "entrypoint": "sdk/discovery/creature_warp_compile_v2.py",
+  "prerequisite": "sdk/discovery/creature_packed_readback_native_result_v2.json",
+  "scope": "Compiler compatibility only. Independent child jobs, clean source, same pinned binaries, operation mutex, fresh cache per arm, full logs. Preserve and report all failures.",
+  "source_refs": [
+    "https://github.com/NVIDIA/warp/blob/v1.16.0/docs/user_guide/execution_and_performance/deterministic_execution.rst",
+    "https://github.com/google-deepmind/mujoco_warp/issues/562"
+  ],
+  "process_change": "Keep the existing wrapper and Windows job. Verify the live wrapper, actual leaf identity and ancestry within the exact job using stable handles. The leaf may not import the sensor module until the witness, current job, gate, permit, plan, local path and binary identities agree. Each arm gets an isolated cache. No solver, model or engine change.",
+  "predecessor": "sdk/discovery/creature_warp_compile_result_v1.json",
+  "stop": "Stop on the first launch, control, identity, membership, timeout, input or cleanup failure. Retain the original logs. Report the same compile comparison rule only after completing both authorized observations.",
+  "source_pins": [
+    {
+      "path": "sdk/discovery/creature_warp_compile.py",
+      "sha256": "c85a977a762d35ee7eed7300d7e95691eb1b7717e8bf1f3ff10dce6dbd6b3744",
+      "byte_length": 9206
+    },
+    {
+      "path": "sdk/discovery/test_creature_warp_compile.py",
+      "sha256": "2b3690f03cd2e52577caf50d550b2a76b787bf0ddf2b711af64755f1781280f4",
+      "byte_length": 2785
+    },
+    {
+      "path": "sdk/discovery/creature_compile_permit.py",
+      "sha256": "e1fd6c298d7de548dcaf964d0e68ea57e842ba4d59523ef5a1955ecdfd0dec40",
+      "byte_length": 6720
+    },
+    {
+      "path": "sdk/discovery/test_creature_compile_permit.py",
+      "sha256": "d3bc6fdaa600c48417726d9b859a61d549bb2b066961d0229c7b4433690167a1",
+      "byte_length": 3518
+    },
+    {
+      "path": "sdk/discovery/creature_warp_compile_v2.py",
+      "sha256": "8f113e766554aefd582e6bb3a52d6df1420e1024b4498b208f68d2e4fb6659da",
+      "byte_length": 7780
+    },
+    {
+      "path": "sdk/discovery/creature_warp_compile_v1.json",
+      "sha256": "e8ab126b42e9c12b6d28b42e28c8de7783a3c61bbe1e877790ce2285ce2c618e",
+      "byte_length": 3756
+    },
+    {
+      "path": "sdk/discovery/creature_warp_compile_result_v1.json",
+      "sha256": "12fffadde776e527ceb6781f3736076bc382092ef595884170f39aeadccb06c7",
+      "byte_length": 12253
+    },
+    {
+      "path": "sdk/discovery/creature_packed_readback_native_result_v2.json",
+      "sha256": "4c326e159bf90973e2af9dccea555adca7fbb63c78c6661370ed3567c33ebe28",
+      "byte_length": 108373
+    },
+    {
+      "path": "sdk/discovery/run_contact_sequence_native_v2.py",
+      "sha256": "d7ea038ebf5031cfbe107b78d856f9ff8903dde73be2c074f23625c0e1cd0ad6",
+      "byte_length": 12151
+    },
+    {
+      "path": "sdk/discovery/contained_stage_owner_v2.py",
+      "sha256": "3b5081db40a1f2187470eaa9893b153824e9dc41fc8a1189bb88ff815f773590",
+      "byte_length": 5013
+    },
+    {
+      "path": "sdk/discovery/run_creature_native.py",
+      "sha256": "cb1e103af7a1d2c1fcc6207e540555fb49c200a6597ed538d9218d806c2f2c05",
+      "byte_length": 15339
+    },
+    {
+      "path": "sdk/discovery/run_gpu_measurement_probe.py",
+      "sha256": "9c0eb8b3cd1d2cf92f7d15c1eb91de70c1327f38070f36cd3bfcc9f1dbc8310f",
+      "byte_length": 6685
+    },
+    {
+      "path": "sdk/discovery/run_residual_native.py",
+      "sha256": "dff4a72b0a7702d250f600dbd17419edf1c48673a5be6eba6ac66c523415c288",
+      "byte_length": 10059
+    },
+    {
+      "path": "sdk/explorer/showcase_owner.py",
+      "sha256": "c1a9e16571f17039c0617248b0fa94b665a15f72bfd009e699e9b733aed08e2d",
+      "byte_length": 25868
+    },
+    {
+      "path": "sdk/conformance/r10v_windows_job.py",
+      "sha256": "f49015c867d860915c471f79d4d90fed0560d1d31283d0c9ace56d0f8a35ebef",
+      "byte_length": 3394
+    }
+  ]
+}

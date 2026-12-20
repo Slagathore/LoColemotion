@@ -1,0 +1,4121 @@
+{
+  "schema_version": "locolemotion_development_host_limit_comparison_v1",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "3e",
+    "authority_mode": "zero_world_adapter_probe",
+    "question_class": "development"
+  },
+  "question": "Can the same two nominal development bodies reach the generic host impulse and force paths with ordered actuator IDs and the intended command budget before a cross-engine motion trial?",
+  "bodies": [
+    0,
+    2
+  ],
+  "source_population": "sdk/discovery/creature_breadth_v1.json",
+  "expected": [
+    "qsdk_r05_generated_s169",
+    "route_shape_b"
+  ],
+  "rationale": "One finite reference body plus one exposed breadth extreme differing on all six scales. This is the smallest comparison separating support for the existing reference from accepting one different body. The selected S169-only profile is outside this generic development question.",
+  "denominator": "Two unmodified nominal descriptors, eight actuators each, all three hosts. One nominal assignment. No qualifier, controller selection, sensor, held-out, impairment or training data.",
+  "control_hz": 120,
+  "executions": 1,
+  "claims_per_adapter": 16,
+  "zero_world_only": true,
+  "roles": {
+    "mujoco": "Real public bounded compiler, unchanged generic XML builder, five 1/600 s solves per control interval, unscaled velocity gain and per-actuator force caps.",
+    "rapier_parry": "Rust compiler and generic velocity-only force plan used by the native constructor. Apply the actual unconnected joint builder and velocity-only update on isolated joint values. No body or world inserted.",
+    "godot_jolt": "Headless adapter's actual maximum-impulse resolver on the serialized compiled morphology. No override, model, node setup, body binding, world construction or step."
+  },
+  "rules": "Keep exact ordered IDs, joint pairings, descriptors, morphology hashes where available and finite positive outer caps. Compare authored binary64 impulses with the actual XML force cap divided back to its inputs, the actual Rapier force rounded to binary32 after dividing by its binary32 time step and the Godot resolver's parsed caps including the JSON boundary. Require exact host-specific projections. Record signed round-trip errors without calling numerical agreement physical equivalence.",
+  "tolerance": "No tolerance for differing representations against the separately specified rounded expectations. MuJoCo uses force=max_impulse/(5*(1/600)) with symmetric parsed ranges. Rapier force must equal round32(impulse/round32(1/120)), updated joint readback at signed 0.125 rad/s with force model, damping 10 and zero stiffness. Godot must return every original impulse unchanged after full-precision JSON transport. A missing or extra command is invalid.",
+  "controls": "Reject partial, duplicate, swapped, zero, non-finite, negative and mistyped cases at the appropriate boundary. Check a synthetic exact pass and intentional one-bit discrepancies. Keep the three host outcomes independent. Proof of a rejected malformed request is distinct from a missing or failed runner.",
+  "budget": "One serial, contained, offline locked CPU build of only the Rapier adapter library tests. Reuse only its exact checked image within the attempt. One zero-world test executable, one headless GDScript process in an isolated project and the Python compiler path. No native physics campaign may overlap. Retain source, runtime, commands, streams, cleanup, every result and attempted failures.",
+  "stop": "Any incomplete population, unexpected process failure, timeout, missing pin, unsafe cleanup, failed control or failing independent reconstruction invalidates the comparison. A valid representational miss is retained. Diagnose the first boundary before authorizing any dependent motion contrast.",
+  "next": "After exact preparation and delivery, prospectively declare a fresh short neutral-power native route for each engine using the same commands, geometry and starts. The existence of any prepared cap does not authorize physical launch. Run from clean published source only.",
+  "authority": "Development inspection only. No public profile extension, simulated step, optimization, qualification, generalization, transfer, release, adoption, training or adaptation claim.",
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "physical_acceptance_authority": false,
+  "release_authority": false,
+  "training_data_authority": false,
+  "equivalence_authority": false,
+  "id": "sdk2-host-caps-v1",
+  "source_parent_commit": "f0c833e354ef43cbe6f86ddd94c421c583e6a942",
+  "executables": {
+    "Godot_v4.7-stable_win64.exe": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+    "Godot_v4.7-stable_win64_console.exe": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c",
+    "cargo.exe": "86478e53f769379d7f0ebfa7c9aa97cb76ca92233f79aa2cc0dbee2efaac73c7",
+    "rustc.exe": "86478e53f769379d7f0ebfa7c9aa97cb76ca92233f79aa2cc0dbee2efaac73c7"
+  },
+  "runtime": {
+    "resolved_rustc": "6d1c5543ed3a45cfbc1c1332d42d6550d883c14d3c2e323427e631c331cebeeb",
+    "resolved_cargo": "3cd119fe81dfedb9dce4573696bf65058f16b57c9e5babe415b71624315cbb7d",
+    "python": "21bb438c0d4a6f1f164b9a646f6ee000340185e5871180aec06db8d3f07c0082",
+    "core": "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99"
+  },
+  "tests": {
+    "python": 13,
+    "rapier": 10,
+    "godot": 11
+  },
+  "maximum_stage_s": {
+    "controls": 240,
+    "build": 1800,
+    "rust_controls": 120,
+    "rust_probe": 120,
+    "godot_probe": 120
+  },
+  "output": "All forty-eight host preparations, outer errors, ordered IDs, target bits, projection and transport mismatches. Raw compiler outputs, executable, test logs and full-precision input and output stay with the archived attempt.",
+  "godot_dependencies": [
+    "scripts/lab/canonical_json.gd",
+    "scripts/lab/finite_sanitizer.gd",
+    "scripts/lab/gait/sdk_godot_jolt_adapter.gd",
+    "scripts/lab/gait/sdk_godot_jolt_material_profiles.gd",
+    "scripts/lab/mechanics/spatial_dynamic_support_observer.gd",
+    "sdk/adapters/godot/gdscript/development_native_step_failure_v1.gd",
+    "sdk/adapters/godot/gdscript/development_recovery_floor_source_v1.gd",
+    "sdk/adapters/godot/gdscript/development_recovery_measured_body_source_v1.gd",
+    "sdk/adapters/godot/gdscript/qsdk_r10f_l15_collection_transport_v1.gd",
+    "sdk/adapters/godot/gdscript/recovery_runtime.gd",
+    "sdk/development/recovery_native_step_failure_contract_v1.json",
+    "sdk/trace_analysis/godot_authoritative_json_transport.gd"
+  ],
+  "source_pins": [
+    {
+      "path": "scripts/lab/canonical_json.gd",
+      "sha256": "b1f0f4df813663008824d223165577e281bffb97e81080d33d77c1ffb031501f",
+      "byte_length": 5766
+    },
+    {
+      "path": "scripts/lab/finite_sanitizer.gd",
+      "sha256": "40428eb592bda785be76d32869f63fb55fe8e40ac038a8daf94c976414e6e444",
+      "byte_length": 12008
+    },
+    {
+      "path": "scripts/lab/gait/sdk_godot_jolt_adapter.gd",
+      "sha256": "4963a3aee91f080696ce1e5c121dfb65ab445022f210e476c2bb1fed11dcc5f4",
+      "byte_length": 367360
+    },
+    {
+      "path": "scripts/lab/gait/sdk_godot_jolt_material_profiles.gd",
+      "sha256": "5ff17b17709b98f70d20635fb4c5888a49619e19f9fd4eeba9f003876937ea9d",
+      "byte_length": 31144
+    },
+    {
+      "path": "scripts/lab/mechanics/spatial_dynamic_support_observer.gd",
+      "sha256": "43ae84ce292e5a155d7753cd4ac3a870391952cade7c576f349e33fd88e5009d",
+      "byte_length": 9080
+    },
+    {
+      "path": "sdk/Cargo.lock",
+      "sha256": "5256c3872e753693ea18bfb9a97ee47a3cbda56cedde7980f84dd7235d8247db",
+      "byte_length": 19887
+    },
+    {
+      "path": "sdk/Cargo.toml",
+      "sha256": "bb38b6151b190e2948b679ee5fad813e38f393e4cb8e940e1170203816870cb3",
+      "byte_length": 83
+    },
+    {
+      "path": "sdk/adaptation_provider/__init__.py",
+      "sha256": "6ac3aa4d499d7408e9b9b8a87adde247b7e90788572f2f30173075dadd64ea03",
+      "byte_length": 77
+    },
+    {
+      "path": "sdk/adaptation_provider/body_gain_feedback_v1.py",
+      "sha256": "ea31272abdbfda593d00cba3e36c1200f06f96b428e501dd78c544e0825b49bf",
+      "byte_length": 3192
+    },
+    {
+      "path": "sdk/adaptation_provider/body_height_feedback_v1.py",
+      "sha256": "330b0c2626a1a14f3715b0a0e972a93323ffa54cb1cdc07caf2018f698e3c756",
+      "byte_length": 5140
+    },
+    {
+      "path": "sdk/adaptation_provider/bounded_residual_ars_fixed_v1.py",
+      "sha256": "987e271094d376247763ea47bbbec97e981a83f93e4906f29c467f247e903135",
+      "byte_length": 1134
+    },
+    {
+      "path": "sdk/adaptation_provider/bounded_residual_ars_v1.py",
+      "sha256": "772864e6791aeb41de33e5ff4f425529289db6a0f67d5663621665ebce0ea2e7",
+      "byte_length": 12653
+    },
+    {
+      "path": "sdk/adaptation_provider/bounded_residual_features_v1.py",
+      "sha256": "94529018cded25f45a0ae526859f8610222b8e0ebc2a580608c72130574bd8c7",
+      "byte_length": 11480
+    },
+    {
+      "path": "sdk/adaptation_provider/bounded_residual_provider_v1.py",
+      "sha256": "f0df93218eb0a0f2832b984c28f5b89d6dac9f1cd7a5265062cf429dfb302f12",
+      "byte_length": 12152
+    },
+    {
+      "path": "sdk/adaptation_provider/phase_release_feedback_v1.py",
+      "sha256": "06adf4ae7b7cc4fe7d959a0e10d0e4212c7d96864e6a98b4b662ebca833b0f44",
+      "byte_length": 5479
+    },
+    {
+      "path": "sdk/adaptation_provider/posture_feedback_v1.py",
+      "sha256": "a5bc04095e7dcffafdd0d984e4d958be754587ad45f624929f4e13f6a9e6ed2c",
+      "byte_length": 4723
+    },
+    {
+      "path": "sdk/adaptation_provider/retrieval/__init__.py",
+      "sha256": "7d886444e8735a9b38f006d3ad1a3d0e61c79aec83f312990e18f5c983ee9732",
+      "byte_length": 78
+    },
+    {
+      "path": "sdk/adaptation_provider/retrieval/causal_history_v1.py",
+      "sha256": "f8d81c1a4891a747ce84b83aad107a4243d2c7e0aa979798e1add5ff72fe1c29",
+      "byte_length": 4891
+    },
+    {
+      "path": "sdk/adaptation_provider/retrieval/learner.py",
+      "sha256": "2b6b8d080ace4de19467793aba2d8e220386df6b665213307b7efa20b4199d65",
+      "byte_length": 25824
+    },
+    {
+      "path": "sdk/adaptation_provider/stance_feedback_v1.py",
+      "sha256": "b40273b47f047f71263dd014bbec2bb24d623f64d39c039204c75c157ac2829a",
+      "byte_length": 9049
+    },
+    {
+      "path": "sdk/adaptation_provider/support_vertical_feedback_v1.py",
+      "sha256": "3bcc778ac1a1621a36f0da7b17a7b57a1a7eaca7c70a7723aac3dda36d90a01f",
+      "byte_length": 5115
+    },
+    {
+      "path": "sdk/adaptation_provider/warning/__init__.py",
+      "sha256": "b2db9b96fa3c0db7d7ad6a5133d537ce69fda19dc073bf98156bf6e2f400b119",
+      "byte_length": 75
+    },
+    {
+      "path": "sdk/adaptation_provider/warning/control_v1.py",
+      "sha256": "80346df60eb3e936b2eebbb91306f065f99020a86d05d2236291be412587c0df",
+      "byte_length": 12092
+    },
+    {
+      "path": "sdk/adaptation_provider/warning/recovery_v1.py",
+      "sha256": "aaa58715c54e2739557980955f50268815599c6e68746bc92e3c814f4f6e268c",
+      "byte_length": 13413
+    },
+    {
+      "path": "sdk/adaptation_provider/warning/residual_v1.py",
+      "sha256": "ac2687af4044cbf68027a2310f4f6583994c632d3c06042a65bbc2997effadbf",
+      "byte_length": 11264
+    },
+    {
+      "path": "sdk/adapters/godot/Cargo.toml",
+      "sha256": "2478bbb6a320946d34b4d2d56be41d01ff75b6da9c05a7f53d2f8ac5ded1c279",
+      "byte_length": 435
+    },
+    {
+      "path": "sdk/adapters/godot/gdscript/development_native_step_failure_v1.gd",
+      "sha256": "451d65efc1c0ef03c7d2adf6a6e314e3bbf82d4afd039915b041610bdeb9cacc",
+      "byte_length": 8423
+    },
+    {
+      "path": "sdk/adapters/godot/gdscript/development_recovery_floor_source_v1.gd",
+      "sha256": "51f9ff7ee29a11c0211abbc08fd428c7a07a3555df1c80ece0bbed14fb3736b3",
+      "byte_length": 8907
+    },
+    {
+      "path": "sdk/adapters/godot/gdscript/development_recovery_measured_body_source_v1.gd",
+      "sha256": "157fdd8c8b3f8ab9ab2e854dc1581c70e390138eb05ea023479824d899ffb061",
+      "byte_length": 1829
+    },
+    {
+      "path": "sdk/adapters/godot/gdscript/qsdk_r10f_l15_collection_transport_v1.gd",
+      "sha256": "52528334ea6b26cceb2c04e94c79aa1115391f44edb82af835689788bf39ff83",
+      "byte_length": 6089
+    },
+    {
+      "path": "sdk/adapters/godot/gdscript/recovery_runtime.gd",
+      "sha256": "945df92205eccab4239b13003c69a0b27a873328aa039b3eaf4e8d05e8eb0b75",
+      "byte_length": 18612
+    },
+    {
+      "path": "sdk/adapters/mujoco/sporespore_mujoco_adapter/__init__.py",
+      "sha256": "4d7d903f2b6187181473d9e310f2516cb99f55a46ea6aa416e909c9cf6984413",
+      "byte_length": 359
+    },
+    {
+      "path": "sdk/adapters/mujoco/sporespore_mujoco_adapter/conformance.py",
+      "sha256": "5ab75bbc31dddb8c81d4beebcb2f237e0a400bf458c62df361e821c379001d57",
+      "byte_length": 22869
+    },
+    {
+      "path": "sdk/adapters/mujoco/sporespore_mujoco_adapter/selected_policy_development.py",
+      "sha256": "306669481601cc91c8146e84a202a57228672e23c3f9daa0c531d2eb9d077e46",
+      "byte_length": 49444
+    },
+    {
+      "path": "sdk/adapters/mujoco/sporespore_mujoco_adapter/velocity_only_stability_characterization_vh4.py",
+      "sha256": "d72f4cbdc52462949ec15f6e8fd95cf3635e5b0f3ca80a5a5caae985f609561a",
+      "byte_length": 103745
+    },
+    {
+      "path": "sdk/adapters/rapier/Cargo.toml",
+      "sha256": "cb95b7813eedfb0d07d4aa0a97b107a6cfd4562cbf2132169d2e215db639a8b4",
+      "byte_length": 1233
+    },
+    {
+      "path": "sdk/adapters/rapier/src/active_configuration.rs",
+      "sha256": "f92d6710ac90ce225477ce778be874722be6730e507f3d1a2e75afa259fc4ab7",
+      "byte_length": 1980
+    },
+    {
+      "path": "sdk/adapters/rapier/src/actuator_cap_profile.rs",
+      "sha256": "36a433d3d6111d716149920abd67de42a85df9000efa1ed19df1facf85df21f7",
+      "byte_length": 20526
+    },
+    {
+      "path": "sdk/adapters/rapier/src/bin/bw19v_commissioning.rs",
+      "sha256": "c2dab5f8f051e062150d16c64b500a0e81c7f83425f136ac77390935209a7f13",
+      "byte_length": 3837
+    },
+    {
+      "path": "sdk/adapters/rapier/src/bin/bw19v_commissioning_c2.rs",
+      "sha256": "f6c74725c58aa4151e760ed22fd2dc22f43cd0b044c96c38a84e401cdb6d8bf3",
+      "byte_length": 3857
+    },
+    {
+      "path": "sdk/adapters/rapier/src/bin/bw19v_early_horizon_development.rs",
+      "sha256": "a0bdfb891f4d77801b706a2000511574d91e5eda9282c70cc948e5c4029ff07c",
+      "byte_length": 3539
+    },
+    {
+      "path": "sdk/adapters/rapier/src/bin/bw19v_velocity_only_contact_restoration_tr1.rs",
+      "sha256": "6d1dacf9c0b38f2ac1ec48aceef805f25bc3094cf16de5c7ac84f4b8279a443f",
+      "byte_length": 3596
+    },
+    {
+      "path": "sdk/adapters/rapier/src/bin/bw19v_velocity_only_contact_restoration_tr1_posthoc.rs",
+      "sha256": "d16134c130bff6ab3fbc67ae1af6678beae4f0f7096629df1abab2dd01ef0767",
+      "byte_length": 15968
+    },
+    {
+      "path": "sdk/adapters/rapier/src/bin/bw19v_velocity_only_early_horizon_eh1.rs",
+      "sha256": "1817c49a4e8159f2302a79a0c8a5ef98ad493d4a8be2d10af4ab5bf402ae8728",
+      "byte_length": 3465
+    },
+    {
+      "path": "sdk/adapters/rapier/src/bin/bw19v_velocity_only_early_horizon_eh1_posthoc.rs",
+      "sha256": "019f7af6e473d35348eb8576ce5a622a3f96f59c8fac0f93d0b17f838ea39739",
+      "byte_length": 2535
+    },
+    {
+      "path": "sdk/adapters/rapier/src/bin/bw19v_velocity_only_long_horizon_lc1.rs",
+      "sha256": "dc3aee8a3c8f9d2154c76ba4f586b3b642e0d08e82a1a1685cf6e847c46c2676",
+      "byte_length": 3449
+    },
+    {
+      "path": "sdk/adapters/rapier/src/bin/bw19v_velocity_only_long_horizon_lc1_posthoc.rs",
+      "sha256": "55e2971e304ee1550d71580605057d83ff66c62ccdb8f41e1f68bff18a421019",
+      "byte_length": 16407
+    },
+    {
+      "path": "sdk/adapters/rapier/src/bin/bw19v_velocity_only_pose_hold_restoration_ph1.rs",
+      "sha256": "b9f83380fe162b2ff06568f73bfae40f90f2e69d061f9156a4de6ab78a582dd7",
+      "byte_length": 3606
+    },
+    {
+      "path": "sdk/adapters/rapier/src/bin/bw19v_velocity_only_pose_hold_restoration_ph1_posthoc.rs",
+      "sha256": "f54ef9bc28b7c23d9b0a8dbf507c4cc575454d91d2f12d3e697588f3c8311d41",
+      "byte_length": 15152
+    },
+    {
+      "path": "sdk/adapters/rapier/src/bin/bw19v_velocity_only_terminal_stance_ts1.rs",
+      "sha256": "7f2c4995b046d0267c20b2befea5169249d43e856dba72fc7d95bb5713027ff0",
+      "byte_length": 3576
+    },
+    {
+      "path": "sdk/adapters/rapier/src/bin/bw19v_velocity_only_terminal_stance_ts1_posthoc.rs",
+      "sha256": "4c8d3e62425e91f74ce96370db404c7c32213de0405a0d30e0a99887e5f4f6ce",
+      "byte_length": 23464
+    },
+    {
+      "path": "sdk/adapters/rapier/src/bin/characterization.rs",
+      "sha256": "31bda4a7fb4fd62410b3eb6a72673e5ef4bd374947f774273b5ff8302f506155",
+      "byte_length": 4286
+    },
+    {
+      "path": "sdk/adapters/rapier/src/bin/conformance.rs",
+      "sha256": "3edcce21fd412ed456fd30eb4ab55c96cca0057fd4834ce35d53bcc563f07ef4",
+      "byte_length": 2049
+    },
+    {
+      "path": "sdk/adapters/rapier/src/bin/cross_engine_discrete_material_validation_xv1_rapier.rs",
+      "sha256": "decb1f23dadf39a9a3caa253073d0b521e7dde630654182af335f42215487541",
+      "byte_length": 6868
+    },
+    {
+      "path": "sdk/adapters/rapier/src/bin/cross_engine_discrete_material_validation_xv2_rapier.rs",
+      "sha256": "2450fa16119875f75e9e3d57ee091094efc3b89005d65b4a027a373ba63e8203",
+      "byte_length": 6868
+    },
+    {
+      "path": "sdk/adapters/rapier/src/bin/force_based_characterization.rs",
+      "sha256": "a26f7ac3a005385216fb11d83497a6abe96d350e1d4e4b47969ec484dde41654",
+      "byte_length": 4014
+    },
+    {
+      "path": "sdk/adapters/rapier/src/bin/force_based_convergence_window.rs",
+      "sha256": "1cf4b85cee216843fd759b5373c71ca4ba0fc4b2976fca68973719007f348ccd",
+      "byte_length": 3922
+    },
+    {
+      "path": "sdk/adapters/rapier/src/bin/force_based_load_response.rs",
+      "sha256": "3ab7d453eda993d25ec398b26ee1d5d42758e8a88c54d878e3ceb0f9b267d1fd",
+      "byte_length": 3903
+    },
+    {
+      "path": "sdk/adapters/rapier/src/bin/force_based_selected_configuration_validation.rs",
+      "sha256": "69ac9b84ca44e54f7642a23637d24dcdae1ffa6640b2aaf05f7fbef9bb0e2380",
+      "byte_length": 4089
+    },
+    {
+      "path": "sdk/adapters/rapier/src/bin/force_based_solver_phase_development.rs",
+      "sha256": "356b7fa2da1677fd640d545fed1018eb90ec33a006bb9bff9b8b9b9de080f19b",
+      "byte_length": 4044
+    },
+    {
+      "path": "sdk/adapters/rapier/src/bin/force_based_velocity_only_characterization.rs",
+      "sha256": "ac9bc8fb81349a58f35ae0561a53fd44944ceb3b041e71fa80024bbea27e4442",
+      "byte_length": 3865
+    },
+    {
+      "path": "sdk/adapters/rapier/src/bin/locomotion.rs",
+      "sha256": "76138751e25dd3cfed870b66303f70b06e9cedb0de7f3e548f0112e7f2412379",
+      "byte_length": 3812
+    },
+    {
+      "path": "sdk/adapters/rapier/src/bin/locomotion_live_explorer.rs",
+      "sha256": "f033b987d7af1369a4cf1542408aa9d82f5bf614864299b65a60cba8dcc52b1b",
+      "byte_length": 3676
+    },
+    {
+      "path": "sdk/adapters/rapier/src/bin/locomotion_r1.rs",
+      "sha256": "0db89ec20fdca1bce51523830231854ba03aa9ce84dea690ba6a80cf843b39eb",
+      "byte_length": 3831
+    },
+    {
+      "path": "sdk/adapters/rapier/src/bin/locomotion_r2.rs",
+      "sha256": "f2de7d2aba2bfb341a97dc06751e575f17daa1322ababf18d584b74a4f226227",
+      "byte_length": 3831
+    },
+    {
+      "path": "sdk/adapters/rapier/src/bin/qsdk_r23d10_quiescent_taper.rs",
+      "sha256": "d6eebdb11cc92a31905b436f9e7c7ca3f0234a6260630d2b3de7570ca8366665",
+      "byte_length": 3993
+    },
+    {
+      "path": "sdk/adapters/rapier/src/bin/qsdk_r23d11_stability_assisted_taper.rs",
+      "sha256": "d78ad0195334f5b7a051d6e29784ae8f32630598bf440ad2dd8678c294d096aa",
+      "byte_length": 3993
+    },
+    {
+      "path": "sdk/adapters/rapier/src/bin/qsdk_r23d12_measurement_semantics.rs",
+      "sha256": "c6e24681e59cd69154c72ecb919c451295781202d1d43fb2b1342f708d535347",
+      "byte_length": 1657
+    },
+    {
+      "path": "sdk/adapters/rapier/src/bin/qsdk_r23d12_physical.rs",
+      "sha256": "628954a5f0152f869278f45cc17487596a666d4fa2b00303c25ac80973750c5b",
+      "byte_length": 3993
+    },
+    {
+      "path": "sdk/adapters/rapier/src/bin/qsdk_r23d13_physical.rs",
+      "sha256": "cfd69db8c8b450a7b71e4360e5532cfdc7593eb4d5f23051ad48e67452714a98",
+      "byte_length": 3993
+    },
+    {
+      "path": "sdk/adapters/rapier/src/bin/qsdk_r23d13_residual_pose_authority.rs",
+      "sha256": "4573874f0dab3b3e879fe9c602e41542b0913b300f3b8b4ddda29047f0b74e6d",
+      "byte_length": 1657
+    },
+    {
+      "path": "sdk/adapters/rapier/src/bin/qsdk_r23d14_physical.rs",
+      "sha256": "cca0b69cffe566ad5fc4718203ad9f23bda21bae73f926c58ce68acb091b110b",
+      "byte_length": 3993
+    },
+    {
+      "path": "sdk/adapters/rapier/src/bin/qsdk_r23d14_tight_gated_horizon.rs",
+      "sha256": "bf87b2897fc09c9d5a04fb1b0cc8c9a4e92d82e07ea6ba7fcfc7db1ce75d1c9e",
+      "byte_length": 1651
+    },
+    {
+      "path": "sdk/adapters/rapier/src/bin/qsdk_r23d15_composition_recovery.rs",
+      "sha256": "38a13cfb934b3c5c66a7948e8ff4aeaa8c098486440bf5bbd042c24e7d976c55",
+      "byte_length": 1277
+    },
+    {
+      "path": "sdk/adapters/rapier/src/bin/qsdk_r23d15_physical.rs",
+      "sha256": "4ddd68d95b9be5fb42f056c37440cf10d55dc8638e35e79f6097877e8890304f",
+      "byte_length": 3993
+    },
+    {
+      "path": "sdk/adapters/rapier/src/bin/qsdk_r23d16_physical.rs",
+      "sha256": "99990a3e12be814f7fc61d46cca5b05916e0757b408ac23579ed92635522fceb",
+      "byte_length": 3993
+    },
+    {
+      "path": "sdk/adapters/rapier/src/bin/qsdk_r23d17_physical.rs",
+      "sha256": "8050d10bcee500c1dc540078b2556ba11835daeccbeca37edf1b5bb552702644",
+      "byte_length": 3993
+    },
+    {
+      "path": "sdk/adapters/rapier/src/bin/qsdk_r23d18_physical.rs",
+      "sha256": "6e3b5b3a3effbdb173bd47508f560b2f7dd5ea69c7e05c8430fe099eaa44eaaa",
+      "byte_length": 4098
+    },
+    {
+      "path": "sdk/adapters/rapier/src/bin/qsdk_r23d1_heading_response.rs",
+      "sha256": "510d31faa63e9c09f883001fa0d1bcf4edc3c7a3b1febd715096ee44da77c118",
+      "byte_length": 3875
+    },
+    {
+      "path": "sdk/adapters/rapier/src/bin/qsdk_r23d22_physical.rs",
+      "sha256": "6d8d009eeb4d2a1eafff73c731f041b16bb1908bac2feaec35d16b408a28d5a5",
+      "byte_length": 3993
+    },
+    {
+      "path": "sdk/adapters/rapier/src/bin/qsdk_r23d23_physical.rs",
+      "sha256": "7bec12a75f1a5af330f5b5a565953fd8071ae0cfd95821d0f5800ecc5906e2e6",
+      "byte_length": 3993
+    },
+    {
+      "path": "sdk/adapters/rapier/src/bin/qsdk_r23d26_physical.rs",
+      "sha256": "2399d852b1ffc93ffb8bee8e7a445aa705cd2b022a67db68983d441ec54015c9",
+      "byte_length": 4067
+    },
+    {
+      "path": "sdk/adapters/rapier/src/bin/qsdk_r23d27_physical.rs",
+      "sha256": "4a46ed0da3102c05b73d98a1662f5b28c6459df97987c80ed607ee34b4b9389d",
+      "byte_length": 4067
+    },
+    {
+      "path": "sdk/adapters/rapier/src/bin/qsdk_r23d28_physical.rs",
+      "sha256": "1bfebab2d00bd66bad6836b4eef54f0d1d0680401ec23e8dbf606be43beb3a4f",
+      "byte_length": 4067
+    },
+    {
+      "path": "sdk/adapters/rapier/src/bin/qsdk_r23d29_physical.rs",
+      "sha256": "d120a2b034297919c32d94a62dcdc131efa28e5453f954f1cf027491753ccbf2",
+      "byte_length": 4067
+    },
+    {
+      "path": "sdk/adapters/rapier/src/bin/qsdk_r23d2_heading_response.rs",
+      "sha256": "7d682810b2f6f9579ba4d5065445df66c00775def39a91b011f9e3a88d7809db",
+      "byte_length": 4628
+    },
+    {
+      "path": "sdk/adapters/rapier/src/bin/qsdk_r23d30_physical.rs",
+      "sha256": "c70318d3a3bf704a6e641cf794fa752acc001a5f34510e246784ea0a8f3937d2",
+      "byte_length": 4067
+    },
+    {
+      "path": "sdk/adapters/rapier/src/bin/qsdk_r23d31_physical.rs",
+      "sha256": "140d356a4070277c473a2f0af43138bfa2ba9e6813bbaddafb141db463f88158",
+      "byte_length": 4067
+    },
+    {
+      "path": "sdk/adapters/rapier/src/bin/qsdk_r23d32_physical.rs",
+      "sha256": "dbfd1eb322843cdd678db47819fd9a940e57bb373a3dff5baf3c3dab5d777bd4",
+      "byte_length": 4175
+    },
+    {
+      "path": "sdk/adapters/rapier/src/bin/qsdk_r23d3_phase_balanced.rs",
+      "sha256": "d9e642c3950d13e1d442f65dc24a4df7c6f139455e8eb09832ead194916d8c5d",
+      "byte_length": 5274
+    },
+    {
+      "path": "sdk/adapters/rapier/src/bin/qsdk_r23d40_physical.rs",
+      "sha256": "b50b930069d9302eecc0487d11d87a1dfc8eab10f1fa7ff83539fdbf4d043cc4",
+      "byte_length": 4067
+    },
+    {
+      "path": "sdk/adapters/rapier/src/bin/qsdk_r23d41_physical.rs",
+      "sha256": "f54938fd57c210b4b8950422429acff823aac0ab5370ebcadf970b90ae305675",
+      "byte_length": 4067
+    },
+    {
+      "path": "sdk/adapters/rapier/src/bin/qsdk_r23d42_physical.rs",
+      "sha256": "4a9b8a9ab0950847e26da1d2d2d3a276867d9ef2dd428912fdcfcb23b601738c",
+      "byte_length": 4067
+    },
+    {
+      "path": "sdk/adapters/rapier/src/bin/qsdk_r23d43_physical.rs",
+      "sha256": "6fffe54ee6cabcf33d65e9af41d14d144436c1845b7fe6d8eca5db029c432207",
+      "byte_length": 4067
+    },
+    {
+      "path": "sdk/adapters/rapier/src/bin/qsdk_r23d44_physical.rs",
+      "sha256": "df0129e198eae088e13039ecbc03cd738e0059193861fc68c51527b80966ea62",
+      "byte_length": 4067
+    },
+    {
+      "path": "sdk/adapters/rapier/src/bin/qsdk_r23d48_physical.rs",
+      "sha256": "84806364b2ea4bb471d1395f080071d4b37782465c7af644732be0ee0601bfc5",
+      "byte_length": 4067
+    },
+    {
+      "path": "sdk/adapters/rapier/src/bin/qsdk_r23d49_physical.rs",
+      "sha256": "6b544154888d8256e152a9b7e96319ad92397e2b0a55f1bfb7fc3a48d69b507a",
+      "byte_length": 8922
+    },
+    {
+      "path": "sdk/adapters/rapier/src/bin/qsdk_r23d4_rapier_preflight_all.rs",
+      "sha256": "60bb13cfb2a5c29968a6f57b5371374df2586e17605f72086ecf91ad34b385fc",
+      "byte_length": 558
+    },
+    {
+      "path": "sdk/adapters/rapier/src/bin/qsdk_r23d4_terminal_stabilization.rs",
+      "sha256": "c54dd5a331eb0bd008ade1ee63947c0a4dffda183f21f83b12d3c34c28d2b402",
+      "byte_length": 4750
+    },
+    {
+      "path": "sdk/adapters/rapier/src/bin/qsdk_r23d50_physical.rs",
+      "sha256": "18c678d68d89fd01bd1f6d21e8de72c61338898705cc9691bf8eea402482e343",
+      "byte_length": 9151
+    },
+    {
+      "path": "sdk/adapters/rapier/src/bin/qsdk_r23d5_dependency_closed.rs",
+      "sha256": "f5cb8047b617c38dd07bc485b8aebcb757f7649d828d9a5e20e3f8f033ffd636",
+      "byte_length": 4745
+    },
+    {
+      "path": "sdk/adapters/rapier/src/bin/qsdk_r23d62_physical.rs",
+      "sha256": "5d05114499aaeb637d75a0461224068507bf0ecadc8daf4d8c048c370de04912",
+      "byte_length": 5084
+    },
+    {
+      "path": "sdk/adapters/rapier/src/bin/qsdk_r23d62_public_profile_route.rs",
+      "sha256": "80d2a4ac28e1b36c1576999ca1e1245b55bc4fd256d3e017b8d4780a1471ad2a",
+      "byte_length": 547
+    },
+    {
+      "path": "sdk/adapters/rapier/src/bin/qsdk_r23d63_physical.rs",
+      "sha256": "3349c5752ca8584ed95c94fdf8957370e646157456eee4b458698313411934c1",
+      "byte_length": 5219
+    },
+    {
+      "path": "sdk/adapters/rapier/src/bin/qsdk_r23d63_public_profile_route.rs",
+      "sha256": "5781b91c3d32845b3eac12703f01b7b740552b39db797dedcc18612ffd910522",
+      "byte_length": 563
+    },
+    {
+      "path": "sdk/adapters/rapier/src/bin/qsdk_r23d64_physical.rs",
+      "sha256": "41962a15f9ff4667d75fa80d9a8afff8cec8eb5c7fb176b7b06ea775f675d461",
+      "byte_length": 5219
+    },
+    {
+      "path": "sdk/adapters/rapier/src/bin/qsdk_r23d64_public_profile_route.rs",
+      "sha256": "b838568a15e15eaaa29594fcafc5583fcd5da0198b663abfd5a6a4d05c5886e0",
+      "byte_length": 563
+    },
+    {
+      "path": "sdk/adapters/rapier/src/bin/qsdk_r23d65_physical.rs",
+      "sha256": "e344ef0e26372a4d9513134c8750f544669f264c51ce01569f3763752a34f94e",
+      "byte_length": 5219
+    },
+    {
+      "path": "sdk/adapters/rapier/src/bin/qsdk_r23d65_public_profile_route.rs",
+      "sha256": "8204a8f841c115989e5c6706d635ed5fb7480d32694e55f6efd33ec946efe443",
+      "byte_length": 563
+    },
+    {
+      "path": "sdk/adapters/rapier/src/bin/qsdk_r23d66_turning_route.rs",
+      "sha256": "829e05eec3384551f6951e8d8c791b0ccca0e342768668385110c56d380da914",
+      "byte_length": 5097
+    },
+    {
+      "path": "sdk/adapters/rapier/src/bin/qsdk_r23d67_turning_route.rs",
+      "sha256": "dc53da5b28f10dd8dd8d2627ea2761a40261fbf3ada081486595df01aa81fc25",
+      "byte_length": 5097
+    },
+    {
+      "path": "sdk/adapters/rapier/src/bin/qsdk_r23d68_turning_route.rs",
+      "sha256": "712512d97faf0b8e413d22487eed63bcd5fda923e89f447ed67a06f64a0b3444",
+      "byte_length": 5233
+    },
+    {
+      "path": "sdk/adapters/rapier/src/bin/qsdk_r23d69_turning_route.rs",
+      "sha256": "71c9f0567300314f6f10e7f833e6248f4d87237098b5f928c75ee9cd2e2008a5",
+      "byte_length": 5233
+    },
+    {
+      "path": "sdk/adapters/rapier/src/bin/qsdk_r23d6_policy_compatible.rs",
+      "sha256": "31de8f8f5ec3554031ad19b824e1e047051fbee119a3e98f03307438082d4b4a",
+      "byte_length": 4745
+    },
+    {
+      "path": "sdk/adapters/rapier/src/bin/qsdk_r23d70_turning_route.rs",
+      "sha256": "cfb70079c2c971e41952875987e1ee0d4010190622740c546aa37909e73d8535",
+      "byte_length": 5233
+    },
+    {
+      "path": "sdk/adapters/rapier/src/bin/qsdk_r23d71_turning_route.rs",
+      "sha256": "ec059c7167c02ab47685dbfc395fea15d2bd27b2ce8d56fac5c11bd488942e48",
+      "byte_length": 5233
+    },
+    {
+      "path": "sdk/adapters/rapier/src/bin/qsdk_r23d74_turning_route.rs",
+      "sha256": "c9f1931288edf7a1e9ab5b9c751f2b49d19cc7b2e4bb12042d7c56af349163b9",
+      "byte_length": 5233
+    },
+    {
+      "path": "sdk/adapters/rapier/src/bin/qsdk_r23d76_turning_route.rs",
+      "sha256": "1839ef905af5907ae01c4b7d63ef8f72c41a83435da2cb8e82b67dc3ed2083b7",
+      "byte_length": 5233
+    },
+    {
+      "path": "sdk/adapters/rapier/src/bin/qsdk_r23d78_turning_route.rs",
+      "sha256": "57245f1139e4203a6436bcce8be328176da227c58484e99ce3eaaff9a663a93d",
+      "byte_length": 5097
+    },
+    {
+      "path": "sdk/adapters/rapier/src/bin/qsdk_r23d7_neutral_stance.rs",
+      "sha256": "d0c277508321151a33971d629428713607ac776ed861879c90fbd5ab29051a0e",
+      "byte_length": 4742
+    },
+    {
+      "path": "sdk/adapters/rapier/src/bin/qsdk_r23d8_neutral_stance.rs",
+      "sha256": "fd996dc605f597e83dae16f65ded525904f3a21e40b2c31441fd03aaed3f42ef",
+      "byte_length": 6271
+    },
+    {
+      "path": "sdk/adapters/rapier/src/bin/qsdk_r23d9_support_handoff.rs",
+      "sha256": "4f96a9a63b4c199b30ecefecc179c744e0d936960a912e86bfc44017f62baa75",
+      "byte_length": 3979
+    },
+    {
+      "path": "sdk/adapters/rapier/src/bin/qsdk_r24d45_recovery_route.rs",
+      "sha256": "ee8f1f86933139d20d948db5b65ece8b3558c750fcf9da1ebaa25d7be604ede6",
+      "byte_length": 2009
+    },
+    {
+      "path": "sdk/adapters/rapier/src/bin/qsdk_r24d46_motor_work_observer.rs",
+      "sha256": "c75ce7341fe17efa7a27abf4ade24c789679318ca54d56d754b7b980f002658e",
+      "byte_length": 617
+    },
+    {
+      "path": "sdk/adapters/rapier/src/bin/qsdk_r24d47_energy_exchange_observer.rs",
+      "sha256": "ee6dbcea514e8f023adc32b4e0aaee8a8241caebbb1e817c302019e12d755c4b",
+      "byte_length": 642
+    },
+    {
+      "path": "sdk/adapters/rapier/src/bin/qsdk_r24d48_recovery_energy_v2_route.rs",
+      "sha256": "10f5d9da728585a601cd82305f99260b31658c7b0cbbea79843925075a06489a",
+      "byte_length": 2299
+    },
+    {
+      "path": "sdk/adapters/rapier/src/bin/qsdk_r24d49_runtime_binding_route.rs",
+      "sha256": "67526a347fb956e73ec1346a776ab32f19489039d9eba434906cc55c3ee47343",
+      "byte_length": 2259
+    },
+    {
+      "path": "sdk/adapters/rapier/src/bin/qsdk_r24d51_discrete_staging_observer.rs",
+      "sha256": "c1aecd9ff02db6fdb8a667b51afdc0a066ef9309ee1b64b104e4d440480c68af",
+      "byte_length": 673
+    },
+    {
+      "path": "sdk/adapters/rapier/src/bin/qsdk_r24d52_discrete_staging_ledger.rs",
+      "sha256": "12ee60530789da61a6d4d3a0f4efd431e5e3a22f8f15c84d997abf402d5acf6b",
+      "byte_length": 522
+    },
+    {
+      "path": "sdk/adapters/rapier/src/bin/qsdk_r24d53_staging_transport_smoke.rs",
+      "sha256": "019ab5d0972f3c0fc12f6e8645c743c7bb928175bf8b5c626a0ba058e2c50abd",
+      "byte_length": 560
+    },
+    {
+      "path": "sdk/adapters/rapier/src/bin/turning_three_engine_route.rs",
+      "sha256": "ef612c0ede8178eb95281e39639db1d369f6b0e9ce91403deff5ad84f3a00f44",
+      "byte_length": 3239
+    },
+    {
+      "path": "sdk/adapters/rapier/src/bin/velocity_only_live_integration_preflight.rs",
+      "sha256": "9311c0928e05bb46cae7527d031bab3da0c892883f950a6b670f45c914d076fa",
+      "byte_length": 505
+    },
+    {
+      "path": "sdk/adapters/rapier/src/bw19v_commissioning.rs",
+      "sha256": "198cf99511824ac27a6b1ea2bb37def4d8cd61acabf77538be6b72512f3f8b8a",
+      "byte_length": 84370
+    },
+    {
+      "path": "sdk/adapters/rapier/src/bw19v_composition.rs",
+      "sha256": "105b9dab60b9614ba19e0811c3dcae1aaf297bb6b29db005eebccb7bf5b3b1af",
+      "byte_length": 29686
+    },
+    {
+      "path": "sdk/adapters/rapier/src/bw19v_early_horizon_development.rs",
+      "sha256": "c955c2913a805a7b82fc8f07c2e4f414c031bcfecb4e96e53fa1c3d66f4ae94e",
+      "byte_length": 68454
+    },
+    {
+      "path": "sdk/adapters/rapier/src/bw19v_velocity_only_contact_restoration_tr1.rs",
+      "sha256": "906775e213168f83c10235c7bac66690ba0ff3118be831467cce61bb04501f70",
+      "byte_length": 150025
+    },
+    {
+      "path": "sdk/adapters/rapier/src/bw19v_velocity_only_early_horizon_eh1.rs",
+      "sha256": "5e07acb94aafdf7c35cccdcd51b808b18b60afedda2070b6de3e713265a6b562",
+      "byte_length": 97880
+    },
+    {
+      "path": "sdk/adapters/rapier/src/bw19v_velocity_only_long_horizon_lc1.rs",
+      "sha256": "3504748b69b33f102f7e38146e811e9d4f243e5e19ef16bac58d20308f75b070",
+      "byte_length": 94376
+    },
+    {
+      "path": "sdk/adapters/rapier/src/bw19v_velocity_only_pose_hold_restoration_ph1.rs",
+      "sha256": "dec7e0fbad30fa127e188697a65bf4714160d06521b5b3cd72d9846709bed1ea",
+      "byte_length": 177819
+    },
+    {
+      "path": "sdk/adapters/rapier/src/bw19v_velocity_only_terminal_stance_ts1.rs",
+      "sha256": "1ae3be8a08ff319d816adf2778f0f6718aecc535803c1cb7f2cb8b14d5cb5083",
+      "byte_length": 113121
+    },
+    {
+      "path": "sdk/adapters/rapier/src/characterization.rs",
+      "sha256": "b5eb73b7f4ec6628041923d212b975b44c03b03f7cf1f8d1c980229b86646da2",
+      "byte_length": 45808
+    },
+    {
+      "path": "sdk/adapters/rapier/src/conformance.rs",
+      "sha256": "c0a9b59ac3b75975268f727d51dfc622b2cce54ada8b476672fc656ae282de41",
+      "byte_length": 16435
+    },
+    {
+      "path": "sdk/adapters/rapier/src/creature_host_caps.rs",
+      "sha256": "5382a7929fd238d583ee079b1ab5a6ec1652d0b3a50c8f6456e8958fbdca3645",
+      "byte_length": 3643
+    },
+    {
+      "path": "sdk/adapters/rapier/src/cross_engine_discrete_material_validation_xv1_rapier.rs",
+      "sha256": "e4a2b63851c521de402d8580d016d2819ce2a6daafe28c5b3b83668a969ed606",
+      "byte_length": 186719
+    },
+    {
+      "path": "sdk/adapters/rapier/src/cross_engine_discrete_material_validation_xv2_rapier.rs",
+      "sha256": "92ffc1d4bb32a14680717f4eaa6a77411e5dd042bad8ca6e488d84c85d564a10",
+      "byte_length": 187932
+    },
+    {
+      "path": "sdk/adapters/rapier/src/force_based_characterization.rs",
+      "sha256": "051b0aabeda1c56f5df1b6e2665730c821547f439a815675e08973adb1582be3",
+      "byte_length": 32603
+    },
+    {
+      "path": "sdk/adapters/rapier/src/force_based_convergence_window.rs",
+      "sha256": "5932dde4f4eb7f88203b8c11649987f1f6faa1d45c3395932de0a901d48a5c56",
+      "byte_length": 45626
+    },
+    {
+      "path": "sdk/adapters/rapier/src/force_based_load_response.rs",
+      "sha256": "76e3edbee4a079c59e3c5658c179dc6f02dbb1b5e82a51a948ab9984fbdf6c0d",
+      "byte_length": 36776
+    },
+    {
+      "path": "sdk/adapters/rapier/src/force_based_selected_configuration_validation.rs",
+      "sha256": "3ffee1c794fa388450d187ca045049854c502ff0b055167736f8d6cde6dfb45f",
+      "byte_length": 68053
+    },
+    {
+      "path": "sdk/adapters/rapier/src/force_based_solver_phase_development.rs",
+      "sha256": "b58e37b502b0d39b5777cf063e2618a4596c675662513602640289bd7559f6e8",
+      "byte_length": 55748
+    },
+    {
+      "path": "sdk/adapters/rapier/src/force_based_velocity_only_characterization.rs",
+      "sha256": "2ba5cde0f3615a401b4bc890d9ba8a8db393bad74bf351574923fc4f878e8359",
+      "byte_length": 50179
+    },
+    {
+      "path": "sdk/adapters/rapier/src/lib.rs",
+      "sha256": "59bc53779425d1c9becd36afcff507aae7013972c78ba8b087c21a109b562c03",
+      "byte_length": 44131
+    },
+    {
+      "path": "sdk/adapters/rapier/src/live_explorer.rs",
+      "sha256": "aaef22b8a3a10a68ad88ef4216c765f4834615737e20b6c9430dd8721186bc7f",
+      "byte_length": 13125
+    },
+    {
+      "path": "sdk/adapters/rapier/src/locomotion.rs",
+      "sha256": "1c0c5c845ec73ba297165341fd4297af96ef8150338e1d4b6bcedafef987d2ec",
+      "byte_length": 125736
+    },
+    {
+      "path": "sdk/adapters/rapier/src/qsdk_r23d10_quiescent_taper.rs",
+      "sha256": "0ecfcd75053a2f5170e07c9bd8d155d323fc43c98373fd09398e0e919d85e7fc",
+      "byte_length": 20680
+    },
+    {
+      "path": "sdk/adapters/rapier/src/qsdk_r23d11_stability_assisted_taper.rs",
+      "sha256": "a4fbfd94278438384af7f9ee7afc25d9bb9d7b7077604092fd1c7874aea3a120",
+      "byte_length": 19597
+    },
+    {
+      "path": "sdk/adapters/rapier/src/qsdk_r23d12_measurement_semantics.rs",
+      "sha256": "ec1984f34eff8762186959ae17a1bfe4fa691be86e7d1f8dfa90ffc786b2a926",
+      "byte_length": 17767
+    },
+    {
+      "path": "sdk/adapters/rapier/src/qsdk_r23d13_residual_pose_authority.rs",
+      "sha256": "0f2f7d4e97e90fca6431618eea15ee8589117a9e934028d78766516d23469a6b",
+      "byte_length": 18641
+    },
+    {
+      "path": "sdk/adapters/rapier/src/qsdk_r23d14_tight_gated_horizon.rs",
+      "sha256": "04e5830895f1056574b3576eae9843268d1f3bb3f85c93f8917a24b1dc803265",
+      "byte_length": 22933
+    },
+    {
+      "path": "sdk/adapters/rapier/src/qsdk_r23d15_composition_recovery.rs",
+      "sha256": "fd89fe6b3ca3c025a86f8b980828fc982e325a40a969bebf672625aa563de937",
+      "byte_length": 5240
+    },
+    {
+      "path": "sdk/adapters/rapier/src/qsdk_r23d16_composition_recovery.rs",
+      "sha256": "dbbd6cb6f4752938897b536d85536fde8172449ca85680d57b60370e6e74f87f",
+      "byte_length": 5231
+    },
+    {
+      "path": "sdk/adapters/rapier/src/qsdk_r23d17_composition_recovery.rs",
+      "sha256": "0f24a3cfd84e5dbcaf91da5f3718424664db9866d468f8cc372349fa7b91c398",
+      "byte_length": 5247
+    },
+    {
+      "path": "sdk/adapters/rapier/src/qsdk_r23d18_composition_recovery.rs",
+      "sha256": "a59b0926c560a24d6e90bfa3271de0ffb0c231cc7e4e79dafd694ef4e9974bf4",
+      "byte_length": 5391
+    },
+    {
+      "path": "sdk/adapters/rapier/src/qsdk_r23d1_heading_response.rs",
+      "sha256": "84863d01ea84a8369b3192e95670a16c0d945a53ab96889acf146d539bf63028",
+      "byte_length": 49294
+    },
+    {
+      "path": "sdk/adapters/rapier/src/qsdk_r23d22_composition_recovery.rs",
+      "sha256": "c92566a6feced2ff58fb1a40c453d4590a01e233cec8e347412a336b7f37594c",
+      "byte_length": 5225
+    },
+    {
+      "path": "sdk/adapters/rapier/src/qsdk_r23d23_composition_recovery.rs",
+      "sha256": "cd3d8ef2c465bed10c894dfac2be63d627131487d806acb4f738d296115b6321",
+      "byte_length": 5226
+    },
+    {
+      "path": "sdk/adapters/rapier/src/qsdk_r23d2_heading_response.rs",
+      "sha256": "fef4758f66540c3479b9d222e3818d1879823c1c4552ab685a139cb4a9e54e55",
+      "byte_length": 64465
+    },
+    {
+      "path": "sdk/adapters/rapier/src/qsdk_r23d3_phase_balanced.rs",
+      "sha256": "a26eb462cd6f2095b95f5c2bbebbbb07c9aa986c69ca2cd010dafc4189a52711",
+      "byte_length": 499968
+    },
+    {
+      "path": "sdk/adapters/rapier/src/qsdk_r23d3_phase_balanced/r23d11_physical.rs",
+      "sha256": "bda4e9ed485b964c52e92bd6987bb65c7b69c48447e93f151732a63544b494d5",
+      "byte_length": 71786
+    },
+    {
+      "path": "sdk/adapters/rapier/src/qsdk_r23d3_phase_balanced/r23d12_physical.rs",
+      "sha256": "2e7d7a3d9d3f12b3c618afde54b7b3e923d83166bb94c0611943cd321ff8e748",
+      "byte_length": 74971
+    },
+    {
+      "path": "sdk/adapters/rapier/src/qsdk_r23d3_phase_balanced/r23d13_physical.rs",
+      "sha256": "89d50fd23148bca25c17abc8cb51b28a069125bef16bd8b9f7b1c9772ebb426d",
+      "byte_length": 83969
+    },
+    {
+      "path": "sdk/adapters/rapier/src/qsdk_r23d3_phase_balanced/r23d14_physical.rs",
+      "sha256": "57cd44ee6816ceb8d3ebd9172bdfae1788217789cab5a0dd3f6f6b294201af0d",
+      "byte_length": 86120
+    },
+    {
+      "path": "sdk/adapters/rapier/src/qsdk_r23d3_phase_balanced/r23d15_physical.rs",
+      "sha256": "c6ee3592d6f96f256388b5c20f76dcb2a9ffd565ef32749fe1a6b236f9d83c4c",
+      "byte_length": 88572
+    },
+    {
+      "path": "sdk/adapters/rapier/src/qsdk_r23d3_phase_balanced/r23d16_physical.rs",
+      "sha256": "1d659fd483e0c4fd7a65aad428261faf10714976ab200df15eaccc504b834a2d",
+      "byte_length": 88573
+    },
+    {
+      "path": "sdk/adapters/rapier/src/qsdk_r23d3_phase_balanced/r23d17_physical.rs",
+      "sha256": "70dc72f67c93a263577df1e314e636def07e0a8e553e91d01fdae0647097e981",
+      "byte_length": 88723
+    },
+    {
+      "path": "sdk/adapters/rapier/src/qsdk_r23d3_phase_balanced/r23d18_physical.rs",
+      "sha256": "aef0ead063cb807f243934bae81270224eab60028efc236f05062673f38a8ad2",
+      "byte_length": 90696
+    },
+    {
+      "path": "sdk/adapters/rapier/src/qsdk_r23d3_phase_balanced/r23d22_physical.rs",
+      "sha256": "ea62de1219aae2a8e76e9fe76ac9c63683a082709856dd4547da98acaa85bcd2",
+      "byte_length": 90162
+    },
+    {
+      "path": "sdk/adapters/rapier/src/qsdk_r23d3_phase_balanced/r23d23_physical.rs",
+      "sha256": "27307d50dd8fa870284e3d38ac21314e1370631a40b095adb5403d3e4e31f03a",
+      "byte_length": 92786
+    },
+    {
+      "path": "sdk/adapters/rapier/src/qsdk_r23d3_phase_balanced/r23d26_physical.rs",
+      "sha256": "33d49751d6b508308cdc6ca5795f2edfef84d3c4da7c0b8e00bd0196eda989bf",
+      "byte_length": 94403
+    },
+    {
+      "path": "sdk/adapters/rapier/src/qsdk_r23d3_phase_balanced/r23d27_physical.rs",
+      "sha256": "c67ff260708cd8b02170c82c06b4c4d5fff2538a3a1d6f3b97b1c2c7caa90445",
+      "byte_length": 516649
+    },
+    {
+      "path": "sdk/adapters/rapier/src/qsdk_r23d62_public_profile_route.rs",
+      "sha256": "96f8f164611b0d4a5468f332535ae2fd07cc59dff4af8265ccabfa8cd5398291",
+      "byte_length": 11984
+    },
+    {
+      "path": "sdk/adapters/rapier/src/qsdk_r23d62_rapier_worker.rs",
+      "sha256": "8f68634a90f29adefa005b869662245be0e1cf07e533a9e5a553987915030532",
+      "byte_length": 10787
+    },
+    {
+      "path": "sdk/adapters/rapier/src/qsdk_r23d63_public_profile_route.rs",
+      "sha256": "836c0637a0b5567dbd975b61f0dfab83fa569b19654aa0b17c160f8f77adf7e1",
+      "byte_length": 12333
+    },
+    {
+      "path": "sdk/adapters/rapier/src/qsdk_r23d63_rapier_worker.rs",
+      "sha256": "88d3a2e45473f54b1f78954c5d7171cdaf032cecef5b0e52276881527a9551bf",
+      "byte_length": 14995
+    },
+    {
+      "path": "sdk/adapters/rapier/src/qsdk_r23d64_public_profile_route.rs",
+      "sha256": "c8de234007ae4acef57fc446b54d32a97fb486d440c338bf08f936d69229b7ef",
+      "byte_length": 12336
+    },
+    {
+      "path": "sdk/adapters/rapier/src/qsdk_r23d64_rapier_worker.rs",
+      "sha256": "281e412d9e2b6398ae92b475caaeffaee0e945a9903249c509544a4c245bf958",
+      "byte_length": 15006
+    },
+    {
+      "path": "sdk/adapters/rapier/src/qsdk_r23d65_public_profile_route.rs",
+      "sha256": "82e5d79a20f481ae141fd6af61d89db2c19035e7e888d76b0f5717f81b00c152",
+      "byte_length": 12333
+    },
+    {
+      "path": "sdk/adapters/rapier/src/qsdk_r23d65_rapier_worker.rs",
+      "sha256": "0d1d1745e43bf70d42ec28f7438d861d7584ba5e78914e8a315f0032aef3e2df",
+      "byte_length": 19714
+    },
+    {
+      "path": "sdk/adapters/rapier/src/qsdk_r23d66_turning_route.rs",
+      "sha256": "c6a6ec095ed47861853aa9059135411b334a695d808b5a7e3c753b83a9a52cc0",
+      "byte_length": 26654
+    },
+    {
+      "path": "sdk/adapters/rapier/src/qsdk_r23d67_turning_route.rs",
+      "sha256": "3096a7f123dc16a8750349a5cc5ca387fd9e8a2269ecacb6cc449309517ed116",
+      "byte_length": 28428
+    },
+    {
+      "path": "sdk/adapters/rapier/src/qsdk_r23d68_turning_route.rs",
+      "sha256": "4529883a386874c3be89ccb591bdf5d12c27724cd853a4bb9fc37cba24550798",
+      "byte_length": 29694
+    },
+    {
+      "path": "sdk/adapters/rapier/src/qsdk_r23d69_turning_route.rs",
+      "sha256": "19433973ce390ff38c64f56c225b427aa4332b9fcc7bb1bb06edcf44d8026d08",
+      "byte_length": 32116
+    },
+    {
+      "path": "sdk/adapters/rapier/src/qsdk_r23d70_receipt_contract.rs",
+      "sha256": "35d365f9214812fd9b7dc3435f1287355225acb4326e1e238ff0c2919c94ae5f",
+      "byte_length": 6367
+    },
+    {
+      "path": "sdk/adapters/rapier/src/qsdk_r23d70_turning_route.rs",
+      "sha256": "4729d701066d72ddfdc91ef1c29db95cc6fa1184ac9c09b9422af0547ee651cc",
+      "byte_length": 32123
+    },
+    {
+      "path": "sdk/adapters/rapier/src/qsdk_r23d71_receipt_contract.rs",
+      "sha256": "abdd069ac15705dd5b8af9803b35f4723a09e7599660b7bf941e0208689557a8",
+      "byte_length": 6367
+    },
+    {
+      "path": "sdk/adapters/rapier/src/qsdk_r23d71_turning_route.rs",
+      "sha256": "675fedb0391a037f8bfa1c527bca6884be3b03a71f84bf5a791d66c144a11cb6",
+      "byte_length": 33826
+    },
+    {
+      "path": "sdk/adapters/rapier/src/qsdk_r23d74_receipt_contract.rs",
+      "sha256": "60bf819cf71e6289ea4c6a74983ae436c51a72fff1572f5dadfd86ab3fed13d1",
+      "byte_length": 6367
+    },
+    {
+      "path": "sdk/adapters/rapier/src/qsdk_r23d74_turning_route.rs",
+      "sha256": "f9271a04014933d4ffcef9b1ebe65a22512c8b7d2590beb1206d43d1f1cda70a",
+      "byte_length": 37577
+    },
+    {
+      "path": "sdk/adapters/rapier/src/qsdk_r23d76_receipt_contract.rs",
+      "sha256": "2cdaec61cee9180d7473e033f5a3820f639c67af2a47c50a754ed42c2967ddd1",
+      "byte_length": 6367
+    },
+    {
+      "path": "sdk/adapters/rapier/src/qsdk_r23d76_turning_route.rs",
+      "sha256": "bbbd8a74c69dfbefb38bfaca989e07dac931f9cabc34e706d397970c7ba11876",
+      "byte_length": 38083
+    },
+    {
+      "path": "sdk/adapters/rapier/src/qsdk_r23d78_receipt_contract.rs",
+      "sha256": "2deb907e5e649d6b564bb1d41efe370cc455043d1fc6a6e3ad6ea91df8eb591f",
+      "byte_length": 6208
+    },
+    {
+      "path": "sdk/adapters/rapier/src/qsdk_r23d78_turning_route.rs",
+      "sha256": "61c6aa1abfd4b9be3995c898c17292ea0dcedae8b7caf002414196a543ea9bb2",
+      "byte_length": 37135
+    },
+    {
+      "path": "sdk/adapters/rapier/src/qsdk_r23d9_support_handoff.rs",
+      "sha256": "1da0321db59380c2fc97127d140045f666f4c5b8d52c8c5f82773c10ab0e3a1a",
+      "byte_length": 21663
+    },
+    {
+      "path": "sdk/adapters/rapier/src/qsdk_r24d45_recovery_route.rs",
+      "sha256": "f83841399c1ae3102f2073e9f28bc52affbb193996c29236052bb4fa6dae3eb0",
+      "byte_length": 126716
+    },
+    {
+      "path": "sdk/adapters/rapier/src/qsdk_r24d46_motor_work_observer.rs",
+      "sha256": "1722175ad7db611c7640f90626c54ee23fdb31953759682ea7155bd57b852d9a",
+      "byte_length": 11368
+    },
+    {
+      "path": "sdk/adapters/rapier/src/qsdk_r24d47_energy_exchange_observer.rs",
+      "sha256": "597fd4a06e40c7fc3bb00221e2ee88310c5850eb0334bf268b70c57987b89e73",
+      "byte_length": 32697
+    },
+    {
+      "path": "sdk/adapters/rapier/src/qsdk_r24d48_recovery_energy_v2_route.rs",
+      "sha256": "6af83630f8f99a72e78dbdcc1b9c7bcde3ac6c205173179b2d5a10533f183193",
+      "byte_length": 42456
+    },
+    {
+      "path": "sdk/adapters/rapier/src/qsdk_r24d49_runtime_binding_route.rs",
+      "sha256": "ffdd9f26d5a209f0fa99953262f74f42d7ea6a7f4923c4553303b4c311f84c9b",
+      "byte_length": 11597
+    },
+    {
+      "path": "sdk/adapters/rapier/src/qsdk_r24d51_discrete_staging_observer.rs",
+      "sha256": "3a8c93a33ce02eb38f40189a675bbf4b6c8c924a060fa5c082145600abc2e73b",
+      "byte_length": 18832
+    },
+    {
+      "path": "sdk/adapters/rapier/src/qsdk_r24d52_discrete_staging_ledger.rs",
+      "sha256": "71c058666e14c34ba4a73354114e51b1b3d5388221687edadbf394f55b65326c",
+      "byte_length": 17197
+    },
+    {
+      "path": "sdk/adapters/rapier/src/qsdk_r24d53_staging_transport_smoke.rs",
+      "sha256": "ec4a8ff3158de952108779e87129b29f42ef235962a159aa80a59966707cb3e5",
+      "byte_length": 19920
+    },
+    {
+      "path": "sdk/adapters/rapier/src/qsdk_r24d54_recovery_energy_v3_behavior.rs",
+      "sha256": "8f262e13ea1e8eef7c538068a806ccd858a913cd3c0f8162a80aaae7ddb32128",
+      "byte_length": 57835
+    },
+    {
+      "path": "sdk/adapters/rapier/src/recovery_capability.rs",
+      "sha256": "ad0311b105040315ef4d969499618aaf5d23cf567b8e2e6e1c01a1a1198a8ff9",
+      "byte_length": 12709
+    },
+    {
+      "path": "sdk/adapters/rapier/src/recovery_runtime.rs",
+      "sha256": "cef142075d53a7f08d1f37ad777d067a62cfa35002b6148746699591120cb0d3",
+      "byte_length": 14517
+    },
+    {
+      "path": "sdk/adapters/rapier/src/turning_three_engine_route.rs",
+      "sha256": "87380c8e1e6ad77a00011cc4d24145d22081ba93352564ea80f250902f213133",
+      "byte_length": 26428
+    },
+    {
+      "path": "sdk/adapters/rapier/src/velocity_only_live_integration.rs",
+      "sha256": "ded8a0750330cd05224c4488a01eed5ea09e88e9bb92421570e5a148c2b4f495",
+      "byte_length": 24133
+    },
+    {
+      "path": "sdk/balanced_wave_selected_policy.json",
+      "sha256": "8e111aa9a0b3c7182d4bd7021f6652c50e9d678ff95a6d06d5056e94f7e299b6",
+      "byte_length": 4935
+    },
+    {
+      "path": "sdk/canonical_velocity_actuation_profile_v1.json",
+      "sha256": "1240ad4bba89bc8d1c22fa270fa718c57ab5ee227d777434b3870b859001e6a3",
+      "byte_length": 6369
+    },
+    {
+      "path": "sdk/conformance/golden/candidate35_gq15_v1.json",
+      "sha256": "468d6465d50fc160f59bcacb371e8d5b5e44504336072c35639c4e98c43e9f09",
+      "byte_length": 6329
+    },
+    {
+      "path": "sdk/conformance/golden/stability_v2_gdscript_oracle_v1.json",
+      "sha256": "63634ed86ee1514a93df56a7ae89936c07d4e2d4fe339eabdf387c73166ba8e8",
+      "byte_length": 4591
+    },
+    {
+      "path": "sdk/conformance/r10v_windows_job.py",
+      "sha256": "f49015c867d860915c471f79d4d90fed0560d1d31283d0c9ace56d0f8a35ebef",
+      "byte_length": 3394
+    },
+    {
+      "path": "sdk/core/Cargo.toml",
+      "sha256": "8f50490328188f4c09c892f8f1ff995ae12ddc22f774b080a512a17b960164de",
+      "byte_length": 630
+    },
+    {
+      "path": "sdk/core/build.rs",
+      "sha256": "121b8f6d3aa4b312c581f983556da8c2b00c6b9e6021d98f21df1a769ad59aca",
+      "byte_length": 1935
+    },
+    {
+      "path": "sdk/core/contracts/r10aa_retained_support_observations_v2.json",
+      "sha256": "df7a00ce0057539582c12dfb74637a8f5010acc3d5cbdb9ee6447cd3d02ea9d4",
+      "byte_length": 3166850
+    },
+    {
+      "path": "sdk/core/contracts/r10ab_retained_partial_observations_v1.json",
+      "sha256": "1bcb42cc9c6132e4157961c01c8b6c34c18318daff1644b4b008dbe8d52663fc",
+      "byte_length": 13548967
+    },
+    {
+      "path": "sdk/core/contracts/r10ai_retained_canonical_geometry_input_binding_v2.json",
+      "sha256": "e5332a39d2fcb6840490fe4fddabb9d52103c006d6407905404607315cad9099",
+      "byte_length": 1650
+    },
+    {
+      "path": "sdk/core/contracts/r10aj_retained_canonical_geometry_input_binding_v1.json",
+      "sha256": "c20931e5ba743a85ad2cda2c65ac941a3c8e4d4dd4a2a78a771f9f1b6d8e1921",
+      "byte_length": 1093
+    },
+    {
+      "path": "sdk/core/contracts/r10am_retained_canonical_geometry_input_binding_v1.json",
+      "sha256": "b652df3e8e5710a10ce16220f64776150bbe5c5efa664622131ccccfcebd2680",
+      "byte_length": 1319
+    },
+    {
+      "path": "sdk/core/contracts/r10ap_retained_canonical_geometry_input_binding_v1.json",
+      "sha256": "4d3f81acadc72c98dd1a796f19ea4abc60c9c6b1dd47de8f9e35cfb73a10f19c",
+      "byte_length": 1622
+    },
+    {
+      "path": "sdk/core/contracts/r10dc_native_reference_endpoints_v1.json",
+      "sha256": "e8edd33b8bb1c43751351a40f9994c63e463dd278724020cd302384aeaa34315",
+      "byte_length": 26910
+    },
+    {
+      "path": "sdk/core/contracts/r10dd_native_reference_entry_v1.json",
+      "sha256": "c83d5722b3fc9e5367aeaf0e7ba963f8c0050ebaa3702b6fa31d47dc07a47d59",
+      "byte_length": 28066
+    },
+    {
+      "path": "sdk/core/contracts/r10dd_native_reference_inputs_v1.json",
+      "sha256": "8a1e31b05c304962bb32eb3ce6d25b361a1cd360275d327ed638790b6288c0ba",
+      "byte_length": 920
+    },
+    {
+      "path": "sdk/core/contracts/r10z_retained_partial_entries_v1.json",
+      "sha256": "96ae04b6e916a4c4c5f102178700028be2976d905299df60681ecea863aa19d3",
+      "byte_length": 84835
+    },
+    {
+      "path": "sdk/core/contracts/recovery_candidate_stance_profiles_v1.json",
+      "sha256": "431909db92a2b60498610f497521fad23dfd0d39ec445031fbfa09aa36e09506",
+      "byte_length": 1347
+    },
+    {
+      "path": "sdk/core/contracts/recovery_candidate_stance_profiles_v2.json",
+      "sha256": "1815c54cfab9967514d5b863ac706e356076e4d906f2ff2ddc098ea284292134",
+      "byte_length": 1553
+    },
+    {
+      "path": "sdk/core/contracts/recovery_candidate_stance_profiles_v3.json",
+      "sha256": "0fcb29e65c6e94a5a4c6a00f3eaa2cbe5522d267df358ef3cd82882ce5853fc1",
+      "byte_length": 1676
+    },
+    {
+      "path": "sdk/core/contracts/recovery_candidate_stance_profiles_v4.json",
+      "sha256": "bbaac4ae9775be02438b4981046dffa2ebfaf09f57af1a6011bdff11cad3ce56",
+      "byte_length": 1258
+    },
+    {
+      "path": "sdk/core/contracts/recovery_candidate_stance_profiles_v5.json",
+      "sha256": "ea027657da723cf1e23aae22adac241e171fa4bbb340d386b78429f73285b2f3",
+      "byte_length": 1415
+    },
+    {
+      "path": "sdk/core/contracts/recovery_candidate_stance_profiles_v6.json",
+      "sha256": "c9bd70c6c85b5b8657536411c8550c20974644efc539f6a406559f895217c800",
+      "byte_length": 3120
+    },
+    {
+      "path": "sdk/core/contracts/recovery_interfaces_v1.json",
+      "sha256": "7c8398cdf55da2e8cd91cb336f6b668d14c77c07b54b840338c4742e226e8d4a",
+      "byte_length": 1006
+    },
+    {
+      "path": "sdk/core/contracts/recovery_v22_retained_support_fixture_v1.json",
+      "sha256": "5d7a15d2fc7c18492803c47feabb65781d7e59291a8f56977cc40cf3200b1537",
+      "byte_length": 31962
+    },
+    {
+      "path": "sdk/core/contracts/recovery_v25_retained_walking_handoff_fixture_v1.json",
+      "sha256": "dd84095c234912b4638f0e309809d6fcc459e44971cb694ed4a93a09266a4f7a",
+      "byte_length": 3230
+    },
+    {
+      "path": "sdk/core/src/actuator_profile.rs",
+      "sha256": "c5a175f0783e0004b4012e803d2d254c3448b2d52b88daeefc23cf746d499795",
+      "byte_length": 24016
+    },
+    {
+      "path": "sdk/core/src/adaptation.rs",
+      "sha256": "83d19e469e5b4b239ab7b08707cd020fcaf627bb25a40c7dd4a4adaabf27bf0a",
+      "byte_length": 58029
+    },
+    {
+      "path": "sdk/core/src/bw19v_batch.rs",
+      "sha256": "7009031438b6e2351cd187a7c7c789a4a3f57020ff99e4fa058f33de6e910f11",
+      "byte_length": 9281
+    },
+    {
+      "path": "sdk/core/src/canonical.rs",
+      "sha256": "83ab1b94d0127b18f45476afc3745b67fe14c7be2917e4edd77a7c38f519e07f",
+      "byte_length": 9197
+    },
+    {
+      "path": "sdk/core/src/canonical_actuation.rs",
+      "sha256": "af4fcb7afdf3f74942a322ab1bb6d814b8e78d05825e6c622dc0973a7206bedb",
+      "byte_length": 53283
+    },
+    {
+      "path": "sdk/core/src/controller.rs",
+      "sha256": "c6c089690744fee3cebfdf766d57f8cc82dec7812de209ad5833afd2300e036e",
+      "byte_length": 109334
+    },
+    {
+      "path": "sdk/core/src/coverage.rs",
+      "sha256": "69e2cc1386601ec5f3982edd937c3cd65bc19a89d07c48c8048e3678f67cb0be",
+      "byte_length": 14852
+    },
+    {
+      "path": "sdk/core/src/ffi.rs",
+      "sha256": "1f9be2a0dcf96fe618a1da396ef81fa07cd7cafcb53a9873fd1b1ce6f756714a",
+      "byte_length": 152604
+    },
+    {
+      "path": "sdk/core/src/joint_pose_entry.rs",
+      "sha256": "9ef1cfbd9e85a1c11b7da6207c8130e1af9c0620b53adab4983ebf74fc4e65a8",
+      "byte_length": 8957
+    },
+    {
+      "path": "sdk/core/src/joint_pose_entry_tests.rs",
+      "sha256": "7e7d932b0a9ef28987895f74af78159887cfbe2e781717733cb2d2fdbedf4fc7",
+      "byte_length": 5704
+    },
+    {
+      "path": "sdk/core/src/lib.rs",
+      "sha256": "0b614b78766d3a6ecc464961d504a899df29488b99cb93de0436cbd24dad8224",
+      "byte_length": 19757
+    },
+    {
+      "path": "sdk/core/src/protocol.rs",
+      "sha256": "d7f6e70e1466d0a3c3030e64e89509cbd1852accb74cdaed9b2597e4c92eb0c9",
+      "byte_length": 38404
+    },
+    {
+      "path": "sdk/core/src/quadruped.rs",
+      "sha256": "e81d10100d5e18b4bb2aef2982562303ae1a90ccfa3656ff938d193f8d9a95d0",
+      "byte_length": 17849
+    },
+    {
+      "path": "sdk/core/src/recovery.rs",
+      "sha256": "59c20d394f99e4d2729a856759f87a2ff22a0ff3bc4695b3a5f02a7be25f7bc8",
+      "byte_length": 248090
+    },
+    {
+      "path": "sdk/core/src/recovery/partial_fall.rs",
+      "sha256": "3093161f3148c95c615efaa50b2f4c17dbe6f9b8a342ae80367cc36ffccbdeba",
+      "byte_length": 19879
+    },
+    {
+      "path": "sdk/core/src/recovery/passive_entry.rs",
+      "sha256": "3f60695ab2a2045127cc70a575cad0d684ae13098d00b5bec731834d4b245ec9",
+      "byte_length": 15840
+    },
+    {
+      "path": "sdk/core/src/recovery/passive_entry/native_epoch.rs",
+      "sha256": "5ac98a7651980b63b0b48e7b6611578d0a97877cda685957d89fd3283cf828ef",
+      "byte_length": 5415
+    },
+    {
+      "path": "sdk/core/src/recovery/tests/partial_fall_tests.rs",
+      "sha256": "61f73d253a56f56ff5d90775c7b91e9347880ce493ac3846242d92a5b01b4073",
+      "byte_length": 13515
+    },
+    {
+      "path": "sdk/core/src/recovery/tests/passive_entry_tests.rs",
+      "sha256": "1211c7a2559fae399862c3851e1718f86fe65e6086da3b31f8c41ba53df55251",
+      "byte_length": 24424
+    },
+    {
+      "path": "sdk/core/src/recovery/tests/upright_recovery_tests.rs",
+      "sha256": "b6eeb1f0ed9a38d682e51d743ffbf219565455be23cd9abdc88a7bb09753ec7c",
+      "byte_length": 14332
+    },
+    {
+      "path": "sdk/core/src/recovery/upright_recovery.rs",
+      "sha256": "44300f0137e3864f32e709e12e7d911b77d04e5f936f9075ca21388e5eb676c3",
+      "byte_length": 18624
+    },
+    {
+      "path": "sdk/core/src/recovery_absent_contact_reference_tests.rs",
+      "sha256": "7ba10256d4db0ca732de5d84362de353635f2d5db630e746de0dab15de608b18",
+      "byte_length": 10986
+    },
+    {
+      "path": "sdk/core/src/recovery_advancing_body_origin.rs",
+      "sha256": "0b21fb87ef3ece1e1973e7cfab01235fcea65898ccfe355946dbc4e9d33d302e",
+      "byte_length": 8329
+    },
+    {
+      "path": "sdk/core/src/recovery_airborne_reference_tests.rs",
+      "sha256": "57f03bc2e2067c19b8dd2729404629aeb0f78166d16720608ff17e1e60afd9d3",
+      "byte_length": 10907
+    },
+    {
+      "path": "sdk/core/src/recovery_anchored_body_pose.rs",
+      "sha256": "b2a8a1d512749b08a130fea509bce4e9853c4449e8252a67deeba23045c69f03",
+      "byte_length": 16667
+    },
+    {
+      "path": "sdk/core/src/recovery_bounded_stop_velocity.rs",
+      "sha256": "6cb8d414525da3dabf645e32601606ebdd9f4cdf068131b590036d9f6ecd58d4",
+      "byte_length": 4781
+    },
+    {
+      "path": "sdk/core/src/recovery_bounded_support_tests.rs",
+      "sha256": "6832d7cf66eb68297b85a12a0d257f68e87010238fe0172c3a55e989aab61c1f",
+      "byte_length": 13604
+    },
+    {
+      "path": "sdk/core/src/recovery_energy.rs",
+      "sha256": "97e2b1bb56fb14c32a0a5ca6f2fb843a4251295e6e955762bda14c84ec9db2da",
+      "byte_length": 37283
+    },
+    {
+      "path": "sdk/core/src/recovery_energy_v3.rs",
+      "sha256": "e8287ba5cf585b505adb20778e67b12c1373d06b88fc152910be7866f2493b4a",
+      "byte_length": 18108
+    },
+    {
+      "path": "sdk/core/src/recovery_extended_preparation.rs",
+      "sha256": "656f2d12cafa4fb0787b2ce04a71b6f62d3e2d18ee062fb462c8e2ec37ca343a",
+      "byte_length": 1192
+    },
+    {
+      "path": "sdk/core/src/recovery_extended_preparation_tests.rs",
+      "sha256": "b08a5cedcea0ea6a32e597c5e9068460ace14f0851bb0dc7ef3c5f1d9c4bd948",
+      "byte_length": 7984
+    },
+    {
+      "path": "sdk/core/src/recovery_extended_support_transfer.rs",
+      "sha256": "aa22c9c4c1b4396ac947fa09245e6f2aa4471f66bc812e06a80e70d69985e111",
+      "byte_length": 2314
+    },
+    {
+      "path": "sdk/core/src/recovery_feasible_support.rs",
+      "sha256": "3cadeb57f1152adcf1d3652f68504855328c13db1a633013bc101c8bf1db5ee2",
+      "byte_length": 7890
+    },
+    {
+      "path": "sdk/core/src/recovery_feasible_support_tests.rs",
+      "sha256": "b2eefc6e74505a31e94e005058049b56ff5fcaa8056aaabaac11c5d27f46d0b0",
+      "byte_length": 7617
+    },
+    {
+      "path": "sdk/core/src/recovery_floor_reference.rs",
+      "sha256": "a130458df7e8946acaee6d218a4f0d3f16299976f3027eec114fed82f54f415b",
+      "byte_length": 3284
+    },
+    {
+      "path": "sdk/core/src/recovery_floor_support_tests.rs",
+      "sha256": "38127c96f36e06f1e3f0875e53220cb8a78dd0476de42aaa4457cdd0e059ba2b",
+      "byte_length": 10986
+    },
+    {
+      "path": "sdk/core/src/recovery_initialized_zero_brake.rs",
+      "sha256": "87ec386b3f8edfc1f80be721b8481d1627e7a3a7779cb5fc39b16d1e3acb9995",
+      "byte_length": 1100
+    },
+    {
+      "path": "sdk/core/src/recovery_joint_feasible_height.rs",
+      "sha256": "7e4ccb921bb28b93469802e20c869c8c3178e8185cd93c260a52aea59207cd61",
+      "byte_length": 7543
+    },
+    {
+      "path": "sdk/core/src/recovery_measured_pose_support.rs",
+      "sha256": "ea9ef622231548510705e2d7280715851c7ddd9aa1a1c4a4f1f0217ffc33389b",
+      "byte_length": 712
+    },
+    {
+      "path": "sdk/core/src/recovery_measured_pose_support_tests.rs",
+      "sha256": "c217caa56dec8e2249e0ff760bb9d23204b577905d41652956cd6b3a40c1debf",
+      "byte_length": 6906
+    },
+    {
+      "path": "sdk/core/src/recovery_measured_support_transfer.rs",
+      "sha256": "0f253386da2032e5e57454c4e31f608667c1ee09d030f1e629244186b0e7a305",
+      "byte_length": 20285
+    },
+    {
+      "path": "sdk/core/src/recovery_measured_support_transfer_tests.rs",
+      "sha256": "8cbc315ce8e5abcd8a940ef5f50038b524c3b5ca7475c24fddd08eeebf4ef81f",
+      "byte_length": 12648
+    },
+    {
+      "path": "sdk/core/src/recovery_morphology.rs",
+      "sha256": "9782f1956f381393b4e557dcf12fc283c3d5770af7bc4e000333771c262752e8",
+      "byte_length": 24992
+    },
+    {
+      "path": "sdk/core/src/recovery_reference_velocity_tests.rs",
+      "sha256": "12465a7700f2f33753d53a479347172017a84e719ea5245dfcbc0fb550e4c32a",
+      "byte_length": 7762
+    },
+    {
+      "path": "sdk/core/src/recovery_remaining_support_release.rs",
+      "sha256": "0980e6dd5af6bc5dacfd814e23e1f2e0e053f16cd2f18dd6c7fb500085574ccb",
+      "byte_length": 695
+    },
+    {
+      "path": "sdk/core/src/recovery_remaining_support_release_tests.rs",
+      "sha256": "aa163cdff4a06010dedca036a5b259ca68d3771270e1d848a7ae214ae07a31b0",
+      "byte_length": 2361
+    },
+    {
+      "path": "sdk/core/src/recovery_runtime.rs",
+      "sha256": "00f9e50c05c380282052eaf5c86b3c8087742305533af734aef40d4fc1435379",
+      "byte_length": 277461
+    },
+    {
+      "path": "sdk/core/src/recovery_runtime/partial_concurrent_load_rise_composition.rs",
+      "sha256": "3551f27ace85781d9fbccdd5f9701c3f71479531fdd247bd5369f46b8ed4abb0",
+      "byte_length": 10483
+    },
+    {
+      "path": "sdk/core/src/recovery_runtime/partial_concurrent_load_rise_control.rs",
+      "sha256": "e6d9979c139252e59f2213190b094051d3855b6e46c2e23288fa384ad5d131f6",
+      "byte_length": 17243
+    },
+    {
+      "path": "sdk/core/src/recovery_runtime/partial_direct_neutral_control.rs",
+      "sha256": "7848003168fab8de6c88ae4e7829c9cfa322796ce372f8144cf0e6e018018c95",
+      "byte_length": 8249
+    },
+    {
+      "path": "sdk/core/src/recovery_runtime/partial_downward_rise_composition.rs",
+      "sha256": "2d2ce3457dd1a8e0f620fdd34b126e93f7bf0037ec2214a8578d10d4ff07913f",
+      "byte_length": 10063
+    },
+    {
+      "path": "sdk/core/src/recovery_runtime/partial_downward_rise_control.rs",
+      "sha256": "8901a4deb958c5ed89f3a456ad98c6c33f18b46ab3b6d68fd83f4de5809b2e51",
+      "byte_length": 18605
+    },
+    {
+      "path": "sdk/core/src/recovery_runtime/partial_fall_control.rs",
+      "sha256": "0e05ba765fc9d2cad17e89fd1bd1a86fecfd16f36c1c8b64a89b657d0bc32d02",
+      "byte_length": 9352
+    },
+    {
+      "path": "sdk/core/src/recovery_runtime/partial_hip_recenter_composition.rs",
+      "sha256": "0b32b1201fb52a0068c9bcb2c4b8074b476224e34b821121fbe04a1c09b39de2",
+      "byte_length": 10025
+    },
+    {
+      "path": "sdk/core/src/recovery_runtime/partial_hip_recenter_control.rs",
+      "sha256": "9ec1aa5b5df2d20fcf041566a5c7eb1dc1dd247f5d361c7cb7d592d1e9f93488",
+      "byte_length": 5740
+    },
+    {
+      "path": "sdk/core/src/recovery_runtime/partial_load_seeking_composition.rs",
+      "sha256": "e1d20e304891d02ed97bbd550fb33c3be5d17bc5c5629653e7f51ffcd58c2f08",
+      "byte_length": 10027
+    },
+    {
+      "path": "sdk/core/src/recovery_runtime/partial_load_seeking_control.rs",
+      "sha256": "6aee25f1fe3d34083b406865903d0b9bb8dbc12b8d936d2392d479c59705f63c",
+      "byte_length": 12000
+    },
+    {
+      "path": "sdk/core/src/recovery_runtime/partial_native_reference_composition.rs",
+      "sha256": "38451aefb7d7f5355313cbfd207d7bbafb0aeee24eb9bd942f6ffcfd5e39b4ff",
+      "byte_length": 16743
+    },
+    {
+      "path": "sdk/core/src/recovery_runtime/partial_native_reference_control.rs",
+      "sha256": "300ab1652520b743ff2fe6ebb91f6ca929e3673ff2780427ac85eccdcd99daa0",
+      "byte_length": 10886
+    },
+    {
+      "path": "sdk/core/src/recovery_runtime/partial_pose_geometry_composition.rs",
+      "sha256": "37080542f14bea64a7ab073e9679226737cad5fb374bde8963f74c99496dd144",
+      "byte_length": 10018
+    },
+    {
+      "path": "sdk/core/src/recovery_runtime/partial_pose_geometry_control.rs",
+      "sha256": "fdc732ba4c0810a53ae89956323312e6244316c75cdbb687377acb68eea2f54d",
+      "byte_length": 14045
+    },
+    {
+      "path": "sdk/core/src/recovery_runtime/partial_progressive_headroom_composition.rs",
+      "sha256": "f7d483015c0f815220430e8beaec3fc07d0a12e3d409a336da4ca28b2665d97b",
+      "byte_length": 10248
+    },
+    {
+      "path": "sdk/core/src/recovery_runtime/partial_progressive_headroom_control.rs",
+      "sha256": "ed3c9102e9cfac52140cc068d677b32a66f3fb8a3f77b87d3beca81673741289",
+      "byte_length": 19022
+    },
+    {
+      "path": "sdk/core/src/recovery_runtime/partial_support_anchored_composition.rs",
+      "sha256": "12d850b58629bdcb36948a88c7ba8b7a9f584b4e0b815fbbab911789f55198b4",
+      "byte_length": 10147
+    },
+    {
+      "path": "sdk/core/src/recovery_runtime/partial_support_anchored_control.rs",
+      "sha256": "446f32713b8cbf0c5464a78403e444ecbd0b9c05b1c3c87f9cbc4784eb691baa",
+      "byte_length": 16024
+    },
+    {
+      "path": "sdk/core/src/recovery_runtime/passive_entry_collection.rs",
+      "sha256": "f9412c1de425d528231ef81ac525277fca01ff91c876aa2e470283aaa8425707",
+      "byte_length": 3268
+    },
+    {
+      "path": "sdk/core/src/recovery_runtime/tests/coordinated_support_control_tests.rs",
+      "sha256": "35b94285ce25815efef4aa322181964f9ac28cbcd74b787c37ff34dbe19ec2b3",
+      "byte_length": 7101
+    },
+    {
+      "path": "sdk/core/src/recovery_runtime/tests/damped_neutral_stance_control_tests.rs",
+      "sha256": "0623f0f2aa6b15baeb60569351d17478567fe4ef269213b18a39f7a0c0ac6c2f",
+      "byte_length": 8436
+    },
+    {
+      "path": "sdk/core/src/recovery_runtime/tests/damped_stance_control_tests.rs",
+      "sha256": "1b04698e1aec09287f4a52b59720fb0bb3b3dd1b6ebf59ac639dba26fbd65c34",
+      "byte_length": 8502
+    },
+    {
+      "path": "sdk/core/src/recovery_runtime/tests/flexed_stance_control_tests.rs",
+      "sha256": "12f0e4cc4c6b4b576adcbbe3201fd6eebed6b058717bd8773e7bbd9a7b96815b",
+      "byte_length": 7181
+    },
+    {
+      "path": "sdk/core/src/recovery_runtime/tests/knee_fold_replant_control_tests.rs",
+      "sha256": "c57df093e187693ba3fa36ec9cf694dad4772f931cf47222b1fc4982ce3b7c97",
+      "byte_length": 11214
+    },
+    {
+      "path": "sdk/core/src/recovery_runtime/tests/knees_before_lift_control_tests.rs",
+      "sha256": "7dd543549a37a533293dc46afc8d735f516b3c4a7d98cffcc5d8dc3201305fae",
+      "byte_length": 8096
+    },
+    {
+      "path": "sdk/core/src/recovery_runtime/tests/matched_foot_reach_control_tests.rs",
+      "sha256": "a0e38c96d55574c972f4564b10c95a8e2485f4dd8c73f50741ae44ffd598616f",
+      "byte_length": 9377
+    },
+    {
+      "path": "sdk/core/src/recovery_runtime/tests/measured_pose_rise_control_tests.rs",
+      "sha256": "634c48cdb70e6692aa39822cf3ea44046fccee293a516e6be51dbf3349f11a49",
+      "byte_length": 8900
+    },
+    {
+      "path": "sdk/core/src/recovery_runtime/tests/partial_concurrent_load_rise_composition_tests.rs",
+      "sha256": "51c04c6e2396aadee43c62763f9312474201a1f56f36a0d0645a41bade98487e",
+      "byte_length": 21309
+    },
+    {
+      "path": "sdk/core/src/recovery_runtime/tests/partial_concurrent_load_rise_control_tests.rs",
+      "sha256": "27ef49579e8f00252facc96d8900d644acd447a18f61b4f0d4a9ee9760d3e23c",
+      "byte_length": 9386
+    },
+    {
+      "path": "sdk/core/src/recovery_runtime/tests/partial_direct_neutral_control_tests.rs",
+      "sha256": "0640dda6054dd841aba15518102d3b00d2fbc9a7579299691d5ed3e4e91fb390",
+      "byte_length": 12217
+    },
+    {
+      "path": "sdk/core/src/recovery_runtime/tests/partial_downward_rise_composition_tests.rs",
+      "sha256": "7a8382089c043e4e6594377827f43e854dd0a039c240fe2f614177ffd31d5535",
+      "byte_length": 15719
+    },
+    {
+      "path": "sdk/core/src/recovery_runtime/tests/partial_downward_rise_control_tests.rs",
+      "sha256": "cb95dc6216c7d66e29eb55afc8efed88b130d85ba1d8154f244e790a007f3ca8",
+      "byte_length": 12410
+    },
+    {
+      "path": "sdk/core/src/recovery_runtime/tests/partial_fall_control_tests.rs",
+      "sha256": "ba9f078d26901258fda8b5a6903ca44f49cf9790324771e0cd62f82ad029e16d",
+      "byte_length": 11389
+    },
+    {
+      "path": "sdk/core/src/recovery_runtime/tests/partial_hip_recenter_composition_tests.rs",
+      "sha256": "396a6c701bcc74c53e03fc739d58558e16297f710b645e887a0554ffd4aa4d4b",
+      "byte_length": 20960
+    },
+    {
+      "path": "sdk/core/src/recovery_runtime/tests/partial_hip_recenter_control_tests.rs",
+      "sha256": "164e5fdda762fbb3d4ac9086a86dfbaa5df03c20d80964effdaeb9bc13ecbf83",
+      "byte_length": 4896
+    },
+    {
+      "path": "sdk/core/src/recovery_runtime/tests/partial_load_seeking_composition_tests.rs",
+      "sha256": "a468e34c309be1ec5f77b2ced7548ac0b3a9efef19a16f0dd65ace87216347dc",
+      "byte_length": 15617
+    },
+    {
+      "path": "sdk/core/src/recovery_runtime/tests/partial_load_seeking_control_tests.rs",
+      "sha256": "ed0abda2192178043df486c3d551f18b8ac96ac26366af3e994b65c7fbe9fdfc",
+      "byte_length": 10889
+    },
+    {
+      "path": "sdk/core/src/recovery_runtime/tests/partial_native_reference_composition_tests.rs",
+      "sha256": "8bc0bdc39ab90c1f7f0dbfe62bc0b8c8b787ba3b567a9f99f6d63dbb02a68a72",
+      "byte_length": 16011
+    },
+    {
+      "path": "sdk/core/src/recovery_runtime/tests/partial_pose_geometry_composition_tests.rs",
+      "sha256": "9281241466c78b935a8de47698c7a46942bfada2c86a47ec495d6b410099f10c",
+      "byte_length": 14651
+    },
+    {
+      "path": "sdk/core/src/recovery_runtime/tests/partial_pose_geometry_control_tests.rs",
+      "sha256": "14244154c834950df7d81fe28560ea775cd2e686207e7542d492a7d2dcf3f259",
+      "byte_length": 10411
+    },
+    {
+      "path": "sdk/core/src/recovery_runtime/tests/partial_progressive_headroom_composition_tests.rs",
+      "sha256": "e322caaaa3ed77815666be94f5e0c36d3df58200c23f1d1afbaf7b235c575580",
+      "byte_length": 22362
+    },
+    {
+      "path": "sdk/core/src/recovery_runtime/tests/partial_progressive_headroom_control_tests.rs",
+      "sha256": "a924ae5a09f6f840cf0aecbf38874fb5fdb799ff6ff078e39e948086faeb1808",
+      "byte_length": 13912
+    },
+    {
+      "path": "sdk/core/src/recovery_runtime/tests/partial_support_anchored_composition_tests.rs",
+      "sha256": "0192a5f8157c0be5e51e7e3990f0da3e6c42323b72f3bbeff495f7fbc28870bf",
+      "byte_length": 21141
+    },
+    {
+      "path": "sdk/core/src/recovery_runtime/tests/partial_support_anchored_control_tests.rs",
+      "sha256": "cf5358845ad5d8ff59f1df210e729bcd51472547a67b817effe75d94542872f2",
+      "byte_length": 6358
+    },
+    {
+      "path": "sdk/core/src/recovery_runtime/tests/passive_entry_collection_tests.rs",
+      "sha256": "1e2bae24c9221f80bc9f334a1b4475ce775e9d22c7e530d66f43e5210dc7d0fb",
+      "byte_length": 7811
+    },
+    {
+      "path": "sdk/core/src/recovery_runtime/tests/ramped_neutral_stance_control_tests.rs",
+      "sha256": "8a58750a81a29a9ff4dbd9021ab40dd9df233e91374948b6eb8a39527602466a",
+      "byte_length": 10824
+    },
+    {
+      "path": "sdk/core/src/recovery_runtime/tests/rearward_fold_control_tests.rs",
+      "sha256": "40fb5e2a4675f4c8fcfed7c68112b79f597767b516cfd014b0d9c84cb877e584",
+      "byte_length": 13225
+    },
+    {
+      "path": "sdk/core/src/recovery_runtime/tests/smooth_stance_control_tests.rs",
+      "sha256": "b9c6d1db5f2641e5caec242ec960abd6d1981b399d1298255d55b9a7725995bd",
+      "byte_length": 8993
+    },
+    {
+      "path": "sdk/core/src/recovery_runtime/tests/support_waypoint_rise_control_tests.rs",
+      "sha256": "271c21d485c3c68e3b3c23ec8da1727159aa6cd4c1f1b0a98ed42ebd23cab736",
+      "byte_length": 9883
+    },
+    {
+      "path": "sdk/core/src/recovery_runtime/tests/upright_direct_rise_control_tests.rs",
+      "sha256": "2cf967d3bef221cdf9544772d7336d395a6a19c15e03595eeab6c6c0d78026cc",
+      "byte_length": 8139
+    },
+    {
+      "path": "sdk/core/src/recovery_runtime/tests/upright_recovery_control_tests.rs",
+      "sha256": "5d59bc6f7f0eeeddcb4db3b85bb467ae602d6270081d2d61f2e4a2971c2c5f3f",
+      "byte_length": 9301
+    },
+    {
+      "path": "sdk/core/src/recovery_runtime/tests/world_vertical_support_control_tests.rs",
+      "sha256": "5cb1470f0743d7e77ea88a05d97ec9ecbfbabbfe254963067a31f8c0a1ca5c2d",
+      "byte_length": 12888
+    },
+    {
+      "path": "sdk/core/src/recovery_runtime/upright_direct_rise_control.rs",
+      "sha256": "2979bc18db5bf6230a7f39915c034f4d3b3d5858fb0c3bb6764049f1d34386a9",
+      "byte_length": 5116
+    },
+    {
+      "path": "sdk/core/src/recovery_runtime/upright_recovery_control.rs",
+      "sha256": "8d0a8817ed2230e66086b8d60c6f3a803e3b852f19e989eb420bcb4f90ff44f5",
+      "byte_length": 6206
+    },
+    {
+      "path": "sdk/core/src/recovery_smooth_swing_tests.rs",
+      "sha256": "29c080b89fc981e38c61314d7ff322b99a79a6b2cb1299d2d3667bcb854d865b",
+      "byte_length": 7976
+    },
+    {
+      "path": "sdk/core/src/recovery_stance_latch_tests.rs",
+      "sha256": "7a2250d88c4b3cab597b5e01bf0fc10205e6905598c3b6d8bdcc04d6f6a5a9bb",
+      "byte_length": 9558
+    },
+    {
+      "path": "sdk/core/src/recovery_support_hold_posture.rs",
+      "sha256": "59b2652b9b17e54fbe734a89fc49af63912be0d2dad6cd3545c630784839e8f4",
+      "byte_length": 1466
+    },
+    {
+      "path": "sdk/core/src/recovery_support_hold_posture_tests.rs",
+      "sha256": "7eaf578a33403cf8413394aa7156605f9e4004a4329abaaf8003140d0a781cb0",
+      "byte_length": 7688
+    },
+    {
+      "path": "sdk/core/src/recovery_support_plane.rs",
+      "sha256": "2d06508c9a677061ca08a39045b95fe92608e9df867cd615ed4b51f6f0ce4bf4",
+      "byte_length": 46921
+    },
+    {
+      "path": "sdk/core/src/recovery_support_progression.rs",
+      "sha256": "9764160e0badcdb7be36e226dca259e80f68495c4dd580106011a7cc5a9ca4fa",
+      "byte_length": 5272
+    },
+    {
+      "path": "sdk/core/src/recovery_support_progression_tests.rs",
+      "sha256": "e9e9047b2e5f2695427b88a3a00f2de6f6d2d1d6ab5345fc97e8a690b0bfe5af",
+      "byte_length": 9637
+    },
+    {
+      "path": "sdk/core/src/recovery_swing_end_recontact_tests.rs",
+      "sha256": "f7db891d5d071282b4c842ef3788045a8315f6a15c1a495b6e8badbf23c6aac0",
+      "byte_length": 7426
+    },
+    {
+      "path": "sdk/core/src/recovery_upright_stance_tests.rs",
+      "sha256": "6ac0a47b73ef032e30538c6fe2116498e60b0c6b70d01dc4af7b82756d9177dc",
+      "byte_length": 10895
+    },
+    {
+      "path": "sdk/core/src/recovery_wave_velocity_tests.rs",
+      "sha256": "311549529f42fd9b63bf8e46569d17aaa3d36fa1140a825fb13f4df1a977ca1c",
+      "byte_length": 9369
+    },
+    {
+      "path": "sdk/core/src/recovery_zero_velocity_brake.rs",
+      "sha256": "67b47d85dd4a8ba00d9326bb4eb28a71e5cec3e72b6c18e2c9f2050152f2c2a3",
+      "byte_length": 4499
+    },
+    {
+      "path": "sdk/core/src/runtime.rs",
+      "sha256": "5b9b5256c8479fb928db6152aca27392ea943cdb611cbed569f05e81f944092e",
+      "byte_length": 181026
+    },
+    {
+      "path": "sdk/core/src/scheduler.rs",
+      "sha256": "2bcfddfcafa9221e8852181a5c56ea32624aaf4f8e8cabe37489538b6f9e119d",
+      "byte_length": 8038
+    },
+    {
+      "path": "sdk/core/src/schema.rs",
+      "sha256": "63baba3e1ebc2ae9db7c0e7bd4aa788fb609b41d7c77febe2b32155fe8c32a66",
+      "byte_length": 16861
+    },
+    {
+      "path": "sdk/core/src/stability.rs",
+      "sha256": "4181580b3a08b6b684a474e8cd3b24605858276cad9a948ba4afaf3a1b678ad1",
+      "byte_length": 225629
+    },
+    {
+      "path": "sdk/cross_engine_c6_bw19v_discrete_material_validation_xv1_closure.json",
+      "sha256": "24a2404bb91e99d92d7b768e40f45ed671add7df7935e45e7081fb76c45279c5",
+      "byte_length": 18375
+    },
+    {
+      "path": "sdk/cross_engine_c6_bw19v_discrete_material_validation_xv1_preregistration.json",
+      "sha256": "40f06abf921e3f4dbe560c173f07820bc1f9bc0af78e931f841f583164fcfd0e",
+      "byte_length": 20671
+    },
+    {
+      "path": "sdk/cross_engine_c6_bw19v_discrete_material_validation_xv2_preregistration.json",
+      "sha256": "1a1b596dd744b1f76bc064b4c655d7919e2a4ea096efa788948c381ad0e9b06c",
+      "byte_length": 22815
+    },
+    {
+      "path": "sdk/cross_engine_c6_host_characterization_closure.json",
+      "sha256": "dadd1e8a44dca2e66136c496a91bf2d4e579300459af4f0884b9040aa3faff21",
+      "byte_length": 6234
+    },
+    {
+      "path": "sdk/cross_engine_c6_host_characterization_preregistration.json",
+      "sha256": "2ff51bc87745d84f2d4d0521005098ead3bef20e691b25f9f49c0cf7eadade8e",
+      "byte_length": 5555
+    },
+    {
+      "path": "sdk/cross_engine_c6_host_characterization_r1_closure.json",
+      "sha256": "c4fac9d63428e747ac052169d97b344e2b774ce728f1a368f3e842f70248da12",
+      "byte_length": 5510
+    },
+    {
+      "path": "sdk/cross_engine_c6_host_characterization_r1_preregistration.json",
+      "sha256": "a5ebb5c3fa827ec6d4952326f63ef68a87134d2cea71186ca15bd3174df84e11",
+      "byte_length": 4576
+    },
+    {
+      "path": "sdk/cross_engine_c6_host_characterization_r2_closure.json",
+      "sha256": "a7b1b3c172b98780f574cec9dbb18bebda35429ece5105a0385ecb7d67d6ddd9",
+      "byte_length": 5465
+    },
+    {
+      "path": "sdk/cross_engine_c6_host_characterization_r2_preregistration.json",
+      "sha256": "690dc6e5ed4d8d0be2c0c5e4eb294d8160f9ac9ec4309de7ded82aa89951f451",
+      "byte_length": 4457
+    },
+    {
+      "path": "sdk/development/recovery_native_step_failure_contract_v1.json",
+      "sha256": "2b62d886a3c23a1658f04a0f00f49352480705e5668cc0b693b7adec75eb19b3",
+      "byte_length": 2018
+    },
+    {
+      "path": "sdk/development_recovery_entry_initialization_diagnosis_v1.json",
+      "sha256": "c8c072c287c886a7030492bc3d1b357cd864a475aee44a3eb94efc083c4de224",
+      "byte_length": 3718
+    },
+    {
+      "path": "sdk/discovery/actuation_measurement.py",
+      "sha256": "1ea8c7704760a27c7c13471432f234c7ef58ee6a2b8783b71f294c17be65b4b0",
+      "byte_length": 4925
+    },
+    {
+      "path": "sdk/discovery/actuation_recovery_mechanics.py",
+      "sha256": "1da330ed9e39fd249f8ee21fc9316e82b14fe7259d6c124099a76e6ece1b976e",
+      "byte_length": 10269
+    },
+    {
+      "path": "sdk/discovery/audit_causal_contact_predictor.py",
+      "sha256": "0c36c781ea9b3179c9b42f659db4596485992231f26f19aea7142131cc5b64d6",
+      "byte_length": 10616
+    },
+    {
+      "path": "sdk/discovery/audit_causal_force_closure.py",
+      "sha256": "9d79635628bac2d13ce39b051a982dd8108e960f0dee00ac0d12d047f185bd61",
+      "byte_length": 12043
+    },
+    {
+      "path": "sdk/discovery/audit_causal_force_native.py",
+      "sha256": "a89cd3b35fbfd07c023b1f79a2c53945c4aa39a1026e8fe2df598f63bad703ee",
+      "byte_length": 13491
+    },
+    {
+      "path": "sdk/discovery/audit_conditioned_contact_refusal.py",
+      "sha256": "e955ea9690ed7da2bf9b05d7098abdf062fc78d3feed2377ac96567d9965e226",
+      "byte_length": 10814
+    },
+    {
+      "path": "sdk/discovery/audit_conditioned_generic_component.py",
+      "sha256": "08a2ba2e68fc9475e1f6f7f9bc9aeaf54cb975e7e2e033eaa6753e907a8bcc85",
+      "byte_length": 11693
+    },
+    {
+      "path": "sdk/discovery/audit_contact_force_observer.py",
+      "sha256": "cfe51094af11d9669f267a288e89ba302dcb673cff966c30ffa77c63f2a736e1",
+      "byte_length": 13629
+    },
+    {
+      "path": "sdk/discovery/audit_contact_force_observer_closure.py",
+      "sha256": "5f5bfa4fede65f58d7ce4d1b09c26397437d95b377e3289627ee333a4ea8cd01",
+      "byte_length": 16885
+    },
+    {
+      "path": "sdk/discovery/audit_contact_posture_component.py",
+      "sha256": "88c54ea95595bff732e3cfca7c1db969a93c8ee37b47bc443e5e305f43ce9291",
+      "byte_length": 19750
+    },
+    {
+      "path": "sdk/discovery/audit_contact_posture_failure.py",
+      "sha256": "4f3cb6cbd2aedc6b23e0a4fd76860fa2abf030f908e285ae2f519968c22ac905",
+      "byte_length": 14709
+    },
+    {
+      "path": "sdk/discovery/audit_dynamic_control_component_v3.py",
+      "sha256": "b81de6345d7f50746680eaf275a9626073f2d3408ca61773994f60af469d28de",
+      "byte_length": 12933
+    },
+    {
+      "path": "sdk/discovery/audit_dynamic_control_native_failure.py",
+      "sha256": "5794314182eb301f56363cf6f99cba0c9135ae2b79623fb855a8b4b1b98f236e",
+      "byte_length": 15497
+    },
+    {
+      "path": "sdk/discovery/audit_gpu_batch_execution.py",
+      "sha256": "2e7bc9102deece8185839a357651813021875fc9e355b79ab7dbe2e74ddbf810",
+      "byte_length": 15557
+    },
+    {
+      "path": "sdk/discovery/audit_gpu_measurement_probe.py",
+      "sha256": "53348c9db98075949ecc4f533deb61b34e8cc17f7bddf06c9a6e57ed87424385",
+      "byte_length": 7006
+    },
+    {
+      "path": "sdk/discovery/audit_gpu_portable_search.py",
+      "sha256": "67a798f5be978ca866f6c21e7ffc61d185ec879ffea6a2fd00348ac5a8707fe7",
+      "byte_length": 23079
+    },
+    {
+      "path": "sdk/discovery/audit_gpu_quadruped_probe.py",
+      "sha256": "d3a34765dbecea5455ad419423460ff4ab9bdd3a1e07fe102543cbb318016831",
+      "byte_length": 13521
+    },
+    {
+      "path": "sdk/discovery/audit_held_contact_rollout.py",
+      "sha256": "e2b70308ab9999f8a47a8e332fd31a88233cdf38ff96f34d908e334fd7362540",
+      "byte_length": 12941
+    },
+    {
+      "path": "sdk/discovery/audit_held_dynamics_diagnostic_v2.py",
+      "sha256": "415415a978638148df9a6a938ef1ffd6eeaaf4c1ddfbdd251295f91ec8c41f10",
+      "byte_length": 7359
+    },
+    {
+      "path": "sdk/discovery/audit_hierarchical_gate_coverage.py",
+      "sha256": "66dbfc7b3ce7e4d022b362b4ef2798971d742ff753fcb8033693c453de91e7a8",
+      "byte_length": 11967
+    },
+    {
+      "path": "sdk/discovery/audit_hierarchical_native_failure.py",
+      "sha256": "d07475f0dd7bd86fd293f43f6e2eb9c40e505e92623cfff0a69a2c43df77a24b",
+      "byte_length": 15819
+    },
+    {
+      "path": "sdk/discovery/audit_hierarchical_native_failure_v2.py",
+      "sha256": "a3fffd992adef3ac073ce5aee0795602bf0601f5bbc62e2be20140b986e7e927",
+      "byte_length": 18139
+    },
+    {
+      "path": "sdk/discovery/audit_hierarchical_native_failure_v3.py",
+      "sha256": "0a790885a15a153437a69bb1fdb195ae5e5a2882f6240f926f31f78c024e7642",
+      "byte_length": 18239
+    },
+    {
+      "path": "sdk/discovery/audit_hierarchical_native_failure_v4.py",
+      "sha256": "d9d0ced23648935d3946d654c83e155dd651409e75caef17a765ed661cc207c0",
+      "byte_length": 18389
+    },
+    {
+      "path": "sdk/discovery/audit_hierarchical_nullspace_refusal.py",
+      "sha256": "b929713670af8aa11a499a3ae9ef217c5b91ffb54763d1af288b68c80d86a14e",
+      "byte_length": 9256
+    },
+    {
+      "path": "sdk/discovery/audit_hierarchical_public_v6.py",
+      "sha256": "331d3ada16790c644c50bebf53a017b01867fe71d397a590500e723f6ea0ac74",
+      "byte_length": 10745
+    },
+    {
+      "path": "sdk/discovery/audit_hierarchical_public_v7.py",
+      "sha256": "f80be4431e89620a633657957a6d181b93cf3c3ad11f6fbe17f1af443ac0d2a8",
+      "byte_length": 11769
+    },
+    {
+      "path": "sdk/discovery/audit_hierarchical_public_v8.py",
+      "sha256": "db2fe4c209833a080b4fc13fa8deceb7c266ecb508772b611cc7fc66a76c2b76",
+      "byte_length": 12598
+    },
+    {
+      "path": "sdk/discovery/audit_hold_horizon.py",
+      "sha256": "43fd43f4e8e3fae82ef0551a582a2d05eb60c9360aa8010cfa034de1473095fd",
+      "byte_length": 8500
+    },
+    {
+      "path": "sdk/discovery/audit_hold_horizon_closure.py",
+      "sha256": "58cfece7cf202b478cee37fad8e74704738f938717ddd0425af9d986762b79d3",
+      "byte_length": 16162
+    },
+    {
+      "path": "sdk/discovery/audit_predictive_command_selection_v2.py",
+      "sha256": "8b384a73140e356c7381bcf832abf04fb10b8ac0794a178c32cce5dddfd2d783",
+      "byte_length": 9145
+    },
+    {
+      "path": "sdk/discovery/audit_predictive_numeric_backend.py",
+      "sha256": "8241eaa7892a823d839eb30142490e39844f686b0eb965c2ae0dbf298169ed5c",
+      "byte_length": 9231
+    },
+    {
+      "path": "sdk/discovery/audit_predictive_public_v1.py",
+      "sha256": "21dd14e6296e632647cd44cc684ae2b2a58c0bd301162ffd96f62fe82efe4107",
+      "byte_length": 12456
+    },
+    {
+      "path": "sdk/discovery/audit_predictive_sequence_public_v2.py",
+      "sha256": "4e838cf5e4090b75d39a6fe54830bfa27b633c78341aa9d734b8cedde3bbd142",
+      "byte_length": 12317
+    },
+    {
+      "path": "sdk/discovery/audit_predictive_sequence_public_v3.py",
+      "sha256": "c6556221c9e9891927733b8ecf807dea8028c158a84d2b0511f76ba77d7440be",
+      "byte_length": 15142
+    },
+    {
+      "path": "sdk/discovery/audit_predictive_sequence_public_v4.py",
+      "sha256": "4918d6a166a4e14d61e9ff3280174ba79c429d5acb48bc3e5c975a4dc94b5b68",
+      "byte_length": 14221
+    },
+    {
+      "path": "sdk/discovery/audit_predictive_sequence_v1.py",
+      "sha256": "665967284822293bc3918f159bf7cf187133ffa6bf6299c4d4ec3a6afdfeee3b",
+      "byte_length": 11217
+    },
+    {
+      "path": "sdk/discovery/audit_prepared_predictive_model.py",
+      "sha256": "895fb10f9655792d54140a141c3ddfc76d0b6d1800206dd7e4ee65f9d280a3fa",
+      "byte_length": 9203
+    },
+    {
+      "path": "sdk/discovery/audit_proximal_primary_component_v2.py",
+      "sha256": "49dcae8a8493ffb494c9ac5163ad950dcd24607bde700c9d8d76cc61ec8dbaa5",
+      "byte_length": 18107
+    },
+    {
+      "path": "sdk/discovery/audit_proximal_repeatability.py",
+      "sha256": "1aa8157f658bdb53dc296d34989a7a381f5f3a191a86baf9e55f2d3bdb5765b0",
+      "byte_length": 9361
+    },
+    {
+      "path": "sdk/discovery/audit_recovery_hold_closure.py",
+      "sha256": "a75912378da6b80f3f4e7e741f5850d52f757cbd96d2c70724f44513aab75494",
+      "byte_length": 14436
+    },
+    {
+      "path": "sdk/discovery/audit_recovery_hold_native.py",
+      "sha256": "6c7c279c48db0e97ebeff59ed6363d0ceb72351132444468667f2237de8156ed",
+      "byte_length": 14624
+    },
+    {
+      "path": "sdk/discovery/audit_refined_fallback_component.py",
+      "sha256": "e1684812eaceaa76e1f640835c7fb9536596a88144179fa5e1c84dcd9c35d9f0",
+      "byte_length": 11717
+    },
+    {
+      "path": "sdk/discovery/audit_refined_fallback_component_v2.py",
+      "sha256": "0b33723de5d037d7ea6126a26e1a78a2b31857757c64dcc33e755bdaf6d5b483",
+      "byte_length": 15012
+    },
+    {
+      "path": "sdk/discovery/audit_refined_primary_component.py",
+      "sha256": "6a638656f4f7508aeb9e6ba4fde29e2599a820e3ff6f76fe265ab1cadb377031",
+      "byte_length": 11845
+    },
+    {
+      "path": "sdk/discovery/audit_residual_recovery.py",
+      "sha256": "5e3ecaa67160bce3d2eb741d5cfa636e14a57e0647403648c2726090d9891b49",
+      "byte_length": 16060
+    },
+    {
+      "path": "sdk/discovery/audit_residual_training_closure.py",
+      "sha256": "e3518088c1828469530ff2bdcd2effd9cfd6f1258d5194764f1d9af5e4f51938",
+      "byte_length": 13531
+    },
+    {
+      "path": "sdk/discovery/audit_scaled_primary_component.py",
+      "sha256": "ee647e90da2ea901fa0700a7d1083d188a23ec554892dbf2b53870b5aea0c484",
+      "byte_length": 15472
+    },
+    {
+      "path": "sdk/discovery/audit_sequence_local_search_v1.py",
+      "sha256": "666747568ef15de1079ce33650977d04af8786a790f561c54044108443a051ca",
+      "byte_length": 13152
+    },
+    {
+      "path": "sdk/discovery/audit_sequence_seed_diagnostic_v3.py",
+      "sha256": "3f777f51b23c2e4ccabd9dc44ecd8ddeb445d71fa6b70f4a9723ae2ba2ad0b32",
+      "byte_length": 11918
+    },
+    {
+      "path": "sdk/discovery/audit_support_reach_component.py",
+      "sha256": "2869a5da82539de64827de25edd677d3a743ffbdb551eb87fbe3500979c50fce",
+      "byte_length": 13939
+    },
+    {
+      "path": "sdk/discovery/audit_support_reach_native.py",
+      "sha256": "2d5f3edea495e047f3594db2c5ed6bcd5e1f3b9a19c7d2ddceb43d1620b2290c",
+      "byte_length": 9699
+    },
+    {
+      "path": "sdk/discovery/audit_support_reach_native_closure.py",
+      "sha256": "f2066f0e411996333b4dc05707e75a275ecd3e0863c2660cb7e2fba89029f0ae",
+      "byte_length": 16613
+    },
+    {
+      "path": "sdk/discovery/audit_terminal_constraint_feasibility.py",
+      "sha256": "9f664d21c536c6597a3b407e3fb1c2f2565441b785205c7e855c5d3ee7ed0655",
+      "byte_length": 7612
+    },
+    {
+      "path": "sdk/discovery/body_height_diagnostic.py",
+      "sha256": "076d4c8faab64490cab81744bf40c38993fb90ec2cfd763640a239df527c7da9",
+      "byte_length": 1853
+    },
+    {
+      "path": "sdk/discovery/bounded_posture_solver.py",
+      "sha256": "8437a5e162d04d10ee8f53fe17adce107bad6e9fe84f5595f6ae151ea2c55dd9",
+      "byte_length": 6088
+    },
+    {
+      "path": "sdk/discovery/causal_contact_predictor.py",
+      "sha256": "ea065b0952fecf06fcc108faf1983f68473b35adc7c98bdb784d82c9ecb7f8bc",
+      "byte_length": 12374
+    },
+    {
+      "path": "sdk/discovery/causal_force_allocator.py",
+      "sha256": "bd4b7529b7dc44560db5862367f0619520b24a6b42b831c44414529d81dbe9c1",
+      "byte_length": 4413
+    },
+    {
+      "path": "sdk/discovery/causal_force_component_audit.py",
+      "sha256": "25f57c0261bdd78fc8e421f866d17f652ca504f582bdd301c811f5a0d685ff4f",
+      "byte_length": 8230
+    },
+    {
+      "path": "sdk/discovery/causal_force_control.py",
+      "sha256": "b1bbcbc7132f8dc31b24f5a39fdf411396ec679836dd8218e31746ad3bf3a4ac",
+      "byte_length": 4246
+    },
+    {
+      "path": "sdk/discovery/causal_force_native_task.py",
+      "sha256": "ca065ad7e0ca4648f2e7640560bfe153f525e9afdcf55a40913a3bda3c8d23f4",
+      "byte_length": 5562
+    },
+    {
+      "path": "sdk/discovery/causal_force_native_trial_audit.py",
+      "sha256": "e855da5d6671be3a17aafa0f6050a83c4c715f840e21ba3a7b65ebd4b167660b",
+      "byte_length": 11335
+    },
+    {
+      "path": "sdk/discovery/causal_force_policy.py",
+      "sha256": "6363bf1d268e2ed1fd2aa3cbc791eb5c0964454dc348bd3a2609b4b0e18d0a4e",
+      "byte_length": 16396
+    },
+    {
+      "path": "sdk/discovery/conditioned_contact_component.py",
+      "sha256": "16b48d1b8baab40a3395e3abe6d4afa7aa0ce58894db29df2eb1f480c340216b",
+      "byte_length": 3943
+    },
+    {
+      "path": "sdk/discovery/conditioned_generic_contact_component.py",
+      "sha256": "03e35fdfa719655701585d797ed10e3a3958d0d4c97f72625ef9ff181c705d2e",
+      "byte_length": 4061
+    },
+    {
+      "path": "sdk/discovery/contact_force_measurement.py",
+      "sha256": "20ad3a84cecc9a998a9d2dc7c35383d06935c1b85d402c6301c285b868bc71e0",
+      "byte_length": 11256
+    },
+    {
+      "path": "sdk/discovery/contact_force_observer_task.py",
+      "sha256": "1f83843f3eaea5d4fb6768a1eb18f7cf6e69fc0a369ef80890c1006e0bffeae9",
+      "byte_length": 9069
+    },
+    {
+      "path": "sdk/discovery/contact_posture_control.py",
+      "sha256": "8edbe2e49f5f5e0fe2809779c223847efbe7e8e4c9d912fd1e914e4b4d85a86b",
+      "byte_length": 776
+    },
+    {
+      "path": "sdk/discovery/contact_posture_failure_trial.py",
+      "sha256": "f31f0eb1d420e5fc99e7e3cbc134c618228d83d765e6614464bddd53fbb87e1e",
+      "byte_length": 17522
+    },
+    {
+      "path": "sdk/discovery/contact_posture_force_policy.py",
+      "sha256": "b56c4475c9e8070d79661ae3a97d2a0e9929ba1aea9e0cdd90fce4bdc5ba3653",
+      "byte_length": 17916
+    },
+    {
+      "path": "sdk/discovery/contact_posture_native_task.py",
+      "sha256": "42c0a361be250a5d3799fd29bed2a532bc962e5b383a12aba354ef38c0390b51",
+      "byte_length": 10897
+    },
+    {
+      "path": "sdk/discovery/contact_posture_native_trial_audit.py",
+      "sha256": "a3088a62c8692998a6b21ca07950249815e400734d627c1d34e314aba2a1e686",
+      "byte_length": 14562
+    },
+    {
+      "path": "sdk/discovery/contact_posture_reference.py",
+      "sha256": "7e61c6c2e9ad6b06a8483b193764d53760841e235c507f2bbf9b3fbb6ed84b84",
+      "byte_length": 8645
+    },
+    {
+      "path": "sdk/discovery/contact_priority_component.py",
+      "sha256": "c30362702482c0d720d7b9873512e5002dce6181dcc16a7e071873dd8e326b4f",
+      "byte_length": 9944
+    },
+    {
+      "path": "sdk/discovery/contact_priority_component_audit.py",
+      "sha256": "3c9efb8e559898b3b10a128e4f0099a7b28d8a457a773f0e809abba40a7dc186",
+      "byte_length": 11466
+    },
+    {
+      "path": "sdk/discovery/contact_sequence_native_task_v1.py",
+      "sha256": "90f2296e5218915735420805218611ef52a589956ed7a88cb1d5734da0615294",
+      "byte_length": 16323
+    },
+    {
+      "path": "sdk/discovery/contact_sequence_native_task_v2.py",
+      "sha256": "6bed323eeb77231048a8ae002e7d80f4bf96e863adbad75bc0afd518a8d077a9",
+      "byte_length": 10492
+    },
+    {
+      "path": "sdk/discovery/contact_sequence_public_task_v1.py",
+      "sha256": "4bab222a4a063b668c37dde251051781755a3cbb9134288472ba79412aaca952",
+      "byte_length": 6076
+    },
+    {
+      "path": "sdk/discovery/contact_sequence_task_v1.py",
+      "sha256": "6c28eb8c3ca916d260ee66f3cdf868c9a41fb58479cf9a0a9fdfd146872a4f77",
+      "byte_length": 6802
+    },
+    {
+      "path": "sdk/discovery/contained_stage_owner_v2.py",
+      "sha256": "3b5081db40a1f2187470eaa9893b153824e9dc41fc8a1189bb88ff815f773590",
+      "byte_length": 5013
+    },
+    {
+      "path": "sdk/discovery/creature_batch.py",
+      "sha256": "be2e002b67960beeadffcfeb28e43511df8a619094dc7ab496a24c88d53c9fc5",
+      "byte_length": 17795
+    },
+    {
+      "path": "sdk/discovery/creature_breadth_v1.json",
+      "sha256": "a96c2e851b8d39de2a17b0b405e7d73536b821fc98c5a4d894bbf48e8f192544",
+      "byte_length": 19023
+    },
+    {
+      "path": "sdk/discovery/creature_cap_contract.py",
+      "sha256": "dfc616b822c92accaa6436e9e7ac160fae8a6b75f5ad2b8c0352dd6df387ebdd",
+      "byte_length": 6804
+    },
+    {
+      "path": "sdk/discovery/creature_host_caps.gd",
+      "sha256": "5eb70351e8a1d0d4f2ab26af0045d8ff651dedd8a5247078c2d4f3f51cc4cda2",
+      "byte_length": 2686
+    },
+    {
+      "path": "sdk/discovery/dynamic_control_component_task_v2.py",
+      "sha256": "a214513b36443a7f66f4ef0b906c5ee3596ecd505e88d42f8f1f0a96d62969a2",
+      "byte_length": 7691
+    },
+    {
+      "path": "sdk/discovery/dynamic_control_component_task_v3.py",
+      "sha256": "9657a4ed48b4667e82b09940fcce2572596d1355883818007c4cbd13ea69164f",
+      "byte_length": 7955
+    },
+    {
+      "path": "sdk/discovery/dynamic_control_component_task_v4.py",
+      "sha256": "47ee1515983172ebded4130af5d4ed4d7c4c3d1a2479150e8456151acd58c985",
+      "byte_length": 1561
+    },
+    {
+      "path": "sdk/discovery/dynamic_control_empty_force_failure.py",
+      "sha256": "fd2597730dfeb7f331efb1c14b3eef5ccf86e97d1683eeff4b6632b5b42290d8",
+      "byte_length": 2861
+    },
+    {
+      "path": "sdk/discovery/dynamic_control_failure.py",
+      "sha256": "e09cf4d6d108f956866640c87a0487475faed11d1a7326c5de553ea822591e4e",
+      "byte_length": 4174
+    },
+    {
+      "path": "sdk/discovery/dynamic_control_native_failure_trial.py",
+      "sha256": "039f19e3589e29676e282cb1f622ee2099a3e09631789368743f0a71ac45ff20",
+      "byte_length": 19593
+    },
+    {
+      "path": "sdk/discovery/dynamic_control_native_task.py",
+      "sha256": "f7ca1aa476c84e9f3177a079099f2b9dddea44b80bbfc001fb1d19a0f8abc478",
+      "byte_length": 11886
+    },
+    {
+      "path": "sdk/discovery/dynamic_control_native_trial.py",
+      "sha256": "49552ed7c8f18b21f039ae5db89a03d246ced7c6a53136a347088a872374fbdc",
+      "byte_length": 9347
+    },
+    {
+      "path": "sdk/discovery/dynamic_control_native_trial_audit.py",
+      "sha256": "4750faa5961c5ce8ca6fb7fbe4d724c6aeffd73e0fada192f7ab83e3b16f6f65",
+      "byte_length": 17062
+    },
+    {
+      "path": "sdk/discovery/dynamic_control_wrapper_failure.py",
+      "sha256": "cc13d3bf5522b40cb3d373563a4ab33c91deabff65b14d039b03097dd97f48b7",
+      "byte_length": 1679
+    },
+    {
+      "path": "sdk/discovery/dynamic_force_policy.py",
+      "sha256": "d32779d4007ab8558a8b8b27a20c032de949be6e9692ae3ac996e66c1bfb8932",
+      "byte_length": 16546
+    },
+    {
+      "path": "sdk/discovery/dynamic_force_policy_v2.py",
+      "sha256": "7f0a75e34d76adabab40945d5e01cd185801fafa6a4d326bf2786d40845d0a95",
+      "byte_length": 16570
+    },
+    {
+      "path": "sdk/discovery/dynamic_hold_control_v2.py",
+      "sha256": "9122e7428d98463ecf7ddc0ce11fb7e0858edd61b13a4fd2ac18b3ccc62c347b",
+      "byte_length": 762
+    },
+    {
+      "path": "sdk/discovery/dynamic_inverse_dynamics.py",
+      "sha256": "4f8ef702379bf128b65228fa78d4db9b46659881dbd1c2d2b1caf3003be5119a",
+      "byte_length": 8905
+    },
+    {
+      "path": "sdk/discovery/dynamic_inverse_dynamics_v2.py",
+      "sha256": "fc1af69ced41dae9ca1e4d2225effa62f741b97613c932a13a0b9349008457db",
+      "byte_length": 8908
+    },
+    {
+      "path": "sdk/discovery/dynamic_qp_solver.py",
+      "sha256": "3e3afed6c982feb611cc6fce248104be11c0db662fff5ca8ce5c5933fec51e76",
+      "byte_length": 3991
+    },
+    {
+      "path": "sdk/discovery/dynamic_qp_solver_v2.py",
+      "sha256": "ab6c4ce053128bb7451aeb9737555da29482d2ac3ca69430e9af945ce49e4399",
+      "byte_length": 4047
+    },
+    {
+      "path": "sdk/discovery/dynamic_response_diagnostic.py",
+      "sha256": "fe5d50459d3f48732fbdc3a6497b9c74cbfe1094b09c87c99c89985d023e9322",
+      "byte_length": 14574
+    },
+    {
+      "path": "sdk/discovery/dynamic_response_diagnostic_metrics.py",
+      "sha256": "b3d58e5a84ac5eeaaf8010dc645f73e3254fdd5ede486d43a186301438fc2c34",
+      "byte_length": 12666
+    },
+    {
+      "path": "sdk/discovery/exact_constraint_feasibility.py",
+      "sha256": "f5c1f01bc541356b57a87b823e1cd28ab39f5b99671facdf075937ac5bcdfc29",
+      "byte_length": 7459
+    },
+    {
+      "path": "sdk/discovery/floating_base_dynamics.py",
+      "sha256": "ff00eb017a05f8a4f4b04dcef6d5c428fc355a1bafe16e864b9e650f57e5cdb3",
+      "byte_length": 7486
+    },
+    {
+      "path": "sdk/discovery/floating_base_dynamics_audit.py",
+      "sha256": "0b66b7c5e5d9a16d0436d75e8f790dc5ff40a9306cf9ca10fb554d6de2829765",
+      "byte_length": 11594
+    },
+    {
+      "path": "sdk/discovery/floating_base_dynamics_checks.py",
+      "sha256": "690deba481335b7fc1e26174aac875c4ed8747ac95abe0ad7913c13016101414",
+      "byte_length": 5186
+    },
+    {
+      "path": "sdk/discovery/floating_base_dynamics_inputs.py",
+      "sha256": "50eeddc9f99dfb76ee6f97c430f6a0b91e960b0dfc6890cba109ade9a916e041",
+      "byte_length": 4806
+    },
+    {
+      "path": "sdk/discovery/floating_dynamics_oracle_math.py",
+      "sha256": "923e07ff34ffdceea66c22b8994ba3d7b3fa438ebd02e972a4463e9f3faa85c5",
+      "byte_length": 3985
+    },
+    {
+      "path": "sdk/discovery/floating_dynamics_oracle_task.py",
+      "sha256": "bbb4d35cfb2cac1eeb3d383883137e985ad7dbba2db1ac6008a2121c2821d2cc",
+      "byte_length": 9154
+    },
+    {
+      "path": "sdk/discovery/floating_dynamics_readback_task.py",
+      "sha256": "c96e9b1b94f63bca41684c916ac84b761ee061d4fc7627ba743220c48143469b",
+      "byte_length": 4995
+    },
+    {
+      "path": "sdk/discovery/force_recovery_diagnostic_metrics.py",
+      "sha256": "092bc206edc02b181de9a6a7fc4f973dfc27180243b75e792341796f4d85197f",
+      "byte_length": 5212
+    },
+    {
+      "path": "sdk/discovery/generic_proximal_contact_component.py",
+      "sha256": "1ce1ce70884df59e838da62ab6df774839ab4d499580a6d7c241a5c4fa70f56f",
+      "byte_length": 3633
+    },
+    {
+      "path": "sdk/discovery/generic_proximal_least_squares.py",
+      "sha256": "9223fbef977fab09b7043f545fbdd4a77690c6eab83cfbd55d860dcf42d9eea9",
+      "byte_length": 2618
+    },
+    {
+      "path": "sdk/discovery/generic_proximal_qp_solver.py",
+      "sha256": "b85655f2234c6ec2690f0c03c8912758abdc3a0112c609f9af699211864f3537",
+      "byte_length": 2497
+    },
+    {
+      "path": "sdk/discovery/generic_proxqp_backend.py",
+      "sha256": "22b502f4cb5574b3f3faa57d53fc0457dc438d6d3bef80f553c72e7c969a8c22",
+      "byte_length": 1630
+    },
+    {
+      "path": "sdk/discovery/gpu_batch_execution.py",
+      "sha256": "0dcc30739f95db71fbd0bceec3f488c09e416f4178998fa05de531c40dcf7ca0",
+      "byte_length": 22110
+    },
+    {
+      "path": "sdk/discovery/gpu_measurement_probe.py",
+      "sha256": "1fce85684827d1083bf882df30c23cec25c8c51a1dea2ea55fb76afe0fa144b6",
+      "byte_length": 10245
+    },
+    {
+      "path": "sdk/discovery/gpu_portable_search.py",
+      "sha256": "d2ee99bb18834bf589c1d5c363be342bdb1696211602e09566b10992ffef37f6",
+      "byte_length": 16199
+    },
+    {
+      "path": "sdk/discovery/gpu_quadruped_model.py",
+      "sha256": "49ce9a6f9d22aa8e7ed655c53362e84144a249492131a5a74196b118375629d9",
+      "byte_length": 6323
+    },
+    {
+      "path": "sdk/discovery/gpu_quadruped_probe.py",
+      "sha256": "23ce1bbf8a7caf9ed695b0c485e456042016988b1e782871d60e81e57764b356",
+      "byte_length": 11522
+    },
+    {
+      "path": "sdk/discovery/held_contact_rollout.py",
+      "sha256": "11e8c19add967c6f89b9958135a5e9b9790df7907ea667975bc1aebecbd511dc",
+      "byte_length": 7681
+    },
+    {
+      "path": "sdk/discovery/held_dynamics_diagnostic_v2.py",
+      "sha256": "d4ec20135a3004bf97a6b460446b8614f4f6d7e79e602c2b0c3ac457515d63a9",
+      "byte_length": 11613
+    },
+    {
+      "path": "sdk/discovery/hierarchical_contact_component.py",
+      "sha256": "cf31c557e653fde844f8c322425b54e4ec31e315502d1db303d312b8f521c348",
+      "byte_length": 6317
+    },
+    {
+      "path": "sdk/discovery/hierarchical_contact_component_audit.py",
+      "sha256": "62b95a2589604e44e114863940d6a7ce1be00fb7d145c98542ac987ee434c5a5",
+      "byte_length": 16046
+    },
+    {
+      "path": "sdk/discovery/hierarchical_contact_component_audit_v2.py",
+      "sha256": "1c46a2ab57b947ed25528f34e0cdfc7ba45fd4f7d02d9ae07b3c20d8e8b74e06",
+      "byte_length": 16455
+    },
+    {
+      "path": "sdk/discovery/hierarchical_contact_component_audit_v3.py",
+      "sha256": "5b65e3e8df6af8e170760be2885ae547716fa727b4ac9bcbfcaacee7d4092109",
+      "byte_length": 16646
+    },
+    {
+      "path": "sdk/discovery/hierarchical_contact_component_audit_v4.py",
+      "sha256": "11951d4f58cd829ef8d3bf012cd4a8640d650a4fe9967b609b6978248b2eee73",
+      "byte_length": 17889
+    },
+    {
+      "path": "sdk/discovery/hierarchical_contact_component_audit_v5.py",
+      "sha256": "8eb96fef0a05a76614e21749f253895127eae85234e8dee4bc763320a022afc2",
+      "byte_length": 19141
+    },
+    {
+      "path": "sdk/discovery/hierarchical_force_policy_v2.py",
+      "sha256": "85452ffcd830c17a92069737becf51d16f5f587fda50c0f00be66fe35db1373a",
+      "byte_length": 18589
+    },
+    {
+      "path": "sdk/discovery/hierarchical_force_policy_v3.py",
+      "sha256": "f64898eb6a5a2ded398c8aeae0b4d0f847530ac30a233dd317f150634bb92338",
+      "byte_length": 18656
+    },
+    {
+      "path": "sdk/discovery/hierarchical_force_policy_v4.py",
+      "sha256": "0dd6176fe12cefa043a017c3811793d2f2bf362cde300672e2629aec5e9e2df2",
+      "byte_length": 18710
+    },
+    {
+      "path": "sdk/discovery/hierarchical_force_policy_v5.py",
+      "sha256": "1c4446bb0c46a390dc8ab0be108a95bde759eb58f001f87de3b781efa9686f74",
+      "byte_length": 18814
+    },
+    {
+      "path": "sdk/discovery/hierarchical_force_policy_v6.py",
+      "sha256": "89081029460b05f627995ad0c07c985e3c16816565de40e208f8247659b465a6",
+      "byte_length": 19180
+    },
+    {
+      "path": "sdk/discovery/hierarchical_force_policy_v7.py",
+      "sha256": "86a377fef42752269dd0e1de291a84dde894d0ee3ac5fbd7f30fb438eb6246cb",
+      "byte_length": 19434
+    },
+    {
+      "path": "sdk/discovery/hierarchical_force_policy_v8.py",
+      "sha256": "9ede59740d1e1681acc184b1383612130f43062d4c11ffe026b210a329aa70fd",
+      "byte_length": 19640
+    },
+    {
+      "path": "sdk/discovery/hierarchical_hold_control_v2.py",
+      "sha256": "b0f0fea4705ad6efc34dd1fd5ca7c7aec5b7d27f48b7468db464863e4a5b1db9",
+      "byte_length": 4872
+    },
+    {
+      "path": "sdk/discovery/hierarchical_hold_control_v3.py",
+      "sha256": "b17dee09affc1def8270f93cbf1cbd03f9520e3a21b0aea908b050c00e9618be",
+      "byte_length": 4872
+    },
+    {
+      "path": "sdk/discovery/hierarchical_hold_control_v4.py",
+      "sha256": "6a3fe942e72b9053225baeffc8920778f66ac6b7386baeae788b78179468748f",
+      "byte_length": 4872
+    },
+    {
+      "path": "sdk/discovery/hierarchical_hold_control_v5.py",
+      "sha256": "b10cdca32099a64b5fda399877fc484b1782fc0d3bc97ba83d5b6528dee22008",
+      "byte_length": 4872
+    },
+    {
+      "path": "sdk/discovery/hierarchical_hold_control_v6.py",
+      "sha256": "11b751c5babc659e808413f497b1870c55164ef60dc31f3942e6f93ef40f2b63",
+      "byte_length": 4872
+    },
+    {
+      "path": "sdk/discovery/hierarchical_hold_control_v7.py",
+      "sha256": "7b0d5728c4487f67ff62781d2beeacae761bd479dc97aedabd227241dd8b8be6",
+      "byte_length": 4872
+    },
+    {
+      "path": "sdk/discovery/hierarchical_hold_control_v8.py",
+      "sha256": "6457f9cee3bba2907f6d1a6ca36ad877485e4f667e7edee2311fcd31e01cd96e",
+      "byte_length": 4872
+    },
+    {
+      "path": "sdk/discovery/hierarchical_least_squares_qp.py",
+      "sha256": "72647a02cd76d6a98ace87643870c8388b841adaa18ea363ed1808a3ac7e16af",
+      "byte_length": 3161
+    },
+    {
+      "path": "sdk/discovery/hierarchical_native_failure_trial.py",
+      "sha256": "79d053b9a5bb8b854f38df29e4c63f60850cc1e11c411d3347f02e811a6948f7",
+      "byte_length": 18792
+    },
+    {
+      "path": "sdk/discovery/hierarchical_native_failure_trial_v2.py",
+      "sha256": "df4bee18779fa1da7637662111a5e2ca1cc37d4faab33bfa1172019dcc83fcc6",
+      "byte_length": 18816
+    },
+    {
+      "path": "sdk/discovery/hierarchical_native_failure_trial_v3.py",
+      "sha256": "01a7acc03bc16816be3f99c71ea1a284a77dc07b0666619ae3ed2d7098fe9105",
+      "byte_length": 21311
+    },
+    {
+      "path": "sdk/discovery/hierarchical_native_failure_trial_v4.py",
+      "sha256": "d086ef12ffb006400b2df0a0226c7c991a0d22a838c0ce19dd3e4a5de34d0011",
+      "byte_length": 20022
+    },
+    {
+      "path": "sdk/discovery/hierarchical_native_row_audit_v6.py",
+      "sha256": "232b369dfbc6cce521ea2441235dc51c1e438e614798edd35031b380ec9b5793",
+      "byte_length": 18470
+    },
+    {
+      "path": "sdk/discovery/hierarchical_native_row_audit_v7.py",
+      "sha256": "3c6ef9944b64f6da46e76fb9665251d2be979ba10f15116e653377cbd090753c",
+      "byte_length": 22213
+    },
+    {
+      "path": "sdk/discovery/hierarchical_native_row_audit_v8.py",
+      "sha256": "989cdee633f1675b7e0edb8bbbdcf395ec6ea2a60dcef15a92fb43e1a2aed452",
+      "byte_length": 15941
+    },
+    {
+      "path": "sdk/discovery/hierarchical_native_task.py",
+      "sha256": "f36a0d48dee59210081d93d5e1ad6af40d4fa4b0b6687805e1c99abd0bc06a46",
+      "byte_length": 12695
+    },
+    {
+      "path": "sdk/discovery/hierarchical_native_task_v2.py",
+      "sha256": "42858ec095b698928009fe016df1e10bac505fc25fa8b1369f5a96c8f9402bbc",
+      "byte_length": 12383
+    },
+    {
+      "path": "sdk/discovery/hierarchical_native_task_v3.py",
+      "sha256": "b308deaaff8e38c944c12b4fee474243c5cd0816930f12fe1dcb5f2dd7767e96",
+      "byte_length": 17105
+    },
+    {
+      "path": "sdk/discovery/hierarchical_native_task_v4.py",
+      "sha256": "c4b9667d76fb85c4a6bf8a1125b7d43323b1193512a03e0ace3ba2de0c1bd5ff",
+      "byte_length": 18141
+    },
+    {
+      "path": "sdk/discovery/hierarchical_native_task_v5.py",
+      "sha256": "473c4f49e9d7dd8e0f0946beaaa42afcc1361dd454b101f8bb7ce403da60f8ea",
+      "byte_length": 18689
+    },
+    {
+      "path": "sdk/discovery/hierarchical_native_task_v6.py",
+      "sha256": "555b0cb4e8c6cc05590b2808af028a11521d4c83b5a2c23f42f733bea9821cf1",
+      "byte_length": 22414
+    },
+    {
+      "path": "sdk/discovery/hierarchical_native_trial_audit.py",
+      "sha256": "504f9abb48885be0d3cf38bdf908edfb36221596c4d865547409aae1c2b50587",
+      "byte_length": 17061
+    },
+    {
+      "path": "sdk/discovery/hierarchical_native_trial_audit_v2.py",
+      "sha256": "393812dfa6f2edefa8a5f960d8f4204dade395f9d964c489cc974f7ce5f85d08",
+      "byte_length": 18317
+    },
+    {
+      "path": "sdk/discovery/hierarchical_native_trial_audit_v4.py",
+      "sha256": "f79bac50c51f8f5ab1a5bcb5938c32d70706af3460a0e95cc477a1a5f4eac2ae",
+      "byte_length": 18679
+    },
+    {
+      "path": "sdk/discovery/hierarchical_native_trial_audit_v6.py",
+      "sha256": "8f79d31ccecdae6a98880f33dc74d4bbabb4eeddbb334e5f72f6fe39883d7bab",
+      "byte_length": 19058
+    },
+    {
+      "path": "sdk/discovery/hierarchical_nullspace_component.py",
+      "sha256": "ffdb640311dcc4daffec2515f5f7230c90fdb8e177a1cbfb8070db3b00a60987",
+      "byte_length": 5371
+    },
+    {
+      "path": "sdk/discovery/hold_horizon_task.py",
+      "sha256": "1c4af55d39c541a4287bab2072ac0ead7d647f50501323eb9757fc4f8efb9ee5",
+      "byte_length": 8853
+    },
+    {
+      "path": "sdk/discovery/motor_effectiveness_task.py",
+      "sha256": "2c5bcdadf17556bc6fa06e481a0a36e1c083750a17b0775d742a23c32aaa278d",
+      "byte_length": 12025
+    },
+    {
+      "path": "sdk/discovery/portable_batch_control.py",
+      "sha256": "31d741a54e9db41ed030bfa70730d1408fcb22876beaf36e4edac885fe9c42e1",
+      "byte_length": 6799
+    },
+    {
+      "path": "sdk/discovery/portable_search_control.py",
+      "sha256": "b6d7fcdc7fe12c979848305c41733b6df4c02a69325738d553632160d63d9449",
+      "byte_length": 11043
+    },
+    {
+      "path": "sdk/discovery/posture_factorial_diagnostic.py",
+      "sha256": "ad677076c536c5bd07760589f520f6390d202e058b2a236a679ecce0f3fee4b5",
+      "byte_length": 5695
+    },
+    {
+      "path": "sdk/discovery/posture_tracking_diagnostic.py",
+      "sha256": "97730bbd55695770b71fb82555b61af82555a6287af105775fa5881dec978844",
+      "byte_length": 23041
+    },
+    {
+      "path": "sdk/discovery/posture_tracking_diagnostic_metrics.py",
+      "sha256": "4669a3473139e9aee56ecc821e1418c2d7d86b7f9af6b04b67c042ed5b086bd4",
+      "byte_length": 5082
+    },
+    {
+      "path": "sdk/discovery/predictive_command_selection_v2.py",
+      "sha256": "e95ce95eaea455d688d55b9a514f3f2f42b8a6cb7afebb7f804cefb5a7f0c226",
+      "byte_length": 9554
+    },
+    {
+      "path": "sdk/discovery/predictive_contact_sequence_control_v1.py",
+      "sha256": "91c26a622831d4830b67c5e9c1ad9893a157d60a6c9ea7fe406d82745a8a3fb8",
+      "byte_length": 926
+    },
+    {
+      "path": "sdk/discovery/predictive_contact_sequence_online_v1.py",
+      "sha256": "a4ad671531566d03d5741dfbaa15a7d455bd724366cffb080b426bc47ee3f49a",
+      "byte_length": 1802
+    },
+    {
+      "path": "sdk/discovery/predictive_contact_sequence_policy_v1.py",
+      "sha256": "fdb1bb036d540475f4b31e720503f17d974179c894f30f3785d308dc15cbe5d2",
+      "byte_length": 15326
+    },
+    {
+      "path": "sdk/discovery/predictive_contact_sequence_v1.py",
+      "sha256": "3de9ab53f86847066d7a911361f5fdc7518f8adff1807ea649f2cce4942a39c6",
+      "byte_length": 6516
+    },
+    {
+      "path": "sdk/discovery/predictive_history_seed_v1.py",
+      "sha256": "47eb7c294498da166fb0cd345d1fd39bfb1bf444b415d725d86460b9ba3e6348",
+      "byte_length": 4471
+    },
+    {
+      "path": "sdk/discovery/predictive_hold_control_v1.py",
+      "sha256": "1632faa1964f6a03bbf415f1d1c3db401a5d030b9b815746698b81bc4219bd34",
+      "byte_length": 2787
+    },
+    {
+      "path": "sdk/discovery/predictive_hold_policy_v1.py",
+      "sha256": "8865a6ac10182e989354a4082cb8de569a141b02947789f3ab2aab1b0ef32003",
+      "byte_length": 13034
+    },
+    {
+      "path": "sdk/discovery/predictive_native_task_v1.py",
+      "sha256": "f1a52da4b88f688e2111bcf4dd541816b156ee1335980a9639c756e3ed0090a5",
+      "byte_length": 12395
+    },
+    {
+      "path": "sdk/discovery/predictive_numeric_backend.py",
+      "sha256": "9b8f683afb5414b3d39703a52cda9cc44f0d993b2c1fa0f0532d06f23030469c",
+      "byte_length": 8812
+    },
+    {
+      "path": "sdk/discovery/predictive_public_row_audit_v1.py",
+      "sha256": "6414f540e6d2cdcf8c42072e1d78a3abb255e3853a809f9fdeab6d7988500085",
+      "byte_length": 8957
+    },
+    {
+      "path": "sdk/discovery/predictive_sequence_constraint_repair_v1.py",
+      "sha256": "da2d2205ded05927bd96c2045b618d29dc51e77fb9e170cc5f110a9bc7c0a6e3",
+      "byte_length": 5366
+    },
+    {
+      "path": "sdk/discovery/predictive_sequence_control_v2.py",
+      "sha256": "1aeba483f47bf8b99747576436c5b7caa3d41309ec112e362ee6205508e9346c",
+      "byte_length": 2799
+    },
+    {
+      "path": "sdk/discovery/predictive_sequence_control_v3.py",
+      "sha256": "21a19cc8ee2c76f5e7967ce056e5b8b3d976cc4be583f67cb864f3a213959b57",
+      "byte_length": 918
+    },
+    {
+      "path": "sdk/discovery/predictive_sequence_control_v4.py",
+      "sha256": "de31c7cdce3832d74dfa798dd708cfbd4d621616ef9b244b49e83b28079380aa",
+      "byte_length": 918
+    },
+    {
+      "path": "sdk/discovery/predictive_sequence_following_request_v1.py",
+      "sha256": "c99925aa01d38720418a241bbd4ab3379790d72913641a6a3ee54b8629a58d08",
+      "byte_length": 2542
+    },
+    {
+      "path": "sdk/discovery/predictive_sequence_local_search_v1.py",
+      "sha256": "b6a5137073f69b125d223372ea85a3a0a428518c4dc5595f671a4c4317a0d41e",
+      "byte_length": 3129
+    },
+    {
+      "path": "sdk/discovery/predictive_sequence_native_task_v3.py",
+      "sha256": "0b979ee10114d84c4b6de2be167851494c5a9e4461a6ab70ea08f8ad4f5e87ce",
+      "byte_length": 16143
+    },
+    {
+      "path": "sdk/discovery/predictive_sequence_native_task_v4.py",
+      "sha256": "b875e7a4fdc04fdf85daf1ee11d67e0148a00f0578eac856329ed6d76a560821",
+      "byte_length": 17346
+    },
+    {
+      "path": "sdk/discovery/predictive_sequence_online_v2.py",
+      "sha256": "b56103be52eab6a5a9272804eb77b4008c250ab1599d3ad728bc5e7c13c50dac",
+      "byte_length": 5052
+    },
+    {
+      "path": "sdk/discovery/predictive_sequence_policy_v2.py",
+      "sha256": "6611300a2c7d3aa4b949fe48b7d610f5acd17838641ad4e0b9ce7b87fbf00c9d",
+      "byte_length": 13578
+    },
+    {
+      "path": "sdk/discovery/predictive_sequence_policy_v3.py",
+      "sha256": "65eefe012f026c6d167200acdd1b8f43fcf6af2d931451aae8a8ff736816b649",
+      "byte_length": 14852
+    },
+    {
+      "path": "sdk/discovery/predictive_sequence_policy_v4.py",
+      "sha256": "57e271fc2dd79d04aa36fe9cebd5c3a5ca42adf753ad53d72404f91d19c0fdc7",
+      "byte_length": 15149
+    },
+    {
+      "path": "sdk/discovery/predictive_sequence_refinement_audit_v1.py",
+      "sha256": "b5cceac33d0ccf1cf011b521c7a32282681fe41d0adf8023d00a511feb863993",
+      "byte_length": 4860
+    },
+    {
+      "path": "sdk/discovery/predictive_sequence_refinement_v1.py",
+      "sha256": "104fee4b370496f5db8a52497f705d35a6529fa08b3f205402486694eab0b203",
+      "byte_length": 1604
+    },
+    {
+      "path": "sdk/discovery/predictive_sequence_row_audit_v2.py",
+      "sha256": "487054c0ac3fcd1b00534e209b0b04fc375be2d2bd919a87a287e03f65879344",
+      "byte_length": 8205
+    },
+    {
+      "path": "sdk/discovery/predictive_sequence_row_audit_v3.py",
+      "sha256": "a7702004325407b287b7c8459360fb68b7d95067699dc19ade4fecc0e2f3d752",
+      "byte_length": 10027
+    },
+    {
+      "path": "sdk/discovery/predictive_sequence_row_audit_v4.py",
+      "sha256": "ec59d27245ded93062ba3ae13659e40b7f166ac94dc95167e3a8e18469ae692e",
+      "byte_length": 10028
+    },
+    {
+      "path": "sdk/discovery/predictive_sequence_selection_audit_v2.py",
+      "sha256": "782687c99bb8c3cfb4e1cfce37b76223aa721695ffaaee25b66ef3ed1608cabe",
+      "byte_length": 4271
+    },
+    {
+      "path": "sdk/discovery/predictive_sequence_task_v1.py",
+      "sha256": "0a3099ed2a63699b8f1e3b415a1996d5027f367fa4d26af9dcebdde981e31b12",
+      "byte_length": 7425
+    },
+    {
+      "path": "sdk/discovery/predictive_sequence_v1.py",
+      "sha256": "75a56b4dd42dd49a579222ae18ec7eeb95f29b0ebdf328ff6db6b8476495eaf6",
+      "byte_length": 6339
+    },
+    {
+      "path": "sdk/discovery/prepare_predictive_model_mujoco.py",
+      "sha256": "0c8f99411f3e8bb4cf40a4e93bdb222f20fdf98bbf2fa70611b100506f84e50f",
+      "byte_length": 1481
+    },
+    {
+      "path": "sdk/discovery/prepared_predictive_model.py",
+      "sha256": "4f0bc7617b0863b0ba702f707d3c0f4e06316d119fe5fe9fa50a4a04ab800112",
+      "byte_length": 7982
+    },
+    {
+      "path": "sdk/discovery/primary_active_refinement.py",
+      "sha256": "f6004aa591bb41904515b5985335c810fb1d26d5bd9b5ba476576753ac0552d8",
+      "byte_length": 3321
+    },
+    {
+      "path": "sdk/discovery/proximal_contact_component.py",
+      "sha256": "d1659a94b6147631216e9427404cefd00fd2a57b10cb59e2f880ebd26dd38d3c",
+      "byte_length": 3609
+    },
+    {
+      "path": "sdk/discovery/proximal_primary_contact_component_v2.py",
+      "sha256": "0dd7cca9be3820041dc406fd0f8c512b86c4cbdb4128957458cf6ae6dc70dd20",
+      "byte_length": 7243
+    },
+    {
+      "path": "sdk/discovery/proximal_primary_fallback_component_v2.py",
+      "sha256": "80f3bc8ef60e079f4e19726ca892d8a000cd17552e59d6f7432ff93af4b4e027",
+      "byte_length": 1432
+    },
+    {
+      "path": "sdk/discovery/proximal_qp_solver.py",
+      "sha256": "0e8216a89a18f7a893b94713b5d6450b4fa0534bbb5c11a85687a328782c19f4",
+      "byte_length": 2449
+    },
+    {
+      "path": "sdk/discovery/reach_tracking_diagnostic_metrics.py",
+      "sha256": "c5f0e89df9eb3a95ce95e6946ee00d2c3b443a8b53475416eecb59ef5306f01b",
+      "byte_length": 4061
+    },
+    {
+      "path": "sdk/discovery/recovery_hold_component_audit.py",
+      "sha256": "89b298544dfb44090383577471c209d7664fc13df617110ed6fc7fd0f7847ee9",
+      "byte_length": 10235
+    },
+    {
+      "path": "sdk/discovery/recovery_hold_composition.py",
+      "sha256": "93eb9d5293f1876818b2ed17bd7f33de1a591c7c1213228549b03cec4cdbe44e",
+      "byte_length": 8875
+    },
+    {
+      "path": "sdk/discovery/recovery_hold_control.py",
+      "sha256": "daf0e1e42b20764fade069c92b2787c0f9d8aeed5adff18326910d9c9ce8f451",
+      "byte_length": 4803
+    },
+    {
+      "path": "sdk/discovery/recovery_hold_native_task.py",
+      "sha256": "eef1eda2b07964752a677f478369fcff79718da9a5b9c09b48b98b90848ec395",
+      "byte_length": 6615
+    },
+    {
+      "path": "sdk/discovery/recovery_hold_native_trial_audit.py",
+      "sha256": "57f2f143c217a0a30e96ffc0b7e8801d8f1427fb7e39463a74d62a4de8a047d5",
+      "byte_length": 11138
+    },
+    {
+      "path": "sdk/discovery/refined_fallback_contact_component.py",
+      "sha256": "17a75386fd23182d0a4794d33e9aabcf5080855715290fad8f297c762e6daae7",
+      "byte_length": 1222
+    },
+    {
+      "path": "sdk/discovery/refined_primary_contact_component.py",
+      "sha256": "58a7a209ac33df2799f64a0014616176d132d009b9beaf1f1fa865e009c76247",
+      "byte_length": 5581
+    },
+    {
+      "path": "sdk/discovery/residual_control.py",
+      "sha256": "0cebe211a4335c1adda971663e18ae05d14068414e3cabc59e9db9a4c6bc5ab7",
+      "byte_length": 5341
+    },
+    {
+      "path": "sdk/discovery/residual_native_task.py",
+      "sha256": "a0c55db2799d694cf4abd1ae99d3f4fde5d7f9c890524e0ec753d21397eae3cb",
+      "byte_length": 6559
+    },
+    {
+      "path": "sdk/discovery/residual_recovery_control.py",
+      "sha256": "a25202795cac7b24ac632d56d28d225608b6f8443771781b93aad65ecfe3f59a",
+      "byte_length": 5510
+    },
+    {
+      "path": "sdk/discovery/residual_recovery_metrics.py",
+      "sha256": "ad4cec5e062f5307280d7131829d37a2f772290a7e85abb35a8a6359efb5b9e6",
+      "byte_length": 7464
+    },
+    {
+      "path": "sdk/discovery/residual_recovery_task.py",
+      "sha256": "bce486de083bef9f98c67ea20f0f05c1ef8d0ce02e86a06e3a65c59a052aa6af",
+      "byte_length": 14019
+    },
+    {
+      "path": "sdk/discovery/residual_recovery_training_objective.py",
+      "sha256": "31dc166e69a4b9498eaaeb0093db06512a5fb955630e2557848c7f44779a69ff",
+      "byte_length": 5291
+    },
+    {
+      "path": "sdk/discovery/residual_recovery_training_task.py",
+      "sha256": "2ed5b2a3702dbf3b535075fe73541a43b332bf5f7405ef985a5b10fab7637f79",
+      "byte_length": 22329
+    },
+    {
+      "path": "sdk/discovery/residual_selection.py",
+      "sha256": "8da0a962c9b8227218ca2c2f17821e9e31f4a9fd7f4fb4a6e4df549c2c8ab0c7",
+      "byte_length": 9627
+    },
+    {
+      "path": "sdk/discovery/residual_selection_task.py",
+      "sha256": "50a45ccdee68fe9fd4647e54b0dde4d290771edce201b57770436d43764734ec",
+      "byte_length": 11227
+    },
+    {
+      "path": "sdk/discovery/residual_training_task.py",
+      "sha256": "dba702f601360bbb41168c7e4da30e8763ff512a40cbb27b2ff8401e4af05762",
+      "byte_length": 23568
+    },
+    {
+      "path": "sdk/discovery/residual_warning_data.py",
+      "sha256": "cde03815b4f3e568599ab1ec35d10fc65b8ea8ef6b1cbf6adb58639e288f6098",
+      "byte_length": 7408
+    },
+    {
+      "path": "sdk/discovery/residual_warning_fit.py",
+      "sha256": "1e3ac6991c671773cedc0ca7cd6e522aef3f392b43c6d89ade799239028434d6",
+      "byte_length": 9765
+    },
+    {
+      "path": "sdk/discovery/residual_warning_metrics.py",
+      "sha256": "a1b959f2dc8bad6c2b66e4bbc17bf5a959a42a1fe47f72f9e713b239a951e235",
+      "byte_length": 5609
+    },
+    {
+      "path": "sdk/discovery/residual_withdrawal_control.py",
+      "sha256": "3b3e5a2fd5355e27a499b05fcf7b935e6762357f4d4f59c61bd44c9ac08a7efe",
+      "byte_length": 5438
+    },
+    {
+      "path": "sdk/discovery/residual_withdrawal_task.py",
+      "sha256": "23cd08b7c29483d31bf09d227e6c33f27751c4c31ac9c8f9188e0682a95c11a1",
+      "byte_length": 14560
+    },
+    {
+      "path": "sdk/discovery/run_causal_force_native.py",
+      "sha256": "fa5593a21c0c7c3cd7bcf4f98c86a469c2fac85d0e4c7cdc854bb5d8f412d846",
+      "byte_length": 9616
+    },
+    {
+      "path": "sdk/discovery/run_conditioned_contact_refusal.py",
+      "sha256": "9e3acd526dad7e062ac47b9e827a4582178f900712d25299413e66504d8c764f",
+      "byte_length": 5198
+    },
+    {
+      "path": "sdk/discovery/run_conditioned_generic_component.py",
+      "sha256": "876d50b9cb9253e81d38732bed802684a78f637523fc1d141b395e06b30e82a7",
+      "byte_length": 5387
+    },
+    {
+      "path": "sdk/discovery/run_contact_force_observer.py",
+      "sha256": "fa16957fcb628e27d800a17e5a6aa84592379f9f211983e982239a37204fbbdf",
+      "byte_length": 9485
+    },
+    {
+      "path": "sdk/discovery/run_contact_posture_failure.py",
+      "sha256": "dc794ab6854c6852e9a5c3bc81f15e868256bcbfa66c09c0bb4f097cedf45c8d",
+      "byte_length": 5169
+    },
+    {
+      "path": "sdk/discovery/run_contact_posture_native.py",
+      "sha256": "74d9349a1c40efd8b09e6c9dfaf4f8afb00c7f51285d75e289fc77733c88c28b",
+      "byte_length": 9625
+    },
+    {
+      "path": "sdk/discovery/run_contact_priority_component.py",
+      "sha256": "06845f4c408fe24a5d07cee4795c5cae7d5aafd9405d72fa6cb1cf795a74f166",
+      "byte_length": 5187
+    },
+    {
+      "path": "sdk/discovery/run_contact_sequence_native_v1.py",
+      "sha256": "1fd01fc108f9cb4377ebd4a79797bc38bf9b6dfb44b4127cee8b294b77e4903b",
+      "byte_length": 10769
+    },
+    {
+      "path": "sdk/discovery/run_contact_sequence_native_v2.py",
+      "sha256": "d7ea038ebf5031cfbe107b78d856f9ff8903dde73be2c074f23625c0e1cd0ad6",
+      "byte_length": 12151
+    },
+    {
+      "path": "sdk/discovery/run_contact_sequence_public_v1.py",
+      "sha256": "29be68d8b8f1d35c2732747fba7e6019f1a3056e949c8d2d5ba90069e7de8c0e",
+      "byte_length": 5725
+    },
+    {
+      "path": "sdk/discovery/run_contact_sequence_v1.py",
+      "sha256": "0e8b0847e7b2e1d69300c1d251a58307c895da9dffd757285ade21a5e0aeb355",
+      "byte_length": 5694
+    },
+    {
+      "path": "sdk/discovery/run_creature_host_caps.py",
+      "sha256": "33cc7146c46b102d2a4743666b5749243143188c8f15a23a5fe6a670782fc094",
+      "byte_length": 9146
+    },
+    {
+      "path": "sdk/discovery/run_dynamic_control_component_v4.py",
+      "sha256": "2d9b840918f66aa30c458c69c3758d3a95ca23c55268b9ce34217000cbe3f5ee",
+      "byte_length": 6112
+    },
+    {
+      "path": "sdk/discovery/run_dynamic_control_native.py",
+      "sha256": "7281e91b327056ea458e6284892b7cc61c16d2cde7d33639043393fab8e70700",
+      "byte_length": 9678
+    },
+    {
+      "path": "sdk/discovery/run_dynamic_control_native_failure.py",
+      "sha256": "f732b7a0ad0f5869825fcdbf16267cb2cdb062415a593be608fd23b956b98634",
+      "byte_length": 5189
+    },
+    {
+      "path": "sdk/discovery/run_dynamic_response_diagnostic.py",
+      "sha256": "b462f469c2250cb5e698eb61789c4aa590c22e75279acf1b1accf91cf0e50e5a",
+      "byte_length": 5185
+    },
+    {
+      "path": "sdk/discovery/run_floating_base_dynamics.py",
+      "sha256": "a78470508351473ac7f2d1b05a947239c5aa438de2e7f8f9954edf2985146aab",
+      "byte_length": 5174
+    },
+    {
+      "path": "sdk/discovery/run_floating_dynamics_oracle.py",
+      "sha256": "4e4844f271ad3be11dce64c14d549df31ba1f2e6cfd242b5f82d2c4a9ca444a8",
+      "byte_length": 7321
+    },
+    {
+      "path": "sdk/discovery/run_floating_dynamics_readback.py",
+      "sha256": "cc6ef8b684e5761c54a9391d5a87b63f7bc569823478bdfcb851fae0475a9414",
+      "byte_length": 5228
+    },
+    {
+      "path": "sdk/discovery/run_gpu_measurement_probe.py",
+      "sha256": "9c0eb8b3cd1d2cf92f7d15c1eb91de70c1327f38070f36cd3bfcc9f1dbc8310f",
+      "byte_length": 6685
+    },
+    {
+      "path": "sdk/discovery/run_gpu_portable_search.py",
+      "sha256": "a47273ef945a7321d318b3c096a12e61dda7e119517b175bc4efb0df6e5b0d33",
+      "byte_length": 4759
+    },
+    {
+      "path": "sdk/discovery/run_gpu_quadruped_probe.py",
+      "sha256": "143660dcb6f6eaca16cff8f3e20db5b070017ea1391a5bab3b7e7f7cadfc37af",
+      "byte_length": 4422
+    },
+    {
+      "path": "sdk/discovery/run_hierarchical_contact_component.py",
+      "sha256": "067702e0f55cf0e9268fe0cbb5857dd899055564b7519681d27284fa5b907a04",
+      "byte_length": 5204
+    },
+    {
+      "path": "sdk/discovery/run_hierarchical_contact_component_v2.py",
+      "sha256": "e81e8d37b0819aff90f91aab5a879fe68740b74b462f34fa134edfc1523564ff",
+      "byte_length": 5216
+    },
+    {
+      "path": "sdk/discovery/run_hierarchical_contact_component_v3.py",
+      "sha256": "75dcf6a9c2f6fe145636e1977e88fc3cd1e39866f5f6fb199c7eace2eff35fd7",
+      "byte_length": 5216
+    },
+    {
+      "path": "sdk/discovery/run_hierarchical_contact_component_v4.py",
+      "sha256": "bc64061f3a6956b846f6943eba554baab94158a00f57aa7b5abf1f2afe6287be",
+      "byte_length": 5588
+    },
+    {
+      "path": "sdk/discovery/run_hierarchical_contact_component_v5.py",
+      "sha256": "93dc777aa0597749fe698723ec917139c9d72722ab3f8586342a2edbad46da66",
+      "byte_length": 5641
+    },
+    {
+      "path": "sdk/discovery/run_hierarchical_native.py",
+      "sha256": "f2cdb78f4f46f54473ea78a14a459b134df822f53b58b6dbddf9304235ac2c4d",
+      "byte_length": 9723
+    },
+    {
+      "path": "sdk/discovery/run_hierarchical_native_failure.py",
+      "sha256": "d659860b3c2eafaa06bd48bdb3195a72a005b8c6286d9890f3fc5dbbc73e09ab",
+      "byte_length": 5240
+    },
+    {
+      "path": "sdk/discovery/run_hierarchical_native_failure_v2.py",
+      "sha256": "836d455535a528f27bf23ed4e852d96cc657745e255d9950bc91613564ceb8ef",
+      "byte_length": 5252
+    },
+    {
+      "path": "sdk/discovery/run_hierarchical_native_failure_v3.py",
+      "sha256": "fe63658a379231e3ed70e6afb78faf6d166a344a648eb42a2e743963f3a8468d",
+      "byte_length": 5252
+    },
+    {
+      "path": "sdk/discovery/run_hierarchical_native_v3.py",
+      "sha256": "d7d551a1696f9892db17ccf63335ef463e8d404f66b8e891c61347e10b3c87a0",
+      "byte_length": 9727
+    },
+    {
+      "path": "sdk/discovery/run_hierarchical_native_v4.py",
+      "sha256": "30be97dd5c30ccaa4e6962736570468f0e6ee4b361ca2ce012386bc77767be41",
+      "byte_length": 9727
+    },
+    {
+      "path": "sdk/discovery/run_hierarchical_native_v5.py",
+      "sha256": "5223c5258636d11dd7fdbb1ccc0511afe31c0b6069023ab952bfd10eb142353c",
+      "byte_length": 9727
+    },
+    {
+      "path": "sdk/discovery/run_hierarchical_native_v6.py",
+      "sha256": "e05a0db12135846d30eb9e04df07aac25ee7e5e638584577f6da7baf3de63285",
+      "byte_length": 9894
+    },
+    {
+      "path": "sdk/discovery/run_hierarchical_nullspace_refusal.py",
+      "sha256": "2c55ca470edbd0f8112e74f6667abe82446f94ff1fa9bc0842f60ab12781d017",
+      "byte_length": 5210
+    },
+    {
+      "path": "sdk/discovery/run_hierarchical_public_v6.py",
+      "sha256": "f9b6987392e74a7008de2c39de5f3bb67fbb35caf90792cad096b19b8ff559ff",
+      "byte_length": 5454
+    },
+    {
+      "path": "sdk/discovery/run_hierarchical_public_v7.py",
+      "sha256": "070dd3a1d714e24064478e8653d7cddc8c52adb0b2e67915c0d8146f49599aca",
+      "byte_length": 5454
+    },
+    {
+      "path": "sdk/discovery/run_hierarchical_public_v8.py",
+      "sha256": "90f7f61f2a84542531f6afcf0e81a58bf6cdd2a258bec6ce2ea535b0a86c0894",
+      "byte_length": 5449
+    },
+    {
+      "path": "sdk/discovery/run_hold_horizon.py",
+      "sha256": "7197919e8c82300b02a654df37044638debd00173f148a5883aa985625528969",
+      "byte_length": 9576
+    },
+    {
+      "path": "sdk/discovery/run_posture_tracking_diagnostic.py",
+      "sha256": "374300828cae017439bf48aed624e853cae6341dd17eba135049ebaf4797a97f",
+      "byte_length": 5178
+    },
+    {
+      "path": "sdk/discovery/run_predictive_native_v1.py",
+      "sha256": "0c26161f600c49ae56b5514b16ba75d18f5bb1cc14a28390bdac7d85ebd22dad",
+      "byte_length": 9928
+    },
+    {
+      "path": "sdk/discovery/run_predictive_public_v1.py",
+      "sha256": "63230b2fd36b0d199d212252dc87975af6d6fe30998b0bd098895e42c7743d38",
+      "byte_length": 5353
+    },
+    {
+      "path": "sdk/discovery/run_predictive_sequence_native_v3.py",
+      "sha256": "e2ccd88fe6b89bdba73c8b327f5de2ade3413ee57b2ecc83a93f36a87a6c4e35",
+      "byte_length": 10781
+    },
+    {
+      "path": "sdk/discovery/run_predictive_sequence_native_v4.py",
+      "sha256": "9dab009c01ea521e855414cb74f100613b6d57a9b3329114f42881beb54036d7",
+      "byte_length": 10781
+    },
+    {
+      "path": "sdk/discovery/run_predictive_sequence_public_v2.py",
+      "sha256": "5eebc3cbbbdfa9c40aa8cc008f783201d71ff0d8226771a238cb8773c1004759",
+      "byte_length": 5600
+    },
+    {
+      "path": "sdk/discovery/run_predictive_sequence_public_v3.py",
+      "sha256": "7ddf846f3476e51be8067081142a9b11bd2fa685f339e8b6d613016e6ee64699",
+      "byte_length": 5605
+    },
+    {
+      "path": "sdk/discovery/run_predictive_sequence_public_v4.py",
+      "sha256": "a3776d0b216d539ff4fbca03150c2a708667c15aa05fc6c17c62523f6fbe0334",
+      "byte_length": 5728
+    },
+    {
+      "path": "sdk/discovery/run_predictive_sequence_v1.py",
+      "sha256": "e22441421aaba628750ac274977286eb878bf527d922da9f0228006b96963a4e",
+      "byte_length": 5539
+    },
+    {
+      "path": "sdk/discovery/run_proximal_primary_component_v2.py",
+      "sha256": "854cca94d23668f83a88307bcac191f75d5f4a0f202bd35b90864e85652262c0",
+      "byte_length": 5387
+    },
+    {
+      "path": "sdk/discovery/run_proximal_repeatability.py",
+      "sha256": "254fa7e5e27d983736250e757f6e1b958c59f1cd1cc045a43734f4b507a83779",
+      "byte_length": 5772
+    },
+    {
+      "path": "sdk/discovery/run_recovery_hold_native.py",
+      "sha256": "86a12eaf5c6d810d3d77244fb1c21631964ffcd304b0d6c9e2fb82b007ec40be",
+      "byte_length": 9622
+    },
+    {
+      "path": "sdk/discovery/run_refined_fallback_component.py",
+      "sha256": "500b7be22c6f522c8169b5f82c6c143c50b47fd0b5c08d6ca39db73bf5d3c8f3",
+      "byte_length": 5373
+    },
+    {
+      "path": "sdk/discovery/run_refined_fallback_component_v2.py",
+      "sha256": "4318f16a15f6c0cee00f275926f8c313e005e0e1e841f0e596fae75d80a711a7",
+      "byte_length": 5383
+    },
+    {
+      "path": "sdk/discovery/run_refined_primary_component.py",
+      "sha256": "143be31f079b80dca12b104b0d7d1647e24d1527b8a516cce268309c15d0c545",
+      "byte_length": 5375
+    },
+    {
+      "path": "sdk/discovery/run_residual_native.py",
+      "sha256": "dff4a72b0a7702d250f600dbd17419edf1c48673a5be6eba6ac66c523415c288",
+      "byte_length": 10059
+    },
+    {
+      "path": "sdk/discovery/run_residual_recovery.py",
+      "sha256": "df7c06ebe4cb9f5b5abdb1648c940ad976a4b659a6ce518818f4d2e1b9d06aea",
+      "byte_length": 9039
+    },
+    {
+      "path": "sdk/discovery/run_residual_recovery_training.py",
+      "sha256": "30017dd979be19d5629b466461b07d8cd7018e53bd3f1875f3aae7b060a45c36",
+      "byte_length": 14277
+    },
+    {
+      "path": "sdk/discovery/run_residual_selection.py",
+      "sha256": "beecdc286a23cbf668040e9b3390dadfbbcf8f33978d2a904a5c701a2dfae51d",
+      "byte_length": 8807
+    },
+    {
+      "path": "sdk/discovery/run_residual_training.py",
+      "sha256": "aaa9af90e9f79a2d58a2b591b56ba612f15cdccd5c8791c51268d129b25b9c41",
+      "byte_length": 13059
+    },
+    {
+      "path": "sdk/discovery/run_residual_warning.py",
+      "sha256": "af92e5ef9066017487eb86de42a72d5d13406fc995e2008687de6f1449d69ca9",
+      "byte_length": 5480
+    },
+    {
+      "path": "sdk/discovery/run_residual_withdrawal.py",
+      "sha256": "4511f399b10b122d8286e8ac68ca8c47b5bb1ef06385589996d852fa17c1040f",
+      "byte_length": 9012
+    },
+    {
+      "path": "sdk/discovery/run_scaled_primary_component.py",
+      "sha256": "6b887d41ca17e1e520cfce1f6b0e75317597f88e4a88c2befc7f43d0a3ef865f",
+      "byte_length": 5370
+    },
+    {
+      "path": "sdk/discovery/run_sequence_adaptive_scale_v1.py",
+      "sha256": "200ed2c5245e51671580f6a940939f5f44857e369e5626f891f9114900dda850",
+      "byte_length": 5714
+    },
+    {
+      "path": "sdk/discovery/run_sequence_authority_v1.py",
+      "sha256": "34eba85b8b468fe7a7ecff4b1966bcb22784d6c3dcf6ec6d7abe4af2935ced66",
+      "byte_length": 5695
+    },
+    {
+      "path": "sdk/discovery/run_sequence_constraint_repair_v1.py",
+      "sha256": "ccd97ae52d88da77742129d47e3f4e570bc12def77ef9e4970c264de49cf30e9",
+      "byte_length": 5733
+    },
+    {
+      "path": "sdk/discovery/run_sequence_local_search_v1.py",
+      "sha256": "e4ad8919eddab5d9dfe7baee1c0d47fb9ad1a1597777f3aabdbe79a33fc74558",
+      "byte_length": 5713
+    },
+    {
+      "path": "sdk/discovery/run_sequence_seed_diagnostic_v3.py",
+      "sha256": "fd3b48e42af85974b872b2ededa6bab122f5acf6dda5b437904fbc2439867321",
+      "byte_length": 5599
+    },
+    {
+      "path": "sdk/discovery/run_support_reach_native.py",
+      "sha256": "ce2e2fc9497628797b4c544b4942c0e4fc576fd9f580f5bca1e6bcfa50530d09",
+      "byte_length": 9612
+    },
+    {
+      "path": "sdk/discovery/run_switching_contact_component.py",
+      "sha256": "218cc71c28b674af9c3f7d2e5a2288e0ade345b48e40327892afe0599e351dac",
+      "byte_length": 5191
+    },
+    {
+      "path": "sdk/discovery/run_terminal_constraint_feasibility.py",
+      "sha256": "4c62866b3ff97d127d3e8888b2b9124c73b7481c2a04eff33f0b84b97fb11016",
+      "byte_length": 5403
+    },
+    {
+      "path": "sdk/discovery/scaled_primary_contact_component.py",
+      "sha256": "bea3c3b8988d80f54583bd94ac4d2c993ff01e4763511f6e00bd47548a0522dd",
+      "byte_length": 4686
+    },
+    {
+      "path": "sdk/discovery/scaled_primary_fallback_component.py",
+      "sha256": "711b453f895cb9b8a5caf1e13bc64b0f19a90fcbe2a2e5be0c9428bccfde2171",
+      "byte_length": 1525
+    },
+    {
+      "path": "sdk/discovery/scaled_primary_refinement.py",
+      "sha256": "85d68962b7282d134070fedfade52c9671b13a021448ee399fa661986950c8d8",
+      "byte_length": 5608
+    },
+    {
+      "path": "sdk/discovery/scaled_primary_solution_audit.py",
+      "sha256": "8e81e6db598c486625aa8a8eb88462e36b6daf5f1da0d1dce5072a8cfc04680a",
+      "byte_length": 6686
+    },
+    {
+      "path": "sdk/discovery/sequence_adaptive_scale_task_v1.py",
+      "sha256": "d6f93181b2f3b832d3b08859238b51beb0ba0360dbf09227c31d3d2bc062a311",
+      "byte_length": 3540
+    },
+    {
+      "path": "sdk/discovery/sequence_authority_diagnostic_v1.py",
+      "sha256": "8ec94ba2efa0cc8831fdbb24ebfcfbda68f909150375d7e2a3e530ed97bbf38a",
+      "byte_length": 11960
+    },
+    {
+      "path": "sdk/discovery/sequence_authority_task_v1.py",
+      "sha256": "8971c981ca629a705460567d7739247e89d6b536fc41e9334334cce65275df56",
+      "byte_length": 5666
+    },
+    {
+      "path": "sdk/discovery/sequence_constraint_repair_task_v1.py",
+      "sha256": "34f1aad85228164c87286841ae181380436e2c1d7476410819dd3b8fa202868e",
+      "byte_length": 6928
+    },
+    {
+      "path": "sdk/discovery/support_reach_control.py",
+      "sha256": "699a222d4842e2fcf7d8dc4350d08ef167603aaca3559aed6a84f2783d96588c",
+      "byte_length": 769
+    },
+    {
+      "path": "sdk/discovery/support_reach_force_policy.py",
+      "sha256": "4ddf5a9c9c7f72fd81754320cd126381e0b2ca17eebc70f11e35420fc1093bf9",
+      "byte_length": 17169
+    },
+    {
+      "path": "sdk/discovery/support_reach_geometry.py",
+      "sha256": "f15a1bb0db8783dc08cbae34ef8b64e5551112fab339bc61b03e8c937077df92",
+      "byte_length": 7641
+    },
+    {
+      "path": "sdk/discovery/support_reach_native_task.py",
+      "sha256": "0aa8c0fd7ebe96db311eaa936d7db480afebce13586bd8acbf34ee31d3223c88",
+      "byte_length": 9919
+    },
+    {
+      "path": "sdk/discovery/support_reach_native_trial_audit.py",
+      "sha256": "18d2c85df02a966ba944a787529d2c9ab4ad87377033455ac6b23ac1abc22dba",
+      "byte_length": 11155
+    },
+    {
+      "path": "sdk/discovery/switching_contact_component.py",
+      "sha256": "e36890d71e419fdce180a784ca8f401f90d700c10af71f017d6888f67974f543",
+      "byte_length": 12078
+    },
+    {
+      "path": "sdk/discovery/switching_contact_component_audit.py",
+      "sha256": "c0d4a4caed848a83c12c83248248fc67eb4035e51eb88e4c518a05b96d96725c",
+      "byte_length": 11791
+    },
+    {
+      "path": "sdk/discovery/test_creature_cap_contract.py",
+      "sha256": "7fc39a9e0646ca8d0bd58664137138d764951446ade1805e698ede4a6b33f063",
+      "byte_length": 5020
+    },
+    {
+      "path": "sdk/discovery/test_hierarchical_force_policy_v2.py",
+      "sha256": "fbe6b8f10acbbc43f570f873316ea7be40b5ec7d6b62734dda3a5e34f6541c19",
+      "byte_length": 9334
+    },
+    {
+      "path": "sdk/discovery/test_hierarchical_force_policy_v3.py",
+      "sha256": "558d02bbe244563b0099828cb1bd0518de479e78221007f2ce25eb34ed3c3d79",
+      "byte_length": 9334
+    },
+    {
+      "path": "sdk/explorer/showcase_model.py",
+      "sha256": "8f4ec06ece370b1b7e1989860195948e41a8c1a5bb21c4ddb1e6a2775f3e807c",
+      "byte_length": 7521
+    },
+    {
+      "path": "sdk/explorer/showcase_owner.py",
+      "sha256": "c1a9e16571f17039c0617248b0fa94b665a15f72bfd009e699e9b733aed08e2d",
+      "byte_length": 25868
+    },
+    {
+      "path": "sdk/include/sporespore_locomotion.h",
+      "sha256": "5eb0bc0a945336c32391c17738185111e8469405a0fb5b5a79e51382c0c65a58",
+      "byte_length": 20524
+    },
+    {
+      "path": "sdk/publish_qsdk_r23d3_trace.ps1",
+      "sha256": "b77985323fbfcf6e6555c25cfce12aca7b123065f9a2ef230e7f3e94a019e858",
+      "byte_length": 2584
+    },
+    {
+      "path": "sdk/python/sporespore_locomotion.py",
+      "sha256": "f2e170f5cbfeb0c1ea3c93a80837abb1b968f08cdbdf5f3008c5c4e820f4719c",
+      "byte_length": 52436
+    },
+    {
+      "path": "sdk/rapier_c6_bw19v_actuation_semantics_diagnostic.json",
+      "sha256": "a42888f04c9a42af78ab3796dee9cc98365592470f81d0153bc55ab2a375ca57",
+      "byte_length": 14409
+    },
+    {
+      "path": "sdk/rapier_c6_bw19v_early_horizon_mechanism_development_ed1_closure.json",
+      "sha256": "b67a76eda0fcb45f0e65c391478d062888faa87127568f3b3f44aba8bf2bf28c",
+      "byte_length": 13913
+    },
+    {
+      "path": "sdk/rapier_c6_bw19v_early_horizon_mechanism_development_ed1_preregistration.json",
+      "sha256": "ac535809226c543c591a16bd80f4ab43dbf39dc6a60bb86ddbc49faa216d28bb",
+      "byte_length": 18688
+    },
+    {
+      "path": "sdk/rapier_c6_bw19v_selected_policy_commissioning_c1_closure.json",
+      "sha256": "f83f64a8c0ed6989b4f2d295bb38028269ccc196ee86c4786fd365bc13ea3a2a",
+      "byte_length": 11602
+    },
+    {
+      "path": "sdk/rapier_c6_bw19v_selected_policy_commissioning_c1_preregistration.json",
+      "sha256": "5113b2fe36d04818020e8410a209ebbe41fcb6a15d2154873bd4801f7e5646b9",
+      "byte_length": 14975
+    },
+    {
+      "path": "sdk/rapier_c6_bw19v_selected_policy_commissioning_c2_closure.json",
+      "sha256": "d18e97a12507a45e7b25324289d078979d0426e657e6da361bdf4f468cf09420",
+      "byte_length": 15102
+    },
+    {
+      "path": "sdk/rapier_c6_bw19v_selected_policy_commissioning_c2_preregistration.json",
+      "sha256": "7e2a1d988c784721b658cd78dc9ee2610e494f6f72b473971ba2d398a8bccc9b",
+      "byte_length": 20060
+    },
+    {
+      "path": "sdk/rapier_c6_bw19v_velocity_only_contact_restoration_commissioning_tr1_closure.json",
+      "sha256": "1bb0204dd78733ee5de6b1af95007625e844108fd9246d5ab353fc0aa5e7b127",
+      "byte_length": 10548
+    },
+    {
+      "path": "sdk/rapier_c6_bw19v_velocity_only_contact_restoration_commissioning_tr1_preregistration.json",
+      "sha256": "4e1a3f402a7bce27fad8c5d9eac403e75cf9b4f7a8983260beb2cc8b4b2e7ee2",
+      "byte_length": 16788
+    },
+    {
+      "path": "sdk/rapier_c6_bw19v_velocity_only_early_horizon_eh1_closure.json",
+      "sha256": "ee30507561e27f0d010683f2477c55d6f820342a46a45825ddc898fb0c6a6274",
+      "byte_length": 7796
+    },
+    {
+      "path": "sdk/rapier_c6_bw19v_velocity_only_early_horizon_eh1_preregistration.json",
+      "sha256": "be3573e44948e3e2b17327ed0cfafe4c666055c39962c548eec54ed95fa69253",
+      "byte_length": 10527
+    },
+    {
+      "path": "sdk/rapier_c6_bw19v_velocity_only_long_horizon_commissioning_lc1_closure.json",
+      "sha256": "526ed77562036f1a5e0a039269a053f154f29ec76903c3709006798a8b848206",
+      "byte_length": 9278
+    },
+    {
+      "path": "sdk/rapier_c6_bw19v_velocity_only_long_horizon_commissioning_lc1_preregistration.json",
+      "sha256": "a5e88d5e0f69772c7dec67cc0d8bd83aa903ab2fe642a301fbf8ed3f09b47d0b",
+      "byte_length": 11687
+    },
+    {
+      "path": "sdk/rapier_c6_bw19v_velocity_only_pose_hold_restoration_ph1_closure.json",
+      "sha256": "e2fd42545d59908db69f9fe34a18453afafe4273a02618be0b531f6443e040db",
+      "byte_length": 9531
+    },
+    {
+      "path": "sdk/rapier_c6_bw19v_velocity_only_pose_hold_restoration_ph1_preregistration.json",
+      "sha256": "dd0c7b741fa785d517e88a13921703880c0de7f1e9d0ae28755a307661b016a4",
+      "byte_length": 19925
+    },
+    {
+      "path": "sdk/rapier_c6_bw19v_velocity_only_terminal_stance_commissioning_ts1_closure.json",
+      "sha256": "375fdec1e04efede7beefc80b0fd5a916f201e9b83fb40b572c28c20b9d43891",
+      "byte_length": 8856
+    },
+    {
+      "path": "sdk/rapier_c6_bw19v_velocity_only_terminal_stance_commissioning_ts1_preregistration.json",
+      "sha256": "749e873c5ee4652d59a266f046de638c36b656dc8a783ad43fadf67b8e2c1948",
+      "byte_length": 15284
+    },
+    {
+      "path": "sdk/rapier_c6_force_based_active_configuration.json",
+      "sha256": "dc1eb57df75a41cb5ab80c45e537e7bd0974df0ac9cc7d738e24f08daaf60737",
+      "byte_length": 3093
+    },
+    {
+      "path": "sdk/rapier_c6_force_based_convergence_window_cw1_closure.json",
+      "sha256": "df46f8a7982cabcd166a13c2b1f9e67fa606709b97484661d36aba1556e5747c",
+      "byte_length": 9116
+    },
+    {
+      "path": "sdk/rapier_c6_force_based_convergence_window_cw1_preregistration.json",
+      "sha256": "bb38c730c3df137cebb240d1450263426d974630001caddc0d2f05f031eda3fb",
+      "byte_length": 12497
+    },
+    {
+      "path": "sdk/rapier_c6_force_based_cw1_solver_phase_diagnostic.json",
+      "sha256": "bcf35b8edd3d9340ff8680b3e85644dd8565841c000fb94e80a7ad54d9933594",
+      "byte_length": 9319
+    },
+    {
+      "path": "sdk/rapier_c6_force_based_host_characterization_closure.json",
+      "sha256": "48a46e3533a45226f8dddab64d962814bd88e3526202d48242b0400ec9d32416",
+      "byte_length": 6822
+    },
+    {
+      "path": "sdk/rapier_c6_force_based_host_characterization_preregistration.json",
+      "sha256": "7d3753308707f4e96b33959eea5dbf0ad54ae6e442614a2acb87d339c26d20dc",
+      "byte_length": 6221
+    },
+    {
+      "path": "sdk/rapier_c6_force_based_load_response_lr1_closure.json",
+      "sha256": "edb1890f9b9b4a38e53446f474f7c75e5aff8ce102d797912ce4ac7ef7d61a9f",
+      "byte_length": 9101
+    },
+    {
+      "path": "sdk/rapier_c6_force_based_load_response_lr1_posthoc_diagnostic.json",
+      "sha256": "5cf4f29192354479d23ca06e0306d1128b100bb3c9e224ceb7a25883999f38bb",
+      "byte_length": 6864
+    },
+    {
+      "path": "sdk/rapier_c6_force_based_load_response_lr1_preregistration.json",
+      "sha256": "975e9205c46b3e718d3484a3e2d9185bddf4cd04da66ce326fc9bd14671dc031",
+      "byte_length": 9738
+    },
+    {
+      "path": "sdk/rapier_c6_force_based_selected_configuration_validation_spv1_closure.json",
+      "sha256": "7830f66de49f1d7c2d5b88d151c0c2d5077782903457837d7ecd0da2fb724203",
+      "byte_length": 9272
+    },
+    {
+      "path": "sdk/rapier_c6_force_based_selected_configuration_validation_spv1_preregistration.json",
+      "sha256": "9a4bbe4888efa6855e803d94b08c394667e617d4e71956e6d99e3fd9201c7172",
+      "byte_length": 12691
+    },
+    {
+      "path": "sdk/rapier_c6_force_based_solver_phase_development_spd1_closure.json",
+      "sha256": "e39f8f2621cf55177342ea757dbd6b2262256393b3add65a8c62441cf5e36e52",
+      "byte_length": 11599
+    },
+    {
+      "path": "sdk/rapier_c6_force_based_solver_phase_development_spd1_preregistration.json",
+      "sha256": "ccfa677c7f3e7ab1d43c0c61be304b7fedb669f6292d8c53486aee5fc4c5c014",
+      "byte_length": 11638
+    },
+    {
+      "path": "sdk/rapier_c6_force_based_velocity_only_host_characterization_vh1_closure.json",
+      "sha256": "d94b20ef4767479172408c1dfbd0b7f66e18e3f4bc8b9d8d84193fc157d284aa",
+      "byte_length": 11902
+    },
+    {
+      "path": "sdk/rapier_c6_force_based_velocity_only_host_characterization_vh1_preregistration.json",
+      "sha256": "a0f7bd5994da1df009e59fb75f13bd831db1d916b99a470001bd2f58aae1caf0",
+      "byte_length": 15549
+    },
+    {
+      "path": "sdk/rapier_c6_selected_policy_commissioning_closure.json",
+      "sha256": "b7f461bcadff96069e14b85357e58b97c61c555903792b99c37116e17ee31557",
+      "byte_length": 6739
+    },
+    {
+      "path": "sdk/rapier_c6_selected_policy_commissioning_preregistration.json",
+      "sha256": "5d1f77ae8b84bd2fa32f2cd7c71613b0f0c01b03ecbc88b4ca0deba9670bb440",
+      "byte_length": 8682
+    },
+    {
+      "path": "sdk/rapier_c6_selected_policy_commissioning_r1_closure.json",
+      "sha256": "0fe513b1af8fe386f4d9c13d7485f4bdfd37711d38a846a938fab11270b0e9fb",
+      "byte_length": 7452
+    },
+    {
+      "path": "sdk/rapier_c6_selected_policy_commissioning_r1_preregistration.json",
+      "sha256": "3102a8dddb8f6c7236735e2cdc6b403763d000a6b1518d55c201a7627e00a37f",
+      "byte_length": 9276
+    },
+    {
+      "path": "sdk/rapier_c6_selected_policy_commissioning_r2_closure.json",
+      "sha256": "07b02dbd2343d772a002b045ce32cbc6d5bb07c3fa63a308a4b06d70f202097d",
+      "byte_length": 6503
+    },
+    {
+      "path": "sdk/rapier_c6_selected_policy_commissioning_r2_preregistration.json",
+      "sha256": "fe0b6d23f1262d1d3ead5621f6c8042c48ae016afebbdac20d51c52671ff7ec9",
+      "byte_length": 5976
+    },
+    {
+      "path": "sdk/rapier_c6_velocity_only_active_configuration_v2.json",
+      "sha256": "fb16ede4b295f69a343dde239c98874d547aba6cec6d47a71df1797f6c03c8fe",
+      "byte_length": 5802
+    },
+    {
+      "path": "sdk/rapier_c6_velocity_only_live_integration_v1.json",
+      "sha256": "7c4c7435ca02f30073d5a33fce162fef67a461340ae609225b096abe59f88507",
+      "byte_length": 6516
+    },
+    {
+      "path": "sdk/recovery/r10aa_load_seeking_kernel_contract_v1.json",
+      "sha256": "06d032a456789adc1e4c3e4aa5d11ce070ff4ee1a48ed3ff397ac020b89a7192",
+      "byte_length": 4192
+    },
+    {
+      "path": "sdk/recovery/r10ab_downward_rise_kernel_contract_v1.json",
+      "sha256": "15c5ac7745b208dbbf2533063c97149edf64b05381b49fbc258d8a53f44923af",
+      "byte_length": 4346
+    },
+    {
+      "path": "sdk/recovery/r10ai_concurrent_load_rise_kernel_contract_v1.json",
+      "sha256": "09a18908f1f70955eea67254e117de3f8d6bc5322f4c413ff73ce761a456d180",
+      "byte_length": 3811
+    },
+    {
+      "path": "sdk/recovery/r10aj_hip_recenter_kernel_contract_v1.json",
+      "sha256": "163aae3a2bc7c682298f0868b4be99e87b5a58854cf925417f020da4db6390ff",
+      "byte_length": 2440
+    },
+    {
+      "path": "sdk/recovery/r10am_support_anchored_kernel_contract_v1.json",
+      "sha256": "376d33ccdc5ed43186093260f927986e805980d5596a0e95543dbc94f251f94a",
+      "byte_length": 3383
+    },
+    {
+      "path": "sdk/recovery/r10ap_progressive_headroom_kernel_contract_v1.json",
+      "sha256": "e8bbed3faa3ea6f2c8684332f7787687a828b617a68d663ee0fa14ba992e5aa2",
+      "byte_length": 5227
+    },
+    {
+      "path": "sdk/recovery/r10z_pose_geometry_kernel_contract_v2.json",
+      "sha256": "6722f779a32383c2588663239d0c938d4053431a666195f20f31181d28c1f510",
+      "byte_length": 4694
+    },
+    {
+      "path": "sdk/recovery/r24d17_native_recovery_runtime_and_physical_profile_contract_v1.json",
+      "sha256": "0f8ff4e3d0fac4f2e1507d93882bf8d2dc0eaf0e19daefbf2ccda2b3e3a2c705",
+      "byte_length": 20486
+    },
+    {
+      "path": "sdk/recovery/r24d45_rapier_native_recovery_port_contract_v1.json",
+      "sha256": "b7d0cc28c0276fb98cf4adee29c8f6a1b955c7e84445be1131d1a74a937f4bb1",
+      "byte_length": 17578
+    },
+    {
+      "path": "sdk/recovery/r24d48_rapier_recovery_energy_v2_contract_v1.json",
+      "sha256": "5b018fdb13a1143517f848ada8abca54b1b41d670ec7cd7aa9a5577eed693dcb",
+      "byte_length": 19886
+    },
+    {
+      "path": "sdk/recovery/r24d49_rapier_recovery_energy_v2_development_negative_closure_v1.json",
+      "sha256": "e36fc96e8789bf2ecd1794998abce9c3d26b7b17dce81f0aecc5f8c3c0c98ea4",
+      "byte_length": 19260
+    },
+    {
+      "path": "sdk/recovery/r24d49_rapier_runtime_binding_contract_v1.json",
+      "sha256": "79b361b5ef9e6afbad1114c357bcf7b8c7ce22bbe0d4da61f83404a3fbb74697",
+      "byte_length": 21263
+    },
+    {
+      "path": "sdk/recovery/r24d52_rapier_discrete_staging_ledger_qualification_closure_v1.json",
+      "sha256": "1a7d41c8ceddfc37d15632a567e0de0773052f9602b7f6e912af3af97ff5beb2",
+      "byte_length": 15917
+    },
+    {
+      "path": "sdk/recovery/r24d53_rapier_staging_transport_smoke_contract_v1.json",
+      "sha256": "85bac1d9e6a76db61024abbf64d6f27e8afba3f16be4e67ee40c93b2f8c68cb4",
+      "byte_length": 23110
+    },
+    {
+      "path": "sdk/recovery/r24d53_rapier_staging_transport_smoke_positive_closure_v1.json",
+      "sha256": "36f1acf4d5014c803efac37698c9492fe2ffe8b2ba5230898a3803a53bdb0a39",
+      "byte_length": 17999
+    },
+    {
+      "path": "sdk/recovery/r24d54_rapier_recovery_energy_v3_behavior_contract_v1.json",
+      "sha256": "5ed6a246e4361d02dce7a720dad28f3f9fa54e936444f6b3be8ebca5a435db87",
+      "byte_length": 19966
+    },
+    {
+      "path": "sdk/recovery/r24d54_rapier_recovery_energy_v3_development_invalid_closure_v1.json",
+      "sha256": "e0c0b83600272c66eceffea9bf1c853861612668382317cb9132bbbdeebe9d9c",
+      "byte_length": 12374
+    },
+    {
+      "path": "sdk/recovery/r24d55_rapier_terminal_prefix_recovery_contract_v1.json",
+      "sha256": "cedaf7480b3a82454f62b0351794a07fb7af913c24df3c61992473757a0b8f43",
+      "byte_length": 20107
+    },
+    {
+      "path": "sdk/trace_analysis/godot_authoritative_json_transport.gd",
+      "sha256": "5571f442ce6bfe5746ef67d1d0f820b45496db96182fc5d5ad6517d5adb58c41",
+      "byte_length": 1120
+    },
+    {
+      "path": "sdk/turning/physical_development_contract_v1.json",
+      "sha256": "c7c801477065002f4bf624f0fe70fb289a64c282bc792eb9cb3a159d0db96284",
+      "byte_length": 11445
+    },
+    {
+      "path": "sdk/turning/r23d10_quiescent_taper_preregistration_v1.json",
+      "sha256": "8a367a311b1133737037900bb0922f14a3c31d0e3f063fc39bb2fc554f263b3b",
+      "byte_length": 12206
+    },
+    {
+      "path": "sdk/turning/r23d11_stability_assisted_taper_preregistration_v1.json",
+      "sha256": "4eae08c30fdd6af9ebdc7a43da4b277a05c404ce49bdd239ce4d895dd99d23e7",
+      "byte_length": 11881
+    },
+    {
+      "path": "sdk/turning/r23d12_measurement_semantics_preregistration_v1.json",
+      "sha256": "423386cb4ff89e2718f58ace31fd29405f7ca4301aca4028f40eb5d8e7e8870c",
+      "byte_length": 9510
+    },
+    {
+      "path": "sdk/turning/r23d13_residual_pose_authority_preregistration_v1.json",
+      "sha256": "aa0c82848550c86251d8841dc8daefed9b2b6111cb4a551efbbadc9fd3bee7a8",
+      "byte_length": 12174
+    },
+    {
+      "path": "sdk/turning/r23d14_tight_gated_horizon_preregistration_v1.json",
+      "sha256": "ac92e92792df60d47080a1b7592fd289d3bcda9a4515da6eb3334407c1e452e8",
+      "byte_length": 12524
+    },
+    {
+      "path": "sdk/turning/r23d15_composition_recovery_preregistration_v1.json",
+      "sha256": "0cc9a39f14aecf4786a7e8523a3f6a123c8b88a7428a17c08f6c177c090dbe8c",
+      "byte_length": 7543
+    },
+    {
+      "path": "sdk/turning/r23d16_implementation_recovery_preregistration_v1.json",
+      "sha256": "3d60c88ed6740bca01fa6076ffc85940f52dd37218331835ee1cf57c2e099fcb",
+      "byte_length": 7304
+    },
+    {
+      "path": "sdk/turning/r23d17_live_composition_recovery_preregistration_v1.json",
+      "sha256": "b63600ae7231fac3449585fded82d921ecf1e3491751e8dde5d4022f0f06de67",
+      "byte_length": 7647
+    },
+    {
+      "path": "sdk/turning/r23d18_receipt_integrity_recovery_preregistration_v1.json",
+      "sha256": "3325d3d8baad767f577a24972a7f2316c9d207267048834630c9615cdff5bdfe",
+      "byte_length": 7124
+    },
+    {
+      "path": "sdk/turning/r23d22_reduced_yaw_transfer_preregistration_v1.json",
+      "sha256": "dd1bfc7c4ada03108d930f8d51932ce5be92829af181180c8ee1b6aff3cbc057",
+      "byte_length": 9209
+    },
+    {
+      "path": "sdk/turning/r23d23_reduced_yaw_transfer_preregistration_v1.json",
+      "sha256": "b6b494b951dca9223fb263ed3d4e58c86d2e302971285d11e26a39c341abbc99",
+      "byte_length": 11779
+    },
+    {
+      "path": "sdk/turning/r23d26_rapier_steering_cap_preregistration_v1.json",
+      "sha256": "215e392af0b5dd3923bcaf43c635d23bd031745e910e4f0b541a40b7f3e3604b",
+      "byte_length": 6062
+    },
+    {
+      "path": "sdk/turning/r23d27_stability_guarded_steering_preregistration_v1.json",
+      "sha256": "74de38b322b8cf2ccbca053f58dec00771ba97d297671edd766b79f204f82158",
+      "byte_length": 6179
+    },
+    {
+      "path": "sdk/turning/r23d28_predictive_stability_guarded_steering_preregistration_v1.json",
+      "sha256": "e03ecfec9d14dabc0fa98e280d1de81df4c5b6944f5c033b560ae2762e652e0d",
+      "byte_length": 6521
+    },
+    {
+      "path": "sdk/turning/r23d29_two_swing_persistent_predictive_stability_guarded_steering_preregistration_v1.json",
+      "sha256": "464aa9aa25fc2cc6180e3308e232667589fa359f65e389b90f8aeb7fabe8d411",
+      "byte_length": 7627
+    },
+    {
+      "path": "sdk/turning/r23d2_development_contract_v1.json",
+      "sha256": "a33d1ac34856a2358b7a3133495e5b4b7b8e8591f3ec235d903cf68f8684b436",
+      "byte_length": 14424
+    },
+    {
+      "path": "sdk/turning/r23d2_oracle_preregistration.json",
+      "sha256": "4252a8b542de60b656752606e3a1a6eb85c383329125da6f8d9d6c0f4446b464",
+      "byte_length": 10673
+    },
+    {
+      "path": "sdk/turning/r23d2_rapier_worker_contract_v1.json",
+      "sha256": "15815f8fe7e167c36bed1ae9c161b5fadec9da1dbf3ddc3c5180f4e016ecdf29",
+      "byte_length": 4275
+    },
+    {
+      "path": "sdk/turning/r23d30_cycle_coherent_directional_response_preregistration_v1.json",
+      "sha256": "5b87fc8df0a88cff4381434be28272118eb670fab405477aa3d60e4240b1f389",
+      "byte_length": 8574
+    },
+    {
+      "path": "sdk/turning/r23d31_cycle_integrated_directional_response_preregistration_v1.json",
+      "sha256": "ce7de82815e1934e168a4ba96df973724a53f8b8792a4581bf85c9b841630ac3",
+      "byte_length": 9296
+    },
+    {
+      "path": "sdk/turning/r23d32_finite_rapier_turning_replication_preregistration_v1.json",
+      "sha256": "6da721cade2205f94f233c78f211aa223269a4d15ce1d906f57af64809a84fc9",
+      "byte_length": 9007
+    },
+    {
+      "path": "sdk/turning/r23d3_phase_balanced_preregistration_v1.json",
+      "sha256": "a20ce471f8d23bbce0317483b0a398c57842a5f4d7e280645276aca7359d7819",
+      "byte_length": 19193
+    },
+    {
+      "path": "sdk/turning/r23d3_physical_evaluator.py",
+      "sha256": "af80b04feb7d0825745bed9329de766887fc16d8ad46fa9cb7a20dd8a953bfd3",
+      "byte_length": 36294
+    },
+    {
+      "path": "sdk/turning/r23d40_three_engine_startup_ramp_turning_preregistration_v1.json",
+      "sha256": "175468729870b262e9c257ceb16caaeeb371e06349007ed43bb1d23865937beb",
+      "byte_length": 8787
+    },
+    {
+      "path": "sdk/turning/r23d41_three_engine_startup_ramp_turning_preregistration_v1.json",
+      "sha256": "10e19ca614a5833ff28ec101074a632c5dc45a347a60ad7a5e44bd2adbcd7f4f",
+      "byte_length": 9651
+    },
+    {
+      "path": "sdk/turning/r23d42_three_engine_startup_ramp_turning_preregistration_v1.json",
+      "sha256": "a45027f75e289b711e1bb88fa4e44aebfcd3b4018d6d28cdc611d08f5641e472",
+      "byte_length": 10355
+    },
+    {
+      "path": "sdk/turning/r23d43_rapier_retention_hardened_turning_preregistration_v1.json",
+      "sha256": "77aaf8684ee889a705a8b411a6b4ee45bc6ba5b2a8f0bbee18b2a2ac2708cc6b",
+      "byte_length": 8280
+    },
+    {
+      "path": "sdk/turning/r23d44_rapier_paired_startup_transform_preregistration_v1.json",
+      "sha256": "9f11992921c5c48292ab00fb886ea362334cff7fc2d184fdfd9f255d3d0ea01a",
+      "byte_length": 8629
+    },
+    {
+      "path": "sdk/turning/r23d48_support_loss_conditioned_three_engine_turning_preregistration_v1.json",
+      "sha256": "d7e955b9cc3aee4452de8f09923a66cf3db130a19cac4b3f8a0ed55161fe561d",
+      "byte_length": 10695
+    },
+    {
+      "path": "sdk/turning/r23d49_rapier_retention_repair_replay_preregistration_v1.json",
+      "sha256": "10d7cc8fc4384d6260ac084a474a381902d82181ae6bdff7cab41edaf7b9e995",
+      "byte_length": 8511
+    },
+    {
+      "path": "sdk/turning/r23d4_terminal_stabilization_preregistration_v1.json",
+      "sha256": "64a2c3bd2bc9194338e62e66bc557d51a3661ed12de77b86d05ebe876891530a",
+      "byte_length": 15873
+    },
+    {
+      "path": "sdk/turning/r23d50_rapier_cas_path_identity_replay_preregistration_v1.json",
+      "sha256": "4de2f1e038cc9a010bf893f38ba5356558bf798ed8100cf5c9ccb2c6a621f4b3",
+      "byte_length": 8802
+    },
+    {
+      "path": "sdk/turning/r23d5_dependency_closed_preregistration_v1.json",
+      "sha256": "cf450d770d442ee0b8551f4f1633e5c3b8a9a33a57198ccf9eea6065edfa22a8",
+      "byte_length": 12612
+    },
+    {
+      "path": "sdk/turning/r23d62_selected_profile_three_engine_turning_validation_preregistration_v1.json",
+      "sha256": "638aaff5f23ae8b0da8c93fc1e75f183c437d3e069d1112496068d1ad8350897",
+      "byte_length": 15840
+    },
+    {
+      "path": "sdk/turning/r23d63_selected_profile_three_engine_turning_validation_preregistration_v1.json",
+      "sha256": "a1d4c7cbdde64f3bc9aeb54fcdb9d28dee06d6ff102a5dd0b501b86622b3fe50",
+      "byte_length": 20297
+    },
+    {
+      "path": "sdk/turning/r23d64_selected_profile_three_engine_turning_validation_preregistration_v1.json",
+      "sha256": "d4ce45af82e31bb1919ff0a635762b3107f16b80fd5e0c5ac8f59b7adb3f93db",
+      "byte_length": 22563
+    },
+    {
+      "path": "sdk/turning/r23d65_selected_profile_three_engine_turning_validation_preregistration_v1.json",
+      "sha256": "9600e07bc1bb7300b5e4772ebfa4923a8a8a73b3d0b69bea4a9892436ce6f9c3",
+      "byte_length": 25564
+    },
+    {
+      "path": "sdk/turning/r23d66_production_route_three_engine_turning_validation_preregistration_v1.json",
+      "sha256": "d625d911c6f582a1bccd5bf6b8fd019e93befd7893dc0e6ededbd5870c32571a",
+      "byte_length": 18731
+    },
+    {
+      "path": "sdk/turning/r23d67_authorization_schema_repaired_three_engine_turning_preregistration_v1.json",
+      "sha256": "35debb172d4f4156b1ecc2363979e981a5216907f23ab7f478ff7c32d799e472",
+      "byte_length": 10003
+    },
+    {
+      "path": "sdk/turning/r23d68_production_path_conformance_repaired_three_engine_turning_preregistration_v1.json",
+      "sha256": "9441ac69bbd4b718647727c4132f8abb20d0b00839fbe11a92c583379896927d",
+      "byte_length": 14369
+    },
+    {
+      "path": "sdk/turning/r23d69_complete_production_row_conformance_repaired_three_engine_turning_preregistration_v1.json",
+      "sha256": "3f49622f84ee10ed4fe881155bbf780f3e0dc30858e21469602f701e987a7468",
+      "byte_length": 14995
+    },
+    {
+      "path": "sdk/turning/r23d6_implementation_contract_v1.json",
+      "sha256": "1234047c5498f283e10335af0e21fb7fac6c989c1d6a0e04c6017a0c05c572f9",
+      "byte_length": 13243
+    },
+    {
+      "path": "sdk/turning/r23d6_policy_compatible_restoration_preregistration_v1.json",
+      "sha256": "14a7b6dd82a2642bb2f86b4caffdf87573d138e8410855619628c36f2eb63503",
+      "byte_length": 15519
+    },
+    {
+      "path": "sdk/turning/r23d70_trace_retention_receipt_contract_repaired_three_engine_turning_preregistration_v1.json",
+      "sha256": "647d027dbb4695fe699cb8f0b3ddf8c762967a17fbe946537f0da1faa3c9117d",
+      "byte_length": 14536
+    },
+    {
+      "path": "sdk/turning/r23d71_success_terminal_projection_repaired_three_engine_turning_preregistration_v1.json",
+      "sha256": "f3677c3d666208d00d266774338b0ceded87ff2dae5cadf2dc54a31660c24950",
+      "byte_length": 17171
+    },
+    {
+      "path": "sdk/turning/r23d74_fresh_finite_three_engine_turning_decision_v1.json",
+      "sha256": "522c604e7eae4843842640911cc18563d3f5013fcb503e6ac7fa53ca72ec2e2a",
+      "byte_length": 14801
+    },
+    {
+      "path": "sdk/turning/r23d76_fresh_finite_three_engine_turning_decision_v1.json",
+      "sha256": "aac09bf367fe252dfa1fb2db0304c522db157ba7c64f8004bd022e3c84708206",
+      "byte_length": 15154
+    },
+    {
+      "path": "sdk/turning/r23d78_fresh_finite_three_engine_turning_decision_v1.json",
+      "sha256": "2b378da727bc4e198e8ba8f9f0d0922ef9d92f2648b6156c9caeb9e84f0c4e70",
+      "byte_length": 16228
+    },
+    {
+      "path": "sdk/turning/r23d7_implementation_contract_v1.json",
+      "sha256": "f50f1a7f5063242dd4f97606d02b268471bd2bc7f1c0ed67db2721dcda31a131",
+      "byte_length": 14194
+    },
+    {
+      "path": "sdk/turning/r23d7_neutral_stance_preregistration_v1.json",
+      "sha256": "bb9f857f76bf7a96c782d399a4e10e038ca36314122ebc530883590ba4ec35a7",
+      "byte_length": 12783
+    },
+    {
+      "path": "sdk/turning/r23d8_implementation_contract_v1.json",
+      "sha256": "5ab9f57d779491ecaac9284d6ad276b88aed9af802c536149d3b7af5d6573129",
+      "byte_length": 17684
+    },
+    {
+      "path": "sdk/turning/r23d8_scientific_execution_contract_v1.json",
+      "sha256": "4cf6d5e318a4d0c8aa80aff34f9ba34828db71e795c33ffb4a0d15ebbbdfb638",
+      "byte_length": 13761
+    },
+    {
+      "path": "sdk/turning/r23d9_support_handoff_preregistration_v1.json",
+      "sha256": "17f37bf5434d019dd32a7dd4e4657fa23b8016b7fdec977f1839044e17195696",
+      "byte_length": 15083
+    },
+    {
+      "path": "sdk/turning/three_engine_turning_success_transport_route_v2.json",
+      "sha256": "8789e5f47708149132b41c5e2cfd6bc1e2aa5ee6b62e133320c365b8cb1c14c2",
+      "byte_length": 8581
+    }
+  ]
+}

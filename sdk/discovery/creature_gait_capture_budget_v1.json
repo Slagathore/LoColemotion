@@ -1,0 +1,196 @@
+{
+  "schema_version": "locolemotion_gait_capture_budget_v1",
+  "date": "2026-12-20",
+  "ledger_scope": {
+    "authority_mode": "archive_only",
+    "engine_scope": "mujoco_warp",
+    "question_class": "development",
+    "subsystem": "discovery"
+  },
+  "source_commit": "f0c833e354ef43cbe6f86ddd94c421c583e6a942",
+  "declaration": {
+    "alternatives": [
+      2,
+      4
+    ],
+    "comparison": "Report resulting file headroom and required batches and per-batch outer launches for the same 92160 decisions. No runtime or fidelity benefit inferred. Four versus two changes contact packing. Do not compare physics between the layouts or reuse prior observations.",
+    "execution": "Zero new worlds or solver steps. No change to full capture, output checking, clock, action limits, number of simulated worlds or grading. The native byte guard remains mandatory. Failure or overflow invalidates a physical owner.",
+    "extra_bytes_per_row": {
+      "controller": 2048,
+      "readback": 2048,
+      "timing": 256,
+      "trace": 256
+    },
+    "input": "Use the entire interrupted v2 mass controller file, plus all complete declared and fresh v3 mass controller, solver, shared readback and timing streams if both complete. Only sizes, row counts, digests and timing fields are admitted. No physical score, selector, body rank or challenge input.",
+    "ledger_scope": {
+      "authority_mode": "archive_only",
+      "engine_scope": "mujoco_warp",
+      "question_class": "development",
+      "subsystem": "discovery"
+    },
+    "margin_percent": 4,
+    "maximum_bytes": 268435456,
+    "model": "Use the largest observed line with its line ending per file type. Reserve 2048 extra bytes per future controller row for provider label, numeric widths and identity, 256 extra per trace row, 256 per timing row. No readback reference stream in the main panel. A route uses distinct reference capture and a separate bound. Keep a further four percent of the hard ceiling unallocated in this projection. Include the ordinary shared readback journal. Take the maximum observed two-cell journal line plus 2048 bytes and charge that whole amount once per two cells per interval. Require all four streams and reconcile 257 files. Keep every earlier bound and the same margin.",
+    "outer_steps": 768,
+    "predecessor": {
+      "archive_relative_path": "sdk2-gait-width-capacity-verification-957f594eaa7b49c59554afafea5cfe34",
+      "receipt": {
+        "byte_length": 1384,
+        "path": "receipt.json",
+        "sha256": "3321c10e2fa325d14702f346121acde5d89118d28a86f9d77f9626fdbf2243c8"
+      },
+      "stop": "The v1 scanner asserted that a shared journal was an unexpected stream. No capacity decision."
+    },
+    "question": "Can the next 768-interval development panel group four cells per full capture without exhausting the 256 MiB per-file ceiling?",
+    "release_authority": false,
+    "rule": "Choose four only if both complete blocks are verified and all projected streams fit at 96 percent or less with the margins. Otherwise choose two if that fits. Stop if neither fits or any inputs are invalid. Keep the two signed starts of every cell together, test actual partition order and exercise it in the route.",
+    "schema_version": "locolemotion_full_gait_capture_budget_check_v2",
+    "solver_steps": 0,
+    "solver_steps_per_interval": 5,
+    "starts": 120,
+    "world_build_count": 0
+  },
+  "retained_in": "SporeSpore_Evidence",
+  "predecessor": {
+    "path": "sdk/discovery/creature_mass_native_result_v2.json",
+    "sha256": "9a4ba7008ce0a81af6915d7c5b3477aad1ca442b1ffcf491c6e4cd7a4dbb207c",
+    "byte_length": 30906
+  },
+  "complete_cohorts": {
+    "path": "sdk/discovery/creature_mass_native_result_v3.json",
+    "sha256": "7776cb3df3c59da98fe56a97b67d8992b96c21c7de584d488ed0e66efa2cb3a2",
+    "byte_length": 556577
+  },
+  "interrupted_check": {
+    "archive_relative_path": "sdk2-gait-width-capacity-verification-957f594eaa7b49c59554afafea5cfe34",
+    "receipt": {
+      "byte_length": 1384,
+      "path": "receipt.json",
+      "sha256": "3321c10e2fa325d14702f346121acde5d89118d28a86f9d77f9626fdbf2243c8"
+    },
+    "stop": "The v1 scanner asserted that a shared journal was an unexpected stream. No capacity decision.",
+    "source_commit": "f0c833e354ef43cbe6f86ddd94c421c583e6a942",
+    "status": "invalid_unexpected_journal",
+    "invocation": {
+      "byte_length": 9285,
+      "path": "invocation.json",
+      "sha256": "838f4e00d74493f9c6703abaa365015042c833c6aec4511c90c000afa4c16929"
+    },
+    "stdout": {
+      "byte_length": 0,
+      "path": "stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stderr": {
+      "byte_length": 92,
+      "path": "stderr.log",
+      "sha256": "678ba12d120d98484fe101fb274141c3620e8b664796ea33e24a7ca3377080dc"
+    },
+    "wall_s": 33.98383889999968
+  },
+  "projection": {
+    "options": {
+      "2": {
+        "per_stream": {
+          "readback": 6689280,
+          "controller": 124809216,
+          "timing": 440832,
+          "trace": 27878400
+        },
+        "peak": 124809216,
+        "headroom": 143626240,
+        "accept": true,
+        "batches": 60,
+        "batch_intervals": 46080,
+        "controller_rows": 92160
+      },
+      "4": {
+        "per_stream": {
+          "readback": 13378560,
+          "controller": 249618432,
+          "timing": 440832,
+          "trace": 55756800
+        },
+        "peak": 249618432,
+        "headroom": 18817024,
+        "accept": true,
+        "batches": 30,
+        "batch_intervals": 23040,
+        "controller_rows": 92160
+      }
+    },
+    "width": 4
+  },
+  "status": "bounded_forecast_only",
+  "checks": 7,
+  "primary": {
+    "archive_relative_path": "sdk2-gait-width-journal-capacity-verification-65a3fe6903dc4b69926515e5f8a3f93d",
+    "receipt": {
+      "path": "receipt.json",
+      "sha256": "3ee5bb1d1b72bb5533df37128e4d08655285f7a0fe63ee41445754cc2975b8b2",
+      "byte_length": 1387
+    },
+    "stdout": {
+      "byte_length": 45376,
+      "path": "stdout.log",
+      "sha256": "b7b00220a37d95b92211e9cf6488ba9662c7cbd5dc571c1308c47556a3ef15d3"
+    },
+    "stderr": {
+      "byte_length": 0,
+      "path": "stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "invocation": {
+      "byte_length": 10940,
+      "path": "invocation.json",
+      "sha256": "6d40bc6e05389980a4c421f7801d06ab1087dff705f51bf4834069c32f964694"
+    },
+    "wall_s": 72.49436950000018,
+    "source_commit": "f0c833e354ef43cbe6f86ddd94c421c583e6a942"
+  },
+  "verification": {
+    "archive_relative_path": "sdk2-gait-width-journal-confirm-verification-f57579cd17d84886b4370e0b5698aa0e",
+    "receipt": {
+      "path": "receipt.json",
+      "sha256": "13b4f9ed6ef1460e12788762e6d29ed79724acddd453a7ce6196c6779fa62445",
+      "byte_length": 1540
+    },
+    "stdout": {
+      "byte_length": 132,
+      "path": "stdout.log",
+      "sha256": "1b1c89c75ca8e5fe4333a9834476f12fe7e33ae3fd776ef2fb4c13becf49d72a"
+    },
+    "stderr": {
+      "byte_length": 0,
+      "path": "stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "invocation": {
+      "byte_length": 10599,
+      "path": "invocation.json",
+      "sha256": "fd336e8f07d7eb21f9ba31c35a9148542fadf3a5fb809162abf33bd73c9151cd"
+    },
+    "wall_s": 20.707960799998546,
+    "source_commit": "f0c833e354ef43cbe6f86ddd94c421c583e6a942"
+  },
+  "verified_streams": 257,
+  "maximum_measured_bytes": {
+    "readback": 6662,
+    "controller": 79208,
+    "timing": 318,
+    "trace": 3374
+  },
+  "records": {
+    "interrupted": 1,
+    "declared": 128,
+    "fresh": 128
+  },
+  "decision": "Use the widest forecast that retains both signed starts and the original per-stream ceiling. This choice changes group packing. Every control and episode must be fresh.",
+  "limit": "Maximum measured rows plus a margin are not a proof of capacity. There is no measured speedup. A single overrun still invalidates a native attempt.",
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "physical_acceptance_authority": false,
+  "training_data_authority": false,
+  "release_authority": false,
+  "equivalence_authority": false
+}

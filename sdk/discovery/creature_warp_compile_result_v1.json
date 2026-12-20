@@ -1,0 +1,292 @@
+{
+  "schema_version": "locolemotion_warp_sensors_compile_interruption_v1",
+  "ledger_scope": {
+    "subsystem": "runtime",
+    "engine_scope": "mujoco_warp",
+    "authority_mode": "zero_world_development",
+    "question_class": "development"
+  },
+  "date": "2026-12-20",
+  "status": "invalid_before_compilation",
+  "source_commit": "f0c833e354ef43cbe6f86ddd94c421c583e6a942",
+  "declaration": {
+    "path": "sdk/discovery/creature_warp_compile_v1.json",
+    "sha256": "e8ab126b42e9c12b6d28b42e28c8de7783a3c61bbe1e877790ce2285ce2c618e",
+    "byte_length": 3756
+  },
+  "question": "After first-contact disagreement in both baseline and candidate, does the installed sensor module compile with globally repeatable Warp reductions on this GPU?",
+  "decision_rule": "Only a successful default compile followed by a recognized mixed-reduction error on the second compile isolates this compatibility barrier. Two successes warrant a separate native repeatability probe. Other cases are inconclusive. Neither arm tests trajectory identity.",
+  "owner": {
+    "archive_relative_path": "sdk2-warp-sensor-compile-v1",
+    "owner_receipt": {
+      "path": "receipt.json",
+      "sha256": "3e721a7a78abcf82e75f9a3cc9ba4a7736d1d7d125ae672b932b88b3063cbca0",
+      "byte_length": 3592
+    },
+    "controls_passed": 8,
+    "source_pins": {
+      "sdk/discovery/creature_warp_compile_v1.json": "e8ab126b42e9c12b6d28b42e28c8de7783a3c61bbe1e877790ce2285ce2c618e",
+      "sdk/discovery/creature_warp_compile.py": "c85a977a762d35ee7eed7300d7e95691eb1b7717e8bf1f3ff10dce6dbd6b3744",
+      "sdk/discovery/test_creature_warp_compile.py": "2b3690f03cd2e52577caf50d550b2a76b787bf0ddf2b711af64755f1781280f4",
+      "sdk/discovery/run_contact_sequence_native_v2.py": "d7ea038ebf5031cfbe107b78d856f9ff8903dde73be2c074f23625c0e1cd0ad6",
+      "sdk/discovery/contained_stage_owner_v2.py": "3b5081db40a1f2187470eaa9893b153824e9dc41fc8a1189bb88ff815f773590",
+      "sdk/discovery/run_creature_native.py": "cb1e103af7a1d2c1fcc6207e540555fb49c200a6597ed538d9218d806c2f2c05",
+      "sdk/discovery/run_gpu_measurement_probe.py": "9c0eb8b3cd1d2cf92f7d15c1eb91de70c1327f38070f36cd3bfcc9f1dbc8310f",
+      "sdk/discovery/run_residual_native.py": "dff4a72b0a7702d250f600dbd17419edf1c48673a5be6eba6ac66c523415c288"
+    },
+    "verified": {
+      "owner_receipt": "3e721a7a78abcf82e75f9a3cc9ba4a7736d1d7d125ae672b932b88b3063cbca0",
+      "artifacts_verified": 12,
+      "cleanup_verified": 2,
+      "gate_controls": 8,
+      "stages": {
+        "gate": {
+          "stdout.log": {
+            "path": "gate/stdout.log",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stderr.log": {
+            "path": "gate/stderr.log",
+            "bytes": 825,
+            "sha256": "29b26689e7b404c712bc8454f7c692a45aa17822d02c26cd57ef6d4a35784afc"
+          },
+          "cleanup.json": {
+            "path": "gate/cleanup.json",
+            "bytes": 506,
+            "sha256": "8a10905db0aee1360a4c7b80c65f60cd3c0af6b8d03c1515892aee948d5970c4"
+          },
+          "leaf.json": {
+            "path": "gate/leaf.json",
+            "bytes": 896,
+            "sha256": "225c01523afee1a7750cf1836311537b1b3bae67ab421d9e6e1e5eba3de3d244"
+          },
+          "contained.permit": {
+            "path": "gate/contained.permit",
+            "bytes": 5,
+            "sha256": "fcd8b869b3d9546aaff4b19474937a00321ef712f9870a573b03ac1d09cd530b"
+          }
+        },
+        "NOT_GUARANTEED": {
+          "stdout.log": {
+            "path": "NOT_GUARANTEED/stdout.log",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stderr.log": {
+            "path": "NOT_GUARANTEED/stderr.log",
+            "bytes": 558,
+            "sha256": "b0fb4e072314f4ba54f5624bca55a650807ab0312e6a18d0f6196d841abf36ad"
+          },
+          "cleanup.json": {
+            "path": "NOT_GUARANTEED/cleanup.json",
+            "bytes": 506,
+            "sha256": "8a10905db0aee1360a4c7b80c65f60cd3c0af6b8d03c1515892aee948d5970c4"
+          },
+          "leaf.json": {
+            "path": "NOT_GUARANTEED/leaf.json",
+            "bytes": 973,
+            "sha256": "ccb01fbdcb3e3f0638f45abf4037048b9e14c9f4f26644a9e01cb209679c34b5"
+          },
+          "contained.permit": {
+            "path": "NOT_GUARANTEED/contained.permit",
+            "bytes": 5,
+            "sha256": "b255720517f7c131dbb0f14d63e793b120464a6c27762b858c2f7d34ba4ccabb"
+          }
+        }
+      },
+      "source_count": 8,
+      "wall_s": 0.9690000000009604,
+      "error": "ValueError: Missing compile permit",
+      "completed_arms": 0,
+      "compiler_entered": false,
+      "not_attempted": [
+        "RUN_TO_RUN"
+      ],
+      "scientific_result_available": false,
+      "limits": "The original permit, approval and path are present. No recorded parent PID from the failing leaf. Verify the process chain separately."
+    }
+  },
+  "retained_in": "SporeSpore_Evidence",
+  "reconstruction": {
+    "archive_relative_path": "sdk2-compile-permit-verification-c5ac7b09a8854620b2449f71b3058730",
+    "receipt": {
+      "path": "receipt.json",
+      "sha256": "44e1b98d081fecf598404f6f7d1745efc978655e2df902fdb4f8e74e3bb1d2fe",
+      "byte_length": 1084
+    },
+    "stdout": {
+      "byte_length": 1981,
+      "path": "stdout.log",
+      "sha256": "801c2010ec400d6a2b6ab8796cf6da213e2d5532e59a89fe921ef3ba1210f570"
+    },
+    "stderr": {
+      "byte_length": 0,
+      "path": "stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "invocation": {
+      "byte_length": 4596,
+      "path": "invocation.json",
+      "sha256": "16f2b61332ec69c8e4fc357019b948e7aa92324cd1d8f31dcb6f0de0f680436a"
+    },
+    "wall_s": 0.5701060999999754,
+    "source_commit": "f0c833e354ef43cbe6f86ddd94c421c583e6a942"
+  },
+  "launcher_diagnostics": {
+    "first_attempt": {
+      "archive_relative_path": "sdk2-permit-diagnostic-verification-a9664eaf15c847fb90e7c64a4a7634c7",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "18f943096aa387db60210a96a2a4f027efe7b727cbd6d777480a50b52442c87f",
+        "byte_length": 1225
+      },
+      "disposition": "invalid_relative_path_before_leaf"
+    },
+    "second_attempt": {
+      "archive_relative_path": "sdk2-permit-diagnostic-v2-verification-f37d9679d2e24020aa16644c97ca3c78",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "596adad3aff6d95f8a9311937dd38509ae46d468c48c9e43314f0aa8862cf9f5",
+        "byte_length": 1474
+      },
+      "stdout": {
+        "byte_length": 700,
+        "path": "stdout.log",
+        "sha256": "5b577207e6d92c9c39fcf344f346785a6484241d64d0c4051445624ed75c71d9"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invocation": {
+        "byte_length": 11328,
+        "path": "invocation.json",
+        "sha256": "acdf2da1a9fd22e343f2399255a8b815f04c439b623ddad3091116650b30d22a"
+      },
+      "wall_s": 2.081854599999133,
+      "source_commit": "f0c833e354ef43cbe6f86ddd94c421c583e6a942"
+    },
+    "comparison": {
+      "archive_relative_path": "sdk2-warp-permit-diagnostic-v2",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "982a6694c3b3b61fc1e022cc94ac2438782f262d5080d23820a85e2a496c480f",
+        "byte_length": 6148
+      },
+      "measurements": [
+        {
+          "mode": "project",
+          "member_count": 5,
+          "direct_parent": false,
+          "verified_membership": true,
+          "witness": {
+            "path": "project/witness.json",
+            "sha256": "5936c24bc9926eddd61cb2bd1c2ac2ae2e136b749d5338f70f9e2825c3666163",
+            "byte_length": 728
+          }
+        },
+        {
+          "mode": "base",
+          "member_count": 4,
+          "direct_parent": false,
+          "verified_membership": true,
+          "witness": {
+            "path": "base/witness.json",
+            "sha256": "f613a9e91256b34ddd0d6c0622c5b036bc04275839ce45a7244c087461a0f42b",
+            "byte_length": 586
+          }
+        }
+      ],
+      "contrast": false
+    },
+    "reader": {
+      "archive_relative_path": "sdk2-permit-check-verification-efb44f4b963647429a9a0f4f27a85879",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "97b65c3e477565d7c393a47f072c7c594c6472067c5f70f6ad2b280d48038de4",
+        "byte_length": 1340
+      },
+      "stdout": {
+        "byte_length": 1179,
+        "path": "stdout.log",
+        "sha256": "5ef5f6d42a9dfc0fcdae327fbcea29fe987129150bb321ecf49314171cd764d6"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invocation": {
+        "byte_length": 7797,
+        "path": "invocation.json",
+        "sha256": "85b1ceeb5d30b6a7eb672966bb541a24b4942d02ec886c2cec5035d584b9fac3"
+      },
+      "wall_s": 0.4240237000012712,
+      "source_commit": "f0c833e354ef43cbe6f86ddd94c421c583e6a942"
+    },
+    "observations": {
+      "diagnostics": [
+        {
+          "archive_relative_path": "sdk2-warp-permit-diagnostic-v1",
+          "owner_receipt": {
+            "path": "receipt.json",
+            "sha256": "f3401fa66240949c6f37b9e81ae4214168a22b94eb4798ff1353f78c8e7538bb",
+            "byte_length": 3373
+          },
+          "ok": false,
+          "wall_s": 0.18699999999989814,
+          "artifacts": 6,
+          "cleanups": 1,
+          "world_build_count": 0,
+          "solver_steps": 0,
+          "reason": "Relative configuration unavailable to wrapper from its own working directory",
+          "reached_leaf": false
+        },
+        {
+          "archive_relative_path": "sdk2-warp-permit-diagnostic-v2",
+          "owner_receipt": {
+            "path": "receipt.json",
+            "sha256": "982a6694c3b3b61fc1e022cc94ac2438782f262d5080d23820a85e2a496c480f",
+            "byte_length": 6148
+          },
+          "ok": true,
+          "wall_s": 0.6409999999996217,
+          "artifacts": 17,
+          "cleanups": 2,
+          "world_build_count": 0,
+          "solver_steps": 0,
+          "observations": [
+            {
+              "mode": "project",
+              "direct_match": false,
+              "job_members": 5,
+              "same_live_job": true
+            },
+            {
+              "mode": "base",
+              "direct_match": false,
+              "job_members": 4,
+              "same_live_job": true
+            }
+          ],
+          "contrast": false
+        }
+      ],
+      "claim": "Both inert leaves were in the correct contained job. The recorded wrapper was neither leaf's immediate parent. Changing the leaf interpreter did not restore equality. No compiler inference."
+    }
+  },
+  "decision": "The default arm stopped at the process guard after eight controls and before importing the compiler. The permit and approved directory existed on inspection. No second arm launched. No evidence for or against compilation or repeatability.",
+  "first_divergence": "The first inert diagnostic used a relative path that the wrapper could not open. A new absolute-path diagnostic compared the project and base leaf interpreters in distinct jobs. The permit identified the live wrapper in each job, but neither leaf reported it as its immediate parent. Merely switching leaf interpreters failed the predicted contrast.",
+  "limit": "The original leaf did not record its parent identity. The two follow-up witnesses establish a reproducible process mismatch on this host only. No evaluation world started.",
+  "next_gate": "Use a new process handshake. Verify live creation identities, exact job membership and the owner to leaf path before allowing an import. Keep the unmodified sensor module, package pins, cache isolation, two effective modes and decision rule.",
+  "launch_authority": false,
+  "scientific_result_available": false,
+  "physical_acceptance_authority": false,
+  "training_data_authority": false,
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "release_authority": false,
+  "equivalence_authority": false
+}

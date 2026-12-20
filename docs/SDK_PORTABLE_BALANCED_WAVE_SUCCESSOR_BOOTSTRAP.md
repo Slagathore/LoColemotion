@@ -252,6 +252,21 @@ per owner. Grade the two standing directions together within each arm.
 Report the two mass cohorts separately. The new development families
 are primary. Keep the challenge, training and acceptance gates closed.
 
+The six native contracts at f0c833e3 are consumed. [Neutral](../sdk/discovery/creature_stand_entry_native_result_v1.json)
+confirmed all five earlier paired holds through twelve seconds at both
+rates. Braking lost rear support on all twenty starts at those pairs.
+The [earlier approaches](../sdk/discovery/creature_stand_reach_result_v1.json)
+remained over 156 degrees from upright. The [mass comparison](../sdk/discovery/creature_mass_native_result_v3.json)
+retained two separate 64-world blocks. Under weakness, heavier fronts won 2 pairs and lost 1 in development, then won 0 and lost 1 on fresh geometries. Neither block qualified.
+
+The [v4 component](../sdk/discovery/creature_comparison_component_v4.json)
+requires the separate compile and target delivery checks, then a fresh
+route for each physical study. Require all 180 support or 181
+gait checks on every respective owner. Compare the support projection
+under load and retain opposing reactions. Test gait timing at fixed
+simulator cost. Preserve the challenge reservation and exclude every
+exposed family. No provider or engine default changes.
+
 The [paired result](../sdk/discovery/creature_restoring_trajectory_native_result_v1.json)
 closes this comparison at a1ab73c4. The 15-world route passed full replay,
 phase continuity and compact projection. Its exact receipt authorized both

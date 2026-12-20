@@ -241,7 +241,7 @@ def declaration(path):
 
 
 def initial_arrays(creatures, c):
-    if c.get("study") in ("stand_v1","stand_entry_v1"):
+    if c.get("study") in ("stand_v1","stand_entry_v1","spread_v1"):
         return comparison.lane(c).initial_arrays(creatures,c)
     if selector.enabled(c):return selector.initial_arrays(creatures,c)
     if restoring_search.enabled(c):return restoring_search.initial_arrays(creatures,c)
@@ -254,6 +254,12 @@ def initial_arrays(creatures, c):
 
 
 def controller_types(c):
+    if c.get("study") == "gait_schedule_v1":
+        actions = comparison.lane(c).action
+        return actions.GaitBatch,actions.GaitCell
+    if c.get("study") == "spread_v1":
+        module = comparison.lane(c)
+        return module.Batch,module.Cell
     if c.get("study") in ("mass_v1","mass_files_v1"):
         m = comparison.lane(c)
         return m.ControlledBatch,m.ControlledCell
