@@ -30,18 +30,22 @@ def observe(m, views):
             yield torso["p"][1], i * i + k * k, v["ground"], effort
 
 
-def screen(m, views, controls, threshold, route):
+def screen(m, views, controls, threshold, route, motor_steps=None):
     engine = m["engine"]
     n = len(controls)
     require(n == (33 if route else 1440) and len(views) == n + 1, "Wrong feedback horizon")
     hz = 600 if engine == "mujoco" else 120
-    # Missing effort on Jolt stays unknown even if a different predicate fails.
+    if motor_steps is not None:
+        require(engine == "godot_jolt" and motor_steps == sorted(set(motor_steps))
+                and all(type(t) is int and 1 <= t <= n for t in motor_steps), "Crossed effort clock")
+        motor_steps = set(motor_steps)
+    # Missing effort on stock Jolt stays unknown even if a different predicate fails.
     result = dict(
         minimum_height_m=math.inf,
         maximum_tilt_rad=0.0,
         torso_contact_steps=0,
         ground_contact_steps=0,
-        nonzero_force_steps=None if engine == "godot_jolt" else 0,
+        nonzero_force_steps=None if engine == "godot_jolt" and motor_steps is None else 0,
         safe_no_actuation_steps=0,
     )
     first = {}
@@ -69,6 +73,8 @@ def screen(m, views, controls, threshold, route):
                 first.setdefault(kind, [k, hz])
         if contacts:
             evidence.setdefault("ground", k)
+        if motor_steps is not None:
+            effort = k in motor_steps
         if effort:
             result["nonzero_force_steps"] += 1
             evidence.setdefault("effort", k)
@@ -76,7 +82,7 @@ def screen(m, views, controls, threshold, route):
     if "ground" not in evidence:
         first["no_ground_contact"] = [samples, hz]
     if "effort" not in evidence:
-        if engine != "mujoco":
+        if engine != "mujoco" and motor_steps is None:
             # Zero on only the last substep cannot exclude impulses earlier.
             partial.append("nonzero_force")
         else:
@@ -104,7 +110,7 @@ def screen(m, views, controls, threshold, route):
         if engine == "mujoco"
         else "last_substep_impulse"
         if engine == "rapier_parry"
-        else "configured_only",
+        else "solved_velocity_motor_impulse" if motor_steps is not None else "configured_only",
     )
 
 
@@ -248,7 +254,18 @@ def case(folder, p, metadata, plan, route):
     require(
         all(q["fallback_reason"] in (path, "safe_no_actuation") for q in responses), "Wrong provider route"
     )
-    grade = screen(m, views, controls, plan["eligibility"], route)
+    compare = plan.get("schema_version") == "locolemotion_jolt_effort_v1" and p["host"] == "godot_jolt"
+    ledger = None
+    if compare:
+        import creature_jolt_measurement as meter
+        ledger = meter.capture(p, m["samples"], controls)
+        if ledger is not None:
+            delivery["load"].update(
+                channel="Solved velocity motor impulse", observed=ledger["observed"],
+                peak_fraction=max(v["peak_fraction"] for v in ledger["motors"]), measured_impulse_available=True)
+    require(ledger is not None or "jolt_meter" not in p, "Missing metered delivery")
+    grade = screen(m, views, controls, plan["eligibility"], route,
+                   None if ledger is None else ledger["nonzero_steps"])
     signals = project(views, controls)
     first = next((k for k, z in enumerate(signals["applied"]) if any(z)), None)
     witness = grade["first_witness"]
@@ -257,7 +274,7 @@ def case(folder, p, metadata, plan, route):
         for k, v in (
             ("delivery", not delivery["eligible"]),
             ("contact", "ground" not in witness),
-            ("effort", p["host"] != "godot_jolt" and "effort" not in witness),
+            ("effort", (p["host"] != "godot_jolt" or ledger is not None) and "effort" not in witness),
             ("provider", not any(q["fallback_reason"] == path for q in responses)),
             ("adaptation", p["arm"] != "baseline" and first is None),
         )
@@ -267,7 +284,7 @@ def case(folder, p, metadata, plan, route):
     for k in ("ground_by_boundary", "height_by_boundary"):
         delivery.pop(k)
     valid = not failures
-    return dict(
+    report = dict(
         metadata=metadata,
         delivery=delivery,
         gate_failures=failures,
@@ -278,7 +295,12 @@ def case(folder, p, metadata, plan, route):
         adapted_count=sum(r["adaptation_applied"] for r in responses),
         observed=n + 1,
         profile=p["arm"],
-    ), signals
+    )
+    if ledger is not None:
+        report["solved_motors"] = ledger
+    if compare:
+        signals["timeline"] = meter.timeline(m["samples"], controls, report)
+    return report, signals
 
 
 def differences(left, right):

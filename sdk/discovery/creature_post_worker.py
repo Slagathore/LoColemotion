@@ -50,6 +50,9 @@ def distal_settings(ghost):
 
 
 def check_contract(c):
+    if c.get("study")=="prepared_turn_v1":
+        from creature_prepared_turn import check_schedule
+        return check_schedule(c)
     if c.get("study")=="seek_window_v1":
         from creature_seek_window import check_schedule
         return check_schedule(c)
@@ -270,6 +273,9 @@ def validate_route(folder, receipt):
     c = receipt["contract"]
     root = Path(folder).resolve(strict=True)
     route = ROUTE
+    if c.get("study")=="prepared_turn_v1":
+        from creature_prepared_turn import ROUTE as turn_route
+        route=Path(turn_route).stem
     if c.get("study")=="seek_window_v1":
         from creature_seek_window import ROUTE as window_route
         route=Path(window_route).stem

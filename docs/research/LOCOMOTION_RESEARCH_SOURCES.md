@@ -4107,3 +4107,25 @@ The [native timing comparison](../../sdk/discovery/creature_reaction_timing_nati
 found inconsistent costs across orders and unequal words even on
 same-code repeats. Preserve both repeat controls and the first unequal
 solver inputs and outputs when testing future changes.
+
+## Delivery, native precision and attribution
+
+The [unprepared approach](../../sdk/discovery/creature_seek_contact_order_result_v1.json)
+and [rear transfer](../../sdk/discovery/creature_rear_cue_delivery_result_v1.json)
+both produced different solver histories before the scheduled
+intervention. A commanded change on one history cannot establish
+its effect on another history. The CPU comparisons retain all native
+samples, including warm starts, contact rows and solver diagnostics.
+Use the [MuJoCo 3.11.0 data definitions](https://mujoco.readthedocs.io/en/3.11.0/APIreference/APItypes.html)
+and [solver source](https://github.com/google-deepmind/mujoco/blob/3.11.0/src/engine/engine_solver.c)
+to distinguish solve inputs from completed acceleration and constraint
+work. Preserve the exact numeric precision of each engine.
+
+The [Godot hinge interface](https://docs.godotengine.org/en/4.7/classes/class_hingejoint3d.html)
+and [Jolt hinge implementation](https://github.com/godotengine/godot/blob/5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88/modules/jolt_physics/joints/jolt_hinge_joint_3d.cpp#L366-L409)
+describe motor targets and limits. The [instrument review](../../sdk/discovery/creature_jolt_measurement_result_v1.json)
+found a separate build with a motor reading. Require per-step evidence
+of sign, units, capture sequence and consumption before testing its
+eligibility. A reading belongs only to the engine that emitted it.
+These references guide measurement. The comparisons use existing
+pinned runtimes and import no upstream source or data.

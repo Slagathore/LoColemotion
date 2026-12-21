@@ -446,7 +446,7 @@ def check_consumption(snapshot, expected):
     )
 
 
-def conversation(folder, packet, core, child, limit):
+def conversation(folder, packet, core, child, limit, monitor=None):
     # Never advance from a partial message. The producer owns one file name at
     # each tick. Publish by exclusive create and a same-directory Windows rename.
     policy = Session(core, packet)
@@ -469,6 +469,8 @@ def conversation(folder, packet, core, child, limit):
                 raw = published_bytes(path, deadline)
                 frame = read_request(raw, packet, tick)
                 check_consumption(frame, receipt)
+                if monitor is not None:
+                    monitor.accept(frame, tick, transaction["reply"] if tick else None, receipt)
                 observed.append(frame)
                 if tick == packet["decisions"]:
                     break
@@ -486,6 +488,8 @@ def conversation(folder, packet, core, child, limit):
                 require(timer() < deadline, "Unpublished response expired")
                 pending.rename(folder / f"reply_{tick:04d}.json")
         require(policy.index == packet["decisions"], "Incomplete feedback session")
+        if monitor is not None:
+            monitor.finish()
         return observed, elapsed
     finally:
         policy.close()

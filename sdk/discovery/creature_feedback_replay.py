@@ -78,7 +78,7 @@ def feedback_forces(packet):
     return pairs
 
 
-def survey(key, p, body, record, version):
+def survey(key, p, body, record, version, motor=None):
     steps = p["decisions"]
     assert p["feedback_schema"] == "locolemotion_feedback_session_v3"
     if p["host"] == "rapier_parry":
@@ -323,8 +323,14 @@ def survey(key, p, body, record, version):
     assert record["max_boundary_joint_change_rad"] == max(maximums) and record[
         "min_boundary_joint_margin_rad"
     ] == min(deltas)
-    assert record["load"]["observed"] == len(loads) == steps * (40 if cpu else 0 if gd else 8)
-    assert record["load"]["peak_fraction"] == max(loads, default=None)
+    if motor is not None:
+        assert gd and p["jolt_meter"] == "motor_v2" and not loads
+        assert record["load"]["observed"] == motor["observed"] == steps*8
+        assert record["load"]["peak_fraction"] == max(v["peak_fraction"] for v in motor["motors"])
+    else:
+        assert "jolt_meter" not in p
+        assert record["load"]["observed"] == len(loads) == steps * (40 if cpu else 0 if gd else 8)
+        assert record["load"]["peak_fraction"] == max(loads, default=None)
     assert record["first_motion_tick"] == next((i + 1 for i, q in enumerate(maximums) if q), None)
     assert record["first_ground_tick"] == next((i for i, x in enumerate(series) if x["ground"]), None)
     return series, failed
@@ -712,7 +718,7 @@ def replay(p, where, core, profile, views, stamps, raw):
             controller.close()
 
 
-def recount(packet, views, raw, codes, first, path, case, route):
+def recount(packet, views, raw, codes, first, path, case, route, motor=None):
     m = packet["host"]
     cpu = m == "mujoco"
     rap = m == "rapier_parry"
@@ -741,6 +747,9 @@ def recount(packet, views, raw, codes, first, path, case, route):
         load = [
             t for t, r in enumerate(raw["samples"]) if t and rap and any(v["impulse"] for v in r["motors"])
         ]
+    if motor is not None:
+        assert m == "godot_jolt" and packet["jolt_meter"] == "motor_v2" and not load
+        load = motor["nonzero_steps"]
     tilts = [math.acos(min(1.0, max(-1.0, 1.0 - 2.0 * (a * a + b * b)))) for a, b in attitudes]
     hard = [i + 1 for i, c in enumerate(contacts) if "torso" in c]
     ground = [i + 1 for i, c in enumerate(contacts) if c]
@@ -751,7 +760,7 @@ def recount(packet, views, raw, codes, first, path, case, route):
         ground_contact_steps=len(ground),
         torso_contact_steps=len(hard),
         safe_no_actuation_steps=len(safe),
-        nonzero_force_steps=len(load) if cpu or rap else None,
+        nonzero_force_steps=len(load) if cpu or rap or motor is not None else None,
     )
     missing = []
     fail = {}
@@ -769,8 +778,8 @@ def recount(packet, views, raw, codes, first, path, case, route):
         witness["ground"] = ground[0]
     if load:
         witness["effort"] = min(load)
-    elif cpu:
-        fail["no_actuator_force"] = [5 * n, hz]
+    elif cpu or motor is not None:
+        fail["no_actuator_force"] = [len(heights), hz]
     else:
         missing.append("nonzero_force")
     faults = []
@@ -778,7 +787,7 @@ def recount(packet, views, raw, codes, first, path, case, route):
         faults.append("delivery")
     if not ground:
         faults.append("contact")
-    if not load and (cpu or rap):
+    if not load and (cpu or rap or motor is not None):
         faults.append("effort")
     if path not in codes:
         faults.append("provider")

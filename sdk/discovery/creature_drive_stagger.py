@@ -179,6 +179,11 @@ def event_consistency(report, side):
 
 def validate_contrast(c, index, side):
     earlier.validate_contrast(c, index, side, arms=ARMS, delayed_axes=keep, validate_delivery=delivered)
+    validate_windows(c, side)
+
+
+def validate_windows(c, side):
+    """Validate each retained interval independently of the tested arm names."""
     for item in c["observations"].values():
         event_consistency(item, side)
         clock = item["phases"]

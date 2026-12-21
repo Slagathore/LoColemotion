@@ -11,6 +11,8 @@ import creature_drive_readback as delay
 import creature_support_readback as support
 import creature_release_readback as release
 import creature_stagger_readback as stagger
+import creature_easing_readback as easing
+import creature_cpu_readback as cpu
 
 
 def packets(folder, r, claim, result, readback):
@@ -96,13 +98,18 @@ def counts(d, r, plan):
 
 
 def verify(owner, readback=delay):
-    require(readback in (delay, support, release, stagger))
-    active = readback in (support, release, stagger)
+    require(readback in (delay, support, release, stagger, easing, cpu.SEEK, cpu.ARRIVAL))
+    panel = readback in (cpu.SEEK, cpu.ARRIVAL)
+    active = readback in (support, release, stagger, easing)
     PLAN, DESIGN = readback.PLAN, readback.DESIGN
     selector = "drive_support" if active else "drive_delay"
     version = "v10" if active else "v9"
+    if panel:
+        selector, version = readback.selector, "v13"
     if readback is release:
         selector, version = "drive_release", "v11"
+    if readback is easing:
+        selector, version = "drive_easing", "v13"
     if readback is stagger:
         selector, version = "drive_stagger", "v12"
     bundle = D / f"creature_comparison_component_{version}.json"
@@ -110,7 +117,9 @@ def verify(owner, readback=delay):
     require(
         pin(DESIGN, ROOT) == plan["design"]
         and plan["experiment"] == load(DESIGN)
-        and digest(DESIGN) == ("08d9482849a3f4e0f6857c04f61749ed64712b2763b0b23ac2f564438f5ae34f" if readback is stagger
+        and digest(DESIGN) == (readback.expected if panel
+                                else "01f5ca57af6b18da0f375104b3216d6b0ef17e6962df8da1c13fed9177616774" if readback is easing
+                                else "08d9482849a3f4e0f6857c04f61749ed64712b2763b0b23ac2f564438f5ae34f" if readback is stagger
                                 else "3d04ca835b72b9354aec5baa7b0f8aa62961dbd4cc460ee79ac1ff15be3912c7" if readback is release
                                 else "db3a24f69ae72cdc07da23651be4f7dc520a97ba62a20fe1883d9dbe390d74ff" if active else "99e3f19a7fe42ab2aacae257e30a66b9b0da10c41cd235d1095d7c08ec2bb3cb")
     )
@@ -206,7 +215,7 @@ def verify(owner, readback=delay):
         gate["preflight"]["worlds"] == gate["preflight"]["solver_steps"] == 0
         and gate["preflight"]["profiles"] == 90
         and gate["preflight"]["anchors"] == 50
-        and gate["preflight"]["timings"] == (121 if active else 85)
+        and gate["preflight"]["timings"] == (sum(readback.counts) if panel else 121 if active else 85)
         and len(gate["preflight"]["timing_sha256"]) == 64
     )
     out.update(
@@ -225,6 +234,9 @@ def verify(owner, readback=delay):
         return dict(out, complete=True, worlds=0, controls=0, steps=0)
     limit = (17 if route else 104) if active else (13 if route else 72)
     decisions = (4926 if route else 49920) if active else (3006 if route else 34560)
+    if panel:
+        limit = readback.counts[not route]
+        decisions = limit * readback.horizons[not route]
     claim = load(d / "consumed.json")
     require(
         digest(d / "consumed.json") == r["claim_sha256"]

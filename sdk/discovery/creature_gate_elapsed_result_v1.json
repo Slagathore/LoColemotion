@@ -1,0 +1,1302 @@
+{
+  "schema_version": "locolemotion_creature_gate_elapsed_result_v1",
+  "source_commit": "a77abb439405172e6ee2cf677e63efd0ae7a0306",
+  "component": {
+    "path": "sdk/discovery/creature_comparison_component_v12.json",
+    "sha256": "dfe9b323e9ea9c2b6ddd6d37bd2627223165d56b802a0cfb3f87a8e1e885b3ce",
+    "byte_length": 432772
+  },
+  "date": "2026-12-21",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "3e",
+    "authority_mode": "archive_only",
+    "question_class": "development"
+  },
+  "retained_in": "SporeSpore_Evidence",
+  "question": "Which parts of the observed safety gate cost lie outside the measured tests?",
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "training_data_authority": false,
+  "physical_acceptance_authority": false,
+  "release_authority": false,
+  "automatic_adoption": false,
+  "equivalence_authority": false,
+  "challenge_execution_authority": false,
+  "model_trained": false,
+  "studies": {
+    "gateNames": {
+      "declarations": [
+        {
+          "ledger_scope": {
+            "subsystem": "discovery",
+            "engine_scope": "3e",
+            "authority_mode": "archive_only",
+            "question_class": "development"
+          },
+          "schema_version": "locolemotion_suite_intervals_v1",
+          "parents": [
+            [
+              "sdk2-eleventh-round-cost-design-verification-222a6bfff5154d74b10e8e282d776a7c",
+              "fd7e7b3e449a3de32d905b2dd9c44e95d515cad67c3252b5c83f47024de69afd"
+            ],
+            [
+              "sdk2-eleventh-round-costs-a-verification-b26a82172eca4b458e127ea9caabfcbf",
+              "0b1d4ddd7476d26410cf6a718950cb512d604632fae02d1054e692bbae297d88"
+            ],
+            [
+              "sdk2-eleventh-round-costs-b-verification-157bc3424e07415388c57cf32d496aab",
+              "999ff8b7df41b5e099df5658ed0fb393a36fc13a61e30ef1496f9cc459332b1e"
+            ],
+            [
+              "sdk2-eleventh-round-clocks-verification-9c242a3acc7a446f8d57e399316662b2",
+              "0ec4b4ba23b7003ff988a4bfaf3fe5ad5e181668683f67e0b38b1269eb1dcbd4"
+            ]
+          ],
+          "question": "Where do the unchanged Python safety suites spend their time? Can eliminating everything outside the test runner in measured stages alone save twenty percent of the associated owner time?",
+          "rationale": "Each recorded suite launches a contained interpreter with a private artifact directory. Unit test reports measure the tests. A cleanup record measures teardown alone. Neither of those clocks by itself measures launch cost.",
+          "roles": {
+            "drive": [
+              "route",
+              "main"
+            ],
+            "feedback": [
+              "route",
+              "main"
+            ],
+            "transfer": [
+              "route",
+              "main"
+            ],
+            "reach": [
+              "route",
+              "reference_inward",
+              "prepared_inward",
+              "prepared_outward",
+              "reference_outward"
+            ],
+            "moment": [
+              "route",
+              "original_first",
+              "direct_first",
+              "direct_second",
+              "original_second"
+            ]
+          },
+          "split": "All 16 owners of component eleven. Match CPU and three-host stages by suite between pilot and full starts, including the invalid full host run. Keep all Warp stages without surrounding clocks separate. Do not extrapolate residuals across engines.",
+          "budget": "Inspect only Python safety suites in retained artifacts, one pass per reader, plus the indexed owner and cost records. Verify content and digest of every cited log, command, cleanup, invocation and receipt. No simulations or test launches.",
+          "controls": "Check one terminal unittest report with the exact test count, no failures or skips, include the measured cleanup wall rather than its ten-second budget, require containment and stable membership, count commands once, exclude non-test runtime gates. Reject nonfinite, negative, missing, duplicated or inconsistent clocks, identity swaps, escaped paths and changed logs. Keep missing surrounding clocks null only on owners without the instrument.",
+          "hypothesis": "The total surrounding time less reported unit-test time in the two clocked pilot/full pairs reaches one fifth of their summed owner time.",
+          "rule": "Use microseconds rounded half up, keep nominal runner and a conservative plus or minus one millisecond per report for printed precision. Reject the proposed saving if the optimistic cap is below 20 percent. A cap above 20 percent cannot demonstrate savings. A disagreement, incomplete inventory or unexplained negative time invalidates the affected reading. Rank the maximum summed reported test time by module across all owners. Compare the largest to the measured envelope outside the runner, with tracked teardown separate, on the four clocked owners only. Use the larger verified time category to choose the next isolated comparison. Break ties by module name.",
+          "limits": "The unallocated interval includes launch, imports, waiting, reporting and teardown. Do not label it pure start time. No credit for concurrency, skipped gates, cached outcomes or cheaper controls. A measured local change still needs identical refusal and acceptance paths and end-to-end evidence before adoption.",
+          "world_build_count": 0,
+          "solver_steps": 0,
+          "training_data_authority": false,
+          "physical_acceptance_authority": false,
+          "release_authority": false,
+          "challenge_execution_authority": false,
+          "source": "a77abb439405172e6ee2cf677e63efd0ae7a0306",
+          "component": "dfe9b323e9ea9c2b6ddd6d37bd2627223165d56b802a0cfb3f87a8e1e885b3ce"
+        },
+        {
+          "ledger_scope": {
+            "subsystem": "discovery",
+            "engine_scope": "3e",
+            "authority_mode": "archive_only",
+            "question_class": "development"
+          },
+          "schema_version": "locolemotion_suite_intervals_v2",
+          "parents": [
+            [
+              "sdk2-eleventh-round-cost-design-verification-222a6bfff5154d74b10e8e282d776a7c",
+              "fd7e7b3e449a3de32d905b2dd9c44e95d515cad67c3252b5c83f47024de69afd"
+            ],
+            [
+              "sdk2-eleventh-round-costs-a-verification-b26a82172eca4b458e127ea9caabfcbf",
+              "0b1d4ddd7476d26410cf6a718950cb512d604632fae02d1054e692bbae297d88"
+            ],
+            [
+              "sdk2-eleventh-round-costs-b-verification-157bc3424e07415388c57cf32d496aab",
+              "999ff8b7df41b5e099df5658ed0fb393a36fc13a61e30ef1496f9cc459332b1e"
+            ],
+            [
+              "sdk2-eleventh-round-clocks-verification-9c242a3acc7a446f8d57e399316662b2",
+              "0ec4b4ba23b7003ff988a4bfaf3fe5ad5e181668683f67e0b38b1269eb1dcbd4"
+            ]
+          ],
+          "question": "Where do the unchanged Python safety suites spend their time? Can eliminating everything outside the test runner in measured stages alone save twenty percent of the associated owner time?",
+          "rationale": "Each recorded suite launches a contained interpreter with a private artifact directory. Unit test reports measure the tests. A cleanup record measures teardown alone. Neither of those clocks by itself measures launch cost.",
+          "roles": {
+            "drive": [
+              "route",
+              "main"
+            ],
+            "feedback": [
+              "route",
+              "main"
+            ],
+            "transfer": [
+              "route",
+              "main"
+            ],
+            "reach": [
+              "route",
+              "reference_inward",
+              "prepared_inward",
+              "prepared_outward",
+              "reference_outward"
+            ],
+            "moment": [
+              "route",
+              "original_first",
+              "direct_first",
+              "direct_second",
+              "original_second"
+            ]
+          },
+          "split": "All 16 owners of component eleven. Match CPU and three-host stages by suite between pilot and full starts, including the invalid full host run. Keep all Warp stages without surrounding clocks separate. Do not extrapolate residuals across engines.",
+          "budget": "Inspect only Python safety suites in retained artifacts, one pass per reader, plus the indexed owner and cost records. Verify content and digest of every cited log, command, cleanup, invocation and receipt. No simulations or test launches.",
+          "controls": "Check one terminal unittest report with the exact test count, no failures or skips, include the measured cleanup wall rather than its ten-second budget, require containment and stable membership, count commands once, exclude non-test runtime gates. Reject nonfinite, negative, missing, duplicated or inconsistent clocks, identity swaps, escaped paths and changed logs. Keep missing surrounding clocks null only on owners without the instrument.",
+          "hypothesis": "The total surrounding time less reported unit-test time in the two clocked pilot/full pairs reaches one fifth of their summed owner time.",
+          "rule": "Use microseconds rounded half up, keep nominal runner and a conservative plus or minus one millisecond per report for printed precision. Reject the proposed saving if the optimistic cap is below 20 percent. A cap above 20 percent cannot demonstrate savings. A disagreement, incomplete inventory or unexplained negative time invalidates the affected reading. Rank the maximum summed reported test time by module across all owners. Compare the largest to the measured envelope outside the runner, with tracked teardown separate, on the four clocked owners only. Use the larger verified time category to choose the next isolated comparison. Break ties by module name.",
+          "limits": "The unallocated interval includes launch, imports, waiting, reporting and teardown. Do not label it pure start time. No credit for concurrency, skipped gates, cached outcomes or cheaper controls. A measured local change still needs identical refusal and acceptance paths and end-to-end evidence before adoption.",
+          "world_build_count": 0,
+          "solver_steps": 0,
+          "training_data_authority": false,
+          "physical_acceptance_authority": false,
+          "release_authority": false,
+          "challenge_execution_authority": false,
+          "source": "a77abb439405172e6ee2cf677e63efd0ae7a0306",
+          "component": "dfe9b323e9ea9c2b6ddd6d37bd2627223165d56b802a0cfb3f87a8e1e885b3ce",
+          "supersedes": [
+            [
+              "sdk2-suite-intervals-declaration-verification-22aeab1d231340e3b3da9aa0454fd782",
+              "4a0f0b5355e87023660c93daaea5505f5cd07b2bce335122abd2dadc9d8d0f57"
+            ],
+            [
+              "sdk2-suite-intervals-a-test-verification-6e8708d9444149f0a71953a4dc34dbe3",
+              "eed144e2f24ee5b1eeaac9bccf3ef249a16ccbb9729603ba381c3108fd8b0965"
+            ],
+            [
+              "sdk2-suite-intervals-b-test-verification-a013ed6ce0e4498bb0cd233eb1ca2511",
+              "7fd3e8f35c609bb8550b5f561f4cdfd65e3d7a737f93c9a5ea3002919dd79401"
+            ],
+            [
+              "sdk2-suite-intervals-a-read-verification-2bd8851d1b80424e85ec33d769f2a015",
+              "68f57f20e64d8a7d2c0460443c530390219b3403dbf33c8a7885fe4cba73c4a6"
+            ]
+          ],
+          "selectors": {
+            "provider": "adaptation_provider.test_conformance",
+            "containment": "test_showcase.Construction.test_real_job_owner_reaps_leaf_and_descendant"
+          },
+          "amendment": "The initial reader rejected module selectors qualified with dots. Preserve the refusal. Accept only the declared full selections for the provider and containment stages, one exact selection for each name. Reject any altered component or changed stage association. Keep roles, modules, clocks, bounds and the decision rule unchanged."
+        },
+        {
+          "ledger_scope": {
+            "subsystem": "discovery",
+            "engine_scope": "3e",
+            "authority_mode": "archive_only",
+            "question_class": "development"
+          },
+          "schema_version": "locolemotion_suite_intervals_v3",
+          "parents": [
+            [
+              "sdk2-eleventh-round-cost-design-verification-222a6bfff5154d74b10e8e282d776a7c",
+              "fd7e7b3e449a3de32d905b2dd9c44e95d515cad67c3252b5c83f47024de69afd"
+            ],
+            [
+              "sdk2-eleventh-round-costs-a-verification-b26a82172eca4b458e127ea9caabfcbf",
+              "0b1d4ddd7476d26410cf6a718950cb512d604632fae02d1054e692bbae297d88"
+            ],
+            [
+              "sdk2-eleventh-round-costs-b-verification-157bc3424e07415388c57cf32d496aab",
+              "999ff8b7df41b5e099df5658ed0fb393a36fc13a61e30ef1496f9cc459332b1e"
+            ],
+            [
+              "sdk2-eleventh-round-clocks-verification-9c242a3acc7a446f8d57e399316662b2",
+              "0ec4b4ba23b7003ff988a4bfaf3fe5ad5e181668683f67e0b38b1269eb1dcbd4"
+            ]
+          ],
+          "question": "Where do the unchanged Python safety suites spend their time? Can eliminating everything outside the test runner in measured stages alone save twenty percent of the associated owner time?",
+          "rationale": "Each recorded suite launches a contained interpreter with a private artifact directory. Unit test reports measure the tests. A cleanup record measures teardown alone. Neither of those clocks by itself measures launch cost.",
+          "roles": {
+            "drive": [
+              "route",
+              "main"
+            ],
+            "feedback": [
+              "route",
+              "main"
+            ],
+            "transfer": [
+              "route",
+              "main"
+            ],
+            "reach": [
+              "route",
+              "reference_inward",
+              "prepared_inward",
+              "prepared_outward",
+              "reference_outward"
+            ],
+            "moment": [
+              "route",
+              "original_first",
+              "direct_first",
+              "direct_second",
+              "original_second"
+            ]
+          },
+          "split": "All 16 owners of component eleven. Match CPU and three-host stages by suite between pilot and full starts, including the invalid full host run. Keep all Warp stages without surrounding clocks separate. Do not extrapolate residuals across engines.",
+          "budget": "Inspect only Python safety suites in retained artifacts, one pass per reader, plus the indexed owner and cost records. Verify content and digest of every cited log, command, cleanup, invocation and receipt. No simulations or test launches.",
+          "controls": "Check one terminal unittest report with the exact test count, no failures or skips, include the measured cleanup wall rather than its ten-second budget, require containment and stable membership, count commands once, exclude non-test runtime gates. Reject nonfinite, negative, missing, duplicated or inconsistent clocks, identity swaps, escaped paths and changed logs. Keep missing surrounding clocks null only on owners without the instrument.",
+          "hypothesis": "The total surrounding time less reported unit-test time in the two clocked pilot/full pairs reaches one fifth of their summed owner time.",
+          "rule": "Use microseconds rounded half up, keep nominal runner and a conservative plus or minus one millisecond per report for printed precision. Reject the proposed saving if the optimistic cap is below 20 percent. A cap above 20 percent cannot demonstrate savings. A disagreement, incomplete inventory or unexplained negative time invalidates the affected reading. Rank the maximum summed reported test time by module across all owners. Compare the largest to the measured envelope outside the runner, with tracked teardown separate, on the four clocked owners only. Use the larger verified time category to choose the next isolated comparison. Break ties by module name.",
+          "limits": "The unallocated interval includes launch, imports, waiting, reporting and teardown. Do not label it pure start time. No credit for concurrency, skipped gates, cached outcomes or cheaper controls. A measured local change still needs identical refusal and acceptance paths and end-to-end evidence before adoption.",
+          "world_build_count": 0,
+          "solver_steps": 0,
+          "training_data_authority": false,
+          "physical_acceptance_authority": false,
+          "release_authority": false,
+          "challenge_execution_authority": false,
+          "source": "a77abb439405172e6ee2cf677e63efd0ae7a0306",
+          "component": "dfe9b323e9ea9c2b6ddd6d37bd2627223165d56b802a0cfb3f87a8e1e885b3ce",
+          "supersedes": [
+            [
+              "sdk2-suite-intervals-declaration-verification-22aeab1d231340e3b3da9aa0454fd782",
+              "4a0f0b5355e87023660c93daaea5505f5cd07b2bce335122abd2dadc9d8d0f57"
+            ],
+            [
+              "sdk2-suite-intervals-a-test-verification-6e8708d9444149f0a71953a4dc34dbe3",
+              "eed144e2f24ee5b1eeaac9bccf3ef249a16ccbb9729603ba381c3108fd8b0965"
+            ],
+            [
+              "sdk2-suite-intervals-b-test-verification-a013ed6ce0e4498bb0cd233eb1ca2511",
+              "7fd3e8f35c609bb8550b5f561f4cdfd65e3d7a737f93c9a5ea3002919dd79401"
+            ],
+            [
+              "sdk2-suite-intervals-a-read-verification-2bd8851d1b80424e85ec33d769f2a015",
+              "68f57f20e64d8a7d2c0460443c530390219b3403dbf33c8a7885fe4cba73c4a6"
+            ]
+          ],
+          "selectors": {
+            "provider": "adaptation_provider.test_conformance",
+            "containment": "test_showcase.Construction.test_real_job_owner_reaps_leaf_and_descendant"
+          },
+          "amendment": "The initial reader rejected module selectors qualified with dots. Preserve the refusal. Accept only the declared full selections for the provider and containment stages, one exact selection for each name. Reject any altered component or changed stage association. Keep roles, modules, clocks, bounds and the decision rule unchanged.",
+          "second_refusal": [
+            [
+              "sdk2-suite-selections-declaration-verification-07995e4ec42a4090970f818bf426f07d",
+              "4691b3032beb8ca33575e828dadd8b57a7252ef573ba7fc777016dbb4948954e"
+            ],
+            [
+              "sdk2-suite-selections-a-test-verification-9b9df87772cb4c04a344d44d1eb60a0e",
+              "b2de78c4e977b7d3f661e272bbbbed715389f13a53347f61aa7d8fcdd98570d8"
+            ],
+            [
+              "sdk2-suite-selections-b-test-verification-df9265fc697c4f2e95bab7d2ff628de5",
+              "f42d0cad963f8619a22955a7bed9645748b8e8c8a5742d4f4b16d4d680c988a6"
+            ],
+            [
+              "sdk2-suite-selections-a-read-verification-e282c21640414b6b876db05cf9bd2d74",
+              "05d69430738554e690c630f261e7fa44b7092f6211305a3e892b157b96c60eef"
+            ]
+          ],
+          "warp_containment": "test_contact_sequence_containment_v2",
+          "distinction": "The second reader assumed one containment test across all owners. The CPU and host owners select the single qualified showcase test. Warp requires its separately named containment module. Reject substitution between those owners and retain both refusals. No change to timing, roles, limits or outcome rules."
+        }
+      ],
+      "records": [
+        {
+          "step": "stagesPlanProof13",
+          "archive_relative_path": "sdk2-suite-intervals-declaration-verification-22aeab1d231340e3b3da9aa0454fd782",
+          "receipt": {
+            "path": "receipt.json",
+            "sha256": "4a0f0b5355e87023660c93daaea5505f5cd07b2bce335122abd2dadc9d8d0f57",
+            "byte_length": 1572
+          },
+          "ok": true,
+          "invocation": {
+            "byte_length": 10628,
+            "path": "invocation.json",
+            "sha256": "cf574ad757623a05b3dacc852ed9dd569e5b948a7c4a30bd195e96ed4e64e6fa"
+          },
+          "stdout": {
+            "byte_length": 3974,
+            "path": "stdout.log",
+            "sha256": "22d3492ff70b9165f2a4e4e01b18dcdf9dad0fdc00169babbe8ef6759f87b24b"
+          },
+          "stderr": {
+            "byte_length": 0,
+            "path": "stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "wall_s": 0.5372265000041807,
+          "exit_code": 0,
+          "source_commit": "a77abb439405172e6ee2cf677e63efd0ae7a0306"
+        },
+        {
+          "step": "stagesATest13",
+          "archive_relative_path": "sdk2-suite-intervals-a-test-verification-6e8708d9444149f0a71953a4dc34dbe3",
+          "receipt": {
+            "path": "receipt.json",
+            "sha256": "eed144e2f24ee5b1eeaac9bccf3ef249a16ccbb9729603ba381c3108fd8b0965",
+            "byte_length": 1124
+          },
+          "ok": true,
+          "invocation": {
+            "byte_length": 7644,
+            "path": "invocation.json",
+            "sha256": "69d0b674dc1ac6b18f404b76d76a3245877fc6fdd2d32aa122ce46aded33ca35"
+          },
+          "stdout": {
+            "byte_length": 30,
+            "path": "stdout.log",
+            "sha256": "903cea477bcc7b4e757a7591843fbeef4918402e2dc0f180d0ecb7a427404fd6"
+          },
+          "stderr": {
+            "byte_length": 0,
+            "path": "stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "wall_s": 0.4998623999999836,
+          "exit_code": 0,
+          "source_commit": "a77abb439405172e6ee2cf677e63efd0ae7a0306",
+          "tests": 61
+        },
+        {
+          "step": "stagesBTest13",
+          "archive_relative_path": "sdk2-suite-intervals-b-test-verification-a013ed6ce0e4498bb0cd233eb1ca2511",
+          "receipt": {
+            "path": "receipt.json",
+            "sha256": "7fd3e8f35c609bb8550b5f561f4cdfd65e3d7a737f93c9a5ea3002919dd79401",
+            "byte_length": 1124
+          },
+          "ok": true,
+          "invocation": {
+            "byte_length": 8027,
+            "path": "invocation.json",
+            "sha256": "a319b62eb60b60a48da21860e5aacaa45d0e467e5ff089df984ba461d31ef0ef"
+          },
+          "stdout": {
+            "byte_length": 30,
+            "path": "stdout.log",
+            "sha256": "903cea477bcc7b4e757a7591843fbeef4918402e2dc0f180d0ecb7a427404fd6"
+          },
+          "stderr": {
+            "byte_length": 0,
+            "path": "stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "wall_s": 0.4824003999965498,
+          "exit_code": 0,
+          "source_commit": "a77abb439405172e6ee2cf677e63efd0ae7a0306",
+          "tests": 61
+        },
+        {
+          "step": "stagesARead13",
+          "archive_relative_path": "sdk2-suite-intervals-a-read-verification-2bd8851d1b80424e85ec33d769f2a015",
+          "receipt": {
+            "path": "receipt.json",
+            "sha256": "68f57f20e64d8a7d2c0460443c530390219b3403dbf33c8a7885fe4cba73c4a6",
+            "byte_length": 1874
+          },
+          "ok": false,
+          "invocation": {
+            "byte_length": 3063,
+            "path": "invocation.json",
+            "sha256": "62e7464a518a831620d9e59661ac0d1b11f5a6c042a0a3465c991ff5f71dded3"
+          },
+          "stdout": {
+            "byte_length": 0,
+            "path": "stdout.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stderr": {
+            "byte_length": 170,
+            "path": "stderr.log",
+            "sha256": "df7ea7ab5c6ecebd67d44e7d9a0ede392fcf79102c79950c90113a40dd117ab2"
+          },
+          "wall_s": 0.8163022999942768,
+          "exit_code": 1,
+          "source_commit": "a77abb439405172e6ee2cf677e63efd0ae7a0306"
+        },
+        {
+          "step": "stageNamesPlanProof13",
+          "archive_relative_path": "sdk2-suite-selections-declaration-verification-07995e4ec42a4090970f818bf426f07d",
+          "receipt": {
+            "path": "receipt.json",
+            "sha256": "4691b3032beb8ca33575e828dadd8b57a7252ef573ba7fc777016dbb4948954e",
+            "byte_length": 1572
+          },
+          "ok": true,
+          "invocation": {
+            "byte_length": 13096,
+            "path": "invocation.json",
+            "sha256": "92db2b1ee92da682687bbfd9acb2faa3e4eb52fc40e98762cfe567a89de1f97c"
+          },
+          "stdout": {
+            "byte_length": 5090,
+            "path": "stdout.log",
+            "sha256": "d90f137f02b0e9e486e8b323dc2fbe5dc0688b88f3dde36e0dbccad83e8aab37"
+          },
+          "stderr": {
+            "byte_length": 0,
+            "path": "stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "wall_s": 0.4919702000042889,
+          "exit_code": 0,
+          "source_commit": "a77abb439405172e6ee2cf677e63efd0ae7a0306"
+        },
+        {
+          "step": "stageNamesATest13",
+          "archive_relative_path": "sdk2-suite-selections-a-test-verification-9b9df87772cb4c04a344d44d1eb60a0e",
+          "receipt": {
+            "path": "receipt.json",
+            "sha256": "b2de78c4e977b7d3f661e272bbbbed715389f13a53347f61aa7d8fcdd98570d8",
+            "byte_length": 1125
+          },
+          "ok": true,
+          "invocation": {
+            "byte_length": 8873,
+            "path": "invocation.json",
+            "sha256": "89ee7826318288491ff4c4e10163e96c5127c09bbb1fb63363df9b4ad4d863da"
+          },
+          "stdout": {
+            "byte_length": 30,
+            "path": "stdout.log",
+            "sha256": "a4a44ecf3bf58b21af4a0dbad2132d0a4274765a180b725c75f18b58318b2427"
+          },
+          "stderr": {
+            "byte_length": 0,
+            "path": "stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "wall_s": 0.4691811999946367,
+          "exit_code": 0,
+          "source_commit": "a77abb439405172e6ee2cf677e63efd0ae7a0306",
+          "tests": 71
+        },
+        {
+          "step": "stageNamesBTest13",
+          "archive_relative_path": "sdk2-suite-selections-b-test-verification-df9265fc697c4f2e95bab7d2ff628de5",
+          "receipt": {
+            "path": "receipt.json",
+            "sha256": "f42d0cad963f8619a22955a7bed9645748b8e8c8a5742d4f4b16d4d680c988a6",
+            "byte_length": 1125
+          },
+          "ok": true,
+          "invocation": {
+            "byte_length": 9257,
+            "path": "invocation.json",
+            "sha256": "04adbf7d1ccd9c2589c800494d82e5ffdb61cbc05ccf6608a1de66eeb7ddaaed"
+          },
+          "stdout": {
+            "byte_length": 30,
+            "path": "stdout.log",
+            "sha256": "a4a44ecf3bf58b21af4a0dbad2132d0a4274765a180b725c75f18b58318b2427"
+          },
+          "stderr": {
+            "byte_length": 0,
+            "path": "stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "wall_s": 0.4533452999894507,
+          "exit_code": 0,
+          "source_commit": "a77abb439405172e6ee2cf677e63efd0ae7a0306",
+          "tests": 71
+        },
+        {
+          "step": "stageNamesARead13",
+          "archive_relative_path": "sdk2-suite-selections-a-read-verification-e282c21640414b6b876db05cf9bd2d74",
+          "receipt": {
+            "path": "receipt.json",
+            "sha256": "05d69430738554e690c630f261e7fa44b7092f6211305a3e892b157b96c60eef",
+            "byte_length": 1875
+          },
+          "ok": false,
+          "invocation": {
+            "byte_length": 3066,
+            "path": "invocation.json",
+            "sha256": "d27d8bfaf12861744fec22d87a8d4ad58223f8b24f9b2114f9ce68640f029975"
+          },
+          "stdout": {
+            "byte_length": 0,
+            "path": "stdout.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stderr": {
+            "byte_length": 167,
+            "path": "stderr.log",
+            "sha256": "85f5fab06191d4bdb30d02dc1a597e4ce5cacae828055c2011f436f1bcaa9aaa"
+          },
+          "wall_s": 2.578378000005614,
+          "exit_code": 1,
+          "source_commit": "a77abb439405172e6ee2cf677e63efd0ae7a0306"
+        },
+        {
+          "step": "gateNamesPlanProof13",
+          "archive_relative_path": "sdk2-suite-families-declaration-verification-8de53cca6a394698aac6f83e1ebe7e48",
+          "receipt": {
+            "path": "receipt.json",
+            "sha256": "fb264543a9fa265ebb727cc3623a7f25098285e7bfd845dfaa85a24a1d1b6e93",
+            "byte_length": 1572
+          },
+          "ok": true,
+          "invocation": {
+            "byte_length": 15305,
+            "path": "invocation.json",
+            "sha256": "241931695022416564450215ad4d0df964d894482401f781aca6424223e033f0"
+          },
+          "stdout": {
+            "byte_length": 6093,
+            "path": "stdout.log",
+            "sha256": "7f531ae91151d8e3cd30d2d35df30aa6d8ef96f81e735f4d79125e05a02ddf33"
+          },
+          "stderr": {
+            "byte_length": 0,
+            "path": "stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "wall_s": 0.5157935000024736,
+          "exit_code": 0,
+          "source_commit": "a77abb439405172e6ee2cf677e63efd0ae7a0306"
+        },
+        {
+          "step": "gateNamesATest13",
+          "archive_relative_path": "sdk2-suite-families-a-test-verification-7e3463c0e202415090094305c493629d",
+          "receipt": {
+            "path": "receipt.json",
+            "sha256": "d3d1dbf0bd8e7ce518e9c5b6d388f6194630c99326d8f8009c0dd4be24d6fa43",
+            "byte_length": 1125
+          },
+          "ok": true,
+          "invocation": {
+            "byte_length": 10195,
+            "path": "invocation.json",
+            "sha256": "197f7f9dd333965e02e1459b22ab5b54f214f6274f3ce2d90d36024e94d1730b"
+          },
+          "stdout": {
+            "byte_length": 30,
+            "path": "stdout.log",
+            "sha256": "1b1304664cd05da45f9b6bc53f86c6f57fb5badf759908172180d33227255f36"
+          },
+          "stderr": {
+            "byte_length": 0,
+            "path": "stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "wall_s": 0.48226059999433346,
+          "exit_code": 0,
+          "source_commit": "a77abb439405172e6ee2cf677e63efd0ae7a0306",
+          "tests": 92
+        },
+        {
+          "step": "gateNamesBTest13",
+          "archive_relative_path": "sdk2-suite-families-b-test-verification-5f48ecc285564e6dba8e533fdf580bd4",
+          "receipt": {
+            "path": "receipt.json",
+            "sha256": "af0dad9415a818f89632af19097389c6ba6cb2c674f97d6e3d42e801b086c576",
+            "byte_length": 1124
+          },
+          "ok": true,
+          "invocation": {
+            "byte_length": 10574,
+            "path": "invocation.json",
+            "sha256": "cae446fe0eb7c0cde2b374cbc67912179b655018dabfa60d4b0b055aee8ec17a"
+          },
+          "stdout": {
+            "byte_length": 30,
+            "path": "stdout.log",
+            "sha256": "1b1304664cd05da45f9b6bc53f86c6f57fb5badf759908172180d33227255f36"
+          },
+          "stderr": {
+            "byte_length": 0,
+            "path": "stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "wall_s": 0.4830069000017829,
+          "exit_code": 0,
+          "source_commit": "a77abb439405172e6ee2cf677e63efd0ae7a0306",
+          "tests": 92
+        },
+        {
+          "step": "gateNamesARead13",
+          "archive_relative_path": "sdk2-suite-families-a-read-verification-6ee4ca39871d43efb54c47b7c041ee72",
+          "receipt": {
+            "path": "receipt.json",
+            "sha256": "07a11c8aa837eecfde07adbe0fa42a5c393d689407df933b44183f83d6eaceaf",
+            "byte_length": 1871
+          },
+          "ok": true,
+          "invocation": {
+            "byte_length": 3060,
+            "path": "invocation.json",
+            "sha256": "335d55c022937807dd51c0408a321f811d80e24272657ceb689b7ad6fa529c2a"
+          },
+          "stdout": {
+            "byte_length": 34153,
+            "path": "stdout.log",
+            "sha256": "b32732468a39078543e1eb160fd769a037ccce262de61dda5f36409e399e5993"
+          },
+          "stderr": {
+            "byte_length": 0,
+            "path": "stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "wall_s": 3.65873909999209,
+          "exit_code": 0,
+          "source_commit": "a77abb439405172e6ee2cf677e63efd0ae7a0306",
+          "tests": 92
+        },
+        {
+          "step": "gateNamesBRead13",
+          "archive_relative_path": "sdk2-suite-families-b-read-verification-31516679e2b74cc3ade5ef06302f3bff",
+          "receipt": {
+            "path": "receipt.json",
+            "sha256": "91044de92b73978bfd9d52f983c691822cf0e856c1e5ec0c8249067d11243c1e",
+            "byte_length": 1873
+          },
+          "ok": true,
+          "invocation": {
+            "byte_length": 3060,
+            "path": "invocation.json",
+            "sha256": "e3659264616ff855ae0b9d3070d69d57f86ae91452ea66ddc675656f9c4acedd"
+          },
+          "stdout": {
+            "byte_length": 34153,
+            "path": "stdout.log",
+            "sha256": "885ddc001206e83a9ac362df3fd6c2487c06ee978f4632a08b6df6d37d17991e"
+          },
+          "stderr": {
+            "byte_length": 0,
+            "path": "stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "wall_s": 0.9856581000058213,
+          "exit_code": 0,
+          "source_commit": "a77abb439405172e6ee2cf677e63efd0ae7a0306",
+          "tests": 92
+        },
+        {
+          "step": "gateNamesMatched13",
+          "archive_relative_path": "sdk2-suite-families-matched-verification-19ef2080a332458999815587f8ef99e4",
+          "receipt": {
+            "path": "receipt.json",
+            "sha256": "97749a7d1f4b76783d5030b0d9538481e87d514365c0d71a86f7b7cab3c12c4a",
+            "byte_length": 1717
+          },
+          "ok": true,
+          "invocation": {
+            "byte_length": 5658,
+            "path": "invocation.json",
+            "sha256": "91a9ec15a5ad82248e6654bf18efbc45c7231fcee18a2820b739cefc959b56df"
+          },
+          "stdout": {
+            "byte_length": 9020,
+            "path": "stdout.log",
+            "sha256": "f59b326ee744d00d0ab1d7c7c63a97810f570cabd2571fe4d5b394f1778a783e"
+          },
+          "stderr": {
+            "byte_length": 0,
+            "path": "stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "wall_s": 0.7015156999987084,
+          "exit_code": 0,
+          "source_commit": "a77abb439405172e6ee2cf677e63efd0ae7a0306",
+          "tests": 92
+        }
+      ],
+      "failed": [
+        "stagesARead13",
+        "stageNamesARead13"
+      ],
+      "diagnosis": [
+        "Ignored declared qualified selectors",
+        "Assumed one containment suite across CPU and Warp"
+      ],
+      "result": {
+        "schema_version": "locolemotion_suite_intervals_v3",
+        "matched": true,
+        "tests": 92,
+        "digest": "2bf3f65ef2991f00f108b8fff5648221830f83f623ba75906aec41f087ee26ae",
+        "timed": {
+          "owners": 4,
+          "owner_us": 2118250000,
+          "suites": 122,
+          "modules": 45,
+          "runner_us": 469460000,
+          "cleanup_us": 78000,
+          "largest": "test_portable_batch",
+          "largest_runner_us": 94871000,
+          "runner_by_module": {
+            "test_actuation_measurement": 50000,
+            "test_gpu_quadruped_probe": 3453000,
+            "test_portable_search": 35855000,
+            "test_portable_batch": 94871000,
+            "test_gpu_batch_execution": 22686000,
+            "test_gpu_repertoire_v2": 28781000,
+            "test_freeze_retrieval_corpus_v2": 10706000,
+            "test_flat_retrieval": 16412000,
+            "test_motor_effectiveness_task": 3780000,
+            "test_gpu_motor_effectiveness": 30841000,
+            "test_motor_batch_diagnostic": 14768000,
+            "test_cpu_motor_challenge": 9649000,
+            "adaptation_provider.test_conformance": 913000,
+            "test_showcase.Construction.test_real_job_owner_reaps_leaf_and_descendant": 338000,
+            "test_contained_stage_owner_v2": 10450000,
+            "test_creature_batch": 14466000,
+            "test_creature_native": 6909000,
+            "test_creature_righting": 29653000,
+            "test_creature_righting_sequence": 92344000,
+            "test_creature_trajectory_search": 3632000,
+            "test_creature_contact_reactions": 4004000,
+            "test_coupled_contact_response": 493000,
+            "test_actuation_recovery_mechanics": 930000,
+            "test_check_coupled_contact_response": 2000,
+            "test_coupled_actuator_response": 63000,
+            "test_creature_response_actuator": 1923000,
+            "test_creature_response_search": 2493000,
+            "test_creature_joint_braking": 4214000,
+            "test_creature_response_constraints": 511000,
+            "test_creature_restoring_search": 1371000,
+            "test_creature_restoring_selector": 544000,
+            "test_creature_control_points": 383000,
+            "test_creature_point_history": 73000,
+            "test_creature_archive_location": 4000,
+            "test_creature_drive_delay": 2458000,
+            "test_creature_drive_support": 2790000,
+            "test_creature_drive_release": 8913000,
+            "test_creature_command_packet": 18000,
+            "test_creature_host_numbers": 71000,
+            "test_creature_cap_contract": 5000,
+            "test_creature_command_route": 3863000,
+            "test_creature_host_targets": 8000,
+            "test_creature_feedback": 2757000,
+            "test_creature_feedback_protocol": 994000,
+            "test_creature_feedback_cpu": 18000
+          },
+          "envelope_us": 591607000,
+          "unallocated_us": 122069000,
+          "upper_us": 122269000,
+          "cap_fraction": 0.05772170423698808,
+          "reject": true,
+          "pick": "surrounding_interval",
+          "outside_by_module": {
+            "test_actuation_measurement": [
+              1356000,
+              0
+            ],
+            "test_gpu_quadruped_probe": [
+              2688000,
+              0
+            ],
+            "test_portable_search": [
+              4691000,
+              15000
+            ],
+            "test_portable_batch": [
+              2815000,
+              0
+            ],
+            "test_gpu_batch_execution": [
+              4033000,
+              0
+            ],
+            "test_gpu_repertoire_v2": [
+              4423000,
+              0
+            ],
+            "test_freeze_retrieval_corpus_v2": [
+              2872000,
+              0
+            ],
+            "test_flat_retrieval": [
+              2714000,
+              0
+            ],
+            "test_motor_effectiveness_task": [
+              3843000,
+              0
+            ],
+            "test_gpu_motor_effectiveness": [
+              2534000,
+              0
+            ],
+            "test_motor_batch_diagnostic": [
+              4075000,
+              0
+            ],
+            "test_cpu_motor_challenge": [
+              3947000,
+              0
+            ],
+            "adaptation_provider.test_conformance": [
+              1523000,
+              0
+            ],
+            "test_showcase.Construction.test_real_job_owner_reaps_leaf_and_descendant": [
+              1772000,
+              16000
+            ],
+            "test_contained_stage_owner_v2": [
+              1643000,
+              0
+            ],
+            "test_creature_batch": [
+              2643000,
+              31000
+            ],
+            "test_creature_native": [
+              3982000,
+              0
+            ],
+            "test_creature_righting": [
+              4955000,
+              0
+            ],
+            "test_creature_righting_sequence": [
+              3735000,
+              0
+            ],
+            "test_creature_trajectory_search": [
+              3571000,
+              0
+            ],
+            "test_creature_contact_reactions": [
+              1949000,
+              0
+            ],
+            "test_coupled_contact_response": [
+              882000,
+              0
+            ],
+            "test_actuation_recovery_mechanics": [
+              898000,
+              0
+            ],
+            "test_check_coupled_contact_response": [
+              670000,
+              0
+            ],
+            "test_coupled_actuator_response": [
+              1265000,
+              0
+            ],
+            "test_creature_response_actuator": [
+              3702000,
+              0
+            ],
+            "test_creature_response_search": [
+              2007000,
+              0
+            ],
+            "test_creature_joint_braking": [
+              5302000,
+              0
+            ],
+            "test_creature_response_constraints": [
+              1802000,
+              0
+            ],
+            "test_creature_restoring_search": [
+              3458000,
+              0
+            ],
+            "test_creature_restoring_selector": [
+              3300000,
+              0
+            ],
+            "test_creature_control_points": [
+              3413000,
+              0
+            ],
+            "test_creature_point_history": [
+              3255000,
+              0
+            ],
+            "test_creature_archive_location": [
+              1184000,
+              16000
+            ],
+            "test_creature_drive_delay": [
+              3245000,
+              0
+            ],
+            "test_creature_drive_support": [
+              3367000,
+              0
+            ],
+            "test_creature_drive_release": [
+              3478000,
+              0
+            ],
+            "test_creature_command_packet": [
+              1247000,
+              0
+            ],
+            "test_creature_host_numbers": [
+              1257000,
+              0
+            ],
+            "test_creature_cap_contract": [
+              1167000,
+              0
+            ],
+            "test_creature_command_route": [
+              1341000,
+              0
+            ],
+            "test_creature_host_targets": [
+              835000,
+              0
+            ],
+            "test_creature_feedback": [
+              3181000,
+              0
+            ],
+            "test_creature_feedback_protocol": [
+              2849000,
+              0
+            ],
+            "test_creature_feedback_cpu": [
+              3278000,
+              0
+            ]
+          }
+        },
+        "partial": {
+          "owners": 12,
+          "owner_us": 5350108000,
+          "suites": 302,
+          "modules": 36,
+          "runner_us": 1054064000,
+          "cleanup_us": 204000,
+          "largest": "test_portable_batch",
+          "largest_runner_us": 270738000,
+          "runner_by_module": {
+            "test_actuation_measurement": 146000,
+            "test_gpu_quadruped_probe": 10154000,
+            "test_portable_search": 103103000,
+            "test_portable_batch": 270738000,
+            "test_gpu_batch_execution": 66900000,
+            "test_motor_effectiveness_task": 11287000,
+            "test_gpu_motor_effectiveness": 93815000,
+            "test_contained_stage_owner_v2": 32594000,
+            "test_contact_sequence_containment_v2": 951000,
+            "adaptation_provider.test_conformance": 2728000,
+            "test_creature_batch": 40979000,
+            "test_creature_native": 39494000,
+            "test_creature_readback": 78119000,
+            "test_creature_contact_reactions": 24359000,
+            "test_creature_comparison": 11014000,
+            "test_creature_gait_action": 1701000,
+            "test_creature_gait_map": 47000,
+            "test_creature_gait_schedule": 49000,
+            "test_creature_gait_transfer": 263000,
+            "test_creature_gait_pairing": 290000,
+            "test_creature_first_stance": 6354000,
+            "test_creature_post_worker": 133000,
+            "test_creature_pulse_return": 21384000,
+            "test_creature_grounded_action": 12089000,
+            "test_creature_knee_phase": 11029000,
+            "test_creature_knee_transfer": 1379000,
+            "test_creature_righting": 146462000,
+            "test_creature_stand": 85000,
+            "test_creature_spread": 6540000,
+            "test_creature_gate_schedule": 61000,
+            "test_creature_distal_loading": 3532000,
+            "test_creature_capture_projection": 32167000,
+            "test_creature_loaded_repeat": 17008000,
+            "test_creature_loaded_hold": 2642000,
+            "test_creature_loaded_reach": 2496000,
+            "test_creature_reaction_timing": 1972000
+          }
+        },
+        "rank": [
+          [
+            "test_portable_batch",
+            365609000
+          ],
+          [
+            "test_creature_righting",
+            176115000
+          ],
+          [
+            "test_portable_search",
+            138958000
+          ],
+          [
+            "test_gpu_motor_effectiveness",
+            124656000
+          ],
+          [
+            "test_creature_righting_sequence",
+            92344000
+          ],
+          [
+            "test_gpu_batch_execution",
+            89586000
+          ],
+          [
+            "test_creature_readback",
+            78119000
+          ],
+          [
+            "test_creature_batch",
+            55445000
+          ],
+          [
+            "test_creature_native",
+            46403000
+          ],
+          [
+            "test_contained_stage_owner_v2",
+            43044000
+          ],
+          [
+            "test_creature_capture_projection",
+            32167000
+          ],
+          [
+            "test_gpu_repertoire_v2",
+            28781000
+          ],
+          [
+            "test_creature_contact_reactions",
+            28363000
+          ],
+          [
+            "test_creature_pulse_return",
+            21384000
+          ],
+          [
+            "test_creature_loaded_repeat",
+            17008000
+          ],
+          [
+            "test_flat_retrieval",
+            16412000
+          ],
+          [
+            "test_motor_effectiveness_task",
+            15067000
+          ],
+          [
+            "test_motor_batch_diagnostic",
+            14768000
+          ],
+          [
+            "test_gpu_quadruped_probe",
+            13607000
+          ],
+          [
+            "test_creature_grounded_action",
+            12089000
+          ],
+          [
+            "test_creature_knee_phase",
+            11029000
+          ],
+          [
+            "test_creature_comparison",
+            11014000
+          ],
+          [
+            "test_freeze_retrieval_corpus_v2",
+            10706000
+          ],
+          [
+            "test_cpu_motor_challenge",
+            9649000
+          ],
+          [
+            "test_creature_drive_release",
+            8913000
+          ],
+          [
+            "test_creature_spread",
+            6540000
+          ],
+          [
+            "test_creature_first_stance",
+            6354000
+          ],
+          [
+            "test_creature_joint_braking",
+            4214000
+          ],
+          [
+            "test_creature_command_route",
+            3863000
+          ],
+          [
+            "adaptation_provider.test_conformance",
+            3641000
+          ],
+          [
+            "test_creature_trajectory_search",
+            3632000
+          ],
+          [
+            "test_creature_distal_loading",
+            3532000
+          ],
+          [
+            "test_creature_drive_support",
+            2790000
+          ],
+          [
+            "test_creature_feedback",
+            2757000
+          ],
+          [
+            "test_creature_loaded_hold",
+            2642000
+          ],
+          [
+            "test_creature_loaded_reach",
+            2496000
+          ],
+          [
+            "test_creature_response_search",
+            2493000
+          ],
+          [
+            "test_creature_drive_delay",
+            2458000
+          ],
+          [
+            "test_creature_reaction_timing",
+            1972000
+          ],
+          [
+            "test_creature_response_actuator",
+            1923000
+          ],
+          [
+            "test_creature_gait_action",
+            1701000
+          ],
+          [
+            "test_creature_knee_transfer",
+            1379000
+          ],
+          [
+            "test_creature_restoring_search",
+            1371000
+          ],
+          [
+            "test_creature_feedback_protocol",
+            994000
+          ],
+          [
+            "test_contact_sequence_containment_v2",
+            951000
+          ],
+          [
+            "test_actuation_recovery_mechanics",
+            930000
+          ],
+          [
+            "test_creature_restoring_selector",
+            544000
+          ],
+          [
+            "test_creature_response_constraints",
+            511000
+          ],
+          [
+            "test_coupled_contact_response",
+            493000
+          ],
+          [
+            "test_creature_control_points",
+            383000
+          ],
+          [
+            "test_showcase.Construction.test_real_job_owner_reaps_leaf_and_descendant",
+            338000
+          ],
+          [
+            "test_creature_gait_pairing",
+            290000
+          ],
+          [
+            "test_creature_gait_transfer",
+            263000
+          ],
+          [
+            "test_actuation_measurement",
+            196000
+          ],
+          [
+            "test_creature_post_worker",
+            133000
+          ],
+          [
+            "test_creature_stand",
+            85000
+          ],
+          [
+            "test_creature_point_history",
+            73000
+          ],
+          [
+            "test_creature_host_numbers",
+            71000
+          ],
+          [
+            "test_coupled_actuator_response",
+            63000
+          ],
+          [
+            "test_creature_gate_schedule",
+            61000
+          ],
+          [
+            "test_creature_gait_schedule",
+            49000
+          ],
+          [
+            "test_creature_gait_map",
+            47000
+          ],
+          [
+            "test_creature_command_packet",
+            18000
+          ],
+          [
+            "test_creature_feedback_cpu",
+            18000
+          ],
+          [
+            "test_creature_host_targets",
+            8000
+          ],
+          [
+            "test_creature_cap_contract",
+            5000
+          ],
+          [
+            "test_creature_archive_location",
+            4000
+          ],
+          [
+            "test_check_coupled_contact_response",
+            2000
+          ]
+        ],
+        "worlds": 0,
+        "solver_steps": 0
+      }
+    }
+  },
+  "status": "outside_test_budget_limited",
+  "interpretation": "Two reductions stopped on incompatible naming assumptions. Both replacements recognized the actual suites, including the two containment variants. The measured difference outside test time is an upper bound on removable work. It cannot justify dropping tests.",
+  "next_gate": "Keep all controls. Time the expensive modules themselves before changing their execution.",
+  "all_attempts_retained": true
+}

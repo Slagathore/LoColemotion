@@ -1,0 +1,132 @@
+{
+  "schema_version": "locolemotion_jolt_effort_design_v1",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "3e",
+    "authority_mode": "development_discovery",
+    "question_class": "finite decision"
+  },
+  "parents": [
+    [
+      "sdk2-feedback-walk-route-v5-verification-9872ee34c3204409a9ad496e43a82146",
+      "38a99a9aef4e118cc318a17fac2e82c20158f2d3c1f17460fceaa7fe5a1da912"
+    ],
+    [
+      "sdk2-feedback-walk-v5-verification-c072d999b46345feb12cdda473e0b012",
+      "298030e4b22de7912490ef716a6177c248f990e4f588cff28d0e9055ffe47344"
+    ],
+    [
+      "sdk2-jolt-onset-matched-verification-e4b2e08946b7451b8ccd50595771c2ae",
+      "82a252f4c7c76786fc01aba1df8365623ff516d20a3db963d89cd3db7653810e"
+    ],
+    [
+      "sdk2-jolt-effort-matched-verification-4528684bfc9041ff9dc5a56d4c0260a9",
+      "d6e151f0310cddac3da49e689980c29c5f7192bc53013b785a77fe40d25e7e5d"
+    ],
+    [
+      "sdk2-jolt-hunk-context-matched-verification-18ea6bbd15ae48b1a895389b4295840b",
+      "95864a2d4819c43c98f41b26bdb199783e3118534248dfcca23fed2a970dbb84"
+    ],
+    [
+      "sdk2-jolt-runtime-matched-verification-0d3ff0d23b2d4ebc874d4347ec49375a",
+      "678b353432be772308bc2fc3288f0e257622d317bedd19f2f2f6998b60f5b636"
+    ]
+  ],
+  "question": "Can a pinned instrumented Jolt build give a complete per-motor effort history on the same two bodies and two profiles as the stock host? Does the feedback shortlist then intersect on CPU MuJoCo, Rapier and this Jolt build without changing an actuator limit or eligibility rule?",
+  "basis": "On the full v5 panel the stock Jolt host returned every consumed target. Its applied effort was unknown on all four starts. A boundary failure on the first baseline was separate. The registered custom builds have a per-step motor impulse field. The optimized one has both source and binary pins. A binary marker alone cannot prove a usable reading.",
+  "comparison": "Use fresh v5-order CPU MuJoCo, Rapier and stock Jolt starts and a disjoint set of four optimized Jolt starts with identical descriptors, seed, initial state requests and controller. Keep each fresh five-substep or one-step callback. Use the identical controller DLL and identical feedback replies for identical inputs. Preserve summaries per host and both intersections separately. Compare the two Jolt streams before any substitution, retaining the first differing observation, contact, motion, command, parameter and result with its tick. Do not transfer impulse readings between binaries, even for identical traces.",
+  "population": "Only the exposed development pair qsdk_r05_generated_s169 and route_shape_b, baseline and joint_population_27. No new selection, fitting, unknown-body claim or held-out draw.",
+  "runtime": "Use only the optimized Godot 4.7 runtime with the two specified image pins and the v5 stock pair on the same upstream revision. Check both identities and the motor API independently in fresh, contained, headless zero-world probes before either physical role. No substitution on failure. Keep the normal build on its original script path. No shader or telemetry cache reuse.",
+  "binaries": [
+    {
+      "path": "explorer-studio-optimized-godot-build-20261003-01/godot.windows.editor.dev.x86_64.stsp_ced57575.exe",
+      "sha256": "caf58a3c09a918be7328072a7c73b6d7b14642c01f643c5bc52a1dfbc9c39e97",
+      "byte_length": 148221440,
+      "role": "recovery_engine"
+    },
+    {
+      "path": "explorer-studio-optimized-godot-build-20261003-01/godot.windows.editor.dev.x86_64.stsp_ced57575.console.exe",
+      "sha256": "679cb73f4cf9c5658933753b9c13e0e72b0853fb0b9a152f38c29853ea6e05b8",
+      "byte_length": 292864,
+      "role": "recovery_console"
+    }
+  ],
+  "sensor": "Before command zero there is no sample. At each subsequent physics callback, including the terminal callback, record all eight active-step hinge motor dictionaries in the pinned joint order. Require schema v2, current matching positive capture and read step indices shared by all motors and increasing by one, strictly successive solver sequences, velocity mode, exact binary32 solver period, and the binary32 negative of the last dispatched Godot target including signed zero. Bind the complete previous consumed reply, hinge ordinal, controller sample and step exactly. Require finite signed motor lambda distinct from limit, contact and aggregate impulses. Recompute the symmetric binary32 torque limits from the authorized inward impulse and the engine clock. Check the exact native per-step product and the original descriptor bound on every sample. Only a nonzero solved motor impulse may satisfy the existing nonzero-force step. Retain the work fields separately. Never infer impulse from velocity or capacity.",
+  "controls": "Keep all v5 acceptance rules, tests, copy brackets, point identities, original calibration, failure classes, complete unassisted horizon, fallback and miss criteria. Reject wrong build, wrong mode, wrong cap or sign, stale, missing, doubled, crossed, late, reordered or nonfinite observations, changed impulse, wrong reply or full-order violations. Cover a zero motor trace, a nonzero trace, mixed signs, a cap hit and an overrun. Challenge both stock and instrumented paths and retain original and replayed per-cell ledgers. Only the instrumented path accepts a complete v2 motor witness. Never claim stock effort. Include a fixture that would falsely turn an earlier failure into a pass.",
+  "budget": "Use one operation owner at a time, existing job containment, storage preflight, 900 seconds per worker, strict fresh single-use starts. Each role includes exactly 16 requested starts across the two Jolt builds and two other engines. Pilot of 33 decisions each (528 total, 1056 native steps), main of 1440 each (23040 total, 46080 native steps). No physical repeats or additional starts. Preserve entire capture. Use serial replay unless an independently verified timing comparison qualifies splitting and a fresh exact serial and split pilot agrees.",
+  "rule": "Require every gate, exact source and runtime, a complete independent pilot reconstruction and cleanup before main on the unchanged pushed freeze. A complete measured panel requires eight valid readings on each of 33 or 1440 steps of each instrumented start. Grade every scientific miss with unchanged thresholds. A lead requires the same body and profile independently eligible on all three fresh CPU, Rapier and instrumented Jolt starts. Keep stock and instrumented development evidence separate. No equivalence, speed, robustness, generalization or production authority. Report per-body failures, eligible counts, intersections and first disagreements, including earlier stock failures and all unknowns.",
+  "stop": "Retain all invalids and unstarted cases. A missing trace, unverified identity, drift, invalid cleanup, non-delivery or unavailable capacity blocks dependent execution. Stop on measurement failure and isolate the first error before proposing a new comparison. On agreement prioritize the earliest loss on any non-intersecting case before adding bodies. No new challenge, promotion or release claim.",
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "training_data_authority": false,
+  "physical_acceptance_authority": false,
+  "release_authority": false,
+  "challenge_execution_authority": false,
+  "source": "a77abb439405172e6ee2cf677e63efd0ae7a0306",
+  "component": "dfe9b323e9ea9c2b6ddd6d37bd2627223165d56b802a0cfb3f87a8e1e885b3ce",
+  "prospective_record": {
+    "archive_relative_path": "sdk2-jolt-motor-panel-declaration-verification-fa2360fde9794bc793d1a73d9f79ec44",
+    "receipt": {
+      "path": "receipt.json",
+      "sha256": "bd1b317dd387c743f0129db2655720bd21f43733076f2bd4a4946a8b5d36bbe6",
+      "byte_length": 1855
+    },
+    "ok": true,
+    "invocation": {
+      "byte_length": 17348,
+      "path": "invocation.json",
+      "sha256": "c7ee062189e3f6271ebfdbff471a05ca193e1d4446137c653bc8b085521316c8"
+    },
+    "stdout": {
+      "byte_length": 7210,
+      "path": "stdout.log",
+      "sha256": "2059d31c9b04c9ea7c29fd72c95558709c87f9ab772422d84b42af19a550de3a"
+    },
+    "stderr": {
+      "byte_length": 0,
+      "path": "stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "wall_s": 0.5630648999940604,
+    "exit_code": 0,
+    "source_commit": "a77abb439405172e6ee2cf677e63efd0ae7a0306"
+  },
+  "predecessor": "a77abb439405172e6ee2cf677e63efd0ae7a0306",
+  "antecedents": [
+    {
+      "path": "sdk/discovery/creature_comparison_component_v12.json",
+      "sha256": "dfe9b323e9ea9c2b6ddd6d37bd2627223165d56b802a0cfb3f87a8e1e885b3ce",
+      "byte_length": 432772
+    },
+    {
+      "path": "sdk/discovery/creature_feedback_result_v5.json",
+      "sha256": "48568f3d5f267a2d6134b2bddf6bb9d7baaf18ab1de1d3573c7269ad8656eed6",
+      "byte_length": 75902
+    },
+    {
+      "path": "sdk/discovery/creature_feedback_copy_clock_result_v1.json",
+      "sha256": "f1adc174e306d4b9a265c5c9dc1e145ef63684da2fc11ed9682eb8f49d83895b",
+      "byte_length": 12705
+    },
+    {
+      "path": "sdk/discovery/creature_jolt_measurement_result_v1.json",
+      "sha256": "47ef1681caf4d7572c94aa10b91bbf4857866f51d01f03159e33565e5557b0a8",
+      "byte_length": 66686
+    },
+    {
+      "path": "sdk/discovery/creature_feedback_replay_cost_result_v1.json",
+      "sha256": "f2ade62d7f8166c73664073d8a0efc3f430f18954be93ed68a66943b2fb10022",
+      "byte_length": 47298
+    },
+    {
+      "path": "sdk/discovery/creature_feedback_v5.json",
+      "sha256": "8ac80a86ba4c7b34857af88c6475d3138e95dcb5c194280680df03c1484ff879",
+      "byte_length": 440859
+    },
+    {
+      "path": "sdk/explorer/studio/optimized_godot_build_v1.json",
+      "sha256": "d78f7696d41db847880c59cfa494b936c73b9bb96a57146843ebc2d79e3091f9",
+      "byte_length": 12350
+    }
+  ]
+}

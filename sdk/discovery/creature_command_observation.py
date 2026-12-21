@@ -229,6 +229,10 @@ def native_rapier(m,packet,mark,count=8):
 
 def native_godot(m,packet,mark,count=8):
     from creature_host_numbers import VERSION
+    if "jolt_meter" in packet:
+        from creature_jolt_measurement import VERSION as measured_version, measured
+        require(measured(packet), "Unexpected Jolt instrument")
+        VERSION = measured_version
     require(m["version"]==VERSION and m["backend"],"Godot runtime identity")
     mark(m["gravity"]==9.8,"settings",0)
     spec=packet["morphology"]["morphology_spec"]

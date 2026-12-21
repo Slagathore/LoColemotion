@@ -226,9 +226,14 @@ def matches_gate(r):
     )
 
 
-def inputs(plan, run):
+def inputs(plan, run, successor=None):
     archive_location(ARCHIVE)
-    validate_plan(plan)
+    if successor is None:
+        validate_plan(plan)
+        component, field, path = COMPONENT, "feedback", PLAN
+    else:
+        successor.validate_plan(plan)
+        component, field, path = successor.COMPONENT, successor.FIELD, successor.PLAN
     require(
         Path.cwd() == ROOT == Path(git("rev-parse", "--show-toplevel"))
         and git("config", "core.hooksPath") == ".githooks"
@@ -245,7 +250,7 @@ def inputs(plan, run):
             not git("status", "--short")
             and git("branch", "--show-current") == "main"
             and git("rev-parse", "HEAD^") == plan["source_parent_commit"]
-            and checked(ROOT, load(COMPONENT)["feedback"]) == PLAN.resolve(),
+            and checked(ROOT, load(component)[field]) == path.resolve(),
             "Route requires the original clean publication",
         )
     else:
@@ -304,7 +309,13 @@ def evidence_files(folder, receipt):
         checked(folder, dict(path=path, byte_length=ref["bytes"], sha256=ref["sha256"]))
 
 
-def linked_route(plan, rev, review):
+def linked_route(plan, rev, review, successor=None):
+    if successor is None:
+        check_gate, roster, path = matches_gate, keys(), PLAN
+        reader = D / "check_creature_feedback.py"
+    else:
+        check_gate, roster, path = successor.matches_gate, successor.keys(), successor.PLAN
+        reader = successor.READER
     require(
         review
         and Path(review).name == review
@@ -325,7 +336,7 @@ def linked_route(plan, rev, review):
     proof = load(check / "receipt.json")
     gate = load(source / "gate-receipt.json")
     claim = load(source / "consumed.json")
-    matches_gate(gate)
+    check_gate(gate)
     require(
         proof["ok"] is True
         and proof["source_and_input_receipts_unchanged"] is True
@@ -339,7 +350,7 @@ def linked_route(plan, rev, review):
         and owner["declaration_sha256"]
         == claim["declaration_sha256"]
         == gate["declaration_sha256"]
-        == sha(PLAN)
+        == sha(path)
         and owner["source_commit"]
         == proof["source_commit"]
         == claim["source_commit"]
@@ -351,8 +362,8 @@ def linked_route(plan, rev, review):
         == source.name
         and claim["gate_receipt_sha256"] == sha(source / "gate-receipt.json")
         and claim["packets"] == gate["packets"] == owner["packets"]
-        and owner["started_cells"] == list(keys())
-        and len(owner["claimed_worlds"]) == 12
+        and owner["started_cells"] == list(roster)
+        and sorted(owner["claimed_worlds"]) == sorted("motion-" + k for k in roster)
         and owner["result"]["all_delivered"] is True
         and owner["result"]["observed_before_response"] is False,
         "Incomplete feedback route",
@@ -361,9 +372,9 @@ def linked_route(plan, rev, review):
         checked(check, proof[name])
     request = load(check / "invocation.json")
     require(
-        request["program"] == (D / "check_creature_feedback.py").read_text(encoding="utf8")
+        request["program"] == reader.read_text(encoding="utf8")
         and request["executable_sha256"] == sha(Path(sys.executable))
-        and request["additional_bindings"] == dict(attempt_id=source.name, route=True, plan=sha(PLAN)),
+        and request["additional_bindings"] == dict(attempt_id=source.name, route=True, plan=sha(path)),
         "Crossed feedback verifier",
     )
     data = load(check / "stdout.log")
@@ -373,8 +384,8 @@ def linked_route(plan, rev, review):
         and data["success"] is True
         and data["source_commit"] == rev
         and data["archive_relative_path"] == source.name
-        and data["worlds"] == 12
-        and data["controls"] == 396
+        and data["worlds"] == len(roster)
+        and data["controls"] == 33 * len(roster)
         and data["decision"] == owner["result"],
         "Unverified feedback route",
     )

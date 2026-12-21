@@ -70,9 +70,10 @@ def marker(folder, role, kind):
     if "rapier_parry" in role:
         assert "test result: ok. 1 passed; 0 failed" in raw
     if "godot_jolt" in role:
-        assert (
-            raw.splitlines()[0] == "Godot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org"
-        )
+        expected = ("Godot Engine v4.7.stable.custom_build.5b4e0cb0f (2026-06-17 18:46:02 UTC) - https://godotengine.org"
+                    if "godot_jolt_metered" in role else
+                    "Godot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org")
+        assert raw.splitlines()[0] == expected
     return json.loads(raw.split(kind)[1].splitlines()[0])
 
 
@@ -258,20 +259,24 @@ def inputs(plan, rev, role, attempt):
     return packets, {a["id"]: a for a in library if a["id"] in plan["profiles"]}, image
 
 
-def inspect_feedback(name):
+def inspect_feedback(name, effort=False):
+    if effort:
+        import creature_jolt_reconstruction as meter
     assert P(name).name == name
     d = E / name
     assert d.resolve().parent == E.resolve()
-    f = D / "creature_feedback_v5.json"
+    f = D / ("creature_jolt_effort_v1.json" if effort else "creature_feedback_v5.json")
     plan = j(f)
+    prior = meter.design(plan) if effort else plan
     r = j(d / "receipt.json")
     start = j(d / "declaration.json")
     live = r["physical_launch_requested"]
     route = r["route"]
     rev = subprocess.check_output(["git", "rev-parse", "HEAD"]).decode().strip()
     if live:
-        s = j(D / "creature_comparison_component_v12.json")
-        assert verified(P("."), s["feedback"]) == f and name == plan["route" if route else "id"]
+        s = j(D / ("creature_comparison_component_v13.json" if effort else "creature_comparison_component_v12.json"))
+        field = "jolt_effort" if effort else "feedback"
+        assert verified(P("."), s[field]) == f and name == plan["route" if route else "id"]
     else:
         assert route and name.startswith(plan["id"] + "-gate-") and rev == plan["source_parent_commit"]
     for ref in plan["source_pins"]:
@@ -307,9 +312,12 @@ def inspect_feedback(name):
         )
     )
     assert hashlib.sha256(identity(r["bindings"])).hexdigest() == plan["binding_digest"]
-    assert r["tool_bindings"] == dict(
-        plan["executables"], **plan["runtime"], feedback=plan["controller_sha256"]
-    )
+    tools = dict(plan["executables"], **plan["runtime"], feedback=plan["controller_sha256"])
+    if effort:
+        assert r["schema_version"] == "locolemotion_jolt_effort_attempt_v1" and r["ledger_scope"] == plan["ledger_scope"]
+        for b in plan["experiment"]["binaries"]:
+            tools[b["role"]] = h(verified(E, b))
+    assert r["tool_bindings"] == tools
     for section in ("source", "runtime"):
         for path, digest in r["bindings"][section].items():
             assert h(path) == digest
@@ -365,16 +373,18 @@ def inspect_feedback(name):
         source = E / prv["source"]
         assert prev["success"] and prev["complete"] and prv["verification"] == r["review"]
         assert prev["archive_relative_path"] == prv["source"] == plan["route"]
-        assert prev["worlds"] == 12 and prev["controls"] == 396
+        assert prev["worlds"] == plan["worlds_per_role"] and prev["controls"] == 33 * prev["worlds"]
         assert prev["route"] and prev["source_commit"] == check["source_commit"] == rev
         assert prev["receipt"]["sha256"] == prv["owner_sha256"] == h(source / "receipt.json")
         assert prev["decision"] == j(source / "receipt.json")["result"]
         assert not prev["decision"]["observed_before_response"] and prev["decision"]["all_delivered"]
-    packets, library, image = inputs(plan, rev, route, name)
+    packets, library, image = inputs(prior, rev, route, name)
+    if effort:
+        packets.update(meter.expand(packets))
     ids = list(packets)
     assert (
         r["safety_controls"] == {k: n for k, _, n in plan["gates"]}
-        and sum(r["safety_controls"].values()) == 325
+        and sum(r["safety_controls"].values()) == (379 if effort else 325)
         and r["safety_controls"]["feedback-witness"] == 32
     )
     for k, _, count in plan["gates"]:
@@ -395,6 +405,8 @@ def inspect_feedback(name):
     )
     expected = [k + "-gate" for k, _, _ in plan["gates"]] + ["build"] + ["probe-" + k for k in ids]
     gate = j(d / "gate-receipt.json")
+    if effort:
+        expected = meter.check_engines(d, plan, r, gate, marker) + expected
     assert (
         gate["completed_stages"] == expected
         and not gate["started_cells"]
@@ -412,7 +424,9 @@ def inspect_feedback(name):
             "adapter_controls",
         )
     )
-    assert r["adapter_controls"] == {k: plan["gate_only_controls"][p["host"]] for k, p in packets.items()}
+    def lane(p):
+        return "godot_jolt_metered" if effort and "jolt_meter" in p else p["host"]
+    assert r["adapter_controls"] == {k: plan["gate_only_controls"][lane(p)] for k, p in packets.items()}
     for k, p in packets.items():
         tag = p["host"] == "godot_jolt"
         base = source_words(p) if tag else p
@@ -457,7 +471,7 @@ def inspect_feedback(name):
     assert set(r["dispositions"]) == set(ids) and len(set(r["started_cells"])) == len(r["started_cells"])
     out["claim"] = pin(d / "consumed.json", d)
     core = bridge.LocomotionCore(image)
-    logs = {}
+    logs, traces = {}, {}
     stopped = set()
     for k, p in packets.items():
         path = "motion-" + k
@@ -466,11 +480,11 @@ def inspect_feedback(name):
         if k not in r["started_cells"]:
             assert not where.exists() and status == "not_started" and not r["ok"]
             continue
-        assert p["host"] not in stopped
+        assert lane(p) not in stopped
         assert h(d / (path + ".json")) == r["packets"][k]
         if status == "invalid":
             assert not r["ok"] and k in r["errors"] and k not in r["observations"]
-            stopped.add(p["host"])
+            stopped.add(lane(p))
             import re
 
             ordered = sorted(item.name for item in where.iterdir() if item.is_file())
@@ -489,9 +503,14 @@ def inspect_feedback(name):
         metadata = marker(d, path, "LOCO_ROUTE_RESULT ")
         assert metadata == case["metadata"] and metadata["engine"] == p["host"]
         raw, full, stamps = messages(where, p, metadata)
-        views, failed = survey(k, full, raw, case["delivery"], plan["godot_version"])
+        solved = meter.reconstruct(full, raw["samples"], case) if effort else None
+        version = plan["instrumented_version"] if solved is not None else plan["godot_version"]
+        views, failed = survey(k, full, raw, case["delivery"], version, solved)
         codes, first, condition = replay(full, where, core, library[p["arm"]], views, stamps, raw)
-        grade = recount(full, views, raw, codes, first, condition, case, route)
+        grade = recount(full, views, raw, codes, first, condition, case, route, solved)
+        if effort and p["host"] == "godot_jolt":
+            traces[k] = meter.streams(where, raw, case)
+            grade["solved_motors"] = solved
         grade["tracking"] = case["screen"]["raw_tracking"]
         out["verified"][k] = grade
         logs[k] = [{field: x[field] for field in STATE + COMMAND if field in x} for x in views]
@@ -511,8 +530,14 @@ def inspect_feedback(name):
         r["completed_stages"]
     )
     assert sorted(r["claimed_worlds"]) == sorted("motion-" + k for k in ids)
-    decision = contrasts(packets, logs, out["verified"], route)
-    assert decision == r["result"] and len(decision["paired"]) == 18
+    if effort:
+        decision = meter.dual(packets, logs, out["verified"], route, traces)
+        assert identity(decision) == identity(r["result"])
+        assert out["controls"] == plan["route_controls" if route else "main_controls"]
+        assert out["worlds"] == 16
+    else:
+        decision = contrasts(packets, logs, out["verified"], route)
+        assert decision == r["result"] and len(decision["paired"]) == 18
     outcome = (
         decision["all_delivered"]
         and not decision["observed_before_response"]

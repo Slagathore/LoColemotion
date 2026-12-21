@@ -108,7 +108,10 @@ def authority(attempt):
     if attempt in ("sdk2-drive-delay-route-v1", "sdk2-drive-delay-v1",
                    "sdk2-drive-support-route-v1", "sdk2-drive-support-v1",
                    "sdk2-drive-release-route-v1", "sdk2-drive-release-v1",
-                   "sdk2-drive-stagger-route-v1", "sdk2-drive-stagger-v1"):
+                   "sdk2-drive-stagger-route-v1", "sdk2-drive-stagger-v1",
+                   "sdk2-drive-easing-route-v1", "sdk2-drive-easing-v1",
+                   "sdk2-cpu-seek-duration-route-v1", "sdk2-cpu-seek-duration-v1",
+                   "sdk2-cpu-arrival-route-v1", "sdk2-cpu-arrival-v1"):
         import creature_drive_permit
         return creature_drive_permit
     return permit
@@ -255,6 +258,9 @@ def execute(root, core_path, attempt):
     )
     core = bridge.LocomotionCore(core_path)
     def run(spec):
+        if attempt.startswith("sdk2-cpu-") and authority(attempt) is not permit:
+            from creature_cpu_episode import episode as cpu_episode
+            return cpu_episode(root, core, spec, attempt, authority(attempt).select(attempt))
         return episode(root, core, spec, attempt)
 
     if authority(attempt) is permit:

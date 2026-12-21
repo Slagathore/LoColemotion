@@ -225,7 +225,7 @@ def native(value):
     return struct.unpack("<f", struct.pack("<f", value))[0]
 
 
-def compare_request(row, profile):
+def compare_request(row, profile, *, word=native):
     """Use the current request's actual incoming slew state. Do not roll forward a second command."""
     exchange = row["resolution_request"]
     p = exchange["provider_request"]
@@ -254,7 +254,7 @@ def compare_request(row, profile):
     base = pose[6]["combined_canonical_target_velocity_rad_s"]
     bounded = min(.25, max(-.25, expected[6]))
     ordinary = min(old+.02, max(old-.02, bounded))
-    target = native(max(-speed, min(speed, base + ordinary)))
+    target = word(max(-speed, min(speed, base + ordinary)))
     if t < 60:
         expected[7] = -.25
     active = "cue" in policy and sample["cue"]
@@ -270,7 +270,7 @@ def compare_request(row, profile):
         and row["composition"]["host_mapping"]["canonical_to_host_velocity_sign"] == 1,
         "Unscheduled arrival request",
     )
-    applied = native(row["native_targets"][6])
+    applied = word(row["native_targets"][6])
     return dict(
         tick=t, **sample, active=active, ordinary=target, actual=applied,
         applied=observed["applied_correction_rad_s"], previous=old, cap=observed["final_speed_clamped"],

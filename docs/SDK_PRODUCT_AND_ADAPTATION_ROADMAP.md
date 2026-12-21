@@ -10,35 +10,42 @@ earlier decisions stay in the [dated history](SDK_PRODUCT_AND_ADAPTATION_ROADMAP
 <a id="current-execution-order---2026-12-20"></a>
 <a id="current-execution-order---2026-12-19"></a>
 
-**Resume from the [twelfth comparison component](../sdk/discovery/creature_comparison_component_v12.json).**
+**Resume from the [thirteenth comparison component](../sdk/discovery/creature_comparison_component_v13.json).**
 Recheck the [revision and receipts](#resume-and-close-a-decision).
-At 4a5a2ea3 the [eleventh component](../sdk/discovery/creature_comparison_component_v11.json)
-confirmed a stand gain from a prepared position at 1.45 rad. None of
-twelve unprepared starts reached that position before the deadline.
-No new walking pair appeared. The first full Jolt run stopped on two
-contact points sharing a single shape pair.
+At a77abb43 the [twelfth component](../sdk/discovery/creature_comparison_component_v12.json)
+completed 311 pilot and main starts. Delaying release briefly kept the
+assigned feet loaded. No program sustained the combined effect. A longer
+approach reached the requested joint posture on all twelve direct starts
+in Warp. None finished standing. In both the duration and walking
+comparisons, the histories differed before the intended intervention.
+Stock Jolt delivered the commands but could not report isolated motor
+effort. Keep the joint limit failure on one baseline.
 
-Keep main fixed through the four comparisons. Run one owner at a time.
-Require the full safety gate on every launch and independent replay
-and cleanup of each fresh pilot before its dependent runs. On refusal
-retain every disposition and advance only independent work.
+Keep main fixed across all five comparisons. Run one owner at a time.
+Run the full safety gate on every launch. Check cleanup and independently
+reconstruct each pilot before its main runs. Preserve failed, invalid
+and unstarted cases. Continue independent work if a route is refused.
 
-1. [Stagger the catch](../sdk/discovery/creature_drive_release_exit_result_v1.json) in CPU MuJoCo.
-   Change the release time of one assigned foot by twelve commands.
-   Follow 17 pilot starts with 104 starts. Keep body 3 separate if
-   directed rotation fails first.
-2. Check [host delivery](../sdk/discovery/creature_feedback_v5.json) in CPU MuJoCo,
-   Rapier and Godot Jolt. Preserve every contact point. Bound the
-   target copy on both sides. Require twelve 33-command pilots before
-   twelve full starts.
-3. Time a [rear hip correction](../sdk/discovery/creature_rear_arrival_design_v1.json) from
-   descent of the opposite foot in Warp. Follow twelve pilot starts with
-   84 short starts. Any walking lead needs fresh twelve-second runs.
-4. Test [longer joint approach](../sdk/discovery/creature_seek_window_design_v1.json) in Warp.
-   Start unprepared at 1.45 rad. Follow ten pilot starts with two
-   groups of thirty twelve-second starts. Require exact agreement
-   through solve 360 in the duration comparison. Keep all four
-   references, both signs and both rates.
+1. [Ease into catch](../sdk/discovery/creature_drive_easing_v1.json) in CPU MuJoCo.
+   Vary the first twelve hip and knee commands separately and together.
+   Check 17 pilot starts before 104 starts. Require actual motor delivery
+   and preserve both sixty-solve support intervals.
+2. [Measure effort](../sdk/discovery/creature_jolt_effort_v1.json) with a separately
+   pinned Godot build. Run the same bodies and profiles on CPU MuJoCo,
+   Rapier and both Jolt builds. Require sixteen 33-command pilots before
+   sixteen full starts. Keep the stock effort unknown.
+3. [Test rear transfer](../sdk/discovery/creature_cpu_arrival_v1.json) on CPU MuJoCo.
+   Check fourteen pilots before 84 short starts. Require signed hip
+   delivery before other differences. Confirm any walking lead with
+   fresh twelve-second runs.
+4. [Time the unprepared approach](../sdk/discovery/creature_cpu_seek_duration_v1.json)
+   on CPU MuJoCo. Check twelve pilots before sixty twelve-second starts.
+   Require identical histories through solve 360 between durations.
+   Preserve the other three references, both signs and both rates.
+5. [Release from the prepared rise](../sdk/discovery/creature_prepared_turn_design_v1.json)
+   in Warp at the first measured turn or a fixed earlier time. Use eight
+   pilots before two groups of 24 starts. Keep the two misses and ten
+   successful starts visible. Grade terminal standing independently.
 
 Use only exposed development cases. Keep the [100-body challenge](#100-body-challenge)
 sealed. No stage authorizes fitting, automatic adoption or release.
@@ -51,13 +58,37 @@ three engines, how long that takes, and whether experience improves it.
 
 | Priority | Work to take next | Decision that moves work forward |
 | --- | --- | --- |
-| 1 | [Paired withdrawal and recovery](#paired-withdrawal-and-recovery) | Stagger the catch. Test time to reach the prepared joint posture from an unprepared start. |
-| 2 | [Throughput and walking](#throughput-and-walking) | Test an earlier hip command at rear transfer. Measure launch costs of the unchanged safety checks. |
-| 3 | [Transfer and adaptation](#transfer-and-adaptation) | Preserve individual Jolt contact points and measure CPU copy intervals. Test retirement across file publication. |
+| 1 | [Paired withdrawal and recovery](#paired-withdrawal-and-recovery) | Vary opening hip and knee motion. Test direct acquisition and the end of a prepared rise separately. |
+| 2 | [Throughput and walking](#throughput-and-walking) | Check delivery and support at rear transfer in CPU MuJoCo. Time the expensive safety tests. |
+| 3 | [Transfer and adaptation](#transfer-and-adaptation) | Check an independent motor reading. Separate the command round trip from the copy. Require retirement at publication. |
 | 4 | [100-body challenge](#100-body-challenge) | Keep the reserved families sealed. Score the frozen system once after readiness checks. |
 
-Pursue the smallest informative recovery
-successor and advance walking independently. A recovery failure does not
+Size each step to the question. Name the approach and explain the choice
+before seeing outcomes.
+
+- **Refine a confirmed lead** to understand why it works or where it stops.
+  Change one mechanism against the unchanged control.
+- **Swing when refinement stalls.** After three consecutive valid successors
+  on one mechanism without a confirmed gain, stop refining it. Switch sooner
+  if the measured gap dwarfs the effects so far. A failed gate or an invalid
+  comparison gives no evidence against the mechanism. Name at least two
+  different approaches and test the most different one that is
+  safe to run. Several changes may move together. Attribute a gain to the
+  combination until a follow-up isolates its cause.
+- **Sweep when many options are cheap to score** and the promising region is
+  unknown. Use batched MuJoCo Warp on exposed development bodies only.
+  Budget hundreds or thousands of body, controller or command variants
+  when justified. Keep the safety gates. Declare the search, ranking,
+  seed, tie rule, stopping budget and repeat plan first. Retain each input,
+  seed, score, disposition and sufficient measurements to reconstruct the
+  ranking and vetoes independently. Use compact capture only where the
+  contract permits it. Keep full streams for fresh reruns of the top few
+  leads and the unchanged baseline. Repeat each several times because
+  selection favors lucky trials and Warp repeats can differ. Carry survivors
+  to targeted CPU MuJoCo, Rapier and Jolt comparisons. Report agreement by
+  engine and on the same cases across all three. A sweep supplies leads only.
+
+Advance recovery and walking independently. A recovery failure does not
 block gait research. A walking success cannot close recovery. Serialize
 physical work through the shared owner. When a dependency is unavailable,
 continue independent analysis, declarations or tests outside any active
@@ -97,9 +128,9 @@ freeze. Never substitute that work for the blocked gate.
 3. Keep raw streams, full denominators and every attempt, including errors,
    refusals and negatives. Distinguish an invalid experiment from a valid
    failure and successful execution from useful behavior. Reconstruct results
-   independently. On a miss, isolate the earliest divergence and test one
-   changed mechanism in a distinct successor. Preserve the old grade. Do not
-   repeat a consumed trial for a better result or weaken a gate.
+   independently. On a miss, isolate the earliest divergence and test a
+   distinct successor sized to what the miss showed. Preserve the old grade.
+   Do not repeat a consumed trial for a better result or weaken a gate.
 4. At a decision boundary, retain the question, exact source and declaration,
    receipt identities and hashes, counts by disposition, comparison to the
    frozen rule, claim limits, blockers and next permitted action. During a
@@ -500,8 +531,17 @@ primary programs only when both joints stayed assigned. Six reached
 the end of drive. None sustained the effect through catch.
 [Release reconstruction](../sdk/discovery/creature_drive_release_exit_result_v1.json) separated six
 programs that lost support first from one that lost directed rotation with both
-assigned feet still loaded. Stagger one foot at a time and keep
-the early reversal visible.
+assigned feet still loaded. Preserve the early reversal.
+
+[Staggering the catch](../sdk/discovery/creature_drive_stagger_result_v1.json)
+preserved directed rotation with support in five of seven primary
+programs with one foot late and six with the other or both late.
+None held both criteria through the next sixty solves. With both feet
+late, all twelve surviving signed starts lost support eleven solves
+after release. On fixed inputs, the [opening commands](../sdk/discovery/creature_drive_catch_exit_result_v1.json)
+were unchanged by a linear ramp under the existing rate limit.
+A quadratic ramp changed the selected axes in all 72 comparisons.
+Check it in fresh trajectories.
 
 At 1.45 rad the [prepared brake trial](../sdk/discovery/creature_loaded_reach_native_result_v1.json)
 raised terminal stands from four to ten of twelve. Two bodies gained
@@ -510,13 +550,29 @@ crossing. The other two outward starts never reached even the separate
 height, tilt or four-foot criteria. Keep the prior 2.10 rad veto.
 In twelve unprepared starts the limiting joint remained over 0.235 rad
 away at solve 360. Perfect tracking of the same command law would
-take 516 solves. Test a longer approach from the original posture.
+take 516 solves.
+
+With a [longer approach](../sdk/discovery/creature_seek_window_native_result_v1.json)
+in Warp, twelve starts reached the pose between solves 513 and 515.
+No reference reached it. All sixty missed terminal standing. All
+twelve starts with crossings used zero brake. [Contact order](../sdk/discovery/creature_seek_contact_order_result_v1.json)
+and solved state already differed around solves 20 and 21, well
+before the timing change. Keep the attribution veto. Try the same
+contrast in fresh CPU worlds.
 
 The [first warning comparison](../sdk/discovery/creature_loaded_reach_warning_result_v1.json) anticipated
 all eight primary single-foot events from sixty support reports.
 The readiness flag was early 48 times. Checking the full standing
 condition at every fifth solve still left 18 early decisions. Test
 a bounded summary of all five solves. Keep warnings observational.
+
+The [dwell reconstruction](../sdk/discovery/creature_standing_approach_result_v1.json)
+kept the correct count across 96 histories using the leading and
+trailing runs of successful solves. In the prepared brake arm, the
+first end of the rise appeared at command 66 on the two misses and
+never triggered early on the ten successes. Test the measured event
+against a fixed command and both existing references. One body
+cannot establish the required two-body gain.
 
 Keep the predictive-sampling teacher (MJPC) question open for a
 distinct mechanism. Include braking and the next skill in the horizon,
@@ -590,8 +646,15 @@ repeats. Retain the original. The [round audit](../sdk/discovery/creature_round_
 found 7,468.36 seconds across sixteen owners plus 759.46 for
 independent checks and 224.46 for reduction. Scheduling twelve shared
 tests at width two could save at most 2.09% of owner time under the
-model. Keep complete capture. Measure the cost of launching the
-unchanged safety tests separately from the rollout.
+model. Keep complete capture.
+
+The [safety gate review](../sdk/discovery/creature_gate_elapsed_result_v1.json)
+separates timed tests from other work. The difference is an upper
+bound on savings. Time the expensive tests themselves. In the
+[feedback replay](../sdk/discovery/creature_feedback_replay_cost_result_v1.json)
+all 3,072 output pairs agreed. Compiled dispatch saved less than 20%
+in both orders. Splitting the reader saved time in one order and
+cost time in the other. Retain serial feedback verification.
 
 ### Controller replay trial
 
@@ -891,6 +954,13 @@ unloaded within six solves. Three kept geometric contact. The rear
 left descent gave 31 to 38 solves of warning before arrival. Use that earlier
 observable cue for a fresh comparison and verify actual delivery.
 
+In the [hip trial](../sdk/discovery/creature_rear_arrival_native_result_v1.json)
+in Warp, 54 of 84 starts remained eligible. Neither sign added a
+walking pair. On their own inputs all 24 starts delivered the intended
+initial change. Across [72 matched histories](../sdk/discovery/creature_rear_cue_delivery_result_v1.json)
+the solved state already differed at solve two and control at solve
+six. Test delivery again on CPU MuJoCo with the same vetoes.
+
 1. Compare the [eight-coefficient correction](../sdk/discovery/creature_batch.py) with a separately
    versioned scheduler inspired by Walk These Ways. A multiplicative
    correction leaves a zero target at zero. Vary cadence, stance fraction,
@@ -1026,6 +1096,19 @@ observable cue for a fresh comparison and verify actual delivery.
   full CPU durations could not bound the 5,760 individual exchanges.
   Measure each interval during the next native run.
 
+  The [full feedback comparison](../sdk/discovery/creature_feedback_result_v5.json)
+  kept every point on all twelve starts. Three of four CPU starts and
+  three of four Rapier starts met the measured conditions. All 46,080
+  Jolt motor readings matched the requested parameters. [One baseline](../sdk/discovery/creature_jolt_measurement_result_v1.json)
+  crossed a joint limit at command 1,222 before tilt or torso contact.
+  Effort remains unknown for all four. Check a separate instrumented
+  build. Never transfer its readings to stock Jolt.
+
+  All [5,760 CPU exchanges](../sdk/discovery/creature_feedback_copy_clock_result_v1.json)
+  took longer than one 120 Hz period. Only eight intervals bounding the
+  target copy exceeded that period. Compare an in-process path on the
+  same commands before making a real-time claim.
+
 - **Tier 2.** Use only explicitly admitted data and the
   [training pipeline](../sdk/adaptation_provider/tier2_architecture_v1.json).
   Preserve QSDK-R21 interface checks and QSDK-R22 provenance and split
@@ -1077,8 +1160,13 @@ observable cue for a fresh comparison and verify actual delivery.
   a charge before dispatch counted all 98 nested attempts. Across
   28 controlled overlaps, reservation alone allowed four stale replies
   after replacement or cancellation. A second check under the publication
-  lock withheld all four. All pending siblings finished. Test an isolated
-  file exchange across the commit boundary. Keep automatic resume disabled.
+  lock withheld all four. All pending siblings finished.
+
+  A [file exchange](../sdk/discovery/creature_issuer_publication_result_v1.json)
+  across 32 paired sessions retained 456 files. The locked check
+  withheld all four stale replies without losing charges or closes.
+  Require the same check in the integrated caller. Keep automatic
+  cold resume disabled.
 
 ## 100-body challenge
 
@@ -1126,6 +1214,11 @@ lack an independently pinned public copy. The two historical writers
 serialize a constructed value. Keep all 150 name associations open
 until a published source binds the contents. No private inputs or
 challenge descriptors were inspected.
+
+A [writer audit](../sdk/discovery/creature_challenge_writer_origin_result_v1.json)
+found a single assignment in each script revision but no independently
+bound input root. It identified no new geometry. Keep all 150
+associations and 275 markers open.
 
 **Proposed product evaluation.** Before sampling, freeze the supported domain,
 generator, strata, hidden split commitments, exclusion and leakage checks,

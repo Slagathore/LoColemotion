@@ -1,0 +1,475 @@
+{
+  "schema_version": "locolemotion_creature_rear_cue_delivery_result_v1",
+  "source_commit": "a77abb439405172e6ee2cf677e63efd0ae7a0306",
+  "component": {
+    "path": "sdk/discovery/creature_comparison_component_v12.json",
+    "sha256": "dfe9b323e9ea9c2b6ddd6d37bd2627223165d56b802a0cfb3f87a8e1e885b3ce",
+    "byte_length": 432772
+  },
+  "date": "2026-12-21",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "mujoco_warp",
+    "authority_mode": "archive_only",
+    "question_class": "development"
+  },
+  "retained_in": "SporeSpore_Evidence",
+  "question": "Did the cue start a signed hip correction or had the histories already separated?",
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "training_data_authority": false,
+  "physical_acceptance_authority": false,
+  "release_authority": false,
+  "automatic_adoption": false,
+  "equivalence_authority": false,
+  "challenge_execution_authority": false,
+  "model_trained": false,
+  "studies": {
+    "cueTime": {
+      "declarations": [
+        {
+          "schema_version": "locolemotion_rear_arrival_delivery_v1",
+          "ledger_scope": {
+            "subsystem": "discovery",
+            "engine_scope": "mujoco_warp",
+            "authority_mode": "archive_only",
+            "question_class": "development"
+          },
+          "parents": [
+            [
+              "sdk2-arrival-main-order-read-verification-d8260242e9064f689f87fecd18efbbb8",
+              "23ec79c85ccf1d70f3def38d3b62d46c14d84d85b3574d1658be77a781c89575"
+            ],
+            [
+              "sdk2-arrival-stream-index-declaration-verification-9eab3686291349b897902ef96e6eb708",
+              "87e555604b5c425c3c94581f8d97e16e1adb5d56d5978a1892c28aa071a56b17"
+            ],
+            [
+              "sdk2-arrival-index-test-verification-77aa5b2d21b842f29f95c5a96ebe498e",
+              "6516362a363d4f3300fe4060f20208d23fad26425a658b102a400870a66cefd5"
+            ],
+            [
+              "sdk2-arrival-index-score-verification-2b55bc2ad91040fb8de024b64ef65e6a",
+              "0ddbbac03fee2ffd9884b89b8fb65dcc25dd9d3f0910871656873dc614ac23ba"
+            ],
+            [
+              "sdk2-arrival-projection-tests-verification-ed191d0ff70348209865f8753d917c83",
+              "31b2a9ec0a68e02aa1d82d761b970b9e40244c68254fc2d0dce0c74d0c7045b2"
+            ]
+          ],
+          "question": "Was either hip intervention missing, attenuated by the resolver or preceded by a difference in the histories it is compared with?",
+          "basis": "Both hip arms missed delivery on all four primary starts despite complete replay. Neither added a passing pair.",
+          "comparison": "On each of the 24 cue starts compare the identical-knee references and the opposite cue. Keep the eight primary starts separate. Check the preceding knee delivery against both earlier controls, cue presence, same cue time across signs of the correction, first direction and first nonzero same-history response, resolution and return, onset equality and all earlier differences in the controlled histories. Categorize first differences before, at or after expected solve. Compare two independent readings of the complete independently reconstructed clock table and raw controller cue windows including signed controls. Preserve simultaneous failures without a precedence shortcut. Never count a paired-history difference as evidence of delivered intervention.",
+          "budget": "Only the verified exposed ledgers, 72 full hip comparisons and 48 earlier knee comparisons for the same 24 starts. Read 6912 controller rows from the original shared files, retaining all prior starts. No native replay, solver, optimization, new data, or challenge access.",
+          "controls": "Check swapped direction and motor, early and late targets, shape differences, missing and unmatched cue, fields missing, another changing control, signed zero, tied state, missed return, incomplete horizon and counts. Require all three hip contrasts and both knee contrasts and exact original decisions. Keep repeated controls.",
+          "rule": "If earlier motion or control differences block delivery, retain the veto and use a deterministic candidate lane only after an equality rehearsal. If cues fail on the same input, inspect the controller resolution before any repeat. If both occur report both. The failed sustained load and walking decisions remain negative. A new physical trial needs a separate prospective freeze.",
+          "world_build_count": 0,
+          "solver_steps": 0,
+          "training_data_authority": false,
+          "physical_acceptance_authority": false,
+          "release_authority": false,
+          "challenge_execution_authority": false,
+          "source": "a77abb439405172e6ee2cf677e63efd0ae7a0306",
+          "component": "dfe9b323e9ea9c2b6ddd6d37bd2627223165d56b802a0cfb3f87a8e1e885b3ce"
+        }
+      ],
+      "records": [
+        {
+          "step": "cueTimePlanProof13",
+          "archive_relative_path": "sdk2-rear-arrival-delivery-declaration-verification-61ae0ee630d9497ead83362e592cf6bc",
+          "receipt": {
+            "path": "receipt.json",
+            "sha256": "5ad11bcb974ef51e9180b70cc039676b513eaf982819cf92e5a143f4c8866655",
+            "byte_length": 1732
+          },
+          "ok": true,
+          "invocation": {
+            "byte_length": 9219,
+            "path": "invocation.json",
+            "sha256": "ffb207d44f9984e394da1f43335649494d799c974d1f53d8e8a808c67646558a"
+          },
+          "stdout": {
+            "byte_length": 3342,
+            "path": "stdout.log",
+            "sha256": "c014f434d23ce4cff39edb085fd74db0f228338e44e845be30d1fe3a253c9bfc"
+          },
+          "stderr": {
+            "byte_length": 0,
+            "path": "stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "wall_s": 0.5470308000076329,
+          "exit_code": 0,
+          "source_commit": "a77abb439405172e6ee2cf677e63efd0ae7a0306"
+        },
+        {
+          "step": "cueTimeATest13",
+          "archive_relative_path": "sdk2-arrival-cue-delivery-a-test-verification-95edd18a98e0462584c496aa40910272",
+          "receipt": {
+            "path": "receipt.json",
+            "sha256": "bce51e9b3eb544ffbeaff51c3d76195d25327447fffca85198d470cadfc12a14",
+            "byte_length": 1140
+          },
+          "ok": true,
+          "invocation": {
+            "byte_length": 16768,
+            "path": "invocation.json",
+            "sha256": "04d5fff710aeecc814de9d7961262dd2c5c1b0b9bcd93cacd7c74c979c54d5de"
+          },
+          "stdout": {
+            "byte_length": 31,
+            "path": "stdout.log",
+            "sha256": "5b9c9993843faa8af0d5206edd9c6013a5e5cda6bfabfbaf26b3af1aa899f543"
+          },
+          "stderr": {
+            "byte_length": 0,
+            "path": "stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "wall_s": 0.8529107000067597,
+          "exit_code": 0,
+          "source_commit": "a77abb439405172e6ee2cf677e63efd0ae7a0306",
+          "tests": 744
+        },
+        {
+          "step": "cueTimeBTest13",
+          "archive_relative_path": "sdk2-arrival-cue-delivery-b-test-verification-5bda8dc249754b0b8a670a7d201c0706",
+          "receipt": {
+            "path": "receipt.json",
+            "sha256": "a67f978547379f6c9c68fa5c9d363fdfc3f8e3a842a62c7f6da6780d0556ce0b",
+            "byte_length": 1141
+          },
+          "ok": true,
+          "invocation": {
+            "byte_length": 14111,
+            "path": "invocation.json",
+            "sha256": "d42550c8e9fe6333bb75834461baa823c5452bbcd28393461a2bb88763b2d83e"
+          },
+          "stdout": {
+            "byte_length": 31,
+            "path": "stdout.log",
+            "sha256": "5b9c9993843faa8af0d5206edd9c6013a5e5cda6bfabfbaf26b3af1aa899f543"
+          },
+          "stderr": {
+            "byte_length": 0,
+            "path": "stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "wall_s": 0.47509910000371747,
+          "exit_code": 0,
+          "source_commit": "a77abb439405172e6ee2cf677e63efd0ae7a0306",
+          "tests": 744
+        },
+        {
+          "step": "cueTimeARead13",
+          "archive_relative_path": "sdk2-arrival-cue-delivery-a-read-verification-c4cf858f903b4bc5b0b36e7b319d6675",
+          "receipt": {
+            "path": "receipt.json",
+            "sha256": "391abab3161510eb9ba20183181b4dcf88a0853358724ddb3ac18121fbf22766",
+            "byte_length": 2046
+          },
+          "ok": false,
+          "invocation": {
+            "byte_length": 3241,
+            "path": "invocation.json",
+            "sha256": "1ec10908500ab962a1fbb2504d471a943a427799b5454a7bd2a405d489cc230d"
+          },
+          "stdout": {
+            "byte_length": 0,
+            "path": "stdout.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stderr": {
+            "byte_length": 139,
+            "path": "stderr.log",
+            "sha256": "aea5aa274637f2515efdabe9808d4674b6aee3c2e5118b6856bb42ae06a7e55e"
+          },
+          "wall_s": 0.8915999000018928,
+          "exit_code": 1,
+          "source_commit": "a77abb439405172e6ee2cf677e63efd0ae7a0306"
+        },
+        {
+          "step": "cueTimeAPinnedTest13",
+          "archive_relative_path": "sdk2-arrival-cue-delivery-a-test-verification-fadf09c4a317445baa30283108ac1a81",
+          "receipt": {
+            "path": "receipt.json",
+            "sha256": "a03e4d673d11f59dbda2d882db71e5e407594e13ca65317dd7e23c0bcde07b3f",
+            "byte_length": 1140
+          },
+          "ok": true,
+          "invocation": {
+            "byte_length": 16811,
+            "path": "invocation.json",
+            "sha256": "335b39ffa534537923443b09324dc3973be9483e5bcc37dcc3217daab0e388bb"
+          },
+          "stdout": {
+            "byte_length": 31,
+            "path": "stdout.log",
+            "sha256": "5b9c9993843faa8af0d5206edd9c6013a5e5cda6bfabfbaf26b3af1aa899f543"
+          },
+          "stderr": {
+            "byte_length": 0,
+            "path": "stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "wall_s": 0.8316026000102283,
+          "exit_code": 0,
+          "source_commit": "a77abb439405172e6ee2cf677e63efd0ae7a0306",
+          "tests": 744
+        },
+        {
+          "step": "cueTimeBPinnedTest13",
+          "archive_relative_path": "sdk2-arrival-cue-delivery-b-test-verification-3513b76880ab47c0a3bf25afa580b9a0",
+          "receipt": {
+            "path": "receipt.json",
+            "sha256": "368ab09a87a93c38b0a96643e0e3c5abdcac4f36a600ae354c54273e433e9a0e",
+            "byte_length": 1140
+          },
+          "ok": true,
+          "invocation": {
+            "byte_length": 14154,
+            "path": "invocation.json",
+            "sha256": "00aa7a969bd7386e1be353ba1a0724ad20ab7a946295acee073306a26d872e25"
+          },
+          "stdout": {
+            "byte_length": 31,
+            "path": "stdout.log",
+            "sha256": "5b9c9993843faa8af0d5206edd9c6013a5e5cda6bfabfbaf26b3af1aa899f543"
+          },
+          "stderr": {
+            "byte_length": 0,
+            "path": "stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "wall_s": 0.5208162000053562,
+          "exit_code": 0,
+          "source_commit": "a77abb439405172e6ee2cf677e63efd0ae7a0306",
+          "tests": 744
+        },
+        {
+          "step": "cueTimeAPinnedRead13",
+          "archive_relative_path": "sdk2-arrival-cue-delivery-a-read-verification-e493dfdbae414de3a5ab51c3217323b8",
+          "receipt": {
+            "path": "receipt.json",
+            "sha256": "20d6b998b9be7807acc1256b975fe1699006b13e977b667e8863bfc5d46e2c16",
+            "byte_length": 2046
+          },
+          "ok": true,
+          "invocation": {
+            "byte_length": 3241,
+            "path": "invocation.json",
+            "sha256": "7ba93449eaefa8e1519e7f81dec37f4171c09ac057166310845ede7be580f2f1"
+          },
+          "stdout": {
+            "byte_length": 31919,
+            "path": "stdout.log",
+            "sha256": "3a6426d79e768f2c9c53829991f4f0bb757c1c207e84b3b67c53717042e1a3bc"
+          },
+          "stderr": {
+            "byte_length": 0,
+            "path": "stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "wall_s": 7.392343300001812,
+          "exit_code": 0,
+          "source_commit": "a77abb439405172e6ee2cf677e63efd0ae7a0306",
+          "tests": 744
+        },
+        {
+          "step": "cueTimeBPinnedRead13",
+          "archive_relative_path": "sdk2-arrival-cue-delivery-b-read-verification-df34db32217e417aa99133426ec9be82",
+          "receipt": {
+            "path": "receipt.json",
+            "sha256": "0496d3578b2a164ee5980d8371ef3ea8bd9475537aa19c0bebaf3896675246f2",
+            "byte_length": 2046
+          },
+          "ok": true,
+          "invocation": {
+            "byte_length": 3241,
+            "path": "invocation.json",
+            "sha256": "dda15f0d51a4eecb498a1f50b64fcaaaf05fddd6fe632202aa02240170614aec"
+          },
+          "stdout": {
+            "byte_length": 31919,
+            "path": "stdout.log",
+            "sha256": "3a6426d79e768f2c9c53829991f4f0bb757c1c207e84b3b67c53717042e1a3bc"
+          },
+          "stderr": {
+            "byte_length": 0,
+            "path": "stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "wall_s": 8.039144299997133,
+          "exit_code": 0,
+          "source_commit": "a77abb439405172e6ee2cf677e63efd0ae7a0306",
+          "tests": 744
+        },
+        {
+          "step": "cueTimePinnedMatched13",
+          "archive_relative_path": "sdk2-arrival-cue-delivery-matched-verification-9a39acbf82bd487eb1dc5cc3eac8c85e",
+          "receipt": {
+            "path": "receipt.json",
+            "sha256": "afb231714d6600d50717398eb38eee869f48b43837f7f856e1f9306e12f2ccfb",
+            "byte_length": 1757
+          },
+          "ok": true,
+          "invocation": {
+            "byte_length": 4887,
+            "path": "invocation.json",
+            "sha256": "970b8a0914218d47cf5fcb8134ad0f5f5ba38a0c22cd2aafa7c963410e205690"
+          },
+          "stdout": {
+            "byte_length": 1496,
+            "path": "stdout.log",
+            "sha256": "aebede4e52cb4614adae3e2e277267a3e3bc020f4eda0e7f80d9f012db1f9d25"
+          },
+          "stderr": {
+            "byte_length": 0,
+            "path": "stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "wall_s": 0.7108825000032084,
+          "exit_code": 0,
+          "source_commit": "a77abb439405172e6ee2cf677e63efd0ae7a0306",
+          "tests": 744
+        }
+      ],
+      "failed": [
+        "cueTimeARead13"
+      ],
+      "diagnosis": [
+        "The first archive reader asked for the source commit from the result payload. It is on the verification receipt and the native owner. Check both plus every artifact."
+      ],
+      "result": {
+        "matched": true,
+        "tests": 744,
+        "digest": "0ee7a11bc749d8828267ecf94d73d60313edf6682e2bdc20daaadbf2e5cdb6b8",
+        "decisions": 6912,
+        "hip_clocks": 72,
+        "knee_clocks": 48,
+        "groups": {
+          "primary": {
+            "cue_minus": {
+              "starts": 4,
+              "advanced": 0,
+              "delivered": 4,
+              "first": [
+                78,
+                79,
+                77,
+                79
+              ],
+              "slew": 29,
+              "active": 29,
+              "clamped": 0,
+              "faults": {
+                "direction": 7,
+                "target_early": 12,
+                "control_early": 12,
+                "prepared_early": 12,
+                "other_early": 12,
+                "state_early": 12,
+                "force_early": 12
+              },
+              "local": {},
+              "knee": 0
+            },
+            "cue_plus": {
+              "starts": 4,
+              "advanced": 0,
+              "delivered": 4,
+              "first": [
+                78,
+                79,
+                77,
+                79
+              ],
+              "slew": 29,
+              "active": 29,
+              "clamped": 0,
+              "faults": {
+                "direction": 7,
+                "target_early": 12,
+                "control_early": 12,
+                "prepared_early": 12,
+                "other_early": 12,
+                "state_early": 12,
+                "force_early": 12
+              },
+              "local": {},
+              "knee": 0
+            }
+          },
+          "other": {
+            "cue_minus": {
+              "starts": 8,
+              "advanced": 0,
+              "delivered": 8,
+              "first": [
+                84,
+                85,
+                86,
+                83,
+                93,
+                92,
+                92,
+                88
+              ],
+              "slew": 102,
+              "active": 124,
+              "clamped": 0,
+              "faults": {
+                "direction": 13,
+                "target_early": 24,
+                "control_early": 24,
+                "prepared_early": 24,
+                "other_early": 24,
+                "state_early": 24,
+                "force_early": 24,
+                "feet_early": 2
+              },
+              "local": {},
+              "knee": 0
+            },
+            "cue_plus": {
+              "starts": 8,
+              "advanced": 0,
+              "delivered": 8,
+              "first": [
+                84,
+                85,
+                86,
+                83,
+                93,
+                92,
+                92,
+                88
+              ],
+              "slew": 93,
+              "active": 136,
+              "clamped": 0,
+              "faults": {
+                "target_early": 24,
+                "control_early": 24,
+                "prepared_early": 24,
+                "other_early": 24,
+                "state_early": 24,
+                "force_early": 24,
+                "direction": 12,
+                "feet_early": 2
+              },
+              "local": {},
+              "knee": 0
+            }
+          }
+        },
+        "worlds": 0,
+        "solver_steps": 0
+      }
+    }
+  },
+  "status": "requested_sign_observed_all_histories_already_diverged",
+  "interpretation": "Both readers matched 6912 controller rows. All 24 starts produced the intended initial change on their own inputs. All 72 paired hip histories differed in solved state at solve two and controls at six. No primary contrast met delivery.",
+  "next_gate": "Require independent CPU equality and signed delivery on a fresh pilot before any further causal comparison. Preserve the negative walking outcome.",
+  "all_attempts_retained": true
+}

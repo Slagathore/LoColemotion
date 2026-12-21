@@ -301,6 +301,28 @@ stopped before scoring. Two hosts checked setup speed after it changed.
 The cause of one request read failure remains unknown. Do not count
 an unstarted or invalid case as a walking loss.
 
+The [thirteenth component](../sdk/discovery/creature_comparison_component_v13.json)
+follows 311 fresh starts at a77abb43. [Delaying release](../sdk/discovery/creature_drive_stagger_result_v1.json)
+preserved support and rotation together for one interval in up to
+six of seven programs. None sustained both. Test smaller opening
+commands at the hips and knees under unchanged limits.
+
+The [longer approach](../sdk/discovery/creature_seek_window_native_result_v1.json)
+reached the pose on twelve unprepared starts. None stood at the end.
+The [walking comparison](../sdk/discovery/creature_rear_arrival_native_result_v1.json)
+added no pair. Both comparisons had unequal states before the intended
+contrast. Preserve all results and test the same interventions on CPU
+MuJoCo. In a separate Warp study, check whether the measured end of
+a prepared rise helps the two outward misses without losing any of
+the other ten stands.
+
+The [feedback study](../sdk/discovery/creature_feedback_result_v5.json)
+completed on all hosts. One Jolt baseline crossed a joint limit. No
+stock Jolt start had measured motor effort. Check the instrumented
+build separately. Keep serial feedback replay and the full gate.
+The [publication check](../sdk/discovery/creature_issuer_publication_result_v1.json)
+withheld four stale replies under lock. Cold resume remains disabled.
+
 The [twelfth component](../sdk/discovery/creature_comparison_component_v12.json)
 keeps two recovery decisions separate. In the
 [prepared comparison](../sdk/discovery/creature_loaded_reach_native_result_v1.json) a

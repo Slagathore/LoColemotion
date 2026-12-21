@@ -125,12 +125,15 @@ class Cell(spread.Cell):
     def plan(self, observation):
         if self.candidate["id"] != POLICY:
             return super().plan(observation)
+        return self.brake_and_spread(observation, False)
+
+    def brake_and_spread(self, observation, extend_now):
         # Read the previous real action without changing batch state. The
         # upright guard takes priority even on the first twelve intervals.
         view = copy.copy(self)
         zero = [0.0] * 8
         brake = self.step_index < BRAKE and not self.released
-        extend = self.released or self.step_index >= HOLD
+        extend = self.released or self.step_index >= HOLD or extend_now
         if brake:
             view.candidate = dict(self.candidate, mode="zero_velocity_brake", pose_b=zero)
             row = righting.RightingController.plan(view, observation)

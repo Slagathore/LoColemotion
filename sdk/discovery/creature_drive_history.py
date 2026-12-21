@@ -88,9 +88,17 @@ def reduce_all(folder, claim, specs, records):
         and all(not p.is_symlink() and p.resolve(strict=True).parent == root for p in root.iterdir()),
         "Unexpected episode inventory",
     )
-    pairs = repeats(root, report, details)
-    require(len(pairs) == (2 if route else 0), "Changed repeat population")
-    timing = study.contrasts(specs, root)
+    if study in permit.cpu.TRIALS:
+        import creature_cpu_contrasts
+        import creature_cpu_decisions
+        timing = creature_cpu_contrasts.reduce_history(root, specs, study, route)
+        pairs, coverage, comparison = creature_cpu_decisions.resolve(study, route, specs, details, timing)
+    else:
+        pairs = repeats(root, report, details)
+        require(len(pairs) == (2 if route else 0), "Changed repeat population")
+        timing = study.contrasts(specs, root)
+        coverage = study.coverage(rows, details, timing, pairs) if route else None
+        comparison = None if route else study.outcome(report, timing)
     result = dict(
         ok=True,
         reader_worlds=0,
@@ -102,8 +110,8 @@ def reduce_all(folder, claim, specs, records):
         details=details,
         pairs=pairs,
         timing=timing,
-        coverage=study.coverage(rows, details, timing, pairs) if route else None,
-        comparison=None if route else study.outcome(report, timing),
+        coverage=coverage,
+        comparison=comparison,
         training_data_authority=False,
         physical_acceptance_authority=False,
         release_authority=False,
@@ -120,7 +128,10 @@ def one(root, core, claim, spec):
         and sum(p.stat().st_size for p in path.iterdir()) <= 268435456,
         "Episode path or size",
     )
-    grade, details = replay(path, core, claim, spec)
+    reader = replay
+    if claim["attempt_id"] in permit.cpu.ATTEMPTS:
+        from creature_cpu_history import replay as reader
+    grade, details = reader(path, core, claim, spec)
     return dict(spec=spec, grade=grade, details=details)
 
 

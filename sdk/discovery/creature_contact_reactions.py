@@ -30,6 +30,9 @@ def enabled(c):
         import creature_knee_transfer
         return creature_knee_transfer.validates_capture(c)
     require("knee_transfer" not in c and "knee_reactions" not in c, "Unbound walking reaction capture")
+    if c.get("study")=="prepared_turn_v1":
+        import creature_prepared_turn
+        return creature_prepared_turn.validates_capture(c)
     if c.get("study")=="seek_window_v1":
         import creature_seek_window
         return creature_seek_window.validates_capture(c)

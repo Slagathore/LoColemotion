@@ -1,0 +1,301 @@
+{
+  "schema_version": "locolemotion_creature_feedback_copy_clock_result_v1",
+  "source_commit": "a77abb439405172e6ee2cf677e63efd0ae7a0306",
+  "component": {
+    "path": "sdk/discovery/creature_comparison_component_v12.json",
+    "sha256": "dfe9b323e9ea9c2b6ddd6d37bd2627223165d56b802a0cfb3f87a8e1e885b3ce",
+    "byte_length": 432772
+  },
+  "date": "2026-12-21",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "mujoco_cpu",
+    "authority_mode": "archive_only",
+    "question_class": "development"
+  },
+  "retained_in": "SporeSpore_Evidence",
+  "question": "How often did the observed CPU target copy or full command exchange exceed a control interval?",
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "training_data_authority": false,
+  "physical_acceptance_authority": false,
+  "release_authority": false,
+  "automatic_adoption": false,
+  "equivalence_authority": false,
+  "challenge_execution_authority": false,
+  "model_trained": false,
+  "studies": {
+    "duration": {
+      "declarations": [
+        {
+          "ledger_scope": {
+            "subsystem": "discovery",
+            "engine_scope": "mujoco_cpu",
+            "authority_mode": "archive_only",
+            "question_class": "finite decision"
+          },
+          "parents": [
+            [
+              "sdk2-feedback-walk-route-v5-verification-9872ee34c3204409a9ad496e43a82146",
+              "38a99a9aef4e118cc318a17fac2e82c20158f2d3c1f17460fceaa7fe5a1da912"
+            ],
+            [
+              "sdk2-feedback-walk-v5-verification-c072d999b46345feb12cdda473e0b012",
+              "298030e4b22de7912490ef716a6177c248f990e4f588cff28d0e9055ffe47344"
+            ]
+          ],
+          "schema_version": "locolemotion_feedback_copy_duration_v1",
+          "question": "How much of the fixed thirty-second delivery deadline did each CPU copy interval use? Is the nominal 120 Hz interval exceeded by the complete exchange, or the measured copy alone?",
+          "comparison": "All four CPU full starts. Independently reconstruct the 5760 distinct request and response bindings, controller target bytes and five actual solver uses per command. Compare after minus before with after minus started per tick. Report minimum, median lower, nearest rank p95, p99 and maximum with first index of maximum. Count at or beyond 30 seconds, and above one nominal command interval separately.",
+          "budget": "Use only four retained 1440-command CPU trials, plus verified pilot and full sources. No host replay, simulations or new timing. Per-step observations within a start are not independent replicates.",
+          "controls": "Exact deadline, ordering, equal timestamps, one nominal interval, sorted rank with ties, adjacent floats, cancellation of tiny values, stale, wrong or reordered input or output digest, missing or reordered solve, copied value, signed zero and nonfinite.",
+          "rule": "The deadline is strict on every individual exchange. Do not alter it from the observed distribution. No real-time or OS scheduling qualification. Report copy and total separately. Use observed bottlenecks for an independent speed comparison only.",
+          "world_build_count": 0,
+          "solver_steps": 0,
+          "training_data_authority": false,
+          "physical_acceptance_authority": false,
+          "release_authority": false,
+          "challenge_execution_authority": false,
+          "source": "a77abb439405172e6ee2cf677e63efd0ae7a0306",
+          "component": "dfe9b323e9ea9c2b6ddd6d37bd2627223165d56b802a0cfb3f87a8e1e885b3ce"
+        }
+      ],
+      "records": [
+        {
+          "step": "durationPlanProof13",
+          "archive_relative_path": "sdk2-copy-duration-declaration-verification-b169ec11fd2445fd973f2fd8b255fb39",
+          "receipt": {
+            "path": "receipt.json",
+            "sha256": "0e24cff6560764a96adc97f3d6a7ded7d613c724b6b840c4e930b9b3d8b5a5b8",
+            "byte_length": 1276
+          },
+          "ok": true,
+          "invocation": {
+            "byte_length": 6307,
+            "path": "invocation.json",
+            "sha256": "52ea45895d755ca01f049cc06cfd089843676fe83ff379b4e8938fe7b0137907"
+          },
+          "stdout": {
+            "byte_length": 2181,
+            "path": "stdout.log",
+            "sha256": "f5b0fd0420c6cfbbee624501e374f1794c0ca41beffa38994d4431f216d64585"
+          },
+          "stderr": {
+            "byte_length": 0,
+            "path": "stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "wall_s": 0.5978513000009116,
+          "exit_code": 0,
+          "source_commit": "a77abb439405172e6ee2cf677e63efd0ae7a0306"
+        },
+        {
+          "step": "durationATest13",
+          "archive_relative_path": "sdk2-copy-duration-a-test-verification-679607ed7c07459eab5ca622fe2e8774",
+          "receipt": {
+            "path": "receipt.json",
+            "sha256": "1382ecd7175230eaa4e74a77319ead7914e70e1f99c91057c8ac549aba1f4a5b",
+            "byte_length": 1136
+          },
+          "ok": false,
+          "invocation": {
+            "byte_length": 9788,
+            "path": "invocation.json",
+            "sha256": "41111ab14cc675876a702068c1aca6747a611f3258738c47943525dceb15e2d8"
+          },
+          "stdout": {
+            "byte_length": 0,
+            "path": "stdout.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stderr": {
+            "byte_length": 134,
+            "path": "stderr.log",
+            "sha256": "ee475d5dd86ffaf3c87427a33cbbf4c3c85a2364506f57cd4dfdc5074752484e"
+          },
+          "wall_s": 0.6969289999979082,
+          "exit_code": 1,
+          "source_commit": "a77abb439405172e6ee2cf677e63efd0ae7a0306"
+        },
+        {
+          "step": "durationARankTest13",
+          "archive_relative_path": "sdk2-copy-duration-a-test-verification-9206b36236cf4ad3964fda764ef0e13a",
+          "receipt": {
+            "path": "receipt.json",
+            "sha256": "7ceef153cea6e4e58e09b8de4347c218bb365eb2138c6a30c1fd1a64dbd9c3ff",
+            "byte_length": 1133
+          },
+          "ok": true,
+          "invocation": {
+            "byte_length": 9818,
+            "path": "invocation.json",
+            "sha256": "d960659f65e1173dc9052d6af3795250002fe6102ad888cf4e5f600985f14887"
+          },
+          "stdout": {
+            "byte_length": 30,
+            "path": "stdout.log",
+            "sha256": "58062df7aff7b103e33778173382c4a818a7862a8734448ec0c2fb7bec291c93"
+          },
+          "stderr": {
+            "byte_length": 0,
+            "path": "stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "wall_s": 0.565275400003884,
+          "exit_code": 0,
+          "source_commit": "a77abb439405172e6ee2cf677e63efd0ae7a0306",
+          "tests": 46
+        },
+        {
+          "step": "durationBRankTest13",
+          "archive_relative_path": "sdk2-copy-duration-b-test-verification-ac519ea1a9f3406a82bc6800c73dd472",
+          "receipt": {
+            "path": "receipt.json",
+            "sha256": "44e960f635996f3c8a74ea9d92b68e5ef64835fd4ca798bf8100c5fcf5b8fbb2",
+            "byte_length": 1135
+          },
+          "ok": true,
+          "invocation": {
+            "byte_length": 10265,
+            "path": "invocation.json",
+            "sha256": "bdbe9c3fb47bd44f5218857d498ba3367e099df3113cf214fa85fb1e3c51b049"
+          },
+          "stdout": {
+            "byte_length": 30,
+            "path": "stdout.log",
+            "sha256": "58062df7aff7b103e33778173382c4a818a7862a8734448ec0c2fb7bec291c93"
+          },
+          "stderr": {
+            "byte_length": 0,
+            "path": "stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "wall_s": 0.6747080999921309,
+          "exit_code": 0,
+          "source_commit": "a77abb439405172e6ee2cf677e63efd0ae7a0306",
+          "tests": 46
+        },
+        {
+          "step": "durationARankRead13",
+          "archive_relative_path": "sdk2-copy-duration-a-read-verification-6b59a5a50b3e41549b7faff59986f75a",
+          "receipt": {
+            "path": "receipt.json",
+            "sha256": "e81d509f39b65aa36432fcf7258f2f08400a3a7d119b3fa9473c9c6007041fd0",
+            "byte_length": 1574
+          },
+          "ok": true,
+          "invocation": {
+            "byte_length": 2762,
+            "path": "invocation.json",
+            "sha256": "5f21dbb72d44eba0d820cdbf121d82f5553fd460b61a96752c1cc61e2e65582a"
+          },
+          "stdout": {
+            "byte_length": 2298,
+            "path": "stdout.log",
+            "sha256": "0db947f0f442badac57cb544ee76d4d501a8dbe7eb8c196bc10d77374cf649d5"
+          },
+          "stderr": {
+            "byte_length": 0,
+            "path": "stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "wall_s": 12.17126059999282,
+          "exit_code": 0,
+          "source_commit": "a77abb439405172e6ee2cf677e63efd0ae7a0306",
+          "tests": 46
+        },
+        {
+          "step": "durationBRankRead13",
+          "archive_relative_path": "sdk2-copy-duration-b-read-verification-bf1dcef1885f46fcb16db01af7bad2fe",
+          "receipt": {
+            "path": "receipt.json",
+            "sha256": "5aea60738af50306b7466e21dd83c26d8787f4f4574b29c5e496a2d4740ef07b",
+            "byte_length": 1575
+          },
+          "ok": true,
+          "invocation": {
+            "byte_length": 2762,
+            "path": "invocation.json",
+            "sha256": "c369b0f53310c3ea1581594d337ae2f6274002f073c3cb8dffda06550c66dceb"
+          },
+          "stdout": {
+            "byte_length": 2298,
+            "path": "stdout.log",
+            "sha256": "0db947f0f442badac57cb544ee76d4d501a8dbe7eb8c196bc10d77374cf649d5"
+          },
+          "stderr": {
+            "byte_length": 0,
+            "path": "stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "wall_s": 11.493785099999513,
+          "exit_code": 0,
+          "source_commit": "a77abb439405172e6ee2cf677e63efd0ae7a0306",
+          "tests": 46
+        },
+        {
+          "step": "durationRankMatched13",
+          "archive_relative_path": "sdk2-copy-duration-matched-verification-f39b590cd4124a87a61fb1e688b2996c",
+          "receipt": {
+            "path": "receipt.json",
+            "sha256": "dbb2a9b4ea909b3e7070866e79bdd1b0342e16fb5c8586d843716a26f2c4b6d0",
+            "byte_length": 1723
+          },
+          "ok": true,
+          "invocation": {
+            "byte_length": 4174,
+            "path": "invocation.json",
+            "sha256": "eb917d277966405fd00ec17c97a0dae54189ba278420fd9ed7c83767a54b2a47"
+          },
+          "stdout": {
+            "byte_length": 389,
+            "path": "stdout.log",
+            "sha256": "af8b029497fc68ca6cfeb8e4515461dc7141feaa83b48622c602e501b74f69c0"
+          },
+          "stderr": {
+            "byte_length": 0,
+            "path": "stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "wall_s": 0.9727975999994669,
+          "exit_code": 0,
+          "source_commit": "a77abb439405172e6ee2cf677e63efd0ae7a0306",
+          "tests": 46
+        }
+      ],
+      "failed": [
+        "durationATest13"
+      ],
+      "diagnosis": [
+        "Fixture subtracted one from a rounded down percentile rank for a nonintegral position"
+      ],
+      "result": {
+        "matched": true,
+        "tests": 46,
+        "digest": "75a4ff1b4cbf7aadba2a120729369ef631a2ef3590a673b4f87292039deba315",
+        "counts": {
+          "copy": {
+            "over": 8,
+            "expired": 0,
+            "max_s": 0.01600000000325963,
+            "seconds": 0.1230000000068685
+          },
+          "exchange": {
+            "over": 5760,
+            "expired": 0,
+            "max_s": 0.14100000000325963,
+            "seconds": 144.22799999988638
+          }
+        },
+        "commands": 5760,
+        "samples": 28800,
+        "worlds": 0,
+        "solver_steps": 0
+      }
+    }
+  },
+  "status": "all_exchange_intervals_longer_than_one_control_period",
+  "interpretation": "All 5760 command intervals exceeded a 120 Hz period. Eight copy brackets did. None exceeded the thirty second transport bound. The coarse timer cannot establish a zero duration on coincident readings.",
+  "next_gate": "Measure a separate in-process transport before any live timing claim. Keep the original copy brackets and clocks.",
+  "all_attempts_retained": true
+}

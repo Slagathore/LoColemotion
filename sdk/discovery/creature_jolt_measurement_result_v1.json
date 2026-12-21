@@ -1,0 +1,1640 @@
+{
+  "schema_version": "locolemotion_creature_jolt_measurement_result_v1",
+  "source_commit": "a77abb439405172e6ee2cf677e63efd0ae7a0306",
+  "component": {
+    "path": "sdk/discovery/creature_comparison_component_v12.json",
+    "sha256": "dfe9b323e9ea9c2b6ddd6d37bd2627223165d56b802a0cfb3f87a8e1e885b3ce",
+    "byte_length": 432772
+  },
+  "date": "2026-12-21",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "godot_jolt",
+    "authority_mode": "archive_only",
+    "question_class": "finite decision"
+  },
+  "retained_in": "SporeSpore_Evidence",
+  "question": "Can the stock Jolt motor readbacks close the missing effort predicate, and is a verifiable instrumented build available?",
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "training_data_authority": false,
+  "physical_acceptance_authority": false,
+  "release_authority": false,
+  "automatic_adoption": false,
+  "equivalence_authority": false,
+  "challenge_execution_authority": false,
+  "model_trained": false,
+  "studies": {
+    "jolt": {
+      "declarations": [
+        {
+          "ledger_scope": {
+            "subsystem": "discovery",
+            "engine_scope": "godot_jolt",
+            "authority_mode": "archive_only",
+            "question_class": "finite decision"
+          },
+          "parents": [
+            [
+              "sdk2-feedback-walk-route-v5-verification-9872ee34c3204409a9ad496e43a82146",
+              "38a99a9aef4e118cc318a17fac2e82c20158f2d3c1f17460fceaa7fe5a1da912"
+            ],
+            [
+              "sdk2-feedback-walk-v5-verification-c072d999b46345feb12cdda473e0b012",
+              "298030e4b22de7912490ef716a6177c248f990e4f588cff28d0e9055ffe47344"
+            ]
+          ],
+          "schema_version": "locolemotion_feedback_jolt_onset_v1",
+          "question": "Was failure of the Jolt delivery gate caused by a requested word reaching the wrong motor, or by physical state exceeding a declared bound? Did it occur before or after the tilt and torso failures?",
+          "comparison": "Compare all four existing Jolt starts, both bodies and both frozen profiles, 1440 commands at 120 Hz. Check all motor IDs, target bit patterns, signed zeros, configured binary32 caps and inward hinge limits from the packet against readback. Reconstruct per-axis boundary margins and violations at each tick including initialization. Recompute tilt and first torso contact from torso state and measured ground flags. Compare every reconstructed fault with both preserved grades. Check whether actual motor effort is measured. Never substitute a cap or a command for effort.",
+          "budget": "Four archived Jolt sessions, all 5764 requests and 5760 replies in the full receipt. Pilot and full provenance. No new trial, no controller or gate change. Unknown settings faults block attribution.",
+          "controls": "Closed and exterior angles, both signs and exact inward bounds, wrong axis, delayed and reversed bit pattern, missing contact, signed zero, first tilt, simultaneous and missing events, wrong digest, clock or session, and missing force.",
+          "rule": "Require agreement on every fault, mask, first tick and motor. Resolve the earliest failure relative to tilt and contact. A misapplied target takes priority over a control successor. If readback agrees, localize the first mechanical or configuration failure for a separate declaration. Retain absent evidence as unknown and keep all original misses.",
+          "world_build_count": 0,
+          "solver_steps": 0,
+          "training_data_authority": false,
+          "physical_acceptance_authority": false,
+          "release_authority": false,
+          "challenge_execution_authority": false,
+          "source": "a77abb439405172e6ee2cf677e63efd0ae7a0306",
+          "component": "dfe9b323e9ea9c2b6ddd6d37bd2627223165d56b802a0cfb3f87a8e1e885b3ce"
+        }
+      ],
+      "records": [
+        {
+          "step": "joltPlanProof13",
+          "archive_relative_path": "sdk2-jolt-onset-declaration-verification-ff4f2c3daae1406c93663590094e9e2d",
+          "receipt": {
+            "path": "receipt.json",
+            "sha256": "ead74f612cbdb66125508cd41d7f33bdf21790ec19f0df6897c4361ff53f164d",
+            "byte_length": 1275
+          },
+          "ok": true,
+          "invocation": {
+            "byte_length": 6847,
+            "path": "invocation.json",
+            "sha256": "5c1a225147edbece5db1bb4202e8bdd15cca26639ddc8f5731e0b20d9b05f7c0"
+          },
+          "stdout": {
+            "byte_length": 2451,
+            "path": "stdout.log",
+            "sha256": "e3fb75c58aa90d95425df104bacf10c7a2aa6bb0e3f0de7d70f95c11f50431df"
+          },
+          "stderr": {
+            "byte_length": 0,
+            "path": "stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "wall_s": 0.560759899992263,
+          "exit_code": 0,
+          "source_commit": "a77abb439405172e6ee2cf677e63efd0ae7a0306"
+        },
+        {
+          "step": "joltATest13",
+          "archive_relative_path": "sdk2-jolt-onset-a-test-verification-33e16a52d18c41eba499da3ab4b8b16d",
+          "receipt": {
+            "path": "receipt.json",
+            "sha256": "b8a04fac1144027da9e1c92f33f9515935506c26eff5fb5004ab95977885ef2a",
+            "byte_length": 1131
+          },
+          "ok": true,
+          "invocation": {
+            "byte_length": 11362,
+            "path": "invocation.json",
+            "sha256": "0cf24c9dc13499bbdaecb1cd7f5c5def95f28a5f057b6a05445a63bfb1ee95eb"
+          },
+          "stdout": {
+            "byte_length": 30,
+            "path": "stdout.log",
+            "sha256": "bd0cd5c20f998cc922a17124c92f4e938a76a521d7363d3c324a63a1a170f890"
+          },
+          "stderr": {
+            "byte_length": 0,
+            "path": "stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "wall_s": 0.602533700002823,
+          "exit_code": 0,
+          "source_commit": "a77abb439405172e6ee2cf677e63efd0ae7a0306",
+          "tests": 56
+        },
+        {
+          "step": "joltBTest13",
+          "archive_relative_path": "sdk2-jolt-onset-b-test-verification-c5c579935a5b40bc83e50d55a6005c4b",
+          "receipt": {
+            "path": "receipt.json",
+            "sha256": "165ac39aa84b27beec3f96b06adf98dcb7d4d6da524158cf954b0b4d3e5e8aee",
+            "byte_length": 1132
+          },
+          "ok": true,
+          "invocation": {
+            "byte_length": 11615,
+            "path": "invocation.json",
+            "sha256": "6f194484c0bbf2370b7ba33e9c860d016e50196579fcbbaaf81d922ff4d4a70e"
+          },
+          "stdout": {
+            "byte_length": 30,
+            "path": "stdout.log",
+            "sha256": "bd0cd5c20f998cc922a17124c92f4e938a76a521d7363d3c324a63a1a170f890"
+          },
+          "stderr": {
+            "byte_length": 0,
+            "path": "stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "wall_s": 0.7544057999912184,
+          "exit_code": 0,
+          "source_commit": "a77abb439405172e6ee2cf677e63efd0ae7a0306",
+          "tests": 56
+        },
+        {
+          "step": "joltARead13",
+          "archive_relative_path": "sdk2-jolt-onset-a-read-verification-6de1886f63984034aa66b8d455ec54e4",
+          "receipt": {
+            "path": "receipt.json",
+            "sha256": "5252138ae61d91759331246095ecde19a4826d4896e1dd24bf48d54a3c5bf203",
+            "byte_length": 1568
+          },
+          "ok": true,
+          "invocation": {
+            "byte_length": 2753,
+            "path": "invocation.json",
+            "sha256": "aca2a563cbefe61cb4bf41995e10518ca7a151359fd03042bd56f919f6a070d2"
+          },
+          "stdout": {
+            "byte_length": 1928,
+            "path": "stdout.log",
+            "sha256": "b4ce144a61bbc23d24aa7c015195a57af788c08dafcc4b9e56c5692ba654e689"
+          },
+          "stderr": {
+            "byte_length": 0,
+            "path": "stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "wall_s": 8.727521199994953,
+          "exit_code": 0,
+          "source_commit": "a77abb439405172e6ee2cf677e63efd0ae7a0306",
+          "tests": 56
+        },
+        {
+          "step": "joltBRead13",
+          "archive_relative_path": "sdk2-jolt-onset-b-read-verification-3adb1ba9068148c38002328aacac26f8",
+          "receipt": {
+            "path": "receipt.json",
+            "sha256": "7c1ca5e723f977d4bd4595970a0cc059806e056d7abaf3661075ce79205a9199",
+            "byte_length": 1569
+          },
+          "ok": true,
+          "invocation": {
+            "byte_length": 2753,
+            "path": "invocation.json",
+            "sha256": "31cf6bedc67df06fe32fa6eacebb08fd56401658ec1157c487d4e367c386d60c"
+          },
+          "stdout": {
+            "byte_length": 1928,
+            "path": "stdout.log",
+            "sha256": "b4ce144a61bbc23d24aa7c015195a57af788c08dafcc4b9e56c5692ba654e689"
+          },
+          "stderr": {
+            "byte_length": 0,
+            "path": "stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "wall_s": 11.639077500003623,
+          "exit_code": 0,
+          "source_commit": "a77abb439405172e6ee2cf677e63efd0ae7a0306",
+          "tests": 56
+        },
+        {
+          "step": "joltMatched13",
+          "archive_relative_path": "sdk2-jolt-onset-matched-verification-e4b2e08946b7451b8ccd50595771c2ae",
+          "receipt": {
+            "path": "receipt.json",
+            "sha256": "82a252f4c7c76786fc01aba1df8365623ff516d20a3db963d89cd3db7653810e",
+            "byte_length": 1709
+          },
+          "ok": true,
+          "invocation": {
+            "byte_length": 4166,
+            "path": "invocation.json",
+            "sha256": "796064fdc0d8888581911b45a407cc441d482217e4696d79c39c0c7cb38e5df5"
+          },
+          "stdout": {
+            "byte_length": 1189,
+            "path": "stdout.log",
+            "sha256": "d8fc831825f7f8d9a98811aa2b2f5c1092ff6e96edf50d5c058b8508f4968c6b"
+          },
+          "stderr": {
+            "byte_length": 0,
+            "path": "stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "wall_s": 0.9613148999924306,
+          "exit_code": 0,
+          "source_commit": "a77abb439405172e6ee2cf677e63efd0ae7a0306",
+          "tests": 56
+        }
+      ],
+      "failed": [],
+      "diagnosis": [],
+      "result": {
+        "matched": true,
+        "tests": 56,
+        "digest": "15aec8e7ed5cda3e2e5dc0a0bdcacb6b65292dcf827d8215b1fa82847d30904e",
+        "summary": {
+          "godot_jolt_0_baseline": {
+            "first": {
+              "tilt": [
+                1350,
+                120
+              ],
+              "torso_contact": [
+                1373,
+                120
+              ]
+            },
+            "earliest": [
+              1222,
+              1,
+              "boundary_angle"
+            ],
+            "counts": {
+              "boundary_angle": 1
+            },
+            "relative": {
+              "tilt": "before",
+              "torso_contact": "before"
+            },
+            "min_margin": [
+              -0.0002133664220262954,
+              1222
+            ],
+            "last": {
+              "boundary_angle": [
+                1222,
+                1
+              ]
+            },
+            "axes": {
+              "boundary_angle": {
+                "1": 1
+              }
+            }
+          },
+          "godot_jolt_0_joint_population_27": {
+            "first": {},
+            "earliest": null,
+            "counts": {},
+            "relative": {
+              "tilt": "unpaired",
+              "torso_contact": "unpaired"
+            },
+            "min_margin": [
+              0.0013736296100892442,
+              592
+            ],
+            "last": {},
+            "axes": {}
+          },
+          "godot_jolt_2_baseline": {
+            "first": {},
+            "earliest": null,
+            "counts": {},
+            "relative": {
+              "tilt": "unpaired",
+              "torso_contact": "unpaired"
+            },
+            "min_margin": [
+              0.0009733945829817348,
+              502
+            ],
+            "last": {},
+            "axes": {}
+          },
+          "godot_jolt_2_joint_population_27": {
+            "first": {},
+            "earliest": null,
+            "counts": {},
+            "relative": {
+              "tilt": "unpaired",
+              "torso_contact": "unpaired"
+            },
+            "min_margin": [
+              0.004273004125255442,
+              232
+            ],
+            "last": {},
+            "axes": {}
+          }
+        },
+        "commands": 5760,
+        "readbacks": 46080,
+        "unknown_effort": 4,
+        "worlds": 0,
+        "solver_steps": 0
+      }
+    },
+    "effort": {
+      "declarations": [
+        {
+          "ledger_scope": {
+            "subsystem": "discovery",
+            "engine_scope": "godot_jolt",
+            "authority_mode": "archive_only",
+            "question_class": "finite decision"
+          },
+          "parents": [
+            [
+              "sdk2-feedback-walk-route-v5-verification-9872ee34c3204409a9ad496e43a82146",
+              "38a99a9aef4e118cc318a17fac2e82c20158f2d3c1f17460fceaa7fe5a1da912"
+            ],
+            [
+              "sdk2-feedback-walk-v5-verification-c072d999b46345feb12cdda473e0b012",
+              "298030e4b22de7912490ef716a6177c248f990e4f588cff28d0e9055ffe47344"
+            ],
+            [
+              "sdk2-jolt-onset-declaration-verification-ff4f2c3daae1406c93663590094e9e2d",
+              "ead74f612cbdb66125508cd41d7f33bdf21790ec19f0df6897c4361ff53f164d"
+            ],
+            [
+              "sdk2-jolt-onset-matched-verification-e4b2e08946b7451b8ccd50595771c2ae",
+              "82a252f4c7c76786fc01aba1df8365623ff516d20a3db963d89cd3db7653810e"
+            ]
+          ],
+          "schema_version": "locolemotion_jolt_effort_source_v1",
+          "question": "Does the exact Godot 4.7 stable Jolt path expose the applied hinge motor impulse per solved interval? If not, which minimal observation can preserve the step and motor identity?",
+          "comparison": "Compare public API declarations for hinge, server and direct body state with the exact release's engine source and bundled Jolt motor accumulator. Distinguish a solver motor contribution from total joint reaction, configured impulse cap, target, contact impulse or scripted external force. Inspect the current exposed adapter written for that engine. Check fixed release revision and bundled implementation from tracked source only. Cross-check both names and actual getters at that revision. Do not build or run an engine.",
+          "budget": "At most 40 relevant release file blobs from the official project. No private data, new executable or SDK adoption. Retain URLs and individual source digests. Public references alone are developmental evidence.",
+          "controls": "Require unique hinge backend, enabled motor, accumulator, GDScript binding and actual read path with interval and axis. Refuse contact-only, desired, configured, aggregate reaction, wrong step, wrong motor, changed hash and ambiguous version. Generic documentation is context only.",
+          "rule": "Admit only a measured applied motor value. A positive source finding qualifies only a future controlled trial. A negative leaves every old effort grade unknown and points to a fresh instrumented build or a distinct measurement experiment with provenance and full controls. No calibration by outcomes.",
+          "world_build_count": 0,
+          "solver_steps": 0,
+          "training_data_authority": false,
+          "physical_acceptance_authority": false,
+          "release_authority": false,
+          "challenge_execution_authority": false,
+          "source": "a77abb439405172e6ee2cf677e63efd0ae7a0306",
+          "component": "dfe9b323e9ea9c2b6ddd6d37bd2627223165d56b802a0cfb3f87a8e1e885b3ce"
+        }
+      ],
+      "records": [
+        {
+          "step": "effortPlanProof13",
+          "archive_relative_path": "sdk2-jolt-effort-declaration-verification-51bbe0876de345aa8d7ce4d6561a593e",
+          "receipt": {
+            "path": "receipt.json",
+            "sha256": "b79e8718d70015dc3ea7914aa3d2abe5525a8d7c5e5fe46dacbf1cd95eaf75bb",
+            "byte_length": 1570
+          },
+          "ok": true,
+          "invocation": {
+            "byte_length": 7679,
+            "path": "invocation.json",
+            "sha256": "32698730f4f8bd944c2eefd59d030be62a1ab3d1d3e13badf785477643105c98"
+          },
+          "stdout": {
+            "byte_length": 2680,
+            "path": "stdout.log",
+            "sha256": "d1b5d5cd787ed8cd8f4a79dcf1d7558d6a41cbc44076cdb76c9efd4f7d11c691"
+          },
+          "stderr": {
+            "byte_length": 0,
+            "path": "stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "wall_s": 0.7799954000074649,
+          "exit_code": 0,
+          "source_commit": "a77abb439405172e6ee2cf677e63efd0ae7a0306"
+        },
+        {
+          "step": "effortBlobs13",
+          "archive_relative_path": "sdk2-engine-source-verification-4c93c34932ca45f88b8aaafd7d52f918",
+          "receipt": {
+            "path": "receipt.json",
+            "sha256": "edf21946e4ec3b0a57c7f103ef67052e7119c6e59a213e1613d4f83c54c11f7b",
+            "byte_length": 1878
+          },
+          "ok": true,
+          "invocation": {
+            "byte_length": 6390,
+            "path": "invocation.json",
+            "sha256": "05e4d15bf2848d2d8c0d81666f51fddd4e866aab30c9d1599df0d3e316f860b2"
+          },
+          "stdout": {
+            "byte_length": 4557,
+            "path": "stdout.log",
+            "sha256": "ea4e1f60a0007b00494a71744f7049c800e51eafe8c5f2b288d0d97238348db8"
+          },
+          "stderr": {
+            "byte_length": 0,
+            "path": "stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "wall_s": 5.045293300005142,
+          "exit_code": 0,
+          "source_commit": "a77abb439405172e6ee2cf677e63efd0ae7a0306",
+          "file_inventory": {
+            "byte_length": 2589,
+            "path": "files.json",
+            "sha256": "babdc4563909ef29e130e60bfdbb1cb40e5c91880bfe7f13e69ebb119998160d"
+          },
+          "bound_files": 17,
+          "tests": 5
+        },
+        {
+          "step": "effortATest13",
+          "archive_relative_path": "sdk2-jolt-effort-a-test-verification-d2b626eb7b884edca58d091043f7b1dd",
+          "receipt": {
+            "path": "receipt.json",
+            "sha256": "3bdaeaa7d2fee56af062741a908aab37a44b4da8737d767509f67c4508b9fea5",
+            "byte_length": 1134
+          },
+          "ok": true,
+          "invocation": {
+            "byte_length": 10015,
+            "path": "invocation.json",
+            "sha256": "6fb2055bdcd6f59fb5b5ba7e0e6e404f49363d1327d899b089c9d04027ec1f6f"
+          },
+          "stdout": {
+            "byte_length": 30,
+            "path": "stdout.log",
+            "sha256": "c2a7443a170ed7a3e96b32e627391df23fdd7fa52b97c7c97b93e4e2a6a6e784"
+          },
+          "stderr": {
+            "byte_length": 0,
+            "path": "stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "wall_s": 0.49819250000291504,
+          "exit_code": 0,
+          "source_commit": "a77abb439405172e6ee2cf677e63efd0ae7a0306",
+          "tests": 26
+        },
+        {
+          "step": "effortBTest13",
+          "archive_relative_path": "sdk2-jolt-effort-b-test-verification-804256707177413bb8759194b77a5ef3",
+          "receipt": {
+            "path": "receipt.json",
+            "sha256": "455c7a62838f8e901409fd862b62e51a0655484707f0e9a4926a3542ff29c865",
+            "byte_length": 1133
+          },
+          "ok": true,
+          "invocation": {
+            "byte_length": 10217,
+            "path": "invocation.json",
+            "sha256": "ab03aacb8afbea37a64cbbd6921b51cb8838b163e72c12d1bc8f3c1bc928acea"
+          },
+          "stdout": {
+            "byte_length": 30,
+            "path": "stdout.log",
+            "sha256": "c2a7443a170ed7a3e96b32e627391df23fdd7fa52b97c7c97b93e4e2a6a6e784"
+          },
+          "stderr": {
+            "byte_length": 0,
+            "path": "stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "wall_s": 0.5136448000121163,
+          "exit_code": 0,
+          "source_commit": "a77abb439405172e6ee2cf677e63efd0ae7a0306",
+          "tests": 26
+        },
+        {
+          "step": "effortARead13",
+          "archive_relative_path": "sdk2-jolt-effort-a-read-verification-8c2d00f999734d5e9d5bbeea36cbda8a",
+          "receipt": {
+            "path": "receipt.json",
+            "sha256": "75e091b6e55643a76d7bf7a9456f4384d8716bf5ceb4af6b1ec247d138605a1b",
+            "byte_length": 1865
+          },
+          "ok": true,
+          "invocation": {
+            "byte_length": 3050,
+            "path": "invocation.json",
+            "sha256": "43831dcf4df2372b312b06cd50cb4c255b7ca7e12ed4cc91433f0fd5513d0b8a"
+          },
+          "stdout": {
+            "byte_length": 1956,
+            "path": "stdout.log",
+            "sha256": "f2c5b83db2716085b22e659bd1db45a3cacd22958236847854e2331a85f543fc"
+          },
+          "stderr": {
+            "byte_length": 0,
+            "path": "stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "wall_s": 0.5738695000036387,
+          "exit_code": 0,
+          "source_commit": "a77abb439405172e6ee2cf677e63efd0ae7a0306",
+          "tests": 26
+        },
+        {
+          "step": "effortBRead13",
+          "archive_relative_path": "sdk2-jolt-effort-b-read-verification-3b32737f8f694e0c8f8a8dec795a9869",
+          "receipt": {
+            "path": "receipt.json",
+            "sha256": "0d23dc89523e621942188f2969b7844dcce12df1506ffdfeb3fb77d4da321ae9",
+            "byte_length": 1864
+          },
+          "ok": true,
+          "invocation": {
+            "byte_length": 3050,
+            "path": "invocation.json",
+            "sha256": "8753865e7ec5803aa226009c9e4bd36924648e02e593ae70599a8cada4ee2334"
+          },
+          "stdout": {
+            "byte_length": 1956,
+            "path": "stdout.log",
+            "sha256": "f2c5b83db2716085b22e659bd1db45a3cacd22958236847854e2331a85f543fc"
+          },
+          "stderr": {
+            "byte_length": 0,
+            "path": "stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "wall_s": 0.539658399997279,
+          "exit_code": 0,
+          "source_commit": "a77abb439405172e6ee2cf677e63efd0ae7a0306",
+          "tests": 26
+        },
+        {
+          "step": "effortMatched13",
+          "archive_relative_path": "sdk2-jolt-effort-matched-verification-4528684bfc9041ff9dc5a56d4c0260a9",
+          "receipt": {
+            "path": "receipt.json",
+            "sha256": "d6e151f0310cddac3da49e689980c29c5f7192bc53013b785a77fe40d25e7e5d",
+            "byte_length": 1713
+          },
+          "ok": true,
+          "invocation": {
+            "byte_length": 3724,
+            "path": "invocation.json",
+            "sha256": "fe84de16ef8f76c5903395d7074a1057fab753925d074852683d683468abf09f"
+          },
+          "stdout": {
+            "byte_length": 2070,
+            "path": "stdout.log",
+            "sha256": "82ace5b232480a9ea9d89bdc5bf3f665d26eebd15b10c9e3003f3a5fa1fa16ef"
+          },
+          "stderr": {
+            "byte_length": 0,
+            "path": "stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "wall_s": 0.766429600000265,
+          "exit_code": 0,
+          "source_commit": "a77abb439405172e6ee2cf677e63efd0ae7a0306",
+          "tests": 26
+        }
+      ],
+      "failed": [],
+      "diagnosis": [],
+      "result": {
+        "matched": true,
+        "tests": 26,
+        "digest": "3a9ade6c43c055918721c25cac97ce69d0a0b7c0b4611917f16fae999fd2d8a3",
+        "commit": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+        "class_methods": [
+          4,
+          175,
+          28,
+          1
+        ],
+        "markers": {
+          "version.py": {
+            "major = 4": [
+              3
+            ],
+            "minor = 7": [
+              4
+            ],
+            "patch = 0": [
+              5
+            ],
+            "status = \"stable\"": [
+              6
+            ]
+          },
+          "doc/classes/HingeJoint3D.xml": {
+            "get_param": [
+              19,
+              44,
+              50,
+              53,
+              56,
+              58,
+              64,
+              67,
+              70
+            ],
+            "motor/max_impulse": [
+              64
+            ]
+          },
+          "doc/classes/PhysicsServer3D.xml": {
+            "hinge_joint_get_param": [
+              821
+            ]
+          },
+          "doc/classes/PhysicsDirectBodyState3D.xml": {
+            "get_contact_impulse": [
+              154
+            ]
+          },
+          "doc/classes/Joint3D.xml": {
+            "get_rid": [
+              13
+            ]
+          },
+          "scene/3d/physics/joints/hinge_joint_3d.cpp": {
+            "HingeJoint3D::get_param(": [
+              80
+            ],
+            "return params[p_param]": [
+              82
+            ]
+          },
+          "servers/physics_3d/physics_server_3d.cpp": {
+            "\"hinge_joint_get_param\"": [
+              953
+            ]
+          },
+          "modules/jolt_physics/joints/jolt_hinge_joint_3d.cpp": {
+            "EMotorState::Velocity": [
+              114
+            ],
+            "get_applied_force() const": [
+              339
+            ],
+            "get_applied_torque() const": [
+              360
+            ],
+            "GetTotalLambdaMotor()": [
+              355
+            ],
+            "GetTotalLambdaRotationLimits()": [
+              355
+            ]
+          },
+          "modules/jolt_physics/joints/jolt_hinge_joint_3d.h": {
+            "get_applied_force()": [
+              93
+            ],
+            "get_applied_torque()": [
+              94
+            ]
+          },
+          "modules/jolt_physics/jolt_physics_server_3d.cpp": {
+            "hinge_joint_get_applied_force(": [
+              1828
+            ],
+            "hinge_joint_get_applied_torque(": [
+              1838
+            ]
+          },
+          "thirdparty/jolt_physics/Jolt/Physics/Constraints/HingeConstraint.h": {
+            "GetTotalLambdaMotor()": [
+              146
+            ],
+            "mMotorConstraintPart.GetTotalLambda()": [
+              146
+            ]
+          },
+          "thirdparty/jolt_physics/Jolt/Physics/Constraints/HingeConstraint.cpp": {
+            "mMotorConstraintPart.SolveVelocityConstraint": [
+              283,
+              289
+            ],
+            "mMotorConstraintPart.WarmStart": [
+              252
+            ]
+          }
+        },
+        "files": 12,
+        "adapters": {
+          "creature_command_route.gd": "dd370afea4f5dd452dc691ea4f69cd1e84805f72f5cc8b8587e306cd643e37cd",
+          "creature_feedback.gd": "702ae5b21fd74dcbd1e8eb3c3352afcb444b21c11668b7bef4eccbd126feec15"
+        },
+        "hinge_parameter": "setting",
+        "contact_impulse": "contact",
+        "force": "combined",
+        "torque": "rotation",
+        "internal_motor": true,
+        "direct_motor_readback": false,
+        "unknown_effort": 4,
+        "effort_credit": 0,
+        "worlds": 0,
+        "solver_steps": 0
+      }
+    },
+    "patched": {
+      "declarations": [
+        {
+          "ledger_scope": {
+            "subsystem": "discovery",
+            "engine_scope": "godot_jolt",
+            "authority_mode": "archive_only",
+            "question_class": "finite decision"
+          },
+          "parents": [
+            [
+              "sdk2-jolt-runtime-declaration-verification-0d02b409f8e1474885a5694b0bd92dee",
+              "05066c2392fe3e423f147ec2a8859173447b91828dc00357609122205341a192"
+            ],
+            [
+              "sdk2-jolt-effort-declaration-verification-51bbe0876de345aa8d7ce4d6561a593e",
+              "b79e8718d70015dc3ea7914aa3d2abe5525a8d7c5e5fe46dacbf1cd95eaf75bb"
+            ],
+            [
+              "sdk2-engine-source-verification-4c93c34932ca45f88b8aaafd7d52f918",
+              "edf21946e4ec3b0a57c7f103ef67052e7119c6e59a213e1613d4f83c54c11f7b"
+            ],
+            [
+              "sdk2-jolt-effort-a-read-verification-8c2d00f999734d5e9d5bbeea36cbda8a",
+              "75e091b6e55643a76d7bf7a9456f4384d8716bf5ceb4af6b1ec247d138605a1b"
+            ],
+            [
+              "sdk2-jolt-effort-b-read-verification-3b32737f8f694e0c8f8a8dec795a9869",
+              "0d23dc89523e621942188f2969b7844dcce12df1506ffdfeb3fb77d4da321ae9"
+            ],
+            [
+              "sdk2-jolt-effort-matched-verification-4528684bfc9041ff9dc5a56d4c0260a9",
+              "d6e151f0310cddac3da49e689980c29c5f7192bc53013b785a77fe40d25e7e5d"
+            ],
+            [
+              "sdk2-feedback-walk-v5-verification-c072d999b46345feb12cdda473e0b012",
+              "298030e4b22de7912490ef716a6177c248f990e4f588cff28d0e9055ffe47344"
+            ]
+          ],
+          "schema_version": "locolemotion_instrumented_hinge_reconstruction_v1",
+          "question": "Do all sixteen source digests in both build records follow from an unmodified upstream release and the published patch chain?",
+          "comparison": "Use the v4 combined patch and subsequent solver access, rotation and contact patches v5, v6 and v7 in recorded order. Reconstruct in memory against the same exact upstream revision as the stock effort review, including the remaining eleven pinned release blobs. Parse every hunk with explicit line counts and verify context, original and resulting contents for each touched source. Independently reconstruct from Git objects using a private, non-checkout object directory in the evidence root only if needed. Never write a checkout or apply patches to this repository or an external checkout.",
+          "budget": "Sixteen modified upstream paths, eleven additional public blobs of the same release, 23 unique upstream files total. No binaries, no network retrieval beyond these official files. No binary or source changes.",
+          "controls": "Hunk offset, new or absent path, extra edit, changed context or blob, dropped source, wrong revision, duplicate path, reordered patches and final-byte mismatch. Verify the claimed identity beyond a version string.",
+          "rule": "Claim a full source match only if every reconstructed byte length and digest matches the relevant published and retained manifest for both builds. If a different patch order, untracked edit or byte convention is required, retain that discrepancy and withhold the source claim pending a separate explanation.",
+          "world_build_count": 0,
+          "solver_steps": 0,
+          "training_data_authority": false,
+          "physical_acceptance_authority": false,
+          "release_authority": false,
+          "challenge_execution_authority": false,
+          "source": "a77abb439405172e6ee2cf677e63efd0ae7a0306",
+          "component": "dfe9b323e9ea9c2b6ddd6d37bd2627223165d56b802a0cfb3f87a8e1e885b3ce"
+        }
+      ],
+      "records": [
+        {
+          "step": "patchedPlanProof13",
+          "archive_relative_path": "sdk2-jolt-source-rebuild-declaration-verification-c81cf6779e6246409414231df521edef",
+          "receipt": {
+            "path": "receipt.json",
+            "sha256": "248cf900d8b8d3393c329906c0e1081ede88eb858f3a4b31475df976dab78101",
+            "byte_length": 2004
+          },
+          "ok": true,
+          "invocation": {
+            "byte_length": 9029,
+            "path": "invocation.json",
+            "sha256": "c0065e75da33f11be02fcff0620f7707cb4998dbb29847443dce95850ef7927e"
+          },
+          "stdout": {
+            "byte_length": 3078,
+            "path": "stdout.log",
+            "sha256": "61942e4aa734075200a53e02aeefe2bfd4c8cde4391a55f3b856752bc60ba1a9"
+          },
+          "stderr": {
+            "byte_length": 0,
+            "path": "stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "wall_s": 0.5833001999999397,
+          "exit_code": 0,
+          "source_commit": "a77abb439405172e6ee2cf677e63efd0ae7a0306"
+        },
+        {
+          "step": "patchedBlobs13",
+          "archive_relative_path": "sdk2-engine-patch-source-verification-7438b5aaffb64fbc9a848f98fe944d16",
+          "receipt": {
+            "path": "receipt.json",
+            "sha256": "609feebbc1c246771616eba69f8e6ece62f1e8f2fb1c9303b45b9becb5879b8f",
+            "byte_length": 2320
+          },
+          "ok": true,
+          "invocation": {
+            "byte_length": 6879,
+            "path": "invocation.json",
+            "sha256": "d510a65c6417f3d9ff48ae973ff4c9e9b40f7f46731a790ad36d971766a5f6c0"
+          },
+          "stdout": {
+            "byte_length": 4450,
+            "path": "stdout.log",
+            "sha256": "bc1523fd82b022f7baab854bb43851af5c9588c45e47c63cbdd2696fee06494f"
+          },
+          "stderr": {
+            "byte_length": 0,
+            "path": "stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "wall_s": 4.473966299992753,
+          "exit_code": 0,
+          "source_commit": "a77abb439405172e6ee2cf677e63efd0ae7a0306",
+          "file_inventory": {
+            "byte_length": 2439,
+            "path": "files.json",
+            "sha256": "82143ebe91367139bcbcfac1f2f235209fc2a9657dc99d5e7fce86f0d43fc155"
+          },
+          "bound_files": 16,
+          "tests": 5
+        },
+        {
+          "step": "patchedATest13",
+          "archive_relative_path": "sdk2-jolt-source-rebuild-a-test-verification-cb313aac1537494e9af15d00dc6d0dd8",
+          "receipt": {
+            "path": "receipt.json",
+            "sha256": "9e12acae0be2d6f2fd3b4d5eb8607a285a55e6bca0b697fb446a03a7ef434e75",
+            "byte_length": 1140
+          },
+          "ok": true,
+          "invocation": {
+            "byte_length": 7926,
+            "path": "invocation.json",
+            "sha256": "d1e4dcb6a48f99261a1d978ed2296062a90b8e7313ce6d357729831b70208047"
+          },
+          "stdout": {
+            "byte_length": 30,
+            "path": "stdout.log",
+            "sha256": "0470a13b84d96c1d01ff8ec187994b3af4e116ecc8fb0046acc96e9414335195"
+          },
+          "stderr": {
+            "byte_length": 0,
+            "path": "stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "wall_s": 0.5494714999949792,
+          "exit_code": 0,
+          "source_commit": "a77abb439405172e6ee2cf677e63efd0ae7a0306",
+          "tests": 17
+        },
+        {
+          "step": "patchedBTest13",
+          "archive_relative_path": "sdk2-jolt-source-rebuild-b-test-verification-a391fb366a2d4a4fb2e551d7915b21c4",
+          "receipt": {
+            "path": "receipt.json",
+            "sha256": "1773ab3a4e9f8cd92d5d60e22dcb4bdf7c6eb58cc3d88f7db4ea4b870fba2f52",
+            "byte_length": 1141
+          },
+          "ok": true,
+          "invocation": {
+            "byte_length": 8012,
+            "path": "invocation.json",
+            "sha256": "4d0490cd1748ac73617ca45835442c8c91be090bac1cdf4017effc8e11c17886"
+          },
+          "stdout": {
+            "byte_length": 30,
+            "path": "stdout.log",
+            "sha256": "0470a13b84d96c1d01ff8ec187994b3af4e116ecc8fb0046acc96e9414335195"
+          },
+          "stderr": {
+            "byte_length": 0,
+            "path": "stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "wall_s": 0.48871210000652354,
+          "exit_code": 0,
+          "source_commit": "a77abb439405172e6ee2cf677e63efd0ae7a0306",
+          "tests": 17
+        },
+        {
+          "step": "patchedARead13",
+          "archive_relative_path": "sdk2-jolt-source-rebuild-a-read-verification-c2c6bde8129f495f9700f6b6a79ec8e2",
+          "receipt": {
+            "path": "receipt.json",
+            "sha256": "6ad1e3e2b2065cb848795538c6d31d82eead5648fc7bd2cb78a2b3ed2af2ac60",
+            "byte_length": 2315
+          },
+          "ok": false,
+          "invocation": {
+            "byte_length": 3508,
+            "path": "invocation.json",
+            "sha256": "1819f40c3bb0fa6c9c5031582201473f723ba42c37fb12bfa8ce9e0ecc3fcb36"
+          },
+          "stdout": {
+            "byte_length": 0,
+            "path": "stdout.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stderr": {
+            "byte_length": 288,
+            "path": "stderr.log",
+            "sha256": "e572e5bdd555e3a657b6bce6834acefd47da5dec8fed8f5d08f151e20a2de7b7"
+          },
+          "wall_s": 0.6349253999942448,
+          "exit_code": 1,
+          "source_commit": "a77abb439405172e6ee2cf677e63efd0ae7a0306"
+        },
+        {
+          "step": "patchedBRead13",
+          "archive_relative_path": "sdk2-jolt-source-rebuild-b-read-verification-bf02ed2ead1b4b41a8fd336ec13f55a2",
+          "receipt": {
+            "path": "receipt.json",
+            "sha256": "23f8ed5fd6c0fe2ca6cb61f73f663dbb2ee4a9aed8d95cf2e3a69a996f869dde",
+            "byte_length": 2315
+          },
+          "ok": false,
+          "invocation": {
+            "byte_length": 3508,
+            "path": "invocation.json",
+            "sha256": "c1debe05ae2b5fd08e5696d67e962177969d82df675d5be8c425bbf01aa2550c"
+          },
+          "stdout": {
+            "byte_length": 0,
+            "path": "stdout.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stderr": {
+            "byte_length": 234,
+            "path": "stderr.log",
+            "sha256": "964e0430596d95db0b745348388e9902f658953b4254a8652fbcb9f412b6c744"
+          },
+          "wall_s": 0.5413477999973111,
+          "exit_code": 1,
+          "source_commit": "a77abb439405172e6ee2cf677e63efd0ae7a0306"
+        }
+      ],
+      "failed": [
+        "patchedARead13",
+        "patchedBRead13"
+      ],
+      "diagnosis": [
+        "The second PhysicsSystem.cpp hunk in patch v6 starts the new range four lines beyond the count implied by its predecessor."
+      ],
+      "result": null
+    },
+    "context": {
+      "declarations": [
+        {
+          "ledger_scope": {
+            "subsystem": "discovery",
+            "engine_scope": "godot_jolt",
+            "authority_mode": "archive_only",
+            "question_class": "finite decision"
+          },
+          "parents": [
+            [
+              "sdk2-jolt-source-rebuild-declaration-verification-c81cf6779e6246409414231df521edef",
+              "248cf900d8b8d3393c329906c0e1081ede88eb858f3a4b31475df976dab78101"
+            ],
+            [
+              "sdk2-engine-patch-source-verification-7438b5aaffb64fbc9a848f98fe944d16",
+              "609feebbc1c246771616eba69f8e6ece62f1e8f2fb1c9303b45b9becb5879b8f"
+            ],
+            [
+              "sdk2-jolt-source-rebuild-a-test-verification-cb313aac1537494e9af15d00dc6d0dd8",
+              "9e12acae0be2d6f2fd3b4d5eb8607a285a55e6bca0b697fb446a03a7ef434e75"
+            ],
+            [
+              "sdk2-jolt-source-rebuild-b-test-verification-a391fb366a2d4a4fb2e551d7915b21c4",
+              "1773ab3a4e9f8cd92d5d60e22dcb4bdf7c6eb58cc3d88f7db4ea4b870fba2f52"
+            ],
+            [
+              "sdk2-jolt-source-rebuild-a-read-verification-c2c6bde8129f495f9700f6b6a79ec8e2",
+              "6ad1e3e2b2065cb848795538c6d31d82eead5648fc7bd2cb78a2b3ed2af2ac60"
+            ],
+            [
+              "sdk2-jolt-source-rebuild-b-read-verification-bf02ed2ead1b4b41a8fd336ec13f55a2",
+              "23f8ed5fd6c0fe2ca6cb61f73f663dbb2ee4a9aed8d95cf2e3a69a996f869dde"
+            ],
+            [
+              "sdk2-jolt-runtime-declaration-verification-0d02b409f8e1474885a5694b0bd92dee",
+              "05066c2392fe3e423f147ec2a8859173447b91828dc00357609122205341a192"
+            ],
+            [
+              "sdk2-jolt-effort-declaration-verification-51bbe0876de345aa8d7ce4d6561a593e",
+              "b79e8718d70015dc3ea7914aa3d2abe5525a8d7c5e5fe46dacbf1cd95eaf75bb"
+            ],
+            [
+              "sdk2-engine-source-verification-4c93c34932ca45f88b8aaafd7d52f918",
+              "edf21946e4ec3b0a57c7f103ef67052e7119c6e59a213e1613d4f83c54c11f7b"
+            ],
+            [
+              "sdk2-jolt-effort-a-read-verification-8c2d00f999734d5e9d5bbeea36cbda8a",
+              "75e091b6e55643a76d7bf7a9456f4384d8716bf5ceb4af6b1ec247d138605a1b"
+            ],
+            [
+              "sdk2-jolt-effort-b-read-verification-3b32737f8f694e0c8f8a8dec795a9869",
+              "0d23dc89523e621942188f2969b7844dcce12df1506ffdfeb3fb77d4da321ae9"
+            ],
+            [
+              "sdk2-jolt-effort-matched-verification-4528684bfc9041ff9dc5a56d4c0260a9",
+              "d6e151f0310cddac3da49e689980c29c5f7192bc53013b785a77fe40d25e7e5d"
+            ],
+            [
+              "sdk2-feedback-walk-v5-verification-c072d999b46345feb12cdda473e0b012",
+              "298030e4b22de7912490ef716a6177c248f990e4f588cff28d0e9055ffe47344"
+            ]
+          ],
+          "schema_version": "locolemotion_jolt_hunk_context_v1",
+          "question": "Are the strict reader rejections limited to obsolete hunk metadata, or are any source bytes in the actual build unreproduced?",
+          "comparison": "Keep both strict refusals. At every new patch stage compare exact complete context and deletion bytes, including whitespace and final newlines, against the entire preceding source. Use the stated old location if it matches. A shifted old location must match uniquely and in sequence. Independently splice forward and reverse. Compute old and new line numbers, lengths and each Git preimage and result ID. Report every incorrect range or index independently. Never fix or drop an edit, insert unseen content or write a source tree.",
+          "budget": "Sixteen modified upstream paths, eleven additional public blobs of the same release, 23 unique upstream files total. No binaries, no network retrieval beyond these official files. No binary or source changes. Reuse only the 16 bound stock sources and patch chain from the prior audit. No network or executable invocation. No new source tree.",
+          "controls": "Hunk offset, new or absent path, extra edit, changed context or blob, dropped source, wrong revision, duplicate path, reordered patches and final-byte mismatch. Verify the claimed identity beyond a version string. Repeated exact matches away from the declared location, incorrect added range, changed old text, adjacent updates, incorrect index and trailing whitespace. Require both outputs to agree.",
+          "rule": "An exact context result requires identical patched bytes, lengths and SHA-256 for every one of the 16 files in both retained build records. Report nonapplicable header and index claims separately. Any unexplained source discrepancy blocks a runtime recommendation. A digest match cannot qualify behavior or motor evidence.",
+          "world_build_count": 0,
+          "solver_steps": 0,
+          "training_data_authority": false,
+          "physical_acceptance_authority": false,
+          "release_authority": false,
+          "challenge_execution_authority": false,
+          "source": "a77abb439405172e6ee2cf677e63efd0ae7a0306",
+          "component": "dfe9b323e9ea9c2b6ddd6d37bd2627223165d56b802a0cfb3f87a8e1e885b3ce"
+        }
+      ],
+      "records": [
+        {
+          "step": "contextPlanProof13",
+          "archive_relative_path": "sdk2-jolt-hunk-context-declaration-verification-b2bbae450e7140b29818b44964e400d6",
+          "receipt": {
+            "path": "receipt.json",
+            "sha256": "793245d9ef381b4eedcf3cca74308fabe8b39e900df5a1139c8f0638a3629abb",
+            "byte_length": 2921
+          },
+          "ok": true,
+          "invocation": {
+            "byte_length": 12507,
+            "path": "invocation.json",
+            "sha256": "f186799abe8d8675cd96b9cc67becb21f02e9218679a96822fead3112eef8ffe"
+          },
+          "stdout": {
+            "byte_length": 4239,
+            "path": "stdout.log",
+            "sha256": "cfca1bf250e8d3333f1ff93f2b7117524c5c6d810860ee533f94fe5f3472f1da"
+          },
+          "stderr": {
+            "byte_length": 0,
+            "path": "stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "wall_s": 0.5397135999955935,
+          "exit_code": 0,
+          "source_commit": "a77abb439405172e6ee2cf677e63efd0ae7a0306"
+        },
+        {
+          "step": "contextATest13",
+          "archive_relative_path": "sdk2-jolt-hunk-context-a-test-verification-9827a92ae0054da6a888e1c418f80422",
+          "receipt": {
+            "path": "receipt.json",
+            "sha256": "35f356e7c1a592fdcfc0364086b25aa62111b5df159e547a824a2cb7ee5ef4a4",
+            "byte_length": 1139
+          },
+          "ok": false,
+          "invocation": {
+            "byte_length": 8698,
+            "path": "invocation.json",
+            "sha256": "48fa5d265051f63e324df6ff561350e8229711dc9a44a98860d12b722656c6bf"
+          },
+          "stdout": {
+            "byte_length": 0,
+            "path": "stdout.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stderr": {
+            "byte_length": 94,
+            "path": "stderr.log",
+            "sha256": "b8e6839591dcb4c8247f5687994a2a5e582881463ed66c4c4284846a56131599"
+          },
+          "wall_s": 0.5079521000006935,
+          "exit_code": 1,
+          "source_commit": "a77abb439405172e6ee2cf677e63efd0ae7a0306"
+        },
+        {
+          "step": "contextARangeTest13",
+          "archive_relative_path": "sdk2-jolt-hunk-context-a-test-verification-731e8c4e4d2d43d9b8a50c06ff2ec21a",
+          "receipt": {
+            "path": "receipt.json",
+            "sha256": "456c20fda2f00e00f246ec699e3b361c577aabb5501197019ad245d023a95414",
+            "byte_length": 1138
+          },
+          "ok": true,
+          "invocation": {
+            "byte_length": 8698,
+            "path": "invocation.json",
+            "sha256": "24b7c9b8e13685fafbac897c69a64842125e6b8901b9399d5416fd9ec16f4c8e"
+          },
+          "stdout": {
+            "byte_length": 30,
+            "path": "stdout.log",
+            "sha256": "88e9816a0e0257cd7132ecc0805188f6761e0dcf535b6bb4007c532a326b1d1e"
+          },
+          "stderr": {
+            "byte_length": 0,
+            "path": "stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "wall_s": 0.5110163999925135,
+          "exit_code": 0,
+          "source_commit": "a77abb439405172e6ee2cf677e63efd0ae7a0306",
+          "tests": 19
+        },
+        {
+          "step": "contextBRangeTest13",
+          "archive_relative_path": "sdk2-jolt-hunk-context-b-test-verification-94fc9315986a467588307994638cb66c",
+          "receipt": {
+            "path": "receipt.json",
+            "sha256": "241c29f43307eb3e5a2de79f423f65c0157ed5f64c3eb674c90af629927b6279",
+            "byte_length": 1138
+          },
+          "ok": true,
+          "invocation": {
+            "byte_length": 9045,
+            "path": "invocation.json",
+            "sha256": "5fa55fcfd9d5cadd5296c56e7039a408d15619483d6e56c3de85b725fd7e62ee"
+          },
+          "stdout": {
+            "byte_length": 30,
+            "path": "stdout.log",
+            "sha256": "88e9816a0e0257cd7132ecc0805188f6761e0dcf535b6bb4007c532a326b1d1e"
+          },
+          "stderr": {
+            "byte_length": 0,
+            "path": "stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "wall_s": 0.5448584999976447,
+          "exit_code": 0,
+          "source_commit": "a77abb439405172e6ee2cf677e63efd0ae7a0306",
+          "tests": 19
+        },
+        {
+          "step": "contextARangeRead13",
+          "archive_relative_path": "sdk2-jolt-hunk-context-a-read-verification-362b4993a97e4f93830ec68c66366367",
+          "receipt": {
+            "path": "receipt.json",
+            "sha256": "79b9711b1f00a2f380fde00d04cb2808c31d0ba5bb87c2d0540be49a550b06c8",
+            "byte_length": 3228
+          },
+          "ok": true,
+          "invocation": {
+            "byte_length": 4418,
+            "path": "invocation.json",
+            "sha256": "79d8e5d7094da8a27608a12f08517185836a52227aeb02d601e2756469fd7964"
+          },
+          "stdout": {
+            "byte_length": 13918,
+            "path": "stdout.log",
+            "sha256": "f1305e4840fa6be4c157c99621f2be89a98b221f95eb4681f6a7f420f5d0f64b"
+          },
+          "stderr": {
+            "byte_length": 0,
+            "path": "stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "wall_s": 0.5445391000102973,
+          "exit_code": 0,
+          "source_commit": "a77abb439405172e6ee2cf677e63efd0ae7a0306",
+          "tests": 19
+        },
+        {
+          "step": "contextBRangeRead13",
+          "archive_relative_path": "sdk2-jolt-hunk-context-b-read-verification-c0da4f8e7d5c4f6bb56730f4ff29e263",
+          "receipt": {
+            "path": "receipt.json",
+            "sha256": "c9b6ac12c7f86f783afed00fcbe2bb736238867aeca3c8a694b9923e6ddcbefa",
+            "byte_length": 3228
+          },
+          "ok": true,
+          "invocation": {
+            "byte_length": 4418,
+            "path": "invocation.json",
+            "sha256": "9b205c616cc08bb0918075fcf052cd738b0d26714fbd460a453d6c4e3e9222a3"
+          },
+          "stdout": {
+            "byte_length": 13918,
+            "path": "stdout.log",
+            "sha256": "f1305e4840fa6be4c157c99621f2be89a98b221f95eb4681f6a7f420f5d0f64b"
+          },
+          "stderr": {
+            "byte_length": 0,
+            "path": "stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "wall_s": 0.5411916000011843,
+          "exit_code": 0,
+          "source_commit": "a77abb439405172e6ee2cf677e63efd0ae7a0306",
+          "tests": 19
+        },
+        {
+          "step": "contextRangeMatched13",
+          "archive_relative_path": "sdk2-jolt-hunk-context-matched-verification-18ea6bbd15ae48b1a895389b4295840b",
+          "receipt": {
+            "path": "receipt.json",
+            "sha256": "95864a2d4819c43c98f41b26bdb199783e3118534248dfcca23fed2a970dbb84",
+            "byte_length": 1743
+          },
+          "ok": true,
+          "invocation": {
+            "byte_length": 4446,
+            "path": "invocation.json",
+            "sha256": "0f23884e1bac10ce3578dc167e05143f5ede9d257eeedda9b50cd1a06d0a6e83"
+          },
+          "stdout": {
+            "byte_length": 997,
+            "path": "stdout.log",
+            "sha256": "0fc6a3a5308d29b169af0bb1a8885224ee74effe067bf70495a56981ef90fa24"
+          },
+          "stderr": {
+            "byte_length": 0,
+            "path": "stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "wall_s": 0.7775955999968573,
+          "exit_code": 0,
+          "source_commit": "a77abb439405172e6ee2cf677e63efd0ae7a0306",
+          "tests": 19
+        }
+      ],
+      "failed": [
+        "contextATest13"
+      ],
+      "diagnosis": [
+        "An insertion targeted the function definition instead of its call. No source read."
+      ],
+      "result": {
+        "tests": 19,
+        "matched": true,
+        "digest": "b4dce7a66eae6e3f8b5b4f7c44bfe496e7ba8e244e2d9aa97891a0967467c40e",
+        "files": 16,
+        "mismatch": {},
+        "hunks": 73,
+        "offsets": [
+          [
+            "6",
+            "thirdparty/jolt_physics/Jolt/Physics/PhysicsSystem.cpp",
+            [
+              208,
+              6,
+              235,
+              11
+            ],
+            [
+              208,
+              6,
+              231,
+              11
+            ]
+          ],
+          [
+            "6",
+            "thirdparty/jolt_physics/Jolt/Physics/PhysicsSystem.cpp",
+            [
+              1819,
+              6,
+              1851,
+              7
+            ],
+            [
+              1819,
+              6,
+              1847,
+              7
+            ]
+          ],
+          [
+            "6",
+            "thirdparty/jolt_physics/Jolt/Physics/PhysicsSystem.cpp",
+            [
+              1837,
+              6,
+              1870,
+              10
+            ],
+            [
+              1837,
+              6,
+              1866,
+              10
+            ]
+          ],
+          [
+            "6",
+            "thirdparty/jolt_physics/Jolt/Physics/PhysicsSystem.cpp",
+            [
+              1869,
+              5,
+              1906,
+              9
+            ],
+            [
+              1869,
+              5,
+              1902,
+              9
+            ]
+          ],
+          [
+            "6",
+            "thirdparty/jolt_physics/Jolt/Physics/PhysicsSystem.cpp",
+            [
+              1881,
+              6,
+              1933,
+              18
+            ],
+            [
+              1882,
+              6,
+              1919,
+              18
+            ]
+          ],
+          [
+            "6",
+            "thirdparty/jolt_physics/Jolt/Physics/PhysicsSystem.cpp",
+            [
+              1947,
+              6,
+              2011,
+              12
+            ],
+            [
+              1947,
+              6,
+              1996,
+              12
+            ]
+          ],
+          [
+            "6",
+            "thirdparty/jolt_physics/Jolt/Physics/PhysicsSystem.h",
+            [
+              26,
+              7,
+              26,
+              8
+            ],
+            [
+              28,
+              7,
+              28,
+              8
+            ]
+          ]
+        ],
+        "indexes": [],
+        "upstream": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+        "worlds": 0,
+        "solver_steps": 0
+      }
+    },
+    "instrument": {
+      "declarations": [
+        {
+          "ledger_scope": {
+            "subsystem": "discovery",
+            "engine_scope": "godot_jolt",
+            "authority_mode": "archive_only",
+            "question_class": "finite decision"
+          },
+          "parents": [
+            [
+              "sdk2-jolt-effort-declaration-verification-51bbe0876de345aa8d7ce4d6561a593e",
+              "b79e8718d70015dc3ea7914aa3d2abe5525a8d7c5e5fe46dacbf1cd95eaf75bb"
+            ],
+            [
+              "sdk2-engine-source-verification-4c93c34932ca45f88b8aaafd7d52f918",
+              "edf21946e4ec3b0a57c7f103ef67052e7119c6e59a213e1613d4f83c54c11f7b"
+            ],
+            [
+              "sdk2-jolt-effort-a-read-verification-8c2d00f999734d5e9d5bbeea36cbda8a",
+              "75e091b6e55643a76d7bf7a9456f4384d8716bf5ceb4af6b1ec247d138605a1b"
+            ],
+            [
+              "sdk2-jolt-effort-b-read-verification-3b32737f8f694e0c8f8a8dec795a9869",
+              "0d23dc89523e621942188f2969b7844dcce12df1506ffdfeb3fb77d4da321ae9"
+            ],
+            [
+              "sdk2-jolt-effort-matched-verification-4528684bfc9041ff9dc5a56d4c0260a9",
+              "d6e151f0310cddac3da49e689980c29c5f7192bc53013b785a77fe40d25e7e5d"
+            ],
+            [
+              "sdk2-feedback-walk-v5-verification-c072d999b46345feb12cdda473e0b012",
+              "298030e4b22de7912490ef716a6177c248f990e4f588cff28d0e9055ffe47344"
+            ]
+          ],
+          "schema_version": "locolemotion_jolt_effort_runtime_v1",
+          "question": "Is there an existing, precisely source-bound Godot instrumented runtime with a per-hinge active-step motor impulse snapshot that can enter a new development pilot?",
+          "comparison": "Use both original and optimized pairs in the already published optimized Studio build record. Check the 4.7 upstream commit, v7 patch, unmodified source patch pins, exact roles, sibling ownership, retained console and engine bytes, registered getter, active step and read step, measurement fields and motor provenance. Read the matching Studio build and prefix and current adapter declarations, not historical sources or checkout paths. Contrast the frozen official feedback pair and its missing getter. Do not promote R24D15 v2, stock or Studio evidence to walking coverage.",
+          "budget": "One inspection of the four published instrumented binaries and two stock binaries per reader. Work only from the two retained build folders plus the exact stock pair already named in the full owner receipt. No executing the binaries, following source checkouts, historical gate or probe runs. If evidence is missing or cannot be pinned report that state.",
+          "controls": "Drifted patch, upstream, source file, sibling or path, missing pair, toolchain, wrong run, absent getter, cap instead of solved impulse, stale read sequence, dormant step, missing motor, nonfinite value and zero impulse.",
+          "rule": "A candidate must have verifiable source and paired identity and an explicit active-step signed motor impulse. Reject any mismatch. Prefer optimized if both meet that standard with the same measurement code and the optimized profile is independently bound by the prefix. Hardware and episode coverage still require a fresh bounded diagnostic and matched trials. Retain every original disposition.",
+          "world_build_count": 0,
+          "solver_steps": 0,
+          "training_data_authority": false,
+          "physical_acceptance_authority": false,
+          "release_authority": false,
+          "challenge_execution_authority": false,
+          "source": "a77abb439405172e6ee2cf677e63efd0ae7a0306",
+          "component": "dfe9b323e9ea9c2b6ddd6d37bd2627223165d56b802a0cfb3f87a8e1e885b3ce"
+        }
+      ],
+      "records": [
+        {
+          "step": "instrumentPlanProof13",
+          "archive_relative_path": "sdk2-jolt-runtime-declaration-verification-0d02b409f8e1474885a5694b0bd92dee",
+          "receipt": {
+            "path": "receipt.json",
+            "sha256": "05066c2392fe3e423f147ec2a8859173447b91828dc00357609122205341a192",
+            "byte_length": 1853
+          },
+          "ok": true,
+          "invocation": {
+            "byte_length": 9036,
+            "path": "invocation.json",
+            "sha256": "aa360437c4247a4ec27792467d3f92b1bc93a9412749118a46fd4d183be38e8a"
+          },
+          "stdout": {
+            "byte_length": 3177,
+            "path": "stdout.log",
+            "sha256": "fb80d86eb342948b1af3d453314e277a420fc96d0b993c2fbdc2eb5dfd36250e"
+          },
+          "stderr": {
+            "byte_length": 0,
+            "path": "stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "wall_s": 0.5417684999993071,
+          "exit_code": 0,
+          "source_commit": "a77abb439405172e6ee2cf677e63efd0ae7a0306"
+        },
+        {
+          "step": "instrumentATest13",
+          "archive_relative_path": "sdk2-jolt-runtime-a-test-verification-25ef926dbf574f58b851cf3c69a74c5e",
+          "receipt": {
+            "path": "receipt.json",
+            "sha256": "345d684ee48e99f979af7dbeea815c373d137b387a190676bfc4bc972acc9494",
+            "byte_length": 1134
+          },
+          "ok": true,
+          "invocation": {
+            "byte_length": 11299,
+            "path": "invocation.json",
+            "sha256": "5c820d1b641b34c0358280faa6788e7bb04a99363e600b631ca613f62d163195"
+          },
+          "stdout": {
+            "byte_length": 30,
+            "path": "stdout.log",
+            "sha256": "a424655a0ef42b4bd51bf3d03e1ad7d9f9cdc97c23cfc00369c27895d191792d"
+          },
+          "stderr": {
+            "byte_length": 0,
+            "path": "stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "wall_s": 0.5469362000003457,
+          "exit_code": 0,
+          "source_commit": "a77abb439405172e6ee2cf677e63efd0ae7a0306",
+          "tests": 37
+        },
+        {
+          "step": "instrumentBTest13",
+          "archive_relative_path": "sdk2-jolt-runtime-b-test-verification-77d111f460bc42c7b8fd63997e420779",
+          "receipt": {
+            "path": "receipt.json",
+            "sha256": "84b9cb01805d88a2747ab79c3b8fa629588c1f3591cfb4a9b31b83a5b7d98454",
+            "byte_length": 1133
+          },
+          "ok": true,
+          "invocation": {
+            "byte_length": 11537,
+            "path": "invocation.json",
+            "sha256": "4f97657e5f4c77bc5ffe847380e4652cc87f7c78e21f462878e1b177af667b0e"
+          },
+          "stdout": {
+            "byte_length": 30,
+            "path": "stdout.log",
+            "sha256": "a424655a0ef42b4bd51bf3d03e1ad7d9f9cdc97c23cfc00369c27895d191792d"
+          },
+          "stderr": {
+            "byte_length": 0,
+            "path": "stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "wall_s": 0.525098700003582,
+          "exit_code": 0,
+          "source_commit": "a77abb439405172e6ee2cf677e63efd0ae7a0306",
+          "tests": 37
+        },
+        {
+          "step": "instrumentARead13",
+          "archive_relative_path": "sdk2-jolt-runtime-a-read-verification-0b4d0a80a0e549ef98af46ba0fb6c03d",
+          "receipt": {
+            "path": "receipt.json",
+            "sha256": "e570df6e77c905bc4f1782d431de15f9598d76c000515260cb6cee385da8b5d0",
+            "byte_length": 2150
+          },
+          "ok": true,
+          "invocation": {
+            "byte_length": 3336,
+            "path": "invocation.json",
+            "sha256": "12f49784d48c7286ed9acd77ef53e280e57d5e1ddb14182b907a42003b995d59"
+          },
+          "stdout": {
+            "byte_length": 2460,
+            "path": "stdout.log",
+            "sha256": "41a047b73159926c7c0cc8ec923c8b39f4f32a3d5d80556705451cc6792dffd6"
+          },
+          "stderr": {
+            "byte_length": 0,
+            "path": "stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "wall_s": 3.3819168000045465,
+          "exit_code": 0,
+          "source_commit": "a77abb439405172e6ee2cf677e63efd0ae7a0306",
+          "tests": 37
+        },
+        {
+          "step": "instrumentBRead13",
+          "archive_relative_path": "sdk2-jolt-runtime-b-read-verification-9b377e4862ca46579d1da268d60e9e7c",
+          "receipt": {
+            "path": "receipt.json",
+            "sha256": "efe3ea4e164a077b9d5ee168f560875f605d624c08b7f85f2cf609da061408e8",
+            "byte_length": 2150
+          },
+          "ok": true,
+          "invocation": {
+            "byte_length": 3336,
+            "path": "invocation.json",
+            "sha256": "5b67f9a1c42ecde995dcd997f96d7c0ccd8bbc5154ea08bbb84768fe7ecb4503"
+          },
+          "stdout": {
+            "byte_length": 2460,
+            "path": "stdout.log",
+            "sha256": "41a047b73159926c7c0cc8ec923c8b39f4f32a3d5d80556705451cc6792dffd6"
+          },
+          "stderr": {
+            "byte_length": 0,
+            "path": "stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "wall_s": 1.8220012000092538,
+          "exit_code": 0,
+          "source_commit": "a77abb439405172e6ee2cf677e63efd0ae7a0306",
+          "tests": 37
+        },
+        {
+          "step": "instrumentMatched13",
+          "archive_relative_path": "sdk2-jolt-runtime-matched-verification-0d3ff0d23b2d4ebc874d4347ec49375a",
+          "receipt": {
+            "path": "receipt.json",
+            "sha256": "678b353432be772308bc2fc3288f0e257622d317bedd19f2f2f6998b60f5b636",
+            "byte_length": 1718
+          },
+          "ok": true,
+          "invocation": {
+            "byte_length": 3984,
+            "path": "invocation.json",
+            "sha256": "5456cf9658438d467704a6c7e19cc0fe7ed19b2186b952b597784d668377409e"
+          },
+          "stdout": {
+            "byte_length": 276,
+            "path": "stdout.log",
+            "sha256": "e0ace8d8a88e0fca809b370e0b3d54501bd647567cdf225b6e2da6c76bb232d8"
+          },
+          "stderr": {
+            "byte_length": 0,
+            "path": "stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "wall_s": 0.7365610000124434,
+          "exit_code": 0,
+          "source_commit": "a77abb439405172e6ee2cf677e63efd0ae7a0306",
+          "tests": 37
+        }
+      ],
+      "failed": [],
+      "diagnosis": [],
+      "result": {
+        "tests": 37,
+        "matched": true,
+        "digest": "143c6b8364ba1cf4a243b644c9b533aa39b61ab5baa56166e244857b0aa0a5ac",
+        "files": 6,
+        "preferred": "optimized",
+        "admissible": [
+          "optimized",
+          "original"
+        ],
+        "images": {
+          "original": 7,
+          "optimized": 7,
+          "stock": 0
+        },
+        "worlds": 0,
+        "solver_steps": 0
+      }
+    }
+  },
+  "status": "stock_effort_unknown_instrumented_binary_available",
+  "interpretation": "All 46080 motor readbacks matched. One joint bound failed at tick 1222 before tilt or torso contact. The stock parameter is a setting. Neither aggregate method isolates motor effort. Both strict patch readers refused the historical range headers. Independent context matching reproduced the declared bytes for all sixteen files. The optimized runtime contains the expected markers.",
+  "next_gate": "Run the pinned optimized and stock builds on separate fresh starts and keep their verdicts separate. Require actual current-step impulse from each motor. The marker check does not exercise an engine.",
+  "all_attempts_retained": true
+}

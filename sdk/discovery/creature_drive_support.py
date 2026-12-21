@@ -135,7 +135,7 @@ FIELDS = (
 )
 
 
-def requested(path, spec, *, catch_delay=None):
+def requested(path, spec, *, catch_delay=None, catch_curve=None):
     profile = spec["declaration"]["profile"]
     expected = {p["id"]: p["pose"] for p in profile["phases"][:2]}
     windup, drive = expected["windup"], expected["drive"]
@@ -172,6 +172,8 @@ def requested(path, spec, *, catch_delay=None):
                     if stage == "catch" and i*5+1 < starts.get(stage, i*5+1) + WINDOW:
                         for k in catch_delay:
                             target[k] = drive[k]
+                    if stage == "catch" and catch_curve is not None:
+                        catch_curve(i + 1 - (starts.get(stage, i*5+1) - 1)//5, target, phase)
                     require(phase.get("normalized_targets") == target, "Wrong sequence target")
             if stage != last:
                 require(stage not in starts, "Reentered a finished phase")

@@ -4,10 +4,12 @@ import os
 from pathlib import Path
 import sys
 
+import creature_cpu_trials as cpu
 import creature_drive_delay as delay
 import creature_drive_support as support
 import creature_drive_release as release
 import creature_drive_stagger as stagger
+import creature_drive_easing as easing
 import creature_point_permit as previous
 from creature_archive_location import archive_location, RELOCATION
 from creature_batch import require
@@ -23,8 +25,12 @@ GATES = [
 
 
 def select(attempt):
+    if attempt in cpu.ATTEMPTS:
+        return cpu.ATTEMPTS[attempt]
     if attempt in ("sdk2-drive-delay-route-v1", "sdk2-drive-delay-v1"):
         return delay
+    if attempt in ("sdk2-drive-easing-route-v1", "sdk2-drive-easing-v1"):
+        return easing
     if attempt in ("sdk2-drive-stagger-route-v1", "sdk2-drive-stagger-v1"):
         return stagger
     if attempt in ("sdk2-drive-release-route-v1", "sdk2-drive-release-v1"):
@@ -34,11 +40,17 @@ def select(attempt):
 
 
 def gates(study):
-    require(study in (delay, support, release, stagger), "Unknown drive program")
-    checks = GATES + ([("drive-support", "test_creature_drive_support", 67)] if study in (support, release, stagger) else [])
-    if study in (release, stagger):
+    if study in cpu.TRIALS:
+        return cpu.controls(study, gates(easing))
+    require(study in (delay, support, release, stagger, easing), "Unknown drive program")
+    checks = GATES + ([("drive-support", "test_creature_drive_support", 67)] if study in (support, release, stagger, easing) else [])
+    if study in (release, stagger, easing):
         checks = checks + [("drive-release", "test_creature_drive_release", 54)]
-    return checks + ([("drive-stagger", "test_creature_drive_stagger", 74)] if study is stagger else [])
+    if study in (stagger, easing):
+        checks.append(("drive-stagger", "test_creature_drive_stagger", 74))
+    if study is easing:
+        checks.append(("drive-easing", "test_creature_drive_easing", 38))
+    return checks
 
 
 def authorize(folder, attempt, worker):
@@ -79,12 +91,16 @@ def authorize(folder, attempt, worker):
 
 def validate_design(p):
     study = select(p["id"])
+    if study in cpu.TRIALS:
+        return cpu.validate_plan(p, study, gates(study))
     name = "support" if study is support else "delay"
     schema = "locolemotion_drive_support_v1" if study is support else "locolemotion_drive_timing_v1"
     if study is release:
         name, schema = "release", "locolemotion_drive_release_v1"
     if study is stagger:
         name, schema = "stagger", "locolemotion_drive_stagger_v1"
+    if study is easing:
+        name, schema = "easing", "locolemotion_drive_easing_v1"
     tests = gates(study)
     require(
         type(p) is dict
@@ -148,7 +164,8 @@ def validate_design(p):
 def verify_inputs(plan, live):
     validate_design(plan)
     study = select(plan["id"])
-    component, entry = {stagger: ("v12", "drive_stagger"),
+    component, entry = {cpu.SEEK: ("v13", "cpu_seek_duration"), cpu.ARRIVAL: ("v13", "cpu_arrival"),
+                        easing: ("v13", "drive_easing"), stagger: ("v12", "drive_stagger"),
                         release: ("v11", "drive_release"), support: ("v10", "drive_support"),
                         delay: ("v9", "drive_delay")}[study]
     bundle = D / f"creature_comparison_component_{component}.json"
@@ -210,7 +227,7 @@ def verify_inputs(plan, live):
         and RELOCATION.relative_to(ROOT).as_posix() in paths,
         "Missing or crossed controller bindings",
     )
-    if study in (support, release, stagger):
+    if study in (support, release, stagger, easing):
         require(
             all("sdk/discovery/" + f in paths for f in (
                 "creature_drive_support.py", "test_creature_drive_support.py",
@@ -219,7 +236,7 @@ def verify_inputs(plan, live):
             )),
             "Missing support source or original timing design",
         )
-    if study in (release, stagger):
+    if study in (release, stagger, easing):
         require(
             all("sdk/discovery/" + f in paths for f in (
                 "creature_drive_release.py", "test_creature_drive_release.py",
@@ -228,7 +245,7 @@ def verify_inputs(plan, live):
             )),
             "Missing joint release comparison sources",
         )
-    if study is stagger:
+    if study in (stagger, easing):
         require(
             all("sdk/discovery/" + f in paths for f in (
                 "creature_drive_stagger.py", "test_creature_drive_stagger.py",
@@ -237,6 +254,17 @@ def verify_inputs(plan, live):
             )),
             "Missing catch comparison sources",
         )
+    if study is easing:
+        require(
+            all("sdk/discovery/" + f in paths for f in (
+                "creature_catch_curve.py", "creature_drive_easing.py", "test_creature_drive_easing.py",
+                "creature_easing_readback.py", "run_creature_drive_easing.py",
+                "check_creature_drive_easing.py", stagger.DESIGN.name,
+            )),
+            "Missing catch easing sources",
+        )
+    if study in cpu.TRIALS:
+        require(cpu.bound_sources(study) <= paths, "Missing CPU comparison sources")
     replay = load(D / "creature_cpu_point_replay_result_v1.json")
     require(
         replay["status"] == "archive_only_parallel_candidate_for_trial"
@@ -278,8 +306,10 @@ def gate_result(gate, stamp, plan):
 
 
 def total(route, study=delay):
-    require(type(route) is bool and study in (delay, support, release, stagger), "Unknown drive totals")
-    if study in (support, release, stagger):
+    if study in cpu.TRIALS:
+        return study.total(route)
+    require(type(route) is bool and study in (delay, support, release, stagger, easing), "Unknown drive totals")
+    if study in (support, release, stagger, easing):
         return (17, 4926, 24630) if route else (104, 49920, 249600)
     return (13, 3006, 15030) if route else (72, 34560, 172800)
 
@@ -296,6 +326,9 @@ def check_result(result, route, study=delay):
         and result["training_data_authority"] is False,
         "Incomplete point reconstruction",
     )
+    if study in cpu.TRIALS:
+        from creature_cpu_decisions import check_result as check_cpu
+        return check_cpu(result, route, study)
     if route:
         require(
             result["coverage"]["complete"] is True
@@ -416,6 +449,8 @@ def exercise_gate(study=delay):
             )
         core = bridge.LocomotionCore(Path(os.environ["QUADRUPED_TEST_CORE"]))
         fake = SimpleNamespace(template=controls._fixture(core)["provider_request"]["state"])
+        if study in cpu.TRIALS:
+            return dict(prior, **cpu.exercise(study, core, fake, controls.RestoringTrajectoryControls.inputs))
         runs = []
 
         def try_role(row):

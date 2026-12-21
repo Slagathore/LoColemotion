@@ -1,0 +1,2376 @@
+{
+  "schema_version": "locolemotion_creature_seek_contact_order_result_v1",
+  "source_commit": "a77abb439405172e6ee2cf677e63efd0ae7a0306",
+  "component": {
+    "path": "sdk/discovery/creature_comparison_component_v12.json",
+    "sha256": "dfe9b323e9ea9c2b6ddd6d37bd2627223165d56b802a0cfb3f87a8e1e885b3ce",
+    "byte_length": 432772
+  },
+  "date": "2026-12-21",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "mujoco_warp",
+    "authority_mode": "archive_only",
+    "question_class": "development"
+  },
+  "retained_in": "SporeSpore_Evidence",
+  "question": "Why did all twelve duration comparisons fail the first-change rule?",
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "training_data_authority": false,
+  "physical_acceptance_authority": false,
+  "release_authority": false,
+  "automatic_adoption": false,
+  "equivalence_authority": false,
+  "challenge_execution_authority": false,
+  "model_trained": false,
+  "studies": {
+    "breaks": {
+      "declarations": [
+        {
+          "schema_version": "locolemotion_seek_duration_first_difference_v1",
+          "ledger_scope": {
+            "subsystem": "discovery",
+            "engine_scope": "mujoco_warp",
+            "authority_mode": "archive_only",
+            "question_class": "development"
+          },
+          "parents": [
+            [
+              "sdk2-seek-window-join-declaration-verification-cdbdfa672fb544f897dee17bc0458a2c",
+              "f25a89eb754ebfe18e8dd3b0bba88c9ced6502b94d7d9763ffaaa83e1ee6f6f1"
+            ],
+            [
+              "sdk2-seek-window-join-controls-verification-e2a0689e28304d6b8cd257b9173728c4",
+              "0945bb31d348d4f979707c2e5453bab9cfa5906445a68a5e6dedc005edfac945"
+            ],
+            [
+              "sdk2-seek-window-bound-score-verification-611c8d5fc1c040e1b2295cb4798cf51d",
+              "e2d7fdc2ea417b1c7a2ee2b47d7582d148dfb53ab26d624c7042cabbd69d03ed"
+            ],
+            [
+              "sdk2-window-reference_inward-recount-verification-3a5b75e623ac48168ec17c54aba55425",
+              "c96adbd89404f93f1cf4497d8650a0e5b6f40f459c4b07d2cd4c469717d35fa5"
+            ],
+            [
+              "sdk2-window-reference_outward-recount-verification-7b41fe09c7bd4c3b9052db450b5d36f5",
+              "13bc2c5b0c1f02db1b1874dfa9d81d74dccf575aa5e267c55a1ac0bf8674fab9"
+            ]
+          ],
+          "question": "On each of the twelve matched pairs, what broke attribution for the 72 versus 104 command approach? Did a difference precede the shorter clock, or did the response fail to change at its deadline?",
+          "basis": "The original reduction identified the pose on twelve extended starts and no references. All twelve timing comparisons failed the strict first-changed-control test. The original veto stays in force, even if a later control change is explainable.",
+          "comparison": "Read the first 104 commands, 520 inputs, contact reaction samples and completed solves for arms 1 and 4 on each body, sign and rate. Reconstruct first command, applied control (numeric and exact bits), motor force, world state before and after, contact set and foot load. Inspect the first unequal ordered command field and joint and count actual changed channels at solve 361. Compare with recorded releases, first five-solve acquisition, contact, crossing and terminal decision. Preserve first differences even if smaller than later changes. Summarize all 60 ledger entries separately for crossings and termination. Compare an interleaved batch reader with a cell-by-cell reader. Demand exact agreement with both independent native ledgers and the unchanged timing veto.",
+          "budget": "Only the exposed ledgers and named 24 retained trajectories, one prefix read per reader plus control rows in shared streams. No worlds or replacement. No fitting, prior attempt reuse or challenge data.",
+          "controls": "Challenge altered role, ordinal and pairing, duplicates, missing or swapped cells, early and late words, lost signed zero, independent command and control shifts, simultaneous ties, changed hinge order and missing rows. Recheck bindings and report exact dispositions on any disagreement.",
+          "rule": "A control or state divergence before 361 requires an investigation of common history at the first mismatch. An exact prefix with a changed command but later applied control requires checking rate and limit saturation and testing a distinct intervention for delivery before any new native comparison. A failing release clock requires a guard check. Preserve any earlier physical loss, all joint crossings, the failed priority rule and every terminal failure. No late event, tolerance or replacement score can rescue the comparison.",
+          "world_build_count": 0,
+          "solver_steps": 0,
+          "training_data_authority": false,
+          "physical_acceptance_authority": false,
+          "release_authority": false,
+          "challenge_execution_authority": false,
+          "source": "a77abb439405172e6ee2cf677e63efd0ae7a0306",
+          "component": "dfe9b323e9ea9c2b6ddd6d37bd2627223165d56b802a0cfb3f87a8e1e885b3ce"
+        }
+      ],
+      "records": [
+        {
+          "step": "breaksPlanProof13",
+          "archive_relative_path": "sdk2-seek-duration-first-difference-declaration-verification-dc2a2512e21b42199698cb0d82bb0ce3",
+          "receipt": {
+            "path": "receipt.json",
+            "sha256": "e67af152c9875275dbd9c83906c1bd12cfa4130842b4c12ae0fbb5458e21c97c",
+            "byte_length": 1754
+          },
+          "ok": true,
+          "invocation": {
+            "byte_length": 9812,
+            "path": "invocation.json",
+            "sha256": "e9a32164027ab49839cb7e265365902abddd56301216d17371059b7d3a1f5f0c"
+          },
+          "stdout": {
+            "byte_length": 3627,
+            "path": "stdout.log",
+            "sha256": "47ec9dffdcaf8a501032209ba48b3233f32eb62ff818c0eaf4bda54222161a53"
+          },
+          "stderr": {
+            "byte_length": 0,
+            "path": "stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "wall_s": 0.578631199998199,
+          "exit_code": 0,
+          "source_commit": "a77abb439405172e6ee2cf677e63efd0ae7a0306"
+        },
+        {
+          "step": "breaksATest13",
+          "archive_relative_path": "sdk2-seek-first-break-a-test-verification-05f0f3e6f7204ccb8e1c270f94f60ec6",
+          "receipt": {
+            "path": "receipt.json",
+            "sha256": "e2a7f985ca93335e110aad481bb9c3f9a739fe7e5e7f84759fbe2792db1c5ba4",
+            "byte_length": 1149
+          },
+          "ok": true,
+          "invocation": {
+            "byte_length": 12445,
+            "path": "invocation.json",
+            "sha256": "c0502119d23ea85259da672b6a83473b80842e879b8eae1d47f7199d7fc2d797"
+          },
+          "stdout": {
+            "byte_length": 31,
+            "path": "stdout.log",
+            "sha256": "70436405e22fe17ea386448dfa5648df402bb7381e2cd168abbbe8ea05fe4478"
+          },
+          "stderr": {
+            "byte_length": 0,
+            "path": "stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "wall_s": 1.6042832999955863,
+          "exit_code": 0,
+          "source_commit": "a77abb439405172e6ee2cf677e63efd0ae7a0306",
+          "tests": 236
+        },
+        {
+          "step": "breaksBTest13",
+          "archive_relative_path": "sdk2-seek-first-break-b-test-verification-e053c5e014ae4975a80ca471f406ea8a",
+          "receipt": {
+            "path": "receipt.json",
+            "sha256": "c16fd5af843dbb06bba3518ddea5baa6262668efd9508a7d67af92e417ea70fd",
+            "byte_length": 1149
+          },
+          "ok": true,
+          "invocation": {
+            "byte_length": 12528,
+            "path": "invocation.json",
+            "sha256": "123191130ac25b185be456ebc4ff39b6724d63bb089390eb1423d92da6b157ca"
+          },
+          "stdout": {
+            "byte_length": 31,
+            "path": "stdout.log",
+            "sha256": "70436405e22fe17ea386448dfa5648df402bb7381e2cd168abbbe8ea05fe4478"
+          },
+          "stderr": {
+            "byte_length": 0,
+            "path": "stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "wall_s": 1.7219783999898937,
+          "exit_code": 0,
+          "source_commit": "a77abb439405172e6ee2cf677e63efd0ae7a0306",
+          "tests": 236
+        },
+        {
+          "step": "breaksARead13",
+          "archive_relative_path": "sdk2-seek-first-break-a-read-verification-57103869f0f24bb4b3430609708df6eb",
+          "receipt": {
+            "path": "receipt.json",
+            "sha256": "7caa6b13ff1cd5f25916d8069ce5a6c8079eb21eaa3b3d8cb223f064ff8e8e43",
+            "byte_length": 2075
+          },
+          "ok": true,
+          "invocation": {
+            "byte_length": 3265,
+            "path": "invocation.json",
+            "sha256": "1c849392d87466b7573cc0587feb7c4825df19f3bff31907932466fb5872c807"
+          },
+          "stdout": {
+            "byte_length": 15052,
+            "path": "stdout.log",
+            "sha256": "6a0a5dc696f9c4e37ffc0cf1c120283053d75f6da1ef49fa13e3bbf7048d38c8"
+          },
+          "stderr": {
+            "byte_length": 0,
+            "path": "stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "wall_s": 10.963941800000612,
+          "exit_code": 0,
+          "source_commit": "a77abb439405172e6ee2cf677e63efd0ae7a0306",
+          "tests": 236
+        },
+        {
+          "step": "breaksBRead13",
+          "archive_relative_path": "sdk2-seek-first-break-b-read-verification-5881c3285fb348e399e1f0500efa4bc1",
+          "receipt": {
+            "path": "receipt.json",
+            "sha256": "3a3e59db506f163e59e6d41a314803801c8c1ca3f90b5953e3deee9e42253f3e",
+            "byte_length": 2073
+          },
+          "ok": true,
+          "invocation": {
+            "byte_length": 3265,
+            "path": "invocation.json",
+            "sha256": "4b4cf5767914b08b8a3abc1d0e772b77ba56e90aa20553ec2237781c89c14f88"
+          },
+          "stdout": {
+            "byte_length": 15052,
+            "path": "stdout.log",
+            "sha256": "c98f770e4df24e671b600e023b305f6293558b6f31c58f3a6b2c089aa57365a0"
+          },
+          "stderr": {
+            "byte_length": 0,
+            "path": "stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "wall_s": 8.56037630001083,
+          "exit_code": 0,
+          "source_commit": "a77abb439405172e6ee2cf677e63efd0ae7a0306",
+          "tests": 236
+        },
+        {
+          "step": "breaksMatched13",
+          "archive_relative_path": "sdk2-seek-first-break-matched-verification-1ec8309b37d6424fb9b8eb734e354d09",
+          "receipt": {
+            "path": "receipt.json",
+            "sha256": "96fcb4fc18bc71d67aca8c6f553856d01ae3f7f20cef1c23426e0795f8592d9b",
+            "byte_length": 1751
+          },
+          "ok": true,
+          "invocation": {
+            "byte_length": 4462,
+            "path": "invocation.json",
+            "sha256": "dec3c88e15147d7f3b5ae3b36171973d4044179c2c78355400151505882fba36"
+          },
+          "stdout": {
+            "byte_length": 15712,
+            "path": "stdout.log",
+            "sha256": "9a37fffdcb7911ddf9730afbd865c82b841c5132eb98d87e94e9974a97fb8d0a"
+          },
+          "stderr": {
+            "byte_length": 0,
+            "path": "stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "wall_s": 0.7915491000021575,
+          "exit_code": 0,
+          "source_commit": "a77abb439405172e6ee2cf677e63efd0ae7a0306",
+          "tests": 236
+        }
+      ],
+      "failed": [],
+      "diagnosis": [],
+      "result": {
+        "matched": true,
+        "tests": 236,
+        "digest": "96843ce4c970f832ed68595bfc5badcd96a786b78757818e239557348c8a3ff2",
+        "summary": {
+          "command": {
+            "n": 12,
+            "limits": [
+              21,
+              26
+            ]
+          },
+          "ctrl": {
+            "n": 12,
+            "limits": [
+              21,
+              26
+            ]
+          },
+          "contact": {
+            "n": 12,
+            "limits": [
+              374,
+              428
+            ]
+          },
+          "incoming": {
+            "n": 12,
+            "limits": [
+              21,
+              22
+            ]
+          },
+          "state": {
+            "n": 12,
+            "limits": [
+              20,
+              21
+            ]
+          },
+          "motor": {
+            "n": 12,
+            "limits": [
+              21,
+              22
+            ]
+          },
+          "foot_load": {
+            "n": 12,
+            "limits": [
+              20,
+              22
+            ]
+          },
+          "early": {
+            "n": 12,
+            "limits": [
+              72,
+              72
+            ]
+          },
+          "late": {
+            "n": 12,
+            "limits": [
+              104,
+              104
+            ]
+          },
+          "hit": {
+            "n": 12,
+            "limits": [
+              513,
+              515
+            ]
+          },
+          "ground": {
+            "n": 12,
+            "limits": [
+              20,
+              21
+            ]
+          },
+          "numeric": {
+            "n": 12,
+            "limits": [
+              21,
+              26
+            ]
+          }
+        },
+        "records": [
+          {
+            "rate": "reference_inward",
+            "body": 0,
+            "sign": 0,
+            "exits": [
+              72,
+              104
+            ],
+            "hit": 513,
+            "ground": 20,
+            "touched": 475,
+            "first": {
+              "command": 21,
+              "state": 20,
+              "foot_load": 20,
+              "motor": 21,
+              "ctrl": 21,
+              "incoming": 21,
+              "contact": 394
+            },
+            "numeric": 21,
+            "numeric_motor": 21,
+            "changed_at_361": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "fields": [
+              {
+                "joint": 1,
+                "keys": [
+                  "canonical_velocity_rad_s",
+                  "proposed_velocity_rad_s"
+                ],
+                "command": [
+                  -0.00057180505245924,
+                  -0.0005718049651477486
+                ],
+                "canonical": [
+                  -0.00057180505245924,
+                  -0.0005718049651477486
+                ],
+                "slew": [
+                  false,
+                  false
+                ],
+                "limit": [
+                  false,
+                  false
+                ]
+              },
+              {
+                "joint": 3,
+                "keys": [
+                  "canonical_velocity_rad_s",
+                  "proposed_velocity_rad_s"
+                ],
+                "command": [
+                  -0.0001844619182520546,
+                  -0.00018446174362907186
+                ],
+                "canonical": [
+                  -0.0001844619182520546,
+                  -0.00018446174362907186
+                ],
+                "slew": [
+                  false,
+                  false
+                ],
+                "limit": [
+                  false,
+                  false
+                ]
+              },
+              {
+                "joint": 5,
+                "keys": [
+                  "canonical_velocity_rad_s",
+                  "proposed_velocity_rad_s"
+                ],
+                "command": [
+                  0.0006461070443037897,
+                  0.0006461072189267725
+                ],
+                "canonical": [
+                  0.0006461070443037897,
+                  0.0006461072189267725
+                ],
+                "slew": [
+                  false,
+                  false
+                ],
+                "limit": [
+                  false,
+                  false
+                ]
+              },
+              {
+                "joint": 7,
+                "keys": [
+                  "canonical_velocity_rad_s",
+                  "proposed_velocity_rad_s"
+                ],
+                "command": [
+                  0.00015386812447104603,
+                  0.000153868822962977
+                ],
+                "canonical": [
+                  0.00015386812447104603,
+                  0.000153868822962977
+                ],
+                "slew": [
+                  false,
+                  false
+                ],
+                "limit": [
+                  false,
+                  false
+                ]
+              }
+            ]
+          },
+          {
+            "rate": "reference_inward",
+            "body": 0,
+            "sign": 1,
+            "exits": [
+              72,
+              104
+            ],
+            "hit": 513,
+            "ground": 20,
+            "touched": 475,
+            "first": {
+              "command": 21,
+              "state": 20,
+              "foot_load": 20,
+              "motor": 21,
+              "ctrl": 21,
+              "incoming": 21,
+              "contact": 394
+            },
+            "numeric": 21,
+            "numeric_motor": 21,
+            "changed_at_361": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "fields": [
+              {
+                "joint": 1,
+                "keys": [
+                  "canonical_velocity_rad_s",
+                  "proposed_velocity_rad_s"
+                ],
+                "command": [
+                  -0.00018446189642418176,
+                  -0.00018446178728481755
+                ],
+                "canonical": [
+                  -0.00018446189642418176,
+                  -0.00018446178728481755
+                ],
+                "slew": [
+                  false,
+                  false
+                ],
+                "limit": [
+                  false,
+                  false
+                ]
+              },
+              {
+                "joint": 3,
+                "keys": [
+                  "canonical_velocity_rad_s",
+                  "proposed_velocity_rad_s"
+                ],
+                "command": [
+                  -0.0005718052707379684,
+                  -0.000571805183426477
+                ],
+                "canonical": [
+                  -0.0005718052707379684,
+                  -0.000571805183426477
+                ],
+                "slew": [
+                  false,
+                  false
+                ],
+                "limit": [
+                  false,
+                  false
+                ]
+              },
+              {
+                "joint": 5,
+                "keys": [
+                  "canonical_velocity_rad_s",
+                  "proposed_velocity_rad_s"
+                ],
+                "command": [
+                  0.0001538686701678671,
+                  0.0001538693359179888
+                ],
+                "canonical": [
+                  0.0001538686701678671,
+                  0.0001538693359179888
+                ],
+                "slew": [
+                  false,
+                  false
+                ],
+                "limit": [
+                  false,
+                  false
+                ]
+              },
+              {
+                "joint": 7,
+                "keys": [
+                  "canonical_velocity_rad_s",
+                  "proposed_velocity_rad_s"
+                ],
+                "command": [
+                  0.0006461069569922984,
+                  0.0006461071752710268
+                ],
+                "canonical": [
+                  0.0006461069569922984,
+                  0.0006461071752710268
+                ],
+                "slew": [
+                  false,
+                  false
+                ],
+                "limit": [
+                  false,
+                  false
+                ]
+              }
+            ]
+          },
+          {
+            "rate": "reference_inward",
+            "body": 1,
+            "sign": 0,
+            "exits": [
+              72,
+              104
+            ],
+            "hit": 514,
+            "ground": 20,
+            "touched": 375,
+            "first": {
+              "command": 21,
+              "state": 20,
+              "foot_load": 20,
+              "motor": 21,
+              "ctrl": 21,
+              "incoming": 21,
+              "contact": 374
+            },
+            "numeric": 21,
+            "numeric_motor": 21,
+            "changed_at_361": [
+              1,
+              2,
+              3,
+              5,
+              6,
+              7
+            ],
+            "fields": [
+              {
+                "joint": 3,
+                "keys": [
+                  "canonical_velocity_rad_s",
+                  "proposed_velocity_rad_s"
+                ],
+                "command": [
+                  -0.00020201958250254393,
+                  -0.0002020195170189254
+                ],
+                "canonical": [
+                  -0.00020201958250254393,
+                  -0.0002020195170189254
+                ],
+                "slew": [
+                  false,
+                  false
+                ],
+                "limit": [
+                  false,
+                  false
+                ]
+              },
+              {
+                "joint": 7,
+                "keys": [
+                  "canonical_velocity_rad_s",
+                  "proposed_velocity_rad_s"
+                ],
+                "command": [
+                  0.00016078943735919893,
+                  0.00016078932821983472
+                ],
+                "canonical": [
+                  0.00016078943735919893,
+                  0.00016078932821983472
+                ],
+                "slew": [
+                  false,
+                  false
+                ],
+                "limit": [
+                  false,
+                  false
+                ]
+              }
+            ]
+          },
+          {
+            "rate": "reference_inward",
+            "body": 1,
+            "sign": 1,
+            "exits": [
+              72,
+              104
+            ],
+            "hit": 514,
+            "ground": 20,
+            "touched": 375,
+            "first": {
+              "command": 21,
+              "state": 20,
+              "foot_load": 20,
+              "motor": 21,
+              "ctrl": 21,
+              "incoming": 21,
+              "contact": 374
+            },
+            "numeric": 21,
+            "numeric_motor": 21,
+            "changed_at_361": [
+              0,
+              1,
+              3,
+              4,
+              5,
+              7
+            ],
+            "fields": [
+              {
+                "joint": 1,
+                "keys": [
+                  "canonical_velocity_rad_s",
+                  "proposed_velocity_rad_s"
+                ],
+                "command": [
+                  -0.00020201964798616245,
+                  -0.00020201975712552667
+                ],
+                "canonical": [
+                  -0.00020201964798616245,
+                  -0.00020201975712552667
+                ],
+                "slew": [
+                  false,
+                  false
+                ],
+                "limit": [
+                  false,
+                  false
+                ]
+              },
+              {
+                "joint": 3,
+                "keys": [
+                  "canonical_velocity_rad_s",
+                  "proposed_velocity_rad_s"
+                ],
+                "command": [
+                  -0.0006465272308560088,
+                  -0.0006465273181675002
+                ],
+                "canonical": [
+                  -0.0006465272308560088,
+                  -0.0006465273181675002
+                ],
+                "slew": [
+                  false,
+                  false
+                ],
+                "limit": [
+                  false,
+                  false
+                ]
+              },
+              {
+                "joint": 5,
+                "keys": [
+                  "canonical_velocity_rad_s",
+                  "proposed_velocity_rad_s"
+                ],
+                "command": [
+                  0.00016078904445748776,
+                  0.00016078900080174208
+                ],
+                "canonical": [
+                  0.00016078904445748776,
+                  0.00016078900080174208
+                ],
+                "slew": [
+                  false,
+                  false
+                ],
+                "limit": [
+                  false,
+                  false
+                ]
+              }
+            ]
+          },
+          {
+            "rate": "reference_inward",
+            "body": 2,
+            "sign": 0,
+            "exits": [
+              72,
+              104
+            ],
+            "hit": 513,
+            "ground": 20,
+            "touched": 452,
+            "first": {
+              "command": 21,
+              "state": 20,
+              "foot_load": 20,
+              "motor": 21,
+              "ctrl": 21,
+              "incoming": 21,
+              "contact": 428
+            },
+            "numeric": 21,
+            "numeric_motor": 21,
+            "changed_at_361": [
+              1,
+              2,
+              3,
+              5,
+              6
+            ],
+            "fields": [
+              {
+                "joint": 1,
+                "keys": [
+                  "canonical_velocity_rad_s",
+                  "proposed_velocity_rad_s"
+                ],
+                "command": [
+                  -0.0006685477565042675,
+                  -0.0006685476691927761
+                ],
+                "canonical": [
+                  -0.0006685477565042675,
+                  -0.0006685476691927761
+                ],
+                "slew": [
+                  false,
+                  false
+                ],
+                "limit": [
+                  false,
+                  false
+                ]
+              },
+              {
+                "joint": 3,
+                "keys": [
+                  "canonical_velocity_rad_s",
+                  "proposed_velocity_rad_s"
+                ],
+                "command": [
+                  -0.00015237996558425948,
+                  -0.00015237981278914958
+                ],
+                "canonical": [
+                  -0.00015237996558425948,
+                  -0.00015237981278914958
+                ],
+                "slew": [
+                  false,
+                  false
+                ],
+                "limit": [
+                  false,
+                  false
+                ]
+              },
+              {
+                "joint": 5,
+                "keys": [
+                  "canonical_velocity_rad_s",
+                  "proposed_velocity_rad_s"
+                ],
+                "command": [
+                  0.0006666433182545006,
+                  0.0006666433619102463
+                ],
+                "canonical": [
+                  0.0006666433182545006,
+                  0.0006666433619102463
+                ],
+                "slew": [
+                  false,
+                  false
+                ],
+                "limit": [
+                  false,
+                  false
+                ]
+              },
+              {
+                "joint": 7,
+                "keys": [
+                  "canonical_velocity_rad_s",
+                  "proposed_velocity_rad_s"
+                ],
+                "command": [
+                  0.00015315175551222637,
+                  0.0001531522357254289
+                ],
+                "canonical": [
+                  0.00015315175551222637,
+                  0.0001531522357254289
+                ],
+                "slew": [
+                  false,
+                  false
+                ],
+                "limit": [
+                  false,
+                  false
+                ]
+              }
+            ]
+          },
+          {
+            "rate": "reference_inward",
+            "body": 2,
+            "sign": 1,
+            "exits": [
+              72,
+              104
+            ],
+            "hit": 513,
+            "ground": 20,
+            "touched": 452,
+            "first": {
+              "command": 21,
+              "state": 20,
+              "foot_load": 20,
+              "motor": 21,
+              "ctrl": 21,
+              "incoming": 21,
+              "contact": 428
+            },
+            "numeric": 21,
+            "numeric_motor": 21,
+            "changed_at_361": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              7
+            ],
+            "fields": [
+              {
+                "joint": 1,
+                "keys": [
+                  "canonical_velocity_rad_s",
+                  "proposed_velocity_rad_s"
+                ],
+                "command": [
+                  -0.00015238016203511506,
+                  -0.00015238005289575085
+                ],
+                "canonical": [
+                  -0.00015238016203511506,
+                  -0.00015238005289575085
+                ],
+                "slew": [
+                  false,
+                  false
+                ],
+                "limit": [
+                  false,
+                  false
+                ]
+              },
+              {
+                "joint": 3,
+                "keys": [
+                  "canonical_velocity_rad_s",
+                  "proposed_velocity_rad_s"
+                ],
+                "command": [
+                  -0.0006685480184387416,
+                  -0.0006685479311272502
+                ],
+                "canonical": [
+                  -0.0006685480184387416,
+                  -0.0006685479311272502
+                ],
+                "slew": [
+                  false,
+                  false
+                ],
+                "limit": [
+                  false,
+                  false
+                ]
+              },
+              {
+                "joint": 5,
+                "keys": [
+                  "canonical_velocity_rad_s",
+                  "proposed_velocity_rad_s"
+                ],
+                "command": [
+                  0.00015315179916797206,
+                  0.00015315226846723817
+                ],
+                "canonical": [
+                  0.00015315179916797206,
+                  0.00015315226846723817
+                ],
+                "slew": [
+                  false,
+                  false
+                ],
+                "limit": [
+                  false,
+                  false
+                ]
+              },
+              {
+                "joint": 7,
+                "keys": [
+                  "canonical_velocity_rad_s",
+                  "proposed_velocity_rad_s"
+                ],
+                "command": [
+                  0.0006666433182545006,
+                  0.000666643405565992
+                ],
+                "canonical": [
+                  0.0006666433182545006,
+                  0.000666643405565992
+                ],
+                "slew": [
+                  false,
+                  false
+                ],
+                "limit": [
+                  false,
+                  false
+                ]
+              }
+            ]
+          },
+          {
+            "rate": "reference_outward",
+            "body": 0,
+            "sign": 0,
+            "exits": [
+              72,
+              104
+            ],
+            "hit": 515,
+            "ground": 21,
+            "touched": 401,
+            "first": {
+              "command": 26,
+              "state": 21,
+              "foot_load": 21,
+              "motor": 22,
+              "incoming": 22,
+              "ctrl": 26,
+              "contact": 377
+            },
+            "numeric": 26,
+            "numeric_motor": 22,
+            "changed_at_361": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "fields": [
+              {
+                "joint": 1,
+                "keys": [
+                  "canonical_velocity_rad_s",
+                  "proposed_velocity_rad_s"
+                ],
+                "command": [
+                  -0.0003633053202065639,
+                  -0.0003633052983786911
+                ],
+                "canonical": [
+                  -0.0003633053202065639,
+                  -0.0003633052983786911
+                ],
+                "slew": [
+                  false,
+                  false
+                ],
+                "limit": [
+                  false,
+                  false
+                ]
+              },
+              {
+                "joint": 3,
+                "keys": [
+                  "canonical_velocity_rad_s",
+                  "proposed_velocity_rad_s"
+                ],
+                "command": [
+                  -0.002656319411471486,
+                  -0.0026563183637335896
+                ],
+                "canonical": [
+                  -0.002656319411471486,
+                  -0.0026563183637335896
+                ],
+                "slew": [
+                  false,
+                  false
+                ],
+                "limit": [
+                  false,
+                  false
+                ]
+              },
+              {
+                "joint": 5,
+                "keys": [
+                  "canonical_velocity_rad_s",
+                  "proposed_velocity_rad_s"
+                ],
+                "command": [
+                  0.0004328502545831725,
+                  0.00043285034189466387
+                ],
+                "canonical": [
+                  0.0004328502545831725,
+                  0.00043285034189466387
+                ],
+                "slew": [
+                  false,
+                  false
+                ],
+                "limit": [
+                  false,
+                  false
+                ]
+              },
+              {
+                "joint": 7,
+                "keys": [
+                  "canonical_velocity_rad_s",
+                  "proposed_velocity_rad_s"
+                ],
+                "command": [
+                  0.0027007696917280555,
+                  0.0027007691678591073
+                ],
+                "canonical": [
+                  0.0027007696917280555,
+                  0.0027007691678591073
+                ],
+                "slew": [
+                  false,
+                  false
+                ],
+                "limit": [
+                  false,
+                  false
+                ]
+              }
+            ]
+          },
+          {
+            "rate": "reference_outward",
+            "body": 0,
+            "sign": 1,
+            "exits": [
+              72,
+              104
+            ],
+            "hit": 515,
+            "ground": 21,
+            "touched": 401,
+            "first": {
+              "command": 26,
+              "state": 21,
+              "foot_load": 21,
+              "motor": 22,
+              "incoming": 22,
+              "ctrl": 26,
+              "contact": 377
+            },
+            "numeric": 26,
+            "numeric_motor": 22,
+            "changed_at_361": [
+              0,
+              1,
+              3,
+              4,
+              5,
+              7
+            ],
+            "fields": [
+              {
+                "joint": 1,
+                "keys": [
+                  "canonical_velocity_rad_s",
+                  "proposed_velocity_rad_s"
+                ],
+                "command": [
+                  -0.0026563192368485034,
+                  -0.0026563183637335896
+                ],
+                "canonical": [
+                  -0.0026563192368485034,
+                  -0.0026563183637335896
+                ],
+                "slew": [
+                  false,
+                  false
+                ],
+                "limit": [
+                  false,
+                  false
+                ]
+              },
+              {
+                "joint": 3,
+                "keys": [
+                  "canonical_velocity_rad_s",
+                  "proposed_velocity_rad_s"
+                ],
+                "command": [
+                  -0.00036330542934592813,
+                  -0.0003633055166574195
+                ],
+                "canonical": [
+                  -0.00036330542934592813,
+                  -0.0003633055166574195
+                ],
+                "slew": [
+                  false,
+                  false
+                ],
+                "limit": [
+                  false,
+                  false
+                ]
+              }
+            ]
+          },
+          {
+            "rate": "reference_outward",
+            "body": 1,
+            "sign": 0,
+            "exits": [
+              72,
+              104
+            ],
+            "hit": 515,
+            "ground": 21,
+            "touched": 326,
+            "first": {
+              "command": 26,
+              "state": 21,
+              "foot_load": 21,
+              "motor": 22,
+              "incoming": 22,
+              "ctrl": 26,
+              "contact": 387
+            },
+            "numeric": 26,
+            "numeric_motor": 22,
+            "changed_at_361": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "fields": [
+              {
+                "joint": 1,
+                "keys": [
+                  "canonical_velocity_rad_s",
+                  "proposed_velocity_rad_s"
+                ],
+                "command": [
+                  -0.00035822123754769564,
+                  -0.0003582213685149327
+                ],
+                "canonical": [
+                  -0.00035822123754769564,
+                  -0.0003582213685149327
+                ],
+                "slew": [
+                  false,
+                  false
+                ],
+                "limit": [
+                  false,
+                  false
+                ]
+              },
+              {
+                "joint": 3,
+                "keys": [
+                  "canonical_velocity_rad_s",
+                  "proposed_velocity_rad_s"
+                ],
+                "command": [
+                  -0.0029073829064145684,
+                  -0.0029073836049064994
+                ],
+                "canonical": [
+                  -0.0029073829064145684,
+                  -0.0029073836049064994
+                ],
+                "slew": [
+                  false,
+                  false
+                ],
+                "limit": [
+                  false,
+                  false
+                ]
+              },
+              {
+                "joint": 5,
+                "keys": [
+                  "canonical_velocity_rad_s",
+                  "proposed_velocity_rad_s"
+                ],
+                "command": [
+                  0.00044532204628922045,
+                  0.0004453218716662377
+                ],
+                "canonical": [
+                  0.00044532204628922045,
+                  0.0004453218716662377
+                ],
+                "slew": [
+                  false,
+                  false
+                ],
+                "limit": [
+                  false,
+                  false
+                ]
+              },
+              {
+                "joint": 7,
+                "keys": [
+                  "canonical_velocity_rad_s",
+                  "proposed_velocity_rad_s"
+                ],
+                "command": [
+                  0.002957572345621884,
+                  0.0029575712978839874
+                ],
+                "canonical": [
+                  0.002957572345621884,
+                  0.0029575712978839874
+                ],
+                "slew": [
+                  false,
+                  false
+                ],
+                "limit": [
+                  false,
+                  false
+                ]
+              }
+            ]
+          },
+          {
+            "rate": "reference_outward",
+            "body": 1,
+            "sign": 1,
+            "exits": [
+              72,
+              104
+            ],
+            "hit": 515,
+            "ground": 21,
+            "touched": 326,
+            "first": {
+              "command": 26,
+              "state": 21,
+              "motor": 22,
+              "incoming": 22,
+              "foot_load": 22,
+              "ctrl": 26,
+              "contact": 387
+            },
+            "numeric": 26,
+            "numeric_motor": 22,
+            "changed_at_361": [
+              0,
+              2,
+              3,
+              4,
+              5,
+              7
+            ],
+            "fields": [
+              {
+                "joint": 1,
+                "keys": [
+                  "canonical_velocity_rad_s",
+                  "proposed_velocity_rad_s"
+                ],
+                "command": [
+                  -0.0029073827317915857,
+                  -0.0029073829064145684
+                ],
+                "canonical": [
+                  -0.0029073827317915857,
+                  -0.0029073829064145684
+                ],
+                "slew": [
+                  false,
+                  false
+                ],
+                "limit": [
+                  false,
+                  false
+                ]
+              },
+              {
+                "joint": 3,
+                "keys": [
+                  "canonical_velocity_rad_s",
+                  "proposed_velocity_rad_s"
+                ],
+                "command": [
+                  -0.00035822123754769564,
+                  -0.0003582212812034413
+                ],
+                "canonical": [
+                  -0.00035822123754769564,
+                  -0.0003582212812034413
+                ],
+                "slew": [
+                  false,
+                  false
+                ],
+                "limit": [
+                  false,
+                  false
+                ]
+              },
+              {
+                "joint": 5,
+                "keys": [
+                  "canonical_velocity_rad_s",
+                  "proposed_velocity_rad_s"
+                ],
+                "command": [
+                  0.0029575719963759184,
+                  0.0029575712978839874
+                ],
+                "canonical": [
+                  0.0029575719963759184,
+                  0.0029575712978839874
+                ],
+                "slew": [
+                  false,
+                  false
+                ],
+                "limit": [
+                  false,
+                  false
+                ]
+              },
+              {
+                "joint": 7,
+                "keys": [
+                  "canonical_velocity_rad_s",
+                  "proposed_velocity_rad_s"
+                ],
+                "command": [
+                  0.000445321828010492,
+                  0.0004453219153219834
+                ],
+                "canonical": [
+                  0.000445321828010492,
+                  0.0004453219153219834
+                ],
+                "slew": [
+                  false,
+                  false
+                ],
+                "limit": [
+                  false,
+                  false
+                ]
+              }
+            ]
+          },
+          {
+            "rate": "reference_outward",
+            "body": 2,
+            "sign": 0,
+            "exits": [
+              72,
+              104
+            ],
+            "hit": 514,
+            "ground": 21,
+            "touched": 370,
+            "first": {
+              "command": 26,
+              "state": 21,
+              "foot_load": 21,
+              "motor": 22,
+              "incoming": 22,
+              "ctrl": 26,
+              "contact": 409
+            },
+            "numeric": 26,
+            "numeric_motor": 22,
+            "changed_at_361": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "fields": [
+              {
+                "joint": 1,
+                "keys": [
+                  "canonical_velocity_rad_s",
+                  "proposed_velocity_rad_s"
+                ],
+                "command": [
+                  -0.0004590352327795699,
+                  -0.00045903488353360444
+                ],
+                "canonical": [
+                  -0.0004590352327795699,
+                  -0.00045903488353360444
+                ],
+                "slew": [
+                  false,
+                  false
+                ],
+                "limit": [
+                  false,
+                  false
+                ]
+              },
+              {
+                "joint": 3,
+                "keys": [
+                  "canonical_velocity_rad_s",
+                  "proposed_velocity_rad_s"
+                ],
+                "command": [
+                  -0.0026613317895680666,
+                  -0.0026613291702233255
+                ],
+                "canonical": [
+                  -0.0026613317895680666,
+                  -0.0026613291702233255
+                ],
+                "slew": [
+                  false,
+                  false
+                ],
+                "limit": [
+                  false,
+                  false
+                ]
+              },
+              {
+                "joint": 5,
+                "keys": [
+                  "canonical_velocity_rad_s",
+                  "proposed_velocity_rad_s"
+                ],
+                "command": [
+                  0.00045721614151261747,
+                  0.0004572163161356002
+                ],
+                "canonical": [
+                  0.00045721614151261747,
+                  0.0004572163161356002
+                ],
+                "slew": [
+                  false,
+                  false
+                ],
+                "limit": [
+                  false,
+                  false
+                ]
+              },
+              {
+                "joint": 7,
+                "keys": [
+                  "canonical_velocity_rad_s",
+                  "proposed_velocity_rad_s"
+                ],
+                "command": [
+                  0.002660378348082304,
+                  0.0026603814912959933
+                ],
+                "canonical": [
+                  0.002660378348082304,
+                  0.0026603814912959933
+                ],
+                "slew": [
+                  false,
+                  false
+                ],
+                "limit": [
+                  false,
+                  false
+                ]
+              }
+            ]
+          },
+          {
+            "rate": "reference_outward",
+            "body": 2,
+            "sign": 1,
+            "exits": [
+              72,
+              104
+            ],
+            "hit": 514,
+            "ground": 21,
+            "touched": 370,
+            "first": {
+              "command": 26,
+              "state": 21,
+              "foot_load": 21,
+              "motor": 22,
+              "incoming": 22,
+              "ctrl": 26,
+              "contact": 409
+            },
+            "numeric": 26,
+            "numeric_motor": 22,
+            "changed_at_361": [
+              0,
+              1,
+              3,
+              4,
+              5,
+              7
+            ],
+            "fields": [
+              {
+                "joint": 1,
+                "keys": [
+                  "canonical_velocity_rad_s",
+                  "proposed_velocity_rad_s"
+                ],
+                "command": [
+                  -0.002661332138814032,
+                  -0.0026613293448463082
+                ],
+                "canonical": [
+                  -0.002661332138814032,
+                  -0.0026613293448463082
+                ],
+                "slew": [
+                  false,
+                  false
+                ],
+                "limit": [
+                  false,
+                  false
+                ]
+              },
+              {
+                "joint": 3,
+                "keys": [
+                  "canonical_velocity_rad_s",
+                  "proposed_velocity_rad_s"
+                ],
+                "command": [
+                  -0.00045903545105829835,
+                  -0.00045903514546807855
+                ],
+                "canonical": [
+                  -0.00045903545105829835,
+                  -0.00045903514546807855
+                ],
+                "slew": [
+                  false,
+                  false
+                ],
+                "limit": [
+                  false,
+                  false
+                ]
+              },
+              {
+                "joint": 5,
+                "keys": [
+                  "canonical_velocity_rad_s",
+                  "proposed_velocity_rad_s"
+                ],
+                "command": [
+                  0.0026603800943121314,
+                  0.0026603825390338898
+                ],
+                "canonical": [
+                  0.0026603800943121314,
+                  0.0026603825390338898
+                ],
+                "slew": [
+                  false,
+                  false
+                ],
+                "limit": [
+                  false,
+                  false
+                ]
+              },
+              {
+                "joint": 7,
+                "keys": [
+                  "canonical_velocity_rad_s",
+                  "proposed_velocity_rad_s"
+                ],
+                "command": [
+                  0.0004572163161356002,
+                  0.0004572164034470916
+                ],
+                "canonical": [
+                  0.0004572163161356002,
+                  0.0004572164034470916
+                ],
+                "slew": [
+                  false,
+                  false
+                ],
+                "limit": [
+                  false,
+                  false
+                ]
+              }
+            ]
+          }
+        ],
+        "arms": [
+          {
+            "arms": 0,
+            "crossings": 12,
+            "terminal": 0,
+            "starts": 12,
+            "first": [
+              1407,
+              1407,
+              1554,
+              1554,
+              1483,
+              1483,
+              1342,
+              1342,
+              1502,
+              1502,
+              1494,
+              1494
+            ]
+          },
+          {
+            "arms": 1,
+            "crossings": 0,
+            "terminal": 0,
+            "starts": 12,
+            "first": []
+          },
+          {
+            "arms": 2,
+            "crossings": 0,
+            "terminal": 0,
+            "starts": 12,
+            "first": []
+          },
+          {
+            "arms": 3,
+            "crossings": 0,
+            "terminal": 0,
+            "starts": 12,
+            "first": []
+          },
+          {
+            "arms": 4,
+            "crossings": 0,
+            "terminal": 0,
+            "starts": 12,
+            "first": []
+          }
+        ],
+        "commands": 2496,
+        "solves": 12480,
+        "worlds": 0,
+        "solver_steps": 0
+      }
+    },
+    "impact": {
+      "declarations": [
+        {
+          "schema_version": "locolemotion_seek_first_contact_comparison_v1",
+          "ledger_scope": {
+            "subsystem": "discovery",
+            "engine_scope": "mujoco_warp",
+            "authority_mode": "archive_only",
+            "question_class": "development"
+          },
+          "parents": [
+            [
+              "sdk2-seek-duration-first-difference-declaration-verification-dc2a2512e21b42199698cb0d82bb0ce3",
+              "e67af152c9875275dbd9c83906c1bd12cfa4130842b4c12ae0fbb5458e21c97c"
+            ],
+            [
+              "sdk2-seek-first-break-a-test-verification-05f0f3e6f7204ccb8e1c270f94f60ec6",
+              "e2a7f985ca93335e110aad481bb9c3f9a739fe7e5e7f84759fbe2792db1c5ba4"
+            ],
+            [
+              "sdk2-seek-first-break-b-test-verification-e053c5e014ae4975a80ca471f406ea8a",
+              "c16fd5af843dbb06bba3518ddea5baa6262668efd9508a7d67af92e417ea70fd"
+            ],
+            [
+              "sdk2-seek-first-break-a-read-verification-57103869f0f24bb4b3430609708df6eb",
+              "7caa6b13ff1cd5f25916d8069ce5a6c8079eb21eaa3b3d8cb223f064ff8e8e43"
+            ],
+            [
+              "sdk2-seek-first-break-b-read-verification-5881c3285fb348e399e1f0500efa4bc1",
+              "3a3e59db506f163e59e6d41a314803801c8c1ca3f90b5953e3deee9e42253f3e"
+            ],
+            [
+              "sdk2-seek-first-break-matched-verification-1ec8309b37d6424fb9b8eb734e354d09",
+              "96fcb4fc18bc71d67aca8c6f553856d01ae3f7f20cef1c23426e0795f8592d9b"
+            ],
+            [
+              "sdk2-window-reference_inward-recount-verification-3a5b75e623ac48168ec17c54aba55425",
+              "c96adbd89404f93f1cf4497d8650a0e5b6f40f459c4b07d2cd4c469717d35fa5"
+            ],
+            [
+              "sdk2-window-reference_outward-recount-verification-7b41fe09c7bd4c3b9052db450b5d36f5",
+              "13bc2c5b0c1f02db1b1874dfa9d81d74dccf575aa5e267c55a1ac0bf8674fab9"
+            ]
+          ],
+          "question": "At first unequal solved state, are incoming state, controls, motor force, geometry and contact frames already different, or is the first observable difference in forces or integration?",
+          "basis": "In all twelve short and extended arm pairs the first state mismatch is at solve 20 or 21. It precedes any control difference, even though the set of contacted shapes first changes much later.",
+          "comparison": "Use the shared prefixes through the first differing solved state on the same twelve arm 1 versus 4 pairs. Join exact model XML, declared body descriptors, spec, clocks, shared binding, incoming state, controls, motor and joint forces, local contact geometry and frames, constraint addresses and dimensions, active constraint forces, generalized constraint force and outgoing state. Compare normalized local contacts in native and sorted order. Preserve local and global indexing separately, identify duplicates and do not compare padding as an active constraint. Show bitwise and numerical differences for motion and motor coordinates, including signed zero. Report every first mismatch and the largest magnitude at that solve without tolerating any mismatch. Use two independent reconstructions and require agreement with the previous identities and divergence clock.",
+          "budget": "Restrict to all twelve exposed paired prefixes through first state divergence and only the shared artifact containers. No new native work, repeated attempt, holdout, private input, solver, training or model change.",
+          "controls": "Exercise crossed roles and reversed joint, missing or repeated contact, local order, changed contact frame, identical global index shifts, noncontact cases, signed zero, missing constraint, swapped forces and changed input. Reject altered paths, digests, ordinals and stale pairing.",
+          "rule": "Preserve the original veto. An earlier model, geometry, input, or command difference directs the next test to its source. If those agree through the contact but solver outputs change, retain the unresolved internal cause and design an independent CPU MuJoCo duration comparison with fresh matched starts, requiring every original veto. Do not infer a specific GPU algorithm, contact causality, or portability from co-occurrence.",
+          "world_build_count": 0,
+          "solver_steps": 0,
+          "training_data_authority": false,
+          "physical_acceptance_authority": false,
+          "release_authority": false,
+          "challenge_execution_authority": false,
+          "source": "a77abb439405172e6ee2cf677e63efd0ae7a0306",
+          "component": "dfe9b323e9ea9c2b6ddd6d37bd2627223165d56b802a0cfb3f87a8e1e885b3ce"
+        }
+      ],
+      "records": [
+        {
+          "step": "impactPlanProof13",
+          "archive_relative_path": "sdk2-seek-first-contact-declaration-verification-60fa0916d9e3420e8daa123eaa5fa306",
+          "receipt": {
+            "path": "receipt.json",
+            "sha256": "c34448719f9020f9537ef1ec7f808812495cac259f38abcd3e18dd79b05d7b93",
+            "byte_length": 2219
+          },
+          "ok": true,
+          "invocation": {
+            "byte_length": 11183,
+            "path": "invocation.json",
+            "sha256": "6641a036d5b977bf26c2a650697d26d3f82477c7a01f10ffbf49d3a9cd9d555c"
+          },
+          "stdout": {
+            "byte_length": 4021,
+            "path": "stdout.log",
+            "sha256": "c91b071b2961c91091a01c51e510b7d3d1cc7e87424c0ea6bb93610cc3ea4d12"
+          },
+          "stderr": {
+            "byte_length": 0,
+            "path": "stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "wall_s": 0.5417402000020957,
+          "exit_code": 0,
+          "source_commit": "a77abb439405172e6ee2cf677e63efd0ae7a0306"
+        },
+        {
+          "step": "impactATest13",
+          "archive_relative_path": "sdk2-seek-impact-a-test-verification-2d1f89f10d2c4ad18962317088d3549d",
+          "receipt": {
+            "path": "receipt.json",
+            "sha256": "d13050ee2b2bd5b29b9efc4b4382c458331a6836ca8988544c461a4dacb0c0e8",
+            "byte_length": 1137
+          },
+          "ok": true,
+          "invocation": {
+            "byte_length": 12240,
+            "path": "invocation.json",
+            "sha256": "16c966f8365e2c12ed8daf7e5f7a3167374ce144e200bce0e9ee4f11f45e1792"
+          },
+          "stdout": {
+            "byte_length": 30,
+            "path": "stdout.log",
+            "sha256": "4866556b93c3db9b4627981e5e208a6e3d1332ca5b45878626f6f8f918d2b168"
+          },
+          "stderr": {
+            "byte_length": 0,
+            "path": "stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "wall_s": 0.5397349999984726,
+          "exit_code": 0,
+          "source_commit": "a77abb439405172e6ee2cf677e63efd0ae7a0306",
+          "tests": 35
+        },
+        {
+          "step": "impactBTest13",
+          "archive_relative_path": "sdk2-seek-impact-b-test-verification-7cb3a3d2552f4a0dbca3da018696ea18",
+          "receipt": {
+            "path": "receipt.json",
+            "sha256": "0132b33ae9d612a377995cb4f98fa8b2b6b87ba801c986f22674948ac1212912",
+            "byte_length": 1137
+          },
+          "ok": true,
+          "invocation": {
+            "byte_length": 12560,
+            "path": "invocation.json",
+            "sha256": "b455866640c4462eb64f5359ab22a6819e046c57613b09d164aaac7b2b954b03"
+          },
+          "stdout": {
+            "byte_length": 30,
+            "path": "stdout.log",
+            "sha256": "4866556b93c3db9b4627981e5e208a6e3d1332ca5b45878626f6f8f918d2b168"
+          },
+          "stderr": {
+            "byte_length": 0,
+            "path": "stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "wall_s": 0.5002859000087483,
+          "exit_code": 0,
+          "source_commit": "a77abb439405172e6ee2cf677e63efd0ae7a0306",
+          "tests": 35
+        },
+        {
+          "step": "impactARead13",
+          "archive_relative_path": "sdk2-seek-impact-a-read-verification-1a77846cf54a4438985564a48f541782",
+          "receipt": {
+            "path": "receipt.json",
+            "sha256": "226a68e75c4c414dcec8179be69c76b95a3f318520b218b7caf1f56fa1170ecc",
+            "byte_length": 2520
+          },
+          "ok": true,
+          "invocation": {
+            "byte_length": 3705,
+            "path": "invocation.json",
+            "sha256": "bea36a3c367925db69c0e9483659844bc2d6672154e7b8e16ab2b83f32079d8e"
+          },
+          "stdout": {
+            "byte_length": 10323,
+            "path": "stdout.log",
+            "sha256": "099299d145862fc46597b723042d0ab477fa5a014fdd3ff7fc77ce00b865f4e4"
+          },
+          "stderr": {
+            "byte_length": 0,
+            "path": "stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "wall_s": 4.877680800011149,
+          "exit_code": 0,
+          "source_commit": "a77abb439405172e6ee2cf677e63efd0ae7a0306",
+          "tests": 35
+        },
+        {
+          "step": "impactBRead13",
+          "archive_relative_path": "sdk2-seek-impact-b-read-verification-2479713c3f934f09a248e0882fb66923",
+          "receipt": {
+            "path": "receipt.json",
+            "sha256": "0bb84a23313c3833509e31a34033ce72bc53d263794a634ac64d65f61f03fd50",
+            "byte_length": 2520
+          },
+          "ok": true,
+          "invocation": {
+            "byte_length": 3705,
+            "path": "invocation.json",
+            "sha256": "a290cf7684e05a1e62e84f2574930f86adc4f41d404c66a202c9af2f9412aaf9"
+          },
+          "stdout": {
+            "byte_length": 10323,
+            "path": "stdout.log",
+            "sha256": "099299d145862fc46597b723042d0ab477fa5a014fdd3ff7fc77ce00b865f4e4"
+          },
+          "stderr": {
+            "byte_length": 0,
+            "path": "stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "wall_s": 4.312360000010813,
+          "exit_code": 0,
+          "source_commit": "a77abb439405172e6ee2cf677e63efd0ae7a0306",
+          "tests": 35
+        },
+        {
+          "step": "impactMatched13",
+          "archive_relative_path": "sdk2-seek-impact-matched-verification-237bf16d5e07485089533357b45d8966",
+          "receipt": {
+            "path": "receipt.json",
+            "sha256": "a4d8635baa974018fcec6359717b5db3165b7e619eaab4c27a9397d4d3e29b84",
+            "byte_length": 1717
+          },
+          "ok": true,
+          "invocation": {
+            "byte_length": 4328,
+            "path": "invocation.json",
+            "sha256": "ee5a14420722697eb8174d8905401f52f0e1fc8358064622e45030344310cdaa"
+          },
+          "stdout": {
+            "byte_length": 690,
+            "path": "stdout.log",
+            "sha256": "9fece00b26816eb8eca1148be5cd3757270736cccc87e6e7e3aa8b9c1243b665"
+          },
+          "stderr": {
+            "byte_length": 0,
+            "path": "stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "wall_s": 0.7882186999922851,
+          "exit_code": 0,
+          "source_commit": "a77abb439405172e6ee2cf677e63efd0ae7a0306",
+          "tests": 35
+        }
+      ],
+      "failed": [],
+      "diagnosis": [],
+      "result": {
+        "matched": true,
+        "tests": 35,
+        "digest": "26da76af0047be96ca69249a1f5621d17850f9d9cd51dc9cb3a513f5d007ee22",
+        "pairs": 12,
+        "steps": 492,
+        "different": {
+          "global_ids": 12,
+          "local": 12,
+          "contact_values": 12,
+          "world_forces": 12,
+          "constraints": 12,
+          "generalized": 12,
+          "state": 12
+        },
+        "numbers": {
+          "state": {
+            "max_abs": 1.341104507446289e-07,
+            "numeric": 12
+          },
+          "incoming": {
+            "max_abs": 0.0,
+            "numeric": 0
+          },
+          "motor": {
+            "max_abs": 0.0,
+            "numeric": 0
+          },
+          "ctrl": {
+            "max_abs": 0.0,
+            "numeric": 0
+          },
+          "joints": {
+            "max_abs": 0.0,
+            "numeric": 0
+          },
+          "constraints": {
+            "max_abs": 15.735204219818115,
+            "numeric": 12
+          },
+          "generalized": {
+            "max_abs": 7.62939453125e-05,
+            "numeric": 12
+          }
+        },
+        "duplicates": 0,
+        "worlds": 0,
+        "solver_steps": 0
+      }
+    },
+    "align": {
+      "declarations": [
+        {
+          "schema_version": "locolemotion_seek_force_alignment_v1",
+          "ledger_scope": {
+            "subsystem": "discovery",
+            "engine_scope": "mujoco_warp",
+            "authority_mode": "archive_only",
+            "question_class": "development"
+          },
+          "parents": [
+            [
+              "sdk2-seek-first-contact-declaration-verification-60fa0916d9e3420e8daa123eaa5fa306",
+              "c34448719f9020f9537ef1ec7f808812495cac259f38abcd3e18dd79b05d7b93"
+            ],
+            [
+              "sdk2-seek-impact-a-test-verification-2d1f89f10d2c4ad18962317088d3549d",
+              "d13050ee2b2bd5b29b9efc4b4382c458331a6836ca8988544c461a4dacb0c0e8"
+            ],
+            [
+              "sdk2-seek-impact-b-test-verification-7cb3a3d2552f4a0dbca3da018696ea18",
+              "0132b33ae9d612a377995cb4f98fa8b2b6b87ba801c986f22674948ac1212912"
+            ],
+            [
+              "sdk2-seek-impact-a-read-verification-1a77846cf54a4438985564a48f541782",
+              "226a68e75c4c414dcec8179be69c76b95a3f318520b218b7caf1f56fa1170ecc"
+            ],
+            [
+              "sdk2-seek-impact-b-read-verification-2479713c3f934f09a248e0882fb66923",
+              "0bb84a23313c3833509e31a34033ce72bc53d263794a634ac64d65f61f03fd50"
+            ],
+            [
+              "sdk2-seek-impact-matched-verification-237bf16d5e07485089533357b45d8966",
+              "a4d8635baa974018fcec6359717b5db3165b7e619eaab4c27a9397d4d3e29b84"
+            ],
+            [
+              "sdk2-window-reference_inward-recount-verification-3a5b75e623ac48168ec17c54aba55425",
+              "c96adbd89404f93f1cf4497d8650a0e5b6f40f459c4b07d2cd4c469717d35fa5"
+            ],
+            [
+              "sdk2-window-reference_outward-recount-verification-7b41fe09c7bd4c3b9052db450b5d36f5",
+              "13bc2c5b0c1f02db1b1874dfa9d81d74dccf575aa5e267c55a1ac0bf8674fab9"
+            ]
+          ],
+          "question": "After each first-contact force is associated with its exact geometry, do the two native per-contact force samples still disagree, and can a contact order explain which pairs remain comparable?",
+          "basis": "At every first differing solved state the local contact order changed but the geometry multiset did not. Compare point identity before deciding what a force difference means. The force rows alone cannot identify a solver cause.",
+          "comparison": "Use the first common foot contact in the twelve short and extended pairs. Match the complete unrounded shape pair, frame, position, distance, dimensions and friction exactly. Reject ties, omissions, duplicates and foreign or padded rows. Compare all active constraint components, reported world force vector, independently resolved world force, total linear force, generalized constraint force and outgoing state with exact bit comparisons. Check native order before associating to geometry. Require a dictionary and an independent order-search join to agree. Document the exact magnitude of any remaining difference. Report the number of same-order pairs available to test order effects.",
+          "controls": "Require the 12 original impact records and the preexisting refusal. Include same-order and swapped contact, same and different force, repeated and missing point, two points with a common shape, altered friction, inactive and padded address, changed signed zero, reordered constraints and changed motion. Reject the wrong phase or role. Reopen source, artifact, controller and step pins.",
+          "budget": "Read only existing material for the 24 trajectories through first contact, under the exposed roles already sealed. No new simulation or physical repetition. No native write, regrading or averaging.",
+          "rule": "If all differences are association-only at the contact field, preserve remaining motion disagreements and isolate generalized force. Otherwise retain the actual residual force difference. Either case leaves the exact veto and unresolved cause intact. A complete confound between controller arm, batch position and contact order forbids attributing the mechanism to contact order from this sample. A separate matched CPU intervention with independent gates must preserve original thresholds.",
+          "world_build_count": 0,
+          "solver_steps": 0,
+          "training_data_authority": false,
+          "physical_acceptance_authority": false,
+          "release_authority": false,
+          "challenge_execution_authority": false,
+          "source": "a77abb439405172e6ee2cf677e63efd0ae7a0306",
+          "component": "dfe9b323e9ea9c2b6ddd6d37bd2627223165d56b802a0cfb3f87a8e1e885b3ce"
+        }
+      ],
+      "records": [
+        {
+          "step": "alignPlanProof13",
+          "archive_relative_path": "sdk2-seek-force-order-declaration-verification-118c7e6183ff441c86625f95b1489868",
+          "receipt": {
+            "path": "receipt.json",
+            "sha256": "7904ba3811af21751a940445d6e26cc23c44cc48617ba0ec39690ae2fa12d61a",
+            "byte_length": 2181
+          },
+          "ok": true,
+          "invocation": {
+            "byte_length": 11080,
+            "path": "invocation.json",
+            "sha256": "b5ab366def28cd06c0f125c703c3fc168619f101c691ad1558b01273f10b589a"
+          },
+          "stdout": {
+            "byte_length": 3988,
+            "path": "stdout.log",
+            "sha256": "0abdd0b8df5057c74190e6cd7961130074ae8e5f00e3f903819edc60c8ff87af"
+          },
+          "stderr": {
+            "byte_length": 0,
+            "path": "stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "wall_s": 0.581541899999138,
+          "exit_code": 0,
+          "source_commit": "a77abb439405172e6ee2cf677e63efd0ae7a0306"
+        },
+        {
+          "step": "alignATest13",
+          "archive_relative_path": "sdk2-seek-force-align-a-test-verification-5f3b27d7ab4d42f699040281a1eb744a",
+          "receipt": {
+            "path": "receipt.json",
+            "sha256": "d0a1d9d024a63ebd599b121bf66f3e72c8d56ac57a941b223fb2c03ce5f95638",
+            "byte_length": 1135
+          },
+          "ok": true,
+          "invocation": {
+            "byte_length": 14701,
+            "path": "invocation.json",
+            "sha256": "fa00f00e2c9eec950ebdf6a1024f989b754bd8fe83936f0b2939fea880dc347c"
+          },
+          "stdout": {
+            "byte_length": 30,
+            "path": "stdout.log",
+            "sha256": "8713ddccd3147cf1d7c357e6452fe95b6cf6d15b2f34eac7438003f41ea6c1c5"
+          },
+          "stderr": {
+            "byte_length": 0,
+            "path": "stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "wall_s": 0.5007329000072787,
+          "exit_code": 0,
+          "source_commit": "a77abb439405172e6ee2cf677e63efd0ae7a0306",
+          "tests": 30
+        },
+        {
+          "step": "alignBTest13",
+          "archive_relative_path": "sdk2-seek-force-align-b-test-verification-fdddccef3ac1480e834e84358460f337",
+          "receipt": {
+            "path": "receipt.json",
+            "sha256": "9dafe3492e3d43aeb3a5cfdbd40a9a578919eb04e3c07ff0d97f587c0bff5dd8",
+            "byte_length": 1135
+          },
+          "ok": true,
+          "invocation": {
+            "byte_length": 15114,
+            "path": "invocation.json",
+            "sha256": "c569ae1c281c7489526462896c28e0a092661b062d228825a49b6a7f54bb2de0"
+          },
+          "stdout": {
+            "byte_length": 30,
+            "path": "stdout.log",
+            "sha256": "8713ddccd3147cf1d7c357e6452fe95b6cf6d15b2f34eac7438003f41ea6c1c5"
+          },
+          "stderr": {
+            "byte_length": 0,
+            "path": "stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "wall_s": 0.5447228999983054,
+          "exit_code": 0,
+          "source_commit": "a77abb439405172e6ee2cf677e63efd0ae7a0306",
+          "tests": 30
+        },
+        {
+          "step": "alignARead13",
+          "archive_relative_path": "sdk2-seek-force-align-a-read-verification-4d7fac257e5d475a8e9498cbccc29ef3",
+          "receipt": {
+            "path": "receipt.json",
+            "sha256": "820461ebeec9e566a0940cc2c10ee3d136304213fc39aaf979811a9b91c1827f",
+            "byte_length": 2485
+          },
+          "ok": true,
+          "invocation": {
+            "byte_length": 3676,
+            "path": "invocation.json",
+            "sha256": "5aace14cd2dd9110d0ec917555e7e6ebca72cc42d475f8554cc054322cadfed1"
+          },
+          "stdout": {
+            "byte_length": 4232,
+            "path": "stdout.log",
+            "sha256": "387da3e7d2b206b03c1058c7ac028aaf6e73a6920d4368f7f6f07e187b97a3a9"
+          },
+          "stderr": {
+            "byte_length": 0,
+            "path": "stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "wall_s": 4.314811999996891,
+          "exit_code": 0,
+          "source_commit": "a77abb439405172e6ee2cf677e63efd0ae7a0306",
+          "tests": 30
+        },
+        {
+          "step": "alignBRead13",
+          "archive_relative_path": "sdk2-seek-force-align-b-read-verification-c56caee6230d431dbba17faf197a3f2d",
+          "receipt": {
+            "path": "receipt.json",
+            "sha256": "7cea8adc17ce6c1db67d8f69aa51126f17b2023fed39624c5a3a1b7d7f79ab4f",
+            "byte_length": 2484
+          },
+          "ok": true,
+          "invocation": {
+            "byte_length": 3676,
+            "path": "invocation.json",
+            "sha256": "3872dbe41e98099b14880081a790c7adef233e1423820c523b1b3b88519beeb2"
+          },
+          "stdout": {
+            "byte_length": 4232,
+            "path": "stdout.log",
+            "sha256": "387da3e7d2b206b03c1058c7ac028aaf6e73a6920d4368f7f6f07e187b97a3a9"
+          },
+          "stderr": {
+            "byte_length": 0,
+            "path": "stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "wall_s": 4.19791869999608,
+          "exit_code": 0,
+          "source_commit": "a77abb439405172e6ee2cf677e63efd0ae7a0306",
+          "tests": 30
+        },
+        {
+          "step": "alignMatched13",
+          "archive_relative_path": "sdk2-seek-force-align-matched-verification-65aa925de49b4f09b4a31abb3fb813e6",
+          "receipt": {
+            "path": "receipt.json",
+            "sha256": "c97b71ece83101f6ee6575cd365f2d84365d7f14fcf20a28010665b546baebf4",
+            "byte_length": 1735
+          },
+          "ok": true,
+          "invocation": {
+            "byte_length": 4174,
+            "path": "invocation.json",
+            "sha256": "0b7296be6bf659cb99f75f14880dae55699542e56244a8b77a9307d1ab0bf09f"
+          },
+          "stdout": {
+            "byte_length": 559,
+            "path": "stdout.log",
+            "sha256": "7c7421abfaa17aca8c18c1fdcd9a292d904cabe13b58b68b7ec9664207a5ae76"
+          },
+          "stderr": {
+            "byte_length": 0,
+            "path": "stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "wall_s": 0.8138294999953359,
+          "exit_code": 0,
+          "source_commit": "a77abb439405172e6ee2cf677e63efd0ae7a0306",
+          "tests": 30
+        }
+      ],
+      "failed": [],
+      "diagnosis": [],
+      "result": {
+        "matched": true,
+        "tests": 30,
+        "digest": "3cd6edcf8a42777a4e89617fd7cd6ed2e2b41d119966d6f15e1acca1ec87a098",
+        "pairs": 12,
+        "rows": 24,
+        "same_order": 0,
+        "fields": [
+          "bit_differences",
+          "numerical_differences",
+          "largest_absolute_difference"
+        ],
+        "summary": {
+          "raw": [
+            12,
+            12,
+            15.735204219818115
+          ],
+          "aligned": [
+            12,
+            12,
+            6.103515625e-05
+          ],
+          "world": [
+            12,
+            12,
+            6.103515625e-05
+          ],
+          "resolved": [
+            12,
+            12,
+            6.103515625e-05
+          ],
+          "linear": [
+            12,
+            12,
+            7.62939453125e-05
+          ],
+          "generalized": [
+            12,
+            12,
+            7.62939453125e-05
+          ],
+          "state": [
+            12,
+            12,
+            1.341104507446289e-07
+          ]
+        },
+        "worlds": 0,
+        "solver_steps": 0
+      }
+    }
+  },
+  "status": "reordered_contacts_and_solved_state_difference_before_deadline",
+  "interpretation": "Native state differed by solve 20 or 21 with equal incoming motion, controller action, motor and joint forces. The local contact order reversed on all twelve pairs. Exact geometric matching left a nonzero force difference on each pair. No same-order pair identifies the internal cause. All twelve crossing starts were the zero-brake reference.",
+  "next_gate": "Keep the timing veto. Test the same duration change with separate CPU worlds. Require every reference and identical prefixes through solve 360.",
+  "all_attempts_retained": true
+}

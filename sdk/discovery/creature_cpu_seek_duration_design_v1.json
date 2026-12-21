@@ -1,0 +1,137 @@
+{
+  "schema_version": "locolemotion_cpu_seek_duration_design_v1",
+  "ledger_scope": {
+    "authority_mode": "development_discovery",
+    "engine_scope": "mujoco_cpu",
+    "question_class": "finite decision",
+    "subsystem": "discovery"
+  },
+  "parents": [
+    [
+      "sdk2-window-route-recount-verification-ed9cb2ec9cc741ac8fa58f0b87d1e172",
+      "0ee845210362bf9aeedec065b057b65d9e599b152dfcdf979dc162b74ab7ec11"
+    ],
+    [
+      "sdk2-window-reference_inward-recount-verification-3a5b75e623ac48168ec17c54aba55425",
+      "c96adbd89404f93f1cf4497d8650a0e5b6f40f459c4b07d2cd4c469717d35fa5"
+    ],
+    [
+      "sdk2-window-reference_outward-recount-verification-7b41fe09c7bd4c3b9052db450b5d36f5",
+      "13bc2c5b0c1f02db1b1874dfa9d81d74dccf575aa5e267c55a1ac0bf8674fab9"
+    ],
+    [
+      "sdk2-seek-window-bound-score-verification-611c8d5fc1c040e1b2295cb4798cf51d",
+      "e2d7fdc2ea417b1c7a2ee2b47d7582d148dfb53ab26d624c7042cabbd69d03ed"
+    ],
+    [
+      "sdk2-seek-first-break-matched-verification-1ec8309b37d6424fb9b8eb734e354d09",
+      "96fcb4fc18bc71d67aca8c6f553856d01ae3f7f20cef1c23426e0795f8592d9b"
+    ],
+    [
+      "sdk2-seek-impact-matched-verification-237bf16d5e07485089533357b45d8966",
+      "a4d8635baa974018fcec6359717b5db3165b7e619eaab4c27a9397d4d3e29b84"
+    ],
+    [
+      "sdk2-seek-force-align-matched-verification-65aa925de49b4f09b4a31abb3fb813e6",
+      "c97b71ece83101f6ee6575cd365f2d84365d7f14fcf20a28010665b546baebf4"
+    ]
+  ],
+  "question": "In separately constructed native CPU MuJoCo worlds, does changing only the duration of the unprepared approach from 72 to 104 commands produce a complete body acquisition gain under every original timing and safety veto?",
+  "basis": "The Warp study saw twelve extended starts reach the signed joint condition and no references. Every duration pairing changed solved state with reordered contacts at solve 20 or 21, then targets before 361. Exact matching of the geometry left small force differences in all twelve. The duration contrast remains unidentifiable on those runs. Establish a separate CPU result without transferring any credit or asserting a GPU cause.",
+  "seed": 1061413,
+  "profiles": [
+    "zero_velocity_brake",
+    "seek_72",
+    "delayed_spread",
+    "brief_brake_then_spread",
+    "seek_104"
+  ],
+  "profile_ids": [
+    "zero_velocity_brake",
+    "seek_prepared_once",
+    "spread_then_extend",
+    "brief_brake_then_spread",
+    "seek_prepared_extended"
+  ],
+  "short": 72,
+  "long": 104,
+  "route_steps": 106,
+  "main_steps": 1440,
+  "roll_rad": 1.45,
+  "roll_rate_rad_s": 0.25,
+  "decision_hz": 120,
+  "solver_hz": 600,
+  "sequence": [
+    "route",
+    "main"
+  ],
+  "comparison": "Keep every original unprepared arm and add only a duration change to the second one. Retain the zero brake, short approach, delayed spread and brief brake then spread on each matched start. The fifth arm selects the same side from its first measured orientation, issues the same joint law to command 103 or the existing upright cutoff, then irrevocably requests neutral. No teleports, resets, new signals, preparation or second action.",
+  "split": "The three exposed bodies from the reference study are the independent units. Within each retain both signs at exactly 1.45 and both inward and outward rates of 0.25 rad/s. No prepared starts, challenge bodies, held-out populations or training examples. Two rate groups of thirty. Keep fresh setup for every arm.",
+  "evaluator": "Require all eight measured joints within 0.05 rad of the signed prepared target at the same five consecutive completed solves while seeking. End at the first neutral handoff, with no later credit. Score each original arm over its unchanged horizon. Require four of four sign-rate starts for a body. Track separate initial load, first contact, control, actuator, state, handoff, terminal 300-solve standing and all joint crossings over twelve seconds. Preserve early handoffs, per-start failures, outcomes and repeat divergence.",
+  "rule": "Compare the new arm separately against all four fresh references. For each require at least two newly complete bodies, no lost complete body, no loss of any terminal start, no crossing in the new arm, and changed motor target no later than the first output difference on every pair. Additionally require identical ordered command, control and measured state prefixes against the 72 arm through solve 360 and the first actual target change at solve 361. Preserve numerical ordering differences as vetoes. No rescue by averages or by an arm in isolation. Keep any five-solve acquisition separate from stability or recovery. No acceptance or chain follows automatically.",
+  "implementation": "Use the same exposed descriptor set, native XML, measured signs, actuator limits, hard and early cutoffs, solver and command rates, initial positions, inherited preparation and spread targets, exact controller and dwell logic. Preserve CPU native precision, no rounding to force agreement. Retain local contacts, signed forces, full qpos, qvel, warm starts, actual control, actuator and joint effort, residuals, command history, safety and first disagreements. Build a new model, data and controller for each start under the single CPU owner. Preserve fresh claims and raw bindings. Never synchronize by sharing physical state or replaying prior actions.",
+  "pilot": "One development body at both signs, positive inward and negative outward. Five fresh arms on each plus an independent exact repeat of the two long starts. Use the 106-command route for both cutoffs. Verify numerical delivery, polarity, all controller paths, chronological matched prefix and first divergence, exact repeat and full independent replay including the split and serial comparison. All signed starts and arms must be present. No performance or endpoint credit. Withhold main if the original timing premise cannot be reproduced on the short and long arms in the pilot.",
+  "budget": "One clean published CPU owner at a time under the existing 3600-second worker and 3600-second reader limits, reserve at least 30 GiB and preflight full storage. Twelve pilot starts for 1272 decisions and 6360 solver steps before sixty fresh main starts for 86400 decisions and 432000 solver steps. Use both rate groups of 30 in the same ordered main panel. Keep every disposition and the existing owner, lifecycle, lock and capture safeguards. No tuning or cached worlds.",
+  "controls": "Use the complete applicable CPU proof and refusal suites and the existing five-arm window rules. Independently bind all initial states from the declarations. Test the limits, mode, command slots, velocity signs and rates, once-only release and upright guard, repeat identity, missing or duplicated trajectories, changed arm, changed prior state, forbidden error tolerance, early or late difference, false hold and dwell, every veto, publication, budget, containment, cleanup and stale prerequisite. Check all eight motor words and both signs and rates, solver convergence and terminal screens.",
+  "stop": "Do not start or continue dependent work on drift, incomplete controls, budget overrun, invalid evidence, altered time or disagreement. Keep the original timing veto and all four fresh controls. If matched in the pilot, complete both groups regardless of scientific result. On a gain inspect presence, persistence and load at the acquisition and release before proposing feedback. A loss or unresolved timing premise requires a first-difference analysis. No physical recovery, adoption, cross-engine or release authority.",
+  "predecessor": "a77abb439405172e6ee2cf677e63efd0ae7a0306",
+  "automatic_adoption": false,
+  "equivalence_authority": false,
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "training_data_authority": false,
+  "physical_acceptance_authority": false,
+  "release_authority": false,
+  "challenge_execution_authority": false,
+  "source": "a77abb439405172e6ee2cf677e63efd0ae7a0306",
+  "component": "dfe9b323e9ea9c2b6ddd6d37bd2627223165d56b802a0cfb3f87a8e1e885b3ce",
+  "prospective_record": {
+    "archive_relative_path": "sdk2-cpu-seek-duration-declaration-verification-ead060fd306f4b4181b272e336b7cc9b",
+    "receipt": {
+      "path": "receipt.json",
+      "sha256": "8e87bfec26b491a04c985b84566fdb5a549f6461fe7b4c858e245a2bbcdcb2ff",
+      "byte_length": 2043
+    },
+    "ok": true,
+    "invocation": {
+      "byte_length": 18730,
+      "path": "invocation.json",
+      "sha256": "0233f51ce03721c10536250809386c0be030fce7587bf8223a3710f6dcfd43f9"
+    },
+    "stdout": {
+      "byte_length": 7728,
+      "path": "stdout.log",
+      "sha256": "29db3eea7cd0fd88e26dd93259ea1eab77c92e940de4ba11d0ea4e07fa89d78b"
+    },
+    "stderr": {
+      "byte_length": 0,
+      "path": "stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "wall_s": 0.5057604999892646,
+    "exit_code": 0,
+    "source_commit": "a77abb439405172e6ee2cf677e63efd0ae7a0306"
+  },
+  "antecedents": [
+    {
+      "path": "sdk/discovery/creature_comparison_component_v12.json",
+      "sha256": "dfe9b323e9ea9c2b6ddd6d37bd2627223165d56b802a0cfb3f87a8e1e885b3ce",
+      "byte_length": 432772
+    },
+    {
+      "path": "sdk/discovery/creature_seek_window_native_result_v1.json",
+      "sha256": "d46d38defbb690675e3c4b01665bd25178b3897aefdf1fb8d19393ae1c70ff23",
+      "byte_length": 157380
+    },
+    {
+      "path": "sdk/discovery/creature_seek_contact_order_result_v1.json",
+      "sha256": "bd215bed1a6c423f250ec2c94c45ccbcab7d51af239084248e9cdc9c777345a1",
+      "byte_length": 77823
+    },
+    {
+      "path": "sdk/discovery/creature_seek_window_design_v1.json",
+      "sha256": "42bcba304b3cf82d2c1c7ac97617991ae53b0bb087a18815e447ff87f43b7b63",
+      "byte_length": 8009
+    }
+  ]
+}

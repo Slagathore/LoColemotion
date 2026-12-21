@@ -13,18 +13,8 @@ import time
 import uuid
 
 from creature_batch import bridge, require
-from creature_feedback_contract import (
-    PLAN,
-    PROBE,
-    CHECKS,
-    GATES,
-    keys,
-    inputs,
-    fresh_packets,
-    matches_gate,
-    projection,
-    linked_route,
-)
+import creature_feedback_contract as stock
+from creature_feedback_contract import PROBE, GATES, projection
 from creature_feedback_session import conversation
 from creature_feedback_observation import case, summarize
 from run_creature_command_route import rust_image
@@ -55,12 +45,12 @@ def project(folder, plan):
     return site
 
 
-def python_controls(folder, record, run):
+def python_controls(folder, record, run, checks=GATES):
     # Carry the original CPU development controls forward, including the
     # inherited baseline image for the first three suites.
     core = os.environ["QUADRUPED_TEST_CORE"]
     baseline = os.environ["PORTABLE_BATCH_BASELINE_CORE"]
-    for index, (name, module, count) in enumerate(GATES):
+    for index, (name, module, count) in enumerate(checks):
         artifacts = folder / (name + "-artifacts")
         artifacts.mkdir()
         lib = baseline if index < 3 else core
@@ -76,7 +66,7 @@ def python_controls(folder, record, run):
         record["safety_controls"][name] = count
 
 
-def command(folder, tools, image, site, packet, prefix, record):
+def command(folder, tools, image, site, packet, prefix, record, study=stock):
     host = packet["host"]
     validate = packet["validate_only"]
     ident = prefix + packet["cell_id"]
@@ -116,20 +106,23 @@ def command(folder, tools, image, site, packet, prefix, record):
         local = folder / (ident + "-home")
         local.mkdir()
         env.update(APPDATA=str(local), LOCALAPPDATA=str(local))
+        executable, script = (tools["Godot_v4.7-stable_win64_console.exe"], PROBE)
+        if study is not stock:
+            executable, script = study.runtime(packet, tools)
         args = [
-            tools["Godot_v4.7-stable_win64_console.exe"],
+            executable,
             "--headless",
             "--path",
             site,
             "--log-file",
             folder / (ident + ".log"),
             "--script",
-            "res://" + PROBE,
+            "res://" + script,
         ]
     return ident, args, env
 
 
-def handshake(run, folder, label, args, env, p, core, seconds):
+def handshake(run, folder, label, args, env, p, core, seconds, study=stock):
     leaf = folder / label
     begin = time.monotonic()
     with ThreadPoolExecutor(max_workers=1) as pool:
@@ -141,7 +134,8 @@ def handshake(run, folder, label, args, env, p, core, seconds):
                     raise ValueError("Feedback child finished before permit")
                 require(time.monotonic() - begin < 45.0, "Missing containment permit")
                 time.sleep(0.005)
-            frames, spent = conversation(leaf, p, core, child, begin + seconds)
+            monitor = None if study is stock else study.monitor(p)
+            frames, spent = conversation(leaf, p, core, child, begin + seconds, monitor)
             where = child.result()
             require(len(frames) == p["decisions"] + 1, "Unfinished handshake")
         except BaseException:
@@ -152,10 +146,10 @@ def handshake(run, folder, label, args, env, p, core, seconds):
     return where, spent
 
 
-def child(run, folder, tools, image, site, packet, record, core, plan):
+def child(run, folder, tools, image, site, packet, record, core, plan, study=stock):
     validate = packet["validate_only"]
     prefix = "probe-" if validate else "motion-"
-    label, args, env = command(folder, tools, image, site, packet, prefix, record)
+    label, args, env = command(folder, tools, image, site, packet, prefix, record, study)
     if not validate:
         require(
             not (folder / label).exists() and packet["cell_id"] not in record["started_cells"],
@@ -163,7 +157,7 @@ def child(run, folder, tools, image, site, packet, record, core, plan):
         )
         record["started_cells"].append(packet["cell_id"])
         record["physical_started"] = True
-        where, cost = handshake(run, folder, label, args, env, packet, core, plan["worker_limit_s"])
+        where, cost = handshake(run, folder, label, args, env, packet, core, plan["worker_limit_s"], study)
         record["controller_wall_s"][packet["cell_id"]] = cost
     else:
         where = run(label, args, 180, env)
@@ -179,7 +173,7 @@ def child(run, folder, tools, image, site, packet, record, core, plan):
     if validate:
         require(
             not ticket.exists()
-            and m == dict(body=packet["name"], worlds=0, controls=CHECKS[packet["host"]]),
+            and m == dict(body=packet["name"], worlds=0, controls=study.keys()[packet["cell_id"]]),
             "Failed route control",
         )
         record["adapter_controls"][packet["cell_id"]] = m["controls"]
@@ -188,7 +182,7 @@ def child(run, folder, tools, image, site, packet, record, core, plan):
         return case(where, packet, m, plan, record["route"])
 
 
-def execute(folder, plan, record, bindings):
+def execute(folder, plan, record, bindings, study=stock):
     head, tools, runtime = bindings
     physical = record["physical_launch_requested"]
     signals = {}
@@ -207,7 +201,7 @@ def execute(folder, plan, record, bindings):
 
     def unchanged():
         require(
-            sha(PLAN) == record["declaration_sha256"] and inputs(plan, physical) == bindings,
+            sha(study.PLAN) == record["declaration_sha256"] and study.inputs(plan, physical) == bindings,
             "Command source/runtime changed",
         )
         require(
@@ -216,33 +210,35 @@ def execute(folder, plan, record, bindings):
             "Changed route image",
         )
 
-    packets = fresh_packets(plan, head, route, folder.name)
+    packets = study.fresh_packets(plan, head, route, folder.name)
     record["packets"] = {p["cell_id"]: hashlib.sha256(projection(p)).hexdigest() for p in packets}
     site = project(folder, plan)
     record["project"] = {
         name: sha(site / name) for name in [PROBE, "project.godot", *plan["godot_dependencies"]]
     }
-    python_controls(folder, record, run)
+    if study is not stock:
+        study.identify(run, folder, tools, site, record, plan)
+    python_controls(folder, record, run, study.GATES)
     image = rust_image(folder, tools, record, run)
     for p in packets:
-        child(run, folder, tools, image, site, dict(p, validate_only=True), record, None, plan)
+        child(run, folder, tools, image, site, dict(p, validate_only=True), record, None, plan, study)
     unchanged()
     require(
         not list(folder.glob("*/world-claimed.txt"))
         and all(
             projection(x) == projection(y)
-            for x, y in zip(packets, fresh_packets(plan, head, route, folder.name), strict=True)
+            for x, y in zip(packets, study.fresh_packets(plan, head, route, folder.name), strict=True)
         ),
         "Before-claim world marker or input drift",
     )
     record["zero_world_gate_passed"] = True
-    matches_gate(record)
+    study.matches_gate(record)
     write_new(folder / "gate-receipt.json", record)
     if not physical:
         return
     if not route:
         require(
-            linked_route(plan, head, record["review"]) == record["route_binding"], "Prior route changed"
+            study.linked_route(plan, head, record["review"]) == record["route_binding"], "Prior route changed"
         )
     core = bridge.LocomotionCore(tools["feedback"])
     claim = dict(
@@ -253,24 +249,24 @@ def execute(folder, plan, record, bindings):
         gate_receipt_sha256=sha(folder / "gate-receipt.json"),
         route=route,
         route_binding=record["route_binding"],
-        declaration_sha256=sha(PLAN),
+        declaration_sha256=sha(study.PLAN),
         packets=record["packets"],
         physical_acceptance_authority=False,
     )
     write_new(folder / "consumed.json", claim)
     for engine in plan["hosts"]:
-        for p in (v for v in packets if v["host"] == engine):
+        for p in (v for v in packets if (v["host"] if study is stock else study.host(v)) == engine):
             key = p["cell_id"]
             unchanged()
             require(
                 load(folder / "consumed.json") == claim
                 and sha(folder / "gate-receipt.json") == claim["gate_receipt_sha256"]
                 and not (folder / ("motion-" + key)).exists()
-                and sha(PLAN) == record["declaration_sha256"],
+                and sha(study.PLAN) == record["declaration_sha256"],
                 "Consumed route identity or changed gate",
             )
             try:
-                observed[key], signals[key] = child(run, folder, tools, image, site, p, record, core, plan)
+                observed[key], signals[key] = child(run, folder, tools, image, site, p, record, core, plan, study)
                 record["dispositions"][key] = "observed"
             except Exception as e:
                 # A failed leaf cannot consume another cell of the same host.
@@ -282,13 +278,14 @@ def execute(folder, plan, record, bindings):
                 break
     unchanged()
     record["source_runtime_unchanged"] = True
-    require(len(observed) == 12 and set(observed) == set(record["packets"]), "Interrupted host sequence")
-    record["result"] = summarize(packets, observed, signals, route)
+    require(len(observed) == len(study.keys()) and set(observed) == set(record["packets"]), "Interrupted host sequence")
+    aggregate = summarize if study is stock else study.decision
+    record["result"] = aggregate(packets, observed, signals, route)
 
 
-def run_once(physical, route, review):
-    plan = load(PLAN)
-    initial = inputs(plan, physical)
+def run_once(physical, route, review, study=stock):
+    plan = load(study.PLAN)
+    initial = study.inputs(plan, physical)
     commit, tools, bindings = initial
     require((route and review is None) or (not route and physical and review), "Wrong feedback role")
     identifier = plan["route"] if route else plan["id"]
@@ -311,17 +308,17 @@ def run_once(physical, route, review):
     try:
         require(jobs.wait(handle, 0) == 0, "Active operation")
         acquired = True
-        require(inputs(plan, physical) == initial, "Drift before ownership")
-        prior = None if route else linked_route(plan, commit, review)
+        require(study.inputs(plan, physical) == initial, "Drift before ownership")
+        prior = None if route else study.linked_route(plan, commit, review)
         folder.mkdir()
         print(folder, flush=True)
         record = dict(
-            schema_version="locolemotion_feedback_attempt_v5",
+            schema_version="locolemotion_feedback_attempt_v5" if study is stock else study.ATTEMPT,
             archive_relative_path=identity,
             ledger_scope=plan["ledger_scope"],
             source_commit=commit,
             tool_bindings={k: sha(v) for k, v in tools.items()},
-            declaration_sha256=sha(PLAN),
+            declaration_sha256=sha(study.PLAN),
             bindings=bindings,
             physical_launch_requested=physical,
             synthetic=not physical,
@@ -338,7 +335,7 @@ def run_once(physical, route, review):
             started_cells=[],
             observations={},
             errors={},
-            dispositions={k: "not_started" for k in keys()},
+            dispositions={k: "not_started" for k in study.keys()},
             source_runtime_unchanged=False,
             ok=False,
             model_trained=False,
@@ -350,7 +347,7 @@ def run_once(physical, route, review):
         tick = time.monotonic()
         try:
             write_new(folder / "declaration.json", dict(record, plan=plan))
-            execute(folder, plan, record, initial)
+            execute(folder, plan, record, initial, study)
             record["ok"] = True
             record["source_runtime_unchanged"] = True
         except BaseException as err:

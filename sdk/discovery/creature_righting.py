@@ -15,12 +15,14 @@ from actuation_recovery_mechanics import RigidTree, quaternion_rotation, xyz
 from showcase_model import FIELDS, validate_descriptor
 from sporespore_locomotion import r24d22_recovery_s169_morphology
 import creature_righting_sequence as sequence
+import creature_catch_curve as catch_curve
 import creature_joint_braking as braking
 import creature_contact_reach as contact_reach
 import creature_body_moment as body_moment
 
 SCHEMA = "locolemotion_creature_righting_population_v1"
 ASSIGNED_SCHEMA = "locolemotion_creature_righting_assigned_population_v1"
+TURN_SCHEMA = "locolemotion_creature_prepared_turn_population_v1"
 EXPANDED = ("cells", "initial_lateral_velocities_m_s", "initial_roll_angles_rad", "righting_metadata")
 SELECTION = dict(minimum_upright_dot=.95, minimum_height_ratio=.75,
     maximum_angular_speed_rad_s=.5, required_terminal_dwell_steps=300,
@@ -61,6 +63,8 @@ def profile(value):
         result["joint_braking"] = braking.policy(value["joint_braking"])
         return result
     if value.get("mode") == sequence.MODE:
+        if catch_curve.enabled(value):
+            return catch_curve.profile(value)
         return sequence.profile(value)
     motion = value.get("mode") == "motion_rock"
     require(set(value) == {"id", "mode", "pose_a", "pose_b",
@@ -111,6 +115,8 @@ def behavior_key(candidate):
         base = {k:v for k,v in candidate.items() if k != "joint_braking"}
         return behavior_key(base) + tuple(candidate["joint_braking"][k] for k in braking.FIELDS)
     if candidate["mode"] == sequence.MODE:
+        if catch_curve.enabled(candidate):
+            return catch_curve.behavior_key(candidate)
         return sequence.behavior_key(candidate)
     key = tuple(candidate["pose_a"] + candidate["pose_b"] + [candidate["half_period_steps"],
         candidate["position_gain_s_inv"], candidate["maximum_speed_rad_s"], candidate["maximum_slew_rad_s_per_step"]])
@@ -161,7 +167,7 @@ def expand(spec):
     assigned = type(spec) is dict and spec.get("schema_version") == ASSIGNED_SCHEMA
     require(type(spec) is dict and set(spec) == {"schema_version", "descriptors", "profiles", "conditions", "starts"}
             | ({"profiles_by_body"} if assigned else set())
-            and spec["schema_version"] in (SCHEMA, ASSIGNED_SCHEMA), "Righting population fields")
+            and spec["schema_version"] in (SCHEMA, ASSIGNED_SCHEMA, TURN_SCHEMA), "Righting population fields")
     bodies, candidates, conditions, starts = [spec[k] for k in ("descriptors", "profiles", "conditions", "starts")]
     # A factored torque-map declaration may name more profiles while retaining
     # the existing 256-world budget and per-native-batch limit.
@@ -189,8 +195,15 @@ def expand(spec):
     require(len({tuple(b[k] for k in FIELDS) for b in bodies}) == len(bodies)
             and len({b["morphology_id"] for b in bodies}) == len(bodies), "Righting duplicate body")
     candidates = [profile(p) for p in candidates]
-    require(candidates[0]["mode"] == "zero_velocity_brake"
-            and all(p["mode"] in ("rock", "motion_rock", sequence.MODE, contact_reach.MODE, body_moment.MODE) for p in candidates[1:]), "Righting comparator population")
+    if spec["schema_version"] == TURN_SCHEMA:
+        # This dedicated four-way panel has two fresh standing references
+        # in slots 2 and 3. Ordinary panels still require the static brake.
+        from creature_prepared_turn import validate_population
+        validate_population(spec)
+    else:
+        require(candidates[0]["mode"] == "zero_velocity_brake"
+                and all(p["mode"] in ("rock", "motion_rock", sequence.MODE, contact_reach.MODE, body_moment.MODE)
+                        for p in candidates[1:]), "Righting comparator population")
     for rows in (candidates, conditions, starts):
         require(all(identifier(r["id"]) for r in rows) and len({r["id"] for r in rows}) == len(rows),
                 "Righting duplicate identity")
@@ -223,6 +236,8 @@ def expand(spec):
 
 
 def verify_expansion(c):
+    require((c["righting_spec"].get("schema_version") == TURN_SCHEMA) == (c.get("study") == "prepared_turn_v1"),
+            "Turn population outside its comparison")
     require(all(c[key] == value for key, value in expand(c["righting_spec"]).items()), "Righting expansion drift")
     require(c["righting_selection"] == SELECTION, "Righting selection contract")
 
@@ -332,6 +347,8 @@ class RightingController:
             elif sequential:
                 decision = sequence.plan(self.candidate, self.sequence_tree, state, rotation,
                     sum(v["bears_support"] for v in contacts), self.sequence_state, upright)
+                if catch_curve.enabled(self.candidate):
+                    catch_curve.apply(self.candidate, decision)
             else:
                 feedback = motion_phase(self.candidate, rotation, state["base_twist_world"]["angular_velocity_rad_s"],
                     sum(v["bears_support"] for v in contacts), self.motion_phase, self.motion_steps, upright)

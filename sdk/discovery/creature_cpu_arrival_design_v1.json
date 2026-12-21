@@ -1,0 +1,126 @@
+{
+  "schema_version": "locolemotion_cpu_arrival_design_v1",
+  "ledger_scope": {
+    "authority_mode": "development_discovery",
+    "engine_scope": "mujoco_cpu",
+    "question_class": "finite decision",
+    "subsystem": "discovery"
+  },
+  "parents": [
+    [
+      "sdk2-arrival-route-order-read-verification-f1c16d40dcf545b0b4a2d6fa4e8d9104",
+      "925a50b91303c40f764b254b73c3019e531323583acd3f9aaede262da5012925"
+    ],
+    [
+      "sdk2-arrival-main-order-read-verification-d8260242e9064f689f87fecd18efbbb8",
+      "23ec79c85ccf1d70f3def38d3b62d46c14d84d85b3574d1658be77a781c89575"
+    ],
+    [
+      "sdk2-arrival-index-score-verification-2b55bc2ad91040fb8de024b64ef65e6a",
+      "0ddbbac03fee2ffd9884b89b8fb65dcc25dd9d3f0910871656873dc614ac23ba"
+    ],
+    [
+      "sdk2-arrival-cue-delivery-matched-verification-9a39acbf82bd487eb1dc5cc3eac8c85e",
+      "afb231714d6600d50717398eb38eee869f48b43837f7f856e1f9306e12f2ccfb"
+    ]
+  ],
+  "question": "Does a CPU MuJoCo comparison deliver both signed rear-hip commands before any other divergence, and does either improve the original measured support transfer and walking outcome?",
+  "basis": "All 24 exposed Warp cues started in the requested direction on the same observed input. All 72 hip histories differed in state at solve two and controls by solve six. No walking gain was observed. The prior attribution rule failed and its priority decision stands.",
+  "bodies": [
+    2,
+    4,
+    19
+  ],
+  "powers": [
+    0,
+    1
+  ],
+  "seed": 1061271,
+  "starts_m_s": [
+    -0.0045,
+    0.0045
+  ],
+  "outer_steps": 288,
+  "route_steps": 108,
+  "profiles": [
+    "fixed27",
+    "repeat",
+    "baseline",
+    "immediate_minus",
+    "knee_repeat",
+    "cue_minus",
+    "cue_plus"
+  ],
+  "intervention": "On the four knee arms replace the proposed rear-right knee correction by -0.25 rad/s on ticks 0 through 59, then resume ordinary proposals. Only on cue arms and ticks 60 through 107, with current front left and rear right contacts, no rear left contact, estimated rear left capsule clearance above zero and at most 0.02 m, and vertical endpoint velocity below zero, replace the proposed rear right hip correction by its declared sign times 0.25 rad/s. Reevaluate each tick. No latch, stored pose, solver timing input, or future samples. Calculate clearance and velocity from the public descriptor, root pose, twist and joint observations alone. No new feedback channels. Use the existing resolver and its 0.02 per-step slew bound at every transition. Log the full trajectory, applied work, handback and all clamps.",
+  "delivery": "Check the original knee proposal, plateau and independent resolver reconstruction. Require the first changed command, native control and ordered sign on motor 6 against the matched knee, repeat and opposite at the same first cue, no earlier unrelated, force, geometry or state difference, no prepared difference at that command, and no fallback at any cue. Verify actual resolved change against the uncued command on the identical history at first trigger and retain a signed applied exposure history. Every step uses only its contemporaneous input. Required on all four impaired starts for interpretation. Non-delivery stays a result.",
+  "mechanism": "On all four primary starts require delivery, simultaneous clean transfer before the diagonal unload and first miss, and strictly longer first uninterrupted three-foot positive run, more total triple-positive solves and greater rear-left impulse than each knee-only copy, both fixed copies and the opposite sign. Each margin must strictly exceed the larger absolute repeat difference on that measurement. No earlier failed gate than either knee-only or either fixed copy. No eligibility flips in either repeat anywhere, no protected regression. Report each term and both arms. Keep the earlier knee signal and fixed-rule miss as separate historical results.",
+  "decision": "Apply the original six walking screens without exclusions at 288 decisions. A cue gain requires both powers and lateral starts eligible on body 2 or 4, unserved at the impaired power by any control including the knee-only copies. Retain all losses against the union of served pairs on every body. Priority requires delivery with no repeat flip and no loss. Also record new knee-only walking gains against fixed copies and absent. Every new pair including a regressing lead requires independent fresh matched twelve-second confirmation.",
+  "rule": "Do not pool mixed cases. Treat a first-run gain without full load and impulse gains as an unsupported mechanism. A load improvement alone cannot establish a walking gain. Keep proposal delivery, power, lateral signs, finite effort, walking and motion failures separate.",
+  "comparison": "Use independent CPU MuJoCo models, controllers, captures and claims for every start, at 600 solves and 120 commands per second. Use the original compiled gait, missing provider, duplicates, profiles, motor budgets, measured transfer definition, signed cue trigger, posterior limb and exact safety and signal contracts. Preserve full native precision and all inputs. Log each per-solve body state, contact frame, world reaction, and actual commands. Require matched pre-command history, full repeat fidelity and unchanged scientific screens. No copying a baseline or restoring a prepared history.",
+  "split": "Use only the exposed bodies 2, 4 and 19 in the previous development panel with both original conditions and both lateral starts. The four primary mechanism starts remain the weak starts of 2 and 4. Body 19 remains a protected control. In main take one fresh group for each profile and body, conditions then lateral signs in original order. Take controls first and alternate cue order by body as in the Warp study.",
+  "route": "On body 2 under the weaker condition use both lateral starts on all seven arms. Complete 108 commands including the knee plateau and both cues and returns. Require exact repeated physical histories for both duplicate controls and exact pre-cue histories on each signed cue comparison including both earlier baselines through their intended intervention. Require all original delivery clocks, same cue tick per sign pair, no unrelated change before delivery, each signed target, and correct absent-provider behavior. Main is conditional on this equality rehearsal, complete native stream coverage and independent agreement. A mismatch blocks the dependent main.",
+  "budget": "One serialized CPU owner, 3600 seconds each for the worker and post-worker replay and a minimum 30 GiB free plus the computed reserve for full capture. 14 fresh pilot starts, 1512 commands and 7560 solves. Then 84 fresh starts, 24192 commands and 120960 solves, with 288 commands per start. No additional starts, reduced telemetry, training or cross-engine inference.",
+  "controls": "Preserve the original controls, real interface and CPU and gait safety gates, fresh claims and cleanup. Include swapped, missing or duplicated arms and starts, wrong weakened motor, drifted initial state, nonfinite command, late or undelivered cue, tone sign, guard, contact identity, no evidence of loading, simultaneous pre-command change, wrong calibration, terminal screen, tie and regression, signed zero, altered replay and stale route. Require independent raw reaction, delivery, trigger, score and cleanup checks.",
+  "stop": "Keep pilot refusals and record the earliest inequality before reconsidering the lane. Even if no mechanism passes, retain all 84 main outcomes once validly admitted. Require separately fresh matched twelve-second confirmation on any walking lead. A clean miss directs the next gait comparison toward broader action diversity rather than another hip timing fit. Keep the held-out population sealed.",
+  "predecessor": "a77abb439405172e6ee2cf677e63efd0ae7a0306",
+  "automatic_adoption": false,
+  "equivalence_authority": false,
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "training_data_authority": false,
+  "physical_acceptance_authority": false,
+  "release_authority": false,
+  "challenge_execution_authority": false,
+  "source": "a77abb439405172e6ee2cf677e63efd0ae7a0306",
+  "component": "dfe9b323e9ea9c2b6ddd6d37bd2627223165d56b802a0cfb3f87a8e1e885b3ce",
+  "prospective_record": {
+    "archive_relative_path": "sdk2-cpu-arrival-rehearsal-declaration-verification-bdb8118fe65644be888f345a3ada4e65",
+    "receipt": {
+      "path": "receipt.json",
+      "sha256": "e92171b8eecfd3a73e431784d7a01e58436934d8d0c3a775b3d57ced6c4c701c",
+      "byte_length": 1583
+    },
+    "ok": true,
+    "invocation": {
+      "byte_length": 18661,
+      "path": "invocation.json",
+      "sha256": "fb577e9b3f6afb36e683c330fc28f9ad51cee1cfb190b647fd45e80e4907a33c"
+    },
+    "stdout": {
+      "byte_length": 7996,
+      "path": "stdout.log",
+      "sha256": "675b09610239cbe1c34f700764b8f6c339d913c264a9e0c4abea5e955543ec8f"
+    },
+    "stderr": {
+      "byte_length": 0,
+      "path": "stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "wall_s": 0.5238678000023356,
+    "exit_code": 0,
+    "source_commit": "a77abb439405172e6ee2cf677e63efd0ae7a0306"
+  },
+  "antecedents": [
+    {
+      "path": "sdk/discovery/creature_comparison_component_v12.json",
+      "sha256": "dfe9b323e9ea9c2b6ddd6d37bd2627223165d56b802a0cfb3f87a8e1e885b3ce",
+      "byte_length": 432772
+    },
+    {
+      "path": "sdk/discovery/creature_rear_arrival_native_result_v1.json",
+      "sha256": "95cf8157194873a73da8565a2f6a6c7b5dd18fbf32036f8c032928c05008c278",
+      "byte_length": 198262
+    },
+    {
+      "path": "sdk/discovery/creature_rear_cue_delivery_result_v1.json",
+      "sha256": "dbac6218baa9d708ae359380803ab0265ad48197c7d706f91f58c30ea5226949",
+      "byte_length": 19165
+    },
+    {
+      "path": "sdk/discovery/creature_rear_arrival_design_v1.json",
+      "sha256": "b2ccdf2c93fe0516d5d102cec6922db4fd25588039e5eecdbe618b3d409b80bf",
+      "byte_length": 19779
+    }
+  ],
+  "control_note": "The sign control is the signed hip intervention. Preserve both lateral signs and both intervention directions."
+}

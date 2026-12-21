@@ -220,11 +220,14 @@ def run_once(live, route, review, study=guard.delay):
         identity = plan["id"] + "-gate-" + uuid.uuid4().hex
     root = archive_location(ARCHIVE)
     folder = root / identity
+    reserve = plan["storage_min_gib"] * 2**30
+    if live and study in guard.cpu.TRIALS:
+        reserve += guard.total(route, study)[0] * plan["maximum_bytes"]
     require(
         root.is_dir()
         and not folder.exists()
         and not (root / plan["id"]).exists()
-        and shutil.disk_usage(root).free >= plan["storage_min_gib"] * 2**30,
+        and shutil.disk_usage(root).free >= reserve,
         "Missing space, evidence root or consumed identity",
     )
     create = jobs.api("CreateMutexW", [C.c_void_p, W.BOOL, W.LPCWSTR], W.HANDLE)
@@ -239,7 +242,9 @@ def run_once(live, route, review, study=guard.delay):
         print(folder, flush=True)
         started = time.monotonic()
         record = dict(
-            schema_version=("locolemotion_drive_stagger_attempt_v1" if study is guard.stagger
+            schema_version=(f"locolemotion_{study.selector}_attempt_v1" if study in guard.cpu.TRIALS
+                            else "locolemotion_drive_easing_attempt_v1" if study is guard.easing
+                            else "locolemotion_drive_stagger_attempt_v1" if study is guard.stagger
                             else "locolemotion_drive_release_attempt_v1" if study is guard.release
                             else "locolemotion_drive_support_attempt_v1" if study is guard.support
                             else "locolemotion_drive_delay_attempt_v1"),
