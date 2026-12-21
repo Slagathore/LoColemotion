@@ -1,0 +1,476 @@
+{
+  "schema_version": "locolemotion_creature_jolt_advance_warning_result_v1",
+  "source_commit": "baf61d06a13c47e3340b9d3e3dff1303ef46fa72",
+  "component": {
+    "path": "sdk/discovery/creature_comparison_component_v13.json",
+    "sha256": "8055044a1624e050af67aac0352968b4e9754102ecf5688c91a01f2e6fc91181",
+    "byte_length": 456600
+  },
+  "date": "2026-12-21",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "3e",
+    "authority_mode": "archive_only",
+    "question_class": "finite decision"
+  },
+  "retained_in": "SporeSpore_Evidence",
+  "question": "Would either of the same two constant-speed forecasts have warned on the correct side at the last seven-decision opportunity, without warning on any paired protected window?",
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "training_data_authority": false,
+  "physical_acceptance_authority": false,
+  "release_authority": false,
+  "automatic_adoption": false,
+  "equivalence_authority": false,
+  "challenge_execution_authority": false,
+  "model_trained": false,
+  "all_attempts_retained": true,
+  "design": {
+    "schema_version": "locolemotion_jolt_advance_warning_design_v1",
+    "ledger_scope": {
+      "subsystem": "discovery",
+      "engine_scope": "3e",
+      "authority_mode": "archive_only",
+      "question_class": "finite decision"
+    },
+    "step": "refine",
+    "why": "The one-step readback found the loss on both builds. One permitted correction step could not command a non-outward velocity at frame 1222. Seven is the minimum number of 0.02 increments from the verified prior zero that covers 0.1215363 rad/s. Test this single earlier interval before designing any intervention. Both histories and the horizon are exposed.",
+    "question": "Would either of the same two constant-speed forecasts have warned on the correct side at the last seven-decision opportunity, without warning on any paired protected window?",
+    "comparison": "Change the horizon from one to seven decisions. Keep the issued binary32 target and the signed observed joint rate as the two predictors. From each in-range frame t with seven complete future transitions, project q(t)+7*v(t)/120 and flag only strictly outside the fixed end limits. Compare with the first actual violation in t+1 through t+7 inclusive. For a true warning compute whether the allowed correction interval, starting with the preceding actual correction, includes a non-outward request by that first loss. Use the recorded uncorrected baseline and cap at that future use strictly to test arithmetic feasibility. It is never an input to the forecast.",
+    "split": "Exactly the two original full baseline and two paired profile 27 histories of exposed body 0 from the stock and separately instrumented builds. Front left knee at index 1, all 1440 transitions each. Do not pool the hosts. An overlapping window is not a new independent body.",
+    "controls": "Test inclusivity, wrong side, both ends, seven versus eight, outside and suffix rows, exact boundary, duplicated or skipped transitions, malformed values, actuator limits, correction magnitude, slew, host clipping and no lookahead leakage. Recheck both previous readers and compare every window and disposition. Keep raw inputs and every event.",
+    "budget": "Two archive readers of four complete Jolt histories each. Each checks 5736 full windows and the 24 censored suffix positions in all. No new starts, solver calls, threshold search, fitting or tuning.",
+    "rule": "An earlier warning is a lead only if the same forecast has a correct side at t=1215 in both baseline histories, can reach a non-outward request by the first loss under the recorded baseline and both limits, and has no false alarms for either full paired profile history. Report false alarms, misses and all vetoes on all histories. Separate absent and invalid windows. Do not count warning as prevention. If neither qualifies, stop refining these local projections and favor a coordinated earlier controller or command program comparison.",
+    "stop": "Refuse on a changed digest, authority, scope, event, source, identity, safety control or implementation disagreement. No stock impulse attribution, physical intervention, adoption or release.",
+    "parents": [
+      [
+        "sdk2-jolt-effort-v1-verification-956bfcf1ca8d45cc8c202735812d5afa",
+        "2ac5a9d9c3f90a2076d11f8322736631830f5a7a76059e8063a3a322a590f894"
+      ],
+      [
+        "sdk2-jolt-effort-v1",
+        "f94b900f229a858e75690439e4584ed24a646c4e2cf3770ec59edd7881539c3b"
+      ],
+      [
+        "sdk2-jolt-command-order-matched-verification-486b2f1b62ba404bb174fd44925e5b27",
+        "fabad676be298f48cedc887b2cb08151d0ba67b0ab1a662c5f24d46bb7816bc4"
+      ],
+      [
+        "sdk2-jolt-effort-route-v1-verification-71a212b52402409c9c0609561bdf069b",
+        "33bb80d51874d3ccdc4d4fe42cb5c0b9cbba3af1c20746ffb2ddffe8b5856bb8"
+      ],
+      [
+        "sdk2-jolt-knee-forecast-declaration-verification-1a64e946b97a4759bae25992f1b65c92",
+        "84b8dc3e324aa4031a0c930d9de293606f7e60de9660b78e52f9f2c9194c5839"
+      ],
+      [
+        "sdk2-jolt-knee-forecast-matched-verification-579c5c909dd64f1994d1e55ffeb7bee7",
+        "76316a7c6ff66269e9a21f4cf6e3beb6394387584b05e276e4b48eb128a7fa9d"
+      ],
+      [
+        "sdk2-jolt-knee-forecast-a-read-verification-becccb5f2e1840b8ab3a9a7b115b9a14",
+        "886a5f30c1139955985c40c91f61dbbcd37197d7ad6865b4c7161936e37334d8"
+      ],
+      [
+        "sdk2-jolt-knee-forecast-b-read-verification-8fe8609e78914039a281c53a7d9cb1ee",
+        "163b3743ab3b23c14b0297a283a4579bfb134d53e5a6771ba6af05fb5f6869ea"
+      ],
+      [
+        "sdk2-jolt-knee-forecast-a-test-verification-752a46c979ca42aeb784307eb314993a",
+        "688eea8e983144c434b0fc72e96e550e60d155eae8b23fbee646f8b1a469082c"
+      ],
+      [
+        "sdk2-jolt-knee-forecast-b-test-verification-02c68b6d020f4d1c830d815192ba65c9",
+        "c3e6e5711d5e196d1d5a9de89800f415572b23df04765989e30ca7596dafd7eb"
+      ]
+    ],
+    "source_plan": {
+      "path": "sdk/discovery/creature_jolt_effort_v1.json",
+      "sha256": "c24277ab251b4b513e86c7f798f9d2f89089b44a07ed434f5f95ef8b821031ea",
+      "byte_length": 422928
+    },
+    "limit_source": "morphology.morphology_spec.joints[1]",
+    "target": "front_left_knee",
+    "index": 1,
+    "baseline_loss_tick": 1222,
+    "matched_groups": 4,
+    "world_build_count": 0,
+    "solver_steps": 0,
+    "training_data_authority": false,
+    "physical_acceptance_authority": false,
+    "release_authority": false,
+    "challenge_execution_authority": false,
+    "source": "baf61d06a13c47e3340b9d3e3dff1303ef46fa72",
+    "component": "8055044a1624e050af67aac0352968b4e9754102ecf5688c91a01f2e6fc91181",
+    "policy": [
+      7,
+      120,
+      1215,
+      1222
+    ],
+    "reader_predecessors": [
+      [
+        "sdk2-jolt-knee-forecast-a-test-verification-752a46c979ca42aeb784307eb314993a",
+        "688eea8e983144c434b0fc72e96e550e60d155eae8b23fbee646f8b1a469082c"
+      ],
+      [
+        "sdk2-jolt-knee-forecast-b-test-verification-02c68b6d020f4d1c830d815192ba65c9",
+        "c3e6e5711d5e196d1d5a9de89800f415572b23df04765989e30ca7596dafd7eb"
+      ]
+    ],
+    "forecast_implementations": {
+      "A": "c310d9834bd98a2c61a631e073c3dcfcb3878735086616fdfab4906c6b3d2e22",
+      "B": "9cd671a830e2c7a25497560f2037d781958ccdea89c6b78a8233fa0fd1d5af14",
+      "join": "7567e186ebfb1f7b012d39d193056cf05208a0a7da8269b43ea3d7888025b771"
+    }
+  },
+  "retained": [
+    {
+      "archive_relative_path": "sdk2-jolt-seven-warning-declaration-verification-d732212e32a64303b6a6dd349e76079c",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "af163db73d8bf200551192a2f79395048f2012f21606a87e62fddbc1b703ee71",
+        "byte_length": 2430
+      },
+      "invocation": {
+        "byte_length": 8673,
+        "path": "invocation.json",
+        "sha256": "81ba4b149c7df27331a96f499529106a664d2774d02c96c5acd79f1807e712a2"
+      },
+      "stdout": {
+        "byte_length": 5762,
+        "path": "stdout.log",
+        "sha256": "a29146b3d570f0048017ea754f0bb57dbdb4ba7bbec1b259d32b9c7888b54c09"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "wall_s": 0.6894812999962596,
+      "source_commit": "baf61d06a13c47e3340b9d3e3dff1303ef46fa72",
+      "ok": true,
+      "exit_code": 0
+    },
+    {
+      "archive_relative_path": "sdk2-jolt-seven-warning-a-test-verification-bbb1568fe06a4662b4476ebbbab62f72",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "054e7716fcffc78ab19e1f86dd40a170bb7da156dec5dcaa36952c3f7ea76ba2",
+        "byte_length": 1127
+      },
+      "invocation": {
+        "byte_length": 17269,
+        "path": "invocation.json",
+        "sha256": "456f6fd7c45f64d0b2ee4309749652d6c7b5a7ba6c98d82bc11892b480fbd66f"
+      },
+      "stdout": {
+        "byte_length": 31,
+        "path": "stdout.log",
+        "sha256": "c3f4895baca3c95ad1ae5164d8be41437795239a61964a3245397bf83a80176d"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "wall_s": 0.504885500005912,
+      "source_commit": "baf61d06a13c47e3340b9d3e3dff1303ef46fa72",
+      "ok": true,
+      "exit_code": 0
+    },
+    {
+      "archive_relative_path": "sdk2-jolt-seven-warning-b-test-verification-4a30e7e2192f4bb3a1ba98e2b1282f8f",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "0e0aa112eda396962e5b75c11d2fe8def37114632f7e01b5b62f970766597599",
+        "byte_length": 1128
+      },
+      "invocation": {
+        "byte_length": 17028,
+        "path": "invocation.json",
+        "sha256": "c5a3e31a56902498a900532f97221726807fcf791223ae47952e721e766cfb69"
+      },
+      "stdout": {
+        "byte_length": 31,
+        "path": "stdout.log",
+        "sha256": "c3f4895baca3c95ad1ae5164d8be41437795239a61964a3245397bf83a80176d"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "wall_s": 0.4846770000003744,
+      "source_commit": "baf61d06a13c47e3340b9d3e3dff1303ef46fa72",
+      "ok": true,
+      "exit_code": 0
+    },
+    {
+      "archive_relative_path": "sdk2-jolt-seven-warning-a-read-verification-4d437ae28c394fd3ad4dc8626b04c255",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "f9b0c2b2dc74a59729ccaaabefc75969819e4cb17ff53a55a6f5082d7e240fa4",
+        "byte_length": 2736
+      },
+      "invocation": {
+        "byte_length": 3923,
+        "path": "invocation.json",
+        "sha256": "291c0f31924503661e89aba848122acf0e1fe4feaf9f1be5453129fffbcf63e7"
+      },
+      "stdout": {
+        "byte_length": 172421,
+        "path": "stdout.log",
+        "sha256": "5898aea07ddda56c2b5a8ba64003f9d8c124638e770b3ba3731cdb6e343cd0ad"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "wall_s": 19.16698370000813,
+      "source_commit": "baf61d06a13c47e3340b9d3e3dff1303ef46fa72",
+      "ok": true,
+      "exit_code": 0
+    },
+    {
+      "archive_relative_path": "sdk2-jolt-seven-warning-b-read-verification-755827938bd6462bbee4b17c875f81e8",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "5546bdd2cb304143dd95922667af1b2960381f4c25aaa1b6fb2c5f1c688d0975",
+        "byte_length": 2736
+      },
+      "invocation": {
+        "byte_length": 3923,
+        "path": "invocation.json",
+        "sha256": "34f3c3698024044d3451c8ef361ee5d5fe74ab3a717504083565540f9a4ad688"
+      },
+      "stdout": {
+        "byte_length": 172421,
+        "path": "stdout.log",
+        "sha256": "5898aea07ddda56c2b5a8ba64003f9d8c124638e770b3ba3731cdb6e343cd0ad"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "wall_s": 12.60029649999342,
+      "source_commit": "baf61d06a13c47e3340b9d3e3dff1303ef46fa72",
+      "ok": true,
+      "exit_code": 0
+    },
+    {
+      "archive_relative_path": "sdk2-jolt-seven-warning-matched-verification-a6015ed94ed046d2bab082889d2a7c62",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "733d63752172bd17fd9548f9bb7835f34d94551af068a797623633fda112e109",
+        "byte_length": 1433
+      },
+      "invocation": {
+        "byte_length": 4724,
+        "path": "invocation.json",
+        "sha256": "5103b27aa3fc48f8dbfd981b40f64928a29309b050204bc7ef0207d32748130f"
+      },
+      "stdout": {
+        "byte_length": 1729,
+        "path": "stdout.log",
+        "sha256": "4dbdde8927d923a5f9af2d38e1cb585c9c54a5f8f66dd4324c247701291bbc5f"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "wall_s": 0.6528377999929944,
+      "source_commit": "baf61d06a13c47e3340b9d3e3dff1303ef46fa72",
+      "ok": true,
+      "exit_code": 0
+    }
+  ],
+  "summary": {
+    "matched": true,
+    "digest": "a1b1d5fa62bc13f3700446ec70b089307befed5358b7c1fe87943d5656072973",
+    "tests": 422,
+    "windows": 5736,
+    "censored": 24,
+    "hosts": {
+      "godot_jolt_0_baseline": {
+        "windows": {
+          "scored": 1433,
+          "outside": 1,
+          "tail": 6
+        },
+        "warnings": {
+          "target": {
+            "C": 1401,
+            "F": 25,
+            "H": 7
+          },
+          "rate": {
+            "C": 1391,
+            "F": 35,
+            "H": 7
+          }
+        },
+        "first_opportunity": [
+          1,
+          7,
+          1,
+          1,
+          "H",
+          "H",
+          true
+        ],
+        "all_events": [
+          1215,
+          1216,
+          1217,
+          1218,
+          1219,
+          1220,
+          1221
+        ],
+        "reachable": [
+          1215
+        ]
+      },
+      "godot_jolt_0_joint_population_27": {
+        "windows": {
+          "scored": 1434,
+          "tail": 6
+        },
+        "warnings": {
+          "target": {
+            "C": 1425,
+            "F": 9
+          },
+          "rate": {
+            "C": 1421,
+            "F": 13
+          }
+        },
+        "first_opportunity": [
+          0,
+          0,
+          0,
+          0,
+          "C",
+          "C",
+          null
+        ],
+        "all_events": [],
+        "reachable": []
+      },
+      "godot_jolt_metered_0_baseline": {
+        "windows": {
+          "scored": 1433,
+          "outside": 1,
+          "tail": 6
+        },
+        "warnings": {
+          "target": {
+            "C": 1401,
+            "F": 25,
+            "H": 7
+          },
+          "rate": {
+            "C": 1391,
+            "F": 35,
+            "H": 7
+          }
+        },
+        "first_opportunity": [
+          1,
+          7,
+          1,
+          1,
+          "H",
+          "H",
+          true
+        ],
+        "all_events": [
+          1215,
+          1216,
+          1217,
+          1218,
+          1219,
+          1220,
+          1221
+        ],
+        "reachable": [
+          1215
+        ]
+      },
+      "godot_jolt_metered_0_joint_population_27": {
+        "windows": {
+          "scored": 1434,
+          "tail": 6
+        },
+        "warnings": {
+          "target": {
+            "C": 1425,
+            "F": 9
+          },
+          "rate": {
+            "C": 1421,
+            "F": 13
+          }
+        },
+        "first_opportunity": [
+          0,
+          0,
+          0,
+          0,
+          "C",
+          "C",
+          null
+        ],
+        "all_events": [],
+        "reachable": []
+      }
+    },
+    "forecasts": {
+      "target": {
+        "hosts": [
+          {
+            "host": "godot_jolt_0_",
+            "hit": true,
+            "can_request": true,
+            "paired_false": 9
+          },
+          {
+            "host": "godot_jolt_metered_0_",
+            "hit": true,
+            "can_request": true,
+            "paired_false": 9
+          }
+        ],
+        "lead": false
+      },
+      "rate": {
+        "hosts": [
+          {
+            "host": "godot_jolt_0_",
+            "hit": true,
+            "can_request": true,
+            "paired_false": 13
+          },
+          {
+            "host": "godot_jolt_metered_0_",
+            "hit": true,
+            "can_request": true,
+            "paired_false": 13
+          }
+        ],
+        "lead": false
+      }
+    },
+    "lead": false,
+    "worlds": 0,
+    "solver_steps": 0
+  },
+  "status": "advance_warning_reaches_target_but_misfires_on_protected_profiles",
+  "interpretation": "The fixed seven-decision horizon warned at decision 1215 on both baseline histories. Under the recorded commands and preceding correction the available correction range included a non-outward request by frame 1222. Forecasting from the issued velocity also raised nine false alarms per protected profile history. Observed velocity raised thirteen. Both fail the original no-false-alarm rule. The overlapping windows and separately built hosts do not provide independent replication. Neither loss prevention nor a successful command is established.",
+  "next_gate": "Stop refining the local projection. Compare a coordinated control program or a different feedback source on exposed cases while preserving every reference, joint crossing and host distinction."
+}

@@ -1,0 +1,471 @@
+{
+  "schema_version": "locolemotion_creature_inverted_support_result_v1",
+  "source_commit": "baf61d06a13c47e3340b9d3e3dff1303ef46fa72",
+  "component": {
+    "path": "sdk/discovery/creature_comparison_component_v13.json",
+    "sha256": "8055044a1624e050af67aac0352968b4e9754102ecf5688c91a01f2e6fc91181",
+    "byte_length": 456600
+  },
+  "date": "2026-12-21",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "core",
+    "authority_mode": "archive_only",
+    "question_class": "development"
+  },
+  "retained_in": "SporeSpore_Evidence",
+  "question": "On the existing four bodies can both banks lift the torso together at inversion, then remove only the opposite bank while keeping two helpful distal supports? Does the static center rise or does gathering the legs offset the clearance?",
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "training_data_authority": false,
+  "physical_acceptance_authority": false,
+  "release_authority": false,
+  "automatic_adoption": false,
+  "equivalence_authority": false,
+  "challenge_execution_authority": false,
+  "model_trained": false,
+  "all_attempts_retained": true,
+  "design": {
+    "schema_version": "locolemotion_coupled_lift_geometry_design_v1",
+    "ledger_scope": {
+      "subsystem": "discovery",
+      "engine_scope": "core",
+      "authority_mode": "archive_only",
+      "question_class": "development"
+    },
+    "step": "swing",
+    "why": "Changing the opening of one loaded bank did not supply safe handover to the opposite feet. Two distinct options are a longitudinal hind then front pitch stroke, or building an inverted four-foot base followed by unilateral unloading. The second replaces the starting support geometry and the transfer together. Prior synchronized tucks held or reversed all legs at once. Test whether the proposed different handoff is geometrically possible before using fresh trajectories.",
+    "question": "On the existing four bodies can both banks lift the torso together at inversion, then remove only the opposite bank while keeping two helpful distal supports? Does the static center rise or does gathering the legs offset the clearance?",
+    "comparison": "Keep zero posture, direct one-bank gathering, equal gathering with symmetric withdrawal and equal gathering with one-bank withdrawal separate. All hip and knee values are fractions of that joint's signed limit. Front positive, rear negative, mirror by sign. From zero, sample 36 equal subdivisions up to 0.9. After full gathering, sample 36 equal subdivisions down to zero on the opposite bank alone and on both banks. Check the whole set for nonadjacent overlap. At the endpoints translate vertically to first floor touch at exact inversion and at 0.05 rad toward the assigned roll. Preserve first contact identities, torso clearance, whole-body height, signed vertical levers and energies. Report the static one-bank path at each integer degree from inversion through 55 as a diagnostic, never a reachable-state claim.",
+    "split": "Four existing exposed bodies 0, 1, 3, 6 on both signs. Use only the morphology in each verified inverted episode. Require a single morphology per body. No fitted states, challenge or held-out observations. No world, policy, new actuator setting or training.",
+    "budget": "Two independent rigid-geometry readers. Per reader, four bodies times two signs times three paths of 73 stations, and one 56-angle vertical scan per signed body. Use 9.8 m/s^2 from the measured models. No sampling extension or clipping for unfavorable results.",
+    "controls": "Include zero-angle symmetry, opposite roll, incorrect sign, fore to rear reflection, duplicate and unequal load, nonpositive lever, capsule radius and end points, box corners, nonadjacent gaps, incorrect gravity or mass and order, and rejection on invalid, missing, ineligible or nonfinite inputs. Match contact sets and clearance flags under the existing 1e-9 m contact tolerance, compare distances, moments and energies within 1e-8 in SI units.",
+    "rule": "Carry this combined change to a native development comparison only if on both signs for every examined body the sampled target paths have no nonadjacent overlap, the full symmetric pose has four distal first contacts and no torso or upper first contact at inversion with positive torso gap, and the asymmetric endpoint has only the two assigned feet at first contact and a helpful normal lever on each at both angles. If unavailable, consider an independent fore and hind pitch path. Do not require any estimated height or work advantage for a geometric question. Preserve differences from the direct arm, including equal endpoints and adverse energy.",
+    "limits": "Sampling cannot certify continuous clearance. Static placement, normal lever and gravitational energy are not support, reaction, motor delivery, standing, launch, release or recovery. Every projected arm retains the original speed, slew, guard and joint constraints on any future dynamic trial.",
+    "parents": [
+      [
+        "sdk2-drive-easing-v1-verification-6f1ecbdc53264ceb99c189a0c6817734",
+        "567d0d720fc099f4d5a767f239973b08479eaff5e0c7cb066fd12f9221ff3f33"
+      ],
+      [
+        "sdk2-drive-easing-v1",
+        "57dd7dc260cccc54978e5448f4a8716979916ca2a208d9f8633ed4fd7a277183"
+      ],
+      [
+        "sdk2-drive-balance-matched-verification-e16175b3c5fc485b9bbe41dc89d8da5b",
+        "e7b62769757a7a0a0ad6c3c8eb8d49af766587bea3067e21ac0ccaac1640cb6d"
+      ]
+    ],
+    "sources": [
+      {
+        "path": "sdk/discovery/creature_contact_moment.py",
+        "sha256": "4ceccb99956670d3855bf0f5889aff2825f2d88e57ff273d3fbb87c37a161877",
+        "byte_length": 27635
+      },
+      {
+        "path": "sdk/discovery/creature_righting_geometry.py",
+        "sha256": "42d575c4cfe6a3e0c58a74adb8b9828b2cd21a1793ae16fdef1ec074ba9f816d",
+        "byte_length": 19057
+      },
+      {
+        "path": "sdk/discovery/actuation_recovery_mechanics.py",
+        "sha256": "1da330ed9e39fd249f8ee21fc9316e82b14fe7259d6c124099a76e6ece1b976e",
+        "byte_length": 10269
+      }
+    ],
+    "world_build_count": 0,
+    "solver_steps": 0,
+    "training_data_authority": false,
+    "physical_acceptance_authority": false,
+    "release_authority": false,
+    "challenge_execution_authority": false,
+    "source": "baf61d06a13c47e3340b9d3e3dff1303ef46fa72",
+    "component": "8055044a1624e050af67aac0352968b4e9754102ecf5688c91a01f2e6fc91181"
+  },
+  "retained": [
+    {
+      "archive_relative_path": "sdk2-inverted-support-declaration-verification-052c7f6da49b41c0a42032222d0c8551",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "e07e5cf4c2f47230f394cc0230d6c486ac1c802e6ba2c48597456b216f95685b",
+        "byte_length": 1366
+      },
+      "invocation": {
+        "byte_length": 12264,
+        "path": "invocation.json",
+        "sha256": "9230a3773003719c674084c655e071e4eaf215d995052f9647bbfde50e3cc06d"
+      },
+      "stdout": {
+        "byte_length": 4966,
+        "path": "stdout.log",
+        "sha256": "76668402907cfc3172733d58559276414d6d6a05278dbbff3b2f6ea781bb7ea7"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "wall_s": 0.504101400001673,
+      "source_commit": "baf61d06a13c47e3340b9d3e3dff1303ef46fa72",
+      "ok": true,
+      "exit_code": 0
+    },
+    {
+      "archive_relative_path": "sdk2-inverted-support-a-test-verification-5aca489a3c5f481a82795ab37e1bf50a",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "7ace492f549ddcb8091546c3e9b7c94f5d38014f81ebd056f194b4a2148fdf31",
+        "byte_length": 1134
+      },
+      "invocation": {
+        "byte_length": 10995,
+        "path": "invocation.json",
+        "sha256": "0160a11db20bebbe4e16781b56464e20bca0a95dc384836b4345e43c1c342c2d"
+      },
+      "stdout": {
+        "byte_length": 30,
+        "path": "stdout.log",
+        "sha256": "8dbfd435c241289a6fafa9d08f18383e7fc440e4b25da8b103ebf68124a4a4d9"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "wall_s": 0.5551938999997219,
+      "source_commit": "baf61d06a13c47e3340b9d3e3dff1303ef46fa72",
+      "ok": true,
+      "exit_code": 0
+    },
+    {
+      "archive_relative_path": "sdk2-inverted-support-b-test-verification-3a9e9bb647ee475ca28d897ec73c9b05",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "4d19d35d158b1fb1771891e376c060cafdd7a69f81e0567cc5845213ff0b0b49",
+        "byte_length": 1134
+      },
+      "invocation": {
+        "byte_length": 13096,
+        "path": "invocation.json",
+        "sha256": "af993ac1d513c2c0a5dbf658901502bd5be0808b2113a0d18ae9a482520968aa"
+      },
+      "stdout": {
+        "byte_length": 30,
+        "path": "stdout.log",
+        "sha256": "8dbfd435c241289a6fafa9d08f18383e7fc440e4b25da8b103ebf68124a4a4d9"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "wall_s": 2.0980715000041528,
+      "source_commit": "baf61d06a13c47e3340b9d3e3dff1303ef46fa72",
+      "ok": true,
+      "exit_code": 0
+    },
+    {
+      "archive_relative_path": "sdk2-inverted-support-a-read-verification-6b8620d2717f4431bf9505bd05dde8fe",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "9d9f4d091ad94acd1be8ff92b94f4d63146fc99970dcbacaa679bcf28511b4be",
+        "byte_length": 1671
+      },
+      "invocation": {
+        "byte_length": 2857,
+        "path": "invocation.json",
+        "sha256": "dd9bdfe08c0cba9bcb41cabd963e03aeca6c6b7fb86acd0cbcccd0f61e6e0d93"
+      },
+      "stdout": {
+        "byte_length": 16758,
+        "path": "stdout.log",
+        "sha256": "d1131cae26cbf15b40248a14bc0598f4d6ca08ba3af244be0161fc74e86d49a2"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "wall_s": 1.063484199999948,
+      "source_commit": "baf61d06a13c47e3340b9d3e3dff1303ef46fa72",
+      "ok": true,
+      "exit_code": 0
+    },
+    {
+      "archive_relative_path": "sdk2-inverted-support-b-read-verification-36a90a681c8147cfbeec056a9030289a",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "4427b7efab8067016a1f1bf6131ded7c99bb8f36894a49c1631fc2946ad89a26",
+        "byte_length": 1672
+      },
+      "invocation": {
+        "byte_length": 2857,
+        "path": "invocation.json",
+        "sha256": "48ce4998acea52dbe2246769aa395889ea2ef45da7a91d2b6e01648529610af0"
+      },
+      "stdout": {
+        "byte_length": 16752,
+        "path": "stdout.log",
+        "sha256": "161f62c5c5e0a8c053d748e90efbe3bba8e90199207bf424aadf6b31a8e7703a"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "wall_s": 24.898297599997022,
+      "source_commit": "baf61d06a13c47e3340b9d3e3dff1303ef46fa72",
+      "ok": true,
+      "exit_code": 0
+    },
+    {
+      "archive_relative_path": "sdk2-inverted-support-matched-verification-fb99e2305d19470795ec22df3b46fc59",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "3ed4d120e150aef2247d35536d356e672ad5b8430b40ecb92ba33495c61b55b1",
+        "byte_length": 1435
+      },
+      "invocation": {
+        "byte_length": 4229,
+        "path": "invocation.json",
+        "sha256": "5e812c57411fc55209ebdad149bc79e8295f47d5bc0dc336a2b4560ee2bc3c83"
+      },
+      "stdout": {
+        "byte_length": 2411,
+        "path": "stdout.log",
+        "sha256": "faebd7ae2927b34b6dd8c2d63d48241e44a5d4251172203bdf392bb103c52841"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "wall_s": 0.6275157000054605,
+      "source_commit": "baf61d06a13c47e3340b9d3e3dff1303ef46fa72",
+      "ok": true,
+      "exit_code": 0
+    }
+  ],
+  "summary": {
+    "matched": true,
+    "values": 712,
+    "max_absolute_error": 5.329070518200751e-15,
+    "tests": 60,
+    "summary": [
+      {
+        "body": 0,
+        "side": 1,
+        "possible": true,
+        "gap": 0.08944038411188794,
+        "torso": 0.07250036518166442,
+        "first": [
+          2,
+          4,
+          6,
+          8
+        ],
+        "post": [
+          2,
+          6
+        ],
+        "near": [
+          2,
+          6
+        ],
+        "arm": 0.1838330653640053,
+        "stored": 0.3841450110289717,
+        "shift": 1.4847159404070478,
+        "peak_gap": 1.2993223391537345,
+        "degrees": 55
+      },
+      {
+        "body": 0,
+        "side": -1,
+        "possible": true,
+        "gap": 0.08944038411188794,
+        "torso": 0.07250036518166442,
+        "first": [
+          2,
+          4,
+          6,
+          8
+        ],
+        "post": [
+          4,
+          8
+        ],
+        "near": [
+          4,
+          8
+        ],
+        "arm": 0.1838330653640053,
+        "stored": 0.3841450110289717,
+        "shift": 1.4847159404070496,
+        "peak_gap": 1.2993223391537327,
+        "degrees": 55
+      },
+      {
+        "body": 1,
+        "side": 1,
+        "possible": true,
+        "gap": 0.08456210397579735,
+        "torso": 0.09192156093085857,
+        "first": [
+          2,
+          4,
+          6,
+          8
+        ],
+        "post": [
+          2,
+          6
+        ],
+        "near": [
+          2,
+          6
+        ],
+        "arm": 0.198,
+        "stored": 1.3769159063509013,
+        "shift": 1.4375039080334489,
+        "peak_gap": 0.998497169151646,
+        "degrees": 55
+      },
+      {
+        "body": 1,
+        "side": -1,
+        "possible": true,
+        "gap": 0.08456210397579735,
+        "torso": 0.09192156093085857,
+        "first": [
+          2,
+          4,
+          6,
+          8
+        ],
+        "post": [
+          4,
+          8
+        ],
+        "near": [
+          4,
+          8
+        ],
+        "arm": 0.198,
+        "stored": 1.3769159063509013,
+        "shift": 1.4375039080334453,
+        "peak_gap": 0.9984971691516495,
+        "degrees": 55
+      },
+      {
+        "body": 3,
+        "side": 1,
+        "possible": true,
+        "gap": 0.1068890996490594,
+        "torso": 0.07017177222077264,
+        "first": [
+          2,
+          4,
+          6,
+          8
+        ],
+        "post": [
+          2,
+          6
+        ],
+        "near": [
+          2,
+          6
+        ],
+        "arm": 0.198,
+        "stored": 0.26803560426885564,
+        "shift": 1.4889149457876014,
+        "peak_gap": 1.9384277776917846,
+        "degrees": 55
+      },
+      {
+        "body": 3,
+        "side": -1,
+        "possible": true,
+        "gap": 0.1068890996490594,
+        "torso": 0.07017177222077264,
+        "first": [
+          2,
+          4,
+          6,
+          8
+        ],
+        "post": [
+          4,
+          8
+        ],
+        "near": [
+          4,
+          8
+        ],
+        "arm": 0.198,
+        "stored": 0.26803560426885564,
+        "shift": 1.4889149457876014,
+        "peak_gap": 1.9384277776917846,
+        "degrees": 55
+      },
+      {
+        "body": 6,
+        "side": 1,
+        "possible": true,
+        "gap": 0.0727473458390291,
+        "torso": 0.09219125443132165,
+        "first": [
+          2,
+          4,
+          6,
+          8
+        ],
+        "post": [
+          2,
+          6
+        ],
+        "near": [
+          2,
+          6
+        ],
+        "arm": 0.18948755889374008,
+        "stored": 1.3640297087238897,
+        "shift": 1.4501844781256619,
+        "peak_gap": 0.6471694748518146,
+        "degrees": 55
+      },
+      {
+        "body": 6,
+        "side": -1,
+        "possible": true,
+        "gap": 0.0727473458390291,
+        "torso": 0.09219125443132165,
+        "first": [
+          2,
+          4,
+          6,
+          8
+        ],
+        "post": [
+          4,
+          8
+        ],
+        "near": [
+          4,
+          8
+        ],
+        "arm": 0.18948755889374008,
+        "stored": 1.3640297087238897,
+        "shift": 1.4501844781256619,
+        "peak_gap": 0.6471694748518146,
+        "degrees": 55
+      }
+    ],
+    "available": true,
+    "worlds": 0,
+    "solver_steps": 0
+  },
+  "status": "static_contacts_available_on_eight_signed_starts",
+  "interpretation": "The sampled paths avoid nonadjacent overlap under the registered test. The symmetric target places four feet first with torso clearance. Withdrawal leaves both assigned feet at first contact and a favorable normal lever at the two angles on every examined body and sign. The static check supplies no evidence of a sustained lift or controlled release in motion.",
+  "next_gate": "Compare direct, symmetric and selective withdrawal against all immediate programs and anchors on a fresh, prospectively bound CPU route."
+}

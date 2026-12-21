@@ -65,7 +65,11 @@ def examine(path, trial, spec, cell):
     sites = c["compiled"]["morphology"]["morphology_spec"]["contact_sites"]
     feet = {model["ordered_geoms"].index(s["body_id"] + "_geom") for s in sites}
     require(feet == {3, 5, 7, 9}, "Unknown CPU contact site")
-    score = (scoring.Approach if trial is trials.SEEK else scoring.Walking)(spec)
+    if trial is trials.TURN:
+        from creature_prepared_cpu_grade import PreparedScore
+        score = PreparedScore(spec, c)
+    else:
+        score = (scoring.Approach if trial is trials.SEEK else scoring.Walking)(spec)
     prior = dict(qpos=q, qvel=v, time_s=0.)
     warm = [0.] * 14
     inputs = stream(path / "control.jsonl")
@@ -144,7 +148,7 @@ def examine(path, trial, spec, cell):
                   sampled_positive_j=positive, sampled_negative_j=negative, active_motors=sorted(active_joints),
                   impulses_ns=forces, maximum_residual=residual, maximum_iterations=peak_iterations,
                   iteration_limit_samples=capped)
-    if trial is trials.SEEK:
+    if trial in (trials.SEEK, trials.TURN):
         result.update(sign=spec["sign"], inward=spec["inward"], eligible=terminal >= 300 and not violations,
                       failure_codes=[k for k, bad in (("terminal", terminal < 300), ("joint", violations)) if bad])
     else:

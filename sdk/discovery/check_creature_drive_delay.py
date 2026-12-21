@@ -12,23 +12,25 @@ import creature_support_readback as support
 import creature_release_readback as release
 import creature_stagger_readback as stagger
 import creature_easing_readback as easing
+import creature_gather_readback as gather
 import creature_cpu_readback as cpu
 
 
 def packets(folder, r, claim, result, readback):
     summary = r["replay"]
     route = claim["route"]
-    names = ["reader-part-0", "reader-part-1"] + (["reader-serial"] if route else [])
+    width = 4 if readback in (gather, cpu.TURN) else 2
+    names = [f"reader-part-{n}" for n in range(width)] + (["reader-serial"] if route else [])
     duration = summary["wall_s"]
     require(set(duration) == set(names) and all(v > 0 for v in duration.values()))
     require(
-        max(duration[n] for n in names[:2]) <= summary["parallel_s"]
+        max(duration[n] for n in names[:width]) <= summary["parallel_s"]
         and summary["parallel_s"] + duration.get("reader-serial", 0) <= r["wall_by_stage_s"]["reader"] <= 3600
     )
     expected = list(readback.source_roles(route))
-    parts = [list(range(k, len(expected), 2)) for k in (0, 1)]
+    parts = [list(range(k, len(expected), width)) for k in range(width)]
     require(summary["parts"] == parts)
-    for name, indexes in zip(names[:2], parts, strict=True):
+    for name, indexes in zip(names[:width], parts, strict=True):
         p = load(folder / name / "packet.json")
         require(
             p["attempt"] == folder.name
@@ -65,7 +67,7 @@ def counts(d, r, plan):
     require(sum(r["wall_by_stage_s"].values()) <= r["wall_s"] and r["safety_controls"] == sizes)
     observed = [stage for stage in stages if stage != "reader"]
     if "reader" in stages:
-        observed.extend(["reader-part-0", "reader-part-1"])
+        observed.extend(f"reader-part-{i}" for i in range(plan["reader_parts"]))
         if r["route"]:
             observed.append("reader-serial")
     for stage in observed:
@@ -98,18 +100,20 @@ def counts(d, r, plan):
 
 
 def verify(owner, readback=delay):
-    require(readback in (delay, support, release, stagger, easing, cpu.SEEK, cpu.ARRIVAL))
-    panel = readback in (cpu.SEEK, cpu.ARRIVAL)
+    require(readback in (delay, support, release, stagger, easing, gather, cpu.SEEK, cpu.ARRIVAL, cpu.TURN))
+    panel = readback in (cpu.SEEK, cpu.ARRIVAL, cpu.TURN)
     active = readback in (support, release, stagger, easing)
     PLAN, DESIGN = readback.PLAN, readback.DESIGN
     selector = "drive_support" if active else "drive_delay"
     version = "v10" if active else "v9"
     if panel:
-        selector, version = readback.selector, "v13"
+        selector, version = readback.selector, "v14"
     if readback is release:
         selector, version = "drive_release", "v11"
     if readback is easing:
         selector, version = "drive_easing", "v13"
+    if readback is gather:
+        selector, version = "inverted_gather", "v14"
     if readback is stagger:
         selector, version = "drive_stagger", "v12"
     bundle = D / f"creature_comparison_component_{version}.json"
@@ -117,7 +121,7 @@ def verify(owner, readback=delay):
     require(
         pin(DESIGN, ROOT) == plan["design"]
         and plan["experiment"] == load(DESIGN)
-        and digest(DESIGN) == (readback.expected if panel
+        and digest(DESIGN) == (readback.expected if panel or readback is gather
                                 else "01f5ca57af6b18da0f375104b3216d6b0ef17e6962df8da1c13fed9177616774" if readback is easing
                                 else "08d9482849a3f4e0f6857c04f61749ed64712b2763b0b23ac2f564438f5ae34f" if readback is stagger
                                 else "3d04ca835b72b9354aec5baa7b0f8aa62961dbd4cc460ee79ac1ff15be3912c7" if readback is release
@@ -215,9 +219,19 @@ def verify(owner, readback=delay):
         gate["preflight"]["worlds"] == gate["preflight"]["solver_steps"] == 0
         and gate["preflight"]["profiles"] == 90
         and gate["preflight"]["anchors"] == 50
-        and gate["preflight"]["timings"] == (sum(readback.counts) if panel else 121 if active else 85)
+        and gate["preflight"]["timings"] == (sum(readback.counts) if panel else 97 if readback is gather else 121 if active else 85)
         and len(gate["preflight"]["timing_sha256"]) == 64
     )
+    width = 4 if readback in (gather, cpu.TURN) else 2
+    require(type(plan["reader_parts"]) is int and plan["reader_parts"] == width)
+    if panel or readback is gather:
+        expected = []
+        for role in (True, False):
+            names = [row["declaration"]["cell_id"] for row in readback.source_roles(role)]
+            require(len(set(names)) == len(names) == plan["route_worlds" if role else "worlds"])
+            expected.append(dict(attempt=plan["route" if role else "id"],
+                                 sizes=[len(names[k::width]) for k in range(width)], cells=names))
+        require(encode(expected) == encode(gate["preflight"]["replay_roles"]))
     out.update(
         cleanup_jobs=counts(d, r, plan),
         gate=pin(d / "gate-receipt.json", d),
@@ -234,6 +248,8 @@ def verify(owner, readback=delay):
         return dict(out, complete=True, worlds=0, controls=0, steps=0)
     limit = (17 if route else 104) if active else (13 if route else 72)
     decisions = (4926 if route else 49920) if active else (3006 if route else 34560)
+    if readback is gather:
+        limit, decisions = (17, 4926) if route else (80, 38400)
     if panel:
         limit = readback.counts[not route]
         decisions = limit * readback.horizons[not route]

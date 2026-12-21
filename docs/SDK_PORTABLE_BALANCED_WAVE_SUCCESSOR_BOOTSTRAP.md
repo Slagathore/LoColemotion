@@ -301,6 +301,37 @@ stopped before scoring. Two hosts checked setup speed after it changed.
 The cause of one request read failure remains unknown. Do not count
 an unstarted or invalid case as a walking loss.
 
+The [fourteenth component](../sdk/discovery/creature_comparison_component_v14.json)
+follows 175 starts at baf61d06. All 96 signed command comparisons
+showed the intended change in the [catch study](../sdk/discovery/creature_drive_easing_result_v1.json).
+No primary pair preserved support and rotation through the first
+sixty solves. The [support reconstruction](../sdk/discovery/creature_drive_balance_result_v1.json)
+and [static contacts](../sdk/discovery/creature_inverted_support_result_v1.json)
+motivate gathering the feet before selective withdrawal. A static
+placement cannot establish dynamic support.
+
+The [rear transfer pilot](../sdk/discovery/creature_cpu_arrival_result_v1.json)
+ran fourteen starts. Both readers rejected the assignment. The
+[separate check](../sdk/discovery/creature_cpu_split_roles_result_v1.json)
+replayed all 1,512 commands and 7,560 solves but cannot supply a missing
+final attestation. Keep the [approach](../sdk/discovery/creature_cpu_seek_duration_result_v1.json)
+closed under its original identity too. The [prepared Warp pilot](../sdk/discovery/creature_prepared_turn_native_result_v1.json)
+failed after eight starts. Both positive release contrasts had different
+contact and motion by solve 21. The requested posture changed at 331.
+Repeat the scientific questions on CPU with new owners and full checks.
+
+[Jolt motor effort](../sdk/discovery/creature_jolt_effort_result_v1.json) was available
+on the instrumented build only. Three of four cases were eligible on
+each of CPU MuJoCo, Rapier and instrumented Jolt. Two cases met the measured
+conditions on all three, both using profile 27. Both Jolt builds lost
+one baseline at the knee. [Seven-command warnings](../sdk/discovery/creature_jolt_advance_warning_result_v1.json)
+also fired on protected histories. Retain the veto.
+
+The [guarded caller](../sdk/discovery/creature_caller_retirement_result_v1.json)
+withheld all six scripted pending replies after retirement or expiry.
+The original caller released all six. Keep deployment and automatic
+resumption closed.
+
 The [thirteenth component](../sdk/discovery/creature_comparison_component_v13.json)
 follows 311 fresh starts at a77abb43. [Delaying release](../sdk/discovery/creature_drive_stagger_result_v1.json)
 preserved support and rotation together for one interval in up to

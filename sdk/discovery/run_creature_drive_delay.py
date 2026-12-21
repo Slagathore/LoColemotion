@@ -57,7 +57,9 @@ def read_history(folder, record, plan, claim, core, env):
     start = time.monotonic()
     limit = start + plan["reader_wall_seconds"]
     stats = record["replay"] = dict(serial_agreement=None, wall_s={}, parts=[])
-    names = ("reader-part-0", "reader-part-1")
+    width = replay.reader_count(claim["attempt_id"])
+    require(width == plan["reader_parts"] and width in (2, 4), "Unregistered reader count")
+    names = tuple(f"reader-part-{slot}" for slot in range(width))
     reader = folder / "reader"
     reader.mkdir()
 
@@ -72,8 +74,8 @@ def read_history(folder, record, plan, claim, core, env):
 
     try:
         # Account for the overlapping calls as one wall interval. Keep the
-        # component costs separate and always wait for both to close.
-        with ThreadPoolExecutor(max_workers=2) as pool:
+        # component costs separate and wait for every child to close.
+        with ThreadPoolExecutor(max_workers=width) as pool:
             workers = [pool.submit(leaf, name) for name in names]
         for name, item in zip(names, workers, strict=True):
             stats["wall_s"][name] = item.result()
@@ -242,8 +244,9 @@ def run_once(live, route, review, study=guard.delay):
         print(folder, flush=True)
         started = time.monotonic()
         record = dict(
-            schema_version=(f"locolemotion_{study.selector}_attempt_v1" if study in guard.cpu.TRIALS
+            schema_version=(f"locolemotion_{study.selector}_attempt_{study.version}" if study in guard.cpu.TRIALS
                             else "locolemotion_drive_easing_attempt_v1" if study is guard.easing
+                            else "locolemotion_inverted_gather_attempt_v1" if study is guard.gather
                             else "locolemotion_drive_stagger_attempt_v1" if study is guard.stagger
                             else "locolemotion_drive_release_attempt_v1" if study is guard.release
                             else "locolemotion_drive_support_attempt_v1" if study is guard.support

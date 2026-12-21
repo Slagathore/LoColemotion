@@ -84,6 +84,10 @@ def completed(sample, meta, diagnostics, memory, step):
         if test:
             memory["events"].setdefault(key, step)
     role = memory["role"]
+    if role["trial"] == "prepared_release":
+        import creature_prepared_cpu_readback as prepared
+        prepared.interval(memory, step, hit, bearing)
+        return
     if role["trial"] == "seek_duration":
         limit = 104 if role["index"] == 4 else 72
         if step <= 5 * memory.get("withdraw", limit):
@@ -170,6 +174,9 @@ def inspect(path, spec, expected):
              impulse=[0.]*10, credit=0., debit=0., iterations=0, residual=0., cap=0, dwell=0, best=0, cross=0, events={},
              nonzero=0, work=[0.]*8, charge=[0.]*8, motors=set(), near=[], brake=0)
     walking_arm = spec["trial"] == "arrival"
+    prepared_arm = spec["trial"] == "prepared_release"
+    if prepared_arm:
+        import creature_prepared_cpu_readback as prepared
     duration = spec["decisions"]
     old = [0.]*8
     with (path / "control.jsonl").open("rb") as actions, (path / "solves.jsonl").open("rb") as solves:
@@ -185,7 +192,8 @@ def inspect(path, spec, expected):
                 if m["hip"]:
                     m.setdefault("first_resolved", m["resolved"])
             else:
-                old = proof.seek_motor(cmd, spec, t, old, m, c, q)
+                motor = prepared.motor if prepared_arm else proof.seek_motor
+                old = motor(cmd, spec, t, old, m, c, q)
             if any(cmd["native_targets"]):
                 m["events"].setdefault("control", t*5+1)
                 m["nonzero"] += 1
@@ -202,7 +210,7 @@ def inspect(path, spec, expected):
                terminal=m["dwell"], longest=m["best"], violations=m["cross"], signed_work_j=m["work"],
                joint_positive_j=m["charge"], active_motors=sorted(m["motors"]), impulses_ns=m["impulse"],
                maximum_residual=m["residual"], maximum_iterations=m["iterations"], iteration_limit_samples=m["cap"])
-    row.update(walking(m) if walking_arm else approaching(m))
+    row.update(prepared.finish(m) if prepared_arm else walking(m) if walking_arm else approaching(m))
     row.update(sampled_positive_j=m["credit"], sampled_negative_j=m["debit"])
     require(encode(row) == encode(expected))
     return summary, row
@@ -271,8 +279,8 @@ def edge_report(paths, n):
 
 
 def grouped(role, route, rows):
-    if role is proof.SEEK:
-        stride = 6 if route else 5
+    if role in (proof.SEEK, proof.TURN):
+        stride = (5 if route else 4) if role is proof.TURN else (6 if route else 5)
         for start in range(0, len(rows), stride):
             group = rows[start:start+stride]
             head = group[0]
@@ -316,9 +324,15 @@ def rebuild(folder, panel, route, report):
         timing.append(dict(case=case, ids=members, edges=edges))
     require(encode(timing) == encode(report["timing"]))
     checks = ([(4, 5)] if route else []) if panel is proof.SEEK else [(0, 1), (3, 4)]
+    if panel is proof.TURN:
+        checks = [(3, 4)] if route else []
     pairs = replicate(timing, checks, samples)
     require(encode(pairs) == encode(report["pairs"]))
-    coverage, comparison = verdict(panel, route, samples, timing, pairs)
+    if panel is proof.TURN:
+        from creature_prepared_cpu_readback import verdict as prepared_verdict
+        coverage, comparison = prepared_verdict(route, samples, timing, pairs)
+    else:
+        coverage, comparison = verdict(panel, route, samples, timing, pairs)
     require(encode([coverage, comparison]) == encode([report["coverage"], report["comparison"]]))
     return dict(worlds=count, controls=count*horizon, steps=5*count*horizon, pairs=pairs,
                 timing=timing, coverage=coverage, comparison=comparison, episodes=[samples[k] for k in ids],

@@ -1,0 +1,777 @@
+{
+  "schema_version": "locolemotion_creature_drive_balance_result_v1",
+  "source_commit": "baf61d06a13c47e3340b9d3e3dff1303ef46fa72",
+  "component": {
+    "path": "sdk/discovery/creature_comparison_component_v13.json",
+    "sha256": "8055044a1624e050af67aac0352968b4e9754102ecf5688c91a01f2e6fc91181",
+    "byte_length": 456600
+  },
+  "date": "2026-12-21",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "mujoco_cpu",
+    "authority_mode": "archive_only",
+    "question_class": "finite decision"
+  },
+  "retained_in": "SporeSpore_Evidence",
+  "question": "At the first differing motor delivery, which contacts contribute an impulse toward the intended rotation? At the first loss of the two assigned feet, has the controller done positive or negative work, has total mechanical energy risen, and is opposite-bank transfer already available?",
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "training_data_authority": false,
+  "physical_acceptance_authority": false,
+  "release_authority": false,
+  "automatic_adoption": false,
+  "equivalence_authority": false,
+  "challenge_execution_authority": false,
+  "model_trained": false,
+  "all_attempts_retained": true,
+  "design": {
+    "schema_version": "locolemotion_drive_balance_design_v1",
+    "ledger_scope": {
+      "subsystem": "discovery",
+      "engine_scope": "mujoco_cpu",
+      "authority_mode": "archive_only",
+      "question_class": "finite decision"
+    },
+    "step": "swing",
+    "why": "Multiple changes to when and how the assigned joints open have not closed the much larger rotation gap. Before abandoning a mechanism, distinguish energy already absent at catch from energy and support surrendered during it. Alternatives include moving the load to the other bank on feedback, or lifting the torso from both banks before unloading either one. The latter changes the support base, stored height and weight transfer together. Do not tune another release.",
+    "question": "At the first differing motor delivery, which contacts contribute an impulse toward the intended rotation? At the first loss of the two assigned feet, has the controller done positive or negative work, has total mechanical energy risen, and is opposite-bank transfer already available?",
+    "comparison": "Trace each of the four opening laws, two signs and eight unchanged precursor programs from the measured state immediately before the first catch solve C. Compare with the immediate law and keep both consecutive 60-solve windows. Measure the first absence of both assigned feet, the first opposite-bank support, and the first interruption of directed rotation. Reopen all five reference pairs per body for identity and status only. No new tuning or regrade.",
+    "split": "All 64 exposed candidate episodes from the fixed 104-start comparison. Keep the seven drive programs distinct from the eighth catch-origin program. The pilot is excluded from outcomes. No selection, held-out access, challenge, new calibration, solver, controller or launch.",
+    "budget": "Two implementations each reading all 104 identities and 64 signed series. For each, at most 2,400 recorded samples and 480 commands per episode. Reconstruct the 120 catch solves without running an engine. Stop on missing, late, mismatched or non-finite evidence and retain the refusal.",
+    "controls": "Require matching episode identities, claims, plans, profile signs, raw stream pins, clocks, contacts, measured controls, command change, positive world normal load and audited impulse. Compare a native XML rigid chain against a morphology-based planar decomposition. Include joint armature and measured world gravity. Exercise analytic gravity, translation, pitch, roll, mass, sign, torque, zero contact, pure couple, double support, one-sided, rotation, event indexing, mutated channels and malformed inputs.",
+    "measure": "At C, first bank loss inclusive or C+119 if none, C+59, and C+119 report the change in gravitational potential plus translational, rotational and armature kinetic energy since before C, signed motor work as joint force times measured joint displacement, and signed impulse about whole-body COM by torso, assigned, opposite and other links. Retain positive, negative and net work separately. Record pre-C load and the first fully unsupported, opposite-loaded and below-progress solve. Check measured centers at the prepared state, signed first impulse and first divergence of targets, forces, positive vertical loads by body and motion. Use an absolute tolerance of 1e-8 in SI units between implementations. Mark values within that tolerance of zero unresolved for signed classification.",
+    "rule": "Keep the prior attribution veto. If neither an eligible stand nor a threshold peak warrants independent confirmation, prioritize feedback transfer only where it is physically available, with opposite distal positive load at or before the first loss and preserved directed rotation at that loss on both signs on at least two distinct primary bodies in the same arm. Otherwise test the more distinct bilateral lift and bank withdrawal if geometric feasibility and delivery checks permit. If there is no loss, no transfer vote. Preserve every pair, work sign, loss, disagreement and safety veto. No isolated cause from a combined change.",
+    "limits": "The balance residual is an accounting difference, not measured friction or a causal loss. Measured contact impulse is not energy. A prepared COM alignment check does not verify a counterfactual. All decisions are finite and have no acceptance, release or autonomous learning authority.",
+    "parents": [
+      [
+        "sdk2-drive-easing-v1-verification-6f1ecbdc53264ceb99c189a0c6817734",
+        "567d0d720fc099f4d5a767f239973b08479eaff5e0c7cb066fd12f9221ff3f33"
+      ],
+      [
+        "sdk2-drive-easing-v1",
+        "57dd7dc260cccc54978e5448f4a8716979916ca2a208d9f8633ed4fd7a277183"
+      ]
+    ],
+    "arms": [
+      "immediate",
+      "hip_ease",
+      "knee_ease",
+      "dual_ease"
+    ],
+    "anchors": [
+      "zero_velocity_brake",
+      "side_timed",
+      "response_unchanged",
+      "inward",
+      "incumbent"
+    ],
+    "programs": [
+      {
+        "body": 0,
+        "phase": "drive",
+        "program": "e726c4743d020a53fa863de17dbff646b93ee8aac8817de6b4462c4e550fbf52"
+      },
+      {
+        "body": 1,
+        "phase": "drive",
+        "program": "0dda5382a4f16a02e1721140ff795542e948e1e88c487744a0a4ada7877270fd"
+      },
+      {
+        "body": 1,
+        "phase": "drive",
+        "program": "e57a92a9bfa6034fc1a7f8254a1988b8b86b87434f5e26297f4b392f4d0f8d0f"
+      },
+      {
+        "body": 3,
+        "phase": "drive",
+        "program": "94c5eba2ffe622125612041affd72e95ee773c748670886dd02c3fb96b776c65"
+      },
+      {
+        "body": 6,
+        "phase": "drive",
+        "program": "2ed96ebf7c8910544fd5ea5b28db740ee36ece869e990fb5595b9ba136b7b85a"
+      },
+      {
+        "body": 6,
+        "phase": "drive",
+        "program": "552b8611d384c2d4da7fb3ade3c611470fc231d447848720c8482381ae648dae"
+      },
+      {
+        "body": 6,
+        "phase": "drive",
+        "program": "7fe8c89a6418ff22aa6b2bca8a9de4df7e7a402a5c1043c751c93cf9493fbb67"
+      },
+      {
+        "body": 6,
+        "phase": "catch",
+        "program": "937e90d962a44bd2ea9d2320c4852e2dad2d6fdb70ceb8082265b0c6b0467aa3"
+      }
+    ],
+    "design": {
+      "path": "sdk/discovery/creature_drive_easing_v1.json",
+      "sha256": "5dd05a0977027052499307981b871fb6f0a80fc921b17f07515df039dee1e9f5",
+      "byte_length": 434611
+    },
+    "world_build_count": 0,
+    "solver_steps": 0,
+    "training_data_authority": false,
+    "physical_acceptance_authority": false,
+    "release_authority": false,
+    "challenge_execution_authority": false,
+    "source": "baf61d06a13c47e3340b9d3e3dff1303ef46fa72",
+    "component": "8055044a1624e050af67aac0352968b4e9754102ecf5688c91a01f2e6fc91181"
+  },
+  "retained": [
+    {
+      "archive_relative_path": "sdk2-drive-balance-declaration-verification-c119a4fcfebe4ff6a060f752cbd112a8",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "8b1dc7a044726a57279387f5a3b16e9ab93aa3bc18c5b13e08601413ed529bfd",
+        "byte_length": 1219
+      },
+      "invocation": {
+        "byte_length": 14886,
+        "path": "invocation.json",
+        "sha256": "c5b1f37ee829db4fd1e35442fa99985d0ef1ffe66888c9501ddab26948926497"
+      },
+      "stdout": {
+        "byte_length": 6116,
+        "path": "stdout.log",
+        "sha256": "5e199ff90fd0d5f68ebf4363124b55bcc596e610999f79699660a9117099a77d"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "wall_s": 0.4774100999929942,
+      "source_commit": "baf61d06a13c47e3340b9d3e3dff1303ef46fa72",
+      "ok": true,
+      "exit_code": 0
+    },
+    {
+      "archive_relative_path": "sdk2-drive-balance-a-test-verification-c4cb02804d0e4d34beb78d8a8de3c29d",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "c7d79dd230c3cf583b392e0be083adbdee7a80a1d5bb6a19850b09c1b3a6c8f6",
+        "byte_length": 1131
+      },
+      "invocation": {
+        "byte_length": 19968,
+        "path": "invocation.json",
+        "sha256": "d1dfb2dd20daf8b04bf68d7448b61e3b63446193038faf6f8dc538d5c49848d3"
+      },
+      "stdout": {
+        "byte_length": 31,
+        "path": "stdout.log",
+        "sha256": "1b3f82d0b85d98b3361b18f709ea3da2cbb2c2ac6befe85d9a3b47424a9033e9"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "wall_s": 0.7663686000014422,
+      "source_commit": "baf61d06a13c47e3340b9d3e3dff1303ef46fa72",
+      "ok": true,
+      "exit_code": 0
+    },
+    {
+      "archive_relative_path": "sdk2-drive-balance-b-test-verification-8419b01292d2456d8c78b3ed96e6992f",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "49d87f7b703da553d8579243eb605853c6afdcc0c965c828e4896f403284e290",
+        "byte_length": 1131
+      },
+      "invocation": {
+        "byte_length": 20192,
+        "path": "invocation.json",
+        "sha256": "5fd3ebe22eb4d01eeb6aac01a4990bf571d2f9544d035e752f332f9879250f41"
+      },
+      "stdout": {
+        "byte_length": 31,
+        "path": "stdout.log",
+        "sha256": "1b3f82d0b85d98b3361b18f709ea3da2cbb2c2ac6befe85d9a3b47424a9033e9"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "wall_s": 0.5261347000050591,
+      "source_commit": "baf61d06a13c47e3340b9d3e3dff1303ef46fa72",
+      "ok": true,
+      "exit_code": 0
+    },
+    {
+      "archive_relative_path": "sdk2-drive-balance-a-read-verification-0e3f103ee382406f92ec40a2ff19543f",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "96ab42657dba38fbd535cfb62b6ead4c6093a52f09ac571c581e86e786046764",
+        "byte_length": 1518
+      },
+      "invocation": {
+        "byte_length": 2700,
+        "path": "invocation.json",
+        "sha256": "6717c72421dc87218a87f582ff406e1d96c20ef0d9779bccd715cbd1ca1a23d8"
+      },
+      "stdout": {
+        "byte_length": 87239,
+        "path": "stdout.log",
+        "sha256": "e1d7e2abe9ba9b091f3dbefd966501ae463530e1a23745ec70c2119fe8675bc4"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "wall_s": 13.943116400012514,
+      "source_commit": "baf61d06a13c47e3340b9d3e3dff1303ef46fa72",
+      "ok": true,
+      "exit_code": 0
+    },
+    {
+      "archive_relative_path": "sdk2-drive-balance-b-read-verification-ef49bb80d049460b949ef436f02072bb",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "5b1f1dadd4aba3ceb321da44e6c21c0064571b0851d3418d093607c509499e43",
+        "byte_length": 1517
+      },
+      "invocation": {
+        "byte_length": 2700,
+        "path": "invocation.json",
+        "sha256": "fe4302fa81569ee1c911a9c0aa598fda734b4694af73ea5b1976ee035b9f4590"
+      },
+      "stdout": {
+        "byte_length": 87307,
+        "path": "stdout.log",
+        "sha256": "a30e60d3cecf71ab8ba11ab2c6262914680c13a4459abe8eb0e5f13c2937c10a"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "wall_s": 6.593229000005522,
+      "source_commit": "baf61d06a13c47e3340b9d3e3dff1303ef46fa72",
+      "ok": true,
+      "exit_code": 0
+    },
+    {
+      "archive_relative_path": "sdk2-drive-balance-matched-verification-e16175b3c5fc485b9bbe41dc89d8da5b",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "e7b62769757a7a0a0ad6c3c8eb8d49af766587bea3067e21ac0ccaac1640cb6d",
+        "byte_length": 1426
+      },
+      "invocation": {
+        "byte_length": 5547,
+        "path": "invocation.json",
+        "sha256": "354824c5f2209adcde56c3c435b8a72c4a100210dc9ee9195984c5e538892d4f"
+      },
+      "stdout": {
+        "byte_length": 6230,
+        "path": "stdout.log",
+        "sha256": "9cbccebed9fa4a2d6cfaa81fabb79881e8770d209ce1c9fc5160b41ebe940f4d"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "wall_s": 0.6501678000058746,
+      "source_commit": "baf61d06a13c47e3340b9d3e3dff1303ef46fa72",
+      "ok": true,
+      "exit_code": 0
+    }
+  ],
+  "summary": {
+    "matched": true,
+    "checks": 110,
+    "rows": 64,
+    "peak_difference": 5.329070518200751e-15,
+    "values": 3072,
+    "arm": {
+      "immediate": {
+        "complete": 14,
+        "losses": 14,
+        "first_unloaded": [
+          10,
+          10,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11
+        ],
+        "first_opposite": [
+          0,
+          0
+        ],
+        "available": 0,
+        "paired_bodies": [],
+        "feedback_possible": false,
+        "first_impulse": [
+          {
+            "positive": 0,
+            "negative": 12,
+            "unresolved": 2,
+            "low": -0.004456900981028404,
+            "high": 0.0
+          },
+          {
+            "positive": 14,
+            "negative": 0,
+            "unresolved": 0,
+            "low": 0.005674707636760692,
+            "high": 0.009069773472407366
+          },
+          {
+            "positive": 0,
+            "negative": 2,
+            "unresolved": 12,
+            "low": -0.01271755094166567,
+            "high": 0.0
+          },
+          {
+            "positive": 0,
+            "negative": 0,
+            "unresolved": 14,
+            "low": 0.0,
+            "high": 0.0
+          }
+        ],
+        "loss_impulse": [
+          {
+            "positive": 0,
+            "negative": 12,
+            "unresolved": 2,
+            "low": -0.06325069829868192,
+            "high": 0.0
+          },
+          {
+            "positive": 14,
+            "negative": 0,
+            "unresolved": 0,
+            "low": 0.06022357147240842,
+            "high": 0.09225213779514696
+          },
+          {
+            "positive": 0,
+            "negative": 2,
+            "unresolved": 12,
+            "low": -0.12277222192766386,
+            "high": 0.0
+          },
+          {
+            "positive": 0,
+            "negative": 0,
+            "unresolved": 14,
+            "low": 0.0,
+            "high": 0.0
+          }
+        ],
+        "motor_work": {
+          "positive": 14,
+          "negative": 0,
+          "unresolved": 0,
+          "low": 0.021937253575060767,
+          "high": 0.08025252570578324
+        },
+        "energy": {
+          "positive": 12,
+          "negative": 2,
+          "unresolved": 0,
+          "low": -0.0007696388412842224,
+          "high": 0.06968204922525285
+        },
+        "balance": {
+          "positive": 14,
+          "negative": 0,
+          "unresolved": 0,
+          "low": 0.010570476480530333,
+          "high": 0.026849304381653612
+        },
+        "height": {
+          "positive": 2,
+          "negative": 12,
+          "unresolved": 0,
+          "low": -0.022097988656315515,
+          "high": 0.03959885236429983
+        },
+        "first_divergences": []
+      },
+      "hip_ease": {
+        "complete": 14,
+        "losses": 14,
+        "first_unloaded": [
+          11,
+          11,
+          11,
+          11,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12
+        ],
+        "first_opposite": [
+          0,
+          0
+        ],
+        "available": 0,
+        "paired_bodies": [],
+        "feedback_possible": false,
+        "first_impulse": [
+          {
+            "positive": 0,
+            "negative": 12,
+            "unresolved": 2,
+            "low": -0.003520384040908795,
+            "high": 0.0
+          },
+          {
+            "positive": 14,
+            "negative": 0,
+            "unresolved": 0,
+            "low": 0.005727555807933781,
+            "high": 0.011900349115620507
+          },
+          {
+            "positive": 0,
+            "negative": 2,
+            "unresolved": 12,
+            "low": -0.014220185631811417,
+            "high": 0.0
+          },
+          {
+            "positive": 0,
+            "negative": 0,
+            "unresolved": 14,
+            "low": 0.0,
+            "high": 0.0
+          }
+        ],
+        "loss_impulse": [
+          {
+            "positive": 0,
+            "negative": 12,
+            "unresolved": 2,
+            "low": -0.06215597013413339,
+            "high": 0.0
+          },
+          {
+            "positive": 14,
+            "negative": 0,
+            "unresolved": 0,
+            "low": 0.06564242752522477,
+            "high": 0.10893347499167372
+          },
+          {
+            "positive": 0,
+            "negative": 2,
+            "unresolved": 12,
+            "low": -0.13668392110415128,
+            "high": 0.0
+          },
+          {
+            "positive": 0,
+            "negative": 0,
+            "unresolved": 14,
+            "low": 0.0,
+            "high": 0.0
+          }
+        ],
+        "motor_work": {
+          "positive": 14,
+          "negative": 0,
+          "unresolved": 0,
+          "low": 0.026260546642173466,
+          "high": 0.08989770598693726
+        },
+        "energy": {
+          "positive": 14,
+          "negative": 0,
+          "unresolved": 0,
+          "low": 0.001299806072551873,
+          "high": 0.0794391395350802
+        },
+        "balance": {
+          "positive": 14,
+          "negative": 0,
+          "unresolved": 0,
+          "low": 0.010458566451857054,
+          "high": 0.02662188422540708
+        },
+        "height": {
+          "positive": 2,
+          "negative": 12,
+          "unresolved": 0,
+          "low": -0.019272303016369285,
+          "high": 0.050118842823581033
+        },
+        "first_divergences": [
+          "[0, 0, 0, 0, 10]",
+          "[0, 0, 0, 0, 11]"
+        ]
+      },
+      "knee_ease": {
+        "complete": 14,
+        "losses": 14,
+        "first_unloaded": [
+          13,
+          13,
+          13,
+          13,
+          13,
+          13,
+          13,
+          13,
+          13,
+          13,
+          13,
+          13,
+          14,
+          14
+        ],
+        "first_opposite": [
+          0,
+          0
+        ],
+        "available": 0,
+        "paired_bodies": [],
+        "feedback_possible": false,
+        "first_impulse": [
+          {
+            "positive": 0,
+            "negative": 12,
+            "unresolved": 2,
+            "low": -0.004605995917266417,
+            "high": 0.0
+          },
+          {
+            "positive": 14,
+            "negative": 0,
+            "unresolved": 0,
+            "low": 0.005234631836086924,
+            "high": 0.008493517926365834
+          },
+          {
+            "positive": 0,
+            "negative": 2,
+            "unresolved": 12,
+            "low": -0.013030067732270615,
+            "high": 0.0
+          },
+          {
+            "positive": 0,
+            "negative": 0,
+            "unresolved": 14,
+            "low": 0.0,
+            "high": 0.0
+          }
+        ],
+        "loss_impulse": [
+          {
+            "positive": 0,
+            "negative": 12,
+            "unresolved": 2,
+            "low": -0.08659833215304115,
+            "high": 0.0
+          },
+          {
+            "positive": 14,
+            "negative": 0,
+            "unresolved": 0,
+            "low": 0.07355904092093754,
+            "high": 0.11417577945383067
+          },
+          {
+            "positive": 0,
+            "negative": 2,
+            "unresolved": 12,
+            "low": -0.14422083289551596,
+            "high": 0.0
+          },
+          {
+            "positive": 0,
+            "negative": 0,
+            "unresolved": 14,
+            "low": 0.0,
+            "high": 0.0
+          }
+        ],
+        "motor_work": {
+          "positive": 14,
+          "negative": 0,
+          "unresolved": 0,
+          "low": 0.021599357679021013,
+          "high": 0.08655383214807913
+        },
+        "energy": {
+          "positive": 2,
+          "negative": 12,
+          "unresolved": 0,
+          "low": -0.007604171589082453,
+          "high": 0.07410832260771848
+        },
+        "balance": {
+          "positive": 14,
+          "negative": 0,
+          "unresolved": 0,
+          "low": 0.012445509540360652,
+          "high": 0.02925009850267216
+        },
+        "height": {
+          "positive": 2,
+          "negative": 12,
+          "unresolved": 0,
+          "low": -0.03146487571769718,
+          "high": 0.043713271554000954
+        },
+        "first_divergences": [
+          "[0, 0, 0, 0, 10]",
+          "[0, 0, 0, 0, 11]"
+        ]
+      },
+      "dual_ease": {
+        "complete": 14,
+        "losses": 14,
+        "first_unloaded": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          15,
+          15,
+          15,
+          15
+        ],
+        "first_opposite": [
+          0,
+          0
+        ],
+        "available": 0,
+        "paired_bodies": [],
+        "feedback_possible": false,
+        "first_impulse": [
+          {
+            "positive": 0,
+            "negative": 12,
+            "unresolved": 2,
+            "low": -0.004524290873516469,
+            "high": 0.0
+          },
+          {
+            "positive": 14,
+            "negative": 0,
+            "unresolved": 0,
+            "low": 0.006182877503243341,
+            "high": 0.011650021080184116
+          },
+          {
+            "positive": 0,
+            "negative": 2,
+            "unresolved": 12,
+            "low": -0.014741634151222233,
+            "high": 0.0
+          },
+          {
+            "positive": 0,
+            "negative": 0,
+            "unresolved": 14,
+            "low": 0.0,
+            "high": 0.0
+          }
+        ],
+        "loss_impulse": [
+          {
+            "positive": 0,
+            "negative": 12,
+            "unresolved": 2,
+            "low": -0.08699297983271953,
+            "high": 0.0
+          },
+          {
+            "positive": 14,
+            "negative": 0,
+            "unresolved": 0,
+            "low": 0.07884487930743914,
+            "high": 0.131786696940069
+          },
+          {
+            "positive": 0,
+            "negative": 2,
+            "unresolved": 12,
+            "low": -0.15957777705539256,
+            "high": 0.0
+          },
+          {
+            "positive": 0,
+            "negative": 0,
+            "unresolved": 14,
+            "low": 0.0,
+            "high": 0.0
+          }
+        ],
+        "motor_work": {
+          "positive": 14,
+          "negative": 0,
+          "unresolved": 0,
+          "low": 0.020346189132230852,
+          "high": 0.09409317751722973
+        },
+        "energy": {
+          "positive": 4,
+          "negative": 10,
+          "unresolved": 0,
+          "low": -0.007061632249230346,
+          "high": 0.08372606840166692
+        },
+        "balance": {
+          "positive": 14,
+          "negative": 0,
+          "unresolved": 0,
+          "low": 0.010367109115562712,
+          "high": 0.03521218811947856
+        },
+        "height": {
+          "positive": 2,
+          "negative": 12,
+          "unresolved": 0,
+          "low": -0.02827045161067243,
+          "high": 0.05504104692707745
+        },
+        "first_divergences": [
+          "[0, 0, 0, 0, 10]",
+          "[0, 0, 0, 0, 11]"
+        ]
+      }
+    },
+    "transfer": false,
+    "worlds": 0,
+    "solver_steps": 0
+  },
+  "status": "opposite_loaded_transfer_unavailable_at_first_gap",
+  "interpretation": "The two independent readers agree on the 64 retained histories. All fourteen primary signed starts in each arm lost foot support. Easing both axes delayed the first loss by three or four solves. None of the four arms preserved rotation together with the required opposite support at the loss. This limits a transfer using that particular signal. It does not identify a single energy loss mechanism.",
+  "next_gate": "Test whether gathering four feet before withdrawing one pair offers a geometrically available alternative to catching directly."
+}

@@ -23,12 +23,78 @@ def indices(slot, count):
     return list(range(slot, count, 2))
 
 
+SPLIT_ROLES = {
+    "sdk2-cpu-prepared-release-route-v1": (True, 10),
+    "sdk2-cpu-prepared-release-v1": (False, 48),
+    "sdk2-cpu-arrival-route-v2": (True, 14),
+    "sdk2-cpu-arrival-v2": (False, 84),
+    "sdk2-cpu-seek-duration-route-v2": (True, 12),
+    "sdk2-cpu-seek-duration-v2": (False, 60),
+    "sdk2-drive-gather-route-v1": (True, 17),
+    "sdk2-drive-gather-v1": (False, 80),
+}
+
+
+def reader_count(attempt):
+    # Only the two prospective studies with a separate measured width decision.
+    return 4 if attempt in (
+        "sdk2-drive-gather-route-v1", "sdk2-drive-gather-v1",
+        "sdk2-cpu-prepared-release-route-v1", "sdk2-cpu-prepared-release-v1",
+    ) else 2
+
+
+def assigned(slot, count, claim):
+    """Admit new split sizes only for their exact, bounded attempt and role."""
+    attempt = claim["attempt_id"]
+    require(type(attempt) is str, "Missing split identity")
+    if attempt not in SPLIT_ROLES:
+        return indices(slot, count)
+    route, total = SPLIT_ROLES[attempt]
+    width = reader_count(attempt)
+    require(
+        type(slot) is int and 0 <= slot < width and type(count) is int
+        and type(claim.get("world_limit")) is int and claim.get("route") is route
+        and count == total == claim["world_limit"],
+        "Wrong replay role, count or slot",
+    )
+    return list(range(slot, total, width))
+
+
+def rehearse(study, plan):
+    """Exercise the real split, packet checks and reduction with zero native steps."""
+    joined = []
+    for route in (True, False):
+        specs = list(study.schedule(route))
+        attempt = plan["route" if route else "id"]
+        count = plan["route_worlds" if route else "worlds"]
+        require(permit.select(attempt) is study, "Unrelated panel for replay")
+        require(SPLIT_ROLES.get(attempt) == (route, count) and count == len(specs), "Wrong replay rehearsal")
+        claim = dict(attempt_id=attempt, route=route, world_limit=count, source="synthetic")
+        expected = [
+            dict(spec=s, grade=dict(cell=s["declaration"]["cell_id"], steps=s["decisions"] * 5),
+                 details=[dict(synthetic=True, position=i)])
+            for i, s in enumerate(specs)
+        ]
+        parts = []
+        width = reader_count(attempt)
+        require(plan["reader_parts"] == width, "Incorrect planned replay width")
+        for slot in range(width):
+            rows = assigned(slot, len(specs), claim)
+            require(rows == list(range(slot, count, width)), "Rehearsed split changed")
+            parts.append(make_packet(slot, specs, claim, [expected[i] for i in rows]))
+        records = ordered(parts, specs, claim)
+        require(equal(records, expected), "Different serial and split rehearsal")
+        joined.append(dict(attempt=attempt, sizes=[len(p["indices"]) for p in parts],
+                           cells=[x["grade"]["cell"] for x in records]))
+    return joined
+
+
 def make_packet(slot, specs, claim, items):
     return dict(
         attempt=claim["attempt_id"],
         source=permit.identity(claim),
         slot=slot,
-        indices=indices(slot, len(specs)),
+        indices=assigned(slot, len(specs), claim),
         worlds=0,
         steps=0,
         data=items,
@@ -39,7 +105,7 @@ def make_packet(slot, specs, claim, items):
 def verify_packet(packet, slot, specs, claim):
     items = packet["data"]
     require(equal(packet, make_packet(slot, specs, claim, items)), "Replay source or partition mismatch")
-    rows = indices(slot, len(specs))
+    rows = assigned(slot, len(specs), claim)
     require(len(rows) == len(items), "Partial reader")
     for position, item in zip(rows, items, strict=True):
         spec = specs[position]
@@ -54,7 +120,7 @@ def verify_packet(packet, slot, specs, claim):
 
 
 def ordered(packets, specs, claim):
-    require(len(packets) == 2, "Need both readers")
+    require(len(packets) == reader_count(claim["attempt_id"]), "Require every registered reader")
     records = [None] * len(specs)
     for slot, packet in enumerate(packets):
         rows = verify_packet(packet, slot, specs, claim)
@@ -137,7 +203,7 @@ def one(root, core, claim, spec):
 
 def run(home, attempt, image, role):
     claim = permit.authorize(home, attempt, False)
-    allowed = ["reader-part-0", "reader-part-1"]
+    allowed = [f"reader-part-{slot}" for slot in range(reader_count(attempt))]
     if claim["route"]:
         allowed.append("reader-serial")
     require(
@@ -155,7 +221,7 @@ def run(home, attempt, image, role):
         store(home / role / "result.json", reduce_all(home, claim, specs, rows))
     else:
         slot = int(role[-1])
-        rows = [one(root, core, claim, specs[i]) for i in indices(slot, len(specs))]
+        rows = [one(root, core, claim, specs[i]) for i in assigned(slot, len(specs), claim)]
         packet = make_packet(slot, specs, claim, rows)
         verify_packet(packet, slot, specs, claim)
         store(home / role / "packet.json", packet)

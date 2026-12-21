@@ -1,0 +1,513 @@
+{
+  "schema_version": "locolemotion_creature_jolt_knee_forecast_result_v1",
+  "source_commit": "baf61d06a13c47e3340b9d3e3dff1303ef46fa72",
+  "component": {
+    "path": "sdk/discovery/creature_comparison_component_v13.json",
+    "sha256": "8055044a1624e050af67aac0352968b4e9754102ecf5688c91a01f2e6fc91181",
+    "byte_length": 456600
+  },
+  "date": "2026-12-21",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "3e",
+    "authority_mode": "archive_only",
+    "question_class": "finite decision"
+  },
+  "retained_in": "SporeSpore_Evidence",
+  "question": "Can a one-step extrapolation from the observed knee rate or from the just-issued velocity anticipate the observed joint crossing? At the last safe sample would the existing slew and correction bounds even allow a non-outward velocity request?",
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "training_data_authority": false,
+  "physical_acceptance_authority": false,
+  "release_authority": false,
+  "automatic_adoption": false,
+  "equivalence_authority": false,
+  "challenge_execution_authority": false,
+  "model_trained": false,
+  "all_attempts_retained": true,
+  "design": {
+    "schema_version": "locolemotion_jolt_knee_forecast_design_v1",
+    "ledger_scope": {
+      "subsystem": "discovery",
+      "engine_scope": "3e",
+      "authority_mode": "archive_only",
+      "question_class": "finite decision"
+    },
+    "step": "refine",
+    "why": "Both Jolt baselines first exceeded the front left knee bound at frame 1222, before the stability failure. The separately measured motor never reached capacity. Isolate the predictive value of current knee rate against the unchanged issued target. This asks if a local response could even be considered. No controller is changed.",
+    "question": "Can a one-step extrapolation from the observed knee rate or from the just-issued velocity anticipate the observed joint crossing? At the last safe sample would the existing slew and correction bounds even allow a non-outward velocity request?",
+    "comparison": "From each safe current frame, the control predictor uses the canonical sign of the actual issued binary32 motor velocity. The alternative uses only current observed joint rate. Project one nominal 1/120 second step at constant rate. Flag only a strictly out-of-range projection at the same end as the next actual out-of-range sample. Count both errors, both warning sets, wrong end and no warning. Bound the smallest outward request allowed by the previous correction plus one permitted slew, then by the absolute offset envelope with any prior history, with the current baseline and the host velocity cap fixed. Do not simulate either counterfactual.",
+    "split": "Exactly the existing v1 full body 0 cases on both Jolt binaries, baseline and profile 27. Use all 1440 transitions per case for the preselected front_left_knee at ordinal 1. Retain intervals starting outside the range separately. Compare at the first baseline loss and its matched profile frame. No other joints, later-selected cases, fitting, engine pooling, or challenge cases.",
+    "controls": "Preserve the independent host decisions. Verify identity, timestamps, consumption, signed canonical to host words, command order, finite angle and velocity, prior correction and bounds, native solved tick and fraction on the measured build only. Test lower and upper equality, crossing, false alarm, ongoing violation, wrong sign, stale input, out-of-order reply, corrupt and nonfinite samples, no spare authority, previous slew, and a direct counterexample to inferring position from targets.",
+    "budget": "Two archive readers. For each, 5760 transitions, 5764 frame bindings, four control ledgers. One uses exact native asks and issued words with reply pins. The other uses the replayed public controller values through the last command and retained final observations. Keep every detector event, miss, veto and interval classification. No world builds, commands, timing benchmark or data writes to any source attempt.",
+    "rule": "No tuning or threshold search. Report the full confusion table on safe prior frames per build and profile. For a possible local intervention, require a correct early flag at the first baseline miss in both builds by the same detector, zero false alarms in both paired profile histories and room for a non-outward target under both delivery envelopes at each warned baseline crossing. Otherwise a one-tick intervention lacks the stated support. Prefer earlier coordinated motion over a late clamp. Compare every tick and discrete decision exactly. Reconcile reported continuous margins, rates and ratios within 1e-12 absolute only, with no tolerance at a limit. Even a perfect descriptive warning is not evidence the solver can avert the loss.",
+    "stop": "Retain and stop at the first unreadable binding, failed control, changed receipt, different crossing, incorrect denominator or reader disagreement. Preserve the full-panel veto. No counterfactual effort estimate, stock impulse transfer, stability change, equivalence or release claim.",
+    "parents": [
+      [
+        "sdk2-jolt-effort-v1-verification-956bfcf1ca8d45cc8c202735812d5afa",
+        "2ac5a9d9c3f90a2076d11f8322736631830f5a7a76059e8063a3a322a590f894"
+      ],
+      [
+        "sdk2-jolt-effort-v1",
+        "f94b900f229a858e75690439e4584ed24a646c4e2cf3770ec59edd7881539c3b"
+      ],
+      [
+        "sdk2-jolt-command-order-matched-verification-486b2f1b62ba404bb174fd44925e5b27",
+        "fabad676be298f48cedc887b2cb08151d0ba67b0ab1a662c5f24d46bb7816bc4"
+      ],
+      [
+        "sdk2-jolt-effort-route-v1-verification-71a212b52402409c9c0609561bdf069b",
+        "33bb80d51874d3ccdc4d4fe42cb5c0b9cbba3af1c20746ffb2ddffe8b5856bb8"
+      ]
+    ],
+    "source_plan": {
+      "path": "sdk/discovery/creature_jolt_effort_v1.json",
+      "sha256": "c24277ab251b4b513e86c7f798f9d2f89089b44a07ed434f5f95ef8b821031ea",
+      "byte_length": 422928
+    },
+    "limit_source": "morphology.morphology_spec.joints[1]",
+    "target": "front_left_knee",
+    "index": 1,
+    "baseline_loss_tick": 1222,
+    "matched_groups": 4,
+    "world_build_count": 0,
+    "solver_steps": 0,
+    "training_data_authority": false,
+    "physical_acceptance_authority": false,
+    "release_authority": false,
+    "challenge_execution_authority": false,
+    "source": "baf61d06a13c47e3340b9d3e3dff1303ef46fa72",
+    "component": "8055044a1624e050af67aac0352968b4e9754102ecf5688c91a01f2e6fc91181"
+  },
+  "retained": [
+    {
+      "archive_relative_path": "sdk2-jolt-knee-forecast-declaration-verification-1a64e946b97a4759bae25992f1b65c92",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "84b8dc3e324aa4031a0c930d9de293606f7e60de9660b78e52f9f2c9194c5839",
+        "byte_length": 1509
+      },
+      "invocation": {
+        "byte_length": 12506,
+        "path": "invocation.json",
+        "sha256": "ba4504e615be267f9913b4fa562e64490fc342ab9d322852dc7319735c87017d"
+      },
+      "stdout": {
+        "byte_length": 5042,
+        "path": "stdout.log",
+        "sha256": "13539bfc83122f6135b9109b2941a466feff73e6818070b4793b8598984741f6"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "wall_s": 0.5052638000051957,
+      "source_commit": "baf61d06a13c47e3340b9d3e3dff1303ef46fa72",
+      "ok": true,
+      "exit_code": 0
+    },
+    {
+      "archive_relative_path": "sdk2-jolt-knee-forecast-a-test-verification-752a46c979ca42aeb784307eb314993a",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "688eea8e983144c434b0fc72e96e550e60d155eae8b23fbee646f8b1a469082c",
+        "byte_length": 1128
+      },
+      "invocation": {
+        "byte_length": 14973,
+        "path": "invocation.json",
+        "sha256": "77508e0ebe3b1e84c27b367efcff31d951a15b118e0d6b76e9e175bdd2bb10ae"
+      },
+      "stdout": {
+        "byte_length": 31,
+        "path": "stdout.log",
+        "sha256": "aec7da07d2d685547cec2e1789e30c218c937d7627267e374a78d37d6c6eb4ae"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "wall_s": 0.4450587000028463,
+      "source_commit": "baf61d06a13c47e3340b9d3e3dff1303ef46fa72",
+      "ok": true,
+      "exit_code": 0
+    },
+    {
+      "archive_relative_path": "sdk2-jolt-knee-forecast-b-test-verification-02c68b6d020f4d1c830d815192ba65c9",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "c3e6e5711d5e196d1d5a9de89800f415572b23df04765989e30ca7596dafd7eb",
+        "byte_length": 1129
+      },
+      "invocation": {
+        "byte_length": 14721,
+        "path": "invocation.json",
+        "sha256": "76bea17c20f6f2d3ca5b2e97f1396821233c215cb47a95709a2115ff172fcfac"
+      },
+      "stdout": {
+        "byte_length": 31,
+        "path": "stdout.log",
+        "sha256": "aec7da07d2d685547cec2e1789e30c218c937d7627267e374a78d37d6c6eb4ae"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "wall_s": 0.44723969999176916,
+      "source_commit": "baf61d06a13c47e3340b9d3e3dff1303ef46fa72",
+      "ok": true,
+      "exit_code": 0
+    },
+    {
+      "archive_relative_path": "sdk2-jolt-knee-forecast-a-read-verification-becccb5f2e1840b8ab3a9a7b115b9a14",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "886a5f30c1139955985c40c91f61dbbcd37197d7ad6865b4c7161936e37334d8",
+        "byte_length": 1817
+      },
+      "invocation": {
+        "byte_length": 3005,
+        "path": "invocation.json",
+        "sha256": "9234e58fea21a4567be8ca3ccb79cb09d01433a9a6a43f2eb4b846ea0ec163c0"
+      },
+      "stdout": {
+        "byte_length": 13708,
+        "path": "stdout.log",
+        "sha256": "39b5c206faf714e97bfa57fb3a47b66ee46fa12373d6cc16799929d03c81ab51"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "wall_s": 134.5836968999938,
+      "source_commit": "baf61d06a13c47e3340b9d3e3dff1303ef46fa72",
+      "ok": true,
+      "exit_code": 0
+    },
+    {
+      "archive_relative_path": "sdk2-jolt-knee-forecast-b-read-verification-8fe8609e78914039a281c53a7d9cb1ee",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "163b3743ab3b23c14b0297a283a4579bfb134d53e5a6771ba6af05fb5f6869ea",
+        "byte_length": 1818
+      },
+      "invocation": {
+        "byte_length": 3005,
+        "path": "invocation.json",
+        "sha256": "4949c6602d4d76a0c30d0529c9befcde88bc4514fd63e4b95a844728ad19b836"
+      },
+      "stdout": {
+        "byte_length": 13708,
+        "path": "stdout.log",
+        "sha256": "180b0b77d4d56470d1188dec61a9f0fb3127d87116a1b124d0320418d85a777e"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "wall_s": 11.236500200000592,
+      "source_commit": "baf61d06a13c47e3340b9d3e3dff1303ef46fa72",
+      "ok": true,
+      "exit_code": 0
+    },
+    {
+      "archive_relative_path": "sdk2-jolt-knee-forecast-matched-verification-579c5c909dd64f1994d1e55ffeb7bee7",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "76316a7c6ff66269e9a21f4cf6e3beb6394387584b05e276e4b48eb128a7fa9d",
+        "byte_length": 1433
+      },
+      "invocation": {
+        "byte_length": 5521,
+        "path": "invocation.json",
+        "sha256": "dc0aed13ae110b3e432a31ef930817ad6e1c6c36b0d2b03c2f4aeb4259eea91e"
+      },
+      "stdout": {
+        "byte_length": 3200,
+        "path": "stdout.log",
+        "sha256": "6e7309c1fca1ac4d7714fea9f06ec1ac84dea6b918845061bcaae15882cc5656"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "wall_s": 0.6044323000096483,
+      "source_commit": "baf61d06a13c47e3340b9d3e3dff1303ef46fa72",
+      "ok": true,
+      "exit_code": 0
+    }
+  ],
+  "summary": {
+    "matched": true,
+    "tests": 244,
+    "transitions": 5760,
+    "max_difference": 0.0,
+    "counts": {
+      "godot_jolt_0_baseline": {
+        "first": 1222,
+        "sample": [
+          0,
+          1,
+          1,
+          1
+        ],
+        "observed": [
+          1.099634051836193,
+          0.29090410470962524,
+          1.1002133664220264,
+          0.1215362623333931,
+          0.12153626379257823,
+          0.0,
+          3.5,
+          null,
+          0.00036594816380719486,
+          0.10153626650571823,
+          -0.1284637302160263
+        ],
+        "nonoutward_possible": [
+          false,
+          true
+        ],
+        "scores": {
+          "target": {
+            "O": 1,
+            "C": 1437,
+            "H": 1,
+            "M": 0,
+            "W": 0,
+            "F": 1
+          },
+          "rate": {
+            "O": 1,
+            "C": 1434,
+            "H": 1,
+            "M": 0,
+            "W": 0,
+            "F": 4
+          }
+        },
+        "outside": 1,
+        "at_first_baseline_loss": {
+          "target": "H",
+          "rate": "H"
+        }
+      },
+      "godot_jolt_0_joint_population_27": {
+        "first": null,
+        "sample": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "observed": [
+          1.0320841084528898,
+          0.5232104063034058,
+          1.0348257744968896,
+          0.3209367096424103,
+          0.5109367148230457,
+          -0.21000000000000002,
+          3.5,
+          null
+        ],
+        "nonoutward_possible": null,
+        "scores": {
+          "target": {
+            "O": 0,
+            "C": 1440,
+            "H": 0,
+            "M": 0,
+            "W": 0,
+            "F": 0
+          },
+          "rate": {
+            "O": 0,
+            "C": 1440,
+            "H": 0,
+            "M": 0,
+            "W": 0,
+            "F": 0
+          }
+        },
+        "outside": 0,
+        "at_first_baseline_loss": {
+          "target": "C",
+          "rate": "C"
+        }
+      },
+      "godot_jolt_metered_0_baseline": {
+        "first": 1222,
+        "sample": [
+          0,
+          1,
+          1,
+          1
+        ],
+        "observed": [
+          1.099634051836193,
+          0.29090410470962524,
+          1.1002133664220264,
+          0.1215362623333931,
+          0.12153626379257823,
+          0.0,
+          3.5,
+          0.020829224731021202,
+          0.00036594816380719486,
+          0.10153626650571823,
+          -0.1284637302160263
+        ],
+        "nonoutward_possible": [
+          false,
+          true
+        ],
+        "scores": {
+          "target": {
+            "O": 1,
+            "C": 1437,
+            "H": 1,
+            "M": 0,
+            "W": 0,
+            "F": 1
+          },
+          "rate": {
+            "O": 1,
+            "C": 1434,
+            "H": 1,
+            "M": 0,
+            "W": 0,
+            "F": 4
+          }
+        },
+        "outside": 1,
+        "at_first_baseline_loss": {
+          "target": "H",
+          "rate": "H"
+        }
+      },
+      "godot_jolt_metered_0_joint_population_27": {
+        "first": null,
+        "sample": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "observed": [
+          1.0320841084528898,
+          0.5232104063034058,
+          1.0348257744968896,
+          0.3209367096424103,
+          0.5109367148230457,
+          -0.21000000000000002,
+          3.5,
+          0.01264907447265552
+        ],
+        "nonoutward_possible": null,
+        "scores": {
+          "target": {
+            "O": 0,
+            "C": 1440,
+            "H": 0,
+            "M": 0,
+            "W": 0,
+            "F": 0
+          },
+          "rate": {
+            "O": 0,
+            "C": 1440,
+            "H": 0,
+            "M": 0,
+            "W": 0,
+            "F": 0
+          }
+        },
+        "outside": 0,
+        "at_first_baseline_loss": {
+          "target": "C",
+          "rate": "C"
+        }
+      }
+    },
+    "columns": [
+      "prior angle",
+      "prior rate",
+      "next angle",
+      "target",
+      "baseline",
+      "previous correction",
+      "speed cap",
+      "measured impulse fraction",
+      "prior nearest margin if crossing",
+      "best outward request at one slew if crossing",
+      "best outward request under cap if crossing"
+    ],
+    "labels": {
+      "C": "correct absence",
+      "O": "outside at start",
+      "H": "hit",
+      "W": "wrong side",
+      "M": "miss",
+      "F": "false alarm"
+    },
+    "codes": [
+      "prior",
+      "actual",
+      "target prediction",
+      "rate prediction"
+    ],
+    "side": {
+      "-1": "low",
+      "0": "inside or equal",
+      "1": "high"
+    },
+    "digest": "214caffb0e632c6f7330fdeab877c7c3cdcff6191e8bea584a4d253b4f54c7b5",
+    "detectors": {
+      "rate": {
+        "conditions": [
+          {
+            "host": "godot_jolt_0_",
+            "hit": true,
+            "no_false_alarm": true,
+            "can_request": false
+          },
+          {
+            "host": "godot_jolt_metered_0_",
+            "hit": true,
+            "no_false_alarm": true,
+            "can_request": false
+          }
+        ],
+        "supported": false
+      },
+      "target": {
+        "conditions": [
+          {
+            "host": "godot_jolt_0_",
+            "hit": true,
+            "no_false_alarm": true,
+            "can_request": false
+          },
+          {
+            "host": "godot_jolt_metered_0_",
+            "hit": true,
+            "no_false_alarm": true,
+            "can_request": false
+          }
+        ],
+        "supported": false
+      }
+    },
+    "local_response": false,
+    "worlds": 0,
+    "solver_steps": 0
+  },
+  "status": "warning_observed_but_immediate_stop_out_of_reach",
+  "interpretation": "At the first baseline crossing in each build, both fixed projections warned one frame ahead. Each baseline also had one false alarm from issued velocity and four from observed rate. Neither rule flagged the two paired profile histories incorrectly. Holding that baseline and its preceding correction fixed, the least outward canonical velocity allowed by one slew remained positive. The absolute correction bound alone permits a non-outward request. No counterfactual physical response is established.",
+  "next_gate": "Consider an earlier coordinated change with a prospectively fixed lookahead and protected references. Do not infer a successful physical response from a projected request."
+}

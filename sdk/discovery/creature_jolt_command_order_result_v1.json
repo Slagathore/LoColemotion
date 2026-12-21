@@ -1,0 +1,871 @@
+{
+  "schema_version": "locolemotion_creature_jolt_command_order_result_v1",
+  "source_commit": "baf61d06a13c47e3340b9d3e3dff1303ef46fa72",
+  "component": {
+    "path": "sdk/discovery/creature_comparison_component_v13.json",
+    "sha256": "8055044a1624e050af67aac0352968b4e9754102ecf5688c91a01f2e6fc91181",
+    "byte_length": 456600
+  },
+  "date": "2026-12-21",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "3e",
+    "authority_mode": "archive_only",
+    "question_class": "finite decision"
+  },
+  "retained_in": "SporeSpore_Evidence",
+  "question": "Is the first difference in the combined Jolt command stamp visible in the actual motor targets? On paired fresh starts, what differs first among recorded motion, observed state, provider inputs, corrections, canonical velocities, host velocities, binary32 commands and parameters?",
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "training_data_authority": false,
+  "physical_acceptance_authority": false,
+  "release_authority": false,
+  "automatic_adoption": false,
+  "equivalence_authority": false,
+  "challenge_execution_authority": false,
+  "model_trained": false,
+  "all_attempts_retained": true,
+  "design": {
+    "schema_version": "locolemotion_jolt_command_order_design_v1",
+    "ledger_scope": {
+      "subsystem": "discovery",
+      "engine_scope": "3e",
+      "authority_mode": "archive_only",
+      "question_class": "finite decision"
+    },
+    "step": "refine",
+    "why": "On the pilot all four complete command records disagreed at zero. The joint parameter histories did not. Separate the confirmed record difference into provenance, feedback and actuator content on exactly the existing pairs.",
+    "question": "Is the first difference in the combined Jolt command stamp visible in the actual motor targets? On paired fresh starts, what differs first among recorded motion, observed state, provider inputs, corrections, canonical velocities, host velocities, binary32 commands and parameters?",
+    "comparison": "Keep the official hash and all reported first events. Inspect the complete case and also remove only the two request identity fields (request_id, request_sha256) and one provider_response_sha256 from the resolution for comparison. Separately compare request payload minus request_id and returned payload minus request_id and request_sha256. Do not strip any state, command, memory, time, limit, seed, diagnostic or other field. Recompute baseline, proposed, applied, canonical and mapped targets and every emitted word including zero signs. Include every differing resolution field at tick zero.",
+    "split": "All four stock versus metered matches in both pilot and full v1. Pair by the declared two exposed bodies and two profiles only. Treat roles separately. Do not substitute the pilot for replication. No other cases, holdouts or fitting.",
+    "controls": "Require the independent grade, source, plan and pin for both attempts. Bind every consumed ledger and reply. Reject changed identity, host, attempt, tick, request key, resolution binding, actuator order, expiry, ceiling, sign, NaN, target, reply word, role, gap or digest. Include isolated changes to identity fields, memory, feedback and velocity and signed-zero and rounding collisions.",
+    "budget": "Four 33-row pairs and four 1440-row pairs. At most one read per method of 16 control ledgers and 11784 replayed command records, two methods, with no engine or solver or timing claim. Preserve the source packets and both reconstructions.",
+    "rule": "Report earliest differing tick and count for each channel, and first changed motor for numerical channels. A provenance-only tick-zero command difference requires the full command hashes to differ at zero, all residual and input payloads equal at zero, and no change in exact targets, controls, limits or words at zero. Otherwise report the remaining difference. Report first state change strictly before, tied with, or after the first binary32 difference using frame tick versus issue tick. An issue at t acts after frame t. Report missing differences. Keep the original dispositions even for exact agreement.",
+    "stop": "Stop on any binding failure, original stamp discrepancy, wrong cardinality, refusal test failure or disagreement between readers. Keep all refusals. Distinct observed states with the same motor-word prefix do not identify the cause. No effort transfer, cross-build substitution, eligibility change, causal, equivalence or real-time claim.",
+    "scope": "A complete retained stream with a failed joint, screen or delivery gate remains suitable for retrospective fault localization. Preserve the owner decision including all delivery vetoes. No dependent launch is authorized by this analysis.",
+    "parents": [
+      [
+        "sdk2-jolt-effort-route-v1-verification-71a212b52402409c9c0609561bdf069b",
+        "33bb80d51874d3ccdc4d4fe42cb5c0b9cbba3af1c20746ffb2ddffe8b5856bb8"
+      ],
+      [
+        "sdk2-jolt-effort-v1-verification-956bfcf1ca8d45cc8c202735812d5afa",
+        "2ac5a9d9c3f90a2076d11f8322736631830f5a7a76059e8063a3a322a590f894"
+      ],
+      [
+        "sdk2-jolt-effort-route-v1",
+        "05e6a704034f8809c976a15a6828fa8bb6c09ed614916a478331a86a005546e8"
+      ],
+      [
+        "sdk2-jolt-effort-v1",
+        "f94b900f229a858e75690439e4584ed24a646c4e2cf3770ec59edd7881539c3b"
+      ]
+    ],
+    "source_plan": [
+      "creature_jolt_effort_v1.json",
+      "c24277ab251b4b513e86c7f798f9d2f89089b44a07ed434f5f95ef8b821031ea"
+    ],
+    "cohort": [
+      "0_baseline",
+      "0_joint_population_27",
+      "2_baseline",
+      "2_joint_population_27"
+    ],
+    "world_build_count": 0,
+    "solver_steps": 0,
+    "training_data_authority": false,
+    "physical_acceptance_authority": false,
+    "release_authority": false,
+    "challenge_execution_authority": false,
+    "source": "baf61d06a13c47e3340b9d3e3dff1303ef46fa72",
+    "component": "8055044a1624e050af67aac0352968b4e9754102ecf5688c91a01f2e6fc91181"
+  },
+  "retained": [
+    {
+      "archive_relative_path": "sdk2-jolt-command-order-declaration-verification-53d0195d53e94deab0d6a07776ba0e43",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "89f5864722233961db787658188dad7d73a1065cb1cdadefd40a93ba773fed6d",
+        "byte_length": 1457
+      },
+      "invocation": {
+        "byte_length": 11375,
+        "path": "invocation.json",
+        "sha256": "db321181beea5d0a8861f85b286c9fcd33393c64e532eb2bcd4c9fb07312c4ea"
+      },
+      "stdout": {
+        "byte_length": 4502,
+        "path": "stdout.log",
+        "sha256": "d0eadde3d7e154b43a347f8738dadc8941241fe1326f700e87396c0684df5c46"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "wall_s": 0.5079168999945978,
+      "source_commit": "baf61d06a13c47e3340b9d3e3dff1303ef46fa72",
+      "ok": true,
+      "exit_code": 0
+    },
+    {
+      "archive_relative_path": "sdk2-jolt-command-order-a-test-verification-bf5402c6b8a4434083b51791d41ec14f",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "7c61a142650d24a69af492f4152cba84a17a6a52991872f44b2a0cb7bc738591",
+        "byte_length": 1129
+      },
+      "invocation": {
+        "byte_length": 15700,
+        "path": "invocation.json",
+        "sha256": "3eb84f69bb56352935bca1acc8a881be9f0016a40910917aeca0f6af87830079"
+      },
+      "stdout": {
+        "byte_length": 30,
+        "path": "stdout.log",
+        "sha256": "4852ebc37afc865d82c2defeaf862ddfb42a41adee6841b66ddc7ae905bee090"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "wall_s": 0.45807009999407455,
+      "source_commit": "baf61d06a13c47e3340b9d3e3dff1303ef46fa72",
+      "ok": true,
+      "exit_code": 0
+    },
+    {
+      "archive_relative_path": "sdk2-jolt-command-order-b-test-verification-ab61398cdaa2482eb255ae4672311cd6",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "6291df8b44ed1c289de325516ded3bfa9d08dbd126f5db106c17f81a383946a3",
+        "byte_length": 1129
+      },
+      "invocation": {
+        "byte_length": 16836,
+        "path": "invocation.json",
+        "sha256": "581677db5e18d9499ba12dcf0d7616b8c0b2f40a74721fcd89de2506344f2fbc"
+      },
+      "stdout": {
+        "byte_length": 30,
+        "path": "stdout.log",
+        "sha256": "4852ebc37afc865d82c2defeaf862ddfb42a41adee6841b66ddc7ae905bee090"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "wall_s": 0.47258359999977984,
+      "source_commit": "baf61d06a13c47e3340b9d3e3dff1303ef46fa72",
+      "ok": true,
+      "exit_code": 0
+    },
+    {
+      "archive_relative_path": "sdk2-jolt-command-order-a-read-verification-6e2a697d867f4eb9b78034129cd1f877",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "c0ec75cb253ae12d26841bb093f6da8ec98550536c2ab43b29c268bc28350eeb",
+        "byte_length": 1765
+      },
+      "invocation": {
+        "byte_length": 2953,
+        "path": "invocation.json",
+        "sha256": "1fa5e68a077ab2f0ee3d1103699c4830108a2df1c2cf2737f28faf2b96c05394"
+      },
+      "stdout": {
+        "byte_length": 14147,
+        "path": "stdout.log",
+        "sha256": "70203bac217a2c16f9aa01b4347ad961d15f2ceb009382f99f1f22f039ec2aac"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "wall_s": 59.17833460000111,
+      "source_commit": "baf61d06a13c47e3340b9d3e3dff1303ef46fa72",
+      "ok": true,
+      "exit_code": 0
+    },
+    {
+      "archive_relative_path": "sdk2-jolt-command-order-b-read-verification-063a2e5524c94119817c99bdee30f5fa",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "25b6c4614fd8bba6182385c179020b7dd9b0d99cac768b47a7081dfae58bea09",
+        "byte_length": 1765
+      },
+      "invocation": {
+        "byte_length": 2953,
+        "path": "invocation.json",
+        "sha256": "40b8a467a68a95ff5f5b556faee9956378cc6f23cd1fa1722034749f7a4afa16"
+      },
+      "stdout": {
+        "byte_length": 14147,
+        "path": "stdout.log",
+        "sha256": "70203bac217a2c16f9aa01b4347ad961d15f2ceb009382f99f1f22f039ec2aac"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "wall_s": 65.71492840000428,
+      "source_commit": "baf61d06a13c47e3340b9d3e3dff1303ef46fa72",
+      "ok": true,
+      "exit_code": 0
+    },
+    {
+      "archive_relative_path": "sdk2-jolt-command-order-matched-verification-486b2f1b62ba404bb174fd44925e5b27",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "fabad676be298f48cedc887b2cb08151d0ba67b0ab1a662c5f24d46bb7816bc4",
+        "byte_length": 1434
+      },
+      "invocation": {
+        "byte_length": 4187,
+        "path": "invocation.json",
+        "sha256": "d4bb7bd74034686db6c9efed551c15b7057e52681ecd4d1c3af81ddaee16a5a3"
+      },
+      "stdout": {
+        "byte_length": 14337,
+        "path": "stdout.log",
+        "sha256": "d42b576d937ac5d2e4b2b91241adf7b53d9a93cc15d445d00ec280983222c052"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "wall_s": 0.6442758999910438,
+      "source_commit": "baf61d06a13c47e3340b9d3e3dff1303ef46fa72",
+      "ok": true,
+      "exit_code": 0
+    }
+  ],
+  "summary": {
+    "matched": true,
+    "tests": 144,
+    "records": 11784,
+    "provenance_only_at_zero": 8,
+    "first_order": {
+      "neither": 3,
+      "motion_only": 5
+    },
+    "rows": [
+      {
+        "different": {
+          "command": 33,
+          "request": 0,
+          "response": 0,
+          "resolution": 0,
+          "observed": 0,
+          "limits": 0,
+          "baseline": 0,
+          "proposal": 0,
+          "applied": 0,
+          "canonical": 0,
+          "targets": 0,
+          "words": 0
+        },
+        "first": {
+          "command": {
+            "tick": 0,
+            "stock": "d01cd6c8c060e67a8e5f0a57beaa89b4f5704233568b1a2f9af8c316a7dc46d0",
+            "instrumented": "a22189712298d025712f803b6bd49dd184a2b80feb4898b8f173d2b82dfc55ff"
+          },
+          "request": null,
+          "response": null,
+          "resolution": null,
+          "observed": null,
+          "limits": null,
+          "baseline": null,
+          "proposal": null,
+          "applied": null,
+          "canonical": null,
+          "targets": null,
+          "words": null
+        },
+        "first_motor": {
+          "baseline": null,
+          "proposal": null,
+          "applied": null,
+          "canonical": null,
+          "targets": null,
+          "words": null
+        },
+        "fields_zero": [
+          "request_id",
+          "request_sha256"
+        ],
+        "changed_zero": [
+          "command"
+        ],
+        "identity_only": true,
+        "motion_against_words": "neither",
+        "motion": null,
+        "parameter": null,
+        "contact": null,
+        "case": "0_baseline",
+        "n": 33
+      },
+      {
+        "different": {
+          "command": 33,
+          "request": 10,
+          "response": 1,
+          "resolution": 9,
+          "observed": 1,
+          "limits": 0,
+          "baseline": 1,
+          "proposal": 1,
+          "applied": 9,
+          "canonical": 5,
+          "targets": 5,
+          "words": 0
+        },
+        "first": {
+          "command": {
+            "tick": 0,
+            "stock": "a546b404ecc9b6ed0a850931832f240f0f203723278fe3989780be72ea9f28fc",
+            "instrumented": "caae9c875b3d99c6f14cc3b6f39f71b042ffb6ab81f34e98a1fe396bff114729"
+          },
+          "request": {
+            "tick": 12,
+            "stock": "6278059df1dc83079a0e8d0e495b44c0c7b8c5f078a4aac83aa809838d9637e7",
+            "instrumented": "19b96a64f5dbcfca3c72a97b599edf22ab60dd1bd85873976bee8632e1c2e046"
+          },
+          "response": {
+            "tick": 12,
+            "stock": "2ebc866e7e3f2d1a59c355e762e0fa25a8e7f64533efce272de7722283d05622",
+            "instrumented": "61f658429d02da7687541e72d5024e4a51290643d6a811b2906288467a6c9100"
+          },
+          "resolution": {
+            "tick": 12,
+            "stock": "bf10b9b750bbf31e1d144fe4309a7fdd576ddd3e10daea6e7fb4eabade9872d0",
+            "instrumented": "82666cd3d723fb68b9f0bf4cc123f51af4e452156606836ec7dfdaeeb5d0eb87"
+          },
+          "observed": {
+            "tick": 12,
+            "stock": "9f058c557d72b6af72cc9ce8e8f9e95d1f220113059ba78daf768ad0fa5370f4",
+            "instrumented": "a96c3b22748dd9fd26dedcb9a5f44e95ea63d0a6c35b0627f173237de8878d45"
+          },
+          "limits": null,
+          "baseline": {
+            "tick": 12,
+            "stock": "7e68174b50b450070a05c54f0d4ef21cc3bfd1f4d067d24a7a83c663615b0b6e",
+            "instrumented": "f99aed0065d3f21beef35866727f74a4354924a13892709b65fcb804cffb88ed"
+          },
+          "proposal": {
+            "tick": 12,
+            "stock": "dfb3d82fcb9514082e8d407af688da0393609cc72f7f1ce8a59ccd2fb6d70a4c",
+            "instrumented": "1ab6f93d6001320ad7fabbe2f6bec26e43bec68f5c2226b5a9fb1f1aca413d56"
+          },
+          "applied": {
+            "tick": 12,
+            "stock": "7a6771e97bf0b8acb99f62be64af1dfd2ef28a1b1dc18c8f2d965f6542304d17",
+            "instrumented": "13b3ddd17692b8214d189a216604c45fda24744281e32181226477d8a31942da"
+          },
+          "canonical": {
+            "tick": 12,
+            "stock": "2ca167fb62c8cbe8eba436a98adb5f69a0d3b88dc71812ab374e976eb0d546b1",
+            "instrumented": "1a996c3c94bc0cb5d15112e97e7b62db3a0399898793998d1c5e5b9bc54e94e1"
+          },
+          "targets": {
+            "tick": 12,
+            "stock": "e17921648322d23f899f5e866948be215b1fed92ffb53c291dab1e4765a49967",
+            "instrumented": "e8f31d3a651acc4afa6e0c810519644c45fd47800d35ca74b3a2c4e8c7735a69"
+          },
+          "words": null
+        },
+        "first_motor": {
+          "baseline": 2,
+          "proposal": 2,
+          "applied": 2,
+          "canonical": 2,
+          "targets": 2,
+          "words": null
+        },
+        "fields_zero": [
+          "provider_response_sha256",
+          "request_id",
+          "request_sha256"
+        ],
+        "changed_zero": [
+          "command"
+        ],
+        "identity_only": true,
+        "motion_against_words": "motion_only",
+        "motion": 12,
+        "parameter": null,
+        "contact": null,
+        "case": "0_joint_population_27",
+        "n": 33
+      },
+      {
+        "different": {
+          "command": 33,
+          "request": 0,
+          "response": 0,
+          "resolution": 0,
+          "observed": 0,
+          "limits": 0,
+          "baseline": 0,
+          "proposal": 0,
+          "applied": 0,
+          "canonical": 0,
+          "targets": 0,
+          "words": 0
+        },
+        "first": {
+          "command": {
+            "tick": 0,
+            "stock": "1c61842c52f684ae3fc29dd2336777e53becc2915e8f75961a6f3fd6f9e1d217",
+            "instrumented": "57e9ac5ed342c3aeed22bf349831486248127707b60039d93a688d0d95f7f58c"
+          },
+          "request": null,
+          "response": null,
+          "resolution": null,
+          "observed": null,
+          "limits": null,
+          "baseline": null,
+          "proposal": null,
+          "applied": null,
+          "canonical": null,
+          "targets": null,
+          "words": null
+        },
+        "first_motor": {
+          "baseline": null,
+          "proposal": null,
+          "applied": null,
+          "canonical": null,
+          "targets": null,
+          "words": null
+        },
+        "fields_zero": [
+          "request_id",
+          "request_sha256"
+        ],
+        "changed_zero": [
+          "command"
+        ],
+        "identity_only": true,
+        "motion_against_words": "neither",
+        "motion": null,
+        "parameter": null,
+        "contact": null,
+        "case": "2_baseline",
+        "n": 33
+      },
+      {
+        "different": {
+          "command": 33,
+          "request": 0,
+          "response": 0,
+          "resolution": 0,
+          "observed": 0,
+          "limits": 0,
+          "baseline": 0,
+          "proposal": 0,
+          "applied": 0,
+          "canonical": 0,
+          "targets": 0,
+          "words": 0
+        },
+        "first": {
+          "command": {
+            "tick": 0,
+            "stock": "f553baea9e82a38da0e3eb9738166863bad0a3d0217a4d3624e57fce1fd92c39",
+            "instrumented": "879038c4537dd636f6d3743a11a911ceb40d48411b87e10fcdd39e6320406ef8"
+          },
+          "request": null,
+          "response": null,
+          "resolution": null,
+          "observed": null,
+          "limits": null,
+          "baseline": null,
+          "proposal": null,
+          "applied": null,
+          "canonical": null,
+          "targets": null,
+          "words": null
+        },
+        "first_motor": {
+          "baseline": null,
+          "proposal": null,
+          "applied": null,
+          "canonical": null,
+          "targets": null,
+          "words": null
+        },
+        "fields_zero": [
+          "provider_response_sha256",
+          "request_id",
+          "request_sha256"
+        ],
+        "changed_zero": [
+          "command"
+        ],
+        "identity_only": true,
+        "motion_against_words": "neither",
+        "motion": null,
+        "parameter": null,
+        "contact": null,
+        "case": "2_joint_population_27",
+        "n": 33
+      },
+      {
+        "different": {
+          "command": 1440,
+          "request": 27,
+          "response": 0,
+          "resolution": 22,
+          "observed": 27,
+          "limits": 0,
+          "baseline": 22,
+          "proposal": 0,
+          "applied": 0,
+          "canonical": 22,
+          "targets": 22,
+          "words": 0
+        },
+        "first": {
+          "command": {
+            "tick": 0,
+            "stock": "d01cd6c8c060e67a8e5f0a57beaa89b4f5704233568b1a2f9af8c316a7dc46d0",
+            "instrumented": "a22189712298d025712f803b6bd49dd184a2b80feb4898b8f173d2b82dfc55ff"
+          },
+          "request": {
+            "tick": 79,
+            "stock": "3e94e91589d6832d91a1ac3f1604fdad70b141042e1b8a1e6062aaa2b6e3f264",
+            "instrumented": "96f4037188a23086dc3b1437eb0b4548c94a1d9629e8e7c09b0bb8b67d2e3d5e"
+          },
+          "response": null,
+          "resolution": {
+            "tick": 79,
+            "stock": "a643a0c034cce66d9241a16f7da97fa88bdf8c92cea6362bdfc4ac992ee23f23",
+            "instrumented": "e95b5662af8fe27431d7c4176c5f54c6025861c09220270098c8963ed2b3270e"
+          },
+          "observed": {
+            "tick": 79,
+            "stock": "70490d5278d026e507a1a20452f2d1059bcacd30be6e8025b0556a8abe845f3a",
+            "instrumented": "67e3b63a38917fc24a5122abd0fe144bf458427c3024c344590d558620e1416d"
+          },
+          "limits": null,
+          "baseline": {
+            "tick": 79,
+            "stock": "3ebb72bd0a114244c2a184c296863f5fefe44a356e1ada538ab0b42f32b16e2b",
+            "instrumented": "da37b4f88f7ef11ec50811db40acb1c6223bf491f72d4b6ccc11c2ab446295a6"
+          },
+          "proposal": null,
+          "applied": null,
+          "canonical": {
+            "tick": 79,
+            "stock": "3ebb72bd0a114244c2a184c296863f5fefe44a356e1ada538ab0b42f32b16e2b",
+            "instrumented": "da37b4f88f7ef11ec50811db40acb1c6223bf491f72d4b6ccc11c2ab446295a6"
+          },
+          "targets": {
+            "tick": 79,
+            "stock": "02d5e29aae8fa89d470ac2cb33de9bfd2a54a7e35d677d41a70128dbac347a2a",
+            "instrumented": "57301d88ae3a3e8766a20395c6cf2da42266cef2fba8122529cd8ef0d2d2b5a2"
+          },
+          "words": null
+        },
+        "first_motor": {
+          "baseline": 4,
+          "proposal": null,
+          "applied": null,
+          "canonical": 4,
+          "targets": 4,
+          "words": null
+        },
+        "fields_zero": [
+          "request_id",
+          "request_sha256"
+        ],
+        "changed_zero": [
+          "command"
+        ],
+        "identity_only": true,
+        "motion_against_words": "motion_only",
+        "motion": 79,
+        "parameter": null,
+        "contact": null,
+        "case": "0_baseline",
+        "n": 1440
+      },
+      {
+        "different": {
+          "command": 1440,
+          "request": 50,
+          "response": 21,
+          "resolution": 34,
+          "observed": 22,
+          "limits": 0,
+          "baseline": 21,
+          "proposal": 21,
+          "applied": 29,
+          "canonical": 30,
+          "targets": 30,
+          "words": 0
+        },
+        "first": {
+          "command": {
+            "tick": 0,
+            "stock": "a546b404ecc9b6ed0a850931832f240f0f203723278fe3989780be72ea9f28fc",
+            "instrumented": "caae9c875b3d99c6f14cc3b6f39f71b042ffb6ab81f34e98a1fe396bff114729"
+          },
+          "request": {
+            "tick": 12,
+            "stock": "6278059df1dc83079a0e8d0e495b44c0c7b8c5f078a4aac83aa809838d9637e7",
+            "instrumented": "19b96a64f5dbcfca3c72a97b599edf22ab60dd1bd85873976bee8632e1c2e046"
+          },
+          "response": {
+            "tick": 12,
+            "stock": "2ebc866e7e3f2d1a59c355e762e0fa25a8e7f64533efce272de7722283d05622",
+            "instrumented": "61f658429d02da7687541e72d5024e4a51290643d6a811b2906288467a6c9100"
+          },
+          "resolution": {
+            "tick": 12,
+            "stock": "bf10b9b750bbf31e1d144fe4309a7fdd576ddd3e10daea6e7fb4eabade9872d0",
+            "instrumented": "82666cd3d723fb68b9f0bf4cc123f51af4e452156606836ec7dfdaeeb5d0eb87"
+          },
+          "observed": {
+            "tick": 12,
+            "stock": "9f058c557d72b6af72cc9ce8e8f9e95d1f220113059ba78daf768ad0fa5370f4",
+            "instrumented": "a96c3b22748dd9fd26dedcb9a5f44e95ea63d0a6c35b0627f173237de8878d45"
+          },
+          "limits": null,
+          "baseline": {
+            "tick": 12,
+            "stock": "7e68174b50b450070a05c54f0d4ef21cc3bfd1f4d067d24a7a83c663615b0b6e",
+            "instrumented": "f99aed0065d3f21beef35866727f74a4354924a13892709b65fcb804cffb88ed"
+          },
+          "proposal": {
+            "tick": 12,
+            "stock": "dfb3d82fcb9514082e8d407af688da0393609cc72f7f1ce8a59ccd2fb6d70a4c",
+            "instrumented": "1ab6f93d6001320ad7fabbe2f6bec26e43bec68f5c2226b5a9fb1f1aca413d56"
+          },
+          "applied": {
+            "tick": 12,
+            "stock": "7a6771e97bf0b8acb99f62be64af1dfd2ef28a1b1dc18c8f2d965f6542304d17",
+            "instrumented": "13b3ddd17692b8214d189a216604c45fda24744281e32181226477d8a31942da"
+          },
+          "canonical": {
+            "tick": 12,
+            "stock": "2ca167fb62c8cbe8eba436a98adb5f69a0d3b88dc71812ab374e976eb0d546b1",
+            "instrumented": "1a996c3c94bc0cb5d15112e97e7b62db3a0399898793998d1c5e5b9bc54e94e1"
+          },
+          "targets": {
+            "tick": 12,
+            "stock": "e17921648322d23f899f5e866948be215b1fed92ffb53c291dab1e4765a49967",
+            "instrumented": "e8f31d3a651acc4afa6e0c810519644c45fd47800d35ca74b3a2c4e8c7735a69"
+          },
+          "words": null
+        },
+        "first_motor": {
+          "baseline": 2,
+          "proposal": 2,
+          "applied": 2,
+          "canonical": 2,
+          "targets": 2,
+          "words": null
+        },
+        "fields_zero": [
+          "provider_response_sha256",
+          "request_id",
+          "request_sha256"
+        ],
+        "changed_zero": [
+          "command"
+        ],
+        "identity_only": true,
+        "motion_against_words": "motion_only",
+        "motion": 12,
+        "parameter": null,
+        "contact": null,
+        "case": "0_joint_population_27",
+        "n": 1440
+      },
+      {
+        "different": {
+          "command": 1440,
+          "request": 21,
+          "response": 0,
+          "resolution": 16,
+          "observed": 21,
+          "limits": 0,
+          "baseline": 16,
+          "proposal": 0,
+          "applied": 0,
+          "canonical": 16,
+          "targets": 16,
+          "words": 0
+        },
+        "first": {
+          "command": {
+            "tick": 0,
+            "stock": "1c61842c52f684ae3fc29dd2336777e53becc2915e8f75961a6f3fd6f9e1d217",
+            "instrumented": "57e9ac5ed342c3aeed22bf349831486248127707b60039d93a688d0d95f7f58c"
+          },
+          "request": {
+            "tick": 41,
+            "stock": "e90211431d0e6d036b4e6ca9d21c7eff48d696183bd65180b1198a181bc95ad3",
+            "instrumented": "a64394bbbe47f062b9561ed2fa06fd3eb1fa53fe61561501da25467bcd9de85e"
+          },
+          "response": null,
+          "resolution": {
+            "tick": 41,
+            "stock": "0da07577ba1c433af9723a3c90bb1ff8d9619b1645333d057e1a7624bf177818",
+            "instrumented": "844d7e3419633efe57026f074b72db235004074b65f51b43d44a8c33b929fdd2"
+          },
+          "observed": {
+            "tick": 41,
+            "stock": "bbb90dafa84e776a4388c178ef3212523679a2c2150d24c88c123c5eb7590ca6",
+            "instrumented": "561d576b7088fc32e2d1850c5201258c4a2bb9d01d92290fc8096addf7c01d07"
+          },
+          "limits": null,
+          "baseline": {
+            "tick": 41,
+            "stock": "faefbe4fcfecb89282a0e59d7d183c0499ceec2bf83a5dfe81a3499feff3cbe0",
+            "instrumented": "49e7d95fa9577ff6abf6fcb08ebe0de22c97816dba2f06cbf145aefccee26a95"
+          },
+          "proposal": null,
+          "applied": null,
+          "canonical": {
+            "tick": 41,
+            "stock": "faefbe4fcfecb89282a0e59d7d183c0499ceec2bf83a5dfe81a3499feff3cbe0",
+            "instrumented": "49e7d95fa9577ff6abf6fcb08ebe0de22c97816dba2f06cbf145aefccee26a95"
+          },
+          "targets": {
+            "tick": 41,
+            "stock": "a30aea061c78cd36f7f6bea85b7b70fc7be60d3de4ab5eef4c2810a43b61d35b",
+            "instrumented": "efd164038665ef2df6b40e6b23de9dd4cc857dd1f26889caa0c3585950d090a0"
+          },
+          "words": null
+        },
+        "first_motor": {
+          "baseline": 5,
+          "proposal": null,
+          "applied": null,
+          "canonical": 5,
+          "targets": 5,
+          "words": null
+        },
+        "fields_zero": [
+          "request_id",
+          "request_sha256"
+        ],
+        "changed_zero": [
+          "command"
+        ],
+        "identity_only": true,
+        "motion_against_words": "motion_only",
+        "motion": 41,
+        "parameter": null,
+        "contact": null,
+        "case": "2_baseline",
+        "n": 1440
+      },
+      {
+        "different": {
+          "command": 1440,
+          "request": 38,
+          "response": 19,
+          "resolution": 19,
+          "observed": 22,
+          "limits": 0,
+          "baseline": 19,
+          "proposal": 19,
+          "applied": 16,
+          "canonical": 19,
+          "targets": 19,
+          "words": 0
+        },
+        "first": {
+          "command": {
+            "tick": 0,
+            "stock": "f553baea9e82a38da0e3eb9738166863bad0a3d0217a4d3624e57fce1fd92c39",
+            "instrumented": "879038c4537dd636f6d3743a11a911ceb40d48411b87e10fcdd39e6320406ef8"
+          },
+          "request": {
+            "tick": 103,
+            "stock": "b938497daec4d6d48c964f4e27b56ae5e43e2e4aa4b343998b07d22f8821ad8a",
+            "instrumented": "73efad2f2bab61a39d5d360423d849141e4abee2cf6dac67d78c54569600046d"
+          },
+          "response": {
+            "tick": 103,
+            "stock": "6fa33e29fa81058270bb086a267ef754b746abd71689d7c8e50d008f4d0ddfb1",
+            "instrumented": "fbb831b8f0804fe5e340d0889925326fbd00dda16af0b02e09e0d444d2569122"
+          },
+          "resolution": {
+            "tick": 103,
+            "stock": "d179f83a99ea5984e1675abb80891a27293d79731ec11e50989706ede3abfd15",
+            "instrumented": "f38b7266327aa4c54b2d515ceadc48d58f9ead971eff906aaf8f3a81c32247f6"
+          },
+          "observed": {
+            "tick": 103,
+            "stock": "996491b2ba34d3b5e730965b4fd349aef8305e990518fcd4536a84d8b900993e",
+            "instrumented": "b5dc9c940c1c19a3238db5e6dc7fbeffb99f834907c94b710ccd7cc6bcf5d56e"
+          },
+          "limits": null,
+          "baseline": {
+            "tick": 103,
+            "stock": "9c933f47a69a77be7558747f8b0d25656e5ac463bd3ef4ff2a4886519b8541f0",
+            "instrumented": "da724b5fbd11d24c59fc0faa43ae6114e45ac8bf7d12fbc2fae3a82e0e2d474f"
+          },
+          "proposal": {
+            "tick": 103,
+            "stock": "b8bd58cfdd57a6fe65400d295efd384f6e321e24ec6628b029fcadf71afbf205",
+            "instrumented": "d894b81f25977137ed0ab43fd10811c9db88aedf95c9c9e9de049c96e55d9935"
+          },
+          "applied": {
+            "tick": 200,
+            "stock": "c2c4bff529957ef67a35ed108b2366d9d6e0d7ee0fd12319126939c51e1c6c5b",
+            "instrumented": "f25dc0c12b0c4965d5135cf0629720f4d1b1d29caee11fc659edbbb778bfb71a"
+          },
+          "canonical": {
+            "tick": 103,
+            "stock": "fe762ef32abcf39342bccccebfc3e74e5ee5e7cb7a8f1a4a137adce4ef4df66e",
+            "instrumented": "6f793e76589d87d137552347b454821fd7f5d5d5dd209177104af26bf9a196fa"
+          },
+          "targets": {
+            "tick": 103,
+            "stock": "7e17fc8dc2658c7851433b43171ea93a8b9cf028161c040a08851e35d53249de",
+            "instrumented": "c635eac7e01178898eb5d57bf65ece873832a8296e4a0ba86e8bd388adc2d24a"
+          },
+          "words": null
+        },
+        "first_motor": {
+          "baseline": 2,
+          "proposal": 2,
+          "applied": 2,
+          "canonical": 2,
+          "targets": 2,
+          "words": null
+        },
+        "fields_zero": [
+          "provider_response_sha256",
+          "request_id",
+          "request_sha256"
+        ],
+        "changed_zero": [
+          "command"
+        ],
+        "identity_only": true,
+        "motion_against_words": "motion_only",
+        "motion": 103,
+        "parameter": null,
+        "contact": null,
+        "case": "2_joint_population_27",
+        "n": 1440
+      }
+    ],
+    "digest": "66a110815543515b1d256a4422765fefe9f75511730c70f13f7f01c04cffd137"
+  },
+  "status": "provenance_differs_at_zero_and_later_motion_separates",
+  "interpretation": "All eight paired command stamps first differ in provenance. Full precision values later separate in five pairs, alongside changed measured motion. The supplied binary32 targets and parameter histories agree throughout every pair. Three short pairs show no change in measured motion. These comparisons do not establish instrumentation neutrality or equality of solver states. The stock build still has no isolated effort measurement.",
+  "next_gate": "Keep the builds distinct. Check when the original body 0 knee crossing becomes observable and whether a one-decision response is possible under the declared limits."
+}

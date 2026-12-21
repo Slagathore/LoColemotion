@@ -1,0 +1,260 @@
+{
+  "schema_version": "locolemotion_creature_cpu_replay_width_result_v1",
+  "source_commit": "baf61d06a13c47e3340b9d3e3dff1303ef46fa72",
+  "component": {
+    "path": "sdk/discovery/creature_comparison_component_v13.json",
+    "sha256": "8055044a1624e050af67aac0352968b4e9754102ecf5688c91a01f2e6fc91181",
+    "byte_length": 456600
+  },
+  "date": "2026-12-21",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "mujoco_cpu",
+    "authority_mode": "archive_only",
+    "question_class": "development"
+  },
+  "retained_in": "SporeSpore_Evidence",
+  "question": "Does moving from two to four contained CPU readers save at least one fifth in both orders while preserving all bytes and the complete schedule?",
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "training_data_authority": false,
+  "physical_acceptance_authority": false,
+  "release_authority": false,
+  "automatic_adoption": false,
+  "equivalence_authority": false,
+  "challenge_execution_authority": false,
+  "model_trained": false,
+  "all_attempts_retained": true,
+  "design": {
+    "schema_version": "locolemotion_archive_reader_width_design_v1",
+    "ledger_scope": {
+      "subsystem": "discovery",
+      "engine_scope": "mujoco_cpu",
+      "authority_mode": "archive_only",
+      "question_class": "development"
+    },
+    "step": "refine",
+    "why": "The original two-part CPU replay beat one process by at least 20% in both orders. On the latest full pilot the exact joined result also took 89.797 s against 160.500 s serial. Test whether a different partition width pays for launch and reduction on the same archive.",
+    "question": "Does moving from two to four contained CPU readers save at least one fifth in both orders while preserving all bytes and the complete schedule?",
+    "comparison": "Use the identical 17-role easing pilot, 4,926 controls and 24,630 solved samples. Compare round-robin widths 2, 4, 4, 2 in order. Reopen every input, reconstruct every matched episode once per trial and join in the original order through the same reducer, including all gates in that reducer. Pin runtime, source, program and prior output across trials.",
+    "split": "One fixed exposed development pilot already closed by its independent reader. No world or timestep, no new physical authority and no holdouts. All results stay isolated from candidate selection.",
+    "controls": "Under a single operation lock, give each part a new contained process, exclusive directory and exact invocation. Check coverage, part digests, worker cleanup, source and attempt, assignment order and all final bytes. Test malformed, duplicated, crossed and missing parts, nonfinite measurements, incomplete cleanup, changed role, wrong claim, mixed run, swapped order and count, a missing fraction and a value just short of the time threshold.",
+    "budget": "Four archive trials. At most four simultaneous contained leaves with one math thread each. 600 seconds per leaf and 900 seconds for one entire trial. A new directory per stage. Stop on changed input or first failure and retain all files for every started trial. No replacement timing.",
+    "rule": "Keep part launch, import, ordered reduction, file write and containment cleanup inside the measured duration. Require both paired reductions to be at least 20% using unrounded clocks and identical bytes to the original across all four trials. Independently rebuild joins and arithmetic. Even if met, test the new width in a fresh future pilot with serial agreement before any native main. No change to this freeze or scientific decisions.",
+    "limits": "A timing sample on a fixed archive cannot establish native worker or owner savings. Run order, storage cache and concurrent host load can matter.",
+    "order": [
+      2,
+      4,
+      4,
+      2
+    ],
+    "episodes": 17,
+    "controls_per_run": 4926,
+    "steps_per_run": 24630,
+    "worker": "446b84388f487ed84d94888b81d19e1feea1075e40ad9453f38073dc7a81759d",
+    "owner": "d7d3a9daf6d2bd5e5b235e1360851a6f02ac7a42f7d96a9d57bbddfc2b7b3d85",
+    "reader": "5b96b1f4378c023a3731ece5161337fbb41adf0c138aeb7b76df009a709e5538",
+    "fixtures": "1b50372cea5ffdf171543090fd79ec23068992b170065a6ff0f1113661239523",
+    "images": {
+      "exe": "21bb438c0d4a6f1f164b9a646f6ee000340185e5871180aec06db8d3f07c0082",
+      "QUADRUPED_TEST_CORE": "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99"
+    },
+    "sources": [
+      {
+        "path": "sdk/discovery/creature_cpu_point_replay_result_v1.json",
+        "sha256": "2ff2c8c3bd1379f9b43b689af32c89e40704b04a34523bcc545339ec4fe7d885",
+        "byte_length": 17525
+      },
+      {
+        "path": "sdk/discovery/creature_drive_easing_v1.json",
+        "sha256": "5dd05a0977027052499307981b871fb6f0a80fc921b17f07515df039dee1e9f5",
+        "byte_length": 434611
+      },
+      {
+        "path": "sdk/discovery/creature_drive_history.py",
+        "sha256": "aacecb9169f0747a96125a8f22fc3b8c0b266a65dd9239d8791c89515b061263",
+        "byte_length": 6007
+      },
+      {
+        "path": "sdk/discovery/creature_point_history.py",
+        "sha256": "4fdfd479d1778e0cf11a989775d0c6f67f1fcda6a1070a62beba2e0b31c5b313",
+        "byte_length": 23989
+      },
+      {
+        "path": "sdk/discovery/creature_drive_easing.py",
+        "sha256": "ffd507aaf00a694d5af6c9058e4aedfee7461a24ef0e451269eeae30683ff8bc",
+        "byte_length": 5668
+      },
+      {
+        "path": "sdk/discovery/run_contact_sequence_native_v2.py",
+        "sha256": "d7ea038ebf5031cfbe107b78d856f9ff8903dde73be2c074f23625c0e1cd0ad6",
+        "byte_length": 12151
+      }
+    ],
+    "reference": "sdk2-drive-easing-route-v1",
+    "claim": "7afa61b41a79c55473717943a7ca06f352b73e675d161018da60673b0b939b71",
+    "expected": "1d4532b43c737f3351555201dde0f9c8c2da9b0c6c00fcac21fe1fce0b141ed2",
+    "parents": [
+      [
+        "sdk2-drive-easing-route-v1-verification-6cda62e484f74264b186d05115010629",
+        "8d7f8680f63b53c3437cc1aff28c85aa38fff326f5adf5d5f24f767e64f980b6"
+      ],
+      [
+        "sdk2-drive-easing-route-v1",
+        "d0046dd503438cd77c883ff79a57df317944625010300804ab5195bd4f508275"
+      ],
+      [
+        "sdk2-cpu-point-replay-verification-36c43973e6e043adb9677cb0e797fe56",
+        "cda2b10af4c73fea06a561e0ed96eab1449bfc3a0adaa82cea475fa6257935b4"
+      ]
+    ],
+    "world_build_count": 0,
+    "solver_steps": 0,
+    "training_data_authority": false,
+    "physical_acceptance_authority": false,
+    "release_authority": false,
+    "challenge_execution_authority": false,
+    "source": "baf61d06a13c47e3340b9d3e3dff1303ef46fa72",
+    "component": "8055044a1624e050af67aac0352968b4e9754102ecf5688c91a01f2e6fc91181"
+  },
+  "retained": [
+    {
+      "archive_relative_path": "sdk2-cpu-reader-width-declaration-verification-2ae12b84df6f403183730612e9624fbb",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "2ac9abe267af0921427969e2c08b98610a8e7901bb2b319d64b028a54965234e",
+        "byte_length": 1374
+      },
+      "invocation": {
+        "byte_length": 12855,
+        "path": "invocation.json",
+        "sha256": "be69c983c86de1cfd8d672ef5037357f44f93731d4f826547f22102608499917"
+      },
+      "stdout": {
+        "byte_length": 5063,
+        "path": "stdout.log",
+        "sha256": "22de506f92de7a904de94de9e3cb1ab17171414e67cb65bd50910d234839239e"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "wall_s": 0.5440619000000879,
+      "source_commit": "baf61d06a13c47e3340b9d3e3dff1303ef46fa72",
+      "ok": true,
+      "exit_code": 0
+    },
+    {
+      "archive_relative_path": "sdk2-cpu-reader-width-a-test-verification-e41a62136cc54af990ce1211d6f972d9",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "8404b0bdbcb491060f01a3f9472d42597cef1c389c34f4add4cc0930533d0542",
+        "byte_length": 1132
+      },
+      "invocation": {
+        "byte_length": 6445,
+        "path": "invocation.json",
+        "sha256": "6a78ef3b384f307a0e10974f301513b35dd80bfc9389b1c69fd5c5de9fc52553"
+      },
+      "stdout": {
+        "byte_length": 31,
+        "path": "stdout.log",
+        "sha256": "a3cc3700e66b9022974e6efeae5dccc08dc684cfebaf638a4da57b6f13e08513"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "wall_s": 2.139068300006329,
+      "source_commit": "baf61d06a13c47e3340b9d3e3dff1303ef46fa72",
+      "ok": true,
+      "exit_code": 0
+    },
+    {
+      "archive_relative_path": "sdk2-cpu-reader-width-trial-verification-3370c91692c14c9a95d8b832e9f7021a",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "93b9fe4448382f003f6c45aecce4a30b9f141ae8726d7b0f3bf30be18dbd263a",
+        "byte_length": 2466
+      },
+      "invocation": {
+        "byte_length": 10472,
+        "path": "invocation.json",
+        "sha256": "b78f25f161d3ecc730e9ffdca58b1c511ba62eca837433bf0743676071bbc6c3"
+      },
+      "stdout": {
+        "byte_length": 674,
+        "path": "stdout.log",
+        "sha256": "6777d2b618e833b9c3d71dff97d1eec3b69b6795fb2737a245f1cd6654c35389"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "wall_s": 430.08398500000476,
+      "source_commit": "baf61d06a13c47e3340b9d3e3dff1303ef46fa72",
+      "ok": true,
+      "exit_code": 0,
+      "file_inventory": {
+        "byte_length": 11507,
+        "path": "files.json",
+        "sha256": "90f0e62a770ec41dc0e10dd29f3d09ee015cb10b1ebd574a3177673af3935f0a"
+      },
+      "retained_files": 76
+    },
+    {
+      "archive_relative_path": "sdk2-cpu-reader-width-second-verification-52e1dfb6d6d649f9ba69fb1386c8d5a2",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "4c89fd9eded33412766e37feda94885c8589ded092a535e9bb9be7c3fb111f02",
+        "byte_length": 1826
+      },
+      "invocation": {
+        "byte_length": 14901,
+        "path": "invocation.json",
+        "sha256": "547e3dbd574f12875cb76248c881cb03fc7089d6e67c94de40f1d2febc74f90d"
+      },
+      "stdout": {
+        "byte_length": 264,
+        "path": "stdout.log",
+        "sha256": "160a8051775a1b035f3722f4ef36249fa7d87f4aee4b179471104d1454427113"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "wall_s": 1.775836300002993,
+      "source_commit": "baf61d06a13c47e3340b9d3e3dff1303ef46fa72",
+      "ok": true,
+      "exit_code": 0
+    }
+  ],
+  "summary": {
+    "verified": true,
+    "times": [
+      173600950000,
+      84026677700,
+      68084897100,
+      91747725300
+    ],
+    "savings": [
+      0.5159780076088293,
+      0.25791187871553695
+    ],
+    "candidate": true,
+    "parts": 12,
+    "cases": 68,
+    "controls": 19704,
+    "solves": 98520,
+    "files": 76,
+    "worlds": 0,
+    "solver_steps": 0
+  },
+  "status": "four_readers_met_the_pilot_cost_rule",
+  "interpretation": "Both paired reductions cleared twenty percent and all four joined reports matched the original bytes. The 17-start pilot took 173.60, 84.03, 68.08 and 91.75 seconds in order. The change saved 51.6 and 25.8 percent on this archive. These are inclusive replay times for a single fixed allocation and host, with substantial order variation.",
+  "next_gate": "Require distinct live serial agreement and independent reconstruction on each new four-way pilot. Keep both transport repairs at their declared two partitions."
+}

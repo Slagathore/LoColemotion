@@ -4129,3 +4129,22 @@ of sign, units, capture sequence and consumption before testing its
 eligibility. A reading belongs only to the engine that emitted it.
 These references guide measurement. The comparisons use existing
 pinned runtimes and import no upstream source or data.
+
+## 2026-12-21 - Test the order of contact, command and failure
+
+On [two prepared release comparisons](../../sdk/discovery/creature_prepared_turn_handoff_result_v1.json)
+contact and constraint histories already differed before the intended
+action. A matching nominal launch and a later difference in motor words
+are insufficient for attribution. The next CPU comparison checks a
+second identical reference, both signs and both release clocks. Keep
+terminal standing and delivery as separate decisions.
+
+Across [the two Jolt builds](../../sdk/discovery/creature_jolt_command_order_result_v1.json),
+identifiers differed at the start. Measured motion later separated on
+five of eight paired histories. The supplied binary32 targets and motor
+parameters matched throughout. The independent effort measure belongs
+to the instrumented build alone. The [one-frame forecast](../../sdk/discovery/creature_jolt_knee_forecast_result_v1.json)
+could warn too late for the slew limit. The [longer forecast](../../sdk/discovery/creature_jolt_advance_warning_result_v1.json)
+also flagged protected histories. Neither demonstrates prevention.
+These checks use retained development streams and introduce no new
+external implementation, data or license dependency.

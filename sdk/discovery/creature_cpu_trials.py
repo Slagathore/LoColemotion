@@ -8,7 +8,9 @@ from creature_point_permit import identity
 from run_creature_host_caps import ROOT, D, load, sha
 import creature_rear_arrival as walking
 import creature_seek_window as standing
+import creature_prepared_turn as prepared
 
+REPLAY_CONTROLS = ("replay-roles", "test_creature_replay_roles", 13)
 CORE_CONTROLS = ("cpu-protocol", "test_creature_cpu_trials", 31)
 SEEK_CONTROLS = ("cpu-seek", "test_creature_cpu_seek_duration", 25)
 ARRIVAL_CONTROLS = ("cpu-arrival", "test_creature_cpu_arrival", 34)
@@ -33,16 +35,20 @@ class Trial:
         return "cpu_" + self.code
 
     @property
+    def version(self):
+        return "v1" if self.code == "prepared_release" else "v2"
+
+    @property
     def DESIGN(self):
-        return D / (self.__name__ + "_design_v1.json")
+        return D / (self.__name__ + "_design_" + self.version + ".json")
 
     @property
     def PLAN(self):
-        return D / (self.__name__ + "_v1.json")
+        return D / (self.__name__ + "_" + self.version + ".json")
 
     def name(self, route):
         require(type(route) is bool, "Unbound CPU role")
-        return "sdk2-" + self.selector.replace("_", "-") + ("-route-v1" if route else "-v1")
+        return "sdk2-" + self.selector.replace("_", "-") + ("-route-" if route else "-") + self.version
 
     def total(self, route):
         require(type(route) is bool, "Unknown CPU comparison")
@@ -63,7 +69,10 @@ class Trial:
     def schedule(self, route):
         n, decisions, _ = self.total(route)
         self.design()
-        rows = list(seek(route) if self is SEEK else arrival(route))
+        rows = list({SEEK: seek, ARRIVAL: arrival, TURN: prepared_rows}[self](route))
+        if self is TURN:
+            require(identity(rows) == self.design()["assignments"]["route" if route else "main"],
+                    "Prepared assignment drift")
         require(len(rows) == n == len({s["declaration"]["cell_id"] for s in rows})
                 and sum(v["decisions"] for v in rows) == decisions
                 and all(s["trial"] == self.code and s["body"] in self.bodies for s in rows),
@@ -81,9 +90,11 @@ class Trial:
                     "Incomplete CPU episode")
 
 
-SEEK = Trial("seek_duration", "b37ae256927ba46e933d83da091ca12a56823f7837283287b0b6907ca32681eb", 1061413, (12, 60), (106, 1440), (0, 1, 2), SEEK_CONTROLS)
-ARRIVAL = Trial("arrival", "38b1da8a3b0538163247b86338ecb374d5d974f2069395dcbe6edc5b25c71972", 1061271, (14, 84), (108, 288), (2, 4, 19), ARRIVAL_CONTROLS)
-TRIALS = (SEEK, ARRIVAL)
+SEEK = Trial("seek_duration", "db14c1081a16cc901d678747c132bc9a701739245ea3875aa25bfbb79de572d9", 1061413, (12, 60), (106, 1440), (0, 1, 2), SEEK_CONTROLS)
+ARRIVAL = Trial("arrival", "d8d7f5f929cbbff3d6816a256b20942e494441b0686f3f269f094b1585276024", 1061271, (14, 84), (108, 288), (2, 4, 19), ARRIVAL_CONTROLS)
+TURN = Trial("prepared_release", "94d5338201d84a5179bfcd66568fc0d1841a3c64f5d5d20474ef4e393e785a49", 1061531,
+             (10, 48), (74, 1440), (0, 1, 2), ("cpu-prepared", "test_creature_cpu_prepared_release", 20))
+TRIALS = (SEEK, ARRIVAL, TURN)
 ATTEMPTS = {v.name(role): v for v in TRIALS for role in (True, False)}
 
 
@@ -106,6 +117,23 @@ def seek(route):
             yield dict(trial=SEEK.code, body=body, arm=policy["profile_ids"][slot], index=slot,
                        sign=sign, inward=toward, repeat=k == 5, declaration=decl,
                        decisions=SEEK.steps[not route])
+
+
+def prepared_rows(route):
+    template = prepared.population(False)
+    ids = TURN.design()["profiles"]
+    require([p["id"] for p in template["profiles"]] == ids == list(prepared.NAMES), "Changed prepared controls")
+    cases = [(1, 1, False), (1, -1, True)] if route else [
+        (b, s, toward) for toward in (True, False) for b in TURN.bodies for s in (1, -1)
+    ]
+    for b, side, toward in cases:
+        for label in range(5 if route else 4):
+            arm = min(label, 3)
+            name = f"cpu_prepared_{b}_{int(toward)}_{int(side < 0)}_{label}"
+            desc = dict(cell_id=name, profile=template["profiles"][arm], descriptor=template["descriptors"][b],
+                        motor_effectiveness=[1]*8)
+            yield dict(trial=TURN.code, body=b, index=arm, arm=ids[arm], inward=toward, sign=side,
+                       declaration=desc, decisions=TURN.steps[not route], repeat=label == 4)
 
 
 def arrival(route):
@@ -132,6 +160,12 @@ def arrival(route):
 def initial(c, spec):
     if spec["trial"] == ARRIVAL.code:
         return c["spec"]["initial_qpos"][:], [0., spec["velocity"]] + [0.] * 12
+    if spec["trial"] == TURN.code:
+        angle = spec["sign"] * 1.45
+        pose, rate = prepared.parameters("prepared_inward" if spec["inward"] else "prepared_outward", angle)
+        initial = .005 - prepared.righting.ground_clearance(c, angle, pose)
+        position = [0., 0., initial, math.cos(angle/2), math.sin(angle/2), 0., 0.] + pose
+        return position, [0., 0., 0., rate] + [0.]*10
     require(spec["trial"] == SEEK.code, "Unrecognized CPU reset")
     roll = spec["sign"] * 1.45
     spin = math.copysign(.25, -roll if spec["inward"] else roll)
@@ -142,13 +176,14 @@ def initial(c, spec):
 
 def controller(trial, core, spec):
     require(trial in TRIALS and spec["trial"] == trial.code, "Crossed CPU program")
-    kind = standing.Cell if trial is SEEK else walking.Cell
+    kind = {SEEK: standing.Cell, ARRIVAL: walking.Cell, TURN: prepared.Cell}[trial]
     return kind(core, spec["declaration"], seed=trial.seed)
 
 
 def controls(trial, inherited):
     from creature_native import gates as native_gates
-    c = (standing.declaration("route") if trial is SEEK else walking.declaration(True))
+    c = (standing.declaration("route") if trial is SEEK else
+         prepared.declaration("route") if trial is TURN else walking.declaration(True))
     tests = list(inherited)
     known = {m: count for _, m, count in tests}
     for name, module, count in native_gates(c):
@@ -157,7 +192,7 @@ def controls(trial, inherited):
         else:
             tests.append(("panel-" + name, module, count))
             known[module] = count
-    checks = tests + [CORE_CONTROLS, trial.controls]
+    checks = tests + [CORE_CONTROLS, trial.controls, REPLAY_CONTROLS]
     require(len({r[0] for r in checks}) == len({r[1] for r in checks}) == len(checks),
             "Duplicate comparison check")
     return checks
@@ -167,9 +202,9 @@ def plan_template(trial, gates):
     base = trial.design()
     reference = dict(path=trial.DESIGN.relative_to(ROOT).as_posix(),
                      sha256=trial.DESIGN_SHA, byte_length=trial.DESIGN.stat().st_size)
-    return dict(schema_version="locolemotion_" + trial.selector + "_v1", ledger_scope=base["ledger_scope"],
+    return dict(schema_version="locolemotion_" + trial.selector + "_" + trial.version, ledger_scope=base["ledger_scope"],
                  id=trial.name(False), route=trial.name(True), worlds=trial.counts[1], route_worlds=trial.counts[0],
-                 reader_parts=2, serial_pilot_required=True, source_parent_commit=base["source"],
+                 reader_parts=4 if trial is TURN else 2, serial_pilot_required=True, source_parent_commit=base["source"],
                  design=reference, experiment=base, gates=[list(g) for g in gates], seed=trial.seed,
                  bodies=list(trial.bodies), route_body=trial.bodies[0], solver_hz=600, decision_hz=120,
                  steps=trial.steps[1], route_steps=trial.steps[0], substeps=5, maximum_bytes=2**28,
@@ -193,7 +228,14 @@ def bound_sources(study):
              "creature_cpu_solver.py", "creature_cpu_contrasts.py", "creature_cpu_readback.py",
              "creature_cpu_reconstruction.py", "creature_cpu_verdict.py",
              "creature_cpu_scoring.py", "creature_cpu_decisions.py", "test_creature_cpu_trials.py",
+             "test_creature_replay_roles.py",
              f"run_{study.__name__}.py", f"check_{study.__name__}.py", f"test_{study.__name__}.py"]
+    if study is TURN:
+        names.extend([prepared.file(role) for role in prepared.ROLES] + [
+            "creature_prepared_turn.py", "creature_prepared_turn_design_v1.json", "creature_turn_outcomes.py",
+            "creature_prepared_cpu_grade.py", "creature_prepared_cpu_readback.py",
+        ])
+        return {"sdk/discovery/" + name for name in names}
     names += ([standing.file(role) for role in standing.ROLES[1:]] + ["creature_seek_window.py"]
               if study is SEEK else [walking.MAIN, "creature_rear_arrival.py", "creature_rear_cue.py"])
     return {"sdk/discovery/" + name for name in names}

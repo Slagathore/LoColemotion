@@ -1,0 +1,336 @@
+{
+  "schema_version": "locolemotion_creature_cpu_split_roles_result_v1",
+  "source_commit": "baf61d06a13c47e3340b9d3e3dff1303ef46fa72",
+  "component": {
+    "path": "sdk/discovery/creature_comparison_component_v13.json",
+    "sha256": "8055044a1624e050af67aac0352968b4e9754102ecf5688c91a01f2e6fc91181",
+    "byte_length": 456600
+  },
+  "date": "2026-12-21",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "mujoco_cpu",
+    "authority_mode": "archive_only",
+    "question_class": "development"
+  },
+  "retained_in": "SporeSpore_Evidence",
+  "question": "Do exact per-role index sets cover every declared case once and only once, and does disjoint replay reconstruct the same records as serial playback on the failed pilot?",
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "training_data_authority": false,
+  "physical_acceptance_authority": false,
+  "release_authority": false,
+  "automatic_adoption": false,
+  "equivalence_authority": false,
+  "challenge_execution_authority": false,
+  "model_trained": false,
+  "all_attempts_retained": true,
+  "design": {
+    "schema_version": "locolemotion_cpu_partition_repair_design_v1",
+    "ledger_scope": {
+      "subsystem": "discovery",
+      "engine_scope": "mujoco_cpu",
+      "authority_mode": "archive_only",
+      "question_class": "development"
+    },
+    "step": "refine",
+    "why": "The v1 CPU arrival pilot finished fourteen starts under 1096 tests. Both readers stopped at the legacy partition allowlist before opening an episode. The owner never set its post-read runtime completion flag. Replay layout is a confirmed implementation defect, not a scientific miss.",
+    "question": "Do exact per-role index sets cover every declared case once and only once, and does disjoint replay reconstruct the same records as serial playback on the failed pilot?",
+    "comparison": "Keep the original owner, bindings, numerical readback, trajectory, controller and outcomes unchanged. Record both original refusals. Compare a serial enumeration with two disjoint enumerations using alternating positions, reassembled in declared order. Recompute all packet and episode facts separately from the raw bytes. Test a proposed strict role map for both CPU panels. Preserve the old no-claim refusal for new sizes. No replay can reopen the consumed pilot or authorize its main.",
+    "controls": "Before reading data test both roles, incorrect counts, slots, integers, version, stale identity, crossed roles, extra, reordered, partial and duplicate rows, signed zero, damaged results and disagreement between assembled and serial records. Use the old allowlist on the original count and both supported and unsupported fixtures. Check every source file, gate, control binding, cleanup, actor and owner pin. Forbid model or solver calls.",
+    "split": "All fourteen completed and claimed histories on the original exposed arrival pilot only. No world, engine, retry, change to a source receipt or held-out input. Check 12/60 and 14/84 mappings on synthetic records, plus the four historical sizes and the proposed 17/80 schedule separately. No duration or gathering observations.",
+    "budget": "Two serial archival playback passes of 14 x 108 control samples and 5 solves per control, plus one independent scan. No physics process, no retries under the same identity. Retain raw and derived data on the archive volume. Recheck source, runtime and file pins after each pass.",
+    "rule": "Report the first refusal or discrepancy with no scientific grade. Require exact declared order, per-episode identities, unchanged pins and byte identity of every replayed packet, grade, timing edge, control, worker summary and coverage, plus the independent reader result. Success supports a fresh rehearsal of the changed entrypoints only. Keep all previous delivery, duplicate, warning, eligibility, support and adoption rules.",
+    "stop": "No replay result, successful or not, can substitute for a new published fresh pilot. If a later verifier exposes any further error, retain it and correct the specific defect with a separate binding and identity before fresh physics. Do not run any of the three unstarted v1 roles.",
+    "original_roles": {
+      "sdk2-cpu-arrival-route-v1": 14,
+      "sdk2-cpu-arrival-v1": 84,
+      "sdk2-cpu-seek-duration-route-v1": 12,
+      "sdk2-cpu-seek-duration-v1": 60
+    },
+    "original_reader": "aacecb9169f0747a96125a8f22fc3b8c0b266a65dd9239d8791c89515b061263",
+    "parents": [
+      [
+        "sdk2-cpu-arrival-route-v1-verification-5529ff7cb69d4828ae11aabdbf952293",
+        "da67f68b8988c74eac2de7dfde22f16686de0efb281bae0a15702e9a155d5443"
+      ],
+      [
+        "sdk2-cpu-arrival-route-v1",
+        "959643cb6205697ec25841e518f4bea73dcd328a18fb42c2f8c8617a82cca9f1"
+      ],
+      [
+        "sdk2-cpu-arrival-v1-gate-8c4f1fbd7f5c445da899e23f53df16b5-verification-868a39a415514b6ba56a928a520d47d2",
+        "3f424c8ab6ebb9c09aefa586150b67f2643d7d57090558499a6d148f0d6534f6"
+      ],
+      [
+        "sdk2-cpu-seek-duration-v1-gate-83dece8365e841db8141671696d7e520-verification-294ee23e6a2e4bdaae1742fda3947263",
+        "3f26393d320d8f16c6fe3aac6bb480100848d96c3cec1085c65e987e241fa283"
+      ]
+    ],
+    "runtime_sha256": "9b1ef5bf3195f7c5374bcf9bccc50c506cb736b7f3f1d968f81f51d4a2d91bc6",
+    "source_modules": {
+      "partitionEnvelope14": "9da78da3a19d567e75f3ae6e1a4f656dc4bf473e766c67a272b7dd9268d90511",
+      "partitionBound14": "0e2f6b0909b9d686fd165efa493f1dfd84537f2264471b9910f3fe0891a5f2e0",
+      "partitionReplay14": "cc6aa0e882b9dddaacb5a356c26cb104c499d7acb029f64fe240f923516ae186",
+      "partitionReadA14": "5466dbb50c3429829f483af663879fccb5a0e102dea58e7efe42220feda57e4e",
+      "partitionReadB14": "41e26f05574aeb17d41112602cf9cf54dab3bfa2ee2bf612e1126d6216f3dc13",
+      "partitionReview14": "2d61385d464372c92385183023cdcacbf89dae2431463e5967c862031c71a5e6"
+    },
+    "contracts": [
+      [
+        "creature_cpu_arrival_v1.json",
+        "aea249c267a7834f099230143f9eae49fb55a2e82ddaa9cb107b957b9f7f602d"
+      ],
+      [
+        "creature_cpu_seek_duration_v1.json",
+        "7ab2b414a1d83f142ccde3454a888ef1f6baab77ad8ec3d5e39c78c683224174"
+      ]
+    ],
+    "world_build_count": 0,
+    "solver_steps": 0,
+    "training_data_authority": false,
+    "physical_acceptance_authority": false,
+    "release_authority": false,
+    "challenge_execution_authority": false,
+    "source": "baf61d06a13c47e3340b9d3e3dff1303ef46fa72",
+    "component": "8055044a1624e050af67aac0352968b4e9754102ecf5688c91a01f2e6fc91181"
+  },
+  "retained": [
+    {
+      "archive_relative_path": "sdk2-cpu-split-roles-declaration-verification-0fd361f55af54304afab10ccc59cfa9f",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "7bb53f3834e23775f1219119ccaa232cbcc78a82163b7292b338ed8dd7d6efb9",
+        "byte_length": 1594
+      },
+      "invocation": {
+        "byte_length": 12820,
+        "path": "invocation.json",
+        "sha256": "ac71bb0734dc3fde475b62472982e1119c2eff5300d5ad409846d6b3bd01d104"
+      },
+      "stdout": {
+        "byte_length": 5067,
+        "path": "stdout.log",
+        "sha256": "a9d8f42f2a097231e126a8eda38db8af6e65f292ff44b8d782c78d3ffbbf7111"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "wall_s": 0.47101870000187773,
+      "source_commit": "baf61d06a13c47e3340b9d3e3dff1303ef46fa72",
+      "ok": true,
+      "exit_code": 0
+    },
+    {
+      "archive_relative_path": "sdk2-cpu-split-roles-a-test-verification-2a283e55bc0e455d96e101b1be4e705a",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "8afd317f71b139fde1a518296ace6a1fba96aeae2f00bc993d847efba01e21b3",
+        "byte_length": 1133
+      },
+      "invocation": {
+        "byte_length": 10703,
+        "path": "invocation.json",
+        "sha256": "95c1ed8bf629f4cccfd12a51e399012878f14272b9eb7554bcdb1301a9fcdfe1"
+      },
+      "stdout": {
+        "byte_length": 31,
+        "path": "stdout.log",
+        "sha256": "d1fde3aef42dd3898795ea060db6b681b6675e1b8f4ca2f977893a1571753841"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "wall_s": 1.7805274999991525,
+      "source_commit": "baf61d06a13c47e3340b9d3e3dff1303ef46fa72",
+      "ok": true,
+      "exit_code": 0
+    },
+    {
+      "archive_relative_path": "sdk2-cpu-split-roles-b-test-verification-811549664a16496dbe6600d2f5f5d986",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "21343e99cbb74285ab0576fc6f72fa8ed0d5fbde17f1d0ac3b62dea6ab338341",
+        "byte_length": 1133
+      },
+      "invocation": {
+        "byte_length": 10893,
+        "path": "invocation.json",
+        "sha256": "582f687c45db8a692c9f8b9fe683cc4b04d9da02aea49d029712d3ccf3c28c40"
+      },
+      "stdout": {
+        "byte_length": 31,
+        "path": "stdout.log",
+        "sha256": "d1fde3aef42dd3898795ea060db6b681b6675e1b8f4ca2f977893a1571753841"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "wall_s": 1.8308880000113277,
+      "source_commit": "baf61d06a13c47e3340b9d3e3dff1303ef46fa72",
+      "ok": true,
+      "exit_code": 0
+    },
+    {
+      "archive_relative_path": "sdk2-cpu-split-roles-a-read-verification-385378173a2f4759856518f0064d83ca",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "1d9950293c1e44451b62c1cf259e46349244e8c83568e069b96956e81056424f",
+        "byte_length": 1895
+      },
+      "invocation": {
+        "byte_length": 3080,
+        "path": "invocation.json",
+        "sha256": "f551fa42e365b319f74a27a9895e631920f756c8fddc3ffdf942d2599d60d8dd"
+      },
+      "stdout": {
+        "byte_length": 59558,
+        "path": "stdout.log",
+        "sha256": "e3be1f16755d2f91d87d1cd9ce5da3cf7bbb65e86bc01ddebaf74ec51e9391a3"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "wall_s": 87.41285740000603,
+      "source_commit": "baf61d06a13c47e3340b9d3e3dff1303ef46fa72",
+      "ok": true,
+      "exit_code": 0
+    },
+    {
+      "archive_relative_path": "sdk2-cpu-split-roles-b-read-verification-7005dca8f7b94027ace22cd5e5d22c5b",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "b44140f25a6f800cbfcf08df7afd056993e00218e6a78f4d9d01b2cbb685e752",
+        "byte_length": 1895
+      },
+      "invocation": {
+        "byte_length": 3080,
+        "path": "invocation.json",
+        "sha256": "585e59c8e494a38c93fcea79fda681820c45d86d3db175a2be3ac7cc85a20d8e"
+      },
+      "stdout": {
+        "byte_length": 59558,
+        "path": "stdout.log",
+        "sha256": "e3be1f16755d2f91d87d1cd9ce5da3cf7bbb65e86bc01ddebaf74ec51e9391a3"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "wall_s": 84.05365209998854,
+      "source_commit": "baf61d06a13c47e3340b9d3e3dff1303ef46fa72",
+      "ok": true,
+      "exit_code": 0
+    },
+    {
+      "archive_relative_path": "sdk2-cpu-split-roles-independent-verification-0b72462f0b694610b12ce5207020e0a8",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "fc60e3e316f21b71d4aa1da4b2516e6cc7c06e1962a1ea4b6a948eaac1ed8140",
+        "byte_length": 2044
+      },
+      "invocation": {
+        "byte_length": 12573,
+        "path": "invocation.json",
+        "sha256": "f5614c16ce2c611df479c657b68f25e017515c1625c82625fbaf502605f08f2d"
+      },
+      "stdout": {
+        "byte_length": 2021,
+        "path": "stdout.log",
+        "sha256": "97d32c54e18f5a76e9a041ed12b1d2bb0a37a6803deb446dd63b903badd1757d"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "wall_s": 36.96652240000549,
+      "source_commit": "baf61d06a13c47e3340b9d3e3dff1303ef46fa72",
+      "ok": true,
+      "exit_code": 0
+    }
+  ],
+  "summary": {
+    "matched": true,
+    "tests": 436,
+    "worlds": 0,
+    "solver_steps": 0,
+    "serial_and_split": "51596a7f45f3277b4da7e0288dd6131e36f64913ad3070323aa303ae814ee53d",
+    "record_digests": [
+      "b9ad42e28ff31b9bcc324b5c2829095b7f7791ac281e12e55405c6084e49aec6",
+      "6bb985fbebb479cade6cbeed421b4aa96cd9eb74325f14cfd92351d71df1624f",
+      "20bc0e26536a7c05492ce7c5f8a2912323e3148a1d9ac910a021a21412145c59",
+      "7767646aa2ba0f9755d60e9b9c4bcc4afe6901d1f712b8d7d25b78c7c31d8bfb",
+      "53bc423e68db026778c76320847dd6501b0d7337043b560d9a12edb5fc1d0e37",
+      "c57084b8700ae5c5704c3b040c3baa22c43d8af069e210d390b8fb64cbee182c",
+      "5f2f4576329150ef0b548346bd00b69a8896388d61eb1c4f25eb1fce4384701b",
+      "06f27b86431ab2f37faff18f4eecb5daa16c64ddc4eac4906dfabc4e6888cbde",
+      "88fb5711eb265fdc7e35f1665f17deda6314713c8ae95d4bf598ecf30e0190b4",
+      "07ba711d8c0f3b7bda97fa45a78bd11afb78c32126865c434d1aeccb1724b726",
+      "149b7bd056106e444fb1beed25421b1b6d22e7b3ac061088e9db5563f5d192ed",
+      "ceeb35d3453882b64d3961cabe3d668af3d4681b4c7bc6113365d1a81221b799",
+      "03c618accf55517570ac64080dc22cc303cdf3cf27669c19689770235d1d2182",
+      "2a774b2cd4542e881c771a014364ea853f49071ad4c29f6a88864a06527d6d0d"
+    ],
+    "inventory": 3400,
+    "original_pilot_valid": false,
+    "original_runtime_completion": false,
+    "original_declared_cap": 268435456,
+    "original_failures": 2,
+    "diagnostic_control_rows": 1512,
+    "diagnostic_native_samples": 7560,
+    "cases": 14,
+    "duplicate_pairs": [
+      {
+        "left": "cpu_arrival_2_1_0_0",
+        "right": "cpu_arrival_2_1_1_0",
+        "first": {},
+        "grade_equal": true
+      },
+      {
+        "left": "cpu_arrival_2_1_3_0",
+        "right": "cpu_arrival_2_1_4_0",
+        "first": {},
+        "grade_equal": true
+      },
+      {
+        "left": "cpu_arrival_2_1_0_1",
+        "right": "cpu_arrival_2_1_1_1",
+        "first": {},
+        "grade_equal": true
+      },
+      {
+        "left": "cpu_arrival_2_1_3_1",
+        "right": "cpu_arrival_2_1_4_1",
+        "first": {},
+        "grade_equal": true
+      }
+    ],
+    "coverage": {
+      "complete": true,
+      "endpoint_authority": false,
+      "release_authority": false,
+      "repeat_pairs": 4,
+      "changes": [
+        78,
+        79
+      ],
+      "worlds": 14
+    },
+    "maximum_residual": 0.0015580769850270233,
+    "iteration_cap_samples": 0,
+    "dependent_main_authorized": false
+  },
+  "status": "transport_fault_reproduced_and_replay_diagnosed",
+  "interpretation": "Both original parts refused the 14-row assignment. The unchanged admission function also refused 84, 12 and 60 rows. On retained data only, role-bound split and serial analysis agreed for all fourteen arrival rows, including four repeated pairs and changes at decisions 78 and 79. The original owner lacks a final runtime attestation. These diagnostic checks cannot validate its pilot or admit a dependent start.",
+  "next_gate": "A new identity, full preflight of both production reader packets for both roles, independent replay and fresh serial pilot agreement are required for each study. Preserve the first two reader failures and every unstarted role."
+}

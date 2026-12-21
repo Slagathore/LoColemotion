@@ -359,7 +359,7 @@ def grade(root, route, report):
     return recover(root, route, report, DESIGN, source_roles, contrasts, decide, "keep_assigned")
 
 
-def recover(root, route, report, design, roles, clock_reader, evaluate, repeat_arm):
+def recover(root, route, report, design, roles, clock_reader, evaluate, repeat_arm, *, per_body=False):
     rows = []
     first = {}
     repeat = []
@@ -386,6 +386,9 @@ def recover(root, route, report, design, roles, clock_reader, evaluate, repeat_a
         grade, events, signature = scan(path, data, spec)
         rows.append(grade)
         body, side, n, mode = spec["body"], spec["sign"], spec["index"], spec["timing"]
+        if per_body and mode not in ("anchor", "immediate"):
+            require(n is None)
+            n = body
         probe = body, side, spec["start"]
         require(poses.setdefault(probe, signature[:2]) == signature[:2])
         if mode == "anchor":
@@ -417,7 +420,8 @@ def recover(root, route, report, design, roles, clock_reader, evaluate, repeat_a
             else:
                 first[key] = cell, signature
                 groups[n, mode].append(grade)
-                locations[n, side][mode] = path
+                if not per_body or mode != "immediate":
+                    locations[n, side][mode] = path
             for skill, start, solves in [("active", 0, 1680), ("brake", 336, 120), ("stand", 360, 600)]:
                 require(
                     data["boundaries"][skill]["first_solve"] == start * 5 + 1

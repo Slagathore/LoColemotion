@@ -23,16 +23,24 @@ class Panel:
     digests: tuple
 
     @property
+    def version(self):
+        return "v1" if self.selector == "cpu_prepared_release" else "v2"
+
+    @property
     def PLAN(self):
-        return D / f"creature_{self.selector}_v1.json"
+        return D / f"creature_{self.selector}_{self.version}.json"
 
     @property
     def DESIGN(self):
-        return D / f"creature_{self.selector}_design_v1.json"
+        return D / f"creature_{self.selector}_design_{self.version}.json"
 
     def source_roles(self, route):
         require(type(route) is bool and digest(self.DESIGN) == self.expected)
-        rows = approach_rows(route) if self is SEEK else walking_rows(route)
+        if self is TURN:
+            from creature_prepared_cpu_readback import roles
+            rows = roles(route)
+        else:
+            rows = approach_rows(route) if self is SEEK else walking_rows(route)
         slot = 0 if route else 1
         require(len(rows) == self.counts[slot] and body_hash(rows) == self.digests[slot]
                 and all(r["decisions"] == self.horizons[slot] for r in rows))
@@ -43,10 +51,13 @@ class Panel:
         return rebuild(folder, self, route, report)
 
 
-SEEK = Panel("cpu_seek_duration", "b37ae256927ba46e933d83da091ca12a56823f7837283287b0b6907ca32681eb",
+TURN = Panel("cpu_prepared_release", "94d5338201d84a5179bfcd66568fc0d1841a3c64f5d5d20474ef4e393e785a49",
+             (10, 48), (74, 1440), ("acbd02bef43fd187366e64a41142f7163ab4194c6f55ec25e856c65800c6fed9",
+                                   "be94be224289593f8879fe2b14c2bc0ae6e6e612dd63197a7a718875d0d10839"))
+SEEK = Panel("cpu_seek_duration", "db14c1081a16cc901d678747c132bc9a701739245ea3875aa25bfbb79de572d9",
              (12, 60), (106, 1440), ("95e03ef313463f57fe04b9454cbada114141d790c9424d4f061ccbc6eb044927",
                                      "8ae9f0f4e9eab763b0d489ada1c273c69eb9f4b9d99b641a7e85876535afd7e1"))
-ARRIVAL = Panel("cpu_arrival", "38b1da8a3b0538163247b86338ecb374d5d974f2069395dcbe6edc5b25c71972",
+ARRIVAL = Panel("cpu_arrival", "d8d7f5f929cbbff3d6816a256b20942e494441b0686f3f269f094b1585276024",
                 (14, 84), (108, 288), ("47b9a90b15b573136fbba7e586b31ac781e707bcfeef41cb7a6baf16d6a06bb3",
                                         "83a4cf0b5c1ebcae5383fd84486c3dd8e9eccf5f64f276e4879a783c0de49d68"))
 
@@ -111,7 +122,13 @@ def start(path, role):
         a = role["sign"] * 1.45
         speed = role["sign"] * (-.25 if role["inward"] else .25)
         rot = [math.sin(a/2), 0., 0., math.cos(a/2)]
-        pose = tree.kinematics([0., 0., 0.], rot, [0.]*8)
+        angles = [0.]*8
+        if role["trial"] == "prepared_release":
+            hip = 2 if role["sign"] > 0 else 0
+            angles[hip], angles[hip+4] = 1.44, -1.44
+        else:
+            require(role["trial"] == "seek_duration")
+        pose = tree.kinematics([0., 0., 0.], rot, angles)
         low = []
         for body, center, mat in zip(tree.bodies, pose["positions"], pose["rotations"], strict=True):
             geometry = body["collision"]
@@ -123,7 +140,7 @@ def start(path, role):
                 extent = np.array([geometry["size_m"][k] for k in "xyz"])/2
                 distance = float(abs(mat[1]) @ extent)
             low.append(float(center[1]) - distance)
-        require(q == [0., 0., .005-min(low), rot[3], rot[0], 0., 0.] + [0.]*8
+        require(q == [0., 0., .005-min(low), rot[3], rot[0], 0., 0.] + angles
                 and v == [0.]*3 + [speed] + [0.]*10)
     summary = dict(cell=name, steps=role["decisions"]*5, decisions=role["decisions"],
                    input_sha256=body_hash(role), controls_sha256=digest(path / "control.jsonl"),

@@ -1,0 +1,156 @@
+{
+  "schema_version": "locolemotion_cpu_prepared_release_design_v1",
+  "ledger_scope": {
+    "authority_mode": "development_discovery",
+    "engine_scope": "mujoco_cpu",
+    "question_class": "finite decision",
+    "subsystem": "discovery"
+  },
+  "step": "refine",
+  "why": "The Warp pilot showed that both release schedules actually reached the requested phase. Its state differences preceded the delivery in both required pairs. Change the host to native CPU MuJoCo to test causal order with the same public controller and seed. This tests a separate host premise. No claim depends on matching Warp outputs or changing its refusal.",
+  "question": "On fresh CPU MuJoCo starts with equal histories before delivery, does release at the observed turn or at decision 66 preserve contact during the next 360 solves and rescue both prepared losses without sacrificing any of the other ten histories?",
+  "comparison": "Use the same prepared launch, four ordered profiles, 12-command brake where applicable, nominal effectiveness, velocities, sign ordering, upper limits, turn predicate, upright guard, target clocks and neutral deadlines. Keep the whole per-start result on every arm. Compare the two releases separately to delayed brake and spread, to spread without a brake and to each other. The only CPU pilot addition is one independent fresh hold copy per group.",
+  "split": "The exposed development triplet in the previous prepared study, two signs at 1.45 rad and inward and outward 0.25 rad/s on each body, one main set per arm. Use inward then outward, body 0 through 2, positive then negative. Body is the unit for terminal change. The mechanism contrast has only one body. No other population, standby retry, challenge, learning, or qualification.",
+  "pilot": "Ten fresh episodes on exposed body 1. Positive outward and negative inward, each four original arms followed by a fresh copy of hold. At 74 decisions require the original two-sign rehearsal including all eight paths, the fixed release at decision 66 and an event release at the observed turn on the positive start, hold to 72 there, original negative guard or deadline, positive reactions, active commands, all brake counts and all required numerical target changes strictly after release and no later than solve 360. Enforce exact signed state, command, solver and reaction prefixes and no prior difference for all arms. Require identical complete repeated histories and grades for each hold copy. Passing gives no endpoint credit.",
+  "budget": "One serialized owner at a time. Ten pilot starts of 74 commands and 370 solves before 48 separate main starts of 1440 commands and 7200 solves. Total 69860 commands and 349300 solves. Reserve all original telemetry, at least 30 GiB plus computed space, 3600 seconds each for the worker and reader. No sharding across owners or restarts. Retain all refusals and unstarted roles.",
+  "controls": "Keep the complete applicable CPU and native prepared control suites. Rehearse the exact split packets for both roles. Check initial pose, roll and velocity, ordered starts and motor assignment, clock, latch, strict peak, samples, phases, upright guard, delivery, wrong and signed-zero-only changes, early departures, repeats, solver and support, contacts, terminal and vetoes, publication and containment. Reconstruct all decisions and solves with an independent replay. Serial and disjoint pilot results must agree before main.",
+  "rule": "Decide mechanism, fixed timing and the terminal comparisons separately. Conjoin each result with delivery and all declared vetoes. A single affected body cannot meet the two-body terminal criterion.",
+  "primary": "In each outward start of body 1 require a reproduced loss of continuous geometric foot contact in slot 3 during solves 361 through 720 and no terminal stand there. In slot 0 require an earlier trigger and numeric delivery, at least one foot in geometric contact with the floor on every solve 361 through 720, no torso contact in that interval and a terminal stand on both starts. Require preservation of the other ten successful terminal starts against their fresh eligible controls and zero slot 0 crossings. Otherwise reject the mechanism or record an absent premise. This contrast has one body and cannot establish a standing lead.",
+  "timing": "Score the same loss and rescue conditions for slot 1. On the same trigger time, equal deliveries and histories can support a timing explanation only. If either differs, show the first differing command, target, state and support. Never credit feedback over the fixed arm unless there is distinct timing, delivered action and a separate qualifying gain. Report every change and loss.",
+  "delivery": "For the event and fixed arms require exactly matching ordered motor targets, state and contacts through the last complete solve before any changed target relative to slot 3. Any output departure before the first changed target vetoes an attribution. For unchanged target histories require equal outputs through the end. For terminal comparisons require changed targets before output differences and a fully delivered nominal brake when applicable. Retain sign-only changes and diagnose them separately.",
+  "terminal": "Retain all original limits, full 300 consecutive qualifying solves, per-start failure reasons, and the all-four-start body rule. Against each reference separately require at least two new complete bodies, no lost complete body, no lost eligible start and no crossing on the changed arm, with delivery premises satisfied. Otherwise no terminal lead over that reference. Retain all earlier vetoes and no release authority.",
+  "intervention": "Keep the actual twelve-command brake, prior commands, limits and spread policy of slot 3. At t=14 through 71, after braking, latch neutral extension if the normalized world-up projection at t-2 was less than that at t-1 and the projection at t is no larger than at t-1. Never use future observations. Slot 1 instead releases at 66. Preserve the earlier upright guard in every arm, the original command-72 deadline and permanent extension once released.",
+  "profiles": [
+    "turn_extension",
+    "fixed_extension_66",
+    "spread_then_extend",
+    "brief_brake_then_spread"
+  ],
+  "bodies": [
+    0,
+    1,
+    2
+  ],
+  "signs": [
+    1,
+    -1
+  ],
+  "seed": 1061531,
+  "route_steps": 74,
+  "outer_steps": 1440,
+  "route_worlds": 10,
+  "main_worlds": 48,
+  "trial": "prepared_release",
+  "stop": "Require a clean, published source freeze, verified core, gates and cleanup. Withhold the dependent role on failed exposure, identity, safety, budget, delivery or replay evidence. Reject the relevant interpretation on main if the registered loss premise is absent. Do not change the loss cases. Do not count invalid runs as mechanism misses. A positive requires separate confirmation.",
+  "automatic_adoption": false,
+  "equivalence_authority": false,
+  "predecessor": "baf61d06a13c47e3340b9d3e3dff1303ef46fa72",
+  "parents": [
+    [
+      "sdk2-prepared-handoff-matched-verification-f18abfccf5544db28d355c48c69fc83d",
+      "0a3826097b26e7c573fc2b2451337dda7f356be824fe1451d09e9438f5a6ff0c"
+    ],
+    [
+      "sdk2-creature-prepared-turn-route-v1-158e9ec85b8c4561b62d7e5bda97d043",
+      "7a3aa46767ebfae3ba3a2250bfcae6bef5c0dae9ead03c26c41574486e156c43"
+    ],
+    [
+      "sdk2-prepared-handoff-declaration-verification-cff0a7e3ecfb419782e2997b8e147dce",
+      "f08cbe8c2332a595739edb94607f6cd298d2eb48091ee642c6953a5856a9e07e"
+    ],
+    [
+      "sdk2-turn-reader-verification-df6d7dbbc10e4817bf2c179f4b3647e8",
+      "4bfa81478dfe4ed301547322c4f59452fbf111ebdb34403482bec743bd803908"
+    ],
+    [
+      "sdk2-cpu-split-roles-independent-verification-0b72462f0b694610b12ce5207020e0a8",
+      "fc60e3e316f21b71d4aa1da4b2516e6cc7c06e1962a1ea4b6a948eaac1ed8140"
+    ]
+  ],
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "training_data_authority": false,
+  "physical_acceptance_authority": false,
+  "release_authority": false,
+  "challenge_execution_authority": false,
+  "source": "baf61d06a13c47e3340b9d3e3dff1303ef46fa72",
+  "component": "8055044a1624e050af67aac0352968b4e9754102ecf5688c91a01f2e6fc91181",
+  "prospective_record": {
+    "archive_relative_path": "sdk2-cpu-prepared-release-declaration-verification-83107064895744b3bba5381f586177f9",
+    "receipt": {
+      "path": "receipt.json",
+      "sha256": "138831578239d5dfd1354dce02010c4ce301d30f95ee8628fbaba1712d72c49d",
+      "byte_length": 1725
+    },
+    "stdout": {
+      "byte_length": 7934,
+      "path": "stdout.log",
+      "sha256": "ec0fd6112bb980d83d378aed8f8334ca2976af4549f6378a5db363f901d0f93c"
+    },
+    "stderr": {
+      "byte_length": 0,
+      "path": "stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "invocation": {
+      "byte_length": 18718,
+      "path": "invocation.json",
+      "sha256": "980a05c64bcea7e513d73b1682e27f2fda813834d593e83d317e1e5ad3203a2f"
+    },
+    "wall_s": 0.49078440001176205,
+    "source_commit": "baf61d06a13c47e3340b9d3e3dff1303ef46fa72",
+    "ok": true,
+    "exit_code": 0
+  },
+  "antecedents": [
+    {
+      "path": "sdk/discovery/creature_comparison_component_v13.json",
+      "sha256": "8055044a1624e050af67aac0352968b4e9754102ecf5688c91a01f2e6fc91181",
+      "byte_length": 456600
+    },
+    {
+      "path": "sdk/discovery/creature_prepared_turn_design_v1.json",
+      "sha256": "90fdf7bba2a3d90b21743a5185ce3aa0df6213fdd590cbe3cdf7c98d7f484d91",
+      "byte_length": 9484
+    },
+    {
+      "path": "sdk/discovery/creature_prepared_turn_route_v1.json",
+      "sha256": "8dce73b58c4889895b0202b546dfae8b13455926ae156b5d1e0cb94fd0e6a083",
+      "byte_length": 19973
+    },
+    {
+      "path": "sdk/discovery/creature_prepared_turn_prepared_inward_v1.json",
+      "sha256": "10f8c9275ce25d5431df4fdf2ce60362e2d919eb56dc21bb9e629f5f0c6f2281",
+      "byte_length": 20789
+    },
+    {
+      "path": "sdk/discovery/creature_prepared_turn_prepared_outward_v1.json",
+      "sha256": "aa6a4e7890432352c73fa3ec1211f49b902037779e15d05b11311a4dd80e5706",
+      "byte_length": 20792
+    },
+    {
+      "path": "sdk/discovery/creature_prepared_turn.py",
+      "sha256": "43b7c40db4da28ea0a515a80c2686379257c7fbcb993f72576b7ec3a8e003112",
+      "byte_length": 11942
+    },
+    {
+      "path": "sdk/discovery/creature_turn_outcomes.py",
+      "sha256": "14cce9995896a32bef83221ca48478b704051b16eddfa1d5b53d6633fe2f6fe8",
+      "byte_length": 18882
+    },
+    {
+      "path": "sdk/discovery/creature_cpu_trials.py",
+      "sha256": "f9a7aa52d8b9c8a7029c1719a521b8588f05f6254225b2ea8fddce2e00856bfc",
+      "byte_length": 10775
+    },
+    {
+      "path": "sdk/discovery/creature_cpu_history.py",
+      "sha256": "97ab33219aae772e3561965336ba097c909259f011dc162480c0b5b3379c0f55",
+      "byte_length": 7711
+    }
+  ],
+  "assignments": {
+    "route": "acbd02bef43fd187366e64a41142f7163ab4194c6f55ec25e856c65800c6fed9",
+    "main": "be94be224289593f8879fe2b14c2bc0ae6e6e612dd63197a7a718875d0d10839"
+  }
+}

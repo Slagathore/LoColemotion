@@ -110,8 +110,10 @@ def authority(attempt):
                    "sdk2-drive-release-route-v1", "sdk2-drive-release-v1",
                    "sdk2-drive-stagger-route-v1", "sdk2-drive-stagger-v1",
                    "sdk2-drive-easing-route-v1", "sdk2-drive-easing-v1",
-                   "sdk2-cpu-seek-duration-route-v1", "sdk2-cpu-seek-duration-v1",
-                   "sdk2-cpu-arrival-route-v1", "sdk2-cpu-arrival-v1"):
+                   "sdk2-drive-gather-route-v1", "sdk2-drive-gather-v1",
+                   "sdk2-cpu-seek-duration-route-v2", "sdk2-cpu-seek-duration-v2",
+                   "sdk2-cpu-prepared-release-route-v1", "sdk2-cpu-prepared-release-v1",
+                   "sdk2-cpu-arrival-route-v2", "sdk2-cpu-arrival-v2"):
         import creature_drive_permit
         return creature_drive_permit
     return permit

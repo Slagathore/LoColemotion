@@ -55,7 +55,7 @@ class Owner(unittest.TestCase):
             self.assertTrue(all((setup.ROOT / p).is_file() for p in setup.bound_sources(trial)))
 
     def test_fresh_order(self):
-        for trial, reader in zip(setup.TRIALS, (proof.SEEK, proof.ARRIVAL), strict=True):
+        for trial, reader in zip(setup.TRIALS, (proof.SEEK, proof.ARRIVAL, proof.TURN), strict=True):
             for route in (True, False):
                 a = trial.schedule(route)
                 self.assertEqual(encode(a), encode(reader.source_roles(route)))
@@ -389,6 +389,11 @@ def synthetic_trace(core, spec, trial):
         # A constant synthetic observation isolates replay plumbing from the physics solver.
         for tick in range(spec["decisions"]):
             state, body, kinematics = methods.observations.__func__(f, native, tick)
+            # The generic fixture starts at neutral. Use the prepared coordinates
+            # on both sides of the same synthetic observation.
+            for i, joint in enumerate(state["ordered_joint_observations"]):
+                joint["position_rad"] = native["qpos"][7 + i]
+                joint["velocity_rad_s"] = native["qvel"][6 + i]
             quat = bridge._quaternion_xyzw(bridge._canonical_rotation(native["xmat"][1]))
             state["base_pose_world"]["orientation_xyzw"] = quat
             body["ordered_body_states"][0]["pose_world"]["orientation_xyzw"] = quat
