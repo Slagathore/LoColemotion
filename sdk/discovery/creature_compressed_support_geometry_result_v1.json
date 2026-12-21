@@ -1,0 +1,1460 @@
+{
+  "schema_version": "locolemotion_creature_compressed_support_geometry_result_v1",
+  "source_commit": "fb47775c5fc8d70d3e3b74205ca70d68969e472c",
+  "date": "2026-12-21",
+  "component": {
+    "path": "sdk/discovery/creature_comparison_component_v15.json",
+    "sha256": "ffc805ee815f4f8a0aca09c0b265b13b49f385a2aa5b745805dd3a32c576e2ef",
+    "byte_length": 298676
+  },
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "core",
+    "authority_mode": "archive_only",
+    "question_class": "development"
+  },
+  "retained_in": "SporeSpore_Evidence",
+  "step": "swing",
+  "question": "Is there a common reduced gather angle across the four original exposed bodies that has a four-foot base clear of the torso, additional geometric lift available on the carrying bank and positive roll levers through release at inversion?",
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "all_attempts_retained": true,
+  "automatic_adoption": false,
+  "challenge_execution_authority": false,
+  "training_data_authority": false,
+  "model_trained": false,
+  "physical_acceptance_authority": false,
+  "equivalence_authority": false,
+  "release_authority": false,
+  "design": {
+    "schema_version": "locolemotion_compressed_support_geometry_design_v1",
+    "ledger_scope": {
+      "subsystem": "discovery",
+      "engine_scope": "core",
+      "authority_mode": "archive_only",
+      "question_class": "development"
+    },
+    "step": "swing",
+    "why": "The symmetric full gather loaded all four feet. Selective release increased the first directed impulse, then all eight signed cases reversed as the torso opposed the remaining foot load. It exhausted the permitted pose on the carrying side before release. Change how the load is produced, preserving the start and cap. Test geometry first.",
+    "alternatives": [
+      "Phase front and rear differently to rotate around a different axis. That changes the target axis and balancing contacts together.",
+      "Establish a compressed four-foot support pose below the current fold limit. Drive the carrying side farther into the floor during withdrawal of the opposite bank. This offers a new source of support while keeping the same primary roll direction, frequency and bounds.",
+      "Preserve full folding but change spring timing. The carrying side would still have no additional target travel at withdrawal."
+    ],
+    "question": "Is there a common reduced gather angle across the four original exposed bodies that has a four-foot base clear of the torso, additional geometric lift available on the carrying bank and positive roll levers through release at inversion?",
+    "comparison": "Use the old full 0.90 gather and unload endpoint as controls. Examine 0.75, 0.775, 0.80, 0.825, 0.85 and 0.875 normalized gather fractions in this order. For each start, go from zero to symmetric gather, then test all four endpoints of holding or advancing the assigned bank to 0.90 and holding or returning the opposite bank to neutral. Use 36 subdivisions on each segment. Also retain the old full transfer along 36 subdivisions of each segment. Opposite signs exchange the assigned bank. Evaluate first contact at exact inversion and at 0.05 rad toward the intended rotation, translating vertically only.",
+    "split": "Only the archived CPU development models for bodies 0, 1, 3 and 6. Each body must meet every geometry predicate on both signs. No new body, controller run, holdout, physics, timing, proposed action or retraining. Use actual collision surfaces, masses and gravity in those archived models.",
+    "budget": "Two independent evaluators. Four bodies, two signs. One 73-station reference plus six settings with four 73-station paths each, 14600 station visits per evaluator, no extension. Retain path minimum signed separation, first contacts, torso gap, lowest support heights, total center height, potential energy and signed levers at displayed endpoints. Separate synthetic checks before measured inputs. No native worker.",
+    "controls": "Keep the original two geometry readers, prior 60 fixture checks in each, and additional positive and negative controls for both flags independently, signs, compressed contact, path length, nonfinite values, duplicate contact, lever, clearance, mirrored endpoints, and choice across bodies. Require the original exact identities, SI tolerances of 1e-9 m on contacts and 1e-8 on agreement for measured distances and energy. Reconstruct every input and selection independently.",
+    "rule": "Require valid prior transfer. No sampled penetration below -1e-9 m on any of the four paths. At inversion require all four distal bodies first with torso gap above 1e-9 m at the common reduced gather, and a greater torso gap by more than 1e-9 m after active extension with withdrawal than after withdrawal alone. Both withdrawn poses and the old endpoint must give just the two assigned feet first and each a positive normal lever above 1e-9 m at both tilts. Keep every adverse height or energy change. If one or more settings meet all predicates on every signed case, lock the smallest such fraction, providing the largest common remaining stroke. Only then design a distinct native comparison. If none qualify, return to an independent front and rear axis design.",
+    "stop": "Withhold native progression on unsafe geometry, disagreement, unsupported template, incomplete inventory or failed verification. Retain every setting and control. A geometric opportunity is not a loaded or reachable state, an energy gain or a successful recovery.",
+    "automatic_adoption": false,
+    "equivalence_authority": false,
+    "parents": [
+      [
+        "sdk2-drive-gather-v1-verification-e375899d4be14e70affbe63da54ea1af",
+        "80a6a1d2210f6595cecd8e7abf04714ea7b68192c4756f8893e2680b1194e097"
+      ],
+      [
+        "sdk2-drive-gather-v1",
+        "526e8805d61e0e09d9579a06af33f330508540e7b41e7c8e32137f1426fc88e9"
+      ],
+      [
+        "sdk2-gather-contact-v3-matched-verification-9df79e0eaba842b4b4d511b395f36863",
+        "e95da2a18ac753d37b999ae0a5612e3cc26fd39eb702e487f78fb6dc8063b5b2"
+      ],
+      [
+        "sdk2-inverted-support-a-test-verification-5aca489a3c5f481a82795ab37e1bf50a",
+        "7ace492f549ddcb8091546c3e9b7c94f5d38014f81ebd056f194b4a2148fdf31"
+      ],
+      [
+        "sdk2-inverted-support-b-test-verification-3a9e9bb647ee475ca28d897ec73c9b05",
+        "4d19d35d158b1fb1771891e376c060cafdd7a69f81e0567cc5845213ff0b0b49"
+      ],
+      [
+        "sdk2-inverted-support-matched-verification-fb99e2305d19470795ec22df3b46fc59",
+        "3ed4d120e150aef2247d35536d356e672ad5b8430b40ecb92ba33495c61b55b1"
+      ]
+    ],
+    "previous_source": "62b6e7c54381bfd303194dbc3c8f95babac2b7c1",
+    "sources": [
+      {
+        "path": "sdk/discovery/creature_inverted_gather_result_v1.json",
+        "sha256": "753b8f70bface827c61ab3b82830a45e5fb75194ba7204e53198dadbc4c11926",
+        "byte_length": 58169
+      },
+      {
+        "path": "sdk/discovery/creature_gather_contact_result_v1.json",
+        "sha256": "ecbe18c2b5ec88ab1e21af2b9f4f57322e476339d7209ed00fc5e2c2cbaf7b91",
+        "byte_length": 36781
+      },
+      {
+        "path": "sdk/discovery/creature_contact_moment.py",
+        "sha256": "4ceccb99956670d3855bf0f5889aff2825f2d88e57ff273d3fbb87c37a161877",
+        "byte_length": 27635
+      },
+      {
+        "path": "sdk/discovery/creature_righting_geometry.py",
+        "sha256": "42d575c4cfe6a3e0c58a74adb8b9828b2cd21a1793ae16fdef1ec074ba9f816d",
+        "byte_length": 19057
+      },
+      {
+        "path": "sdk/discovery/actuation_recovery_mechanics.py",
+        "sha256": "1da330ed9e39fd249f8ee21fc9316e82b14fe7259d6c124099a76e6ece1b976e",
+        "byte_length": 10269
+      }
+    ],
+    "measurements": "The floor translation is the negative of the lowest support height relative to the root before translation. Check all four endpoints at both angles. A lever is signed about the original roll direction through the total center of mass. Compare endpoints only, without interpolation to continuous coverage.",
+    "fractions": [
+      0.75,
+      0.775,
+      0.8,
+      0.825,
+      0.85,
+      0.875
+    ],
+    "bodies": [
+      0,
+      1,
+      3,
+      6
+    ],
+    "signs": [
+      1,
+      -1
+    ],
+    "expected_visits": 14600,
+    "limit_seconds_per_check": 240,
+    "world_build_count": 0,
+    "solver_steps": 0,
+    "training_data_authority": false,
+    "physical_acceptance_authority": false,
+    "release_authority": false,
+    "challenge_execution_authority": false,
+    "source": "fb47775c5fc8d70d3e3b74205ca70d68969e472c",
+    "component": "ffc805ee815f4f8a0aca09c0b265b13b49f385a2aa5b745805dd3a32c576e2ef"
+  },
+  "retained": [
+    {
+      "archive_relative_path": "sdk2-compressed-support-declaration-verification-62b7f843ced5494781e0ea7a31dec5c5",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "e72c2ae4dbb6c2953f5696cdb1ffde3167d9f3eae3ef7058f13956e2b8b16fad",
+        "byte_length": 1815
+      },
+      "stdout": {
+        "byte_length": 6854,
+        "path": "stdout.log",
+        "sha256": "c69b20ed0415905cbe9c23f2fa691b703c72a192259f0ec4287bbf3538c1787a"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invocation": {
+        "byte_length": 9204,
+        "path": "invocation.json",
+        "sha256": "13981f49733c2158d7f93a32893e30c4fbf3d571b7a281d96b6d381813c0d090"
+      },
+      "wall_s": 1.3887197000149172,
+      "source_commit": "fb47775c5fc8d70d3e3b74205ca70d68969e472c",
+      "ok": true,
+      "exit_code": 0
+    },
+    {
+      "archive_relative_path": "sdk2-compressed-support-a-test-verification-74930979cac4463bbda8e38e2a70dbe5",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "7e7ae057be1ebb6fcdb042b36b95d94fb66822f2153f94553564ce3d24b9a5b9",
+        "byte_length": 1280
+      },
+      "stdout": {
+        "byte_length": 79,
+        "path": "stdout.log",
+        "sha256": "3cc37ee2142a11196e062047421d5a89ea7e236cf4a92c1551ea8a578d8121ab"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invocation": {
+        "byte_length": 18457,
+        "path": "invocation.json",
+        "sha256": "2f2275f0bdd9224da689099db44d7e4ff427b453ae21314d1eaf5c5d50fbfb69"
+      },
+      "wall_s": 0.6839103999955114,
+      "source_commit": "fb47775c5fc8d70d3e3b74205ca70d68969e472c",
+      "ok": true,
+      "exit_code": 0
+    },
+    {
+      "archive_relative_path": "sdk2-compressed-support-b-test-verification-570e087732e54c8db8b414f857207d96",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "04587e1b277e280b5aaf4616e7b6b7c477428e31ba3a992242c9b25b3eb4083c",
+        "byte_length": 1279
+      },
+      "stdout": {
+        "byte_length": 79,
+        "path": "stdout.log",
+        "sha256": "3cc37ee2142a11196e062047421d5a89ea7e236cf4a92c1551ea8a578d8121ab"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invocation": {
+        "byte_length": 20608,
+        "path": "invocation.json",
+        "sha256": "12ad70585bcbbb79b2611d189fbe4a0432c9bab3d8d65edba022d2d20f381931"
+      },
+      "wall_s": 4.937397600006079,
+      "source_commit": "fb47775c5fc8d70d3e3b74205ca70d68969e472c",
+      "ok": true,
+      "exit_code": 0
+    },
+    {
+      "archive_relative_path": "sdk2-compressed-support-a-read-verification-e61444bfac6a48dfae4f3fc544266340",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "4f4878deb189356b7652e78922064c0bd684074f7f729e265d11f8e991f4c7ee",
+        "byte_length": 2278
+      },
+      "stdout": {
+        "byte_length": 106696,
+        "path": "stdout.log",
+        "sha256": "f591c0cfa4ddbbfd883caea7b1d942436c6de027de041370cf75283bd086ee1d"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invocation": {
+        "byte_length": 19883,
+        "path": "invocation.json",
+        "sha256": "2efa271833fb579d999381c9e8f827d7d3dad483db9979c609285c98c7bb8010"
+      },
+      "wall_s": 4.141455600009067,
+      "source_commit": "fb47775c5fc8d70d3e3b74205ca70d68969e472c",
+      "ok": true,
+      "exit_code": 0
+    },
+    {
+      "archive_relative_path": "sdk2-compressed-support-b-read-verification-b95dec75c3ee4bc6b9da0324ae002706",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "04f428d59004b439f9ab585c6aba7c9f9b16e92cb7682328405aaaeabca6bcd5",
+        "byte_length": 2278
+      },
+      "stdout": {
+        "byte_length": 106817,
+        "path": "stdout.log",
+        "sha256": "cd87e211b6a47e0c35d9c08cf4f9b8511bc74378ea55ef2d8e2b7fd9ac03b51c"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invocation": {
+        "byte_length": 22034,
+        "path": "invocation.json",
+        "sha256": "23898d5d3f44a4c761f391632b15a104c1d817b472f8ba2cac941019305b34d1"
+      },
+      "wall_s": 71.53138719999697,
+      "source_commit": "fb47775c5fc8d70d3e3b74205ca70d68969e472c",
+      "ok": true,
+      "exit_code": 0
+    },
+    {
+      "archive_relative_path": "sdk2-compressed-support-matched-verification-13aac0c2ed0a461d9074c72d1073c12a",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "b82da40d582e732f3967d8c9856a04045833a7041e81f5212e8ccef63f5943af",
+        "byte_length": 1436
+      },
+      "stdout": {
+        "byte_length": 21432,
+        "path": "stdout.log",
+        "sha256": "3ac9d3b5df8ceff309d0c406f890b69dc725bbf1c55f675939207b27b2593343"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invocation": {
+        "byte_length": 6124,
+        "path": "invocation.json",
+        "sha256": "5673070ac989af227fdb2382794d5d021d4ba0146a7bc3cae0ef27466de0cae3"
+      },
+      "wall_s": 0.5071579000214115,
+      "source_commit": "fb47775c5fc8d70d3e3b74205ca70d68969e472c",
+      "ok": true,
+      "exit_code": 0
+    }
+  ],
+  "status": "common_geometry_for_a_fresh_trial_only",
+  "summary": {
+    "values": 3412,
+    "max_difference": 2.6645352591003757e-15,
+    "matched": true,
+    "choice": {
+      "reference": true,
+      "common": [
+        0.825,
+        0.85,
+        0.875
+      ],
+      "locked": 0.825
+    },
+    "tests_per_reader": 121,
+    "visits": 14600,
+    "fractions": [
+      {
+        "fraction": 0.9,
+        "clear": 8,
+        "failures": {},
+        "cases": [
+          {
+            "body": 0,
+            "sign": -1,
+            "clear": true,
+            "failures": [],
+            "prior_gap_m": 0.07250036518166442,
+            "floor_margin_m": 0.08944038411188794
+          },
+          {
+            "body": 0,
+            "sign": 1,
+            "clear": true,
+            "failures": [],
+            "prior_gap_m": 0.07250036518166442,
+            "floor_margin_m": 0.08944038411188794
+          },
+          {
+            "body": 1,
+            "sign": -1,
+            "clear": true,
+            "failures": [],
+            "prior_gap_m": 0.09192156093085857,
+            "floor_margin_m": 0.08456210397579735
+          },
+          {
+            "body": 1,
+            "sign": 1,
+            "clear": true,
+            "failures": [],
+            "prior_gap_m": 0.09192156093085857,
+            "floor_margin_m": 0.08456210397579735
+          },
+          {
+            "body": 3,
+            "sign": -1,
+            "clear": true,
+            "failures": [],
+            "prior_gap_m": 0.07017177222077264,
+            "floor_margin_m": 0.1068890996490594
+          },
+          {
+            "body": 3,
+            "sign": 1,
+            "clear": true,
+            "failures": [],
+            "prior_gap_m": 0.07017177222077264,
+            "floor_margin_m": 0.1068890996490594
+          },
+          {
+            "body": 6,
+            "sign": -1,
+            "clear": true,
+            "failures": [],
+            "prior_gap_m": 0.09219125443132165,
+            "floor_margin_m": 0.0727473458390291
+          },
+          {
+            "body": 6,
+            "sign": 1,
+            "clear": true,
+            "failures": [],
+            "prior_gap_m": 0.09219125443132165,
+            "floor_margin_m": 0.0727473458390291
+          }
+        ]
+      },
+      {
+        "fraction": 0.75,
+        "clear": 0,
+        "failures": {
+          "all_four": 8,
+          "loaded_endpoint": 8
+        },
+        "cases": [
+          {
+            "body": 0,
+            "sign": -1,
+            "clear": false,
+            "failures": [
+              "all_four",
+              "loaded_endpoint"
+            ],
+            "prior_gap_m": 0.0,
+            "floor_margin_m": 0.08944037525971439,
+            "inversion": {
+              "lowest": -0.07250036518166442,
+              "height": 0.0648524579057774,
+              "gap": 0.07250036518166442,
+              "energy": 2.9998152928896387
+            },
+            "tilted": {
+              "lowest": -0.05607012250381299,
+              "height": 0.048431773120544266,
+              "gap": 0.05607012250381299,
+              "energy": 2.2402600974638958
+            }
+          },
+          {
+            "body": 0,
+            "sign": 1,
+            "clear": false,
+            "failures": [
+              "all_four",
+              "loaded_endpoint"
+            ],
+            "prior_gap_m": 0.0,
+            "floor_margin_m": 0.08944037525971439,
+            "inversion": {
+              "lowest": -0.07250036518166442,
+              "height": 0.06485245790577739,
+              "gap": 0.07250036518166442,
+              "energy": 2.9998152928896387
+            },
+            "tilted": {
+              "lowest": -0.05607012250381299,
+              "height": 0.04843177312054428,
+              "gap": 0.05607012250381299,
+              "energy": 2.2402600974638966
+            }
+          },
+          {
+            "body": 1,
+            "sign": -1,
+            "clear": false,
+            "failures": [
+              "all_four",
+              "loaded_endpoint"
+            ],
+            "prior_gap_m": 0.0,
+            "floor_margin_m": 0.0845730747488595,
+            "inversion": {
+              "lowest": -0.09192156093085857,
+              "height": 0.0846747076209875,
+              "gap": 0.09192156093085857,
+              "energy": 3.916713275716398
+            },
+            "tilted": {
+              "lowest": -0.07475879765081597,
+              "height": 0.06752100102053815,
+              "gap": 0.07475879765081597,
+              "energy": 3.123251423206013
+            }
+          },
+          {
+            "body": 1,
+            "sign": 1,
+            "clear": false,
+            "failures": [
+              "all_four",
+              "loaded_endpoint"
+            ],
+            "prior_gap_m": 0.0,
+            "floor_margin_m": 0.0845730747488595,
+            "inversion": {
+              "lowest": -0.09192156093085857,
+              "height": 0.08467470762098753,
+              "gap": 0.09192156093085857,
+              "energy": 3.9167132757163996
+            },
+            "tilted": {
+              "lowest": -0.07475879765081597,
+              "height": 0.06752100102053815,
+              "gap": 0.07475879765081597,
+              "energy": 3.123251423206013
+            }
+          },
+          {
+            "body": 3,
+            "sign": -1,
+            "clear": false,
+            "failures": [
+              "all_four",
+              "loaded_endpoint"
+            ],
+            "prior_gap_m": 0.0,
+            "floor_margin_m": 0.10689970619660683,
+            "inversion": {
+              "lowest": -0.07017177222077264,
+              "height": 0.062488195483595174,
+              "gap": 0.07017177222077264,
+              "energy": 2.8904539702891787
+            },
+            "tilted": {
+              "lowest": -0.05303619051308216,
+              "height": 0.045362216246061446,
+              "gap": 0.05303619051308216,
+              "energy": 2.0982746746778176
+            }
+          },
+          {
+            "body": 3,
+            "sign": 1,
+            "clear": false,
+            "failures": [
+              "all_four",
+              "loaded_endpoint"
+            ],
+            "prior_gap_m": 0.0,
+            "floor_margin_m": 0.10689970619660683,
+            "inversion": {
+              "lowest": -0.07017177222077264,
+              "height": 0.062488195483595174,
+              "gap": 0.07017177222077264,
+              "energy": 2.8904539702891787
+            },
+            "tilted": {
+              "lowest": -0.05303619051308216,
+              "height": 0.045362216246061446,
+              "gap": 0.05303619051308216,
+              "energy": 2.0982746746778176
+            }
+          },
+          {
+            "body": 6,
+            "sign": -1,
+            "clear": false,
+            "failures": [
+              "all_four",
+              "loaded_endpoint"
+            ],
+            "prior_gap_m": 0.0,
+            "floor_margin_m": 0.07275268796251046,
+            "inversion": {
+              "lowest": -0.09219125443132165,
+              "height": 0.08483668296844708,
+              "gap": 0.09219125443132165,
+              "energy": 3.9242056073884886
+            },
+            "tilted": {
+              "lowest": -0.07531817131136291,
+              "height": 0.06797279114772355,
+              "gap": 0.07531817131136291,
+              "energy": 3.1441494273291006
+            }
+          },
+          {
+            "body": 6,
+            "sign": 1,
+            "clear": false,
+            "failures": [
+              "all_four",
+              "loaded_endpoint"
+            ],
+            "prior_gap_m": 0.0,
+            "floor_margin_m": 0.07275268796251046,
+            "inversion": {
+              "lowest": -0.09219125443132165,
+              "height": 0.0848366829684471,
+              "gap": 0.09219125443132165,
+              "energy": 3.9242056073884894
+            },
+            "tilted": {
+              "lowest": -0.07531817131136291,
+              "height": 0.06797279114772356,
+              "gap": 0.07531817131136291,
+              "energy": 3.1441494273291015
+            }
+          }
+        ]
+      },
+      {
+        "fraction": 0.775,
+        "clear": 0,
+        "failures": {
+          "all_four": 4,
+          "loaded_endpoint": 8
+        },
+        "cases": [
+          {
+            "body": 0,
+            "sign": -1,
+            "clear": false,
+            "failures": [
+              "all_four",
+              "loaded_endpoint"
+            ],
+            "prior_gap_m": 0.0,
+            "floor_margin_m": 0.08944781385750299,
+            "inversion": {
+              "lowest": -0.07250036518166442,
+              "height": 0.06613979914257961,
+              "gap": 0.07250036518166442,
+              "energy": 3.059362549139162
+            },
+            "tilted": {
+              "lowest": -0.05607012250381299,
+              "height": 0.04971750551601764,
+              "gap": 0.05607012250381299,
+              "energy": 2.2997329351489117
+            }
+          },
+          {
+            "body": 0,
+            "sign": 1,
+            "clear": false,
+            "failures": [
+              "all_four",
+              "loaded_endpoint"
+            ],
+            "prior_gap_m": 0.0,
+            "floor_margin_m": 0.08944781385750299,
+            "inversion": {
+              "lowest": -0.07250036518166442,
+              "height": 0.06613979914257959,
+              "gap": 0.07250036518166442,
+              "energy": 3.059362549139161
+            },
+            "tilted": {
+              "lowest": -0.05607012250381299,
+              "height": 0.04971750551601764,
+              "gap": 0.05607012250381299,
+              "energy": 2.2997329351489117
+            }
+          },
+          {
+            "body": 1,
+            "sign": -1,
+            "clear": false,
+            "failures": [
+              "loaded_endpoint"
+            ],
+            "prior_gap_m": 0.012135361343450723,
+            "floor_margin_m": 0.08457021072066767,
+            "inversion": {
+              "lowest": -0.07978619958740785,
+              "height": 0.07376861679199534,
+              "gap": 0.07978619958740785,
+              "energy": 3.412241138330537
+            },
+            "tilted": {
+              "lowest": -0.07475879765081597,
+              "height": 0.06874873526694948,
+              "gap": 0.07475879765081597,
+              "energy": 3.1800414985080154
+            }
+          },
+          {
+            "body": 1,
+            "sign": 1,
+            "clear": false,
+            "failures": [
+              "loaded_endpoint"
+            ],
+            "prior_gap_m": 0.012135361343450723,
+            "floor_margin_m": 0.08457021072066767,
+            "inversion": {
+              "lowest": -0.07978619958740785,
+              "height": 0.07376861679199537,
+              "gap": 0.07978619958740785,
+              "energy": 3.412241138330539
+            },
+            "tilted": {
+              "lowest": -0.07475879765081597,
+              "height": 0.06874873526694947,
+              "gap": 0.07475879765081597,
+              "energy": 3.1800414985080145
+            }
+          },
+          {
+            "body": 3,
+            "sign": -1,
+            "clear": false,
+            "failures": [
+              "all_four",
+              "loaded_endpoint"
+            ],
+            "prior_gap_m": 0.0,
+            "floor_margin_m": 0.10689693723591498,
+            "inversion": {
+              "lowest": -0.07017177222077264,
+              "height": 0.0637807014901248,
+              "gap": 0.07017177222077264,
+              "energy": 2.950240128127213
+            },
+            "tilted": {
+              "lowest": -0.05303619051308216,
+              "height": 0.04665310695664497,
+              "gap": 0.05303619051308216,
+              "energy": 2.15798611538657
+            }
+          },
+          {
+            "body": 3,
+            "sign": 1,
+            "clear": false,
+            "failures": [
+              "all_four",
+              "loaded_endpoint"
+            ],
+            "prior_gap_m": 0.0,
+            "floor_margin_m": 0.10689693723591498,
+            "inversion": {
+              "lowest": -0.07017177222077264,
+              "height": 0.0637807014901248,
+              "gap": 0.07017177222077264,
+              "energy": 2.950240128127213
+            },
+            "tilted": {
+              "lowest": -0.05303619051308216,
+              "height": 0.04665310695664497,
+              "gap": 0.05303619051308216,
+              "energy": 2.15798611538657
+            }
+          },
+          {
+            "body": 6,
+            "sign": -1,
+            "clear": false,
+            "failures": [
+              "loaded_endpoint"
+            ],
+            "prior_gap_m": 0.012795382409844763,
+            "floor_margin_m": 0.07274589836821471,
+            "inversion": {
+              "lowest": -0.07939587202147688,
+              "height": 0.07328616815346524,
+              "gap": 0.07939587202147688,
+              "energy": 3.389924994106689
+            },
+            "tilted": {
+              "lowest": -0.07531817131136291,
+              "height": 0.06921610298225014,
+              "gap": 0.07531817131136291,
+              "energy": 3.2016600595469633
+            }
+          },
+          {
+            "body": 6,
+            "sign": 1,
+            "clear": false,
+            "failures": [
+              "loaded_endpoint"
+            ],
+            "prior_gap_m": 0.012795382409844763,
+            "floor_margin_m": 0.07274589836821471,
+            "inversion": {
+              "lowest": -0.07939587202147688,
+              "height": 0.07328616815346523,
+              "gap": 0.07939587202147688,
+              "energy": 3.3899249941066882
+            },
+            "tilted": {
+              "lowest": -0.07531817131136291,
+              "height": 0.06921610298225014,
+              "gap": 0.07531817131136291,
+              "energy": 3.2016600595469633
+            }
+          }
+        ]
+      },
+      {
+        "fraction": 0.8,
+        "clear": 4,
+        "failures": {
+          "loaded_endpoint": 4
+        },
+        "cases": [
+          {
+            "body": 0,
+            "sign": -1,
+            "clear": false,
+            "failures": [
+              "loaded_endpoint"
+            ],
+            "prior_gap_m": 0.010567819173312759,
+            "floor_margin_m": 0.08944143205257392,
+            "inversion": {
+              "lowest": -0.06193254600835166,
+              "height": 0.05685830732878966,
+              "gap": 0.06193254600835166,
+              "energy": 2.630037863800494
+            },
+            "tilted": {
+              "lowest": -0.05607012250381299,
+              "height": 0.051002225301294224,
+              "gap": 0.05607012250381299,
+              "energy": 2.3591589335366656
+            }
+          },
+          {
+            "body": 0,
+            "sign": 1,
+            "clear": false,
+            "failures": [
+              "loaded_endpoint"
+            ],
+            "prior_gap_m": 0.010567819173312759,
+            "floor_margin_m": 0.08944143205257392,
+            "inversion": {
+              "lowest": -0.06193254600835166,
+              "height": 0.05685830732878963,
+              "gap": 0.06193254600835166,
+              "energy": 2.630037863800493
+            },
+            "tilted": {
+              "lowest": -0.05607012250381299,
+              "height": 0.051002225301294224,
+              "gap": 0.05607012250381299,
+              "energy": 2.3591589335366656
+            }
+          },
+          {
+            "body": 1,
+            "sign": -1,
+            "clear": true,
+            "failures": [],
+            "prior_gap_m": 0.028969089399443065,
+            "floor_margin_m": 0.08456776087539955,
+            "inversion": {
+              "lowest": -0.0629524715314155,
+              "height": 0.058159687018656245,
+              "gap": 0.0629524715314155,
+              "energy": 2.6902344827349634
+            },
+            "tilted": {
+              "lowest": -0.06287379733450793,
+              "height": 0.058087002554372685,
+              "gap": 0.06287379733450793,
+              "energy": 2.686872390155063
+            }
+          },
+          {
+            "body": 1,
+            "sign": 1,
+            "clear": true,
+            "failures": [],
+            "prior_gap_m": 0.028969089399443065,
+            "floor_margin_m": 0.08456776087539955,
+            "inversion": {
+              "lowest": -0.0629524715314155,
+              "height": 0.05815968701865627,
+              "gap": 0.0629524715314155,
+              "energy": 2.690234482734965
+            },
+            "tilted": {
+              "lowest": -0.06287379733450793,
+              "height": 0.058087002554372685,
+              "gap": 0.06287379733450793,
+              "energy": 2.686872390155063
+            }
+          },
+          {
+            "body": 3,
+            "sign": -1,
+            "clear": false,
+            "failures": [
+              "loaded_endpoint"
+            ],
+            "prior_gap_m": 0.00832993768032013,
+            "floor_margin_m": 0.1068945687195279,
+            "inversion": {
+              "lowest": -0.061841834540452514,
+              "height": 0.05674256352270536,
+              "gap": 0.061841834540452514,
+              "energy": 2.62468401830626
+            },
+            "tilted": {
+              "lowest": -0.05303619051308216,
+              "height": 0.047943292256282674,
+              "gap": 0.05303619051308216,
+              "energy": 2.217664926606611
+            }
+          },
+          {
+            "body": 3,
+            "sign": 1,
+            "clear": false,
+            "failures": [
+              "loaded_endpoint"
+            ],
+            "prior_gap_m": 0.00832993768032013,
+            "floor_margin_m": 0.1068945687195279,
+            "inversion": {
+              "lowest": -0.061841834540452514,
+              "height": 0.056742563522705375,
+              "gap": 0.061841834540452514,
+              "energy": 2.62468401830626
+            },
+            "tilted": {
+              "lowest": -0.05303619051308216,
+              "height": 0.04794329225628269,
+              "gap": 0.05303619051308216,
+              "energy": 2.217664926606612
+            }
+          },
+          {
+            "body": 6,
+            "sign": -1,
+            "clear": true,
+            "failures": [],
+            "prior_gap_m": 0.029512722326654514,
+            "floor_margin_m": 0.07275005345464314,
+            "inversion": {
+              "lowest": -0.06267853210466713,
+              "height": 0.05781015247112076,
+              "gap": 0.06267853210466713,
+              "energy": 2.6740664127041622
+            },
+            "tilted": {
+              "lowest": -0.06260020026071053,
+              "height": 0.05773790483400454,
+              "gap": 0.06260020026071053,
+              "energy": 2.670724526001714
+            }
+          },
+          {
+            "body": 6,
+            "sign": 1,
+            "clear": true,
+            "failures": [],
+            "prior_gap_m": 0.029512722326654514,
+            "floor_margin_m": 0.07275005345464314,
+            "inversion": {
+              "lowest": -0.06267853210466713,
+              "height": 0.05781015247112076,
+              "gap": 0.06267853210466713,
+              "energy": 2.6740664127041622
+            },
+            "tilted": {
+              "lowest": -0.06260020026071053,
+              "height": 0.05773790483400454,
+              "gap": 0.06260020026071053,
+              "energy": 2.670724526001714
+            }
+          }
+        ]
+      },
+      {
+        "fraction": 0.825,
+        "clear": 8,
+        "failures": {},
+        "cases": [
+          {
+            "body": 0,
+            "sign": -1,
+            "clear": true,
+            "failures": [],
+            "prior_gap_m": 0.026651903966515067,
+            "floor_margin_m": 0.08944933858503641,
+            "inversion": {
+              "lowest": -0.04584846121514935,
+              "height": 0.042056447593650556,
+              "gap": 0.04584846121514935,
+              "energy": 1.9453630398919
+            },
+            "tilted": {
+              "lowest": -0.04579116257733892,
+              "height": 0.04200388798544573,
+              "gap": 0.04579116257733892,
+              "energy": 1.9429318426547777
+            }
+          },
+          {
+            "body": 0,
+            "sign": 1,
+            "clear": true,
+            "failures": [],
+            "prior_gap_m": 0.026651903966515067,
+            "floor_margin_m": 0.08944933858503641,
+            "inversion": {
+              "lowest": -0.04584846121514935,
+              "height": 0.04205644759365053,
+              "gap": 0.04584846121514935,
+              "energy": 1.945363039891899
+            },
+            "tilted": {
+              "lowest": -0.04579116257733892,
+              "height": 0.04200388798544573,
+              "gap": 0.04579116257733892,
+              "energy": 1.9429318426547777
+            }
+          },
+          {
+            "body": 1,
+            "sign": -1,
+            "clear": true,
+            "failures": [],
+            "prior_gap_m": 0.04541924459359489,
+            "floor_margin_m": 0.08456572525040165,
+            "inversion": {
+              "lowest": -0.04650231633726368,
+              "height": 0.042926722513358745,
+              "gap": 0.04650231633726368,
+              "energy": 1.9856184765779226
+            },
+            "tilted": {
+              "lowest": -0.046444200550811165,
+              "height": 0.04287307528811948,
+              "gap": 0.046444200550811165,
+              "energy": 1.983136970527255
+            }
+          },
+          {
+            "body": 1,
+            "sign": 1,
+            "clear": true,
+            "failures": [],
+            "prior_gap_m": 0.04541924459359489,
+            "floor_margin_m": 0.08456572525040165,
+            "inversion": {
+              "lowest": -0.04650231633726368,
+              "height": 0.042926722513358745,
+              "gap": 0.04650231633726368,
+              "energy": 1.9856184765779226
+            },
+            "tilted": {
+              "lowest": -0.046444200550811165,
+              "height": 0.04287307528811948,
+              "gap": 0.046444200550811165,
+              "energy": 1.983136970527255
+            }
+          },
+          {
+            "body": 3,
+            "sign": -1,
+            "clear": true,
+            "failures": [],
+            "prior_gap_m": 0.0243814644262203,
+            "floor_margin_m": 0.10689260067905487,
+            "inversion": {
+              "lowest": -0.04579030779455234,
+              "height": 0.041979045946513235,
+              "gap": 0.04579030779455234,
+              "energy": 1.9417827493019164
+            },
+            "tilted": {
+              "lowest": -0.04573308183337478,
+              "height": 0.04192658307021231,
+              "gap": 0.04573308183337478,
+              "energy": 1.93935602649574
+            }
+          },
+          {
+            "body": 3,
+            "sign": 1,
+            "clear": true,
+            "failures": [],
+            "prior_gap_m": 0.0243814644262203,
+            "floor_margin_m": 0.10689260067905487,
+            "inversion": {
+              "lowest": -0.04579030779455234,
+              "height": 0.041979045946513235,
+              "gap": 0.04579030779455234,
+              "energy": 1.9417827493019164
+            },
+            "tilted": {
+              "lowest": -0.04573308183337478,
+              "height": 0.04192658307021231,
+              "gap": 0.04573308183337478,
+              "energy": 1.93935602649574
+            }
+          },
+          {
+            "body": 6,
+            "sign": -1,
+            "clear": true,
+            "failures": [],
+            "prior_gap_m": 0.0458645555222702,
+            "floor_margin_m": 0.07275047370845486,
+            "inversion": {
+              "lowest": -0.046326698909051445,
+              "height": 0.04269297739449732,
+              "gap": 0.046326698909051445,
+              "energy": 1.9748063623598684
+            },
+            "tilted": {
+              "lowest": -0.04626880259865432,
+              "height": 0.042639622289790596,
+              "gap": 0.04626880259865432,
+              "energy": 1.9723383686365539
+            }
+          },
+          {
+            "body": 6,
+            "sign": 1,
+            "clear": true,
+            "failures": [],
+            "prior_gap_m": 0.0458645555222702,
+            "floor_margin_m": 0.07275047370845486,
+            "inversion": {
+              "lowest": -0.046326698909051445,
+              "height": 0.04269297739449732,
+              "gap": 0.046326698909051445,
+              "energy": 1.9748063623598684
+            },
+            "tilted": {
+              "lowest": -0.04626880259865432,
+              "height": 0.042639622289790596,
+              "gap": 0.04626880259865432,
+              "energy": 1.9723383686365539
+            }
+          }
+        ]
+      },
+      {
+        "fraction": 0.85,
+        "clear": 8,
+        "failures": {},
+        "cases": [
+          {
+            "body": 0,
+            "sign": -1,
+            "clear": true,
+            "failures": [],
+            "prior_gap_m": 0.042368117097967214,
+            "floor_margin_m": 0.08944037525971436,
+            "inversion": {
+              "lowest": -0.030132248083697202,
+              "height": 0.02761532084520868,
+              "gap": 0.030132248083697202,
+              "energy": 1.2773742810159723
+            },
+            "tilted": {
+              "lowest": -0.030094590619878292,
+              "height": 0.027580808885042662,
+              "gap": 0.030094590619878292,
+              "energy": 1.2757778957865336
+            }
+          },
+          {
+            "body": 0,
+            "sign": 1,
+            "clear": true,
+            "failures": [],
+            "prior_gap_m": 0.042368117097967214,
+            "floor_margin_m": 0.08944037525971436,
+            "inversion": {
+              "lowest": -0.030132248083697202,
+              "height": 0.027615320845208652,
+              "gap": 0.030132248083697202,
+              "energy": 1.2773742810159714
+            },
+            "tilted": {
+              "lowest": -0.030094590619878292,
+              "height": 0.027580808885042662,
+              "gap": 0.030094590619878292,
+              "energy": 1.2757778957865336
+            }
+          },
+          {
+            "body": 1,
+            "sign": -1,
+            "clear": true,
+            "failures": [],
+            "prior_gap_m": 0.061430035312760284,
+            "floor_margin_m": 0.08456410387670799,
+            "inversion": {
+              "lowest": -0.030491525618098286,
+              "height": 0.028122443601994396,
+              "gap": 0.030491525618098286,
+              "energy": 1.3008317512538534
+            },
+            "tilted": {
+              "lowest": -0.030453419150915442,
+              "height": 0.02808729787043468,
+              "gap": 0.030453419150915442,
+              "energy": 1.2992060502948268
+            }
+          },
+          {
+            "body": 1,
+            "sign": 1,
+            "clear": true,
+            "failures": [],
+            "prior_gap_m": 0.061430035312760284,
+            "floor_margin_m": 0.08456410387670799,
+            "inversion": {
+              "lowest": -0.030491525618098286,
+              "height": 0.02812244360199445,
+              "gap": 0.030491525618098286,
+              "energy": 1.300831751253856
+            },
+            "tilted": {
+              "lowest": -0.030453419150915442,
+              "height": 0.02808729787043468,
+              "gap": 0.030453419150915442,
+              "energy": 1.2992060502948268
+            }
+          },
+          {
+            "body": 3,
+            "sign": -1,
+            "clear": true,
+            "failures": [],
+            "prior_gap_m": 0.040071478031542984,
+            "floor_margin_m": 0.10689103314076212,
+            "inversion": {
+              "lowest": -0.03010029418922966,
+              "height": 0.027570217699309424,
+              "gap": 0.03010029418922966,
+              "energy": 1.2752879898992573
+            },
+            "tilted": {
+              "lowest": -0.030062676659458207,
+              "height": 0.02753576210633117,
+              "gap": 0.030062676659458207,
+              "energy": 1.2736942119904544
+            }
+          },
+          {
+            "body": 3,
+            "sign": 1,
+            "clear": true,
+            "failures": [],
+            "prior_gap_m": 0.040071478031542984,
+            "floor_margin_m": 0.10689103314076212,
+            "inversion": {
+              "lowest": -0.03010029418922966,
+              "height": 0.027570217699309424,
+              "gap": 0.03010029418922966,
+              "energy": 1.2752879898992573
+            },
+            "tilted": {
+              "lowest": -0.030062676659458207,
+              "height": 0.02753576210633117,
+              "gap": 0.030062676659458207,
+              "energy": 1.2736942119904544
+            }
+          },
+          {
+            "body": 6,
+            "sign": -1,
+            "clear": true,
+            "failures": [],
+            "prior_gap_m": 0.06179622633151444,
+            "floor_margin_m": 0.07274521113669798,
+            "inversion": {
+              "lowest": -0.03039502809980721,
+              "height": 0.02798623667889713,
+              "gap": 0.03039502809980721,
+              "energy": 1.2945313638190665
+            },
+            "tilted": {
+              "lowest": -0.030357042229394754,
+              "height": 0.027951261170523656,
+              "gap": 0.030357042229394754,
+              "energy": 1.2929135367037423
+            }
+          },
+          {
+            "body": 6,
+            "sign": 1,
+            "clear": true,
+            "failures": [],
+            "prior_gap_m": 0.06179622633151444,
+            "floor_margin_m": 0.07274521113669798,
+            "inversion": {
+              "lowest": -0.03039502809980721,
+              "height": 0.02798623667889713,
+              "gap": 0.03039502809980721,
+              "energy": 1.2945313638190665
+            },
+            "tilted": {
+              "lowest": -0.030357042229394754,
+              "height": 0.027951261170523656,
+              "gap": 0.030357042229394754,
+              "energy": 1.2929135367037423
+            }
+          }
+        ]
+      },
+      {
+        "fraction": 0.875,
+        "clear": 8,
+        "failures": {},
+        "cases": [
+          {
+            "body": 0,
+            "sign": -1,
+            "clear": true,
+            "failures": [],
+            "prior_gap_m": 0.057666795247597116,
+            "floor_margin_m": 0.08945894848268467,
+            "inversion": {
+              "lowest": -0.0148335699340673,
+              "height": 0.01358161542467859,
+              "gap": 0.0148335699340673,
+              "energy": 0.6282312030839323
+            },
+            "tilted": {
+              "lowest": -0.014815031834236644,
+              "height": 0.01356464194198198,
+              "gap": 0.014815031834236644,
+              "energy": 0.6274460776683188
+            }
+          },
+          {
+            "body": 0,
+            "sign": 1,
+            "clear": true,
+            "failures": [],
+            "prior_gap_m": 0.057666795247597116,
+            "floor_margin_m": 0.08945894848268467,
+            "inversion": {
+              "lowest": -0.0148335699340673,
+              "height": 0.013581615424678561,
+              "gap": 0.0148335699340673,
+              "energy": 0.6282312030839314
+            },
+            "tilted": {
+              "lowest": -0.014815031834236644,
+              "height": 0.01356464194198198,
+              "gap": 0.014815031834236644,
+              "energy": 0.6274460776683188
+            }
+          },
+          {
+            "body": 1,
+            "sign": -1,
+            "clear": true,
+            "failures": [],
+            "prior_gap_m": 0.07694786812092355,
+            "floor_margin_m": 0.08456289677903835,
+            "inversion": {
+              "lowest": -0.014973692809935019,
+              "height": 0.013797446540939645,
+              "gap": 0.014973692809935019,
+              "energy": 0.6382146871977046
+            },
+            "tilted": {
+              "lowest": -0.014954979592996825,
+              "height": 0.013780203325549106,
+              "gap": 0.014954979592996825,
+              "energy": 0.6374170850265992
+            }
+          },
+          {
+            "body": 1,
+            "sign": 1,
+            "clear": true,
+            "failures": [],
+            "prior_gap_m": 0.07694786812092355,
+            "floor_margin_m": 0.08456289677903835,
+            "inversion": {
+              "lowest": -0.014973692809935019,
+              "height": 0.013797446540939673,
+              "gap": 0.014973692809935019,
+              "energy": 0.6382146871977064
+            },
+            "tilted": {
+              "lowest": -0.014954979592996825,
+              "height": 0.013780203325549106,
+              "gap": 0.014954979592996825,
+              "energy": 0.6374170850265992
+            }
+          },
+          {
+            "body": 3,
+            "sign": -1,
+            "clear": true,
+            "failures": [],
+            "prior_gap_m": 0.05535066471799939,
+            "floor_margin_m": 0.10688986612557136,
+            "inversion": {
+              "lowest": -0.014821107502773254,
+              "height": 0.013562419555047278,
+              "gap": 0.014821107502773254,
+              "energy": 0.6273432789382669
+            },
+            "tilted": {
+              "lowest": -0.014802584977736566,
+              "height": 0.01354547006218923,
+              "gap": 0.014802584977736566,
+              "energy": 0.6265592631966248
+            }
+          },
+          {
+            "body": 3,
+            "sign": 1,
+            "clear": true,
+            "failures": [],
+            "prior_gap_m": 0.05535066471799939,
+            "floor_margin_m": 0.10688986612557136,
+            "inversion": {
+              "lowest": -0.014821107502773254,
+              "height": 0.013562419555047278,
+              "gap": 0.014821107502773254,
+              "energy": 0.6273432789382669
+            },
+            "tilted": {
+              "lowest": -0.014802584977736566,
+              "height": 0.01354547006218923,
+              "gap": 0.014802584977736566,
+              "energy": 0.6265592631966248
+            }
+          },
+          {
+            "body": 6,
+            "sign": -1,
+            "clear": true,
+            "failures": [],
+            "prior_gap_m": 0.07725519689908239,
+            "floor_margin_m": 0.07276150591493016,
+            "inversion": {
+              "lowest": -0.014936057532239255,
+              "height": 0.013739476962842057,
+              "gap": 0.014936057532239255,
+              "energy": 0.6355332463932228
+            },
+            "tilted": {
+              "lowest": -0.01491739134959813,
+              "height": 0.013722306194329098,
+              "gap": 0.01491739134959813,
+              "energy": 0.634738995324887
+            }
+          },
+          {
+            "body": 6,
+            "sign": 1,
+            "clear": true,
+            "failures": [],
+            "prior_gap_m": 0.07725519689908239,
+            "floor_margin_m": 0.07276150591493016,
+            "inversion": {
+              "lowest": -0.014936057532239255,
+              "height": 0.013739476962842057,
+              "gap": 0.014936057532239255,
+              "energy": 0.6355332463932228
+            },
+            "tilted": {
+              "lowest": -0.01491739134959813,
+              "height": 0.013722306194329098,
+              "gap": 0.01491739134959813,
+              "energy": 0.634738995324887
+            }
+          }
+        ]
+      }
+    ],
+    "worlds": 0,
+    "solver_steps": 0,
+    "release_authority": false,
+    "physical_acceptance_authority": false,
+    "automatic_adoption": false
+  },
+  "interpretation": "Two separate calculations agree on the eight signed cases. Of the six proposed fractions, 0.825 is the smallest meeting every geometric predicate. A shallower gather at 0.80 loses four loaded endpoints. At the chosen fraction, extension after withdrawal increases the predicted clearance, but it raises the center of mass and therefore demands energy. Prescribed poses and the sampled paths establish neither reachability, contact force nor a recovery.",
+  "next_gate": "Separately test the three compressed paths with original transfer, immediate controls and anchors on fresh CPU starts. Require real target delivery and keep the standing, joint and motion screens separate."
+}

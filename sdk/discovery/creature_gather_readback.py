@@ -149,13 +149,17 @@ def contrasts(paths, side, b):
 
 def decide(cases, groups, refs, readings):
     require(len(groups) == 20 and len(refs) == 20 and len(readings) == 8)
+    return evaluate_pairs(cases, groups, refs, readings, ORDER)
+
+
+def evaluate_pairs(cases, groups, refs, readings, order):
     reports, highest, terminal, leads = [], [], [], []
     clean = not any(x["nonconvergence"] or x["crossings"] for q in (groups, refs)
                     for pair in q.values() for x in pair)
     for b in BODIES:
         observations = [r for r in readings if r["body"] == b]
         require(len(observations) == 2 and {r["sign"] for r in observations} == {-1, 1})
-        arms = {k: groups[b, k] for k in ORDER}
+        arms = {k: groups[b, k] for k in order}
         for n, case in enumerate(cases):
             if case["body"] == b:
                 arms["immediate_" + str(n)] = groups[n, "immediate"]
@@ -163,7 +167,7 @@ def decide(cases, groups, refs, readings):
         for pair in [*arms.values(), *controls]:
             require([q["sign"] for q in pair] == [1,-1] and all(q["body"] == b for q in pair)
                     and len({q["program"] for q in pair}) == 1)
-        for key in ORDER:
+        for key in order:
             own = arms[key]
             trials = {name: compare_groups(own, value, controls) for name, value in arms.items() if name != key}
             other = [*controls, *(v for k,v in arms.items() if k != key)]
@@ -183,7 +187,7 @@ def decide(cases, groups, refs, readings):
                                 new_terminal=paired and not any(all(r["eligible"] for r in pair) for pair in other),
                                 retained=all(q is not None and q["retained"] for q in kept)))
     eligible = {}
-    for k in ORDER:
+    for k in order:
         group = [x for x in reports if x["arm"] == k]
         allowed = clean and not any(r["lost"] or not r["delivered"] for r in group)
         eligible[k] = {a: allowed and len({r["body"] for r in group if r[label]}) >= 2

@@ -24,7 +24,7 @@ class Panel:
 
     @property
     def version(self):
-        return "v1" if self.selector == "cpu_prepared_release" else "v2"
+        return "v1" if self.selector in ("cpu_prepared_release", "cpu_stopping") else "v2"
 
     @property
     def PLAN(self):
@@ -39,6 +39,9 @@ class Panel:
         if self is TURN:
             from creature_prepared_cpu_readback import roles
             rows = roles(route)
+        elif self is STOP:
+            from creature_cpu_stopping_readback import assignments
+            rows = assignments(route)
         else:
             rows = approach_rows(route) if self is SEEK else walking_rows(route)
         slot = 0 if route else 1
@@ -51,6 +54,9 @@ class Panel:
         return rebuild(folder, self, route, report)
 
 
+STOP = Panel("cpu_stopping", "6ed8c40d1050b0785899bbb1ef46979ad622263d976aeb886403eea541baf875",
+             (16, 72), (106, 1440), ("528776ceb6f9959b05867a9ecbfefeff632ec12d4580813b3adce192c8135706",
+                                     "4c380b209b62a5f28bd1dda8852273c4483ef706ab7ed3c32d2f7e951df36574"))
 TURN = Panel("cpu_prepared_release", "94d5338201d84a5179bfcd66568fc0d1841a3c64f5d5d20474ef4e393e785a49",
              (10, 48), (74, 1440), ("acbd02bef43fd187366e64a41142f7163ab4194c6f55ec25e856c65800c6fed9",
                                    "be94be224289593f8879fe2b14c2bc0ae6e6e612dd63197a7a718875d0d10839"))
@@ -127,7 +133,7 @@ def start(path, role):
             hip = 2 if role["sign"] > 0 else 0
             angles[hip], angles[hip+4] = 1.44, -1.44
         else:
-            require(role["trial"] == "seek_duration")
+            require(role["trial"] in ("seek_duration", "stopping"))
         pose = tree.kinematics([0., 0., 0.], rot, angles)
         low = []
         for body, center, mat in zip(tree.bodies, pose["positions"], pose["rotations"], strict=True):

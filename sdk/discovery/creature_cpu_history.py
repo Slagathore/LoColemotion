@@ -68,6 +68,9 @@ def examine(path, trial, spec, cell):
     if trial is trials.TURN:
         from creature_prepared_cpu_grade import PreparedScore
         score = PreparedScore(spec, c)
+    elif trial is trials.STOP:
+        from creature_cpu_stopping_grade import StoppingScore
+        score = StoppingScore(spec)
     else:
         score = (scoring.Approach if trial is trials.SEEK else scoring.Walking)(spec)
     prior = dict(qpos=q, qvel=v, time_s=0.)
@@ -148,7 +151,7 @@ def examine(path, trial, spec, cell):
                   sampled_positive_j=positive, sampled_negative_j=negative, active_motors=sorted(active_joints),
                   impulses_ns=forces, maximum_residual=residual, maximum_iterations=peak_iterations,
                   iteration_limit_samples=capped)
-    if trial in (trials.SEEK, trials.TURN):
+    if trial in (trials.SEEK, trials.TURN, trials.STOP):
         result.update(sign=spec["sign"], inward=spec["inward"], eligible=terminal >= 300 and not violations,
                       failure_codes=[k for k, bad in (("terminal", terminal < 300), ("joint", violations)) if bad])
     else:

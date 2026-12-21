@@ -10,48 +10,47 @@ earlier decisions stay in the [dated history](SDK_PRODUCT_AND_ADAPTATION_ROADMAP
 <a id="current-execution-order---2026-12-20"></a>
 <a id="current-execution-order---2026-12-19"></a>
 
-**Resume from the [fifteenth comparison component](../sdk/discovery/creature_comparison_component_v15.json).**
+**Resume from the [sixteenth comparison component](../sdk/discovery/creature_comparison_component_v16.json).**
 Recheck the [revision and receipts](#resume-and-close-a-decision).
-At 62b6e7c5 the [fourteenth component](../sdk/discovery/creature_comparison_component_v14.json)
-opened 265 of 325 planned starts. Six valid owners account for 253.
-One refused pilot accounts for twelve. Keep its sixty dependent starts closed.
+At fb47775c, the [first support sweep](../sdk/discovery/creature_support_sweep_result_v1.json)
+verified the 24-start route. The independent reader refused the first
+compact group of 252. No candidate received a score. Keep the other
+756 starts closed. The [binding diagnosis](../sdk/discovery/creature_support_binding_result_v1.json)
+accounts for every attempted identity.
 
-**Sweep coordinated support on exposed impaired walkers.** The
-[CPU comparison](../sdk/discovery/creature_cpu_arrival_result_v2.json)
-delivered the two opposing commands. Neither recovered a complete
-impaired pair on bodies 2 or 4. All 28 impaired starts on those bodies
-first missed the tilt condition. The [paired host read](../sdk/discovery/creature_cpu_warp_arrival_result_v1.json)
-agreed on 54 eligible and 30 failed cases. A height veto differed.
-Stop adjusting the timing of that single cue.
+Keep this revision fixed across the following independent comparisons.
+Use one operation owner at a time. Recheck the full gate before each
+launch and reconstruct each result independently before any dependent
+start. A failed prerequisite closes that lane. Retain every refusal. Keep the
+[100-body challenge](#100-body-challenge) sealed.
 
-Keep the revision fixed through the [support sweep](../sdk/discovery/creature_support_sweep_design_v1.json).
-Serialize owners, run every safety check before every launch and keep
-the [100-body challenge](#100-body-challenge) sealed.
-
-1. Run the [24-start full pilot](../sdk/discovery/creature_support_sweep_route_v1.json).
-   Check construction, mixed batches, both signed starts, all correction
-   families, duplicate controls, fallback and every delivered target.
-   Independently verify the compact projection and cleanup before any
-   group. Use that same checked receipt for both prerequisites.
-2. Run four groups of 252 starts in order. Use body 2 start 0,
-   body 4 start 1, body 4 start 0 and body 2 start 1. Each includes
-   the same 216 candidates and 36 interleaved control starts. Preserve
-   the six settings, body, seed, slot, measured history, score and
-   disposition for each start. Never reorder from a partial result.
-3. Reconstruct the complete ranking and all vetoes independently.
-   Keep at most two leads per body. Both starts must meet every screen
-   and the matched controls must miss the pair throughout. A sweep
-   gives leads only. If any survive, lock the union before new trials.
-   Use three fresh full twelve-second repeats with all declared controls
-   at both powers on bodies 2, 4 and 19. Require the gain in each repeat
-   with no lost control pair. Measure subsequent carryover on the same
-   cases in CPU MuJoCo, Rapier and Jolt, per engine and jointly.
-
-**Keep recovery independent.** The [duration pilot](../sdk/discovery/creature_cpu_seek_duration_result_v2.json)
-correctly refused late control delivery. A [stopping calculation](../sdk/discovery/creature_seek_stopping_envelope_result_v1.json)
-now supports a new comparison on CPU. The arithmetic assumes ideal motor
-tracking. Require new starts and every original reference, actual delivery
-at solve 361, acquisition and separate standing and joint checks.
+1. **Test stopping distance on CPU MuJoCo.** In the
+   [16-start pilot](../sdk/discovery/creature_cpu_stopping_v1.json)
+   require both assigned hips to change at solve 361 against both
+   approach clocks. Require serial and partitioned agreement. Then
+   compare six arms on three bodies at both signs and both approach
+   rates. Check acquisition, standing and joint crossings separately.
+2. **Test a push after gathering.** The [geometric comparison](../sdk/discovery/creature_compressed_support_geometry_result_v1.json)
+   leaves room for a stroke on all eight prescribed cases. Run the
+   [27-start pilot](../sdk/discovery/creature_compressed_gather_v1.json)
+   with four repeat pairs before the 104 fresh starts. Keep all earlier
+   paths and anchors. Check actual delivery, load, progress and standing.
+3. **Sweep coordinated support with alternating starts.** In the
+   [new 24-start pilot](../sdk/discovery/creature_support_sweep_route_v2.json),
+   verify all compiler identities, delivered commands and compact
+   projections. Use that one checked receipt for both prerequisites.
+   Follow the [four 252-start groups](../sdk/discovery/creature_support_sweep_design_v2.json)
+   in order. Use body and initial phase (2, 0), (4, 1), (4, 0), (2, 1).
+   Alternate lateral direction by block. Preserve all 216 settings and
+   36 interleaved controls per group. Require all four independent
+   reconstructions before ranking and keep every failed predicate.
+   Freeze at most two leads per body only when both starts clear every
+   screen and the matched control pairs all fail. With no leads, diagnose the earliest vetoes
+   and skip confirmation. Otherwise run three fresh full
+   twelve-second repeats with all controls, both powers and both starts
+   on bodies 2, 4 and 19. Require the gain in every repeat without lost
+   control pairs. Test survivors on the same cases in CPU MuJoCo,
+   Rapier and Jolt. Report agreement by engine and across all three.
 
 <a id="current-execution-order---2026-12-18"></a>
 
@@ -61,8 +60,8 @@ three engines, how long that takes, and whether experience improves it.
 
 | Priority | Work to take next | Decision that moves work forward |
 | --- | --- | --- |
-| 1 | [Paired withdrawal and recovery](#paired-withdrawal-and-recovery) | Test the stopping envelope in fresh CPU worlds. Keep inversion and prepared support separate. |
-| 2 | [Throughput and walking](#throughput-and-walking) | Sweep coordinated support on two exposed impaired bodies. Keep nominal cadence and round cost separate. |
+| 1 | [Paired withdrawal and recovery](#paired-withdrawal-and-recovery) | Test stopping and the supporting stroke on CPU. Keep prepared support separate. |
+| 2 | [Throughput and walking](#throughput-and-walking) | Alternate starts within the support sweep. Measure nominal cadence and round cost separately. |
 | 3 | [Transfer and adaptation](#transfer-and-adaptation) | Test the receiver under interrupted delivery. Separate knee warnings from prevention. |
 | 4 | [100-body challenge](#100-body-challenge) | Keep the reserved families sealed. Score the frozen system once after readiness checks. |
 
@@ -146,6 +145,16 @@ freeze. Never substitute that work for the blocked gate.
    Reconstruct the next step from receipts on every restart.
 
 ## Paired withdrawal and recovery
+
+The [compressed gather calculation](../sdk/discovery/creature_compressed_support_geometry_result_v1.json)
+compared six fractions with the 0.90 reference. On both signs of four
+exposed bodies, the fractions cleared 0, 0, 4, 8, 8 and 8 cases in
+increasing order. The smallest common value was 0.825. At the prescribed
+endpoints a push after withdrawal adds about 46 mm of clearance and
+raises the center of mass by about 42 mm. That costs energy. Neither
+the sampled paths nor the endpoints establish actual contact force or
+reachable motion. The next CPU comparison separates a two-sided lift,
+one-sided withdrawal and an active push on the remaining side.
 
 **Evidence at 62b6e7c5.** [Gathering](../sdk/discovery/creature_inverted_gather_result_v1.json)
 put positive load on all four distal contacts before release on both
@@ -645,6 +654,14 @@ disjoint from the [challenge](#100-body-challenge).
 
 ### Measure cost before optimizing
 
+At fb47775c the [stopped search](../sdk/discovery/creature_support_sweep_result_v1.json)
+used 233.2 seconds for the full route and its independent reader, then
+1,052.0 seconds for the first compact owner and its refused verification.
+The compact worker spent 258.1 seconds in control and 205.0 in observation
+readback. Its 604.8 simulated seconds cost 845.5 worker seconds. The two
+archives inventory 1,597,052,337 bytes. Different horizons, populations
+and validation outcomes prevent a capture speed comparison.
+
 At 62b6e7c5, all seven CPU owners and their independent reads took
 7,546.864 seconds in aggregate. The gates used 2,752.177 seconds.
 The sequence gate alone used 631.000. A [full timing trace](../sdk/discovery/creature_sequence_clock_result_v1.json)
@@ -817,6 +834,16 @@ drive route. Measure the complete owner separately before claiming
 any gain in physical throughput.
 
 ### Recount the walking problem
+
+The [first sweep](../sdk/discovery/creature_support_sweep_result_v1.json)
+gave no ranking. Its synthetic tests passed bare digests into the ranker.
+The compiler retains the algorithm tag on both identities. A
+[separate reconstruction](../sdk/discovery/creature_support_binding_result_v1.json)
+matched all 276 bindings to the original inputs. Treat this as a
+validation failure. The [successor](../sdk/discovery/creature_support_sweep_design_v2.json)
+preserves the settings and vetoes. It exercises both ranking paths with
+compiler identities before physics and alternates the lateral start
+within each owner so each direction appears in both execution periods.
 
 The [foot motion reconstruction](../sdk/discovery/creature_foot_center_motion_result_v1.json)
 matched 23,040 intervals across 16 histories. On the six eligible

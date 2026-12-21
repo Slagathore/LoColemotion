@@ -324,7 +324,7 @@ class Decision(unittest.TestCase):
 
 class Readers(unittest.TestCase):
     def setUp(self):
-        self.claim = dict(attempt_id="dry", source_commit="old", world_limit=13, route=True)
+        self.claim = dict(attempt_id="sdk2-drive-delay-route-v1", source_commit="old", world_limit=13, route=True)
         self.specs = d.schedule(True)
         self.items = [dict(spec=x, grade=row(x), details=dict(index=n)) for n, x in enumerate(self.specs)]
         self.packets = [replay.make_packet(k, self.specs, self.claim, self.items[k::2]) for k in range(2)]

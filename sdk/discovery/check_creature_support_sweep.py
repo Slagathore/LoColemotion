@@ -164,10 +164,32 @@ def recompute(m,seconds):
  return dict(eligible=not failed,failure_codes=failed,velocity_error_m_s=loss)
 
 
+def expected_digests(body):
+ # Restricted to the positive scales of these two exposed descriptors.
+ # The SDK serializes integral values as integers after the 14-digit projection.
+ assert type(body)is int and body in (2,4)
+ desc=j(D/"creature_breadth_v1.json")["population_spec"]["descriptors"][body]
+ def scalar(x):
+  assert type(x)is float and .4<x<1.2
+  y=float(format(x,".14g"))
+  return int(y) if y.is_integer() else y
+ def sha(obj):
+  raw=json.dumps(obj,sort_keys=True,separators=(",",":"),allow_nan=False).encode()
+  return "sha256:"+hashlib.sha256(raw).hexdigest()
+ scales={k:scalar(v)for k,v in desc.items() if k not in ("schema_version","morphology_id")}
+ assert len(scales)==6
+ return {"descriptor_sha256":sha(dict(desc,**scales)), "body_shape_sha256":sha(scales)}
+
+def verify_bindings(pre,records):
+ refs={b:expected_digests(b)for b in (2,4)}
+ for binding,identity in zip(pre,records,strict=True):
+  assert binding["cell_id"]==identity["cell_id"] and binding["candidate_id"]==identity["profile_id"]
+  assert all(binding[k]==v for k,v in refs[identity["body"]].items())
+
 def assignment(file,pos):
  # Derive each factor from the slot index rather than the generated candidate table.
  order=[(2,0),(4,1),(4,0),(2,1)]
- if file=="creature_support_sweep_route_v1.json":
+ if file=="creature_support_sweep_route_v2.json":
   assert 0<=pos<24
   body=(2,4)[pos//12];start=pos%2
   slot=pos%12;g=0
@@ -175,9 +197,10 @@ def assignment(file,pos):
   index=([0,71,72,143,144,215,36,177][4*(pos//12)+slot-8]if slot>=8 else None)
  else:
   assert 0<=pos<252
-  shift,=[m for m,(b,s)in enumerate(order)if file==f"creature_support_sweep_b{b}_s{s}_v1.json"]
-  body,start=order[shift]
-  g=pos//28 if shift in (0,2) else 8-pos//28
+  body,phase=next((b,p) for b,p in order if file==f"creature_support_sweep_b{b}_p{p}_v2.json")
+  g=(pos//28,8-pos//28)[phase]
+  start=phase ^ (pos//28 & 1)
+  shift=order.index((body,start))
   j=(pos//4%7)*4+(pos+shift)%4
   controls={0:"fixed27",4:"repeat",10:"baseline",19:"scheduler"}
   name=controls.get(j,"candidate")
@@ -193,7 +216,7 @@ def assignment(file,pos):
  else:
   fields=None
   profile=dict(fixed27="joint_population_27",repeat="joint_population_27",baseline="baseline",scheduler="wave_0")[name]
- key=f"support_b{body}_s{start}_g{g}_{pos:03d}"
+ key=f"support2_b{body}_s{start}_g{g}_{pos:03d}"
  return dict(cell_id=key,body=body,start=start,condition=1,arm=name,group=g,index=index,seed=1061603,profile_id=profile),fields
 def verify_grid(file,c):
  source=j(D/"creature_breadth_v1.json")["population_spec"]
@@ -211,7 +234,7 @@ def verify_grid(file,c):
                 profile=value,motor_effectiveness=source["conditions"][1]["motor_effectiveness"])
   assert exact(expected,cell)and velocity==(-.0045 if row["start"]==0 else .0045)
   records.append(row)
- assert len(records)==(24 if file=="creature_support_sweep_route_v1.json"else 252)
+ assert len(records)==(24 if file=="creature_support_sweep_route_v2.json"else 252)
  raw=json.dumps([c["cells"],c["initial_lateral_velocities_m_s"],records],sort_keys=True,separators=(",",":"),allow_nan=False).encode()
  assert c["support_inputs"]==dict(cells=len(records),sha256=hashlib.sha256(raw).hexdigest())
  return records
@@ -312,7 +335,8 @@ def study_sweep(folder,file,commit):
  c,a=r["contract"],r["audit"]
  pre=r["preflight"]["bindings"]
  identities=verify_grid(file,c)
- assert c["study"]=="support_sweep_v1" and c["seed"]==1061603 and c["timestep_s"]==1/600
+ verify_bindings(pre,identities)
+ assert c["study"]=="support_sweep_v2" and c["seed"]==1061603 and c["timestep_s"]==1/600
  n=len(c["cells"]);length=c["outer_steps"]
  full=file==trial.ROUTE
  assert (n,length)==((24,90) if full else (252,288))
@@ -368,6 +392,7 @@ def study_sweep(folder,file,commit):
  if full:
   assert out["coverage"]["complete"] and out["coverage"]["worlds"]==24 and out["coverage"]["matched_repeats"]==4
   assert out["coverage"]["reference_checked"]==out["coverage"]["compact_checked"]==2160
+  assert out["coverage"]["identities_checked"]==24
  else:
   episodes=primary.episodes(file,metrics,pre)
   for i,row in enumerate(episodes):
@@ -383,11 +408,14 @@ def study_sweep(folder,file,commit):
 def outcome(items):
  assert len(items)==4
  all_starts={};hits={};losses=collections.Counter();agree=[]
- for item,(b,t) in zip(items,((2,0),(4,1),(4,0),(2,1)),strict=True):
-  assert item["file"]==f"creature_support_sweep_b{b}_s{t}_v1.json" and len(item["episodes"])==252
+ references={b:expected_digests(b) for b in (2,4)}
+ for item,(b,phase) in zip(items,((2,0),(4,1),(4,0),(2,1)),strict=True):
+  assert item["file"]==f"creature_support_sweep_b{b}_p{phase}_v2.json" and len(item["episodes"])==252
   assert item["validation_agreement"] and not item["confirmed_gain"]
   for pos,row in enumerate(item["episodes"]):
+   t=phase if (pos//28)%2==0 else 1-phase
    assert (row["body"],row["start"],row["condition"],row["seed"])==(b,t,1,1061603)
+   assert all(row[k]==v for k,v in references[b].items())
    identity,_=assignment(item["file"],pos)
    assert exact(identity,{q:row[q]for q in identity})
    arm=row["arm"];i=row["index"] if arm=="candidate"else row["group"]
@@ -398,6 +426,7 @@ def outcome(items):
    assert exact(r,{k:row[k]for k in r})
    losses.update(r["failure_codes"])
    all_starts[key][t]=(row["cell_id"],r["velocity_error_m_s"])
+ for b,t in ((2,0),(4,1),(4,0),(2,1)):
   agree.append(dict(body=b,start=t,comparisons=9,matching_eligibility=sum(
       (all_starts[b,"fixed27",i][t][1] is None)==(all_starts[b,"repeat",i][t][1] is None)for i in range(9))))
  assert len(all_starts)==504
@@ -459,7 +488,7 @@ def fixtures():
   test=[dict(file=file,episodes=rows,validation_agreement=True,confirmed_gain=False) for file,rows in groups.items()]
   assert exact(primary.summarize(groups),outcome(test));checks+=1
  checks+=bad(outcome,test[:-1]);checks+=bad(outcome,test[::-1])
- for k,x in (("condition",0),("start",1),("seed",9),("body",3),("velocity_error_m_s",1.),("failure_codes",["bad"])):
+ for k,x in (("condition",0),("start",1),("seed",9),("body",3),("descriptor_sha256","a"*64),("body_shape_sha256","sha256:"+"0"*64),("velocity_error_m_s",1.),("failure_codes",["bad"])):
   z=copy.deepcopy(test);z[0]["episodes"][0][k]=x;checks+=bad(outcome,z)
 
  for file in [trial.ROUTE,*trial.FILES]:

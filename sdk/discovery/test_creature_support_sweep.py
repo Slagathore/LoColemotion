@@ -27,17 +27,24 @@ class Contracts(unittest.TestCase):
 
     def test_complete_groups(self):
         visits = {i:set() for i in range(216)}
-        for file, (b, start) in s.FILES.items():
+        all_starts = set()
+        for file, (b, phase) in s.FILES.items():
             cells, speeds, names = s.panel(file)
-            self.assertEqual(set(speeds), {(-.0045,.0045)[start]})
+            self.assertEqual(set(speeds), {-.0045, .0045})
             self.assertEqual(len(names),252)
             self.assertEqual({n["body"] for n in names}, {b})
             self.assertEqual({n["condition"] for n in names}, {1})
-            self.assertEqual({n["start"] for n in names}, {start})
+            self.assertEqual({n["start"] for n in names}, {0, 1})
             for i, row in enumerate(names):
+                start = (phase + i//28) % 2
+                self.assertEqual(row["start"], start)
+                self.assertEqual(speeds[i], (-.0045, .0045)[start])
+                slot = row["index"] if row["arm"] == "candidate" else row["group"]
+                all_starts.add((b, start, row["arm"], slot))
                 if row["arm"] == "candidate":
                     visits[row["index"]].add(i%4)
             self.assertEqual(len({row["cell_id"] for row in cells}),252)
+        self.assertEqual(len(all_starts), 1008)
         self.assertTrue(all(v == set(range(4)) for v in visits.values()))
 
     def test_repeat_inputs(self):
@@ -83,6 +90,16 @@ class Contracts(unittest.TestCase):
             s.panel("creature_support_sweep_b19_s0_v1.json")
         with self.assertRaises(ValueError):
             s.validate(dict(self.main,campaign_id="holdout"))
+
+    def test_exclude_stopped_roles(self):
+        for file in ("creature_support_sweep_route_v1.json", "creature_support_sweep_b2_s0_v1.json",
+                     "creature_support_sweep_b4_s1_v1.json", "creature_support_sweep_b4_s0_v1.json",
+                     "creature_support_sweep_b2_s1_v1.json", "creature_support_sweep_b19_p0_v2.json"):
+            with self.assertRaises(ValueError):
+                s.panel(file)
+            if "v1" in file:
+                with self.assertRaises(ValueError):
+                    native.declaration(s.HERE / file)
 
     def test_comparison_path(self):
         with self.assertRaises(ValueError):

@@ -9,6 +9,7 @@ from run_creature_host_caps import ROOT, D, load, sha
 import creature_rear_arrival as walking
 import creature_seek_window as standing
 import creature_prepared_turn as prepared
+import creature_seek_stopping as braking
 
 REPLAY_CONTROLS = ("replay-roles", "test_creature_replay_roles", 13)
 CORE_CONTROLS = ("cpu-protocol", "test_creature_cpu_trials", 31)
@@ -36,7 +37,7 @@ class Trial:
 
     @property
     def version(self):
-        return "v1" if self.code == "prepared_release" else "v2"
+        return "v1" if self.code in ("prepared_release", "stopping") else "v2"
 
     @property
     def DESIGN(self):
@@ -69,10 +70,10 @@ class Trial:
     def schedule(self, route):
         n, decisions, _ = self.total(route)
         self.design()
-        rows = list({SEEK: seek, ARRIVAL: arrival, TURN: prepared_rows}[self](route))
-        if self is TURN:
+        rows = list({SEEK: seek, ARRIVAL: arrival, TURN: prepared_rows, STOP: stopping_rows}[self](route))
+        if self in (TURN, STOP):
             require(identity(rows) == self.design()["assignments"]["route" if route else "main"],
-                    "Prepared assignment drift")
+                    "CPU assignment drift")
         require(len(rows) == n == len({s["declaration"]["cell_id"] for s in rows})
                 and sum(v["decisions"] for v in rows) == decisions
                 and all(s["trial"] == self.code and s["body"] in self.bodies for s in rows),
@@ -94,8 +95,30 @@ SEEK = Trial("seek_duration", "db14c1081a16cc901d678747c132bc9a701739245ea3875aa
 ARRIVAL = Trial("arrival", "d8d7f5f929cbbff3d6816a256b20942e494441b0686f3f269f094b1585276024", 1061271, (14, 84), (108, 288), (2, 4, 19), ARRIVAL_CONTROLS)
 TURN = Trial("prepared_release", "94d5338201d84a5179bfcd66568fc0d1841a3c64f5d5d20474ef4e393e785a49", 1061531,
              (10, 48), (74, 1440), (0, 1, 2), ("cpu-prepared", "test_creature_cpu_prepared_release", 20))
-TRIALS = (SEEK, ARRIVAL, TURN)
+STOP = Trial("stopping", "6ed8c40d1050b0785899bbb1ef46979ad622263d976aeb886403eea541baf875", 1061723, (16, 72), (106, 1440),
+             (0, 1, 2), ("cpu-stopping", "test_creature_cpu_stopping", 27))
+TRIALS = (SEEK, ARRIVAL, TURN, STOP)
 ATTEMPTS = {v.name(role): v for v in TRIALS for role in (True, False)}
+
+
+def stopping_rows(route):
+    inputs = [standing.declaration(name)["righting_spec"] for name in standing.ROLES[1:]]
+    require(inputs[0] == inputs[1] and len(inputs[0]["profiles"]) == 5, "Changed stopping references")
+    template = inputs[0]
+    arms = template["profiles"] + [dict(template["profiles"][4], id=braking.ID)]
+    require([a["id"] for a in arms] == STOP.design()["profile_ids"]
+            and arms[4]["half_period_steps"] == braking.END, "Unknown stopping arm")
+    cases = [(0, 1, True), (0, -1, False)] if route else [
+        (b, s, inward) for inward in (True, False) for b in STOP.bodies for s in (1, -1)
+    ]
+    for b, sign, inward in cases:
+        for k in range(8 if route else 6):
+            index = k if k < 6 else k - 2
+            key = f"cpu_stop_{b}_{int(inward)}_{int(sign < 0)}_{k}"
+            decl = dict(cell_id=key, descriptor=template["descriptors"][b],
+                        profile=arms[index], motor_effectiveness=[1]*8)
+            yield dict(trial=STOP.code, index=index, sign=sign, body=b, arm=arms[index]["id"],
+                       inward=inward, repeat=k >= 6, declaration=decl, decisions=STOP.steps[not route])
 
 
 def seek(route):
@@ -166,7 +189,7 @@ def initial(c, spec):
         initial = .005 - prepared.righting.ground_clearance(c, angle, pose)
         position = [0., 0., initial, math.cos(angle/2), math.sin(angle/2), 0., 0.] + pose
         return position, [0., 0., 0., rate] + [0.]*10
-    require(spec["trial"] == SEEK.code, "Unrecognized CPU reset")
+    require(spec["trial"] in (SEEK.code, STOP.code), "Unrecognized CPU reset")
     roll = spec["sign"] * 1.45
     spin = math.copysign(.25, -roll if spec["inward"] else roll)
     height = .005 - standing.righting.ground_clearance(c, roll)
@@ -176,13 +199,13 @@ def initial(c, spec):
 
 def controller(trial, core, spec):
     require(trial in TRIALS and spec["trial"] == trial.code, "Crossed CPU program")
-    kind = {SEEK: standing.Cell, ARRIVAL: walking.Cell, TURN: prepared.Cell}[trial]
+    kind = {SEEK: standing.Cell, ARRIVAL: walking.Cell, TURN: prepared.Cell, STOP: braking.Cell}[trial]
     return kind(core, spec["declaration"], seed=trial.seed)
 
 
 def controls(trial, inherited):
     from creature_native import gates as native_gates
-    c = (standing.declaration("route") if trial is SEEK else
+    c = (standing.declaration("route") if trial in (SEEK, STOP) else
          prepared.declaration("route") if trial is TURN else walking.declaration(True))
     tests = list(inherited)
     known = {m: count for _, m, count in tests}
@@ -193,6 +216,8 @@ def controls(trial, inherited):
             tests.append(("panel-" + name, module, count))
             known[module] = count
     checks = tests + [CORE_CONTROLS, trial.controls, REPLAY_CONTROLS]
+    if trial is STOP:
+        checks.append(SEEK_CONTROLS)
     require(len({r[0] for r in checks}) == len({r[1] for r in checks}) == len(checks),
             "Duplicate comparison check")
     return checks
@@ -230,6 +255,9 @@ def bound_sources(study):
              "creature_cpu_scoring.py", "creature_cpu_decisions.py", "test_creature_cpu_trials.py",
              "test_creature_replay_roles.py",
              f"run_{study.__name__}.py", f"check_{study.__name__}.py", f"test_{study.__name__}.py"]
+    if study is STOP:
+        names.extend(["creature_seek_stopping.py", "creature_cpu_stopping_grade.py",
+                      "creature_cpu_stopping_readback.py", "test_creature_cpu_seek_duration.py"])
     if study is TURN:
         names.extend([prepared.file(role) for role in prepared.ROLES] + [
             "creature_prepared_turn.py", "creature_prepared_turn_design_v1.json", "creature_turn_outcomes.py",
@@ -237,7 +265,7 @@ def bound_sources(study):
         ])
         return {"sdk/discovery/" + name for name in names}
     names += ([standing.file(role) for role in standing.ROLES[1:]] + ["creature_seek_window.py"]
-              if study is SEEK else [walking.MAIN, "creature_rear_arrival.py", "creature_rear_cue.py"])
+              if study in (SEEK, STOP) else [walking.MAIN, "creature_rear_arrival.py", "creature_rear_cue.py"])
     return {"sdk/discovery/" + name for name in names}
 
 

@@ -55,7 +55,7 @@ class Owner(unittest.TestCase):
             self.assertTrue(all((setup.ROOT / p).is_file() for p in setup.bound_sources(trial)))
 
     def test_fresh_order(self):
-        for trial, reader in zip(setup.TRIALS, (proof.SEEK, proof.ARRIVAL, proof.TURN), strict=True):
+        for trial, reader in zip(setup.TRIALS, (proof.SEEK, proof.ARRIVAL, proof.TURN, proof.STOP), strict=True):
             for route in (True, False):
                 a = trial.schedule(route)
                 self.assertEqual(encode(a), encode(reader.source_roles(route)))
@@ -257,7 +257,7 @@ class Clocks(unittest.TestCase):
             clocks.compare([], 1)
 
 
-def reviews(trial, route=True):
+def reviews(trial, route=True, *, observe=None):
     """Real compiled controllers planned on synthetic inputs with all physics constructors disabled."""
     with ExitStack() as traps:
         for key in ("MjModel", "MjData", "mj_step", "mj_step1", "mj_step2", "mj_forward"):
@@ -274,15 +274,25 @@ def reviews(trial, route=True):
                 old = [0.]*8
                 m = dict(safe=set(), brake=0, hip=[], knee=0, hip_caps=0, hip_slew=0, slew=0,
                          caps=0, fallback=Counter(), resolved=True)
-                score = (scoring.Walking if trial is setup.ARRIVAL else scoring.Approach)(spec)
+                if trial is setup.STOP:
+                    from creature_cpu_stopping_grade import StoppingScore
+                    from creature_cpu_stopping_readback import stopping_motor
+                    score = StoppingScore(spec)
+                else:
+                    score = (scoring.Walking if trial is setup.ARRIVAL else scoring.Approach)(spec)
                 controls = []
                 for tick in range(spec["decisions"]):
                     obs = observation(cell, synth, tick)
                     state = obs["state"]
                     state["base_pose_world"]["orientation_xyzw"] = dict(x=q[4], y=q[6], z=-q[5], w=q[3])
                     state["base_pose_world"]["position_m"]["y"] = q[2]
-                    for joint in state["ordered_joint_observations"]:
-                        joint.update(position_rad=0., velocity_rad_s=0.)
+                    if trial is setup.STOP:
+                        # Nonzero error below the cap isolates the onset from slew saturation.
+                        hip = 2 if spec["sign"] > 0 else 0
+                        q[7+hip], q[11+hip] = 1.34, -1.34
+                    for j, joint in enumerate(state["ordered_joint_observations"]):
+                        position = q[7+j] if trial is setup.STOP else 0.
+                        joint.update(position_rad=position, velocity_rad_s=0.)
                     if trial is setup.ARRIVAL and tick in (60,61,86):
                         state["base_pose_world"]["position_m"]["y"] = .41+.04*cell.creature["descriptor"]["foot_radius_scale"]
                         state["base_twist_world"]["linear_velocity_m_s"]["y"] = -1.
@@ -290,7 +300,11 @@ def reviews(trial, route=True):
                             contact["presence"] = contact["bears_support"] = k in (0,3)
                     cmd = cell.step(obs)
                     score.command(tick, cmd, None)
-                    if trial is setup.ARRIVAL:
+                    if observe is not None:
+                        observe(cmd, spec, tick, old, m, cell.creature, q)
+                    if trial is setup.STOP and spec["index"] == 5:
+                        old = stopping_motor(cmd, spec, tick, old, m, cell.creature, q)
+                    elif trial is setup.ARRIVAL:
                         old = proof.walk_motor(cmd, spec, tick, old, m)
                     else:
                         old = proof.seek_motor(cmd, spec, tick, old, m, cell.creature, q)

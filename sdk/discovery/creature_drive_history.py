@@ -24,6 +24,10 @@ def indices(slot, count):
 
 
 SPLIT_ROLES = {
+    "sdk2-drive-compression-route-v1": (True, 27),
+    "sdk2-drive-compression-v1": (False, 104),
+    "sdk2-cpu-stopping-route-v1": (True, 16),
+    "sdk2-cpu-stopping-v1": (False, 72),
     "sdk2-cpu-prepared-release-route-v1": (True, 10),
     "sdk2-cpu-prepared-release-v1": (False, 48),
     "sdk2-cpu-arrival-route-v2": (True, 14),
@@ -36,9 +40,10 @@ SPLIT_ROLES = {
 
 
 def reader_count(attempt):
-    # Only the two prospective studies with a separate measured width decision.
+    # Use the wider split only for the approved gather and prepared protocols.
     return 4 if attempt in (
         "sdk2-drive-gather-route-v1", "sdk2-drive-gather-v1",
+        "sdk2-drive-compression-route-v1", "sdk2-drive-compression-v1",
         "sdk2-cpu-prepared-release-route-v1", "sdk2-cpu-prepared-release-v1",
     ) else 2
 
@@ -48,6 +53,15 @@ def assigned(slot, count, claim):
     attempt = claim["attempt_id"]
     require(type(attempt) is str, "Missing split identity")
     if attempt not in SPLIT_ROLES:
+        # Legacy widths overlap new campaigns. Reject unknown IDs even when
+        # their count happens to match one of the historical two-way splits.
+        old = permit.select(attempt)
+        require(old in (permit.delay, permit.support, permit.release, permit.stagger, permit.easing),
+                "Unknown two-way replay")
+        route = "-route-" in attempt
+        total = (13 if route else 72) if old is permit.delay else (17 if route else 104)
+        require(claim.get("route") is route and type(claim.get("world_limit")) is int
+                and count == total == claim["world_limit"], "Wrong legacy replay size")
         return indices(slot, count)
     route, total = SPLIT_ROLES[attempt]
     width = reader_count(attempt)
@@ -161,7 +175,8 @@ def reduce_all(folder, claim, specs, records):
         pairs, coverage, comparison = creature_cpu_decisions.resolve(study, route, specs, details, timing)
     else:
         pairs = repeats(root, report, details)
-        require(len(pairs) == (2 if route else 0), "Changed repeat population")
+        repeats_needed = 4 if study is permit.compression else 2
+        require(len(pairs) == (repeats_needed if route else 0), "Changed repeat population")
         timing = study.contrasts(specs, root)
         coverage = study.coverage(rows, details, timing, pairs) if route else None
         comparison = None if route else study.outcome(report, timing)

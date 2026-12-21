@@ -360,6 +360,10 @@ def grade(root, route, report):
 
 
 def recover(root, route, report, design, roles, clock_reader, evaluate, repeat_arm, *, per_body=False):
+    # The compressed campaign keeps the original pair and adds one new repeat per sign.
+    compressed = per_body and repeat_arm == ("transfer", "push")
+    repeat_modes = repeat_arm if compressed else (repeat_arm,)
+    families = set()
     rows = []
     first = {}
     repeat = []
@@ -403,11 +407,13 @@ def recover(root, route, report, design, roles, clock_reader, evaluate, repeat_a
         else:
             evidence[str(side)] += 1
             evidence["feedback"] += int("feedback" in events)
+            if "feedback" in events:
+                families.add(mode in ("lift", "return", "push"))
             key = n, side, mode
             require(spec["repeat"] is (key in first))
             if key in first:
                 a, earlier = first[key]
-                require(earlier == signature and route and mode == repeat_arm)
+                require(earlier == signature and route and mode in repeat_modes)
                 with (root / a / "control.jsonl").open("rb") as f, (path / "control.jsonl").open("rb") as g:
                     for left, right in zip(map(json.loads, f), map(json.loads, g), strict=True):
                         for field in ("native_observation", "skill"):
@@ -433,7 +439,7 @@ def recover(root, route, report, design, roles, clock_reader, evaluate, repeat_a
         encode(worker) == encode(report["decisions"]) == encode(load(root / "worker.json"))
         and sorted(v["cell"] for v in rows) == sorted(report["details"])
         and report["pairs"] == repeat
-        and len(repeat) == 2 * route
+        and len(repeat) == 2 * len(repeat_modes) * route
     )
     clocks = [clock_reader(x, sign, i) for (i, sign), x in sorted(locations.items())]
     require(encode(clocks) == encode(report["timing"]))
@@ -441,9 +447,10 @@ def recover(root, route, report, design, roles, clock_reader, evaluate, repeat_a
         require(
             len(clocks) == 2
             and all(t["delivered"] for t in clocks)
-            and evidence["feedback"]
-            and evidence["1"] == evidence["-1"] == 5
-            and all(evidence[k] == 1 for k in (*ANCHORS, "withdrawal", "upright"))
+            and evidence["feedback"] and (not compressed or families == {True, False})
+            and evidence["1"] == evidence["-1"] == (9 if compressed else 5)
+            and all(evidence[k] == 1 for k in ANCHORS)
+            and evidence["withdrawal"] == evidence["upright"] == (2 if compressed else 1)
         )
         coverage = dict(complete=True, counts=dict(evidence))
         outcome = None

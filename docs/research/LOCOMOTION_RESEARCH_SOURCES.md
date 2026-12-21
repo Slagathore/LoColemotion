@@ -4172,3 +4172,23 @@ to identify the same two exposed bodies for a support sweep. A single
 height veto differed even though the final decisions agreed. Preserve
 the vetoes and count agreement again on any new trials. This overlap
 cannot establish general agreement between engines.
+
+## 2026-12-21 - Check the compiler identities before ranking
+
+The [sixteenth comparison](../../sdk/discovery/creature_comparison_component_v16.json)
+uses the existing public compiler, two exposed descriptors and the
+original six-factor grid. The [identity reconstruction](../../sdk/discovery/creature_support_binding_result_v1.json)
+compares the archived documents with a fresh zero-world compilation and
+an independent projection of the six scales on each body. Sorting raw
+JSON alone failed for one body. Retain that refusal. The public
+[canonical representation](../../sdk/core/src/canonical.rs) uses fourteen
+significant digits and includes the algorithm in each digest. Check the
+descriptor and shape independently. A well-formed tag from the wrong
+body must still fail.
+
+The [support calculation](../../sdk/discovery/creature_compressed_support_geometry_result_v1.json)
+uses prescribed poses and sampled segments for the two-sided gather and
+withdrawal. A possible extension can increase clearance while requiring
+more gravitational potential energy. Test the complete comparison under
+the original speed, slew and joint guards. This calculation establishes
+no dynamical or continuous clearance result.

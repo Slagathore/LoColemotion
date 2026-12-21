@@ -88,8 +88,8 @@ def completed(sample, meta, diagnostics, memory, step):
         import creature_prepared_cpu_readback as prepared
         prepared.interval(memory, step, hit, bearing)
         return
-    if role["trial"] == "seek_duration":
-        limit = 104 if role["index"] == 4 else 72
+    if role["trial"] in ("seek_duration", "stopping"):
+        limit = 104 if role["index"] in (4, 5) else 72
         if step <= 5 * memory.get("withdraw", limit):
             hip = 2 if role["sign"] > 0 else 0
             miss = max(abs(q[i+7] - (1.44 if i == hip else -1.44 if i == hip+4 else 0.)) for i in range(8))
@@ -130,7 +130,7 @@ def approaching(memory):
                               end=points[-1] if points else None),
                 candidate_index=k, brake_steps=memory["brake"], acquired=hit is not None, sign=role["sign"],
                 inward=role["inward"], release=memory["withdraw"] if k in (2, 3) else None,
-                seek_release=memory["withdraw"] if k in (1, 4) else None, eligible=not failures, failure_codes=failures)
+                seek_release=memory["withdraw"] if k in (1, 4, 5) else None, eligible=not failures, failure_codes=failures)
 
 
 def walking(memory):
@@ -191,6 +191,9 @@ def inspect(path, spec, expected):
                 old = proof.walk_motor(cmd, spec, t, old, m)
                 if m["hip"]:
                     m.setdefault("first_resolved", m["resolved"])
+            elif spec["trial"] == "stopping" and spec["index"] == 5:
+                from creature_cpu_stopping_readback import stopping_motor
+                old = stopping_motor(cmd, spec, t, old, m, c, q)
             else:
                 motor = prepared.motor if prepared_arm else proof.seek_motor
                 old = motor(cmd, spec, t, old, m, c, q)
@@ -279,8 +282,8 @@ def edge_report(paths, n):
 
 
 def grouped(role, route, rows):
-    if role in (proof.SEEK, proof.TURN):
-        stride = (5 if route else 4) if role is proof.TURN else (6 if route else 5)
+    if role in (proof.SEEK, proof.TURN, proof.STOP):
+        stride = {proof.TURN: (5, 4), proof.SEEK: (6, 5), proof.STOP: (8, 6)}[role][not route]
         for start in range(0, len(rows), stride):
             group = rows[start:start+stride]
             head = group[0]
@@ -326,11 +329,16 @@ def rebuild(folder, panel, route, report):
     checks = ([(4, 5)] if route else []) if panel is proof.SEEK else [(0, 1), (3, 4)]
     if panel is proof.TURN:
         checks = [(3, 4)] if route else []
+    elif panel is proof.STOP:
+        checks = [(4, 6), (5, 7)] if route else []
     pairs = replicate(timing, checks, samples)
     require(encode(pairs) == encode(report["pairs"]))
     if panel is proof.TURN:
         from creature_prepared_cpu_readback import verdict as prepared_verdict
         coverage, comparison = prepared_verdict(route, samples, timing, pairs)
+    elif panel is proof.STOP:
+        from creature_cpu_stopping_readback import verdict as stopping_verdict
+        coverage, comparison = stopping_verdict(route, samples, timing, pairs)
     else:
         coverage, comparison = verdict(panel, route, samples, timing, pairs)
     require(encode([coverage, comparison]) == encode([report["coverage"], report["comparison"]]))

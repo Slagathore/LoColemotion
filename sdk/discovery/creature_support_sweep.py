@@ -12,15 +12,16 @@ from creature_gait_schedule import HERE, population, read
 from creature_support_feedback import Batch, Cell
 
 
-STUDY = "support_sweep_v1"
-PLAN = "creature_support_sweep_design_v1.json"
-ROUTE = "creature_support_sweep_route_v1.json"
+STUDY = "support_sweep_v2"
+PLAN = "creature_support_sweep_design_v2.json"
+ROUTE = "creature_support_sweep_route_v2.json"
 TARGETS = ((2, 0), (4, 1), (4, 0), (2, 1))
-FILES = {f"creature_support_sweep_b{b}_s{s}_v1.json": (b, s) for b, s in TARGETS}
+# Each file alternates the lateral perturbation over its nine blocks.
+FILES = {f"creature_support_sweep_b{b}_p{phase}_v2.json": (b, phase) for b, phase in TARGETS}
 TESTS = [
     ("support-feedback", "test_creature_support_feedback", 27),
-    ("support-sweep", "test_creature_support_sweep", 19),
-    ("support-rank", "test_creature_support_rank", 11),
+    ("support-sweep", "test_creature_support_sweep", 20),
+    ("support-rank", "test_creature_support_rank", 16),
 ]
 GATES = source.GATES + TESTS
 SEED = 1061603
@@ -53,7 +54,7 @@ def panel(file):
             name, value = "candidate", policy.profile(i)
         else:
             name, value = originals[ref]
-        cell_id = f"support_b{body}_s{start}_g{group}_{len(cells):03d}"
+        cell_id = f"support2_b{body}_s{start}_g{group}_{len(cells):03d}"
         cells.append(dict(cell_id=cell_id, profile=value, descriptor=spec["descriptors"][body],
                           motor_effectiveness=spec["conditions"][1]["motor_effectiveness"]))
         speeds.append((-.0045, .0045)[start])
@@ -73,11 +74,12 @@ def panel(file):
                 append(body, t % 2, None, 0, PILOT_INDICES[4*j+t])
         require(len(cells) == 24, "Incomplete sweep pilot")
     else:
-        body, start = FILES[file]
-        shift = TARGETS.index((body, start))
+        body, phase = FILES[file]
         # A fixed bijection distributes adjacent factor combinations over
         # blocks. Every variant visits every slot once over the four groups.
-        for group in (range(9) if shift % 2 == 0 else reversed(range(9))):
+        for group in (range(9) if phase == 0 else reversed(range(9))):
+            start = (phase + group) % 2
+            shift = TARGETS.index((body, start))
             options = iter((73*(24*group + n) + 19) % COUNT for n in range(24))
             block = [(CONTROL[pos], None) if pos in CONTROL else (None, next(options)) for pos in range(28)]
             for pos in range(28):
@@ -179,6 +181,8 @@ def coverage(folder, c, audit):
             and audit["capture"] == capture.report(total, True)
             and len(audit["metrics"]) == n and [b["cell_indices"] for b in audit["batches"]]
             == [list(range(i, i+WIDTH)) for i in range(0, n, WIDTH)], "Incomplete full sweep pilot")
+    from creature_support_rank import validate_bindings
+    first = [None] * n
     active, limited, absent = set(), set(), set()
     counts, previous, initial = [0]*n, [[0.]*8 for _ in cells], {}
     masks, step_count = set(), 0
@@ -197,6 +201,7 @@ def coverage(folder, c, audit):
                         and row["binding"]["cell_id"] == cells[i]["cell_id"]
                         and row["binding"]["candidate_id"] == names[i]["profile_id"], "Pilot binding or clock")
                 if counts[i] == 0:
+                    first[i] = row["binding"]
                     require(abs(row["native_observation"]["qvel"][1] - speeds[i]) < 1e-8,
                             "Unmatched pilot start")
                 counts[i] += 1
@@ -236,6 +241,7 @@ def coverage(folder, c, audit):
                     require(i not in initial, "Repeated first solve")
                     initial[i] = sample
                 step_count += 1
+    validate_bindings(first, names)
     baseline = {i for i, r in enumerate(names) if r["arm"] == "baseline"}
     candidates = {i for i, r in enumerate(names) if r["arm"] == "candidate"}
     for i in (0, 1, 12, 13):
@@ -244,7 +250,7 @@ def coverage(folder, c, audit):
     require(counts == [PILOT_STEPS]*n and set(initial) == set(range(n)) and step_count == 5*total
             and absent == baseline and active == set(range(n))-baseline and candidates & limited
             and any(any(m) for m in masks) and any(not all(m) for m in masks), "Pilot coverage")
-    return dict(complete=True, worlds=n, controller_rows=total, matched_repeats=4,
+    return dict(complete=True, worlds=n, controller_rows=total, matched_repeats=4, identities_checked=n,
                 active=sorted(active), limited=sorted(limited), absent=sorted(absent), contact_masks=len(masks),
                 compact_checked=total, reference_checked=total, physical_acceptance_authority=False,
                 training_data_authority=False, selection_benefit_established=False)

@@ -7,6 +7,7 @@ import creature_cpu_trials as cpu
 import creature_drive_history as replay
 import creature_drive_permit as gate
 import creature_inverted_gather as gather
+import creature_compressed_gather as compression
 
 # List the expected clock and attempt identities independently of the production map.
 ROLES = (
@@ -18,11 +19,15 @@ ROLES = (
     ("sdk2-drive-gather-v1", False, 80),
     ("sdk2-cpu-prepared-release-route-v1", True, 10),
     ("sdk2-cpu-prepared-release-v1", False, 48),
+    ("sdk2-cpu-stopping-route-v1", True, 16),
+    ("sdk2-cpu-stopping-v1", False, 72),
+    ("sdk2-drive-compression-route-v1", True, 27),
+    ("sdk2-drive-compression-v1", False, 104),
 )
 
 
 def width(name):
-    return 4 if "gather" in name or "prepared" in name else 2
+    return 4 if any(k in name for k in ("gather", "prepared", "compression")) else 2
 
 
 def specimen(role):
@@ -39,12 +44,14 @@ class ReplayRoles(unittest.TestCase):
     def test_frozen_map(self):
         self.assertEqual({k: (r, n) for k, r, n in ROLES}, replay.SPLIT_ROLES)
         for k, r, _ in ROLES:
-            expected = {"arrival": cpu.ARRIVAL, "seek": cpu.SEEK, "gather": gather, "prepared": cpu.TURN}
+            expected = {"arrival": cpu.ARRIVAL, "seek": cpu.SEEK, "gather": gather, "prepared": cpu.TURN,
+                        "stopping": cpu.STOP, "compression": compression}
             self.assertIs(gate.select(k), expected[k.split("-")[2]])
             self.assertEqual(r, "-route-" in k)
 
     def test_full_plan_order(self):
-        for study, start in zip((cpu.ARRIVAL, cpu.SEEK, gather, cpu.TURN), (0, 2, 4, 6), strict=True):
+        owners = (cpu.ARRIVAL, cpu.SEEK, gather, cpu.TURN, cpu.STOP, compression)
+        for study, start in zip(owners, range(0, 12, 2), strict=True):
             pair = ROLES[start:start+2]
             plan = dict(route=pair[0][0], id=pair[1][0], route_worlds=pair[0][2], worlds=pair[1][2],
                         reader_parts=width(pair[0][0]))
@@ -63,13 +70,13 @@ class ReplayRoles(unittest.TestCase):
         for n in (13, 72, 17, 104):
             for slot in (0, 1):
                 self.assertEqual(replay.indices(slot, n), list(range(slot, n, 2)))
-        for n in (10, 12, 14, 48, 60, 80, 84, True, 17.):
+        for n in (10, 12, 14, 16, 27, 48, 60, 80, 84, True, 17.):
             with self.assertRaises(ValueError):
                 replay.indices(0, n)
 
     def test_failed_predecessor_does_not_reopen(self):
-        for name, route, n in ROLES[:4]:
-            old = name[:-1] + "1"
+        for name, route, n in ROLES:
+            old = name[:-1] + ("1" if name.endswith("v2") else "0")
             with self.assertRaises(ValueError):
                 gate.select(old)
             with self.assertRaises(ValueError):
@@ -95,7 +102,8 @@ class ReplayRoles(unittest.TestCase):
         for role in ROLES:
             specs, claim, _, _ = specimen(role)
             n = len(specs)
-            for wrong in (n-1, n+1, 13, 72, True, float(n), 0):
+            invalid = [v for v in (13, 72, 17, 104, *(r[2] for r in ROLES)) if v != n]
+            for wrong in (n-1, n+1, *invalid, True, float(n), 0):
                 with self.assertRaises(ValueError):
                     replay.assigned(0, wrong, claim)
                 with self.assertRaises(ValueError):

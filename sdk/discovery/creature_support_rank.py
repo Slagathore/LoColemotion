@@ -8,16 +8,42 @@ from creature_batch import require
 from creature_gait_schedule import population
 
 
+def validate_bindings(bindings, metadata):
+    expected = sweep.read(sweep.PLAN)["body_identity"]
+    require(len(bindings) == len(metadata) and set(expected) == {"2", "4"}, "Incomplete binding table")
+    for actual, role in zip(bindings, metadata, strict=True):
+        require(type(actual) is dict and actual.get("cell_id") == role["cell_id"]
+                and actual.get("candidate_id") == role["profile_id"], "Crossed cell or candidate")
+        for key in ("descriptor_sha256", "body_shape_sha256"):
+            # These are tagged public compiler identities. A bare file digest,
+            # even with the same payload, denotes a different interface.
+            digest = actual.get(key)
+            require(type(digest) is str and len(digest) == 71 and digest.startswith("sha256:")
+                    and all(c in "0123456789abcdef" for c in digest[7:])
+                    and digest == expected[str(role["body"])][key], "Invalid body binding")
+
+
+def _assess(file, metrics, bindings):
+    c = sweep.expanded(file)
+    metadata = sweep.panel(file)[2]
+    validate_bindings(bindings, metadata)
+    return population.episode_results(c, metrics, bindings, metadata, c["selection"])
+
+
 def episodes(file, metrics, bindings):
     require(file in sweep.FILES, "Expected a screening role")
-    c = sweep.expanded(file)
-    cells, _, metadata = sweep.panel(file)
-    for v, cell in zip(bindings, cells, strict=True):
-        require(v["candidate_id"] == cell["profile"]["id"]
-                and all(type(v[k]) is str and len(v[k]) == 64
-                        and all(ch in "0123456789abcdef" for ch in v[k])
-                        for k in ("descriptor_sha256", "body_shape_sha256")), "Invalid binding")
-    return population.episode_results(c, metrics, bindings, metadata, c["selection"])
+    return _assess(file, metrics, bindings)
+
+
+def rehearse(file, bindings):
+    """Check the real preflight identities with synthetic observations only."""
+    mock = dict(minimum_height_m=.35, maximum_tilt_rad=.61, torso_contact_steps=0,
+                safe_no_actuation_steps=0, ground_contact_steps=15, nonzero_force_steps=5,
+                forward_displacement_m=.48, lateral_displacement_m=0.)
+    metrics = [dict(mock, maximum_tilt_rad=.6 if i % 2 else .61) for i in range(len(bindings))]
+    rows = _assess(file, metrics, bindings)
+    require(all(row["eligible"] is bool(i % 2) for i, row in enumerate(rows)),
+            "Synthetic eligibility changed")
 
 
 def summarize(groups):
@@ -26,7 +52,7 @@ def summarize(groups):
     reasons = Counter()
     role_agreement = []
     controls = ("fixed27", "repeat", "baseline", "scheduler")
-    for file, (b, start) in sweep.FILES.items():
+    for file in sweep.FILES:
         rows = groups[file]
         names = sweep.panel(file)[2]
         require(len(rows) == len(names) == 252, "Incorrect start count")
@@ -37,6 +63,7 @@ def summarize(groups):
                 "Sweep score or input drift")
         for row, name in zip(rows, names, strict=True):
             require(same_bits({k:row[k] for k in name}, name), "Crossed role or start")
+            b, start = name["body"], name["start"]
             arm = name["arm"]
             key = (b, start, arm, name["index"] if arm == "candidate" else name["group"])
             require(key not in starts and row["descriptor_sha256"] == descriptor.setdefault(b, row["descriptor_sha256"])
@@ -52,6 +79,7 @@ def summarize(groups):
                 require(type(cost) in (float, int) and math.isfinite(cost) and cost >= 0., "Invalid velocity error")
             reasons.update(failures)
             starts[key] = row
+    for b, start in sweep.TARGETS:
         role_agreement.append(dict(body=b, start=start, comparisons=9,
             matching_eligibility=sum(starts[b, start, "fixed27", i]["eligible"]
                 == starts[b, start, "repeat", i]["eligible"] for i in range(9))))

@@ -111,6 +111,8 @@ def authority(attempt):
                    "sdk2-drive-stagger-route-v1", "sdk2-drive-stagger-v1",
                    "sdk2-drive-easing-route-v1", "sdk2-drive-easing-v1",
                    "sdk2-drive-gather-route-v1", "sdk2-drive-gather-v1",
+                   "sdk2-drive-compression-route-v1", "sdk2-drive-compression-v1",
+                   "sdk2-cpu-stopping-route-v1", "sdk2-cpu-stopping-v1",
                    "sdk2-cpu-seek-duration-route-v2", "sdk2-cpu-seek-duration-v2",
                    "sdk2-cpu-prepared-release-route-v1", "sdk2-cpu-prepared-release-v1",
                    "sdk2-cpu-arrival-route-v2", "sdk2-cpu-arrival-v2"):

@@ -10,7 +10,7 @@ HERE = Path(__file__).resolve().parent
 
 
 def lane(c):
-    if c.get("study") == "support_sweep_v1":
+    if c.get("study") == "support_sweep_v2":
         import creature_support_sweep
         return creature_support_sweep
     if c.get("study") == "selector_schedule_v1":
@@ -103,7 +103,7 @@ def validate(c,path):
                 and not path.name.startswith(("creature_support_sweep_","creature_loaded_repeat_","creature_loaded_hold_","creature_reaction_timing_","creature_loaded_reach_","creature_seek_window_","creature_prepared_turn_","creature_grounded_action_","creature_knee_phase_","creature_knee_transfer_","creature_rear_arrival_","creature_pulse_return_","creature_first_stance_","creature_wider_repeat_","creature_distal_loading_","creature_gait_transfer_","creature_wider_","creature_prepared_repeat_","creature_selector_schedule_","creature_gait_schedule_","creature_support_entry_","creature_stand_","creature_packed_readback_","creature_mass_","creature_controller_timing_")), "Missing comparison identity")
         return
     # Only this separately validated development search may project its streams.
-    projected = c.get("study") == "support_sweep_v1" and c["mode"] == "development_discovery"
+    projected = c.get("study") == "support_sweep_v2" and c["mode"] == "development_discovery"
     require(c["capture_mode"] == ("compact_v1" if projected else "full") and c["batch_partition"] == "body_shape"
             and c["maximum_worlds_per_batch"] <= 4 and c["readback"]["mode"] == "shared_snapshot"
             and c["mode"] in ("route_ghost","development_discovery")

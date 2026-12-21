@@ -1,8 +1,11 @@
 """Every rejected or unselected variant remains in the denominator."""
 import copy
 import math
+import os
+from pathlib import Path
 import unittest
 
+import creature_batch as compiler
 import creature_support_rank as rank
 import creature_support_sweep as sweep
 
@@ -13,16 +16,18 @@ def table(good=None):
                    safe_no_actuation_steps=0, ground_contact_steps=15, nonzero_force_steps=5,
                    forward_displacement_m=.48, lateral_displacement_m=0.)
     result = {}
-    for file, (b, start) in sweep.FILES.items():
+    for file in sweep.FILES:
         bindings, rows = [], []
+        expected = sweep.read(sweep.PLAN)["body_identity"]
         for item in sweep.panel(file)[2]:
+            b, start = item["body"], item["start"]
             reference = item["arm"] != "candidate"
             cell = item["arm"] if reference else item["index"]
             row = dict(metrics)
             if (b, start, cell) in passing:
                 row["maximum_tilt_rad"] = .6
             bindings.append(dict(cell_id=item["cell_id"], candidate_id=item["profile_id"],
-                descriptor_sha256=str(b)*64, body_shape_sha256=f"{b+1}"*64))
+                                 **expected[str(b)]))
             rows.append(row)
         result[file] = rank.episodes(file, rows, bindings)
     return result
@@ -47,6 +52,69 @@ class Rank(unittest.TestCase):
             self.assertEqual(len(body["references"]), 36)
             self.assertEqual(len(body["candidates"]), 216)
             self.assertTrue(all(v["mean_error_m_s"] is None for v in body["candidates"]))
+
+    def test_real_compiler_to_both_readers(self):
+        import check_creature_support_sweep as independent
+        core_path = Path(os.environ["QUADRUPED_TEST_CORE"])
+        core = compiler.bridge.LocomotionCore(core_path)
+        completed = []
+        for file in (sweep.ROUTE, *sweep.FILES):
+            cells, _, metadata = sweep.panel(file)
+            bindings = []
+            for cell in cells:
+                raw = compiler.compile_creature(core, cell["descriptor"], cell["motor_effectiveness"])
+                self.assertEqual(raw["binding"]["world_build_count"], 0)
+                bindings.append(dict(raw["binding"], cell_id=cell["cell_id"], candidate_id=cell["profile"]["id"]))
+            rank.rehearse(file, bindings)
+            independent.verify_bindings(bindings, metadata)
+            if file != sweep.ROUTE:
+                metrics = [v["metrics"] for v in self.all[file]]
+                rows = rank.episodes(file, metrics, bindings)
+                self.assertEqual(rows, self.all[file])
+                completed.append(dict(file=file, episodes=rows, validation_agreement=True, confirmed_gain=False))
+        self.assertEqual(independent.verified_ranking(completed)["leads"], [2, 7, 9, 11])
+
+    def test_no_aliases_of_compiler_digests(self):
+        import check_creature_support_sweep as independent
+        first = next(iter(sweep.FILES))
+        records = sweep.panel(first)[2]
+        rows = [dict(x, candidate_id=x["profile_id"]) for x in self.empty[first]]
+        for key in ("descriptor_sha256", "body_shape_sha256"):
+            v = rows[0][key]
+            for bad in (v[7:], v.upper(), v + "0", v + "\n", v[:-1], v.replace("sha256", "sha512"),
+                        "sha256:" + "g"*64, None, 0, False, b"", {}, []):
+                with self.subTest(field=key, value=bad):
+                    forged = [dict(rows[0], **{key: bad}), *rows[1:]]
+                    with self.assertRaises(ValueError):
+                        rank.validate_bindings(forged, records)
+                    with self.assertRaises(AssertionError):
+                        independent.verify_bindings(forged, records)
+
+    def test_crossed_body_throughout(self):
+        import check_creature_support_sweep as independent
+        roles = copy.deepcopy(self.all)
+        crossed = {b: independent.expected_digests(6 - b) for b in (2, 4)}
+        for group in roles.values():
+            for row in group:
+                row.update(crossed[row["body"]])
+        with self.assertRaises(ValueError):
+            rank.summarize(roles)
+        with self.assertRaises(AssertionError):
+            independent.outcome([dict(file=f, episodes=group, validation_agreement=True, confirmed_gain=False)
+                                 for f, group in roles.items()])
+
+    def test_preflight_and_cell_order(self):
+        file = list(sweep.FILES)[1]
+        rows = [dict(x, candidate_id=x["profile_id"]) for x in self.empty[file]]
+        for candidate in (rows[:-1], rows + rows[:1], rows[::-1],
+                          [*rows[:-1], dict(rows[-1], candidate_id="other")]):
+            with self.assertRaises(ValueError):
+                rank.rehearse(file, candidate)
+
+    def test_pilot_cannot_be_ranked(self):
+        rows = self.empty[next(iter(sweep.FILES))]
+        with self.assertRaises(ValueError):
+            rank.episodes(sweep.ROUTE, [r["metrics"] for r in rows], rows)
 
     def test_order_and_ties(self):
         r = rank.summarize(self.all)

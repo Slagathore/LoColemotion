@@ -167,19 +167,24 @@ def coverage(rows, details, clocks, pairs, specs):
 def score(peers, anchors, clocks):
     """One unit per body. Different immediate predecessors never multiply a vote."""
     check_clocks(clocks, False)
+    return compare_panel(peers, anchors, clocks, ARMS)
+
+
+def compare_panel(peers, anchors, clocks, arms):
+    """Apply identical paired criteria to a checked set of arms."""
     outcomes, leads, stands, repeat = [], [], [], []
     safe = True
     for b in BODIES:
         expected = {x for x in range(8) if (0, 1, 1, 3, 6, 6, 6, 6)[x] == b}
         group = peers[b]
-        require(set(group) == set(ARMS) | {f"immediate_{k}" for k in expected}
+        require(set(group) == set(arms) | {f"immediate_{k}" for k in expected}
                 and set(anchors[b]) == set(ANCHORS), "Missing gather control")
         for pair in [*group.values(), *anchors[b].values()]:
             ok = admissible(pair)
             require(pair[0]["body"] == b, "Multiplied gather comparison")
             safe &= ok
         traces = [c for c in clocks if c["body"] == b]
-        for a in ARMS:
+        for a in arms:
             comparisons = {k: compare_signs(group[a], group[k], anchors[b])
                            for k in sorted(group) if k != a}
             finishes = all(r["eligible"] for r in group[a])
@@ -202,7 +207,7 @@ def score(peers, anchors, clocks):
                                  and all(not all(x["eligible"] for x in pair) for pair in anchors[b].values()),
                                  retained=retained))
     priority = {}
-    for a in ARMS:
+    for a in arms:
         items = [v for v in outcomes if v["arm"] == a]
         permitted = safe and all(v["delivered"] and not v["lost"] for v in items)
         priority[a] = dict(peak=permitted and sum(v["strict_peak"] for v in items) >= 2,

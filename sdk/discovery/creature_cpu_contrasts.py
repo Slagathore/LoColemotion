@@ -49,10 +49,13 @@ def delivered(first, end):
                 and all(first.get(key, end + 1) > t for key in ("prepared", "warm", "observation")))
 
 
-def compare(paths, n, *, prepared=False):
+def compare(paths, n, *, prepared=False, stopping=False):
     """Read each trace once per matched group, including duplicate and untreated roles."""
     shape = ((len(paths), n) in ((5, 74), (4, 1440)) if prepared
              else len(paths) in (5, 6, 7) and n in (106, 108, 288, 1440))
+    require(type(stopping) is bool and not (prepared and stopping), "Mixed approach panels")
+    if stopping:
+        shape = (len(paths), n) in ((8, 106), (6, 1440))
     require(type(prepared) is bool and shape and len(set(paths)) == len(paths),
             "Comparison population or horizon")
     edges = {(a, b): dict(first={}, motors=[None]*8, direction=[0]*8) for a, b in itertools.combinations(range(len(paths)), 2)}
@@ -98,6 +101,10 @@ def order(rows, trial, route):
         if trial is trials.TURN:
             case = (record["body"], record["sign"], record["inward"])
             k = 4 if record["repeat"] else record["index"]
+        elif trial is trials.STOP:
+            case = (record["body"], record["sign"], record["inward"])
+            require(not record["repeat"] or (route and record["index"] in (4, 5)), "Invalid stopping replica")
+            k = record["index"] + (2 if record["repeat"] else 0)
         elif trial is trials.SEEK:
             case = (record["body"], record["sign"], record["inward"])
             k = 5 if record["repeat"] else record["index"]
@@ -107,14 +114,15 @@ def order(rows, trial, route):
         bank = groups.setdefault(case, {})
         require(k not in bank, "Duplicate comparison role")
         bank[k] = record["declaration"]["cell_id"]
-    size = {trials.SEEK: 6 if route else 5, trials.TURN: 5 if route else 4, trials.ARRIVAL: 7}[trial]
+    size = {trials.STOP: 8 if route else 6, trials.SEEK: 6 if route else 5, trials.TURN: 5 if route else 4, trials.ARRIVAL: 7}[trial]
     require(all(set(row) == set(range(size)) for row in groups.values()), "Missing start or motor arm")
     return [(list(case), [items[i] for i in range(size)]) for case, items in groups.items()]
 
 
 def reduce_history(root, specs, trial, route):
     n = trial.steps[not route]
-    return [dict(case=case, ids=keys, edges=compare([root / key for key in keys], n, prepared=trial is trials.TURN))
+    return [dict(case=case, ids=keys, edges=compare([root / key for key in keys], n, prepared=trial is trials.TURN,
+                       stopping=trial is trials.STOP))
             for case, keys in order(specs, trial, route)]
 
 

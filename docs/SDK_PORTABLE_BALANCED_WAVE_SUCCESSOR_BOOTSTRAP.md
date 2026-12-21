@@ -301,6 +301,23 @@ stopped before scoring. Two hosts checked setup speed after it changed.
 The cause of one request read failure remains unknown. Do not count
 an unstarted or invalid case as a walking loss.
 
+The [sixteenth component](../sdk/discovery/creature_comparison_component_v16.json)
+follows the [stopped screen](../sdk/discovery/creature_support_sweep_result_v1.json)
+at fb47775c. All 276 attempted identities matched. The reader expected
+bare digests and refused the native tags. Three owners remain unstarted.
+The [new screen](../sdk/discovery/creature_support_sweep_design_v2.json)
+requires both ranking readers to handle compiler identities before
+physics. Alternate signed starts across blocks. Use only new pilots,
+fresh streams and contemporaneous controls. A lead needs three full
+repeat comparisons before any targeted engine carryover tests.
+
+The [CPU stopping comparison](../sdk/discovery/creature_cpu_stopping_design_v1.json)
+requires changed motor targets at the original boundary. The
+[geometry study](../sdk/discovery/creature_compressed_support_geometry_result_v1.json)
+selects a shallower gather for a [separate CPU trial](../sdk/discovery/creature_compressed_gather_design_v1.json).
+It predicts greater clearance at a higher energy cost. Check measured
+load and standing separately. Neither study establishes recovery.
+
 The [fifteenth component](../sdk/discovery/creature_comparison_component_v15.json)
 follows 265 starts at 62b6e7c5. Of those, 253 verified and twelve belonged
 to the refused pilot. Sixty further starts stayed closed. [Gathering](../sdk/discovery/creature_inverted_gather_result_v1.json)
@@ -317,8 +334,8 @@ supports a new CPU study only.
 [CPU rear transfer](../sdk/discovery/creature_cpu_arrival_result_v2.json)
 gained no impaired pair. [Both hosts](../sdk/discovery/creature_cpu_warp_arrival_result_v1.json)
 agreed on eligibility across the 84 starts, with one different height
-veto. Test [coordinated support](../sdk/discovery/creature_support_sweep_design_v1.json)
-under the fixed pilot and four-group schedule. Confirmation needs fresh
+veto. The first [coordinated support](../sdk/discovery/creature_support_sweep_design_v1.json)
+comparison stopped at the ranking interface. Confirmation needs fresh
 full streams and unchanged controls. Keep nominal [forward travel](../sdk/discovery/creature_foot_center_motion_result_v1.json)
 and [caller retirement](../sdk/discovery/creature_caller_retirement_race_result_v1.json)
 separate. The [sequence profile](../sdk/discovery/creature_sequence_clock_result_v1.json)

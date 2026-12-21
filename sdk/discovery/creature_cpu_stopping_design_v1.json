@@ -1,0 +1,233 @@
+{
+  "schema_version": "locolemotion_creature_cpu_stopping_design_v1",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "mujoco_cpu",
+    "authority_mode": "development_discovery",
+    "question_class": "finite decision"
+  },
+  "step": "swing",
+  "question": "On three exposed bodies starting unprepared at 1.45 rad, does using remaining braking distance from command 72 through 103 produce measured all-joint acquisition on at least two more complete bodies than every reference while meeting the original timing, standing and safety rules?",
+  "why": "Changing the deadline alone left both applied targets unchanged at the ordered boundary. Both ideal stopping calculations gave earlier entry and a stationary final command with the original target and rate limits. This is a replacement control law with measured dynamics still unknown. Preserve the failed duration comparison and its withheld starts. No numerical endpoint claim carries over.",
+  "alternatives": [
+    "Rearrange the initial support pose, sacrificing the matched approach trajectory and introducing a different prepared target.",
+    "Change the approach velocity law after a common prefix and spend only travel that can be followed by bounded deceleration. This tests actual delivery without touching the earlier trajectory, hold deadline or target."
+  ],
+  "basis": "Exact predecessor identities, the two recorded delivery histories and the independent stopping calculation. Do not use any recorded controller states as new initial conditions.",
+  "seed": 1061723,
+  "route_steps": 106,
+  "outer_steps": 1440,
+  "decision_hz": 120,
+  "solver_hz": 600,
+  "bodies": [
+    0,
+    1,
+    2
+  ],
+  "signs": [
+    1,
+    -1
+  ],
+  "roll_rad": 1.45,
+  "roll_rate_rad_s": 0.25,
+  "split": "Three exposed unprepared bodies. On each, both signs and both roll rates, including positive inward and negative outward. Fresh command and solver state for each role. The independent unit is one body with all four starts. No prepared resets, training, qualification or challenge access.",
+  "comparison": "Keep the original zero, 72-command approach, spread, delayed brake and 104-command proportional approach. A sixth arm uses the stopping law. Every command and measured input must match the existing long and short approach arms up through command 71 inclusive, with the same support endpoints through solve 360. Preserve all chronological differences under original comparators. Record motor, control, actuation, ordered constraints, contact, solve and handoff. Compare the new arm against each of the five fresh references. No regrading of 72 versus 104.",
+  "commands": "Keep initial signed side selection, the 104 deadline and irreversible early upright handoff. While still approaching from ticks 72 through 103, change only the proposed velocities on the assigned two hips. Seek the original signed target. For distance d, choose the largest speed v bounded by 2.5 rad/s and the actuator maximum for which sum(max(v-0.1*i,0), i=0..24)/120 <= abs(d). Use the original rate limit, position protection and exact target encoding. No privilege, direct state, torque, timing or safety changes. The bound is on commanded motion and cannot guarantee actual stopping.",
+  "pilot": "Use one exposed body in positive inward and negative outward conditions. Run six arms plus fresh repeats of the long reference and stopping arm on each, 16 starts in total. Both changes at 361, simultaneous dual-axis delivery, inherited paths, both deadlines, complete repeat identities and independent chronology must pass. Exercise assignments for both roles, require serial and partitioned agreement before main. Preserve both assigned changes against both short and long on each sign. No endpoint or gain credit from pilot.",
+  "evaluator": "Use the earlier all-eight measured acquisition definition unchanged. All joints must be within 0.05 rad at the same five consecutive completed solves during approach, before handoff. Keep acquisition, delayed or missed handoff, terminal 300-solve standing, first violation, tracking and contacts separate. Report every paired sign, rate, body and crossing across 12 seconds, even after a miss.",
+  "rule": "Before endpoint credit require unchanged numerical histories through solve 360 against both approach references, matching inputs at solve 361 and both assigned target words changed first there with no other target difference on that command. Require confirmed causal delivery against each reference and no earlier difference on any pair. Against every reference require at least two newly complete four-start bodies, no lost complete body, no lost terminal start and no crossing on any stopping-arm start. No attribution from an average. No control redefinition or claim of recovery from acquisition alone.",
+  "controls": "Use every inherited proof and CPU safety gate. Test both signs and rates, mixed and repeated roles, wrong schedules, time, mode, input, all eight command words, bisection and analytic agreement at knots, rate and position limits, zero and nonfinite values, exact previous and ordered target, stale or swapped input, missing or early change, false acquisition and dwell, vetoes, handoff, repeat identity and independent source, runtime, permit, retention and cleanup checks.",
+  "budget": "Only the serialized CPU route and its dependent main. Pilot has 16 starts and 1696 commands for 8480 solves. Full panel has 72 starts and 103680 commands for 518400 solves. Single owner with existing job containment, 3600 seconds per worker and reader, two reader partitions after the worker exits, independent reconstruction and a 30 GiB reserve at launch. Keep full streams. No cached baselines, substitute starts or automatic retry.",
+  "stop": "Refuse on drift, incomplete coverage, mismatched input, warning or nonfinite state, missing output, containment, delivery, budget, reconstruction, cleanup or safety failure. Withhold the dependent role after a rejected pilot. Retain every outcome and all invalid, failed and unopened dispositions. No training, release, equivalence, challenge use or automatic adoption.",
+  "automatic_adoption": false,
+  "equivalence_authority": false,
+  "parents": [
+    [
+      "sdk2-cpu-seek-duration-route-v2",
+      "5b6c63b716b6a466b3e824bdf8dbb794c6471af44b3e3e0688bb3633bbbdb4c4"
+    ],
+    [
+      "sdk2-cpu-seek-duration-route-v2-verification-276a102ef70548368bb8acf44e828bda",
+      "cb0744ec8254d9f2640fccce645b8482905deecd8eb4e1ae61c3286f5dd87a8a"
+    ],
+    [
+      "sdk2-duration-delivery-declaration-verification-9df86f7fb92146b7ab11660c797356a6",
+      "6ae685fc7a31c83c15f44ef7cdbb24cfa762e0cf215f6a41e270ed8cbaa623cc"
+    ],
+    [
+      "sdk2-duration-delivery-a-test-verification-2adb4068f18e4c3fa32c451aea599fe8",
+      "cda2398353a24e0916b7d5eca224e824cd9baff2223afc83a568fca75f44a123"
+    ],
+    [
+      "sdk2-duration-delivery-b-test-verification-345008da0bee48789ba31ff599d02c32",
+      "c2b433e75f48c5bd7d10f33626831392be18dd485bef6319cd06ffff8d675542"
+    ],
+    [
+      "sdk2-duration-delivery-a-read-verification-41884b1baf02413d868b237fe11fffde",
+      "f45c85d01c52162aa924bac313a2107bde876b1eaaa5ad8979baf5d9cf3eef54"
+    ],
+    [
+      "sdk2-duration-delivery-b-read-verification-ea983008fe8f4e7d8d473fcfebee5480",
+      "c88c9b1571b5a21d82acc3880a8276b68e87d9f7801a3ec917c0e8bc8954c2d7"
+    ],
+    [
+      "sdk2-duration-delivery-matched-verification-9ae004472bff408ca4ecbb021f946bf7",
+      "0fa4806e2537cf3def01f84e7e712d73d58536800e752eabafcc68a764a8e9c2"
+    ],
+    [
+      "sdk2-seek-stopping-declaration-verification-034a77123a6540f598701a853f6545b1",
+      "6541615fdf33236db4d3f617e142c77094677cc8683acc03ad0a2a64d5c7dd8d"
+    ],
+    [
+      "sdk2-seek-stopping-a-test-verification-1abdbf0c5c2a46cfb50b04e7ebc4f39d",
+      "1de2875ee1e61d289a9fafd27181f2590daba195bfe20691435b2fc6e40ffd5b"
+    ],
+    [
+      "sdk2-seek-stopping-b-test-verification-f129fa1f0cf34b218a1ac7f6929ad4c7",
+      "edc65a8c76deb8ce247f23a906058cf1d7e4fbe1811e08ec24e15621e5869f3d"
+    ],
+    [
+      "sdk2-seek-stopping-a-read-verification-11b88dbf38be43aa9e7e5ccb1731d79f",
+      "85a8e516a092902f79190af1f9e201c928f37686bd57c9be9449d56847368fc4"
+    ],
+    [
+      "sdk2-seek-stopping-b-read-verification-364dd31435d246b3bc040caeec4d28f9",
+      "168764e100446f1673654f0f05a098fbe1572142922ad25e12dfc003b5faa359"
+    ],
+    [
+      "sdk2-seek-stopping-matched-verification-d25dc67eea3844bba760efb5b679f759",
+      "d58c97045a824291b13489ef6f692678cfb3b6f5820dfdad0d6de4e156caaa5a"
+    ]
+  ],
+  "sources": [
+    {
+      "path": "sdk/discovery/creature_cpu_seek_duration_v2.json",
+      "sha256": "3a98968055facab647e4800f041854302389ea4297173bddf9870dade8ec928b",
+      "byte_length": 430106
+    },
+    {
+      "path": "sdk/discovery/creature_cpu_seek_duration_design_v2.json",
+      "sha256": "db14c1081a16cc901d678747c132bc9a701739245ea3875aa25bfbb79de572d9",
+      "byte_length": 12511
+    },
+    {
+      "path": "sdk/discovery/creature_cpu_seek_duration_result_v2.json",
+      "sha256": "40008a387a5346ce20a66ca546b125db9c853846b8d77bdce522c619af63c162",
+      "byte_length": 10563
+    },
+    {
+      "path": "sdk/discovery/creature_seek_duration_delivery_result_v1.json",
+      "sha256": "cdd9e93421346bfb3946cbf52aeec96ddd5e78e88a41e90a12e4bce6725af844",
+      "byte_length": 26778
+    },
+    {
+      "path": "sdk/discovery/creature_seek_stopping_envelope_result_v1.json",
+      "sha256": "4c0eeeee155647d8a15029f37513c78121c986263b57c26fec4c955d4393f4db",
+      "byte_length": 27119
+    },
+    {
+      "path": "sdk/discovery/creature_seek_window_reference_inward_v1.json",
+      "sha256": "f9c16cbcfb900c8f8ca2030db7f9e2eb4a896d9f1766cbb62e7958e9a1ce0080",
+      "byte_length": 20001
+    },
+    {
+      "path": "sdk/discovery/creature_seek_window_reference_outward_v1.json",
+      "sha256": "014150ba96ec21c3b472acc893ddf6f83458acd7ef062b468a6730762873eb99",
+      "byte_length": 20004
+    }
+  ],
+  "profile_ids": [
+    "zero_velocity_brake",
+    "seek_prepared_once",
+    "spread_then_extend",
+    "brief_brake_then_spread",
+    "seek_prepared_extended",
+    "seek_stopping_envelope"
+  ],
+  "assignments": {
+    "route": "528776ceb6f9959b05867a9ecbfefeff632ec12d4580813b3adce192c8135706",
+    "main": "4c380b209b62a5f28bd1dda8852273c4483ef706ab7ed3c32d2f7e951df36574"
+  },
+  "route_worlds": 16,
+  "main_worlds": 72,
+  "safety_gate_required": true,
+  "live_authorized": false,
+  "limits": "This attachment records the proposed comparison only. Require the published prospective freeze, separate route and all safety tests before any dependent physics. The diagnostic on ideal trajectories grants no measured acquisition credit.",
+  "primary": "The stopping arm must meet the paired criterion against each of the five fresh references. The long-versus-short comparison remains a separate timing record. Preserve its original refusal. Require both new primary contrasts to deliver both assigned motors at solve 361, with no earlier difference. Even one other changed target on that command vetoes delivery.",
+  "reader_parts": 2,
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "training_data_authority": false,
+  "physical_acceptance_authority": false,
+  "release_authority": false,
+  "challenge_execution_authority": false,
+  "source": "fb47775c5fc8d70d3e3b74205ca70d68969e472c",
+  "component": "ffc805ee815f4f8a0aca09c0b265b13b49f385a2aa5b745805dd3a32c576e2ef",
+  "prospective_record": {
+    "archive_relative_path": "sdk2-cpu-stopping-declaration-verification-e4bf8004cbee40a89a5d951a79939c68",
+    "receipt": {
+      "path": "receipt.json",
+      "sha256": "977ea1069fccf20889d783c3ec2fc5cb8181d9088d0da6a56d7ef8226dd33d35",
+      "byte_length": 3055
+    },
+    "stdout": {
+      "byte_length": 10743,
+      "path": "stdout.log",
+      "sha256": "da637edc26eb5860c7c9f6045feda14746e4a24055e5c162aa94addb6e31b8be"
+    },
+    "stderr": {
+      "byte_length": 0,
+      "path": "stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "invocation": {
+      "byte_length": 14713,
+      "path": "invocation.json",
+      "sha256": "c90d49013cb99a12d7812730aca477bc7a506937be0bbb1d30e4e7bfed4f9056"
+    },
+    "wall_s": 1.5635569000151008,
+    "source_commit": "fb47775c5fc8d70d3e3b74205ca70d68969e472c"
+  },
+  "antecedents": [
+    {
+      "path": "sdk/discovery/creature_comparison_component_v15.json",
+      "sha256": "ffc805ee815f4f8a0aca09c0b265b13b49f385a2aa5b745805dd3a32c576e2ef",
+      "byte_length": 298676
+    },
+    {
+      "path": "sdk/discovery/creature_cpu_seek_duration_v2.json",
+      "sha256": "3a98968055facab647e4800f041854302389ea4297173bddf9870dade8ec928b",
+      "byte_length": 430106
+    },
+    {
+      "path": "sdk/discovery/creature_cpu_seek_duration_design_v2.json",
+      "sha256": "db14c1081a16cc901d678747c132bc9a701739245ea3875aa25bfbb79de572d9",
+      "byte_length": 12511
+    },
+    {
+      "path": "sdk/discovery/creature_cpu_seek_duration_result_v2.json",
+      "sha256": "40008a387a5346ce20a66ca546b125db9c853846b8d77bdce522c619af63c162",
+      "byte_length": 10563
+    },
+    {
+      "path": "sdk/discovery/creature_seek_duration_delivery_result_v1.json",
+      "sha256": "cdd9e93421346bfb3946cbf52aeec96ddd5e78e88a41e90a12e4bce6725af844",
+      "byte_length": 26778
+    },
+    {
+      "path": "sdk/discovery/creature_seek_stopping_envelope_result_v1.json",
+      "sha256": "4c0eeeee155647d8a15029f37513c78121c986263b57c26fec4c955d4393f4db",
+      "byte_length": 27119
+    },
+    {
+      "path": "sdk/discovery/creature_seek_window_reference_inward_v1.json",
+      "sha256": "f9c16cbcfb900c8f8ca2030db7f9e2eb4a896d9f1766cbb62e7958e9a1ce0080",
+      "byte_length": 20001
+    },
+    {
+      "path": "sdk/discovery/creature_seek_window_reference_outward_v1.json",
+      "sha256": "014150ba96ec21c3b472acc893ddf6f83458acd7ef062b468a6730762873eb99",
+      "byte_length": 20004
+    }
+  ]
+}

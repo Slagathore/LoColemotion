@@ -4,7 +4,7 @@ import itertools
 
 from creature_batch import require
 import creature_cpu_contrasts as contrast
-from creature_cpu_trials import SEEK, ARRIVAL, TURN, standing, walking
+from creature_cpu_trials import SEEK, ARRIVAL, TURN, STOP, standing, walking
 from creature_point_history import equal
 
 COLUMNS = {"observation", "command", "request", "control", "state", "prepared", "warm",
@@ -16,6 +16,8 @@ def repetitions(trial, route, groups, details):
     replicas = ([(4, 5)] if route else []) if trial is SEEK else [(0, 1), (3, 4)]
     if trial is TURN:
         replicas = [(3, 4)] if route else []
+    if trial is STOP:
+        replicas = [(4, 6), (5, 7)] if route else []
     result = []
     def physical(row):
         return {k: v for k, v in row.items() if k not in ("spec_sha256", "cell_id", "arm", "repeat")}
@@ -54,12 +56,14 @@ def validate(trial, route, specs, groups, details):
         if trial is TURN:
             from creature_prepared_cpu_grade import validate_turn
             validate_turn(r, s)
-        elif trial is SEEK:
+        elif trial in (SEEK, STOP):
             require(r["candidate_index"] == s["index"] and (r["sign"], r["inward"]) == (s["sign"], s["inward"])
                     and type(r["violations"]) is int and 0 <= r["violations"] <= r["steps"]
                     and 0 <= r["terminal"] <= r["longest"] <= r["steps"]
                     and r["eligible"] is (not r["violations"] and r["terminal"] >= 300)
-                    and r["acquired"] is standing.acquired(r), "Wrong duration outcome")
+                    and r["acquired"] is standing.acquired(
+                        dict(r, candidate_index=4) if trial is STOP and s["index"] == 5 else r),
+                    "Wrong duration outcome")
         else:
             require((r["condition"], r["start"]) == (s["condition"], s["start"])
                     and r["profile_id"] == s["declaration"]["profile"]["id"]
@@ -167,6 +171,9 @@ def gait_result(groups, details):
 def resolve(trial, route, specs, details, groups):
     validate(trial, route, specs, groups, details)
     pairs = repetitions(trial, route, groups, details)
+    if trial is STOP:
+        from creature_cpu_stopping_grade import decision
+        return (pairs, *decision(route, details, groups, pairs))
     if trial is TURN:
         from creature_prepared_cpu_grade import decision
         return (pairs, *decision(route, details, groups, pairs))
