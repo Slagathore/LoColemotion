@@ -102,7 +102,9 @@ def exchange(folder, k, packet, state):
     while not response.is_file():
         require(time.monotonic() < end and not (folder / "abort.txt").exists(), "Controller unavailable")
         time.sleep(0.0005)
-    return accept(packet, json.loads(published_bytes(response, end)), k, hashlib.sha256(raw).hexdigest())
+    ack = published_bytes(response, end)
+    targets = accept(packet, json.loads(ack), k, hashlib.sha256(raw).hexdigest())
+    return targets, hashlib.sha256(ack).hexdigest()
 
 
 def execute(packet, folder):
@@ -158,12 +160,14 @@ def execute(packet, folder):
     view = robot_view(core, creature, model, data)
     origin = bridge._mujoco_to_canonical(model.qpos0[:3])
     # Journal each integration before any later state preparation.
+    receipt = ""
     with (folder / "samples.jsonl").open("xb") as journal:
         for tick in range(packet["decisions"] + 1):
             mj.mj_step1(model, data)
             state = snapshot(model, data, tick)
             support = view.stability_state(tick)
             state.update(
+                consumed_reply_sha256=receipt,
                 state=view.state_frame(tick, origin),
                 stability=support,
                 kinematics=view.endpoint_kinematics(support),
@@ -173,7 +177,7 @@ def execute(packet, folder):
             response = exchange(folder, tick, packet, state)
             if response is None:
                 break
-            data.ctrl[:] = response
+            data.ctrl[:], receipt = response
             for sub in range(5):
                 if sub:
                     mj.mj_step1(model, data)
@@ -242,7 +246,7 @@ def main():
     packet = json.loads(raw)
     verify(packet)
     require(
-        packet["feedback_schema"] == "locolemotion_feedback_session_v2"
+        packet["feedback_schema"] == "locolemotion_feedback_session_v3"
         and packet["decisions"] in (33, 1440)
         and packet["frequency"] == 120
         and packet["input_only_controls"] == 8

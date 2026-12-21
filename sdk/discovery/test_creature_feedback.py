@@ -2,6 +2,7 @@
 
 from contextlib import ExitStack
 from copy import deepcopy
+from io import BytesIO
 from hashlib import sha256
 import math
 import unittest
@@ -244,30 +245,31 @@ class Inputs(unittest.TestCase):
         self.enterContext(patch.object(session.time, "sleep"))
         f = MagicMock()
         f.name = "ask_0513.json"
+        f.with_name.return_value.exists.return_value = False
         f.stat.return_value = SimpleNamespace(st_dev=1, st_ino=3, st_mtime_ns=7, st_size=2)
         return f
 
     def test_transient_access(self):
         f = self.request_file()
-        f.read_bytes.side_effect = [PermissionError(13, "busy"), b"{}"]
+        f.open.side_effect = [PermissionError(13, "busy"), BytesIO(b"{}")]
         self.assertEqual(session.published_bytes(f, math.inf), b"{}")
-        self.assertEqual(f.read_bytes.call_count, 2)
+        self.assertEqual(f.open.call_count, 2)
         f.with_suffix.return_value.open.assert_called_once_with("xb")
 
     def test_permanent_access(self):
         f = self.request_file()
-        f.read_bytes.side_effect = PermissionError(13, "busy")
+        f.open.side_effect = PermissionError(13, "busy")
         with self.assertRaises(PermissionError):
             session.published_bytes(f, math.inf)
-        self.assertEqual(f.read_bytes.call_count, 7)
+        self.assertEqual(f.open.call_count, 7)
 
     def test_late_access(self):
         f = self.request_file()
-        f.read_bytes.side_effect = PermissionError(13, "busy")
+        f.open.side_effect = PermissionError(13, "busy")
         with patch.object(session.time, "monotonic", return_value=0):
             with self.assertRaises(PermissionError):
                 session.published_bytes(f, .0001)
-        self.assertEqual(f.read_bytes.call_count, 1)
+        self.assertEqual(f.open.call_count, 1)
 
     def test_replaced_after_conflict(self):
         f = self.request_file()
@@ -275,26 +277,43 @@ class Inputs(unittest.TestCase):
         other = deepcopy(state)
         other.st_ino += 1
         f.stat.side_effect = [state, other]
-        f.read_bytes.side_effect = [PermissionError(13, "busy"), b"{}"]
+        f.open.side_effect = [PermissionError(13, "busy"), BytesIO(b"{}")]
         with self.assertRaises(ValueError):
             session.published_bytes(f, math.inf)
-        self.assertEqual(f.read_bytes.call_count, 1)
+        self.assertEqual(f.open.call_count, 1)
 
     def test_vanished_after_stat(self):
         f = self.request_file()
-        f.read_bytes.side_effect = FileNotFoundError("missing")
+        f.open.side_effect = FileNotFoundError("missing")
         with self.assertRaises(FileNotFoundError):
             session.published_bytes(f, math.inf)
-        self.assertEqual(f.read_bytes.call_count, 1)
+        self.assertEqual(f.open.call_count, 1)
 
     def test_partial_publication(self):
         f = self.request_file()
-        f.read_bytes.side_effect = [b"{", b"{}"]
+        f.open.side_effect = [BytesIO(b"{"), BytesIO(b"{}")]
         with self.assertRaises(ValueError):
             session.published_bytes(f, math.inf)
-        self.assertEqual(f.read_bytes.call_count, 1)
+        self.assertEqual(f.open.call_count, 1)
 
-    def test_v2_horizon(self):
+    def test_read_refusal_after_open_is_terminal(self):
+        f = self.request_file()
+        f.open.return_value.read.side_effect = PermissionError(13, "late read failure")
+        with self.assertRaises(PermissionError):
+            session.published_bytes(f, math.inf)
+        f.open.assert_called_once_with("rb")
+        f.with_suffix.assert_not_called()
+
+    def test_abort_after_denial(self):
+        f = self.request_file()
+        f.with_name.return_value.exists.side_effect = [False,True]
+        f.open.side_effect = [PermissionError(13, "busy"), BytesIO(b"{}")]
+        with self.assertRaises(ValueError):
+            session.published_bytes(f, math.inf)
+        f.open.assert_called_once_with("rb")
+        f.with_suffix.return_value.open.assert_called_once_with("xb")
+
+    def test_original_route_horizon(self):
         m, p = self.extended()
         with self.assertRaises(ValueError):
             assess_one(m, dict(p, decisions=18), count=33)

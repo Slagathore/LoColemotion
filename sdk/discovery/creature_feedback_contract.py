@@ -13,15 +13,16 @@ from creature_command_contract import projection as projection, inherited, sha_b
 from creature_command_sources import checked, verification
 from run_creature_host_caps import ROOT, D, ARCHIVE, sha, git, load
 
-PLAN = D / "creature_feedback_v2.json"
-COMPONENT = D / "creature_comparison_component_v9.json"
+PLAN = D / "creature_feedback_v3.json"
+COMPONENT = D / "creature_comparison_component_v10.json"
 PROBE = "sdk/discovery/creature_feedback.gd"
 GATES = parent.GATES + [
     ("controller", "test_creature_batch", 14),
     ("dispatch", "test_creature_host_targets", 15),
-    ("feedback", "test_creature_feedback", 55),
+    ("feedback", "test_creature_feedback", 57),
+    ("feedback-protocol", "test_creature_feedback_protocol", 16),
 ]
-CHECKS = dict(mujoco=20, rapier_parry=28, godot_jolt=29)
+CHECKS = dict(mujoco=20, rapier_parry=44, godot_jolt=39)
 HOSTS = list(CHECKS)
 ARMS = ["baseline", "joint_population_27"]
 NAMES = ["qsdk_r05_generated_s169", "route_shape_b"]
@@ -40,8 +41,15 @@ SELECTION = dict(
 
 def validate_plan(plan):
     require(
-        plan["id"] == "sdk2-feedback-walk-v2"
-        and plan["route"] == "sdk2-feedback-walk-route-v2"
+        plan["id"] == "sdk2-feedback-walk-v3"
+        and plan["schema_version"] == "locolemotion_feedback_walk_v3"
+        and plan["force_policy"] == "inward_both_products_v1"
+        and plan["reply_policy"] == "complete_count_consumption_digest_v1"
+        and plan["transport_plan"]["fixture"] == {
+            "ask_0692.json": "437adc38708c0f30694df71dd6a364fc88dcc211279c2468b63d449fc2f1505d",
+            "reply_0692.json": "0f2e3e7affae420e672b8ee5bf045c6ddda9e88768fc90b0f8b768956818c185",
+        }
+        and plan["route"] == "sdk2-feedback-walk-route-v3"
         and plan["hosts"] == HOSTS
         and plan["bodies"] == [0, 2]
         and plan["body_names"] == NAMES
@@ -92,11 +100,15 @@ def fresh_packets(plan, commit, route, attempt):
     validate_plan(plan)
     stopped = load(checked(ROOT, plan["interruption"]))
     prior = load(checked(ROOT, stopped["plan"]))
+    projection_result = load(checked(ROOT, plan["force_result"]))
     require(
         stopped["source_commit"] == plan["source_parent_commit"]
-        and stopped["status"] == "full_feedback_interrupted_three_invalid_nine_unstarted"
-        and stopped["failure_analysis"]["reconstructed_answers"] == 781
-        and prior["source_parent_commit"] == plan["delivery_commit"]
+        and stopped["status"] == "full_feedback_interrupted_one_observed_three_invalid_eight_unstarted"
+        and stopped["scores"]["counts"]["replies"] == 5013
+        and projection_result["source_commit"] == stopped["source_commit"]
+        and projection_result["status"] == "inward_candidate_for_fresh_comparison"
+        and projection_result["assessment"]["counts"]["proposed_excesses"] == 0
+        and prior["delivery_commit"] == plan["delivery_commit"]
         and prior["eligibility"] == plan["eligibility"]
         and all(prior[k] == plan[k] for k in ("delivery_result", "initial_result", "controller_sha256")),
         "Changed predecessor or live scope",
@@ -139,7 +151,7 @@ def fresh_packets(plan, commit, route, attempt):
                     seed=plan["seed"],
                     frequency=plan["frequency"],
                     input_only_controls=8,
-                    feedback_schema="locolemotion_feedback_session_v2",
+                    feedback_schema="locolemotion_feedback_session_v3",
                     decisions=plan["route_steps" if route else "steps"],
                 )
             )

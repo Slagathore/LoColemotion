@@ -4033,3 +4033,34 @@ same tick's measured envelope and keep a missing request separate
 from a locomotion miss. Require native delivery before evaluating a
 policy. See [the next comparison](../../sdk/discovery/creature_comparison_component_v9.json)
 for the individual gates and their evidence limits.
+
+## Matched timing and host measurements
+
+The [onset comparison](../../sdk/discovery/creature_drive_onset_result_v1.json)
+shows why a fixed clock and an action-relative clock answer different
+questions. The two clocks agree on the interval definition. Only the
+old clock gave seven gains. Compare each newly changed target on both
+clocks and check sign, support and torque separately.
+
+The [rear knee measurement](../../sdk/discovery/creature_ground_diagonal_result_v1.json)
+uses a measured contact line and projected body mass. The displacement
+decreased on four starts that still failed. Treat it as a possible
+mechanism and require new paired success independently.
+
+[Host feedback](../../sdk/discovery/creature_feedback_result_v2.json)
+also distinguishes a complete trace from admissible commands. Keep the
+authored impulse ceiling at full precision, check solver conversion and
+verify the exact packet read by the consumer. A later readable file
+alone cannot identify what an earlier process read.
+
+The [first interruption after standing](../../sdk/discovery/creature_loaded_dwell_exit_result_v1.json)
+followed positive load at the departing foot in eight starts.
+Distinguish contact presence from load and both from the duration of
+the final uninterrupted stand. The earlier contact result is
+insufficient to choose a corrective torque.
+
+The [memory check](../../sdk/discovery/creature_context_continuity_result_v1.json)
+substituted histories before a fresh reply. Keep an independent
+episode record when testing sequences, fallback and reset. A correct
+reply to the altered request cannot establish that the caller supplied
+the intended history.

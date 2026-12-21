@@ -108,6 +108,11 @@ def command(folder, tools, image, site, packet, prefix, record):
             host == "godot_jolt" and all(sha(site / k) == v for k, v in record["project"].items()),
             "Changed Jolt binding",
         )
+        if validate:
+            fixture = ARCHIVE / "sdk2-feedback-walk-v2" / "motion-godot_jolt_0_baseline" / "reply_0692.json"
+            require(sha(fixture) == "0f2e3e7affae420e672b8ee5bf045c6ddda9e88768fc90b0f8b768956818c185",
+                    "Retained parser fixture changed")
+            env["LOCO_REPLY_FIXTURE"] = str(fixture.resolve(strict=True))
         local = folder / (ident + "-home")
         local.mkdir()
         env.update(APPDATA=str(local), LOCALAPPDATA=str(local))
@@ -311,7 +316,7 @@ def run_once(physical, route, review):
         folder.mkdir()
         print(folder, flush=True)
         record = dict(
-            schema_version="locolemotion_feedback_attempt_v2",
+            schema_version="locolemotion_feedback_attempt_v3",
             archive_relative_path=identity,
             ledger_scope=plan["ledger_scope"],
             source_commit=commit,

@@ -54,8 +54,36 @@ def words(x):
     return int.from_bytes(struct.pack("<f", x), "little")
 
 
+def feedback_forces(packet):
+    from fractions import Fraction
+
+    step = Fraction(f32(1 / 120))
+    pairs = []
+    for item in packet["morphology"]["morphology_spec"]["actuators"]:
+        maximum = item["maximum_impulse_nms"]
+        assert type(maximum) is float and math.isfinite(maximum) and 1e-6 <= maximum <= 1e4
+        ceiling = Fraction(maximum)
+        old = words(float(ceiling / step))
+        low, high = 0x00800000, old
+        while low < high:
+            test = (low + high + 1) // 2
+            value = Fraction(decode(test)) * step
+            if value <= ceiling and Fraction(f32(float(value))) <= ceiling:
+                low = test
+            else:
+                high = test - 1
+        assert old - low in (0, 1) and decode(low) > 0
+        pairs.append([old, low])
+    assert len(pairs) == 8
+    return pairs
+
+
 def survey(key, p, body, record, version):
     steps = p["decisions"]
+    assert p["feedback_schema"] == "locolemotion_feedback_session_v3"
+    if p["host"] == "rapier_parry":
+        projection = feedback_forces(p)
+        assert body["force_projection"] == projection
 
     def xyz(d):
         assert type(d) is dict and set(d) in (set("xyz"), set("xyzw"))
@@ -196,7 +224,8 @@ def survey(key, p, body, record, version):
             for i, y in enumerate(row["motors"]):
                 lim = motors[i]["maximum_impulse_nms"]
                 assert y["id"] == motors[i]["actuator_id"]
-                f = f32(lim / f32(1 / 120))
+                f = decode(projection[i][1])
+                assert f * f32(1 / 120) <= lim and f32(f * f32(1 / 120)) <= lim
                 budget = f32(f * f32(1 / 120)) / 16
                 hit(
                     "motor_configuration",
@@ -439,13 +468,53 @@ def observed(p, view, snap, command, step):
     return state, stability, kin
 
 
+def read_names(names, read, steps, host):
+    assert type(steps) is int and steps in range(1, 10000)
+    assert host in {"godot_jolt", "rapier_parry", "mujoco"}
+    assert len(names) == len(set(names)) and not any(
+        s.casefold().endswith(".writing") or s.casefold() == "abort.txt" for s in names
+    )
+    remaining = set(names) - {
+        "control.jsonl", "world-claimed.txt", "leaf.json", "stdout.log", "stderr.log", "contained.permit", "cleanup.json"
+    }
+    if host == "mujoco":
+        remaining.discard("samples.jsonl")
+    notes = {}
+    for prefix, total in (("ask", steps + 1), ("reply", steps)):
+        for k in range(total):
+            stem = "%s_%04d" % (prefix, k)
+            base = stem + ".json"
+            side = stem + ".access.json"
+            assert base in remaining
+            remaining.remove(base)
+            if side not in remaining:
+                continue
+            remaining.remove(side)
+            raw = read(side)
+            failures = json.loads(raw)["failures"]
+            assert isinstance(failures, list) and len(failures) in range(1, 7)
+            assert raw == identity(dict(failures=failures, file=base)) + b"\n"
+            for position, entry in enumerate(failures):
+                assert type(entry) is dict and identity(entry["attempt"]) == identity(position)
+                if prefix == "reply" and host != "mujoco":
+                    if host == "rapier_parry":
+                        assert identity(entry) in [identity(dict(attempt=position, os_error=i)) for i in (5, 32, 33)]
+                    else:
+                        for_godot = ("open_refused", "file_in_use", "file_no_permission")
+                        assert identity(entry) in [identity(dict(attempt=position, open_error=x)) for x in for_godot]
+                    continue
+                assert sorted(entry) == ["attempt", "errno", "winerror"]
+                code = entry["winerror"]
+                assert type(entry["errno"]) is int
+                assert (code is None and entry["errno"] == 13) or (type(code) is int and code in [5, 32, 33])
+            notes[base] = len(failures)
+    assert not remaining
+    return notes
+
+
 def messages(where, p, metadata):
     n = p["decisions"]
-    assert not any(where.glob("*.writing")) and not (where / "abort.txt").exists()
-    for prefix, count in (("ask", n + 1), ("reply", n)):
-        assert set(where.glob(prefix + "_*.json")) == {
-            where / f"{prefix}_{i:04d}.json" for i in range(count)
-        }
+    read_names([f.name for f in where.iterdir()], lambda k: (where / k).read_bytes(), n, p["host"])
     samples = []
     stamps = []
     targets = []
@@ -461,6 +530,8 @@ def messages(where, p, metadata):
         )
         sample = x["snapshot"]
         assert type(sample["tick"]) is int and sample["tick"] == t
+        expected = h(where / f"reply_{t-1:04d}.json") if t else ""
+        assert sample["consumed_reply_sha256"] == expected
         samples.append(sample)
         stamps.append(h(file))
         if t < n:

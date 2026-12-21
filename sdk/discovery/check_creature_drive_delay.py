@@ -7,10 +7,11 @@ import re
 import sys
 
 from check_creature_point_history import D, E, ROOT, require, encode, body_hash, load, git, digest, pin
-from creature_drive_readback import PLAN, DESIGN, grade, source_roles
+import creature_drive_readback as delay
+import creature_support_readback as support
 
 
-def packets(folder, r, claim, result):
+def packets(folder, r, claim, result, readback):
     summary = r["replay"]
     route = claim["route"]
     names = ["reader-part-0", "reader-part-1"] + (["reader-serial"] if route else [])
@@ -20,7 +21,7 @@ def packets(folder, r, claim, result):
         max(duration[n] for n in names[:2]) <= summary["parallel_s"]
         and summary["parallel_s"] + duration.get("reader-serial", 0) <= r["wall_by_stage_s"]["reader"] <= 3600
     )
-    expected = list(source_roles(route))
+    expected = list(readback.source_roles(route))
     parts = [list(range(k, len(expected), 2)) for k in (0, 1)]
     require(summary["parts"] == parts)
     for name, indexes in zip(names[:2], parts, strict=True):
@@ -92,12 +93,18 @@ def counts(d, r, plan):
     return len(observed)
 
 
-def verify(owner):
+def verify(owner, readback=delay):
+    require(readback in (delay, support))
+    active = readback is support
+    PLAN, DESIGN = readback.PLAN, readback.DESIGN
+    selector = "drive_support" if active else "drive_delay"
+    version = "v10" if active else "v9"
+    bundle = D / f"creature_comparison_component_{version}.json"
     plan = load(PLAN)
     require(
         pin(DESIGN, ROOT) == plan["design"]
         and plan["experiment"] == load(DESIGN)
-        and digest(DESIGN) == "99e3f19a7fe42ab2aacae257e30a66b9b0da10c41cd235d1095d7c08ec2bb3cb"
+        and digest(DESIGN) == ("db3a24f69ae72cdc07da23651be4f7dc520a97ba62a20fe1883d9dbe390d74ff" if active else "99e3f19a7fe42ab2aacae257e30a66b9b0da10c41cd235d1095d7c08ec2bb3cb")
     )
     require(
         ROOT.as_posix() == git("rev-parse", "--show-toplevel")
@@ -135,7 +142,7 @@ def verify(owner):
         require(
             git("rev-parse", "HEAD^") == plan["source_parent_commit"]
             and not git("status", "--short")
-            and load(D / "creature_comparison_component_v9.json")["drive_delay"] == pin(PLAN, ROOT)
+            and load(bundle)[selector] == pin(PLAN, ROOT)
         )
     else:
         require(head == plan["source_parent_commit"])
@@ -191,7 +198,7 @@ def verify(owner):
         gate["preflight"]["worlds"] == gate["preflight"]["solver_steps"] == 0
         and gate["preflight"]["profiles"] == 90
         and gate["preflight"]["anchors"] == 50
-        and gate["preflight"]["timings"] == 85
+        and gate["preflight"]["timings"] == (121 if active else 85)
         and len(gate["preflight"]["timing_sha256"]) == 64
     )
     out.update(
@@ -208,7 +215,8 @@ def verify(owner):
             and not (d / "episodes").exists()
         )
         return dict(out, complete=True, worlds=0, controls=0, steps=0)
-    limit = 13 if route else 72
+    limit = (17 if route else 104) if active else (13 if route else 72)
+    decisions = (4926 if route else 49920) if active else (3006 if route else 34560)
     claim = load(d / "consumed.json")
     require(
         digest(d / "consumed.json") == r["claim_sha256"]
@@ -253,11 +261,11 @@ def verify(owner):
             )
         )
     )
-    out["replay"] = packets(d, r, claim, result)
-    out.update(grade(d / "episodes", route, result))
+    out["replay"] = packets(d, r, claim, result, readback)
+    out.update(readback.grade(d / "episodes", route, result))
     require(
         out["worlds"] == result["cells"] == len(tickets) == limit
-        and out["controls"] == result["controls"] == (3006 if route else 34560)
+        and out["controls"] == result["controls"] == decisions
         and out["steps"] == result["steps"] == out["controls"] * 5
     )
     return dict(

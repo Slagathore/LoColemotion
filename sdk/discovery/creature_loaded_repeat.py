@@ -111,10 +111,10 @@ def population(role):
     return spec
 
 
-def initial_arrays(creatures, c):
+def initial_arrays(creatures, c, lookup=parameters):
     q, v = righting.initial_arrays(creatures, c["initial_roll_angles_rad"])
     for i, (body, angle) in enumerate(zip(creatures, c["initial_roll_angles_rad"], strict=True)):
-        pose, rate = parameters(c["loaded_role"], angle)
+        pose, rate = lookup(c["loaded_role"], angle)
         q[i, 2] = 0.005 - righting.ground_clearance(body, angle, pose)
         q[i, 7:] = pose
         v[i, 3] = rate
@@ -274,14 +274,14 @@ def validate(c):
     )
 
 
-def validates_capture(c):
+def validates_capture(c, issue=declaration, schedule=check_schedule, name=file):
     """Rebuild the exact parent before permitting a single reaction group."""
     from creature_native import batch_contract
 
     role = c["loaded_role"]
-    parent = declaration(role)
+    parent = issue(role)
     require(
-        check_schedule(parent) and pool.same_bits(parent, pool.read(HERE / file(role))),
+        schedule(parent) and pool.same_bits(parent, pool.read(HERE / name(role))),
         "Loading capture parent mismatch",
     )
     if "cells" in c:
@@ -298,7 +298,7 @@ def validates_capture(c):
     return True
 
 
-def coverage(folder, c, audit):
+def coverage(folder, c, audit, layout=starts, lookup=parameters):
     groups = [list(range(i, i + 4)) for i in range(0, 16, 4)]
     require(
         c["loaded_role"] == "route"
@@ -319,10 +319,10 @@ def coverage(folder, c, audit):
     loads = [0] * 16
     releases = {}
     active = set()
-    for group, (angle, _, _) in zip(audit["batches"], starts("route"), strict=True):
+    for group, (angle, _, _) in zip(audit["batches"], layout("route"), strict=True):
         ids = group["cell_indices"]
         root = folder / "native" / group["batch_id"]
-        pose, rate = parameters("route", angle)
+        pose, rate = lookup("route", angle)
         with (root / "controller.jsonl").open("rb") as stream:
             for n, line in enumerate(stream):
                 row = json.loads(line)
@@ -392,15 +392,41 @@ def coverage(folder, c, audit):
 
 def grade(arms):
     """Reduce only complete scored roles. Never turn a short record into standing."""
-    require(set(arms) == set(ROLES[1:]), "Loading repeat roles")
+    horizons = {role: 1440 if role.startswith("long_") else 74 for role in ROLES[1:]}
+    cells = checked_cells(arms, horizons, starts, parameters)
+    require(len(cells) == 288, "Loading repeat denominator")
+    records = contrasts(cells, range(4), (2,))
+    repeated = [
+        cells[2, "prepared", 2, 1, sign, toward]["eligible"]
+        for sign in (True, False)
+        for toward in (True, False)
+    ]
+    return dict(
+        comparisons=records,
+        corner_000=repeated,
+        repeated_hold=all(repeated),
+        terminal_eligible=sum(v["eligible"] for k, v in cells.items() if k[0] == 2),
+        clean_loading=sum(v["early"]["complete_clean"] for v in cells.values()),
+        joint_crossings=sum(v["violations"] > 0 for v in cells.values()),
+        terminal_denominator=96,
+        loading_denominator=288,
+        fresh_confirmation_required=True,
+        physical_acceptance_authority=False,
+        training_data_authority=False,
+        release_authority=False,
+    )
+
+
+def checked_cells(arms, horizons, layout, setup):
+    """Bind every signed observation to the supplied exact schedule."""
+    require(set(arms) == set(horizons), "Loading repeat roles")
     cells = {}
-    for role in ROLES[1:]:
-        horizon = 1440 if role.startswith("long_") else 74
-        expected = [(b, s, p) for b in range(3) for s in range(len(starts(role))) for p in range(4)]
+    for role, horizon in horizons.items():
+        expected = [(b, s, p) for b in range(3) for s in range(len(layout(role))) for p in range(4)]
         require(len(arms[role]) == len(expected), "Loading repeat population")
         for (b, s, p), row in zip(expected, arms[role], strict=True):
-            theta, kind, toward = starts(role)[s]
-            pose, rate = parameters(role, theta)
+            theta, kind, toward = layout(role)[s]
+            pose, rate = setup(role, theta)
             window = row["early"]
             require(
                 (row["body_index"], row["start_index"], row["candidate_index"]) == (b, s, p)
@@ -431,10 +457,13 @@ def grade(arms):
             key = (ANGLES.index(abs(theta)), kind, p, b, theta > 0, toward)
             require(key not in cells, "Duplicate scored start")
             cells[key] = row
-    require(len(cells) == 288, "Loading repeat denominator")
+    return cells
 
+
+def contrasts(cells, stages, terminal_stages):
+    """Use the same directional tests on each genuinely observed horizon."""
     def compare(stage, a, b, terminal):
-        require(not terminal or stage == 2, "Short start standing")
+        require(not terminal or stage in terminal_stages, "Short start standing")
 
         def outcomes(which):
             return [
@@ -465,7 +494,7 @@ def grade(arms):
         )
         standing_losses = (
             sum(x["eligible"] and not y["eligible"] for x, y in zip(base, trial, strict=True))
-            if stage == 2
+            if stage in terminal_stages
             else None
         )
         prefix = all(x["brake_steps"] == BRAKE for x in trial) if b[1] == 3 else None
@@ -517,31 +546,13 @@ def grade(arms):
         )
 
     records = []
-    for stage in range(4):
+    for stage in stages:
         kinds = ("reference", "prepared") if stage in (0, 2) else ("prepared",)
         pairs = [(("reference", p), ("prepared", p)) for p in range(4)] if len(kinds) == 2 else []
         pairs += [
             ((kind, i), (kind, j)) for kind in kinds for i, j in ((0, 2), (1, 2), (2, 3), (0, 3), (1, 3))
         ]
-        for terminal in (False, True) if stage == 2 else (False,):
+        for terminal in (False, True) if stage in terminal_stages else (False,):
             for a, b in pairs:
                 records.extend([compare(stage, a, b, terminal), compare(stage, b, a, terminal)])
-    repeated = [
-        cells[2, "prepared", 2, 1, sign, toward]["eligible"]
-        for sign in (True, False)
-        for toward in (True, False)
-    ]
-    return dict(
-        comparisons=records,
-        corner_000=repeated,
-        repeated_hold=all(repeated),
-        terminal_eligible=sum(v["eligible"] for k, v in cells.items() if k[0] == 2),
-        clean_loading=sum(v["early"]["complete_clean"] for v in cells.values()),
-        joint_crossings=sum(v["violations"] > 0 for v in cells.values()),
-        terminal_denominator=96,
-        loading_denominator=288,
-        fresh_confirmation_required=True,
-        physical_acceptance_authority=False,
-        training_data_authority=False,
-        release_authority=False,
-    )
+    return records

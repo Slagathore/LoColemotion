@@ -279,9 +279,9 @@ def published_bytes(path, deadline):
     rejected = []
     try:
         for attempt in range(7):
-            require(time.monotonic() < deadline, "Exchange read expired")
+            require(time.monotonic() < deadline and not path.with_name("abort.txt").exists(), "Aborted or late exchange")
             try:
-                raw = path.read_bytes()
+                opened = path.open("rb")
             except PermissionError as exc:
                 # Windows denies a read when another handle disallows sharing.
                 code = getattr(exc, "winerror", None)
@@ -294,8 +294,13 @@ def published_bytes(path, deadline):
                 time.sleep(delay)
                 require(identity() == key, "Exchange file replaced after access failure")
                 continue
+            # Only a refusal to open can be retried. Once open, even a
+            # permission error during the read is a failed exchange.
+            with opened:
+                raw = opened.read()
             require(
-                key == identity() and len(raw) == key[2] and time.monotonic() < deadline,
+                key == identity() and 0 < len(raw) == key[2] and time.monotonic() < deadline
+                and not path.with_name("abort.txt").exists(),
                 "Unstable or late exchange",
             )
             return raw
@@ -396,6 +401,16 @@ class Session:
         self.controller.close()
 
 
+def check_consumption(snapshot, expected):
+    """Bind the host's read to the actual reply, including the last applied command."""
+    seen = snapshot.get("consumed_reply_sha256")
+    require(
+        type(seen) is str and seen == expected
+        and (seen == "" if snapshot["tick"] == 0 else len(seen) == 64 and set(seen) <= set("0123456789abcdef")),
+        "Host reply digest mismatch",
+    )
+
+
 def conversation(folder, packet, core, child, limit):
     # Never advance from a partial message. The producer owns one file name at
     # each tick. Publish by exclusive create and a same-directory Windows rename.
@@ -403,6 +418,7 @@ def conversation(folder, packet, core, child, limit):
     timer = time.monotonic
     elapsed = 0.0
     observed = []
+    receipt = ""
     try:
         with (folder / "control.jsonl").open("xb") as out:
             for tick in range(packet["decisions"] + 1):
@@ -417,6 +433,7 @@ def conversation(folder, packet, core, child, limit):
                     time.sleep(0.0005)
                 raw = published_bytes(path, deadline)
                 frame = read_request(raw, packet, tick)
+                check_consumption(frame, receipt)
                 observed.append(frame)
                 if tick == packet["decisions"]:
                     break
@@ -427,8 +444,11 @@ def conversation(folder, packet, core, child, limit):
                 out.flush()
                 require(out.tell() <= 2**29, "Feedback ledger exceeds declaration")
                 pending = folder / f"reply_{tick:04d}.json.writing"
+                encoded = reply_bytes(packet, transaction["reply"])
+                receipt = hashlib.sha256(encoded).hexdigest()
                 with pending.open("xb") as f:
-                    f.write(reply_bytes(packet, transaction["reply"]))
+                    f.write(encoded)
+                require(timer() < deadline, "Unpublished response expired")
                 pending.rename(folder / f"reply_{tick:04d}.json")
         require(policy.index == packet["decisions"], "Incomplete feedback session")
         return observed, elapsed

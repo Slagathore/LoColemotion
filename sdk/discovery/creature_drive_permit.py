@@ -4,21 +4,32 @@ import os
 from pathlib import Path
 import sys
 
-import creature_drive_delay as study
+import creature_drive_delay as delay
+import creature_drive_support as support
 import creature_point_permit as previous
 from creature_archive_location import archive_location, RELOCATION
 from creature_batch import require
-from creature_drive_delay import PLAN
 from creature_point_permit import checked, runtime, identity, evidence_files
 from run_creature_host_caps import ROOT, D, ARCHIVE, sha, git, load
 from run_contact_sequence_native_v2 import jobs
 
-COMPONENT = D / "creature_comparison_component_v9.json"
 GATES = [
     *previous.GATES,
     ("storage", "test_creature_archive_location", 10),
     ("drive-timing", "test_creature_drive_delay", 53),
 ]
+
+
+def select(attempt):
+    if attempt in ("sdk2-drive-delay-route-v1", "sdk2-drive-delay-v1"):
+        return delay
+    require(attempt in ("sdk2-drive-support-route-v1", "sdk2-drive-support-v1"), "Unknown drive trial")
+    return support
+
+
+def gates(study):
+    require(study in (delay, support), "Unknown drive program")
+    return GATES + ([("drive-support", "test_creature_drive_support", 67)] if study is support else [])
 
 
 def authorize(folder, attempt, worker):
@@ -27,7 +38,8 @@ def authorize(folder, attempt, worker):
         "Need contained worker or replay",
     )
     claim = load(folder / "consumed.json")
-    plan = load(PLAN)
+    study = select(attempt)
+    plan = load(study.PLAN)
     role = "native" if worker else "reader"
     require(
         claim["attempt_id"] == attempt
@@ -35,9 +47,9 @@ def authorize(folder, attempt, worker):
         and attempt in (plan["route"], plan["id"])
         and claim["gate_complete"] is True
         and claim["source_commit"] == os.environ["LOCO_POINT_COMMIT"]
-        and claim["world_limit"] == (13 if claim["route"] else 72)
+        and claim["world_limit"] == total(claim["route"], study)[0]
         and sha(folder / "gate-receipt.json") == claim["gate_sha256"]
-        and sha(PLAN) == claim["plan_sha256"]
+        and sha(study.PLAN) == claim["plan_sha256"]
         and sha(folder / "consumed.json") == os.environ["LOCO_POINT_CLAIM"]
         and role == os.environ["LOCO_POINT_ROLE"],
         "Unbound leaf",
@@ -57,11 +69,15 @@ def authorize(folder, attempt, worker):
 
 
 def validate_design(p):
+    study = select(p["id"])
+    name = "support" if study is support else "delay"
+    schema = "locolemotion_drive_support_v1" if study is support else "locolemotion_drive_timing_v1"
+    tests = gates(study)
     require(
         type(p) is dict
-        and p["schema_version"] == "locolemotion_drive_timing_v1"
-        and p["id"] == "sdk2-drive-delay-v1"
-        and p["route"] == "sdk2-drive-delay-route-v1"
+        and p["schema_version"] == schema
+        and p["id"] == f"sdk2-drive-{name}-v1"
+        and p["route"] == f"sdk2-drive-{name}-route-v1"
         and p["bodies"] == list(study.BODIES)
         and p["route_body"] == 2
         and p["signs"] == list(study.SIGNS)
@@ -71,8 +87,8 @@ def validate_design(p):
         and p["drive"] == study.original.ACTIVE == 336
         and p["brake"] == study.original.BRAKE == 24
         and p["stance"] == 120
-        and p["worlds"] == 72
-        and p["route_worlds"] == 13
+        and p["worlds"] == total(False, study)[0]
+        and p["route_worlds"] == total(True, study)[0]
         and p["reader_parts"] == 2
         and p["serial_pilot_required"] is True
         and p["design"]
@@ -89,8 +105,8 @@ def validate_design(p):
         and p["maximum_bytes"] == 268435456
         and p["storage_min_gib"] == 30
         and p["worker_wall_seconds"] == p["reader_wall_seconds"] == 3600
-        and p["gates"] == [list(g) for g in GATES]
-        and len({g[0] for g in GATES}) == len(GATES)
+        and p["gates"] == [list(g) for g in tests]
+        and len({g[0] for g in tests}) == len(tests)
         and all(
             p[k] is False
             for k in (
@@ -118,6 +134,9 @@ def validate_design(p):
 
 def verify_inputs(plan, live):
     validate_design(plan)
+    study = select(plan["id"])
+    component, entry = (("v10", "drive_support") if study is support else ("v9", "drive_delay"))
+    bundle = D / f"creature_comparison_component_{component}.json"
     archive_location(ARCHIVE)
     rev = git("rev-parse", "HEAD")
     require(
@@ -133,7 +152,7 @@ def verify_inputs(plan, live):
             not git("status", "--short")
             and git("branch", "--show-current") == "main"
             and git("rev-parse", "HEAD^") == plan["source_parent_commit"]
-            and checked(ROOT, load(COMPONENT)["drive_delay"]) == PLAN.resolve(),
+            and checked(ROOT, load(bundle)[entry]) == study.PLAN.resolve(),
             "Live drive timing run requires clean publication",
         )
     else:
@@ -176,6 +195,15 @@ def verify_inputs(plan, live):
         and RELOCATION.relative_to(ROOT).as_posix() in paths,
         "Missing or crossed controller bindings",
     )
+    if study is support:
+        require(
+            all("sdk/discovery/" + f in paths for f in (
+                "creature_drive_support.py", "test_creature_drive_support.py",
+                "creature_support_readback.py", "run_creature_drive_support.py",
+                "check_creature_drive_support.py", delay.DESIGN.name,
+            )),
+            "Missing support source or original timing design",
+        )
     replay = load(D / "creature_cpu_point_replay_result_v1.json")
     require(
         replay["status"] == "archive_only_parallel_candidate_for_trial"
@@ -194,16 +222,17 @@ def verify_inputs(plan, live):
 
 
 def gate_result(gate, stamp, plan):
+    study = select(plan["id"])
     require(
         gate["source_commit"] == stamp
-        and gate["plan_sha256"] == sha(PLAN)
-        and gate["safety_controls"] == {name: n for name, _, n in GATES}
+        and gate["plan_sha256"] == sha(study.PLAN)
+        and gate["safety_controls"] == {name: n for name, _, n in gates(study)}
         and gate["zero_world_gate_passed"] is True
         and not gate["physical_started"]
         and gate["preflight"]["worlds"] == gate["preflight"]["solver_steps"] == 0
         and gate["preflight"]["profiles"] == 90
         and gate["preflight"]["anchors"] == 50
-        and gate["preflight"]["timings"] == 85
+        and gate["preflight"]["timings"] == sum(total(x, study)[0] for x in (True, False))
         and len(gate["preflight"]["timing_sha256"]) == 64
         and gate["runtime_sha256"] == plan["runtime_sha256"]
         and gate["source_runtime_unchanged"] is True
@@ -215,16 +244,19 @@ def gate_result(gate, stamp, plan):
     )
 
 
-def total(route):
+def total(route, study=delay):
+    require(type(route) is bool and study in (delay, support), "Unknown drive totals")
+    if study is support:
+        return (17, 4926, 24630) if route else (104, 49920, 249600)
     return (13, 3006, 15030) if route else (72, 34560, 172800)
 
 
-def check_result(result, route):
+def check_result(result, route, study=delay):
     require(
         result["ok"] is True
         and result["decisions"]["route"] is route
         and result["decisions"]["design_sha256"] == study.DESIGN_SHA
-        and (result["cells"], result["controls"], result["steps"]) == total(route)
+        and (result["cells"], result["controls"], result["steps"]) == total(route, study)
         and result["reader_worlds"] == result["reader_steps"] == 0
         and result["physical_acceptance_authority"] is False
         and result["release_authority"] is False
@@ -253,6 +285,8 @@ def check_result(result, route):
 
 
 def linked_route(plan, rev, review):
+    study = select(plan["id"])
+    checker = "check_creature_drive_support.py" if study is support else "check_creature_drive_delay.py"
     # A separate full regrade is mandatory. The owner, gate, worker, first
     # replay and independent receipt must all refer to this exact revision.
     require(
@@ -277,7 +311,7 @@ def linked_route(plan, rev, review):
     claim = load(source / "consumed.json")
     result = load(source / "reader" / "result.json")
     gate_result(gate, rev, plan)
-    check_result(result, True)
+    check_result(result, True, study)
     require(
         proof["ok"] is True
         and proof["source_and_input_receipts_unchanged"] is True
@@ -288,13 +322,13 @@ def linked_route(plan, rev, review):
         and original["route"] is True
         and original["physical_started"] is True
         and original["zero_world_gate_passed"] is True
-        and original["plan_sha256"] == sha(PLAN)
+        and original["plan_sha256"] == sha(study.PLAN)
         and original["source_commit"] == proof["source_commit"] == claim["source_commit"] == rev
         and original["archive_relative_path"] == claim["attempt_id"] == source.name
         and claim["gate_sha256"] == sha(source / "gate-receipt.json")
         and original["claim_sha256"] == sha(source / "consumed.json")
         and original["reader_sha256"] == sha(source / "reader" / "result.json")
-        and original["claimed_worlds"] == 13
+        and original["claimed_worlds"] == total(True, study)[0]
         and sha(source / "reader-serial/result.json") == original["reader_sha256"]
         and original["replay"]["serial_agreement"] is True,
         "Unbound point proof or incomplete route",
@@ -303,8 +337,8 @@ def linked_route(plan, rev, review):
         checked(check, proof[role])
     invocation = load(check / proof["invocation"]["path"])
     require(
-        invocation["program"] == (D / "check_creature_drive_delay.py").read_text(encoding="utf8")
-        and invocation["additional_bindings"] == dict(attempt_id=source.name, route=True, plan=sha(PLAN))
+        invocation["program"] == (D / checker).read_text(encoding="utf8")
+        and invocation["additional_bindings"] == dict(attempt_id=source.name, route=True, plan=sha(study.PLAN))
         and invocation["executable_sha256"] == sha(Path(sys.executable)),
         "Unrecognized independent reader",
     )
@@ -318,7 +352,7 @@ def linked_route(plan, rev, review):
         and data["coverage"] == result["coverage"]
         and data["timing"] == result["timing"]
         and data["replay"] == original["replay"]
-        and (data["worlds"], data["controls"], data["steps"]) == total(True),
+        and (data["worlds"], data["controls"], data["steps"]) == total(True, study),
         "Independent route review mismatch",
     )
     evidence_files(source, original)
@@ -330,7 +364,7 @@ def linked_route(plan, rev, review):
     )
 
 
-def exercise_gate():
+def exercise_gate(study=delay):
     # A synthetic observation may cross the public controller boundary.
     # Forbid physics in this process even if a constructor is introduced later.
     import contextlib
@@ -371,5 +405,5 @@ def exercise_gate():
         for route in (True, False):
             for spec in study.schedule(route):
                 try_role(spec)
-        require(len(runs) == 85, "Incomplete first controls")
+        require(len(runs) == sum(total(x, study)[0] for x in (True, False)), "Incomplete first controls")
         return dict(prior, timings=len(runs), timing_sha256=identity(runs))

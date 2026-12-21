@@ -79,7 +79,7 @@ def proposal(core, request, value):
                           "untrained first pulse return trial within declared walk support")
 
 
-def bounded_action(core, request, value, provider, version, kind, channels, diagnostic):
+def bounded_action(core, request, value, provider, version, kind, channels, diagnostic, *, start=0):
     action.validate_descriptor(request["descriptor"])
     command = request["command"]
     step = request["state"]["semantic_step"]
@@ -118,11 +118,13 @@ def bounded_action(core, request, value, provider, version, kind, channels, diag
         "Stance envelope",
     )
     pulse = value["pulse"]
+    require(type(start) is int and start == pulse.get("start", 0) and 0 <= start < pulse["stop"],
+            "Pulse start outside its declaration")
     values = []
     for i, (r, k) in enumerate(zip(rows, value["ordered_coefficients"], strict=True)):
         delta = k * r["combined_canonical_target_velocity_rad_s"]
         # Replace only the stated channels before the usual public resolver.
-        if step < pulse["stop"] and i in channels[pulse["channel"]]:
+        if start <= step < pulse["stop"] and i in channels[pulse["channel"]]:
             delta = 0.25 * pulse["polarity"]
         values.append(dict(actuator_id=r["actuator_id"], canonical_velocity_delta_rad_s=delta))
     memory = copy.deepcopy(request["provider_memory"])

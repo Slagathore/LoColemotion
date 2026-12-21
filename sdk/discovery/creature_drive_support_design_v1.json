@@ -1,0 +1,856 @@
+{
+  "all_attempts_retained": true,
+  "arms": [
+    "switch",
+    "keep_assigned",
+    "keep_other",
+    "keep_both"
+  ],
+  "basis": "On 4072969a, delaying drive improved seven of seven primary pairs through the original 60 solves. None still met the test over its actual drive onset. The net axial impulse first opposed rotation 0 to 3 solves from onset across 28 primary histories, the peak came 4 to 9 solves after onset, and both feet were gone after 12 to 15 solves. No other foot took over. The supporting motors reversed force within five solves. The opposite catch case had no upward foot load there. These are observations, not proof that the reversal caused the loss.",
+  "bodies": [
+    0,
+    1,
+    3,
+    6
+  ],
+  "budget": "One pilot at the exposed body 2, seed 1061228. All four arm paths and both signs, plus a fresh repeat of the assigned hold on both signs, run the full 480 decisions. Five distinct anchors and the upright and near-limit fixtures run 18 decisions each. The pilot uses 17 fresh starts with 4,926 decisions and 24,630 solves. Require every path and both numerical replay partitions, serial equality, full independent coverage and zero-world safety control checks. Main uses 104 fresh starts, 49,920 decisions and 249,600 solves. No pilot score and no main after an incomplete or ambiguous route.",
+  "causal_design": "The two single-side alternatives isolate each transition and the joint hold controls the interaction. Both original and both-hold references are required. Do not use an old native baseline. Fix the same fresh initial state, unilateral speed and slew limits, contact solver, release, catch and withdrawal logic. Allow the existing one-tick pose guard on exit. Report actual phase clocks and any earlier difference. Require matching prepared states through the first command change. Compare every directed change, isolating both one-side main effects at each setting of the other and both alternatives against original and joint hold. Keep the arms separate with no profile pooling.",
+  "challenge_evaluated": false,
+  "challenge_execution_authority": false,
+  "comparison": "A two by two design holds neither, either or both sides at the windup target for the first 12 decisions (60 solves) of drive. Set the two limbs on each side to delay 0 or 12. A held limb requests the original previous pose while the other limbs use the original drive pose, then all request the original drive pose from decision 12 onward. Label left (indices 0,1,4,5) assigned on sign +1, right (2,3,6,7) on -1. Require both assigned feet loaded immediately before drive for a support gain. Preserve the opposite catch case even when neither side is loaded. Keep both clocks even if uninterrupted. No new pose, increased torque, extended phase, adaptive policy or cached baseline.",
+  "controls": [
+    "zero_velocity_brake",
+    "side_timed",
+    "response_unchanged",
+    "inward",
+    "incumbent"
+  ],
+  "decision": "For each edge, retain all paired gains, regressions, failures and unresolved deliveries. Temporal priority requires at least two distinct exposed bodies with a primary pair gain, no primary pair losses, no earlier divergence, no loss of a terminal start or earlier peak lead, and no crossing or nonconvergence in the changed or matched arms or fresh anchors. Check both signs in all seven primary programs. For support priority additionally require those retained pairs to gain jointly on support and rotation with no lost support pair. A side-specific claim requires both matched settings of the other side to show the directional gain. Otherwise report the interaction and each individual contrast. Count continuous support as a separate paired outcome and report all losses of support and all losses of joint progress. Keep the second window, full drive and catch as diagnostic quantities. A temporal priority alone does not establish a support gain. Report window-only effects separately from effects lasting through release.",
+  "decision_hz": 120,
+  "delay_decisions": 12,
+  "delivery": "Each edge must start with the same prepared state, have its first changed command on one of the switched side channels during drive, and resolve no state, contact or force difference earlier. Retain any missed delivery, drift or early switch and withhold priority. Require the original drive timing on every arm. Report the actual first catch solve on each arm. Require a complete phase and window to claim a delivered transition. Delayed changes within drive due to slew are retained.",
+  "design": "Keep every original control point and phase. Set only the drive limb delays using the sign and assigned bank. Bind the original and the canonical delay vector, actual signed poses, deadlines and strict precursor identity. Keep all other profile fields, limits, brake, stance and controller clocks.",
+  "equivalence_authority": false,
+  "first_proposal": "Replacing poses over the whole drive would alias the windup and drive pose on all 18 both-held roles. The controller rejected this. Keep the original adjacent pose separation, phase lengths and guards. Use only the existing limb delays.",
+  "hold_samples": 60,
+  "ledger_scope": {
+    "authority_mode": "development_discovery",
+    "engine_scope": "mujoco_cpu",
+    "question_class": "finite decision",
+    "subsystem": "discovery"
+  },
+  "main_controller_rows": 49920,
+  "main_native_solves": 249600,
+  "main_worlds": 104,
+  "order": "Five anchors for each of four bodies at both signs. For each program rotate the order of switch, keep assigned, keep other and keep both by program index modulo four. Within each arm execute positive and negative separately. Keep a 60-solve window from the switch arm entry, plus actual drive and catch clocks. No statistical extrapolation.",
+  "parents": [
+    [
+      "sdk2-drive-side-design-verification-613aaaa941234793a0d145b4ea1886c2",
+      "d89c71e68386777eb986919272aaf9a049112439d38030587fb2f2eb0de6f895"
+    ],
+    [
+      "sdk2-support-full-refusal-verification-d8fd84c42b354723a7ef12616d68a7a1",
+      "5eec1af325ae99205f65741fa98b6ae899332e125af0e43d67437c464aea4a92"
+    ]
+  ],
+  "physical_acceptance_authority": false,
+  "pilot_scope": "Test every input role, both signs, active, brake and stance continuity, upright and near-limit handling, control authority, split reconstruction and containment. The pilot does not test every distinct main geometry, standing from an arbitrary initial state, transfer, provider value, held-out behavior or robustness.",
+  "population": "Use exactly the eight frozen programs, four development bodies and both signs, all 28 precursor memberships, and unchanged five fresh anchors per body and sign. Preserve the seventh primary and the separate opposite-direction catch case. No protected body, training, selection or feedback from measurements into the control.",
+  "primary": "Retain the original common-window rotation test for each pair. Use 60 consecutive solves from the original drive onset, with sign*(w*x+y*z)>0 and acos of the negated up projection in degrees at least degrees(.05)+5 at every solve. Report this also at each actual onset and the duration of threshold retention. For a support gain require both initially loaded feet to be on the assigned side immediately before drive and at least one of them positively loaded on every one of those same 60 solves on both signs, in addition to rotation. Also report whether either alone survives through the end of actual drive and through the first sixty catch solves. Keep loss times even after an interrupted run of support.",
+  "qualification_authority": false,
+  "question": "Can deferring the target change on the supporting side alone preserve both contact and roll through the first 60 solves of drive? Which side matters when the other one changes? Does the effect survive release?",
+  "reader_plan": "Carry the two-part CPU replay forward only under the complete pilot comparison. One operation owner, no concurrent worlds. Split only disjoint replay inputs. Demand exact serial and combined reports on the pilot and complete numerical reconstruction on both roles. Keep the 3,600-second maximum for both native worker and all post-worker replay. Measure owner and additional independent wall time separately.",
+  "release_authority": false,
+  "role": "Discovery only. Fresh matched replicas of comparators are required. Use the same original timing, fresh states, and all the same absolute velocity, slew and joint limits.",
+  "route_body": 2,
+  "route_controller_rows": 4926,
+  "route_native_solves": 24630,
+  "route_seed": 1061228,
+  "route_worlds": 17,
+  "safety_reference": {
+    "antecedent": "bf0f07fbaeab50431151aeaddb1edb3cbf4243d181c9d2b74996c655b04f1eca",
+    "readers": [
+      [
+        "sdk2-drive-geometry-a-verification-a63f27bd9e294e2b9a26def9322bb853",
+        "e6beb53575cac54edd17cced0fc2566b45dae134e59e9a345bf5cfe7871a88ab"
+      ],
+      [
+        "sdk2-drive-geometry-b-verification-b8a2e6343c3e4a749646a9951c01eec8",
+        "2c98319c5acdfeaf59413ff2a5ce746b502dad952a2b39bce575262905d36752"
+      ]
+    ],
+    "score": "86912b7d8f6e9e54cc13aa11444c8a2d8e2fa7970786eb86b0c6a5a7d622c684"
+  },
+  "schema_version": "locolemotion_drive_support_delay_design_v1",
+  "scientific": "A scientific peak lead requires a clean pair on both signs at least five degrees better than every fresh anchor and every alternative target arm for that same program. Keep every clean pair meeting the earlier five-degree criterion against a matched opposite arm plus all five references visible and require fresh confirmation even if another arm ties or another program regresses. Preserve any terminal pair under the original upright, height, support, slow, torso-clear, joint and terminal 300-solve conditions. No physical or adoption credit from a short result. All useful leads require distinct fresh disturbed twelve-second confirmation before progressing.",
+  "secondary": "Reconstruct the first changed target, force, prepared state, post-state, contact and reaction for each primary edge. Record the first lost foot, absence of transfer, opposing impulse and first lost rotation separately. Integrate axial ground impulse from full ground reactions about the center of mass for torso, assigned feet, opposite feet and upper links. Hold never means zero torque. Verify that the requested unchanged targets use the old poses at every active decision, then measure actual delivered differences. Record a second 60-solve window starting 60 solves after original drive entry on all four arms, and the full interval from onset through this release window. Call an improvement transient if the extra roll fails to survive release. Require positive load without a gap for continuous support. Confirm delivery by checking every requested target during drive including resumption at 12. Reject earlier, late or off-bank commands as a delivery failure. Never interpret a phase name as target delivery.",
+  "signs": [
+    1,
+    -1
+  ],
+  "solver_hz": 600,
+  "solver_steps": 0,
+  "source": "4072969a60e3a8ead01b840627eaa83593605587",
+  "starts_per_program": 8,
+  "steps": 480,
+  "stop": "Any drift, missing safety or coverage check, ambiguous role, mismatched attempt, failed cleanup or unreconstructable comparison blocks dependent work. All dispositions remain visible. If either single-side change preserves support but the other makes no additional contribution, test whether motion of the opposite side changes torso loading. If both hold helps only until release or catch, resolve that failure before timing changes. If retaining support does not preserve rotation, diagnose the torso opposition and reachable lever first. If no support change occurs, isolate requested and delivered motion and force. Do not tune a gain or delay from these exposed cells.",
+  "training_data_authority": false,
+  "veto": "Reconstruct all paired signs and all joint-limit crossings, model failures, terminal starts and losses. For each directed alternative require an actual delivered change on both signs for every primary program. Keep all gains and losses relative to every arm and all five anchors. A torso or foot impulse is a diagnostic, never a substitute for recovery.",
+  "world_build_count": 0,
+  "preliminary": {
+    "syntax0": {
+      "archive_relative_path": "sdk2-support-syntax-0-verification-22dc3e6d0b5e40d7b6c62fefafd8053d",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "9de39cfa9075a6f0a556093a02e9e4046d4c76c64f488d90e86171ca62463dae",
+        "byte_length": 1122
+      },
+      "stdout": {
+        "byte_length": 96,
+        "path": "stdout.log",
+        "sha256": "534472ffd80e2bd3b1c80f86ec07d29160b484bd64c295836860e5ffb280bb0a"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invocation": {
+        "byte_length": 25191,
+        "path": "invocation.json",
+        "sha256": "6560bc95725be00e0285901e8e4663998c3effd2cabe9306e8e5f1b592e74412"
+      },
+      "wall_s": 0.4781023000032292,
+      "source_commit": "4072969a60e3a8ead01b840627eaa83593605587"
+    },
+    "syntax1": {
+      "archive_relative_path": "sdk2-support-syntax-1-verification-c5de12c16d5a4dc58ee59001367422b8",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "ef000c3160a0996c9a1230b576b11f423b30c88afede6f2720c4128c7db9090e",
+        "byte_length": 1123
+      },
+      "stdout": {
+        "byte_length": 99,
+        "path": "stdout.log",
+        "sha256": "0e13788155854ca45517198b5d5b12cde860b550ab611bea99275a889b6f2460"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invocation": {
+        "byte_length": 22984,
+        "path": "invocation.json",
+        "sha256": "a94dc869c32572abf96823623bae3036f28288b522201d8f9e7b8a2f675aff8e"
+      },
+      "wall_s": 0.45624909999605734,
+      "source_commit": "4072969a60e3a8ead01b840627eaa83593605587"
+    },
+    "syntax2": {
+      "archive_relative_path": "sdk2-support-syntax-2-verification-d2a3a59ff4224627a1b0c4c463d9524a",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "d99609f2f4f08e6b60436f423b01c50f822ce7b9193669394e5acb4804045e18",
+        "byte_length": 1124
+      },
+      "stdout": {
+        "byte_length": 189,
+        "path": "stdout.log",
+        "sha256": "c44ac9cd3b6e87148f1b818c9e9c29dc6706859c0b84bd7d1fa73dac0e940ebd"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invocation": {
+        "byte_length": 25254,
+        "path": "invocation.json",
+        "sha256": "cc6b6761a6f9a00572706fab54288c239ab39b2536792bf2da29b774cc6c62a8"
+      },
+      "wall_s": 0.44494180000037886,
+      "source_commit": "4072969a60e3a8ead01b840627eaa83593605587"
+    },
+    "syntax3": {
+      "archive_relative_path": "sdk2-support-syntax-3-verification-14dcf45346c44f16b54d9a649e79362c",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "c02486ba06d8ded5f8fb4437490ea54a42caa70b3510213ed57802cfafb633a1",
+        "byte_length": 1122
+      },
+      "stdout": {
+        "byte_length": 191,
+        "path": "stdout.log",
+        "sha256": "923563cdfc5e04b9c574894e2b6f001041e7c669993453cf4c61770f1f3e0c11"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invocation": {
+        "byte_length": 24723,
+        "path": "invocation.json",
+        "sha256": "ed9fb5b431b6efcf8dbc1e17c558b02da8496c409eaf84f70d37a6349b1fb748"
+      },
+      "wall_s": 0.469445499998983,
+      "source_commit": "4072969a60e3a8ead01b840627eaa83593605587"
+    },
+    "controls": {
+      "archive_relative_path": "sdk2-support-dry-signed-verification-79e87ad44e1c41b4af909d91b6a3e016",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "c903ca2896b7c8aeff573bded68866b90b048670ed23f1be3bb32934394ae69e",
+        "byte_length": 1695
+      },
+      "stdout": {
+        "byte_length": 43,
+        "path": "stdout.log",
+        "sha256": "71d3f1ed143a0f0ef38287ce1141454ca0358767c49b7950f77090aa0ce532aa"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invocation": {
+        "byte_length": 23334,
+        "path": "invocation.json",
+        "sha256": "8e224d7aa1230deaa28463069188e126bd69e605b9b257e7a5ced915b282e523"
+      },
+      "wall_s": 3.5144266999996034,
+      "source_commit": "4072969a60e3a8ead01b840627eaa83593605587"
+    },
+    "comparison": {
+      "archive_relative_path": "sdk2-support-synthetic-edges-verification-db1a7c578a434bd9837ae0fcdbc79c79",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "5f87d704b2a01679020021c59afd5c9c67ec5e04dcc35c31a8014bfae0071923",
+        "byte_length": 1695
+      },
+      "stdout": {
+        "byte_length": 71,
+        "path": "stdout.log",
+        "sha256": "37d25e1d87c63d6d4b81096c4620831e605078a53383315841af9f25cf9f3d5f"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invocation": {
+        "byte_length": 6655,
+        "path": "invocation.json",
+        "sha256": "8c616e874a4975d909e1547c805b030295e250249d607f81265c184b525e11d8"
+      },
+      "wall_s": 10.154699500002607,
+      "source_commit": "4072969a60e3a8ead01b840627eaa83593605587"
+    }
+  },
+  "dry_fixture_failure": {
+    "archive_relative_path": "sdk2-support-dry-panel-verification-93742dc0cb7a4725a29f14ce59dc159b",
+    "receipt": {
+      "path": "receipt.json",
+      "sha256": "302d70bce3a7726a36aa83a33a798b5081f33a060ad4915831a44431872ef7d7",
+      "byte_length": 1552
+    },
+    "stdout": {
+      "byte_length": 0,
+      "path": "stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stderr": {
+      "byte_length": 1761,
+      "path": "stderr.log",
+      "sha256": "3208d09922ee999a091f2ecb94886167a825de8513ccbd0eee62a2780430ac2c"
+    },
+    "invocation": {
+      "byte_length": 23032,
+      "path": "invocation.json",
+      "sha256": "2f2849db8875cbdebb4a13f9b2f039c9046e2f1ace0252eeb5b627576b0a1ead"
+    },
+    "wall_s": 3.26915210000152,
+    "source_commit": "4072969a60e3a8ead01b840627eaa83593605587",
+    "exit_code": 1
+  },
+  "calibration": "The preliminary readback test used two placeholder keys for the phase clocks. Five fixtures failed on lookup. With the two real arm names, all 67 controls and 72 synthetic history contrasts agreed. These checks precede the complete prospective source and runtime gate.",
+  "programs": [
+    {
+      "body": 0,
+      "program": "e726c4743d020a53fa863de17dbff646b93ee8aac8817de6b4462c4e550fbf52",
+      "phase": "drive",
+      "knots": [
+        [
+          0.9,
+          0.869548928,
+          -0.071127576,
+          -0.09,
+          84
+        ],
+        [
+          -0.06,
+          0.15,
+          0.77777927,
+          0.64,
+          80
+        ],
+        [
+          0.05005669,
+          -0.1,
+          0.864982751,
+          0.264614429,
+          78
+        ],
+        [
+          0.749631593,
+          0.153883971,
+          0.852000864,
+          -0.09,
+          55
+        ]
+      ],
+      "members": [
+        {
+          "path": "episodes/points_0_fixed_0_2_p_inverted/role.json",
+          "sha256": "de48e1a536eec9cd7c057cf24cbd7443d8e1ec7a905e88f31d38f0549d4a6fbd",
+          "byte_length": 2221
+        },
+        {
+          "path": "episodes/points_0_fixed_0_2_n_inverted/role.json",
+          "sha256": "253be4d3135fd71b9b06b0845748dfc47199f0263a33c251109c0203511ea792",
+          "byte_length": 2221
+        },
+        {
+          "path": "episodes/points_0_teacher_0_2_p_inverted/role.json",
+          "sha256": "0e3d06d41366472f9b84cb82ea6362c092b48bf2b8d482d5ec3371296a2ad774",
+          "byte_length": 2225
+        },
+        {
+          "path": "episodes/points_0_teacher_0_2_n_inverted/role.json",
+          "sha256": "d9068d7c9c7d9196f087fbc189954972845a7a3c6b1659b7c8555ca914c956ea",
+          "byte_length": 2225
+        },
+        {
+          "path": "episodes/points_0_teacher_1_0_p_inverted/role.json",
+          "sha256": "7e45561d67cc46adf01812357150de7a6da27333152e4ab5df8e706f2d274511",
+          "byte_length": 2225
+        },
+        {
+          "path": "episodes/points_0_teacher_1_0_n_inverted/role.json",
+          "sha256": "fbae14c26a407718bca1185cfc909d8a51911d2a2db075756a74637630dee1ed",
+          "byte_length": 2225
+        }
+      ]
+    },
+    {
+      "body": 1,
+      "program": "0dda5382a4f16a02e1721140ff795542e948e1e88c487744a0a4ada7877270fd",
+      "phase": "drive",
+      "knots": [
+        [
+          0.9,
+          0.9,
+          -0.003508273,
+          0.139050371,
+          88
+        ],
+        [
+          0.140769911,
+          0.01819341,
+          0.742467336,
+          0.64,
+          80
+        ],
+        [
+          0.17,
+          0.14,
+          0.855428539,
+          0.28,
+          66
+        ],
+        [
+          0.61,
+          0.16,
+          0.62,
+          0.043847417,
+          63
+        ]
+      ],
+      "members": [
+        {
+          "path": "episodes/points_1_teacher_1_2_p_inverted/role.json",
+          "sha256": "e885383c7d709acd6f5b1dd2ad1b7ac70ef88639eb97427a90b5a57e74602781",
+          "byte_length": 2104
+        },
+        {
+          "path": "episodes/points_1_teacher_1_2_n_inverted/role.json",
+          "sha256": "43d9e71213b1d1a3349201589b9d4e0b3f8012709a99d49ca3a7f30e2c16733e",
+          "byte_length": 2104
+        }
+      ]
+    },
+    {
+      "body": 1,
+      "program": "e57a92a9bfa6034fc1a7f8254a1988b8b86b87434f5e26297f4b392f4d0f8d0f",
+      "phase": "drive",
+      "knots": [
+        [
+          0.9,
+          0.9,
+          0.065955375,
+          0.024359035,
+          96
+        ],
+        [
+          0.020769911,
+          -0.037412196,
+          0.726682337,
+          0.64,
+          84
+        ],
+        [
+          0.17,
+          0.14,
+          0.876450609,
+          0.28,
+          74
+        ],
+        [
+          0.61,
+          0.16,
+          0.639343769,
+          -0.076152583,
+          62
+        ]
+      ],
+      "members": [
+        {
+          "path": "episodes/points_1_fixed_1_2_p_inverted/role.json",
+          "sha256": "e14274bc0521a32c11562bafcbcff19a3a8828df08397690008d2e9921dae3df",
+          "byte_length": 2125
+        },
+        {
+          "path": "episodes/points_1_fixed_1_2_n_inverted/role.json",
+          "sha256": "6e45e20580ff585fe31acaae3b2e538e5b8145fc171c8ddf7c1c4682d6f770c9",
+          "byte_length": 2125
+        }
+      ]
+    },
+    {
+      "body": 3,
+      "program": "94c5eba2ffe622125612041affd72e95ee773c748670886dd02c3fb96b776c65",
+      "phase": "drive",
+      "knots": [
+        [
+          0.9,
+          0.9,
+          -0.007729663,
+          0.15,
+          100
+        ],
+        [
+          0.146928212,
+          -0.09,
+          0.86,
+          0.783403136,
+          79
+        ],
+        [
+          0.068045564,
+          -0.042377587,
+          0.9,
+          0.243788828,
+          72
+        ],
+        [
+          0.73749369,
+          -0.043881689,
+          0.655028017,
+          -0.070075455,
+          54
+        ]
+      ],
+      "members": [
+        {
+          "path": "episodes/points_3_fixed_0_1_p_inverted/role.json",
+          "sha256": "e54962e1b258bf989be90ab82099a77959808aa8c695e0642e30a0f67a231a7b",
+          "byte_length": 2166
+        },
+        {
+          "path": "episodes/points_3_fixed_0_1_n_inverted/role.json",
+          "sha256": "1aa74d3ec4916693386675509ae6fd1bff2e9a6ba692096de15272ee862a5cd9",
+          "byte_length": 2166
+        },
+        {
+          "path": "episodes/points_3_teacher_0_1_p_inverted/role.json",
+          "sha256": "69b374d5fc9b0c509895399ee8d6ca741ef5bdf1929704f8e340f3ce0389960e",
+          "byte_length": 2170
+        },
+        {
+          "path": "episodes/points_3_teacher_0_1_n_inverted/role.json",
+          "sha256": "37344fcca950ae75d170e10ffa515504409236c25f00c1c182758317b6cb77e5",
+          "byte_length": 2170
+        },
+        {
+          "path": "episodes/points_3_teacher_1_0_p_inverted/role.json",
+          "sha256": "db3400b79983c2670d8238920ca8f6af976508606bed1f87b2987815158142cf",
+          "byte_length": 2170
+        },
+        {
+          "path": "episodes/points_3_teacher_1_0_n_inverted/role.json",
+          "sha256": "05ec2301a586c98d4d7a7e1d81ca877f91bc6f006f1accd1725316029c98cf15",
+          "byte_length": 2170
+        }
+      ]
+    },
+    {
+      "body": 6,
+      "program": "2ed96ebf7c8910544fd5ea5b28db740ee36ece869e990fb5595b9ba136b7b85a",
+      "phase": "drive",
+      "knots": [
+        [
+          0.9,
+          0.87125344,
+          -0.082791267,
+          0.082754127,
+          84
+        ],
+        [
+          0.043114145,
+          0.055428719,
+          0.621721989,
+          0.671064472,
+          69
+        ],
+        [
+          -0.07,
+          0.076058415,
+          0.826082189,
+          0.276682663,
+          71
+        ],
+        [
+          0.61,
+          -0.08,
+          0.86,
+          0.15,
+          48
+        ]
+      ],
+      "members": [
+        {
+          "path": "episodes/points_6_fixed_1_2_p_inverted/role.json",
+          "sha256": "826e68bf09557bca8dba301f82863e8075616d04966e94454ff45ff3c6b69d83",
+          "byte_length": 2250
+        },
+        {
+          "path": "episodes/points_6_fixed_1_2_n_inverted/role.json",
+          "sha256": "22d792dd696f35a875a5004a1c4bfa51f4d027acc8f5d0428cd2dc9d23e8daaf",
+          "byte_length": 2250
+        }
+      ]
+    },
+    {
+      "body": 6,
+      "program": "552b8611d384c2d4da7fb3ade3c611470fc231d447848720c8482381ae648dae",
+      "phase": "drive",
+      "knots": [
+        [
+          0.9,
+          0.877376718,
+          0.14,
+          0.116776943,
+          100
+        ],
+        [
+          0.18,
+          0.15,
+          0.688488149,
+          0.64,
+          69
+        ],
+        [
+          0.17,
+          -0.1,
+          0.9,
+          0.215567999,
+          63
+        ],
+        [
+          0.835571908,
+          0.035033094,
+          0.734640975,
+          0.038357159,
+          47
+        ]
+      ],
+      "members": [
+        {
+          "path": "episodes/points_6_fixed_0_1_p_inverted/role.json",
+          "sha256": "a45e1e9ee464fda61656a7afb9d099d25bbd87ac4579f148b4cd4ede6c16d432",
+          "byte_length": 2205
+        },
+        {
+          "path": "episodes/points_6_fixed_0_1_n_inverted/role.json",
+          "sha256": "9bdcaa682954566e13225b07b4bced150d09445c8952a58b06206bd80422c9db",
+          "byte_length": 2205
+        },
+        {
+          "path": "episodes/points_6_teacher_0_1_p_inverted/role.json",
+          "sha256": "2e0edbad0de9b213d5f01dbbd41ea8b66865ae38f4e2e5b63fc3191206623db3",
+          "byte_length": 2209
+        },
+        {
+          "path": "episodes/points_6_teacher_0_1_n_inverted/role.json",
+          "sha256": "8eb706956d23348fe2507296e98fd9786992e23ebbe7c96d69c6f6de957dcece",
+          "byte_length": 2209
+        },
+        {
+          "path": "episodes/points_6_teacher_1_0_p_inverted/role.json",
+          "sha256": "c82f74ad90e1994287f70c1697b8ceaad7e95245078c585e806cec9ddf0705cb",
+          "byte_length": 2209
+        },
+        {
+          "path": "episodes/points_6_teacher_1_0_n_inverted/role.json",
+          "sha256": "8c63145754e8aa5e773df3aefc8701ff0c5c5e45aa2dc1f35e700c4a3c980419",
+          "byte_length": 2209
+        }
+      ]
+    },
+    {
+      "body": 6,
+      "program": "7fe8c89a6418ff22aa6b2bca8a9de4df7e7a402a5c1043c751c93cf9493fbb67",
+      "phase": "drive",
+      "knots": [
+        [
+          0.9,
+          0.9,
+          0.037208733,
+          0.15,
+          92
+        ],
+        [
+          0.163114145,
+          0.15,
+          0.62,
+          0.64,
+          68
+        ],
+        [
+          0.020455779,
+          -0.043941585,
+          0.856082189,
+          0.28,
+          64
+        ],
+        [
+          0.61,
+          -0.08,
+          0.86,
+          0.15,
+          47
+        ]
+      ],
+      "members": [
+        {
+          "path": "episodes/points_6_teacher_1_2_p_inverted/role.json",
+          "sha256": "c829877eec8be594b0ced412b4d3be6b44aa3e770936f9e6f42ab3e2c7a7784f",
+          "byte_length": 2148
+        },
+        {
+          "path": "episodes/points_6_teacher_1_2_n_inverted/role.json",
+          "sha256": "e33746322e1da8cd35f427662d2cda5fbc4e9dfef05ff32ced97baeca2d5b5a7",
+          "byte_length": 2148
+        }
+      ]
+    },
+    {
+      "body": 6,
+      "program": "937e90d962a44bd2ea9d2320c4852e2dad2d6fdb70ceb8082265b0c6b0467aa3",
+      "phase": "catch",
+      "knots": [
+        [
+          0.72,
+          0.70874656,
+          0.122791267,
+          -0.022754127,
+          100
+        ],
+        [
+          0.076885855,
+          0.004571281,
+          0.858278011,
+          0.848935528,
+          83
+        ],
+        [
+          0.17,
+          -0.036058415,
+          0.9,
+          0.043317337,
+          69
+        ],
+        [
+          0.85,
+          0.16,
+          0.62,
+          -0.09,
+          62
+        ]
+      ],
+      "members": [
+        {
+          "path": "episodes/points_6_fixed_1_1_p_inverted/role.json",
+          "sha256": "7d0a0dcfb30d75b27ff5feafb0457fa0f3962e0ef18bdccff34e74e654923d8f",
+          "byte_length": 2231
+        },
+        {
+          "path": "episodes/points_6_fixed_1_1_n_inverted/role.json",
+          "sha256": "021cdecf2f73444a310d024b527d38cc7aca42c197147d35930468af71f84f04",
+          "byte_length": 2231
+        }
+      ]
+    }
+  ],
+  "simulation_authority": "Owned finite development only",
+  "input_digests": {
+    "route": "d81abc90465ed7700561032e3f80c407c4ec18a223888dad81f785a150c0a579",
+    "main": "26ee228c3933965933877db8acadfd9857eb679d3d43dd09dbba351357115731"
+  },
+  "prospective_checks": {
+    "first": {
+      "archive_relative_path": "sdk2-drive-side-design-verification-613aaaa941234793a0d145b4ea1886c2",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "d89c71e68386777eb986919272aaf9a049112439d38030587fb2f2eb0de6f895",
+        "byte_length": 1264
+      },
+      "stdout": {
+        "byte_length": 111,
+        "path": "stdout.log",
+        "sha256": "af43557438d64e2a528a775c6e9b1579cd591bcfe91fc8270b7ecd95aa1f9686"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invocation": {
+        "byte_length": 11228,
+        "path": "invocation.json",
+        "sha256": "a0c7a9f7cc05759dca501477b1d33dd48d87a06544310fcd4cb284e7f4f38e97"
+      },
+      "wall_s": 0.45303419999982,
+      "source_commit": "4072969a60e3a8ead01b840627eaa83593605587"
+    },
+    "refused": {
+      "archive_relative_path": "sdk2-support-full-refusal-verification-d8fd84c42b354723a7ef12616d68a7a1",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "5eec1af325ae99205f65741fa98b6ae899332e125af0e43d67437c464aea4a92",
+        "byte_length": 1125
+      },
+      "stdout": {
+        "byte_length": 15246,
+        "path": "stdout.log",
+        "sha256": "a8cd97c118da6687688e961904f2eed11ab504596b0c4abbaa1389b9719c8b33"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invocation": {
+        "byte_length": 7207,
+        "path": "invocation.json",
+        "sha256": "2d8481388463dfefed8ea107cc2ecb192077357659382fdbebb7fadb8677db4b"
+      },
+      "wall_s": 1.0547942999983206,
+      "source_commit": "4072969a60e3a8ead01b840627eaa83593605587"
+    },
+    "release": {
+      "archive_relative_path": "sdk2-support-release-design-verification-6c4edc014114457295d1895976d1b0fb",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "9f2e68de96a678521fc7693e5ea7eeb02e734d73a57967a6a96d859d7c86981f",
+        "byte_length": 1273
+      },
+      "stdout": {
+        "byte_length": 11915,
+        "path": "stdout.log",
+        "sha256": "b7ebbf59a60b08a76ed1d3ab4d27ea93c4a34dd5b58472ee047f4030e22af6b2"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invocation": {
+        "byte_length": 25517,
+        "path": "invocation.json",
+        "sha256": "d47ef3d6c233d912a2fde8d40ba84c328844f30750a9be40ac8834ef399ff6b1"
+      },
+      "wall_s": 0.4444699000014225,
+      "source_commit": "4072969a60e3a8ead01b840627eaa83593605587"
+    },
+    "schedule": {
+      "archive_relative_path": "sdk2-support-schedule-verification-76a174248a5b4feb858158c472038e93",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "d30451b78e1eeb63e800e9a853db85afabbe6504e2e23f7ec3ef511c0248bc41",
+        "byte_length": 1275
+      },
+      "stdout": {
+        "byte_length": 493,
+        "path": "stdout.log",
+        "sha256": "544609b92dcc7d97d2910b3a76042686c4bab08ccbf1ff01eb287526a5ab2dc8"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invocation": {
+        "byte_length": 10885,
+        "path": "invocation.json",
+        "sha256": "75d34cd444fecec2ee9c44cb7ae06cfd032a2d731dad41cfbbeb4ddc430c14c9"
+      },
+      "wall_s": 1.050637899999856,
+      "source_commit": "4072969a60e3a8ead01b840627eaa83593605587"
+    }
+  },
+  "proposal_refused": {
+    "count": 18,
+    "scope": "Both sides held through drive",
+    "reason": "Alias of the windup pose in every both-held profile. No world claimed. The four-arm successor uses a finite delay on each limb."
+  },
+  "antecedents": [
+    {
+      "path": "sdk/discovery/creature_drive_delay_design_v1.json",
+      "sha256": "99e3f19a7fe42ab2aacae257e30a66b9b0da10c41cd235d1095d7c08ec2bb3cb",
+      "byte_length": 20236
+    },
+    {
+      "path": "sdk/discovery/creature_comparison_component_v9.json",
+      "sha256": "ba7101d6fb9f7a95a21bd8117331b8799104bb3c2b59ecc8d8ac52c858eaf5d6",
+      "byte_length": 415436
+    },
+    {
+      "path": "sdk/discovery/creature_drive_delay_result_v1.json",
+      "sha256": "412d8893647259f6e88837b8bdc1c4511f4a3c76c7525299e9532f55fb1150fe",
+      "byte_length": 108505
+    },
+    {
+      "path": "sdk/discovery/creature_drive_onset_result_v1.json",
+      "sha256": "8d55a3b49e7a10114a81ebf08789b3184e19a0cb6f88f610b7e14cdebb965222",
+      "byte_length": 63983
+    },
+    {
+      "path": "sdk/discovery/creature_drive_support_loss_result_v1.json",
+      "sha256": "9dead922680a03f25822fe615384bc882f7ea8500b2dc998a4f1004b1ff71b15",
+      "byte_length": 195892
+    }
+  ]
+}

@@ -22,6 +22,9 @@ FIELDS = ("contact.dim", "contact.friction", "contact.efc_address", "efc.force",
 
 
 def enabled(c):
+    if c.get("study")=="loaded_hold_v1":
+        import creature_loaded_hold
+        return creature_loaded_hold.validates_capture(c)
     if c.get("study")=="loaded_repeat_v1":
         import creature_loaded_repeat
         return creature_loaded_repeat.validates_capture(c)

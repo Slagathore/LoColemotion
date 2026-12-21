@@ -152,11 +152,34 @@ def native_mujoco(m,packet,mark,count=8):
         result[-1]["command"]=group[0]["ctrl"]
     return result,dict(channel=f"All {5*count} solved actuator forces and joint sensors",observed=len(ratios),peak_fraction=max(ratios))
 
+def interior_force_words(packet,dt):
+    """The v3 route alone applies an inward budget on these two exposed bodies."""
+    motors=packet["morphology"]["morphology_spec"]["actuators"]
+    words=[]
+    for motor in motors:
+        maximum=motor["maximum_impulse_nms"]
+        require(type(maximum) is float and math.isfinite(maximum) and 1e-6<=maximum<=1e4,
+                "Unsupported impulse budget")
+        old=bits(maximum/dt)
+        k=old
+        while max(single(k)*dt,rounded(single(k)*dt))>maximum:
+            k-=1
+            require(k>=old-1,"Unplanned force conversion")
+        words.append(k)
+    require(len(words)==8,"Bad motor count")
+    return words
+
+
 def native_rapier(m,packet,mark,count=8):
     require(len(m["updates"])==count and m["descriptor_sha256"]==packet["descriptor_sha256"],"Rapier identity")
     spec=packet["morphology"]["morphology_spec"]
     joints=spec["joints"]
     dt=rounded(1/120)
+    stricter=packet.get("feedback_schema")=="locolemotion_feedback_session_v3"
+    inner=interior_force_words(packet,dt) if stricter else None
+    if stricter:
+        require(m["force_projection"]==[[bits(v["maximum_impulse_nms"]/dt),k]
+                for v,k in zip(spec["actuators"],inner,strict=True)],"Changed projected host forces")
     mark(m["clock_bits"]==bits(dt) and m["iterations"]==16 and
          [bits(v) for v in vec(m["gravity"])]==[0,bits(-9.8),0],"settings",0)
     result=[];ratios=[];authored=[];configured=[]
@@ -183,7 +206,7 @@ def native_rapier(m,packet,mark,count=8):
         for i,(motor,w) in enumerate(zip(spec["actuators"],row["motors"],strict=True)):
             require(w["id"]==motor["actuator_id"],"Reordered Rapier motor")
             limit=motor["maximum_impulse_nms"]
-            force=rounded(limit/dt)
+            force=single(inner[i]) if stricter else rounded(limit/dt)
             step_cap=rounded(rounded(force*dt)/16)
             mark(w["force_bits"]==bits(force) and bits(w["small_step_limit"])==bits(step_cap),
                  "motor_configuration",t,i)
@@ -244,7 +267,7 @@ def native_godot(m,packet,mark,count=8):
 def assess_one(m,packet,*,count=8):
     """Return the unfiltered samples and every failed predicate, in native units."""
     finite(m)
-    fresh = (packet.get("feedback_schema") == "locolemotion_feedback_session_v2"
+    fresh = (packet.get("feedback_schema") in ("locolemotion_feedback_session_v2","locolemotion_feedback_session_v3")
              and packet.get("decisions") == count == 33)
     require(type(count) is int and (count in (8,18,1440) or fresh),"Unknown observation protocol")
     host=packet["host"];steps=5*count if host=="mujoco" else count

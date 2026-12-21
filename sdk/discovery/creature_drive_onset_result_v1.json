@@ -1,0 +1,2093 @@
+{
+  "schema_version": "locolemotion_creature_drive_onset_result_v1",
+  "source_commit": "4072969a60e3a8ead01b840627eaa83593605587",
+  "component": {
+    "path": "sdk/discovery/creature_comparison_component_v9.json",
+    "sha256": "ba7101d6fb9f7a95a21bd8117331b8799104bb3c2b59ecc8d8ac52c858eaf5d6",
+    "byte_length": 415436
+  },
+  "date": "2026-12-20",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "mujoco_cpu",
+    "authority_mode": "archive_only",
+    "question_class": "finite decision"
+  },
+  "retained_in": "SporeSpore_Evidence",
+  "question": "Does delaying drive extend rotation through the start of drive itself, or only through a common window that includes the added windup? Is contact impulse redistributed at this transition?",
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "challenge_execution_authority": false,
+  "training_data_authority": false,
+  "physical_acceptance_authority": false,
+  "release_authority": false,
+  "equivalence_authority": false,
+  "automatic_adoption": false,
+  "plan": {
+    "challenge_execution_authority": false,
+    "comparison": "For both arms count assigned rotations at or above the exact original angular threshold on every solve of the first 60 solves starting at each arm's own first drive solve. Contrast this with the first 60 starting at the original drive transition for both arms. Require all sixty on each sign for a pair. Count the first loss within each window separately from an unmet entry. Preserve any earlier excursion, total sample count and angle at entry and last sample. Reconstruct the first onset from command logs and align the first changed target, actuator force and contact load. Split the same signed integrated ground reaction moment about center of mass into torso, foot and remaining links using raw solver wrenches, contact orientation and exactly 1/600 s per solve. Require decomposition agreement with both frozen common-window impulse values to 1e-9 Nm s. Use no new effect threshold.",
+    "cost": "Read only the declared raw files in two independent passes and preserve all matched rows, checks, seeks and wall time. Stop on altered source, malformed schedule, truncated or reordered histories, invalid pairing, nonfinite arithmetic, unresolved solver coordinate convention or disagreements.",
+    "decision": "Report each sign, paired gains, delays that lose their common-window gain after alignment, losses and unchanged dispositions. Isolate the opposite-side catch program. Do not credit timing when pre-intervention histories diverge. If a gain vanishes after alignment and both sign losses follow the new drive entry, prioritize a discontinuity or load-transfer comparison at that transition. If it persists through actual drive but fails later, isolate that later transition first. If the original window never improves, discriminate missing entry rotation from reversal during the extended windup. Fresh full confirmation of any formal lead takes priority.",
+    "input": "After the route, main and independent checks succeed use the complete 16 signed histories with distinct original and delayed partners from the declared eight programs. Revalidate immutable receipt, raw control and solve hashes, first command, timing, delivered state, crossing and lead decisions before classification. Reuse no physical baseline. No fitting, other body, reranking or omitted occurrence.",
+    "ledger_scope": {
+      "authority_mode": "archive_only",
+      "engine_scope": "mujoco_cpu",
+      "question_class": "finite_decision",
+      "subsystem": "discovery"
+    },
+    "physical_acceptance_authority": false,
+    "prospective_basis": "Declare before any physical drive route. Keep the original common-window test, specificity case, safety screen and lead rules unchanged. This additional diagnostic cannot rescue a failed screen.",
+    "question": "Does delaying drive extend rotation through the start of drive itself, or only through a common window that includes the added windup? Is contact impulse redistributed at this transition?",
+    "release_authority": false,
+    "schema_version": "locolemotion_drive_onset_recount_v1",
+    "solver_steps": 0,
+    "training_data_authority": false,
+    "world_build_count": 0
+  },
+  "status": "common_window_gain_lost_after_actual_onset",
+  "controls_per_reader": 56,
+  "programs": {
+    "prior": {
+      "archive_relative_path": "sdk2-drive-aligned-onset-plan-verification-c0980913e9204758b10bac28a52ed6ac",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "6f02667defad12f28eaac1be0c1b6a2303f07bd91bea45b7c0f3fcdf561d80b2",
+        "byte_length": 1125
+      },
+      "stdout": {
+        "byte_length": 358,
+        "path": "stdout.log",
+        "sha256": "ec1d65f73b3d35606f60ff03ed3a68931e7a76f44275ae9b6e9ef658d2126a83"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invocation": {
+        "byte_length": 4958,
+        "path": "invocation.json",
+        "sha256": "fd2f17debdfda411e7abd1aed01049877bfdf6e47767d241c39a6ef79481b8cf"
+      },
+      "wall_s": 0.5840105000024778,
+      "source_commit": "4072969a60e3a8ead01b840627eaa83593605587"
+    },
+    "control_a": {
+      "archive_relative_path": "sdk2-drive-aligned-test-a-verification-a969f35e92514b688a3f32128a2426a1",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "68f1ac61f90850a92b67977f49f017f826c637918425e3e29980a96ed29d21df",
+        "byte_length": 1131
+      },
+      "stdout": {
+        "byte_length": 77,
+        "path": "stdout.log",
+        "sha256": "a3517d31b68c965dddfc881fcae6b65ba108a5a2ea221fd316f69330645cb360"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invocation": {
+        "byte_length": 21073,
+        "path": "invocation.json",
+        "sha256": "92c77941e06f7ef93202863f5124d03a84dc5135f834ac4f0851c3a16c7a2e94"
+      },
+      "wall_s": 0.48357450000185054,
+      "source_commit": "4072969a60e3a8ead01b840627eaa83593605587"
+    },
+    "control_b": {
+      "archive_relative_path": "sdk2-drive-aligned-test-b-verification-13cd4d244a94472fb993d4ea266a8f41",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "049c4b14c2bef3dd06b21e5496f724693e7a35a88177106f4558076b38489fed",
+        "byte_length": 1129
+      },
+      "stdout": {
+        "byte_length": 77,
+        "path": "stdout.log",
+        "sha256": "a3517d31b68c965dddfc881fcae6b65ba108a5a2ea221fd316f69330645cb360"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invocation": {
+        "byte_length": 17973,
+        "path": "invocation.json",
+        "sha256": "da62ccfbead1b2e515e25f7bcf15438c8eb96f901a08defc59fd0f8c1ce6bcab"
+      },
+      "wall_s": 0.500281199994788,
+      "source_commit": "4072969a60e3a8ead01b840627eaa83593605587"
+    },
+    "first": {
+      "archive_relative_path": "sdk2-drive-aligned-check-a-verification-8341f41ea36f4039a3b04d793e3f8b9f",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "bdb41dea36c639dfdc8c3bbba3b1f6cf69771765d9e7d8227287997746286c4d",
+        "byte_length": 1568
+      },
+      "stdout": {
+        "byte_length": 29301,
+        "path": "stdout.log",
+        "sha256": "f76bd22d43948cdfbbc0cd8269c3e791eb700bc3f7c1ac81620b1745ab012e17"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invocation": {
+        "byte_length": 18841,
+        "path": "invocation.json",
+        "sha256": "f5f5f5b8f3d0fc3d33caa5ee5f6544ab13844965acbf04e95ce6e09b2c1f7f9d"
+      },
+      "wall_s": 10.434633900003973,
+      "source_commit": "4072969a60e3a8ead01b840627eaa83593605587"
+    },
+    "second": {
+      "archive_relative_path": "sdk2-drive-aligned-check-b-verification-28e63cc3fa1349bd97a94e2574794d4f",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "a691977c3b1bdedfb745cb2f9402eefec8f17f417a5c3f66add1b66b60d2223f",
+        "byte_length": 1568
+      },
+      "stdout": {
+        "byte_length": 29308,
+        "path": "stdout.log",
+        "sha256": "6599e7629eef95153cf4037eb51c3223915aa25b328197950b1d51cf8fee7432"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invocation": {
+        "byte_length": 19172,
+        "path": "invocation.json",
+        "sha256": "00d1b99802e458cb23b6e8fd78d303b3a3aba2e7be9b11daf1c6eac1144a0031"
+      },
+      "wall_s": 11.968507199999294,
+      "source_commit": "4072969a60e3a8ead01b840627eaa83593605587"
+    },
+    "main": {
+      "archive_relative_path": "sdk2-drive-delay-v1-verification-8a3c81c3571a4c5ab281825b90c62af1",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "86912b7d8f6e9e54cc13aa11444c8a2d8e2fa7970786eb86b0c6a5a7d622c684",
+        "byte_length": 1076
+      },
+      "stdout": {
+        "byte_length": 31618,
+        "path": "stdout.log",
+        "sha256": "717b7177cee0987ac42bae6d105ccc22fc60d4a2ad99a47f48e51fafde829324"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invocation": {
+        "byte_length": 12644,
+        "path": "invocation.json",
+        "sha256": "62c6eb6d7ed8736b92cc9c0512ba190bc38bad8c655dd0ab89e41b06169d52ed"
+      },
+      "wall_s": 39.17150490000495,
+      "source_commit": "4072969a60e3a8ead01b840627eaa83593605587"
+    }
+  },
+  "matched_absolute_tolerance": 1e-09,
+  "earlier_fixture": "The synthetic empty-log case in reader A initially encountered an uninitialized final step number. Initialize zero so an empty log reaches the required count refusal. No raw episode was read.",
+  "review": {
+    "confirmed_leads": 0,
+    "controls": 56,
+    "observations": [
+      {
+        "arms": {
+          "delayed": {
+            "aligned": {
+              "angle0": 9.097113502809185,
+              "angle59": 3.2997894080986034,
+              "continuous_until_loss": 32,
+              "entry": true,
+              "first": 481,
+              "first_drop": 513,
+              "held": false,
+              "impulse": [
+                -0.273950102712525,
+                0.06185711017764723,
+                0.0
+              ],
+              "n": 32,
+              "start": 481,
+              "total": -0.2120929925348778
+            },
+            "common": {
+              "angle0": 8.549677964873313,
+              "angle59": 9.092181072640052,
+              "continuous_until_loss": 60,
+              "entry": true,
+              "first": 421,
+              "first_drop": null,
+              "held": true,
+              "impulse": [
+                -0.303950684238296,
+                0.29769169889737773,
+                0.0
+              ],
+              "n": 60,
+              "start": 421,
+              "total": -0.006258985340918288
+            },
+            "crossings": 0,
+            "first": 385,
+            "first_loss": 513,
+            "max_degrees": 9.109456090876856,
+            "peak_solve": 485,
+            "post_onset_loss": 32
+          },
+          "original": {
+            "aligned": {
+              "angle0": 8.548466141210671,
+              "angle59": 3.1344117953480755,
+              "continuous_until_loss": 29,
+              "entry": true,
+              "first": 421,
+              "first_drop": 450,
+              "held": false,
+              "impulse": [
+                -0.27271424980308534,
+                0.05978238177655097,
+                0.0
+              ],
+              "n": 29,
+              "start": 421,
+              "total": -0.21293186802653435
+            },
+            "common": {
+              "angle0": 8.548466141210671,
+              "angle59": 3.1344117953480755,
+              "continuous_until_loss": 29,
+              "entry": true,
+              "first": 421,
+              "first_drop": 450,
+              "held": false,
+              "impulse": [
+                -0.27271424980308534,
+                0.05978238177655097,
+                0.0
+              ],
+              "n": 29,
+              "start": 421,
+              "total": -0.21293186802653435
+            },
+            "crossings": 0,
+            "first": 385,
+            "first_loss": 450,
+            "max_degrees": 8.59443155979402,
+            "peak_solve": 429,
+            "post_onset_loss": 29
+          }
+        },
+        "body": 0,
+        "delivered": true,
+        "delta": {
+          "command": 421,
+          "contacts": 422,
+          "force": 421,
+          "load": 421,
+          "pose": 421,
+          "prepared": 422,
+          "speed": 421
+        },
+        "index": 0,
+        "sign": 1
+      },
+      {
+        "arms": {
+          "delayed": {
+            "aligned": {
+              "angle0": 9.097113502809185,
+              "angle59": 3.2997894080986034,
+              "continuous_until_loss": 32,
+              "entry": true,
+              "first": 481,
+              "first_drop": 513,
+              "held": false,
+              "impulse": [
+                -0.27395010271252507,
+                0.061857110177647195,
+                0.0
+              ],
+              "n": 32,
+              "start": 481,
+              "total": -0.21209299253487787
+            },
+            "common": {
+              "angle0": 8.549677964873313,
+              "angle59": 9.092181072640052,
+              "continuous_until_loss": 60,
+              "entry": true,
+              "first": 421,
+              "first_drop": null,
+              "held": true,
+              "impulse": [
+                -0.303950684238296,
+                0.29769169889737784,
+                0.0
+              ],
+              "n": 60,
+              "start": 421,
+              "total": -0.006258985340918177
+            },
+            "crossings": 0,
+            "first": 385,
+            "first_loss": 513,
+            "max_degrees": 9.109456090876856,
+            "peak_solve": 485,
+            "post_onset_loss": 32
+          },
+          "original": {
+            "aligned": {
+              "angle0": 8.548466141210671,
+              "angle59": 3.1344117953480755,
+              "continuous_until_loss": 29,
+              "entry": true,
+              "first": 421,
+              "first_drop": 450,
+              "held": false,
+              "impulse": [
+                -0.27271424980308534,
+                0.05978238177655101,
+                0.0
+              ],
+              "n": 29,
+              "start": 421,
+              "total": -0.21293186802653433
+            },
+            "common": {
+              "angle0": 8.548466141210671,
+              "angle59": 3.1344117953480755,
+              "continuous_until_loss": 29,
+              "entry": true,
+              "first": 421,
+              "first_drop": 450,
+              "held": false,
+              "impulse": [
+                -0.27271424980308534,
+                0.05978238177655101,
+                0.0
+              ],
+              "n": 29,
+              "start": 421,
+              "total": -0.21293186802653433
+            },
+            "crossings": 0,
+            "first": 385,
+            "first_loss": 450,
+            "max_degrees": 8.59443155979402,
+            "peak_solve": 429,
+            "post_onset_loss": 29
+          }
+        },
+        "body": 0,
+        "delivered": true,
+        "delta": {
+          "command": 421,
+          "contacts": 422,
+          "force": 421,
+          "load": 421,
+          "pose": 421,
+          "prepared": 422,
+          "speed": 421
+        },
+        "index": 0,
+        "sign": -1
+      },
+      {
+        "arms": {
+          "delayed": {
+            "aligned": {
+              "angle0": 12.689112351844283,
+              "angle59": 7.189510585567577,
+              "continuous_until_loss": 56,
+              "entry": true,
+              "first": 501,
+              "first_drop": 557,
+              "held": false,
+              "impulse": [
+                -0.2587874555334521,
+                0.06494729736230548,
+                0.0
+              ],
+              "n": 56,
+              "start": 501,
+              "total": -0.19384015817114664
+            },
+            "common": {
+              "angle0": 12.266909913082861,
+              "angle59": 12.685304978216573,
+              "continuous_until_loss": 60,
+              "entry": true,
+              "first": 441,
+              "first_drop": null,
+              "held": true,
+              "impulse": [
+                -0.30209818708484787,
+                0.29596270532926383,
+                0.0
+              ],
+              "n": 60,
+              "start": 441,
+              "total": -0.006135481755584038
+            },
+            "crossings": 0,
+            "first": 319,
+            "first_loss": 557,
+            "max_degrees": 12.699530691589638,
+            "peak_solve": 506,
+            "post_onset_loss": 56
+          },
+          "original": {
+            "aligned": {
+              "angle0": 12.26599404223761,
+              "angle59": 7.05832734096047,
+              "continuous_until_loss": 56,
+              "entry": true,
+              "first": 441,
+              "first_drop": 497,
+              "held": false,
+              "impulse": [
+                -0.2570318615016728,
+                0.06136283651110872,
+                0.0
+              ],
+              "n": 56,
+              "start": 441,
+              "total": -0.19566902499056407
+            },
+            "common": {
+              "angle0": 12.26599404223761,
+              "angle59": 7.05832734096047,
+              "continuous_until_loss": 56,
+              "entry": true,
+              "first": 441,
+              "first_drop": 497,
+              "held": false,
+              "impulse": [
+                -0.2570318615016728,
+                0.06136283651110872,
+                0.0
+              ],
+              "n": 56,
+              "start": 441,
+              "total": -0.19566902499056407
+            },
+            "crossings": 0,
+            "first": 319,
+            "first_loss": 497,
+            "max_degrees": 12.302946264820525,
+            "peak_solve": 449,
+            "post_onset_loss": 56
+          }
+        },
+        "body": 1,
+        "delivered": true,
+        "delta": {
+          "command": 441,
+          "contacts": 442,
+          "force": 441,
+          "load": 441,
+          "pose": 441,
+          "prepared": 442,
+          "speed": 441
+        },
+        "index": 1,
+        "sign": 1
+      },
+      {
+        "arms": {
+          "delayed": {
+            "aligned": {
+              "angle0": 12.689112351844283,
+              "angle59": 7.189510585567577,
+              "continuous_until_loss": 56,
+              "entry": true,
+              "first": 501,
+              "first_drop": 557,
+              "held": false,
+              "impulse": [
+                -0.2587874555334523,
+                0.06494729736230552,
+                0.0
+              ],
+              "n": 56,
+              "start": 501,
+              "total": -0.19384015817114675
+            },
+            "common": {
+              "angle0": 12.266909913082861,
+              "angle59": 12.685304978216573,
+              "continuous_until_loss": 60,
+              "entry": true,
+              "first": 441,
+              "first_drop": null,
+              "held": true,
+              "impulse": [
+                -0.3020981870848479,
+                0.2959627053292639,
+                0.0
+              ],
+              "n": 60,
+              "start": 441,
+              "total": -0.006135481755584038
+            },
+            "crossings": 0,
+            "first": 319,
+            "first_loss": 557,
+            "max_degrees": 12.699530691589638,
+            "peak_solve": 506,
+            "post_onset_loss": 56
+          },
+          "original": {
+            "aligned": {
+              "angle0": 12.26599404223761,
+              "angle59": 7.05832734096047,
+              "continuous_until_loss": 56,
+              "entry": true,
+              "first": 441,
+              "first_drop": 497,
+              "held": false,
+              "impulse": [
+                -0.25703186150167273,
+                0.061362836511108625,
+                0.0
+              ],
+              "n": 56,
+              "start": 441,
+              "total": -0.1956690249905641
+            },
+            "common": {
+              "angle0": 12.26599404223761,
+              "angle59": 7.05832734096047,
+              "continuous_until_loss": 56,
+              "entry": true,
+              "first": 441,
+              "first_drop": 497,
+              "held": false,
+              "impulse": [
+                -0.25703186150167273,
+                0.061362836511108625,
+                0.0
+              ],
+              "n": 56,
+              "start": 441,
+              "total": -0.1956690249905641
+            },
+            "crossings": 0,
+            "first": 319,
+            "first_loss": 497,
+            "max_degrees": 12.302946264820525,
+            "peak_solve": 449,
+            "post_onset_loss": 56
+          }
+        },
+        "body": 1,
+        "delivered": true,
+        "delta": {
+          "command": 441,
+          "contacts": 442,
+          "force": 441,
+          "load": 441,
+          "pose": 441,
+          "prepared": 442,
+          "speed": 441
+        },
+        "index": 1,
+        "sign": -1
+      },
+      {
+        "arms": {
+          "delayed": {
+            "aligned": {
+              "angle0": 12.85181525419049,
+              "angle59": 7.292282019741749,
+              "continuous_until_loss": 57,
+              "entry": true,
+              "first": 541,
+              "first_drop": 598,
+              "held": false,
+              "impulse": [
+                -0.25450911160494677,
+                0.06588686139117894,
+                0.0
+              ],
+              "n": 57,
+              "start": 541,
+              "total": -0.18862225021376783
+            },
+            "common": {
+              "angle0": 12.59513835515779,
+              "angle59": 12.848617833176979,
+              "continuous_until_loss": 60,
+              "entry": true,
+              "first": 481,
+              "first_drop": null,
+              "held": true,
+              "impulse": [
+                -0.31026470228667746,
+                0.3086169789278799,
+                0.0
+              ],
+              "n": 60,
+              "start": 481,
+              "total": -0.001647723358797537
+            },
+            "crossings": 0,
+            "first": 319,
+            "first_loss": 598,
+            "max_degrees": 12.859497290800382,
+            "peak_solve": 545,
+            "post_onset_loss": 57
+          },
+          "original": {
+            "aligned": {
+              "angle0": 12.594537294648383,
+              "angle59": 7.0825751770392475,
+              "continuous_until_loss": 56,
+              "entry": true,
+              "first": 481,
+              "first_drop": 537,
+              "held": false,
+              "impulse": [
+                -0.2532832406042414,
+                0.06246814001584547,
+                0.0
+              ],
+              "n": 56,
+              "start": 481,
+              "total": -0.19081510058839593
+            },
+            "common": {
+              "angle0": 12.594537294648383,
+              "angle59": 7.0825751770392475,
+              "continuous_until_loss": 56,
+              "entry": true,
+              "first": 481,
+              "first_drop": 537,
+              "held": false,
+              "impulse": [
+                -0.2532832406042414,
+                0.06246814001584547,
+                0.0
+              ],
+              "n": 56,
+              "start": 481,
+              "total": -0.19081510058839593
+            },
+            "crossings": 0,
+            "first": 319,
+            "first_loss": 537,
+            "max_degrees": 12.608715780649325,
+            "peak_solve": 486,
+            "post_onset_loss": 56
+          }
+        },
+        "body": 1,
+        "delivered": true,
+        "delta": {
+          "command": 481,
+          "contacts": 482,
+          "force": 481,
+          "load": 481,
+          "pose": 481,
+          "prepared": 482,
+          "speed": 481
+        },
+        "index": 2,
+        "sign": 1
+      },
+      {
+        "arms": {
+          "delayed": {
+            "aligned": {
+              "angle0": 12.851815254190376,
+              "angle59": 7.292282019741548,
+              "continuous_until_loss": 57,
+              "entry": true,
+              "first": 541,
+              "first_drop": 598,
+              "held": false,
+              "impulse": [
+                -0.25450911160494677,
+                0.06588686139117915,
+                0.0
+              ],
+              "n": 57,
+              "start": 541,
+              "total": -0.1886222502137676
+            },
+            "common": {
+              "angle0": 12.595138355157673,
+              "angle59": 12.848617833176865,
+              "continuous_until_loss": 60,
+              "entry": true,
+              "first": 481,
+              "first_drop": null,
+              "held": true,
+              "impulse": [
+                -0.3102647022866776,
+                0.3086169789278796,
+                0.0
+              ],
+              "n": 60,
+              "start": 481,
+              "total": -0.0016477233587979812
+            },
+            "crossings": 0,
+            "first": 319,
+            "first_loss": 598,
+            "max_degrees": 12.859497290800268,
+            "peak_solve": 545,
+            "post_onset_loss": 57
+          },
+          "original": {
+            "aligned": {
+              "angle0": 12.594537294648267,
+              "angle59": 7.0825751770390415,
+              "continuous_until_loss": 56,
+              "entry": true,
+              "first": 481,
+              "first_drop": 537,
+              "held": false,
+              "impulse": [
+                -0.2532832406042411,
+                0.062468140015844865,
+                0.0
+              ],
+              "n": 56,
+              "start": 481,
+              "total": -0.19081510058839626
+            },
+            "common": {
+              "angle0": 12.594537294648267,
+              "angle59": 7.0825751770390415,
+              "continuous_until_loss": 56,
+              "entry": true,
+              "first": 481,
+              "first_drop": 537,
+              "held": false,
+              "impulse": [
+                -0.2532832406042411,
+                0.062468140015844865,
+                0.0
+              ],
+              "n": 56,
+              "start": 481,
+              "total": -0.19081510058839626
+            },
+            "crossings": 0,
+            "first": 319,
+            "first_loss": 537,
+            "max_degrees": 12.608715780649208,
+            "peak_solve": 486,
+            "post_onset_loss": 56
+          }
+        },
+        "body": 1,
+        "delivered": true,
+        "delta": {
+          "command": 481,
+          "contacts": 482,
+          "force": 481,
+          "load": 481,
+          "pose": 481,
+          "prepared": 482,
+          "speed": 481
+        },
+        "index": 2,
+        "sign": -1
+      },
+      {
+        "arms": {
+          "delayed": {
+            "aligned": {
+              "angle0": 9.448674013488462,
+              "angle59": 3.564318776579139,
+              "continuous_until_loss": 35,
+              "entry": true,
+              "first": 561,
+              "first_drop": 596,
+              "held": false,
+              "impulse": [
+                -0.2699220536709637,
+                0.06148501103146148,
+                0.0
+              ],
+              "n": 35,
+              "start": 561,
+              "total": -0.20843704263950225
+            },
+            "common": {
+              "angle0": 9.198946200982942,
+              "angle59": 9.44587818973329,
+              "continuous_until_loss": 60,
+              "entry": true,
+              "first": 501,
+              "first_drop": null,
+              "held": true,
+              "impulse": [
+                -0.33320173979315976,
+                0.3317829165961281,
+                0.0
+              ],
+              "n": 60,
+              "start": 501,
+              "total": -0.0014188231970316822
+            },
+            "crossings": 0,
+            "first": 385,
+            "first_loss": 596,
+            "max_degrees": 9.453181537123324,
+            "peak_solve": 565,
+            "post_onset_loss": 35
+          },
+          "original": {
+            "aligned": {
+              "angle0": 9.198227062079354,
+              "angle59": 3.501299009339783,
+              "continuous_until_loss": 34,
+              "entry": true,
+              "first": 501,
+              "first_drop": 535,
+              "held": false,
+              "impulse": [
+                -0.2708853562547438,
+                0.06432390814130445,
+                0.0
+              ],
+              "n": 34,
+              "start": 501,
+              "total": -0.20656144811343935
+            },
+            "common": {
+              "angle0": 9.198227062079354,
+              "angle59": 3.501299009339783,
+              "continuous_until_loss": 34,
+              "entry": true,
+              "first": 501,
+              "first_drop": 535,
+              "held": false,
+              "impulse": [
+                -0.2708853562547438,
+                0.06432390814130445,
+                0.0
+              ],
+              "n": 34,
+              "start": 501,
+              "total": -0.20656144811343935
+            },
+            "crossings": 0,
+            "first": 385,
+            "first_loss": 535,
+            "max_degrees": 9.208514814874135,
+            "peak_solve": 505,
+            "post_onset_loss": 34
+          }
+        },
+        "body": 3,
+        "delivered": true,
+        "delta": {
+          "command": 501,
+          "contacts": 502,
+          "force": 501,
+          "load": 501,
+          "pose": 501,
+          "prepared": 502,
+          "speed": 501
+        },
+        "index": 3,
+        "sign": 1
+      },
+      {
+        "arms": {
+          "delayed": {
+            "aligned": {
+              "angle0": 9.448674013488462,
+              "angle59": 3.564318776579139,
+              "continuous_until_loss": 35,
+              "entry": true,
+              "first": 561,
+              "first_drop": 596,
+              "held": false,
+              "impulse": [
+                -0.26992205367096367,
+                0.061485011031461485,
+                0.0
+              ],
+              "n": 35,
+              "start": 561,
+              "total": -0.2084370426395022
+            },
+            "common": {
+              "angle0": 9.198946200982942,
+              "angle59": 9.44587818973329,
+              "continuous_until_loss": 60,
+              "entry": true,
+              "first": 501,
+              "first_drop": null,
+              "held": true,
+              "impulse": [
+                -0.33320173979315976,
+                0.33178291659612813,
+                0.0
+              ],
+              "n": 60,
+              "start": 501,
+              "total": -0.0014188231970316267
+            },
+            "crossings": 0,
+            "first": 385,
+            "first_loss": 596,
+            "max_degrees": 9.453181537123324,
+            "peak_solve": 565,
+            "post_onset_loss": 35
+          },
+          "original": {
+            "aligned": {
+              "angle0": 9.198227062079354,
+              "angle59": 3.501299009339783,
+              "continuous_until_loss": 34,
+              "entry": true,
+              "first": 501,
+              "first_drop": 535,
+              "held": false,
+              "impulse": [
+                -0.2708853562547438,
+                0.06432390814130451,
+                0.0
+              ],
+              "n": 34,
+              "start": 501,
+              "total": -0.2065614481134393
+            },
+            "common": {
+              "angle0": 9.198227062079354,
+              "angle59": 3.501299009339783,
+              "continuous_until_loss": 34,
+              "entry": true,
+              "first": 501,
+              "first_drop": 535,
+              "held": false,
+              "impulse": [
+                -0.2708853562547438,
+                0.06432390814130451,
+                0.0
+              ],
+              "n": 34,
+              "start": 501,
+              "total": -0.2065614481134393
+            },
+            "crossings": 0,
+            "first": 385,
+            "first_loss": 535,
+            "max_degrees": 9.208514814874135,
+            "peak_solve": 505,
+            "post_onset_loss": 34
+          }
+        },
+        "body": 3,
+        "delivered": true,
+        "delta": {
+          "command": 501,
+          "contacts": 502,
+          "force": 501,
+          "load": 501,
+          "pose": 501,
+          "prepared": 502,
+          "speed": 501
+        },
+        "index": 3,
+        "sign": -1
+      },
+      {
+        "arms": {
+          "delayed": {
+            "aligned": {
+              "angle0": 12.106060572122736,
+              "angle59": 6.618757571664459,
+              "continuous_until_loss": 54,
+              "entry": true,
+              "first": 481,
+              "first_drop": 535,
+              "held": false,
+              "impulse": [
+                -0.2688170431090607,
+                0.0672442820474921,
+                0.0
+              ],
+              "n": 54,
+              "start": 481,
+              "total": -0.20157276106156857
+            },
+            "common": {
+              "angle0": 11.47389604523923,
+              "angle59": 12.101962181200312,
+              "continuous_until_loss": 60,
+              "entry": true,
+              "first": 421,
+              "first_drop": null,
+              "held": true,
+              "impulse": [
+                -0.29621817191951594,
+                0.28347154218804516,
+                0.0
+              ],
+              "n": 60,
+              "start": 421,
+              "total": -0.012746629731470782
+            },
+            "crossings": 0,
+            "first": 326,
+            "first_loss": 535,
+            "max_degrees": 12.117035239867048,
+            "peak_solve": 486,
+            "post_onset_loss": 54
+          },
+          "original": {
+            "aligned": {
+              "angle0": 11.47242025274666,
+              "angle59": 6.331354584263183,
+              "continuous_until_loss": 52,
+              "entry": true,
+              "first": 421,
+              "first_drop": 473,
+              "held": false,
+              "impulse": [
+                -0.26153462605406763,
+                0.0507143349735679,
+                0.0
+              ],
+              "n": 52,
+              "start": 421,
+              "total": -0.21082029108049974
+            },
+            "common": {
+              "angle0": 11.47242025274666,
+              "angle59": 6.331354584263183,
+              "continuous_until_loss": 52,
+              "entry": true,
+              "first": 421,
+              "first_drop": 473,
+              "held": false,
+              "impulse": [
+                -0.26153462605406763,
+                0.0507143349735679,
+                0.0
+              ],
+              "n": 52,
+              "start": 421,
+              "total": -0.21082029108049974
+            },
+            "crossings": 0,
+            "first": 326,
+            "first_loss": 473,
+            "max_degrees": 11.545104867559942,
+            "peak_solve": 430,
+            "post_onset_loss": 52
+          }
+        },
+        "body": 6,
+        "delivered": true,
+        "delta": {
+          "command": 421,
+          "contacts": 422,
+          "force": 421,
+          "load": 421,
+          "pose": 421,
+          "prepared": 422,
+          "speed": 421
+        },
+        "index": 4,
+        "sign": 1
+      },
+      {
+        "arms": {
+          "delayed": {
+            "aligned": {
+              "angle0": 12.106060572122736,
+              "angle59": 6.618757571664459,
+              "continuous_until_loss": 54,
+              "entry": true,
+              "first": 481,
+              "first_drop": 535,
+              "held": false,
+              "impulse": [
+                -0.26881704310906046,
+                0.06724428204749126,
+                0.0
+              ],
+              "n": 54,
+              "start": 481,
+              "total": -0.20157276106156918
+            },
+            "common": {
+              "angle0": 11.47389604523923,
+              "angle59": 12.101962181200312,
+              "continuous_until_loss": 60,
+              "entry": true,
+              "first": 421,
+              "first_drop": null,
+              "held": true,
+              "impulse": [
+                -0.29621817191951616,
+                0.28347154218804566,
+                0.0
+              ],
+              "n": 60,
+              "start": 421,
+              "total": -0.012746629731470505
+            },
+            "crossings": 0,
+            "first": 326,
+            "first_loss": 535,
+            "max_degrees": 12.117035239867048,
+            "peak_solve": 486,
+            "post_onset_loss": 54
+          },
+          "original": {
+            "aligned": {
+              "angle0": 11.47242025274666,
+              "angle59": 6.331354584263183,
+              "continuous_until_loss": 52,
+              "entry": true,
+              "first": 421,
+              "first_drop": 473,
+              "held": false,
+              "impulse": [
+                -0.2615346260540675,
+                0.050714334973568156,
+                0.0
+              ],
+              "n": 52,
+              "start": 421,
+              "total": -0.21082029108049938
+            },
+            "common": {
+              "angle0": 11.47242025274666,
+              "angle59": 6.331354584263183,
+              "continuous_until_loss": 52,
+              "entry": true,
+              "first": 421,
+              "first_drop": 473,
+              "held": false,
+              "impulse": [
+                -0.2615346260540675,
+                0.050714334973568156,
+                0.0
+              ],
+              "n": 52,
+              "start": 421,
+              "total": -0.21082029108049938
+            },
+            "crossings": 0,
+            "first": 326,
+            "first_loss": 473,
+            "max_degrees": 11.545104867559942,
+            "peak_solve": 430,
+            "post_onset_loss": 52
+          }
+        },
+        "body": 6,
+        "delivered": true,
+        "delta": {
+          "command": 421,
+          "contacts": 422,
+          "force": 421,
+          "load": 421,
+          "pose": 421,
+          "prepared": 422,
+          "speed": 421
+        },
+        "index": 4,
+        "sign": -1
+      },
+      {
+        "arms": {
+          "delayed": {
+            "aligned": {
+              "angle0": 12.596800463083785,
+              "angle59": 6.816733044234166,
+              "continuous_until_loss": 55,
+              "entry": true,
+              "first": 561,
+              "first_drop": 616,
+              "held": false,
+              "impulse": [
+                -0.23977219157640295,
+                0.06569162055080871,
+                0.0
+              ],
+              "n": 55,
+              "start": 561,
+              "total": -0.17408057102559424
+            },
+            "common": {
+              "angle0": 12.349839396842803,
+              "angle59": 12.59362782476792,
+              "continuous_until_loss": 60,
+              "entry": true,
+              "first": 501,
+              "first_drop": null,
+              "held": true,
+              "impulse": [
+                -0.3131611022057729,
+                0.312343982172833,
+                0.0
+              ],
+              "n": 60,
+              "start": 501,
+              "total": -0.0008171200329399331
+            },
+            "crossings": 0,
+            "first": 324,
+            "first_loss": 616,
+            "max_degrees": 12.604547257904935,
+            "peak_solve": 565,
+            "post_onset_loss": 55
+          },
+          "original": {
+            "aligned": {
+              "angle0": 12.34947150293674,
+              "angle59": 6.757199723637509,
+              "continuous_until_loss": 54,
+              "entry": true,
+              "first": 501,
+              "first_drop": 555,
+              "held": false,
+              "impulse": [
+                -0.24107067639023683,
+                0.06931166085559265,
+                0.0
+              ],
+              "n": 54,
+              "start": 501,
+              "total": -0.17175901553464418
+            },
+            "common": {
+              "angle0": 12.34947150293674,
+              "angle59": 6.757199723637509,
+              "continuous_until_loss": 54,
+              "entry": true,
+              "first": 501,
+              "first_drop": 555,
+              "held": false,
+              "impulse": [
+                -0.24107067639023683,
+                0.06931166085559265,
+                0.0
+              ],
+              "n": 54,
+              "start": 501,
+              "total": -0.17175901553464418
+            },
+            "crossings": 0,
+            "first": 324,
+            "first_loss": 555,
+            "max_degrees": 12.362535967204826,
+            "peak_solve": 506,
+            "post_onset_loss": 54
+          }
+        },
+        "body": 6,
+        "delivered": true,
+        "delta": {
+          "command": 501,
+          "contacts": 502,
+          "force": 501,
+          "load": 501,
+          "pose": 501,
+          "prepared": 502,
+          "speed": 501
+        },
+        "index": 5,
+        "sign": 1
+      },
+      {
+        "arms": {
+          "delayed": {
+            "aligned": {
+              "angle0": 12.596800463083785,
+              "angle59": 6.816733044234166,
+              "continuous_until_loss": 55,
+              "entry": true,
+              "first": 561,
+              "first_drop": 616,
+              "held": false,
+              "impulse": [
+                -0.23977219157640303,
+                0.06569162055080867,
+                0.0
+              ],
+              "n": 55,
+              "start": 561,
+              "total": -0.17408057102559438
+            },
+            "common": {
+              "angle0": 12.349839396842803,
+              "angle59": 12.59362782476792,
+              "continuous_until_loss": 60,
+              "entry": true,
+              "first": 501,
+              "first_drop": null,
+              "held": true,
+              "impulse": [
+                -0.3131611022057729,
+                0.31234398217283293,
+                0.0
+              ],
+              "n": 60,
+              "start": 501,
+              "total": -0.0008171200329399886
+            },
+            "crossings": 0,
+            "first": 324,
+            "first_loss": 616,
+            "max_degrees": 12.604547257904935,
+            "peak_solve": 565,
+            "post_onset_loss": 55
+          },
+          "original": {
+            "aligned": {
+              "angle0": 12.34947150293674,
+              "angle59": 6.757199723637509,
+              "continuous_until_loss": 54,
+              "entry": true,
+              "first": 501,
+              "first_drop": 555,
+              "held": false,
+              "impulse": [
+                -0.24107067639023685,
+                0.06931166085559268,
+                0.0
+              ],
+              "n": 54,
+              "start": 501,
+              "total": -0.17175901553464418
+            },
+            "common": {
+              "angle0": 12.34947150293674,
+              "angle59": 6.757199723637509,
+              "continuous_until_loss": 54,
+              "entry": true,
+              "first": 501,
+              "first_drop": 555,
+              "held": false,
+              "impulse": [
+                -0.24107067639023685,
+                0.06931166085559268,
+                0.0
+              ],
+              "n": 54,
+              "start": 501,
+              "total": -0.17175901553464418
+            },
+            "crossings": 0,
+            "first": 324,
+            "first_loss": 555,
+            "max_degrees": 12.362535967204826,
+            "peak_solve": 506,
+            "post_onset_loss": 54
+          }
+        },
+        "body": 6,
+        "delivered": true,
+        "delta": {
+          "command": 501,
+          "contacts": 502,
+          "force": 501,
+          "load": 501,
+          "pose": 501,
+          "prepared": 502,
+          "speed": 501
+        },
+        "index": 5,
+        "sign": -1
+      },
+      {
+        "arms": {
+          "delayed": {
+            "aligned": {
+              "angle0": 12.970993268886273,
+              "angle59": 7.415263517285614,
+              "continuous_until_loss": 57,
+              "entry": true,
+              "first": 521,
+              "first_drop": 578,
+              "held": false,
+              "impulse": [
+                -0.2496093661517251,
+                0.06597823162838698,
+                0.0
+              ],
+              "n": 57,
+              "start": 521,
+              "total": -0.18363113452333812
+            },
+            "common": {
+              "angle0": 12.676464467174268,
+              "angle59": 12.96717096117277,
+              "continuous_until_loss": 60,
+              "entry": true,
+              "first": 461,
+              "first_drop": null,
+              "held": true,
+              "impulse": [
+                -0.3012668911328978,
+                0.29809892894249007,
+                0.0
+              ],
+              "n": 60,
+              "start": 461,
+              "total": -0.0031679621904077138
+            },
+            "crossings": 0,
+            "first": 319,
+            "first_loss": 578,
+            "max_degrees": 12.981721943961059,
+            "peak_solve": 526,
+            "post_onset_loss": 57
+          },
+          "original": {
+            "aligned": {
+              "angle0": 12.675721968665997,
+              "angle59": 7.077849290961073,
+              "continuous_until_loss": 56,
+              "entry": true,
+              "first": 461,
+              "first_drop": 517,
+              "held": false,
+              "impulse": [
+                -0.24559868748931382,
+                0.05556792650830011,
+                0.0
+              ],
+              "n": 56,
+              "start": 461,
+              "total": -0.1900307609810137
+            },
+            "common": {
+              "angle0": 12.675721968665997,
+              "angle59": 7.077849290961073,
+              "continuous_until_loss": 56,
+              "entry": true,
+              "first": 461,
+              "first_drop": 517,
+              "held": false,
+              "impulse": [
+                -0.24559868748931382,
+                0.05556792650830011,
+                0.0
+              ],
+              "n": 56,
+              "start": 461,
+              "total": -0.1900307609810137
+            },
+            "crossings": 0,
+            "first": 319,
+            "first_loss": 517,
+            "max_degrees": 12.696967404798993,
+            "peak_solve": 467,
+            "post_onset_loss": 56
+          }
+        },
+        "body": 6,
+        "delivered": true,
+        "delta": {
+          "command": 461,
+          "contacts": 462,
+          "force": 461,
+          "load": 461,
+          "pose": 461,
+          "prepared": 462,
+          "speed": 461
+        },
+        "index": 6,
+        "sign": 1
+      },
+      {
+        "arms": {
+          "delayed": {
+            "aligned": {
+              "angle0": 12.970993268886273,
+              "angle59": 7.415263517285614,
+              "continuous_until_loss": 57,
+              "entry": true,
+              "first": 521,
+              "first_drop": 578,
+              "held": false,
+              "impulse": [
+                -0.2496093661517251,
+                0.06597823162838705,
+                0.0
+              ],
+              "n": 57,
+              "start": 521,
+              "total": -0.18363113452333807
+            },
+            "common": {
+              "angle0": 12.676464467174268,
+              "angle59": 12.96717096117277,
+              "continuous_until_loss": 60,
+              "entry": true,
+              "first": 461,
+              "first_drop": null,
+              "held": true,
+              "impulse": [
+                -0.3012668911328977,
+                0.2980989289424899,
+                0.0
+              ],
+              "n": 60,
+              "start": 461,
+              "total": -0.0031679621904077693
+            },
+            "crossings": 0,
+            "first": 319,
+            "first_loss": 578,
+            "max_degrees": 12.981721943961059,
+            "peak_solve": 526,
+            "post_onset_loss": 57
+          },
+          "original": {
+            "aligned": {
+              "angle0": 12.675721968665997,
+              "angle59": 7.077849290961073,
+              "continuous_until_loss": 56,
+              "entry": true,
+              "first": 461,
+              "first_drop": 517,
+              "held": false,
+              "impulse": [
+                -0.24559868748931368,
+                0.05556792650829999,
+                0.0
+              ],
+              "n": 56,
+              "start": 461,
+              "total": -0.19003076098101368
+            },
+            "common": {
+              "angle0": 12.675721968665997,
+              "angle59": 7.077849290961073,
+              "continuous_until_loss": 56,
+              "entry": true,
+              "first": 461,
+              "first_drop": 517,
+              "held": false,
+              "impulse": [
+                -0.24559868748931368,
+                0.05556792650829999,
+                0.0
+              ],
+              "n": 56,
+              "start": 461,
+              "total": -0.19003076098101368
+            },
+            "crossings": 0,
+            "first": 319,
+            "first_loss": 517,
+            "max_degrees": 12.696967404798993,
+            "peak_solve": 467,
+            "post_onset_loss": 56
+          }
+        },
+        "body": 6,
+        "delivered": true,
+        "delta": {
+          "command": 461,
+          "contacts": 462,
+          "force": 461,
+          "load": 461,
+          "pose": 461,
+          "prepared": 462,
+          "speed": 461
+        },
+        "index": 6,
+        "sign": -1
+      },
+      {
+        "arms": {
+          "delayed": {
+            "aligned": {
+              "angle0": 0.0022116653243510315,
+              "angle59": 0.04325433096017845,
+              "continuous_until_loss": 0,
+              "entry": false,
+              "first": null,
+              "first_drop": null,
+              "held": false,
+              "impulse": [
+                0.09707887803466146,
+                0.0,
+                0.0
+              ],
+              "n": 0,
+              "start": 556,
+              "total": 0.09707887803466146
+            },
+            "common": {
+              "angle0": 0.0017367770653620221,
+              "angle59": 0.00079245005225201,
+              "continuous_until_loss": 0,
+              "entry": false,
+              "first": null,
+              "first_drop": null,
+              "held": false,
+              "impulse": [
+                0.0005573304439033446,
+                0.0,
+                0.0
+              ],
+              "n": 0,
+              "start": 496,
+              "total": 0.0005573304439033446
+            },
+            "crossings": 0,
+            "first": null,
+            "first_loss": null,
+            "max_degrees": 8.526930813869411,
+            "peak_solve": 953,
+            "post_onset_loss": null
+          },
+          "original": {
+            "aligned": {
+              "angle0": 0.003177763403791442,
+              "angle59": 0.04327134507396882,
+              "continuous_until_loss": 0,
+              "entry": false,
+              "first": null,
+              "first_drop": null,
+              "held": false,
+              "impulse": [
+                0.0971079302487045,
+                0.0,
+                0.0
+              ],
+              "n": 0,
+              "start": 496,
+              "total": 0.0971079302487045
+            },
+            "common": {
+              "angle0": 0.003177763403791442,
+              "angle59": 0.04327134507396882,
+              "continuous_until_loss": 0,
+              "entry": false,
+              "first": null,
+              "first_drop": null,
+              "held": false,
+              "impulse": [
+                0.0971079302487045,
+                0.0,
+                0.0
+              ],
+              "n": 0,
+              "start": 496,
+              "total": 0.0971079302487045
+            },
+            "crossings": 0,
+            "first": null,
+            "first_loss": null,
+            "max_degrees": 8.960606609594128,
+            "peak_solve": 949,
+            "post_onset_loss": null
+          }
+        },
+        "body": 6,
+        "delivered": true,
+        "delta": {
+          "command": 496,
+          "contacts": 497,
+          "force": 496,
+          "load": 496,
+          "pose": 496,
+          "prepared": 497,
+          "speed": 496
+        },
+        "index": 7,
+        "sign": 1
+      },
+      {
+        "arms": {
+          "delayed": {
+            "aligned": {
+              "angle0": 0.0022116653243510315,
+              "angle59": 0.04325433096017845,
+              "continuous_until_loss": 0,
+              "entry": false,
+              "first": null,
+              "first_drop": null,
+              "held": false,
+              "impulse": [
+                0.09707887803466139,
+                0.0,
+                0.0
+              ],
+              "n": 0,
+              "start": 556,
+              "total": 0.09707887803466139
+            },
+            "common": {
+              "angle0": 0.0017367770653620221,
+              "angle59": 0.00079245005225201,
+              "continuous_until_loss": 0,
+              "entry": false,
+              "first": null,
+              "first_drop": null,
+              "held": false,
+              "impulse": [
+                0.0005573304439033524,
+                0.0,
+                0.0
+              ],
+              "n": 0,
+              "start": 496,
+              "total": 0.0005573304439033524
+            },
+            "crossings": 0,
+            "first": null,
+            "first_loss": null,
+            "max_degrees": 8.526930813869411,
+            "peak_solve": 953,
+            "post_onset_loss": null
+          },
+          "original": {
+            "aligned": {
+              "angle0": 0.003177763403791442,
+              "angle59": 0.04327134507396882,
+              "continuous_until_loss": 0,
+              "entry": false,
+              "first": null,
+              "first_drop": null,
+              "held": false,
+              "impulse": [
+                0.09710793024870447,
+                0.0,
+                0.0
+              ],
+              "n": 0,
+              "start": 496,
+              "total": 0.09710793024870447
+            },
+            "common": {
+              "angle0": 0.003177763403791442,
+              "angle59": 0.04327134507396882,
+              "continuous_until_loss": 0,
+              "entry": false,
+              "first": null,
+              "first_drop": null,
+              "held": false,
+              "impulse": [
+                0.09710793024870447,
+                0.0,
+                0.0
+              ],
+              "n": 0,
+              "start": 496,
+              "total": 0.09710793024870447
+            },
+            "crossings": 0,
+            "first": null,
+            "first_loss": null,
+            "max_degrees": 8.960606609594128,
+            "peak_solve": 949,
+            "post_onset_loss": null
+          }
+        },
+        "body": 6,
+        "delivered": true,
+        "delta": {
+          "command": 496,
+          "contacts": 497,
+          "force": 496,
+          "load": 496,
+          "pose": 496,
+          "prepared": 497,
+          "speed": 496
+        },
+        "index": 7,
+        "sign": -1
+      }
+    ],
+    "paired": [
+      {
+        "aligned": false,
+        "aligned_delta": 0,
+        "body": 0,
+        "common": true,
+        "common_delta": 1,
+        "delivered": true,
+        "index": 0,
+        "phase": "drive",
+        "reference": false,
+        "safety": {
+          "delayed": {
+            "clean": true,
+            "eligibility_loss": false,
+            "prior_lead_loss": false,
+            "reference_clean": true,
+            "rotation_lead": false,
+            "terminal_pair": false
+          },
+          "original": {
+            "clean": true,
+            "eligibility_loss": false,
+            "prior_lead_loss": false,
+            "reference_clean": true,
+            "rotation_lead": false,
+            "terminal_pair": false
+          }
+        }
+      },
+      {
+        "aligned": false,
+        "aligned_delta": 0,
+        "body": 1,
+        "common": true,
+        "common_delta": 1,
+        "delivered": true,
+        "index": 1,
+        "phase": "drive",
+        "reference": false,
+        "safety": {
+          "delayed": {
+            "clean": true,
+            "eligibility_loss": false,
+            "prior_lead_loss": false,
+            "reference_clean": true,
+            "rotation_lead": false,
+            "terminal_pair": false
+          },
+          "original": {
+            "clean": true,
+            "eligibility_loss": false,
+            "prior_lead_loss": false,
+            "reference_clean": true,
+            "rotation_lead": false,
+            "terminal_pair": false
+          }
+        }
+      },
+      {
+        "aligned": false,
+        "aligned_delta": 0,
+        "body": 1,
+        "common": true,
+        "common_delta": 1,
+        "delivered": true,
+        "index": 2,
+        "phase": "drive",
+        "reference": false,
+        "safety": {
+          "delayed": {
+            "clean": true,
+            "eligibility_loss": false,
+            "prior_lead_loss": false,
+            "reference_clean": true,
+            "rotation_lead": false,
+            "terminal_pair": false
+          },
+          "original": {
+            "clean": true,
+            "eligibility_loss": false,
+            "prior_lead_loss": false,
+            "reference_clean": true,
+            "rotation_lead": false,
+            "terminal_pair": false
+          }
+        }
+      },
+      {
+        "aligned": false,
+        "aligned_delta": 0,
+        "body": 3,
+        "common": true,
+        "common_delta": 1,
+        "delivered": true,
+        "index": 3,
+        "phase": "drive",
+        "reference": false,
+        "safety": {
+          "delayed": {
+            "clean": true,
+            "eligibility_loss": false,
+            "prior_lead_loss": false,
+            "reference_clean": true,
+            "rotation_lead": false,
+            "terminal_pair": false
+          },
+          "original": {
+            "clean": true,
+            "eligibility_loss": false,
+            "prior_lead_loss": false,
+            "reference_clean": true,
+            "rotation_lead": false,
+            "terminal_pair": false
+          }
+        }
+      },
+      {
+        "aligned": false,
+        "aligned_delta": 0,
+        "body": 6,
+        "common": true,
+        "common_delta": 1,
+        "delivered": true,
+        "index": 4,
+        "phase": "drive",
+        "reference": false,
+        "safety": {
+          "delayed": {
+            "clean": true,
+            "eligibility_loss": false,
+            "prior_lead_loss": false,
+            "reference_clean": true,
+            "rotation_lead": false,
+            "terminal_pair": false
+          },
+          "original": {
+            "clean": true,
+            "eligibility_loss": false,
+            "prior_lead_loss": false,
+            "reference_clean": true,
+            "rotation_lead": false,
+            "terminal_pair": false
+          }
+        }
+      },
+      {
+        "aligned": false,
+        "aligned_delta": 0,
+        "body": 6,
+        "common": true,
+        "common_delta": 1,
+        "delivered": true,
+        "index": 5,
+        "phase": "drive",
+        "reference": false,
+        "safety": {
+          "delayed": {
+            "clean": true,
+            "eligibility_loss": false,
+            "prior_lead_loss": false,
+            "reference_clean": true,
+            "rotation_lead": false,
+            "terminal_pair": false
+          },
+          "original": {
+            "clean": true,
+            "eligibility_loss": false,
+            "prior_lead_loss": false,
+            "reference_clean": true,
+            "rotation_lead": false,
+            "terminal_pair": false
+          }
+        }
+      },
+      {
+        "aligned": false,
+        "aligned_delta": 0,
+        "body": 6,
+        "common": true,
+        "common_delta": 1,
+        "delivered": true,
+        "index": 6,
+        "phase": "drive",
+        "reference": false,
+        "safety": {
+          "delayed": {
+            "clean": true,
+            "eligibility_loss": false,
+            "prior_lead_loss": false,
+            "reference_clean": true,
+            "rotation_lead": false,
+            "terminal_pair": false
+          },
+          "original": {
+            "clean": true,
+            "eligibility_loss": false,
+            "prior_lead_loss": false,
+            "reference_clean": true,
+            "rotation_lead": false,
+            "terminal_pair": false
+          }
+        }
+      },
+      {
+        "aligned": false,
+        "aligned_delta": 0,
+        "body": 6,
+        "common": false,
+        "common_delta": 0,
+        "delivered": true,
+        "index": 7,
+        "phase": "catch",
+        "reference": false,
+        "safety": {
+          "delayed": {
+            "clean": true,
+            "eligibility_loss": false,
+            "prior_lead_loss": false,
+            "reference_clean": true,
+            "rotation_lead": false,
+            "terminal_pair": false
+          },
+          "original": {
+            "clean": true,
+            "eligibility_loss": false,
+            "prior_lead_loss": false,
+            "reference_clean": true,
+            "rotation_lead": false,
+            "terminal_pair": false
+          }
+        }
+      }
+    ],
+    "physical_acceptance_authority": false,
+    "release_authority": false,
+    "required_confirmations": {
+      "delayed": [],
+      "original": []
+    },
+    "signed_pairs": 16,
+    "solve_bytes": 338515950,
+    "solver_steps": 0,
+    "steps_read": 76800,
+    "training_data_authority": false,
+    "units": [
+      "torso",
+      "feet",
+      "remaining_links"
+    ],
+    "world_build_count": 0
+  },
+  "loss_offsets_solves": {
+    "original": [
+      29,
+      56
+    ],
+    "delayed": [
+      32,
+      57
+    ]
+  },
+  "change_after_alignment_solves": [
+    0,
+    3
+  ],
+  "decision": "Preserve all seven original common-window pair gains. None of those pairs holds the added rotation for sixty solves after its own drive onset. The delayed first loss occurs zero to three solves later after alignment. In all 28 primary histories the opposing torso impulse exceeds the assisting foot impulse. Keep the opposite-side catch result separate.",
+  "next_gate": "Determine when the supporting feet unload and whether another contact takes over. Compare the first reversal of the requested targets and motor effort with the impulse and peak times.",
+  "limits": "Shared signed evidence and decision definitions. Separate readers rebuild phase clocks, poses, reaction moments and window success. This is a paired diagnostic on the same trajectories with zero new starts. Neither timing nor persistence defines recovery."
+}

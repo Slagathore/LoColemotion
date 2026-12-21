@@ -14,11 +14,10 @@ import uuid
 
 from creature_batch import require
 from creature_archive_location import archive_location
-import creature_drive_delay as study
 import creature_drive_history as replay
 from creature_point_history import read
 import creature_drive_permit as guard
-from creature_drive_permit import D, PLAN, ARCHIVE, GATES, sha, jobs, load
+from creature_drive_permit import D, ARCHIVE, sha, jobs, load
 from gpu_measurement_probe import write_new
 from run_contact_sequence_native_v2 import invoke, validate_cleanup
 from run_creature_host_caps import marker
@@ -26,12 +25,12 @@ from run_creature_native import inventory
 from run_residual_native import verify_tests
 
 
-def python_controls(folder, record, run):
+def python_controls(folder, record, run, study):
     # Carry the original CPU development controls forward, including the
     # inherited baseline image for the first three suites.
     core = os.environ["QUADRUPED_TEST_CORE"]
     baseline = os.environ["PORTABLE_BATCH_BASELINE_CORE"]
-    for index, (name, module, count) in enumerate(GATES):
+    for index, (name, module, count) in enumerate(guard.gates(study)):
         artifacts = folder / (name + "-artifacts")
         artifacts.mkdir()
         lib = baseline if index < 3 else core
@@ -79,7 +78,7 @@ def read_history(folder, record, plan, claim, core, env):
         for name, item in zip(names, workers, strict=True):
             stats["wall_s"][name] = item.result()
         remaining(limit)
-        specs = study.schedule(claim["route"])
+        specs = guard.select(plan["id"]).schedule(claim["route"])
         packets = [read(folder / name / "packet.json") for name in names]
         rows = replay.ordered(packets, specs, claim)
         stats["parts"] = [p["indices"] for p in packets]
@@ -101,6 +100,8 @@ def read_history(folder, record, plan, claim, core, env):
 
 
 def execute(folder, record, plan, initial, review):
+    study = guard.select(plan["id"])
+    script = "run_creature_drive_support.py" if study is guard.support else "run_creature_drive_delay.py"
     route, live = record["route"], record["physical_launch_requested"]
     head, bindings = initial
 
@@ -117,7 +118,7 @@ def execute(folder, record, plan, initial, review):
 
     def check_all():
         require(
-            sha(PLAN) == record["plan_sha256"] and initial == guard.verify_inputs(plan, live),
+            sha(study.PLAN) == record["plan_sha256"] and initial == guard.verify_inputs(plan, live),
             "Drive timing source or runtime drift",
         )
         if live and not route:
@@ -134,10 +135,10 @@ def execute(folder, record, plan, initial, review):
             MKL_NUM_THREADS="1",
         )
 
-    python_controls(folder, record, run)
+    python_controls(folder, record, run, study)
     probe = run(
         "probe",
-        [sys.executable, "-B", D / "run_creature_drive_delay.py", "--probe"],
+        [sys.executable, "-B", D / script, "--probe"],
         300,
         environment("probe"),
     )
@@ -159,12 +160,12 @@ def execute(folder, record, plan, initial, review):
         source_commit=head,
         route=route,
         core_sha256=bindings["core"],
-        plan_sha256=sha(PLAN),
+        plan_sha256=sha(study.PLAN),
         runtime_sha256=plan["runtime_sha256"],
         gate_sha256=sha(folder / "gate-receipt.json"),
         route_receipt=record["route_receipt"],
         gate_complete=True,
-        world_limit=guard.total(route)[0],
+        world_limit=guard.total(route, study)[0],
         physical_acceptance_authority=False,
         training_data_authority=False,
         release_authority=False,
@@ -198,13 +199,14 @@ def execute(folder, record, plan, initial, review):
     )
     check_all()
     grade = load(reader / "result.json")
-    guard.check_result(grade, route)
+    guard.check_result(grade, route, study)
     require(grade["decisions"] == load(archive / "worker.json"), "Controller sequence mismatch")
     record.update(reader_sha256=sha(reader / "result.json"), source_runtime_unchanged=True)
 
 
-def run_once(live, route, review):
-    plan = load(PLAN)
+def run_once(live, route, review, study=guard.delay):
+    plan = load(study.PLAN)
+    require(guard.select(plan['id']) is study, 'Mismatched drive owner')
     require(
         (live and (route or review) and not (route and review)) or (not live and not route and not review),
         "Use --run with exactly one of --route or --verified-route",
@@ -237,13 +239,14 @@ def run_once(live, route, review):
         print(folder, flush=True)
         started = time.monotonic()
         record = dict(
-            schema_version="locolemotion_drive_delay_attempt_v1",
+            schema_version=("locolemotion_drive_support_attempt_v1" if study is guard.support
+                            else "locolemotion_drive_delay_attempt_v1"),
             ledger_scope=plan["ledger_scope"],
             archive_relative_path=identity,
             route=route,
             route_receipt=proof,
             source_commit=head,
-            plan_sha256=sha(PLAN),
+            plan_sha256=sha(study.PLAN),
             runtime_sha256=guard.identity(bindings),
             bindings=bindings,
             physical_launch_requested=live,
@@ -290,7 +293,7 @@ def run_once(live, route, review):
         jobs.close(handle)
 
 
-if __name__ == "__main__":
+def main(study):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--run", action="store_true")
     parser.add_argument("--route", action="store_true")
@@ -299,6 +302,10 @@ if __name__ == "__main__":
     args = parser.parse_args()
     if args.probe:
         require(not (args.run or args.route or args.verified_route), "Probe cannot own worlds")
-        print("POINT_GATE " + json.dumps(guard.exercise_gate(), allow_nan=False))
+        print("POINT_GATE " + json.dumps(guard.exercise_gate(study), allow_nan=False))
     else:
-        raise SystemExit(0 if run_once(args.run, args.route, args.verified_route) else 1)
+        raise SystemExit(0 if run_once(args.run, args.route, args.verified_route, study) else 1)
+
+
+if __name__ == "__main__":
+    main(guard.delay)

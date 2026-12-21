@@ -105,7 +105,8 @@ def capture(model, d, k, names, before):
 
 
 def authority(attempt):
-    if attempt in ("sdk2-drive-delay-route-v1", "sdk2-drive-delay-v1"):
+    if attempt in ("sdk2-drive-delay-route-v1", "sdk2-drive-delay-v1",
+                   "sdk2-drive-support-route-v1", "sdk2-drive-support-v1"):
         import creature_drive_permit
         return creature_drive_permit
     return permit
@@ -257,8 +258,7 @@ def execute(root, core_path, attempt):
     if authority(attempt) is permit:
         report = study.schedule(study.records(), claim["route"], run)
     else:
-        import creature_drive_delay
-        report = creature_drive_delay.execute(claim["route"], run)
+        report = authority(attempt).select(attempt).execute(claim["route"], run)
     require(len(report["reports"]) == claim["world_limit"], "Missing native roles")
     exclusive(root / "worker.json", serialize(report))
 

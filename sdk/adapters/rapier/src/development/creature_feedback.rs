@@ -6,7 +6,7 @@ use std::io::Write;
 use std::time::{Duration, Instant};
 
 fn spec(raw: &Value) -> u64 {
-    assert_eq!(raw["feedback_schema"], "locolemotion_feedback_session_v2");
+    assert_eq!(raw["feedback_schema"], "locolemotion_feedback_session_v3");
     assert_eq!(raw["frequency"], 120);
     assert_eq!(raw["input_only_controls"], 8);
     assert!(matches!(
@@ -64,6 +64,129 @@ fn limits(raw: &Value) -> Vec<f64> {
         .iter()
         .map(|motor| motor["maximum_target_speed_rad_s"].as_f64().unwrap())
         .collect()
+}
+
+// Only this development host uses the inward policy. Preserve the stock
+// builder word and check it again before installing any proposed word.
+fn inward_cap(outer: f64) -> Option<[u32; 2]> {
+    if !(1e-6..=1e4).contains(&outer) {
+        return None;
+    }
+    let nominal = velocity_only_maximum_force_from_outer_impulse_v1(outer).ok()?;
+    let word = nominal.to_bits();
+    let fits = |x: f32| {
+        x.is_normal()
+            && x > 0.0
+            && (x as f64) * (RAPIER_DT_S as f64) <= outer
+            && 16.0 * (velocity_only_small_step_impulse_limit_v1(x) as f64) <= outer
+    };
+    if fits(nominal) {
+        Some([word, word])
+    } else if fits(f32::from_bits(word - 1)) {
+        Some([word, word - 1])
+    } else {
+        None
+    }
+}
+
+fn force_pairs(compiled: &CompiledQuadruped) -> Vec<[u32; 2]> {
+    let motors = &compiled.morphology.morphology_spec.actuators;
+    assert_eq!(motors.len(), 8);
+    let pairs: Vec<_> = motors
+        .iter()
+        .enumerate()
+        .map(|(i, motor)| {
+            assert_eq!(motor.actuator_id, compiled.morphology.ordered_actuator_ids[i]);
+            inward_cap(motor.maximum_impulse_nms).unwrap()
+        })
+        .collect();
+    // These are checks of two frozen projections, never the source of a command.
+    let expected: [[u32; 2]; 8] = match compiled.morphology_id.as_str() {
+        "qsdk_r05_generated_s169" => [
+            [1087237311, 1087237311],
+            [1084783586, 1084783586],
+            [1087237311, 1087237311],
+            [1084783586, 1084783586],
+            [1087928742, 1087928741],
+            [1085349302, 1085349301],
+            [1087928742, 1087928741],
+            [1085349302, 1085349301],
+        ],
+        "route_shape_b" => [
+            [1086198906, 1086198906],
+            [1083933982, 1083933981],
+            [1086198906, 1086198906],
+            [1083933982, 1083933981],
+            [1088967147, 1088967146],
+            [1086198906, 1086198906],
+            [1088967147, 1088967146],
+            [1086198906, 1086198906],
+        ],
+        _ => panic!("Unexposed force projection"),
+    };
+    assert_eq!(pairs.as_slice(), expected.as_slice());
+    pairs
+}
+
+fn install_inward(robot: &mut HostRobot, compiled: &CompiledQuadruped, pairs: &[[u32; 2]]) {
+    assert_eq!(pairs.len(), 8);
+    for (key, &[old, new]) in compiled.morphology.ordered_actuator_ids.iter().zip(pairs) {
+        let joint = robot.joints[&robot.actuator_joints[key]];
+        let link = robot.world.impulse_joints.get_mut(joint, true).unwrap();
+        let hinge = link.data.as_revolute_mut().unwrap();
+        let motor = hinge.motor().unwrap();
+        assert_eq!(motor.max_force.to_bits(), old);
+        assert_eq!(motor.target_vel.to_bits(), 0);
+        assert_eq!(robot.actuator_maximum_force[key].to_bits(), old);
+        let force = f32::from_bits(new);
+        hinge.set_motor_max_force(force);
+        assert_eq!(hinge.motor().unwrap().max_force.to_bits(), new);
+        *robot.actuator_maximum_force.get_mut(key).unwrap() = force;
+    }
+}
+
+fn retryable(error: i32, attempt: usize, spent: Duration) -> bool {
+    matches!(error, 5 | 32 | 33)
+        && attempt < 6
+        && spent + Duration::from_millis(1 << attempt) < Duration::from_secs(30)
+}
+
+fn receive(
+    path: &std::path::Path,
+    start: Instant,
+    mut open: impl FnMut(&std::path::Path) -> std::io::Result<std::fs::File>,
+) -> (Vec<u8>, Vec<i32>) {
+    use std::io::Read;
+    let snapshot = || {
+        let m = path.metadata().unwrap();
+        (m.len(), m.modified().unwrap(), m.created().unwrap())
+    };
+    let stable = snapshot();
+    assert!((1..=1_048_576).contains(&stable.0));
+    let mut errors = vec![];
+    loop {
+        assert!(start.elapsed() < Duration::from_secs(30));
+        assert!(!path.parent().unwrap().join("abort.txt").exists());
+        let mut file = match open(path) {
+            Ok(file) => file,
+            Err(error) => {
+                let code = error.raw_os_error().unwrap_or(-1);
+                let index = errors.len();
+                println!("LOCO_REPLY_OPEN {index} {code}");
+                assert!(retryable(code, index, start.elapsed()));
+                errors.push(code);
+                std::thread::sleep(Duration::from_millis(1 << index));
+                assert_eq!(snapshot(), stable);
+                continue;
+            }
+        };
+        let mut bytes = Vec::new();
+        file.read_to_end(&mut bytes).unwrap();
+        assert_eq!(bytes.len() as u64, stable.0);
+        assert_eq!(stable, snapshot());
+        assert!(start.elapsed() < Duration::from_secs(30));
+        return (bytes, errors);
+    }
 }
 
 #[test]
@@ -130,9 +253,33 @@ fn feedback_checks() {
         };
         assert!(approved(&raw, &bad, "test", 1, &caps).is_none());
     }
+    let _ = force_pairs(&compiled);
+    assert_eq!(inward_cap(RAPIER_DT_S as f64), Some([1.0f32.to_bits(); 2]));
+    for cap in [0.0, -1.0, f64::INFINITY, f64::NAN, 1e-22, 1e11] {
+        assert!(inward_cap(cap).is_none());
+    }
+    let first = Instant::now();
+    for code in [5, 32, 33] {
+        assert!(retryable(code, 0, first.elapsed()));
+    }
+    assert!(!retryable(2, 0, first.elapsed()));
+    assert!(!retryable(5, 6, first.elapsed()));
+    assert!(!retryable(32, 0, Duration::from_secs(30)));
+    // Exercise the real read after an injected sharing refusal. No world is opened.
+    let path = PathBuf::from(std::env::var("LOCO_ROUTE_INPUT").unwrap());
+    let mut inject = true;
+    let (payload, errors) = receive(&path, first, |p| {
+        if std::mem::take(&mut inject) {
+            Err(std::io::Error::from_raw_os_error(32))
+        } else {
+            std::fs::File::open(p)
+        }
+    });
+    assert_eq!(errors, vec![32]);
+    assert_eq!(format!("{:x}", Sha256::digest(payload)), std::env::var("LOCO_ROUTE_SHA256").unwrap());
     println!(
         "LOCO_ROUTE_CHECK {}",
-        json!({"body":compiled.morphology_id,"controls":28,"worlds":0})
+        json!({"body":compiled.morphology_id,"controls":44,"worlds":0})
     );
 }
 
@@ -172,8 +319,10 @@ fn exchange(
     last: &Value,
     caps: &[f64],
     steps: u64,
+    digest: &mut String,
 ) -> Option<[f32; 8]> {
     state["previous_update"] = last.clone();
+    state["consumed_reply_sha256"] = json!(digest.as_str());
     let offer = json!({"attempt":raw["attempt_id"],"cell_id":raw["cell_id"],"snapshot":state});
     let bytes = serde_json::to_vec(&offer).unwrap();
     let stamp = format!("{:x}", Sha256::digest(&bytes));
@@ -194,7 +343,17 @@ fn exchange(
         assert!(start.elapsed() < Duration::from_secs(30) && !folder.join("abort.txt").exists());
         std::thread::sleep(Duration::from_micros(500));
     }
-    let msg: Value = serde_json::from_slice(&std::fs::read(reply).unwrap()).unwrap();
+    let (bytes, errors) = receive(&reply, start, |path| std::fs::File::open(path));
+    if !errors.is_empty() {
+        let failures: Vec<_> = errors.iter().enumerate()
+            .map(|(i, code)| json!({"attempt":i, "os_error":code})).collect();
+        let info = json!({"failures":failures,"file":reply.file_name().unwrap().to_str().unwrap()});
+        let mut trace = std::fs::File::create_new(reply.with_extension("access.json")).unwrap();
+        writeln!(trace, "{info}").unwrap();
+    }
+    *digest = format!("{:x}", Sha256::digest(&bytes));
+    let msg: Value = serde_json::from_slice(&bytes).unwrap();
+    assert!(start.elapsed() < Duration::from_secs(30) && !folder.join("abort.txt").exists());
     Some(approved(raw, &msg, &stamp, tick, caps).expect("Rejected resolved velocity reply"))
 }
 
@@ -225,6 +384,9 @@ fn feedback_walk() {
     let mut marker = std::fs::File::create_new(directory.join("world-claimed.txt")).unwrap();
     std::io::Write::write_all(&mut marker, compiled.morphology_id.as_bytes()).unwrap();
     let mut robot = build_bw19v_velocity_only_v4_robot(&compiled).unwrap();
+    let pairs = force_pairs(&compiled);
+    install_inward(&mut robot, &compiled, &pairs);
+    let mut digest = String::new();
     let origin = robot.torso_position();
     for &handle in robot.bodies.values() {
         robot.world.bodies[handle].set_linvel(Vector::new(0.0, 0.0, -0.001), true);
@@ -240,7 +402,7 @@ fn feedback_walk() {
             .unwrap();
         state["stability"] = json!(stability);
         state["kinematics"] = json!(kine);
-        if let Some(ctrl) = exchange(&directory, &raw, step, state, &previous, &limits, steps) {
+        if let Some(ctrl) = exchange(&directory, &raw, step, state, &previous, &limits, steps, &mut digest) {
             previous = advance(&mut robot, &compiled, ctrl);
         }
     }
@@ -250,7 +412,7 @@ fn feedback_walk() {
          "engine":"rapier_parry","name":compiled.morphology_id,"clock_bits":robot.world.integration_parameters.dt.to_bits(),
          "iterations":robot.world.integration_parameters.num_solver_iterations,
          "gravity":[robot.world.gravity.x,robot.world.gravity.y,robot.world.gravity.z],
-         "descriptor_sha256":compiled.descriptor_sha256,"worlds":1,"native_steps":robot.solver_step_count,
+         "force_projection":pairs,"descriptor_sha256":compiled.descriptor_sha256,"worlds":1,"native_steps":robot.solver_step_count,
          "cell_id":raw["cell_id"],"contact_stage":"active_pairs_after_pipeline"
         })
     );

@@ -166,8 +166,16 @@ def inputs(plan, rev, role, attempt):
     broken = j(verified(P("."), plan["interruption"]))
     original = j(verified(P("."), broken["plan"]))
     assert broken["source_commit"] == plan["source_parent_commit"]
-    assert original["source_parent_commit"] == plan["delivery_commit"]
-    assert broken["status"] == "full_feedback_interrupted_three_invalid_nine_unstarted"
+    assert original["delivery_commit"] == plan["delivery_commit"]
+    assert broken["status"] == "full_feedback_interrupted_one_observed_three_invalid_eight_unstarted"
+    assert broken["scores"]["counts"]["access_logs"] == 6 and broken["scores"]["counts"]["replies"] == 5013
+    inward = j(verified(P("."), plan["force_result"]))
+    assert inward["source_commit"] == plan["source_parent_commit"]
+    assert inward["assessment"]["counts"]["reduced"] == 8 and inward["assessment"]["counts"]["proposed_excesses"] == 0
+    assert plan["force_policy"] == "inward_both_products_v1"
+    assert plan["reply_policy"] == "complete_count_consumption_digest_v1"
+    fixture = E / "sdk2-feedback-walk-v2" / "motion-godot_jolt_0_baseline"
+    assert {key: h(fixture / key) for key in ("ask_0692.json", "reply_0692.json")} == plan["transport_plan"]["fixture"]
     assert all(original[k] == plan[k] for k in ("eligibility", "delivery_result", "initial_result", "controller_sha256"))
     prior = j(verified(P("."), previous["contract"]))
     assert previous["all_six_verified"] and previous["owner"]["success"]
@@ -190,7 +198,7 @@ def inputs(plan, rev, role, attempt):
         and plan["frequency"] == 120
         and plan["worlds_per_role"] == 12
     )
-    assert plan["gate_only_controls"] == dict(mujoco=20, rapier_parry=28, godot_jolt=29)
+    assert plan["gate_only_controls"] == dict(mujoco=20, rapier_parry=44, godot_jolt=39)
     assert plan["profiles"] == ["baseline", "joint_population_27"] and plan["seed"] == 1061250
     assert plan["eligibility"] == j(D / "creature_breadth_v1.json")["selection"]
     packets = {}
@@ -205,7 +213,7 @@ def inputs(plan, rev, role, attempt):
                 seed=1061250,
                 controller_sha256=h(image),
                 input_only_controls=8,
-                feedback_schema="locolemotion_feedback_session_v2",
+                feedback_schema="locolemotion_feedback_session_v3",
                 frequency=120,
                 decisions=33 if role else 1440,
             )
@@ -218,7 +226,7 @@ def inspect_feedback(name):
     assert P(name).name == name
     d = E / name
     assert d.resolve().parent == E.resolve()
-    f = D / "creature_feedback_v2.json"
+    f = D / "creature_feedback_v3.json"
     plan = j(f)
     r = j(d / "receipt.json")
     start = j(d / "declaration.json")
@@ -226,7 +234,7 @@ def inspect_feedback(name):
     route = r["route"]
     rev = subprocess.check_output(["git", "rev-parse", "HEAD"]).decode().strip()
     if live:
-        s = j(D / "creature_comparison_component_v9.json")
+        s = j(D / "creature_comparison_component_v10.json")
         assert verified(P("."), s["feedback"]) == f and name == plan["route" if route else "id"]
     else:
         assert route and name.startswith(plan["id"] + "-gate-") and rev == plan["source_parent_commit"]
@@ -330,7 +338,7 @@ def inspect_feedback(name):
     ids = list(packets)
     assert (
         r["safety_controls"] == {k: n for k, _, n in plan["gates"]}
-        and sum(r["safety_controls"].values()) == 261
+        and sum(r["safety_controls"].values()) == 279
     )
     for k, _, count in plan["gates"]:
         verify_tests(d / (k + "-gate"), count)
@@ -426,9 +434,14 @@ def inspect_feedback(name):
         if status == "invalid":
             assert not r["ok"] and k in r["errors"] and k not in r["observations"]
             stopped.add(p["host"])
+            import re
+
+            ordered = sorted(item.name for item in where.iterdir() if item.is_file())
             out["invalid"][k] = dict(
-                asked=len(list(where.glob("ask_*.json"))),
-                answered=len(list(where.glob("reply_*.json"))),
+                sidecars=[item for item in ordered if item.endswith(".access.json")],
+                pending=[item for item in ordered if item.endswith(".writing")],
+                asked=sum(bool(re.fullmatch(r"ask_[0-9]{4}\.json", item)) for item in ordered),
+                answered=sum(bool(re.fullmatch(r"reply_[0-9]{4}\.json", item)) for item in ordered),
                 cleanup=pin(where / "cleanup.json", d),
                 stdout=pin(where / "stdout.log", d),
                 stderr=pin(where / "stderr.log", d),

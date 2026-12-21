@@ -8,7 +8,8 @@ import math
 from creature_batch import require
 from creature_command_observation import assess_one, ground, quaternion, match64, HOSTS, bits
 from creature_command_packet import encode
-from creature_feedback_session import feedback, read_request, reply_bytes, speed_envelope, check_speeds
+from creature_feedback_files import audit_names
+from creature_feedback_session import check_consumption, feedback, read_request, reply_bytes, speed_envelope, check_speeds
 
 
 def observe(m, views):
@@ -110,20 +111,15 @@ def recorded(folder, p):
     """Read every request and its corresponding full transaction in order."""
     n = p["decisions"]
     logs = (folder / "control.jsonl").read_bytes()
-    require(
-        logs.endswith(b"\n")
-        and len(logs.splitlines()) == n
-        and len(list(folder.glob("ask_*.json"))) == n + 1
-        and len(list(folder.glob("reply_*.json"))) == n
-        and not list(folder.glob("*.writing"))
-        and not (folder / "abort.txt").exists(),
-        "Feedback count or abort",
-    )
+    require(logs.endswith(b"\n") and len(logs.splitlines()) == n, "Feedback row count")
+    audit_names([x.name for x in folder.iterdir()], lambda name: (folder / name).read_bytes(), n, p["host"])
+    receipt = ""
     inputs = []
     controls = []
     for k, line in enumerate([*logs.splitlines(), None]):
         raw = (folder / f"ask_{k:04d}.json").read_bytes()
         s = read_request(raw, p, k)
+        check_consumption(s, receipt)
         inputs.append(s)
         state, stab, kin = feedback(p, s)
         if k < n:
@@ -146,6 +142,7 @@ def recorded(folder, p):
                 and reply["words"] == list(map(bits, reply["targets"])),
                 "Observed reply binding",
             )
+            receipt = hashlib.sha256(reply_bytes(p, reply)).hexdigest()
             check_speeds(p, reply, k)
             controls.append(record)
     return inputs, controls

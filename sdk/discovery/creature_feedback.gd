@@ -8,8 +8,139 @@ var exchange := ""
 var tick_index := 0
 
 
+var consumed_reply_sha256 := ""
+
+
+func _open_reply(path: String, _index: int) -> Dictionary:
+	var handle := FileAccess.open(path, FileAccess.READ)
+	if handle == null:
+		var reason := FileAccess.get_open_error()
+		if reason == ERR_FILE_NO_PERMISSION:
+			return {"retry":"file_no_permission"}
+		if reason == ERR_FILE_ALREADY_IN_USE:
+			return {"retry":"file_in_use"}
+		if reason == ERR_FILE_CANT_OPEN or reason == ERR_CANT_OPEN:
+			return {"retry":"open_refused"}
+		return {"refused":int(reason)}
+	var size := handle.get_length()
+	if size <= 0 or size > 1048576:
+		handle.close()
+		return {}
+	var data := handle.get_buffer(size)
+	var clean := (data.size() == size and handle.get_length() == size and handle.get_error() == OK)
+	handle.close()
+	if not clean:
+		return {}
+	var text := data.get_string_from_utf8()
+	if text.to_utf8_buffer() != data:
+		return {}
+	return {"text":text}
+
+
+func _reply_frame(path: String, deadline: int, opener: Callable) -> Dictionary:
+	var faults := []
+	var start := FileAccess.get_modified_time(path)
+	for attempt in range(7):
+		if Time.get_ticks_msec() >= deadline or not FileAccess.file_exists(path):
+			return {}
+		if FileAccess.file_exists(path.get_base_dir().path_join("abort.txt")):
+			return {}
+		var frame: Dictionary = opener.call(path, attempt)
+		if frame.has("retry"):
+			print("LOCO_REPLY_OPEN ", attempt, " ", frame["retry"])
+			faults.append({"attempt":attempt, "open_error":frame["retry"]})
+			var delay := 1 << attempt
+			if attempt == 6 or Time.get_ticks_msec() + delay >= deadline:
+				return {}
+			OS.delay_msec(delay)
+			continue
+		if not frame.has("text") or Time.get_ticks_msec() >= deadline:
+			return {}
+		if FileAccess.get_modified_time(path) != start or not FileAccess.file_exists(path):
+			return {}
+		# Parse exactly one complete, successfully opened frame. A bad payload
+		# is a refusal, even if an otherwise valid file appears later.
+		var parser := JSON.new()
+		var raw: String = frame["text"]
+		if parser.parse(raw) != OK:
+			return {}
+		var answer := Wire.decode(parser.data)
+		if not answer["ok"] or not answer["value"] is Dictionary:
+			return {}
+		return {"digest":raw.sha256_text(), "message":answer["value"], "failures":faults}
+	return {}
+
+
+func _write_faults(response: String, failures: Array) -> bool:
+	if failures.is_empty():
+		return true
+	var path := response.get_basename() + ".access.json"
+	if FileAccess.file_exists(path):
+		return false
+	var stream := FileAccess.open(path, FileAccess.WRITE)
+	if stream == null:
+		return false
+	var line := JSON.stringify({"file":response.get_file(), "failures":failures}) + "\n"
+	stream.store_string(line)
+	stream.flush()
+	var complete := stream.get_error() == OK and stream.get_length() == line.to_utf8_buffer().size()
+	stream.close()
+	return complete
+
+
+func _replay_checks() -> bool:
+	# Zero-world read of the archived reply, including an injected sharing
+	# refusal through the same bounded open path. No archived file is changed.
+	var path := OS.get_environment("LOCO_REPLY_FIXTURE")
+	var expected := "0f2e3e7affae420e672b8ee5bf045c6ddda9e88768fc90b0f8b768956818c185"
+	var request := "437adc38708c0f30694df71dd6a364fc88dcc211279c2468b63d449fc2f1505d"
+	if path.is_empty() or FileAccess.get_sha256(path) != expected:
+		return false
+	var deadline := Time.get_ticks_msec() + 30000
+	var stored := _reply_frame(path, deadline, _open_reply)
+	if stored.get("digest") != expected or not stored["failures"].is_empty():
+		return false
+	var recorded: Dictionary = stored["message"]
+	if recorded.get("attempt") != "sdk2-feedback-walk-v2" or recorded.get("cell_id") != "godot_jolt_0_baseline":
+		return false
+	if recorded.get("sha256") != request or recorded.get("tick") != 692 or recorded.get("engine") != "godot_jolt":
+		return false
+	# Verify the exact legacy packet separately from the active request.
+	if _reply_ok(recorded, 692, request):
+		return false
+	var mapped := recorded.duplicate(true)
+	mapped["attempt"] = packet["attempt_id"]
+	mapped["cell_id"] = packet["cell_id"]
+	if not _reply_ok(mapped, 692, request):
+		return false
+	var transient := func(file: String, attempt: int) -> Dictionary:
+		if attempt == 0:
+			return {"retry":"file_in_use"}
+		return _open_reply(file, attempt)
+	var retried := _reply_frame(path, deadline, transient)
+	if retried.get("digest") != expected or retried["failures"] != [{"attempt":0, "open_error":"file_in_use"}]:
+		return false
+	var persistent := func(_file: String, _attempt: int) -> Dictionary:
+		return {"retry":"file_no_permission"}
+	if not _reply_frame(path, deadline, persistent).is_empty():
+		return false
+	if not _reply_frame(path, Time.get_ticks_msec() - 1, _open_reply).is_empty():
+		return false
+	var counts := [0]
+	var malformed := func(file: String, attempt: int) -> Dictionary:
+		counts[0] += 1
+		if attempt == 0:
+			return {"text":"{"}
+		return _open_reply(file, attempt)
+	if not _reply_frame(path, deadline, malformed).is_empty() or counts[0] != 1:
+		return false
+	var fatal := func(_file: String, _attempt: int) -> Dictionary:
+		return {"refused":ERR_FILE_NOT_FOUND}
+	return _reply_frame(path, deadline, fatal).is_empty() and FileAccess.get_sha256(path) == expected
+
+
 func _setup_ok(doc: Dictionary) -> bool:
-	return (doc["feedback_schema"] == "locolemotion_feedback_session_v2"
+	return (doc["feedback_schema"] == "locolemotion_feedback_session_v3"
 		and (doc["decisions"] == 33 or doc["decisions"] == 1440) and doc["arm"] in ["baseline", "joint_population_27"]
 		and doc["frequency"] == 120 and doc["input_only_controls"] == 8)
 
@@ -137,6 +268,7 @@ func _exchange(snapshot: Dictionary) -> Dictionary:
 	var output := FileAccess.open(file + ".writing", FileAccess.WRITE)
 	if output == null:
 		return {}
+	snapshot["consumed_reply_sha256"] = consumed_reply_sha256
 	var item := {"attempt":packet["attempt_id"], "cell_id":packet["cell_id"], "snapshot":snapshot}
 	output.store_string(Transport.stringify(item))
 	output.close()
@@ -150,12 +282,15 @@ func _exchange(snapshot: Dictionary) -> Dictionary:
 		if Time.get_ticks_msec() > stop or FileAccess.file_exists(exchange.path_join("abort.txt")):
 			return {}
 		OS.delay_usec(500)
-	var parsed := Wire.decode(JSON.parse_string(FileAccess.get_file_as_string(response)))
-	if not parsed["ok"] or not parsed["value"] is Dictionary:
+	var frame := _reply_frame(response, stop, _open_reply)
+	if frame.is_empty() or not _write_faults(response, frame["failures"]):
 		return {}
-	if not _reply_ok(parsed["value"], tick_index, FileAccess.get_sha256(file)):
+	if not _reply_ok(frame["message"], tick_index, FileAccess.get_sha256(file)):
 		return {}
-	return parsed["value"]
+	if Time.get_ticks_msec() >= stop or FileAccess.file_exists(exchange.path_join("abort.txt")):
+		return {}
+	consumed_reply_sha256 = frame["digest"]
+	return frame["message"]
 
 
 func _initialize() -> void:
@@ -182,10 +317,10 @@ func _initialize() -> void:
 		quit(3)
 		return
 	if packet["validate_only"]:
-		if not _tests(packet) or not _feedback_tests():
+		if not _tests(packet) or not _feedback_tests() or not _replay_checks():
 			quit(4)
 			return
-		print("LOCO_ROUTE_CHECK ", Transport.stringify({"body":packet["name"],"controls":29,"worlds":0}))
+		print("LOCO_ROUTE_CHECK ", Transport.stringify({"body":packet["name"],"controls":39,"worlds":0}))
 		quit(0)
 		return
 	var leaf := OS.get_environment("LOCO_ROUTE_LEAF")

@@ -301,6 +301,24 @@ stopped before scoring. Two hosts checked setup speed after it changed.
 The cause of one request read failure remains unknown. Do not count
 an unstarted or invalid case as a walking loss.
 
+The [tenth component](../sdk/discovery/creature_comparison_component_v10.json)
+follows the [drive timing result](../sdk/discovery/creature_drive_delay_result_v1.json)
+and [onset comparison](../sdk/discovery/creature_drive_onset_result_v1.json).
+All seven timing gains disappeared when measured from actual drive.
+No single-joint pulse added a walking pair. The negative rear right
+knee delayed tilt failure on the targeted starts. Keep the weakened
+body 19 regression. The [second feedback trial](../sdk/discovery/creature_feedback_result_v2.json)
+lost three starts to transport or validation, missed a motor limit in
+one and left eight unstarted.
+
+[Prepared loading](../sdk/discovery/creature_loaded_repeat_native_result_v1.json)
+gained short windows at 1.45 rad. Braking gained clean windows near
+inversion but lost two outward stands at 2.10 rad. Preserve this veto.
+Use side-specific support, host delivery, rear knee timing and fresh
+twelve-second loading tests next. The [context check](../sdk/discovery/creature_provider_continuity_result_v1.json)
+covers saved requests and responses only. No learned selection,
+memory benefit or interchangeability claim follows.
+
 The [ninth component](../sdk/discovery/creature_comparison_component_v9.json)
 keeps the equal-cost search evidence and the earlier route failures.
 Shift the drive onset on eight exposed programs. Test actual delivery

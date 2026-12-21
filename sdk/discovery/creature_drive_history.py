@@ -6,7 +6,6 @@ from pathlib import Path
 import sys
 
 from creature_batch import bridge, require
-import creature_drive_delay as study
 import creature_drive_permit as permit
 from creature_point_history import encode, equal, read, repeats, replay
 
@@ -18,7 +17,7 @@ def store(path, value):
 
 def indices(slot, count):
     require(
-        type(slot) is int and slot in (0, 1) and type(count) is int and count in (13, 72),
+        type(slot) is int and slot in (0, 1) and type(count) is int and count in (13, 72, 17, 104),
         "Unregistered replay partition",
     )
     return list(range(slot, count, 2))
@@ -69,6 +68,7 @@ def ordered(packets, specs, claim):
 def reduce_all(folder, claim, specs, records):
     root = folder / "episodes"
     route = claim["route"]
+    study = permit.select(claim["attempt_id"])
     require(
         equal(specs, study.schedule(route)) and len(records) == len(specs) == claim["world_limit"],
         "Changed replay schedule",
@@ -108,7 +108,7 @@ def reduce_all(folder, claim, specs, records):
         physical_acceptance_authority=False,
         release_authority=False,
     )
-    permit.check_result(result, route)
+    permit.check_result(result, route, study)
     return result
 
 
@@ -136,7 +136,7 @@ def run(home, attempt, image, role):
         and permit.sha(image) == claim["core_sha256"],
         "Unexpected replay identity",
     )
-    specs = study.schedule(claim["route"])
+    specs = permit.select(attempt).schedule(claim["route"])
     core = bridge.LocomotionCore(image)
     root = home / "episodes"
     if role == "reader-serial":

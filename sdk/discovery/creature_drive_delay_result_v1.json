@@ -1,0 +1,3585 @@
+{
+  "schema_version": "locolemotion_creature_drive_delay_result_v1",
+  "date": "2026-12-20",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "mujoco_cpu",
+    "authority_mode": "development_discovery",
+    "question_class": "finite decision"
+  },
+  "component": {
+    "path": "sdk/discovery/creature_comparison_component_v9.json",
+    "sha256": "ba7101d6fb9f7a95a21bd8117331b8799104bb3c2b59ecc8d8ac52c858eaf5d6",
+    "byte_length": 415436
+  },
+  "source_commit": "4072969a60e3a8ead01b840627eaa83593605587",
+  "plan": {
+    "path": "sdk/discovery/creature_drive_delay_v1.json",
+    "sha256": "b3f8b78d637e0682a420b3700079618794b0a43f30b5191770c42276b878e439",
+    "byte_length": 390715
+  },
+  "question": "Does changing the windup to drive transition preserve assigned-side rotation through the old reversal? Can the same program beat its unchanged timing and every fresh reference without losing safety or standing?",
+  "limits": "Exposed finite CPU MuJoCo starts at 0.05 rad from inversion. One body can contribute multiple programs. A held threshold during additional windup does not establish that entering drive preserves rotation. Parallel timing on the route compares reader calls, excluding containment and publication outside their clocks.",
+  "retained_in": "SporeSpore_Evidence",
+  "status": "completed_finite_development_comparison",
+  "budget": "One pilot on exposed body 2 with the nominal program in both timings and both signs through all 480 decisions, a shifted start at 98 percent of the first upper joint limit for 18 decisions and a shifted upright release diagnostic for 18 decisions, five references for 18 decisions each and two fresh repeats of the shifted nominal pilot covering both signs. These 13 pilot starts require 3006 decisions. Then 32 full comparison starts plus 40 fresh reference starts at 480 decisions, 120 Hz and five solves per decision. The main comparison gives 64 simulated seconds to each timing, 160 to controls. Every native start has a fresh claim, setup and full capture. Count gates, pilot, worker, both readers, bytes and setup separately.",
+  "all_owners": {
+    "route": {
+      "evidence": {
+        "archive_relative_path": "sdk2-drive-delay-route-v1",
+        "source_commit": "4072969a60e3a8ead01b840627eaa83593605587",
+        "route": true,
+        "live": true,
+        "complete": true,
+        "owner_receipt": {
+          "path": "receipt.json",
+          "sha256": "ee76ad5a03624e45414abc83facaa59edceb4d3404bd60e3ceed565e15e6fe3b",
+          "byte_length": 1183120
+        },
+        "identity": {
+          "path": "declaration.json",
+          "sha256": "5caf71f7e93e32b3ba2d75d0de49dfbd31a9a43a3231c9a7d139ed52dcb4895f",
+          "byte_length": 880678
+        },
+        "plan": {
+          "path": "sdk/discovery/creature_drive_delay_v1.json",
+          "sha256": "b3f8b78d637e0682a420b3700079618794b0a43f30b5191770c42276b878e439",
+          "byte_length": 390715
+        },
+        "claimed": [
+          "delay_2_0_delayed_again_n_inverted",
+          "delay_2_0_delayed_again_p_inverted",
+          "delay_2_0_delayed_n_inverted",
+          "delay_2_0_delayed_p_inverted",
+          "delay_2_0_delayed_p_upright",
+          "delay_2_0_original_n_inverted",
+          "delay_2_0_original_p_inverted",
+          "delay_2_1_delayed_n_upper",
+          "delay_2_incumbent_p_inverted",
+          "delay_2_inward_n_inverted",
+          "delay_2_response_unchanged_p_inverted",
+          "delay_2_side_timed_n_inverted",
+          "delay_2_zero_velocity_brake_p_inverted"
+        ],
+        "finished": [
+          "delay_2_0_delayed_again_n_inverted",
+          "delay_2_0_delayed_again_p_inverted",
+          "delay_2_0_delayed_n_inverted",
+          "delay_2_0_delayed_p_inverted",
+          "delay_2_0_delayed_p_upright",
+          "delay_2_0_original_n_inverted",
+          "delay_2_0_original_p_inverted",
+          "delay_2_1_delayed_n_upper",
+          "delay_2_incumbent_p_inverted",
+          "delay_2_inward_n_inverted",
+          "delay_2_response_unchanged_p_inverted",
+          "delay_2_side_timed_n_inverted",
+          "delay_2_zero_velocity_brake_p_inverted"
+        ],
+        "artifact_bytes": 462687280,
+        "inventory": 2890,
+        "wall_s": 286.32799999999406,
+        "wall_by_stage_s": {
+          "measurement-gate": 0.4069999999992433,
+          "quadruped-gate": 1.875,
+          "portable-gate": 11.031999999999243,
+          "host-batch-gate": 26.17199999999866,
+          "graph-execution-gate": 7.561999999998079,
+          "repertoire-gate": 8.31300000000192,
+          "corpus-gate": 3.2819999999992433,
+          "retrieval-gate": 4.75,
+          "motor-task-gate": 1.8280000000013388,
+          "motor-route-gate": 8.81199999999808,
+          "motor-batch-gate": 4.936999999998079,
+          "cpu-motor-gate": 3.735000000000582,
+          "provider-gate": 0.6569999999992433,
+          "containment-gate": 0.5630000000019209,
+          "lifecycle-gate": 3.75,
+          "controller-gate": 4.030999999995402,
+          "creature-native-gate": 5.139999999999418,
+          "righting-gate": 17.781000000002678,
+          "sequence-gate": 46.15699999999924,
+          "trajectory-gate": 4.030999999995402,
+          "contact-reactions-gate": 2.9210000000020955,
+          "coupled-gate": 0.7030000000013388,
+          "mechanics-gate": 1.014999999999418,
+          "coupled-check-gate": 0.3600000000005821,
+          "actuator-response-gate": 0.6569999999992433,
+          "probe-gate": 2.625,
+          "search-gate": 2.063000000001921,
+          "braking-gate": 4.687999999994645,
+          "constraints-gate": 1.1560000000026776,
+          "restoring-gate": 2.375,
+          "selector-gate": 2.125,
+          "point-search-gate": 2.0160000000032596,
+          "point-ledger-gate": 1.8130000000019209,
+          "storage-gate": 0.6569999999992433,
+          "drive-timing-gate": 3.0780000000013388,
+          "probe": 4.639999999999418,
+          "native": 24.702999999994063,
+          "reader": 53.96800000000076
+        },
+        "world_build_count": 0,
+        "solver_steps": 0,
+        "training_data_authority": false,
+        "physical_acceptance_authority": false,
+        "release_authority": false,
+        "cleanup_jobs": 40,
+        "gate": {
+          "path": "gate-receipt.json",
+          "sha256": "f819287f1a608c0c1b85cf793dd3c5bc2ef6e462fb9a191ee48fc66da444e08f",
+          "byte_length": 472919
+        },
+        "preflight": {
+          "profiles": 90,
+          "anchors": 50,
+          "synthetic_sha256": "e2e3cf9704f9831501a71b32c13c27530903ae7bd78e38c7464373eef56aaed6",
+          "worlds": 0,
+          "solver_steps": 0,
+          "timings": 85,
+          "timing_sha256": "1c58d406cf3ae5168932e806d958dbebd9c6da710f0b3ea76d1adbf02b3b7768"
+        },
+        "tests": 466,
+        "replay": {
+          "serial_agreement": true,
+          "wall_s": {
+            "reader-part-0": 17.125,
+            "reader-part-1": 16.92199999999866,
+            "reader-serial": 33.67200000000594
+          },
+          "parts": [
+            [
+              0,
+              2,
+              4,
+              6,
+              8,
+              10,
+              12
+            ],
+            [
+              1,
+              3,
+              5,
+              7,
+              9,
+              11
+            ]
+          ],
+          "parallel_s": 20.2809999999954
+        },
+        "worlds": 13,
+        "controls": 3006,
+        "steps": 15030,
+        "coverage": {
+          "complete": true,
+          "counts": {
+            "zero_velocity_brake": 1,
+            "side_timed": 1,
+            "response_unchanged": 1,
+            "inward": 1,
+            "incumbent": 1,
+            "upright": 1,
+            "withdrawal": 1,
+            "1": 3,
+            "feedback": 6,
+            "-1": 3
+          }
+        },
+        "comparison": null,
+        "timing": [
+          {
+            "index": 0,
+            "sign": -1,
+            "original": {
+              "windup": 1,
+              "drive": 461,
+              "catch": 841,
+              "withdraw": 1186,
+              "neutral": 1461,
+              "brake": 1681,
+              "stand": 1801
+            },
+            "delayed": {
+              "windup": 1,
+              "drive": 521,
+              "catch": 841,
+              "withdraw": 1186,
+              "neutral": 1461,
+              "brake": 1681,
+              "stand": 1801
+            },
+            "first_difference": {
+              "command": 461,
+              "speed": 461,
+              "pose": 461,
+              "force": 461,
+              "load": 461,
+              "prepared": 462,
+              "contacts": 462
+            },
+            "delivered": true,
+            "observations": [
+              {
+                "first": null,
+                "returned": null,
+                "peak_at": 465,
+                "peak_angle": 4.854759055641429,
+                "peak_sign": 1,
+                "final_sign": -1,
+                "retained": false,
+                "samples_above": 0,
+                "at_end": 0.8439624416756178,
+                "loaded_at_entry": [
+                  1,
+                  5,
+                  9
+                ],
+                "loaded_at_end": [
+                  1
+                ],
+                "torso_loaded": 60,
+                "any_foot": 16,
+                "assigned_impulse_nms": -0.02103572425570078
+              },
+              {
+                "first": null,
+                "returned": null,
+                "peak_at": 523,
+                "peak_angle": 5.162597986528452,
+                "peak_sign": 1,
+                "final_sign": -1,
+                "retained": false,
+                "samples_above": 0,
+                "at_end": 5.157009542635252,
+                "loaded_at_entry": [
+                  1,
+                  5,
+                  9
+                ],
+                "loaded_at_end": [
+                  1,
+                  5,
+                  9
+                ],
+                "torso_loaded": 60,
+                "any_foot": 60,
+                "assigned_impulse_nms": -0.0021960771318182484
+              }
+            ],
+            "lost_shift_solves": null
+          },
+          {
+            "index": 0,
+            "sign": 1,
+            "original": {
+              "windup": 1,
+              "drive": 461,
+              "catch": 841,
+              "withdraw": 1186,
+              "neutral": 1461,
+              "brake": 1681,
+              "stand": 1801
+            },
+            "delayed": {
+              "windup": 1,
+              "drive": 521,
+              "catch": 841,
+              "withdraw": 1186,
+              "neutral": 1461,
+              "brake": 1681,
+              "stand": 1801
+            },
+            "first_difference": {
+              "command": 461,
+              "speed": 461,
+              "pose": 461,
+              "force": 461,
+              "load": 461,
+              "prepared": 462,
+              "contacts": 462
+            },
+            "delivered": true,
+            "observations": [
+              {
+                "first": null,
+                "returned": null,
+                "peak_at": 465,
+                "peak_angle": 4.854759055641429,
+                "peak_sign": 1,
+                "final_sign": -1,
+                "retained": false,
+                "samples_above": 0,
+                "at_end": 0.8439624416756178,
+                "loaded_at_entry": [
+                  1,
+                  3,
+                  7
+                ],
+                "loaded_at_end": [
+                  1
+                ],
+                "torso_loaded": 60,
+                "any_foot": 16,
+                "assigned_impulse_nms": -0.021035724255700855
+              },
+              {
+                "first": null,
+                "returned": null,
+                "peak_at": 523,
+                "peak_angle": 5.162597986528452,
+                "peak_sign": 1,
+                "final_sign": -1,
+                "retained": false,
+                "samples_above": 0,
+                "at_end": 5.157009542635252,
+                "loaded_at_entry": [
+                  1,
+                  3,
+                  7
+                ],
+                "loaded_at_end": [
+                  1,
+                  3,
+                  7
+                ],
+                "torso_loaded": 60,
+                "any_foot": 60,
+                "assigned_impulse_nms": -0.0021960771318182645
+              }
+            ],
+            "lost_shift_solves": null
+          }
+        ],
+        "repeat_pairs": 2,
+        "crossings": 0,
+        "eligible": 0,
+        "nonconvergence": 0,
+        "claim": {
+          "path": "consumed.json",
+          "sha256": "54f0e41086ef60040a5f78d425c19649dd8dfafa54522686a63ef641fcab4919",
+          "byte_length": 826
+        },
+        "route_binding": null,
+        "reader": {
+          "path": "reader/result.json",
+          "sha256": "e9a71e4f964165a17e11907adf40c8018c30b9f4c683b54d37565a190adf0add",
+          "byte_length": 33765
+        },
+        "reader_sha256": "e9a71e4f964165a17e11907adf40c8018c30b9f4c683b54d37565a190adf0add"
+      },
+      "reconstruction": {
+        "archive_relative_path": "sdk2-drive-delay-route-v1-verification-d296e43f6a92475da400e8eb0647e854",
+        "receipt": {
+          "path": "receipt.json",
+          "sha256": "2966a946143f1c823c892a230133d0a92c1568a8988750dd8173f3cde95695eb",
+          "byte_length": 1081
+        },
+        "stdout": {
+          "byte_length": 6260,
+          "path": "stdout.log",
+          "sha256": "49b3c73ca92324e0e0ab56ebf4e95656d3e0666fb1656b6d434b2cad3b956307"
+        },
+        "stderr": {
+          "byte_length": 0,
+          "path": "stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "invocation": {
+          "byte_length": 12655,
+          "path": "invocation.json",
+          "sha256": "91100e7b5355fb44dec84e2143fefad56ede2c54a2cb7d42af178357cf0cc50d"
+        },
+        "wall_s": 6.636303899998893,
+        "source_commit": "4072969a60e3a8ead01b840627eaa83593605587"
+      },
+      "cost": {
+        "owner_wall_s": 286.32799999999406,
+        "wall_by_stage_s": {
+          "measurement-gate": 0.4069999999992433,
+          "quadruped-gate": 1.875,
+          "portable-gate": 11.031999999999243,
+          "host-batch-gate": 26.17199999999866,
+          "graph-execution-gate": 7.561999999998079,
+          "repertoire-gate": 8.31300000000192,
+          "corpus-gate": 3.2819999999992433,
+          "retrieval-gate": 4.75,
+          "motor-task-gate": 1.8280000000013388,
+          "motor-route-gate": 8.81199999999808,
+          "motor-batch-gate": 4.936999999998079,
+          "cpu-motor-gate": 3.735000000000582,
+          "provider-gate": 0.6569999999992433,
+          "containment-gate": 0.5630000000019209,
+          "lifecycle-gate": 3.75,
+          "controller-gate": 4.030999999995402,
+          "creature-native-gate": 5.139999999999418,
+          "righting-gate": 17.781000000002678,
+          "sequence-gate": 46.15699999999924,
+          "trajectory-gate": 4.030999999995402,
+          "contact-reactions-gate": 2.9210000000020955,
+          "coupled-gate": 0.7030000000013388,
+          "mechanics-gate": 1.014999999999418,
+          "coupled-check-gate": 0.3600000000005821,
+          "actuator-response-gate": 0.6569999999992433,
+          "probe-gate": 2.625,
+          "search-gate": 2.063000000001921,
+          "braking-gate": 4.687999999994645,
+          "constraints-gate": 1.1560000000026776,
+          "restoring-gate": 2.375,
+          "selector-gate": 2.125,
+          "point-search-gate": 2.0160000000032596,
+          "point-ledger-gate": 1.8130000000019209,
+          "storage-gate": 0.6569999999992433,
+          "drive-timing-gate": 3.0780000000013388,
+          "probe": 4.639999999999418,
+          "native": 24.702999999994063,
+          "reader": 53.96800000000076
+        },
+        "additional_reader_s": 6.636303899998893,
+        "inventoried_bytes": 462687280,
+        "includes_containment": true,
+        "simulated_s": 25.05,
+        "simulated_s_per_owner_s": 0.08748707775697982
+      }
+    },
+    "main": {
+      "evidence": {
+        "archive_relative_path": "sdk2-drive-delay-v1",
+        "source_commit": "4072969a60e3a8ead01b840627eaa83593605587",
+        "route": false,
+        "live": true,
+        "complete": true,
+        "owner_receipt": {
+          "path": "receipt.json",
+          "sha256": "b5d4cdf8dd90bc53c964f888aae84565a92dc7bfb9de89aaf98047a1bb0161ee",
+          "byte_length": 1272100
+        },
+        "identity": {
+          "path": "declaration.json",
+          "sha256": "0e4ef12a07fac1d4131020e1ae039c3f8bced9caec4ccd3d9782a5f55f662799",
+          "byte_length": 880994
+        },
+        "plan": {
+          "path": "sdk/discovery/creature_drive_delay_v1.json",
+          "sha256": "b3f8b78d637e0682a420b3700079618794b0a43f30b5191770c42276b878e439",
+          "byte_length": 390715
+        },
+        "claimed": [
+          "delay_0_0_delayed_n_inverted",
+          "delay_0_0_delayed_p_inverted",
+          "delay_0_0_original_n_inverted",
+          "delay_0_0_original_p_inverted",
+          "delay_0_incumbent_n_inverted",
+          "delay_0_incumbent_p_inverted",
+          "delay_0_inward_n_inverted",
+          "delay_0_inward_p_inverted",
+          "delay_0_response_unchanged_n_inverted",
+          "delay_0_response_unchanged_p_inverted",
+          "delay_0_side_timed_n_inverted",
+          "delay_0_side_timed_p_inverted",
+          "delay_0_zero_velocity_brake_n_inverted",
+          "delay_0_zero_velocity_brake_p_inverted",
+          "delay_1_1_delayed_n_inverted",
+          "delay_1_1_delayed_p_inverted",
+          "delay_1_1_original_n_inverted",
+          "delay_1_1_original_p_inverted",
+          "delay_1_2_delayed_n_inverted",
+          "delay_1_2_delayed_p_inverted",
+          "delay_1_2_original_n_inverted",
+          "delay_1_2_original_p_inverted",
+          "delay_1_incumbent_n_inverted",
+          "delay_1_incumbent_p_inverted",
+          "delay_1_inward_n_inverted",
+          "delay_1_inward_p_inverted",
+          "delay_1_response_unchanged_n_inverted",
+          "delay_1_response_unchanged_p_inverted",
+          "delay_1_side_timed_n_inverted",
+          "delay_1_side_timed_p_inverted",
+          "delay_1_zero_velocity_brake_n_inverted",
+          "delay_1_zero_velocity_brake_p_inverted",
+          "delay_3_3_delayed_n_inverted",
+          "delay_3_3_delayed_p_inverted",
+          "delay_3_3_original_n_inverted",
+          "delay_3_3_original_p_inverted",
+          "delay_3_incumbent_n_inverted",
+          "delay_3_incumbent_p_inverted",
+          "delay_3_inward_n_inverted",
+          "delay_3_inward_p_inverted",
+          "delay_3_response_unchanged_n_inverted",
+          "delay_3_response_unchanged_p_inverted",
+          "delay_3_side_timed_n_inverted",
+          "delay_3_side_timed_p_inverted",
+          "delay_3_zero_velocity_brake_n_inverted",
+          "delay_3_zero_velocity_brake_p_inverted",
+          "delay_6_4_delayed_n_inverted",
+          "delay_6_4_delayed_p_inverted",
+          "delay_6_4_original_n_inverted",
+          "delay_6_4_original_p_inverted",
+          "delay_6_5_delayed_n_inverted",
+          "delay_6_5_delayed_p_inverted",
+          "delay_6_5_original_n_inverted",
+          "delay_6_5_original_p_inverted",
+          "delay_6_6_delayed_n_inverted",
+          "delay_6_6_delayed_p_inverted",
+          "delay_6_6_original_n_inverted",
+          "delay_6_6_original_p_inverted",
+          "delay_6_7_delayed_n_inverted",
+          "delay_6_7_delayed_p_inverted",
+          "delay_6_7_original_n_inverted",
+          "delay_6_7_original_p_inverted",
+          "delay_6_incumbent_n_inverted",
+          "delay_6_incumbent_p_inverted",
+          "delay_6_inward_n_inverted",
+          "delay_6_inward_p_inverted",
+          "delay_6_response_unchanged_n_inverted",
+          "delay_6_response_unchanged_p_inverted",
+          "delay_6_side_timed_n_inverted",
+          "delay_6_side_timed_p_inverted",
+          "delay_6_zero_velocity_brake_n_inverted",
+          "delay_6_zero_velocity_brake_p_inverted"
+        ],
+        "finished": [
+          "delay_0_0_delayed_n_inverted",
+          "delay_0_0_delayed_p_inverted",
+          "delay_0_0_original_n_inverted",
+          "delay_0_0_original_p_inverted",
+          "delay_0_incumbent_n_inverted",
+          "delay_0_incumbent_p_inverted",
+          "delay_0_inward_n_inverted",
+          "delay_0_inward_p_inverted",
+          "delay_0_response_unchanged_n_inverted",
+          "delay_0_response_unchanged_p_inverted",
+          "delay_0_side_timed_n_inverted",
+          "delay_0_side_timed_p_inverted",
+          "delay_0_zero_velocity_brake_n_inverted",
+          "delay_0_zero_velocity_brake_p_inverted",
+          "delay_1_1_delayed_n_inverted",
+          "delay_1_1_delayed_p_inverted",
+          "delay_1_1_original_n_inverted",
+          "delay_1_1_original_p_inverted",
+          "delay_1_2_delayed_n_inverted",
+          "delay_1_2_delayed_p_inverted",
+          "delay_1_2_original_n_inverted",
+          "delay_1_2_original_p_inverted",
+          "delay_1_incumbent_n_inverted",
+          "delay_1_incumbent_p_inverted",
+          "delay_1_inward_n_inverted",
+          "delay_1_inward_p_inverted",
+          "delay_1_response_unchanged_n_inverted",
+          "delay_1_response_unchanged_p_inverted",
+          "delay_1_side_timed_n_inverted",
+          "delay_1_side_timed_p_inverted",
+          "delay_1_zero_velocity_brake_n_inverted",
+          "delay_1_zero_velocity_brake_p_inverted",
+          "delay_3_3_delayed_n_inverted",
+          "delay_3_3_delayed_p_inverted",
+          "delay_3_3_original_n_inverted",
+          "delay_3_3_original_p_inverted",
+          "delay_3_incumbent_n_inverted",
+          "delay_3_incumbent_p_inverted",
+          "delay_3_inward_n_inverted",
+          "delay_3_inward_p_inverted",
+          "delay_3_response_unchanged_n_inverted",
+          "delay_3_response_unchanged_p_inverted",
+          "delay_3_side_timed_n_inverted",
+          "delay_3_side_timed_p_inverted",
+          "delay_3_zero_velocity_brake_n_inverted",
+          "delay_3_zero_velocity_brake_p_inverted",
+          "delay_6_4_delayed_n_inverted",
+          "delay_6_4_delayed_p_inverted",
+          "delay_6_4_original_n_inverted",
+          "delay_6_4_original_p_inverted",
+          "delay_6_5_delayed_n_inverted",
+          "delay_6_5_delayed_p_inverted",
+          "delay_6_5_original_n_inverted",
+          "delay_6_5_original_p_inverted",
+          "delay_6_6_delayed_n_inverted",
+          "delay_6_6_delayed_p_inverted",
+          "delay_6_6_original_n_inverted",
+          "delay_6_6_original_p_inverted",
+          "delay_6_7_delayed_n_inverted",
+          "delay_6_7_delayed_p_inverted",
+          "delay_6_7_original_n_inverted",
+          "delay_6_7_original_p_inverted",
+          "delay_6_incumbent_n_inverted",
+          "delay_6_incumbent_p_inverted",
+          "delay_6_inward_n_inverted",
+          "delay_6_inward_p_inverted",
+          "delay_6_response_unchanged_n_inverted",
+          "delay_6_response_unchanged_p_inverted",
+          "delay_6_side_timed_n_inverted",
+          "delay_6_side_timed_p_inverted",
+          "delay_6_zero_velocity_brake_n_inverted",
+          "delay_6_zero_velocity_brake_p_inverted"
+        ],
+        "artifact_bytes": 2052059636,
+        "inventory": 3356,
+        "wall_s": 663.8130000000019,
+        "wall_by_stage_s": {
+          "measurement-gate": 0.35899999999674037,
+          "quadruped-gate": 1.6719999999986612,
+          "portable-gate": 9.875,
+          "host-batch-gate": 25.01600000000326,
+          "graph-execution-gate": 8.360000000000582,
+          "repertoire-gate": 10.593999999997322,
+          "corpus-gate": 4.235000000000582,
+          "retrieval-gate": 6.14100000000326,
+          "motor-task-gate": 2.3289999999979045,
+          "motor-route-gate": 9.328000000001339,
+          "motor-batch-gate": 5.75,
+          "cpu-motor-gate": 3.7819999999992433,
+          "provider-gate": 0.6710000000020955,
+          "containment-gate": 0.5159999999959837,
+          "lifecycle-gate": 3.625,
+          "controller-gate": 4.546999999998661,
+          "creature-native-gate": 5.64100000000326,
+          "righting-gate": 19.93699999999808,
+          "sequence-gate": 51.07800000000134,
+          "trajectory-gate": 4.0310000000026776,
+          "contact-reactions-gate": 3.375,
+          "coupled-gate": 0.7649999999994179,
+          "mechanics-gate": 1.125,
+          "coupled-check-gate": 0.4219999999986612,
+          "actuator-response-gate": 0.8280000000013388,
+          "probe-gate": 3.0310000000026776,
+          "search-gate": 2.2660000000032596,
+          "braking-gate": 4.985000000000582,
+          "constraints-gate": 1.2189999999973224,
+          "restoring-gate": 2.5469999999986612,
+          "selector-gate": 2.0310000000026776,
+          "point-search-gate": 1.9689999999973224,
+          "point-ledger-gate": 1.764999999999418,
+          "storage-gate": 0.6719999999986612,
+          "drive-timing-gate": 3.0310000000026776,
+          "probe": 5.203000000001339,
+          "native": 257.20299999999406,
+          "reader": 173.5309999999954
+        },
+        "world_build_count": 0,
+        "solver_steps": 0,
+        "training_data_authority": false,
+        "physical_acceptance_authority": false,
+        "release_authority": false,
+        "cleanup_jobs": 39,
+        "gate": {
+          "path": "gate-receipt.json",
+          "sha256": "e6c593f5e52402d3e342e210e288eeac17a067fb152899c21aa08c116391b93f",
+          "byte_length": 473252
+        },
+        "preflight": {
+          "profiles": 90,
+          "anchors": 50,
+          "synthetic_sha256": "e2e3cf9704f9831501a71b32c13c27530903ae7bd78e38c7464373eef56aaed6",
+          "worlds": 0,
+          "solver_steps": 0,
+          "timings": 85,
+          "timing_sha256": "1c58d406cf3ae5168932e806d958dbebd9c6da710f0b3ea76d1adbf02b3b7768"
+        },
+        "tests": 466,
+        "replay": {
+          "serial_agreement": null,
+          "wall_s": {
+            "reader-part-0": 163.18699999999808,
+            "reader-part-1": 164.46899999999732
+          },
+          "parts": [
+            [
+              0,
+              2,
+              4,
+              6,
+              8,
+              10,
+              12,
+              14,
+              16,
+              18,
+              20,
+              22,
+              24,
+              26,
+              28,
+              30,
+              32,
+              34,
+              36,
+              38,
+              40,
+              42,
+              44,
+              46,
+              48,
+              50,
+              52,
+              54,
+              56,
+              58,
+              60,
+              62,
+              64,
+              66,
+              68,
+              70
+            ],
+            [
+              1,
+              3,
+              5,
+              7,
+              9,
+              11,
+              13,
+              15,
+              17,
+              19,
+              21,
+              23,
+              25,
+              27,
+              29,
+              31,
+              33,
+              35,
+              37,
+              39,
+              41,
+              43,
+              45,
+              47,
+              49,
+              51,
+              53,
+              55,
+              57,
+              59,
+              61,
+              63,
+              65,
+              67,
+              69,
+              71
+            ]
+          ],
+          "parallel_s": 173.5309999999954
+        },
+        "worlds": 72,
+        "controls": 34560,
+        "steps": 172800,
+        "coverage": null,
+        "comparison": {
+          "comparisons": [
+            {
+              "index": 0,
+              "body": 0,
+              "phase": "drive",
+              "delivered": true,
+              "old_pair": false,
+              "delayed_pair": true,
+              "retention_delta": 1,
+              "original": {
+                "margins": [
+                  [
+                    5.7296425841401994,
+                    5.7296425841401994
+                  ],
+                  [
+                    -2.8275720228309087,
+                    -2.8275720239074875
+                  ],
+                  [
+                    -2.8275720228309087,
+                    -2.8275720239074875
+                  ],
+                  [
+                    2.0977948059878626,
+                    -8.816022443233061
+                  ],
+                  [
+                    5.729647470778634,
+                    5.72896950847164
+                  ],
+                  [
+                    -0.5150245310828367,
+                    -0.5150245310828367
+                  ]
+                ],
+                "terminal_pair": false,
+                "clean": true,
+                "reference_clean": true,
+                "eligibility_loss": false,
+                "prior_lead_loss": false,
+                "rotation_lead": false
+              },
+              "delayed": {
+                "margins": [
+                  [
+                    6.244667115223036,
+                    6.244667115223036
+                  ],
+                  [
+                    -2.312547491748072,
+                    -2.3125474928246508
+                  ],
+                  [
+                    -2.312547491748072,
+                    -2.3125474928246508
+                  ],
+                  [
+                    2.6128193370706994,
+                    -8.300997912150224
+                  ],
+                  [
+                    6.2446720018614705,
+                    6.243994039554477
+                  ],
+                  [
+                    0.5150245310828367,
+                    0.5150245310828367
+                  ]
+                ],
+                "terminal_pair": false,
+                "clean": true,
+                "reference_clean": true,
+                "eligibility_loss": false,
+                "prior_lead_loss": false,
+                "rotation_lead": false
+              }
+            },
+            {
+              "index": 1,
+              "body": 1,
+              "phase": "drive",
+              "delivered": true,
+              "old_pair": false,
+              "delayed_pair": true,
+              "retention_delta": 1,
+              "original": {
+                "margins": [
+                  [
+                    9.438157289166705,
+                    9.438157289166705
+                  ],
+                  [
+                    -1.8999468181911805,
+                    -1.89993449455498
+                  ],
+                  [
+                    -1.8999468181911805,
+                    -1.89993449455498
+                  ],
+                  [
+                    -2.9129931063547403,
+                    1.84218101606357
+                  ],
+                  [
+                    9.438065607674954,
+                    9.438157289166705
+                  ],
+                  [
+                    -0.3965844267691132,
+                    -0.3965844267691132
+                  ]
+                ],
+                "terminal_pair": false,
+                "clean": true,
+                "reference_clean": true,
+                "eligibility_loss": false,
+                "prior_lead_loss": false,
+                "rotation_lead": false
+              },
+              "delayed": {
+                "margins": [
+                  [
+                    9.834741715935818,
+                    9.834741715935818
+                  ],
+                  [
+                    -1.5033623914220673,
+                    -1.5033500677858669
+                  ],
+                  [
+                    -1.5033623914220673,
+                    -1.5033500677858669
+                  ],
+                  [
+                    -2.516408679585627,
+                    2.2387654428326833
+                  ],
+                  [
+                    9.834650034444067,
+                    9.834741715935818
+                  ],
+                  [
+                    0.3965844267691132,
+                    0.3965844267691132
+                  ]
+                ],
+                "terminal_pair": false,
+                "clean": true,
+                "reference_clean": true,
+                "eligibility_loss": false,
+                "prior_lead_loss": false,
+                "rotation_lead": false
+              }
+            },
+            {
+              "index": 2,
+              "body": 1,
+              "phase": "drive",
+              "delivered": true,
+              "old_pair": false,
+              "delayed_pair": true,
+              "retention_delta": 1,
+              "original": {
+                "margins": [
+                  [
+                    9.743926804995505,
+                    9.743926804995388
+                  ],
+                  [
+                    -1.5941773023623806,
+                    -1.5941649787262975
+                  ],
+                  [
+                    -1.5941773023623806,
+                    -1.5941649787262975
+                  ],
+                  [
+                    -2.6072235905259404,
+                    2.1479505318922527
+                  ],
+                  [
+                    9.743835123503754,
+                    9.743926804995388
+                  ],
+                  [
+                    -0.2507815101510573,
+                    -0.25078151015106087
+                  ]
+                ],
+                "terminal_pair": false,
+                "clean": true,
+                "reference_clean": true,
+                "eligibility_loss": false,
+                "prior_lead_loss": false,
+                "rotation_lead": false
+              },
+              "delayed": {
+                "margins": [
+                  [
+                    9.994708315146562,
+                    9.994708315146449
+                  ],
+                  [
+                    -1.3433957922113233,
+                    -1.3433834685752366
+                  ],
+                  [
+                    -1.3433957922113233,
+                    -1.3433834685752366
+                  ],
+                  [
+                    -2.356442080374883,
+                    2.3987320420433136
+                  ],
+                  [
+                    9.994616633654811,
+                    9.994708315146449
+                  ],
+                  [
+                    0.2507815101510573,
+                    0.25078151015106087
+                  ]
+                ],
+                "terminal_pair": false,
+                "clean": true,
+                "reference_clean": true,
+                "eligibility_loss": false,
+                "prior_lead_loss": false,
+                "rotation_lead": false
+              }
+            },
+            {
+              "index": 3,
+              "body": 3,
+              "phase": "drive",
+              "delivered": true,
+              "old_pair": false,
+              "delayed_pair": true,
+              "retention_delta": 1,
+              "original": {
+                "margins": [
+                  [
+                    6.3437258392203155,
+                    6.3437258392203155
+                  ],
+                  [
+                    -1.4049524842440189,
+                    -1.4048508255857914
+                  ],
+                  [
+                    -1.4049524842440189,
+                    -1.4048508255857914
+                  ],
+                  [
+                    1.6664862528599764,
+                    0.8505332408572102
+                  ],
+                  [
+                    6.341374205688685,
+                    6.343739702592002
+                  ],
+                  [
+                    -0.24466672224918895,
+                    -0.24466672224918895
+                  ]
+                ],
+                "terminal_pair": false,
+                "clean": true,
+                "reference_clean": true,
+                "eligibility_loss": false,
+                "prior_lead_loss": false,
+                "rotation_lead": false
+              },
+              "delayed": {
+                "margins": [
+                  [
+                    6.5883925614695045,
+                    6.5883925614695045
+                  ],
+                  [
+                    -1.16028576199483,
+                    -1.1601841033366025
+                  ],
+                  [
+                    -1.16028576199483,
+                    -1.1601841033366025
+                  ],
+                  [
+                    1.9111529751091654,
+                    1.095199963106399
+                  ],
+                  [
+                    6.586040927937874,
+                    6.588406424841191
+                  ],
+                  [
+                    0.24466672224918895,
+                    0.24466672224918895
+                  ]
+                ],
+                "terminal_pair": false,
+                "clean": true,
+                "reference_clean": true,
+                "eligibility_loss": false,
+                "prior_lead_loss": false,
+                "rotation_lead": false
+              }
+            },
+            {
+              "index": 4,
+              "body": 6,
+              "phase": "drive",
+              "delivered": true,
+              "old_pair": false,
+              "delayed_pair": true,
+              "retention_delta": 1,
+              "original": {
+                "margins": [
+                  [
+                    8.680315891906123,
+                    8.680315891906123
+                  ],
+                  [
+                    -2.916131048058663,
+                    -2.9164071089274852
+                  ],
+                  [
+                    -2.916131048058663,
+                    -2.9164071089274852
+                  ],
+                  [
+                    -9.876474080403177,
+                    -9.541567732099857
+                  ],
+                  [
+                    8.678475872991942,
+                    8.679485087434447
+                  ],
+                  [
+                    -0.5719303723071061,
+                    -0.5719303723071061
+                  ]
+                ],
+                "terminal_pair": false,
+                "clean": true,
+                "reference_clean": true,
+                "eligibility_loss": false,
+                "prior_lead_loss": false,
+                "rotation_lead": false
+              },
+              "delayed": {
+                "margins": [
+                  [
+                    9.252246264213229,
+                    9.252246264213229
+                  ],
+                  [
+                    -2.3442006757515568,
+                    -2.344476736620379
+                  ],
+                  [
+                    -2.3442006757515568,
+                    -2.344476736620379
+                  ],
+                  [
+                    -9.304543708096071,
+                    -8.96963735979275
+                  ],
+                  [
+                    9.250406245299049,
+                    9.251415459741555
+                  ],
+                  [
+                    0.5719303723071061,
+                    0.5719303723071061
+                  ]
+                ],
+                "terminal_pair": false,
+                "clean": true,
+                "reference_clean": true,
+                "eligibility_loss": false,
+                "prior_lead_loss": false,
+                "rotation_lead": false
+              }
+            },
+            {
+              "index": 5,
+              "body": 6,
+              "phase": "drive",
+              "delivered": true,
+              "old_pair": false,
+              "delayed_pair": true,
+              "retention_delta": 1,
+              "original": {
+                "margins": [
+                  [
+                    9.497746991551006,
+                    9.497746991551006
+                  ],
+                  [
+                    -2.0986999484137794,
+                    -2.0989760092826018
+                  ],
+                  [
+                    -2.0986999484137794,
+                    -2.0989760092826018
+                  ],
+                  [
+                    -9.059042980758294,
+                    -8.724136632454973
+                  ],
+                  [
+                    9.495906972636826,
+                    9.496916187079332
+                  ],
+                  [
+                    -0.24201129070010907,
+                    -0.24201129070010907
+                  ]
+                ],
+                "terminal_pair": false,
+                "clean": true,
+                "reference_clean": true,
+                "eligibility_loss": false,
+                "prior_lead_loss": false,
+                "rotation_lead": false
+              },
+              "delayed": {
+                "margins": [
+                  [
+                    9.739758282251115,
+                    9.739758282251115
+                  ],
+                  [
+                    -1.8566886577136703,
+                    -1.8569647185824927
+                  ],
+                  [
+                    -1.8566886577136703,
+                    -1.8569647185824927
+                  ],
+                  [
+                    -8.817031690058185,
+                    -8.482125341754864
+                  ],
+                  [
+                    9.737918263336935,
+                    9.738927477779441
+                  ],
+                  [
+                    0.24201129070010907,
+                    0.24201129070010907
+                  ]
+                ],
+                "terminal_pair": false,
+                "clean": true,
+                "reference_clean": true,
+                "eligibility_loss": false,
+                "prior_lead_loss": false,
+                "rotation_lead": false
+              }
+            },
+            {
+              "index": 6,
+              "body": 6,
+              "phase": "drive",
+              "delivered": true,
+              "old_pair": false,
+              "delayed_pair": true,
+              "retention_delta": 1,
+              "original": {
+                "margins": [
+                  [
+                    9.832178429145173,
+                    9.832178429145173
+                  ],
+                  [
+                    -1.764268510819612,
+                    -1.7645445716884343
+                  ],
+                  [
+                    -1.764268510819612,
+                    -1.7645445716884343
+                  ],
+                  [
+                    -8.724611543164126,
+                    -8.389705194860806
+                  ],
+                  [
+                    9.830338410230993,
+                    9.831347624673498
+                  ],
+                  [
+                    -0.2847545391620656,
+                    -0.2847545391620656
+                  ]
+                ],
+                "terminal_pair": false,
+                "clean": true,
+                "reference_clean": true,
+                "eligibility_loss": false,
+                "prior_lead_loss": false,
+                "rotation_lead": false
+              },
+              "delayed": {
+                "margins": [
+                  [
+                    10.116932968307239,
+                    10.116932968307239
+                  ],
+                  [
+                    -1.4795139716575463,
+                    -1.4797900325263686
+                  ],
+                  [
+                    -1.4795139716575463,
+                    -1.4797900325263686
+                  ],
+                  [
+                    -8.43985700400206,
+                    -8.10495065569874
+                  ],
+                  [
+                    10.115092949393059,
+                    10.116102163835563
+                  ],
+                  [
+                    0.2847545391620656,
+                    0.2847545391620656
+                  ]
+                ],
+                "terminal_pair": false,
+                "clean": true,
+                "reference_clean": true,
+                "eligibility_loss": false,
+                "prior_lead_loss": false,
+                "rotation_lead": false
+              }
+            },
+            {
+              "index": 7,
+              "body": 6,
+              "phase": "catch",
+              "delivered": true,
+              "old_pair": false,
+              "delayed_pair": false,
+              "retention_delta": 0,
+              "original": {
+                "margins": [
+                  [
+                    6.0958176339403085,
+                    6.0958176339403085
+                  ],
+                  [
+                    -5.500629306024477,
+                    -5.500905366893299
+                  ],
+                  [
+                    -5.500629306024477,
+                    -5.500905366893299
+                  ],
+                  [
+                    -12.460972338368991,
+                    -12.12606599006567
+                  ],
+                  [
+                    6.0939776150261284,
+                    6.094986829468634
+                  ],
+                  [
+                    0.43367579572471726,
+                    0.43367579572471726
+                  ]
+                ],
+                "terminal_pair": false,
+                "clean": true,
+                "reference_clean": true,
+                "eligibility_loss": false,
+                "prior_lead_loss": false,
+                "rotation_lead": false
+              },
+              "delayed": {
+                "margins": [
+                  [
+                    5.662141838215591,
+                    5.662141838215591
+                  ],
+                  [
+                    -5.934305101749194,
+                    -5.9345811626180165
+                  ],
+                  [
+                    -5.934305101749194,
+                    -5.9345811626180165
+                  ],
+                  [
+                    -12.894648134093709,
+                    -12.559741785790388
+                  ],
+                  [
+                    5.660301819301411,
+                    5.6613110337439165
+                  ],
+                  [
+                    -0.43367579572471726,
+                    -0.43367579572471726
+                  ]
+                ],
+                "terminal_pair": false,
+                "clean": true,
+                "reference_clean": true,
+                "eligibility_loss": false,
+                "prior_lead_loss": false,
+                "rotation_lead": false
+              }
+            }
+          ],
+          "gains": [
+            0,
+            1,
+            3,
+            6
+          ],
+          "losses": [],
+          "preserved": true,
+          "timing_priority": true,
+          "requires_confirmation": {
+            "original": [],
+            "delayed": []
+          },
+          "training_data_authority": false,
+          "physical_acceptance_authority": false,
+          "release_authority": false
+        },
+        "timing": [
+          {
+            "index": 0,
+            "sign": -1,
+            "original": {
+              "windup": 1,
+              "drive": 421,
+              "catch": 821,
+              "withdraw": 1206,
+              "neutral": 1481,
+              "brake": 1681,
+              "stand": 1801
+            },
+            "delayed": {
+              "windup": 1,
+              "drive": 481,
+              "catch": 821,
+              "withdraw": 1206,
+              "neutral": 1481,
+              "brake": 1681,
+              "stand": 1801
+            },
+            "first_difference": {
+              "command": 421,
+              "speed": 421,
+              "pose": 421,
+              "force": 421,
+              "load": 421,
+              "prepared": 422,
+              "contacts": 422
+            },
+            "delivered": true,
+            "observations": [
+              {
+                "first": 385,
+                "returned": 450,
+                "peak_at": 429,
+                "peak_angle": 8.59443155979402,
+                "peak_sign": 1,
+                "final_sign": 1,
+                "retained": false,
+                "samples_above": 29,
+                "at_end": 3.1344117953480755,
+                "loaded_at_entry": [
+                  1,
+                  5,
+                  9
+                ],
+                "loaded_at_end": [
+                  1
+                ],
+                "torso_loaded": 60,
+                "any_foot": 15,
+                "assigned_impulse_nms": -0.21293186802653433
+              },
+              {
+                "first": 385,
+                "returned": 513,
+                "peak_at": 485,
+                "peak_angle": 9.109456090876856,
+                "peak_sign": 1,
+                "final_sign": 1,
+                "retained": true,
+                "samples_above": 60,
+                "at_end": 9.092181072640052,
+                "loaded_at_entry": [
+                  1,
+                  5,
+                  9
+                ],
+                "loaded_at_end": [
+                  1,
+                  5,
+                  9
+                ],
+                "torso_loaded": 60,
+                "any_foot": 60,
+                "assigned_impulse_nms": -0.006258985340918197
+              }
+            ],
+            "lost_shift_solves": 63
+          },
+          {
+            "index": 0,
+            "sign": 1,
+            "original": {
+              "windup": 1,
+              "drive": 421,
+              "catch": 821,
+              "withdraw": 1206,
+              "neutral": 1481,
+              "brake": 1681,
+              "stand": 1801
+            },
+            "delayed": {
+              "windup": 1,
+              "drive": 481,
+              "catch": 821,
+              "withdraw": 1206,
+              "neutral": 1481,
+              "brake": 1681,
+              "stand": 1801
+            },
+            "first_difference": {
+              "command": 421,
+              "speed": 421,
+              "pose": 421,
+              "force": 421,
+              "load": 421,
+              "prepared": 422,
+              "contacts": 422
+            },
+            "delivered": true,
+            "observations": [
+              {
+                "first": 385,
+                "returned": 450,
+                "peak_at": 429,
+                "peak_angle": 8.59443155979402,
+                "peak_sign": 1,
+                "final_sign": 1,
+                "retained": false,
+                "samples_above": 29,
+                "at_end": 3.1344117953480755,
+                "loaded_at_entry": [
+                  1,
+                  3,
+                  7
+                ],
+                "loaded_at_end": [
+                  1
+                ],
+                "torso_loaded": 60,
+                "any_foot": 15,
+                "assigned_impulse_nms": -0.21293186802653435
+              },
+              {
+                "first": 385,
+                "returned": 513,
+                "peak_at": 485,
+                "peak_angle": 9.109456090876856,
+                "peak_sign": 1,
+                "final_sign": 1,
+                "retained": true,
+                "samples_above": 60,
+                "at_end": 9.092181072640052,
+                "loaded_at_entry": [
+                  1,
+                  3,
+                  7
+                ],
+                "loaded_at_end": [
+                  1,
+                  3,
+                  7
+                ],
+                "torso_loaded": 60,
+                "any_foot": 60,
+                "assigned_impulse_nms": -0.006258985340918315
+              }
+            ],
+            "lost_shift_solves": 63
+          },
+          {
+            "index": 1,
+            "sign": -1,
+            "original": {
+              "windup": 1,
+              "drive": 441,
+              "catch": 836,
+              "withdraw": 1161,
+              "neutral": 1471,
+              "brake": 1681,
+              "stand": 1801
+            },
+            "delayed": {
+              "windup": 1,
+              "drive": 501,
+              "catch": 841,
+              "withdraw": 1166,
+              "neutral": 1476,
+              "brake": 1681,
+              "stand": 1801
+            },
+            "first_difference": {
+              "command": 441,
+              "speed": 441,
+              "pose": 441,
+              "force": 441,
+              "load": 441,
+              "prepared": 442,
+              "contacts": 442
+            },
+            "delivered": true,
+            "observations": [
+              {
+                "first": 319,
+                "returned": 497,
+                "peak_at": 449,
+                "peak_angle": 12.302946264820525,
+                "peak_sign": 1,
+                "final_sign": 1,
+                "retained": false,
+                "samples_above": 56,
+                "at_end": 7.05832734096047,
+                "loaded_at_entry": [
+                  1,
+                  5,
+                  9
+                ],
+                "loaded_at_end": [
+                  1
+                ],
+                "torso_loaded": 60,
+                "any_foot": 14,
+                "assigned_impulse_nms": -0.19566902499056413
+              },
+              {
+                "first": 319,
+                "returned": 557,
+                "peak_at": 506,
+                "peak_angle": 12.699530691589638,
+                "peak_sign": 1,
+                "final_sign": 1,
+                "retained": true,
+                "samples_above": 60,
+                "at_end": 12.685304978216573,
+                "loaded_at_entry": [
+                  1,
+                  5,
+                  9
+                ],
+                "loaded_at_end": [
+                  1,
+                  5,
+                  9
+                ],
+                "torso_loaded": 60,
+                "any_foot": 60,
+                "assigned_impulse_nms": -0.006135481755584041
+              }
+            ],
+            "lost_shift_solves": 60
+          },
+          {
+            "index": 1,
+            "sign": 1,
+            "original": {
+              "windup": 1,
+              "drive": 441,
+              "catch": 836,
+              "withdraw": 1161,
+              "neutral": 1471,
+              "brake": 1681,
+              "stand": 1801
+            },
+            "delayed": {
+              "windup": 1,
+              "drive": 501,
+              "catch": 841,
+              "withdraw": 1166,
+              "neutral": 1476,
+              "brake": 1681,
+              "stand": 1801
+            },
+            "first_difference": {
+              "command": 441,
+              "speed": 441,
+              "pose": 441,
+              "force": 441,
+              "load": 441,
+              "prepared": 442,
+              "contacts": 442
+            },
+            "delivered": true,
+            "observations": [
+              {
+                "first": 319,
+                "returned": 497,
+                "peak_at": 449,
+                "peak_angle": 12.302946264820525,
+                "peak_sign": 1,
+                "final_sign": 1,
+                "retained": false,
+                "samples_above": 56,
+                "at_end": 7.05832734096047,
+                "loaded_at_entry": [
+                  1,
+                  3,
+                  7
+                ],
+                "loaded_at_end": [
+                  1
+                ],
+                "torso_loaded": 60,
+                "any_foot": 14,
+                "assigned_impulse_nms": -0.19566902499056402
+              },
+              {
+                "first": 319,
+                "returned": 557,
+                "peak_at": 506,
+                "peak_angle": 12.699530691589638,
+                "peak_sign": 1,
+                "final_sign": 1,
+                "retained": true,
+                "samples_above": 60,
+                "at_end": 12.685304978216573,
+                "loaded_at_entry": [
+                  1,
+                  3,
+                  7
+                ],
+                "loaded_at_end": [
+                  1,
+                  3,
+                  7
+                ],
+                "torso_loaded": 60,
+                "any_foot": 60,
+                "assigned_impulse_nms": -0.006135481755584003
+              }
+            ],
+            "lost_shift_solves": 60
+          },
+          {
+            "index": 2,
+            "sign": -1,
+            "original": {
+              "windup": 1,
+              "drive": 481,
+              "catch": 896,
+              "withdraw": 1261,
+              "neutral": 1566,
+              "brake": 1681,
+              "stand": 1801
+            },
+            "delayed": {
+              "windup": 1,
+              "drive": 541,
+              "catch": 901,
+              "withdraw": 1266,
+              "neutral": 1571,
+              "brake": 1681,
+              "stand": 1801
+            },
+            "first_difference": {
+              "command": 481,
+              "speed": 481,
+              "pose": 481,
+              "force": 481,
+              "load": 481,
+              "prepared": 482,
+              "contacts": 482
+            },
+            "delivered": true,
+            "observations": [
+              {
+                "first": 319,
+                "returned": 537,
+                "peak_at": 486,
+                "peak_angle": 12.608715780649208,
+                "peak_sign": 1,
+                "final_sign": 1,
+                "retained": false,
+                "samples_above": 56,
+                "at_end": 7.0825751770390415,
+                "loaded_at_entry": [
+                  1,
+                  5,
+                  9
+                ],
+                "loaded_at_end": [
+                  1
+                ],
+                "torso_loaded": 60,
+                "any_foot": 12,
+                "assigned_impulse_nms": -0.19081510058839624
+              },
+              {
+                "first": 319,
+                "returned": 598,
+                "peak_at": 545,
+                "peak_angle": 12.859497290800268,
+                "peak_sign": 1,
+                "final_sign": 1,
+                "retained": true,
+                "samples_above": 60,
+                "at_end": 12.848617833176865,
+                "loaded_at_entry": [
+                  1,
+                  5,
+                  9
+                ],
+                "loaded_at_end": [
+                  1,
+                  5,
+                  9
+                ],
+                "torso_loaded": 60,
+                "any_foot": 60,
+                "assigned_impulse_nms": -0.0016477233587979896
+              }
+            ],
+            "lost_shift_solves": 61
+          },
+          {
+            "index": 2,
+            "sign": 1,
+            "original": {
+              "windup": 1,
+              "drive": 481,
+              "catch": 896,
+              "withdraw": 1261,
+              "neutral": 1566,
+              "brake": 1681,
+              "stand": 1801
+            },
+            "delayed": {
+              "windup": 1,
+              "drive": 541,
+              "catch": 901,
+              "withdraw": 1266,
+              "neutral": 1571,
+              "brake": 1681,
+              "stand": 1801
+            },
+            "first_difference": {
+              "command": 481,
+              "speed": 481,
+              "pose": 481,
+              "force": 481,
+              "load": 481,
+              "prepared": 482,
+              "contacts": 482
+            },
+            "delivered": true,
+            "observations": [
+              {
+                "first": 319,
+                "returned": 537,
+                "peak_at": 486,
+                "peak_angle": 12.608715780649325,
+                "peak_sign": 1,
+                "final_sign": 1,
+                "retained": false,
+                "samples_above": 56,
+                "at_end": 7.0825751770392475,
+                "loaded_at_entry": [
+                  1,
+                  3,
+                  7
+                ],
+                "loaded_at_end": [
+                  1
+                ],
+                "torso_loaded": 60,
+                "any_foot": 12,
+                "assigned_impulse_nms": -0.1908151005883959
+              },
+              {
+                "first": 319,
+                "returned": 598,
+                "peak_at": 545,
+                "peak_angle": 12.859497290800382,
+                "peak_sign": 1,
+                "final_sign": 1,
+                "retained": true,
+                "samples_above": 60,
+                "at_end": 12.848617833176979,
+                "loaded_at_entry": [
+                  1,
+                  3,
+                  7
+                ],
+                "loaded_at_end": [
+                  1,
+                  3,
+                  7
+                ],
+                "torso_loaded": 60,
+                "any_foot": 60,
+                "assigned_impulse_nms": -0.0016477233587975685
+              }
+            ],
+            "lost_shift_solves": 61
+          },
+          {
+            "index": 3,
+            "sign": -1,
+            "original": {
+              "windup": 1,
+              "drive": 501,
+              "catch": 896,
+              "withdraw": 1251,
+              "neutral": 1521,
+              "brake": 1681,
+              "stand": 1801
+            },
+            "delayed": {
+              "windup": 1,
+              "drive": 561,
+              "catch": 896,
+              "withdraw": 1251,
+              "neutral": 1521,
+              "brake": 1681,
+              "stand": 1801
+            },
+            "first_difference": {
+              "command": 501,
+              "speed": 501,
+              "pose": 501,
+              "force": 501,
+              "load": 501,
+              "prepared": 502,
+              "contacts": 502
+            },
+            "delivered": true,
+            "observations": [
+              {
+                "first": 385,
+                "returned": 535,
+                "peak_at": 505,
+                "peak_angle": 9.208514814874135,
+                "peak_sign": 1,
+                "final_sign": -1,
+                "retained": false,
+                "samples_above": 34,
+                "at_end": 3.501299009339783,
+                "loaded_at_entry": [
+                  1,
+                  5,
+                  9
+                ],
+                "loaded_at_end": [
+                  1
+                ],
+                "torso_loaded": 60,
+                "any_foot": 13,
+                "assigned_impulse_nms": -0.20656144811343927
+              },
+              {
+                "first": 385,
+                "returned": 596,
+                "peak_at": 565,
+                "peak_angle": 9.453181537123324,
+                "peak_sign": 1,
+                "final_sign": -1,
+                "retained": true,
+                "samples_above": 60,
+                "at_end": 9.44587818973329,
+                "loaded_at_entry": [
+                  1,
+                  5,
+                  9
+                ],
+                "loaded_at_end": [
+                  1,
+                  5,
+                  9
+                ],
+                "torso_loaded": 60,
+                "any_foot": 60,
+                "assigned_impulse_nms": -0.001418823197031621
+              }
+            ],
+            "lost_shift_solves": 61
+          },
+          {
+            "index": 3,
+            "sign": 1,
+            "original": {
+              "windup": 1,
+              "drive": 501,
+              "catch": 896,
+              "withdraw": 1251,
+              "neutral": 1521,
+              "brake": 1681,
+              "stand": 1801
+            },
+            "delayed": {
+              "windup": 1,
+              "drive": 561,
+              "catch": 896,
+              "withdraw": 1251,
+              "neutral": 1521,
+              "brake": 1681,
+              "stand": 1801
+            },
+            "first_difference": {
+              "command": 501,
+              "speed": 501,
+              "pose": 501,
+              "force": 501,
+              "load": 501,
+              "prepared": 502,
+              "contacts": 502
+            },
+            "delivered": true,
+            "observations": [
+              {
+                "first": 385,
+                "returned": 535,
+                "peak_at": 505,
+                "peak_angle": 9.208514814874135,
+                "peak_sign": 1,
+                "final_sign": -1,
+                "retained": false,
+                "samples_above": 34,
+                "at_end": 3.501299009339783,
+                "loaded_at_entry": [
+                  1,
+                  3,
+                  7
+                ],
+                "loaded_at_end": [
+                  1
+                ],
+                "torso_loaded": 60,
+                "any_foot": 13,
+                "assigned_impulse_nms": -0.20656144811343932
+              },
+              {
+                "first": 385,
+                "returned": 596,
+                "peak_at": 565,
+                "peak_angle": 9.453181537123324,
+                "peak_sign": 1,
+                "final_sign": -1,
+                "retained": true,
+                "samples_above": 60,
+                "at_end": 9.44587818973329,
+                "loaded_at_entry": [
+                  1,
+                  3,
+                  7
+                ],
+                "loaded_at_end": [
+                  1,
+                  3,
+                  7
+                ],
+                "torso_loaded": 60,
+                "any_foot": 60,
+                "assigned_impulse_nms": -0.001418823197031629
+              }
+            ],
+            "lost_shift_solves": 61
+          },
+          {
+            "index": 4,
+            "sign": -1,
+            "original": {
+              "windup": 1,
+              "drive": 421,
+              "catch": 766,
+              "withdraw": 1116,
+              "neutral": 1356,
+              "brake": 1681,
+              "stand": 1801
+            },
+            "delayed": {
+              "windup": 1,
+              "drive": 481,
+              "catch": 766,
+              "withdraw": 1116,
+              "neutral": 1356,
+              "brake": 1681,
+              "stand": 1801
+            },
+            "first_difference": {
+              "command": 421,
+              "speed": 421,
+              "pose": 421,
+              "force": 421,
+              "load": 421,
+              "prepared": 422,
+              "contacts": 422
+            },
+            "delivered": true,
+            "observations": [
+              {
+                "first": 326,
+                "returned": 473,
+                "peak_at": 430,
+                "peak_angle": 11.545104867559942,
+                "peak_sign": 1,
+                "final_sign": 1,
+                "retained": false,
+                "samples_above": 52,
+                "at_end": 6.331354584263183,
+                "loaded_at_entry": [
+                  1,
+                  5,
+                  9
+                ],
+                "loaded_at_end": [
+                  1
+                ],
+                "torso_loaded": 60,
+                "any_foot": 14,
+                "assigned_impulse_nms": -0.21082029108049935
+              },
+              {
+                "first": 326,
+                "returned": 535,
+                "peak_at": 486,
+                "peak_angle": 12.117035239867048,
+                "peak_sign": 1,
+                "final_sign": 1,
+                "retained": true,
+                "samples_above": 60,
+                "at_end": 12.101962181200312,
+                "loaded_at_entry": [
+                  1,
+                  5,
+                  9
+                ],
+                "loaded_at_end": [
+                  1,
+                  5,
+                  9
+                ],
+                "torso_loaded": 60,
+                "any_foot": 60,
+                "assigned_impulse_nms": -0.012746629731470522
+              }
+            ],
+            "lost_shift_solves": 62
+          },
+          {
+            "index": 4,
+            "sign": 1,
+            "original": {
+              "windup": 1,
+              "drive": 421,
+              "catch": 766,
+              "withdraw": 1116,
+              "neutral": 1356,
+              "brake": 1681,
+              "stand": 1801
+            },
+            "delayed": {
+              "windup": 1,
+              "drive": 481,
+              "catch": 766,
+              "withdraw": 1116,
+              "neutral": 1356,
+              "brake": 1681,
+              "stand": 1801
+            },
+            "first_difference": {
+              "command": 421,
+              "speed": 421,
+              "pose": 421,
+              "force": 421,
+              "load": 421,
+              "prepared": 422,
+              "contacts": 422
+            },
+            "delivered": true,
+            "observations": [
+              {
+                "first": 326,
+                "returned": 473,
+                "peak_at": 430,
+                "peak_angle": 11.545104867559942,
+                "peak_sign": 1,
+                "final_sign": 1,
+                "retained": false,
+                "samples_above": 52,
+                "at_end": 6.331354584263183,
+                "loaded_at_entry": [
+                  1,
+                  3,
+                  7
+                ],
+                "loaded_at_end": [
+                  1
+                ],
+                "torso_loaded": 60,
+                "any_foot": 14,
+                "assigned_impulse_nms": -0.2108202910804997
+              },
+              {
+                "first": 326,
+                "returned": 535,
+                "peak_at": 486,
+                "peak_angle": 12.117035239867048,
+                "peak_sign": 1,
+                "final_sign": 1,
+                "retained": true,
+                "samples_above": 60,
+                "at_end": 12.101962181200312,
+                "loaded_at_entry": [
+                  1,
+                  3,
+                  7
+                ],
+                "loaded_at_end": [
+                  1,
+                  3,
+                  7
+                ],
+                "torso_loaded": 60,
+                "any_foot": 60,
+                "assigned_impulse_nms": -0.012746629731470817
+              }
+            ],
+            "lost_shift_solves": 62
+          },
+          {
+            "index": 5,
+            "sign": -1,
+            "original": {
+              "windup": 1,
+              "drive": 501,
+              "catch": 846,
+              "withdraw": 1156,
+              "neutral": 1391,
+              "brake": 1681,
+              "stand": 1801
+            },
+            "delayed": {
+              "windup": 1,
+              "drive": 561,
+              "catch": 846,
+              "withdraw": 1156,
+              "neutral": 1391,
+              "brake": 1681,
+              "stand": 1801
+            },
+            "first_difference": {
+              "command": 501,
+              "speed": 501,
+              "pose": 501,
+              "force": 501,
+              "load": 501,
+              "prepared": 502,
+              "contacts": 502
+            },
+            "delivered": true,
+            "observations": [
+              {
+                "first": 324,
+                "returned": 555,
+                "peak_at": 506,
+                "peak_angle": 12.362535967204826,
+                "peak_sign": 1,
+                "final_sign": -1,
+                "retained": false,
+                "samples_above": 54,
+                "at_end": 6.757199723637509,
+                "loaded_at_entry": [
+                  1,
+                  5,
+                  9
+                ],
+                "loaded_at_end": [
+                  1
+                ],
+                "torso_loaded": 60,
+                "any_foot": 13,
+                "assigned_impulse_nms": -0.17175901553464418
+              },
+              {
+                "first": 324,
+                "returned": 616,
+                "peak_at": 565,
+                "peak_angle": 12.604547257904935,
+                "peak_sign": 1,
+                "final_sign": -1,
+                "retained": true,
+                "samples_above": 60,
+                "at_end": 12.59362782476792,
+                "loaded_at_entry": [
+                  1,
+                  5,
+                  9
+                ],
+                "loaded_at_end": [
+                  1,
+                  5,
+                  9
+                ],
+                "torso_loaded": 60,
+                "any_foot": 60,
+                "assigned_impulse_nms": -0.0008171200329399923
+              }
+            ],
+            "lost_shift_solves": 61
+          },
+          {
+            "index": 5,
+            "sign": 1,
+            "original": {
+              "windup": 1,
+              "drive": 501,
+              "catch": 846,
+              "withdraw": 1156,
+              "neutral": 1391,
+              "brake": 1681,
+              "stand": 1801
+            },
+            "delayed": {
+              "windup": 1,
+              "drive": 561,
+              "catch": 846,
+              "withdraw": 1156,
+              "neutral": 1391,
+              "brake": 1681,
+              "stand": 1801
+            },
+            "first_difference": {
+              "command": 501,
+              "speed": 501,
+              "pose": 501,
+              "force": 501,
+              "load": 501,
+              "prepared": 502,
+              "contacts": 502
+            },
+            "delivered": true,
+            "observations": [
+              {
+                "first": 324,
+                "returned": 555,
+                "peak_at": 506,
+                "peak_angle": 12.362535967204826,
+                "peak_sign": 1,
+                "final_sign": -1,
+                "retained": false,
+                "samples_above": 54,
+                "at_end": 6.757199723637509,
+                "loaded_at_entry": [
+                  1,
+                  3,
+                  7
+                ],
+                "loaded_at_end": [
+                  1
+                ],
+                "torso_loaded": 60,
+                "any_foot": 13,
+                "assigned_impulse_nms": -0.17175901553464418
+              },
+              {
+                "first": 324,
+                "returned": 616,
+                "peak_at": 565,
+                "peak_angle": 12.604547257904935,
+                "peak_sign": 1,
+                "final_sign": -1,
+                "retained": true,
+                "samples_above": 60,
+                "at_end": 12.59362782476792,
+                "loaded_at_entry": [
+                  1,
+                  3,
+                  7
+                ],
+                "loaded_at_end": [
+                  1,
+                  3,
+                  7
+                ],
+                "torso_loaded": 60,
+                "any_foot": 60,
+                "assigned_impulse_nms": -0.0008171200329399449
+              }
+            ],
+            "lost_shift_solves": 61
+          },
+          {
+            "index": 6,
+            "sign": -1,
+            "original": {
+              "windup": 1,
+              "drive": 461,
+              "catch": 801,
+              "withdraw": 1116,
+              "neutral": 1351,
+              "brake": 1681,
+              "stand": 1801
+            },
+            "delayed": {
+              "windup": 1,
+              "drive": 521,
+              "catch": 801,
+              "withdraw": 1116,
+              "neutral": 1351,
+              "brake": 1681,
+              "stand": 1801
+            },
+            "first_difference": {
+              "command": 461,
+              "speed": 461,
+              "pose": 461,
+              "force": 461,
+              "load": 461,
+              "prepared": 462,
+              "contacts": 462
+            },
+            "delivered": true,
+            "observations": [
+              {
+                "first": 319,
+                "returned": 517,
+                "peak_at": 467,
+                "peak_angle": 12.696967404798993,
+                "peak_sign": 1,
+                "final_sign": 1,
+                "retained": false,
+                "samples_above": 56,
+                "at_end": 7.077849290961073,
+                "loaded_at_entry": [
+                  1,
+                  5,
+                  9
+                ],
+                "loaded_at_end": [
+                  1
+                ],
+                "torso_loaded": 60,
+                "any_foot": 12,
+                "assigned_impulse_nms": -0.19003076098101368
+              },
+              {
+                "first": 319,
+                "returned": 578,
+                "peak_at": 526,
+                "peak_angle": 12.981721943961059,
+                "peak_sign": 1,
+                "final_sign": 1,
+                "retained": true,
+                "samples_above": 60,
+                "at_end": 12.96717096117277,
+                "loaded_at_entry": [
+                  1,
+                  5,
+                  9
+                ],
+                "loaded_at_end": [
+                  1,
+                  5,
+                  9
+                ],
+                "torso_loaded": 60,
+                "any_foot": 60,
+                "assigned_impulse_nms": -0.0031679621904077858
+              }
+            ],
+            "lost_shift_solves": 61
+          },
+          {
+            "index": 6,
+            "sign": 1,
+            "original": {
+              "windup": 1,
+              "drive": 461,
+              "catch": 801,
+              "withdraw": 1116,
+              "neutral": 1351,
+              "brake": 1681,
+              "stand": 1801
+            },
+            "delayed": {
+              "windup": 1,
+              "drive": 521,
+              "catch": 801,
+              "withdraw": 1116,
+              "neutral": 1351,
+              "brake": 1681,
+              "stand": 1801
+            },
+            "first_difference": {
+              "command": 461,
+              "speed": 461,
+              "pose": 461,
+              "force": 461,
+              "load": 461,
+              "prepared": 462,
+              "contacts": 462
+            },
+            "delivered": true,
+            "observations": [
+              {
+                "first": 319,
+                "returned": 517,
+                "peak_at": 467,
+                "peak_angle": 12.696967404798993,
+                "peak_sign": 1,
+                "final_sign": 1,
+                "retained": false,
+                "samples_above": 56,
+                "at_end": 7.077849290961073,
+                "loaded_at_entry": [
+                  1,
+                  3,
+                  7
+                ],
+                "loaded_at_end": [
+                  1
+                ],
+                "torso_loaded": 60,
+                "any_foot": 12,
+                "assigned_impulse_nms": -0.1900307609810137
+              },
+              {
+                "first": 319,
+                "returned": 578,
+                "peak_at": 526,
+                "peak_angle": 12.981721943961059,
+                "peak_sign": 1,
+                "final_sign": 1,
+                "retained": true,
+                "samples_above": 60,
+                "at_end": 12.96717096117277,
+                "loaded_at_entry": [
+                  1,
+                  3,
+                  7
+                ],
+                "loaded_at_end": [
+                  1,
+                  3,
+                  7
+                ],
+                "torso_loaded": 60,
+                "any_foot": 60,
+                "assigned_impulse_nms": -0.003167962190407718
+              }
+            ],
+            "lost_shift_solves": 61
+          },
+          {
+            "index": 7,
+            "sign": -1,
+            "original": {
+              "windup": 1,
+              "drive": 496,
+              "catch": 911,
+              "withdraw": 1251,
+              "neutral": 1561,
+              "brake": 1681,
+              "stand": 1801
+            },
+            "delayed": {
+              "windup": 1,
+              "drive": 556,
+              "catch": 911,
+              "withdraw": 1251,
+              "neutral": 1561,
+              "brake": 1681,
+              "stand": 1801
+            },
+            "first_difference": {
+              "command": 496,
+              "speed": 496,
+              "pose": 496,
+              "force": 496,
+              "load": 496,
+              "prepared": 497,
+              "contacts": 497
+            },
+            "delivered": true,
+            "observations": [
+              {
+                "first": null,
+                "returned": null,
+                "peak_at": 949,
+                "peak_angle": 8.960606609594128,
+                "peak_sign": -1,
+                "final_sign": -1,
+                "retained": false,
+                "samples_above": 0,
+                "at_end": 0.04327134507396882,
+                "loaded_at_entry": [
+                  1
+                ],
+                "loaded_at_end": [
+                  1
+                ],
+                "torso_loaded": 60,
+                "any_foot": 0,
+                "assigned_impulse_nms": 0.09710793024870445
+              },
+              {
+                "first": null,
+                "returned": null,
+                "peak_at": 953,
+                "peak_angle": 8.526930813869411,
+                "peak_sign": -1,
+                "final_sign": -1,
+                "retained": false,
+                "samples_above": 0,
+                "at_end": 0.00079245005225201,
+                "loaded_at_entry": [
+                  1
+                ],
+                "loaded_at_end": [
+                  1
+                ],
+                "torso_loaded": 60,
+                "any_foot": 0,
+                "assigned_impulse_nms": 0.0005573304439033511
+              }
+            ],
+            "lost_shift_solves": null
+          },
+          {
+            "index": 7,
+            "sign": 1,
+            "original": {
+              "windup": 1,
+              "drive": 496,
+              "catch": 911,
+              "withdraw": 1251,
+              "neutral": 1561,
+              "brake": 1681,
+              "stand": 1801
+            },
+            "delayed": {
+              "windup": 1,
+              "drive": 556,
+              "catch": 911,
+              "withdraw": 1251,
+              "neutral": 1561,
+              "brake": 1681,
+              "stand": 1801
+            },
+            "first_difference": {
+              "command": 496,
+              "speed": 496,
+              "pose": 496,
+              "force": 496,
+              "load": 496,
+              "prepared": 497,
+              "contacts": 497
+            },
+            "delivered": true,
+            "observations": [
+              {
+                "first": null,
+                "returned": null,
+                "peak_at": 949,
+                "peak_angle": 8.960606609594128,
+                "peak_sign": -1,
+                "final_sign": -1,
+                "retained": false,
+                "samples_above": 0,
+                "at_end": 0.04327134507396882,
+                "loaded_at_entry": [
+                  1
+                ],
+                "loaded_at_end": [
+                  1
+                ],
+                "torso_loaded": 60,
+                "any_foot": 0,
+                "assigned_impulse_nms": 0.0971079302487045
+              },
+              {
+                "first": null,
+                "returned": null,
+                "peak_at": 953,
+                "peak_angle": 8.526930813869411,
+                "peak_sign": -1,
+                "final_sign": -1,
+                "retained": false,
+                "samples_above": 0,
+                "at_end": 0.00079245005225201,
+                "loaded_at_entry": [
+                  1
+                ],
+                "loaded_at_end": [
+                  1
+                ],
+                "torso_loaded": 60,
+                "any_foot": 0,
+                "assigned_impulse_nms": 0.0005573304439033459
+              }
+            ],
+            "lost_shift_solves": null
+          }
+        ],
+        "repeat_pairs": 0,
+        "crossings": 0,
+        "eligible": 0,
+        "nonconvergence": 0,
+        "claim": {
+          "path": "consumed.json",
+          "sha256": "ded21f21d2fad98b643af2c803af20b9073f560191db4f70f5baa4fceec02e52",
+          "byte_length": 1142
+        },
+        "route_binding": {
+          "source": "sdk2-drive-delay-route-v1",
+          "owner_sha256": "ee76ad5a03624e45414abc83facaa59edceb4d3404bd60e3ceed565e15e6fe3b",
+          "verification": "sdk2-drive-delay-route-v1-verification-d296e43f6a92475da400e8eb0647e854",
+          "verification_sha256": "2966a946143f1c823c892a230133d0a92c1568a8988750dd8173f3cde95695eb"
+        },
+        "reader": {
+          "path": "reader/result.json",
+          "sha256": "2212304e3f695fb3632c15ef79d2a71de05f5c25c0065fc0c488d4fb2f54d518",
+          "byte_length": 194604
+        },
+        "reader_sha256": "2212304e3f695fb3632c15ef79d2a71de05f5c25c0065fc0c488d4fb2f54d518"
+      },
+      "reconstruction": {
+        "archive_relative_path": "sdk2-drive-delay-v1-verification-8a3c81c3571a4c5ab281825b90c62af1",
+        "receipt": {
+          "path": "receipt.json",
+          "sha256": "86912b7d8f6e9e54cc13aa11444c8a2d8e2fa7970786eb86b0c6a5a7d622c684",
+          "byte_length": 1076
+        },
+        "stdout": {
+          "byte_length": 31618,
+          "path": "stdout.log",
+          "sha256": "717b7177cee0987ac42bae6d105ccc22fc60d4a2ad99a47f48e51fafde829324"
+        },
+        "stderr": {
+          "byte_length": 0,
+          "path": "stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "invocation": {
+          "byte_length": 12644,
+          "path": "invocation.json",
+          "sha256": "62c6eb6d7ed8736b92cc9c0512ba190bc38bad8c655dd0ab89e41b06169d52ed"
+        },
+        "wall_s": 39.17150490000495,
+        "source_commit": "4072969a60e3a8ead01b840627eaa83593605587"
+      },
+      "cost": {
+        "owner_wall_s": 663.8130000000019,
+        "wall_by_stage_s": {
+          "measurement-gate": 0.35899999999674037,
+          "quadruped-gate": 1.6719999999986612,
+          "portable-gate": 9.875,
+          "host-batch-gate": 25.01600000000326,
+          "graph-execution-gate": 8.360000000000582,
+          "repertoire-gate": 10.593999999997322,
+          "corpus-gate": 4.235000000000582,
+          "retrieval-gate": 6.14100000000326,
+          "motor-task-gate": 2.3289999999979045,
+          "motor-route-gate": 9.328000000001339,
+          "motor-batch-gate": 5.75,
+          "cpu-motor-gate": 3.7819999999992433,
+          "provider-gate": 0.6710000000020955,
+          "containment-gate": 0.5159999999959837,
+          "lifecycle-gate": 3.625,
+          "controller-gate": 4.546999999998661,
+          "creature-native-gate": 5.64100000000326,
+          "righting-gate": 19.93699999999808,
+          "sequence-gate": 51.07800000000134,
+          "trajectory-gate": 4.0310000000026776,
+          "contact-reactions-gate": 3.375,
+          "coupled-gate": 0.7649999999994179,
+          "mechanics-gate": 1.125,
+          "coupled-check-gate": 0.4219999999986612,
+          "actuator-response-gate": 0.8280000000013388,
+          "probe-gate": 3.0310000000026776,
+          "search-gate": 2.2660000000032596,
+          "braking-gate": 4.985000000000582,
+          "constraints-gate": 1.2189999999973224,
+          "restoring-gate": 2.5469999999986612,
+          "selector-gate": 2.0310000000026776,
+          "point-search-gate": 1.9689999999973224,
+          "point-ledger-gate": 1.764999999999418,
+          "storage-gate": 0.6719999999986612,
+          "drive-timing-gate": 3.0310000000026776,
+          "probe": 5.203000000001339,
+          "native": 257.20299999999406,
+          "reader": 173.5309999999954
+        },
+        "additional_reader_s": 39.17150490000495,
+        "inventoried_bytes": 2052059636,
+        "includes_containment": true,
+        "simulated_s": 288.0,
+        "simulated_s_per_owner_s": 0.4338571254253821
+      }
+    }
+  },
+  "scores": {
+    "counts": {
+      "worlds": 72,
+      "controls": 34560,
+      "steps": 172800,
+      "crossings": 0,
+      "eligible": 0,
+      "nonconvergence": 0
+    },
+    "scores": {
+      "comparisons": [
+        {
+          "index": 0,
+          "body": 0,
+          "phase": "drive",
+          "delivered": true,
+          "old_pair": false,
+          "delayed_pair": true,
+          "retention_delta": 1,
+          "original": {
+            "margins": [
+              [
+                5.7296425841401994,
+                5.7296425841401994
+              ],
+              [
+                -2.8275720228309087,
+                -2.8275720239074875
+              ],
+              [
+                -2.8275720228309087,
+                -2.8275720239074875
+              ],
+              [
+                2.0977948059878626,
+                -8.816022443233061
+              ],
+              [
+                5.729647470778634,
+                5.72896950847164
+              ],
+              [
+                -0.5150245310828367,
+                -0.5150245310828367
+              ]
+            ],
+            "terminal_pair": false,
+            "clean": true,
+            "reference_clean": true,
+            "eligibility_loss": false,
+            "prior_lead_loss": false,
+            "rotation_lead": false
+          },
+          "delayed": {
+            "margins": [
+              [
+                6.244667115223036,
+                6.244667115223036
+              ],
+              [
+                -2.312547491748072,
+                -2.3125474928246508
+              ],
+              [
+                -2.312547491748072,
+                -2.3125474928246508
+              ],
+              [
+                2.6128193370706994,
+                -8.300997912150224
+              ],
+              [
+                6.2446720018614705,
+                6.243994039554477
+              ],
+              [
+                0.5150245310828367,
+                0.5150245310828367
+              ]
+            ],
+            "terminal_pair": false,
+            "clean": true,
+            "reference_clean": true,
+            "eligibility_loss": false,
+            "prior_lead_loss": false,
+            "rotation_lead": false
+          }
+        },
+        {
+          "index": 1,
+          "body": 1,
+          "phase": "drive",
+          "delivered": true,
+          "old_pair": false,
+          "delayed_pair": true,
+          "retention_delta": 1,
+          "original": {
+            "margins": [
+              [
+                9.438157289166705,
+                9.438157289166705
+              ],
+              [
+                -1.8999468181911805,
+                -1.89993449455498
+              ],
+              [
+                -1.8999468181911805,
+                -1.89993449455498
+              ],
+              [
+                -2.9129931063547403,
+                1.84218101606357
+              ],
+              [
+                9.438065607674954,
+                9.438157289166705
+              ],
+              [
+                -0.3965844267691132,
+                -0.3965844267691132
+              ]
+            ],
+            "terminal_pair": false,
+            "clean": true,
+            "reference_clean": true,
+            "eligibility_loss": false,
+            "prior_lead_loss": false,
+            "rotation_lead": false
+          },
+          "delayed": {
+            "margins": [
+              [
+                9.834741715935818,
+                9.834741715935818
+              ],
+              [
+                -1.5033623914220673,
+                -1.5033500677858669
+              ],
+              [
+                -1.5033623914220673,
+                -1.5033500677858669
+              ],
+              [
+                -2.516408679585627,
+                2.2387654428326833
+              ],
+              [
+                9.834650034444067,
+                9.834741715935818
+              ],
+              [
+                0.3965844267691132,
+                0.3965844267691132
+              ]
+            ],
+            "terminal_pair": false,
+            "clean": true,
+            "reference_clean": true,
+            "eligibility_loss": false,
+            "prior_lead_loss": false,
+            "rotation_lead": false
+          }
+        },
+        {
+          "index": 2,
+          "body": 1,
+          "phase": "drive",
+          "delivered": true,
+          "old_pair": false,
+          "delayed_pair": true,
+          "retention_delta": 1,
+          "original": {
+            "margins": [
+              [
+                9.743926804995505,
+                9.743926804995388
+              ],
+              [
+                -1.5941773023623806,
+                -1.5941649787262975
+              ],
+              [
+                -1.5941773023623806,
+                -1.5941649787262975
+              ],
+              [
+                -2.6072235905259404,
+                2.1479505318922527
+              ],
+              [
+                9.743835123503754,
+                9.743926804995388
+              ],
+              [
+                -0.2507815101510573,
+                -0.25078151015106087
+              ]
+            ],
+            "terminal_pair": false,
+            "clean": true,
+            "reference_clean": true,
+            "eligibility_loss": false,
+            "prior_lead_loss": false,
+            "rotation_lead": false
+          },
+          "delayed": {
+            "margins": [
+              [
+                9.994708315146562,
+                9.994708315146449
+              ],
+              [
+                -1.3433957922113233,
+                -1.3433834685752366
+              ],
+              [
+                -1.3433957922113233,
+                -1.3433834685752366
+              ],
+              [
+                -2.356442080374883,
+                2.3987320420433136
+              ],
+              [
+                9.994616633654811,
+                9.994708315146449
+              ],
+              [
+                0.2507815101510573,
+                0.25078151015106087
+              ]
+            ],
+            "terminal_pair": false,
+            "clean": true,
+            "reference_clean": true,
+            "eligibility_loss": false,
+            "prior_lead_loss": false,
+            "rotation_lead": false
+          }
+        },
+        {
+          "index": 3,
+          "body": 3,
+          "phase": "drive",
+          "delivered": true,
+          "old_pair": false,
+          "delayed_pair": true,
+          "retention_delta": 1,
+          "original": {
+            "margins": [
+              [
+                6.3437258392203155,
+                6.3437258392203155
+              ],
+              [
+                -1.4049524842440189,
+                -1.4048508255857914
+              ],
+              [
+                -1.4049524842440189,
+                -1.4048508255857914
+              ],
+              [
+                1.6664862528599764,
+                0.8505332408572102
+              ],
+              [
+                6.341374205688685,
+                6.343739702592002
+              ],
+              [
+                -0.24466672224918895,
+                -0.24466672224918895
+              ]
+            ],
+            "terminal_pair": false,
+            "clean": true,
+            "reference_clean": true,
+            "eligibility_loss": false,
+            "prior_lead_loss": false,
+            "rotation_lead": false
+          },
+          "delayed": {
+            "margins": [
+              [
+                6.5883925614695045,
+                6.5883925614695045
+              ],
+              [
+                -1.16028576199483,
+                -1.1601841033366025
+              ],
+              [
+                -1.16028576199483,
+                -1.1601841033366025
+              ],
+              [
+                1.9111529751091654,
+                1.095199963106399
+              ],
+              [
+                6.586040927937874,
+                6.588406424841191
+              ],
+              [
+                0.24466672224918895,
+                0.24466672224918895
+              ]
+            ],
+            "terminal_pair": false,
+            "clean": true,
+            "reference_clean": true,
+            "eligibility_loss": false,
+            "prior_lead_loss": false,
+            "rotation_lead": false
+          }
+        },
+        {
+          "index": 4,
+          "body": 6,
+          "phase": "drive",
+          "delivered": true,
+          "old_pair": false,
+          "delayed_pair": true,
+          "retention_delta": 1,
+          "original": {
+            "margins": [
+              [
+                8.680315891906123,
+                8.680315891906123
+              ],
+              [
+                -2.916131048058663,
+                -2.9164071089274852
+              ],
+              [
+                -2.916131048058663,
+                -2.9164071089274852
+              ],
+              [
+                -9.876474080403177,
+                -9.541567732099857
+              ],
+              [
+                8.678475872991942,
+                8.679485087434447
+              ],
+              [
+                -0.5719303723071061,
+                -0.5719303723071061
+              ]
+            ],
+            "terminal_pair": false,
+            "clean": true,
+            "reference_clean": true,
+            "eligibility_loss": false,
+            "prior_lead_loss": false,
+            "rotation_lead": false
+          },
+          "delayed": {
+            "margins": [
+              [
+                9.252246264213229,
+                9.252246264213229
+              ],
+              [
+                -2.3442006757515568,
+                -2.344476736620379
+              ],
+              [
+                -2.3442006757515568,
+                -2.344476736620379
+              ],
+              [
+                -9.304543708096071,
+                -8.96963735979275
+              ],
+              [
+                9.250406245299049,
+                9.251415459741555
+              ],
+              [
+                0.5719303723071061,
+                0.5719303723071061
+              ]
+            ],
+            "terminal_pair": false,
+            "clean": true,
+            "reference_clean": true,
+            "eligibility_loss": false,
+            "prior_lead_loss": false,
+            "rotation_lead": false
+          }
+        },
+        {
+          "index": 5,
+          "body": 6,
+          "phase": "drive",
+          "delivered": true,
+          "old_pair": false,
+          "delayed_pair": true,
+          "retention_delta": 1,
+          "original": {
+            "margins": [
+              [
+                9.497746991551006,
+                9.497746991551006
+              ],
+              [
+                -2.0986999484137794,
+                -2.0989760092826018
+              ],
+              [
+                -2.0986999484137794,
+                -2.0989760092826018
+              ],
+              [
+                -9.059042980758294,
+                -8.724136632454973
+              ],
+              [
+                9.495906972636826,
+                9.496916187079332
+              ],
+              [
+                -0.24201129070010907,
+                -0.24201129070010907
+              ]
+            ],
+            "terminal_pair": false,
+            "clean": true,
+            "reference_clean": true,
+            "eligibility_loss": false,
+            "prior_lead_loss": false,
+            "rotation_lead": false
+          },
+          "delayed": {
+            "margins": [
+              [
+                9.739758282251115,
+                9.739758282251115
+              ],
+              [
+                -1.8566886577136703,
+                -1.8569647185824927
+              ],
+              [
+                -1.8566886577136703,
+                -1.8569647185824927
+              ],
+              [
+                -8.817031690058185,
+                -8.482125341754864
+              ],
+              [
+                9.737918263336935,
+                9.738927477779441
+              ],
+              [
+                0.24201129070010907,
+                0.24201129070010907
+              ]
+            ],
+            "terminal_pair": false,
+            "clean": true,
+            "reference_clean": true,
+            "eligibility_loss": false,
+            "prior_lead_loss": false,
+            "rotation_lead": false
+          }
+        },
+        {
+          "index": 6,
+          "body": 6,
+          "phase": "drive",
+          "delivered": true,
+          "old_pair": false,
+          "delayed_pair": true,
+          "retention_delta": 1,
+          "original": {
+            "margins": [
+              [
+                9.832178429145173,
+                9.832178429145173
+              ],
+              [
+                -1.764268510819612,
+                -1.7645445716884343
+              ],
+              [
+                -1.764268510819612,
+                -1.7645445716884343
+              ],
+              [
+                -8.724611543164126,
+                -8.389705194860806
+              ],
+              [
+                9.830338410230993,
+                9.831347624673498
+              ],
+              [
+                -0.2847545391620656,
+                -0.2847545391620656
+              ]
+            ],
+            "terminal_pair": false,
+            "clean": true,
+            "reference_clean": true,
+            "eligibility_loss": false,
+            "prior_lead_loss": false,
+            "rotation_lead": false
+          },
+          "delayed": {
+            "margins": [
+              [
+                10.116932968307239,
+                10.116932968307239
+              ],
+              [
+                -1.4795139716575463,
+                -1.4797900325263686
+              ],
+              [
+                -1.4795139716575463,
+                -1.4797900325263686
+              ],
+              [
+                -8.43985700400206,
+                -8.10495065569874
+              ],
+              [
+                10.115092949393059,
+                10.116102163835563
+              ],
+              [
+                0.2847545391620656,
+                0.2847545391620656
+              ]
+            ],
+            "terminal_pair": false,
+            "clean": true,
+            "reference_clean": true,
+            "eligibility_loss": false,
+            "prior_lead_loss": false,
+            "rotation_lead": false
+          }
+        },
+        {
+          "index": 7,
+          "body": 6,
+          "phase": "catch",
+          "delivered": true,
+          "old_pair": false,
+          "delayed_pair": false,
+          "retention_delta": 0,
+          "original": {
+            "margins": [
+              [
+                6.0958176339403085,
+                6.0958176339403085
+              ],
+              [
+                -5.500629306024477,
+                -5.500905366893299
+              ],
+              [
+                -5.500629306024477,
+                -5.500905366893299
+              ],
+              [
+                -12.460972338368991,
+                -12.12606599006567
+              ],
+              [
+                6.0939776150261284,
+                6.094986829468634
+              ],
+              [
+                0.43367579572471726,
+                0.43367579572471726
+              ]
+            ],
+            "terminal_pair": false,
+            "clean": true,
+            "reference_clean": true,
+            "eligibility_loss": false,
+            "prior_lead_loss": false,
+            "rotation_lead": false
+          },
+          "delayed": {
+            "margins": [
+              [
+                5.662141838215591,
+                5.662141838215591
+              ],
+              [
+                -5.934305101749194,
+                -5.9345811626180165
+              ],
+              [
+                -5.934305101749194,
+                -5.9345811626180165
+              ],
+              [
+                -12.894648134093709,
+                -12.559741785790388
+              ],
+              [
+                5.660301819301411,
+                5.6613110337439165
+              ],
+              [
+                -0.43367579572471726,
+                -0.43367579572471726
+              ]
+            ],
+            "terminal_pair": false,
+            "clean": true,
+            "reference_clean": true,
+            "eligibility_loss": false,
+            "prior_lead_loss": false,
+            "rotation_lead": false
+          }
+        }
+      ],
+      "gains": [
+        0,
+        1,
+        3,
+        6
+      ],
+      "losses": [],
+      "preserved": true,
+      "timing_priority": true,
+      "requires_confirmation": {
+        "original": [],
+        "delayed": []
+      },
+      "training_data_authority": false,
+      "physical_acceptance_authority": false,
+      "release_authority": false
+    },
+    "interventions": 16,
+    "pre_coverage": {
+      "complete": true,
+      "counts": {
+        "zero_velocity_brake": 1,
+        "side_timed": 1,
+        "response_unchanged": 1,
+        "inward": 1,
+        "incumbent": 1,
+        "upright": 1,
+        "withdrawal": 1,
+        "1": 3,
+        "feedback": 6,
+        "-1": 3
+      }
+    },
+    "pilot_replay": {
+      "serial_agreement": true,
+      "wall_s": {
+        "reader-part-0": 17.125,
+        "reader-part-1": 16.92199999999866,
+        "reader-serial": 33.67200000000594
+      },
+      "parts": [
+        [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10,
+          12
+        ],
+        [
+          1,
+          3,
+          5,
+          7,
+          9,
+          11
+        ]
+      ],
+      "parallel_s": 20.2809999999954
+    },
+    "main_replay": {
+      "serial_agreement": null,
+      "wall_s": {
+        "reader-part-0": 163.18699999999808,
+        "reader-part-1": 164.46899999999732
+      },
+      "parts": [
+        [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10,
+          12,
+          14,
+          16,
+          18,
+          20,
+          22,
+          24,
+          26,
+          28,
+          30,
+          32,
+          34,
+          36,
+          38,
+          40,
+          42,
+          44,
+          46,
+          48,
+          50,
+          52,
+          54,
+          56,
+          58,
+          60,
+          62,
+          64,
+          66,
+          68,
+          70
+        ],
+        [
+          1,
+          3,
+          5,
+          7,
+          9,
+          11,
+          13,
+          15,
+          17,
+          19,
+          21,
+          23,
+          25,
+          27,
+          29,
+          31,
+          33,
+          35,
+          37,
+          39,
+          41,
+          43,
+          45,
+          47,
+          49,
+          51,
+          53,
+          55,
+          57,
+          59,
+          61,
+          63,
+          65,
+          67,
+          69,
+          71
+        ]
+      ],
+      "parallel_s": 173.5309999999954
+    }
+  },
+  "decision": "Delaying drive held the assigned rotation through the original sixty-solve window on all seven primary program pairs, covering four exposed bodies. The opposite-direction catch case gained no pair. All sixteen signed comparisons delivered their interventions. None of the 72 fresh main starts crossed a joint limit or reported nonconvergence. No paired five-degree lead against the required controls and no eligible start occurred. This is a timing result only.",
+  "next_gate": "Check the recovery window from each actual onset. Compare the signed reaction impulse and first support loss before selecting a transition experiment. Use a fresh twelve-second confirmation if a formal lead appears.",
+  "all_attempts_retained": true,
+  "full_independent_reconstruction": true,
+  "confirmation_required": true,
+  "challenge_execution_authority": false,
+  "training_data_authority": false,
+  "model_trained": false,
+  "equivalence_authority": false,
+  "automatic_adoption": false,
+  "physical_acceptance_authority": false,
+  "release_authority": false,
+  "confirmed_gains": 0,
+  "adoption": false,
+  "replay_comparison": {
+    "serial_s": 33.67200000000594,
+    "split_s": 20.2809999999954,
+    "matched": true,
+    "fraction_reduced": 0.3976894749349066,
+    "exclusive_scope": "Pilot reader durations only. The main has no paired serial time."
+  }
+}

@@ -50,8 +50,14 @@ def distal_settings(ghost):
 
 
 def check_contract(c):
+    if c.get("study")=="loaded_hold_v1":
+        from creature_loaded_hold import check_schedule
+        return check_schedule(c)
     if c.get("study")=="loaded_repeat_v1":
         from creature_loaded_repeat import check_schedule
+        return check_schedule(c)
+    if c.get("study")=="knee_phase_v1":
+        from creature_knee_phase import check_schedule
         return check_schedule(c)
     if c.get("study")=="grounded_action_v1":
         from creature_grounded_action import check_schedule
@@ -249,12 +255,18 @@ def validate_route(folder, receipt):
     c = receipt["contract"]
     root = Path(folder).resolve(strict=True)
     route = ROUTE
+    if c.get("study")=="loaded_hold_v1":
+        from creature_loaded_hold import ROUTE as hold_route
+        route=Path(hold_route).stem
     if c.get("study")=="loaded_repeat_v1":
         from creature_loaded_repeat import ROUTE as loaded_route
         route=Path(loaded_route).stem
     if c.get("study")=="pulse_return_v1":
         from creature_pulse_return import ROUTE as pulse
         route=Path(pulse).stem
+    if c.get("study")=="knee_phase_v1":
+        from creature_knee_phase import ROUTE as knee
+        route=Path(knee).stem
     if c.get("study")=="grounded_action_v1":
         from creature_grounded_action import ROUTE as grounded
         route=Path(grounded).stem

@@ -1,0 +1,751 @@
+{
+  "schema_version": "locolemotion_creature_ground_diagonal_result_v1",
+  "source_commit": "4072969a60e3a8ead01b840627eaa83593605587",
+  "component": {
+    "path": "sdk/discovery/creature_comparison_component_v9.json",
+    "sha256": "ba7101d6fb9f7a95a21bd8117331b8799104bb3c2b59ecc8d8ac52c858eaf5d6",
+    "byte_length": 415436
+  },
+  "date": "2026-12-20",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "mujoco_warp",
+    "authority_mode": "archive_only",
+    "question_class": "finite decision"
+  },
+  "retained_in": "SporeSpore_Evidence",
+  "question": "During diagonal-only contact, on which side of the contact line is projected whole-body mass at the last controller observation strictly before first 0.20 rad tilt? Can either sign at one supported site change that offset consistently across weakened bodies and both lateral starts?",
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "challenge_execution_authority": false,
+  "training_data_authority": false,
+  "physical_acceptance_authority": false,
+  "release_authority": false,
+  "equivalence_authority": false,
+  "automatic_adoption": false,
+  "rotation_plan": {
+    "comparison": "Read all 108 retained trajectories. Primary contrast is a negative rear right knee pulse against both fixed copies and its opposite on the four weakened starts. Retain baseline, other sites and protected starts. Resolve the body up direction into horizontal components in the measured heading frame and in the fixed initial frame at the first upward 0.2 and 0.4 rad crossings, at 300 and the first disqualifying solve. Report the larger absolute component, sign, norm and any degeneracy. Verify geometric front versus rear labeling against the declared joint sites and ordered actuators. Contact means a floor contact record, no pressure inference.",
+    "controls": "Two independent orientation formulas, order, signs, contact masks, terminal censoring, unequal events, no support and threshold equality controls before the scans. Require all hashes and exact agreement on first clocks and gates, numerical tolerance 1e-9 on components. Only zero-world reanalysis. No dose or duration increase.",
+    "decision": "If all four primary starts have a shared signed dominant horizontal component at the first failure and a front-free interval with rear contact, prioritize a geometric or phase intervention with the same actuator bounds over a larger pulse. If the fixed copies and opposite show the same transition, estimate motion authority before that transition on front versus rear joints, comparing signed perturbations at equal dose. If the direction or timing is not repeatable, identify the first split on the existing cohort. Require both independent reconstructions and retain every withheld comparison. This is not standing, force attribution, action selection or success.",
+    "known": "On weakened bodies 2 and 4 at both starts, the negative rear knee pulse delayed first tilt failure by 24, 29, 70 and 76 solves versus both fixed copies. All had both rear feet and no front contact at that first miss. The tilt advantage persisted beyond failure.",
+    "ledger_scope": {
+      "authority_mode": "archive_only",
+      "engine_scope": "mujoco_warp",
+      "question_class": "finite decision",
+      "subsystem": "discovery"
+    },
+    "parents": [
+      [
+        "sdk2-ground-main-recount-verification-b75f45225876430dbe48b2f2c3d9a3b7",
+        "b4569d32aed7961b26180885aaa2f60903edea39b607f7fa2394982efc20cca2"
+      ],
+      [
+        "sdk2-ground-exit-a-verification-14776b056cb74217bf59857b9472c0e8",
+        "fbe129762638862b0e04c3fdce1f1fb3ec7a75183271e355df7663ab8e66a919"
+      ],
+      [
+        "sdk2-ground-exit-b-verification-c5815a47bd674508b4b04ce728dad01b",
+        "b2a10278618c823a987dbdbb28d18d190c27df6119cfe36d90c561f3dad953c2"
+      ],
+      [
+        "sdk2-ground-reduction-verification-7b5365a486bb453aa6949f77399b0739",
+        "e7a5969c2031c06d685ad4b773db4cd2d55dd849d8eafb63b25ab51346f562ee"
+      ]
+    ],
+    "physical_acceptance_authority": false,
+    "question": "Is there a shared transition to front contact loss and a common signed rotation before excessive tilt? Does the pulse change front support or mostly the growth of tilt after it is gone?",
+    "release_authority": false,
+    "schema_version": "locolemotion_ground_tilt_origin_v1",
+    "solver_steps": 0,
+    "source": "4072969a60e3a8ead01b840627eaa83593605587",
+    "timing": "Identify the last front contact strictly before the first failed gate, and the first uninterrupted front-free span until failure with rear contact. Count single-front, double-front, rear and airborne contacts over initial solves 1 through 300 and until failure. Include no contact ever, intermittent flight, continuing contact and right-censoring on terminal survivors. Compare first unsustained and final sustained losses to crossings and to the release at solve 301. Preserve ties and distinguish earlier failures. For the matched pulse assess how much of the tilt delay precedes versus follows the final front loss. Keep signs and controls separate.",
+    "training_data_authority": false,
+    "world_build_count": 0
+  },
+  "mass_plan": {
+    "checks": "One reader uses retained subtree center and contact positions. A second derives center by ordered mass weighting and contact points independently, checking the same measured configuration. Require per-sample center agreement within 2e-6 m, comparison clocks, signs and decisions identical. Any unstable numerical judgment is unresolved. Refuse incompatible frames, invalid geometry, wrong mass order or missing evidence. No simulation or trajectory edits.",
+    "contrast": "At control 59 and separately at the pre-crossing clock, compare each pulse to both fixed copies and its opposite. Favor a smaller positive-side offset only if all compared cases are measured, the decrease beats both copies and the opposite by more than repeat spread, and the intervention really preceded observed response differences. Report the raw signed distance even for negative points. Require all four impaired starts for consistency. Do not use future crossing time as a runtime feature. Keep comparable and ineligible roles separate.",
+    "decision": "If all primary starts show a common left mass offset and lean before the first tilt crossing, target diagonal support geometry or a bounded roll response. If a single site also changes distance consistently, use it for a prospective same-budget phase or feedback comparison. Otherwise identify whether a third contact or an independent action is needed. If offset or ordering disagrees preserve an unresolved mechanism and seek a distinct measured comparison. No increased gain, prolonged pulse or fitted selection.",
+    "known": "Two orientation readers found left-dominant lean at tilt failure for all four primary negative rear-knee starts and all twelve controls including the opposite. Timing of front contact loss varies. At the first 0.20 rad crossing all reported front left and rear right. Clock resolution differs between decisions and solves.",
+    "ledger_scope": {
+      "authority_mode": "archive_only",
+      "engine_scope": "mujoco_warp",
+      "question_class": "finite decision",
+      "subsystem": "discovery"
+    },
+    "metric": "Use the last actual 120 Hz controller observation strictly before the 600 Hz threshold crossing and the last active proposal at control 59. Also report the earliest 120 Hz diagonal-only frame, first positive distance and end of that run. Define signed distance of projected whole-body center of mass in the native horizontal plane from the measured rear right to front left line, positive to its left. Require exactly those two support sites and no other active floor or internal contacts, with distinct points and a measured contact witness. Retain projection along segment, projected torso up vector in this normal, and changing support masks. No static stability or force inference.",
+    "parents": [
+      [
+        "sdk2-ground-main-recount-verification-b75f45225876430dbe48b2f2c3d9a3b7",
+        "b4569d32aed7961b26180885aaa2f60903edea39b607f7fa2394982efc20cca2"
+      ],
+      [
+        "sdk2-ground-exit-a-verification-14776b056cb74217bf59857b9472c0e8",
+        "fbe129762638862b0e04c3fdce1f1fb3ec7a75183271e355df7663ab8e66a919"
+      ],
+      [
+        "sdk2-ground-exit-b-verification-c5815a47bd674508b4b04ce728dad01b",
+        "b2a10278618c823a987dbdbb28d18d190c27df6119cfe36d90c561f3dad953c2"
+      ],
+      [
+        "sdk2-ground-tilt-origin-a-verification-cbc9a8bc31c44278894aa1528089c24a",
+        "db88dc869121ce6884e075136c484190b937c7e43e3e2e7344bf59c1aabfa652"
+      ],
+      [
+        "sdk2-ground-tilt-origin-b-verification-09e9d4b8d81e461ca6db87364b7162e6",
+        "25c9f3de29e9841d61f120c21c3d133081d123f3a749507223f8892c2fc240fe"
+      ],
+      [
+        "sdk2-ground-reduction-verification-7b5365a486bb453aa6949f77399b0739",
+        "e7a5969c2031c06d685ad4b773db4cd2d55dd849d8eafb63b25ab51346f562ee"
+      ]
+    ],
+    "physical_acceptance_authority": false,
+    "population": "Keep all 108 existing exposures in the inventory. Use the four weakened starts on 2 and 4 for the signed test with both fixed copies and opposite-site sign. Use body 19, nominal starts and no-provider cases as separate context. Require no earlier measured gate failure and preserve missing or non-diagonal measurements separately.",
+    "question": "During diagonal-only contact, on which side of the contact line is projected whole-body mass at the last controller observation strictly before first 0.20 rad tilt? Can either sign at one supported site change that offset consistently across weakened bodies and both lateral starts?",
+    "release_authority": false,
+    "schema_version": "locolemotion_ground_diagonal_v1",
+    "solver_steps": 0,
+    "source": "4072969a60e3a8ead01b840627eaa83593605587",
+    "training_data_authority": false,
+    "world_build_count": 0
+  },
+  "reconstructions": {
+    "plan": {
+      "archive_relative_path": "sdk2-ground-tilt-origin-design-verification-f9d863a84c1442b2a36f118194c543bd",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "5ab56a05914bb2a301a0fc6d79dd19cf60bef4fdde722f3a8d3cb83a2b701d6e",
+        "byte_length": 1551
+      },
+      "stdout": {
+        "byte_length": 3809,
+        "path": "stdout.log",
+        "sha256": "42053ac26689bcba38371d6cd4bc41bdb8652fc21bcce820d60e2199e48c0337"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invocation": {
+        "byte_length": 9146,
+        "path": "invocation.json",
+        "sha256": "4e68820dcd1e8e18715f1d1d04e11510465e30f1982653c0cb3819ee2f1d80f2"
+      },
+      "wall_s": 0.47539580000011483,
+      "source_commit": "4072969a60e3a8ead01b840627eaa83593605587"
+    },
+    "ta": {
+      "archive_relative_path": "sdk2-ground-origin-control-a-verification-6197fe4b158d45b9994215164fb85160",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "ee4d9cd33a2382a9b168731649979bead218f4e64924ce468b88ede072f28129",
+        "byte_length": 1133
+      },
+      "stdout": {
+        "byte_length": 28,
+        "path": "stdout.log",
+        "sha256": "111a11fe1694a16601d8f41221b8c783bfae111fa3be159a84d1efb57d37553e"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invocation": {
+        "byte_length": 11893,
+        "path": "invocation.json",
+        "sha256": "4df080301bb2e20027203e2390a4ed0e2160d02eb78ca39355d7d2c37f9cd5cd"
+      },
+      "wall_s": 0.46565540000301553,
+      "source_commit": "4072969a60e3a8ead01b840627eaa83593605587"
+    },
+    "tb": {
+      "archive_relative_path": "sdk2-ground-origin-control-b-verification-d2e62eb17bde4b62b6d6255c9b0f3fd1",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "6cb6a1c04a744ff4950099964b9b8570fc8003297e04318471cfdfa55947dc44",
+        "byte_length": 1133
+      },
+      "stdout": {
+        "byte_length": 28,
+        "path": "stdout.log",
+        "sha256": "111a11fe1694a16601d8f41221b8c783bfae111fa3be159a84d1efb57d37553e"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invocation": {
+        "byte_length": 11969,
+        "path": "invocation.json",
+        "sha256": "f8ade2d397a44af5d540a287e1d96b2634951fc1e078b1279c8845f3ee446e4b"
+      },
+      "wall_s": 0.45209869999962393,
+      "source_commit": "4072969a60e3a8ead01b840627eaa83593605587"
+    },
+    "a": {
+      "archive_relative_path": "sdk2-ground-tilt-origin-a-verification-cbc9a8bc31c44278894aa1528089c24a",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "db88dc869121ce6884e075136c484190b937c7e43e3e2e7344bf59c1aabfa652",
+        "byte_length": 1854
+      },
+      "stdout": {
+        "byte_length": 124245,
+        "path": "stdout.log",
+        "sha256": "2541d645e0db8680c57b048c2f99bad9fbcc828f04a4745b7b98daa7a531386a"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invocation": {
+        "byte_length": 13123,
+        "path": "invocation.json",
+        "sha256": "a3156e0cc6aaee6a0137cf23b9aa22b94e9b863ff9a3bb6c7683a00656943a03"
+      },
+      "wall_s": 7.553340400001616,
+      "source_commit": "4072969a60e3a8ead01b840627eaa83593605587"
+    },
+    "b": {
+      "archive_relative_path": "sdk2-ground-tilt-origin-b-verification-09e9d4b8d81e461ca6db87364b7162e6",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "25c9f3de29e9841d61f120c21c3d133081d123f3a749507223f8892c2fc240fe",
+        "byte_length": 1854
+      },
+      "stdout": {
+        "byte_length": 124197,
+        "path": "stdout.log",
+        "sha256": "3be99be822bc07df24ed8f203e2e350953e1e460fbab2c28dc61445c0796a474"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invocation": {
+        "byte_length": 13199,
+        "path": "invocation.json",
+        "sha256": "28c7c30bd750bb75eb4fdd1d1b039bcd490a085583062515c23195440d5b218c"
+      },
+      "wall_s": 7.568910300004063,
+      "source_commit": "4072969a60e3a8ead01b840627eaa83593605587"
+    },
+    "design": {
+      "archive_relative_path": "sdk2-ground-diagonal-design-verification-265f652521344b519751d16cb1a37dd0",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "05e1fca5aa074940811d5cc5c94e8cacfd5c4fdc183366807b1269a5f16bf7ef",
+        "byte_length": 1845
+      },
+      "stdout": {
+        "byte_length": 4503,
+        "path": "stdout.log",
+        "sha256": "a2727609755deadaee2f7b17c2274e68bbc43ad155d64cda88301729a2df843f"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invocation": {
+        "byte_length": 10904,
+        "path": "invocation.json",
+        "sha256": "40387e3c4ba2f87a2439b7cd7cd281db1e64b5368c5004962ee8295ef2f55b51"
+      },
+      "wall_s": 0.4511627999963821,
+      "source_commit": "4072969a60e3a8ead01b840627eaa83593605587"
+    },
+    "ia": {
+      "archive_relative_path": "sdk2-ground-diagonal-tests-a-verification-5be0599fd28349f7a7d73dd55a1e531c",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "65850eab7a6451eda2dfa4a2c0c67e333c5fce8539885ecf0e8d584750cfad9c",
+        "byte_length": 1130
+      },
+      "stdout": {
+        "byte_length": 28,
+        "path": "stdout.log",
+        "sha256": "4e63a9bf98455dc0c2e497e8500178e5d28e25fcb3afeaf9e4ae28cbe3b27a5e"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invocation": {
+        "byte_length": 10841,
+        "path": "invocation.json",
+        "sha256": "f962e416370cf2b82401739f2b61117f2be5212ee04cb89e91f6ce516e5862cb"
+      },
+      "wall_s": 0.48814190000121016,
+      "source_commit": "4072969a60e3a8ead01b840627eaa83593605587"
+    },
+    "ib": {
+      "archive_relative_path": "sdk2-ground-diagonal-tests-b-verification-bd061bf0fd65400496b54c897a3374a8",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "0da2b25dea990b512054d3ce0b61623b22a360b52cfe11c9c2722e1679f690db",
+        "byte_length": 1129
+      },
+      "stdout": {
+        "byte_length": 28,
+        "path": "stdout.log",
+        "sha256": "4e63a9bf98455dc0c2e497e8500178e5d28e25fcb3afeaf9e4ae28cbe3b27a5e"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invocation": {
+        "byte_length": 11229,
+        "path": "invocation.json",
+        "sha256": "0701a487982059dcf4799c28c28c58b876b518c1b26bc44b81b62a7520d599a5"
+      },
+      "wall_s": 0.4613258999961545,
+      "source_commit": "4072969a60e3a8ead01b840627eaa83593605587"
+    },
+    "first": {
+      "archive_relative_path": "sdk2-ground-diagonal-a-verification-0680d10538ec4948a6c821be0bf6458a",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "917d78e07501f2ee47694168e8daca58713aa8d48cb78633d1e7e93e944baa06",
+        "byte_length": 2145
+      },
+      "stdout": {
+        "byte_length": 89863,
+        "path": "stdout.log",
+        "sha256": "67ea201a3d126dcb4b916dbb6f16b9ae3eb5056c9d9190da835bd71b75dfee96"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invocation": {
+        "byte_length": 12355,
+        "path": "invocation.json",
+        "sha256": "d782a330bdb81682ee191b88883422d559bc4a0d4e779c36799c8b3ab5112feb"
+      },
+      "wall_s": 20.838981000000786,
+      "source_commit": "4072969a60e3a8ead01b840627eaa83593605587"
+    },
+    "second": {
+      "archive_relative_path": "sdk2-ground-diagonal-b-verification-ebd0e746c31744478873c32f58a24dd8",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "4e3c42894c4fe30116fda36c9e7fb53d0c696a494f6ed21f0265e8de8533350c",
+        "byte_length": 2145
+      },
+      "stdout": {
+        "byte_length": 89866,
+        "path": "stdout.log",
+        "sha256": "4321602b453c56f823bf5e1cea308854f56de4f2cee4f6620b413a4630280eed"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invocation": {
+        "byte_length": 12743,
+        "path": "invocation.json",
+        "sha256": "a13ef4e37e73307a04f35e8983a245b8bce435e0334d6a0b4cb1bda501c67efe"
+      },
+      "wall_s": 21.184414800001832,
+      "source_commit": "4072969a60e3a8ead01b840627eaa83593605587"
+    },
+    "phase": {
+      "archive_relative_path": "sdk2-knee-phase-design-verification-f8314cb2d34342eb907489d583f649cf",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "b9a24da61aa14ee687709a5d73fe3dc68751d8432e14b2f562b8b9f5365f0c24",
+        "byte_length": 2133
+      },
+      "stdout": {
+        "byte_length": 6132,
+        "path": "stdout.log",
+        "sha256": "9242cafe59e9968078c6377a9bfb2c1e9e3f2611f921186739c8dc59713f5cb5"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invocation": {
+        "byte_length": 14995,
+        "path": "invocation.json",
+        "sha256": "fcf7d414d1fa4d34f70c11cfbda818e8369b674d1cb04e6662acc574c013f6cb"
+      },
+      "wall_s": 0.4741424999956507,
+      "source_commit": "4072969a60e3a8ead01b840627eaa83593605587"
+    }
+  },
+  "prospective_timing": {
+    "archive_relative_path": "sdk2-knee-phase-design-verification-f8314cb2d34342eb907489d583f649cf",
+    "receipt": {
+      "path": "receipt.json",
+      "sha256": "b9a24da61aa14ee687709a5d73fe3dc68751d8432e14b2f562b8b9f5365f0c24",
+      "byte_length": 2133
+    },
+    "stdout": {
+      "byte_length": 6132,
+      "path": "stdout.log",
+      "sha256": "9242cafe59e9968078c6377a9bfb2c1e9e3f2611f921186739c8dc59713f5cb5"
+    },
+    "stderr": {
+      "byte_length": 0,
+      "path": "stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "invocation": {
+      "byte_length": 14995,
+      "path": "invocation.json",
+      "sha256": "fcf7d414d1fa4d34f70c11cfbda818e8369b674d1cb04e6662acc574c013f6cb"
+    },
+    "wall_s": 0.4741424999956507,
+    "source_commit": "4072969a60e3a8ead01b840627eaa83593605587"
+  },
+  "status": "left_offset_smaller_but_persistent",
+  "cases": 108,
+  "checks_by_reader": {
+    "direction": 57,
+    "geometry": 29
+  },
+  "common_numerical_max_difference": 5.068983810474492e-08,
+  "first_failure_directions": {
+    "back": 3,
+    "left": 36
+  },
+  "primary": [
+    {
+      "id": "grounded_2_1_7_0",
+      "first02": 305,
+      "gate": 522,
+      "normal_at_59": 0.0335746112308023,
+      "before_crossing": {
+        "diagonal": true,
+        "fraction": 0.5655926882329969,
+        "lean": 0.19255892104874855,
+        "mask": [
+          3,
+          9
+        ],
+        "normal": 0.034792691103802155,
+        "tick": 60
+      },
+      "control_gap_m": 0.004059230780264517,
+      "fixed_spread_m": 1.6801002981903235e-07,
+      "at_failure": {
+        "dominant": "left",
+        "fixed": [
+          -0.3703998402494021,
+          0.42728032631254714,
+          0.8247638941475679
+        ],
+        "heading": [
+          -0.35290601863651194,
+          0.44183917992937793
+        ],
+        "horizontal": 0.5654772488001081,
+        "relative": "left",
+        "support": [
+          7,
+          9
+        ]
+      },
+      "terminal_rear_only": 10
+    },
+    {
+      "id": "grounded_2_1_7_1",
+      "first02": 319,
+      "gate": 551,
+      "normal_at_59": 0.0285828763494077,
+      "before_crossing": {
+        "diagonal": true,
+        "fraction": 0.5716883969826488,
+        "lean": 0.19464356931921337,
+        "mask": [
+          3,
+          9
+        ],
+        "normal": 0.03291412050659822,
+        "tick": 63
+      },
+      "control_gap_m": 0.00515754299827581,
+      "fixed_spread_m": 8.859173915992669e-08,
+      "at_failure": {
+        "dominant": "left",
+        "fixed": [
+          -0.3690211118199498,
+          0.4277077781998007,
+          0.8251602726128774
+        ],
+        "heading": [
+          -0.35142052756127773,
+          0.44228287024255764
+        ],
+        "horizontal": 0.564898685165262,
+        "relative": "left",
+        "support": [
+          7,
+          9
+        ]
+      },
+      "terminal_rear_only": 104
+    },
+    {
+      "id": "grounded_4_1_7_0",
+      "first02": 320,
+      "gate": 584,
+      "normal_at_59": 0.028692988030875485,
+      "before_crossing": {
+        "diagonal": true,
+        "fraction": 0.5627952922878955,
+        "lean": 0.19334137193945114,
+        "mask": [
+          3,
+          9
+        ],
+        "normal": 0.03302265929692015,
+        "tick": 63
+      },
+      "control_gap_m": 0.007439222126282147,
+      "fixed_spread_m": 2.8399909778042964e-08,
+      "at_failure": {
+        "dominant": "left",
+        "fixed": [
+          -0.3886346925156328,
+          0.4105280077608449,
+          0.8248817070448291
+        ],
+        "heading": [
+          -0.3613291397415641,
+          0.43475443891515353
+        ],
+        "horizontal": 0.5653053771041001,
+        "relative": "left",
+        "support": [
+          7,
+          9
+        ]
+      },
+      "terminal_rear_only": 82
+    },
+    {
+      "id": "grounded_4_1_7_1",
+      "first02": 349,
+      "gate": 695,
+      "normal_at_59": 0.020606912177042892,
+      "before_crossing": {
+        "diagonal": true,
+        "fraction": 0.5715361394372356,
+        "lean": 0.19445741153699958,
+        "mask": [
+          3,
+          9
+        ],
+        "normal": 0.029188598129614274,
+        "tick": 69
+      },
+      "control_gap_m": 0.004856356730561867,
+      "fixed_spread_m": 2.065072289419989e-07,
+      "at_failure": {
+        "dominant": "left",
+        "fixed": [
+          -0.3775758650758667,
+          0.42187729448319383,
+          0.8242912194799552
+        ],
+        "heading": [
+          -0.34009859568328094,
+          0.4526333291998158
+        ],
+        "horizontal": 0.5661660405642929,
+        "relative": "left",
+        "support": [
+          7,
+          9
+        ]
+      },
+      "terminal_rear_only": 181
+    }
+  ],
+  "all_signed_sites": {
+    "frontknee_minus": {
+      "last_active": {
+        "observed": 4,
+        "smaller": 2,
+        "attributable": 2
+      },
+      "pre_crossing": {
+        "observed": 4,
+        "smaller": 2,
+        "attributable": 2
+      }
+    },
+    "frontknee_plus": {
+      "last_active": {
+        "observed": 4,
+        "smaller": 0,
+        "attributable": 0
+      },
+      "pre_crossing": {
+        "observed": 4,
+        "smaller": 0,
+        "attributable": 0
+      }
+    },
+    "rearhip_minus": {
+      "last_active": {
+        "observed": 4,
+        "smaller": 4,
+        "attributable": 0
+      },
+      "pre_crossing": {
+        "observed": 4,
+        "smaller": 4,
+        "attributable": 0
+      }
+    },
+    "rearhip_plus": {
+      "last_active": {
+        "observed": 4,
+        "smaller": 0,
+        "attributable": 0
+      },
+      "pre_crossing": {
+        "observed": 4,
+        "smaller": 0,
+        "attributable": 0
+      }
+    },
+    "rearknee_minus": {
+      "last_active": {
+        "observed": 4,
+        "smaller": 4,
+        "attributable": 4
+      },
+      "pre_crossing": {
+        "observed": 4,
+        "smaller": 4,
+        "attributable": 4
+      }
+    },
+    "rearknee_plus": {
+      "last_active": {
+        "observed": 4,
+        "smaller": 0,
+        "attributable": 0
+      },
+      "pre_crossing": {
+        "observed": 4,
+        "smaller": 0,
+        "attributable": 0
+      }
+    }
+  },
+  "support_clocks": [
+    {
+      "comparisons": [
+        {
+          "delay": 24,
+          "id": "grounded_2_1_0_0",
+          "prior": null,
+          "remaining": null
+        },
+        {
+          "delay": 24,
+          "id": "grounded_2_1_1_0",
+          "prior": null,
+          "remaining": null
+        },
+        {
+          "delay": 42,
+          "id": "grounded_2_1_8_0",
+          "prior": 85,
+          "remaining": -43
+        }
+      ],
+      "id": "grounded_2_1_7_0"
+    },
+    {
+      "comparisons": [
+        {
+          "delay": 29,
+          "id": "grounded_2_1_0_1",
+          "prior": -69,
+          "remaining": 98
+        },
+        {
+          "delay": 29,
+          "id": "grounded_2_1_1_1",
+          "prior": -69,
+          "remaining": 98
+        },
+        {
+          "delay": 57,
+          "id": "grounded_2_1_8_1",
+          "prior": null,
+          "remaining": null
+        }
+      ],
+      "id": "grounded_2_1_7_1"
+    },
+    {
+      "comparisons": [
+        {
+          "delay": 70,
+          "id": "grounded_4_1_0_0",
+          "prior": 19,
+          "remaining": 51
+        },
+        {
+          "delay": 70,
+          "id": "grounded_4_1_1_0",
+          "prior": 19,
+          "remaining": 51
+        },
+        {
+          "delay": 76,
+          "id": "grounded_4_1_8_0",
+          "prior": 3,
+          "remaining": 73
+        }
+      ],
+      "id": "grounded_4_1_7_0"
+    },
+    {
+      "comparisons": [
+        {
+          "delay": 76,
+          "id": "grounded_4_1_0_1",
+          "prior": 5,
+          "remaining": 71
+        },
+        {
+          "delay": 76,
+          "id": "grounded_4_1_1_1",
+          "prior": 5,
+          "remaining": 71
+        },
+        {
+          "delay": 175,
+          "id": "grounded_4_1_8_1",
+          "prior": 30,
+          "remaining": 145
+        }
+      ],
+      "id": "grounded_4_1_7_1"
+    }
+  ],
+  "decision": "All four impaired negative rear knee starts and their twelve signed comparators leaned predominantly left at first failure and showed front left and rear right contact at 0.20 rad. At the last earlier observation, whole-body mass projected 29.2 to 34.8 mm left of that contact line under the negative rear knee pulse, 4.1 to 7.4 mm closer than the smallest control offset. It alone improved the offset consistently at that observation and control 59 with verified precedence. The timing of front loss varied and some controls still had front contact at failure.",
+  "limits": "Finite retrospective geometry. The measured contact line carries no pressure, impulse or static stability claim. Control 59 is fixed. A future crossing is unavailable at runtime. Sign, event and attribution checks are exact. Reader records include all 108 starts.",
+  "next_gate": "Compare the same signed dose immediately and one slew ramp later. Each comparison needs a new complete pilot and a fresh matched cohort. Keep control precedence, repeated baselines and early versus terminal criteria separate."
+}
