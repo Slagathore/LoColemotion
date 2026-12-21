@@ -1,0 +1,230 @@
+{
+  "schema_version": "locolemotion_support_sweep_design_v1",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "mujoco_warp",
+    "authority_mode": "development_discovery",
+    "question_class": "development"
+  },
+  "step": "sweep",
+  "mode": "sweep",
+  "why": "Both CPU rear-hip cues reached all four primary impaired starts. All 28 impaired starts across the seven profiles on bodies 2 and 4 first failed tilt between solves 487 and 695, including both opposite cues. The earlier Warp tests also found no useful weak pair. A correction distributed across multiple limbs can act before the threshold or missing contact. Signs, phase, stance selection and affected joints have no confirmed region. Use a fixed factorial, stop adjusting cue timing and keep the tested bodies at their declared dimensions.",
+  "alternatives": [
+    "A new library of open-loop clock shapes with no use of measured lean",
+    "Coordinated anticipatory support using measured corner height and rate, joint geometry and changing stance across all four legs",
+    "A distinct physical redesign of the impaired bodies, which could answer a morphology question but cannot substitute for their recovery under fixed dimensions"
+  ],
+  "subject": "Test the second approach across a fixed factorial within the public adaptation provider, without changing the actuator envelope. Earlier pulse studies and an unchanged clock are separate baselines.",
+  "scope": "Exposed gait transfer cases 2 and 4 at original impairment and both lateral starts, fresh assignments, one fixed seed 1061603, no modifications to nominal or held-out inputs. Do not use challenge, unexposed adaptation or training cases.",
+  "split": "Exactly 216 candidates = 3 support geometries (both joints, hip only, knee only) x 3 legal gait clocks (earlier, unshifted, later) x 3 angular rate horizons (0, 40, 90 ms) x 2 contact modes (all, stance) x 2 support scales (12, 36 mm) x 2 polarities. Every candidate gets identical four target starts. Rotate local slots over those starts. Always retain both copies of 27 in matched slots, absent provider and prior gait clock in each group of 24 candidates. 9 groups of 28 per condition, 252 per owner, 4 owners. 288 commands per world and five solves each. No early elimination.",
+  "safety": "Run complete tests for each launch. Require a same-freeze full route with projection, independent native/compact agreement and delivery checks for each action family and control. Bind both prerequisites to the same receipt, seal changes and aliases. Include validation of compact controller targets, not only ranking, and fail closed on missing rows. Neither a successful pilot nor a sweep is walking evidence.",
+  "outcome": "Retain the original eight measures, fixed vetoes, velocity error only among eligible starts, and per-start identity and measurements for independent replay. Preserve all failures and ties. Rank eligible candidate-body pairs with both starts by ascending paired mean velocity error then lower deterministic profile ID. Keep top two per body only if both copies of 27 and the absent and scheduled controls repeatedly miss that pair. Report duplicate agreement, displacement, full dispositions and first failure solve separately. No interpolation, tuning, qualification or automatic adoption.",
+  "confirmation": "No reruns unless at least one two-start lead. Lock the union of at most four survivors before rerunning. Full fresh streams for each, 27 and absent and original clock on 2, 4 and 19 at both powers, both starts, three separate repeats each for 12 seconds. Require a new eligible two-start weak pair in all three repeats against all contemporaneous controls and preserve every pair served by 27 or the absent or original clock control in any repeat. Carry survivors into fresh targeted CPU MuJoCo, Rapier and Godot Jolt on the identical cases with engine-specific measurements. Keep each disagreement and invalid comparison visible. No cross-engine equivalence.",
+  "constraints": "Do not replace any gate, score ineligible starts, broaden exposed cases, authorize direct world access or assume nominal protection based on a weak screen. Failure to implement lossless projection, input reconstruction or safe resource budgets blocks the search.",
+  "pilot": "Use both impaired body geometries and signed starts. Each geometry needs two same-slot 27 pairs to compare repeats, one absent pair, one clock pair and four actions covering all factor levels across both shapes. Keep four slots per batch. Run 90 commands to include the prior latest onset of sustained right absence at solve 439 and the next command. Exercise both reference observations and compact projection in one full stream.",
+  "risks": [
+    "Observation, controller and safety envelope binding across every factor, geometry, support mask, turn of the baseline signal and mixed batch",
+    "Equal first inputs in the same local slots, independent replay, cap and slew, absence fallback, shared readback and compact projection",
+    "Fixed body separation, lateral starts and late load-transfer interval. Contact presence is not normal load."
+  ],
+  "excluded": [
+    "No intervention feedback from the solver, qualification, training, automatic adoption, nominal retention, generalization or engine transfer",
+    "No full replay claim for compact-only discovery. Require separate fresh trials of any lead."
+  ],
+  "question": "Does an exposed impaired walking pair on body 2 or 4 clear every unchanged screen with anticipatory support across the legs after shorter single-leg actions stalled?",
+  "comparison": "Use the complete factorial and four controls per group. Compare opposite signs of a geometric corner response based on only public, current pose, angular velocity and foot contacts. Each correction combines a bounded gait wave and an offset using the signed derivative of endpoint height with respect to each selected hinge. Keep the resolver ceiling and slew unchanged. This is a combined search. Do not assign a unique effect to a factor, a time, or the hardware.",
+  "unit": "One exposed geometry at impairment and one fixed complete two-start pair. The same candidate ID, power and both signs define a pair. Score the two measured velocity errors only if both starts are eligible. A repeated control does not create a new body.",
+  "discovery": "Four sequential groups in the order body 2 minus, body 4 plus, body 4 minus, body 2 plus. Each contains nine blocks of 28 worlds. In every block use 24 unique factor combinations interleaved with the fixed coefficient profile 27, its separate repeat, absent response and the unaltered earlier donor wave_0. Reset each cell and retain all outcomes. No use of earlier group scores to change actions or ordering.",
+  "controls": "Retain all safety gates. Test the exact action, scopes, envelope, driver, input binding, calibration, missing/crossed/changed/extra histories, signed starts, alternate scheduling, rejection paths, guarded compact capture, terminal timing, eligibility, ties and no-lead cases before any physical role. Require four matched repeat inputs in the full pilot. Both main prerequisites must use the very same full pilot receipt. For each group bind inputs, seed, cells, issued targets, prepared values, every native step and veto. Require separate reconstruction of input permutation, metrics, first screens, per-candidate scores and final ranking. Retain the raw stream of each pilot and every reduced stream of each main group. Never infer portability.",
+  "grid": {
+    "seed": 1061603,
+    "axes": [
+      [
+        "hip",
+        "knee",
+        "both"
+      ],
+      [
+        0,
+        1,
+        2
+      ],
+      [
+        0,
+        40,
+        90
+      ],
+      [
+        "all",
+        "stance"
+      ],
+      [
+        12,
+        36
+      ],
+      [
+        -1,
+        1
+      ]
+    ],
+    "fields": [
+      "joints",
+      "clock",
+      "lookahead_ms",
+      "mask",
+      "scale_mm",
+      "polarity"
+    ],
+    "period_swing_frontlag_peak": [
+      [
+        336,
+        60,
+        72,
+        1450
+      ],
+      [
+        360,
+        72,
+        90,
+        1835
+      ],
+      [
+        384,
+        82,
+        108,
+        1950
+      ]
+    ],
+    "mapping": "Enumerate the last axis fastest. Within a role, fill the four controls at zero-based positions 0, 4, 10 and 19 before slot rotation. Fill remaining positions in groups g and non-control positions j with (73*(24*g+j)+19) mod 216. Reverse group order on the second and fourth roles. Use the slot offset modulo four of each zero-based role. Preserve the signed public lateral velocity of 0.0045 m/s.",
+    "route_profiles": [
+      0,
+      71,
+      72,
+      143,
+      144,
+      215,
+      36,
+      177
+    ],
+    "seeding": "1061603 is fixed for every start. Candidate settings, signed velocity, group, body and local slot are explicit, without reseeding changes based on results."
+  },
+  "budget": "One operation owner at a time in the existing Windows job containment. Pilot has 24 full starts at 90 decisions. Each of four compact groups has 252 starts at 288 decisions with no replacement. This gives 1032 starts, 292464 decisions and 1462320 solves. Use four cells per GPU batch. Allow up to 1200 seconds each for the pilot worker and verifier and 3600 each per group. Require at least 48 GiB free on the durable archive drive per launch. All controls before every launch. Separate review and storage checks for any later full experiment.",
+  "rule": "Retain the original eight measures, fixed vetoes, velocity error only among eligible starts, and per-start identity and measurements for independent replay. Preserve all failures and ties. Rank eligible candidate-body pairs with both starts by ascending paired mean velocity error then lower deterministic profile ID. Keep top two per body only if both copies of 27 and the absent and scheduled controls repeatedly miss that pair. Report duplicate agreement, displacement, full dispositions and first failure solve separately. No interpolation, tuning, qualification or automatic adoption. Index ties use the zero-based numeric candidate index. A pair with a failed or missing member has no velocity score. Keep every failed predicate, first observed breach and displacement. No safe actuation, no effort or contact, height, tilt and torso loss use the original fixed definitions. Require all four independently complete groups for a selection. No threshold is inferred from the sweep.",
+  "stop": "A failure to bind, a failed gate or cleanup, invalid pilot, incomplete projection, missing claimed result, invalid action, independent disagreement, time, storage or resource limit ends dependent work. Retain all attempted histories and every unstarted role without replacement or ranking. If the complete screen has no leads, record where vetoes first eliminated each pair, keep the unmodified references and move to a distinct alternative. A valid scientific miss is not a reason to stop another arm.",
+  "hardware": "Use the existing pinned CUDA and MuJoCo Warp host and contract. Time synchronization, controller, solver, validation, storage and total owner cost separately. Any retrospective estimate remains a planning figure.",
+  "metric_scope": "The sweep preserves actual actuator-target words, state boundaries, native force, contact pairs, per-solve measurements, selected input profiles, validation and failure counts. A compact record alone cannot establish full controller replay. The full pilot must compare each reduced action, projected command and native sample to its full trace. Require fresh full capture for each confirmation.",
+  "automatic_adoption": false,
+  "equivalence_authority": false,
+  "delivery": "All roles also retain public orientation, roll and pitch rate, contact mask, provider identity, request, baseline, limits, fallback and applied corrections at each command. Match each of these fields to full histories on the pilot. Recompute the proposed values from the public observations, factor settings and the prepared hinge positions independently. Reconstruct fallback, slew, cap and all eight native target words, preserving signed zero. Reject a mismatch. Count the commands whose native targets differ from the same clock alone under the same measured observations and immediately preceding applied corrections. This is a same-input diagnostic only. It does not measure the trajectory under a different controller. Compact capture cannot independently reconstruct the full public state or the internal baseline.",
+  "sizing": "Sweep the distributed response. The earlier point interventions changed support without restoring the pair. A new body would change the question. Repeating affected geometry in four compact development streams after one full pilot keeps each group inside the existing 256-world safety ceiling. The sweep adds no nominal or protected-control evidence.",
+  "limits": "Only search these exposed impaired starts. A selected pair requires independent full confirmation with contemporaneous references and original powers before any advancement. No inference that other controllers, engines, morphologies or timings were measured.",
+  "files": [
+    "creature_support_sweep_route_v1.json",
+    "creature_support_sweep_b2_s0_v1.json",
+    "creature_support_sweep_b4_s1_v1.json",
+    "creature_support_sweep_b4_s0_v1.json",
+    "creature_support_sweep_b2_s1_v1.json"
+  ],
+  "parents": [
+    [
+      "sdk2-cpu-arrival-route-v2",
+      "5880b9de8a760d384faa3f66d77426b29fc4289571fcf94317dd3e4a2a0191ed"
+    ],
+    [
+      "sdk2-cpu-arrival-route-v2-verification-7ac13ec5637d4908b3b643f28bcc7959",
+      "0d4fba5e01e1214fa58606a752f339597f7887332c8d33154a90a6f6a43ad724"
+    ],
+    [
+      "sdk2-cpu-arrival-v2",
+      "38cc1b66456fba517abb5422152103fa3d3b9a51553bcaa1b1ca024d7759fc41"
+    ],
+    [
+      "sdk2-cpu-arrival-v2-verification-fd477d6bfca84b518f65f5d18957b25f",
+      "8d117a289debd3e5d6936042e93ae17f5a371b2dc3685de4044cbd557950266c"
+    ],
+    [
+      "sdk2-arrival-route-order-read-verification-f1c16d40dcf545b0b4a2d6fa4e8d9104",
+      "925a50b91303c40f764b254b73c3019e531323583acd3f9aaede262da5012925"
+    ],
+    [
+      "sdk2-arrival-main-order-read-verification-d8260242e9064f689f87fecd18efbbb8",
+      "23ec79c85ccf1d70f3def38d3b62d46c14d84d85b3574d1658be77a781c89575"
+    ],
+    [
+      "sdk2-arrival-index-score-verification-2b55bc2ad91040fb8de024b64ef65e6a",
+      "0ddbbac03fee2ffd9884b89b8fb65dcc25dd9d3f0910871656873dc614ac23ba"
+    ],
+    [
+      "sdk2-arrival-cue-delivery-matched-verification-9a39acbf82bd487eb1dc5cc3eac8c85e",
+      "afb231714d6600d50717398eb38eee869f48b43837f7f856e1f9306e12f2ccfb"
+    ]
+  ],
+  "sources": [
+    {
+      "path": "sdk/discovery/creature_cpu_arrival_v2.json",
+      "sha256": "caf2eaff093f8d3c93844519ece7f77734161cba27d5c53436490abf6c321c05",
+      "byte_length": 430533
+    },
+    {
+      "path": "sdk/discovery/creature_rear_arrival_v1.json",
+      "sha256": "4ef4364dd77c109bb89eac892d4406058fe986e513716e9779b09dd876b4c68d",
+      "byte_length": 120454
+    },
+    {
+      "path": "sdk/discovery/creature_breadth_v1.json",
+      "sha256": "a96c2e851b8d39de2a17b0b405e7d73536b821fc98c5a4d894bbf48e8f192544",
+      "byte_length": 19023
+    },
+    {
+      "path": "sdk/discovery/creature_gait_transfer.py",
+      "sha256": "b6b5470525cdb6ceaab157eaf4f302448afac297bd194fd56774bfa32a090a4a",
+      "byte_length": 10224
+    },
+    {
+      "path": "sdk/discovery/creature_gait_schedule.py",
+      "sha256": "f5cc7ae53e012ad45faaae2a05ea55c09691f6531766cc8c84de0b8b80831e13",
+      "byte_length": 8733
+    }
+  ],
+  "prior_result_name": "creature_cpu_arrival_result_v2.json",
+  "rule_order": "All 216 indices and the four controls are frozen across all four groups. No change in response to any partial output. Rank the complete set only after four independently verified groups. Recheck each final role against the pilot, manifest, worker and replay. Preserve delivery failure, truncation or gate refusal without replacement.",
+  "cost_report": "Report simulated seconds per worker and checked owner second separately, task wall time, controller and readback costs, and inventoried receipt bytes. Don't infer a saving from compact size without a contemporaneous matched measurement.",
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "training_data_authority": false,
+  "physical_acceptance_authority": false,
+  "release_authority": false,
+  "challenge_execution_authority": false,
+  "source": "62b6e7c54381bfd303194dbc3c8f95babac2b7c1",
+  "component": "c2026895ab6d291ba0c07d9772a2b7972bfa4f22dd3fcefde516173754e29e0f",
+  "predecessor": {
+    "path": "sdk/discovery/creature_cpu_arrival_result_v2.json",
+    "sha256": "941d6369253b40d2a2754772907d1f044d35fba64377a4004b039adda49a0e1a",
+    "byte_length": 57727
+  },
+  "prospective_record": {
+    "archive_relative_path": "sdk2-support-sweep-declaration-verification-f94bb958ade5457aa945b2e79e943d11",
+    "receipt": {
+      "path": "receipt.json",
+      "sha256": "61e4622ce83ba81c6acb0a1831d895bf48cca90da5e9c24816bbc316cdac16e1",
+      "byte_length": 2078
+    },
+    "stdout": {
+      "byte_length": 15681,
+      "path": "stdout.log",
+      "sha256": "4e524958b815d1a28b09c6af6edc3bcc6d8d8539c3bcf1f7825e88355a89089c"
+    },
+    "stderr": {
+      "byte_length": 0,
+      "path": "stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "invocation": {
+      "byte_length": 19024,
+      "path": "invocation.json",
+      "sha256": "ab7389d5e561b32e49eb3aebd4ff5739a1383ed978755b3c12fecbf63cccf8dc"
+    },
+    "wall_s": 1.0423293999920134,
+    "source_commit": "62b6e7c54381bfd303194dbc3c8f95babac2b7c1"
+  }
+}

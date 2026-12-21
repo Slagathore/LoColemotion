@@ -301,6 +301,30 @@ stopped before scoring. Two hosts checked setup speed after it changed.
 The cause of one request read failure remains unknown. Do not count
 an unstarted or invalid case as a walking loss.
 
+The [fifteenth component](../sdk/discovery/creature_comparison_component_v15.json)
+follows 265 starts at 62b6e7c5. Of those, 253 verified and twelve belonged
+to the refused pilot. Sixty further starts stayed closed. [Gathering](../sdk/discovery/creature_inverted_gather_result_v1.json)
+made four loaded contacts in all eight signed cases. [Selective withdrawal](../sdk/discovery/creature_gather_contact_result_v1.json)
+produced positive directed impulse over sixty solves and negative over the
+next sixty. None of the 80 main gathering starts ended standing. [Prepared release](../sdk/discovery/creature_cpu_prepared_release_result_v1.json)
+preserved ten stands. A [separate read](../sdk/discovery/creature_prepared_gap_result_v1.json)
+classified the longest intervals without foot contact.
+[Rate limiting](../sdk/discovery/creature_seek_duration_delivery_result_v1.json)
+delayed both numerical changes after the intended boundary. The
+[ideal joint calculation](../sdk/discovery/creature_seek_stopping_envelope_result_v1.json)
+supports a new CPU study only.
+
+[CPU rear transfer](../sdk/discovery/creature_cpu_arrival_result_v2.json)
+gained no impaired pair. [Both hosts](../sdk/discovery/creature_cpu_warp_arrival_result_v1.json)
+agreed on eligibility across the 84 starts, with one different height
+veto. Test [coordinated support](../sdk/discovery/creature_support_sweep_design_v1.json)
+under the fixed pilot and four-group schedule. Confirmation needs fresh
+full streams and unchanged controls. Keep nominal [forward travel](../sdk/discovery/creature_foot_center_motion_result_v1.json)
+and [caller retirement](../sdk/discovery/creature_caller_retirement_race_result_v1.json)
+separate. The [sequence profile](../sdk/discovery/creature_sequence_clock_result_v1.json)
+identified costs. The [timing trial](../sdk/discovery/creature_sequence_copy_cross_result_v1.json)
+timed out before the reverse order finished. Keep the original code.
+
 The [fourteenth component](../sdk/discovery/creature_comparison_component_v14.json)
 follows 175 starts at baf61d06. All 96 signed command comparisons
 showed the intended change in the [catch study](../sdk/discovery/creature_drive_easing_result_v1.json).
@@ -318,7 +342,7 @@ final attestation. Keep the [approach](../sdk/discovery/creature_cpu_seek_durati
 closed under its original identity too. The [prepared Warp pilot](../sdk/discovery/creature_prepared_turn_native_result_v1.json)
 failed after eight starts. Both positive release contrasts had different
 contact and motion by solve 21. The requested posture changed at 331.
-Repeat the scientific questions on CPU with new owners and full checks.
+The next CPU comparison used fresh owners and the complete checks.
 
 [Jolt motor effort](../sdk/discovery/creature_jolt_effort_result_v1.json) was available
 on the instrumented build only. Three of four cases were eligible on

@@ -4148,3 +4148,27 @@ could warn too late for the slew limit. The [longer forecast](../../sdk/discover
 also flagged protected histories. Neither demonstrates prevention.
 These checks use retained development streams and introduce no new
 external implementation, data or license dependency.
+
+## 2026-12-21 - Separate commanded motion, delivered motion and load
+
+The [delivery reconstruction](../../sdk/discovery/creature_seek_duration_delivery_result_v1.json)
+found matching numerical targets after the two approach commands had
+already diverged. The [stopping calculation](../../sdk/discovery/creature_seek_stopping_envelope_result_v1.json)
+uses the sum of future rate-limited speeds to test whether room remains
+to brake. Both a direct inversion and a sum of the individual terms are
+retained. Ideal angular travel cannot establish the measured dwell.
+
+The [walking reconstruction](../../sdk/discovery/creature_foot_center_motion_result_v1.json)
+counts each shared site once per interval, regardless of its number of
+contact points. The [prepared contact study](../../sdk/discovery/creature_prepared_gap_result_v1.json)
+separates missing foot contacts from missing ground reaction. Preserve
+the [opposing angular impulses](../../sdk/discovery/creature_gather_contact_result_v1.json)
+when interpreting motor work or retained contact. All three use prior
+development streams. No external controller, data or licensing change.
+
+The [fifteenth component](../../sdk/discovery/creature_comparison_component_v15.json)
+uses [matched CPU and Warp starts](../../sdk/discovery/creature_cpu_warp_arrival_result_v1.json)
+to identify the same two exposed bodies for a support sweep. A single
+height veto differed even though the final decisions agreed. Preserve
+the vetoes and count agreement again on any new trials. This overlap
+cannot establish general agreement between engines.

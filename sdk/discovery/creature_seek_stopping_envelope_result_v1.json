@@ -1,0 +1,616 @@
+{
+  "schema_version": "locolemotion_creature_seek_stopping_envelope_result_v1",
+  "source_commit": "62b6e7c54381bfd303194dbc3c8f95babac2b7c1",
+  "date": "2026-12-21",
+  "component": {
+    "path": "sdk/discovery/creature_comparison_component_v14.json",
+    "sha256": "c2026895ab6d291ba0c07d9772a2b7972bfa4f22dd3fcefde516173754e29e0f",
+    "byte_length": 469921
+  },
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "mujoco_cpu",
+    "authority_mode": "archive_only",
+    "question_class": "development"
+  },
+  "retained_in": "SporeSpore_Evidence",
+  "step": "swing",
+  "question": "From the two exact signed command-72 inputs, does respecting the remaining stopping distance on each assigned joint permit a distinct numerical command on solve 361 and a feasible approach within the unchanged 104-command limit, under ideal commanded-velocity tracking?",
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "all_attempts_retained": true,
+  "automatic_adoption": false,
+  "challenge_execution_authority": false,
+  "training_data_authority": false,
+  "model_trained": false,
+  "physical_acceptance_authority": false,
+  "equivalence_authority": false,
+  "release_authority": false,
+  "design": {
+    "schema_version": "locolemotion_seek_stopping_envelope_diagnostic_v1",
+    "ledger_scope": {
+      "subsystem": "discovery",
+      "engine_scope": "mujoco_cpu",
+      "authority_mode": "archive_only",
+      "question_class": "development"
+    },
+    "step": "swing",
+    "why": "Both duration commands changed at the ordered boundary while the speed rate limiter made them numerically identical there. Across both signs the long controller reduced its velocity from the first retained approach, leaving little time to acquire all joints. A timing change alone cannot separate the commands at that instant. Assess another control law before asking for fresh native starts. The failed pilot does not count as a scientific miss.",
+    "alternatives": [
+      "Switch to a different approach pose and limb allocation before the boundary. That changes the matched trajectory and the acquisition target.",
+      "Keep all eight target coordinates, original rate limiter and earlier trajectory. Use remaining stopping distance instead of proportional deceleration on the two assigned axes, the largest controller change compatible with testing the same boundary.",
+      "Run a controlled velocity search across unprepared states. This would first require enough independent exposed starts and safe delivery of the new command."
+    ],
+    "question": "From the two exact signed command-72 inputs, does respecting the remaining stopping distance on each assigned joint permit a distinct numerical command on solve 361 and a feasible approach within the unchanged 104-command limit, under ideal commanded-velocity tracking?",
+    "comparison": "Replay the rejected pilot inputs at command 72 on both sides. Change only the two assigned axes of the longer approach. Compare with the same neutral goal at 72 and the original proportional approach to 104. All three arms share measured positions and the actual previous targets from the same prefix. Keep every original brake, spread and repeat record as a signed identity and prefix check. No observations after divergence are fed into an alternative controller.",
+    "bounds": "At each of the next 32 commands, update ideal positions by applied velocity divided by 120. Use the original 6 per second proportional proposal for neutral, for the 104 reference and for the six other axes. For the new arm point toward the same signed prepared goal. Select the largest speed with sum of max(speed - 0.1*i,0) divided by 120 over i from 0 through 24 no greater than absolute distance, and never more than 2.5 rad/s or actuator limit. Apply the inherited plus or minus 0.1 change and position protection in the original order. Record when the slew constraint makes braking impossible. No motor or position writes, no native clocks, no observations beyond the starting measurement, no credit for joint movement outside the limits.",
+    "split": "Use only the rejected 12-start CPU development pilot on one body. Six role identities for each side, including the long repeat. Positive inward and negative outward are two different input states. No pooling, resampling, held-out bodies or earlier pilot substitution. Count 2 measured boundaries, 3 command laws, 32 proposed steps per law, 8 axes per step. Keep time order and all 1536 command values including vetoes. Treat the nested traces as deterministic arithmetic.",
+    "controls": "Before reading the two starts, test analytic and independently inverted stopping distances, both signs, saturation, near zero, speed rates, position limits, original neutral and long behavior, stale and reordered boundaries, missing rows, first change, duplicate or dropped arms, nonfinite values, limits, altered time step, no dwell, crossing the target, and agreement at the stopping knots. Verify source, component, gate, refusal, identity, assignments, model and byte-level equality of the measured joint and previous control words. Refuse changed time, release, signs or timestamps.",
+    "evaluator": "For each sign independently record all eight measured reference targets at solve 361 and require exact reproduction before credit. Check both assigned values against both references. Preserve every command and position, stopping distance, speed, crossing count, per-arm worst error, first all-eight ideal endpoint within 0.05 rad, number of trailing ideal endpoints there and final velocity. Compare all outputs from an analytic envelope and a second implementation that inverts the direct braking sum by bisection. Preserve exact identities and cap statuses, compare numeric calculations within 1e-10. Treat signed target overshoot and stopping excess above 1e-10 rad as active diagnostics. Retain the threshold of 0.05 rad on the ideal samples. Only the native all-eight five-solve acquisition rule can decide acquisition.",
+    "rule": "For both inputs require both assigned speeds distinct from both controls on the first command, no other numerical target change on that command, no assigned overshoot or unresolved stopping excess, no joint boundary crossing or target-speed or rate violation, final assigned speed within 1e-10 rad/s of zero, every joint within 0.05 rad on at least the last two ideal endpoints, and an earlier first all-eight approach than either reference with a miss counted after 32. Both sides must meet every condition to propose a separate native test. Otherwise retain the limiting reason, distinguish insufficient command travel from missing contact dynamics, and do not advance this control law.",
+    "budget": "One archive reader at a time, two independent sets of fixtures and two reads of the two failed signed banks. 12 histories of 106 commands and 530 solves each as the integrity check per read. Two deterministic 1536-value proposals, no parameter search or post-hoc changes. Limit each computation to 240 seconds and the final comparison to 120 seconds. No changes to the checkout or earlier records.",
+    "stop": "Stop on changed evidence, mismatched or incomplete histories, authority drift, numerical reconstruction failure or program error. Preserve each program, digest, stdout and failure on L. The original invalid pilot, the 60 withheld starts, the 361 delivery and five-solve acquisition requirements and all terminal and safety vetoes remain unchanged.",
+    "limits": "No prediction of solver response, force, motor tracking, arrival, contact, balance or terminal standing. No physical or release gate, native attempt, training or selection among samples. A later comparison would need a new control arm, all original references, fresh identities, full safety checks and a clean checked freeze.",
+    "automatic_adoption": false,
+    "equivalence_authority": false,
+    "parents": [
+      [
+        "sdk2-cpu-seek-duration-route-v2-verification-276a102ef70548368bb8acf44e828bda",
+        "cb0744ec8254d9f2640fccce645b8482905deecd8eb4e1ae61c3286f5dd87a8a"
+      ],
+      [
+        "sdk2-cpu-seek-duration-route-v2",
+        "5b6c63b716b6a466b3e824bdf8dbb794c6471af44b3e3e0688bb3633bbbdb4c4"
+      ],
+      [
+        "sdk2-duration-delivery-matched-verification-9ae004472bff408ca4ecbb021f946bf7",
+        "0fa4806e2537cf3def01f84e7e712d73d58536800e752eabafcc68a764a8e9c2"
+      ],
+      [
+        "sdk2-duration-delivery-declaration-verification-9df86f7fb92146b7ab11660c797356a6",
+        "6ae685fc7a31c83c15f44ef7cdbb24cfa762e0cf215f6a41e270ed8cbaa623cc"
+      ],
+      [
+        "sdk2-duration-delivery-a-read-verification-41884b1baf02413d868b237fe11fffde",
+        "f45c85d01c52162aa924bac313a2107bde876b1eaaa5ad8979baf5d9cf3eef54"
+      ],
+      [
+        "sdk2-duration-delivery-b-read-verification-ea983008fe8f4e7d8d473fcfebee5480",
+        "c88c9b1571b5a21d82acc3880a8276b68e87d9f7801a3ec917c0e8bc8954c2d7"
+      ]
+    ],
+    "readers": {
+      "one": "5a4ea9f56d78a1a03a239dec344661c7ea7e0089572d3db983c22f99b7be1cc7",
+      "two": "7f02054980a517abcb21dde28920ecb8b72f0f83dbc2abe651f5673a14bd8cdc",
+      "reduction": "921047434790cdb4cedee16328822ab1db7f25e5a9b35e917be113242b597696",
+      "owner": "586a047fe93f669091052a4f4c18f581d7fe59389a4d4c6ce6a191fe053188b6"
+    },
+    "sources": [
+      {
+        "path": "sdk/discovery/creature_cpu_contrasts.py",
+        "sha256": "1c6326ad28e2b6a3ee3f6f7160f261f8ff60c38c58528cb3c8189671fb6ab50e",
+        "byte_length": 6582
+      },
+      {
+        "path": "sdk/discovery/creature_cpu_readback.py",
+        "sha256": "a367ed276f4df83394fcefed9ee034db423d701a55e6b887b5a189bcd647e1d8",
+        "byte_length": 19327
+      },
+      {
+        "path": "sdk/discovery/creature_cpu_reconstruction.py",
+        "sha256": "57214354db3fcc2d5087ee434e5e79bd08ea3e1e69afdad7faa15d7f4e89606f",
+        "byte_length": 19027
+      },
+      {
+        "path": "sdk/discovery/creature_cpu_verdict.py",
+        "sha256": "74f26860fd78dfdbf99cc32564b5ad2e624ec07b99f76063be17b598ea02d8e6",
+        "byte_length": 8107
+      },
+      {
+        "path": "sdk/discovery/creature_cpu_decisions.py",
+        "sha256": "24cd524b761629aec5e07b531dd1a9f64bc4c2d22f998821f2f1c3ec0cd09e40",
+        "byte_length": 10076
+      },
+      {
+        "path": "sdk/discovery/creature_cpu_history.py",
+        "sha256": "2ea4f80ac8fca0b675c9cc266c5a211cc6c445681c9b84786f35231178246bd4",
+        "byte_length": 7870
+      },
+      {
+        "path": "sdk/discovery/creature_cpu_trials.py",
+        "sha256": "14526b9e805b748006690ff1a0509c69eb3d1a4253a1fa9e12c00fdb8d94b37c",
+        "byte_length": 13311
+      },
+      {
+        "path": "sdk/discovery/creature_cpu_seek_duration_v2.json",
+        "sha256": "3a98968055facab647e4800f041854302389ea4297173bddf9870dade8ec928b",
+        "byte_length": 430106
+      },
+      {
+        "path": "sdk/discovery/creature_cpu_seek_duration_design_v2.json",
+        "sha256": "db14c1081a16cc901d678747c132bc9a701739245ea3875aa25bfbb79de572d9",
+        "byte_length": 12511
+      },
+      {
+        "path": "sdk/discovery/check_creature_cpu_seek_duration.py",
+        "sha256": "a4f60d3ce6d761f760d261b46b8aef8d601cab808eed5fe67dde7a90fdec3b76",
+        "byte_length": 360
+      }
+    ],
+    "plan": {
+      "path": "sdk/discovery/creature_cpu_seek_duration_v2.json",
+      "sha256": "3a98968055facab647e4800f041854302389ea4297173bddf9870dade8ec928b",
+      "byte_length": 430106
+    },
+    "names": [
+      "zero_velocity_brake",
+      "seek_prepared_once",
+      "spread_then_extend",
+      "brief_brake_then_spread",
+      "seek_prepared_extended"
+    ],
+    "world_build_count": 0,
+    "solver_steps": 0,
+    "training_data_authority": false,
+    "physical_acceptance_authority": false,
+    "release_authority": false,
+    "challenge_execution_authority": false,
+    "source": "62b6e7c54381bfd303194dbc3c8f95babac2b7c1",
+    "component": "c2026895ab6d291ba0c07d9772a2b7972bfa4f22dd3fcefde516173754e29e0f"
+  },
+  "retained": [
+    {
+      "archive_relative_path": "sdk2-seek-stopping-declaration-verification-034a77123a6540f598701a853f6545b1",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "6541615fdf33236db4d3f617e142c77094677cc8683acc03ad0a2a64d5c7dd8d",
+        "byte_length": 1851
+      },
+      "stdout": {
+        "byte_length": 9968,
+        "path": "stdout.log",
+        "sha256": "ac12227b80b42bdc8d3b159fa2d85d385edaeb82eca45cb47c05de2d37c8533d"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invocation": {
+        "byte_length": 12539,
+        "path": "invocation.json",
+        "sha256": "c89d29d20a7481e54bec8d3e53b2af6036a1de777c1ca2a2bff33f46fce690b8"
+      },
+      "wall_s": 0.9526049999985844,
+      "source_commit": "62b6e7c54381bfd303194dbc3c8f95babac2b7c1",
+      "ok": true,
+      "exit_code": 0
+    },
+    {
+      "archive_relative_path": "sdk2-seek-stopping-a-test-verification-1abdbf0c5c2a46cfb50b04e7ebc4f39d",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "1de2875ee1e61d289a9fafd27181f2590daba195bfe20691435b2fc6e40ffd5b",
+        "byte_length": 1131
+      },
+      "stdout": {
+        "byte_length": 31,
+        "path": "stdout.log",
+        "sha256": "782b9ce9a00cd0d53e85f4a0fc9fa28a8c9f21b3a8e4b0a4f1bf7ad1f478c38d"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invocation": {
+        "byte_length": 26960,
+        "path": "invocation.json",
+        "sha256": "ed85dc41f8e0de90c98d9ba81a582f0c56a843f06982d6dec1687d2e16151239"
+      },
+      "wall_s": 2.6252079000114463,
+      "source_commit": "62b6e7c54381bfd303194dbc3c8f95babac2b7c1",
+      "ok": true,
+      "exit_code": 0
+    },
+    {
+      "archive_relative_path": "sdk2-seek-stopping-b-test-verification-f129fa1f0cf34b218a1ac7f6929ad4c7",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "edc65a8c76deb8ce247f23a906058cf1d7e4fbe1811e08ec24e15621e5869f3d",
+        "byte_length": 1131
+      },
+      "stdout": {
+        "byte_length": 31,
+        "path": "stdout.log",
+        "sha256": "782b9ce9a00cd0d53e85f4a0fc9fa28a8c9f21b3a8e4b0a4f1bf7ad1f478c38d"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invocation": {
+        "byte_length": 27568,
+        "path": "invocation.json",
+        "sha256": "ab2bc9177e67dfd405c9a4a2eafb0d41762e076d607f1256e88f88b93ae4b753"
+      },
+      "wall_s": 0.9787860999931581,
+      "source_commit": "62b6e7c54381bfd303194dbc3c8f95babac2b7c1",
+      "ok": true,
+      "exit_code": 0
+    },
+    {
+      "archive_relative_path": "sdk2-seek-stopping-a-read-verification-11b88dbf38be43aa9e7e5ccb1731d79f",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "85a8e516a092902f79190af1f9e201c928f37686bd57c9be9449d56847368fc4",
+        "byte_length": 2151
+      },
+      "stdout": {
+        "byte_length": 195866,
+        "path": "stdout.log",
+        "sha256": "6395b8e0de01fc9158f9f431bbea1264f9a0d372a8fc3d448200ef0e95da8dd0"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invocation": {
+        "byte_length": 3332,
+        "path": "invocation.json",
+        "sha256": "514cca5ddb05e235e5376ebf03c0fb6119b5fa5e0dfa9f967850e30398785acb"
+      },
+      "wall_s": 13.046861200011335,
+      "source_commit": "62b6e7c54381bfd303194dbc3c8f95babac2b7c1",
+      "ok": true,
+      "exit_code": 0
+    },
+    {
+      "archive_relative_path": "sdk2-seek-stopping-b-read-verification-364dd31435d246b3bc040caeec4d28f9",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "168764e100446f1673654f0f05a098fbe1572142922ad25e12dfc003b5faa359",
+        "byte_length": 2151
+      },
+      "stdout": {
+        "byte_length": 195777,
+        "path": "stdout.log",
+        "sha256": "c8e881bd87d6c3cb38cb515d766f19b245010044fa3d5702f5d6294f073a31ad"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invocation": {
+        "byte_length": 3332,
+        "path": "invocation.json",
+        "sha256": "0d428734714c8d12ee39ed2330bb32942643def2c8cf44f01824aed3e76094a3"
+      },
+      "wall_s": 10.056786400004057,
+      "source_commit": "62b6e7c54381bfd303194dbc3c8f95babac2b7c1",
+      "ok": true,
+      "exit_code": 0
+    },
+    {
+      "archive_relative_path": "sdk2-seek-stopping-matched-verification-d25dc67eea3844bba760efb5b679f759",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "d58c97045a824291b13489ef6f692678cfb3b6f5820dfdad0d6de4e156caaa5a",
+        "byte_length": 1426
+      },
+      "stdout": {
+        "byte_length": 4658,
+        "path": "stdout.log",
+        "sha256": "3a341f670e75e4963cf761be12a91571ea8fbcbf6c3d22203673d29a59805bc4"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invocation": {
+        "byte_length": 4949,
+        "path": "invocation.json",
+        "sha256": "6560ffa8b2ec9fc691c0802f50130b227d67e0da15fd3208c2bcaab4983b7224"
+      },
+      "wall_s": 0.7259160000248812,
+      "source_commit": "62b6e7c54381bfd303194dbc3c8f95babac2b7c1",
+      "ok": true,
+      "exit_code": 0
+    }
+  ],
+  "status": "both_ideal_approaches_feasible_native_delivery_unmeasured",
+  "summary": {
+    "matched": true,
+    "comparisons": 1536,
+    "signed": [
+      {
+        "sign": 1,
+        "cells": [
+          "cpu_seek_0_1_0_0",
+          "cpu_seek_0_1_0_1",
+          "cpu_seek_0_1_0_2",
+          "cpu_seek_0_1_0_3",
+          "cpu_seek_0_1_0_4",
+          "cpu_seek_0_1_0_5"
+        ],
+        "verdict": {
+          "changed": [
+            [
+              2,
+              6
+            ],
+            [
+              2,
+              6
+            ]
+          ],
+          "checks": {
+            "boundary": true,
+            "safety": true,
+            "stopping": true,
+            "inside": true,
+            "stationary": true,
+            "held": true,
+            "earlier": true
+          },
+          "ready": true
+        },
+        "axes": [
+          2,
+          6
+        ],
+        "arms": {
+          "neutral": {
+            "first_target": [
+              1.7262006446409756e-05,
+              4.423739470801973e-06,
+              1.6999999999999993,
+              -0.004185001170231448,
+              2.204568038047138e-05,
+              5.604149517390761e-06,
+              -1.6807394873904866,
+              0.004879935440298372
+            ],
+            "summary": {
+              "first": null,
+              "trailing": 0,
+              "unsafe": 0,
+              "overshoot": 0,
+              "braking": 0,
+              "peak_error": 0.25831752344946235,
+              "final_error": 0.2324841901161292,
+              "final_speed": 1.4192605126095141
+            },
+            "final_target": [
+              3.5198409404907887e-06,
+              9.020306734175939e-07,
+              -1.4000000000000015,
+              -0.0008533503043643138,
+              4.495264707788177e-06,
+              1.1427243390959555e-06,
+              1.4192605126095141,
+              0.0009950521454756285
+            ]
+          },
+          "proportional": {
+            "first_target": [
+              1.7262006446409756e-05,
+              4.423739470801973e-06,
+              1.6999999999999993,
+              -0.004185001170231448,
+              2.204568038047138e-05,
+              5.604149517390761e-06,
+              -1.6807394873904866,
+              0.004879935440298372
+            ],
+            "summary": {
+              "first": null,
+              "trailing": 0,
+              "unsafe": 0,
+              "overshoot": 0,
+              "braking": 0,
+              "peak_error": 0.25831752344946235,
+              "final_error": 0.05251634381178194,
+              "final_speed": 0.3316821714428335
+            },
+            "final_target": [
+              3.5198409404907887e-06,
+              9.020306734175939e-07,
+              0.3316821714428335,
+              -0.0008533503043643138,
+              4.495264707788177e-06,
+              1.1427243390959555e-06,
+              -0.32203461403577416,
+              0.0009950521454756285
+            ]
+          },
+          "envelope": {
+            "first_target": [
+              1.7262006446409756e-05,
+              4.423739470801973e-06,
+              1.8999999999999995,
+              -0.004185001170231448,
+              2.204568038047138e-05,
+              5.604149517390761e-06,
+              -1.8807394873904868,
+              0.004879935440298372
+            ],
+            "summary": {
+              "first": 16,
+              "trailing": 17,
+              "unsafe": 0,
+              "overshoot": 0,
+              "braking": 0,
+              "peak_error": 0.25665085678279564,
+              "final_error": 0.00015754992303364118,
+              "final_speed": 0.0
+            },
+            "final_target": [
+              3.5198409404907887e-06,
+              9.020306734175939e-07,
+              0.0,
+              -0.0008533503043643138,
+              4.495264707788177e-06,
+              1.1427243390959555e-06,
+              0.0,
+              0.0009950521454756285
+            ]
+          }
+        }
+      },
+      {
+        "sign": -1,
+        "cells": [
+          "cpu_seek_0_0_1_0",
+          "cpu_seek_0_0_1_1",
+          "cpu_seek_0_0_1_2",
+          "cpu_seek_0_0_1_3",
+          "cpu_seek_0_0_1_4",
+          "cpu_seek_0_0_1_5"
+        ],
+        "verdict": {
+          "changed": [
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              4
+            ]
+          ],
+          "checks": {
+            "boundary": true,
+            "safety": true,
+            "stopping": true,
+            "inside": true,
+            "stationary": true,
+            "held": true,
+            "earlier": true
+          },
+          "ready": true
+        },
+        "axes": [
+          0,
+          4
+        ],
+        "arms": {
+          "neutral": {
+            "first_target": [
+              1.6003870155047264,
+              -0.004024401708111272,
+              -0.00010041768749704562,
+              -3.2378820000884584e-05,
+              -1.5999999999999992,
+              0.004896049724078851,
+              -0.00011546381302690923,
+              -3.75021730340684e-05
+            ],
+            "summary": {
+              "first": null,
+              "trailing": 0,
+              "unsafe": 0,
+              "overshoot": 0,
+              "braking": 0,
+              "peak_error": 0.24603175821718226,
+              "final_error": 0.24593177921179477,
+              "final_speed": 1.5000000000000016
+            },
+            "final_target": [
+              -1.4996129844952744,
+              -0.0008206029778269079,
+              -2.0475851906255344e-05,
+              -6.602262407774694e-06,
+              1.5000000000000016,
+              0.0009983379579304728,
+              -2.3543859602822552e-05,
+              -7.646949061946278e-06
+            ]
+          },
+          "proportional": {
+            "first_target": [
+              1.6003870155047264,
+              -0.004024401708111272,
+              -0.00010041768749704562,
+              -3.2378820000884584e-05,
+              -1.5999999999999992,
+              0.004896049724078851,
+              -0.00011546381302690923,
+              -3.75021730340684e-05
+            ],
+            "summary": {
+              "first": null,
+              "trailing": 0,
+              "unsafe": 0,
+              "overshoot": 0,
+              "braking": 0,
+              "peak_error": 0.24603175821718226,
+              "final_error": 0.050124275687410735,
+              "final_speed": 0.31657437276259426
+            },
+            "final_target": [
+              0.31657437276259426,
+              -0.0008206029778269079,
+              -2.0475851906255344e-05,
+              -6.602262407774694e-06,
+              -0.3130204209166072,
+              0.0009983379579304728,
+              -2.3543859602822552e-05,
+              -7.646949061946278e-06
+            ]
+          },
+          "envelope": {
+            "first_target": [
+              1.8003870155047266,
+              -0.004024401708111272,
+              -0.00010041768749704562,
+              -3.2378820000884584e-05,
+              -1.7999999999999994,
+              0.004896049724078851,
+              -0.00011546381302690923,
+              -3.75021730340684e-05
+            ],
+            "summary": {
+              "first": 15,
+              "trailing": 18,
+              "unsafe": 0,
+              "overshoot": 0,
+              "braking": 0,
+              "peak_error": 0.24436509155051556,
+              "final_error": 0.00015807017667232486,
+              "final_speed": 0.0
+            },
+            "final_target": [
+              0.0,
+              -0.0008206029778269079,
+              -2.0475851906255344e-05,
+              -6.602262407774694e-06,
+              0.0,
+              0.0009983379579304728,
+              -2.3543859602822552e-05,
+              -7.646949061946278e-06
+            ]
+          }
+        }
+      }
+    ],
+    "tests": 436,
+    "worst_delta": 8.881784197001252e-16,
+    "propose": true,
+    "raw_digest": [
+      "1830e97f8deb51f9fbddfa662bca65be17c0a66ffe43751aead4c18b5c032696",
+      "692772cad2ca65777ab3df4f73f4bb2f5a4f01ec33c4a4d276fdc4b892117948"
+    ],
+    "input_route_rejected": true,
+    "withheld": 60,
+    "native_replay": false,
+    "worlds": 0,
+    "solver_steps": 0
+  },
+  "interpretation": "With ideal velocity tracking from the two measured boundary inputs, the braking envelope changed both assigned targets at solve 361 while the six others stayed fixed. All eight ideal angles first entered the 0.05 rad band after 16 commands on the positive side and 15 on the negative. The last 17 and 18 ideal endpoints stayed inside respectively. Neither reference entered that band within 32 commands. The proportional approach ended only 0.00252 and 0.000125 rad outside. Both independent calculations agreed across 1536 proposed values. These are deterministic command calculations on two states from a refused pilot, with no estimate of motor tracking or load.",
+  "next_gate": "Test the stopping law in new CPU MuJoCo starts. Keep neutral, proportional, spread, brake and zero controls, signs, rates, starts, early handoff, actual first delivery at solve 361, the five measured solve criterion, twelve-second horizon, terminal dwell, all crossings and refusal paths. Do not reuse any earlier start or infer a recovery from command feasibility."
+}

@@ -10,51 +10,48 @@ earlier decisions stay in the [dated history](SDK_PRODUCT_AND_ADAPTATION_ROADMAP
 <a id="current-execution-order---2026-12-20"></a>
 <a id="current-execution-order---2026-12-19"></a>
 
-**Resume from the [fourteenth comparison component](../sdk/discovery/creature_comparison_component_v14.json).**
+**Resume from the [fifteenth comparison component](../sdk/discovery/creature_comparison_component_v15.json).**
 Recheck the [revision and receipts](#resume-and-close-a-decision).
-At baf61d06 the [thirteenth component](../sdk/discovery/creature_comparison_component_v13.json)
-opened 175 of 379 starts. Four valid owners account for 153. Two failed
-pilots account for 22 more. Keep all 204 withheld starts closed.
+At 62b6e7c5 the [fourteenth component](../sdk/discovery/creature_comparison_component_v14.json)
+opened 265 of 325 planned starts. Six valid owners account for 253.
+One refused pilot accounts for twelve. Keep its sixty dependent starts closed.
 
-[Easing catch](../sdk/discovery/creature_drive_easing_result_v1.json) delayed
-foot unloading by three or four solves. None of 104 full starts finished
-standing. A [separate Jolt build](../sdk/discovery/creature_jolt_effort_result_v1.json)
-measured effort. Both Jolt builds crossed the same baseline knee limit.
-Keep stock effort unknown. [The CPU reader](../sdk/discovery/creature_cpu_split_roles_result_v1.json)
-rejected the pilot size. The [Warp pilot](../sdk/discovery/creature_prepared_turn_handoff_result_v1.json)
-had a different contact history before the release. Neither pilot earned a main.
+**Sweep coordinated support on exposed impaired walkers.** The
+[CPU comparison](../sdk/discovery/creature_cpu_arrival_result_v2.json)
+delivered the two opposing commands. Neither recovered a complete
+impaired pair on bodies 2 or 4. All 28 impaired starts on those bodies
+first missed the tilt condition. The [paired host read](../sdk/discovery/creature_cpu_warp_arrival_result_v1.json)
+agreed on 54 eligible and 30 failed cases. A height veto differed.
+Stop adjusting the timing of that single cue.
 
-Keep main fixed across the following CPU MuJoCo comparisons. Use a
-single owner at a time. Run the complete gate before every launch,
-including replay of both assignment lists. Check exact agreement
-between serial and partitioned pilot reads, independent reconstruction
-and cleanup before each main. A pilot can admit only its own main.
+Keep the revision fixed through the [support sweep](../sdk/discovery/creature_support_sweep_design_v1.json).
+Serialize owners, run every safety check before every launch and keep
+the [100-body challenge](#100-body-challenge) sealed.
 
-1. **Swing** to [gathering the feet](../sdk/discovery/creature_inverted_gather_v1.json)
-   before withdrawal. The previous gain lasted milliseconds. Compare
-   one-sided placement, symmetric gathering and selective withdrawal
-   with the matched original controls and fresh anchors. Run 17 pilot
-   starts before 80 full starts. Preserve both signs, peak rotation,
-   support, terminal standing and joint vetoes. Credit only the combination.
-2. **Refine** the [rear transfer test](../sdk/discovery/creature_cpu_arrival_v2.json)
-   with a corrected assignment check and fresh identities. Run 14 pilots
-   before 84 short starts. Require both signed commands before other
-   differences and confirm any walking lead on fresh twelve-second starts.
-3. **Refine** the [approach duration test](../sdk/discovery/creature_cpu_seek_duration_v2.json)
-   under the same repair. Run 12 pilots before 60 twelve-second starts.
-   Require identical histories through solve 360 and the first changed
-   target at solve 361. Keep all four references.
-4. **Refine** the [prepared rise](../sdk/discovery/creature_cpu_prepared_release_v1.json)
-   on CPU. Compare release at the measured turn, fixed release, no brake
-   and the delayed reference. Run 10 pilots before 48 twelve-second starts.
-   Keep the one-body mechanism test separate from terminal standing on
-   three bodies. Preserve the two outward misses and the ten prior stands.
+1. Run the [24-start full pilot](../sdk/discovery/creature_support_sweep_route_v1.json).
+   Check construction, mixed batches, both signed starts, all correction
+   families, duplicate controls, fallback and every delivered target.
+   Independently verify the compact projection and cleanup before any
+   group. Use that same checked receipt for both prerequisites.
+2. Run four groups of 252 starts in order. Use body 2 start 0,
+   body 4 start 1, body 4 start 0 and body 2 start 1. Each includes
+   the same 216 candidates and 36 interleaved control starts. Preserve
+   the six settings, body, seed, slot, measured history, score and
+   disposition for each start. Never reorder from a partial result.
+3. Reconstruct the complete ranking and all vetoes independently.
+   Keep at most two leads per body. Both starts must meet every screen
+   and the matched controls must miss the pair throughout. A sweep
+   gives leads only. If any survive, lock the union before new trials.
+   Use three fresh full twelve-second repeats with all declared controls
+   at both powers on bodies 2, 4 and 19. Require the gain in each repeat
+   with no lost control pair. Measure subsequent carryover on the same
+   cases in CPU MuJoCo, Rapier and Jolt, per engine and jointly.
 
-The [reader comparison](../sdk/discovery/creature_cpu_replay_width_result_v1.json)
-supports trying four readers after the worker exits on gathering and
-prepared release only. Keep two on the repaired studies. Use only exposed
-development cases. Keep the [100-body challenge](#100-body-challenge)
-sealed. No stage authorizes fitting, automatic adoption or release.
+**Keep recovery independent.** The [duration pilot](../sdk/discovery/creature_cpu_seek_duration_result_v2.json)
+correctly refused late control delivery. A [stopping calculation](../sdk/discovery/creature_seek_stopping_envelope_result_v1.json)
+now supports a new comparison on CPU. The arithmetic assumes ideal motor
+tracking. Require new starts and every original reference, actual delivery
+at solve 361, acquisition and separate standing and joint checks.
 
 <a id="current-execution-order---2026-12-18"></a>
 
@@ -64,9 +61,9 @@ three engines, how long that takes, and whether experience improves it.
 
 | Priority | Work to take next | Decision that moves work forward |
 | --- | --- | --- |
-| 1 | [Paired withdrawal and recovery](#paired-withdrawal-and-recovery) | Test gathering before withdrawal. Keep unprepared approach and prepared release separate. |
-| 2 | [Throughput and walking](#throughput-and-walking) | Test rear transfer after repairing the reader. Keep full capture and time the whole round. |
-| 3 | [Transfer and adaptation](#transfer-and-adaptation) | Separate knee-limit warnings from prevention. Retain the handoff timing and test withdrawal before publication. |
+| 1 | [Paired withdrawal and recovery](#paired-withdrawal-and-recovery) | Test the stopping envelope in fresh CPU worlds. Keep inversion and prepared support separate. |
+| 2 | [Throughput and walking](#throughput-and-walking) | Sweep coordinated support on two exposed impaired bodies. Keep nominal cadence and round cost separate. |
+| 3 | [Transfer and adaptation](#transfer-and-adaptation) | Test the receiver under interrupted delivery. Separate knee warnings from prevention. |
 | 4 | [100-body challenge](#100-body-challenge) | Keep the reserved families sealed. Score the frozen system once after readiness checks. |
 
 Size each step to the question. Name the approach and explain the choice
@@ -149,6 +146,37 @@ freeze. Never substitute that work for the blocked gate.
    Reconstruct the next step from receipts on every restart.
 
 ## Paired withdrawal and recovery
+
+**Evidence at 62b6e7c5.** [Gathering](../sdk/discovery/creature_inverted_gather_result_v1.json)
+put positive load on all four distal contacts before release on both
+signs of four bodies. Selective withdrawal kept some assigned load for
+sixty solves, yet missed directed progress on the first solve. None of
+80 main starts ended standing. The [contact accounting](../sdk/discovery/creature_gather_contact_result_v1.json)
+found positive directed impulse for the first sixty solves, then
+negative impulse on all eight cases over the next sixty. The opposing
+torso contribution exceeded the assigned foot contribution. Change load
+distribution and retain the four-foot reference and both signed starts.
+
+The [prepared release comparison](../sdk/discovery/creature_cpu_prepared_release_result_v1.json)
+kept ten of twelve terminal stands at the measured turn and at the
+braked deadline. Fixed release at 66 kept four. On both outward misses,
+the turn delayed the first all-feet gap by 28 solves. It did not reduce
+the 159 solves without foot contact in the 360-solve window or rescue either start.
+In the [longest gaps](../sdk/discovery/creature_prepared_gap_result_v1.json),
+the torso or upper legs touched the ground on 140 of 148 solves at
+the turn and 137 of 146 with the delayed brake. Both signs matched.
+All four gaps lasted through solve 720, the window boundary. Test
+how the feet regain support while protecting the ten prior stands.
+
+The [delivery check](../sdk/discovery/creature_seek_duration_delivery_result_v1.json)
+found the intended command change on time in both histories. The rate
+limit made the numerical change four and three commands late. In the
+[ideal calculation](../sdk/discovery/creature_seek_stopping_envelope_result_v1.json),
+all eight joints entered the 0.05 rad band after sixteen and fifteen
+commands using the remaining braking distance. Neither reference did
+so within 32. The original proportional command missed the band by only
+0.00252 rad on one sign and 0.000125 rad on the other. Keep the band
+fixed. Test acquisition and standing separately on fresh starts.
 
 **Closed at a1ab73c4.** All 20 previous first joint
 crossings occurred during zero-target withdrawal. Nine occurred after six
@@ -617,6 +645,18 @@ disjoint from the [challenge](#100-body-challenge).
 
 ### Measure cost before optimizing
 
+At 62b6e7c5, all seven CPU owners and their independent reads took
+7,546.864 seconds in aggregate. The gates used 2,752.177 seconds.
+The sequence gate alone used 631.000. A [full timing trace](../sdk/discovery/creature_sequence_clock_result_v1.json)
+on 32 shapes assigned 30.7% of instrumented time to copying and 31.5%
+to sequence planning after accounting for nested calls. The
+[copy and vector trial](../sdk/discovery/creature_sequence_copy_cross_result_v1.json)
+matched all outputs in the first order. None of the three alternatives
+saved 20% of wall time. The 900-second limit interrupted the reverse
+order. Keep the original implementation. Measure the cost of recording
+each complete output and separate process time from elapsed time before
+a new comparison.
+
 At 753c064d the 80-world selector worker took 1,740.69 seconds and its
 owner 2,643.06 seconds for 960 aggregate simulated seconds. The controller
 took 514.89 seconds, integration 395.12 and observation readback 352.72.
@@ -777,6 +817,16 @@ drive route. Measure the complete owner separately before claiming
 any gain in physical throughput.
 
 ### Recount the walking problem
+
+The [foot motion reconstruction](../sdk/discovery/creature_foot_center_motion_result_v1.json)
+matched 23,040 intervals across 16 histories. On the six eligible
+fixed 27 histories, forward speed over twelve seconds ranged from
+0.101 to 0.116 m/s against 0.20 m/s. In every full and late window,
+most of the positive shortfall came from too little forward travel
+relative to the centers of grounded feet. The centers themselves moved
+forward overall. Each late interval had a shared site. These positions
+cannot distinguish rolling from slip. Test travel per stride or cadence
+on nominal cases separately from preventing early tilt under impairment.
 
 Reopened on 2026-12-19 against the [frozen work order](https://github.com/Slagathore/LoColemotion/blob/f6fff2279e6724fedb75d29953bcc3a268174476/docs/SDK_PRODUCT_AND_ADAPTATION_ROADMAP.md).
 The independent join reconstructed the 48 short-screen groups and all
@@ -1010,6 +1060,15 @@ before testing delivery on CPU MuJoCo with the same vetoes.
    retrieval. Archive size alone earns no adoption.
 
 ## Transfer and adaptation
+
+The [caller race check](../sdk/discovery/creature_caller_retirement_race_result_v1.json)
+deliberately varied cancellation and replacement during publication.
+Each caller ran 42 sessions, including two without withdrawal. The
+original caller published late in 36 of 40 withdrawal schedules. The
+guarded caller published none late and withheld 20 replies. All 212
+dispatches remained charged. This local test cannot establish how
+often contention occurs or whether a receiver applied a reply. Test
+interrupted delivery at the receiver. Keep automatic resumption off.
 
 - **Early portability.** Following PolySim's multi-simulator approach, test a
   small development shortlist early on native CPU MuJoCo, Rapier/Parry and

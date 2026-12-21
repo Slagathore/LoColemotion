@@ -107,6 +107,9 @@ def main():
             require(args.response_route is None,'Response route receipt outside broad native discovery')
         if args.run and comparison.requires_route(c):
             require(args.comparison_route is not None,"Missing full comparison route")
+            if c.get("study") == "support_sweep_v1":
+                require(args.full_canary is not None and args.full_canary.resolve(strict=True)
+                        == args.comparison_route.resolve(strict=True), "Support sweep needs one verified pilot")
             if c["study"] in ("controller_timing_v1","selector_schedule_v1"):
                 require(args.response_route is not None and args.response_route.resolve()==args.comparison_route.resolve(),
                         "Controller study needs the same verified response and comparison route")
@@ -159,6 +162,8 @@ def main():
         def unchanged():
             require(bindings() == receipt["bindings"] and source_identity(args.run) == source
                     and status() == original_status, "Creature source/runtime drift")
+            if args.run and c.get("study") == "support_sweep_v1" and comparison.requires_route(c):
+                comparison.lane(c).same_pilot(receipt)
             if "comparison_route_prerequisite" in receipt:
                 require(comparison.route_receipt(args.comparison_route,c,source,receipt["bindings"],evidence)
                         == receipt["comparison_route_prerequisite"],"Comparison route drift")

@@ -103,7 +103,7 @@ def gates(c):
             + ([("creature-righting-sequence", "test_creature_righting_sequence", 9)] if work_enabled(c) else [])
             + ([("creature-capture", "test_creature_capture", 10)] if "compact_capture" in c else [])
             + ([("creature-trajectory", "test_creature_trajectory_search", 6)]
-               if any(k in c for k in ("trajectory_screen", "capture_reference"))
+               if c.get("study") == "support_sweep_v1" or any(k in c for k in ("trajectory_screen", "capture_reference"))
                or c.get("righting_spec", {}).get("schema_version") == righting.ASSIGNED_SCHEMA else [])
             + ([("creature-retiming", "test_creature_trajectory_retiming", 7),
                 ("creature-motion-diagnosis", "test_creature_trajectory_diagnosis", 6)]
@@ -162,6 +162,8 @@ def declaration(path):
     require(path.resolve().is_relative_to(ROOT), "Creature declaration outside repository")
     c = json.loads(path.read_text(encoding="utf-8"))
     comparison.validate(c,path)
+    if c.get("study") == "support_sweep_v1":
+        comparison.lane(c).expand(c)
     if restoring_search.enabled(c):restoring_search.expand(c)
     if "righting_spec" in c:
         require(c["mode"] in ("route_ghost", "development_discovery") and c["batch_partition"] == "body_shape"
@@ -254,7 +256,7 @@ def initial_arrays(creatures, c):
 
 
 def controller_types(c):
-    if c.get("study") in ("first_stance_v1","pulse_return_v1","grounded_action_v1","knee_phase_v1","knee_transfer_v1","rear_arrival_v1"):
+    if c.get("study") in ("support_sweep_v1","first_stance_v1","pulse_return_v1","grounded_action_v1","knee_phase_v1","knee_transfer_v1","rear_arrival_v1"):
         study=comparison.lane(c)
         return study.Batch,study.Cell
     if c.get("study") in ("gait_schedule_v1","gait_transfer_v1"):
@@ -338,6 +340,8 @@ def validate_launch(folder, c, contract_path):
     if c["capture_mode"] == "compact_v1":
         prerequisite = owner.get("capture_prerequisite")
         require(type(prerequisite) is dict and "receipt_path" in prerequisite, "Compact worker requires full canary")
+        if c.get("study") == "support_sweep_v1":
+            comparison.lane(c).same_pilot(owner)
         require(capture.canary_receipt(prerequisite["receipt_path"], c, owner["source_commit"],
                     owner["bindings"], folder.parent.parent) == prerequisite, "Compact worker canary binding")
 
@@ -646,7 +650,7 @@ def run_batch(folder, c, core_path, *, cache=None):
                                 append("reactions", extra)
                             result["native_rows"] += 1
                     if recording["active"]:
-                        for row in capture.project(rows, captured_blocks):
+                        for row in capture.project(rows, captured_blocks, support=c.get("study") == "support_sweep_v1"):
                             append("compact", row)
                     timing["capture_validation_write_s"] = time.perf_counter() - tick
                     timing["outer_total_s"] = time.perf_counter() - whole
@@ -923,7 +927,8 @@ def audit_batch(folder, c, core_path, *, synthetic=False):
                             if recording["active"]: blocks.append(block)
                     if recording["active"]:
                         reduced = [json.loads(next(compact)) for _ in range(nworld)]
-                        if recording["full"]: capture.verify_projection(reduced, controls, blocks)
+                        if recording["full"]:
+                            capture.verify_projection(reduced, controls, blocks, support=c.get("study") == "support_sweep_v1")
                         compact_reader.consume(reduced)
                 require(control is None or not control.read(), "Extra creature controller rows")
                 require(trace is None or not trace.read(), "Extra creature native rows")

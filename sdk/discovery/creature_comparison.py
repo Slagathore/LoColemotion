@@ -10,6 +10,9 @@ HERE = Path(__file__).resolve().parent
 
 
 def lane(c):
+    if c.get("study") == "support_sweep_v1":
+        import creature_support_sweep
+        return creature_support_sweep
     if c.get("study") == "selector_schedule_v1":
         import creature_selector_schedule
         return creature_selector_schedule
@@ -96,10 +99,12 @@ def validate(c,path):
     module = lane(c)
     require(c.get("study") in ("selector_schedule_v1","distal_loading_v1","wider_repeat_v1","pulse_return_v1","loaded_repeat_v1","loaded_hold_v1","reaction_timing_v1","loaded_reach_v1","seek_window_v1","prepared_turn_v1","grounded_action_v1","knee_phase_v1","knee_transfer_v1","rear_arrival_v1") or "post_worker" not in c, "Unbound reader schedule")
     if module is None:
-        require(not c["campaign_id"].startswith(("creature_loaded_repeat_","creature_loaded_hold_","creature_reaction_timing_","creature_loaded_reach_","creature_seek_window_","creature_prepared_turn_","creature_grounded_action_","creature_knee_phase_","creature_knee_transfer_","creature_rear_arrival_","creature_pulse_return_","creature_first_stance_","creature_wider_repeat_","creature_distal_loading_","creature_gait_transfer_","creature_wider_","creature_prepared_repeat_","creature_selector_schedule_","creature_gait_schedule_","creature_support_entry_","creature_stand_","creature_packed_readback_","creature_mass_","creature_controller_timing_"))
-                and not path.name.startswith(("creature_loaded_repeat_","creature_loaded_hold_","creature_reaction_timing_","creature_loaded_reach_","creature_seek_window_","creature_prepared_turn_","creature_grounded_action_","creature_knee_phase_","creature_knee_transfer_","creature_rear_arrival_","creature_pulse_return_","creature_first_stance_","creature_wider_repeat_","creature_distal_loading_","creature_gait_transfer_","creature_wider_","creature_prepared_repeat_","creature_selector_schedule_","creature_gait_schedule_","creature_support_entry_","creature_stand_","creature_packed_readback_","creature_mass_","creature_controller_timing_")), "Missing comparison identity")
+        require(not c["campaign_id"].startswith(("creature_support_sweep_","creature_loaded_repeat_","creature_loaded_hold_","creature_reaction_timing_","creature_loaded_reach_","creature_seek_window_","creature_prepared_turn_","creature_grounded_action_","creature_knee_phase_","creature_knee_transfer_","creature_rear_arrival_","creature_pulse_return_","creature_first_stance_","creature_wider_repeat_","creature_distal_loading_","creature_gait_transfer_","creature_wider_","creature_prepared_repeat_","creature_selector_schedule_","creature_gait_schedule_","creature_support_entry_","creature_stand_","creature_packed_readback_","creature_mass_","creature_controller_timing_"))
+                and not path.name.startswith(("creature_support_sweep_","creature_loaded_repeat_","creature_loaded_hold_","creature_reaction_timing_","creature_loaded_reach_","creature_seek_window_","creature_prepared_turn_","creature_grounded_action_","creature_knee_phase_","creature_knee_transfer_","creature_rear_arrival_","creature_pulse_return_","creature_first_stance_","creature_wider_repeat_","creature_distal_loading_","creature_gait_transfer_","creature_wider_","creature_prepared_repeat_","creature_selector_schedule_","creature_gait_schedule_","creature_support_entry_","creature_stand_","creature_packed_readback_","creature_mass_","creature_controller_timing_")), "Missing comparison identity")
         return
-    require(c["capture_mode"] == "full" and c["batch_partition"] == "body_shape"
+    # Only this separately validated development search may project its streams.
+    projected = c.get("study") == "support_sweep_v1" and c["mode"] == "development_discovery"
+    require(c["capture_mode"] == ("compact_v1" if projected else "full") and c["batch_partition"] == "body_shape"
             and c["maximum_worlds_per_batch"] <= 4 and c["readback"]["mode"] == "shared_snapshot"
             and c["mode"] in ("route_ghost","development_discovery")
             and path.resolve() == HERE/(c["campaign_id"]+".json"), "Comparison path or capture")

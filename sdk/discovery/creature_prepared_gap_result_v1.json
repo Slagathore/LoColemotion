@@ -1,0 +1,633 @@
+{
+  "schema_version": "locolemotion_creature_prepared_gap_result_v1",
+  "source_commit": "62b6e7c54381bfd303194dbc3c8f95babac2b7c1",
+  "date": "2026-12-21",
+  "component": {
+    "path": "sdk/discovery/creature_comparison_component_v14.json",
+    "sha256": "c2026895ab6d291ba0c07d9772a2b7972bfa4f22dd3fcefde516173754e29e0f",
+    "byte_length": 469921
+  },
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "mujoco_cpu",
+    "authority_mode": "archive_only",
+    "question_class": "development"
+  },
+  "retained_in": "SporeSpore_Evidence",
+  "step": "refine",
+  "question": "When the prepared outward cases lose all distal contact, are the feet leaving the floor during ascent and free flight, missing it during descent, or handing support to another part? Is this pattern also present on stands?",
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "all_attempts_retained": true,
+  "automatic_adoption": false,
+  "challenge_execution_authority": false,
+  "training_data_authority": false,
+  "model_trained": false,
+  "physical_acceptance_authority": false,
+  "equivalence_authority": false,
+  "release_authority": false,
+  "design": {
+    "schema_version": "locolemotion_prepared_contact_gap_diagnostic_v1",
+    "ledger_scope": {
+      "subsystem": "discovery",
+      "engine_scope": "mujoco_cpu",
+      "authority_mode": "archive_only",
+      "question_class": "development"
+    },
+    "step": "refine",
+    "why": "Brief braking repeatedly preserved ten prepared stands. Earlier extension under a measured turn shifted the first gap on both failures, yet both still lacked a distal contact on 159 of 360 solves. Determine the mechanical state during those gaps before changing the release or the landing action.",
+    "question": "When the prepared outward cases lose all distal contact, are the feet leaving the floor during ascent and free flight, missing it during descent, or handing support to another part? Is this pattern also present on stands?",
+    "comparison": "Keep the turn, unconditional command 66, unbraked spread and brief brake at the deadline. Reconstruct the published gap window on every case. In each connected interval with no distal ground contact separate no ground contact at all, a torso contact and other non-distal contacts. Independently retain the count of samples with strictly positive vertical load for each group and total vertical impulses. Do not assume that touching implies a positive force.",
+    "split": "Three exposed prepared bodies, both signs, both initial rates and all four histories for each signed rate. Keep all 48 twelve-second histories and all joint failures. The directional question is on the two outward failures of body 1 under turn and deadline brake only. Report all other histories and distinguish the ten terminal successes of each from the two failures. Do not treat repeated or identical histories as independent evidence.",
+    "unit": "Match contacts, prepared center of mass and ground reaction at the start of each solve. For each solve from 361 to 720 use z at the next prepared sample minus z at the current one for vertical motion. Include sample 721 as the final endpoint. Use strictly greater than 1e-10 m for upward movement and strictly less than -1e-10 for downward. Call smaller differences unresolved. Keep the first gap, longest contiguous gap with earliest tie, all runs, per-destination counts, net motion, peak height and first non-gap within the window. A run ending at 720 is right censored. No extrapolation.",
+    "evaluator": "Reproduce every published gap, torso count and first solve from the raw streams. Onset ascent requires positive vertical change and no ground on the first solve of the longest gap. A gap is primarily free if more than half its solves have no ground contact. Count positive loads strictly above 1e-8 N and report signed and nonnegative vertical impulses by distal, torso and proximal channels over the window and the previous 30 solves before the longest gap. Rebuild rotated forces from the local basis and separately the recorded world vector. Check sign, finite values, action, mass-center alignment, original masks, step index and hash, and preserve small negative components in signed sums. No inference of energy, impulse cause or support between snapshots.",
+    "rule": "If each of the four target histories has a primarily free longest gap starting in ascent and later descending, test a different launch or leg deployment through flight. If every one is primarily free and starts descending, examine earlier reach or placement. If most of the longest gap on all four has a non-distal contact, target torso or proximal support transfer. Otherwise keep the differences and use separate signed diagnostics. If the same mode occurs on any of the ten brake stands, never present its occurrence as a sufficient cause of a fall. Preserve the terminal gate. This rule chooses an investigation, not a native intervention.",
+    "controls": "Exercise both force orientations, transformed basis, missing or duplicated contacts and histories, time alignment, unsupported flight, torso, unusual contact without positive load, opposite vertical signs, ties among runs, gaps at each boundary, no gap, censored landing and mixed or incomplete votes. Validate declared assignments, source, model, deadline, guards and worker claims against the independent reconstruction. Match every interval, signed and nonnegative impulse, direction and vote in a separate read with exact discrete decisions and tolerance 1e-8 in SI units.",
+    "budget": "Two fixture suites, one reader at a time. Two passes through 48 verified raw control and solve files. Per reader verify each file and record count, decode 145 command rows and 721 solve rows per history, yielding 17280 classified intervals from 34608 pre-integration contacts across the prefixes. Keep all intervals and per-start summaries. Bound each read to 900 seconds and the reduction to 180 seconds. No engine or controller execution, active hardware, native replay, trainable data or holdouts.",
+    "stop": "Retain every path and failure. Refuse on missing, reordered or changed evidence, invalid numerics, unsigned reaction disagreement, scope drift, timeout, missing any published gap or changed control. No physical authority or automatic adoption.",
+    "automatic_adoption": false,
+    "equivalence_authority": false,
+    "sources": [
+      {
+        "path": "sdk/discovery/creature_prepared_cpu_readback.py",
+        "sha256": "002d4133b903f445b1222374feb2b4620a39144494ec27646d5a0b762c6f7799",
+        "byte_length": 10336
+      },
+      {
+        "path": "sdk/discovery/creature_prepared_cpu_grade.py",
+        "sha256": "0bfcadad87e8b224664f84d8e2c7eb167b2237a9aa2a21aa5805031bd7078839",
+        "byte_length": 6188
+      },
+      {
+        "path": "sdk/discovery/creature_cpu_history.py",
+        "sha256": "2ea4f80ac8fca0b675c9cc266c5a211cc6c445681c9b84786f35231178246bd4",
+        "byte_length": 7870
+      },
+      {
+        "path": "sdk/discovery/creature_cpu_trials.py",
+        "sha256": "14526b9e805b748006690ff1a0509c69eb3d1a4253a1fa9e12c00fdb8d94b37c",
+        "byte_length": 13311
+      },
+      {
+        "path": "sdk/discovery/creature_cpu_prepared_release_v1.json",
+        "sha256": "b426646fd06e9f4a2b5ccc46d78ceb8de86c3ac73aa7dab4b07eeeadbda4aa74",
+        "byte_length": 428603
+      },
+      {
+        "path": "sdk/discovery/creature_prepared_turn_prepared_outward_v1.json",
+        "sha256": "aa6a4e7890432352c73fa3ec1211f49b902037779e15d05b11311a4dd80e5706",
+        "byte_length": 20792
+      },
+      {
+        "path": "sdk/discovery/creature_prepared_turn_prepared_inward_v1.json",
+        "sha256": "10f8c9275ce25d5431df4fdf2ce60362e2d919eb56dc21bb9e629f5f0c6f2281",
+        "byte_length": 20789
+      },
+      {
+        "path": "sdk/discovery/check_creature_cpu_prepared_release.py",
+        "sha256": "a6cc69b1b6be36b6cd291fbbc2222724ccb7c6138ce1731edab2b25267e2d1b4",
+        "byte_length": 363
+      }
+    ],
+    "image": "21bb438c0d4a6f1f164b9a646f6ee000340185e5871180aec06db8d3f07c0082",
+    "parents": [
+      [
+        "sdk2-cpu-prepared-release-v1-verification-0703916748b14ed1bd9ec3b5b493e4c6",
+        "d04c1d02fc4fc34bef73bec7347416d30dbc958e77e406e2de7d112ea574a834"
+      ],
+      [
+        "sdk2-cpu-prepared-release-v1",
+        "0014f69260f4d57a4684a3efcd91cd4241ff9db484d953eb520fe32b9f6a0175"
+      ]
+    ],
+    "programs": {
+      "test_a": "d2ae4c1d39443e2463b0e280889aae27864519fa705de3baf3cf17d88a5da170",
+      "test_b": "3e23ab5c9956225cc4ee4d947d1e9f4a046a1c8131f21c98298ffd7fd710aa41",
+      "read_a": "7d0268295a5ca3ed2e9e32129f56555c8ee4eeb3f7a2a5589382a5a95ef5a14f",
+      "read_b": "719b0bcabaecdd1761ee8dfc90796ae41c70b3deccc8d8e730732b5f2b931528",
+      "matched": "c14e951d77e04fce1935df82cf065bc3b575cf213d539e00b5e0da5502a4b20b",
+      "owner": "31f8e882dd3ea4ff5849c3cc8ca5a3c8f4fc220b9fde58129b4d44cdb8a5ae04"
+    },
+    "plan": {
+      "path": "sdk/discovery/creature_cpu_prepared_release_v1.json",
+      "sha256": "b426646fd06e9f4a2b5ccc46d78ceb8de86c3ac73aa7dab4b07eeeadbda4aa74",
+      "byte_length": 428603
+    },
+    "reader_limits": {
+      "test_a": 120,
+      "test_b": 120,
+      "read_a": 900,
+      "read_b": 900,
+      "matched": 180
+    },
+    "world_build_count": 0,
+    "solver_steps": 0,
+    "training_data_authority": false,
+    "physical_acceptance_authority": false,
+    "release_authority": false,
+    "challenge_execution_authority": false,
+    "source": "62b6e7c54381bfd303194dbc3c8f95babac2b7c1",
+    "component": "c2026895ab6d291ba0c07d9772a2b7972bfa4f22dd3fcefde516173754e29e0f"
+  },
+  "retained": [
+    {
+      "archive_relative_path": "sdk2-prepared-gap-declaration-verification-f4644771bf9f4974b55c8415e2afe3eb",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "360958c7a57985f00f208157de76e2ff40ca059c40ef38c124b3040902def3e2",
+        "byte_length": 1234
+      },
+      "stdout": {
+        "byte_length": 7880,
+        "path": "stdout.log",
+        "sha256": "1e8bcc0e9ff5091003a9db736ca9598e92e03ced256060ef3a58109653aa431f"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invocation": {
+        "byte_length": 9623,
+        "path": "invocation.json",
+        "sha256": "ea3db5366159ec1fce8d646a5d8d4a90de8141073798497934e9ae6ce60cd135"
+      },
+      "wall_s": 0.8953393999836408,
+      "source_commit": "62b6e7c54381bfd303194dbc3c8f95babac2b7c1",
+      "ok": true,
+      "exit_code": 0
+    },
+    {
+      "archive_relative_path": "sdk2-prepared-gap-test-a-verification-8c02b49ac1a0475d982bdfc07ab20763",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "37384b422bc75e7f86aa753094908b21eb75d67dd2fdc598018e742d6e3dc583",
+        "byte_length": 1286
+      },
+      "stdout": {
+        "byte_length": 66,
+        "path": "stdout.log",
+        "sha256": "78fd95d3f89a10c715b79d0c41ea008ace5ef052697d0b39e37f63871ab8bdd2"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invocation": {
+        "byte_length": 17075,
+        "path": "invocation.json",
+        "sha256": "f9d910f0cd9af7006199aab27f145dec4d53d673e225205841ba1621036385b6"
+      },
+      "wall_s": 0.7240127000259236,
+      "source_commit": "62b6e7c54381bfd303194dbc3c8f95babac2b7c1",
+      "ok": true,
+      "exit_code": 0,
+      "file_inventory": {
+        "byte_length": 3,
+        "path": "files.json",
+        "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      }
+    },
+    {
+      "archive_relative_path": "sdk2-prepared-gap-test-b-verification-02397359229e40178926b9fcb16b4c28",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "43d80c9b009487f63d5089fddc3a2d97f2b108ca4c46298167bc80d0485b021f",
+        "byte_length": 1286
+      },
+      "stdout": {
+        "byte_length": 66,
+        "path": "stdout.log",
+        "sha256": "f2d69bbe0f8882fa8ebb8bbb15e2bf69b96f064a8dc9ff41e1e648571368b123"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invocation": {
+        "byte_length": 17829,
+        "path": "invocation.json",
+        "sha256": "21351cae5165403ce0b63ab5c22b866d159055ce0c546f4986716c1a91364da4"
+      },
+      "wall_s": 0.7347905999922659,
+      "source_commit": "62b6e7c54381bfd303194dbc3c8f95babac2b7c1",
+      "ok": true,
+      "exit_code": 0,
+      "file_inventory": {
+        "byte_length": 3,
+        "path": "files.json",
+        "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      }
+    },
+    {
+      "archive_relative_path": "sdk2-prepared-gap-read-a-verification-c6e33cbdd71d478d98b05f6ce0776783",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "94c8643835ba0e8eec80a9dbc68edb69d177b51793de8bd35b75cd7ee7ba9c99",
+        "byte_length": 1691
+      },
+      "stdout": {
+        "byte_length": 85502,
+        "path": "stdout.log",
+        "sha256": "8bca7be35b6c29beee4b8f3e1fdcbb8bb3d188f1edc38fac788d0d0a647002b4"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invocation": {
+        "byte_length": 17989,
+        "path": "invocation.json",
+        "sha256": "23644e1c42aa4e03768398d42ac9223628d4a43619623ae609e36691546e35af"
+      },
+      "wall_s": 89.45376150001539,
+      "source_commit": "62b6e7c54381bfd303194dbc3c8f95babac2b7c1",
+      "ok": true,
+      "exit_code": 0,
+      "file_inventory": {
+        "byte_length": 7779,
+        "path": "files.json",
+        "sha256": "63b82e130def36cdca502bfdae3029e905d03d890be044c141124fdc43c15e00"
+      }
+    },
+    {
+      "archive_relative_path": "sdk2-prepared-gap-read-b-verification-f995fe99843a4c32a12eedb3d02343f8",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "5f0cf7e7a6818cacfa2f63c967b9bc481d4431e17946fcb0d58f257e720286c7",
+        "byte_length": 1691
+      },
+      "stdout": {
+        "byte_length": 85500,
+        "path": "stdout.log",
+        "sha256": "067778a51bf3c2ae2554f616b64d9632602ff6f1f59c8c0e8e8d23c0d6246db8"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invocation": {
+        "byte_length": 18743,
+        "path": "invocation.json",
+        "sha256": "59d992108a622abbb0ee066427ab626cfd187a2ee4ac70b6bb08ad8f3b3b4563"
+      },
+      "wall_s": 56.45416920000571,
+      "source_commit": "62b6e7c54381bfd303194dbc3c8f95babac2b7c1",
+      "ok": true,
+      "exit_code": 0,
+      "file_inventory": {
+        "byte_length": 7779,
+        "path": "files.json",
+        "sha256": "3c313d44f19585cb5d7a6050b1683d36653a59377577dbbf5dff37dbfec756be"
+      }
+    },
+    {
+      "archive_relative_path": "sdk2-prepared-gap-matched-verification-4ecdfc29781240f39045123dcacbce07",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "d126a283a42a5b44e6a45ab74fd32ff9ef5ac239255395c95a81f9afa57e253b",
+        "byte_length": 2126
+      },
+      "stdout": {
+        "byte_length": 33867,
+        "path": "stdout.log",
+        "sha256": "5cbeb8f84bc6aac33a3f6f72975404a4ffa37555c63fece9570027a26dcc4bb3"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invocation": {
+        "byte_length": 7849,
+        "path": "invocation.json",
+        "sha256": "df3f7865e6363a8dc1f50fbb3f646b7544190626119037a41e8dc50714b91d54"
+      },
+      "wall_s": 0.9448933000094257,
+      "source_commit": "62b6e7c54381bfd303194dbc3c8f95babac2b7c1",
+      "ok": true,
+      "exit_code": 0,
+      "file_inventory": {
+        "byte_length": 3,
+        "path": "files.json",
+        "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      }
+    }
+  ],
+  "status": "non_distal_contact_dominated_the_longest_gap_on_both_signs",
+  "summary": {
+    "matched": true,
+    "choice": {
+      "mode": "transfer",
+      "brake_stands": {
+        "descending": 2,
+        "none": 6,
+        "mixed": 2
+      },
+      "target": {
+        "transfer": 4
+      }
+    },
+    "checks": 57,
+    "max_difference": 5.684341886080802e-14,
+    "continuous": 169648,
+    "intervals": 17280,
+    "worlds": 0,
+    "solver_steps": 0,
+    "automatic_adoption": false
+  },
+  "outward_body_1": [
+    {
+      "cell_id": "cpu_prepared_1_0_0_0",
+      "body": 1,
+      "sign": 1,
+      "inward": false,
+      "candidate_index": 0,
+      "eligible": false,
+      "terminal": 0,
+      "violations": 0,
+      "release": 66,
+      "reason": "turn",
+      "failure_codes": [
+        "terminal"
+      ],
+      "missing": 159,
+      "first": 473,
+      "longest": {
+        "first": 573,
+        "last": 720,
+        "length": 148,
+        "free": 8,
+        "torso": 67,
+        "proximal_only": 73,
+        "up": 30,
+        "down": 118,
+        "onset": -1,
+        "initial_height": 0.18741671774909785,
+        "final_height": 0.15949701007896036,
+        "net": -0.02791970767013749,
+        "maximum": 0.1906016392507679,
+        "landing": null,
+        "mode": "transfer"
+      },
+      "prior": {
+        "signed": [
+          3.089434451565943,
+          0.0,
+          0.9462472601656094
+        ],
+        "positive": [
+          3.089434451565943,
+          0.0,
+          0.9462472601656094
+        ],
+        "loaded": [
+          27,
+          0,
+          4
+        ]
+      },
+      "window": {
+        "signed": [
+          14.670977151509879,
+          4.490867470375055,
+          6.184273819391555
+        ],
+        "positive": [
+          14.670977151509879,
+          4.490867470375055,
+          6.184273819391555
+        ],
+        "loaded": [
+          200,
+          67,
+          77
+        ]
+      },
+      "count": 9,
+      "torso": 67
+    },
+    {
+      "cell_id": "cpu_prepared_1_0_0_3",
+      "body": 1,
+      "sign": 1,
+      "inward": false,
+      "candidate_index": 3,
+      "eligible": false,
+      "terminal": 0,
+      "violations": 0,
+      "release": 72,
+      "reason": "deadline",
+      "failure_codes": [
+        "terminal"
+      ],
+      "missing": 159,
+      "first": 445,
+      "longest": {
+        "first": 575,
+        "last": 720,
+        "length": 146,
+        "free": 9,
+        "torso": 63,
+        "proximal_only": 74,
+        "up": 29,
+        "down": 117,
+        "onset": -1,
+        "initial_height": 0.18808968912211135,
+        "final_height": 0.16236289127541323,
+        "net": -0.025726797846698124,
+        "maximum": 0.19048105276535962,
+        "landing": null,
+        "mode": "transfer"
+      },
+      "prior": {
+        "signed": [
+          3.234993891533915,
+          0.0,
+          0.42977429422126534
+        ],
+        "positive": [
+          3.234993891533915,
+          0.0,
+          0.42977429422126534
+        ],
+        "loaded": [
+          23,
+          0,
+          2
+        ]
+      },
+      "window": {
+        "signed": [
+          15.364498562641584,
+          4.354463902287222,
+          6.040073941395162
+        ],
+        "positive": [
+          15.364498562641584,
+          4.354463902287222,
+          6.040073941395162
+        ],
+        "loaded": [
+          199,
+          63,
+          76
+        ]
+      },
+      "count": 8,
+      "torso": 63
+    },
+    {
+      "cell_id": "cpu_prepared_1_0_1_0",
+      "body": 1,
+      "sign": -1,
+      "inward": false,
+      "candidate_index": 0,
+      "eligible": false,
+      "terminal": 0,
+      "violations": 0,
+      "release": 66,
+      "reason": "turn",
+      "failure_codes": [
+        "terminal"
+      ],
+      "missing": 159,
+      "first": 473,
+      "longest": {
+        "first": 573,
+        "last": 720,
+        "length": 148,
+        "free": 8,
+        "torso": 67,
+        "proximal_only": 73,
+        "up": 30,
+        "down": 118,
+        "onset": -1,
+        "initial_height": 0.18741671774909632,
+        "final_height": 0.15949701007895664,
+        "net": -0.027919707670139682,
+        "maximum": 0.19060163925076753,
+        "landing": null,
+        "mode": "transfer"
+      },
+      "prior": {
+        "signed": [
+          3.089434451565928,
+          0.0,
+          0.9462472601657741
+        ],
+        "positive": [
+          3.089434451565928,
+          0.0,
+          0.9462472601657741
+        ],
+        "loaded": [
+          27,
+          0,
+          4
+        ]
+      },
+      "window": {
+        "signed": [
+          14.670977151509765,
+          4.490867470374919,
+          6.184273819391544
+        ],
+        "positive": [
+          14.670977151509765,
+          4.490867470374919,
+          6.184273819391544
+        ],
+        "loaded": [
+          200,
+          67,
+          77
+        ]
+      },
+      "count": 9,
+      "torso": 67
+    },
+    {
+      "cell_id": "cpu_prepared_1_0_1_3",
+      "body": 1,
+      "sign": -1,
+      "inward": false,
+      "candidate_index": 3,
+      "eligible": false,
+      "terminal": 0,
+      "violations": 0,
+      "release": 72,
+      "reason": "deadline",
+      "failure_codes": [
+        "terminal"
+      ],
+      "missing": 159,
+      "first": 445,
+      "longest": {
+        "first": 575,
+        "last": 720,
+        "length": 146,
+        "free": 9,
+        "torso": 63,
+        "proximal_only": 74,
+        "up": 29,
+        "down": 117,
+        "onset": -1,
+        "initial_height": 0.18808968912210935,
+        "final_height": 0.16236289127540782,
+        "net": -0.025726797846701538,
+        "maximum": 0.190481052765359,
+        "landing": null,
+        "mode": "transfer"
+      },
+      "prior": {
+        "signed": [
+          3.234993891534003,
+          0.0,
+          0.42977429422142405
+        ],
+        "positive": [
+          3.234993891534003,
+          0.0,
+          0.42977429422142405
+        ],
+        "loaded": [
+          23,
+          0,
+          2
+        ]
+      },
+      "window": {
+        "signed": [
+          15.364498562641607,
+          4.354463902287024,
+          6.040073941394995
+        ],
+        "positive": [
+          15.364498562641607,
+          4.354463902287024,
+          6.040073941394995
+        ],
+        "loaded": [
+          199,
+          63,
+          76
+        ]
+      },
+      "count": 8,
+      "torso": 63
+    }
+  ],
+  "channels": [
+    "distal",
+    "torso",
+    "proximal"
+  ],
+  "longest_gaps_end_at_observation_boundary": true,
+  "interpretation": "The two outward misses on body 1 started their longest interval without distal contact at solve 573 on the turn controller and 575 on the delayed brake. Both signs were descending at onset. Of 148 solves on the turn controller, 67 included the torso and 73 only a proximal contact. Eight had no ground contact. With the delayed brake, 63 included the torso, 74 only a proximal contact and nine none. Every longest gap ran to the observation boundary. None of the ten delayed brake stands had this dominant pattern. These histories share a body and cannot establish cause. Geometric contact and positive vertical force are separate observations.",
+  "next_gate": "Test transfer from the torso and upper legs back to the feet under joint actuation. Keep the delayed brake, both signed outward misses, the ten protected starts, terminal standing and joint vetoes. Measure positive support separately from geometry. No later landing time can be inferred from this window."
+}

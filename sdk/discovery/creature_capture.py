@@ -34,8 +34,12 @@ def options(c):
     if policy is None:
         require(mode == "full", "Compact capture requires declared policy")
     else:
+        # Exercise both independent readback and compact projection on the
+        # full support pilot. A reduced worker can never act as its own pilot.
+        dual = (c.get("study") == "support_sweep_v1" and mode == "full"
+                and c.get("mode") == "route_ghost" and c.get("campaign_id") == "creature_support_sweep_route_v1")
         require(policy == POLICY and c.get("mode") in ("route_ghost", "development_discovery")
-                and "confirmation_spec" not in c and not c.get("readback", {}).get("reference_check", False),
+                and "confirmation_spec" not in c and (dual or not c.get("readback", {}).get("reference_check", False)),
                 "Compact discovery scope or policy")
     if "capture_reference" in c:
         require(mode == "compact_v1" and policy == POLICY and c.get("mode") == "development_discovery",
@@ -51,7 +55,7 @@ def streams(c, shared):
             + (["reactions"] if enabled(c) else []))
 
 
-def project(controls, samples):
+def project(controls, samples, *, support=False):
     """Serialize only after the unchanged full live validators accept the block."""
     n = len(controls)
     require(n > 0 and len(samples) == 5 and all(len(block) == n for block in samples),
@@ -64,6 +68,9 @@ def project(controls, samples):
             prepared_qpos=native["qpos"], prepared_qvel=native["qvel"],
             native_targets=[f32(v) for v in control["native_targets"]],
             safe_no_actuation=control["resolution"]["safe_no_actuation"], samples=[])
+        if support:
+            import creature_support_delivery as delivery
+            row["delivery"] = delivery.project(control)
         if "response_search" in control["resolution"]:
             row["response_control"]=dict(decision=control["resolution"]["response_search"],
                 sequence=control["resolution"].get("sequence"))
@@ -75,7 +82,7 @@ def project(controls, samples):
     return copy.deepcopy(rows)
 
 
-def verify_projection(rows, controls, samples):
+def verify_projection(rows, controls, samples, *, support=False):
     """Check raw fields independently of the compact producer in every full canary."""
     require(len(rows) == len(controls) and len(samples) == 5, "Full/compact population")
     for i, (row, control) in enumerate(zip(rows, controls, strict=True)):
@@ -88,6 +95,10 @@ def verify_projection(rows, controls, samples):
             and same_bits(row["prepared_qvel"], native["qvel"])
             and row["safe_no_actuation"] is control["resolution"]["safe_no_actuation"]
             and len(row["samples"]) == 5, "Full/compact prepared observation or solver input")
+        require(("delivery" in row) is support, "Full/compact support projection scope")
+        if support:
+            import creature_support_delivery as delivery
+            require(same_bits(row["delivery"], delivery.project(control)), "Full/compact support delivery")
         require(("response_control" in row)==("response_search" in control["resolution"]),
             "Full/compact response presence")
         if "response_control" in row:
@@ -115,6 +126,9 @@ class Reader:
         self.n = len(creatures)
         self.positions, self.velocities = positions.tolist(), velocities.tolist()
         self.previous = [None]*self.n
+        self.support = c.get("study") == "support_sweep_v1"
+        if self.support:
+            self.corrections = [[0.] * 8 for _ in creatures]
         self.response_states = [dict(action_index=0,next_replan_step=0) for _ in creatures]
         self.sequence_states = [None]*self.n
         self.outer = 0
@@ -141,6 +155,8 @@ class Reader:
             selected_profile=self.c["cells"][i]["profile"]
             response_policy=selected_profile.get("response_search")
             fields=ROOT_FIELDS|({"response_control"} if response_policy is not None else set())
+            if self.support:
+                fields = fields | {"delivery"}
             require(type(row) is dict and set(row) == fields and row["schema_version"] == SCHEMA
                 and type(row["cell"]) is int and row["cell"] == i
                 and type(row["outer_step"]) is int and row["outer_step"] == self.outer
@@ -156,6 +172,9 @@ class Reader:
             motors=creature["compiled"]["morphology"]["morphology_spec"]["actuators"]
             require(all(v == f32(v) and abs(v) <= f32(m["maximum_target_speed_rad_s"])
                         for v,m in zip(row["native_targets"],motors,strict=True)), "Compact bounded native input")
+            if self.support:
+                import creature_support_delivery as delivery
+                self.corrections[i] = delivery.replay(row, self.c["cells"][i], motors, self.corrections[i])
             if response_policy is not None:
                 from creature_response_search import measure_control, policy
                 import creature_restoring_search as restoring
@@ -250,14 +269,18 @@ def canary_receipt(path, c, source_commit, bindings, evidence_root):
                 and hashlib.sha256(declared.read_bytes()).hexdigest()==reference["sha256"]
                 and full["bindings"]["source"].get(reference["path"])==reference["sha256"],
                 "Full canary reference declaration binding")
-        invariants=("core_sha256","baseline_core_sha256","runtime","device","timestep_s",
-            "internal_steps_per_outer","njmax","njmax_nnz","nvmax","naconmax_per_world",
-            "cpu_warning_count","native_reads_reduced","readback","maximum_worlds_per_batch",
-            "controller_component","righting_selection","trajectory_screen","compact_capture")
-        require(all(k in c and k in full["contract"] and c[k]==full["contract"][k] for k in invariants)
-                and {p["mode"] for p in c["righting_spec"]["profiles"]}
-                    <= {p["mode"] for p in full["contract"]["righting_spec"]["profiles"]},
-                "Full canary capture interface or controller modes differ")
+        if c.get("study") == "support_sweep_v1":
+            import creature_support_sweep as sweep
+            sweep.check_projection(c, full, declared)
+        else:
+            invariants=("core_sha256","baseline_core_sha256","runtime","device","timestep_s",
+                "internal_steps_per_outer","njmax","njmax_nnz","nvmax","naconmax_per_world",
+                "cpu_warning_count","native_reads_reduced","readback","maximum_worlds_per_batch",
+                "controller_component","righting_selection","trajectory_screen","compact_capture")
+            require(all(k in c and k in full["contract"] and c[k]==full["contract"][k] for k in invariants)
+                    and {p["mode"] for p in c["righting_spec"]["profiles"]}
+                        <= {p["mode"] for p in full["contract"]["righting_spec"]["profiles"]},
+                    "Full canary capture interface or controller modes differ")
     n=len(full["contract"]["cells"])*full["contract"]["outer_steps"]
     require(c["capture_mode"]=="compact_v1" and full["contract"]["capture_mode"]=="full"
         and options(full["contract"])["active"]

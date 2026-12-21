@@ -1,0 +1,728 @@
+{
+  "schema_version": "locolemotion_creature_foot_center_motion_result_v1",
+  "source_commit": "62b6e7c54381bfd303194dbc3c8f95babac2b7c1",
+  "date": "2026-12-21",
+  "component": {
+    "path": "sdk/discovery/creature_comparison_component_v14.json",
+    "sha256": "c2026895ab6d291ba0c07d9772a2b7972bfa4f22dd3fcefde516173754e29e0f",
+    "byte_length": 469921
+  },
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "3e",
+    "authority_mode": "archive_only",
+    "question_class": "development"
+  },
+  "retained_in": "SporeSpore_Evidence",
+  "step": "refine",
+  "question": "Which measured term accounts for the largest share of the forward shortfall on the two common profile 27 cases, and does that term repeat across hosts and windows?",
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "all_attempts_retained": true,
+  "automatic_adoption": false,
+  "challenge_execution_authority": false,
+  "training_data_authority": false,
+  "model_trained": false,
+  "physical_acceptance_authority": false,
+  "equivalence_authority": false,
+  "release_authority": false,
+  "design": {
+    "schema_version": "locolemotion_forward_gap_development_v1",
+    "ledger_scope": {
+      "subsystem": "discovery",
+      "engine_scope": "3e",
+      "authority_mode": "archive_only",
+      "question_class": "development"
+    },
+    "step": "refine",
+    "why": "Both fixed 27 cases met the measured conditions on three engines, yet made about half the commanded forward speed. Before increasing cadence or changing the action basis, use recorded positions to separate the motion of the torso relative to the feet, the motion of the feet in world coordinates, and the intervals with no shared site. This compares descriptions on one fixed trajectory without changing a command.",
+    "question": "Which measured term accounts for the largest share of the forward shortfall on the two common profile 27 cases, and does that term repeat across hosts and windows?",
+    "comparison": "Recount one full owner. Compare the unchanged absent provider with fixed 27 on the same two exposed bodies on CPU MuJoCo, Rapier, Godot Jolt stock and the instrumented Jolt. Reconstruct all records including misses and unknowns. Only the six already identified eligible fixed 27 histories across CPU, Rapier and the separately instrumented build may nominate a common follow-up. Keep the stock build descriptive. Do not infer effort or transfer from it.",
+    "split": "Two exposed bodies, two fixed arms, four host builds, 16 histories with 1440 steps each. Score the full 12 seconds and the same closed suffix after 240 commands. Windows are dependent. Never pool engine, body or arm denominators. No fresh bodies, training, selection populations or challenge access.",
+    "unit": "One retained body by arm and build. Work on the 120 Hz snapshots including both endpoints, without assuming constant contact between snapshots. Use each contact site's declared local center transformed by the measured lower link pose. Count a site only when its segment appears in both endpoint ground sets. Keep torso and other contacts separate. Point counts do not weight a segment. This is the displacement of the fixed site center. Rolling and tangential slip cannot be distinguished by this measurement.",
+    "accounting": "For each interval with shared sites, let x be forward torso displacement and u the arithmetic mean displacement of their fixed centers. The relative sweep shortfall is 0.20/120 - (x - u), and the contribution from motion of the sites is -u. When no site is shared put the interval's full 0.20/120 - x into a third term. Sum the three signed contributions. Separately keep unchanged site sets, changing sets with overlap, changes without overlap and intervals with neither endpoint grounded. Save shared counts and per-site statistics. Retain the complete assignment, term and endpoint arrays. Recompute velocity and the tracking norm from the endpoints against the published screen on both windows.",
+    "controls": "Verify receipt and archive hashes, all 16 disposition and control counts, no missing or duplicate role, request and reply order, frame coverage, binding between both raw and parsed samples, pose normalization, contact identity, exact eligibility and signed axes. Exercise rigid translation, stationary center, moving center, two unequal centers, changing support, no shared support, duplicate, missing, crossed and nonfinite controls. Reconstruct the full reduction with a second reader using direct raw frames, independent floor extraction, site transforms and accumulation. Reconcile every interval and both windows. Require absolute differences at most 1e-10 m on site and interval arithmetic and 1e-9 m on accumulated terms. Keep the original tracking, physical and safety screens untouched.",
+    "budget": "One archive reader at a time. One retained fixture result before the two readers. Exactly 23056 request snapshots and 23040 intervals per reader. Two raw passes and no policy dispatch, physical solves or engine execution. Use the fixed prior receipt and durable L volume. Allow 900 seconds per pass and 120 seconds for fixtures. Retain per-interval arithmetic and audit counts.",
+    "rule": "A common direction requires the same positive term to exceed half the sum of positive window contributions in every one of the 12 predeclared profile-27 windows from the six eligible cases. Under a common relative shortfall examine increased sweep or cadence. Under common backward center motion examine contact or foot placement. Under a common gap without overlap examine support transitions. If no common direction, retain all rankings and use per-body and per-host differences to choose paired diagnostics. This triage neither changes physical acceptance nor asserts cause. Report all eligible, failed and unmeasured dispositions, and preserve negative contributions.",
+    "stop": "Stop on a wrong assignment, hash, tag, command count, unit, incomplete reader, entry mismatch, invalid timing, closure failure, changed metadata, write outside the archive, or timeout. Record refusal and retain the original records. No hardware, effort, traction, qualification or adoption inference. No interventions or eligibility changes.",
+    "automatic_adoption": false,
+    "equivalence_authority": false,
+    "control_detail": "Require |sum(q*q)-1| < 1e-4 as in the existing host reader. Normalize before rotating the site center, using a unit quaternion in the first reader and the squared norm denominator in the second. Keep each raw field and registry hash unchanged. Retain both forward and transverse torso endpoints. Match each published velocity and error to 1e-12 m/s. Treat binary motion snapshots as authoritative for their host, without fabricating contact loads or assuming equivalent sample stages.",
+    "hosts": [
+      "mujoco",
+      "rapier_parry",
+      "godot_jolt",
+      "godot_jolt_metered"
+    ],
+    "arms": [
+      "baseline",
+      "joint_population_27"
+    ],
+    "bodies": [
+      0,
+      2
+    ],
+    "reader_limits": {
+      "fixtures": 120,
+      "measure": 900,
+      "recount": 900
+    },
+    "sources": [
+      {
+        "path": "sdk/discovery/creature_comparison_component_v14.json",
+        "sha256": "c2026895ab6d291ba0c07d9772a2b7972bfa4f22dd3fcefde516173754e29e0f",
+        "byte_length": 469921
+      },
+      {
+        "path": "sdk/discovery/creature_jolt_effort_v1.json",
+        "sha256": "c24277ab251b4b513e86c7f798f9d2f89089b44a07ed434f5f95ef8b821031ea",
+        "byte_length": 422928
+      },
+      {
+        "path": "sdk/discovery/creature_jolt_effort_result_v1.json",
+        "sha256": "173fc105be07310fb03bcde2db70ea9e4e3c8cdbe2557503e2a4a91d426f083c",
+        "byte_length": 324375
+      },
+      {
+        "path": "sdk/discovery/creature_jolt_command_order_result_v1.json",
+        "sha256": "42f88cebb8b70086580510887fb16c2d49e1b6dd9474952cb6a1df4dca2e4558",
+        "byte_length": 33106
+      },
+      {
+        "path": "sdk/discovery/creature_command_observation.py",
+        "sha256": "fc5c69878b8eca890ec7ce24c359dda23bc32f781a47d0774f851fc78f6e954a",
+        "byte_length": 17550
+      },
+      {
+        "path": "sdk/discovery/creature_feedback_observation.py",
+        "sha256": "0b595d0550ca057f27a1e7c55a0c888484ba27aab9d411ef748c9255d81e79c7",
+        "byte_length": 16096
+      },
+      {
+        "path": "sdk/discovery/creature_feedback_replay.py",
+        "sha256": "aea143356dee79ecb84587d44edc6a09c847db20c9e4db390de352aea234cfde",
+        "byte_length": 39523
+      },
+      {
+        "path": "sdk/discovery/creature_feedback_session.py",
+        "sha256": "94aa2656add5f613f42bf135ccc804963752a7e781912e6351e36f43502c18c3",
+        "byte_length": 19604
+      },
+      {
+        "path": "sdk/discovery/check_creature_jolt_effort.py",
+        "sha256": "437bcf67c79ad0a24d98b541da8393f3d92bb6ebda9816e23457aef691bf7098",
+        "byte_length": 336
+      },
+      {
+        "path": "sdk/discovery/check_creature_feedback.py",
+        "sha256": "49991e5f2569c393aef2cacfb5918e2882d921bdec3cb390d0344deb77ef0d49",
+        "byte_length": 25118
+      }
+    ],
+    "descriptor_keys": {
+      "0": "sha256:ae7a0872b8b15dfb294c388931899cf82822293417d125dd72ee2a5a847e09e0",
+      "2": "sha256:9777213fe6fea78b07f88015373706fa9469e1020075cd48d2345976ebceb97b"
+    },
+    "image": "21bb438c0d4a6f1f164b9a646f6ee000340185e5871180aec06db8d3f07c0082",
+    "programs": {
+      "fixtures": "1cd0742945c9fad9a123fc475b97618000e0776ee7acf48bef6f12d38495bc8e",
+      "measure": "a08946158160f964a5a0dc3f78fce9bfd15d405ba126a32dd16f6d9291acc5fe",
+      "recount": "54eb683e0bb0854aa6959c2d08228126f029f9f1aa725c4970af344b9dea62b9",
+      "owner": "c6487b251e35e5b92ac3d2850fb7dfb919e26eedb0c045dde1b201154f8a3dde"
+    },
+    "prior_source": "baf61d06a13c47e3340b9d3e3dff1303ef46fa72",
+    "parents": [
+      [
+        "sdk2-jolt-effort-v1",
+        "f94b900f229a858e75690439e4584ed24a646c4e2cf3770ec59edd7881539c3b"
+      ],
+      [
+        "sdk2-jolt-effort-v1-verification-956bfcf1ca8d45cc8c202735812d5afa",
+        "2ac5a9d9c3f90a2076d11f8322736631830f5a7a76059e8063a3a322a590f894"
+      ]
+    ],
+    "world_build_count": 0,
+    "solver_steps": 0,
+    "training_data_authority": false,
+    "physical_acceptance_authority": false,
+    "release_authority": false,
+    "challenge_execution_authority": false,
+    "source": "62b6e7c54381bfd303194dbc3c8f95babac2b7c1",
+    "component": "c2026895ab6d291ba0c07d9772a2b7972bfa4f22dd3fcefde516173754e29e0f"
+  },
+  "retained": [
+    {
+      "archive_relative_path": "sdk2-site-motion-declaration-verification-db12c284472c44c78e4e06579cfc8f3f",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "53d57a50997a1ffba10b1364269ab7c99016d0819af21158b8d1cb75931ea86a",
+        "byte_length": 1208
+      },
+      "stdout": {
+        "byte_length": 8668,
+        "path": "stdout.log",
+        "sha256": "592ec762aecb62f994749e18c04eedc1d08f723850806cd567bf0fa9975458ee"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invocation": {
+        "byte_length": 10517,
+        "path": "invocation.json",
+        "sha256": "2d4181adf82f929d0d73e631153d288373c7700b25824b0873cc2df01eb399bb"
+      },
+      "wall_s": 0.821938399982173,
+      "source_commit": "62b6e7c54381bfd303194dbc3c8f95babac2b7c1",
+      "ok": true,
+      "exit_code": 0
+    },
+    {
+      "archive_relative_path": "sdk2-site-motion-fixtures-verification-b86a81a2ac92436698a38c66e110d411",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "01028f55d26647fb92af9b12498cb17874829d32ed6ceff4a6804b37b3a4d7d1",
+        "byte_length": 1513
+      },
+      "stdout": {
+        "byte_length": 77,
+        "path": "stdout.log",
+        "sha256": "85872c0434c4204d37b3e758eef2459ffd511ebbc4d80a443734318c4010d072"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invocation": {
+        "byte_length": 24280,
+        "path": "invocation.json",
+        "sha256": "260cbef33bef17af63097b81c42a26b98708f04326039dad92f073078dff4899"
+      },
+      "wall_s": 0.6433656000008341,
+      "source_commit": "62b6e7c54381bfd303194dbc3c8f95babac2b7c1",
+      "ok": true,
+      "exit_code": 0,
+      "file_inventory": {
+        "byte_length": 3,
+        "path": "files.json",
+        "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      }
+    },
+    {
+      "archive_relative_path": "sdk2-site-motion-measure-verification-7361e0275ddf447e93bf962e1264763d",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "10f2a46abe518ad58da500fd7681284a84b258dccccbb865f566d4d4fa5aae4d",
+        "byte_length": 1665
+      },
+      "stdout": {
+        "byte_length": 30948,
+        "path": "stdout.log",
+        "sha256": "177eda5a63617f34594d45d7dea0303d6524a6dfb27e83941838916ee6a2f328"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invocation": {
+        "byte_length": 13953,
+        "path": "invocation.json",
+        "sha256": "8951f7df98dbce59365b0f8068c5a0242d115f036fb114d8eca0001b097620bf"
+      },
+      "wall_s": 538.9481241000176,
+      "source_commit": "62b6e7c54381bfd303194dbc3c8f95babac2b7c1",
+      "ok": true,
+      "exit_code": 0,
+      "file_inventory": {
+        "byte_length": 2739,
+        "path": "files.json",
+        "sha256": "c5892a55f0d7ab377c1f415805a5553ec1f8aab7ee507a369994cd3b59a1159f"
+      }
+    },
+    {
+      "archive_relative_path": "sdk2-site-motion-recount-verification-74b9cadc66ef484aa8f91ee3d0590492",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "d62f5d1165200c15e0a35b598be790d4b5fd2ae918ede51c291007b1e47fcbe7",
+        "byte_length": 1808
+      },
+      "stdout": {
+        "byte_length": 31056,
+        "path": "stdout.log",
+        "sha256": "8a34b00c2d75bd24a59a64626159d87b2a5c9ed9b3c8b41e5e9c67fd73223b17"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invocation": {
+        "byte_length": 16288,
+        "path": "invocation.json",
+        "sha256": "726b9b2695cf7b81bff1aadf7f3b146ff9adcd5679b2ad91c34c445640bd6327"
+      },
+      "wall_s": 31.41493199998513,
+      "source_commit": "62b6e7c54381bfd303194dbc3c8f95babac2b7c1",
+      "ok": true,
+      "exit_code": 0,
+      "file_inventory": {
+        "byte_length": 3,
+        "path": "files.json",
+        "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      }
+    }
+  ],
+  "status": "relative_travel_shortfall_on_all_twelve_windows",
+  "dispositions": {
+    "eligible": 9,
+    "miss": 4,
+    "unknown": 3
+  },
+  "reader_checks": 80,
+  "histories": {
+    "godot_jolt_0_baseline": {
+      "eligible": false,
+      "disposition": "miss",
+      "in_direction_rule": false,
+      "full": {
+        "forward_m_s": 0.05190059542655945,
+        "gap_m": 1.7771928548812865,
+        "signed_terms_m": [
+          2.2003912183714776,
+          -0.5676918825261834,
+          0.1444935190359867
+        ],
+        "without_common_site": 54,
+        "largest_positive_majority": 0
+      },
+      "post_two_seconds": {
+        "forward_m_s": 0.04638680815696716,
+        "gap_m": 1.5361319184303284,
+        "signed_terms_m": [
+          1.885596548579068,
+          -0.49229407296770317,
+          0.14282944281895973
+        ],
+        "without_common_site": 53,
+        "largest_positive_majority": 0
+      }
+    },
+    "godot_jolt_0_joint_population_27": {
+      "eligible": false,
+      "disposition": "unknown",
+      "in_direction_rule": false,
+      "full": {
+        "forward_m_s": 0.10117197036743164,
+        "gap_m": 1.1859363555908202,
+        "signed_terms_m": [
+          1.9235231253129375,
+          -0.739248455846652,
+          0.0016616861245226271
+        ],
+        "without_common_site": 1,
+        "largest_positive_majority": 0
+      },
+      "post_two_seconds": {
+        "forward_m_s": 0.10547717213630677,
+        "gap_m": 0.9452282786369324,
+        "signed_terms_m": [
+          1.5422309464749433,
+          -0.5970026678380186,
+          0.0
+        ],
+        "without_common_site": 0,
+        "largest_positive_majority": 0
+      }
+    },
+    "godot_jolt_2_baseline": {
+      "eligible": false,
+      "disposition": "unknown",
+      "in_direction_rule": false,
+      "full": {
+        "forward_m_s": 0.10101636250813802,
+        "gap_m": 1.1878036499023437,
+        "signed_terms_m": [
+          1.9454864655807862,
+          -0.7593321365549357,
+          0.001649320876482913
+        ],
+        "without_common_site": 1,
+        "largest_positive_majority": 0
+      },
+      "post_two_seconds": {
+        "forward_m_s": 0.10393224805593491,
+        "gap_m": 0.9606775194406509,
+        "signed_terms_m": [
+          1.6418889159758614,
+          -0.6812113965352191,
+          0.0
+        ],
+        "without_common_site": 0,
+        "largest_positive_majority": 0
+      }
+    },
+    "godot_jolt_2_joint_population_27": {
+      "eligible": false,
+      "disposition": "unknown",
+      "in_direction_rule": false,
+      "full": {
+        "forward_m_s": 0.10757837692896524,
+        "gap_m": 1.109059476852417,
+        "signed_terms_m": [
+          2.014868918927977,
+          -0.907456083302356,
+          0.0016466412267861113
+        ],
+        "without_common_site": 1,
+        "largest_positive_majority": 0
+      },
+      "post_two_seconds": {
+        "forward_m_s": 0.11023765653371811,
+        "gap_m": 0.8976234346628189,
+        "signed_terms_m": [
+          1.668729430127116,
+          -0.771105995464304,
+          0.0
+        ],
+        "without_common_site": 0,
+        "largest_positive_majority": 0
+      }
+    },
+    "godot_jolt_metered_0_baseline": {
+      "eligible": false,
+      "disposition": "miss",
+      "in_direction_rule": false,
+      "full": {
+        "forward_m_s": 0.05190059542655945,
+        "gap_m": 1.7771928548812865,
+        "signed_terms_m": [
+          2.2003912183714776,
+          -0.5676918825261834,
+          0.1444935190359867
+        ],
+        "without_common_site": 54,
+        "largest_positive_majority": 0
+      },
+      "post_two_seconds": {
+        "forward_m_s": 0.04638680815696716,
+        "gap_m": 1.5361319184303284,
+        "signed_terms_m": [
+          1.885596548579068,
+          -0.49229407296770317,
+          0.14282944281895973
+        ],
+        "without_common_site": 53,
+        "largest_positive_majority": 0
+      }
+    },
+    "godot_jolt_metered_0_joint_population_27": {
+      "eligible": true,
+      "disposition": "eligible",
+      "in_direction_rule": true,
+      "full": {
+        "forward_m_s": 0.10117197036743164,
+        "gap_m": 1.1859363555908202,
+        "signed_terms_m": [
+          1.9235231253129375,
+          -0.739248455846652,
+          0.0016616861245226271
+        ],
+        "without_common_site": 1,
+        "largest_positive_majority": 0
+      },
+      "post_two_seconds": {
+        "forward_m_s": 0.10547717213630677,
+        "gap_m": 0.9452282786369324,
+        "signed_terms_m": [
+          1.5422309464749433,
+          -0.5970026678380186,
+          0.0
+        ],
+        "without_common_site": 0,
+        "largest_positive_majority": 0
+      }
+    },
+    "godot_jolt_metered_2_baseline": {
+      "eligible": true,
+      "disposition": "eligible",
+      "in_direction_rule": false,
+      "full": {
+        "forward_m_s": 0.10101636250813802,
+        "gap_m": 1.1878036499023437,
+        "signed_terms_m": [
+          1.9454864655807862,
+          -0.7593321365549357,
+          0.001649320876482913
+        ],
+        "without_common_site": 1,
+        "largest_positive_majority": 0
+      },
+      "post_two_seconds": {
+        "forward_m_s": 0.10393224805593491,
+        "gap_m": 0.9606775194406509,
+        "signed_terms_m": [
+          1.6418889159758614,
+          -0.6812113965352191,
+          0.0
+        ],
+        "without_common_site": 0,
+        "largest_positive_majority": 0
+      }
+    },
+    "godot_jolt_metered_2_joint_population_27": {
+      "eligible": true,
+      "disposition": "eligible",
+      "in_direction_rule": true,
+      "full": {
+        "forward_m_s": 0.10757837692896524,
+        "gap_m": 1.109059476852417,
+        "signed_terms_m": [
+          2.014868918927977,
+          -0.907456083302356,
+          0.0016466412267861113
+        ],
+        "without_common_site": 1,
+        "largest_positive_majority": 0
+      },
+      "post_two_seconds": {
+        "forward_m_s": 0.11023765653371811,
+        "gap_m": 0.8976234346628189,
+        "signed_terms_m": [
+          1.668729430127116,
+          -0.771105995464304,
+          0.0
+        ],
+        "without_common_site": 0,
+        "largest_positive_majority": 0
+      }
+    },
+    "mujoco_0_baseline": {
+      "eligible": true,
+      "disposition": "eligible",
+      "in_direction_rule": false,
+      "full": {
+        "forward_m_s": 0.10954669619792254,
+        "gap_m": 1.0854396456249293,
+        "signed_terms_m": [
+          1.2493985330985298,
+          -0.16640031361849356,
+          0.0024414261448956563
+        ],
+        "without_common_site": 2,
+        "largest_positive_majority": 0
+      },
+      "post_two_seconds": {
+        "forward_m_s": 0.11211026735932261,
+        "gap_m": 0.8788973264067739,
+        "signed_terms_m": [
+          1.0346468143838088,
+          -0.15574948797703217,
+          0.0
+        ],
+        "without_common_site": 0,
+        "largest_positive_majority": 0
+      }
+    },
+    "mujoco_0_joint_population_27": {
+      "eligible": true,
+      "disposition": "eligible",
+      "in_direction_rule": true,
+      "full": {
+        "forward_m_s": 0.10799715650151631,
+        "gap_m": 1.1040341219818042,
+        "signed_terms_m": [
+          1.294222981200989,
+          -0.19183593578022598,
+          0.0016470765610450654
+        ],
+        "without_common_site": 1,
+        "largest_positive_majority": 0
+      },
+      "post_two_seconds": {
+        "forward_m_s": 0.10970486250685783,
+        "gap_m": 0.9029513749314217,
+        "signed_terms_m": [
+          1.0725626955580199,
+          -0.16961132062659437,
+          0.0
+        ],
+        "without_common_site": 0,
+        "largest_positive_majority": 0
+      }
+    },
+    "mujoco_2_baseline": {
+      "eligible": false,
+      "disposition": "miss",
+      "in_direction_rule": false,
+      "full": {
+        "forward_m_s": -0.04038807690340783,
+        "gap_m": 2.884656922840894,
+        "signed_terms_m": [
+          2.123027186967041,
+          0.13217619096334432,
+          0.6294535449105078
+        ],
+        "without_common_site": 429,
+        "largest_positive_majority": 0
+      },
+      "post_two_seconds": {
+        "forward_m_s": -0.003109852160250981,
+        "gap_m": 2.0310985216025097,
+        "signed_terms_m": [
+          1.4583095861316449,
+          0.0687295807562266,
+          0.5040593547146379
+        ],
+        "without_common_site": 412,
+        "largest_positive_majority": 0
+      }
+    },
+    "mujoco_2_joint_population_27": {
+      "eligible": true,
+      "disposition": "eligible",
+      "in_direction_rule": true,
+      "full": {
+        "forward_m_s": 0.11078244092747176,
+        "gap_m": 1.0706107088703387,
+        "signed_terms_m": [
+          1.261627635395684,
+          -0.19265433891866865,
+          0.0016374123933271068
+        ],
+        "without_common_site": 1,
+        "largest_positive_majority": 0
+      },
+      "post_two_seconds": {
+        "forward_m_s": 0.11127028619134148,
+        "gap_m": 0.8872971380865853,
+        "signed_terms_m": [
+          1.0583490502257038,
+          -0.17105191213911625,
+          0.0
+        ],
+        "without_common_site": 0,
+        "largest_positive_majority": 0
+      }
+    },
+    "rapier_parry_0_baseline": {
+      "eligible": true,
+      "disposition": "eligible",
+      "in_direction_rule": false,
+      "full": {
+        "forward_m_s": 0.1122128963470459,
+        "gap_m": 1.0534452438354491,
+        "signed_terms_m": [
+          1.6536072916276396,
+          -0.6018183717360496,
+          0.0016563239438498083
+        ],
+        "without_common_site": 1,
+        "largest_positive_majority": 0
+      },
+      "post_two_seconds": {
+        "forward_m_s": 0.11619111895561218,
+        "gap_m": 0.8380888104438782,
+        "signed_terms_m": [
+          1.3720285456389938,
+          -0.5339397351951206,
+          0.0
+        ],
+        "without_common_site": 0,
+        "largest_positive_majority": 0
+      }
+    },
+    "rapier_parry_0_joint_population_27": {
+      "eligible": true,
+      "disposition": "eligible",
+      "in_direction_rule": true,
+      "full": {
+        "forward_m_s": 0.11428131659825642,
+        "gap_m": 1.0286242008209228,
+        "signed_terms_m": [
+          1.673572065758846,
+          -0.6466020804029422,
+          0.0016542154650111723
+        ],
+        "without_common_site": 1,
+        "largest_positive_majority": 0
+      },
+      "post_two_seconds": {
+        "forward_m_s": 0.11571186631917954,
+        "gap_m": 0.8428813368082047,
+        "signed_terms_m": [
+          1.3933905161004412,
+          -0.550509179292239,
+          0.0
+        ],
+        "without_common_site": 0,
+        "largest_positive_majority": 0
+      }
+    },
+    "rapier_parry_2_baseline": {
+      "eligible": false,
+      "disposition": "miss",
+      "in_direction_rule": false,
+      "full": {
+        "forward_m_s": -0.03069892277320226,
+        "gap_m": 2.768387073278427,
+        "signed_terms_m": [
+          0.6472802709148401,
+          0.013874610056507473,
+          2.107232192307102
+        ],
+        "without_common_site": 1228,
+        "largest_positive_majority": 2
+      },
+      "post_two_seconds": {
+        "forward_m_s": -0.0012494295835494996,
+        "gap_m": 2.012494295835495,
+        "signed_terms_m": [
+          0.03307229987260027,
+          0.0038180002423492815,
+          1.9756039957205773
+        ],
+        "without_common_site": 1180,
+        "largest_positive_majority": 2
+      }
+    },
+    "rapier_parry_2_joint_population_27": {
+      "eligible": true,
+      "disposition": "eligible",
+      "in_direction_rule": true,
+      "full": {
+        "forward_m_s": 0.11532785495122273,
+        "gap_m": 1.016065740585327,
+        "signed_terms_m": [
+          1.687176544529818,
+          -0.6727554773248834,
+          0.0016446733803847262
+        ],
+        "without_common_site": 1,
+        "largest_positive_majority": 0
+      },
+      "post_two_seconds": {
+        "forward_m_s": 0.11673414409160615,
+        "gap_m": 0.8326585590839386,
+        "signed_terms_m": [
+          1.4039215728111565,
+          -0.5712630137272234,
+          0.0
+        ],
+        "without_common_site": 0,
+        "largest_positive_majority": 0
+      }
+    }
+  },
+  "requests": 23056,
+  "intervals": 23040,
+  "terms": [
+    "relative travel shortfall",
+    "backward motion of shared centers",
+    "intervals without a shared center"
+  ],
+  "interpretation": "On both exposed bodies, on CPU MuJoCo, Rapier and the metered Jolt build, the torso advanced too little relative to the mean center of sites grounded at both snapshots. That term exceeded half the positive shortfall in every eligible fixed 27 window. Motion of the centers in world space reduced the gap in all twelve windows. Each full history had one interval without a common site and the suffix had none. Full forward speed was 0.101 to 0.116 m/s against 0.20. The accounting cannot separate rolling from slip or show causation. Keep stock Jolt descriptive, including all three unknowns.",
+  "next_gate": "Test greater travel of the torso relative to the grounded sites per cycle or more cycles per second. Retain the fixed 27 control, standing and actuator vetoes, two exposure windows and the same-body engine intersection. Separate nominal tracking from impaired stability."
+}
