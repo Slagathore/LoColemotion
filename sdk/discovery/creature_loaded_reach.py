@@ -37,20 +37,22 @@ def signed_choice(q):
 class Cell(prior.Cell):
     """Read the first real orientation and commit a single neutral handoff."""
 
+    deadlines = {POLICY: HOLD}
     approach_side = None
     neutral = False
 
     def plan(self, observation):
-        if self.candidate["id"] != POLICY:
+        deadline = self.deadlines.get(self.candidate["id"])
+        if deadline is None:
             return super().plan(observation)
         require((self.approach_side is None) == (self.step_index == 0), "Approach memory lost")
         choice = self.approach_side or signed_choice(observation["state"]["base_pose_world"]["orientation_xyzw"])
         view = copy.copy(self)
-        target = [0.] * 8 if self.neutral or self.step_index >= HOLD else self.candidate[choice]
+        target = [0.] * 8 if self.neutral or self.step_index >= deadline else self.candidate[choice]
         view.candidate = dict(self.candidate, pose_a=target, pose_b=target)
         result = righting.RightingController.plan(view, observation)
         resolution = result["resolution"]
-        neutral = self.neutral or self.step_index >= HOLD or resolution["phase"] == "upright_stance"
+        neutral = self.neutral or self.step_index >= deadline or resolution["phase"] == "upright_stance"
         resolution.update(approach_side=choice, approach_neutral=neutral)
         if neutral:
             require(all(x["target_position_rad"] == 0 for x in resolution["ordered_commands"]),
@@ -61,11 +63,12 @@ class Cell(prior.Cell):
         return result
 
     def commit(self, row):
-        if self.candidate["id"] == POLICY:
+        deadline = self.deadlines.get(self.candidate["id"])
+        if deadline is not None:
             result = row["resolution"]
             side, neutral = result["approach_side"], result["approach_neutral"]
             require(side in ("pose_a", "pose_b") and self.approach_side in (None, side)
-                    and type(neutral) is bool and (neutral or not self.neutral and self.step_index < HOLD),
+                    and type(neutral) is bool and (neutral or not self.neutral and self.step_index < deadline),
                     "Changed approach side or release")
             self.approach_side, self.neutral = side, neutral
         super().commit(row)
@@ -191,39 +194,51 @@ def validates_capture(c):
 
 def coverage(folder, c, audit):
     groups = [list(range(i, i + 4)) for i in range(0, 8, 4)]
+    return check_route(folder, c, audit, groups, [a for a, _, _ in starts("route")],
+                       parameters, {1: HOLD}, 4, 74)
+
+
+def check_route(folder, c, audit, groups, angles, setup, deadlines, profiles, steps):
+    """Index observations by global cell, even when a batch spans both signed starts."""
+    worlds = len(angles) * profiles
+    commands = worlds * steps
+    samples = commands * 5
     require(
         c["loaded_role"] == "route"
         and c["mode"] == "route_ghost"
         and audit["ok"]
         and not audit["synthetic"]
-        and audit["gpu_worlds"] == 8
-        and audit["controller_rows_replayed"] == 592
-        and audit["native_rows_verified"] == 2960
+        and audit["gpu_worlds"] == worlds
+        and audit["controller_rows_replayed"] == commands
+        and audit["native_rows_verified"] == samples
         and audit["reader_world_build_count"] == 0
-        and audit["readback"]["reference_observations_checked"] == 592
-        and audit["contact_reactions"]["samples_verified"] == 2960
+        and audit["readback"]["reference_observations_checked"] == commands
+        and audit["contact_reactions"]["samples_verified"] == samples
         and audit["contact_reactions"]["controller_input"] is False
         and [g["cell_indices"] for g in audit["batches"]] == groups,
         "Incomplete loading route",
     )
-    counts = [0] * 8
-    loads = [0] * 8
+    counts = [0] * worlds
+    loads = [0] * worlds
     releases = {}
     handoffs = {}
     active = set()
-    for group, (angle, _, _) in zip(audit["batches"], starts("route"), strict=True):
+    for group in audit["batches"]:
         ids = group["cell_indices"]
         root = folder / "native" / group["batch_id"]
-        pose, rate = parameters("route", angle)
+        width = len(ids)
         with (root / "controller.jsonl").open("rb") as stream:
             for n, line in enumerate(stream):
                 row = json.loads(line)
-                k = n % 4
-                i = ids[k]
-                step = n // 4
-                require(row["cell"] == k and step == row["outer_step"] == counts[i], "Crossed loading action")
+                local = n % width
+                i = ids[local]
+                angle = angles[i // profiles]
+                k = i % profiles
+                step = n // width
+                require(row["cell"] == local and step == row["outer_step"] == counts[i], "Crossed loading action")
                 res = row["resolution"]
                 if step == 0:
+                    pose, rate = setup("route", angle)
                     ob = row["native_observation"]
                     vel = [0.0] * 14
                     vel[3] = rate
@@ -231,13 +246,13 @@ def coverage(folder, c, audit):
                         ob["qvel"] == vel and ob["qpos"][7:] == np.array(pose, np.float32).tolist(),
                         "Fresh loading rate or pose mismatch",
                     )
-                if k == 1:
+                if k in deadlines:
                     require(res["approach_side"] == ("pose_a" if angle > 0 else "pose_b"),
                             "Wrong signed approach")
                     if res["approach_neutral"]:
                         handoffs.setdefault(i, step)
                     else:
-                        require(i not in handoffs and step < HOLD, "Approach reentered")
+                        require(i not in handoffs and step < deadlines[k], "Approach reentered")
                     target = [0.] * 8 if i in handoffs else goal(angle)
                     require(len(res["ordered_commands"]) == 8 and all(
                         abs(v["target_position_rad"] - value) <= 1e-12
@@ -269,26 +284,26 @@ def coverage(folder, c, audit):
             n = 0
             for reaction, sample in zip(stream, trace, strict=True):
                 r = json.loads(reaction)
-                require(r["cell"] == n % 4 and r["step"] == n // 4 + 1, "Crossed reaction clock")
-                loads[ids[n % 4]] += int(spread.has_support(json.loads(sample), r))
+                require(r["cell"] == n % width and r["step"] == n // width + 1, "Crossed reaction clock")
+                loads[ids[n % width]] += int(spread.has_support(json.loads(sample), r))
                 n += 1
-            require(n == 1480, "Missing reaction rows")
+            require(n == width * steps * 5, "Missing reaction rows")
     require(
-        counts == [74] * 8
-        and active == {i for i in range(8) if i % 4}
+        counts == [steps] * worlds
+        and active == {i for i in range(worlds) if i % profiles}
         and min(loads) > 0
-        and set(handoffs) == {1, 5}
-        and all(0 < t <= HOLD for t in handoffs.values())
-        and set(releases) == {i for i in range(8) if i % 4 in (2, 3)}
+        and set(handoffs) == {i for i in range(worlds) if i % profiles in deadlines}
+        and all(0 < t <= deadlines[i % profiles] for i, t in handoffs.items())
+        and set(releases) == {i for i in range(worlds) if i % profiles in (2, 3)}
         and all(0 < t <= HOLD for t in releases.values())
         and HOLD in releases.values(),
         "Unverified loading route",
     )
     return dict(
         complete=True,
-        worlds=8,
+        worlds=worlds,
         brake_prefix=BRAKE,
-        reaction_samples=2960,
+        reaction_samples=samples,
         loaded_samples=loads,
         approach_steps=[handoffs[i] for i in sorted(handoffs)],
         release_steps=[releases[i] for i in sorted(releases)],

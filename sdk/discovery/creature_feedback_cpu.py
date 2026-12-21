@@ -5,6 +5,7 @@ import json
 import math
 import os
 from pathlib import Path
+import struct
 import time
 
 import mujoco as mj
@@ -97,17 +98,19 @@ def exchange(folder, k, packet, state):
     pending.rename(path)
     if k == packet["decisions"]:
         return None
-    end = time.monotonic() + 30
+    started = time.monotonic()
+    end = started + 30.0
     response = folder / f"reply_{k:04d}.json"
     while not response.is_file():
         require(time.monotonic() < end and not (folder / "abort.txt").exists(), "Controller unavailable")
         time.sleep(0.0005)
     ack = published_bytes(response, end)
-    targets = accept(packet, json.loads(ack), k, hashlib.sha256(raw).hexdigest())
-    return targets, hashlib.sha256(ack).hexdigest()
+    stamp = hashlib.sha256(raw).hexdigest()
+    targets = accept(packet, json.loads(ack), k, stamp)
+    return targets, hashlib.sha256(ack).hexdigest(), started, stamp
 
 
-def begin_interval(ctrl, response, tick, decisions):
+def begin_interval(ctrl, response, tick, decisions, *, guard=None):
     """Copy the accepted motor words before assignment and keep the digest separate."""
     require(type(tick) is int and 0 <= tick <= decisions, "Invalid CPU command clock")
     if tick == decisions:
@@ -123,8 +126,46 @@ def begin_interval(ctrl, response, tick, decisions):
         "Incomplete CPU exchange",
     )
     expected = tuple(targets)
+    if guard is not None:
+        guard()
     ctrl[:] = expected
+    if guard is not None:
+        guard()
     return expected, receipt
+
+
+def guarded_interval(ctrl, message, tick, decisions, folder, journal, *, clock=time.monotonic):
+    """Bracket the actual write. An expired post-check always stops before the first solve."""
+    if tick == decisions:
+        return begin_interval(ctrl, message, tick, decisions)
+    require(type(message) is tuple and len(message) == 4, "Missing CPU timing evidence")
+    targets, receipt, started, stamp = message
+    require(
+        type(started) is float and 0.0 <= started < started + 30.0 and math.isfinite(started + 30.0)
+        and type(stamp) is str and len(stamp) == 64 and set(stamp) <= set("0123456789abcdef"),
+        "Invalid CPU observation or clock",
+    )
+    times = []
+    abort = folder / "abort.txt"
+
+    def guard():
+        require(not abort.exists(), "Cancelled CPU copy")
+        now = clock()
+        require(
+            type(now) is float and (times[-1] if times else started) <= now < started + 30.0,
+            "Expired or reversed CPU copy clock",
+        )
+        times.append(now)
+
+    accepted = begin_interval(ctrl, (targets, receipt), tick, decisions, guard=guard)
+    require(len(times) == 2 and match64(ctrl, accepted[0]), "CPU copy differs from reply")
+    evidence = dict(
+        tick=tick, request_sha256=stamp, reply_sha256=receipt, started=started,
+        before=times[0], after=times[1], applied_f64le=struct.pack("<8d", *ctrl).hex(),
+    )
+    journal.write(encode(dict(delivery=evidence)) + b"\n")
+    journal.flush()
+    return accepted
 
 
 def verify_step(row, expected):
@@ -237,7 +278,7 @@ def execute(packet, folder):
             journal.write(encode(dict(snapshot=state)) + b"\n")
             journal.flush()
             response = exchange(folder, tick, packet, state)
-            accepted = begin_interval(data.ctrl, response, tick, packet["decisions"])
+            accepted = guarded_interval(data.ctrl, response, tick, packet["decisions"], folder, journal)
             if accepted is None:
                 break
             expected, receipt = accepted

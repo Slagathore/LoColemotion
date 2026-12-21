@@ -22,10 +22,17 @@ FIELDS = ("contact.dim", "contact.friction", "contact.efc_address", "efc.force",
 
 
 def enabled(c):
+    if c.get("study") == "rear_arrival_v1":
+        import creature_rear_arrival
+        return creature_rear_arrival.validates_capture(c)
+    require("rear_arrival" not in c, "Unbound arrival study")
     if c.get("study") == "knee_transfer_v1":
         import creature_knee_transfer
         return creature_knee_transfer.validates_capture(c)
     require("knee_transfer" not in c and "knee_reactions" not in c, "Unbound walking reaction capture")
+    if c.get("study")=="seek_window_v1":
+        import creature_seek_window
+        return creature_seek_window.validates_capture(c)
     if c.get("study")=="loaded_reach_v1":
         import creature_loaded_reach
         return creature_loaded_reach.validates_capture(c)

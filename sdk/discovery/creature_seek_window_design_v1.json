@@ -1,0 +1,107 @@
+{
+  "schema_version": "locolemotion_reference_seek_window_v1",
+  "ledger_scope": {
+    "authority_mode": "development_discovery",
+    "engine_scope": "mujoco_warp",
+    "question_class": "finite decision",
+    "subsystem": "discovery"
+  },
+  "parents": [
+    [
+      "sdk2-reference-seek-duration-declaration-verification-0a625f7caf1c4fb4975c36afa1bed504",
+      "564455b5d6a52f6b47a04530dc2b31dc0716e8a66b4036eb9569d0f81188fa1d"
+    ],
+    [
+      "sdk2-reach-secondary-verification-5325bb3d38424a7298ebd4bc11be10c6",
+      "64ec0611602a37db0aaa3f3ce0aeec8807dd5be250444326b299182d8059d41d"
+    ],
+    [
+      "sdk2-reach-command-budget-declaration-verification-f115013226c4478ab8fe7b6fc4877dff",
+      "f931ccbf0564454fa045e1ae6896a0d8e8ff17fe008ce197bb8e6919299795b2"
+    ],
+    [
+      "sdk2-reach-command-budget-matched-verification-b0e544e0a8c74185aa7192b7bfc584af",
+      "2d1cc0b4a71c7c2d6ec041f13a2dbabe7661c8a3e6b3825b1b7ab0c7b9df8c86"
+    ],
+    [
+      "sdk2-brake-dwell-limits-matched-verification-ebbd13150e81487eb419c5188a246e84",
+      "787d9808f318bb5e1987ae9a49588ee05ce097ba9692d487b96f76ba6a1c9e50"
+    ],
+    [
+      "sdk2-reaction-solve-prefix-matched-verification-d8665d58d64b4a44899beddb9853d10b",
+      "e8c72a815bf1dc1aec8fb473bbd3121acb85507e66a0a23b40cb85a6af3c6da9"
+    ]
+  ],
+  "question": "Does extending only the time spent seeking the prepared joint pose allow direct acquisition from the unprepared reference posture at 1.45 radians without losing standing starts or crossing a joint limit?",
+  "basis": "All twelve original 72-command approaches were short even under ideal target tracking. The fastest permitted target integral needed 398 solves. The unchanged position law needed 516, hence 104 whole commands including dwell. These are kinematic calculations only. A prepared brake helped on the placed starts. No acquired state can inherit that credit.",
+  "seed": 1061413,
+  "sequence": [
+    "route",
+    "reference_inward",
+    "reference_outward"
+  ],
+  "profiles": [
+    "zero_velocity_brake",
+    "seek_72",
+    "delayed_spread",
+    "brief_brake_then_spread",
+    "seek_104"
+  ],
+  "short": 72,
+  "long": 104,
+  "route_steps": 106,
+  "main_steps": 1440,
+  "comparison": "Keep every original unprepared arm and add only a duration change to the second one. Retain the zero brake, short approach, delayed spread and brief brake then spread on each matched start. The fifth arm selects the same side from its first measured orientation, issues the same joint law to command 103 or the existing upright cutoff, then irrevocably requests neutral. No teleports, resets, new signals, preparation or second action.",
+  "split": "The three exposed bodies from the reference study are the independent units. Within each retain both signs at exactly 1.45 and both inward and outward rates of 0.25 rad/s. No prepared starts, challenge bodies, held-out populations or training examples. Two rate groups of thirty. Keep fresh setup for every arm.",
+  "evaluator": "Require all eight measured joints within 0.05 rad of the signed prepared target at the same five consecutive completed solves while seeking. End at the first neutral handoff, with no later credit. Score each original arm over its unchanged horizon. Require four of four sign-rate starts for a body. Track separate initial load, first contact, control, actuator, state, handoff, terminal 300-solve standing and all joint crossings over twelve seconds. Preserve early handoffs, per-start failures, outcomes and repeat divergence.",
+  "rule": "Compare the new arm separately against all four fresh references. For each require at least two newly complete bodies, no lost complete body, no loss of any terminal start, no crossing in the new arm, and changed motor target no later than the first output difference on every pair. Additionally require identical ordered command, control and measured state prefixes against the 72 arm through solve 360 and the first actual target change at solve 361. Preserve numerical ordering differences as vetoes. No rescue by averages or by an arm in isolation. Keep any five-solve acquisition separate from stability or recovery. No acceptance or chain follows automatically.",
+  "controls": "Use the complete reach and inherited synthetic gate plus duration-specific paired controls. Test opposite sides, exact target, strict tolerance and dwell edges, missing and duplicate cells, goals and starts, premature handoff, reentry, altered deadline, stale repeat, wrong batch width, first input and output order, joint violations, missing terminal histories, disjoint replay, incomplete pilot and changed files. Independently reconstruct the full schedule and contrast from saved native rows. Refuse disagreement. Include exact 4,4,2 widths and ordering, missing cross-group comparisons, mixed rates and signed trajectories, mismatched source contracts and all three fresh pilot groups. Require coverage through the extended handoff in both signs, all prior contact and brake requirements and 106 commanded steps per arm.",
+  "budget": "One serialized owner at a time on a clean verified publication. Pilot on the first exposed body at both signs, one inward and one outward, five arms each. 106 decisions times ten worlds for 5300 solves. Then 60 fresh twelve-second worlds, 86400 decisions and 432000 solves total, only after complete pilot, cleanup, checks and independent reconstruction. Preserve the two contained readers and serial replay in the pilot and the same stage and storage limits. No cached baseline or overlap. Pilot three batches and nine per main group. The four-world ceiling and full capture caps stay unchanged. Prior version ran zero worlds.",
+  "stop": "Stop dependents at the first invalid owner, changed source, failed gate, missing binding, cleanup error or replay disagreement. Complete both rate groups on valid negative outcomes. If the original and extended controls diverge before the boundary retain and localize numerical variation. If the arm misses despite enough nominal time, measure the residual time and error components at the first limiting joint before changing the action. Any useful acquisition still requires fresh distinct confirmation and a separately declared handoff comparison.",
+  "automatic_adoption": false,
+  "equivalence_authority": false,
+  "layout": [
+    [
+      0,
+      1,
+      2,
+      4
+    ],
+    [
+      5,
+      6,
+      7,
+      9
+    ],
+    [
+      3,
+      8
+    ]
+  ],
+  "amendment": "Retire the original five-across layout before implementation or execution. The shared comparison gate permits at most four worlds in each native batch. Keep all five programs and both signs for every body. For each body and rate, use the declared two four-world groups for comparisons with the 72-command approach and the zero and delayed arms, then both brief-brake starts together. Compare all arms at identical body, sign, rate and solve coordinates including across batches. Treat any premature state divergence as a veto. No relaxation of the comparison gate. The layouts below index ten ordered cells per body.",
+  "profile_ids": [
+    "zero_velocity_brake",
+    "seek_prepared_once",
+    "spread_then_extend",
+    "brief_brake_then_spread",
+    "seek_prepared_extended"
+  ],
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "training_data_authority": false,
+  "physical_acceptance_authority": false,
+  "release_authority": false,
+  "challenge_execution_authority": false,
+  "source": "4a5a2ea322a24d47003c2b2207a47882790d9ff3",
+  "component": "020d03a7ce924fbe92e3e5d8639f0f5831b434c9dee5d417c28d993e6020752e",
+  "predecessor": {
+    "path": "sdk/discovery/creature_loaded_reach_native_result_v1.json",
+    "sha256": "bfe654febe7ec118e73033363cba229f5b126a65ca32a0f5f5eb519889357969",
+    "byte_length": 1089946
+  },
+  "warning": {
+    "path": "sdk/discovery/creature_loaded_reach_warning_result_v1.json",
+    "sha256": "4e093e61107fbf5713d995abbab05769305d2a1e77b24ace34f0ad3f22a779cf",
+    "byte_length": 71322
+  }
+}

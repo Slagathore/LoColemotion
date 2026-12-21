@@ -45,6 +45,41 @@ def rotation(raw):
     return matrix, dict(zip("xyzw", unit, strict=True))
 
 
+def witnessed_contact(body, foot, sample, tick):
+    """Verify multiplicity separately from the original grouped observation checks."""
+    raw = sample["samples"]
+    require(type(raw) is list and len(raw) < 64 and type(tick) is int and tick >= 0, "Jolt sample clock")
+    require(
+        set(sample) == {"samples", "callback_count", "controller", "contact", "point_ids"}
+        and type(body) is str and bool(body) and foot["id"] == body
+        and type(foot["count"]) is int and foot["count"] == len(raw)
+        and type(sample["callback_count"]) is int and sample["callback_count"] == tick,
+        "Jolt callback provenance",
+    )
+    for p in raw:
+        require(
+            set(p) == {"p", "v", "n", "local", "floor"}
+            and type(p["local"]) is type(p["floor"]) is int and p["local"] == p["floor"] == 0,
+            "Jolt shape identity",
+        )
+        for k in ("p", "n", "v"):
+            require(
+                type(p[k]) is list and len(p[k]) == 3
+                and all(type(a) in (float, int) and math.isfinite(a) for a in p[k]),
+                "Malformed Jolt point",
+            )
+    expected = body + "_local_shape_0_floor_shape_0"
+    provenance = sample["controller"]["provenance"]
+    require(
+        sample["point_ids"] == [expected] * len(raw)
+        and sample["contact"]["engine_contact_ids"] == ([expected] if raw else [])
+        and provenance["aggregation_rule_id"] == "semantic_floor_bearing"
+        and provenance["adapter_id"] == "godot_jolt_gdextension" and provenance["quality"] == "qualified_bearing",
+        "Jolt point or shape provenance",
+    )
+    sampled_contact(foot, sample, tick)
+
+
 def sampled_contact(foot, samples, k):
     obs = samples["controller"]
     support = samples["contact"]
@@ -119,7 +154,7 @@ def godot(packet, s):
     for key, q in zip(m["ordered_contact_site_ids"], s["feedback"], strict=True):
         a = sites[key]
         b = a["body_id"]
-        sampled_contact(incoming[b], q, t)
+        witnessed_contact(b, incoming[b], q, t)
         contact = q["contact"]
         require(contact["contact_site_id"] == q["controller"]["contact_site_id"] == key, "Jolt foot order")
         observations.append(q["controller"])

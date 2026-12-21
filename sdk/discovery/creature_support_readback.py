@@ -154,7 +154,7 @@ def site_sample(r, side):
     return angle, int(directed>0)-int(directed<0), hits, impulse
 
 
-def estimates(values, moments, common, side):
+def estimates(values, moments, common, side, *, stagger=False):
     require(len(values)==2400)
     drive, catch = (moments.get(n) for n in ("drive","catch"))
     footprint = {3,7} if side == 1 else {5,9}
@@ -184,7 +184,14 @@ def estimates(values, moments, common, side):
     first = min(rotated,default=None)
     returned = min(set(range((first or 2400)+1,2401))-rotated,default=None)
     actual = describe(drive, drive+59 if drive else None)
+    extension = {}
+    if stagger:
+        withdrawal = moments.get("withdraw")
+        extension["post_delay"] = describe(catch+60, catch+119) if catch else None
+        extension["extended"] = describe(drive, catch+119 if catch else None)
+        extension["through_phase"] = describe(drive, withdrawal-1 if withdrawal else None)
     return dict(
+        **extension,
         phases=moments, actual=actual, common=describe(common, common+59 if common else None),
         drive=describe(drive,catch-1 if catch else None),
         released=describe(drive+60,drive+119) if drive else None,
@@ -255,19 +262,23 @@ def decide(cases, groups, refs, readings):
     return paired_windows(cases, groups, refs, readings, ARMS, through=False)
 
 
-def paired_windows(cases, groups, refs, readings, arms, *, through):
+def paired_windows(cases, groups, refs, readings, arms, *, through, stagger=False):
     """Recompute both signs and each ordered contrast from the recorded time windows."""
     require(len(cases)==8 and len(readings)==16 and len(groups)==32)
     signed = {(r["index"],r["sign"]):r for r in readings}
     require(len(signed)==16)
     records, periods = [], []
+    measured = ("actual", "released", "through_release", "drive", "through_catch")
+    if stagger:
+        require(through)
+        measured += ("catch", "post_delay", "extended", "through_phase")
     achieved = {}
     for i in range(8):
         for a in arms:
             views = [signed[i,s]["observations"][a] for s in SIGNS]
             for k, entry in enumerate(views):
                 require(abs(entry["peak"]["peak_angle"]-groups[i,a][k]["peak"])<=1e-9)
-            for window in ("actual","released","through_release","drive","through_catch","common"):
+            for window in measured + ("common",):
                 part = [r[window] for r in views]
                 test = dict(index=i,arm=a,period=window,complete=all(part))
                 for label,attr in (("rotation","rotation"),("support","assigned"),("joint","joint")):
@@ -304,6 +315,8 @@ def paired_windows(cases, groups, refs, readings, arms, *, through):
                            delivered=all(e["delivered"] for e in selected))
                 for attr in ("rotation","support","joint"):
                     periods_to_check = ("common", "actual", "released", "through_release") if through else ("common", "actual")
+                    if stagger:
+                        periods_to_check += ("drive", "through_catch", "catch", "extended")
                     a,b = [int(all(achieved[i,m,period][attr] for period in periods_to_check)) for m in (name,peer)]
                     row[attr] = a-b
                 items.append(row)
@@ -330,8 +343,8 @@ def paired_windows(cases, groups, refs, readings, arms, *, through):
             ))
     control, own, other, both = arms
     signature = {
-        "hip_specific" if through else "assigned_specific": safe[own,control] and safe[both,other],
-        "knee_specific" if through else "opposite_specific": safe[other,control] and safe[both,own],
+        "front_specific" if stagger else "hip_specific" if through else "assigned_specific": safe[own,control] and safe[both,other],
+        "rear_specific" if stagger else "knee_specific" if through else "opposite_specific": safe[other,control] and safe[both,own],
     }
     return dict(
         comparisons=records,windows=periods,requires_confirmation={a:sorted(confirm[a]) for a in arms},

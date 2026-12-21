@@ -107,7 +107,8 @@ def capture(model, d, k, names, before):
 def authority(attempt):
     if attempt in ("sdk2-drive-delay-route-v1", "sdk2-drive-delay-v1",
                    "sdk2-drive-support-route-v1", "sdk2-drive-support-v1",
-                   "sdk2-drive-release-route-v1", "sdk2-drive-release-v1"):
+                   "sdk2-drive-release-route-v1", "sdk2-drive-release-v1",
+                   "sdk2-drive-stagger-route-v1", "sdk2-drive-stagger-v1"):
         import creature_drive_permit
         return creature_drive_permit
     return permit

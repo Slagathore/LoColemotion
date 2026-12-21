@@ -13,8 +13,8 @@ from creature_command_contract import projection as projection, inherited, sha_b
 from creature_command_sources import checked, verification
 from run_creature_host_caps import ROOT, D, ARCHIVE, sha, git, load
 
-PLAN = D / "creature_feedback_v4.json"
-COMPONENT = D / "creature_comparison_component_v11.json"
+PLAN = D / "creature_feedback_v5.json"
+COMPONENT = D / "creature_comparison_component_v12.json"
 PROBE = "sdk/discovery/creature_feedback.gd"
 GATES = parent.GATES + [
     ("controller", "test_creature_batch", 14),
@@ -22,8 +22,9 @@ GATES = parent.GATES + [
     ("feedback", "test_creature_feedback", 57),
     ("feedback-protocol", "test_creature_feedback_protocol", 16),
     ("feedback-cpu", "test_creature_feedback_cpu", 14),
+    ("feedback-witness", "test_creature_feedback_witness", 32),
 ]
-CHECKS = dict(mujoco=20, rapier_parry=44, godot_jolt=39)
+CHECKS = dict(mujoco=20, rapier_parry=44, godot_jolt=55)
 HOSTS = list(CHECKS)
 ARMS = ["baseline", "joint_population_27"]
 NAMES = ["qsdk_r05_generated_s169", "route_shape_b"]
@@ -42,8 +43,11 @@ SELECTION = dict(
 
 def validate_plan(plan):
     require(
-        plan["id"] == "sdk2-feedback-walk-v4"
-        and plan["schema_version"] == "locolemotion_feedback_walk_v4"
+        plan["id"] == "sdk2-feedback-walk-v5"
+        and plan["schema_version"] == "locolemotion_feedback_walk_v5"
+        and plan["witness_policy"] == "before_after_copy_and_point_ids_v1"
+        and plan["witness_design"]["source"] == plan["source_parent_commit"]
+        and plan["witness_design"]["experiment"] == plan["id"]
         and plan["cpu_interval"]["policy"] == "accepted_targets_and_digest_v1"
         and plan["cpu_interval"]["fixture"] == {
             "motion-mujoco_0_baseline.json": "2a8b18b4ff789bce23893f4fb580f62314cfe3e913a2dc42624ad332558654ba",
@@ -57,7 +61,7 @@ def validate_plan(plan):
             "ask_0692.json": "437adc38708c0f30694df71dd6a364fc88dcc211279c2468b63d449fc2f1505d",
             "reply_0692.json": "0f2e3e7affae420e672b8ee5bf045c6ddda9e88768fc90b0f8b768956818c185",
         }
-        and plan["route"] == "sdk2-feedback-walk-route-v4"
+        and plan["route"] == "sdk2-feedback-walk-route-v5"
         and plan["hosts"] == HOSTS
         and plan["bodies"] == [0, 2]
         and plan["body_names"] == NAMES
@@ -106,13 +110,32 @@ def keys():
 
 def fresh_packets(plan, commit, route, attempt):
     validate_plan(plan)
+    contacts = load(checked(ROOT, plan["contact_interruption"]))
+    v4 = load(checked(ROOT, contacts["plan"]))
+    require(
+        contacts["source_commit"] == plan["source_parent_commit"]
+        and contacts["next"] == plan["id"]
+        and contacts["status"] == "incomplete_jolt_shape_pair_after_eight_full_starts"
+        and contacts["counts"] == dict(observed=8, invalid=1, not_started=3)
+        and contacts["first"]["tick"] == 1365 and contacts["first"]["site"] == "rear_right_foot"
+        and contacts["first"]["reading"]["issues"] == ["ids"]
+        and v4["id"] == "sdk2-feedback-walk-v4" and v4["route"] == "sdk2-feedback-walk-route-v4"
+        and v4["cpu_interval"]["fixture"] == plan["cpu_interval"]["fixture"]
+        and all(v4[k] == plan[k] for k in (
+            "cpu_interruption", "force_policy", "reply_policy", "controller_sha256", "profiles", "seed",
+            "eligibility", "coverage", "steps", "route_steps", "screen", "frequency", "worker_limit_s",
+            "controller", "budget", "measurement", "stop", "interruption", "force_result", "transport_plan",
+        ))
+        and sha(D / "test_creature_feedback_witness.py") == plan["witness_tests_sha256"],
+        "Changed point delivery or predecessor",
+    )
     interrupted = load(checked(ROOT, plan["cpu_interruption"]))
     v3 = load(checked(ROOT, interrupted["plan"]))
     require(
-        interrupted["source_commit"] == plan["source_parent_commit"]
+        interrupted["source_commit"] == v4["source_parent_commit"]
         and interrupted["status"] == "route_interrupted_cpu_pair_check_after_one_solve"
         and interrupted["counts"] == dict(observed=8, invalid=1, not_started=3)
-        and interrupted["next"] == plan["id"] and not interrupted["main_started"]
+        and interrupted["next"] == v4["id"] and not interrupted["main_started"]
         and interrupted["failure"]["classification"] == "wrapper_only"
         and v3["id"] == "sdk2-feedback-walk-v3"
         and v3["route"] == "sdk2-feedback-walk-route-v3"

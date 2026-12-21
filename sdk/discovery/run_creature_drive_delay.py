@@ -239,7 +239,8 @@ def run_once(live, route, review, study=guard.delay):
         print(folder, flush=True)
         started = time.monotonic()
         record = dict(
-            schema_version=("locolemotion_drive_release_attempt_v1" if study is guard.release
+            schema_version=("locolemotion_drive_stagger_attempt_v1" if study is guard.stagger
+                            else "locolemotion_drive_release_attempt_v1" if study is guard.release
                             else "locolemotion_drive_support_attempt_v1" if study is guard.support
                             else "locolemotion_drive_delay_attempt_v1"),
             ledger_scope=plan["ledger_scope"],

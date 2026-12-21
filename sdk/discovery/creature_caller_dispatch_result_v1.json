@@ -1,0 +1,2071 @@
+{
+  "schema_version": "locolemotion_creature_caller_dispatch_result_v1",
+  "source_commit": "4a5a2ea322a24d47003c2b2207a47882790d9ff3",
+  "component": {
+    "path": "sdk/discovery/creature_comparison_component_v11.json",
+    "sha256": "020d03a7ce924fbe92e3e5d8639f0f5831b434c9dee5d417c28d993e6020752e",
+    "byte_length": 445938
+  },
+  "date": "2026-12-21",
+  "ledger_scope": {
+    "subsystem": "adaptation",
+    "engine_scope": "3e",
+    "authority_mode": "archive_only",
+    "question_class": "development"
+  },
+  "retained_in": "SporeSpore_Evidence",
+  "question": "At the actual synchronous caller boundary, which clock can charge each attempted response even if it never reaches the host? Can closing only the failed session leave a second in-flight caller unchanged?",
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "training_data_authority": false,
+  "physical_acceptance_authority": false,
+  "release_authority": false,
+  "automatic_adoption": false,
+  "equivalence_authority": false,
+  "challenge_execution_authority": false,
+  "model_trained": false,
+  "status": "reserve_before_dispatch_and_check_at_publication",
+  "proposals": [
+    {
+      "automatic_adoption": false,
+      "bodies": [
+        0,
+        2
+      ],
+      "budget": "Ten conditions in both body orders with one fresh subject and one fresh sibling each. At most 120 response attempts. Three attempts per individual caller. A second reader reconstructs event order, hashes, clocks and exclusions from the recorded events, known interventions and original prefix. No disk message exchange, live traffic, additional histories, clock optimization, motion or training.",
+      "cases": [
+        "ordinary",
+        "crossed_request",
+        "wrong_consumption",
+        "provider_fallback",
+        "delivery_mismatch",
+        "ledger_write",
+        "open_reply",
+        "before_rename",
+        "after_rename",
+        "late_consumption"
+      ],
+      "challenge_execution_authority": false,
+      "clocks": [
+        "reserve",
+        "provider",
+        "index",
+        "ledger",
+        "published",
+        "acknowledged"
+      ],
+      "component": "020d03a7ce924fbe92e3e5d8639f0f5831b434c9dee5d417c28d993e6020752e",
+      "controls": "Exercise ordinary and failed in-memory create, rename, duplicate, absent, closed and consumed states. Retain byte and semantic comparisons, reordering, duplicate and missing event refusals, incorrect charge, false success, wrong cut, altered acknowledgment and changed sibling before trusting a result.",
+      "criteria": "The attempt denominator is dispatch into the actual Session.respond after successful ask and previous consumption checks. Count failed calls. Charge a tick at most once and do not reuse a spent slot. A clock qualifies as a finite attempt counter only if it equals all actual dispatches at closure in every case. Separately retain the earliest divergence, confirmed receipts, unseen or ambiguous publication and all intermediate clocks. Do not infer physical delivery from output or charge.",
+      "cuts": "At tick one substitute the sibling request or a wrong previous receipt, force a stale provider identity at resolution, perturb one returned host target after resolution, fail the control ledger write, fail exclusive reply creation, or stop just before or just after publication. At tick two separately substitute the prior digest to model missing confirmation. Retain ordinary completion on both bodies. Inject exactly one fault per affected copy. No invalid outgoing command may be published.",
+      "hypothesis": "The index only counts completed responses. A fault after controller commit can separate it from memory. Neither index nor publication nor subsequent consumption is a reliable count of calls. Reserving each permitted call immediately before dispatch and retiring only that lifetime should preserve an already pending sibling.",
+      "image": "dea0c355f417b4bb6186a448135e8be4a0f996828f19dc4dfbaafbf7e8a34b2e",
+      "inputs": "Use the first three ordinary fixed-27 CPU observations plus the next acknowledgment for exposed bodies 0 and 2 in the verified second host pilot. Check the original raw asks, replies and control prefixes including every command word. Shorten only the local decision count to three. No alternate input selection.",
+      "ledger_scope": {
+        "authority_mode": "archive_only",
+        "engine_scope": "core",
+        "question_class": "finite decision",
+        "subsystem": "adaptation"
+      },
+      "method": "Run the existing conversation, session, controller and core on an isolated in-memory exchange. Hold the other body's second reply before rename. At that point run the subject conversation, retire it on return or refusal, then let the sibling finish. Interleave deterministically, without threads. Never reconstruct or reopen a closed session. Observe each clock on the same history. The added counter is an observer only. No production controller or adapter changes.",
+      "parents": [
+        [
+          "sdk2-context-continuity-design-verification-b5be2f6961604059a5bf1c41803ea360",
+          "4116ba6cbfe8581a2c2aa7feb53aef56dc174ab5eab0b71dd1130f91e01bc172"
+        ],
+        [
+          "sdk2-feedback-walk-route-v2-verification-b2ee4e80f496462986e4d178893a3901",
+          "9a53b4fcd767219e32a327e24b26b878587762d14117b912ddfd56ef7cd6202a"
+        ],
+        [
+          "sdk2-feedback-walk-route-v2",
+          "bed74762505accc33b8de1544237fcbb82e1d41c174e2d58c134b2b4bdea4ad9"
+        ],
+        [
+          "sdk2-caller-isolation-trial-verification-305bde38fbe24aec8644be70693a4676",
+          "bd73d562200c4c1e001dc689ce11e00faa9f639c7dcbf561ffdf6c7eba211a84"
+        ],
+        [
+          "sdk2-caller-isolation-check-verification-ebc4bd47e71c43dd87c1b93e4fd3a41f",
+          "ef71087524d111a708f8d8ebfd29b1513e2cec2dd38ca69820ed11dbfc2f1558"
+        ]
+      ],
+      "physical_acceptance_authority": false,
+      "question": "At the actual synchronous caller boundary, which clock can charge each attempted response even if it never reaches the host? Can closing only the failed session leave a second in-flight caller unchanged?",
+      "release_authority": false,
+      "schema_version": "locolemotion_caller_commit_clock_design_v1",
+      "sibling": "After subject retirement the waiting sibling must complete all three exact responses once with unaltered state, log and reply bytes. Both ordinary subjects must match the archived prefix. Require a single close on every path, no invalid commands, no publication after retirement and no cross-session state. A failure must not trigger automatic restore.",
+      "solver_steps": 0,
+      "source": "4a5a2ea322a24d47003c2b2207a47882790d9ff3",
+      "source_pins": [
+        {
+          "byte_length": 17795,
+          "path": "sdk/discovery/creature_batch.py",
+          "sha256": "be2e002b67960beeadffcfeb28e43511df8a619094dc7ab496a24c88d53c9fc5"
+        },
+        {
+          "byte_length": 17734,
+          "path": "sdk/discovery/creature_feedback_session.py",
+          "sha256": "4702fc301044d72df4be543e2f690e6ece7ff290b0e91829481782e89795e7b0"
+        },
+        {
+          "byte_length": 4760,
+          "path": "sdk/discovery/creature_provider_continuity.py",
+          "sha256": "a7980710867d978dfbcf19482deec5109c6a1d2d4270602cb62ba58753b8f0d2"
+        },
+        {
+          "byte_length": 36488,
+          "path": "sdk/discovery/creature_feedback_replay.py",
+          "sha256": "ccfb26dccd264112b9bf8a7d01243ae39a91458ef18d20568e3f9d59c99263a5"
+        },
+        {
+          "byte_length": 7037,
+          "path": "sdk/discovery/creature_host_targets.py",
+          "sha256": "4dc6e0cf4d36a803040a6a3ccf4ae9eed4432e5892ef3fc17170fcb07ee8f77c"
+        },
+        {
+          "byte_length": 7363,
+          "path": "sdk/discovery/creature_command_packet.py",
+          "sha256": "e775dc1473c3e72ca57389fca4e53dbfa202f0a370ad784314c456166855567e"
+        },
+        {
+          "byte_length": 17336,
+          "path": "sdk/discovery/creature_command_observation.py",
+          "sha256": "b5e10caa3495ff61ccfc3b63965b7684e50d230ed31c8a5eb60be20c7f14933a"
+        },
+        {
+          "byte_length": 7520,
+          "path": "sdk/discovery/creature_host_numbers.py",
+          "sha256": "69e02384c0396a3739f565c1f6b0424fe828a54e8d9d0f2ee320534616f4c267"
+        },
+        {
+          "byte_length": 19023,
+          "path": "sdk/discovery/creature_breadth_v1.json",
+          "sha256": "a96c2e851b8d39de2a17b0b405e7d73536b821fc98c5a4d894bbf48e8f192544"
+        },
+        {
+          "byte_length": 11043,
+          "path": "sdk/discovery/portable_search_control.py",
+          "sha256": "b6d7fcdc7fe12c979848305c41733b6df4c02a69325738d553632160d63d9449"
+        },
+        {
+          "byte_length": 39367,
+          "path": "sdk/discovery/creature_context_restart_result_v1.json",
+          "sha256": "27fa4c8b98968a6d4b1f31f9ee9b42973cced214619c2c560b60bd7fa320f78c"
+        },
+        {
+          "byte_length": 39061,
+          "path": "sdk/discovery/creature_context_fallback_result_v1.json",
+          "sha256": "695f157399f4637e902a8c80a0b094e58f0c2046e7cedc3edefba08db675a259"
+        },
+        {
+          "byte_length": 22883,
+          "path": "sdk/adaptation_provider/conformance.py",
+          "sha256": "4bcf367204cd01df418e802f5c632fb04ddc1b6af3d38e4e226c4058ad4c7f20"
+        },
+        {
+          "byte_length": 4456,
+          "path": "sdk/adaptation_provider/provider_contract_v1.json",
+          "sha256": "b2a24421287a5930312986fb00785c10c0c470b386f668fbd66520daf459de86"
+        }
+      ],
+      "stop": "Refuse inference on an unmatched replay, unexpected exception, missing attempt, binding drift, extra execution, incorrect refusal location, or reader disagreement. Retain failed rehearsals and complete partial dispositions. A clock miss requires locating the first separation. An isolation miss requires replay of the earliest altered sibling transition. Do not infer concurrency, cold recovery, host delivery or any benefit from memory.",
+      "ticks": [
+        0,
+        1,
+        2
+      ],
+      "training_data_authority": false,
+      "world_build_count": 0
+    },
+    {
+      "source": "4a5a2ea322a24d47003c2b2207a47882790d9ff3",
+      "component": "020d03a7ce924fbe92e3e5d8639f0f5831b434c9dee5d417c28d993e6020752e",
+      "parents": [
+        [
+          "sdk2-caller-commit-clocks-design-verification-d92703a7645c439aadecbf5f8096d71b",
+          "480a9396ea7b5263e4873fac2a4643f7220004d5777446754879a8d7cd473851"
+        ],
+        [
+          "sdk2-caller-ledger-negative-preview-verification-088ee1cf97184effae1bdd2a0f89bc61",
+          "d547d336caf5ce3f413848199a57bc948fc55de6f1ba7f192196a66a35952255"
+        ],
+        [
+          "sdk2-caller-clocks-controls-verification-9245ec4ed4954c0b91f17d09510e4006",
+          "96cd2b3063613bb37a0ded031e6212d6794634d6a00e02eac4abc6a4997559cc"
+        ],
+        [
+          "sdk2-caller-clocks-actual-verification-46b38e2d678e4e4a8b237e751bdcbaa7",
+          "33a4f3a21245374cbf6664afdddc44c3485858bb7e6c7513b5a0545271faf8bd"
+        ],
+        [
+          "sdk2-feedback-walk-route-v2-verification-b2ee4e80f496462986e4d178893a3901",
+          "9a53b4fcd767219e32a327e24b26b878587762d14117b912ddfd56ef7cd6202a"
+        ],
+        [
+          "sdk2-feedback-walk-route-v2",
+          "bed74762505accc33b8de1544237fcbb82e1d41c174e2d58c134b2b4bdea4ad9"
+        ],
+        [
+          "sdk2-feedback-walk-route-v3-verification-45474386a59541eea379aa2e90040895",
+          "d229d7497967e6902ddc5cf74c617104c66d540a20246ff932d9fab74db61419"
+        ],
+        [
+          "sdk2-feedback-walk-route-v3",
+          "dfa56e5f86c5d8a3bba28b02d80ecff357e0ae04081aa2cd343738f116cf13c6"
+        ]
+      ],
+      "schema_version": "locolemotion_feedback_witness_diagnosis_v1",
+      "ledger_scope": {
+        "authority_mode": "archive_only",
+        "engine_scope": "3e",
+        "question_class": "finite decision",
+        "subsystem": "adaptation"
+      },
+      "question": "Did the earlier CPU pilot provide a consumption witness for each necessary clock? Does a declared complete Rapier slice of the later interrupted pilot contain the missing evidence?",
+      "prior": "The initial dependency reader stopped at the first examined CPU snapshot before constructing a session. Preserve the missing input without constructing a replacement receipt.",
+      "groups": [
+        [
+          "mujoco",
+          2
+        ],
+        [
+          "rapier_parry",
+          3
+        ]
+      ],
+      "bodies": [
+        0,
+        2
+      ],
+      "profiles": [
+        "joint_population_27"
+      ],
+      "ticks": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rule": "For each group require all eight signed input records, tick zero with an empty witness and later ticks with the exact SHA-256 digest of the prior reply. Independently check all six reply tickets against their corresponding asks. Missing fields, nulls, wrong clocks or mismatches withhold that entire group. The later route remains invalid and contributes only directly verified observed host prefixes. No selection on motion.",
+      "controls": "Ordinary empty initial, missing initial, missing later, repeated and crossed reply, null, integer clock, malformed and altered ticket. Two readers and a complete ordered comparison.",
+      "stop": "Keep an ineligible study unrun. Declare a fresh real-caller comparison only on eligible inputs. Preserve every result and do not infer execution by the solver from a digest.",
+      "world_build_count": 0,
+      "solver_steps": 0,
+      "physical_acceptance_authority": false,
+      "release_authority": false,
+      "training_data_authority": false
+    },
+    {
+      "automatic_adoption": false,
+      "bodies": [
+        0,
+        2
+      ],
+      "budget": "Ten conditions in both body orders with one fresh subject and one fresh sibling each. At most 120 response attempts. Three attempts per individual caller. A second reader reconstructs event order, hashes, clocks and exclusions from the recorded events, known interventions and original prefix. No disk message exchange, live traffic, additional histories, clock optimization, motion or training.",
+      "cases": [
+        "ordinary",
+        "crossed_request",
+        "wrong_consumption",
+        "provider_fallback",
+        "delivery_mismatch",
+        "ledger_write",
+        "open_reply",
+        "before_rename",
+        "after_rename",
+        "late_consumption"
+      ],
+      "challenge_execution_authority": false,
+      "clocks": [
+        "reserve",
+        "provider",
+        "index",
+        "ledger",
+        "published",
+        "acknowledged"
+      ],
+      "component": "020d03a7ce924fbe92e3e5d8639f0f5831b434c9dee5d417c28d993e6020752e",
+      "controls": "Exercise ordinary and failed in-memory create, rename, duplicate, absent, closed and consumed states. Retain byte and semantic comparisons, reordering, duplicate and missing event refusals, incorrect charge, false success, wrong cut, altered acknowledgment and changed sibling before trusting a result.",
+      "criteria": "The attempt denominator is dispatch into the actual Session.respond after successful ask and previous consumption checks. Count failed calls. Charge a tick at most once and do not reuse a spent slot. A clock qualifies as a finite attempt counter only if it equals all actual dispatches at closure in every case. Separately retain the earliest divergence, confirmed receipts, unseen or ambiguous publication and all intermediate clocks. Do not infer physical delivery from output or charge.",
+      "cuts": "At tick one substitute the sibling request or a wrong previous receipt, force a stale provider identity at resolution, perturb one returned host target after resolution, fail the control ledger write, fail exclusive reply creation, or stop just before or just after publication. At tick two separately substitute the prior digest to model missing confirmation. Retain ordinary completion on both bodies. Inject exactly one fault per affected copy. No invalid outgoing command may be published.",
+      "hypothesis": "The index only counts completed responses. A fault after controller commit can separate it from memory. Neither index nor publication nor subsequent consumption is a reliable count of calls. Reserving each permitted call immediately before dispatch and retiring only that lifetime should preserve an already pending sibling.",
+      "image": "dea0c355f417b4bb6186a448135e8be4a0f996828f19dc4dfbaafbf7e8a34b2e",
+      "inputs": "Use the first three ordinary fixed-27 Rapier observations plus the next acknowledgment for exposed bodies 0 and 2 in the verified Rapier slice of the third host pilot. Check the original raw asks, replies and control prefixes including every command word. Shorten only the local decision count to three. No alternate input selection.",
+      "ledger_scope": {
+        "authority_mode": "archive_only",
+        "engine_scope": "core",
+        "question_class": "finite decision",
+        "subsystem": "adaptation"
+      },
+      "method": "Run the existing conversation, session, controller and core on an isolated in-memory exchange. Hold the other body's second reply before rename. At that point run the subject conversation, retire it on return or refusal, then let the sibling finish. Interleave deterministically, without threads. Never reconstruct or reopen a closed session. Observe each clock on the same history. The added counter is an observer only. No production controller or adapter changes.",
+      "parents": [
+        [
+          "sdk2-caller-commit-clocks-design-verification-d92703a7645c439aadecbf5f8096d71b",
+          "480a9396ea7b5263e4873fac2a4643f7220004d5777446754879a8d7cd473851"
+        ],
+        [
+          "sdk2-feedback-walk-route-v3-verification-45474386a59541eea379aa2e90040895",
+          "d229d7497967e6902ddc5cf74c617104c66d540a20246ff932d9fab74db61419"
+        ],
+        [
+          "sdk2-feedback-walk-route-v3",
+          "dfa56e5f86c5d8a3bba28b02d80ecff357e0ae04081aa2cd343738f116cf13c6"
+        ],
+        [
+          "sdk2-caller-isolation-trial-verification-305bde38fbe24aec8644be70693a4676",
+          "bd73d562200c4c1e001dc689ce11e00faa9f639c7dcbf561ffdf6c7eba211a84"
+        ],
+        [
+          "sdk2-caller-isolation-check-verification-ebc4bd47e71c43dd87c1b93e4fd3a41f",
+          "ef71087524d111a708f8d8ebfd29b1513e2cec2dd38ca69820ed11dbfc2f1558"
+        ],
+        [
+          "sdk2-feedback-witness-design-verification-dd738803faa842d291288f2cd5384b51",
+          "343f0be646a26945ae2f84260a36f572ed7b7139e620d615a4e9dab18dcf4d7d"
+        ],
+        [
+          "sdk2-witness-reconstruction-verification-762be89d20dc4c5199fa04629e2f5299",
+          "0576d91e01fd60bbbb49e48eb5bd3520c0f250f7bb2f44978740567dd8b5e053"
+        ]
+      ],
+      "physical_acceptance_authority": false,
+      "question": "At the actual synchronous caller boundary, which clock can charge each attempted response even if it never reaches the host? Can closing only the failed session leave a second in-flight caller unchanged?",
+      "release_authority": false,
+      "schema_version": "locolemotion_caller_commit_clock_rapier_design_v1",
+      "sibling": "After subject retirement the waiting sibling must complete all three exact responses once with unaltered state, log and reply bytes. Both ordinary subjects must match the archived prefix. Require a single close on every path, no invalid commands, no publication after retirement and no cross-session state. A failure must not trigger automatic restore.",
+      "solver_steps": 0,
+      "source": "4a5a2ea322a24d47003c2b2207a47882790d9ff3",
+      "source_pins": [
+        {
+          "byte_length": 17795,
+          "path": "sdk/discovery/creature_batch.py",
+          "sha256": "be2e002b67960beeadffcfeb28e43511df8a619094dc7ab496a24c88d53c9fc5"
+        },
+        {
+          "byte_length": 17734,
+          "path": "sdk/discovery/creature_feedback_session.py",
+          "sha256": "4702fc301044d72df4be543e2f690e6ece7ff290b0e91829481782e89795e7b0"
+        },
+        {
+          "byte_length": 4760,
+          "path": "sdk/discovery/creature_provider_continuity.py",
+          "sha256": "a7980710867d978dfbcf19482deec5109c6a1d2d4270602cb62ba58753b8f0d2"
+        },
+        {
+          "byte_length": 36488,
+          "path": "sdk/discovery/creature_feedback_replay.py",
+          "sha256": "ccfb26dccd264112b9bf8a7d01243ae39a91458ef18d20568e3f9d59c99263a5"
+        },
+        {
+          "byte_length": 7037,
+          "path": "sdk/discovery/creature_host_targets.py",
+          "sha256": "4dc6e0cf4d36a803040a6a3ccf4ae9eed4432e5892ef3fc17170fcb07ee8f77c"
+        },
+        {
+          "byte_length": 7363,
+          "path": "sdk/discovery/creature_command_packet.py",
+          "sha256": "e775dc1473c3e72ca57389fca4e53dbfa202f0a370ad784314c456166855567e"
+        },
+        {
+          "byte_length": 17336,
+          "path": "sdk/discovery/creature_command_observation.py",
+          "sha256": "b5e10caa3495ff61ccfc3b63965b7684e50d230ed31c8a5eb60be20c7f14933a"
+        },
+        {
+          "byte_length": 7520,
+          "path": "sdk/discovery/creature_host_numbers.py",
+          "sha256": "69e02384c0396a3739f565c1f6b0424fe828a54e8d9d0f2ee320534616f4c267"
+        },
+        {
+          "byte_length": 19023,
+          "path": "sdk/discovery/creature_breadth_v1.json",
+          "sha256": "a96c2e851b8d39de2a17b0b405e7d73536b821fc98c5a4d894bbf48e8f192544"
+        },
+        {
+          "byte_length": 11043,
+          "path": "sdk/discovery/portable_search_control.py",
+          "sha256": "b6d7fcdc7fe12c979848305c41733b6df4c02a69325738d553632160d63d9449"
+        },
+        {
+          "byte_length": 39367,
+          "path": "sdk/discovery/creature_context_restart_result_v1.json",
+          "sha256": "27fa4c8b98968a6d4b1f31f9ee9b42973cced214619c2c560b60bd7fa320f78c"
+        },
+        {
+          "byte_length": 39061,
+          "path": "sdk/discovery/creature_context_fallback_result_v1.json",
+          "sha256": "695f157399f4637e902a8c80a0b094e58f0c2046e7cedc3edefba08db675a259"
+        },
+        {
+          "byte_length": 22883,
+          "path": "sdk/adaptation_provider/conformance.py",
+          "sha256": "4bcf367204cd01df418e802f5c632fb04ddc1b6af3d38e4e226c4058ad4c7f20"
+        },
+        {
+          "byte_length": 4456,
+          "path": "sdk/adaptation_provider/provider_contract_v1.json",
+          "sha256": "b2a24421287a5930312986fb00785c10c0c470b386f668fbd66520daf459de86"
+        }
+      ],
+      "stop": "Refuse inference on an unmatched replay, unexpected exception, missing attempt, binding drift, extra execution, incorrect refusal location, or reader disagreement. Retain failed rehearsals and complete partial dispositions. A clock miss requires locating the first separation. An isolation miss requires replay of the earliest altered sibling transition. Do not infer concurrency, cold recovery, host delivery or any benefit from memory. A valid result governs only caller behavior under the Rapier mapping.",
+      "ticks": [
+        0,
+        1,
+        2
+      ],
+      "training_data_authority": false,
+      "world_build_count": 0,
+      "prior": "The CPU record lacks all eight consumption fields. Preserve that missing comparison without fabricating witnesses. All eight Rapier records and six tickets were independently bound. The third route stopped on the first CPU solve. Use only the complete observed Rapier prefixes. No grade for the whole route."
+    }
+  ],
+  "reconstruction": [
+    {
+      "archive_relative_path": "sdk2-caller-commit-clocks-design-verification-d92703a7645c439aadecbf5f8096d71b",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "480a9396ea7b5263e4873fac2a4643f7220004d5777446754879a8d7cd473851",
+        "byte_length": 1677
+      },
+      "ok": true,
+      "invocation": {
+        "byte_length": 8422,
+        "path": "invocation.json",
+        "sha256": "256737d165eddd969b3aa9aead84a4334baf37cfd1faaf9caed43858df36e703"
+      },
+      "stdout": {
+        "byte_length": 7765,
+        "path": "stdout.log",
+        "sha256": "4bcb95147dd1eadeccacb7b1fa1e6e4cb61586aecbf347e77c7575c309cd0e2b"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "wall_s": 0.4709999000042444,
+      "exit_code": 0,
+      "source_commit": "4a5a2ea322a24d47003c2b2207a47882790d9ff3"
+    },
+    {
+      "archive_relative_path": "sdk2-caller-ledger-negative-preview-verification-088ee1cf97184effae1bdd2a0f89bc61",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "d547d336caf5ce3f413848199a57bc948fc55de6f1ba7f192196a66a35952255",
+        "byte_length": 1129
+      },
+      "ok": true,
+      "invocation": {
+        "byte_length": 18500,
+        "path": "invocation.json",
+        "sha256": "3e26953131aaff79021d977f4e87917c6a565f08aabd6c290f5eb59b44ccd787"
+      },
+      "stdout": {
+        "byte_length": 392,
+        "path": "stdout.log",
+        "sha256": "b1935b7c9c60b7cac1e899eaefa5385a6e677e874326e8675f68242f73317ea5"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "wall_s": 1.2185607999999775,
+      "exit_code": 0,
+      "source_commit": "4a5a2ea322a24d47003c2b2207a47882790d9ff3"
+    },
+    {
+      "archive_relative_path": "sdk2-caller-clocks-controls-verification-9245ec4ed4954c0b91f17d09510e4006",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "96cd2b3063613bb37a0ded031e6212d6794634d6a00e02eac4abc6a4997559cc",
+        "byte_length": 1285
+      },
+      "ok": true,
+      "invocation": {
+        "byte_length": 16815,
+        "path": "invocation.json",
+        "sha256": "b35f2220f805a9dd0d4956b7c5bf0acd531590166d773f8dd5cc1da0776deac9"
+      },
+      "stdout": {
+        "byte_length": 82,
+        "path": "stdout.log",
+        "sha256": "36f813798881b8ee7fd0da8cd7136095eff0c3163153437934947ecfc2ef272e"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "wall_s": 1.2750112999929115,
+      "exit_code": 0,
+      "source_commit": "4a5a2ea322a24d47003c2b2207a47882790d9ff3"
+    },
+    {
+      "archive_relative_path": "sdk2-caller-clocks-actual-verification-46b38e2d678e4e4a8b237e751bdcbaa7",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "33a4f3a21245374cbf6664afdddc44c3485858bb7e6c7513b5a0545271faf8bd",
+        "byte_length": 1278
+      },
+      "ok": false,
+      "invocation": {
+        "byte_length": 14142,
+        "path": "invocation.json",
+        "sha256": "2c5efd041c7d5c3df8f11c743c1fb09282b183d97f28816c3e8199fc4acadcae"
+      },
+      "stdout": {
+        "byte_length": 0,
+        "path": "stdout.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "byte_length": 192,
+        "path": "stderr.log",
+        "sha256": "fed1aaeeec4a561a2a2d4597f90491f77cb92a99e1f515a4c5ff39cd8d24ac7b"
+      },
+      "wall_s": 1.091745699988678,
+      "exit_code": 1,
+      "source_commit": "4a5a2ea322a24d47003c2b2207a47882790d9ff3"
+    },
+    {
+      "archive_relative_path": "sdk2-feedback-witness-design-verification-dd738803faa842d291288f2cd5384b51",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "343f0be646a26945ae2f84260a36f572ed7b7139e620d615a4e9dab18dcf4d7d",
+        "byte_length": 2083
+      },
+      "ok": true,
+      "invocation": {
+        "byte_length": 4949,
+        "path": "invocation.json",
+        "sha256": "0f80f913124cdc80bbe30ae50f77b24ab0621139462113586746035876d5b87b"
+      },
+      "stdout": {
+        "byte_length": 2854,
+        "path": "stdout.log",
+        "sha256": "5915e415e691a0a23161fc1cfb8266a1d733b031eaedd011f4ddb21acde57cce"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "wall_s": 0.4366766000021016,
+      "exit_code": 0,
+      "source_commit": "4a5a2ea322a24d47003c2b2207a47882790d9ff3"
+    },
+    {
+      "archive_relative_path": "sdk2-witness-a-controls-verification-a2cc6994bd5b4ddc8973acf9e56b5108",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "5c2f1028fdc8d68748cc573dcd3b2853cfd7f00ff00166c9c140f0cfa28ffaf4",
+        "byte_length": 1120
+      },
+      "ok": true,
+      "invocation": {
+        "byte_length": 5858,
+        "path": "invocation.json",
+        "sha256": "a7977a6bebe86ee1bc0b413bbd6039fce2c017769c2e9cf8b6fc976d7c8e226d"
+      },
+      "stdout": {
+        "byte_length": 62,
+        "path": "stdout.log",
+        "sha256": "a6b64c470d8e17e400d6aa8b9e22afa579f6c8e2ab57a5a941885b0bcacac1e9"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "wall_s": 0.5294042000023182,
+      "exit_code": 0,
+      "source_commit": "4a5a2ea322a24d47003c2b2207a47882790d9ff3"
+    },
+    {
+      "archive_relative_path": "sdk2-witness-b-controls-verification-b0aec0acf3634ce593c68cffe8918462",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "e0e8f93df3e5cf65832fbc61b6fb6fab3b4bc65784bcbab14ac9fbb9f38166a3",
+        "byte_length": 1120
+      },
+      "ok": true,
+      "invocation": {
+        "byte_length": 6219,
+        "path": "invocation.json",
+        "sha256": "d8db1e269bacdab2d03fe26c86d3f1beef9a2fd78c1ff5e72f4dd0d84c93e7ac"
+      },
+      "stdout": {
+        "byte_length": 62,
+        "path": "stdout.log",
+        "sha256": "a6b64c470d8e17e400d6aa8b9e22afa579f6c8e2ab57a5a941885b0bcacac1e9"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "wall_s": 0.5001155000063591,
+      "exit_code": 0,
+      "source_commit": "4a5a2ea322a24d47003c2b2207a47882790d9ff3"
+    },
+    {
+      "archive_relative_path": "sdk2-witness-a-evidence-verification-1e4794cc244f4172b4d9741878ccef25",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "a7e342257c5e43efdc22f8958e28237cd48357944f2741835b331308b747f84a",
+        "byte_length": 1266
+      },
+      "ok": true,
+      "invocation": {
+        "byte_length": 6205,
+        "path": "invocation.json",
+        "sha256": "3eca10e6a5c15e6fc38f398148622eb3f5419829ca81027c27f3708bcbd42c2b"
+      },
+      "stdout": {
+        "byte_length": 644,
+        "path": "stdout.log",
+        "sha256": "d529e3e59d08d2bf381196109ebfee2ec85ca7bf843611017657d3b1c875538a"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "wall_s": 0.7330421999940882,
+      "exit_code": 0,
+      "source_commit": "4a5a2ea322a24d47003c2b2207a47882790d9ff3"
+    },
+    {
+      "archive_relative_path": "sdk2-witness-b-evidence-verification-51019eb6df6f4b4093b8cf203c1b0add",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "c386af422bed656bb8715e9cdaada8dbee58bb702897ef0639d38ee89177d165",
+        "byte_length": 1266
+      },
+      "ok": true,
+      "invocation": {
+        "byte_length": 6566,
+        "path": "invocation.json",
+        "sha256": "a44c28b51556712174f25d0acea1a2134f925f295da1e7434f0f6386df5566f3"
+      },
+      "stdout": {
+        "byte_length": 644,
+        "path": "stdout.log",
+        "sha256": "d529e3e59d08d2bf381196109ebfee2ec85ca7bf843611017657d3b1c875538a"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "wall_s": 0.7729012000054354,
+      "exit_code": 0,
+      "source_commit": "4a5a2ea322a24d47003c2b2207a47882790d9ff3"
+    },
+    {
+      "archive_relative_path": "sdk2-witness-reconstruction-verification-762be89d20dc4c5199fa04629e2f5299",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "0576d91e01fd60bbbb49e48eb5bd3520c0f250f7bb2f44978740567dd8b5e053",
+        "byte_length": 1701
+      },
+      "ok": true,
+      "invocation": {
+        "byte_length": 5835,
+        "path": "invocation.json",
+        "sha256": "1dbeb08d9c11b1885e42cf61f1bb5353d10fb52ef5fbcf26d658e6a097dde732"
+      },
+      "stdout": {
+        "byte_length": 807,
+        "path": "stdout.log",
+        "sha256": "e459ce3618890d9a48fc41a42bfbc948823d4bb4f3c1cbe6e84d7430cb241405"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "wall_s": 0.5245854000095278,
+      "exit_code": 0,
+      "source_commit": "4a5a2ea322a24d47003c2b2207a47882790d9ff3"
+    },
+    {
+      "archive_relative_path": "sdk2-rapier-caller-commit-design-verification-3e3c1e5d3a01418eace2d04689a502a6",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "958806ced7d5397f5bbd008765dc3399da0821d329fea4ee2208a6b51421d38b",
+        "byte_length": 1979
+      },
+      "ok": true,
+      "invocation": {
+        "byte_length": 10882,
+        "path": "invocation.json",
+        "sha256": "cfe6db5585d285e046e001a2ccb10916b1d4038560151c20ede4adaae2a55884"
+      },
+      "stdout": {
+        "byte_length": 8304,
+        "path": "stdout.log",
+        "sha256": "8c1aab69e1866bd0f4b8ac62f2b66b1b032da41b944a5060a9a352778721dd2b"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "wall_s": 0.4473227999988012,
+      "exit_code": 0,
+      "source_commit": "4a5a2ea322a24d47003c2b2207a47882790d9ff3"
+    },
+    {
+      "archive_relative_path": "sdk2-caller-rapier-clocks-controls-verification-086c6eff0731439ba1c5c6ae1d7132b5",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "e463c5d5bca81303bfa32cd8826a3971d9e9232f859def42407513dde6fc883a",
+        "byte_length": 1284
+      },
+      "ok": true,
+      "invocation": {
+        "byte_length": 17597,
+        "path": "invocation.json",
+        "sha256": "5a90b15f9110886ab110eb589c7197a4dfac3e6516bd52574aa66426dcd6c81c"
+      },
+      "stdout": {
+        "byte_length": 82,
+        "path": "stdout.log",
+        "sha256": "36f813798881b8ee7fd0da8cd7136095eff0c3163153437934947ecfc2ef272e"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "wall_s": 1.271477500005858,
+      "exit_code": 0,
+      "source_commit": "4a5a2ea322a24d47003c2b2207a47882790d9ff3"
+    },
+    {
+      "archive_relative_path": "sdk2-caller-rapier-clocks-actual-verification-cd95e6e9f578429b812eff12b78da8f3",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "e3f0ad786a0fb34d3464980588cbeaa0a981c217699af25ab3ca585f2d7c82e9",
+        "byte_length": 1287
+      },
+      "ok": true,
+      "invocation": {
+        "byte_length": 14936,
+        "path": "invocation.json",
+        "sha256": "f0e2cae582a0e09c3521e87c08fc8427ff16bf10b6bb550b3bfa71a3b314b4f2"
+      },
+      "stdout": {
+        "byte_length": 127143,
+        "path": "stdout.log",
+        "sha256": "01285d1a7b2d76cbdbf29231d52255cef922de714805e9a672e87114fa95d62d"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "wall_s": 2.083780300003127,
+      "exit_code": 0,
+      "source_commit": "4a5a2ea322a24d47003c2b2207a47882790d9ff3"
+    },
+    {
+      "archive_relative_path": "sdk2-caller-rapier-clocks-reconstruction-verification-c17f9efb5d3749d6997e8dc47fbdab86",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "ba19b2811629ff0ec3e3c501c336142e726cedb7427cc55d2e140d146b5d309d",
+        "byte_length": 1439
+      },
+      "ok": true,
+      "invocation": {
+        "byte_length": 13682,
+        "path": "invocation.json",
+        "sha256": "87e60847646713b8d11ee67dcbc2222a5bdc744ea6b6628e4f5fcccdc5b327b5"
+      },
+      "stdout": {
+        "byte_length": 7740,
+        "path": "stdout.log",
+        "sha256": "7390ef9d24a05098ab7996a5c0d12d11e44d5d77bbc614829748f07bc187ea8e"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "wall_s": 1.216556400002446,
+      "exit_code": 0,
+      "source_commit": "4a5a2ea322a24d47003c2b2207a47882790d9ff3"
+    }
+  ],
+  "fixture_refusal": {
+    "valid": false,
+    "identity": "open_reply",
+    "row": 12,
+    "failed": "missing refusal",
+    "cause": "The first negative control emptied an already empty unpublished list. Open had already failed.",
+    "remedy": "Exercise before_rename and require an actual pending reply first.",
+    "inputs": "Synthetic only. Reproducing the initial preparation defect on this revision.",
+    "worlds": 0,
+    "solver_steps": 0
+  },
+  "evidence_selection": {
+    "matched": true,
+    "groups": {
+      "mujoco": {
+        "witnesses": {
+          "absent": 8
+        },
+        "tickets": 6,
+        "eligible": false
+      },
+      "rapier_parry": {
+        "witnesses": {
+          "bound": 8
+        },
+        "tickets": 6,
+        "eligible": true
+      }
+    },
+    "rows": [
+      [
+        "mujoco",
+        0,
+        0,
+        "absent",
+        true
+      ],
+      [
+        "mujoco",
+        0,
+        1,
+        "absent",
+        true
+      ],
+      [
+        "mujoco",
+        0,
+        2,
+        "absent",
+        true
+      ],
+      [
+        "mujoco",
+        0,
+        3,
+        "absent",
+        null
+      ],
+      [
+        "mujoco",
+        2,
+        0,
+        "absent",
+        true
+      ],
+      [
+        "mujoco",
+        2,
+        1,
+        "absent",
+        true
+      ],
+      [
+        "mujoco",
+        2,
+        2,
+        "absent",
+        true
+      ],
+      [
+        "mujoco",
+        2,
+        3,
+        "absent",
+        null
+      ],
+      [
+        "rapier_parry",
+        0,
+        0,
+        "bound",
+        true
+      ],
+      [
+        "rapier_parry",
+        0,
+        1,
+        "bound",
+        true
+      ],
+      [
+        "rapier_parry",
+        0,
+        2,
+        "bound",
+        true
+      ],
+      [
+        "rapier_parry",
+        0,
+        3,
+        "bound",
+        null
+      ],
+      [
+        "rapier_parry",
+        2,
+        0,
+        "bound",
+        true
+      ],
+      [
+        "rapier_parry",
+        2,
+        1,
+        "bound",
+        true
+      ],
+      [
+        "rapier_parry",
+        2,
+        2,
+        "bound",
+        true
+      ],
+      [
+        "rapier_parry",
+        2,
+        3,
+        "bound",
+        null
+      ]
+    ],
+    "worlds": 0,
+    "solver_steps": 0
+  },
+  "controls": {
+    "exchange": 74,
+    "reader": 120,
+    "controls": 194,
+    "worlds": 0,
+    "solver_steps": 0
+  },
+  "dispatch": {
+    "digest": "3432a56c268a42cafecef26e43fd1b123d21d3a6379ee57d3f60905135f425fa",
+    "reconstructed": true,
+    "controls": 194,
+    "rows": [
+      {
+        "case": "ordinary",
+        "body": 0,
+        "role": "subject",
+        "dispatch": 3,
+        "clocks": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "short": [],
+        "first_gap": null,
+        "refused": false,
+        "pending": 0
+      },
+      {
+        "case": "ordinary",
+        "body": 2,
+        "role": "sibling",
+        "dispatch": 3,
+        "clocks": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "short": [],
+        "first_gap": null,
+        "refused": false,
+        "pending": 0
+      },
+      {
+        "case": "ordinary",
+        "body": 2,
+        "role": "subject",
+        "dispatch": 3,
+        "clocks": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "short": [],
+        "first_gap": null,
+        "refused": false,
+        "pending": 0
+      },
+      {
+        "case": "ordinary",
+        "body": 0,
+        "role": "sibling",
+        "dispatch": 3,
+        "clocks": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "short": [],
+        "first_gap": null,
+        "refused": false,
+        "pending": 0
+      },
+      {
+        "case": "crossed_request",
+        "body": 0,
+        "role": "subject",
+        "dispatch": 1,
+        "clocks": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        "short": [
+          "acknowledged"
+        ],
+        "first_gap": "acknowledged",
+        "refused": true,
+        "pending": 0
+      },
+      {
+        "case": "crossed_request",
+        "body": 2,
+        "role": "sibling",
+        "dispatch": 3,
+        "clocks": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "short": [],
+        "first_gap": null,
+        "refused": false,
+        "pending": 0
+      },
+      {
+        "case": "crossed_request",
+        "body": 2,
+        "role": "subject",
+        "dispatch": 1,
+        "clocks": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        "short": [
+          "acknowledged"
+        ],
+        "first_gap": "acknowledged",
+        "refused": true,
+        "pending": 0
+      },
+      {
+        "case": "crossed_request",
+        "body": 0,
+        "role": "sibling",
+        "dispatch": 3,
+        "clocks": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "short": [],
+        "first_gap": null,
+        "refused": false,
+        "pending": 0
+      },
+      {
+        "case": "wrong_consumption",
+        "body": 0,
+        "role": "subject",
+        "dispatch": 1,
+        "clocks": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        "short": [
+          "acknowledged"
+        ],
+        "first_gap": "acknowledged",
+        "refused": true,
+        "pending": 0
+      },
+      {
+        "case": "wrong_consumption",
+        "body": 2,
+        "role": "sibling",
+        "dispatch": 3,
+        "clocks": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "short": [],
+        "first_gap": null,
+        "refused": false,
+        "pending": 0
+      },
+      {
+        "case": "wrong_consumption",
+        "body": 2,
+        "role": "subject",
+        "dispatch": 1,
+        "clocks": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        "short": [
+          "acknowledged"
+        ],
+        "first_gap": "acknowledged",
+        "refused": true,
+        "pending": 0
+      },
+      {
+        "case": "wrong_consumption",
+        "body": 0,
+        "role": "sibling",
+        "dispatch": 3,
+        "clocks": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "short": [],
+        "first_gap": null,
+        "refused": false,
+        "pending": 0
+      },
+      {
+        "case": "provider_fallback",
+        "body": 0,
+        "role": "subject",
+        "dispatch": 2,
+        "clocks": [
+          2,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "short": [
+          "provider",
+          "index",
+          "ledger",
+          "published",
+          "acknowledged"
+        ],
+        "first_gap": "provider",
+        "refused": true,
+        "pending": 0
+      },
+      {
+        "case": "provider_fallback",
+        "body": 2,
+        "role": "sibling",
+        "dispatch": 3,
+        "clocks": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "short": [],
+        "first_gap": null,
+        "refused": false,
+        "pending": 0
+      },
+      {
+        "case": "provider_fallback",
+        "body": 2,
+        "role": "subject",
+        "dispatch": 2,
+        "clocks": [
+          2,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "short": [
+          "provider",
+          "index",
+          "ledger",
+          "published",
+          "acknowledged"
+        ],
+        "first_gap": "provider",
+        "refused": true,
+        "pending": 0
+      },
+      {
+        "case": "provider_fallback",
+        "body": 0,
+        "role": "sibling",
+        "dispatch": 3,
+        "clocks": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "short": [],
+        "first_gap": null,
+        "refused": false,
+        "pending": 0
+      },
+      {
+        "case": "delivery_mismatch",
+        "body": 0,
+        "role": "subject",
+        "dispatch": 2,
+        "clocks": [
+          2,
+          2,
+          1,
+          1,
+          1,
+          1
+        ],
+        "short": [
+          "index",
+          "ledger",
+          "published",
+          "acknowledged"
+        ],
+        "first_gap": "index",
+        "refused": true,
+        "pending": 0
+      },
+      {
+        "case": "delivery_mismatch",
+        "body": 2,
+        "role": "sibling",
+        "dispatch": 3,
+        "clocks": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "short": [],
+        "first_gap": null,
+        "refused": false,
+        "pending": 0
+      },
+      {
+        "case": "delivery_mismatch",
+        "body": 2,
+        "role": "subject",
+        "dispatch": 2,
+        "clocks": [
+          2,
+          2,
+          1,
+          1,
+          1,
+          1
+        ],
+        "short": [
+          "index",
+          "ledger",
+          "published",
+          "acknowledged"
+        ],
+        "first_gap": "index",
+        "refused": true,
+        "pending": 0
+      },
+      {
+        "case": "delivery_mismatch",
+        "body": 0,
+        "role": "sibling",
+        "dispatch": 3,
+        "clocks": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "short": [],
+        "first_gap": null,
+        "refused": false,
+        "pending": 0
+      },
+      {
+        "case": "ledger_write",
+        "body": 0,
+        "role": "subject",
+        "dispatch": 2,
+        "clocks": [
+          2,
+          2,
+          2,
+          1,
+          1,
+          1
+        ],
+        "short": [
+          "ledger",
+          "published",
+          "acknowledged"
+        ],
+        "first_gap": "ledger",
+        "refused": true,
+        "pending": 0
+      },
+      {
+        "case": "ledger_write",
+        "body": 2,
+        "role": "sibling",
+        "dispatch": 3,
+        "clocks": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "short": [],
+        "first_gap": null,
+        "refused": false,
+        "pending": 0
+      },
+      {
+        "case": "ledger_write",
+        "body": 2,
+        "role": "subject",
+        "dispatch": 2,
+        "clocks": [
+          2,
+          2,
+          2,
+          1,
+          1,
+          1
+        ],
+        "short": [
+          "ledger",
+          "published",
+          "acknowledged"
+        ],
+        "first_gap": "ledger",
+        "refused": true,
+        "pending": 0
+      },
+      {
+        "case": "ledger_write",
+        "body": 0,
+        "role": "sibling",
+        "dispatch": 3,
+        "clocks": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "short": [],
+        "first_gap": null,
+        "refused": false,
+        "pending": 0
+      },
+      {
+        "case": "open_reply",
+        "body": 0,
+        "role": "subject",
+        "dispatch": 2,
+        "clocks": [
+          2,
+          2,
+          2,
+          2,
+          1,
+          1
+        ],
+        "short": [
+          "published",
+          "acknowledged"
+        ],
+        "first_gap": "published",
+        "refused": true,
+        "pending": 0
+      },
+      {
+        "case": "open_reply",
+        "body": 2,
+        "role": "sibling",
+        "dispatch": 3,
+        "clocks": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "short": [],
+        "first_gap": null,
+        "refused": false,
+        "pending": 0
+      },
+      {
+        "case": "open_reply",
+        "body": 2,
+        "role": "subject",
+        "dispatch": 2,
+        "clocks": [
+          2,
+          2,
+          2,
+          2,
+          1,
+          1
+        ],
+        "short": [
+          "published",
+          "acknowledged"
+        ],
+        "first_gap": "published",
+        "refused": true,
+        "pending": 0
+      },
+      {
+        "case": "open_reply",
+        "body": 0,
+        "role": "sibling",
+        "dispatch": 3,
+        "clocks": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "short": [],
+        "first_gap": null,
+        "refused": false,
+        "pending": 0
+      },
+      {
+        "case": "before_rename",
+        "body": 0,
+        "role": "subject",
+        "dispatch": 2,
+        "clocks": [
+          2,
+          2,
+          2,
+          2,
+          1,
+          1
+        ],
+        "short": [
+          "published",
+          "acknowledged"
+        ],
+        "first_gap": "published",
+        "refused": true,
+        "pending": 1
+      },
+      {
+        "case": "before_rename",
+        "body": 2,
+        "role": "sibling",
+        "dispatch": 3,
+        "clocks": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "short": [],
+        "first_gap": null,
+        "refused": false,
+        "pending": 0
+      },
+      {
+        "case": "before_rename",
+        "body": 2,
+        "role": "subject",
+        "dispatch": 2,
+        "clocks": [
+          2,
+          2,
+          2,
+          2,
+          1,
+          1
+        ],
+        "short": [
+          "published",
+          "acknowledged"
+        ],
+        "first_gap": "published",
+        "refused": true,
+        "pending": 1
+      },
+      {
+        "case": "before_rename",
+        "body": 0,
+        "role": "sibling",
+        "dispatch": 3,
+        "clocks": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "short": [],
+        "first_gap": null,
+        "refused": false,
+        "pending": 0
+      },
+      {
+        "case": "after_rename",
+        "body": 0,
+        "role": "subject",
+        "dispatch": 2,
+        "clocks": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          1
+        ],
+        "short": [
+          "acknowledged"
+        ],
+        "first_gap": "acknowledged",
+        "refused": true,
+        "pending": 0
+      },
+      {
+        "case": "after_rename",
+        "body": 2,
+        "role": "sibling",
+        "dispatch": 3,
+        "clocks": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "short": [],
+        "first_gap": null,
+        "refused": false,
+        "pending": 0
+      },
+      {
+        "case": "after_rename",
+        "body": 2,
+        "role": "subject",
+        "dispatch": 2,
+        "clocks": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          1
+        ],
+        "short": [
+          "acknowledged"
+        ],
+        "first_gap": "acknowledged",
+        "refused": true,
+        "pending": 0
+      },
+      {
+        "case": "after_rename",
+        "body": 0,
+        "role": "sibling",
+        "dispatch": 3,
+        "clocks": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "short": [],
+        "first_gap": null,
+        "refused": false,
+        "pending": 0
+      },
+      {
+        "case": "late_consumption",
+        "body": 0,
+        "role": "subject",
+        "dispatch": 2,
+        "clocks": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          1
+        ],
+        "short": [
+          "acknowledged"
+        ],
+        "first_gap": "acknowledged",
+        "refused": true,
+        "pending": 0
+      },
+      {
+        "case": "late_consumption",
+        "body": 2,
+        "role": "sibling",
+        "dispatch": 3,
+        "clocks": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "short": [],
+        "first_gap": null,
+        "refused": false,
+        "pending": 0
+      },
+      {
+        "case": "late_consumption",
+        "body": 2,
+        "role": "subject",
+        "dispatch": 2,
+        "clocks": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          1
+        ],
+        "short": [
+          "acknowledged"
+        ],
+        "first_gap": "acknowledged",
+        "refused": true,
+        "pending": 0
+      },
+      {
+        "case": "late_consumption",
+        "body": 0,
+        "role": "sibling",
+        "dispatch": 3,
+        "clocks": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "short": [],
+        "first_gap": null,
+        "refused": false,
+        "pending": 0
+      }
+    ],
+    "debits": 98,
+    "mismatch": {
+      "reserve": 0,
+      "provider": 2,
+      "index": 4,
+      "ledger": 6,
+      "published": 10,
+      "acknowledged": 18
+    },
+    "eligible": [
+      "reserve"
+    ],
+    "live_siblings": 20,
+    "rejected_subjects": 18,
+    "worlds": 0,
+    "solver_steps": 0,
+    "physical_acceptance_authority": false,
+    "training_data_authority": false,
+    "release_authority": false
+  },
+  "all_attempts_retained": true,
+  "decision": "The first test fixture mutated an already empty reply list. The corrected test reached a missing consumption digest before any CPU replay. All eight CPU requests lacked the field. All eight Rapier requests from the later interrupted pilot retained it. Preserve that pilot as interrupted.",
+  "result": "On two bodies across ten nested dispatch cases only reserving the charge before dispatch counted all 98 attempts. The five later clocks missed 2, 4, 6, 10 and 18 respectively. Eighteen failed subjects were refused while all twenty pending siblings completed.",
+  "next_gate": "Check atomic publication on a real contained exchange. Test cancellation on both sides of commit, reply isolation, exact fallback, and interrupted and duplicate callers. Do not resume a consumed run.",
+  "dispatch_limits": "This exercised the real synchronous caller on retained packets with nested dispatch. No simultaneous threads, host stepping, crash durability, controller benefit or resume authority.",
+  "publication": {
+    "declaration": {
+      "schema_version": "locolemotion_issuer_publication_v1",
+      "ledger_scope": {
+        "authority_mode": "archive_only",
+        "engine_scope": "core",
+        "question_class": "finite decision",
+        "subsystem": "adaptation"
+      },
+      "source_pins": [
+        {
+          "byte_length": 17795,
+          "path": "sdk/discovery/creature_batch.py",
+          "sha256": "be2e002b67960beeadffcfeb28e43511df8a619094dc7ab496a24c88d53c9fc5"
+        },
+        {
+          "byte_length": 17734,
+          "path": "sdk/discovery/creature_feedback_session.py",
+          "sha256": "4702fc301044d72df4be543e2f690e6ece7ff290b0e91829481782e89795e7b0"
+        },
+        {
+          "byte_length": 4760,
+          "path": "sdk/discovery/creature_provider_continuity.py",
+          "sha256": "a7980710867d978dfbcf19482deec5109c6a1d2d4270602cb62ba58753b8f0d2"
+        },
+        {
+          "byte_length": 36488,
+          "path": "sdk/discovery/creature_feedback_replay.py",
+          "sha256": "ccfb26dccd264112b9bf8a7d01243ae39a91458ef18d20568e3f9d59c99263a5"
+        },
+        {
+          "byte_length": 7037,
+          "path": "sdk/discovery/creature_host_targets.py",
+          "sha256": "4dc6e0cf4d36a803040a6a3ccf4ae9eed4432e5892ef3fc17170fcb07ee8f77c"
+        },
+        {
+          "byte_length": 7363,
+          "path": "sdk/discovery/creature_command_packet.py",
+          "sha256": "e775dc1473c3e72ca57389fca4e53dbfa202f0a370ad784314c456166855567e"
+        },
+        {
+          "byte_length": 17336,
+          "path": "sdk/discovery/creature_command_observation.py",
+          "sha256": "b5e10caa3495ff61ccfc3b63965b7684e50d230ed31c8a5eb60be20c7f14933a"
+        },
+        {
+          "byte_length": 7520,
+          "path": "sdk/discovery/creature_host_numbers.py",
+          "sha256": "69e02384c0396a3739f565c1f6b0424fe828a54e8d9d0f2ee320534616f4c267"
+        },
+        {
+          "byte_length": 19023,
+          "path": "sdk/discovery/creature_breadth_v1.json",
+          "sha256": "a96c2e851b8d39de2a17b0b405e7d73536b821fc98c5a4d894bbf48e8f192544"
+        },
+        {
+          "byte_length": 11043,
+          "path": "sdk/discovery/portable_search_control.py",
+          "sha256": "b6d7fcdc7fe12c979848305c41733b6df4c02a69325738d553632160d63d9449"
+        },
+        {
+          "byte_length": 39367,
+          "path": "sdk/discovery/creature_context_restart_result_v1.json",
+          "sha256": "27fa4c8b98968a6d4b1f31f9ee9b42973cced214619c2c560b60bd7fa320f78c"
+        },
+        {
+          "byte_length": 39061,
+          "path": "sdk/discovery/creature_context_fallback_result_v1.json",
+          "sha256": "695f157399f4637e902a8c80a0b094e58f0c2046e7cedc3edefba08db675a259"
+        },
+        {
+          "byte_length": 22883,
+          "path": "sdk/adaptation_provider/conformance.py",
+          "sha256": "4bcf367204cd01df418e802f5c632fb04ddc1b6af3d38e4e226c4058ad4c7f20"
+        },
+        {
+          "byte_length": 4456,
+          "path": "sdk/adaptation_provider/provider_contract_v1.json",
+          "sha256": "b2a24421287a5930312986fb00785c10c0c470b386f668fbd66520daf459de86"
+        }
+      ],
+      "image": "dea0c355f417b4bb6186a448135e8be4a0f996828f19dc4dfbaafbf7e8a34b2e",
+      "parents": [
+        [
+          "sdk2-rapier-caller-commit-design-verification-3e3c1e5d3a01418eace2d04689a502a6",
+          "958806ced7d5397f5bbd008765dc3399da0821d329fea4ee2208a6b51421d38b"
+        ],
+        [
+          "sdk2-caller-rapier-clocks-controls-verification-086c6eff0731439ba1c5c6ae1d7132b5",
+          "e463c5d5bca81303bfa32cd8826a3971d9e9232f859def42407513dde6fc883a"
+        ],
+        [
+          "sdk2-caller-rapier-clocks-actual-verification-cd95e6e9f578429b812eff12b78da8f3",
+          "e3f0ad786a0fb34d3464980588cbeaa0a981c217699af25ab3ca585f2d7c82e9"
+        ],
+        [
+          "sdk2-caller-rapier-clocks-reconstruction-verification-c17f9efb5d3749d6997e8dc47fbdab86",
+          "ba19b2811629ff0ec3e3c501c336142e726cedb7427cc55d2e140d146b5d309d"
+        ]
+      ],
+      "question": "Can a newly retired or replaced issuer still publish an already charged reply before closing? Is a commit guarded by the issuing lifetime sufficient on this concrete overlap without revoking sibling work?",
+      "comparison": "Use the same verified two fixed-27 Rapier four-ask prefixes and controller image as the earlier nested study. Compare reserving before dispatch alone with the same reservation plus a final issuing-lifetime and slot check under the same lock as publication. Keep the same host Session, conversation, controller, command checks, closed body set and three-command ceiling. Use two live Python callers with controlled events. Both hold their own reply before rename. Run one subject while holding its sibling on the second reply, revoke only the subject at the declared cut and finish the sibling last. Do not run simultaneous DLL calls, create on-disk exchanges or issue to a native world.",
+      "arms": [
+        "reserve",
+        "locked"
+      ],
+      "bodies": [
+        0,
+        2
+      ],
+      "cases": [
+        "ordinary",
+        "exhausted",
+        "wrong_lifetime",
+        "stale_provider",
+        "cancel_pending",
+        "replace_pending",
+        "cancel_published"
+      ],
+      "cuts": "Refuse a third call when limited to two, substitute the other caller's token at tick 1 and inject a stale proposal on that tick. While the second reply is pending either retire the subject or install a fresh generation for that address. In a separate control retire immediately after the second publication. Never grant a fresh generation to old pending work. Preserve any private bytes already staged. Complete only consumed state that predates a retirement.",
+      "controls": "Keep the 74 prior exchange controls. Check ordered charges, denial on wrong lifetime, non-integer tick, exhausted budget, pre-commit withdrawal, foreign generation, rollback of reply, late close, publication history, stale fallback, paired pending and closed identities and order-specific refusals. A separate reader predicts every subject and sibling transcript using the prior accepted bytes and cuts, counting already-written commands, retained staging bytes, published, post-cut, failed and acknowledged work. Treat any unmatched event, timeout or overlap as invalid, retain failures and stop before inference.",
+      "rule": "Require charges for every attempted dispatch including provider refusal and none for a rejected request. Count publication after retirement or replacement as a failure even if the command bytes match. Require all releases before a cut and each untouched sibling to match original log and reply bytes. Require one close per session. No retry, no physical credit and no extrapolation to arbitrary concurrency, live file races, process death, restart, learning or memory safety.",
+      "budget": "2 arms x 7 cuts x 2 body orders, 28 bounded pairs with 56 independent lifetimes and at most 168 dispatches of the pinned controller against saved data, plus exchange-only synthetic controls. Each synchronization wait limited to five seconds. No new physical or challenge work.",
+      "world_build_count": 0,
+      "solver_steps": 0,
+      "training_data_authority": false,
+      "physical_acceptance_authority": false,
+      "release_authority": false,
+      "challenge_execution_authority": false,
+      "source": "4a5a2ea322a24d47003c2b2207a47882790d9ff3",
+      "component": "020d03a7ce924fbe92e3e5d8639f0f5831b434c9dee5d417c28d993e6020752e"
+    },
+    "reconstruction": [
+      {
+        "archive_relative_path": "sdk2-issuer-overlap-declaration-verification-30f1e42dda8a4b5cae5e0f06d35e2ca7",
+        "receipt": {
+          "path": "receipt.json",
+          "sha256": "31480cd3187b055a96d28a92d5a8b4c608bf83f7233f1aea5b3ad1eb43599710",
+          "byte_length": 1603
+        },
+        "ok": true,
+        "invocation": {
+          "byte_length": 16227,
+          "path": "invocation.json",
+          "sha256": "d054e095633adb6761539af706a5ff4702a3fcc31c6980cba38c9234c3fa3b6d"
+        },
+        "stdout": {
+          "byte_length": 6406,
+          "path": "stdout.log",
+          "sha256": "9928e82ad7b24c667acd3abe6e59f263e4a56c5517bb948532c506620a79d3c2"
+        },
+        "stderr": {
+          "byte_length": 0,
+          "path": "stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "wall_s": 0.49770739999075886,
+        "exit_code": 0,
+        "source_commit": "4a5a2ea322a24d47003c2b2207a47882790d9ff3"
+      },
+      {
+        "archive_relative_path": "sdk2-issuer-overlap-test-verification-43c47ed637784b138a8b5cadb61ecaae",
+        "receipt": {
+          "path": "receipt.json",
+          "sha256": "7e8042c822a0a0a422eb4afde527d5e1cb37b35c3e7517d96156d36fc399a1fd",
+          "byte_length": 1753
+        },
+        "ok": true,
+        "invocation": {
+          "byte_length": 22765,
+          "path": "invocation.json",
+          "sha256": "4e15a4f91689c9714d07101e3a096fdea8af319d92a7d2e248ab3e0ae6d5ad38"
+        },
+        "stdout": {
+          "byte_length": 68,
+          "path": "stdout.log",
+          "sha256": "88aa586a0f2b8319a8937527e3cff4a7b739e5713aac3d3ecaa87a2fe3446dee"
+        },
+        "stderr": {
+          "byte_length": 0,
+          "path": "stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "wall_s": 0.9522116000007372,
+        "exit_code": 0,
+        "source_commit": "4a5a2ea322a24d47003c2b2207a47882790d9ff3"
+      },
+      {
+        "archive_relative_path": "sdk2-issuer-overlap-run-verification-1388675a3edb4eda973dfe6036bf48c6",
+        "receipt": {
+          "path": "receipt.json",
+          "sha256": "43cf7b80255a49044dff99d00295e91523185f410d710be1b1d24c0dae81cdc4",
+          "byte_length": 1902
+        },
+        "ok": true,
+        "invocation": {
+          "byte_length": 17962,
+          "path": "invocation.json",
+          "sha256": "900b5cd9208717a308b21c876b4c071f403c40c0b4f9f4ddb2d43ce5440cd436"
+        },
+        "stdout": {
+          "byte_length": 194680,
+          "path": "stdout.log",
+          "sha256": "e6b0b3e093a67d2ba72fe2eee51d557e66a3dda5b6ebc165a145c9ac7ddcc8f1"
+        },
+        "stderr": {
+          "byte_length": 0,
+          "path": "stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "wall_s": 2.810046999991755,
+        "exit_code": 0,
+        "source_commit": "4a5a2ea322a24d47003c2b2207a47882790d9ff3"
+      },
+      {
+        "archive_relative_path": "sdk2-issuer-overlap-read-verification-bc03c80371714d14b0e3bbd6491a574a",
+        "receipt": {
+          "path": "receipt.json",
+          "sha256": "9b994b6fd27a66fba5a8e2b5af40a1fcaf920313ba9ecddd6190b0d5e53fa80f",
+          "byte_length": 2045
+        },
+        "ok": true,
+        "invocation": {
+          "byte_length": 15837,
+          "path": "invocation.json",
+          "sha256": "5143ac70d5a703a7640e63e55affe7b3725d302ac4fdbf27b1dbd686feea6961"
+        },
+        "stdout": {
+          "byte_length": 582,
+          "path": "stdout.log",
+          "sha256": "98c600920bd08891a812a4e2cce00133978a82890b62f32ac667a5e389ccfe09"
+        },
+        "stderr": {
+          "byte_length": 0,
+          "path": "stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "wall_s": 0.9368764000100782,
+        "exit_code": 0,
+        "source_commit": "4a5a2ea322a24d47003c2b2207a47882790d9ff3"
+      }
+    ],
+    "controls": {
+      "controls": 161,
+      "inherited": 74,
+      "worlds": 0,
+      "solver_steps": 0
+    },
+    "matched": {
+      "controls": 161,
+      "digest": "3ef3d6f365f22196954ff5503d184b96aa9ba378191e94d48d375701b66d5701",
+      "costs": {
+        "reserve": {
+          "cases": 14,
+          "charges": 70,
+          "siblings": 14,
+          "published": 68,
+          "late": 4,
+          "pending": 0,
+          "closures": 28,
+          "refused": 12
+        },
+        "locked": {
+          "cases": 14,
+          "charges": 70,
+          "siblings": 14,
+          "published": 64,
+          "late": 0,
+          "pending": 4,
+          "closures": 28,
+          "refused": 12
+        }
+      },
+      "late": [
+        [
+          "cancel_pending",
+          0,
+          "reserve",
+          1
+        ],
+        [
+          "cancel_pending",
+          2,
+          "reserve",
+          1
+        ],
+        [
+          "replace_pending",
+          0,
+          "reserve",
+          1
+        ],
+        [
+          "replace_pending",
+          2,
+          "reserve",
+          1
+        ]
+      ],
+      "qualify": [
+        "locked"
+      ],
+      "worlds": 0,
+      "solver_steps": 0
+    }
+  },
+  "publication_decision": "In 28 controlled overlaps, both arms counted every dispatch and finished all unaffected siblings. Four pending replies were published after cancellation or replacement with reservation alone. The additional check under the publication lock withheld all four and kept their charges.",
+  "limits": "The dispatch test used synchronous nesting. The overlap test used real Python threads with three archived Rapier commands per caller, a simulated exchange and serialized library calls. Filesystem races, crash recovery, reopening and provider benefit remain unresolved."
+}

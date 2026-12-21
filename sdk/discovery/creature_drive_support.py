@@ -135,7 +135,7 @@ FIELDS = (
 )
 
 
-def requested(path, spec):
+def requested(path, spec, *, catch_delay=None):
     profile = spec["declaration"]["profile"]
     expected = {p["id"]: p["pose"] for p in profile["phases"][:2]}
     windup, drive = expected["windup"], expected["drive"]
@@ -145,6 +145,14 @@ def requested(path, spec):
         and profile["phases"][1]["limb_delay_steps"] == [12 if k in held else 0 for k in (0,2,4,6)],
         "Wrong target delay",
     )
+    if catch_delay is not None:
+        catch = profile["phases"][2]
+        require(
+            catch["id"] == "catch"
+            and catch["limb_delay_steps"] == [12 if k in catch_delay else 0 for k in (0, 2, 4, 6)],
+            "Wrong catch delay",
+        )
+        expected["catch"] = catch["pose"]
     starts = {}
     last = None
     with path.open("rb") as stream:
@@ -161,7 +169,10 @@ def requested(path, spec):
                     if stage == "drive" and i*5+1 < starts.get(stage, i*5+1) + WINDOW:
                         for k in held:
                             target[k] = windup[k]
-                    require(phase.get("normalized_targets") == target, "Drive pose wasn't requested")
+                    if stage == "catch" and i*5+1 < starts.get(stage, i*5+1) + WINDOW:
+                        for k in catch_delay:
+                            target[k] = drive[k]
+                    require(phase.get("normalized_targets") == target, "Wrong sequence target")
             if stage != last:
                 require(stage not in starts, "Reentered a finished phase")
                 starts[stage] = 5 * i + 1
@@ -225,7 +236,7 @@ def interval(start, finish, track, direction):
     )
 
 
-def windows(history, phases, direction, common, angles, signs):
+def windows(history, phases, direction, common, angles, signs, *, stagger=False):
     require(len(history) == STEPS * 5, "Incomplete support history")
     drive, catch = phases.get("drive"), phases.get("catch")
     end_drive = catch - 1 if catch is not None else None
@@ -234,7 +245,17 @@ def windows(history, phases, direction, common, angles, signs):
     def start_interval(at):
         return interval(at, at + WINDOW - 1 if at else None, history, direction)
 
+    extra = {}
+    if stagger:
+        withdraw = phases.get("withdraw")
+        extra.update(
+            post_delay=start_interval(catch + WINDOW if catch else None),
+            extended=interval(drive, catch + 2*WINDOW - 1 if catch else None, history, direction),
+            through_phase=interval(drive, withdraw - 1 if withdraw else None, history, direction),
+        )
+
     return dict(
+        **extra,
         phases=phases, peak=timing.events(angles, signs, drive),
         common=start_interval(common), actual=start_interval(drive),
         released=start_interval(drive + WINDOW if drive else None),
@@ -389,10 +410,17 @@ def outcome(worker, clocks):
                         validate_contrast, through=False)
 
 
-def reduce_panel(worker, clocks, specs, programs, digest, arms, validate_pair, *, through):
-    """Keep sign pairing and anchor comparisons identical across the two factorial studies."""
+def reduce_panel(worker, clocks, specs, programs, digest, arms, validate_pair, *, through, stagger=False):
+    """Keep sign pairing and anchor comparisons identical across factorial studies."""
     edges = tuple(itertools.combinations(arms, 2))
     windows = ("common", "actual", "released", "through_release") if through else ("common", "actual")
+    periods = ("actual", "released", "through_release", "drive", "through_catch")
+    if stagger:
+        require(through, "Catch comparison requires the original release windows")
+        # Staggering intentionally allows one loaded foot during transfer.
+        # Record two-foot readiness at the second interval separately.
+        windows += ("drive", "catch", "through_catch", "extended")
+        periods += ("catch", "post_delay", "extended", "through_phase")
     require(worker["route"] is False and worker["design_sha256"] == digest, "Unexpected worker")
     validate_report(specs, worker["reports"])
     refs = {b: {k: [] for k in ANCHORS} for b in BODIES}
@@ -431,7 +459,7 @@ def reduce_panel(worker, clocks, specs, programs, digest, arms, validate_pair, *
                 confirm[k].append(i)
             if all(v["rotation_lead"] for v in rivals):
                 superior[k].append(i)
-            for period in ("actual", "released", "through_release", "drive", "through_catch"):
+            for period in periods:
                 segments = [c["observations"][k][period] for c in paired]
                 release.append(dict(
                     index=i, arm=k, period=period, complete=all(segments),
@@ -461,7 +489,10 @@ def reduce_panel(worker, clocks, specs, programs, digest, arms, validate_pair, *
         requires_confirmation=confirm, peak_leads=superior, terminal_pairs=terminal,
         training_data_authority=False, physical_acceptance_authority=False, release_authority=False,
     )
-    if through:
+    if stagger:
+        output["front_specific"] = output.pop("assigned_specific")
+        output["rear_specific"] = output.pop("opposite_specific")
+    elif through:
         output["hip_specific"] = output.pop("assigned_specific")
         output["knee_specific"] = output.pop("opposite_specific")
     return output

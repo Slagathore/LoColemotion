@@ -177,6 +177,66 @@ func _reply_ok(answer: Dictionary, index: int, fingerprint: String) -> bool:
 	return true
 
 
+# The walking adapter emits one ID per sample. Stability emits one per
+# shape pair. Retain both forms and verify every sample before projection.
+func _point_projection(body: String, raw: Array, point_ids: Array, shape_ids: Array,
+		callback: Variant, index: int) -> Dictionary:
+	if (body.is_empty() or typeof(callback) != TYPE_INT or callback != index or index < 0
+			or raw.size() >= 64 or point_ids.size() != raw.size()):
+		return {}
+	var expected := body + "_local_shape_0_floor_shape_0"
+	var canonical: Array[String] = []
+	for i in range(raw.size()):
+		var sample: Dictionary = raw[i]
+		if (typeof(sample.get("local")) != TYPE_INT or typeof(sample.get("floor")) != TYPE_INT
+				or sample["local"] != 0 or sample["floor"] != 0 or point_ids[i] != expected):
+			return {}
+		if i == 0:
+			canonical.append(expected)
+	if canonical != shape_ids:
+		return {}
+	return {"point_ids":point_ids.duplicate(), "canonical":canonical}
+
+
+func _point_checks() -> bool:
+	var body := "rear_right_distal"
+	var word := body + "_local_shape_0_floor_shape_0"
+	for count in [0, 1, 2, 63]:
+		var raw := []
+		var points := []
+		var ids := [] if count == 0 else [word]
+		for i in range(count):
+			raw.append({"local":0, "floor":0})
+			points.append(word)
+		var projected := _point_projection(body, raw, points, ids, 3, 3)
+		if projected.is_empty() or projected["point_ids"] != points or projected["canonical"] != ids:
+			return false
+	for fault in range(12):
+		var raw := [{"local":0,"floor":0},{"local":0,"floor":0}]
+		var points := [word,word]
+		var ids := [word]
+		var stamp: Variant = 3
+		match fault:
+			0: raw[1]["local"] = 1
+			1: raw[0]["floor"] = 1
+			2: raw[1]["local"] = 0.0
+			3: raw[0].erase("floor")
+			4: points[0] = "different"
+			5: points.pop_back()
+			6: ids.append(word)
+			7: ids.clear()
+			8: ids[0] = "different"
+			9: stamp = 2
+			10: stamp = 3.0
+			11:
+				for i in range(62):
+					raw.append({"local":0, "floor":0})
+					points.append(word)
+		if not _point_projection(body, raw, points, ids, stamp, 3).is_empty():
+			return false
+	return true
+
+
 func _feedback_tests() -> bool:
 	var ok := {"tick":2, "cell_id":packet["cell_id"], "attempt":packet["attempt_id"],
 		"engine":"godot_jolt", "sha256":"x", "canonical":[], "targets":[], "words":[],
@@ -253,7 +313,14 @@ func _capture(index: int, delta: float) -> Dictionary:
 		for c in foot.get("latest_semantic_contact_samples"):
 			raw.append({"p":_arr(c["local_position_world_m"]), "n":_arr(c["local_normal_world_unit"]),
 				"v":_arr(c["relative_velocity_world_m_s"]), "local":c["local_shape_index"], "floor":c["collider_shape_index"]})
-		result.append({"samples":raw, "contact":hit["contact"], "controller":controller,
+		var projected := _point_projection(by_id[key]["body_id"], raw,
+				controller["provenance"]["engine_contact_ids"], hit["contact"]["engine_contact_ids"],
+				foot.get("semantic_contact_callback_count"), index)
+		if projected.is_empty():
+			return {}
+		controller["provenance"]["engine_contact_ids"] = projected["canonical"]
+		result.append({"samples":raw, "point_ids":projected["point_ids"],
+			"contact":hit["contact"], "controller":controller,
 			"callback_count":foot.get("semantic_contact_callback_count")})
 	data["feedback"] = result
 	return data
@@ -317,10 +384,10 @@ func _initialize() -> void:
 		quit(3)
 		return
 	if packet["validate_only"]:
-		if not _tests(packet) or not _feedback_tests() or not _replay_checks():
+		if not _tests(packet) or not _feedback_tests() or not _replay_checks() or not _point_checks():
 			quit(4)
 			return
-		print("LOCO_ROUTE_CHECK ", Transport.stringify({"body":packet["name"],"controls":39,"worlds":0}))
+		print("LOCO_ROUTE_CHECK ", Transport.stringify({"body":packet["name"],"controls":55,"worlds":0}))
 		quit(0)
 		return
 	var leaf := OS.get_environment("LOCO_ROUTE_LEAF")

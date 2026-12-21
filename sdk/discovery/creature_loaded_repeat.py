@@ -274,7 +274,7 @@ def validate(c):
     )
 
 
-def validates_capture(c, issue=declaration, schedule=check_schedule, name=file):
+def validates_capture(c, issue=declaration, schedule=check_schedule, name=file, layout=None):
     """Rebuild the exact parent before permitting a single reaction group."""
     from creature_native import batch_contract
 
@@ -289,11 +289,18 @@ def validates_capture(c, issue=declaration, schedule=check_schedule, name=file):
         if "naconmax" in c:
             parent["naconmax"] = len(parent["cells"]) * parent["naconmax_per_world"]
     if c.get("batch_partition") == "single":
-        require(len(c["cells"]) == 4 and "naconmax" in c, "Loading capture width")
+        require(c["cells"] and "naconmax" in c, "Loading capture width")
         start = c["cells"][0]["cell_id"]
         offsets = [i for i, cell in enumerate(parent["cells"]) if cell["cell_id"] == start]
-        require(len(offsets) == 1 and offsets[0] % 4 == 0, "Loading group alignment")
-        parent = batch_contract(parent, list(range(offsets[0], offsets[0] + 4)))
+        require(len(offsets) == 1, "Loading capture start")
+        if layout is None:
+            require(len(c["cells"]) == 4 and offsets[0] % 4 == 0, "Loading group alignment")
+            ids = list(range(offsets[0], offsets[0] + 4))
+        else:
+            allowed = [g for g in layout(len(parent["cells"])) if g[0] == offsets[0]]
+            require(len(allowed) == 1 and len(c["cells"]) == len(allowed[0]), "Loading capture layout")
+            ids = allowed[0]
+        parent = batch_contract(parent, ids)
     require(pool.same_bits(c, parent), "Loading capture projection changed")
     return True
 
@@ -417,12 +424,12 @@ def grade(arms):
     )
 
 
-def checked_cells(arms, horizons, layout, setup):
+def checked_cells(arms, horizons, layout, setup, *, extended=False):
     """Bind every signed observation to the supplied exact schedule."""
     require(set(arms) == set(horizons), "Loading repeat roles")
     cells = {}
     for role, horizon in horizons.items():
-        expected = [(b, s, p) for b in range(3) for s in range(len(layout(role))) for p in range(4)]
+        expected = [(b, s, p) for b in range(3) for s in range(len(layout(role))) for p in range(5 if extended else 4)]
         require(len(arms[role]) == len(expected), "Loading repeat population")
         for (b, s, p), row in zip(expected, arms[role], strict=True):
             theta, kind, toward = layout(role)[s]
@@ -446,7 +453,7 @@ def checked_cells(arms, horizons, layout, setup):
             )
             require(
                 (row["release"] is None and row["brake_steps"] == 0)
-                if p < 2
+                if p in (0, 1, 4)
                 else (
                     type(row["release"]) is int
                     and 0 <= row["release"] <= HOLD

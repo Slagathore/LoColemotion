@@ -140,12 +140,12 @@ def arrival(common, phases, changes, axes, ticks, pair, side):
     return True
 
 
-def contrasts(paths, side, index):
-    require(set(paths)==set(ARMS))
-    stages = {k:clocks(paths[k],k,side) for k in paths}
-    onset = stages["release"].get("drive")
+def contrasts(paths, side, index, *, arms=ARMS, read_clock=clocks, delivery=arrival, stagger=False):
+    require(set(paths)==set(arms))
+    stages = {k:read_clock(paths[k],k,side) for k in paths}
+    onset = stages[arms[0]].get("drive")
     frames = {k:[] for k in paths}
-    rows = {(a,b):dict(left=a,right=b,changed=[],first={},axes=[None]*8) for a,b in itertools.combinations(ARMS,2)}
+    rows = {(a,b):dict(left=a,right=b,changed=[],first={},axes=[None]*8) for a,b in itertools.combinations(arms,2)}
     fields = dict(prepared=("before_qpos","before_qvel"), command=("ctrl",), speed=("qvel",),
                   pose=("qpos",),force=("actuator_force_nm",),load=("reactions",),contacts=("contacts",))
     with ExitStack() as stack:
@@ -153,7 +153,7 @@ def contrasts(paths, side, index):
         for step, lines in enumerate(zip(*handles,strict=True),1):
             records = dict(zip(paths,map(json.loads,lines),strict=True))
             for key,r in records.items():
-                require(r["step"]==step and r["time_s"] == records["release"]["time_s"])
+                require(r["step"]==step and r["time_s"] == records[arms[0]]["time_s"])
                 frames[key].append(previous.site_sample(r,side))
             for (a,b),edge in rows.items():
                 motors = zip(records[a]["ctrl"], records[b]["ctrl"], strict=True)
@@ -170,9 +170,9 @@ def contrasts(paths, side, index):
                             require(len(records[a]["ctrl"])==len(records[b]["ctrl"])==8)
                             edge["changed"] = [k for k in range(8) if records[a]["ctrl"][k]!=records[b]["ctrl"][k]]
     for pair,item in rows.items():
-        item["delivered"] = arrival(onset,stages,item["first"],item["changed"],item["axes"],pair,side)
+        item["delivered"] = delivery(onset,stages,item["first"],item["changed"],item["axes"],pair,side)
     return dict(index=index,sign=side,edges=list(rows.values()),delivered=all(v["delivered"] for v in rows.values()),
-                observations={k:previous.estimates(v,stages[k],onset,side) for k,v in frames.items()})
+                observations={k:previous.estimates(v,stages[k],onset,side,stagger=stagger) for k,v in frames.items()})
 
 
 def decide(cases, groups, refs, readings):

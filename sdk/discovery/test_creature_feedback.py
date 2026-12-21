@@ -23,6 +23,7 @@ from test_creature_command_route import fixture
 def empty_contact(key):
     return dict(
         samples=[],
+        point_ids=[],
         callback_count=0,
         contact=dict(
             contact_site_id=key,
@@ -65,6 +66,7 @@ def jolt(p, t=0, support=False):
             sample = dict(local=0, floor=0, n=[0.0, 1.0, 0.0], v=[0.0, 0.0, 0.0], p=[x, 0.0, z])
             ids = [name + "_local_shape_0_floor_shape_0"]
             entry["samples"].append(sample)
+            entry["point_ids"] = ids.copy()
             entry["contact"].update(
                 presence=True,
                 bears_support=True,

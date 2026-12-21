@@ -301,6 +301,23 @@ stopped before scoring. Two hosts checked setup speed after it changed.
 The cause of one request read failure remains unknown. Do not count
 an unstarted or invalid case as a walking loss.
 
+The [twelfth component](../sdk/discovery/creature_comparison_component_v12.json)
+keeps two recovery decisions separate. In the
+[prepared comparison](../sdk/discovery/creature_loaded_reach_native_result_v1.json) a
+twelve-command brake increased terminal stands from four to ten of
+twelve at 1.45 rad. No unprepared start reached the corresponding joint
+pose in time. Test a longer approach and preserve both outward failures.
+The [release study](../sdk/discovery/creature_drive_release_result_v1.json) lost
+all seven combined effects by catch. Vary the timing of one foot at catch.
+
+The [rear knee comparison](../sdk/discovery/creature_knee_transfer_native_result_v1.json)
+left the walking choice unchanged. Verify the response to a hip change
+before rear contact. [Host delivery](../sdk/discovery/creature_feedback_contacts_result_v1.json)
+stopped during the first full Jolt start when one shape pair had two
+contact points. Recheck individual witnesses before scoring another
+comparison. A [timing trial](../sdk/discovery/creature_reaction_timing_native_result_v1.json) failed
+exact replay in every comparison. Retain the original calculation.
+
 The [eleventh component](../sdk/discovery/creature_comparison_component_v11.json)
 follows [assigned-side retention](../sdk/discovery/creature_drive_support_result_v1.json)
 and [full loading trials](../sdk/discovery/creature_loaded_hold_native_result_v1.json).

@@ -128,18 +128,24 @@ def delivered(phase, peer, first, changed, axes, allowed, common):
 
 
 def history(paths, inputs, direction):
-    require(set(paths) == set(inputs) == set(ARMS), "Need the complete four-arm comparison")
-    clocks = {k: requested(paths[k] / "control.jsonl", inputs[k]) for k in ARMS}
-    common = clocks["release"].get("drive")
-    traces = {k: [] for k in ARMS}
-    angles = {k: [] for k in ARMS}
-    signs = {k: [] for k in ARMS}
-    different = {edge: {} for edge in EDGES}
-    axes = {edge: [None] * 8 for edge in EDGES}
+    return compare_history(paths, inputs, direction, ARMS, requested, keep, delivered)
+
+
+def compare_history(paths, inputs, direction, arms, read_clock, delayed_axes, validate_delivery, *, stagger=False):
+    """Each study provides its own target, clock and delivery contract."""
+    edges = tuple(itertools.combinations(arms, 2))
+    require(set(paths) == set(inputs) == set(arms), "Need the complete four-arm comparison")
+    clocks = {k: read_clock(paths[k] / "control.jsonl", inputs[k]) for k in arms}
+    common = clocks[arms[0]].get("drive")
+    traces = {k: [] for k in arms}
+    angles = {k: [] for k in arms}
+    signs = {k: [] for k in arms}
+    different = {edge: {} for edge in edges}
+    axes = {edge: [None] * 8 for edge in edges}
     with ExitStack() as stack:
-        streams = [map(json.loads, stack.enter_context((paths[k] / "solves.jsonl").open("rb"))) for k in ARMS]
+        streams = [map(json.loads, stack.enter_context((paths[k] / "solves.jsonl").open("rb"))) for k in arms]
         for i, packet in enumerate(zip(*streams, strict=True), 1):
-            group = dict(zip(ARMS, packet, strict=True))
+            group = dict(zip(arms, packet, strict=True))
             for a, v in group.items():
                 require(v["step"] == i and v["time_s"] == packet[0]["time_s"], "Mismatched support tick")
                 angle, orientation = timing.tilt(v["qpos"], direction)
@@ -147,7 +153,7 @@ def history(paths, inputs, direction):
                 signs[a].append(orientation)
                 loaded, contribution = support.partition(v, direction)
                 traces[a].append((angle >= timing.LIMIT and orientation == 1, loaded, contribution))
-            for edge in EDGES:
+            for edge in edges:
                 event = different[edge]
                 left, right = (group[k] for k in edge)
                 for k, (x, y) in enumerate(zip(left["ctrl"], right["ctrl"], strict=True)):
@@ -158,43 +164,44 @@ def history(paths, inputs, direction):
                 for name, field in support.FIELDS:
                     if name not in event and left[field] != right[field]:
                         event[name] = i
-    observations = {k: support.windows(traces[k], clocks[k], direction, common, angles[k], signs[k]) for k in ARMS}
+    observations = {k: support.windows(traces[k], clocks[k], direction, common, angles[k], signs[k], stagger=stagger) for k in arms}
     changes = []
-    for a,b in EDGES:
-        allowed = keep(a, direction) ^ keep(b, direction)
+    for a,b in edges:
+        allowed = delayed_axes(a, direction) ^ delayed_axes(b, direction)
         first = different[a,b]
         onsets = axes[a,b]
         order = [k for k, t in enumerate(onsets) if t is not None and t == first.get("command")]
-        ok = delivered(clocks[a], clocks[b], first, order, onsets, allowed, common)
+        ok = validate_delivery(clocks[a], clocks[b], first, order, onsets, allowed, common)
         changes.append(dict(left=a, right=b, changed=order, first=first, axes=onsets, delivered=ok))
     return dict(sign=direction, observations=observations, edges=changes,
                 delivered=all(r["delivered"] for r in changes))
 
 
-def contrasts(specs, root):
+def contrasts(specs, root, *, arms=ARMS, compare=history):
     groups = collections.defaultdict(dict)
     for item in specs:
-        if item["timing"] in ARMS and not item["repeat"] and item["start"] == "inverted":
+        if item["timing"] in arms and not item["repeat"] and item["start"] == "inverted":
             keys = groups[item["index"], item["sign"]]
             require(item["timing"] not in keys, "Repeated assignment")
             keys[item["timing"]] = item
-    return [dict(index=i, **history({k: root/v["declaration"]["cell_id"] for k,v in arm.items()}, arm, sign))
+    return [dict(index=i, **compare({k: root/v["declaration"]["cell_id"] for k,v in arm.items()}, arm, sign))
             for (i, sign), arm in sorted(groups.items())]
 
 
 
-def validate_contrast(c, index, side):
+def validate_contrast(c, index, side, *, arms=ARMS, delayed_axes=keep, validate_delivery=delivered):
+    edges = tuple(itertools.combinations(arms, 2))
     require(c["index"] == index and c["sign"] == side, "Wrong release pairing")
     views = c["observations"]
-    require(set(views) == set(ARMS) and len(c["edges"]) == len(EDGES), "Missing contrast")
-    common = views["release"]["phases"].get("drive")
-    for edge, record in zip(EDGES, c["edges"], strict=True):
+    require(set(views) == set(arms) and len(c["edges"]) == len(edges), "Missing contrast")
+    common = views[arms[0]]["phases"].get("drive")
+    for edge, record in zip(edges, c["edges"], strict=True):
         arm, other = edge
         require(
             (record["left"], record["right"]) == edge
-            and record["delivered"] is delivered(
+            and record["delivered"] is validate_delivery(
                 views[arm]["phases"], views[other]["phases"], record["first"], record["changed"], record["axes"],
-                keep(arm, side) ^ keep(other, side), common),
+                delayed_axes(arm, side) ^ delayed_axes(other, side), common),
             "Release delivery mismatch",
         )
     require(c["delivered"] is all(r["delivered"] for r in c["edges"]), "Incomplete edge accounting")

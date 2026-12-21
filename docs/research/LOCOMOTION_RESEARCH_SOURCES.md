@@ -4085,3 +4085,25 @@ The [ordered moment comparison](../../sdk/discovery/creature_capture_reader_resu
 preserved all captured words on six recorded batches. A verifier
 speedup still needs native timing including acquisition, retention,
 cleanup and independent replay.
+
+## Directed rotation, foot arrival and exact dwell
+
+The [release traces](../../sdk/discovery/creature_drive_release_exit_result_v1.json)
+separate unloading at catch from an earlier loss of directed rotation
+with both assigned feet still supporting weight. An earlier cue alone
+does not identify the cause. In [walking transfer](../../sdk/discovery/creature_rear_unload_result_v1.json)
+a rear foot remained close enough to touch in three of four observed
+losses of load. Retain measured impulses in the new approach comparison.
+
+The [standing histories](../../sdk/discovery/creature_loaded_reach_warning_result_v1.json)
+show why sampling all conditions at command boundaries can overstate
+dwell. Eighteen first readiness times stayed early. Compare a bounded
+summary of intervening solves with the complete clock before allowing
+any use in a controller. The [copy timing study](../../sdk/discovery/creature_delivery_deadline_result_v1.json)
+also found a gap between checking a deadline and acting. Keep the
+clock for each exchange separate from the total run duration.
+
+The [native timing comparison](../../sdk/discovery/creature_reaction_timing_native_result_v1.json)
+found inconsistent costs across orders and unequal words even on
+same-code repeats. Preserve both repeat controls and the first unequal
+solver inputs and outputs when testing future changes.

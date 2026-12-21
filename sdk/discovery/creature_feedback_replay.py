@@ -344,6 +344,28 @@ def close(a, b, t=2e-6):
     assert all(math.isclose(x, y, rel_tol=t, abs_tol=t) for x, y in zip(a, b, strict=True)), (a, b)
 
 
+def point_history(body, foot, record, step):
+    assert set(record) == {"controller", "contact", "callback_count", "samples", "point_ids"}
+    assert type(body) is str and body and body == foot["id"] and type(foot["count"]) is int
+    assert type(record["callback_count"]) is type(step) is int and record["callback_count"] == step >= 0
+    points = record["samples"]
+    assert type(points) is list and 0 <= len(points) == foot["count"] < 64
+    names = []
+    for p in points:
+        assert sorted(p) == ["floor", "local", "n", "p", "v"]
+        for name in ("local", "floor"):
+            assert type(p[name]) is int and not p[name]
+        for vector in (p["p"], p["n"], p["v"]):
+            assert type(vector) is list and len(vector) == 3
+            assert all(type(t) in (int, float) and math.isfinite(t) for t in vector)
+        names.append("{}_local_shape_{}_floor_shape_{}".format(body, p["local"], p["floor"]))
+    identifiers = record["controller"]["provenance"]
+    assert identifiers["adapter_id"] == "godot_jolt_gdextension" and identifiers["quality"] == "qualified_bearing"
+    assert identifiers["aggregation_rule_id"] == "semantic_floor_bearing"
+    assert record["point_ids"] == sorted(names)
+    assert sorted(set(names)) == identifiers["engine_contact_ids"] == record["contact"]["engine_contact_ids"]
+
+
 def observed(p, view, snap, command, step):
     host = p["host"]
     m = p["morphology"]
@@ -359,6 +381,7 @@ def observed(p, view, snap, command, step):
             presence = body in view["ground"]
             c = row["controller"]
             b = row["contact"]
+            point_history(body, foot, row, step)
             pts = row["samples"]
             assert c["contact_site_id"] == b["contact_site_id"] == key and c["normal_load_n"] is None
             assert c["presence"] is c["bears_support"] is b["presence"] is b["bears_support"] is presence
@@ -512,6 +535,19 @@ def read_names(names, read, steps, host):
     return notes
 
 
+def delivery_clock(record, t, request, response, speeds, last):
+    assert sorted(record) == ["delivery"]
+    info = record["delivery"]
+    assert sorted(info) == ["after", "applied_f64le", "before", "reply_sha256", "request_sha256", "started", "tick"]
+    assert type(info["tick"]) is int and info["tick"] == t
+    assert (info["request_sha256"], info["reply_sha256"]) == (request, response)
+    assert len(speeds) == 8 and info["applied_f64le"] == "".join(struct.pack("<d", x).hex() for x in speeds)
+    clock = [info[name] for name in ("started", "before", "after")]
+    assert all(type(x) is float and math.isfinite(x) and x >= 0.0 for x in clock)
+    assert min(clock) >= last and clock == sorted(clock) and max(clock) < clock[0] + 30
+    return clock[-1]
+
+
 def messages(where, p, metadata):
     n = p["decisions"]
     read_names([f.name for f in where.iterdir()], lambda k: (where / k).read_bytes(), n, p["host"])
@@ -551,9 +587,16 @@ def messages(where, p, metadata):
     full = dict(p, targets=targets, target_bits=native)
     if p["host"] == "mujoco":
         with (where / "samples.jsonl").open("rb") as file:
+            last = 0.0
             for t, s in enumerate(samples):
                 assert next(file) == identity(dict(snapshot=s)) + b"\n"
                 if t < n:
+                    raw = next(file)
+                    witness = json.loads(raw)
+                    assert raw == identity(witness) + b"\n"
+                    last = delivery_clock(
+                        witness, t, stamps[t], samples[t+1]["consumed_reply_sha256"], targets[t], last
+                    )
                     for _ in range(5):
                         row = json.loads(next(file))
                         assert list(row) == ["update"]

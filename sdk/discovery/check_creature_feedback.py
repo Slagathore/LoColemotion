@@ -163,8 +163,26 @@ def inputs(plan, rev, role, attempt):
     previous = j(verified(P("."), plan["delivery_result"]))
     numeric = j(verified(P("."), plan["initial_result"]))
     assert numeric["source_commit"] == plan["delivery_commit"] == previous["source_commit"]
+    assert plan["schema_version"] == "locolemotion_feedback_walk_v5"
+    assert plan["witness_policy"] == "before_after_copy_and_point_ids_v1"
+    assert plan["id"] == "sdk2-feedback-walk-v5" and plan["route"] == "sdk2-feedback-walk-route-v5"
+    assert h(D / "test_creature_feedback_witness.py") == plan["witness_tests_sha256"]
+    contact = j(verified(P("."), plan["contact_interruption"]))
+    v4 = j(verified(P("."), contact["plan"]))
+    assert v4["id"] == "sdk2-feedback-walk-v4" and v4["route"] == "sdk2-feedback-walk-route-v4"
+    assert contact["source_commit"] == plan["witness_design"]["source"] == plan["source_parent_commit"]
+    assert contact["next"] == plan["id"] == plan["witness_design"]["experiment"]
+    assert contact["status"] == "incomplete_jolt_shape_pair_after_eight_full_starts"
+    assert contact["counts"] == {"observed": 8, "invalid": 1, "not_started": 3}
+    assert contact["first"]["site"] == "rear_right_foot" and contact["first"]["tick"] == 1365
+    assert contact["first"]["reading"]["issues"] == ["ids"] and contact["first"]["reading"]["raw"] == 2
+    assert v4["cpu_interval"]["fixture"] == plan["cpu_interval"]["fixture"]
+    assert all(plan[k] == v4[k] for k in (
+        "cpu_interruption", "eligibility", "profiles", "route_steps", "steps", "seed", "controller_sha256",
+        "controller", "budget", "screen", "measurement", "coverage", "stop", "worker_limit_s", "frequency",
+    ))
     halt = j(verified(P("."), plan["cpu_interruption"]))
-    assert halt["source_commit"] == plan["source_parent_commit"] and halt["next"] == plan["id"]
+    assert halt["source_commit"] == v4["source_parent_commit"] and halt["next"] == v4["id"]
     assert halt["status"] == "route_interrupted_cpu_pair_check_after_one_solve" and not halt["main_started"]
     earlier = j(verified(P("."), halt["plan"]))
     assert earlier["route"] == "sdk2-feedback-walk-route-v3"
@@ -216,7 +234,7 @@ def inputs(plan, rev, role, attempt):
         and plan["frequency"] == 120
         and plan["worlds_per_role"] == 12
     )
-    assert plan["gate_only_controls"] == dict(mujoco=20, rapier_parry=44, godot_jolt=39)
+    assert plan["gate_only_controls"] == dict(mujoco=20, rapier_parry=44, godot_jolt=55)
     assert plan["profiles"] == ["baseline", "joint_population_27"] and plan["seed"] == 1061250
     assert plan["eligibility"] == j(D / "creature_breadth_v1.json")["selection"]
     packets = {}
@@ -244,7 +262,7 @@ def inspect_feedback(name):
     assert P(name).name == name
     d = E / name
     assert d.resolve().parent == E.resolve()
-    f = D / "creature_feedback_v4.json"
+    f = D / "creature_feedback_v5.json"
     plan = j(f)
     r = j(d / "receipt.json")
     start = j(d / "declaration.json")
@@ -252,7 +270,7 @@ def inspect_feedback(name):
     route = r["route"]
     rev = subprocess.check_output(["git", "rev-parse", "HEAD"]).decode().strip()
     if live:
-        s = j(D / "creature_comparison_component_v11.json")
+        s = j(D / "creature_comparison_component_v12.json")
         assert verified(P("."), s["feedback"]) == f and name == plan["route" if route else "id"]
     else:
         assert route and name.startswith(plan["id"] + "-gate-") and rev == plan["source_parent_commit"]
@@ -356,7 +374,8 @@ def inspect_feedback(name):
     ids = list(packets)
     assert (
         r["safety_controls"] == {k: n for k, _, n in plan["gates"]}
-        and sum(r["safety_controls"].values()) == 293
+        and sum(r["safety_controls"].values()) == 325
+        and r["safety_controls"]["feedback-witness"] == 32
     )
     for k, _, count in plan["gates"]:
         verify_tests(d / (k + "-gate"), count)

@@ -1,0 +1,687 @@
+{
+  "schema_version": "locolemotion_creature_delivery_deadline_result_v1",
+  "source_commit": "4a5a2ea322a24d47003c2b2207a47882790d9ff3",
+  "component": {
+    "path": "sdk/discovery/creature_comparison_component_v11.json",
+    "sha256": "020d03a7ce924fbe92e3e5d8639f0f5831b434c9dee5d417c28d993e6020752e",
+    "byte_length": 445938
+  },
+  "date": "2026-12-21",
+  "ledger_scope": {
+    "subsystem": "adaptation",
+    "engine_scope": "mujoco_cpu",
+    "authority_mode": "archive_only",
+    "question_class": "development"
+  },
+  "retained_in": "SporeSpore_Evidence",
+  "question": "Does the existing 30-second input deadline also protect the final command copy when validation takes time or a cancellation arrives? Does checking the same deadline and abort marker immediately before the copy cover the observed gap?",
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "training_data_authority": false,
+  "physical_acceptance_authority": false,
+  "release_authority": false,
+  "automatic_adoption": false,
+  "equivalence_authority": false,
+  "challenge_execution_authority": false,
+  "model_trained": false,
+  "status": "copy_clock_gap_real_full_times_unresolved",
+  "proposals": [
+    {
+      "source": "4a5a2ea322a24d47003c2b2207a47882790d9ff3",
+      "component": "020d03a7ce924fbe92e3e5d8639f0f5831b434c9dee5d417c28d993e6020752e",
+      "parents": [
+        [
+          "sdk2-rapier-caller-commit-design-verification-3e3c1e5d3a01418eace2d04689a502a6",
+          "958806ced7d5397f5bbd008765dc3399da0821d329fea4ee2208a6b51421d38b"
+        ],
+        [
+          "sdk2-caller-rapier-clocks-actual-verification-cd95e6e9f578429b812eff12b78da8f3",
+          "e3f0ad786a0fb34d3464980588cbeaa0a981c217699af25ab3ca585f2d7c82e9"
+        ],
+        [
+          "sdk2-caller-rapier-clocks-reconstruction-verification-c17f9efb5d3749d6997e8dc47fbdab86",
+          "ba19b2811629ff0ec3e3c501c336142e726cedb7427cc55d2e140d146b5d309d"
+        ],
+        [
+          "sdk2-feedback-walk-route-v3-verification-45474386a59541eea379aa2e90040895",
+          "d229d7497967e6902ddc5cf74c617104c66d540a20246ff932d9fab74db61419"
+        ],
+        [
+          "sdk2-feedback-walk-route-v3",
+          "dfa56e5f86c5d8a3bba28b02d80ecff357e0ae04081aa2cd343738f116cf13c6"
+        ]
+      ],
+      "schema_version": "locolemotion_cpu_attempt_deadline_probe_v1",
+      "ledger_scope": {
+        "subsystem": "adaptation",
+        "engine_scope": "mujoco_cpu",
+        "authority_mode": "archive_only",
+        "question_class": "finite decision"
+      },
+      "question": "Does the existing 30-second input deadline also protect the final command copy when validation takes time or a cancellation arrives? Does checking the same deadline and abort marker immediately before the copy cover the observed gap?",
+      "basis": "The earlier caller replay counted 98 dispatches. Eighteen had no acknowledgment on their last reply, including two ambiguous publications. Publication and charge give no evidence of timely installation. The CPU reader currently checks time and cancellation while reading the file.",
+      "unit": "Only tick zero of the earlier interrupted third CPU pilot on the exposed body 0 baseline. Its single accepted target was bound by the previous failure diagnosis. Use the previous ask, exact reply and packet with the current exchange and command-copy functions. Keep that attempt invalid. No second population.",
+      "arms": [
+        "current",
+        "final_check"
+      ],
+      "conditions": [
+        [
+          "ordinary",
+          "none",
+          0,
+          0
+        ],
+        [
+          "just_before",
+          "validation",
+          29999,
+          0
+        ],
+        [
+          "read_expired",
+          "read",
+          30000,
+          0
+        ],
+        [
+          "read_aborted",
+          "read",
+          1,
+          1
+        ],
+        [
+          "validation_aborted",
+          "validation",
+          1,
+          1
+        ],
+        [
+          "validation_exact",
+          "validation",
+          30000,
+          0
+        ],
+        [
+          "validation_expired",
+          "validation",
+          30001,
+          0
+        ],
+        [
+          "handoff_aborted",
+          "handoff",
+          1,
+          1
+        ],
+        [
+          "handoff_exact",
+          "handoff",
+          30000,
+          0
+        ],
+        [
+          "handoff_expired",
+          "handoff",
+          30001,
+          0
+        ]
+      ],
+      "method": "Use the actual CPU exchange in a virtual folder. Start at zero on publication. Inject the listed time in integer milliseconds or cancellation at exactly one point. Use strict less than 30 seconds. Read interventions land while reading the reply, validation interventions after validating its words, handoff interventions on return from the exchange. Both arms retain all checks. In the second arm read the trusted host deadline and current abort marker once more at the final local copy. Use only eight sentinel slots in a private list. No engine, root motion, hardware or real messages.",
+      "decision": "An arm must preserve the original eight words and receipt on both timely cases and leave all slots unchanged on every expired or cancelled case, including equality, to meet this finite copy boundary. All twenty attempted exchanges are charged independently. Retain each earlier refusal and the first interval with a different disposition. Do not infer duty to meet a 30-second application bound from an existing transport check or a race-free handoff after the check.",
+      "controls": "Require fixtures for one ordinary packet, one late packet, abort, truncated or stale response, changed limits, wrong receipt, invalid command size, nonfinite velocity, terminal tick and duplicate creation. Independently reconstruct both the raw result table and the counterexample counts. Refuse wrong codes and duplicate, missing, reordered or altered rows.",
+      "budget": "One fixed prefix times ten virtual conditions times two arms. No real-time sleep, no solve or host process. Any missing or unstable evidence, gate refusal or independent discrepancy withholds a decision. A finite lead requires real host and lifetime tests before adoption.",
+      "world_build_count": 0,
+      "solver_steps": 0,
+      "physical_acceptance_authority": false,
+      "training_data_authority": false,
+      "release_authority": false,
+      "automatic_adoption": false,
+      "source_pins": [
+        {
+          "path": "sdk/discovery/creature_feedback_cpu.py",
+          "byte_length": 11508,
+          "sha256": "796cdcdc4eea6a1dbe02285b1b00eb1c2b7dbadf0f5b19b4e4031a80ccd3b2d5"
+        },
+        {
+          "path": "sdk/discovery/creature_feedback_session.py",
+          "byte_length": 17734,
+          "sha256": "4702fc301044d72df4be543e2f690e6ece7ff290b0e91829481782e89795e7b0"
+        },
+        {
+          "path": "sdk/discovery/creature_command_packet.py",
+          "byte_length": 7363,
+          "sha256": "e775dc1473c3e72ca57389fca4e53dbfa202f0a370ad784314c456166855567e"
+        },
+        {
+          "path": "sdk/discovery/creature_command_observation.py",
+          "byte_length": 17336,
+          "sha256": "b5e10caa3495ff61ccfc3b63965b7684e50d230ed31c8a5eb60be20c7f14933a"
+        },
+        {
+          "path": "sdk/discovery/creature_feedback_result_v3.json",
+          "byte_length": 29972,
+          "sha256": "4c8c5a89344f49323f453848a2a38b7260d2df2a1d59ef85ebaa82236cc7e61f"
+        },
+        {
+          "path": "sdk/discovery/creature_feedback_v4.json",
+          "byte_length": 420733,
+          "sha256": "045e46dcdda81efb63ef2413b9712e87d2bc5e0a87f4b0ff0ccbeedaaeb92808"
+        }
+      ]
+    },
+    {
+      "schema_version": "locolemotion_observed_feedback_deadline_bound_v1",
+      "source": "4a5a2ea322a24d47003c2b2207a47882790d9ff3",
+      "component": "020d03a7ce924fbe92e3e5d8639f0f5831b434c9dee5d417c28d993e6020752e",
+      "parents": [
+        [
+          "sdk2-cpu-copy-deadline-design-verification-15f28a436e894384a6093cee89f6b92c",
+          "ff5eb27a735a07a1aaa010600f7754899b66ed45c1750cccc39b5a281197bf01"
+        ],
+        [
+          "sdk2-cpu-deadline-control-verification-62af2c6f4047420295cc482b7f2fc860",
+          "6c1b7e57f2d3fea3415fafb47156f7be4a5d71e85ad6c0f6806184d06ebd38e2"
+        ],
+        [
+          "sdk2-cpu-deadline-trial-verification-f52a4a08167e448a8f87ad11843d859e",
+          "533eb6563bf314fd26fbd6f65ac684c61cb7bb2349900abd4c95424888952a91"
+        ],
+        [
+          "sdk2-cpu-deadline-read-verification-a1376a5a4dc644bf8f7aed325127ed5f",
+          "5b53eb7b080b183720b00e0e4dd01b57a49c5b45165f03f57f8ae62571796e87"
+        ]
+      ],
+      "plan": "045e46dcdda81efb63ef2413b9712e87d2bc5e0a87f4b0ff0ccbeedaaeb92808",
+      "ledger_scope": {
+        "subsystem": "adaptation",
+        "engine_scope": "mujoco_cpu",
+        "authority_mode": "archive_only",
+        "question_class": "finite decision"
+      },
+      "question": "Which planned CPU exchanges in the fourth study can be shown to finish before the 30-second copy boundary using only the retained timing and completion records?",
+      "hypothesis": "A complete motion child below thirty seconds bounds every individual offer-to-install interval. A longer global clock leaves each individual latency unproven. It cannot establish a late copy.",
+      "unit": "All four CPU starts in the fourth pilot and four in its main if admitted. All controller roles at 33 or 1440 decisions. Keep missing, interrupted or unverified cases separate.",
+      "rule": "Require the owner monotonic child interval to be finite, positive and strictly below 30 seconds, complete independent delivery and cleanup for the exact start, every original CPU ask and reply linked to its consumed digest and no retained abort. Otherwise withhold a duration bound. A complete launch lasting longer leaves duration indeterminate. Never grade from file timestamps. No inference of immunity to cancellation or other loads. No change to a prior or frozen grade.",
+      "method": "Inspect the enclosing monotonic duration and reread the packet chain from the live archives after independent reconstruction. Use two separate ordered and inventory-based implementations with unique identifiers, verified packet hashes and exact end counts. Check dataclass-free controls for equality, missing and nonfinite times, wrong ticket, reply mutation, omission, duplicate and unexpected abort.",
+      "limits": "Report host time from before invoking the child through cleanup. Treat absence of the retained abort file as a record property. No individual deadline clock is inferred for unbounded cases. Distinguish availability of a duration bound from scientific success.",
+      "budget": "At most two independent archive sweeps of 5892 CPU command pairs plus eight terminal asks. No relaunch or simulated changes. On disagreement retain both readers and withhold the scope. Any gap requires direct instrumentation in a separate successor.",
+      "world_build_count": 0,
+      "solver_steps": 0,
+      "physical_acceptance_authority": false,
+      "release_authority": false,
+      "training_data_authority": false,
+      "source_pins": [
+        {
+          "path": "sdk/discovery/run_creature_feedback.py",
+          "sha256": "50c42a20db9cf121dd06d0b062aea984de9006710cbaf0585487591d0f8e5263",
+          "byte_length": 15683
+        },
+        {
+          "path": "sdk/discovery/creature_feedback_session.py",
+          "sha256": "4702fc301044d72df4be543e2f690e6ece7ff290b0e91829481782e89795e7b0",
+          "byte_length": 17734
+        },
+        {
+          "path": "sdk/discovery/creature_feedback_cpu.py",
+          "sha256": "796cdcdc4eea6a1dbe02285b1b00eb1c2b7dbadf0f5b19b4e4031a80ccd3b2d5",
+          "byte_length": 11508
+        },
+        {
+          "path": "sdk/discovery/check_creature_feedback.py",
+          "sha256": "489fdbbf1213cbdc377f9fb53f53fd103717cd12c065f5a3a10f4ee4006dc99c",
+          "byte_length": 21986
+        }
+      ]
+    }
+  ],
+  "reconstruction": [
+    {
+      "archive_relative_path": "sdk2-cpu-copy-deadline-design-verification-15f28a436e894384a6093cee89f6b92c",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "ff5eb27a735a07a1aaa010600f7754899b66ed45c1750cccc39b5a281197bf01",
+        "byte_length": 1703
+      },
+      "ok": true,
+      "invocation": {
+        "byte_length": 6670,
+        "path": "invocation.json",
+        "sha256": "83119649a2c5f866dc52330157c98a69765676ec6bafdef9507af00fb53bf001"
+      },
+      "stdout": {
+        "byte_length": 5251,
+        "path": "stdout.log",
+        "sha256": "8de79984c46685be805172f15e6882e568bb310f0cd4d6fb3ad0b543a2b8f360"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "wall_s": 0.4676365000050282,
+      "exit_code": 0,
+      "source_commit": "4a5a2ea322a24d47003c2b2207a47882790d9ff3"
+    },
+    {
+      "archive_relative_path": "sdk2-cpu-deadline-control-verification-62af2c6f4047420295cc482b7f2fc860",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "6c1b7e57f2d3fea3415fafb47156f7be4a5d71e85ad6c0f6806184d06ebd38e2",
+        "byte_length": 1130
+      },
+      "ok": true,
+      "invocation": {
+        "byte_length": 12415,
+        "path": "invocation.json",
+        "sha256": "1a8ea6c1e171b9fe69f763add6b2f6c9466ef159c34d675697a8bcceedfcf8dc"
+      },
+      "stdout": {
+        "byte_length": 63,
+        "path": "stdout.log",
+        "sha256": "7e0107442327c1847dd0b6e53b5556395f5891b97930b511bcba41478b1db526"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "wall_s": 1.082726000007824,
+      "exit_code": 0,
+      "source_commit": "4a5a2ea322a24d47003c2b2207a47882790d9ff3"
+    },
+    {
+      "archive_relative_path": "sdk2-cpu-deadline-trial-verification-f52a4a08167e448a8f87ad11843d859e",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "533eb6563bf314fd26fbd6f65ac684c61cb7bb2349900abd4c95424888952a91",
+        "byte_length": 1280
+      },
+      "ok": true,
+      "invocation": {
+        "byte_length": 9740,
+        "path": "invocation.json",
+        "sha256": "13c7d982451643fdfa5a83277ee6d082c25213be936f6b754a8e2d29344e3789"
+      },
+      "stdout": {
+        "byte_length": 10958,
+        "path": "stdout.log",
+        "sha256": "4dd22b0e9ec0a6e4b2d612c70ef3a563e977f1f9c260d8acf61ed54952eba392"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "wall_s": 1.1129039999941597,
+      "exit_code": 0,
+      "source_commit": "4a5a2ea322a24d47003c2b2207a47882790d9ff3"
+    },
+    {
+      "archive_relative_path": "sdk2-cpu-deadline-read-verification-a1376a5a4dc644bf8f7aed325127ed5f",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "5b53eb7b080b183720b00e0e4dd01b57a49c5b45165f03f57f8ae62571796e87",
+        "byte_length": 1423
+      },
+      "ok": true,
+      "invocation": {
+        "byte_length": 7942,
+        "path": "invocation.json",
+        "sha256": "944792e6b1afe1cabbbf642fd9c3a682f9724cacddf10fe943d1155c6725be0b"
+      },
+      "stdout": {
+        "byte_length": 899,
+        "path": "stdout.log",
+        "sha256": "a0b8eb58d8c24b5756864787b457144a04b96f3b28c5966326d8e525621acf15"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "wall_s": 0.5576884000038262,
+      "exit_code": 0,
+      "source_commit": "4a5a2ea322a24d47003c2b2207a47882790d9ff3"
+    },
+    {
+      "archive_relative_path": "sdk2-cpu-observed-deadline-design-verification-c7a10de258fd4fe3bc84a70376991136",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "6297b580fed510b13c9af94265c95ecd70860125730c111f6b37953c1c88b9c0",
+        "byte_length": 1568
+      },
+      "ok": true,
+      "invocation": {
+        "byte_length": 5290,
+        "path": "invocation.json",
+        "sha256": "be151f55034258237e429a1a06dc2cffda5bceb68648ed20037c8f0aa77692c6"
+      },
+      "stdout": {
+        "byte_length": 3807,
+        "path": "stdout.log",
+        "sha256": "ee5cf57f4c2ffe44ac5b2dddaa48aadad8e2b407cfd1eb06f24e0c5a935f95e2"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "wall_s": 0.4638517999992473,
+      "exit_code": 0,
+      "source_commit": "4a5a2ea322a24d47003c2b2207a47882790d9ff3"
+    },
+    {
+      "archive_relative_path": "sdk2-deadline-envelope-a-tests-verification-3a652c69da6548bda087982026afb23f",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "78f66d4417fac4cc326506b7a737bd2e370448b598d4f6da07db51e7a98cd398",
+        "byte_length": 1134
+      },
+      "ok": true,
+      "invocation": {
+        "byte_length": 8089,
+        "path": "invocation.json",
+        "sha256": "51a189dbb6c05a039b977b37ecfae436874e2e9fc1593d7ef71917c3e804771e"
+      },
+      "stdout": {
+        "byte_length": 62,
+        "path": "stdout.log",
+        "sha256": "c8fce8a5d6b036f129ed0d0b07fcb24a1a0e6ea969a8cd65c6ac9cf9239db17b"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "wall_s": 0.5538745000085328,
+      "exit_code": 0,
+      "source_commit": "4a5a2ea322a24d47003c2b2207a47882790d9ff3"
+    },
+    {
+      "archive_relative_path": "sdk2-deadline-envelope-b-tests-verification-b92c2889621a43d09a5a3dde668c70ca",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "8bd82e432cc09b5d9823bb4d9de00166ac972c89d0913a53d0520f5f0dc57130",
+        "byte_length": 1134
+      },
+      "ok": true,
+      "invocation": {
+        "byte_length": 8317,
+        "path": "invocation.json",
+        "sha256": "d74dc5f9640f37843a2d604ec5623c7cc04307e7f7d8558e20c6be6488ef284d"
+      },
+      "stdout": {
+        "byte_length": 62,
+        "path": "stdout.log",
+        "sha256": "c8fce8a5d6b036f129ed0d0b07fcb24a1a0e6ea969a8cd65c6ac9cf9239db17b"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "wall_s": 0.5193160000053467,
+      "exit_code": 0,
+      "source_commit": "4a5a2ea322a24d47003c2b2207a47882790d9ff3"
+    },
+    {
+      "archive_relative_path": "sdk2-deadline-envelope-a-read-verification-e3bd2f50cec14125ab212ae025b6fb49",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "263f59d0d857bc88cda1fed08742b1ab9c1030499b230833f6051a7593f344b5",
+        "byte_length": 1580
+      },
+      "ok": true,
+      "invocation": {
+        "byte_length": 9056,
+        "path": "invocation.json",
+        "sha256": "c3873fa6b40fe3f497fc780caf6f17bcf7ce15f6e6dd670b9a29440d8a1288c2"
+      },
+      "stdout": {
+        "byte_length": 1307,
+        "path": "stdout.log",
+        "sha256": "9ab8fcbd7e3273fedee383e897b327d2f99c5a6f9f013f8e2bc9ed05e88771c7"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "wall_s": 5.0557248999975855,
+      "exit_code": 0,
+      "source_commit": "4a5a2ea322a24d47003c2b2207a47882790d9ff3"
+    },
+    {
+      "archive_relative_path": "sdk2-deadline-envelope-b-read-verification-c6564675175948019f6ea163bfb2df5a",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "2dcfb14acafecf6c8ea13c293db43f2237e218eccf703de55dc8c6fec30d197f",
+        "byte_length": 1579
+      },
+      "ok": true,
+      "invocation": {
+        "byte_length": 9284,
+        "path": "invocation.json",
+        "sha256": "0b2ff1726f5c7f9861ffca413a02b39a34a8bb6ad9cd504b6bf8b27c238e4ba2"
+      },
+      "stdout": {
+        "byte_length": 1307,
+        "path": "stdout.log",
+        "sha256": "9ab8fcbd7e3273fedee383e897b327d2f99c5a6f9f013f8e2bc9ed05e88771c7"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "wall_s": 4.286010299998452,
+      "exit_code": 0,
+      "source_commit": "4a5a2ea322a24d47003c2b2207a47882790d9ff3"
+    },
+    {
+      "archive_relative_path": "sdk2-deadline-envelope-summary-verification-1ed6c7592ea3446fb61c1f265a4ac0c3",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "94bcc1d9db066bbb20aabe95b99e5070a1683e786b30b10b442753305f71c33f",
+        "byte_length": 1742
+      },
+      "ok": true,
+      "invocation": {
+        "byte_length": 6272,
+        "path": "invocation.json",
+        "sha256": "c6e1f796946e24b5fe70d929b31096c632dbc2f13c1c67e8d69a2e050e26cd78"
+      },
+      "stdout": {
+        "byte_length": 1529,
+        "path": "stdout.log",
+        "sha256": "f7119335c78457e9e9eefc27582218c9a509348463b8231ea232cb4323a1883f"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "wall_s": 0.5391247000079602,
+      "exit_code": 0,
+      "source_commit": "4a5a2ea322a24d47003c2b2207a47882790d9ff3"
+    }
+  ],
+  "fixture": {
+    "scores": {
+      "current": {
+        "timely": [
+          "ordinary",
+          "just_before"
+        ],
+        "late": [
+          "validation_exact",
+          "validation_expired",
+          "handoff_exact",
+          "handoff_expired"
+        ],
+        "aborted": [
+          "validation_aborted",
+          "handoff_aborted"
+        ],
+        "unnecessary": [],
+        "withheld": [],
+        "refused": [
+          "read_expired",
+          "read_aborted"
+        ]
+      },
+      "final_check": {
+        "timely": [
+          "ordinary",
+          "just_before"
+        ],
+        "late": [],
+        "aborted": [],
+        "unnecessary": [],
+        "withheld": [
+          "validation_aborted",
+          "validation_exact",
+          "validation_expired",
+          "handoff_aborted",
+          "handoff_exact",
+          "handoff_expired"
+        ],
+        "refused": [
+          "read_expired",
+          "read_aborted"
+        ]
+      }
+    },
+    "boundary": {
+      "current": false,
+      "final_check": true
+    },
+    "differences": [
+      "validation_aborted",
+      "validation_exact",
+      "validation_expired",
+      "handoff_aborted",
+      "handoff_exact",
+      "handoff_expired"
+    ],
+    "charged": 20,
+    "matched": true,
+    "sha256": "b8f942f2ce8a52fac65e172c9313c521152eaac41a4e188337b27ac67cd0b8e8",
+    "worlds": 0,
+    "solver_steps": 0
+  },
+  "controls": {
+    "exchange": 22,
+    "table": 17,
+    "worlds": 0,
+    "solver_steps": 0
+  },
+  "actual_clock_bounds": {
+    "matched": true,
+    "rows": [
+      {
+        "cell": "mujoco_0_baseline",
+        "role": "route",
+        "start": "observed",
+        "bound": "bounded",
+        "owner_s": 1.7189999999973224,
+        "commands": 33,
+        "abort": false
+      },
+      {
+        "cell": "mujoco_0_joint_population_27",
+        "role": "route",
+        "start": "observed",
+        "bound": "bounded",
+        "owner_s": 1.8589999999967404,
+        "commands": 33,
+        "abort": false
+      },
+      {
+        "cell": "mujoco_2_baseline",
+        "role": "route",
+        "start": "observed",
+        "bound": "bounded",
+        "owner_s": 1.7810000000026776,
+        "commands": 33,
+        "abort": false
+      },
+      {
+        "cell": "mujoco_2_joint_population_27",
+        "role": "route",
+        "start": "observed",
+        "bound": "bounded",
+        "owner_s": 1.875,
+        "commands": 33,
+        "abort": false
+      },
+      {
+        "cell": "mujoco_0_baseline",
+        "role": "main",
+        "start": "observed",
+        "bound": "unresolved",
+        "owner_s": 45.51599999998871,
+        "commands": 1440,
+        "abort": false
+      },
+      {
+        "cell": "mujoco_0_joint_population_27",
+        "role": "main",
+        "start": "observed",
+        "bound": "unresolved",
+        "owner_s": 47.453000000008615,
+        "commands": 1440,
+        "abort": false
+      },
+      {
+        "cell": "mujoco_2_baseline",
+        "role": "main",
+        "start": "observed",
+        "bound": "unresolved",
+        "owner_s": 42.0,
+        "commands": 1440,
+        "abort": false
+      },
+      {
+        "cell": "mujoco_2_joint_population_27",
+        "role": "main",
+        "start": "observed",
+        "bound": "unresolved",
+        "owner_s": 43.78199999999197,
+        "commands": 1440,
+        "abort": false
+      }
+    ],
+    "totals": {
+      "route": {
+        "starts": {
+          "observed": 4
+        },
+        "bound": {
+          "bounded": 4
+        },
+        "commands": 132,
+        "bounded": 132
+      },
+      "main": {
+        "starts": {
+          "observed": 4
+        },
+        "bound": {
+          "unresolved": 4
+        },
+        "commands": 5760,
+        "bounded": 0
+      }
+    },
+    "controls": 24,
+    "worlds": 0,
+    "solver_steps": 0
+  },
+  "all_attempts_retained": true,
+  "decision": "The earlier check allowed four controlled copies at or after the 30-second deadline and two after cancellation. Rechecking immediately before copying withheld all six and preserved both timely inputs and both initial refusals.",
+  "retained": "The four pilot start durations bound all 132 CPU commands. The full durations alone do not bound any of the 5,760 individual exchanges tightly enough. This establishes no real late command.",
+  "limits": "Controlled timing uses an offline clock and a private command destination. Checking the budget before a copy does not make a host step atomic.",
+  "next_gate": "Require measured times around the control copy and explicit confirmation of the deadline in a fresh host pilot and full run. Refuse an expired or aborted interval before advancing the solver."
+}

@@ -4,6 +4,7 @@ from itertools import combinations
 import hashlib
 import json
 import math
+import struct
 
 from creature_batch import require
 from creature_command_observation import assess_one, ground, quaternion, match64, HOSTS, bits
@@ -148,14 +149,37 @@ def recorded(folder, p):
     return inputs, controls
 
 
+def check_copy(record, tick, request_sha, reply_sha, targets, earliest):
+    require(list(record) == ["delivery"], "CPU delivery journal out of order")
+    d = record["delivery"]
+    require(
+        set(d) == {"tick", "request_sha256", "reply_sha256", "started", "before", "after", "applied_f64le"}
+        and type(d["tick"]) is int and d["tick"] == tick and d["request_sha256"] == request_sha
+        and d["reply_sha256"] == reply_sha and d["applied_f64le"] == struct.pack("<8d", *targets).hex(),
+        "Wrong CPU delivery evidence",
+    )
+    require(
+        all(type(d[k]) is float and math.isfinite(d[k]) for k in ("started", "before", "after"))
+        and 0 <= earliest <= d["started"] <= d["before"] <= d["after"] < d["started"] + 30.0,
+        "Expired or reversed CPU delivery evidence",
+    )
+    return d["after"]
+
+
 def capture(folder, p, metadata):
     frames, controls = recorded(folder, p)
     if p["host"] == "mujoco":
         decoded = (json.loads(x) for x in (folder / "samples.jsonl").read_bytes().splitlines())
         updates = []
+        last = 0.0
         for tick, s in enumerate(frames):
             require(encode(next(decoded)) == encode(dict(snapshot=s)), "CPU boundary journal diverged")
             if tick < p["decisions"]:
+                reply = controls[tick]["reply"]
+                last = check_copy(
+                    next(decoded), tick, reply["sha256"], frames[tick+1]["consumed_reply_sha256"],
+                    reply["targets"], last,
+                )
                 for _ in range(5):
                     u = next(decoded)
                     require(list(u) == ["update"], "CPU update journal out of order")

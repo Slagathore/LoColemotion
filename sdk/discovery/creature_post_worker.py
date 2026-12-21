@@ -50,6 +50,9 @@ def distal_settings(ghost):
 
 
 def check_contract(c):
+    if c.get("study")=="seek_window_v1":
+        from creature_seek_window import check_schedule
+        return check_schedule(c)
     if c.get("study")=="loaded_reach_v1":
         from creature_loaded_reach import check_schedule
         return check_schedule(c)
@@ -64,6 +67,9 @@ def check_contract(c):
         return check_schedule(c)
     if c.get("study")=="knee_phase_v1":
         from creature_knee_phase import check_schedule
+        return check_schedule(c)
+    if c.get("study")=="rear_arrival_v1":
+        from creature_rear_arrival import check_schedule
         return check_schedule(c)
     if c.get("study")=="knee_transfer_v1":
         from creature_knee_transfer import check_schedule
@@ -264,6 +270,9 @@ def validate_route(folder, receipt):
     c = receipt["contract"]
     root = Path(folder).resolve(strict=True)
     route = ROUTE
+    if c.get("study")=="seek_window_v1":
+        from creature_seek_window import ROUTE as window_route
+        route=Path(window_route).stem
     if c.get("study")=="loaded_reach_v1":
         from creature_loaded_reach import ROUTE as reach_route
         route=Path(reach_route).stem
@@ -282,6 +291,9 @@ def validate_route(folder, receipt):
     if c.get("study")=="knee_phase_v1":
         from creature_knee_phase import ROUTE as knee
         route=Path(knee).stem
+    if c.get("study")=="rear_arrival_v1":
+        from creature_rear_arrival import ROUTE as arrival
+        route=Path(arrival).stem
     if c.get("study")=="knee_transfer_v1":
         from creature_knee_transfer import ROUTE as transfer
         route=Path(transfer).stem
