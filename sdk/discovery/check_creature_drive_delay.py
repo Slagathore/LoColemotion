@@ -9,6 +9,7 @@ import sys
 from check_creature_point_history import D, E, ROOT, require, encode, body_hash, load, git, digest, pin
 import creature_drive_readback as delay
 import creature_support_readback as support
+import creature_release_readback as release
 
 
 def packets(folder, r, claim, result, readback):
@@ -94,17 +95,20 @@ def counts(d, r, plan):
 
 
 def verify(owner, readback=delay):
-    require(readback in (delay, support))
-    active = readback is support
+    require(readback in (delay, support, release))
+    active = readback in (support, release)
     PLAN, DESIGN = readback.PLAN, readback.DESIGN
     selector = "drive_support" if active else "drive_delay"
     version = "v10" if active else "v9"
+    if readback is release:
+        selector, version = "drive_release", "v11"
     bundle = D / f"creature_comparison_component_{version}.json"
     plan = load(PLAN)
     require(
         pin(DESIGN, ROOT) == plan["design"]
         and plan["experiment"] == load(DESIGN)
-        and digest(DESIGN) == ("db3a24f69ae72cdc07da23651be4f7dc520a97ba62a20fe1883d9dbe390d74ff" if active else "99e3f19a7fe42ab2aacae257e30a66b9b0da10c41cd235d1095d7c08ec2bb3cb")
+        and digest(DESIGN) == ("3d04ca835b72b9354aec5baa7b0f8aa62961dbd4cc460ee79ac1ff15be3912c7" if readback is release
+                                else "db3a24f69ae72cdc07da23651be4f7dc520a97ba62a20fe1883d9dbe390d74ff" if active else "99e3f19a7fe42ab2aacae257e30a66b9b0da10c41cd235d1095d7c08ec2bb3cb")
     )
     require(
         ROOT.as_posix() == git("rev-parse", "--show-toplevel")

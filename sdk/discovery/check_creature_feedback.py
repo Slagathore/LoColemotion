@@ -163,14 +163,32 @@ def inputs(plan, rev, role, attempt):
     previous = j(verified(P("."), plan["delivery_result"]))
     numeric = j(verified(P("."), plan["initial_result"]))
     assert numeric["source_commit"] == plan["delivery_commit"] == previous["source_commit"]
+    halt = j(verified(P("."), plan["cpu_interruption"]))
+    assert halt["source_commit"] == plan["source_parent_commit"] and halt["next"] == plan["id"]
+    assert halt["status"] == "route_interrupted_cpu_pair_check_after_one_solve" and not halt["main_started"]
+    earlier = j(verified(P("."), halt["plan"]))
+    assert earlier["route"] == "sdk2-feedback-walk-route-v3"
+    assert halt["counts"] == {"invalid": 1, "observed": 8, "not_started": 3}
+    assert halt["failure"]["old"] is False and halt["failure"]["unpacked"] is True
+    policy = plan["cpu_interval"]
+    assert policy["policy"] == "accepted_targets_and_digest_v1"
+    assert len(policy["fixture"]) == 4
+    for name, digest in policy["fixture"].items():
+        assert h(E / earlier["route"] / name) == digest
+    assert h(D / "creature_feedback_cpu.py") == policy["cpu_sha256"]
+    assert h(D / "test_creature_feedback_cpu.py") == policy["tests_sha256"]
+    assert all(plan[k] == earlier[k] for k in (
+        "eligibility", "profiles", "seed",
+        "controller_sha256", "coverage", "interruption", "force_result", "transport_plan", "stop",
+        "route_steps", "steps", "controller", "budget", "measurement", "screen"))
     broken = j(verified(P("."), plan["interruption"]))
     original = j(verified(P("."), broken["plan"]))
-    assert broken["source_commit"] == plan["source_parent_commit"]
+    assert broken["source_commit"] == earlier["source_parent_commit"]
     assert original["delivery_commit"] == plan["delivery_commit"]
     assert broken["status"] == "full_feedback_interrupted_one_observed_three_invalid_eight_unstarted"
     assert broken["scores"]["counts"]["access_logs"] == 6 and broken["scores"]["counts"]["replies"] == 5013
     inward = j(verified(P("."), plan["force_result"]))
-    assert inward["source_commit"] == plan["source_parent_commit"]
+    assert inward["source_commit"] == earlier["source_parent_commit"]
     assert inward["assessment"]["counts"]["reduced"] == 8 and inward["assessment"]["counts"]["proposed_excesses"] == 0
     assert plan["force_policy"] == "inward_both_products_v1"
     assert plan["reply_policy"] == "complete_count_consumption_digest_v1"
@@ -226,7 +244,7 @@ def inspect_feedback(name):
     assert P(name).name == name
     d = E / name
     assert d.resolve().parent == E.resolve()
-    f = D / "creature_feedback_v3.json"
+    f = D / "creature_feedback_v4.json"
     plan = j(f)
     r = j(d / "receipt.json")
     start = j(d / "declaration.json")
@@ -234,7 +252,7 @@ def inspect_feedback(name):
     route = r["route"]
     rev = subprocess.check_output(["git", "rev-parse", "HEAD"]).decode().strip()
     if live:
-        s = j(D / "creature_comparison_component_v10.json")
+        s = j(D / "creature_comparison_component_v11.json")
         assert verified(P("."), s["feedback"]) == f and name == plan["route" if route else "id"]
     else:
         assert route and name.startswith(plan["id"] + "-gate-") and rev == plan["source_parent_commit"]
@@ -338,7 +356,7 @@ def inspect_feedback(name):
     ids = list(packets)
     assert (
         r["safety_controls"] == {k: n for k, _, n in plan["gates"]}
-        and sum(r["safety_controls"].values()) == 279
+        and sum(r["safety_controls"].values()) == 293
     )
     for k, _, count in plan["gates"]:
         verify_tests(d / (k + "-gate"), count)

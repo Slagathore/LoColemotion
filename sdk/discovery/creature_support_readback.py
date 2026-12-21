@@ -252,13 +252,18 @@ def contrasts(paths, side, index):
 
 
 def decide(cases, groups, refs, readings):
+    return paired_windows(cases, groups, refs, readings, ARMS, through=False)
+
+
+def paired_windows(cases, groups, refs, readings, arms, *, through):
+    """Recompute both signs and each ordered contrast from the recorded time windows."""
     require(len(cases)==8 and len(readings)==16 and len(groups)==32)
     signed = {(r["index"],r["sign"]):r for r in readings}
     require(len(signed)==16)
     records, periods = [], []
     achieved = {}
     for i in range(8):
-        for a in ARMS:
+        for a in arms:
             views = [signed[i,s]["observations"][a] for s in SIGNS]
             for k, entry in enumerate(views):
                 require(abs(entry["peak"]["peak_angle"]-groups[i,a][k]["peak"])<=1e-9)
@@ -275,8 +280,8 @@ def decide(cases, groups, refs, readings):
     confirm = collections.defaultdict(set)
     terminal = collections.defaultdict(set)
     safe = {}
-    for name in ARMS:
-        for peer in ARMS:
+    for name in arms:
+        for peer in arms:
             if name == peer:
                 continue
             items = []
@@ -298,7 +303,8 @@ def decide(cases, groups, refs, readings):
                            peer_clean=all(not (v["crossings"] or v["nonconvergence"]) for v in y),
                            delivered=all(e["delivered"] for e in selected))
                 for attr in ("rotation","support","joint"):
-                    a,b = [int(achieved[i,m,"common"][attr] and achieved[i,m,"actual"][attr]) for m in (name,peer)]
+                    periods_to_check = ("common", "actual", "released", "through_release") if through else ("common", "actual")
+                    a,b = [int(all(achieved[i,m,period][attr] for period in periods_to_check)) for m in (name,peer)]
                     row[attr] = a-b
                 items.append(row)
             primary = [r for r in items if r["phase"]=="drive"]
@@ -314,23 +320,33 @@ def decide(cases, groups, refs, readings):
             rotation = valid and preserved and not fewer("rotation") and len(more("rotation"))>=2
             joint = more("rotation","joint")
             safe[name,peer] = rotation and len(joint)>=2 and not (fewer("support") or fewer("joint"))
+            if through and set(joint) != set(more("rotation")):
+                safe[name,peer] = False
             records.append(dict(
                 arm=name,against=peer,cases=items,preserved=preserved,delivered=valid,gains=more("rotation"),
                 losses=fewer("rotation"),gained_support=more("support"),lost_support=fewer("support"),
                 gained_joint=more("joint"),lost_joint=fewer("joint"),new_rotation_with_support=joint,
                 rotation_priority=rotation,support_priority=safe[name,peer],
             ))
+    control, own, other, both = arms
+    signature = {
+        "hip_specific" if through else "assigned_specific": safe[own,control] and safe[both,other],
+        "knee_specific" if through else "opposite_specific": safe[other,control] and safe[both,own],
+    }
     return dict(
-        comparisons=records,windows=periods,requires_confirmation={a:sorted(confirm[a]) for a in ARMS},
-        peak_leads={a:[i for i in range(8) if gains[a,i]==3] for a in ARMS},
-        terminal_pairs={a:sorted(terminal[a]) for a in ARMS},
-        assigned_specific=safe["keep_assigned","switch"] and safe["keep_both","keep_other"],
-        opposite_specific=safe["keep_other","switch"] and safe["keep_both","keep_assigned"],
+        comparisons=records,windows=periods,requires_confirmation={a:sorted(confirm[a]) for a in arms},
+        peak_leads={a:[i for i in range(8) if gains[a,i]==3] for a in arms},
+        terminal_pairs={a:sorted(terminal[a]) for a in arms},
+        **signature,
         training_data_authority=False,physical_acceptance_authority=False,release_authority=False,
     )
 
 
 def grade(root, route, report):
+    return recover(root, route, report, DESIGN, source_roles, contrasts, decide, "keep_assigned")
+
+
+def recover(root, route, report, design, roles, clock_reader, evaluate, repeat_arm):
     rows = []
     first = {}
     repeat = []
@@ -339,7 +355,7 @@ def grade(root, route, report):
     refs = collections.defaultdict(list)
     locations = collections.defaultdict(dict)
     poses = {}
-    for expected in source_roles(route):
+    for expected in roles(route):
         cell = expected["declaration"]["cell_id"]
         path = root / cell
         spec = load(path / "role.json")
@@ -375,7 +391,7 @@ def grade(root, route, report):
             require(spec["repeat"] is (key in first))
             if key in first:
                 a, earlier = first[key]
-                require(earlier == signature and route and mode == "keep_assigned")
+                require(earlier == signature and route and mode == repeat_arm)
                 with (root / a / "control.jsonl").open("rb") as f, (path / "control.jsonl").open("rb") as g:
                     for left, right in zip(map(json.loads, f), map(json.loads, g), strict=True):
                         for field in ("native_observation", "skill"):
@@ -395,14 +411,14 @@ def grade(root, route, report):
                     and data["stages"][skill]["at"] == start
                     and data["stages"][skill]["solves"] == solves
                 )
-    worker = dict(reports=rows, route=route, design_sha256=digest(DESIGN))
+    worker = dict(reports=rows, route=route, design_sha256=digest(design))
     require(
         encode(worker) == encode(report["decisions"]) == encode(load(root / "worker.json"))
         and sorted(v["cell"] for v in rows) == sorted(report["details"])
         and report["pairs"] == repeat
         and len(repeat) == 2 * route
     )
-    clocks = [contrasts(x, sign, i) for (i, sign), x in sorted(locations.items())]
+    clocks = [clock_reader(x, sign, i) for (i, sign), x in sorted(locations.items())]
     require(encode(clocks) == encode(report["timing"]))
     if route:
         require(
@@ -416,7 +432,7 @@ def grade(root, route, report):
         outcome = None
     else:
         coverage = None
-        outcome = decide(load(DESIGN)["programs"], groups, refs, clocks)
+        outcome = evaluate(load(design)["programs"], groups, refs, clocks)
     require(report["coverage"] == coverage and encode(report["comparison"]) == encode(outcome))
     return dict(
         worlds=len(rows),

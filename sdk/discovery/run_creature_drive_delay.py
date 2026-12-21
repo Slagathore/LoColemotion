@@ -101,7 +101,7 @@ def read_history(folder, record, plan, claim, core, env):
 
 def execute(folder, record, plan, initial, review):
     study = guard.select(plan["id"])
-    script = "run_creature_drive_support.py" if study is guard.support else "run_creature_drive_delay.py"
+    script = "run_" + study.__name__ + ".py"
     route, live = record["route"], record["physical_launch_requested"]
     head, bindings = initial
 
@@ -239,7 +239,8 @@ def run_once(live, route, review, study=guard.delay):
         print(folder, flush=True)
         started = time.monotonic()
         record = dict(
-            schema_version=("locolemotion_drive_support_attempt_v1" if study is guard.support
+            schema_version=("locolemotion_drive_release_attempt_v1" if study is guard.release
+                            else "locolemotion_drive_support_attempt_v1" if study is guard.support
                             else "locolemotion_drive_delay_attempt_v1"),
             ledger_scope=plan["ledger_scope"],
             archive_relative_path=identity,

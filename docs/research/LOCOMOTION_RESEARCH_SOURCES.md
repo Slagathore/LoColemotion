@@ -4064,3 +4064,24 @@ substituted histories before a fresh reply. Keep an independent
 episode record when testing sequences, fallback and reset. A correct
 reply to the altered request cannot establish that the caller supplied
 the intended history.
+
+## Release, transfer and continuity checks
+
+In the [drive release reconstruction](../../sdk/discovery/creature_drive_support_exit_result_v1.json)
+holding either joint could preserve geometric overlap. In the
+[walking transfer reconstruction](../../sdk/discovery/creature_knee_contact_geometry_result_v1.json)
+overlap already preceded the loss. In both cases measure actual
+contact reaction before attributing a change to sustained support.
+
+[Controller-time warnings](../../sdk/discovery/creature_loaded_hold_warning_result_v1.json)
+can be scored at first issuance without granting the controller
+access to future signals. Keep true dwell as the independent target
+and retain controls that become ready without standing. In a separate
+[restart trial](../../sdk/discovery/creature_context_restart_result_v1.json)
+a trusted record and the saved episode agreed after both rolled back.
+Test that mismatch in time separately from corruption or loss of data.
+
+The [ordered moment comparison](../../sdk/discovery/creature_capture_reader_result_v1.json)
+preserved all captured words on six recorded batches. A verifier
+speedup still needs native timing including acquisition, retention,
+cleanup and independent replay.

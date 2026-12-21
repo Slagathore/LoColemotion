@@ -6,6 +6,7 @@ import sys
 
 import creature_drive_delay as delay
 import creature_drive_support as support
+import creature_drive_release as release
 import creature_point_permit as previous
 from creature_archive_location import archive_location, RELOCATION
 from creature_batch import require
@@ -23,13 +24,16 @@ GATES = [
 def select(attempt):
     if attempt in ("sdk2-drive-delay-route-v1", "sdk2-drive-delay-v1"):
         return delay
+    if attempt in ("sdk2-drive-release-route-v1", "sdk2-drive-release-v1"):
+        return release
     require(attempt in ("sdk2-drive-support-route-v1", "sdk2-drive-support-v1"), "Unknown drive trial")
     return support
 
 
 def gates(study):
-    require(study in (delay, support), "Unknown drive program")
-    return GATES + ([("drive-support", "test_creature_drive_support", 67)] if study is support else [])
+    require(study in (delay, support, release), "Unknown drive program")
+    checks = GATES + ([("drive-support", "test_creature_drive_support", 67)] if study in (support, release) else [])
+    return checks + ([("drive-release", "test_creature_drive_release", 54)] if study is release else [])
 
 
 def authorize(folder, attempt, worker):
@@ -72,6 +76,8 @@ def validate_design(p):
     study = select(p["id"])
     name = "support" if study is support else "delay"
     schema = "locolemotion_drive_support_v1" if study is support else "locolemotion_drive_timing_v1"
+    if study is release:
+        name, schema = "release", "locolemotion_drive_release_v1"
     tests = gates(study)
     require(
         type(p) is dict
@@ -135,7 +141,8 @@ def validate_design(p):
 def verify_inputs(plan, live):
     validate_design(plan)
     study = select(plan["id"])
-    component, entry = (("v10", "drive_support") if study is support else ("v9", "drive_delay"))
+    component, entry = {release: ("v11", "drive_release"), support: ("v10", "drive_support"),
+                        delay: ("v9", "drive_delay")}[study]
     bundle = D / f"creature_comparison_component_{component}.json"
     archive_location(ARCHIVE)
     rev = git("rev-parse", "HEAD")
@@ -195,7 +202,7 @@ def verify_inputs(plan, live):
         and RELOCATION.relative_to(ROOT).as_posix() in paths,
         "Missing or crossed controller bindings",
     )
-    if study is support:
+    if study in (support, release):
         require(
             all("sdk/discovery/" + f in paths for f in (
                 "creature_drive_support.py", "test_creature_drive_support.py",
@@ -203,6 +210,15 @@ def verify_inputs(plan, live):
                 "check_creature_drive_support.py", delay.DESIGN.name,
             )),
             "Missing support source or original timing design",
+        )
+    if study is release:
+        require(
+            all("sdk/discovery/" + f in paths for f in (
+                "creature_drive_release.py", "test_creature_drive_release.py",
+                "creature_release_readback.py", "run_creature_drive_release.py",
+                "check_creature_drive_release.py", support.DESIGN.name,
+            )),
+            "Missing joint release comparison sources",
         )
     replay = load(D / "creature_cpu_point_replay_result_v1.json")
     require(
@@ -245,8 +261,8 @@ def gate_result(gate, stamp, plan):
 
 
 def total(route, study=delay):
-    require(type(route) is bool and study in (delay, support), "Unknown drive totals")
-    if study is support:
+    require(type(route) is bool and study in (delay, support, release), "Unknown drive totals")
+    if study in (support, release):
         return (17, 4926, 24630) if route else (104, 49920, 249600)
     return (13, 3006, 15030) if route else (72, 34560, 172800)
 
@@ -286,7 +302,7 @@ def check_result(result, route, study=delay):
 
 def linked_route(plan, rev, review):
     study = select(plan["id"])
-    checker = "check_creature_drive_support.py" if study is support else "check_creature_drive_delay.py"
+    checker = "check_" + study.__name__ + ".py"
     # A separate full regrade is mandatory. The owner, gate, worker, first
     # replay and independent receipt must all refer to this exact revision.
     require(

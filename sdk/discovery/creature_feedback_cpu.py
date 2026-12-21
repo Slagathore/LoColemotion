@@ -107,6 +107,68 @@ def exchange(folder, k, packet, state):
     return targets, hashlib.sha256(ack).hexdigest()
 
 
+def begin_interval(ctrl, response, tick, decisions):
+    """Copy the accepted motor words before assignment and keep the digest separate."""
+    require(type(tick) is int and 0 <= tick <= decisions, "Invalid CPU command clock")
+    if tick == decisions:
+        require(response is None, "Unexpected terminal command")
+        return None
+    require(type(response) is tuple and len(response) == 2, "Missing CPU reply")
+    targets, receipt = response
+    require(
+        type(targets) is list and len(targets) == 8
+        and all(type(v) in (float, int) and math.isfinite(v) for v in targets)
+        and type(receipt) is str and len(receipt) == 64
+        and set(receipt) <= set("0123456789abcdef"),
+        "Incomplete CPU exchange",
+    )
+    expected = tuple(targets)
+    ctrl[:] = expected
+    return expected, receipt
+
+
+def verify_step(row, expected):
+    require(
+        type(expected) is tuple and len(expected) == 8
+        and len(row["warnings"]) == 7 and not any(row["warnings"])
+        and match64(row["ctrl"], expected),
+        "Unsafe CPU observation",
+    )
+
+
+def advance(model, data, motors, joints, journal, tick, expected):
+    for sub in range(5):
+        if sub:
+            mj.mj_step1(model, data)
+        before = dict(before_qpos=data.qpos.tolist(), before_qvel=data.qvel.tolist())
+        mj.mj_step2(model, data)
+        row = dict(
+            **before,
+            step=tick * 5 + sub + 1,
+            time_s=float(data.time),
+            qpos=data.qpos.tolist(),
+            qvel=data.qvel.tolist(),
+            ctrl=data.ctrl.tolist(),
+            contacts=cpu_contacts(data, 0),
+            ncon=int(data.ncon),
+            nefc=int(data.nefc),
+            actuator_force_nm=data.actuator_force.tolist(),
+            generalized=data.qfrc_actuator.tolist(),
+            sensors=data.sensordata.tolist(),
+            warnings=[int(w.number) for w in data.warning],
+        )
+        for i, (motor, joint) in enumerate(zip(motors, joints, strict=True)):
+            sensed = named_force_samples(model, data, motor, joint)
+            require(
+                sensed["actuator_force_nm"] == row["actuator_force_nm"][i]
+                and sensed["joint_actuator_force_nm"] == row["generalized"][6 + i],
+                "Declared CPU sensor channel changed",
+            )
+        journal.write(encode(dict(update=row)) + b"\n")
+        journal.flush()
+        verify_step(row, expected)
+
+
 def execute(packet, folder):
     require(packet["validate_only"] is False, "Test data cannot claim a world")
     image = Path(os.environ["LOCO_FEEDBACK_CORE"])
@@ -175,41 +237,11 @@ def execute(packet, folder):
             journal.write(encode(dict(snapshot=state)) + b"\n")
             journal.flush()
             response = exchange(folder, tick, packet, state)
-            if response is None:
+            accepted = begin_interval(data.ctrl, response, tick, packet["decisions"])
+            if accepted is None:
                 break
-            data.ctrl[:], receipt = response
-            for sub in range(5):
-                if sub:
-                    mj.mj_step1(model, data)
-                before = dict(before_qpos=data.qpos.tolist(), before_qvel=data.qvel.tolist())
-                mj.mj_step2(model, data)
-                row = dict(
-                    **before,
-                    step=tick * 5 + sub + 1,
-                    time_s=float(data.time),
-                    qpos=data.qpos.tolist(),
-                    qvel=data.qvel.tolist(),
-                    ctrl=data.ctrl.tolist(),
-                    contacts=cpu_contacts(data, 0),
-                    ncon=int(data.ncon),
-                    nefc=int(data.nefc),
-                    actuator_force_nm=data.actuator_force.tolist(),
-                    generalized=data.qfrc_actuator.tolist(),
-                    sensors=data.sensordata.tolist(),
-                    warnings=[int(w.number) for w in data.warning],
-                )
-                for i, (motor, joint) in enumerate(zip(motors, joints, strict=True)):
-                    sensed = named_force_samples(model, data, motor, joint)
-                    require(
-                        sensed["actuator_force_nm"] == row["actuator_force_nm"][i]
-                        and sensed["joint_actuator_force_nm"] == row["generalized"][6 + i],
-                        "Declared CPU sensor channel changed",
-                    )
-                journal.write(encode(dict(update=row)) + b"\n")
-                journal.flush()
-                require(
-                    not any(row["warnings"]) and match64(row["ctrl"], response), "Unsafe CPU observation"
-                )
+            expected, receipt = accepted
+            advance(model, data, motors, joints, journal, tick, expected)
     return dict(
         engine="mujoco",
         name=packet["name"],

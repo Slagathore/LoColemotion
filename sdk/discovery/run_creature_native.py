@@ -186,7 +186,7 @@ def main():
             unchanged()
             if clock:
                 clock.mark("freshness")
-            if c.get("study") in ("selector_schedule_v1","distal_loading_v1","wider_repeat_v1","pulse_return_v1","loaded_repeat_v1","loaded_hold_v1","grounded_action_v1","knee_phase_v1"):
+            if c.get("study") in ("selector_schedule_v1","distal_loading_v1","wider_repeat_v1","pulse_return_v1","loaded_repeat_v1","loaded_hold_v1","reaction_timing_v1","loaded_reach_v1","grounded_action_v1","knee_phase_v1","knee_transfer_v1"):
                 import creature_post_worker as readers
                 receipt["post_worker"] = readers.launch(command,folder,c,core,contract_path,batch_env)
             else:

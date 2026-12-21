@@ -1,0 +1,628 @@
+{
+  "all_attempts_retained": true,
+  "arms": [
+    "release",
+    "retain_hip",
+    "retain_knee",
+    "retain_both"
+  ],
+  "basis": "Assigned delay alone and joint delay each preserved the first window on all seven primary pairs. All 28 delayed starts still lost contact before any handoff. Net body and torso impulse on the first window improved on all fourteen assigned-hold starts when the opposite side changed. No early opposite foot contact was involved. Geometric replay of both settings finds both joint motions opened every one of the 56 foot gaps. Holding either measured angle in the calculation leaves all 56 overlapping the ground. The torso motion closed the gap. Motor commands still require a prospective test.",
+  "bodies": [
+    0,
+    1,
+    3,
+    6
+  ],
+  "budget": "Pilot 17 starts, 4926 decisions and 24630 solves. Main 104 starts, 49920 decisions and 249600 solves. Use the existing CPU owner limits and full capture with single-use claims. Independent zero-world reconstruction and coverage before the full panel. No numerical tuning, longer clock, lowered threshold or repeated trial.",
+  "challenge_evaluated": false,
+  "challenge_execution_authority": false,
+  "comparison": "A two by two comparison of hip and knee target retention on the assigned side at release. The release reference is the previous keep_assigned recipe rebuilt from its original knots. The opposite side always changes at drive onset D. Through the first 12 drive decisions the assigned side requests its original windup pose. At R=D+60 solves, request the original drive pose on that side except for the named joints, which keep requesting their windup value through the rest of drive. Retain both fore and rear values on the named side. Left is assigned on positive starts and right on negative. No torque, position servo, phase duration or clock changes. Never freeze a simulated coordinate.",
+  "component": "662993b3418ab483b478ff69b905ac231d1a5ae5ddfec8cae8ce52b055265725",
+  "controls": [
+    "zero_velocity_brake",
+    "side_timed",
+    "response_unchanged",
+    "inward",
+    "incumbent"
+  ],
+  "decision": "Evaluate all twelve directions. Require all primary sign pairs delivered, all fresh anchors and matched programs clean of crossings and nonconvergence, no terminal or earlier peak loss, at least two distinct body gains for continuous rotation and no lost primary rotation pair. For combined priority require the same body gains on joint progress with no lost support or joint pair. Attribute an effect to hip or knee retention only if both matched settings of the other factor agree. A contrast against the fresh release reference alone is insufficient for that attribution. Keep the eighth control in the safety audit. Never pool repeats or signs.",
+  "decision_hz": 120,
+  "delay_decisions": 12,
+  "delivery": "Check normalized targets against all four declared profiles. Every pair shares the original prepared prefix up to R and can first differ only on released hip and or knee motors of the assigned side. At the first command change require the same prepared state and no earlier force, contact or motion change. Require a delivered change on each manipulated channel within the second window. Retain late, early and absent delivery separately and withhold the affected comparison.",
+  "equivalence_authority": false,
+  "hold_samples": 60,
+  "ledger_scope": {
+    "authority_mode": "development_discovery",
+    "engine_scope": "mujoco_cpu",
+    "question_class": "finite decision",
+    "subsystem": "discovery"
+  },
+  "main_controller_rows": 49920,
+  "main_native_solves": 249600,
+  "main_worlds": 104,
+  "order": "Five anchor pairs per body plus four matched arm pairs per program. Rotate the arm order by program index modulo four. Positive then negative with independent fresh setup. No concurrent physical work.",
+  "parents": [
+    [
+      "sdk2-support-release-analysis-plan-verification-34bf75a7fc164b23a7bf0f254a58570e",
+      "97665c8d40cfbcb8846ab9fe1c6ff7a0cb43c767272c29d3b355f3222d6f774f"
+    ],
+    [
+      "sdk2-support-window-a-analysis-verification-b5dc398dd2c14d0cb3cc6a951ee25af5",
+      "9a8081c86208ab8a7093f94c9419a49a7338de695136d19d22e666d039f18053"
+    ],
+    [
+      "sdk2-support-window-b-analysis-verification-64057ce5ec764ea8ac226c7d62974b5a",
+      "8796a2c06e70615949e9a2e2eda2492e8129da66034269a08883208301d9c4da"
+    ],
+    [
+      "sdk2-support-paired-delivery-verification-3a284ecb250244e09a5443091c6faf4b",
+      "b2af260b35ef2a6f39062d60bb30d4eb72f3cbd39af923c9cbebce2521e9a0cb"
+    ],
+    [
+      "sdk2-support-geometry-plan-verification-b9d1a3565e8242e7804c1e96f757a521",
+      "ef0baa233cb46184b39b3fb4cad3ae1dbf5f1ce65d98e0425c17e356dea1cb74"
+    ],
+    [
+      "sdk2-support-geometry-a-analysis-verification-9e8ab34e42a340389144a6f583bc6c3f",
+      "4b4c8faeb62080942bdc93e5b8d12e891ca47afca982dc09d781f72d0afa3d69"
+    ],
+    [
+      "sdk2-support-geometry-b-analysis-verification-69192cbcb47c4808bc4c2e09dc4bf47a",
+      "98f8d2b9e322d98ab9b69b191361a24bb38a92fb1c012990c5916162020a0b7e"
+    ],
+    [
+      "sdk2-support-geometry-agreement-verification-8d1ffebc3b8a4e63835e648a850e0f9a",
+      "f012f92d6470a3e477b8eca47fad5f109361238d4f99eb51d24af47a468ce919"
+    ],
+    [
+      "sdk2-drive-support-v1-verification-c4f7c811a78a4651b26fd8dd5abc4b23",
+      "3de04879839b563196e635deca8c69b8cf1a969a40b6bcbfbb5b32c887dd372a"
+    ]
+  ],
+  "physical_acceptance_authority": false,
+  "population": "Take the same seven primary programs on four development bodies plus the existing catch-phase program. Use both signs, no new geometry or private draws. Body 2 is the pilot only. Keep the nominal seed for exact input matching, fresh claims for every start and no cached worlds. Keep the same XML, solver, controls and 480 decisions. Every comparison uses only new starts.",
+  "primary": "On each sign require both assigned feet loaded on the solve before D and before R. Require at least one of them positively loaded and signed rotation sign*(w*x+y*z)>0 and acos of the negated up projection in degrees at least degrees(.05)+5 on every solve D through R+59 inclusive. Require both signs for the program. Preserve all failures in both component windows. Score rotation and support separately and jointly. No late reacquisition can cover a gap.",
+  "qualification_authority": false,
+  "question": "Which change to the assigned drive pose opens the feet? Does requesting the earlier hip or knee target maintain support and directed rotation through the second 60 solves, through drive and into catch?",
+  "reader_plan": "Carry the two-part CPU replay forward only under the complete pilot comparison. One operation owner, no concurrent worlds. Split only disjoint replay inputs. Demand exact serial and combined reports on the pilot and complete numerical reconstruction on both roles. Keep the 3,600-second maximum for both native worker and all post-worker replay. Measure owner and additional independent wall time separately.",
+  "release_authority": false,
+  "route": "Use 17 new starts on the original pilot body, full five anchor paths, upright and near-limit controller coverage, both signs of each arm and a separate exact repeat pair of hip retention. Require all four target paths, unchanged prefix, actual delivered changes, both replay partitions and exact agreement with the serial reader before main. Keep the short fixtures at 18 decisions and the ten inverted starts at 480. Stop on any incomplete, stale or ineligible pilot. No scored pilot.",
+  "route_body": 2,
+  "route_controller_rows": 4926,
+  "route_native_solves": 24630,
+  "route_seed": 1061228,
+  "route_worlds": 17,
+  "schema_version": "locolemotion_cpu_assigned_joint_drive_design_v1",
+  "scientific": "A scientific peak lead requires a clean pair on both signs at least five degrees better than every fresh anchor and every alternative target arm for that same program. Keep every clean pair meeting the earlier five-degree criterion against a matched opposite arm plus all five references visible and require fresh confirmation even if another arm ties or another program regresses. Preserve any terminal pair under the original upright, height, support, slow, torso-clear, joint and terminal 300-solve conditions. No physical or adoption credit from a short result. All useful leads require distinct fresh disturbed twelve-second confirmation before progressing.",
+  "secondary": "Keep the original first window and second window, through-release and through-catch windows, peak, motor, transfer, loss and release events. Record the actual first catch. Report retention to R+59 and through the entire drive as separate outcomes. Changed measured pose gates may change transition times inside the original bounds. Treat any effect that disappears before catch as transient. If a foot unloads, resolve the first actual actuator and clearance divergence before further experiments.",
+  "signs": [
+    1,
+    -1
+  ],
+  "solver_hz": 600,
+  "solver_steps": 0,
+  "source": "a211bc5289a22e343af806997619fd813ea08810",
+  "steps": 480,
+  "stop": "If a peak lead or terminal pair appears, retain every lead and require a fresh disturbed 12-second confirmation with fresh references before advancement. A temporal effect alone requires diagnosis of the first failed handoff, no progression to a recovery claim. If the commanded joints preserve contact without sustained rotation isolate torso resistance and lateral leverage. If they still open, reconstruct the first change of actual angle and impulse against the release reference. On any source, schedule, safety or replay discrepancy preserve all records and stop dependent work.",
+  "training_data_authority": false,
+  "veto": "Reconstruct all paired signs and all joint-limit crossings, model failures, terminal starts and losses. For each directed alternative require an actual delivered change on both signs for every primary program. Keep all gains and losses relative to every arm and all five anchors. A torso or foot impulse is a diagnostic, never a substitute for recovery.",
+  "world_build_count": 0,
+  "programs": [
+    {
+      "body": 0,
+      "program": "e726c4743d020a53fa863de17dbff646b93ee8aac8817de6b4462c4e550fbf52",
+      "phase": "drive",
+      "knots": [
+        [
+          0.9,
+          0.869548928,
+          -0.071127576,
+          -0.09,
+          84
+        ],
+        [
+          -0.06,
+          0.15,
+          0.77777927,
+          0.64,
+          80
+        ],
+        [
+          0.05005669,
+          -0.1,
+          0.864982751,
+          0.264614429,
+          78
+        ],
+        [
+          0.749631593,
+          0.153883971,
+          0.852000864,
+          -0.09,
+          55
+        ]
+      ],
+      "members": [
+        {
+          "path": "episodes/points_0_fixed_0_2_p_inverted/role.json",
+          "sha256": "de48e1a536eec9cd7c057cf24cbd7443d8e1ec7a905e88f31d38f0549d4a6fbd",
+          "byte_length": 2221
+        },
+        {
+          "path": "episodes/points_0_fixed_0_2_n_inverted/role.json",
+          "sha256": "253be4d3135fd71b9b06b0845748dfc47199f0263a33c251109c0203511ea792",
+          "byte_length": 2221
+        },
+        {
+          "path": "episodes/points_0_teacher_0_2_p_inverted/role.json",
+          "sha256": "0e3d06d41366472f9b84cb82ea6362c092b48bf2b8d482d5ec3371296a2ad774",
+          "byte_length": 2225
+        },
+        {
+          "path": "episodes/points_0_teacher_0_2_n_inverted/role.json",
+          "sha256": "d9068d7c9c7d9196f087fbc189954972845a7a3c6b1659b7c8555ca914c956ea",
+          "byte_length": 2225
+        },
+        {
+          "path": "episodes/points_0_teacher_1_0_p_inverted/role.json",
+          "sha256": "7e45561d67cc46adf01812357150de7a6da27333152e4ab5df8e706f2d274511",
+          "byte_length": 2225
+        },
+        {
+          "path": "episodes/points_0_teacher_1_0_n_inverted/role.json",
+          "sha256": "fbae14c26a407718bca1185cfc909d8a51911d2a2db075756a74637630dee1ed",
+          "byte_length": 2225
+        }
+      ]
+    },
+    {
+      "body": 1,
+      "program": "0dda5382a4f16a02e1721140ff795542e948e1e88c487744a0a4ada7877270fd",
+      "phase": "drive",
+      "knots": [
+        [
+          0.9,
+          0.9,
+          -0.003508273,
+          0.139050371,
+          88
+        ],
+        [
+          0.140769911,
+          0.01819341,
+          0.742467336,
+          0.64,
+          80
+        ],
+        [
+          0.17,
+          0.14,
+          0.855428539,
+          0.28,
+          66
+        ],
+        [
+          0.61,
+          0.16,
+          0.62,
+          0.043847417,
+          63
+        ]
+      ],
+      "members": [
+        {
+          "path": "episodes/points_1_teacher_1_2_p_inverted/role.json",
+          "sha256": "e885383c7d709acd6f5b1dd2ad1b7ac70ef88639eb97427a90b5a57e74602781",
+          "byte_length": 2104
+        },
+        {
+          "path": "episodes/points_1_teacher_1_2_n_inverted/role.json",
+          "sha256": "43d9e71213b1d1a3349201589b9d4e0b3f8012709a99d49ca3a7f30e2c16733e",
+          "byte_length": 2104
+        }
+      ]
+    },
+    {
+      "body": 1,
+      "program": "e57a92a9bfa6034fc1a7f8254a1988b8b86b87434f5e26297f4b392f4d0f8d0f",
+      "phase": "drive",
+      "knots": [
+        [
+          0.9,
+          0.9,
+          0.065955375,
+          0.024359035,
+          96
+        ],
+        [
+          0.020769911,
+          -0.037412196,
+          0.726682337,
+          0.64,
+          84
+        ],
+        [
+          0.17,
+          0.14,
+          0.876450609,
+          0.28,
+          74
+        ],
+        [
+          0.61,
+          0.16,
+          0.639343769,
+          -0.076152583,
+          62
+        ]
+      ],
+      "members": [
+        {
+          "path": "episodes/points_1_fixed_1_2_p_inverted/role.json",
+          "sha256": "e14274bc0521a32c11562bafcbcff19a3a8828df08397690008d2e9921dae3df",
+          "byte_length": 2125
+        },
+        {
+          "path": "episodes/points_1_fixed_1_2_n_inverted/role.json",
+          "sha256": "6e45e20580ff585fe31acaae3b2e538e5b8145fc171c8ddf7c1c4682d6f770c9",
+          "byte_length": 2125
+        }
+      ]
+    },
+    {
+      "body": 3,
+      "program": "94c5eba2ffe622125612041affd72e95ee773c748670886dd02c3fb96b776c65",
+      "phase": "drive",
+      "knots": [
+        [
+          0.9,
+          0.9,
+          -0.007729663,
+          0.15,
+          100
+        ],
+        [
+          0.146928212,
+          -0.09,
+          0.86,
+          0.783403136,
+          79
+        ],
+        [
+          0.068045564,
+          -0.042377587,
+          0.9,
+          0.243788828,
+          72
+        ],
+        [
+          0.73749369,
+          -0.043881689,
+          0.655028017,
+          -0.070075455,
+          54
+        ]
+      ],
+      "members": [
+        {
+          "path": "episodes/points_3_fixed_0_1_p_inverted/role.json",
+          "sha256": "e54962e1b258bf989be90ab82099a77959808aa8c695e0642e30a0f67a231a7b",
+          "byte_length": 2166
+        },
+        {
+          "path": "episodes/points_3_fixed_0_1_n_inverted/role.json",
+          "sha256": "1aa74d3ec4916693386675509ae6fd1bff2e9a6ba692096de15272ee862a5cd9",
+          "byte_length": 2166
+        },
+        {
+          "path": "episodes/points_3_teacher_0_1_p_inverted/role.json",
+          "sha256": "69b374d5fc9b0c509895399ee8d6ca741ef5bdf1929704f8e340f3ce0389960e",
+          "byte_length": 2170
+        },
+        {
+          "path": "episodes/points_3_teacher_0_1_n_inverted/role.json",
+          "sha256": "37344fcca950ae75d170e10ffa515504409236c25f00c1c182758317b6cb77e5",
+          "byte_length": 2170
+        },
+        {
+          "path": "episodes/points_3_teacher_1_0_p_inverted/role.json",
+          "sha256": "db3400b79983c2670d8238920ca8f6af976508606bed1f87b2987815158142cf",
+          "byte_length": 2170
+        },
+        {
+          "path": "episodes/points_3_teacher_1_0_n_inverted/role.json",
+          "sha256": "05ec2301a586c98d4d7a7e1d81ca877f91bc6f006f1accd1725316029c98cf15",
+          "byte_length": 2170
+        }
+      ]
+    },
+    {
+      "body": 6,
+      "program": "2ed96ebf7c8910544fd5ea5b28db740ee36ece869e990fb5595b9ba136b7b85a",
+      "phase": "drive",
+      "knots": [
+        [
+          0.9,
+          0.87125344,
+          -0.082791267,
+          0.082754127,
+          84
+        ],
+        [
+          0.043114145,
+          0.055428719,
+          0.621721989,
+          0.671064472,
+          69
+        ],
+        [
+          -0.07,
+          0.076058415,
+          0.826082189,
+          0.276682663,
+          71
+        ],
+        [
+          0.61,
+          -0.08,
+          0.86,
+          0.15,
+          48
+        ]
+      ],
+      "members": [
+        {
+          "path": "episodes/points_6_fixed_1_2_p_inverted/role.json",
+          "sha256": "826e68bf09557bca8dba301f82863e8075616d04966e94454ff45ff3c6b69d83",
+          "byte_length": 2250
+        },
+        {
+          "path": "episodes/points_6_fixed_1_2_n_inverted/role.json",
+          "sha256": "22d792dd696f35a875a5004a1c4bfa51f4d027acc8f5d0428cd2dc9d23e8daaf",
+          "byte_length": 2250
+        }
+      ]
+    },
+    {
+      "body": 6,
+      "program": "552b8611d384c2d4da7fb3ade3c611470fc231d447848720c8482381ae648dae",
+      "phase": "drive",
+      "knots": [
+        [
+          0.9,
+          0.877376718,
+          0.14,
+          0.116776943,
+          100
+        ],
+        [
+          0.18,
+          0.15,
+          0.688488149,
+          0.64,
+          69
+        ],
+        [
+          0.17,
+          -0.1,
+          0.9,
+          0.215567999,
+          63
+        ],
+        [
+          0.835571908,
+          0.035033094,
+          0.734640975,
+          0.038357159,
+          47
+        ]
+      ],
+      "members": [
+        {
+          "path": "episodes/points_6_fixed_0_1_p_inverted/role.json",
+          "sha256": "a45e1e9ee464fda61656a7afb9d099d25bbd87ac4579f148b4cd4ede6c16d432",
+          "byte_length": 2205
+        },
+        {
+          "path": "episodes/points_6_fixed_0_1_n_inverted/role.json",
+          "sha256": "9bdcaa682954566e13225b07b4bced150d09445c8952a58b06206bd80422c9db",
+          "byte_length": 2205
+        },
+        {
+          "path": "episodes/points_6_teacher_0_1_p_inverted/role.json",
+          "sha256": "2e0edbad0de9b213d5f01dbbd41ea8b66865ae38f4e2e5b63fc3191206623db3",
+          "byte_length": 2209
+        },
+        {
+          "path": "episodes/points_6_teacher_0_1_n_inverted/role.json",
+          "sha256": "8eb706956d23348fe2507296e98fd9786992e23ebbe7c96d69c6f6de957dcece",
+          "byte_length": 2209
+        },
+        {
+          "path": "episodes/points_6_teacher_1_0_p_inverted/role.json",
+          "sha256": "c82f74ad90e1994287f70c1697b8ceaad7e95245078c585e806cec9ddf0705cb",
+          "byte_length": 2209
+        },
+        {
+          "path": "episodes/points_6_teacher_1_0_n_inverted/role.json",
+          "sha256": "8c63145754e8aa5e773df3aefc8701ff0c5c5e45aa2dc1f35e700c4a3c980419",
+          "byte_length": 2209
+        }
+      ]
+    },
+    {
+      "body": 6,
+      "program": "7fe8c89a6418ff22aa6b2bca8a9de4df7e7a402a5c1043c751c93cf9493fbb67",
+      "phase": "drive",
+      "knots": [
+        [
+          0.9,
+          0.9,
+          0.037208733,
+          0.15,
+          92
+        ],
+        [
+          0.163114145,
+          0.15,
+          0.62,
+          0.64,
+          68
+        ],
+        [
+          0.020455779,
+          -0.043941585,
+          0.856082189,
+          0.28,
+          64
+        ],
+        [
+          0.61,
+          -0.08,
+          0.86,
+          0.15,
+          47
+        ]
+      ],
+      "members": [
+        {
+          "path": "episodes/points_6_teacher_1_2_p_inverted/role.json",
+          "sha256": "c829877eec8be594b0ced412b4d3be6b44aa3e770936f9e6f42ab3e2c7a7784f",
+          "byte_length": 2148
+        },
+        {
+          "path": "episodes/points_6_teacher_1_2_n_inverted/role.json",
+          "sha256": "e33746322e1da8cd35f427662d2cda5fbc4e9dfef05ff32ced97baeca2d5b5a7",
+          "byte_length": 2148
+        }
+      ]
+    },
+    {
+      "body": 6,
+      "program": "937e90d962a44bd2ea9d2320c4852e2dad2d6fdb70ceb8082265b0c6b0467aa3",
+      "phase": "catch",
+      "knots": [
+        [
+          0.72,
+          0.70874656,
+          0.122791267,
+          -0.022754127,
+          100
+        ],
+        [
+          0.076885855,
+          0.004571281,
+          0.858278011,
+          0.848935528,
+          83
+        ],
+        [
+          0.17,
+          -0.036058415,
+          0.9,
+          0.043317337,
+          69
+        ],
+        [
+          0.85,
+          0.16,
+          0.62,
+          -0.09,
+          62
+        ]
+      ],
+      "members": [
+        {
+          "path": "episodes/points_6_fixed_1_1_p_inverted/role.json",
+          "sha256": "7d0a0dcfb30d75b27ff5feafb0457fa0f3962e0ef18bdccff34e74e654923d8f",
+          "byte_length": 2231
+        },
+        {
+          "path": "episodes/points_6_fixed_1_1_n_inverted/role.json",
+          "sha256": "021cdecf2f73444a310d024b527d38cc7aca42c197147d35930468af71f84f04",
+          "byte_length": 2231
+        }
+      ]
+    }
+  ],
+  "input_digests": {
+    "main": "171168322f95c05fdc5a59210a6e058e19eb0e0ca1d1526dc3546ac904ad7a57",
+    "route": "edeaa3d857b152e51ea95d6b256a6bd81161f50587dc1abd586ba84d906d64b0"
+  },
+  "antecedents": [
+    {
+      "path": "sdk/discovery/creature_drive_support_design_v1.json",
+      "sha256": "db3a24f69ae72cdc07da23651be4f7dc520a97ba62a20fe1883d9dbe390d74ff",
+      "byte_length": 35216
+    },
+    {
+      "path": "sdk/discovery/creature_comparison_component_v10.json",
+      "sha256": "662993b3418ab483b478ff69b905ac231d1a5ae5ddfec8cae8ce52b055265725",
+      "byte_length": 422213
+    },
+    {
+      "path": "sdk/discovery/creature_drive_support_result_v1.json",
+      "sha256": "313590241024b95b54100c8a44cce8842973bed5f34ceb41cba2d71451d569ac",
+      "byte_length": 830713
+    },
+    {
+      "path": "sdk/discovery/creature_drive_support_exit_result_v1.json",
+      "sha256": "dbfb98dd14a4f9654b584589de35b2b9cd96f0e4888336a0fd4c255d50a2b902",
+      "byte_length": 44553
+    }
+  ],
+  "declaration": {
+    "archive_relative_path": "sdk2-assigned-transition-proposal-verification-a5441ca4cea0403a8513b65262ca6f30",
+    "receipt": {
+      "path": "receipt.json",
+      "sha256": "8d4f5b2e11a08f7ede05abb0e6fb0c5b57b5799263df02ec4e3b58a002af62d1",
+      "byte_length": 2343
+    },
+    "ok": true,
+    "invocation": {
+      "byte_length": 22240,
+      "path": "invocation.json",
+      "sha256": "9feba8e70afd5f04e486617662faa6815c75757a643754932d48f3c2839b28cf"
+    },
+    "stdout": {
+      "byte_length": 9703,
+      "path": "stdout.log",
+      "sha256": "a20c13ee6b0e7f2e4d3a2dd365b71d5032b70ac2c2ea30811218f5f7c4ecca98"
+    },
+    "stderr": {
+      "byte_length": 0,
+      "path": "stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "wall_s": 0.4210668000014266,
+    "exit_code": 0,
+    "source_commit": "a211bc5289a22e343af806997619fd813ea08810"
+  },
+  "prospective_checks": {
+    "archive_relative_path": "sdk2-drive-release-programs-verification-2741a3c2ac344f4190db9299fe2fdf85",
+    "receipt": {
+      "path": "receipt.json",
+      "sha256": "73fdb14fe3c4ad4fe97df6ecdffbfddf83ad7e15aeb1d2d643aded6894fb47ea",
+      "byte_length": 1433
+    },
+    "ok": true,
+    "invocation": {
+      "byte_length": 55085,
+      "path": "invocation.json",
+      "sha256": "9d4b0c044582b71642dad140482980fe7c0c4a0e37ab31331857510d6e943b54"
+    },
+    "stdout": {
+      "byte_length": 1423,
+      "path": "stdout.log",
+      "sha256": "d4ab6b2c38ec8d43d288f0461aa7ea1be11140805b26396cf60c3f30518576a7"
+    },
+    "stderr": {
+      "byte_length": 0,
+      "path": "stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "wall_s": 7.719509400005336,
+    "exit_code": 0,
+    "source_commit": "a211bc5289a22e343af806997619fd813ea08810"
+  }
+}

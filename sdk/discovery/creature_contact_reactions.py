@@ -22,6 +22,16 @@ FIELDS = ("contact.dim", "contact.friction", "contact.efc_address", "efc.force",
 
 
 def enabled(c):
+    if c.get("study") == "knee_transfer_v1":
+        import creature_knee_transfer
+        return creature_knee_transfer.validates_capture(c)
+    require("knee_transfer" not in c and "knee_reactions" not in c, "Unbound walking reaction capture")
+    if c.get("study")=="loaded_reach_v1":
+        import creature_loaded_reach
+        return creature_loaded_reach.validates_capture(c)
+    if c.get("study")=="reaction_timing_v1":
+        import creature_reaction_timing
+        return creature_reaction_timing.validates_capture(c)
     if c.get("study")=="loaded_hold_v1":
         import creature_loaded_hold
         return creature_loaded_hold.validates_capture(c)
@@ -136,6 +146,10 @@ def project(snapshot, native, binding, cone):
 
 
 def verify(row, native, binding, cone, geom_names):
+    return _verify(row, native, binding, cone, geom_names, np.cross)
+
+
+def _verify(row, native, binding, cone, geom_names, cross):
     require(set(row) == {"schema_version", "cell", "step", "time_s", "binding", "sampling_stage",
             "cone", "constraint_force", "generalized_constraint_force", "center_of_mass", "contacts"}
             and row["schema_version"] == SCHEMA and row["binding"] == binding
@@ -170,9 +184,9 @@ def verify(row, native, binding, cone, geom_names):
         geom = contact["geom"][1] if sign > 0 else contact["geom"][0]
         force, torque = sign*world[:3], sign*world[3:]
         point = array(contact["position_m"], (3,))
-        about_root = np.cross(point-qpos[:3], force)+torque
+        about_root = cross(point-qpos[:3], force)+torque
         force_by_geom[geom] += force
-        moment_by_geom[geom] += np.cross(point-center, force)+torque
+        moment_by_geom[geom] += cross(point-center, force)+torque
         total_force += force
         root_moment += about_root
         force_scale += np.linalg.norm(force, ord=1)
@@ -194,6 +208,9 @@ def verify(row, native, binding, cone, geom_names):
 
 
 class Reader:
+    # All ordinary readers, including the independent audit, keep the reference math.
+    validate = staticmethod(verify)
+
     def __init__(self, c, creatures, cones):
         require(enabled(c) and len(creatures) == len(cones), "Contact reaction reader declaration")
         self.c, self.creatures, self.cones = c, creatures, cones
@@ -206,7 +223,7 @@ class Reader:
     def consume(self, row, native):
         cell = native["cell"];target = self.rows[cell]
         require(native["step"] == target["samples"]+1, "Contact reaction sample order")
-        actual = verify(row, native, self.creatures[cell]["binding"], self.cones[cell],
+        actual = self.validate(row, native, self.creatures[cell]["binding"], self.cones[cell],
                         self.creatures[cell]["spec"]["geom_names"])
         target["samples"] += 1
         for key, field in (("force_impulse_by_geom_ns", "force_by_geom"),

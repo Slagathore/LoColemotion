@@ -316,7 +316,7 @@ def run_once(physical, route, review):
         folder.mkdir()
         print(folder, flush=True)
         record = dict(
-            schema_version="locolemotion_feedback_attempt_v3",
+            schema_version="locolemotion_feedback_attempt_v4",
             archive_relative_path=identity,
             ledger_scope=plan["ledger_scope"],
             source_commit=commit,

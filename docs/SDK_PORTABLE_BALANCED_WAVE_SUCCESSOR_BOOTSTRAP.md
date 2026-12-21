@@ -301,6 +301,23 @@ stopped before scoring. Two hosts checked setup speed after it changed.
 The cause of one request read failure remains unknown. Do not count
 an unstarted or invalid case as a walking loss.
 
+The [eleventh component](../sdk/discovery/creature_comparison_component_v11.json)
+follows [assigned-side retention](../sdk/discovery/creature_drive_support_result_v1.json)
+and [full loading trials](../sdk/discovery/creature_loaded_hold_native_result_v1.json).
+Rotation and contact lasted through sixty solves in seven paired
+programs but failed after release. Neither primary terminal contrast
+confirmed. Two lower-angle joint crossings and the prior 2.10 rad
+standing losses remain vetoes. Check brief braking against delayed
+extension as a new prepared comparison at 1.45 rad. Test the
+unprepared approach independently.
+
+[Rear knee timing](../sdk/discovery/creature_knee_phase_native_result_v1.json)
+added no walking pair. Measure actual foot loads. The [third host pilot](../sdk/discovery/creature_feedback_result_v3.json)
+stopped on a verifier error after one CPU solve. Require fresh pilot
+delivery before scoring full starts. [Restart trials](../sdk/discovery/creature_context_restart_result_v1.json)
+support refusing uncertain restores in isolation on saved inputs.
+Automatic resume, learning and product transfer remain open.
+
 The [tenth component](../sdk/discovery/creature_comparison_component_v10.json)
 follows the [drive timing result](../sdk/discovery/creature_drive_delay_result_v1.json)
 and [onset comparison](../sdk/discovery/creature_drive_onset_result_v1.json).

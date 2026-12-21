@@ -50,6 +50,12 @@ def distal_settings(ghost):
 
 
 def check_contract(c):
+    if c.get("study")=="loaded_reach_v1":
+        from creature_loaded_reach import check_schedule
+        return check_schedule(c)
+    if c.get("study")=="reaction_timing_v1":
+        from creature_reaction_timing import check_schedule
+        return check_schedule(c)
     if c.get("study")=="loaded_hold_v1":
         from creature_loaded_hold import check_schedule
         return check_schedule(c)
@@ -58,6 +64,9 @@ def check_contract(c):
         return check_schedule(c)
     if c.get("study")=="knee_phase_v1":
         from creature_knee_phase import check_schedule
+        return check_schedule(c)
+    if c.get("study")=="knee_transfer_v1":
+        from creature_knee_transfer import check_schedule
         return check_schedule(c)
     if c.get("study")=="grounded_action_v1":
         from creature_grounded_action import check_schedule
@@ -255,6 +264,12 @@ def validate_route(folder, receipt):
     c = receipt["contract"]
     root = Path(folder).resolve(strict=True)
     route = ROUTE
+    if c.get("study")=="loaded_reach_v1":
+        from creature_loaded_reach import ROUTE as reach_route
+        route=Path(reach_route).stem
+    if c.get("study")=="reaction_timing_v1":
+        from creature_reaction_timing import ROUTE as moment_route
+        route=Path(moment_route).stem
     if c.get("study")=="loaded_hold_v1":
         from creature_loaded_hold import ROUTE as hold_route
         route=Path(hold_route).stem
@@ -267,6 +282,9 @@ def validate_route(folder, receipt):
     if c.get("study")=="knee_phase_v1":
         from creature_knee_phase import ROUTE as knee
         route=Path(knee).stem
+    if c.get("study")=="knee_transfer_v1":
+        from creature_knee_transfer import ROUTE as transfer
+        route=Path(transfer).stem
     if c.get("study")=="grounded_action_v1":
         from creature_grounded_action import ROUTE as grounded
         route=Path(grounded).stem

@@ -13,14 +13,15 @@ from creature_command_contract import projection as projection, inherited, sha_b
 from creature_command_sources import checked, verification
 from run_creature_host_caps import ROOT, D, ARCHIVE, sha, git, load
 
-PLAN = D / "creature_feedback_v3.json"
-COMPONENT = D / "creature_comparison_component_v10.json"
+PLAN = D / "creature_feedback_v4.json"
+COMPONENT = D / "creature_comparison_component_v11.json"
 PROBE = "sdk/discovery/creature_feedback.gd"
 GATES = parent.GATES + [
     ("controller", "test_creature_batch", 14),
     ("dispatch", "test_creature_host_targets", 15),
     ("feedback", "test_creature_feedback", 57),
     ("feedback-protocol", "test_creature_feedback_protocol", 16),
+    ("feedback-cpu", "test_creature_feedback_cpu", 14),
 ]
 CHECKS = dict(mujoco=20, rapier_parry=44, godot_jolt=39)
 HOSTS = list(CHECKS)
@@ -41,15 +42,22 @@ SELECTION = dict(
 
 def validate_plan(plan):
     require(
-        plan["id"] == "sdk2-feedback-walk-v3"
-        and plan["schema_version"] == "locolemotion_feedback_walk_v3"
+        plan["id"] == "sdk2-feedback-walk-v4"
+        and plan["schema_version"] == "locolemotion_feedback_walk_v4"
+        and plan["cpu_interval"]["policy"] == "accepted_targets_and_digest_v1"
+        and plan["cpu_interval"]["fixture"] == {
+            "motion-mujoco_0_baseline.json": "2a8b18b4ff789bce23893f4fb580f62314cfe3e913a2dc42624ad332558654ba",
+            "motion-mujoco_0_baseline/ask_0000.json": "f8c75c8dd576620503b8fa0e5b7144afe4967afa7f741eb2a7975550b9041b1e",
+            "motion-mujoco_0_baseline/reply_0000.json": "23674b55c33c8f2b54181f3a3c6522e76738e4418cc80ce8ac6859518af811c2",
+            "motion-mujoco_0_baseline/samples.jsonl": "1b0de8f8c5c3e78660c9dae82a672a43a857679a96779273b42307bde10d6fbe",
+        }
         and plan["force_policy"] == "inward_both_products_v1"
         and plan["reply_policy"] == "complete_count_consumption_digest_v1"
         and plan["transport_plan"]["fixture"] == {
             "ask_0692.json": "437adc38708c0f30694df71dd6a364fc88dcc211279c2468b63d449fc2f1505d",
             "reply_0692.json": "0f2e3e7affae420e672b8ee5bf045c6ddda9e88768fc90b0f8b768956818c185",
         }
-        and plan["route"] == "sdk2-feedback-walk-route-v3"
+        and plan["route"] == "sdk2-feedback-walk-route-v4"
         and plan["hosts"] == HOSTS
         and plan["bodies"] == [0, 2]
         and plan["body_names"] == NAMES
@@ -98,11 +106,30 @@ def keys():
 
 def fresh_packets(plan, commit, route, attempt):
     validate_plan(plan)
+    interrupted = load(checked(ROOT, plan["cpu_interruption"]))
+    v3 = load(checked(ROOT, interrupted["plan"]))
+    require(
+        interrupted["source_commit"] == plan["source_parent_commit"]
+        and interrupted["status"] == "route_interrupted_cpu_pair_check_after_one_solve"
+        and interrupted["counts"] == dict(observed=8, invalid=1, not_started=3)
+        and interrupted["next"] == plan["id"] and not interrupted["main_started"]
+        and interrupted["failure"]["classification"] == "wrapper_only"
+        and v3["id"] == "sdk2-feedback-walk-v3"
+        and v3["route"] == "sdk2-feedback-walk-route-v3"
+        and all(v3[k] == plan[k] for k in (
+            "controller_sha256", "force_policy", "reply_policy", "interruption", "force_result",
+            "delivery_commit", "transport_plan", "seed", "screen", "eligibility", "profiles",
+            "route_steps", "steps", "measurement", "coverage", "controller", "stop", "budget"
+        ))
+        and sha(D / "creature_feedback_cpu.py") == plan["cpu_interval"]["cpu_sha256"]
+        and sha(D / "test_creature_feedback_cpu.py") == plan["cpu_interval"]["tests_sha256"],
+        "Changed feedback interruption or delivery surface",
+    )
     stopped = load(checked(ROOT, plan["interruption"]))
     prior = load(checked(ROOT, stopped["plan"]))
     projection_result = load(checked(ROOT, plan["force_result"]))
     require(
-        stopped["source_commit"] == plan["source_parent_commit"]
+        stopped["source_commit"] == v3["source_parent_commit"]
         and stopped["status"] == "full_feedback_interrupted_one_observed_three_invalid_eight_unstarted"
         and stopped["scores"]["counts"]["replies"] == 5013
         and projection_result["source_commit"] == stopped["source_commit"]

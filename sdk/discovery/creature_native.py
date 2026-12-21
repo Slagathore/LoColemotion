@@ -218,7 +218,7 @@ def declaration(path):
     require(c["runtime"] == {"mujoco": "3.11.0", "mujoco-warp": "3.11.0", "warp-lang": "1.16.0", "numpy": "2.4.6"}
             and c["ledger_scope"] == dict(subsystem="discovery", engine_scope="mujoco_warp",
                 authority_mode="development_route_ghost" if c["mode"] == "route_ghost" else c["mode"],
-                question_class="finite decision" if confirming or ((response_confirmation.enabled(c) or selector.confirming(c) or c.get("study") in ("stand_entry_v1","prepared_repeat_v1","wider_repeat_v1","loaded_repeat_v1","loaded_hold_v1","grounded_action_v1","knee_phase_v1"))
+                question_class="finite decision" if confirming or ((response_confirmation.enabled(c) or selector.confirming(c) or c.get("study") in ("stand_entry_v1","prepared_repeat_v1","wider_repeat_v1","loaded_repeat_v1","loaded_hold_v1","reaction_timing_v1","loaded_reach_v1","grounded_action_v1","knee_phase_v1","knee_transfer_v1"))
                     and c["mode"] != "route_ghost") else "development"), "Creature runtime or ledger scope")
     require(len(c["initial_lateral_velocities_m_s"]) == len(c["cells"])
             and all(type(v) in (int, float) and math.isfinite(v) and abs(v) <= .005
@@ -241,7 +241,7 @@ def declaration(path):
 
 
 def initial_arrays(creatures, c):
-    if c.get("study") in ("stand_v1","stand_entry_v1","spread_v1","prepared_repeat_v1","wider_v1","distal_loading_v1","wider_repeat_v1","loaded_repeat_v1","loaded_hold_v1"):
+    if c.get("study") in ("stand_v1","stand_entry_v1","spread_v1","prepared_repeat_v1","wider_v1","distal_loading_v1","wider_repeat_v1","loaded_repeat_v1","loaded_hold_v1","reaction_timing_v1","loaded_reach_v1"):
         return comparison.lane(c).initial_arrays(creatures,c)
     if selector.enabled(c):return selector.initial_arrays(creatures,c)
     if restoring_search.enabled(c):return restoring_search.initial_arrays(creatures,c)
@@ -254,13 +254,13 @@ def initial_arrays(creatures, c):
 
 
 def controller_types(c):
-    if c.get("study") in ("first_stance_v1","pulse_return_v1","grounded_action_v1","knee_phase_v1"):
+    if c.get("study") in ("first_stance_v1","pulse_return_v1","grounded_action_v1","knee_phase_v1","knee_transfer_v1"):
         study=comparison.lane(c)
         return study.Batch,study.Cell
     if c.get("study") in ("gait_schedule_v1","gait_transfer_v1"):
         actions = comparison.lane(c).action
         return actions.GaitBatch,actions.GaitCell
-    if c.get("study") in ("spread_v1","prepared_repeat_v1","wider_v1","distal_loading_v1","wider_repeat_v1","loaded_repeat_v1","loaded_hold_v1"):
+    if c.get("study") in ("spread_v1","prepared_repeat_v1","wider_v1","distal_loading_v1","wider_repeat_v1","loaded_repeat_v1","loaded_hold_v1","reaction_timing_v1","loaded_reach_v1"):
         module = comparison.lane(c)
         return module.Batch,module.Cell
     if c.get("study") in ("mass_v1","mass_files_v1"):
@@ -532,7 +532,11 @@ def run_batch(folder, c, core_path, *, cache=None):
                     and not any(wd.time.numpy()), "Creature graph mutated fresh world")
             validator = StreamValidator(c, creatures, metadatas)
             cones = [int(model.opt.cone) for model in models] if reactions.enabled(c) else None
-            reaction_reader = reactions.Reader(c, creatures, cones) if reactions.enabled(c) else None
+            if c.get("study") == "reaction_timing_v1":
+                from creature_reaction_timing import WorkerReader
+                reaction_reader = WorkerReader(c, creatures, cones)
+            else:
+                reaction_reader = reactions.Reader(c, creatures, cones) if reactions.enabled(c) else None
             with ExitStack() as output:
                 if selector.timing(c):
                     import sys
@@ -646,7 +650,10 @@ def run_batch(folder, c, core_path, *, cache=None):
                     timing["outer_total_s"] = time.perf_counter() - whole
                     append("timing", timing)
             result["metrics"] = validator.finish()
-            if reaction_reader is not None:result["contact_reactions"] = reaction_reader.finish()
+            if reaction_reader is not None:
+                result["contact_reactions"] = reaction_reader.finish()
+                if c.get("study") == "reaction_timing_v1":
+                    result["reaction_timing"] = reaction_reader.account()
         require(model_snapshot(packed) == transport["packed_model"], "Native model changed during execution")
         write_new(folder / "model-after.json", model_snapshot(packed))
         result.update(ok=True, model_unchanged=True, stream_sha256={name: sha(folder / (name + ".jsonl"))
@@ -764,7 +771,7 @@ class StreamValidator:
 
 def audit(folder, c, core_path, *, synthetic=False, verified_batches=None):
     require(verified_batches is None or (not synthetic and
-            c.get("study") in ("selector_schedule_v1","distal_loading_v1","wider_repeat_v1","pulse_return_v1","loaded_repeat_v1","loaded_hold_v1","grounded_action_v1","knee_phase_v1")
+            c.get("study") in ("selector_schedule_v1","distal_loading_v1","wider_repeat_v1","pulse_return_v1","loaded_repeat_v1","loaded_hold_v1","reaction_timing_v1","loaded_reach_v1","grounded_action_v1","knee_phase_v1","knee_transfer_v1")
             and c["batch_partition"] == "body_shape" and c["post_worker"]["width"] == 2),
             "Transferred reports outside the declared replay lane")
     if c["batch_partition"] == "single":
@@ -935,6 +942,9 @@ def audit_batch(folder, c, core_path, *, synthetic=False):
                 differing_model_fields=differing, metrics=metrics, timing_seconds=timing, **{key: False for key in FLAGS})
             if reaction_reader is not None:
                 report["contact_reactions"] = reaction_reader.finish()
+                if c.get("study") == "reaction_timing_v1":
+                    from creature_reaction_timing import check_account
+                    check_account(c, result["reaction_timing"], report["contact_reactions"])
                 require(same_bits(report["contact_reactions"], result["contact_reactions"]), "Contact reaction summary differs")
             if recording["active"]:
                 report["capture"] = capture.report(result["controller_rows"], recording["full"])

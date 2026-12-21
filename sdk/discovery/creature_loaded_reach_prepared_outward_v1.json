@@ -1,0 +1,849 @@
+{
+  "schema_version": "locolemotion_creature_native_v1",
+  "campaign_id": "creature_loaded_reach_prepared_outward_v1",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "mujoco_warp",
+    "authority_mode": "development_discovery",
+    "question_class": "finite decision"
+  },
+  "mode": "development_discovery",
+  "purpose": "Does the originally secondary brief brake improve terminal standing over delayed extension at 1.45 radians in the supplied posture? Can a bounded direct position request acquire that posture from the original reference before the common release? Group prepared_outward",
+  "controller_component": {
+    "path": "sdk/discovery/creature_batch_component_v1.json",
+    "sha256": "48641c186f4e33e3386f71d24af522309d567ae2cbdd49fa30c26deb7835bdbc"
+  },
+  "core_sha256": "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99",
+  "baseline_core_sha256": "5fafe9a27578e4fbd642d7dd83599ff221853b095ab628e54a9c4f1e09d5f977",
+  "runtime": {
+    "mujoco": "3.11.0",
+    "mujoco-warp": "3.11.0",
+    "warp-lang": "1.16.0",
+    "numpy": "2.4.6"
+  },
+  "device": "cuda:0",
+  "seed": 1061339,
+  "outer_steps": 1440,
+  "internal_steps_per_outer": 5,
+  "timestep_s": 0.0016666666666666668,
+  "naconmax_per_world": 64,
+  "njmax": 128,
+  "njmax_nnz": 1792,
+  "nvmax": 14,
+  "cpu_warning_count": 7,
+  "capture_mode": "full",
+  "native_reads_reduced": true,
+  "maximum_trace_bytes_per_stream": 268435456,
+  "minimum_free_storage_bytes": 34359738368,
+  "maximum_worker_wall_seconds": 3600,
+  "maximum_reader_wall_seconds": 3600,
+  "coverage": [
+    "both signed starts",
+    "initial orientation",
+    "joint approach",
+    "prior brake and spread",
+    "reaction history",
+    "neutral deadline",
+    "independent replay"
+  ],
+  "not_covered": [
+    "chained recovery",
+    "unseen bodies",
+    "portability",
+    "continuous tilts"
+  ],
+  "physical_acceptance_authority": false,
+  "release_authority": false,
+  "equivalence_authority": false,
+  "training_data_authority": false,
+  "safety_controls": [
+    {
+      "name": "measurement",
+      "module": "test_actuation_measurement",
+      "count": 7
+    },
+    {
+      "name": "quadruped",
+      "module": "test_gpu_quadruped_probe",
+      "count": 10
+    },
+    {
+      "name": "portable",
+      "module": "test_portable_search",
+      "count": 11
+    },
+    {
+      "name": "host-batch",
+      "module": "test_portable_batch",
+      "count": 7
+    },
+    {
+      "name": "graph-execution",
+      "module": "test_gpu_batch_execution",
+      "count": 7
+    },
+    {
+      "name": "motor-task",
+      "module": "test_motor_effectiveness_task",
+      "count": 7
+    },
+    {
+      "name": "motor-route",
+      "module": "test_gpu_motor_effectiveness",
+      "count": 5
+    },
+    {
+      "name": "stage-lifecycle",
+      "module": "test_contained_stage_owner_v2",
+      "count": 17
+    },
+    {
+      "name": "containment",
+      "module": "test_contact_sequence_containment_v2",
+      "count": 1
+    },
+    {
+      "name": "provider",
+      "module": "adaptation_provider.test_conformance",
+      "count": 2
+    },
+    {
+      "name": "creature-controller",
+      "module": "test_creature_batch",
+      "count": 14
+    },
+    {
+      "name": "creature-native",
+      "module": "test_creature_native",
+      "count": 22
+    },
+    {
+      "name": "creature-readback",
+      "module": "test_creature_readback",
+      "count": 12
+    },
+    {
+      "name": "creature-righting",
+      "module": "test_creature_righting",
+      "count": 12
+    },
+    {
+      "name": "creature-contact-reactions",
+      "module": "test_creature_contact_reactions",
+      "count": 8
+    },
+    {
+      "name": "comparison",
+      "module": "test_creature_comparison",
+      "count": 11
+    },
+    {
+      "name": "stand-map",
+      "module": "test_creature_stand",
+      "count": 10
+    },
+    {
+      "name": "spread",
+      "module": "test_creature_spread",
+      "count": 17
+    },
+    {
+      "name": "synthetic-schedule",
+      "module": "test_creature_gate_schedule",
+      "count": 11
+    },
+    {
+      "name": "paired-replay",
+      "module": "test_creature_post_worker",
+      "count": 18
+    },
+    {
+      "name": "distal-loading",
+      "module": "test_creature_distal_loading",
+      "count": 20
+    },
+    {
+      "name": "capture-projection",
+      "module": "test_creature_capture_projection",
+      "count": 20
+    },
+    {
+      "name": "loaded-repeat",
+      "module": "test_creature_loaded_repeat",
+      "count": 25
+    },
+    {
+      "name": "loaded-hold",
+      "module": "test_creature_loaded_hold",
+      "count": 22
+    },
+    {
+      "name": "loaded-reach",
+      "module": "test_creature_loaded_reach",
+      "count": 34
+    }
+  ],
+  "batch_partition": "body_shape",
+  "production_entrypoints": [
+    "sdk/discovery/run_creature_native.py",
+    "sdk/discovery/creature_native.py",
+    "sdk/discovery/creature_righting.py",
+    "sdk/discovery/creature_comparison.py",
+    "sdk/discovery/creature_stand.py",
+    "sdk/discovery/creature_spread.py",
+    "sdk/discovery/creature_contact_reactions.py",
+    "sdk/discovery/creature_distal_loading.py",
+    "sdk/discovery/creature_capture_projection.py",
+    "sdk/discovery/creature_loaded_repeat.py",
+    "sdk/discovery/creature_post_worker.py",
+    "sdk/discovery/creature_loaded_hold.py",
+    "sdk/discovery/creature_loaded_reach.py"
+  ],
+  "maximum_worlds_per_batch": 4,
+  "righting_spec": {
+    "schema_version": "locolemotion_creature_righting_population_v1",
+    "descriptors": [
+      {
+        "schema_version": "sporespore_bounded_quadruped_descriptor_v1",
+        "morphology_id": "explorer_seed_6119",
+        "torso_length_scale": 0.96862467989992,
+        "torso_width_scale": 0.9000615925062592,
+        "upper_length_fraction": 0.5442827379201266,
+        "hip_span_scale": 1.0212948075778072,
+        "foot_radius_scale": 0.9138043803660675,
+        "front_limb_mass_scale": 0.9144451240111248
+      },
+      {
+        "schema_version": "sporespore_bounded_quadruped_descriptor_v1",
+        "morphology_id": "contact_envelope_corner_000",
+        "torso_length_scale": 0.9,
+        "torso_width_scale": 0.9,
+        "upper_length_fraction": 0.48,
+        "hip_span_scale": 0.9,
+        "foot_radius_scale": 0.9,
+        "front_limb_mass_scale": 0.9
+      },
+      {
+        "schema_version": "sporespore_bounded_quadruped_descriptor_v1",
+        "morphology_id": "explorer_seed_14172",
+        "torso_length_scale": 0.9939835619400218,
+        "torso_width_scale": 1.062695368743198,
+        "upper_length_fraction": 0.516529003609095,
+        "hip_span_scale": 1.0180216283812238,
+        "foot_radius_scale": 1.0284376003612852,
+        "front_limb_mass_scale": 1.0019703288334354
+      }
+    ],
+    "profiles": [
+      {
+        "half_period_steps": 120,
+        "position_gain_s_inv": 6.0,
+        "maximum_speed_rad_s": 2.5,
+        "maximum_slew_rad_s_per_step": 0.1,
+        "id": "zero_velocity_brake",
+        "mode": "zero_velocity_brake",
+        "pose_a": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pose_b": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "half_period_steps": 72,
+        "position_gain_s_inv": 6.0,
+        "maximum_speed_rad_s": 2.5,
+        "maximum_slew_rad_s_per_step": 0.1,
+        "id": "seek_prepared_once",
+        "mode": "rock",
+        "pose_a": [
+          0.0,
+          0.0,
+          0.9,
+          0.0,
+          0.0,
+          0.0,
+          -0.9,
+          0.0
+        ],
+        "pose_b": [
+          0.9,
+          0.0,
+          0.0,
+          0.0,
+          -0.9,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "half_period_steps": 72,
+        "position_gain_s_inv": 6.0,
+        "maximum_speed_rad_s": 2.5,
+        "maximum_slew_rad_s_per_step": 0.1,
+        "id": "spread_then_extend",
+        "mode": "rock",
+        "pose_a": [
+          0.75,
+          0.0,
+          0.75,
+          0.0,
+          -0.75,
+          0.0,
+          -0.75,
+          0.0
+        ],
+        "pose_b": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "half_period_steps": 12,
+        "position_gain_s_inv": 6.0,
+        "maximum_speed_rad_s": 2.5,
+        "maximum_slew_rad_s_per_step": 0.1,
+        "id": "brief_brake_then_spread",
+        "mode": "rock",
+        "pose_a": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pose_b": [
+          0.75,
+          0.0,
+          0.75,
+          0.0,
+          -0.75,
+          0.0,
+          -0.75,
+          0.0
+        ]
+      }
+    ],
+    "conditions": [
+      {
+        "id": "nominal",
+        "motor_effectiveness": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    ],
+    "starts": [
+      {
+        "id": "placed_0",
+        "roll_rad": 1.45
+      },
+      {
+        "id": "placed_1",
+        "roll_rad": -1.45
+      }
+    ]
+  },
+  "righting_selection": {
+    "minimum_upright_dot": 0.95,
+    "minimum_height_ratio": 0.75,
+    "maximum_angular_speed_rad_s": 0.5,
+    "required_terminal_dwell_steps": 300,
+    "maximum_joint_limit_violation_steps": 0,
+    "shortlist_per_body_condition": 2,
+    "minimum_mean_pose_distance": 0.15
+  },
+  "covered_code_path_risks": [
+    "start clearance",
+    "signed speed",
+    "per-cell brake",
+    "early handoff and deadline",
+    "joint and load history",
+    "post-worker replay and raw control stream",
+    "side choice",
+    "joint approach and one-way neutral handoff"
+  ],
+  "study": "loaded_reach_v1",
+  "readback": {
+    "mode": "shared_snapshot",
+    "reference_check": false
+  },
+  "predecessor": {
+    "path": "sdk/discovery/creature_loaded_hold_native_result_v1.json",
+    "sha256": "35e01717e3b392de1decb801de046530da0d4e1c12d7ca5b7d25bdd4f8dc4fae",
+    "byte_length": 1320287
+  },
+  "decision": {
+    "acquisition": "Separately compare slot 1 against zero velocity, delayed extension and brief braking on the reference. Measure maximum absolute deviation over all eight actual joints on every post-solve state until and including the earlier of 360 solves and first neutral handoff (use the same 360-solve horizon for zero brake). Log the closest error and clock, first and longest run at or below 0.05 rad, corresponding attitude, rate, support and joint margins. Five consecutive solves within the bound define a joint-posture hit for this diagnostic only. Never credit initial placement as acquisition. No roll or standing inference from the tolerance. Count early handoffs, censored and absent entries. Require a two-body all-four gain against every control, control onset first, no body loss, no start-level terminal loss and zero trial crossings to consider a separate chained acquisition. Report any terminal change without changing the primary grade.",
+    "automatic_adoption": false,
+    "basis": "The delayed prepared primary comparison lost on two new crossings at solve 668. The prepared brake control improved four to ten terminal starts and gained two complete bodies. The unprepared matches never finished standing. Retain the veto at 2.10 radians and do not extend an effect to inversion.",
+    "budget": "No execution under this design alone. Four later groups of 24 twelve-second starts, exactly 96 full trials, 138240 commands and 691200 solves. No cached baseline. Same three exposed bodies, two signs and both rates. Twelve starts per posture and policy. Keep every terminal status, path refusal and exclusion.",
+    "challenge_execution_authority": false,
+    "comparison": "Keep exact signs, rates, first delivery clocks, all signed events and previous vetoes. A hit must end no later than the last solve before the handoff is commanded. For zero brake there is no neutral handoff. Preserve trial entry times and the gap to first positive load. Assess near-inversion separately.",
+    "component": "662993b3418ab483b478ff69b905ac231d1a5ae5ddfec8cae8ce52b055265725",
+    "decision": "The sole primary terminal comparison is prepared slot 3 versus prepared slot 2. Require the full twelve-command brake and actual control delivery before any divergence on all twelve pairs in addition to the terminal rule. This prospective contrast is limited to that placement. Retain prior regressions. No arbitrary recovery or transfer claim.",
+    "equivalence_authority": false,
+    "evaluator": "Independently reconstruct all input poses, rates, decision clocks, braking, neutral handoff, position requests and signed motor delivery from raw streams. Require the paired terminal rule and complete independent recount across groups. Reconstruct all primary and acquisition outcomes with two readers. Use only causal observations for forecasts, scored on fresh runs under a separately sealed rule if available. No action based on forecasts.",
+    "full_steps": 1440,
+    "grouping": "Each batch is four contemporaneous independent starts of one body under a common pose, rate and tilt. Supply the original reference and the prepared pose on separate fresh starts. Use body as the independent unit for each comparison. Never aggregate correlated starts as independent bodies. No training, qualification, or sealed families.",
+    "ledger_scope": {
+      "authority_mode": "development_discovery",
+      "engine_scope": "mujoco_warp",
+      "question_class": "finite decision",
+      "subsystem": "discovery"
+    },
+    "loading": "Reconstruct the unchanged consecutive 30-solve interval from first positive upward foot reaction, positive integrated vertical lever and net axial impulse, no early range crossing or torso contact. Report all 56 directed comparisons of loading and standing, with delivery chronology. Early loading has no terminal credit. Preserve all early losses and the original rejection of the delayed placement result.",
+    "parents": [
+      [
+        "sdk2-prepared-hold-reduction-verification-d81a50007644472ab3311ee1666d2c35",
+        "43029b1d15802ef5717a4a56d8f889c5ea6514eec245b395c9e0cd471ff3f5ed"
+      ],
+      [
+        "sdk2-hold-post-exit-comparison-verification-986497c4686a49ac9a2d024e8269c080",
+        "54188ee0ac0b33f69b26c97ab20c1010d66ef9e4919a5eac8378c074d9ae0097"
+      ],
+      [
+        "sdk2-hold-floor-comparison-verification-39ede49830364e2093e78383d43f41f2",
+        "1649a7055fcfdd9a415b38d108c6eab6c49fe059f85ba3536243afc232d8a532"
+      ],
+      [
+        "sdk2-rear-warning-recount-verification-b9a4228395f44256bff9e7b5e50e90ef",
+        "1da3cd216d608adad19cf3b749f5f460b2b204415b147d017c11e5f1d5a846eb"
+      ],
+      [
+        "sdk2-hold-route-recount-verification-afe05af6fcc4473d847cb635d6957af7",
+        "bdaf607eb7bf45ce39cf5ada7c1c46865ef0df678fee97c115c721f80a337647"
+      ],
+      [
+        "sdk2-hold-reference_inward-recount-verification-8f1c78ea5b274739a5069f4f01605e87",
+        "bedbf3bcfd4a5a2bac563b65bf6a2295c72946700e5c0724a65060a0032a1252"
+      ],
+      [
+        "sdk2-hold-prepared_inward-recount-verification-3478543714a84bc0b0e51b2c2c38e6c6",
+        "321ae4173aa57817e7cd1b7b01ec4d659f76b69eb9e9cbd7011cad2b5fa6c001"
+      ],
+      [
+        "sdk2-hold-prepared_outward-recount-verification-e61652774aaf441bbc6cebcc22ef287a",
+        "3793d51db339408fa658f80c795fbc2db7a2cae8c303b9d5ea0117512f14d479"
+      ],
+      [
+        "sdk2-hold-reference_outward-recount-verification-0c9072f4c07f44e499038c2bf179bdc1",
+        "d3df364f373654747c57da2e609229a32533ffbd08c35043487da2958ba80751"
+      ]
+    ],
+    "physical_acceptance_authority": false,
+    "policies": "Keep the zero brake, delayed extension and brief-brake controllers unchanged. Replace the previous neutral position control with a request for the exact normalized prepared pose. Read side once from the signed initial orientation during the first decision and freeze side at commit. Target the prepared pose on every decision before 72 or the existing upright guard, then command the neutral position with no reentry. Keep gain 6, maximum speed 2.5 rad/s and slew 0.1 rad/s per decision, motor, geometry, clearance and episode limits unchanged. No state write, root action or hidden pose transition.",
+    "profiles": [
+      "zero_velocity_brake",
+      "seek_prepared_once",
+      "spread_then_extend",
+      "brief_brake_then_spread"
+    ],
+    "question": "Does the originally secondary brief brake improve terminal standing over delayed extension at 1.45 radians in the supplied posture? Can a bounded direct position request acquire that posture from the original reference before the common release?",
+    "release_authority": false,
+    "route": "Eight new starts in two batches for one development body. Positive reference inward and negative prepared outward. Exercise fresh pose and rate, both side choices, motor bounds, deadline, brake, prepared request, force and trace streams, serialized and two-part replay. Require the independent pilot receipt, safety checks and verified cleanup before any main group. Stop a dependent group on failed gate, invalid setup, unbound or ambiguous history, damage, overlap or timeout.",
+    "route_steps": 74,
+    "schema_version": "locolemotion_loaded_reach_design_v1",
+    "seed": 1061339,
+    "sequence": [
+      "reference_inward",
+      "prepared_inward",
+      "prepared_outward",
+      "reference_outward"
+    ],
+    "solver_steps": 0,
+    "source": "a211bc5289a22e343af806997619fd813ea08810",
+    "stages": [
+      0
+    ],
+    "stop": "If a primary comparison misses, isolate the first delivery, range or dwell difference. For unreachable posture separate missing time from measured motion and load response. Only a new comparison may test active chaining or deployable intervention. No resumption after a failed pilot or consumed identity.",
+    "terminal": "Apply the unchanged full terminal condition of 300 consecutive supported upright solves at 600 Hz with no crossing at any solve. For each lead require at least two new complete bodies with no body loss, no individual terminal loss, no crossing on the changed arm and the same temporal delivery checks. Keep each reference, reversal and reason. Promoting a loading result to standing is forbidden.",
+    "training_data_authority": false,
+    "world_build_count": 0,
+    "predecessor": {
+      "path": "sdk/discovery/creature_loaded_hold_native_result_v1.json",
+      "sha256": "35e01717e3b392de1decb801de046530da0d4e1c12d7ca5b7d25bdd4f8dc4fae",
+      "byte_length": 1320287
+    },
+    "warning": {
+      "path": "sdk/discovery/creature_loaded_hold_warning_result_v1.json",
+      "sha256": "d0a7c30f6d48436b7b6954aff6ce6cdd414ae443a17cb9c3fb460b4c3915ac85",
+      "byte_length": 102758
+    },
+    "declaration": {
+      "archive_relative_path": "sdk2-loaded-reach-design-verification-de2cf0c1041c44a7aaa2778a31b4315f",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "7f337121b38392076cddcc3e050324e24ce11054a49b431573e07c473af0ea52",
+        "byte_length": 2347
+      },
+      "ok": true,
+      "invocation": {
+        "byte_length": 18369,
+        "path": "invocation.json",
+        "sha256": "75c3ca60f37d2f1f1da5743bd4e71b22b6462124280d040404158a262652b396"
+      },
+      "stdout": {
+        "byte_length": 7834,
+        "path": "stdout.log",
+        "sha256": "ef70bff3ea9c8c779bd5950aaf08583920e630258becc18b0322cb639eeacd74"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "wall_s": 0.413556300001801,
+      "exit_code": 0,
+      "source_commit": "a211bc5289a22e343af806997619fd813ea08810"
+    },
+    "prospective_checks": [
+      {
+        "archive_relative_path": "sdk2-loaded-reach-projection-verification-8ba9201242294ae0957d7e194c8d64cd",
+        "receipt": {
+          "path": "receipt.json",
+          "sha256": "bf2305a86da4d0ecf2ef6d7e032022857485f688b0539dd5f7cde3a9f57fe943",
+          "byte_length": 1726
+        },
+        "ok": false,
+        "invocation": {
+          "byte_length": 47557,
+          "path": "invocation.json",
+          "sha256": "7d7602365d56498665228db8aa14c93e50a3097f03f06d3cb5d066faf249b161"
+        },
+        "stdout": {
+          "byte_length": 0,
+          "path": "stdout.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "byte_length": 2967,
+          "path": "stderr.log",
+          "sha256": "c10dfe07c941302fb1a118bc996f60000c4443e1b14b222f83042197aebf4435"
+        },
+        "wall_s": 2.0502304999972694,
+        "exit_code": 1,
+        "source_commit": "a211bc5289a22e343af806997619fd813ea08810"
+      },
+      {
+        "archive_relative_path": "sdk2-loaded-reach-projection-verification-f7303435a3be4029a98e318a8240a7a3",
+        "receipt": {
+          "path": "receipt.json",
+          "sha256": "698038819eba842d1e3ac5fd5f8275c390f09c7c6d4e26700d50474c0f6bb207",
+          "byte_length": 1874
+        },
+        "ok": true,
+        "invocation": {
+          "byte_length": 47952,
+          "path": "invocation.json",
+          "sha256": "521defbcb303dd9a2416605e0a9761d64112596800b939b9ba807f5b453b27da"
+        },
+        "stdout": {
+          "byte_length": 969,
+          "path": "stdout.log",
+          "sha256": "34dff8acafad467d55fd06884e48bb2610b0e34803faa5277b2f121230cd7d04"
+        },
+        "stderr": {
+          "byte_length": 0,
+          "path": "stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "wall_s": 2.3268588000064483,
+        "exit_code": 0,
+        "source_commit": "a211bc5289a22e343af806997619fd813ea08810"
+      },
+      {
+        "archive_relative_path": "sdk2-loaded-reach-recount-controls-verification-0bfe76d1b27e41e7877e2c9a742b1119",
+        "receipt": {
+          "path": "receipt.json",
+          "sha256": "a4c0aaa0d539bbffc9b35869bfdfe2d4f396474bfc72f5239191c87b112d9e2c",
+          "byte_length": 1427
+        },
+        "ok": true,
+        "invocation": {
+          "byte_length": 60853,
+          "path": "invocation.json",
+          "sha256": "62132c929a7101fa4984691e9d294a93ebce77493b82b4ebcf8308038af0abe0"
+        },
+        "stdout": {
+          "byte_length": 171,
+          "path": "stdout.log",
+          "sha256": "aa18060911217bc1692d5f50342e4ccc44da61ee72a3beaff67ae3a86bb3ca32"
+        },
+        "stderr": {
+          "byte_length": 0,
+          "path": "stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "wall_s": 2.1124364999996033,
+        "exit_code": 0,
+        "source_commit": "a211bc5289a22e343af806997619fd813ea08810"
+      },
+      {
+        "archive_relative_path": "sdk2-loaded-reach-raw-controls-verification-6730f40f10d24ac1bb75dddd4ac58b10",
+        "receipt": {
+          "path": "receipt.json",
+          "sha256": "9ff4fd06a42783475912df7022797545c72740cd4934923b56538ba6ae4d126c",
+          "byte_length": 1432
+        },
+        "ok": true,
+        "invocation": {
+          "byte_length": 19799,
+          "path": "invocation.json",
+          "sha256": "1ba1181d2c6e72b7b289afe0c62b46eb369ff83a2d442ed8775bd1eb4243fe6f"
+        },
+        "stdout": {
+          "byte_length": 51,
+          "path": "stdout.log",
+          "sha256": "4eb0ee205f043624636814008b44e7171fe15f9153bbdf3240f8ec7797d2178e"
+        },
+        "stderr": {
+          "byte_length": 0,
+          "path": "stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "wall_s": 0.5046716000069864,
+        "exit_code": 0,
+        "source_commit": "a211bc5289a22e343af806997619fd813ea08810"
+      },
+      {
+        "archive_relative_path": "sdk2-reach-reader-sanity-verification-f298322007a0443ca6625a93a5ef0122",
+        "receipt": {
+          "path": "receipt.json",
+          "sha256": "3544929bd332be16e9dad821675900f18624fc01bef0f6bc83c27800ea01de62",
+          "byte_length": 1276
+        },
+        "ok": true,
+        "invocation": {
+          "byte_length": 36418,
+          "path": "invocation.json",
+          "sha256": "8f01e5f66f05d88355d57f56e380c557323873239753461ca67a23770efa7d69"
+        },
+        "stdout": {
+          "byte_length": 50,
+          "path": "stdout.log",
+          "sha256": "a57bb050d4d7e6c5c5b6c7601fa4d5002135034eecaac849e35332a8eeb8a94a"
+        },
+        "stderr": {
+          "byte_length": 0,
+          "path": "stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "wall_s": 1.9543568000080995,
+        "exit_code": 0,
+        "source_commit": "a211bc5289a22e343af806997619fd813ea08810"
+      }
+    ],
+    "forecast_plan": {
+      "budget": "Two zero-world offline readers each inspecting the 138240 controls and the 691200 solve labels of the new reach study. Use exactly the planned starts and no other observations to score the stated prospective comparison. Verify every role and original pilot binding after the full study.",
+      "challenge_execution_authority": false,
+      "component": "662993b3418ab483b478ff69b905ac231d1a5ae5ddfec8cae8ce52b055265725",
+      "controls": "Exact boundary crossings, tie, missing signal, wrong order, wrong clock, duplicate and missing ticks, premature readiness, never attained dwell, one early false consuming first issue, no-window and censored alarms, signed false loss and expected matches. Two readers implement independent streaming versus fixed suffix approaches, reconstruct all clocks and compare every result. Refuse on any disagreement.",
+      "groups": [
+        "reference_inward",
+        "prepared_inward",
+        "prepared_outward",
+        "reference_outward"
+      ],
+      "horizon": 7200,
+      "ledger_scope": {
+        "authority_mode": "archive_only",
+        "engine_scope": "mujoco_warp",
+        "question_class": "finite decision",
+        "subsystem": "discovery"
+      },
+      "method": "Use only the current and earlier 120 Hz stability messages. Require valid semantic clocks and fixed ordered sites. Compare the same two-sample earliest plane rule on (i) any two complete consecutive four-site reports and (ii) sixty consecutive reports with all four sites present and bearing support. Reset the counter on a missing report. Require an available previous report. Never use a supplied standing clock, future state, measured solver values or future break to generate or stop a forecast. Register the first actual issue once for each start. Keep every later opportunity separately as a diagnostic. No new threshold search.",
+      "parents": [
+        [
+          "sdk2-loaded-reach-design-verification-de2cf0c1041c44a7aaa2778a31b4315f",
+          "7f337121b38392076cddcc3e050324e24ce11054a49b431573e07c473af0ea52"
+        ],
+        [
+          "sdk2-causal-foot-signal-verification-00c0934c0bab4cab9ca5a3c7b267e707",
+          "e23c8bb7233f0e5a4ff1e0f29e085b140dac1ff669580571d267175f89fda2ff"
+        ],
+        [
+          "sdk2-causal-warning-a-tests-verification-e7589193fe3d4fbe970c2e9eab51e940",
+          "80a736b7e48aa8f6b0fd2121d1935b6137be36e442571b274657c48cc48dc483"
+        ],
+        [
+          "sdk2-causal-warning-b-tests-verification-6a025b91290a4421ae3cf8a448b466c4",
+          "2769f0019eea3ec0e1ef12a8cebbe3a52580f9fac728a152cab74b51e0539acf"
+        ],
+        [
+          "sdk2-causal-warning-a-read-verification-5c6c1aff8ca84cd087b3ed2fbab00467",
+          "4cf6b428ef3c0349c8d177d9b0e98545f7d4c8e0912b336a6f1bd1181d8e415c"
+        ],
+        [
+          "sdk2-causal-warning-b-read-verification-17fe873299f545ccba12c21ec4a2f620",
+          "cda99d51ef59951631eeec3f56b0be3fd9965b9d98bd821322556a595d7198d1"
+        ],
+        [
+          "sdk2-causal-foot-warning-review-verification-51d4818fab8c41848a8b506e5395a80f",
+          "bfab7a91f4ad60f3eb8b90b5223eab0eb43878754a51b5d64393058a8a90f280"
+        ]
+      ],
+      "physical_acceptance_authority": false,
+      "primary": [
+        "prepared_inward",
+        "prepared_outward"
+      ],
+      "prior": "On the previously exposed 144 starts, two reports missed all eight and generated 26 false first alerts. Sixty reports located all eight first exits without false first alarms. Both proxies were ready prematurely on 38 starts. Neither has standing authority.",
+      "question": "On 96 new full reach starts does the fixed once-per-episode sixty-report warning retain its first-event accuracy, and when does the support proxy become ready relative to real standing?",
+      "release_authority": false,
+      "rule": "Keep all 96 starts and prior primary and control membership. For each predictor require every primary target, no false, wrong, missing or late first issue in either cohort and at least one actual primary target to retain an alert lead. For a gate lead additionally require no premature readiness and matching first readiness at the first decision after the original dwell on every start. Report simultaneous or non-foot exits separately. A lead remains finite and requires a separate mechanism study to intervene or extend the host observation. Neither implied gate nor accuracy authorizes movement.",
+      "schema_version": "locolemotion_reach_causal_alert_design_v1",
+      "scope": "On 1.45-radian starts alone, prepared slots 2 and 3 on both rates are primary (24 starts). All 72 remaining starts are controls, including the new bounded approach. Score the prior two methods unchanged. Exclude pilots and timing work. Each start can supply only one first alert. The prior exposed three bodies are the independent units. No unseen-body or cause inference.",
+      "sizes": [
+        24,
+        24,
+        24,
+        24
+      ],
+      "slots": [
+        2,
+        3
+      ],
+      "solver_steps": 0,
+      "source": "a211bc5289a22e343af806997619fd813ea08810",
+      "stop": "Withhold gate credit on timing errors. Withhold prediction credit on a miss. Check the first discrepancy. Distinguish unobservable high-rate loss, timing, competing foot, short standing or absent data.",
+      "target": "For grading only, rebuild the first 300-solve standing clocks and first subsequent interruptions from the full retained samples. Match any unique lost foot on solves 5t+6 to 5t+10 after a decision t. A single issue is correct only if an actual first dwell already ended by 5t, and the first loss occurs at that foot in this interval. Before-dwell, wrong, late, censored and later issues are failures. A missed event remains a miss even if an earlier false issue consumed the only opportunity. Keep proxy readiness before dwell and any readiness in a start that never attained dwell as explicit failures of exact gate agreement. Distinguish early readiness from an early issued alarm. Report all later hypothetical alarms even if the first was correct.",
+      "training_data_authority": false,
+      "world_build_count": 0
+    },
+    "forecast_receipts": [
+      {
+        "archive_relative_path": "sdk2-reach-support-forecast-verification-fc699082a2954669b3d13af99f914a08",
+        "receipt": {
+          "path": "receipt.json",
+          "sha256": "ad85f395519588d5166aa5893a3d186667ecb740163ef8bf4067d1fb91d23c33",
+          "byte_length": 2020
+        },
+        "ok": true,
+        "invocation": {
+          "byte_length": 13453,
+          "path": "invocation.json",
+          "sha256": "62ce4bd47deb76c040e04afbaad37f7a888fcfbe5c01f45f6856bc53854bac82"
+        },
+        "stdout": {
+          "byte_length": 5589,
+          "path": "stdout.log",
+          "sha256": "b2f84d18d4faa7d7683b88e26e7890f344ab0ef7e4b337084a1f9f5184ccad20"
+        },
+        "stderr": {
+          "byte_length": 0,
+          "path": "stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "wall_s": 0.4050584000069648,
+        "exit_code": 0,
+        "source_commit": "a211bc5289a22e343af806997619fd813ea08810"
+      },
+      {
+        "archive_relative_path": "sdk2-reach-causal-a-controls-verification-34f287fe27d04bd2bf6e980b3effb0b3",
+        "receipt": {
+          "path": "receipt.json",
+          "sha256": "37de7a6cf63b8233fd6576f3e30d98938c0b30b1deda4511a06d64eb4156505d",
+          "byte_length": 1426
+        },
+        "ok": true,
+        "invocation": {
+          "byte_length": 28900,
+          "path": "invocation.json",
+          "sha256": "b888bbc2ab662d0426307e4e41dc648c213c03c461bca98cf6b25a78363584dd"
+        },
+        "stdout": {
+          "byte_length": 51,
+          "path": "stdout.log",
+          "sha256": "d142d8bd0991c9e0b6c2f44e9a9b08a9999d69f2d2c2f95036cfc0765b5efe13"
+        },
+        "stderr": {
+          "byte_length": 0,
+          "path": "stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "wall_s": 0.8650930000003427,
+        "exit_code": 0,
+        "source_commit": "a211bc5289a22e343af806997619fd813ea08810"
+      },
+      {
+        "archive_relative_path": "sdk2-reach-causal-b-controls-verification-e0e8861b62304f648f6d7f70cf88cb13",
+        "receipt": {
+          "path": "receipt.json",
+          "sha256": "f9d46f1384f91874cf818ef7f0576bfbb8af7be8eb8f1e296b7afedb167cab4a",
+          "byte_length": 1425
+        },
+        "ok": true,
+        "invocation": {
+          "byte_length": 30307,
+          "path": "invocation.json",
+          "sha256": "6531a125f3934c52f5717297b14f308ddff64be2cd87c85b77430ab04ca9e86d"
+        },
+        "stdout": {
+          "byte_length": 51,
+          "path": "stdout.log",
+          "sha256": "d142d8bd0991c9e0b6c2f44e9a9b08a9999d69f2d2c2f95036cfc0765b5efe13"
+        },
+        "stderr": {
+          "byte_length": 0,
+          "path": "stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "wall_s": 1.367196999999578,
+        "exit_code": 0,
+        "source_commit": "a211bc5289a22e343af806997619fd813ea08810"
+      }
+    ],
+    "preview_refusal": "First in-memory projection did not supply the future predecessor to a direct binary open. A second supplied the fixture to that accessor. Require real source and receipts at admission."
+  },
+  "post_worker": {
+    "width": 2,
+    "assignment": "alternating_complete_batches",
+    "serial_reference": false,
+    "protocol_sha256": "089c3f08d5219d89ccfeccd81057d65c13fb2ceae2749f87b34439cdbc198bcd",
+    "evidence_sha256": "27750bd10b3c71cdd4ef2d78bf66bc709a3339e49e655dfe24de2a3192f26127"
+  },
+  "loaded_role": "prepared_outward",
+  "loaded_reactions": {
+    "schema_version": "locolemotion_contact_reactions_v1",
+    "sampling_stage": "completed_step_before_next_prepare",
+    "every_internal_step": true,
+    "coordinate_frame": "mujoco_world_z_up",
+    "ground_geom": 0,
+    "force_on": "geom_1",
+    "decode_float32_ulps": 32,
+    "root_balance_float32_ulps": 128,
+    "controller_input": false,
+    "recovery_authority": false
+  }
+}

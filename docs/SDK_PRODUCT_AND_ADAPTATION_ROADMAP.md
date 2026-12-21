@@ -9,34 +9,38 @@ earlier decisions stay in the [dated history](SDK_PRODUCT_AND_ADAPTATION_ROADMAP
 
 <a id="current-execution-order---2026-12-19"></a>
 
-**Resume from the [tenth comparison component](../sdk/discovery/creature_comparison_component_v10.json).**
+**Resume from the [eleventh comparison component](../sdk/discovery/creature_comparison_component_v11.json).**
 Recheck the [revision and receipts](#resume-and-close-a-decision).
-The [ninth component](../sdk/discovery/creature_comparison_component_v9.json)
-at 4072969a found no paired recovery or walking lead. Two early loading
-effects warrant longer testing. Only one full feedback start could be
-scored. It exceeded a motor limit.
+At a211bc52 the [tenth component](../sdk/discovery/creature_comparison_component_v10.json)
+found no new walking pair and confirmed neither terminal recovery
+contrast. A secondary brake comparison warrants its own test. A
+verifier error stopped the host pilot after one CPU solve.
 
-Keep main fixed across these studies. Serialize native runs. Require
-each fresh pilot, its full safety gate, independent reconstruction
-and verified cleanup before dependent work. Retain every refusal and
-measure costs separately. Advance independent work if one study stops.
+Keep main fixed across the following work. Serialize owners and repeat
+the full safety gate at each launch. Reconstruct each fresh pilot and
+verify cleanup before its dependent starts. On refusal preserve every
+disposition and pursue only independent work.
 
-1. Separate [assigned and opposite support](../sdk/discovery/creature_drive_support_design_v1.json)
-   in CPU MuJoCo. Check both readers on 17 pilot starts before 104 fresh
-   starts. Score drive onset and the original window together.
-2. Check [command delivery and impulse bounds](../sdk/discovery/creature_feedback_v3.json)
-   on two bodies per engine. Follow twelve 33-command pilots with twelve
-   full starts. Identify the first fault without relaxing any limit.
-3. Delay the [rear knee pulse](../sdk/discovery/creature_knee_phase_design_v1.json)
-   in Warp. Check twelve pilot starts before 84 short starts. Preserve
-   both pulse signs, immediate onset, repeated profile 27 and withdrawal.
-4. Test [initial loading for twelve seconds](../sdk/discovery/creature_loaded_hold_design_v1.json)
-   in Warp. Check sixteen pilot starts before 144 fresh starts. Score
-   placement separately from braking. Any terminal loss or trial joint
-   crossing rules out confirmation.
+1. Hold the [assigned hip or knee](../sdk/discovery/creature_drive_release_design_v1.json)
+   through release in CPU MuJoCo. Check 17 pilot starts before 104
+   fresh starts. Keep both clocks and the terminal screen.
+2. Check [command delivery](../sdk/discovery/creature_feedback_v4.json)
+   in all three hosts. Require twelve complete 33-command pilots before
+   twelve full starts. Preserve the motor and impulse limits.
+3. Measure [solved load during foot transfer](../sdk/discovery/creature_knee_transfer_design_v1.json)
+   in Warp. Check eight pilot starts before 60 short starts. Any new
+   walking pair still needs a fresh twelve-second comparison.
+4. Compare [braking and placement](../sdk/discovery/creature_loaded_reach_design_v1.json)
+   at 1.45 rad. Follow eight pilot starts with 96 twelve-second starts.
+   Test whether the body can reach the prepared pose separately. Score
+   first warnings without taking corrective action.
+5. Time [moment calculation](../sdk/discovery/creature_reaction_timing_design_v1.json)
+   with full capture. After eight pilot starts, check both orders in
+   four separate groups of eight. Keep the default until end-to-end
+   timing and exact replay support a separate decision.
 
-Keep the [100-body challenge](#100-body-challenge) sealed. The work
-uses exposed development inputs. It grants no fitting or release authority.
+Use only exposed development cases. Keep the [100-body challenge](#100-body-challenge)
+sealed. No stage authorizes fitting, automatic adoption or release.
 
 <a id="current-execution-order---2026-12-18"></a>
 
@@ -46,9 +50,9 @@ three engines, how long that takes, and whether experience improves it.
 
 | Priority | Work to take next | Decision that moves work forward |
 | --- | --- | --- |
-| 1 | [Paired withdrawal and recovery](#paired-withdrawal-and-recovery) | Test support on each side at matched onset. Confirm short loading effects at full duration and preserve every standing loss. |
-| 2 | [Throughput and walking](#throughput-and-walking) | Test rear knee timing. Retain protected pairs, actual delivery and full replay. |
-| 3 | [Transfer and adaptation](#transfer-and-adaptation) | Check solver impulse and message delivery on all three hosts. Exercise trusted episode history in a live caller. |
+| 1 | [Paired withdrawal and recovery](#paired-withdrawal-and-recovery) | Isolate hip and knee changes at release. Test prepared braking and the unprepared approach separately. |
+| 2 | [Throughput and walking](#throughput-and-walking) | Measure actual load at diagonal transfer. Time complete capture and replay in both orders. |
+| 3 | [Transfer and adaptation](#transfer-and-adaptation) | Verify accepted targets after the CPU solve. Enforce retirement in a caller and decline uncertain restores. |
 | 4 | [100-body challenge](#100-body-challenge) | Keep the reserved families sealed. Score the frozen system once after readiness checks. |
 
 Pursue the smallest informative recovery
@@ -439,8 +443,8 @@ immediately after positive load. Both lost outward holds first broke at
 solve 6,934. Earlier load alone gave no reliable warning. Establish
 what changed before trying a corrective action.
 
-[Confirm the two short effects](../sdk/discovery/creature_loaded_hold_design_v1.json)
-at 1.45 rad and near inversion over twelve seconds. Check both roll
+The [full comparison](../sdk/discovery/creature_loaded_hold_design_v1.json)
+tested both effects over twelve seconds at 1.45 rad and near inversion. Retain both roll
 signs and rates on each of three bodies. Require zero trial crossings
 and zero standing losses in addition to the original paired rule. Keep
 the 2.10 rad veto. Starting in a prepared pose cannot show that a
@@ -452,6 +456,42 @@ The [review history](../sdk/discovery/creature_comparison_component_v10.json)
 keeps its sources, error and all cleanup records. No world was built.
 The new check calls the actual dispatch function on all five schedules
 and checks that worker and replay use the same controller.
+
+[Holding the assigned side](../sdk/discovery/creature_drive_support_result_v1.json)
+kept both rotation and support for sixty solves in all seven primary
+programs under either opposite-side setting. None kept both through
+release. No paired five-degree or terminal gain qualified. The
+[release reconstruction](../sdk/discovery/creature_drive_support_exit_result_v1.json)
+placed torque reversal before contact loss. Fixing either assigned
+joint at its release angle would preserve geometric overlap at the
+first miss for all 56 separating feet. That calculation held other
+coordinates fixed. It gives no force or later trajectory. Test each
+joint in fresh worlds and retain the catch control.
+
+Across [144 full starts](../sdk/discovery/creature_loaded_hold_native_result_v1.json)
+there were 60 clean loading intervals, 14 terminal stands and 26
+crossings. Near inversion the brief brake gained a clean interval on
+all twelve starts without gaining a stand. Foot load and contact
+torque disappeared on the same solve, 12 to 24 solves after that
+interval and before release. Check the last loaded interval and the
+first airborne gap. A later release change alone would act too late.
+
+At 1.45 rad prepared placement with delayed extension gained twelve
+clean intervals but introduced two inward crossings on solve 668.
+The veto stands. On the same prepared inputs a secondary comparison
+of brief braking against delayed extension went from four stands to
+ten in twelve starts per arm. Test that contrast afresh as the primary
+question. Retain the 2.10 rad losses and score whether unprepared
+starts can reach the pose independently.
+
+The [front-foot warning](../sdk/discovery/creature_loaded_hold_warning_result_v1.json)
+gave four correct and four false first alerts on fresh starts.
+Requiring sixty consecutive four-foot support reports before issuing
+a warning found eight first events on exposed inputs with no false
+first alerts. Two reports missed all eight and gave 26 false first
+alerts. Both proxy clocks disagreed with the true standing dwell.
+Test both unchanged on fresh inputs. Keep the standing calculation
+and withhold any intervention.
 
 Keep the predictive-sampling teacher (MJPC) question open for a
 distinct mechanism. Include braking and the next skill in the horizon,
@@ -506,6 +546,17 @@ serial main comparison. In the last long loading run, capture and
 validation took 203 of 791 seconds. Measure the writing cost on an
 identical archive slice. Require matching streams, complete refusal
 coverage and timing of the whole run before changing the default.
+
+The [next ten owners](../sdk/discovery/creature_round_cost_result_v2.json)
+took 6,281 seconds in aggregate. Additional readers took 373 seconds.
+Ideal scheduling of the three measured gate prefixes could save at
+most 115 seconds. Full loading capture alone took about 1,075 seconds.
+In an [archive comparison](../sdk/discovery/creature_capture_reader_result_v1.json)
+direct three-component moment calculations preserved 10,713,600
+ordered words. Validator time fell by 27.66% and 28.37% in the two
+orders. Require exact native streams across all six pairs and savings
+of 20% in capture, 10% in worker time and 5% in owner time in both
+orders. Keep independent replay unchanged.
 
 ### Controller replay trial
 
@@ -783,11 +834,19 @@ was closer to the supporting diagonal and still 29 to 35 mm to its left
 before the first 0.20 rad crossing. This geometric measurement cannot
 establish load distribution.
 
-[Move onset](../sdk/discovery/creature_knee_phase_design_v1.json)
-by twelve commands at equal duration and amplitude. Keep both signs,
+The [onset trial](../sdk/discovery/creature_knee_phase_design_v1.json)
+shifted the pulse by twelve commands at equal duration and amplitude. Keep both signs,
 all impaired and protected pairs, both copies of 27 and the absent
 provider. Preserve the measured slew, return interval and actual
 support sites. A new eligible pair requires fresh confirmation.
+
+[Changing pulse timing](../sdk/discovery/creature_knee_phase_native_result_v1.json)
+left 54 of 84 starts eligible and added no pair. Only the immediate
+negative pulse met the early criterion. The [returning rear left foot](../sdk/discovery/creature_knee_contact_geometry_result_v1.json)
+overlapped both supporting feet before diagonal loss in all eight
+target failures. At first contact the projected mass lay inside four
+times and outside four times. Measure force at the returning and
+departing feet before changing the schedule again.
 
 1. Compare the [eight-coefficient correction](../sdk/discovery/creature_batch.py) with a separately
    versioned scheduler inspired by Walk These Ways. A multiplicative
@@ -904,6 +963,14 @@ support sites. A new eligible pair requires fresh confirmation.
   A complete exchange still needs independent command replay, every
   walking predicate and explicit reporting of missing effort.
 
+  The [third pilot](../sdk/discovery/creature_feedback_result_v3.json)
+  completed eight starts of 33 commands. After the first CPU solve
+  the verifier compared eight controls to a response containing both
+  targets and a digest. The targets alone match all eight controls.
+  Keep that start invalid, three unstarted and the full comparison
+  withheld. The fourth exchange checks the accepted targets separately
+  and includes a direct interval test before launch.
+
 - **Tier 2.** Use only explicitly admitted data and the
   [training pipeline](../sdk/adaptation_provider/tier2_architecture_v1.json).
   Preserve QSDK-R21 interface checks and QSDK-R22 provenance and split
@@ -938,6 +1005,19 @@ support sites. A new eligible pair requires fresh confirmation.
   host integration, restart behavior and any benefit from memory remain
   open.
 
+  The [fallback comparison](../sdk/discovery/creature_context_fallback_result_v1.json)
+  retained twelve refusals by the existing controller. On saved inputs
+  an independent observation clock allowed six continuations. Applying
+  the actual prior corrections changed 36 next velocities. Keep the
+  production refusal until a caller can enforce continuity.
+
+  The [restart comparison](../sdk/discovery/creature_context_restart_result_v1.json)
+  reopened twenty commands under rollback of the trusted record, sixteen
+  on exhausted episodes. Refusing only the addressed restore preserved
+  260 pending sibling completions and reopened none. It also refused
+  ten intact cold resumes. Keep automatic resume disabled. Exercise
+  issuing lifetimes, retirement and pending work in a real caller.
+
 ## 100-body challenge
 
 The [M1 reservation protocol](../sdk/discovery/creature_challenge_protocol_v1.json)
@@ -971,6 +1051,12 @@ traced to one bridge manifest, but its published writer used a
 different filename and retained passive observations. Keep all
 275 unresolved. No local input or protected body was opened.
 Use independently bound generator declarations to extend coverage.
+
+The [public revision audit](../sdk/discovery/creature_challenge_exposure_delta_result_v1.json)
+found six known geometries and no additional bins. Strict readers
+rejected two changed support matrices. Fourteen inherited duplicate
+paths contained fifteen excess entries, seven conflicts and no geometry
+axis. Keep both refusals. The private exposure backlog remains open.
 
 **Proposed product evaluation.** Before sampling, freeze the supported domain,
 generator, strata, hidden split commitments, exclusion and leakage checks,

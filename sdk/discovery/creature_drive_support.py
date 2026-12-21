@@ -385,8 +385,15 @@ def edge_result(cases, name, other):
 
 
 def outcome(worker, clocks):
-    require(worker["route"] is False and worker["design_sha256"] == DESIGN_SHA, "Unexpected worker")
-    specs = schedule(False)
+    return reduce_panel(worker, clocks, schedule(False), design()["programs"], DESIGN_SHA, ARMS,
+                        validate_contrast, through=False)
+
+
+def reduce_panel(worker, clocks, specs, programs, digest, arms, validate_pair, *, through):
+    """Keep sign pairing and anchor comparisons identical across the two factorial studies."""
+    edges = tuple(itertools.combinations(arms, 2))
+    windows = ("common", "actual", "released", "through_release") if through else ("common", "actual")
+    require(worker["route"] is False and worker["design_sha256"] == digest, "Unexpected worker")
     validate_report(specs, worker["reports"])
     refs = {b: {k: [] for k in ANCHORS} for b in BODIES}
     rows = collections.defaultdict(list)
@@ -397,26 +404,26 @@ def outcome(worker, clocks):
             rows[s["index"], s["timing"]].append(row)
     by_slot = {(x["index"], x["sign"]): x for x in clocks}
     require(len(by_slot) == len(clocks) == 16, "Incomplete signed support histories")
-    checks = {e: [] for e in itertools.permutations(ARMS, 2)}
-    confirm, superior, terminal = ({k: [] for k in ARMS} for _ in range(3))
+    checks = {e: [] for e in itertools.permutations(arms, 2)}
+    confirm, superior, terminal = ({k: [] for k in arms} for _ in range(3))
     release = []
-    for i, case in enumerate(design()["programs"]):
+    for i, case in enumerate(programs):
         body = case["body"]
         paired = [by_slot[i,s] for s in SIGNS]
         for side, c in zip(SIGNS, paired, strict=True):
-            validate_contrast(c, i, side)
+            validate_pair(c, i, side)
         grades = {}
         held = {}
-        for k in ARMS:
+        for k in arms:
             pair = rows[i,k]
             for c, r in zip(paired, pair, strict=True):
                 obs = c["observations"][k]
                 require(math.isclose(obs["peak"]["peak_angle"], r["peak"], rel_tol=0, abs_tol=1e-9),
                         "Unmatched peak angle")
             held[k] = {m: all(c["observations"][k][w] and c["observations"][k][w][m]
-                              for w in ("common", "actual") for c in paired)
+                              for w in windows for c in paired)
                        for m in ("rotation", "assigned", "joint")}
-            grades[k] = {p: timing.compare_signs(pair, rows[i,p], refs[body]) for p in ARMS if p != k}
+            grades[k] = {p: timing.compare_signs(pair, rows[i,p], refs[body]) for p in arms if p != k}
             rivals = list(grades[k].values())
             if all(v["terminal_pair"] for v in rivals):
                 terminal[k].append(i)
@@ -433,7 +440,7 @@ def outcome(worker, clocks):
                     joint=all(bool(t and t["joint"]) for t in segments),
                 ))
         for (k, p), items in checks.items():
-            position = EDGES.index((k,p) if ARMS.index(k) < ARMS.index(p) else (p,k))
+            position = edges.index((k,p) if arms.index(k) < arms.index(p) else (p,k))
             def difference(kind):
                 return int(held[k][kind])-int(held[p][kind])
             items.append(dict(
@@ -443,21 +450,33 @@ def outcome(worker, clocks):
                 rotation=difference("rotation"), support=difference("assigned"), joint=difference("joint"),
             ))
     results = {e: edge_result(items, *e) for e, items in checks.items()}
-    control, own, other, both = ARMS
-    return dict(
+    control, own, other, both = arms
+    if through:
+        for result in results.values():
+            result["support_priority"] &= result["gains"] == result["new_rotation_with_support"]
+    output = dict(
         comparisons=list(results.values()), windows=release,
         assigned_specific=results[own,control]["support_priority"] and results[both,other]["support_priority"],
         opposite_specific=results[other,control]["support_priority"] and results[both,own]["support_priority"],
         requires_confirmation=confirm, peak_leads=superior, terminal_pairs=terminal,
         training_data_authority=False, physical_acceptance_authority=False, release_authority=False,
     )
+    if through:
+        output["hip_specific"] = output.pop("assigned_specific")
+        output["knee_specific"] = output.pop("opposite_specific")
+    return output
+
 
 def coverage(rows, details, clocks, pairs):
+    return pilot_coverage(rows, details, clocks, pairs, validate_contrast)
+
+
+def pilot_coverage(rows, details, clocks, pairs, validate_pair):
     require(
         len(rows) == len(details) == 17 and len(clocks) == 2 and len(pairs) == 2, "Incomplete support pilot"
     )
     for c in clocks:
-        validate_contrast(c, 0, c["sign"])
+        validate_pair(c, 0, c["sign"])
     seen = collections.Counter()
     for row in rows:
         d = details[row["cell"]]
