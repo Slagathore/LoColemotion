@@ -10,6 +10,9 @@ HERE = Path(__file__).resolve().parent
 
 
 def lane(c):
+    if c.get("study") == "pair_clock_v1":
+        import creature_pair_clock
+        return creature_pair_clock
     if c.get("study") == "amplitude_repeat_v2":
         import creature_amplitude_repeat
         return creature_amplitude_repeat
@@ -105,8 +108,8 @@ def validate(c,path):
     module = lane(c)
     require(c.get("study") in ("selector_schedule_v1","distal_loading_v1","wider_repeat_v1","pulse_return_v1","loaded_repeat_v1","loaded_hold_v1","reaction_timing_v1","loaded_reach_v1","seek_window_v1","prepared_turn_v1","grounded_action_v1","knee_phase_v1","knee_transfer_v1","rear_arrival_v1") or "post_worker" not in c, "Unbound reader schedule")
     if module is None:
-        require(not c["campaign_id"].startswith(("creature_amplitude_repeat_","creature_opening_amplitude_","creature_support_sweep_","creature_loaded_repeat_","creature_loaded_hold_","creature_reaction_timing_","creature_loaded_reach_","creature_seek_window_","creature_prepared_turn_","creature_grounded_action_","creature_knee_phase_","creature_knee_transfer_","creature_rear_arrival_","creature_pulse_return_","creature_first_stance_","creature_wider_repeat_","creature_distal_loading_","creature_gait_transfer_","creature_wider_","creature_prepared_repeat_","creature_selector_schedule_","creature_gait_schedule_","creature_support_entry_","creature_stand_","creature_packed_readback_","creature_mass_","creature_controller_timing_"))
-                and not path.name.startswith(("creature_amplitude_repeat_","creature_opening_amplitude_","creature_support_sweep_","creature_loaded_repeat_","creature_loaded_hold_","creature_reaction_timing_","creature_loaded_reach_","creature_seek_window_","creature_prepared_turn_","creature_grounded_action_","creature_knee_phase_","creature_knee_transfer_","creature_rear_arrival_","creature_pulse_return_","creature_first_stance_","creature_wider_repeat_","creature_distal_loading_","creature_gait_transfer_","creature_wider_","creature_prepared_repeat_","creature_selector_schedule_","creature_gait_schedule_","creature_support_entry_","creature_stand_","creature_packed_readback_","creature_mass_","creature_controller_timing_")), "Missing comparison identity")
+        require(not c["campaign_id"].startswith(("creature_pair_clock_","creature_amplitude_repeat_","creature_opening_amplitude_","creature_support_sweep_","creature_loaded_repeat_","creature_loaded_hold_","creature_reaction_timing_","creature_loaded_reach_","creature_seek_window_","creature_prepared_turn_","creature_grounded_action_","creature_knee_phase_","creature_knee_transfer_","creature_rear_arrival_","creature_pulse_return_","creature_first_stance_","creature_wider_repeat_","creature_distal_loading_","creature_gait_transfer_","creature_wider_","creature_prepared_repeat_","creature_selector_schedule_","creature_gait_schedule_","creature_support_entry_","creature_stand_","creature_packed_readback_","creature_mass_","creature_controller_timing_"))
+                and not path.name.startswith(("creature_pair_clock_","creature_amplitude_repeat_","creature_opening_amplitude_","creature_support_sweep_","creature_loaded_repeat_","creature_loaded_hold_","creature_reaction_timing_","creature_loaded_reach_","creature_seek_window_","creature_prepared_turn_","creature_grounded_action_","creature_knee_phase_","creature_knee_transfer_","creature_rear_arrival_","creature_pulse_return_","creature_first_stance_","creature_wider_repeat_","creature_distal_loading_","creature_gait_transfer_","creature_wider_","creature_prepared_repeat_","creature_selector_schedule_","creature_gait_schedule_","creature_support_entry_","creature_stand_","creature_packed_readback_","creature_mass_","creature_controller_timing_")), "Missing comparison identity")
         return
     # Only this separately validated development search may project its streams.
     projected = c.get("study") == "support_sweep_v3" and c["mode"] == "development_discovery"
@@ -181,7 +184,7 @@ def route_receipt(path,c,source,bindings,evidence):
             "Comparison route archive boundary")
     raw = path.read_bytes()
     receipt = json.loads(raw)
-    route_path = HERE/lane(c).ROUTE
+    route_path = HERE/(lane(c).route_file(c) if c.get("study") == "pair_clock_v1" else lane(c).ROUTE)
     route = declaration(route_path)
     counts = {n:k for n,_,k in gates(c)}
     ready(receipt,source,bindings,route,counts)

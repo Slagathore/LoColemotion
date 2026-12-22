@@ -14,6 +14,7 @@ import creature_inverted_gather as gather
 import creature_compressed_gather as compression
 import creature_rocking_drive as rocking
 import creature_axial_drive as axial
+import creature_braced_pitch as braced
 import creature_point_permit as previous
 from creature_archive_location import archive_location, RELOCATION
 from creature_batch import require
@@ -37,6 +38,8 @@ def select(attempt):
         return rocking
     if attempt in ("sdk2-drive-axial-route-v1", "sdk2-drive-axial-v1"):
         return axial
+    if attempt in ("sdk2-drive-braced-route-v1", "sdk2-drive-braced-v1"):
+        return braced
     if attempt in cpu.ATTEMPTS:
         return cpu.ATTEMPTS[attempt]
     if attempt in ("sdk2-drive-delay-route-v1", "sdk2-drive-delay-v1"):
@@ -60,6 +63,8 @@ def gates(study):
         return gates(compression) + [("rocking-drive", "test_creature_rocking_drive", 29)]
     if study is axial:
         return gates(rocking) + [("axial-drive", "test_creature_axial_drive", 29)]
+    if study is braced:
+        return gates(axial) + [("braced-pitch", "test_creature_braced_pitch", 38)]
     if study in cpu.TRIALS:
         return cpu.controls(study, gates(easing))
     require(study in (delay, support, release, stagger, easing), "Unknown drive program")
@@ -129,6 +134,8 @@ def validate_design(p):
         name, schema = "rocking", "locolemotion_rocking_drive_v1"
     if study is axial:
         name, schema = "axial", "locolemotion_axial_drive_v1"
+    if study is braced:
+        name, schema = "braced", "locolemotion_braced_pitch_v1"
     tests = gates(study)
     require(
         type(p) is dict
@@ -146,7 +153,7 @@ def validate_design(p):
         and p["stance"] == 120
         and p["worlds"] == total(False, study)[0]
         and p["route_worlds"] == total(True, study)[0]
-        and p["reader_parts"] == (4 if study in (gather, compression, rocking, axial) else 2)
+        and p["reader_parts"] == (4 if study in (gather, compression, rocking, axial, braced) else 2)
         and p["serial_pilot_required"] is True
         and p["design"]
         == dict(
@@ -198,6 +205,7 @@ def verify_inputs(plan, live):
                         compression: ("v16", "compressed_gather"),
                         rocking: ("v17", "rocking_drive"),
                         axial: ("v18", "axial_drive"),
+                        braced: ("v21", "braced_pitch"),
                         cpu.TURN: ("v14", "cpu_prepared_release"),
                         cpu.STOP: ("v16", "cpu_stopping"),
                         cpu.FOLD: ("v17", "cpu_fold"),
@@ -263,7 +271,7 @@ def verify_inputs(plan, live):
         and RELOCATION.relative_to(ROOT).as_posix() in paths,
         "Missing or crossed controller bindings",
     )
-    if study in (support, release, stagger, easing, gather, compression, rocking, axial):
+    if study in (support, release, stagger, easing, gather, compression, rocking, axial, braced):
         require(
             all("sdk/discovery/" + f in paths for f in (
                 "creature_drive_support.py", "test_creature_drive_support.py",
@@ -272,7 +280,7 @@ def verify_inputs(plan, live):
             )),
             "Missing support source or original timing design",
         )
-    if study in (release, stagger, easing, gather, compression, rocking, axial):
+    if study in (release, stagger, easing, gather, compression, rocking, axial, braced):
         require(
             all("sdk/discovery/" + f in paths for f in (
                 "creature_drive_release.py", "test_creature_drive_release.py",
@@ -281,7 +289,7 @@ def verify_inputs(plan, live):
             )),
             "Missing joint release comparison sources",
         )
-    if study in (stagger, easing, gather, compression, rocking, axial):
+    if study in (stagger, easing, gather, compression, rocking, axial, braced):
         require(
             all("sdk/discovery/" + f in paths for f in (
                 "creature_drive_stagger.py", "test_creature_drive_stagger.py",
@@ -290,7 +298,7 @@ def verify_inputs(plan, live):
             )),
             "Missing catch comparison sources",
         )
-    if study in (easing, gather, compression, rocking, axial):
+    if study in (easing, gather, compression, rocking, axial, braced):
         require(
             all("sdk/discovery/" + f in paths for f in (
                 "creature_catch_curve.py", "creature_drive_easing.py", "test_creature_drive_easing.py",
@@ -299,7 +307,7 @@ def verify_inputs(plan, live):
             )),
             "Missing catch easing sources",
         )
-    if study in (gather, compression, rocking, axial):
+    if study in (gather, compression, rocking, axial, braced):
         require(
             all("sdk/discovery/" + f in paths for f in (
                 "creature_inverted_gather.py", "creature_gather_evidence.py", "test_creature_inverted_gather.py",
@@ -308,21 +316,27 @@ def verify_inputs(plan, live):
             )),
             "Missing inverted gather sources",
         )
-    if study in (compression, rocking, axial):
+    if study in (compression, rocking, axial, braced):
         expect = ("creature_compressed_gather.py", "creature_compressed_evidence.py", "creature_compressed_readback.py",
                   "run_creature_compressed_gather.py", "check_creature_compressed_gather.py",
                   "test_creature_compressed_gather.py", gather.DESIGN.name, gather.PLAN.name)
         require(all("sdk/discovery/" + f in paths for f in expect), "Missing compressed gather source")
-    if study in (rocking, axial):
+    if study in (rocking, axial, braced):
         extra = ("creature_rocking_drive.py", "creature_rocking_evidence.py", "creature_rocking_readback.py",
                  "run_creature_rocking_drive.py", "check_creature_rocking_drive.py",
                  "test_creature_rocking_drive.py", compression.DESIGN.name, compression.PLAN.name)
         require(all("sdk/discovery/" + f in paths for f in extra), "Missing rocking drive source")
-    if study is axial:
+    if study in (axial, braced):
         needed = ("creature_axial_drive.py", "creature_axial_evidence.py", "creature_axial_readback.py",
                   "run_creature_axial_drive.py", "check_creature_axial_drive.py",
                   "test_creature_axial_drive.py", rocking.DESIGN.name, rocking.PLAN.name)
         require(all("sdk/discovery/" + f in paths for f in needed), "Missing axial drive source")
+    if study is braced:
+        needed = ("creature_braced_pitch.py", "creature_braced_evidence.py", "creature_braced_readback.py",
+                  "run_creature_braced_pitch.py", "check_creature_braced_pitch.py",
+                  "test_creature_braced_pitch.py", axial.DESIGN.name, axial.PLAN.name)
+        require(all("sdk/discovery/" + f in paths for f in needed)
+                and all(p["path"] in paths for p in study.design()["antecedents"]), "Missing placement sources")
     if study in cpu.TRIALS:
         require(cpu.bound_sources(study) <= paths, "Missing CPU comparison sources")
     replay = load(D / "creature_cpu_point_replay_result_v1.json")
@@ -363,13 +377,13 @@ def gate_result(gate, stamp, plan):
         and not gate["release_authority"],
         "Incomplete point gate",
     )
-    if study in cpu.TRIALS or study in (gather, compression, rocking, axial):
+    if study in cpu.TRIALS or study in (gather, compression, rocking, axial, braced):
         expected = []
         for route in (True, False):
             cells = [row["declaration"]["cell_id"] for row in study.schedule(route)]
             count = total(route, study)[0]
             require(len(cells) == len(set(cells)) == count, "Duplicate or incomplete replay rehearsal")
-            width = 4 if study in (gather, compression, rocking, axial, cpu.TURN, cpu.FOLD, cpu.SIDE) else 2
+            width = 4 if study in (gather, compression, rocking, axial, braced, cpu.TURN, cpu.FOLD, cpu.SIDE) else 2
             sizes = [len(cells[slot::width]) for slot in range(width)]
             expected.append(dict(attempt=plan["route" if route else "id"], sizes=sizes, cells=cells))
         require(identity(gate["preflight"]["replay_roles"]) == identity(expected), "Missing split rehearsal")
@@ -387,6 +401,9 @@ def total(route, study=delay):
     if study is axial:
         require(type(route) is bool, "Axial role")
         return (59, 22314, 111570) if route else (160, 76800, 384000)
+    if study is braced:
+        require(type(route) is bool, "Braced placement role")
+        return (18, 7716, 38580) if route else (32, 15360, 76800)
     if study is gather:
         require(type(route) is bool, "Gather role")
         return (17, 4926, 24630) if route else (80, 38400, 192000)
@@ -415,7 +432,7 @@ def check_result(result, route, study=delay):
         require(
             result["coverage"]["complete"] is True
             and result["comparison"] is None
-            and len(result["pairs"]) == (18 if study is axial else 10 if study is rocking else 4 if study is compression else 2)
+            and len(result["pairs"]) == (8 if study is braced else 18 if study is axial else 10 if study is rocking else 4 if study is compression else 2)
             and result["coverage"]
             == study.coverage(
                 result["decisions"]["reports"], result["details"], result["timing"], result["pairs"]
@@ -531,7 +548,7 @@ def exercise_gate(study=delay):
             )
         core = bridge.LocomotionCore(Path(os.environ["QUADRUPED_TEST_CORE"]))
         fake = SimpleNamespace(template=controls._fixture(core)["provider_request"]["state"])
-        if study in cpu.TRIALS or study in (gather, compression, rocking, axial):
+        if study in cpu.TRIALS or study in (gather, compression, rocking, axial, braced):
             from creature_drive_history import rehearse
             prior = dict(prior, replay_roles=rehearse(study, load(study.PLAN)))
         if study in cpu.TRIALS:

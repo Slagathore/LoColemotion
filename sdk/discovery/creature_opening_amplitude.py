@@ -149,8 +149,14 @@ def coverage(folder, c, audit):
     return check_pilot(folder, c, audit, WIDTH, 144)
 
 
+def original_rows(path):
+    with (path/"controller.jsonl").open("rb") as stream:
+        yield from map(json.loads, stream)
+
+
 def check_pilot(folder, c, audit, width, length, controller=Cell):
     """Only called after the lane validates its pinned declaration."""
+    from contextlib import closing
     require(c["naconmax"] == len(c["cells"])*c["naconmax_per_world"], "Amplitude contact allocation")
     cells, speeds, roles = panel(True)
     n = len(cells)
@@ -170,9 +176,13 @@ def check_pilot(folder, c, audit, width, length, controller=Cell):
     for batch in audit["batches"]:
         path = folder/"native"/batch["batch_id"]
         ids = batch["cell_indices"]
-        with (path/"controller.jsonl").open("rb") as stream:
-            for seq, line in enumerate(stream):
-                row = json.loads(line)
+        if c.get("study") == "pair_clock_v1":
+            from creature_pair_capture import pilot_rows
+            data = pilot_rows(path, c)
+        else:
+            data = original_rows(path)
+        with closing(data):
+            for seq, row in enumerate(data):
                 tick, slot = divmod(seq, width)
                 i = ids[slot]
                 r = roles[i]

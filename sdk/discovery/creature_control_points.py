@@ -350,6 +350,16 @@ def initial(creature, spec):
     start = spec["start"]
     angles = [0.0] * 8
     roll = 0.0 if start == "upright" else spec["sign"] * (math.pi - 0.05)
+    if start.startswith("braced_"):
+        # This branch sets the initial placement once. All active commands remain unchanged.
+        mode = spec["timing"]
+        require(mode in ("neutral", "front", "rear", "both") and start == "braced_" + mode
+                and spec["declaration"]["cell_id"].startswith("brace_") and spec["decisions"] == STEPS
+                and type(spec["sign"]) is int and spec["sign"] in SIGNS, "Unbound braced placement")
+        if mode in ("front", "both"):
+            angles[:4] = [1.44, .90] * 2
+        if mode in ("rear", "both"):
+            angles[4:] = [-1.44, -.90] * 2
     if start == "upper":
         angles[0] = (
             creature["compiled"]["morphology"]["morphology_spec"]["joints"][0]["upper_limit_rad"] * 0.98

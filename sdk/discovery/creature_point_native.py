@@ -119,6 +119,7 @@ def authority(attempt):
                    "sdk2-cpu-fold-route-v1", "sdk2-cpu-fold-v1",
                    "sdk2-drive-rocking-route-v1", "sdk2-drive-rocking-v1",
                    "sdk2-drive-axial-route-v1", "sdk2-drive-axial-v1",
+                   "sdk2-drive-braced-route-v1", "sdk2-drive-braced-v1",
                    "sdk2-cpu-arrival-route-v2", "sdk2-cpu-arrival-v2"):
         import creature_drive_permit
         return creature_drive_permit

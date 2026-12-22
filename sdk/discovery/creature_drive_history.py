@@ -38,6 +38,8 @@ SPLIT_ROLES = {
     "sdk2-drive-rocking-v1": (False, 128),
     "sdk2-drive-axial-route-v1": (True, 59),
     "sdk2-drive-axial-v1": (False, 160),
+    "sdk2-drive-braced-route-v1": (True, 18),
+    "sdk2-drive-braced-v1": (False, 32),
     "sdk2-cpu-arrival-route-v2": (True, 14),
     "sdk2-cpu-arrival-v2": (False, 84),
     "sdk2-cpu-seek-duration-route-v2": (True, 12),
@@ -57,6 +59,7 @@ def reader_count(attempt):
         "sdk2-cpu-fold-route-v1", "sdk2-cpu-fold-v1",
         "sdk2-drive-rocking-route-v1", "sdk2-drive-rocking-v1",
         "sdk2-drive-axial-route-v1", "sdk2-drive-axial-v1",
+        "sdk2-drive-braced-route-v1", "sdk2-drive-braced-v1",
     ) else 2
 
 
@@ -229,7 +232,7 @@ def reduce_all(folder, claim, specs, records, *, split_timing=None):
         pairs, coverage, comparison = creature_cpu_decisions.resolve(study, route, specs, details, timing)
     else:
         pairs = repeats(root, report, details)
-        repeats_needed = (18 if study is permit.axial else 10 if study is permit.rocking
+        repeats_needed = (8 if study is permit.braced else 18 if study is permit.axial else 10 if study is permit.rocking
                           else 4 if study is permit.compression else 2)
         require(len(pairs) == (repeats_needed if route else 0), "Changed repeat population")
         timing = study.contrasts(specs, root)

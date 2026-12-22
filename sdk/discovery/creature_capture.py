@@ -50,6 +50,11 @@ def options(c):
 def streams(c, shared):
     opt = options(c)
     from creature_contact_reactions import enabled
+    if c.get("study") == "pair_clock_v1":
+        import creature_pair_capture as pairs
+        if pairs.enabled(c):
+            require(shared and not opt["active"] and not enabled(c), "Invalid timing capture")
+            return [*pairs.STREAMS, "trace", "timing", "readback"]
     return ((["controller", "trace", "timing"] if opt["full"] else ["timing"])
             + (["readback"] if shared else []) + (["compact"] if opt["active"] else [])
             + (["reactions"] if enabled(c) else []))

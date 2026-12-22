@@ -161,11 +161,15 @@ def scan(folder, info, spec):
         and digest(folder / "solves.jsonl") == info["sha256"]
         and digest(folder / "control.jsonl") == info["control_sha256"]
     )
-    require(
-        q[:2] == [0.0, 0.0]
-        and q[7:] == [q[7]] + [0.0] * 7
-        and q[7] == (joints[0]["upper_limit_rad"] * 0.98 if spec["start"] == "upper" else 0.0)
-    )
+    if spec["start"].startswith("braced_"):
+        from creature_braced_readback import initial
+        initial(body, spec, q)
+    else:
+        require(
+            q[:2] == [0.0, 0.0]
+            and q[7:] == [q[7]] + [0.0] * 7
+            and q[7] == (joints[0]["upper_limit_rad"] * 0.98 if spec["start"] == "upper" else 0.0)
+        )
     angle = 0 if spec["start"] == "upright" else spec["sign"] * (math.pi - 0.05)
     require(q[3:7] == [math.cos(angle / 2), math.sin(angle / 2), 0.0, 0.0])
     duration = longest = violations = updates = unresolved = 0

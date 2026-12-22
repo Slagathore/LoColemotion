@@ -182,7 +182,7 @@ class MemoryStream:
 def simulation_free(file=trial.ROUTE):
     c = native.declaration(trial.HERE/file)
     width, length = c["maximum_worlds_per_batch"], c["outer_steps"]
-    full = c["study"] == "amplitude_repeat_v2"
+    full = c["study"] in ("amplitude_repeat_v2", "pair_clock_v1")
     cells, speeds, roles = trial.panel(True)
     batches = []
     items = {}

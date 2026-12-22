@@ -1,0 +1,373 @@
+{
+  "schema_version": "locolemotion_creature_paired_controller_result_v1",
+  "date": "2026-12-22",
+  "source_commit": "f82c327a605179d316629c864f7ff292085de5e9",
+  "component": {
+    "path": "sdk/discovery/creature_comparison_component_v20.json",
+    "sha256": "4b0d856d8cac5091ec227595cd86bffa85249361b8045328de2f90bc38a72c67",
+    "byte_length": 304778
+  },
+  "retained_in": "SporeSpore_Evidence",
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "all_attempts_retained": true,
+  "confirmed_gain": false,
+  "training_data_authority": false,
+  "model_trained": false,
+  "equivalence_authority": false,
+  "physical_acceptance_authority": false,
+  "challenge_execution_authority": false,
+  "automatic_adoption": false,
+  "release_authority": false,
+  "step": "refine",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "mujoco_warp",
+    "authority_mode": "archive_only",
+    "question_class": "development"
+  },
+  "question": "Can the prior four-start worker serialize each complete controller request to its original signed pair while keeping trace, timing and readback intact, then regenerate every old request in the same order with identical bytes at the existing cap?",
+  "status": "controller_only_partition_candidate",
+  "interpretation": "Writing separate controller streams for the two signed pairs reproduced the full four-slot history on all 28 batches. The candidate needs 140 files across the original pilot and main instead of 168 with both channels split. At 1,440 decisions the largest projected stream using the heaviest observed interval would be 229,410,720 bytes. A longer, different history may exceed this.",
+  "next_gate": "Test both orders of a matched two-slot and four-slot comparison through containment, measured writing and full reconstruction. Retain the 268435456-byte limit. No speed or adoption result follows from the forecast.",
+  "retained": [
+    {
+      "archive_relative_path": "sdk2-controller-storage-v1-declaration-verification-f5d5e5d6e6464fa8933567076145b491",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "3567b4880a55e8815e7f35e53edc5277d5d5f1d7e3834736d9ceede8004cadd9",
+        "byte_length": 2287
+      },
+      "input_count": 8,
+      "retained_files": 4,
+      "retained_bytes": 24780,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 1.4732437999919057,
+      "invocation": {
+        "byte_length": 12899,
+        "path": "invocation.json",
+        "sha256": "f4a4043b4ed5fc9094bf263e7c7239b3ca672bb86a470a3c94bb8896e46cb20f"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "byte_length": 9594,
+        "path": "stdout.log",
+        "sha256": "a89e4bd096ca57fb1c11c917f0d643807115e5695afc32ce5d98582ee93a28f8"
+      },
+      "source_commit": "f82c327a605179d316629c864f7ff292085de5e9"
+    },
+    {
+      "archive_relative_path": "sdk2-controller-storage-controls-v1-verification-a1a2abbdf4004d50b4ae6d404379c66e",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "93ff99755ad77d5732e31b26d948375b30212bd3f2d774d8b2d4fd611466e450",
+        "byte_length": 2446
+      },
+      "input_count": 9,
+      "retained_files": 4,
+      "retained_bytes": 26478,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 0.9161842000030447,
+      "invocation": {
+        "byte_length": 23770,
+        "path": "invocation.json",
+        "sha256": "ffbb67d69f50844060aa26887253a9557723531006a3def3271acbea2365c95e"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "byte_length": 262,
+        "path": "stdout.log",
+        "sha256": "58bab0ca09715d79161dc09bdd68fb066a7d4738b5882ac868ed12ad7846b030"
+      },
+      "source_commit": "f82c327a605179d316629c864f7ff292085de5e9"
+    },
+    {
+      "archive_relative_path": "sdk2-controller-storage-read-v1-verification-a8d81ebed9294508b90ccd92f6f19603",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "04be47f0ec002ff4f81e2db567279057e38d9003631aeabd39105a94cd4aba91",
+        "byte_length": 2605
+      },
+      "input_count": 10,
+      "retained_files": 4,
+      "retained_bytes": 112727,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 104.57237989999703,
+      "invocation": {
+        "byte_length": 18651,
+        "path": "invocation.json",
+        "sha256": "00fbff8099fa17f9fe9ac89e43adee6519892bc8b036a8e44c07da8937124906"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "byte_length": 91471,
+        "path": "stdout.log",
+        "sha256": "16120855d69911afaab158a560c2436b61dfea9fbcc27fd93510d27b8615ce3f"
+      },
+      "source_commit": "f82c327a605179d316629c864f7ff292085de5e9"
+    },
+    {
+      "archive_relative_path": "sdk2-controller-storage-verify-v1-verification-25c61fb4b688419e9ae687496b1e6fa1",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "9fd9e35387f2d8f7e6f708ef81a94e4a6db7e09893cf0f1d53359dc07d7b1805",
+        "byte_length": 2757
+      },
+      "input_count": 11,
+      "retained_files": 4,
+      "retained_bytes": 109654,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 37.61750619998202,
+      "invocation": {
+        "byte_length": 15242,
+        "path": "invocation.json",
+        "sha256": "11bad880ccf32ff1a31a79040f0a17d13a5acdb36227df3b22a4944192e99cc1"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "byte_length": 91655,
+        "path": "stdout.log",
+        "sha256": "e4a9c193aec17b1c8f7ba884e2dbcaeae7ccfc82de1a1267863693379cebded6"
+      },
+      "source_commit": "f82c327a605179d316629c864f7ff292085de5e9"
+    }
+  ],
+  "summary": {
+    "comparisons": 112,
+    "controls": {
+      "positive": 30,
+      "negative": 81
+    },
+    "result": {
+      "priority": true,
+      "counts": [
+        {
+          "role": 0,
+          "files": [
+            16,
+            20,
+            24
+          ],
+          "peak": 229021920,
+          "average_max": 215983320,
+          "over": 0,
+          "high": 0,
+          "bytes": 237676381,
+          "eligible": true
+        },
+        {
+          "role": 1,
+          "files": [
+            96,
+            120,
+            144
+          ],
+          "peak": 229410720,
+          "average_max": 214882520,
+          "over": 0,
+          "high": 0,
+          "bytes": 2344003248,
+          "eligible": true
+        }
+      ]
+    },
+    "agreement": true
+  },
+  "independent_reader": 3,
+  "design": {
+    "schema_version": "locolemotion_paired_controller_lanes_v1",
+    "ledger_scope": {
+      "subsystem": "discovery",
+      "engine_scope": "mujoco_warp",
+      "authority_mode": "archive_only",
+      "question_class": "development"
+    },
+    "step": "refine",
+    "why": "Reassembly of every earlier byte worked. The projected overflow was confined to all 28 controller logs. Check the narrower design using the controller writer and its matching reader before proposing a wider physical comparison.",
+    "question": "Can the prior four-start worker serialize each complete controller request to its original signed pair while keeping trace, timing and readback intact, then regenerate every old request in the same order with identical bytes at the existing cap?",
+    "alternatives": [
+      "Keep one file for every whole batch at width two.",
+      "Split the controller records alone at width four.",
+      "Split both controller and native state rows as in the initial volume calculation."
+    ],
+    "comparison": "Read all four pilot and all 24 main batches of the same full-capture comparison. Pass every parsed controller object through the candidate text writer. Preserve both pairs separately in memory and replay through its reader. Compare the original SHA-256, row order and byte count after serialization of the complete reconstructed batch. Recheck every untouched file from raw bytes. Compare file numbers and size forecasts against the earlier whole and dual partition. Retain the exact writer and reader source in the recorded program.",
+    "split": "Use only the previous closed full opening pilot and main from 33f7e8b9. Include all 4 pilot and 24 main batches. Keep their extrapolations separate. Exclude the refused repeat pilot, every current linked attempt and every other population. The archival rows cover 112 fresh starts, 29952 original commands, 149760 solves, 7488 batch control intervals and 112 source streams.",
+    "evaluator": "The first pass regenerates controller lines from the decoded objects and retains the two pair digests and the digest of the reconstructed whole batch. The second independently partitions the original bytes by timestamp and explicit cell identity and verifies the earlier per-pair manifests and the new result. Recover the exact original clock and global contact-index population. Keep the original raw byte and highest interval rate projections under the unchanged 1440 tick calculation. Report every file cost and exceedance for all three storage alternatives.",
+    "rule": "Keep the selective split for a future native timing test only if all bytes and positions match, no projected average or repeated maximum interval on any unchanged or paired file exceeds 268435456 bytes in either role, and the selective split needs strictly fewer files than splitting both channels. Preserve every failure. No live claim, increased cap, speed finding, revision to closed evidence or right to use a new default.",
+    "controls": "Verify writer to reader and separate bytes path on hand-checked four-slot copies, both clock endpoints, escaping, signed zero, cap equality and short writes. Refuse missing and nonexclusive streams, crossed or wrong position, invalid horizons and slots, overflow, nonfinite numbers, abbreviated endings, reordering, truncation and trailing lines. Exercise each decision branch before real data.",
+    "budget": "One fixture and two one-thread archive calculations, 420 seconds per process. Read the same 112 earlier streams once per calculation. Keep two controller outputs of a single batch in memory at a time. Retain only the bounded proof, inputs and original records on the archive volume. No native call or timing benchmark.",
+    "stop": "Refuse on any mismatch of controls, archive bindings, field coverage, delivery, row order, bytes or score. Keep all refusals and stop before a new identity is declared.",
+    "limits": "No extra acceptance, release, adoption, transferable behavior, timing or reliable file-size bound. Contact counts, numeric widths and nondeterministic histories can change. The longer horizon is a storage forecast only. Do not reinterpret a historical result or split one signed pair across batches.",
+    "parents": [
+      [
+        "sdk2-creature-opening-amplitude-route-v1-888bfc0442a2404cad2d45642735ddd0",
+        "919f5b8d05c9132a0f8252418b0fff71a462b5f6aef4fad65b8f97fc3e766bb3"
+      ],
+      [
+        "sdk2-creature-opening-amplitude-route-v1-888bfc0442a2404cad2d45642735ddd0-verification-a3956c7c3acb43c0a461084cdc7bb396",
+        "985b5cba6c4c44af9d318a63e42a544e01ca897f013b18b8687a653a4a681ffe"
+      ],
+      [
+        "sdk2-creature-opening-amplitude-v1-ecfea0eb0479465c9aacd56aae812dd9",
+        "582c1ea5db7c0b9ed4bf20aa49ce1324786062ab1b3358e0a32edfb186bd0818"
+      ],
+      [
+        "sdk2-creature-opening-amplitude-v1-ecfea0eb0479465c9aacd56aae812dd9-verification-1c2e1a943ef4400f8526a14664c9b47f",
+        "5f3feb8012b0cb6d90c82d5079fdf2ae7f6c53db7c71755996e7cc5436825bcf"
+      ],
+      [
+        "sdk2-paired-full-streams-v1-declaration-verification-e352f053a5b847508c5bc678446c5b95",
+        "e15aee12580bf9a46dc14a32d6d60d706cb394be0d22485f6b1121c5fae42b06"
+      ],
+      [
+        "sdk2-paired-full-streams-controls-v1-verification-ca55c883bae44f74b91a49734aa3f624",
+        "5fe0d618d0d96aa885e7e70f97a92b1c38ee258923c49b3ce2280d4ec9f9c12b"
+      ],
+      [
+        "sdk2-paired-full-streams-read-v1-verification-52709edb2d0d416a86a7ab20f9bbdf8b",
+        "f439580d530233c77fdc772fdfbafca4f9783ba601fbc35d38ec6373268fce2a"
+      ],
+      [
+        "sdk2-paired-full-streams-verify-v1-verification-66c2e2932c6e4a099da9ceb733b52698",
+        "25028f40cc5a6581cb63f12a437887cc0e494b1d99d9045ead6ed0c5173d475b"
+      ]
+    ],
+    "earlier_attempts": [],
+    "images": {
+      "exe": "21bb438c0d4a6f1f164b9a646f6ee000340185e5871180aec06db8d3f07c0082",
+      "SPORESPORE_LOCOMOTION_LIBRARY": "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99",
+      "QUADRUPED_TEST_CORE": "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99",
+      "PORTABLE_BATCH_BASELINE_CORE": "5fafe9a27578e4fbd642d7dd83599ff221853b095ab628e54a9c4f1e09d5f977"
+    },
+    "inputs": [
+      "creature_opening_amplitude_route_v1.json",
+      "creature_opening_amplitude_v1.json",
+      "creature_opening_amplitude_result_v1.json",
+      "creature_opening_amplitude.py",
+      "creature_native.py",
+      "check_creature_opening_amplitude.py",
+      "creature_amplitude_repeat_design_v2.json",
+      "creature_capture.py"
+    ],
+    "source_of_roles": "33f7e8b9ec392b084c82d659d38289958882a034",
+    "limit": 268435456,
+    "horizon": 1440,
+    "automatic_adoption": false,
+    "equivalence_authority": false,
+    "model_trained": false,
+    "predecessor": "25028f40cc5a6581cb63f12a437887cc0e494b1d99d9045ead6ed0c5173d475b",
+    "sources": [
+      {
+        "path": "sdk/discovery/creature_opening_amplitude_route_v1.json",
+        "sha256": "8957534dabe296c063d7879b82e6425e378b6273535434d997af2f47e7bbc388",
+        "byte_length": 22518
+      },
+      {
+        "path": "sdk/discovery/creature_opening_amplitude_v1.json",
+        "sha256": "fe81ca5e7a48c6f5b0ecbf8a14a09c381d787950fb13c6f4becdb3a07d7c64c1",
+        "byte_length": 103958
+      },
+      {
+        "path": "sdk/discovery/creature_opening_amplitude_result_v1.json",
+        "sha256": "8dc5f96bde2b631bcedd8516aeccd79197a6043a7a2f2f65f0efbb4836fd9a3e",
+        "byte_length": 51920
+      },
+      {
+        "path": "sdk/discovery/creature_opening_amplitude.py",
+        "sha256": "245be1c408adff08cbfe02683ad8f6fcc1ed2a6b4dbf2de2c7f611d80165a56c",
+        "byte_length": 16924
+      },
+      {
+        "path": "sdk/discovery/creature_native.py",
+        "sha256": "172781080f19134a55071dbe674715fbd9498b8c63837dafe059e60f8aebf5d9",
+        "byte_length": 69207
+      },
+      {
+        "path": "sdk/discovery/check_creature_opening_amplitude.py",
+        "sha256": "257137ca8492954c8ed521d3e71fbf3c6cef055babb55d0e36cbf1a382562581",
+        "byte_length": 26440
+      },
+      {
+        "path": "sdk/discovery/creature_amplitude_repeat_design_v2.json",
+        "sha256": "e75b272f62d898bd6641c81ada5beed1972eb15df75b613ac0ebbf36a507213f",
+        "byte_length": 12022
+      },
+      {
+        "path": "sdk/discovery/creature_capture.py",
+        "sha256": "5140dba8f1156987095f2a847ccfa013c7ce16c41b8a44346e480582ea7f8606",
+        "byte_length": 21768
+      }
+    ],
+    "modules_bytes": [
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/numpy/__init__.py",
+        "sha256": "65d5e777b6d662ba19cb80800bef3eb999eda7aee51eea62c308feabf679dba4",
+        "byte_length": 27550
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/numpy/_core/_multiarray_umath.cp311-win_amd64.pyd",
+        "sha256": "4fb4c5d62a6bd766eea716350eaf5396580e33cf7dc159e305488d1b7d72dad2",
+        "byte_length": 3703296
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/__init__.py",
+        "sha256": "131342cd035fa2022b8ea46e1380aaa80641ee1d983d65c427a694517c3c6790",
+        "byte_length": 8067
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/_functions.cp311-win_amd64.pyd",
+        "sha256": "558529970ab8da0f96a85e80f7c396331ed80f04ed9592e77431202ab621d3a2",
+        "byte_length": 1129472
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/_specs.cp311-win_amd64.pyd",
+        "sha256": "75eced76d82f0f76c958c8208630b10d4a8ce9245bc66cffdcaed0b2930cf971",
+        "byte_length": 5107712
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/_structs.cp311-win_amd64.pyd",
+        "sha256": "bb5cf4133c28c887c587d53ac2a627251a22beab818a4e849784d221eee6da72",
+        "byte_length": 5912576
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/mujoco.dll",
+        "sha256": "5144ebd4c805290c8be5a25702ab83ebc137bea67cf4a767164b38fc8c69b2dc",
+        "byte_length": 5256704
+      }
+    ],
+    "programs": {
+      "controls": "6b53f5d13fb96dded92cd84c08c95bff868672d12b93a757e0fa160518d38f2d",
+      "read": "0d44d3025cc37263748bc76c0f65ca26a3c205bd75a08f60dde2c3e3df2eff33",
+      "verify": "636f8522f9e03890fd6a60fdc291f9c2cc1f54fd65a29c6701a8ff4c3944ec46"
+    },
+    "world_build_count": 0,
+    "solver_steps": 0,
+    "training_data_authority": false,
+    "physical_acceptance_authority": false,
+    "release_authority": false,
+    "challenge_execution_authority": false,
+    "source": "f82c327a605179d316629c864f7ff292085de5e9",
+    "component": "4b0d856d8cac5091ec227595cd86bffa85249361b8045328de2f90bc38a72c67"
+  },
+  "earlier_declarations": []
+}

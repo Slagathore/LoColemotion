@@ -301,6 +301,25 @@ stopped before scoring. Two hosts checked setup speed after it changed.
 The cause of one request read failure remains unknown. Do not count
 an unstarted or invalid case as a walking loss.
 
+The [twenty-first component](../sdk/discovery/creature_comparison_component_v21.json)
+retains the [new walking panels](../sdk/discovery/creature_amplitude_repeat_result_v2.json)
+at f82c327a. Independent reconstruction covered 304 starts including
+the pilot. **All four openings lasted twelve seconds.** Each served all twelve
+signed starts on each of three fresh Warp panels. Both copies of fixed
+27 and the scheduler served eight each. The absent provider served six.
+The four openings retained all control pairs and added impaired 2 and 4
+on both signs, with positive forward displacement over both windows.
+Each increased full-window tracking error on all eight starts shared
+with fixed 27 in every panel.
+
+The next [CPU comparison](../sdk/discovery/creature_braced_pitch_v1.json)
+changes initial support while keeping the counterstroke fixed.
+The [timing comparison](../sdk/discovery/creature_pair_clock_design_v1.json)
+keeps every command and solve. Use separate verified pilots for widths
+two and four. Check both orders, including differences within each
+width, before interpreting the wall times. Preserve unknown stock
+Jolt effort and the [measured input projections](../sdk/discovery/creature_signed_host_budgets_result_v2.json).
+
 The [twentieth component](../sdk/discovery/creature_comparison_component_v20.json)
 retains the [pilot refusal](../sdk/discovery/creature_amplitude_repeat_result_v1.json)
 at 0291c827. All 16 starts reached the native audit. Reconstruction
@@ -308,7 +327,7 @@ stopped when the four-slot check received a signed pair. No full panel
 ran. The new gate replays the captured batches through both
 width checks, with the original path required to refuse. This checks
 the repair only. The [fresh pilot](../sdk/discovery/creature_amplitude_repeat_route_v2.json)
-must succeed on the new revision before the three new panels can start.
+was required on the new revision before starting the three panels.
 
 The [support warning](../sdk/discovery/creature_early_warning_result_v2.json)
 gave no primary fall time to deploy. The [load calculation](../sdk/discovery/creature_torso_load_result_v1.json)

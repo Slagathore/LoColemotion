@@ -220,7 +220,7 @@ def declaration(path):
     require(c["runtime"] == {"mujoco": "3.11.0", "mujoco-warp": "3.11.0", "warp-lang": "1.16.0", "numpy": "2.4.6"}
             and c["ledger_scope"] == dict(subsystem="discovery", engine_scope="mujoco_warp",
                 authority_mode="development_route_ghost" if c["mode"] == "route_ghost" else c["mode"],
-                question_class="finite decision" if confirming or ((response_confirmation.enabled(c) or selector.confirming(c) or c.get("study") in ("amplitude_repeat_v2","opening_amplitude_v1","stand_entry_v1","prepared_repeat_v1","wider_repeat_v1","loaded_repeat_v1","loaded_hold_v1","reaction_timing_v1","loaded_reach_v1","seek_window_v1","prepared_turn_v1","grounded_action_v1","knee_phase_v1","knee_transfer_v1","rear_arrival_v1"))
+                question_class="finite decision" if confirming or ((response_confirmation.enabled(c) or selector.confirming(c) or c.get("study") in ("pair_clock_v1","amplitude_repeat_v2","opening_amplitude_v1","stand_entry_v1","prepared_repeat_v1","wider_repeat_v1","loaded_repeat_v1","loaded_hold_v1","reaction_timing_v1","loaded_reach_v1","seek_window_v1","prepared_turn_v1","grounded_action_v1","knee_phase_v1","knee_transfer_v1","rear_arrival_v1"))
                     and c["mode"] != "route_ghost") else "development"), "Creature runtime or ledger scope")
     require(len(c["initial_lateral_velocities_m_s"]) == len(c["cells"])
             and all(type(v) in (int, float) and math.isfinite(v) and abs(v) <= .005
@@ -256,7 +256,7 @@ def initial_arrays(creatures, c):
 
 
 def controller_types(c):
-    if c.get("study") in ("amplitude_repeat_v2","opening_amplitude_v1","support_sweep_v3","first_stance_v1","pulse_return_v1","grounded_action_v1","knee_phase_v1","knee_transfer_v1","rear_arrival_v1"):
+    if c.get("study") in ("pair_clock_v1","amplitude_repeat_v2","opening_amplitude_v1","support_sweep_v3","first_stance_v1","pulse_return_v1","grounded_action_v1","knee_phase_v1","knee_transfer_v1","rear_arrival_v1"):
         study=comparison.lane(c)
         return study.Batch,study.Cell
     if c.get("study") in ("gait_schedule_v1","gait_transfer_v1"):
@@ -555,7 +555,16 @@ def run_batch(folder, c, core_path, *, cache=None):
                     output.enter_context(cost.activate(c["timing_trial"],sys.modules[__name__]))
                 streams = {name: output.enter_context((folder / (name + ".jsonl")).open("x", encoding="utf-8", newline="\n"))
                            for name in stream_names}
+                pair_writer = None
+                if c.get("study") == "pair_clock_v1":
+                    import creature_pair_capture as pairs
+                    if pairs.enabled(c):
+                        pair_writer = pairs.PairWriter({k: streams[k] for k in pairs.STREAMS}, c["outer_steps"])
+
                 def append(name, row):
+                    if name == "controller" and pair_writer is not None:
+                        pair_writer.append(row)
+                        return
                     streams[name].write(json.dumps(row, allow_nan=False, separators=(",", ":")) + "\n")
                     require(streams[name].tell() <= c["maximum_trace_bytes_per_stream"], "Creature capture budget")
                 for outer in range(c["outer_steps"]):
@@ -660,6 +669,8 @@ def run_batch(folder, c, core_path, *, cache=None):
                     timing["capture_validation_write_s"] = time.perf_counter() - tick
                     timing["outer_total_s"] = time.perf_counter() - whole
                     append("timing", timing)
+                if pair_writer is not None:
+                    pair_writer.finish()
             result["metrics"] = validator.finish()
             if reaction_reader is not None:
                 result["contact_reactions"] = reaction_reader.finish()
@@ -877,7 +888,7 @@ def audit_batch(folder, c, core_path, *, synthetic=False):
         try:
             controllers = [controller_types(c)[1](core, cell, seed=c["seed"]) for cell in c["cells"]]
             probes = []
-            if c.get("study") in ("amplitude_repeat_v2", "opening_amplitude_v1") and not synthetic:
+            if c.get("study") in ("pair_clock_v1", "amplitude_repeat_v2", "opening_amplitude_v1") and not synthetic:
                 probes = [comparison.lane(c).Probe(core, cell, trap) for cell in c["cells"]]
             creatures = [controller.creature for controller in controllers]
             metadata = [json.loads((folder / ("cell_" + str(i)) / "native-model.json").read_text()) for i in range(nworld)]
@@ -901,7 +912,14 @@ def audit_batch(folder, c, core_path, *, synthetic=False):
                 require(sha(folder / (name + ".jsonl")) == digest, "Creature original stream changed")
             compact_reader = capture.Reader(c, creatures, *initial_arrays(creatures, c)) if recording["active"] else None
             with ExitStack() as inputs:
-                control = inputs.enter_context((folder / "controller.jsonl").open()) if recording["full"] else None
+                split = False
+                if c.get("study") == "pair_clock_v1":
+                    import creature_pair_capture as pairs
+                    split = pairs.enabled(c)
+                if split:
+                    control = pairs.open_pair(inputs, folder, c["outer_steps"])
+                else:
+                    control = inputs.enter_context((folder / "controller.jsonl").open()) if recording["full"] else None
                 trace = inputs.enter_context((folder / "trace.jsonl").open()) if recording["full"] else None
                 compact = inputs.enter_context((folder / "compact.jsonl").open()) if recording["active"] else None
                 journal = inputs.enter_context((folder / "readback.jsonl").open()) if shared else None
@@ -910,7 +928,7 @@ def audit_batch(folder, c, core_path, *, synthetic=False):
                     controls = [] if recording["full"] else [None]*nworld
                     if recording["full"]:
                         for cell, controller in enumerate(controllers):
-                            row = json.loads(next(control))
+                            row = next(control) if split else json.loads(next(control))
                             controls.append(row)
                             require(row["cell"] == cell and row["outer_step"] == outer, "Crossed creature controller stream")
                             validator.control(row)
@@ -940,7 +958,10 @@ def audit_batch(folder, c, core_path, *, synthetic=False):
                         if recording["full"]:
                             capture.verify_projection(reduced, controls, blocks, support=c.get("study") == "support_sweep_v3")
                         compact_reader.consume(reduced)
-                require(control is None or not control.read(), "Extra creature controller rows")
+                if split:
+                    require(next(control, None) is None, "Extra paired controller rows")
+                else:
+                    require(control is None or not control.read(), "Extra creature controller rows")
                 require(trace is None or not trace.read(), "Extra creature native rows")
                 require(compact is None or not compact.read(), "Extra compact creature rows")
                 require(journal is None or not journal.read(), "Extra creature readback rows")

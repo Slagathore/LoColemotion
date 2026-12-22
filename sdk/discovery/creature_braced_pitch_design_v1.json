@@ -1,0 +1,121 @@
+{
+  "schema_version": "locolemotion_braced_pitch_design_v1",
+  "ledger_scope": {
+    "authority_mode": "development_discovery",
+    "engine_scope": "mujoco_cpu",
+    "question_class": "finite decision",
+    "subsystem": "discovery"
+  },
+  "step": "swing",
+  "why": "Three earlier stroke families produced no paired peak gain. The torso opposed the rotation. At fixed motion the front contacts had leverage in all 26 opposing cases. Only one of nine front-only preparations led with the distal pair on both signs of all four sampled geometries. Test the load path itself.",
+  "alternatives": [
+    "Change the phase of the current drive.",
+    "Change the surfaces touching the floor at entry while retaining the same controller.",
+    "Attempt the already demonstrated side-lying posture from motion."
+  ],
+  "question": "At a fixed inverted orientation and zero velocity, does putting one end in contact first transfer load off the torso and cause an early turn toward the opposite end? Can it do so without losing stands or crossing a joint limit?",
+  "comparison": "Run the unchanged counterstroke, feedback, braking and stance program on neutral, front-only, rear-only and two-end initial placements. Set both front hip and knee pairs to 1.44 and 0.90 rad when present. Use the negative angles at the rear. Leave every other joint straight. Use the original signed roll of pi minus 0.05, zero speed and 5 mm minimum clearance. Preserve the different heights and gravitational energies. The rear placement mirrors the front preparation. The two-end placement checks for competing support.",
+  "split": "Pilot only on exposed body 2. Main only on the two signed starts of each exposed body 0, 1, 3 and 6. Treat the body as the paired unit. Rotate the four placements by body and use both signs before the next placement. Keep every scheduled main start even after a motion miss. Fresh controller, world and evidence for every case. No imported state or historical control.",
+  "pilot": "Include separate upright and upper-limit guards. Repeat both signs of each preparation exactly once on fresh resets. Require all eight repeats, the two guards, observed feedback in every placement, active through brake and stance boundaries, complete native streams and independent replay. Require serial and partitioned pilot agreement. Check delivery of the initial pose independent of the resulting contact, turn or standing. Stop on technical failure.",
+  "evaluator": "At solver step 120 compare the signed elevation of the torso forward axis above its original horizontal plane, in degrees. Positive is front rising, negative is rear rising. For each of the first 120 solves use the complete contact frames to integrate upward ground impulse by torso, front distal, rear distal and remaining bodies. Clip negative vertical contributions at zero before summation. Use the share over the whole window for each class. Check the set of all surfaces on the first positively loaded solve in that window. Index distal bodies by the unaltered four-leg order. Record the second window cumulatively from reset. Retain the second checkpoint at solve 600, full peak, work, crossings, unresolved corrections, longest and terminal dwell. A missing or zero upward impulse cannot pass.",
+  "rule": "For each one-end arm require the first loaded elements to be confined to its own distal pair, increased distal share and decreased torso share relative to neutral, a turn of at least five degrees toward that arm's rise, and at least five degrees more in that direction than each other placement at solve 120. Use strict positive differences for the load shares, treating changes of 1e-9 or less as ties. Treat elevations within 1e-8 degree of the five-degree criterion as boundary cases with no lead. Require both signs on at least two bodies. Withhold priority for any crossing or unresolved model correction in the full panel, loss of any single comparator stand, or a body where neutral beats this arm by five degrees of peak rotation on both signs. Count the latter as a loss even within 1e-8 degree of the boundary. Report both end arms, every signed outcome and terminal losses. No threshold is changed after observing outcomes.",
+  "safety": "Retain the exact terminal test of at least 300 consecutive qualifying solves without a joint crossing. Use the original height, torso, angular motion, contact and upright rules. Report missed holds and diagnostic nonconvergence separately. Require the original complete safety suite and placement controls, including rejection of swapped ends, signs, pilot assignments, malformed ages and loads, missing contacts, shifted clocks, crossed trajectories, stale sources and incomplete readback.",
+  "evidence": "For the retained neutral and three changed starts record the initial clearance, gravitational energy, orientation, declared program, first positive vertical impulse, all turn and load comparisons, amount of positive sampled motor work, per-cell verdict, raw force and command streams and every disposition. Reconstruct eligibility, chronology and the comparison with an independent reader on that same freeze.",
+  "next": "Only a paired load and turning effect can prioritize work toward actuated preparation from a reachable pose. Record loading without rotation and rotation without the required loading as separate misses. A new claim over recovery methods would require the original five fresh anchors and other comparators under their own rules and a separate full twelve-second confirmation.",
+  "stop": "Stop on a broken delivery, missing file, failed cleanup, source or binding change, invalid gate or inconsistent replay. Keep the entire technical refusal. Withhold dependent roles and preserve all observed misses. No replacement or acceptance on incomplete coverage.",
+  "budget": "Use one contained CPU owner at a time, four bounded replay partitions and a serial pilot comparison. Keep 3600 seconds each for the worker and reader, a 30 GiB reserve and 268435456 bytes per episode. Pilot 18 starts, 7716 commands and 38580 solves. Main 32 starts, 15360 commands and 76800 solves. Keep all original data. Report end-to-end and stage costs separately.",
+  "limits": "Prepared initial conditions contain different potential energy. This comparison cannot establish an ability to reach them, transfer actual load at the former switch point, stand after a natural fall or outperform the complete control family. These finite exposed observations convey no physical acceptance, training, challenge, equivalence or release authority.",
+  "seed": 1061228,
+  "signs": [
+    1,
+    -1
+  ],
+  "bodies": [
+    0,
+    1,
+    3,
+    6
+  ],
+  "pilot_body": 2,
+  "arms": [
+    "neutral",
+    "front",
+    "rear",
+    "both"
+  ],
+  "angles": [
+    1.44,
+    0.9
+  ],
+  "clearance_m": 0.005,
+  "windows": [
+    120,
+    600
+  ],
+  "horizon": 480,
+  "route_worlds": 18,
+  "main_worlds": 32,
+  "solver_hz": 600,
+  "decision_hz": 120,
+  "reader_parts": 4,
+  "source": "f82c327a605179d316629c864f7ff292085de5e9",
+  "component": "4b0d856d8cac5091ec227595cd86bffa85249361b8045328de2f90bc38a72c67",
+  "safety_gate_required": true,
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "automatic_adoption": false,
+  "physical_acceptance_authority": false,
+  "release_authority": false,
+  "training_data_authority": false,
+  "challenge_execution_authority": false,
+  "equivalence_authority": false,
+  "model_trained": false,
+  "anchors": [
+    "neutral",
+    "rear",
+    "both"
+  ],
+  "score_floor_deg": 5,
+  "boundary_deg": 1e-08,
+  "boundary_share": 1e-09,
+  "controls": "Retain the exact terminal test of at least 300 consecutive qualifying solves without a joint crossing. Use the original height, torso, angular motion, contact and upright rules. Report missed holds and diagnostic nonconvergence separately. Require the original complete safety suite and placement controls, including rejection of swapped ends, signs, pilot assignments, malformed ages and loads, missing contacts, shifted clocks, crossed trajectories, stale sources and incomplete readback.",
+  "costs": "Record owner, worker, reader and separate verifier wall times, raw bytes and the cost of the pilot including serial and partitioned replay.",
+  "live_authorized": false,
+  "archive_test": "Apply both staged readers to the eight historical counter strokes and the corresponding 32 reset configurations. Require the measured signal values and the original kinematic and energy checks before pilot launch. The retrospective calculation has no new motion.",
+  "antecedents": [
+    {
+      "path": "sdk/discovery/creature_axial_drive_design_v1.json",
+      "sha256": "a02d635c44bd9fd10e5360a89f02fdb8cb76459a2f9059137810dc1e6a76af38",
+      "byte_length": 27420
+    },
+    {
+      "path": "sdk/discovery/creature_axial_drive_v1.json",
+      "sha256": "fbf7b05d2c4a6a397c637ec1f389ef1766b3a2095f9238e1f5e33f3def120f4e",
+      "byte_length": 470277
+    },
+    {
+      "path": "sdk/discovery/creature_axial_drive_result_v1.json",
+      "sha256": "82aa0296a9e670f6809bdc480804c41dc52e27b1e2e908adc1ab3129a257d5d9",
+      "byte_length": 13511
+    },
+    {
+      "path": "sdk/discovery/creature_torso_load_result_v1.json",
+      "sha256": "b2ff4d7199d020c7ae8fd875b80cf6f5e602e79d228ff9dccf49902b428bf1c2",
+      "byte_length": 26092
+    },
+    {
+      "path": "sdk/discovery/creature_inverted_placement_result_v2.json",
+      "sha256": "551402bc09eadf30ccc269225782d64df461fe486af694b51459449c2f32a5bb",
+      "byte_length": 40639
+    },
+    {
+      "path": "sdk/discovery/creature_braced_readback_result_v2.json",
+      "sha256": "c5b3def0c96d6f3ca7723b030e61a83f055a14d82f713bbbbb41e76cc96645c7",
+      "byte_length": 33266
+    }
+  ],
+  "input_digests": {
+    "route": "7a2eef99b7f1feabdc67e6508f5f7fce3fd1a39e28a3927461473c6219fe5474",
+    "main": "9c63caba71c7bcb8768ee931145ba32df596edf97bf08699c19f2868b4a9ecfc"
+  }
+}

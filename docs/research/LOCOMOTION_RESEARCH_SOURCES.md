@@ -4284,3 +4284,25 @@ uses separate contained callers and a sentinel before integration.
 The [schedule accounting](../../sdk/discovery/creature_gate_latency_result_v1.json)
 uses both event boundaries and pairwise intersections on the same
 eight retained schedules. No new external data or release evidence.
+
+### 2026-12-22. Signed walking, initial support and full recording
+
+The [twenty-first comparison](../../sdk/discovery/creature_comparison_component_v21.json)
+keeps the [four fresh roles](../../sdk/discovery/creature_amplitude_repeat_result_v2.json)
+separate from the older rejected pilot. All four openings added both impaired pairs in all three panels, with a tracking cost on the shared starts.
+The [pose screen](../../sdk/discovery/creature_inverted_placement_result_v2.json)
+uses two geometry descriptions. The [load reconstruction](../../sdk/discovery/creature_braced_readback_result_v2.json)
+checks force and energy accounting before a fresh CPU trial. Neither
+static geometry nor prior motion establishes recovery from a new pose.
+
+The [archive audit](../../sdk/discovery/creature_full_batch_reassembly_result_v1.json)
+and [paired layout](../../sdk/discovery/creature_paired_controller_result_v1.json)
+test exact reconstruction and estimate stream sizes. They give no
+timing result. The [actuator comparison](../../sdk/discovery/creature_signed_host_budgets_result_v2.json)
+uses the published host mappings and historical compiler outputs.
+The [target check](../../sdk/discovery/creature_host_target_words_result_v1.json)
+projects the recorded canonical velocities using ideal host mappings.
+The [two-image replay](../../sdk/discovery/creature_host_mapping_replay_result_v1.json)
+uses the original signed pilot inputs. All three checks leave host
+physics and delivered motor effort open. No new external
+sources, private populations or execution rights were used.

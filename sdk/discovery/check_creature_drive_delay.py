@@ -16,13 +16,14 @@ import creature_gather_readback as gather
 import creature_compressed_readback as compression
 import creature_rocking_readback as rocking
 import creature_axial_readback as axial
+import creature_braced_readback as braced
 import creature_cpu_readback as cpu
 
 
 def packets(folder, r, claim, result, readback):
     summary = r["replay"]
     route = claim["route"]
-    width = 4 if readback in (gather, compression, rocking, axial, cpu.TURN, cpu.FOLD, cpu.SIDE) else 2
+    width = 4 if readback in (gather, compression, rocking, axial, braced, cpu.TURN, cpu.FOLD, cpu.SIDE) else 2
     names = [f"reader-part-{n}" for n in range(width)] + (["reader-serial"] if route else [])
     duration = summary["wall_s"]
     require(set(duration) == set(names) and all(v > 0 for v in duration.values()))
@@ -113,7 +114,7 @@ def counts(d, r, plan):
 
 
 def verify(owner, readback=delay):
-    require(readback in (delay, support, release, stagger, easing, gather, compression, rocking, axial, cpu.SEEK, cpu.ARRIVAL, cpu.TURN, cpu.STOP, cpu.FOLD, cpu.SIDE))
+    require(readback in (delay, support, release, stagger, easing, gather, compression, rocking, axial, braced, cpu.SEEK, cpu.ARRIVAL, cpu.TURN, cpu.STOP, cpu.FOLD, cpu.SIDE))
     panel = readback in (cpu.SEEK, cpu.ARRIVAL, cpu.TURN, cpu.STOP, cpu.FOLD, cpu.SIDE)
     active = readback in (support, release, stagger, easing)
     PLAN, DESIGN = readback.PLAN, readback.DESIGN
@@ -133,6 +134,8 @@ def verify(owner, readback=delay):
         selector, version = "rocking_drive", "v17"
     if readback is axial:
         selector, version = "axial_drive", "v18"
+    if readback is braced:
+        selector, version = "braced_pitch", "v21"
     if readback is stagger:
         selector, version = "drive_stagger", "v12"
     bundle = D / f"creature_comparison_component_{version}.json"
@@ -140,7 +143,7 @@ def verify(owner, readback=delay):
     require(
         pin(DESIGN, ROOT) == plan["design"]
         and plan["experiment"] == load(DESIGN)
-        and digest(DESIGN) == (readback.expected if panel or readback in (gather, compression, rocking, axial)
+        and digest(DESIGN) == (readback.expected if panel or readback in (gather, compression, rocking, axial, braced)
                                 else "01f5ca57af6b18da0f375104b3216d6b0ef17e6962df8da1c13fed9177616774" if readback is easing
                                 else "08d9482849a3f4e0f6857c04f61749ed64712b2763b0b23ac2f564438f5ae34f" if readback is stagger
                                 else "3d04ca835b72b9354aec5baa7b0f8aa62961dbd4cc460ee79ac1ff15be3912c7" if readback is release
@@ -238,15 +241,16 @@ def verify(owner, readback=delay):
         gate["preflight"]["worlds"] == gate["preflight"]["solver_steps"] == 0
         and gate["preflight"]["profiles"] == 90
         and gate["preflight"]["anchors"] == 50
-        and gate["preflight"]["timings"] == (sum(readback.counts) if panel else 219 if readback is axial
+        and gate["preflight"]["timings"] == (sum(readback.counts) if panel else 50 if readback is braced
+                                             else 219 if readback is axial
                                              else 169 if readback is rocking
                                              else 131 if readback is compression
                                              else 97 if readback is gather else 121 if active else 85)
         and len(gate["preflight"]["timing_sha256"]) == 64
     )
-    width = 4 if readback in (gather, compression, rocking, axial, cpu.TURN, cpu.FOLD, cpu.SIDE) else 2
+    width = 4 if readback in (gather, compression, rocking, axial, braced, cpu.TURN, cpu.FOLD, cpu.SIDE) else 2
     require(type(plan["reader_parts"]) is int and plan["reader_parts"] == width)
-    if panel or readback in (gather, compression, rocking, axial):
+    if panel or readback in (gather, compression, rocking, axial, braced):
         expected = []
         for role in (True, False):
             names = [row["declaration"]["cell_id"] for row in readback.source_roles(role)]
@@ -278,6 +282,8 @@ def verify(owner, readback=delay):
         limit, decisions = (41, 14598) if route else (128, 61440)
     if readback is axial:
         limit, decisions = (59, 22314) if route else (160, 76800)
+    if readback is braced:
+        limit, decisions = (18, 7716) if route else (32, 15360)
     if panel:
         limit = readback.counts[not route]
         decisions = limit * readback.horizons[not route]

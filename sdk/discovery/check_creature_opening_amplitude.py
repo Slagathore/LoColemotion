@@ -45,6 +45,9 @@ def check(d,path,commit,control_count):
  assert w["native_rows"]==a["native_rows_verified"]==rows*5
  assert a["readback"]["reference_observations_checked"]==(rows if c["mode"]=="route_ghost"else 0)
  width=2 if c["study"]=="amplitude_repeat_v2" else 4
+ if c["study"]=="pair_clock_v1":
+  from check_creature_pair_clock import expected_width
+  width=expected_width(c)
  assert c["maximum_worlds_per_batch"]==width
  assert all(v["batch_id"]==f"batch_{k:03d}" and v["cell_indices"]==list(range(k*width,k*width+width)) for k,v in enumerate(a["batches"]))
  assert [i for batch in a["batches"] for i in batch["cell_indices"]] and sorted(i for batch in a['batches'] for i in batch['cell_indices'])==list(range(n))
@@ -231,13 +234,17 @@ def check_samples(packets,tracks,t,dt,*,full):
  else:block(packets,tracks,t,dt)
 
 
-def replay_streams(arc,receipt,roles,core,*,full,pilot):
+def replay_streams(arc,receipt,roles,core,*,full,pilot,timing=False,witness=None):
  """Rebuild delivery and motion from the captured streams. Authorization stays with reconstruct."""
  c=receipt["contract"];audit=receipt["audit"]
  n=len(roles);width=2 if full else 4;length=c["outer_steps"]
- assert type(full)is type(pilot)is bool
+ assert type(full)is type(pilot)is type(timing)is bool and timing==(witness is not None)
+ if timing:
+  from check_creature_pair_clock import expected_width, independent_requests
+  assert witness is not None and full and (c["mode"]=="route_ghost") is pilot and exact(roles,identify(c,True))
+  width=expected_width(c)
  assert c["maximum_worlds_per_batch"]==width and c["naconmax_per_world"]==64
- assert n==(16 if pilot else 96)and len(audit["batches"])*width==n
+ assert n==(16 if pilot or timing else 96)and len(audit["batches"])*width==n
  assert length==((289 if pilot else 1440)if full else(144 if pilot else 288))
  pre=receipt["preflight"]["bindings"]
  all_metrics=[];episodes=[];effects=[];initial={}
@@ -255,7 +262,8 @@ def replay_streams(arc,receipt,roles,core,*,full,pilot):
    assert all(expected[k]==v for k,v in expected_digests(arm["body"]).items())
    tracks.append(episode(expected,world,c["initial_lateral_velocities_m_s"][i]))
    worlds.append(world);arms.append(arm)
-  requests=map(json.loads,arc.lines(place+"controller.jsonl"))
+  requests=(independent_requests(arc,place,width,length) if timing
+            else map(json.loads,arc.lines(place+"controller.jsonl")))
   ticks=map(json.loads,arc.lines(place+"trace.jsonl"))
   old=[[0.]*8 for _ in indices]
   with ExitStack()as stack:
@@ -275,7 +283,9 @@ def replay_streams(arc,receipt,roles,core,*,full,pilot):
       ident=arm["body"],arm["condition"],arm["start"],arm["index"]
       assert ident not in initial
       initial[ident]=[frame["prepared_qpos"],frame["prepared_qvel"],slot,frame["native_targets"]]
-    check_samples(packets,tracks,t,c["timestep_s"],full=full)
+    if timing:
+     witness.record(indices,t,public,trace)
+    check_samples(packets,tracks,t,c["timestep_s"],full=width==2)
     if t==135:
      begins=[[a["metrics"][k+"_displacement_m"]for k in ("forward","lateral")]for a in tracks]
    assert next(requests,None)is None and next(ticks,None)is None
@@ -458,7 +468,11 @@ def verify_repeats(responses,summary):
 def verified_role(name,contract,commit):
  if not __debug__:
   raise RuntimeError("The amplitude audit requires active assertions")
- assert contract in (trial.ROUTE,trial.MAIN,repeat.ROUTE,*repeat.MAINS)
+ handler=reconstruct
+ if contract.startswith("creature_pair_clock_"):
+  from check_creature_pair_clock import reconstruct as handler
+ else:
+  assert contract in (trial.ROUTE,trial.MAIN,repeat.ROUTE,*repeat.MAINS)
  assert name.startswith("sdk2-"+contract[:-5].replace("_","-")+"-")
  suffix=name[-32:]
  assert name=="sdk2-"+contract[:-5].replace("_","-")+"-"+suffix and set(suffix)<=set("0123456789abcdef")
@@ -471,7 +485,7 @@ def verified_role(name,contract,commit):
  lock=jobs.checked(create(None,False,r"Global\SporeSpore.Locomotion.PhysicalConformance.Serial.v1"))
  try:
   assert jobs.wait(lock,0)==0
-  try:result=reconstruct(folder,contract,commit)
+  try:result=handler(folder,contract,commit)
   finally:assert release(lock)
  finally:jobs.close(lock)
  assert subprocess.check_output(["git","rev-parse","HEAD"]).decode().strip()==commit

@@ -10,6 +10,7 @@ import creature_inverted_gather as gather
 import creature_compressed_gather as compression
 import creature_rocking_drive as rocking
 import creature_axial_drive as axial
+import creature_braced_pitch as braced
 
 # List the expected clock and attempt identities independently of the production map.
 ROLES = (
@@ -33,11 +34,13 @@ ROLES = (
     ("sdk2-cpu-side-v1", False, 48),
     ("sdk2-drive-axial-route-v1", True, 59),
     ("sdk2-drive-axial-v1", False, 160),
+    ("sdk2-drive-braced-route-v1", True, 18),
+    ("sdk2-drive-braced-v1", False, 32),
 )
 
 
 def width(name):
-    return 4 if any(k in name for k in ("gather", "prepared", "compression", "fold", "rocking", "cpu-side", "axial")) else 2
+    return 4 if any(k in name for k in ("gather", "prepared", "compression", "fold", "rocking", "cpu-side", "axial", "braced")) else 2
 
 
 def specimen(role):
@@ -56,12 +59,12 @@ class ReplayRoles(unittest.TestCase):
         for k, r, _ in ROLES:
             expected = {"arrival": cpu.ARRIVAL, "seek": cpu.SEEK, "gather": gather, "prepared": cpu.TURN,
                         "stopping": cpu.STOP, "compression": compression, "fold": cpu.FOLD, "rocking": rocking,
-                        "side": cpu.SIDE, "axial": axial}
+                        "side": cpu.SIDE, "axial": axial, "braced": braced}
             self.assertIs(gate.select(k), expected[k.split("-")[2]])
             self.assertEqual(r, "-route-" in k)
 
     def test_full_plan_order(self):
-        owners = (cpu.ARRIVAL, cpu.SEEK, gather, cpu.TURN, cpu.STOP, compression, cpu.FOLD, rocking, cpu.SIDE, axial)
+        owners = (cpu.ARRIVAL, cpu.SEEK, gather, cpu.TURN, cpu.STOP, compression, cpu.FOLD, rocking, cpu.SIDE, axial, braced)
         for study, start in zip(owners, range(0, len(ROLES), 2), strict=True):
             pair = ROLES[start:start+2]
             plan = dict(route=pair[0][0], id=pair[1][0], route_worlds=pair[0][2], worlds=pair[1][2],
@@ -81,7 +84,7 @@ class ReplayRoles(unittest.TestCase):
         for n in (13, 72, 17, 104):
             for slot in (0, 1):
                 self.assertEqual(replay.indices(slot, n), list(range(slot, n, 2)))
-        for n in (10, 12, 14, 16, 27, 48, 60, 80, 84, True, 17.):
+        for n in (10, 12, 14, 16, 18, 27, 32, 48, 60, 80, 84, True, 17.):
             with self.assertRaises(ValueError):
                 replay.indices(0, n)
 

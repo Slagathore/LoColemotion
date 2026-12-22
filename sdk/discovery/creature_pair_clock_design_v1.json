@@ -1,0 +1,108 @@
+{
+  "schema_version": "locolemotion_pair_clock_design_v1",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "mujoco_warp",
+    "authority_mode": "development_discovery",
+    "question_class": "finite decision"
+  },
+  "step": "swing",
+  "why": "The stream cap forces long comparisons to run in smaller groups. Cutting the cost of controller or readback on prior attempts did not preserve exact trajectories. Change both physical batch size and controller storage. Attribute time to the combined change.",
+  "alternatives": [
+    "Continue full data capture with two signs per batch.",
+    "Run four starts with separate controller files for each consecutive signed pair. Preserve each complete solver trace.",
+    "Duplicate all streams by signed pair at the cost of more file opens."
+  ],
+  "question": "On the same exposed impairment and eight fixed programs, does a four-start batch with two controller files shorten the full round while preserving exact retained delivery and motion?",
+  "comparison": "A uses width two and the original controller, trace, readback and timing files. B uses width four and one controller file for slots 0 and 1 and one for 2 and 3. Use the existing byte cap for each. Leave every other stream intact. Neither arm changes controller, setup, solver, history, ordering within a pair, selector or evaluator. Change no thread, device or gate setting between arms.",
+  "split": "Use only body 2 with motor factors 0.75 on indices 0, 1, 4 and 5 and full strength elsewhere. Use signs -0.0045 and +0.0045 m/s in that order for each of the eight existing programs. Keep their ordering 0, 2, 1, 3, 4, 6, 5, 7. A matched 289-decision pilot for each arm checks the route. Exclude pilots from the timing decision. Use four distinct 1440-decision owners, A B B A. Compare A1 with B1 and A2 with B2 in reverse order. Retain A1 versus A2, B1 versus B2 and all other cross pairs. Warm runtime and system load remain possible confounders.",
+  "unit": "An order pair is the timing unit. Each of sixteen fresh starts also has an exact matched identity in every other owner. Include both signed starts and every motion miss.",
+  "pilot": "Require the complete applicable gate, readback against the reference, verified identical assignments, actual opening and return commands, both fresh 27 copies, absent provider, scheduler, first solve parity for matched slots, full native reconstruction and independent reader on each separate pilot. Each main requires the matching pilot as a prerequisite on the same freeze.",
+  "discovery": "All eight arms and both signs through twelve seconds in each of the four registered roles. Keep each state and command, even after falling. A completed run grants no walking, adoption or transfer decision.",
+  "evaluator": "Recompute the original delivery and six vetoes, first failure, terminal displacement and motion after command 136 from complete samples. Compare exact per-cell values of parsed controller rows and all five native rows in chronological order, replacing only the numeric local batch slot with the same cell identity. Retain first differing field, exact values and command or solve count. Check contact order and incidence around that sample. Compare assignment, denominator, veto set, first step and eligibility separately. Include every within-arm repeat comparison. Check timing, readback, delivery, raw file digests and size independently on each role. Time and slot metadata cannot establish behavioral differences.",
+  "rule": "A timing lead requires at least 10 percent worker and 5 percent owner savings in both order pairs and at least 5 percent in each sum of owner plus independent verification. Preserve the owner total including safety, replay and finalization. Report all stage times, separate joint analysis cost, bytes, counts and aggregate simulated time. For exact agreement additionally require all retained per-cell demands, controller rows, native samples and grades to agree across all six full comparisons. Report the first discrepancy even if the same divergence appears on repeats. Keep timing and exactness as distinct outcomes. Require both for any further default-path consideration. No automatic adoption.",
+  "budget": "Six serialized owners, two pilots of 16 x 289 and four timing runs of 16 x 1440. In total 96 fresh starts, 101408 decisions and 507040 solves. Retain the 268435456-byte file cap, 48 GiB minimum free space per role and full records on the evidence volume. Bound worker and reader independently at 1200 seconds each on pilots and 3600 each on mains.",
+  "controls": "Exercise positive and refusal paths for both widths, sign order, stale plans, gates, coverage, chain of receipts, writer, missing tails, slot swaps, truncation, size limits, nonfinite input, hash, timing, six pairings and the first divergence. Require the earlier four-slot and fixed two-slot protocols to keep refusing each other's data. No dismissal of negative evidence.",
+  "risks": [
+    "Body packing and local slot order",
+    "Partitioned controller writer and independent reassembly",
+    "Readback against the reference on each pilot",
+    "Per-slot feedback, saturation, signs and command delivery",
+    "Five solver samples for every original decision",
+    "Caller identity and proof of the matching pilot"
+  ],
+  "excluded": [
+    "A different host or GPU",
+    "Different population, capture depth or data rate",
+    "Causal attribution within the batch and storage change",
+    "Walking, recovery, controller superiority, equivalence or robustness",
+    "Admission, automatic training or release"
+  ],
+  "stop": "On failed technical controls, source drift, budget overrun, bad containment, missing prerequisite, original stream error or reader disagreement, preserve the refusal and withhold dependent roles. A timing, exactness or walking miss does not stop the complete comparison.",
+  "limits": "Finite host timing at fixed hardware, runtime, bodies and assignment. Independent starts may already diverge in the unmodified arm. Never treat simultaneous differences as proof of a particular cause. No replacement of the official repeated-trajectory study, wider screen or transfer decision.",
+  "order": [
+    2,
+    4,
+    2,
+    4,
+    4,
+    2
+  ],
+  "seed": 1062259,
+  "body": 2,
+  "condition": 1,
+  "steps": [
+    289,
+    1440
+  ],
+  "worlds_per_role": 16,
+  "signs": [
+    -0.0045,
+    0.0045
+  ],
+  "worker_percent": 10,
+  "owner_percent": 5,
+  "inclusive_percent": 5,
+  "maximum_bytes": 268435456,
+  "source": "f82c327a605179d316629c864f7ff292085de5e9",
+  "component": "4b0d856d8cac5091ec227595cd86bffa85249361b8045328de2f90bc38a72c67",
+  "safety_gate_required": true,
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "automatic_adoption": false,
+  "physical_acceptance_authority": false,
+  "release_authority": false,
+  "training_data_authority": false,
+  "equivalence_authority": false,
+  "challenge_execution_authority": false,
+  "model_trained": false,
+  "diagnostic": "Keep the literal history comparison, including batch-wide contact counts and global native indices. After verifying all raw totals, indices, coverage and ordering, additionally locate the first per-creature difference omitting only batch_contacts and each contact's global native_index. Preserve the contact sequence, geometry and all other fields, including signed zeros. A contact anywhere in the batch can cause a literal difference. Neither diagnostic can override the strict comparison. Report explicit differences on the repeats. Also report the first difference by matched cell identity. Verify the world number on every observation and native contact against its original local slot, and count and check all original contact indices per batch. Only for this extra diagnostic, replace both embedded world numbers with the same cell identity and omit the batch totals and global indices from native and observation contact data. Keep contact order, every other value and the original exact decision. Report all three comparisons even when they agree.",
+  "archive_test": "Before a new world, keep the old width-two pilot and its verification immutable. Replay its controller and native rows with the staged A reader. For B, feed the same rows in memory, joining neighboring pairs into one synthetic four-slot batch. Reassign numeric cell and embedded contact world positions, aggregate contact counts and global contact indices in both prepared observations and solver rows. Validate both inputs and the reassembled output before replay. Check the delivery, sign, trajectory, timer boundaries and recorded metrics at every position, and independently refuse an incomplete file. No synthetic motion evidence can authorize a new owner.",
+  "antecedents": [
+    {
+      "path": "sdk/discovery/creature_full_batch_reassembly_result_v1.json",
+      "sha256": "c5e2f091c96a62108da0630304a7d4b60198dcca31476e354122479323616e6a",
+      "byte_length": 17609
+    },
+    {
+      "path": "sdk/discovery/creature_paired_controller_result_v1.json",
+      "sha256": "685f686724ada208ceb49707aeb73272fdb3ddbbdf77b92e3e5d55d70d486fe7",
+      "byte_length": 17679
+    },
+    {
+      "path": "sdk/discovery/creature_amplitude_repeat_result_v2.json",
+      "sha256": "09c789143d0eb90b393cd4caa0f5dcc10467a091c94edcbb664b0bdc3d4bc494",
+      "byte_length": 658610
+    },
+    {
+      "path": "sdk/discovery/creature_amplitude_repeat_design_v2.json",
+      "sha256": "e75b272f62d898bd6641c81ada5beed1972eb15df75b613ac0ebbf36a507213f",
+      "byte_length": 12022
+    }
+  ],
+  "predecessor": {
+    "path": "sdk/discovery/creature_paired_controller_result_v1.json",
+    "sha256": "685f686724ada208ceb49707aeb73272fdb3ddbbdf77b92e3e5d55d70d486fe7",
+    "byte_length": 17679
+  }
+}
