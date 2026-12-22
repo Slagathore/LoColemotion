@@ -248,6 +248,7 @@ def run_once(live, route, review, study=guard.delay):
                             else "locolemotion_drive_easing_attempt_v1" if study is guard.easing
                             else "locolemotion_inverted_gather_attempt_v1" if study is guard.gather
                             else "locolemotion_compressed_gather_attempt_v1" if study is guard.compression
+                            else "locolemotion_rocking_drive_attempt_v1" if study is guard.rocking
                             else "locolemotion_drive_stagger_attempt_v1" if study is guard.stagger
                             else "locolemotion_drive_release_attempt_v1" if study is guard.release
                             else "locolemotion_drive_support_attempt_v1" if study is guard.support

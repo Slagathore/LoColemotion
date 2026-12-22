@@ -1,0 +1,231 @@
+{
+  "schema_version": "locolemotion_support_sweep_design_v3",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "mujoco_warp",
+    "authority_mode": "development_discovery",
+    "question_class": "development"
+  },
+  "step": "sweep",
+  "mode": "sweep",
+  "why": "The 216 corner responses produced no eligible start in 864 proposals. Lateral tilt dominated at solve 300. The primary axis at failure differed on bodies 2 and 4. Even with slew relaxed, the left rear hip was pinned at the same force limit under both command extremes on 8622 of 8640 late samples. The early window left room on all eight motors. Test a different command family before saturation. The useful spatial pattern and phase are unknown.",
+  "alternatives": [
+    "Change the mechanical design of the impaired body. This addresses co-design but does not answer whether the same body can recover.",
+    "Use an open-loop, full-amplitude pattern from the first command. Split hips and knees independently across both axes. Reverse one or both sets close to the start or middle of each quarter cycle.",
+    "Estimate the remaining torque range from public velocity and change feedback gains or the selected support set. This remains closer to the unsuccessful response family."
+  ],
+  "subject": "Test the second approach with the unmodified public baseline, command, target caps, resolver, authority and slew. No contact-dependent proposal, sensing of a hidden impairment or native torque access. Credit the entire program only.",
+  "scope": "Exposed gait transfer cases 2 and 4 at original impairment and both lateral starts, fresh assignments, one fixed seed 1062259, no modifications to nominal or held-out inputs. Do not use challenge, unexposed adaptation or training cases.",
+  "split": "Four independent compact owners of 252 world starts. Use body and initial phase (2,0), (4,1), (4,0), (2,1). Within each use nine blocks, each containing 24 distinct candidates plus four controls. Alternate signed start by block number. Every new candidate still visits both signs on both bodies and all four local slots. Each of the four matched controls retains nine pairs per body. The 24-start pilot is separate from the 1,008-start screen.",
+  "safety": "Run complete tests for each launch. Require a same-freeze full route with projection, independent native/compact agreement and delivery checks for each action family and control. Bind both prerequisites to the same receipt, seal changes and aliases. Include validation of compact controller targets, not only ranking, and fail closed on missing rows. Neither a successful pilot nor a sweep is walking evidence.",
+  "outcome": "Retain the original eight measures, fixed vetoes, velocity error only among eligible starts, and per-start identity and measurements for independent replay. Preserve all failures and ties. Rank eligible candidate-body pairs with both starts by ascending paired mean velocity error then lower deterministic profile ID. Keep top two per body only if both copies of 27 and the absent and scheduled controls repeatedly miss that pair. Report duplicate agreement, displacement, full dispositions and first failure solve separately. No interpolation, tuning, qualification or automatic adoption.",
+  "confirmation": "No reruns unless at least one two-start lead. Lock the union of at most four survivors before rerunning. Full fresh streams for each, 27 and absent and original clock on 2, 4 and 19 at both powers, both starts, three separate repeats each for 12 seconds. Require a new eligible two-start weak pair in all three repeats against all contemporaneous controls and preserve every pair served by 27 or the absent or original clock control in any repeat. Carry survivors into fresh targeted CPU MuJoCo, Rapier and Godot Jolt on the identical cases with engine-specific measurements. Keep each disagreement and invalid comparison visible. No cross-engine equivalence.",
+  "constraints": "Do not replace any gate, score ineligible starts, broaden exposed cases, authorize direct world access or assume nominal protection based on a weak screen. Failure to implement lossless projection, input reconstruction or safe resource budgets blocks the search.",
+  "pilot": "Use both impaired body geometries, both signs, four fresh same-slot control pairs, absent and original clock on each body and eight different stroke programs. Cover every level and all six exchange and boundary combinations. Use 120 decisions to observe the first reversal, the wrap at 90 and at least 25 slew steps after the wrap. Match every projection to the full controller and native words. Require numerical delivery away from the no-stroke request for each program on the same history. A route is not a walking result.",
+  "risks": [
+    "All factor levels, held and reversed joints, return to initial sign, initial slew and command caps on a mixed four-cell batch",
+    "Equal first inputs in the same local slots, independent replay, cap and slew, absence fallback, shared readback and compact projection",
+    "Fixed body separation, lateral starts and late load-transfer interval. Contact presence is not normal load.",
+    "Exercise real compiler identities through the score interface before simulation. Retain the full algorithm tag and the complete 64-character lowercase hexadecimal payload. Keep JSON file digests separate."
+  ],
+  "excluded": [
+    "No intervention feedback from the solver, qualification, training, automatic adoption, nominal retention, generalization or engine transfer",
+    "No full replay claim for compact-only discovery. Require separate fresh trials of any lead."
+  ],
+  "question": "Can a full-amplitude, coordinated stroke starting at command zero preserve both impaired lateral starts on either exposed body for 288 decisions with every original veto?",
+  "comparison": "The task and initial states stay fixed. On each 90-command quarter of the unchanged 360-step reference, request a signed 0.25 rad/s correction for every hip and knee. Hips and knees independently partition the limbs into fore against hind, left against right or the front-left and rear-right diagonal against the other diagonal. For each joint family use either sign. At command 24 or 54 within the quarter reverse the hip signs, knee signs or both until its end. At command 90 reset the requested signs. The resolver preserves its own memory and slew across both boundaries. Compare the whole program with both copies of 27 and the absent and scheduled controls. The targets never bypass the resolver.",
+  "unit": "One exposed geometry at impairment and one fixed complete two-start pair. The same candidate ID, power and both signs define a pair. Score the two measured velocity errors only if both starts are eligible. A repeated control does not create a new body.",
+  "discovery": "Keep the fixed factorial and fixed seed. Execute four owners on fresh starts in the declared order. Every block of 28 has 24 candidate profiles, fixed 27, a same-slot fresh 27, absent and unaltered wave_0. Require every group without replacement. Use only the new pilot, source, IDs and bindings for this comparison. No use of prior screens in eligibility or ranking.",
+  "controls": "Retain all safety gates. Test the exact action, scopes, envelope, driver, input binding, calibration, missing/crossed/changed/extra histories, signed starts, alternate scheduling, rejection paths, guarded compact capture, terminal timing, eligibility, ties and no-lead cases before any physical role. Require four matched repeat inputs in the full pilot. Both main prerequisites must use the very same full pilot receipt. For each group bind inputs, seed, cells, issued targets, prepared values, every native step and veto. Require separate reconstruction of input permutation, metrics, first screens, per-candidate scores and final ranking. Retain the raw stream of each pilot and every reduced stream of each main group. Never infer portability. Reject bare, malformed, aliased, crossed or missing identities. Require both prefixed hashes to match the canonical descriptor and shape of the named body. Before any role, exercise the complete four-owner ranking on synthetic metrics with compiler-produced identities. Check both readers. Bind the actual preflight of every role. During the full pilot also verify every controller binding reaches the delivery and score interface.",
+  "grid": {
+    "seed": 1062259,
+    "fields": [
+      "hips",
+      "hip_sign",
+      "knees",
+      "knee_sign",
+      "reverse",
+      "boundary"
+    ],
+    "axes": [
+      [
+        "fore",
+        "side",
+        "diagonal"
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        "fore",
+        "side",
+        "diagonal"
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        "hips",
+        "knees",
+        "both"
+      ],
+      [
+        24,
+        54
+      ]
+    ],
+    "limbs": [
+      "front_left",
+      "front_right",
+      "rear_left",
+      "rear_right"
+    ],
+    "patterns": {
+      "fore": [
+        1,
+        1,
+        -1,
+        -1
+      ],
+      "side": [
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "diagonal": [
+        1,
+        -1,
+        -1,
+        1
+      ]
+    },
+    "cycle": 90,
+    "requested_rad_s": 0.25,
+    "mapping": "The last axis changes fastest. For each owner and zero-based block n, index the profile group g = n for phase 0 and 8-n for phase 1. Select start = (phase + g) mod 2 with signed lateral velocity -0.0045 or +0.0045 m/s. In every block use slots 0, 4, 10 and 19 for the four controls before slot rotation. Candidate j among the other 24 positions has index (73*(24*g+j)+19) mod 216. Within each group of four, the source slot is the local slot plus the index of (body,start) in [(2,0),(4,1),(4,0),(2,1)] modulo four.",
+    "route_profiles": [
+      0,
+      67,
+      86,
+      141,
+      172,
+      215,
+      49,
+      158
+    ],
+    "seeding": "1062259 is fixed for every start. Candidate settings, signed velocity, group, body and local slot are explicit, without reseeding changes based on results."
+  },
+  "budget": "One operation owner at a time in the existing Windows job containment. Pilot has 24 full starts at 120 decisions. Each of four compact groups has 252 starts at 288 decisions with no replacement. This gives 1032 starts, 293184 decisions and 1465920 solves. Use four cells per GPU batch. Allow up to 1200 seconds each for the pilot worker and verifier and 3600 each per group. Require at least 48 GiB free on the durable archive drive per launch. All controls before every launch. Separate review and storage checks for any later full experiment.",
+  "rule": "Retain the original eight measures, fixed vetoes, velocity error only among eligible starts, and per-start identity and measurements for independent replay. Preserve all failures and ties. Rank eligible candidate-body pairs with both starts by ascending paired mean velocity error then lower deterministic profile ID. Keep top two per body only if both copies of 27 and the absent and scheduled controls repeatedly miss that pair. Report duplicate agreement, displacement, full dispositions and first failure solve separately. No interpolation, tuning, qualification or automatic adoption. Index ties use the zero-based numeric candidate index. A pair with a failed or missing member has no velocity score. Keep every failed predicate, first observed breach and displacement. No safe actuation, no effort or contact, height, tilt and torso loss use the original fixed definitions. Require all four independently complete groups for a selection. No threshold is inferred from the sweep.",
+  "stop": "A failure to bind, a failed gate or cleanup, invalid pilot, incomplete projection, missing claimed result, invalid action, independent disagreement, time, storage or resource limit ends dependent work. Retain all attempted histories and every unstarted role without replacement or ranking. If the complete screen has no leads, record where vetoes first eliminated each pair, keep the unmodified references and move to a distinct alternative. A valid scientific miss is not a reason to stop another arm.",
+  "hardware": "Use the existing pinned CUDA and MuJoCo Warp host and contract. Time synchronization, controller, solver, validation, storage and total owner cost separately. Any retrospective estimate remains a planning figure.",
+  "metric_scope": "The sweep preserves actual actuator-target words, state boundaries, native force, contact pairs, per-solve measurements, selected input profiles, validation and failure counts. A compact record alone cannot establish full controller replay. The full pilot must compare each reduced action, projected command and native sample to its full trace. Require fresh full capture for each confirmation.",
+  "automatic_adoption": false,
+  "equivalence_authority": false,
+  "delivery": "All roles also retain public orientation, roll and pitch rate, contact mask, provider identity, request, baseline, limits, fallback and applied corrections at each command. Match each of these fields to full histories on the pilot. Recompute the proposed values from the declared episode clock, both spatial patterns, polarities and exchange time independently. Reconstruct fallback, slew, cap and all eight native target words, preserving signed zero. Reject a mismatch. Count the commands whose native targets differ from a zero requested correction under the same measured observations and immediately preceding applied corrections. This is a same-input diagnostic only. It does not measure the trajectory under a different controller. Compact capture cannot independently reconstruct the full public state or the internal baseline.",
+  "sizing": "A swing in the command program, searched as a full 3 by 2 by 3 by 2 by 3 by 2 factorial. Sweep all 216 profiles. Signs, spatial assignments and command reversals move together. Repeat no scientific failures from the earlier family.",
+  "limits": "Only search these exposed impaired starts. A selected pair requires independent full confirmation with contemporaneous references and original powers before any advancement. No inference that other controllers, engines, morphologies or timings were measured.",
+  "files": [
+    "creature_support_sweep_route_v3.json",
+    "creature_support_sweep_b2_p0_v3.json",
+    "creature_support_sweep_b4_p1_v3.json",
+    "creature_support_sweep_b4_p0_v3.json",
+    "creature_support_sweep_b2_p1_v3.json"
+  ],
+  "parents": [
+    [
+      "sdk2-support-ranking-verification-8435377e17174a08bde6698c2ebdc4e8",
+      "e8a187715d405485d1e6a8fb29380b79957394916dbf68456186ffd2596e2197"
+    ],
+    [
+      "sdk2-support-tilt-recount-verification-345f80b16b1c46aa87c1b150b1f9dcde",
+      "3eab31062d92ad5cc0a51e08fe950303cb579f4ae2fbd96e9e946f27b52636e6"
+    ],
+    [
+      "sdk2-support-headroom-recount-verification-0e5e453250e74167bb452c21f8a73f1a",
+      "9fbb0399c482553d40cd9e201cd5d114fb1386e8c5a1278370d86afd7248560a"
+    ]
+  ],
+  "prior_result_name": "creature_support_sweep_result_v2.json",
+  "rule_order": "All 216 indices and the four controls are frozen across all four groups. No change in response to any partial output. Rank the complete set only after four independently verified groups. Recheck each final role against the pilot, manifest, worker and replay. Preserve delivery failure, truncation or gate refusal without replacement.",
+  "cost_report": "Report simulated seconds per worker and checked owner second separately, task wall time, controller and readback costs, and inventoried receipt bytes. Don't infer a saving from compact size without a contemporaneous matched measurement.",
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "training_data_authority": false,
+  "physical_acceptance_authority": false,
+  "release_authority": false,
+  "challenge_execution_authority": false,
+  "source": "ac50fff27b5528e47206ec7d37ca3d6d7a7c7114",
+  "component": "92da160b20f89039339157ecfeae76979fb548516d667965b28823f2d57e0cf8",
+  "safety_gate_required": true,
+  "live_authorized": false,
+  "body_identity": {
+    "2": {
+      "descriptor_sha256": "sha256:9777213fe6fea78b07f88015373706fa9469e1020075cd48d2345976ebceb97b",
+      "body_shape_sha256": "sha256:3f38aeace3c886e43644ca8470727b1a77b1e208d5a7953882564a549c8d6a85"
+    },
+    "4": {
+      "descriptor_sha256": "sha256:210cfd30c624e55dcd6c10726308948393bf736b8d03221e754478b9ce6cbb36",
+      "body_shape_sha256": "sha256:00124656cbd69ed4a0f8bdeef263acb5a93943ce52e92456e49e93c1cca80699"
+    }
+  },
+  "predecessor": {
+    "path": "sdk/discovery/creature_support_sweep_result_v2.json",
+    "sha256": "823f12dd4fde18f512b71df10408be38f57f76d6746dfe0db575f5cd35cc3744",
+    "byte_length": 64130
+  },
+  "sources": [
+    {
+      "path": "sdk/discovery/creature_support_sweep_design_v2.json",
+      "sha256": "bda39ba59b16d84b338c1758555f1a826518ef86f84069e7ecd62f47ca9ce1e0",
+      "byte_length": 20093
+    },
+    {
+      "path": "sdk/discovery/creature_comparison_component_v16.json",
+      "sha256": "92da160b20f89039339157ecfeae76979fb548516d667965b28823f2d57e0cf8",
+      "byte_length": 447614
+    },
+    {
+      "path": "sdk/discovery/creature_support_axis_result_v1.json",
+      "sha256": "f7baec0b78ac327eaaf46f52aa3b09273d0c9e831cda38d9cc6e209bb977ab50",
+      "byte_length": 18848
+    },
+    {
+      "path": "sdk/discovery/creature_motor_headroom_result_v1.json",
+      "sha256": "f035eeca271c7111be4a3fc049d37f8f8e61e1bae43afa56dff8e19beabef927",
+      "byte_length": 19635
+    },
+    {
+      "path": "sdk/discovery/creature_cpu_arrival_v2.json",
+      "sha256": "caf2eaff093f8d3c93844519ece7f77734161cba27d5c53436490abf6c321c05",
+      "byte_length": 430533
+    },
+    {
+      "path": "sdk/discovery/creature_rear_arrival_v1.json",
+      "sha256": "4ef4364dd77c109bb89eac892d4406058fe986e513716e9779b09dd876b4c68d",
+      "byte_length": 120454
+    },
+    {
+      "path": "sdk/discovery/creature_breadth_v1.json",
+      "sha256": "a96c2e851b8d39de2a17b0b405e7d73536b821fc98c5a4d894bbf48e8f192544",
+      "byte_length": 19023
+    },
+    {
+      "path": "sdk/discovery/creature_gait_transfer.py",
+      "sha256": "b6b5470525cdb6ceaab157eaf4f302448afac297bd194fd56774bfa32a090a4a",
+      "byte_length": 10224
+    },
+    {
+      "path": "sdk/discovery/creature_gait_schedule.py",
+      "sha256": "f5cc7ae53e012ad45faaae2a05ea55c09691f6531766cc8c84de0b8b80831e13",
+      "byte_length": 8733
+    },
+    {
+      "path": "sdk/discovery/creature_support_rank.py",
+      "sha256": "0babc47b02aa2ec392b47f6506154c8967a69d867c0696ca6605f7e6d5f5cfe3",
+      "byte_length": 6096
+    }
+  ]
+}

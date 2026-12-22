@@ -5,29 +5,30 @@ from pathlib import Path
 
 import creature_capture as capture
 import creature_gait_transfer as source
-import creature_support_feedback as policy
+import creature_stroke_action as policy
 from audit_gpu_batch_execution import same_bits
 from creature_batch import require
 from creature_gait_schedule import HERE, population, read
-from creature_support_feedback import Batch, Cell
+from creature_stroke_action import Batch, Cell
 
 
-STUDY = "support_sweep_v2"
-PLAN = "creature_support_sweep_design_v2.json"
-ROUTE = "creature_support_sweep_route_v2.json"
+STUDY = "support_sweep_v3"
+PLAN = "creature_support_sweep_design_v3.json"
+ROUTE = "creature_support_sweep_route_v3.json"
 TARGETS = ((2, 0), (4, 1), (4, 0), (2, 1))
 # Each file alternates the lateral perturbation over its nine blocks.
-FILES = {f"creature_support_sweep_b{b}_p{phase}_v2.json": (b, phase) for b, phase in TARGETS}
+FILES = {f"creature_support_sweep_b{b}_p{phase}_v3.json": (b, phase) for b, phase in TARGETS}
 TESTS = [
     ("support-feedback", "test_creature_support_feedback", 27),
+    ("preventive-stroke", "test_creature_stroke_action", 20),
     ("support-sweep", "test_creature_support_sweep", 20),
     ("support-rank", "test_creature_support_rank", 16),
 ]
 GATES = source.GATES + TESTS
-SEED = 1061603
+SEED = 1062259
 CONTROL = {0: 0, 4: 1, 10: 2, 19: 4}
-PILOT_STEPS = 90
-PILOT_INDICES = (0, 71, 72, 143, 144, 215, 36, 177)
+PILOT_STEPS = 120
+PILOT_INDICES = (0, 67, 86, 141, 172, 215, 49, 158)
 COUNT = 216
 WIDTH = 4
 
@@ -35,8 +36,9 @@ WIDTH = 4
 def dependencies():
     names = [ROUTE, *FILES, PLAN, read(PLAN)["predecessor"]["path"].split("/")[-1],
              "creature_rear_cue.py", "creature_support_sweep.py", "creature_support_rank.py",
-             "creature_support_feedback.py", "creature_support_delivery.py", "check_creature_support_sweep.py", *(m + ".py" for _, m, _ in TESTS)]
-    return [*source.dependencies(), *(HERE/f for f in names)]
+             "creature_support_feedback.py", "creature_stroke_action.py", "creature_support_delivery.py", "check_creature_support_sweep.py", *(m + ".py" for _, m, _ in TESTS)]
+    basis = [HERE.parent.parent / row["path"] for row in read(PLAN)["sources"]]
+    return list(dict.fromkeys([*source.dependencies(), *basis, *(HERE/f for f in names)]))
 
 
 def digest(path):
@@ -54,7 +56,7 @@ def panel(file):
             name, value = "candidate", policy.profile(i)
         else:
             name, value = originals[ref]
-        cell_id = f"support2_b{body}_s{start}_g{group}_{len(cells):03d}"
+        cell_id = f"support3_b{body}_s{start}_g{group}_{len(cells):03d}"
         cells.append(dict(cell_id=cell_id, profile=value, descriptor=spec["descriptors"][body],
                           motor_effectiveness=spec["conditions"][1]["motor_effectiveness"]))
         speeds.append((-.0045, .0045)[start])
@@ -109,7 +111,7 @@ def declaration(file):
     c["ledger_scope"]["authority_mode"] = "development_route_ghost" if pilot else mode
     c["production_entrypoints"].extend("sdk/discovery/" + k for k in (
         "creature_capture.py", "creature_rear_cue.py", "creature_support_feedback.py",
-        "creature_support_sweep.py", "creature_support_delivery.py", "creature_support_rank.py"))
+        "creature_stroke_action.py", "creature_support_sweep.py", "creature_support_delivery.py", "creature_support_rank.py"))
     c.update(
         study=STUDY, mode=mode, campaign_id=file[:-5], purpose=plan["question"],
         seed=SEED, predecessor=plan["predecessor"], support_inputs=population_pin(file),
@@ -134,8 +136,17 @@ def validate(c):
     require(same_bits(c, declaration(file)) and same_bits(c["selection"], population.DEFAULT_SELECTION)
             and len(policy.FACTORS) == len(set(policy.FACTORS)) == COUNT,
             "Sweep schedule, inputs, controls or gates changed")
-    for item in policy.CLOCKS:
-        policy.wave.schedule(dict(zip(policy.wave.PARAMETERS, item, strict=True)))
+    spec = read(PLAN)
+    require(spec["grid"]["fields"] == list(policy.FIELDS)
+            and spec["grid"]["axes"] == [list(row) for row in policy.AXES]
+            and spec["grid"]["patterns"] == {k: list(v) for k, v in policy.PATTERNS.items()}
+            and spec["grid"]["cycle"] == 90 and spec["grid"]["requested_rad_s"] == .25
+            and spec["grid"]["seed"] == SEED and spec["grid"]["route_profiles"] == list(PILOT_INDICES)
+            and spec["files"] == [ROUTE, *FILES], "Stroke grid or route drift")
+    for basis in spec["sources"]:
+        path = HERE.parent.parent / basis["path"]
+        require(path.stat().st_size == basis["byte_length"] and digest(path) == basis["sha256"],
+                "Changed stroke basis")
 
 
 def expand(c):
@@ -186,6 +197,7 @@ def coverage(folder, c, audit):
     active, limited, absent = set(), set(), set()
     counts, previous, initial = [0]*n, [[0.]*8 for _ in cells], {}
     masks, step_count = set(), 0
+    changes = [set() for _ in cells]
     providers = {"fixed27": policy.wave.base.PROVIDER_ID, "repeat": policy.wave.base.PROVIDER_ID,
                  "scheduler": policy.wave.PROVIDER, "candidate": policy.PROVIDER}
     for batch in audit["batches"]:
@@ -217,9 +229,11 @@ def coverage(folder, c, audit):
                             "Pilot response identity")
                 if arm == "candidate":
                     state = row["request"]["state"]
-                    expected = policy.request_offsets(cells[i]["descriptor"], state, cells[i]["profile"]["support"])
+                    expected = policy.request_offsets(cells[i]["descriptor"], state, cells[i]["profile"]["stroke"])
                     offered = [v["canonical_velocity_delta_rad_s"] for v in reply["ordered_corrections"]]
                     require(same_bits(offered, expected), "Pilot support action mismatch")
+                    changes[i].update(policy.delivered(cells[i]["profile"]["stroke"], row["outer_step"],
+                                                        resolved["ordered_commands"], offered, row["native_targets"]))
                     masks.add(tuple(k["presence"] for k in state["ordered_contact_observations"]))
                 applied = [v["applied_correction_rad_s"] for v in resolved["ordered_commands"]]
                 require(len(applied) == 8 and all(abs(v) <= .25 for v in applied), "Pilot magnitude")
@@ -250,7 +264,9 @@ def coverage(folder, c, audit):
     require(counts == [PILOT_STEPS]*n and set(initial) == set(range(n)) and step_count == 5*total
             and absent == baseline and active == set(range(n))-baseline and candidates & limited
             and any(any(m) for m in masks) and any(not all(m) for m in masks), "Pilot coverage")
-    return dict(complete=True, worlds=n, controller_rows=total, matched_repeats=4, identities_checked=n,
+    delivery = {str(i): policy.coverage(cells[i]["profile"]["stroke"], changes[i]) for i in sorted(candidates)}
+    require(len(delivery) == 8, "Incomplete signed stroke pilot")
+    return dict(complete=True, stroke_delivery=delivery, worlds=n, controller_rows=total, matched_repeats=4, identities_checked=n,
                 active=sorted(active), limited=sorted(limited), absent=sorted(absent), contact_masks=len(masks),
                 compact_checked=total, reference_checked=total, physical_acceptance_authority=False,
                 training_data_authority=False, selection_benefit_established=False)

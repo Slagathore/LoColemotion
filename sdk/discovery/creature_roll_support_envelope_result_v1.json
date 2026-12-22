@@ -1,0 +1,736 @@
+{
+  "schema_version": "locolemotion_creature_roll_support_envelope_result_v1",
+  "date": "2026-12-22",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "mujoco_cpu",
+    "authority_mode": "archive_only",
+    "question_class": "development"
+  },
+  "source_commit": "ac50fff27b5528e47206ec7d37ca3d6d7a7c7114",
+  "component": {
+    "path": "sdk/discovery/creature_comparison_component_v16.json",
+    "sha256": "92da160b20f89039339157ecfeae76979fb548516d667965b28823f2d57e0cf8",
+    "byte_length": 447614
+  },
+  "retained_in": "SporeSpore_Evidence",
+  "step": "swing",
+  "question": "At what sampled roll angles would even a separately chosen sagittal pose for each body admit only contacts with adverse normal moment or a change of supporting surface?",
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "training_data_authority": false,
+  "physical_acceptance_authority": false,
+  "release_authority": false,
+  "challenge_execution_authority": false,
+  "automatic_adoption": false,
+  "model_trained": false,
+  "equivalence_authority": false,
+  "all_attempts_retained": true,
+  "design": {
+    "schema_version": "locolemotion_roll_support_envelope_design_v1",
+    "ledger_scope": {
+      "subsystem": "discovery",
+      "engine_scope": "mujoco_cpu",
+      "authority_mode": "archive_only",
+      "question_class": "development"
+    },
+    "step": "swing",
+    "why": "The measured compressed push increased initial impulse and angle relative to returning but lost assigned support in 27 to 51 solves. A larger stroke on those same feet and transfer to other contacts are different mechanisms. Compare their optimistic static reach before changing another clock.",
+    "alternatives": [
+      "Retain the assigned fore and hind feet while adjusting the fold.",
+      "Use an independent opposing fold and pass support to another pair.",
+      "If geometry still leaves holes, carry angular momentum through the missing sector, rock about a supported edge or depart from pure roll."
+    ],
+    "question": "At what sampled roll angles would even a separately chosen sagittal pose for each body admit only contacts with adverse normal moment or a change of supporting surface?",
+    "comparison": "Take the four measured inverted push descriptors and both commanded directions. Use the fixed withdrawal endpoint (.90, .90, 0, 0), vary its first hip and knee with the opposing pair neutral, then all four coordinates, then the supporting pair and finally the allowed contact type. Rear hinge coordinates negate the front values. Assign the first pair for positive sign using joint indices 0 and 1, exchange banks for negative. Scale by the measured positive and negative limits. Rotate about the longitudinal axis from inversion in one degree increments through 90 inclusive. Translate vertically only to first contact.",
+    "grid": [
+      0,
+      0.25,
+      0.5,
+      0.675,
+      0.75,
+      0.825,
+      0.9
+    ],
+    "order": "Cartesian lexicographic product. Opposite knee changes fastest. Each row is assigned hip, assigned knee, opposite hip and opposite knee. Integer degree changes faster than pose. No seed or fitted parameters. Keep both roll directions.",
+    "bodies": [
+      0,
+      1,
+      3,
+      6
+    ],
+    "signs": [
+      1,
+      -1
+    ],
+    "split": "Use only the eight nonrepeat compressed push role files on exposed bodies. No live simulation, new trajectories, holdouts, trained models or qualification cases. The unit is a signed descriptor. Positions and directions on one body are dependent.",
+    "budget": "Two read-only scalar and batched geometry passes. Each may score 8 x 2401 poses at 91 angles, 1747928 classifications. Each may read the 104-role index, eight compiled bodies and roles and their metadata. One fixture run and one independently implemented decision check. At most 600 seconds per child. No world, solver, GPU allocation or native experiment.",
+    "controls": "Use the old withdrawal endpoint, check mirror and loading signs, overlap and near-zero contact ties. Refuse malformed roles, missing directions, movement outside the grid, missing or added angles, impossible body bits, and a changed classification. Verify each source, interpreter, receipt, file, role, mass, axis and limit. Require byte-exact agreement on the two full classification tables. No graph or interpolation claim.",
+    "evaluator": "Compare box corners and capsule endpoints with the capsule radii removed from height. Require nonadjacent separation at least -1e-9 m. Treat all features within 1e-9 m of the lowest as active. On each active body take the least directed normal roll arm across tied features. Positive means greater than 1e-9 m. Label overlap, active mask and positive subset for every row. Measure support under gravity against the whole-body mass centre. Ignore tangential forces, speed, work, deformation, inertia and contact dynamics.",
+    "screens": [
+      "fixed push endpoint on the assigned pair",
+      "vary assigned hip and knee only",
+      "vary both banks on the assigned pair",
+      "vary both banks with all active contacts distal",
+      "all active contacts on limbs, including upper",
+      "optimistic positive fore and rear lever even with adverse or torso ties"
+    ],
+    "rule": "For the first five screens require no self-overlap, active front and rear contacts and positive lever on every loaded body. For the last screen require a positive front and rear limb even with ties. Count covered angles per case and gaps with at least one failed case. Report gaps with every case missing separately. Also require the same normalized row across eight cases per angle for a common screen. Name the first screen with coverage on all eight cases at every angle, if any. If a foot handoff fills all gaps, prioritize its continuity under drive. If only upper contact helps, test a pivot on that surface. If gaps survive even the relaxed test, investigate momentum or a different axis there. No pose selected as a controller or mechanical verdict.",
+    "stop": "Stop on drift, time limit, incomplete inventory, a failed refusal test or any discrepancy. Retain every failure. Do not change tolerance, order or eligibility in response to a miss. No repeat or inferred statement about continuous reach.",
+    "limits": "Geometry of finitely many mirrored, sagittal poses at prescribed yaw and pitch only. Static candidates can change between degree samples without a feasible connecting motion. No proof of force, exact loaded contact, clearance of a path, torque sufficiency, impossibility of another mechanism or physical success.",
+    "source": "ac50fff27b5528e47206ec7d37ca3d6d7a7c7114",
+    "component": "92da160b20f89039339157ecfeae76979fb548516d667965b28823f2d57e0cf8",
+    "interpreter": "21bb438c0d4a6f1f164b9a646f6ee000340185e5871180aec06db8d3f07c0082",
+    "inputs": [
+      {
+        "path": "sdk/discovery/creature_contact_moment.py",
+        "sha256": "4ceccb99956670d3855bf0f5889aff2825f2d88e57ff273d3fbb87c37a161877",
+        "byte_length": 27635
+      },
+      {
+        "path": "sdk/discovery/creature_righting_geometry.py",
+        "sha256": "42d575c4cfe6a3e0c58a74adb8b9828b2cd21a1793ae16fdef1ec074ba9f816d",
+        "byte_length": 19057
+      },
+      {
+        "path": "sdk/discovery/actuation_recovery_mechanics.py",
+        "sha256": "1da330ed9e39fd249f8ee21fc9316e82b14fe7259d6c124099a76e6ece1b976e",
+        "byte_length": 10269
+      },
+      {
+        "path": "sdk/discovery/creature_compressed_gather.py",
+        "sha256": "3d7a701c44f20e0cc52df875ba5ada46d7374d0592aba3ff5826571115225a63",
+        "byte_length": 4923
+      },
+      {
+        "path": "sdk/discovery/creature_inverted_gather.py",
+        "sha256": "bb27bf66f2145ae98b177b576540f2248a7d1a55c49e790e77d9cb9d27c4a2a4",
+        "byte_length": 5561
+      },
+      {
+        "path": "sdk/discovery/creature_compressed_support_geometry_result_v1.json",
+        "sha256": "82c0f19aa455f71f9a8d319692c938c384e68025e59aecb77a3d1c50116dbeca",
+        "byte_length": 51114
+      }
+    ],
+    "parents": [
+      [
+        "sdk2-drive-compression-v1-verification-e109259a5fee44cb96f334763d1ddaf4",
+        "3d71beccbfc8db98bb9d961988f2a02d028de6e0d02c83a243247bb6cacced12"
+      ],
+      [
+        "sdk2-drive-compression-v1",
+        "253b003fd0b077675c3a6fdaa2c712ac45762c1dc6c72477284f8ce97fd5c020"
+      ],
+      [
+        "sdk2-support-impulse-verified-verification-ac95024866854471842ade018374eb6c",
+        "5309d409afc48c815bda9d2d03c33169318d3540d83b2dc2c9fd7b4474f8e83b"
+      ]
+    ],
+    "world_build_count": 0,
+    "solver_steps": 0,
+    "automatic_adoption": false,
+    "training_data_authority": false,
+    "release_authority": false,
+    "physical_acceptance_authority": false,
+    "model_trained": false,
+    "equivalence_authority": false,
+    "challenge_execution_authority": false,
+    "programs": {
+      "controls": "ba4ce3c4d54b62d6e87e58e545f640aa50b99c79e723aef575c115da85c2e8d3",
+      "measurement": "43ec1bbcffe957a69021c216520c92ab3fdd3ec054ddc8cff92ee0d1b1695f97",
+      "verification": "213ea906d8902c103212ead6a7106770b288a5ab7da76b3b665d987e92ba7f7b"
+    }
+  },
+  "retained": [
+    {
+      "archive_relative_path": "sdk2-roll-support-envelope-declaration-verification-dd181670aee040599172c1344c94bf8a",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "34051e97df5bae437f67c61a9f44e4673d2274750c136918eb57bd4f452ae8fa",
+        "byte_length": 1379
+      },
+      "ok": true,
+      "exit_code": 0,
+      "input_count": 3,
+      "retained_files": 4,
+      "wall_s": 0.599333399994066,
+      "stdout": {
+        "byte_length": 7370,
+        "path": "stdout.log",
+        "sha256": "70f586af77377a93f4bfe68f048815a9ef0e0baec3c55bae075043a3085c51c4"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invocation": {
+        "byte_length": 13723,
+        "path": "invocation.json",
+        "sha256": "0a3db80867cb1442b663945b40c8631964fc108242a7f1004e6562238161e4d4"
+      },
+      "source_commit": "ac50fff27b5528e47206ec7d37ca3d6d7a7c7114"
+    },
+    {
+      "archive_relative_path": "sdk2-roll-support-envelope-controls-verification-ff221f94b01b4cd8a9493fc21e78d93d",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "fa99dfc3adb55c8be664dc19fdbf0fc0b5141cee3f72247b2d20ecdcccae4f61",
+        "byte_length": 1539
+      },
+      "ok": true,
+      "exit_code": 0,
+      "input_count": 4,
+      "retained_files": 4,
+      "wall_s": 1.5454148999997415,
+      "stdout": {
+        "byte_length": 440,
+        "path": "stdout.log",
+        "sha256": "ab36b7d375798adfc7574c48c966ccfcf97fd787a0b661571443b55c822a35ba"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invocation": {
+        "byte_length": 20410,
+        "path": "invocation.json",
+        "sha256": "87cae1e7e61eafc259d5c26a3dd90b42880855bcf9bbecf360a111a32604ed6e"
+      },
+      "source_commit": "ac50fff27b5528e47206ec7d37ca3d6d7a7c7114"
+    },
+    {
+      "archive_relative_path": "sdk2-roll-support-envelope-driver-preflight-verification-036210b25136474c96ada56998f904a9",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "37c1df4044f8ea670b402edcedcc8db0dc4c3869c2f02bef4255d8c9d3a48d27",
+        "byte_length": 1297
+      },
+      "ok": true,
+      "exit_code": 0,
+      "input_count": 2,
+      "retained_files": 4,
+      "wall_s": 0.5404189999972004,
+      "stdout": {
+        "byte_length": 563,
+        "path": "stdout.log",
+        "sha256": "a1ec8d92fe7a18f413a01193e375874db45c3260986e096e05463565deb451cc"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invocation": {
+        "byte_length": 12682,
+        "path": "invocation.json",
+        "sha256": "b1988e95ef8ddcde2247ea945b7d4d895aeae51bb6637f8cdf0588b6d21b41c7"
+      },
+      "source_commit": "ac50fff27b5528e47206ec7d37ca3d6d7a7c7114",
+      "disposition": "The measurement driver did not compile. The retained preflight reproduced the literal newline separator and verified the corrected call against the same calculation hash. No measurement started under the invalid call."
+    },
+    {
+      "archive_relative_path": "sdk2-roll-support-envelope-measurement-verification-2df409c68b094127a865622d7064069a",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "90c9e5e2ef7ff676862a8039e1565df5f0a6d914ecbd4fed0e864a2f9f1c2ae5",
+        "byte_length": 1863
+      },
+      "ok": true,
+      "exit_code": 0,
+      "input_count": 6,
+      "retained_files": 4,
+      "wall_s": 3.045176800020272,
+      "stdout": {
+        "byte_length": 133223,
+        "path": "stdout.log",
+        "sha256": "fe193422255500c17926cf85688ecac6ff0f8bbd17ed26cf162c0b4c0431e30f"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invocation": {
+        "byte_length": 11781,
+        "path": "invocation.json",
+        "sha256": "0ab64cbbbf2257a83141c7bce0d95af3a632b4e37b88ae8cf47ac606a1325469"
+      },
+      "source_commit": "ac50fff27b5528e47206ec7d37ca3d6d7a7c7114"
+    },
+    {
+      "archive_relative_path": "sdk2-roll-support-envelope-verification-verification-065fab673f1e4a29a50aaaea0012ea5f",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "ad6275a4de72db44529f676ca91b027f7ea25c1c8de89e944642934bf93c8fb8",
+        "byte_length": 2022
+      },
+      "ok": true,
+      "exit_code": 0,
+      "input_count": 7,
+      "retained_files": 4,
+      "wall_s": 9.639540100004524,
+      "stdout": {
+        "byte_length": 32776,
+        "path": "stdout.log",
+        "sha256": "6b51a9d79a3251d40e95a4f227b82475aca17787795365984f2eea84f7d1a46c"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invocation": {
+        "byte_length": 14478,
+        "path": "invocation.json",
+        "sha256": "a0c0ee073738774819dd4812304b49c7abd52cab941ba836b76e66d4618383b5"
+      },
+      "source_commit": "ac50fff27b5528e47206ec7d37ca3d6d7a7c7114"
+    }
+  ],
+  "status": "gap_survives_transfer_and_upper_contacts",
+  "summary": {
+    "checks": [
+      934,
+      44
+    ],
+    "poses_per_case": 2401,
+    "comparisons": 1747928,
+    "all_angles_covered": false,
+    "table_sha256": {
+      "6/-1": "05b53f03c748dc577cc70b4782d756290ad70bec7e3683536e5e189da855e9ca",
+      "3/-1": "b3b04e648fe24e34fbabdfa0c94a99a50dc62fefb6bb37d2f271be26d5b332de",
+      "1/-1": "06acb55f4cd46c934beb180e50b8e7994b96626d4dd88fc3c39a194229b70d63",
+      "0/-1": "e4c04f5390be389682fce44847ebc476bbf23ad0ade7d6b59c592aaf52a6c987",
+      "6/1": "11e1242a644e4d6aab0ade793baeb2968bf527a87bbfca7d72d8842962c8369e",
+      "3/1": "1b9484dff8ff2b79164fdd06d4a3acd4e2899673e315256a0123dde73d5c9bb5",
+      "1/1": "02e7bc059e8d69591094938570fb6159c03c6a10fb710c02bb05f3ce36ed59c6",
+      "0/1": "16600a231d1250bc816c10417262a63bb325772eac6bac528cce2c8fd68e2f96"
+    },
+    "interval_definition": "Inclusive degrees per screen in declaration order.",
+    "one_or_more_cases_uncovered": [
+      [
+        [
+          12,
+          90
+        ]
+      ],
+      [
+        [
+          12,
+          90
+        ]
+      ],
+      [
+        [
+          12,
+          90
+        ]
+      ],
+      [
+        [
+          12,
+          57
+        ]
+      ],
+      [
+        [
+          12,
+          57
+        ]
+      ],
+      [
+        [
+          12,
+          57
+        ]
+      ]
+    ],
+    "all_cases_uncovered": [
+      [
+        [
+          16,
+          90
+        ]
+      ],
+      [
+        [
+          16,
+          90
+        ]
+      ],
+      [
+        [
+          16,
+          90
+        ]
+      ],
+      [
+        [
+          16,
+          54
+        ]
+      ],
+      [
+        [
+          16,
+          54
+        ]
+      ],
+      [
+        [
+          16,
+          54
+        ]
+      ]
+    ],
+    "no_common_pose": [
+      [
+        [
+          12,
+          90
+        ]
+      ],
+      [
+        [
+          12,
+          90
+        ]
+      ],
+      [
+        [
+          12,
+          90
+        ]
+      ],
+      [
+        [
+          12,
+          57
+        ]
+      ],
+      [
+        [
+          12,
+          57
+        ]
+      ],
+      [
+        [
+          12,
+          57
+        ]
+      ]
+    ],
+    "gaps_per_case": {
+      "6/-1": [
+        [
+          [
+            16,
+            90
+          ]
+        ],
+        [
+          [
+            16,
+            90
+          ]
+        ],
+        [
+          [
+            16,
+            90
+          ]
+        ],
+        [
+          [
+            16,
+            54
+          ]
+        ],
+        [
+          [
+            16,
+            54
+          ]
+        ],
+        [
+          [
+            16,
+            54
+          ]
+        ]
+      ],
+      "3/-1": [
+        [
+          [
+            12,
+            90
+          ]
+        ],
+        [
+          [
+            12,
+            90
+          ]
+        ],
+        [
+          [
+            12,
+            90
+          ]
+        ],
+        [
+          [
+            12,
+            57
+          ]
+        ],
+        [
+          [
+            12,
+            57
+          ]
+        ],
+        [
+          [
+            12,
+            57
+          ]
+        ]
+      ],
+      "1/-1": [
+        [
+          [
+            16,
+            90
+          ]
+        ],
+        [
+          [
+            16,
+            90
+          ]
+        ],
+        [
+          [
+            16,
+            90
+          ]
+        ],
+        [
+          [
+            16,
+            54
+          ]
+        ],
+        [
+          [
+            16,
+            54
+          ]
+        ],
+        [
+          [
+            16,
+            54
+          ]
+        ]
+      ],
+      "0/-1": [
+        [
+          [
+            13,
+            90
+          ]
+        ],
+        [
+          [
+            13,
+            90
+          ]
+        ],
+        [
+          [
+            13,
+            90
+          ]
+        ],
+        [
+          [
+            13,
+            55
+          ]
+        ],
+        [
+          [
+            13,
+            55
+          ]
+        ],
+        [
+          [
+            13,
+            55
+          ]
+        ]
+      ],
+      "6/1": [
+        [
+          [
+            16,
+            90
+          ]
+        ],
+        [
+          [
+            16,
+            90
+          ]
+        ],
+        [
+          [
+            16,
+            90
+          ]
+        ],
+        [
+          [
+            16,
+            54
+          ]
+        ],
+        [
+          [
+            16,
+            54
+          ]
+        ],
+        [
+          [
+            16,
+            54
+          ]
+        ]
+      ],
+      "3/1": [
+        [
+          [
+            12,
+            90
+          ]
+        ],
+        [
+          [
+            12,
+            90
+          ]
+        ],
+        [
+          [
+            12,
+            90
+          ]
+        ],
+        [
+          [
+            12,
+            57
+          ]
+        ],
+        [
+          [
+            12,
+            57
+          ]
+        ],
+        [
+          [
+            12,
+            57
+          ]
+        ]
+      ],
+      "1/1": [
+        [
+          [
+            16,
+            90
+          ]
+        ],
+        [
+          [
+            16,
+            90
+          ]
+        ],
+        [
+          [
+            16,
+            90
+          ]
+        ],
+        [
+          [
+            16,
+            54
+          ]
+        ],
+        [
+          [
+            16,
+            54
+          ]
+        ],
+        [
+          [
+            16,
+            54
+          ]
+        ]
+      ],
+      "0/1": [
+        [
+          [
+            13,
+            90
+          ]
+        ],
+        [
+          [
+            13,
+            90
+          ]
+        ],
+        [
+          [
+            13,
+            90
+          ]
+        ],
+        [
+          [
+            13,
+            55
+          ]
+        ],
+        [
+          [
+            13,
+            55
+          ]
+        ],
+        [
+          [
+            13,
+            55
+          ]
+        ]
+      ]
+    }
+  },
+  "interpretation": "Letting the other side take support adds angles that the first pair cannot cover. Even the permissive screen leaves 16 through 54 degrees uncovered on all eight signed cases. This sampled grid requires at least one fore and one rear positive normal arm. It does not test every limb posture, a single contact, kinetic carry or friction.",
+  "next_gate": "Relax the joint and symmetry constraints. Test whether one favorable normal could exist in the gap, including on a tilted axis."
+}

@@ -94,7 +94,9 @@ class Contracts(unittest.TestCase):
     def test_exclude_stopped_roles(self):
         for file in ("creature_support_sweep_route_v1.json", "creature_support_sweep_b2_s0_v1.json",
                      "creature_support_sweep_b4_s1_v1.json", "creature_support_sweep_b4_s0_v1.json",
-                     "creature_support_sweep_b2_s1_v1.json", "creature_support_sweep_b19_p0_v2.json"):
+                     "creature_support_sweep_b2_s1_v1.json", "creature_support_sweep_b19_p0_v2.json",
+                     "creature_support_sweep_route_v2.json", "creature_support_sweep_b2_p1_v2.json",
+                     "creature_support_sweep_b19_p0_v3.json"):
             with self.assertRaises(ValueError):
                 s.panel(file)
             if "v1" in file:
@@ -111,7 +113,7 @@ class Contracts(unittest.TestCase):
         gates = native.gates(self.pilot)
         self.assertEqual(gates, native.gates(self.main))
         expected = {"comparison", "creature-capture", "creature-trajectory", "gait-transfer",
-                    "gait-action", "support-feedback", "support-sweep", "support-rank"}
+                    "gait-action", "support-feedback", "preventive-stroke", "support-sweep", "support-rank"}
         self.assertLessEqual(expected, {k for k, _, _ in gates})
         self.assertTrue(all(n > 0 for _, _, n in gates))
 

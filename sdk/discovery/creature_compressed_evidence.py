@@ -56,25 +56,28 @@ def stroke(edge, onset, sign):
             and first.get("signed_zero", 2401) > t and edge["changed"] == expected)
 
 
-def measured(roles, sign):
-    controls = {a: prior.sequence(roles[a]) for a in NEW}
-    times = {a: prior.first_request(controls[a]) for a in NEW}
-    trace = {a: [] for a in NEW}
-    impulses = {a: [] for a in NEW}
+def collect(roles, sign, arms, comparisons, visit=None):
+    """Stream one matched group, preserving every difference before scoring."""
+    controls = {a: prior.sequence(roles[a]) for a in arms}
+    times = {a: prior.first_request(controls[a]) for a in arms}
+    trace = {a: [] for a in arms}
+    impulses = {a: [] for a in arms}
     edges = []
-    for x, y in EDGES:
+    for x, y in comparisons:
         n = (times[x]-1)//5 if times[x] is not None else 336
         edges.append(dict(left=x, right=y, first={}, changed=[], previous_move=[],
                           common_prefix=controls[x][:n] == controls[y][:n]))
     with ExitStack() as stack:
-        streams = [map(json.loads, stack.enter_context((roles[k] / "solves.jsonl").open("rb"))) for k in NEW]
+        streams = [map(json.loads, stack.enter_context((roles[k] / "solves.jsonl").open("rb"))) for k in arms]
         before = {}
         for i, rows in enumerate(zip(*streams, strict=True), 1):
-            frame = dict(zip(NEW, rows, strict=True))
+            frame = dict(zip(arms, rows, strict=True))
             for a, row in frame.items():
                 require(row["step"] == i and i <= 2400, "Unexpected compression clock")
                 sites, _ = support(row)
                 angle, direction = tilt(row["qpos"], sign)
+                if visit is not None:
+                    visit(a, angle, direction, row)
                 part = parts(row, sign)
                 trace[a].append((sites, direction > 0 and angle >= 5 + math.degrees(.05), math.fsum(part.values())))
                 impulses[a].append(part)
@@ -95,10 +98,15 @@ def measured(roles, sign):
                     first["signed_zero"] = i
             before = {name: row["ctrl"] for name, row in frame.items()}
     require(all(len(z) == 2400 for z in trace.values()), "Incomplete supporting stroke")
+    records = {k: dict(planned=periods(trace[k], impulses[k], 601, sign),
+                       observed=periods(trace[k], impulses[k], times[k], sign)) for k in arms}
+    return controls, times, edges, records
+
+
+def measured(roles, sign):
+    _, times, edges, records = collect(roles, sign, NEW, EDGES)
     for e in edges:
         e["delivered"] = stroke(e, times, sign)
-    records = {k: dict(planned=periods(trace[k], impulses[k], 601, sign),
-                       observed=periods(trace[k], impulses[k], times[k], sign)) for k in NEW}
     return times, edges, records
 
 

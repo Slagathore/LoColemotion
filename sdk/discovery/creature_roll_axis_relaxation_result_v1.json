@@ -1,0 +1,312 @@
+{
+  "schema_version": "locolemotion_creature_roll_axis_relaxation_result_v1",
+  "date": "2026-12-22",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "mujoco_cpu",
+    "authority_mode": "archive_only",
+    "question_class": "development"
+  },
+  "source_commit": "ac50fff27b5528e47206ec7d37ca3d6d7a7c7114",
+  "component": {
+    "path": "sdk/discovery/creature_comparison_component_v16.json",
+    "sha256": "92da160b20f89039339157ecfeae76979fb548516d667965b28823f2d57e0cf8",
+    "byte_length": 447614
+  },
+  "retained_in": "SporeSpore_Evidence",
+  "step": "swing",
+  "question": "Does any sampled angle have no positive normal lever even after relaxing to independent hinge disks and a single contact? Does allowing a different axis remove that particular obstruction?",
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "training_data_authority": false,
+  "physical_acceptance_authority": false,
+  "release_authority": false,
+  "challenge_execution_authority": false,
+  "automatic_adoption": false,
+  "model_trained": false,
+  "equivalence_authority": false,
+  "all_attempts_retained": true,
+  "design": {
+    "schema_version": "locolemotion_roll_axis_relaxation_design_v1",
+    "run": {
+      "slug": "roll-axis-relaxation"
+    },
+    "ledger_scope": {
+      "subsystem": "discovery",
+      "engine_scope": "mujoco_cpu",
+      "authority_mode": "archive_only",
+      "question_class": "development"
+    },
+    "step": "swing",
+    "why": "None of the 2401 mirrored shapes allowed even one favorable fore and rear contact at 16 through 54 degrees on any of eight cases. A missing row could reflect the grid, fore and hind symmetry or axis choice. Test whether a much larger motion space still gives no favorable normal moment.",
+    "alternatives": [
+      "Transfer support across unequal fore and hind poses at fixed roll.",
+      "Tilt toward an end, including pure pitch.",
+      "Introduce angular momentum and non-normal impulses across sectors with no favorable normal."
+    ],
+    "question": "Does any sampled angle have no positive normal lever even after relaxing to independent hinge disks and a single contact? Does allowing a different axis remove that particular obstruction?",
+    "comparison": "For each inverted case use signed roll and bank angles from -90 through 90 degrees every 15 degrees. Zero is the original directed roll. The two extreme axes are end-over-end, repeated for each sign as consistency checks. From inversion sample 0 through 90 degrees every degree. Use up=(sin(a)*sin(t),-cos(t),-s*cos(a)*sin(t)) and the derivative with respect to t in radians as the direction of favorable normal moment. Test torso vertices and both endpoints of all eight capsules.",
+    "split": "Use only the eight nonrepeat compressed push role files on exposed bodies. No live simulation, new trajectories, holdouts, trained models or qualification cases. The unit is a signed descriptor. Positions and directions on one body are dependent.",
+    "grid": [
+      0,
+      0.25,
+      0.5,
+      0.675,
+      0.75,
+      0.825,
+      0.9
+    ],
+    "bodies": [
+      0,
+      1,
+      3,
+      6
+    ],
+    "signs": [
+      1,
+      -1
+    ],
+    "axes": [
+      -90,
+      -75,
+      -60,
+      -45,
+      -30,
+      -15,
+      0,
+      15,
+      30,
+      45,
+      60,
+      75,
+      90
+    ],
+    "controls": "Require the same torso, inertial inputs, capsule axes, hinge anchors and measured gravity. Verify disk membership on asymmetric boundary examples, known analytic half-disk maxima, degeneracies, ties, reflections, axis signs and malformed inputs. Require exact feasibility, decision and feature-order agreement and absolute agreement within 1e-8 m for every finite upper estimate between two calculations. Reject any excluded roll case that had even one favorable point in the earlier table.",
+    "evaluator": "Let each planar offset from the first hinge move inside a closed disk, summing the constituent radii. Preserve its geometry-derived lateral coordinate. Minimize the mass center projection independently by body. For each possible lowest feature maximize its projected lever over the disk with the floor no higher than first torso contact plus 1e-9 m. Ignore other blockers, collision, joint limits, reach time and shared angles. Subtract the independent mass center lower value. A capsule radius changes contact height but contributes zero directed lever for a vertical reaction. Use an extra 1e-10 m in the height allowance. Apply the same tests to fixed torso corners.",
+    "budget": "Each implementation evaluates 9464 signed case, axis and tilt combinations with 24 features each, at most 227136 point bounds plus fixed controls. One control run and one calculation per implementation. Read prior classification, immutable role and body inputs only. At most 600 seconds and one CPU thread per pass. Zero models, worlds, physics, GPU allocation or training.",
+    "rule": "Only count exclusion when all possible feature upper estimates are below -1e-7 m. Conservatively keep near-zero estimates open. List every excluded tilt for each case and axis. Check whether any single axis avoids exclusion across all eight cases, whether every sampled axis has an exclusion, and whether any tilt is excluded on all axes. If roll is excluded but another fixed axis remains open, test actual posture witnesses starting with the surviving axis farthest from roll, positive first on a tie. If every fixed axis is excluded but a change of axis could bypass each hole, compare a turning motion with momentum. If all sampled axes share a blocked sector, prioritize momentum and measured losses. If roll survives, look first for asymmetric support. Do not equate a surviving upper bound with contact or success.",
+    "stop": "Stop on any binding, coverage, geometry, tolerance, control, replay, output or time violation. Keep every refusal. Do not select a different margin, add axes or discard an unfavorable direction.",
+    "limits": "At finitely many directions only this tests a necessary condition for favorable normal moment with the given rigid anatomy, vertical contact reaction and nonpenetrating torso. The disks overstate reachable positions. Friction, angular momentum, compliant penetration, non-axial motion, a changing direction, joint limits and work are outside the calculation. No bound on achieved speed, applied torque, recovery or feasibility of an alternate pose.",
+    "source": "ac50fff27b5528e47206ec7d37ca3d6d7a7c7114",
+    "component": "92da160b20f89039339157ecfeae76979fb548516d667965b28823f2d57e0cf8",
+    "inputs": [
+      {
+        "path": "sdk/discovery/creature_contact_moment.py",
+        "sha256": "4ceccb99956670d3855bf0f5889aff2825f2d88e57ff273d3fbb87c37a161877",
+        "byte_length": 27635
+      },
+      {
+        "path": "sdk/discovery/creature_righting_geometry.py",
+        "sha256": "42d575c4cfe6a3e0c58a74adb8b9828b2cd21a1793ae16fdef1ec074ba9f816d",
+        "byte_length": 19057
+      },
+      {
+        "path": "sdk/discovery/actuation_recovery_mechanics.py",
+        "sha256": "1da330ed9e39fd249f8ee21fc9316e82b14fe7259d6c124099a76e6ece1b976e",
+        "byte_length": 10269
+      },
+      {
+        "path": "sdk/discovery/creature_compressed_gather.py",
+        "sha256": "3d7a701c44f20e0cc52df875ba5ada46d7374d0592aba3ff5826571115225a63",
+        "byte_length": 4923
+      },
+      {
+        "path": "sdk/discovery/creature_inverted_gather.py",
+        "sha256": "bb27bf66f2145ae98b177b576540f2248a7d1a55c49e790e77d9cb9d27c4a2a4",
+        "byte_length": 5561
+      },
+      {
+        "path": "sdk/discovery/creature_compressed_support_geometry_result_v1.json",
+        "sha256": "82c0f19aa455f71f9a8d319692c938c384e68025e59aecb77a3d1c50116dbeca",
+        "byte_length": 51114
+      }
+    ],
+    "interpreter": "21bb438c0d4a6f1f164b9a646f6ee000340185e5871180aec06db8d3f07c0082",
+    "parents": [
+      [
+        "sdk2-drive-compression-v1-verification-e109259a5fee44cb96f334763d1ddaf4",
+        "3d71beccbfc8db98bb9d961988f2a02d028de6e0d02c83a243247bb6cacced12"
+      ],
+      [
+        "sdk2-drive-compression-v1",
+        "253b003fd0b077675c3a6fdaa2c712ac45762c1dc6c72477284f8ce97fd5c020"
+      ],
+      [
+        "sdk2-support-impulse-verified-verification-ac95024866854471842ade018374eb6c",
+        "5309d409afc48c815bda9d2d03c33169318d3540d83b2dc2c9fd7b4474f8e83b"
+      ],
+      [
+        "sdk2-roll-support-envelope-measurement-verification-2df409c68b094127a865622d7064069a",
+        "90c9e5e2ef7ff676862a8039e1565df5f0a6d914ecbd4fed0e864a2f9f1c2ae5"
+      ],
+      [
+        "sdk2-roll-support-envelope-verification-verification-065fab673f1e4a29a50aaaea0012ea5f",
+        "ad6275a4de72db44529f676ca91b027f7ea25c1c8de89e944642934bf93c8fb8"
+      ]
+    ],
+    "world_build_count": 0,
+    "solver_steps": 0,
+    "training_data_authority": false,
+    "release_authority": false,
+    "physical_acceptance_authority": false,
+    "automatic_adoption": false,
+    "model_trained": false,
+    "equivalence_authority": false,
+    "challenge_execution_authority": false,
+    "programs": {
+      "controls": "21545cfe2ea32d1793529c583cdaafd176db9d5478d48abf09adfc007c850730",
+      "measurement": "3028e2c4f9a23c43fc58698bb7416437e39477b40833a3761a220d0746a1a896",
+      "verification": "abce4a0fa66a5f4b5c6fee0a985261b2680ea159c3797468bcefa643cbf37105"
+    }
+  },
+  "retained": [
+    {
+      "archive_relative_path": "sdk2-roll-axis-relaxation-declaration-verification-4dbcd92971d54313a99b6c02f73b9bd2",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "ea232836e7234ba88e618920e8b270b6fe9f901272a10b0ca3ef109af48f4e04",
+        "byte_length": 1701
+      },
+      "ok": true,
+      "exit_code": 0,
+      "input_count": 5,
+      "retained_files": 4,
+      "wall_s": 0.6221896999923047,
+      "stdout": {
+        "byte_length": 7434,
+        "path": "stdout.log",
+        "sha256": "a37daa4851c59ba791cd243ac863081c7d3b2ef7e76bf661387733857fa3a503"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invocation": {
+        "byte_length": 14094,
+        "path": "invocation.json",
+        "sha256": "077d07abf39e6d59985d1fffd8e7f444a1de9dfbadccb67eb70fa6863f115b42"
+      },
+      "source_commit": "ac50fff27b5528e47206ec7d37ca3d6d7a7c7114"
+    },
+    {
+      "archive_relative_path": "sdk2-roll-axis-relaxation-controls-verification-be34fe94b3ba4df1b67a30310bda8999",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "0a27b7f0bae277381bf8f83b9633ff705618a74da6c400ba2a555be36aa97fd9",
+        "byte_length": 1859
+      },
+      "ok": true,
+      "exit_code": 0,
+      "input_count": 6,
+      "retained_files": 4,
+      "wall_s": 0.6882170000171755,
+      "stdout": {
+        "byte_length": 440,
+        "path": "stdout.log",
+        "sha256": "db761d612e5a6745f3a5c903a824b10f6e40861735780bd747fda21773d7c773"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invocation": {
+        "byte_length": 19837,
+        "path": "invocation.json",
+        "sha256": "305ae4d9f4e6e1571e32a4c95bcaab08cc305f5fa13de8812c9d62f548b9ce1e"
+      },
+      "source_commit": "ac50fff27b5528e47206ec7d37ca3d6d7a7c7114"
+    },
+    {
+      "archive_relative_path": "sdk2-roll-axis-relaxation-measurement-verification-aadd4037d6a047708548329498520155",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "d0ddf5509dae33acec13679b252cf31834653b5126f3d2580b62904b9d762dec",
+        "byte_length": 2019
+      },
+      "ok": true,
+      "exit_code": 0,
+      "input_count": 7,
+      "retained_files": 4,
+      "wall_s": 1.4974460999947041,
+      "stdout": {
+        "byte_length": 2712685,
+        "path": "stdout.log",
+        "sha256": "f430bc042a7271dd817aa0fd47bdd1f18f0c76c7d0aac57a0b9e8f6ecf18f071"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invocation": {
+        "byte_length": 12261,
+        "path": "invocation.json",
+        "sha256": "08cb1dc05aa8cb9be682503b633819ce71f8e1294e356bd4579684dc200c6dab"
+      },
+      "source_commit": "ac50fff27b5528e47206ec7d37ca3d6d7a7c7114"
+    },
+    {
+      "archive_relative_path": "sdk2-roll-axis-relaxation-verification-verification-6a3f3ca95de94796bb413779a3f76f27",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "968db17e2114c07ef7761de92cfc83acc0299fc8170acfb9f43ef17e29547b24",
+        "byte_length": 2175
+      },
+      "ok": true,
+      "exit_code": 0,
+      "input_count": 8,
+      "retained_files": 4,
+      "wall_s": 1.1383372000127565,
+      "stdout": {
+        "byte_length": 2423,
+        "path": "stdout.log",
+        "sha256": "7702ba48c332c1338bc3f1bce2cf7ed71fe33687b2369b5b73a9c66d5312792d"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invocation": {
+        "byte_length": 13069,
+        "path": "invocation.json",
+        "sha256": "e71e48ee9f2305c5b839c828e4f2512384a44e2aceb05d4196e062d1f2321161"
+      },
+      "source_commit": "ac50fff27b5528e47206ec7d37ca3d6d7a7c7114"
+    }
+  ],
+  "status": "independent_disks_exclude_no_angle",
+  "summary": {
+    "checks": [
+      2498,
+      25
+    ],
+    "signed_cases": 8,
+    "axes": 13,
+    "angles": 91,
+    "bounds": 227136,
+    "maximum_difference_m": 4.385380947269368e-15,
+    "first_exclusion": null,
+    "exclusions": 0,
+    "surviving_axes": [
+      90,
+      -90,
+      75,
+      -75,
+      60,
+      -60,
+      45,
+      -45,
+      30,
+      -30,
+      15,
+      -15,
+      0
+    ],
+    "physical_support_established": false
+  },
+  "interpretation": "The broad geometric relaxation excluded no case. It permits unrelated positions within disks and uses independently favorable mass center bounds. Zero exclusions give no positive evidence of real contact or of a feasible axis change.",
+  "next_gate": "Restore the joint envelope and test asymmetric support without requiring a fore and rear pair."
+}

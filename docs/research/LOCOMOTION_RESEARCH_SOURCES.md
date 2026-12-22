@@ -4192,3 +4192,29 @@ withdrawal. A possible extension can increase clearance while requiring
 more gravitational potential energy. Test the complete comparison under
 the original speed, slew and joint guards. This calculation establishes
 no dynamical or continuous clearance result.
+
+## 2026-12-22 - Intervene before the late force limit
+
+The [seventeenth comparison](../../sdk/discovery/creature_comparison_component_v17.json)
+uses local measurements at ac50fff2. Keep a distinction between available
+motion, observed motion and the cases that met every terminal requirement.
+
+- **Approach.** [Earlier acquisition](../../sdk/discovery/creature_stopping_dwell_accounting_result_v1.json)
+  left the torso loaded. The [prepared comparison](../../sdk/discovery/creature_acquired_posture_bridge_result_v1.json)
+  shows why the same joint coordinates alone do not identify a useful
+  state. Test a shorter bent placement with the previous controller.
+- **Unloading.** The [push](../../sdk/discovery/creature_support_impulse_contrast_result_v1.json)
+  lost directed progress before losing support. The
+  [hinge calculation](../../sdk/discovery/creature_roll_hinge_envelope_result_v1.json)
+  places a gap in the sampled pure roll moments. Keep the single-contact
+  and normal-force assumptions explicit. Compare an opposite-side or
+  end stroke before the original push.
+- **Walking.** The [first tilt](../../sdk/discovery/creature_support_axis_result_v1.json)
+  favored different axes on the two bodies. The [force interval](../../sdk/discovery/creature_motor_headroom_result_v1.json)
+  uses a fixed rate and both allowed command extremes while ignoring
+  slew. Late corrections leave little room on the left rear hip under
+  those assumptions. Test all hip and knee patterns from the start
+  under the actual resolver. Maintain the original screens.
+- **Transfer.** [Buffer restoration](../../sdk/discovery/creature_receiver_compensation_result_v1.json)
+  addresses writes before integration. It leaves a later cancellation
+  window. No engine stepped in that diagnostic.

@@ -1,0 +1,1390 @@
+{
+  "schema_version": "locolemotion_creature_stride_clock_envelope_result_v1",
+  "date": "2026-12-22",
+  "ledger_scope": {
+    "authority_mode": "archive_only",
+    "engine_scope": "3e",
+    "question_class": "development",
+    "subsystem": "discovery"
+  },
+  "source_commit": "ac50fff27b5528e47206ec7d37ca3d6d7a7c7114",
+  "component": {
+    "path": "sdk/discovery/creature_comparison_component_v16.json",
+    "sha256": "92da160b20f89039339157ecfeae76979fb548516d667965b28823f2d57e0cf8",
+    "byte_length": 447614
+  },
+  "retained_in": "SporeSpore_Evidence",
+  "step": "swing",
+  "question": "Does the deficit persist after the first three seconds, and even under an ideal timing-only transformation of the same forward progress and target integrals could a faster clock respect all eight registered speed limits?",
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "training_data_authority": false,
+  "physical_acceptance_authority": false,
+  "release_authority": false,
+  "challenge_execution_authority": false,
+  "automatic_adoption": false,
+  "model_trained": false,
+  "equivalence_authority": false,
+  "all_attempts_retained": true,
+  "design": {
+    "schema_version": "locolemotion_stride_clock_envelope_design_v4",
+    "ledger_scope": {
+      "authority_mode": "archive_only",
+      "engine_scope": "3e",
+      "question_class": "development",
+      "subsystem": "discovery"
+    },
+    "step": "swing",
+    "why": "The relative forward travel of the torso over grounded sites was too small on both exposed nominal bodies. Changing the support patch or correcting slip would not alone address the measured gap. Test a different timing law first as a kinematic comparison on existing data. Do not assume a faster clock will preserve a stride.",
+    "alternatives": [
+      "Change the spatial shape and requested motion of each stride while preserving the clock.",
+      "Preserve each recorded target-time integral but compress every phase equally or spend more time at saturated phases and less in quiet phases."
+    ],
+    "question": "Does the deficit persist after the first three seconds, and even under an ideal timing-only transformation of the same forward progress and target integrals could a faster clock respect all eight registered speed limits?",
+    "comparison": "For each host, exposed body, and arm compare the original 360-command clock to uniform time compression and to a variable-duration lower bound. Slice into four non-overlapping three-second blocks and separately aggregate the last three and all four. These are command-clock intervals, not counted footfalls. Retain actual elapsed command time, torso displacement, rate and signed gap in each block. Never test eligibility on a rescaled signal.",
+    "accounting": "For every tick compute u = maximum over eight absolute canonical targets divided by their registered active speed limits. Preserve the signed command integral of each actuator per tick. Uniform timing requires at least N * max(u) / 120 seconds. If every interval may have its own duration, the time infimum is sum(u) / 120 seconds. For positive observed forward displacement d, a target of 0.20 m/s allows d / 0.20 seconds assuming exactly the same distance. Compare by direct inequality including equality. A nonpositive d cannot catch up by retiming alone. Report maximum actuator use and all ties, ticks violating uniform compression to target, ideal speed multiplier needed, and average use. No change in the engine clock, stance, command or limits.",
+    "controls": "Require acceptance at and below equality, both directions and zeros, axis-wise asymmetric limits and a nonuniform case. Refuse missing or reordered ticks, broken pairings, altered limits, tags, binary words, targets, clock period, sign, shape, body, host, seed provenance, count or eligibility. Test contradictions between the two readers. Require the complete certified original and site reconstruction before measurement.",
+    "split": "Six eligible nominal profile-27 histories on CPU MuJoCo, Rapier and metered Jolt, two exposed bodies per build. Tabulate all other histories, including unmetered Jolt and all eight baselines, as comparators. Separate hosts, bodies and statuses. No averaging across builds or use of withheld cases. Two tracked bodies, four builds, two arms, four time blocks per history, all dependent.",
+    "budget": "One offline archive read at a time with 120 seconds for fixtures and 900 seconds each for primary and independent read. Two exact passes of 23040 command replies and 16 point histories, raw request digests, all original dispositions and no new dispatch, world or solver. The existing independent site reconstruction already binds each subsequent observation to its reply. Raw streams remain on L.",
+    "evaluator": "Take the four actual clock intervals [0,360), [360,720), [720,1080), [1080,1440). Require exact role, frame, eight command words and speed-cap associations, prefix and suffix endpoint arithmetic, every flag and veto. Independent read uses per-motor ratios and individual minimum durations in target units. Compare sums within 1e-10 m or seconds and require exact categories and counts. Record every signed measured distance even for ineligible controls.",
+    "rule": "On the six primary trajectories count post-startup deficits. If none, inspect startup. If all six have a persistent aggregate deficit with all later clock intervals and each aggregate passing the uniform bound, test a separate clock change. If all have a persistent aggregate deficit and every slower-than-target interval and post-startup aggregate pass the variable bound but at least one fails uniform, prefer a phase-dependent timing law. If the variable bound fails on any of the deficient primary aggregates or blocks, prioritize a spatial stroke or a change in the relationship between command and response on those cases. Keep heterogeneous outcomes separate. No branch certifies dynamics.",
+    "stop": "Stop for any incomplete role, unmatched command, original refusal not preserved, digest drift, broken clock, failed fixture, timeout or reader disagreement. Archive all negative and invalid dispositions and keep all controls. No optimization of thresholds.",
+    "limits": "This lower bound neglects slew, discrete grid constraints, effort, contact, attitude, saturation after feedback, and whether the same physical displacement could be sustained at a different clock. The bound only concerns time reallocation preserving every existing target integral. Neither passage nor failure determines attainable walking speed. No physical success claim.",
+    "parents": [
+      [
+        "sdk2-jolt-effort-v1",
+        "f94b900f229a858e75690439e4584ed24a646c4e2cf3770ec59edd7881539c3b"
+      ],
+      [
+        "sdk2-jolt-effort-v1-verification-956bfcf1ca8d45cc8c202735812d5afa",
+        "2ac5a9d9c3f90a2076d11f8322736631830f5a7a76059e8063a3a322a590f894"
+      ],
+      [
+        "sdk2-site-motion-declaration-verification-db12c284472c44c78e4e06579cfc8f3f",
+        "53d57a50997a1ffba10b1364269ab7c99016d0819af21158b8d1cb75931ea86a"
+      ],
+      [
+        "sdk2-site-motion-fixtures-verification-b86a81a2ac92436698a38c66e110d411",
+        "01028f55d26647fb92af9b12498cb17874829d32ed6ceff4a6804b37b3a4d7d1"
+      ],
+      [
+        "sdk2-site-motion-measure-verification-7361e0275ddf447e93bf962e1264763d",
+        "10f2a46abe518ad58da500fd7681284a84b258dccccbb865f566d4d4fa5aae4d"
+      ],
+      [
+        "sdk2-site-motion-recount-verification-74b9cadc66ef484aa8f91ee3d0590492",
+        "d62f5d1165200c15e0a35b598be790d4b5fd2ae918ede51c291007b1e47fcbe7"
+      ]
+    ],
+    "prior_source": "baf61d06a13c47e3340b9d3e3dff1303ef46fa72",
+    "hosts": [
+      "mujoco",
+      "rapier_parry",
+      "godot_jolt",
+      "godot_jolt_metered"
+    ],
+    "bodies": [
+      0,
+      2
+    ],
+    "arms": [
+      "baseline",
+      "joint_population_27"
+    ],
+    "descriptor_keys": {
+      "0": "sha256:ae7a0872b8b15dfb294c388931899cf82822293417d125dd72ee2a5a847e09e0",
+      "2": "sha256:9777213fe6fea78b07f88015373706fa9469e1020075cd48d2345976ebceb97b"
+    },
+    "clock_hz": 120,
+    "period_commands": 360,
+    "command_m_s": 0.2,
+    "images": {
+      "exe": "21bb438c0d4a6f1f164b9a646f6ee000340185e5871180aec06db8d3f07c0082",
+      "SPORESPORE_LOCOMOTION_LIBRARY": "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99",
+      "QUADRUPED_TEST_CORE": "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99",
+      "PORTABLE_BATCH_BASELINE_CORE": "5fafe9a27578e4fbd642d7dd83599ff221853b095ab628e54a9c4f1e09d5f977"
+    },
+    "inputs": [
+      "creature_jolt_effort_v1.json",
+      "creature_jolt_effort_result_v1.json",
+      "creature_foot_center_motion_result_v1.json",
+      "creature_batch.py",
+      "portable_search_control.py",
+      "creature_feedback_session.py",
+      "creature_feedback_replay.py",
+      "creature_command_packet.py",
+      "creature_breadth_v1.json",
+      "creature_host_numbers.py"
+    ],
+    "automatic_adoption": false,
+    "model_trained": false,
+    "equivalence_authority": false,
+    "seed": 1061250,
+    "controller": {
+      "0": "92711e5761211048e37eb0c20ab26aa6bb0086feda44b77327d7bf13694dc7b7",
+      "2": "1aa6cb7fc1b4ebcfbfc4262503d097df350fd70a1f3a69d8546ece6fb150fde8"
+    },
+    "ties": "Use canonical binary64 target values after the recorded sign map and exact active double limits. All ties for the window-wide normalized maximum are reported by (tick, actuator index). For d<=0 leave required rate and overrun count undefined. Zero use has time infimum zero. A block with d<=0 has no feasible catch-up by this fixed-displacement assumption. Require same classifications, tie lists and timing counts for credit.",
+    "scope": "Clock intervals use the selected bridge's 360-step cycle. These do not imply executed stride length, phase resets, ground contact or feet in phase. Compare ordinal blocks on each trajectory. The time comparison is a continuous, piecewise-constant target integral bound, not a discrete solver simulation. No instantaneous displacement, achieved joint angle or tracking inference.",
+    "superseded": {
+      "declaration": [
+        "sdk2-stride-clock-declaration-verification-5a70c5a2d56e4e02a06090cda8ae5f22",
+        "dc6d510e096e0abcebfeb035d8e1f5c68158f316d3539f06dee67eccf4d2ee57"
+      ],
+      "controls": [
+        "sdk2-stride-clock-fixtures-verification-a7498a6a644b4726a0023c27f87d4d42",
+        "9bc10bc828da97ff6d34b4e0a521fb410082462b1a6848b1d6e8ab9b09e727e7"
+      ],
+      "disposition": "Before reading any trajectory, the second decoder expanded a tag using little-endian integer order, then compared the reversed byte string to its original hexadecimal spelling. A negative-zero control exposed the error. Keep its failed receipt, require exact lowercase hex on the original byte string, then interpret those bytes as a little-endian double. Add non-palindromic positive, negative and integer words. No change to inputs, score, split or rule."
+    },
+    "rejected_prefix": {
+      "parents": [
+        [
+          "sdk2-stride-clock-v2-declaration-verification-eab2e2a629fd49a68fb7033f1c89b2f3",
+          "8816bca09afc3f17b1da2ec5f6acc9e0faab51d04eef3e6e25ca9d4dce88b7b8"
+        ],
+        [
+          "sdk2-stride-clock-v2-fixtures-verification-de2d667a47df423a98d7a27eea1c4a56",
+          "e13f99194cdd4ce146d631cdd71006a8bfcda12be9523cbf2078643c0d6dec87"
+        ],
+        [
+          "sdk2-stride-clock-v2-primary-verification-b988c66c52d349489059ffb5cc870b66",
+          "d41b31aefb120bce1d6c69575bf806a7cbd3f4b773831802295498d9d5a01baf"
+        ]
+      ],
+      "disposition": "The v2 fixture passed. Its primary reader counted access-log names as replies. The first file-list assertion refused before the first command was scored. Preserve that refusal. Check exact request and reply filenames and every separate access record. This changes neither the trajectory set nor the timing test."
+    },
+    "access_ledger": {
+      "mujoco_0_baseline": 47,
+      "mujoco_0_joint_population_27": 42,
+      "mujoco_2_joint_population_27": 54,
+      "mujoco_2_baseline": 45,
+      "rapier_parry_0_baseline": 18,
+      "rapier_parry_0_joint_population_27": 15,
+      "rapier_parry_2_joint_population_27": 19,
+      "rapier_parry_2_baseline": 28,
+      "godot_jolt_0_baseline": 52,
+      "godot_jolt_0_joint_population_27": 64,
+      "godot_jolt_2_joint_population_27": 41,
+      "godot_jolt_2_baseline": 37,
+      "godot_jolt_metered_0_baseline": 34,
+      "godot_jolt_metered_0_joint_population_27": 52,
+      "godot_jolt_metered_2_joint_population_27": 47,
+      "godot_jolt_metered_2_baseline": 29
+    },
+    "extra_controls": "Bind each of 624 access notices to the requested communication and require valid ordered failed opens. Refuse unknown names, repeated entries, missing requests or replies, changed sign, displaced sidecar, malformed attempts and crossed base names. Before scoring require all 16 packet headers, statuses and timeline filenames on the original input archive. No observed trajectories in that control.",
+    "rejected_access": {
+      "parents": [
+        [
+          "sdk2-stride-clock-v3-declaration-verification-d5bc1b90b18244ef8f7b65d0a7f3e1a7",
+          "95f94f0f8e0e70bd2f56c5b11ee9bb837c405a5f814ecd3781a27d3549d5265c"
+        ],
+        [
+          "sdk2-stride-clock-v3-fixtures-verification-5843fcd9241f409a80e318d1e6c24e08",
+          "d3959177d892ddef473185efea97e56f38735a4c9ce4263a1249c908918226e8"
+        ]
+      ],
+      "pin": {
+        "path": "sdk/discovery/creature_feedback_files.py",
+        "sha256": "5a2c86eac966664d1733b8034a6d45a43895a1a8834e4d7028140a40e7fa479a",
+        "byte_length": 3160
+      },
+      "disposition": "The third fixture stopped on a Godot reply access notice. It checked the Python errno keys on every notice. All 624 original files still match their inventory. Require the actual host and direction rules from the original registration. In particular, use the six-failed-open bound for successful conversations, classify 472 Python request, 84 Python response and 68 Godot response files separately, accept the pinned Rapier format only for Rapier replies and reject crossed formats. No new or repeated physical session, no trajectory measurement before this change."
+    },
+    "sources": [
+      {
+        "path": "sdk/discovery/creature_jolt_effort_v1.json",
+        "sha256": "c24277ab251b4b513e86c7f798f9d2f89089b44a07ed434f5f95ef8b821031ea",
+        "byte_length": 422928
+      },
+      {
+        "path": "sdk/discovery/creature_jolt_effort_result_v1.json",
+        "sha256": "173fc105be07310fb03bcde2db70ea9e4e3c8cdbe2557503e2a4a91d426f083c",
+        "byte_length": 324375
+      },
+      {
+        "path": "sdk/discovery/creature_foot_center_motion_result_v1.json",
+        "sha256": "63a57763e978ccea713273a29e713cae77f4a02da771be8f365611e3643824fa",
+        "byte_length": 28203
+      },
+      {
+        "path": "sdk/discovery/creature_batch.py",
+        "sha256": "be2e002b67960beeadffcfeb28e43511df8a619094dc7ab496a24c88d53c9fc5",
+        "byte_length": 17795
+      },
+      {
+        "path": "sdk/discovery/portable_search_control.py",
+        "sha256": "b6d7fcdc7fe12c979848305c41733b6df4c02a69325738d553632160d63d9449",
+        "byte_length": 11043
+      },
+      {
+        "path": "sdk/discovery/creature_feedback_session.py",
+        "sha256": "94aa2656add5f613f42bf135ccc804963752a7e781912e6351e36f43502c18c3",
+        "byte_length": 19604
+      },
+      {
+        "path": "sdk/discovery/creature_feedback_replay.py",
+        "sha256": "aea143356dee79ecb84587d44edc6a09c847db20c9e4db390de352aea234cfde",
+        "byte_length": 39523
+      },
+      {
+        "path": "sdk/discovery/creature_command_packet.py",
+        "sha256": "e775dc1473c3e72ca57389fca4e53dbfa202f0a370ad784314c456166855567e",
+        "byte_length": 7363
+      },
+      {
+        "path": "sdk/discovery/creature_breadth_v1.json",
+        "sha256": "a96c2e851b8d39de2a17b0b405e7d73536b821fc98c5a4d894bbf48e8f192544",
+        "byte_length": 19023
+      },
+      {
+        "path": "sdk/discovery/creature_host_numbers.py",
+        "sha256": "69e02384c0396a3739f565c1f6b0424fe828a54e8d9d0f2ee320534616f4c267",
+        "byte_length": 7520
+      },
+      {
+        "path": "sdk/adapters/mujoco/sporespore_mujoco_adapter/selected_policy_development.py",
+        "sha256": "306669481601cc91c8146e84a202a57228672e23c3f9daa0c531d2eb9d077e46",
+        "byte_length": 49444
+      }
+    ],
+    "modules_bytes": [
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/numpy/__init__.py",
+        "sha256": "65d5e777b6d662ba19cb80800bef3eb999eda7aee51eea62c308feabf679dba4",
+        "byte_length": 27550
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/numpy/_core/_multiarray_umath.cp311-win_amd64.pyd",
+        "sha256": "4fb4c5d62a6bd766eea716350eaf5396580e33cf7dc159e305488d1b7d72dad2",
+        "byte_length": 3703296
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/__init__.py",
+        "sha256": "131342cd035fa2022b8ea46e1380aaa80641ee1d983d65c427a694517c3c6790",
+        "byte_length": 8067
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/_functions.cp311-win_amd64.pyd",
+        "sha256": "558529970ab8da0f96a85e80f7c396331ed80f04ed9592e77431202ab621d3a2",
+        "byte_length": 1129472
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/_specs.cp311-win_amd64.pyd",
+        "sha256": "75eced76d82f0f76c958c8208630b10d4a8ce9245bc66cffdcaed0b2930cf971",
+        "byte_length": 5107712
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/_structs.cp311-win_amd64.pyd",
+        "sha256": "bb5cf4133c28c887c587d53ac2a627251a22beab818a4e849784d221eee6da72",
+        "byte_length": 5912576
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/mujoco.dll",
+        "sha256": "5144ebd4c805290c8be5a25702ab83ebc137bea67cf4a767164b38fc8c69b2dc",
+        "byte_length": 5256704
+      }
+    ],
+    "programs": {
+      "fixtures": "1bf6ff4791ac8d5cd452e43db2ae33b14dc7afc39f30afdf90f6d6e2d40406a1",
+      "primary": "5cea2f9b64ede7f6139ec412ead1aa993be41d005960b0ab6179a4c076bde66b",
+      "recount": "2cdbf2eaeda8b9d9670b604d00a0bac24e40acf32ffdab1120b240e1dd5df137"
+    },
+    "world_build_count": 0,
+    "solver_steps": 0,
+    "training_data_authority": false,
+    "physical_acceptance_authority": false,
+    "release_authority": false,
+    "challenge_execution_authority": false,
+    "source": "ac50fff27b5528e47206ec7d37ca3d6d7a7c7114",
+    "component": "92da160b20f89039339157ecfeae76979fb548516d667965b28823f2d57e0cf8"
+  },
+  "retained": [
+    {
+      "archive_relative_path": "sdk2-stride-clock-declaration-verification-5a70c5a2d56e4e02a06090cda8ae5f22",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "dc6d510e096e0abcebfeb035d8e1f5c68158f316d3539f06dee67eccf4d2ee57",
+        "byte_length": 1798
+      },
+      "ok": true,
+      "exit_code": 0,
+      "input_count": 6,
+      "retained_files": 4,
+      "wall_s": 1.304864900012035,
+      "stdout": {
+        "byte_length": 12093,
+        "path": "stdout.log",
+        "sha256": "8da4bbecd446d109357994d20e70e310bd9fba0d476be7a7f0d18a2c7e6043de"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invocation": {
+        "byte_length": 15103,
+        "path": "invocation.json",
+        "sha256": "37a9c03377542f3c1a048408b23040e890de5f571a3cde80df0535a8e7fc74e0"
+      },
+      "source_commit": "ac50fff27b5528e47206ec7d37ca3d6d7a7c7114"
+    },
+    {
+      "archive_relative_path": "sdk2-stride-clock-fixtures-verification-a7498a6a644b4726a0023c27f87d4d42",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "9bc10bc828da97ff6d34b4e0a521fb410082462b1a6848b1d6e8ab9b09e727e7",
+        "byte_length": 1949
+      },
+      "ok": false,
+      "exit_code": 1,
+      "input_count": 7,
+      "retained_files": 4,
+      "wall_s": 0.6782904999854509,
+      "stdout": {
+        "byte_length": 0,
+        "path": "stdout.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "byte_length": 741,
+        "path": "stderr.log",
+        "sha256": "817e4be76a04630f2cb616cc6ec413b6dca8b2fa9b324d77a6d28809265417a6"
+      },
+      "invocation": {
+        "byte_length": 21454,
+        "path": "invocation.json",
+        "sha256": "7bde384cd741b1d2005d42db8bf316574d3b7da03d480f71dbf87833004873ab"
+      },
+      "source_commit": "ac50fff27b5528e47206ec7d37ca3d6d7a7c7114",
+      "disposition": "The signed-zero fixture exposed a decoder mismatch."
+    },
+    {
+      "archive_relative_path": "sdk2-stride-clock-v2-declaration-verification-eab2e2a629fd49a68fb7033f1c89b2f3",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "8816bca09afc3f17b1da2ec5f6acc9e0faab51d04eef3e6e25ca9d4dce88b7b8",
+        "byte_length": 1799
+      },
+      "ok": true,
+      "exit_code": 0,
+      "input_count": 6,
+      "retained_files": 4,
+      "wall_s": 1.4640630999929272,
+      "stdout": {
+        "byte_length": 12906,
+        "path": "stdout.log",
+        "sha256": "435a6c01d206ca719d8fed676dfd05447d667c008122d69645cd7073d10780a8"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invocation": {
+        "byte_length": 15992,
+        "path": "invocation.json",
+        "sha256": "2976313267eb243065aac1e18d706c1ed686448e0ffc62d0c12567d278d28e92"
+      },
+      "source_commit": "ac50fff27b5528e47206ec7d37ca3d6d7a7c7114"
+    },
+    {
+      "archive_relative_path": "sdk2-stride-clock-v2-fixtures-verification-de2d667a47df423a98d7a27eea1c4a56",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "e13f99194cdd4ce146d631cdd71006a8bfcda12be9523cbf2078643c0d6dec87",
+        "byte_length": 2250
+      },
+      "ok": true,
+      "exit_code": 0,
+      "input_count": 9,
+      "retained_files": 4,
+      "wall_s": 0.6290315999940503,
+      "stdout": {
+        "byte_length": 315,
+        "path": "stdout.log",
+        "sha256": "ac90034ca382683e9423b31f7c1cf4e10172ca1b852b41ebf655ff23484f099d"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invocation": {
+        "byte_length": 22965,
+        "path": "invocation.json",
+        "sha256": "1ce343a5313683b0a130e56e459b03d3ba3797c3ebeed67a01f7b7cdac013943"
+      },
+      "source_commit": "ac50fff27b5528e47206ec7d37ca3d6d7a7c7114"
+    },
+    {
+      "archive_relative_path": "sdk2-stride-clock-v2-primary-verification-b988c66c52d349489059ffb5cc870b66",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "d41b31aefb120bce1d6c69575bf806a7cbd3f4b773831802295498d9d5a01baf",
+        "byte_length": 2402
+      },
+      "ok": false,
+      "exit_code": 1,
+      "input_count": 10,
+      "retained_files": 4,
+      "wall_s": 0.6207893000100739,
+      "stdout": {
+        "byte_length": 0,
+        "path": "stdout.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "byte_length": 176,
+        "path": "stderr.log",
+        "sha256": "370fbec0d3bb89528e48ecc0b4202301f98fd6ed4bdac8d45207b5bbc81946c2"
+      },
+      "invocation": {
+        "byte_length": 14215,
+        "path": "invocation.json",
+        "sha256": "30e5d747bf46e57d8503980a22c5557a394cc2d1c97ac896dfd84cbdc124b187"
+      },
+      "source_commit": "ac50fff27b5528e47206ec7d37ca3d6d7a7c7114",
+      "disposition": "The prefix log population did not match the declared count. Withhold its interpretation."
+    },
+    {
+      "archive_relative_path": "sdk2-stride-clock-v3-declaration-verification-d5bc1b90b18244ef8f7b65d0a7f3e1a7",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "95f94f0f8e0e70bd2f56c5b11ee9bb837c405a5f814ecd3781a27d3549d5265c",
+        "byte_length": 1799
+      },
+      "ok": true,
+      "exit_code": 0,
+      "input_count": 6,
+      "retained_files": 4,
+      "wall_s": 1.3054663999937475,
+      "stdout": {
+        "byte_length": 14734,
+        "path": "stdout.log",
+        "sha256": "382c64b91290e51008fcb57349b533d8d1094a29f03d97600d34abfbc0f27a4e"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invocation": {
+        "byte_length": 18074,
+        "path": "invocation.json",
+        "sha256": "34cec94ebab082b527fcdb3d191874809f59523d2178c5cb39d0433da24cb41f"
+      },
+      "source_commit": "ac50fff27b5528e47206ec7d37ca3d6d7a7c7114"
+    },
+    {
+      "archive_relative_path": "sdk2-stride-clock-v3-fixtures-verification-5843fcd9241f409a80e318d1e6c24e08",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "d3959177d892ddef473185efea97e56f38735a4c9ce4263a1249c908918226e8",
+        "byte_length": 2705
+      },
+      "ok": false,
+      "exit_code": 1,
+      "input_count": 12,
+      "retained_files": 4,
+      "wall_s": 4.231385099992622,
+      "stdout": {
+        "byte_length": 0,
+        "path": "stdout.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "byte_length": 220,
+        "path": "stderr.log",
+        "sha256": "efd6cfabcdcc787e877b5b281b19913db1fbad4a0a0c0f3d5ebd8da76ac9e09a"
+      },
+      "invocation": {
+        "byte_length": 26983,
+        "path": "invocation.json",
+        "sha256": "85ae91c69c2fc078e473f5d8e8a06531760d69ac32b13af83ff2fc63de8631a7"
+      },
+      "source_commit": "ac50fff27b5528e47206ec7d37ca3d6d7a7c7114",
+      "disposition": "The Python log field mapping did not apply to the Godot delivery records."
+    },
+    {
+      "archive_relative_path": "sdk2-stride-clock-v4-declaration-verification-bd0a89864bca4c588a1c51e48e0aaeef",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "93e9926f385ad898a422a9b265aa56d8a375ac78f17614b92f8ada2c6cb4906a",
+        "byte_length": 1799
+      },
+      "ok": true,
+      "exit_code": 0,
+      "input_count": 6,
+      "retained_files": 4,
+      "wall_s": 1.4657296999939717,
+      "stdout": {
+        "byte_length": 15813,
+        "path": "stdout.log",
+        "sha256": "f954ca22b672bee931937f6f84860bfa503172f866164c78626981fd2b5c6d41"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invocation": {
+        "byte_length": 19297,
+        "path": "invocation.json",
+        "sha256": "cf47ca7baad7157376e9efc7bd1b94345404bc72ad89ecc2a731b99c739ae034"
+      },
+      "source_commit": "ac50fff27b5528e47206ec7d37ca3d6d7a7c7114"
+    },
+    {
+      "archive_relative_path": "sdk2-stride-clock-v4-fixtures-verification-8ad5abd410e64855b40608abc1474b00",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "7e0e6cb138f49a630d461982585e3be3919419294e4b72321065997b905a6046",
+        "byte_length": 3010
+      },
+      "ok": true,
+      "exit_code": 0,
+      "input_count": 14,
+      "retained_files": 4,
+      "wall_s": 1.0079697000037413,
+      "stdout": {
+        "byte_length": 336,
+        "path": "stdout.log",
+        "sha256": "c5e5a8dd3a2258c7f7ea93dbee10bdecaace0560f1d825b4f830e75098be33c8"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invocation": {
+        "byte_length": 29958,
+        "path": "invocation.json",
+        "sha256": "26183d9bdf65f07b5fa1dc28bbaea4ac19591f0924ba3d30b7537005add55393"
+      },
+      "source_commit": "ac50fff27b5528e47206ec7d37ca3d6d7a7c7114"
+    },
+    {
+      "archive_relative_path": "sdk2-stride-clock-v4-primary-verification-d54b8615fe084b6cac0aa1e5806fa8f5",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "1a9e33faece9dad5cfcfc7a1f0687fc8520264c7616a2cedecab7a3fdd6251aa",
+        "byte_length": 3164
+      },
+      "ok": true,
+      "exit_code": 0,
+      "input_count": 15,
+      "retained_files": 4,
+      "wall_s": 199.44693430000916,
+      "stdout": {
+        "byte_length": 137708,
+        "path": "stdout.log",
+        "sha256": "597616272cebbea33e1b1de92660971336d1c4b8e07a403318320530266fc397"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invocation": {
+        "byte_length": 19342,
+        "path": "invocation.json",
+        "sha256": "0d88fcadb39accbd2c1bd9c7cbaea87a3ed01e166a467d783f08ac0128326fc1"
+      },
+      "source_commit": "ac50fff27b5528e47206ec7d37ca3d6d7a7c7114"
+    },
+    {
+      "archive_relative_path": "sdk2-stride-clock-v4-recount-verification-e5f10acd4b4840659f2ad6b79e756b8d",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "d20d29d19884ab7c276a443fb985bf1684d0dec775603634b9899d44489e5347",
+        "byte_length": 3313
+      },
+      "ok": true,
+      "exit_code": 0,
+      "input_count": 16,
+      "retained_files": 4,
+      "wall_s": 7.547578800003976,
+      "stdout": {
+        "byte_length": 137720,
+        "path": "stdout.log",
+        "sha256": "6b4f7bec3f8725d00a2d6b477fe55570dbb83ac4c6d368762dd88c05cb71b844"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invocation": {
+        "byte_length": 21188,
+        "path": "invocation.json",
+        "sha256": "00e0f0147b15eff4ebafd81f9ad7dbe05ae0c8ba06726ce704c928971eb9aa0a"
+      },
+      "source_commit": "ac50fff27b5528e47206ec7d37ca3d6d7a7c7114"
+    }
+  ],
+  "status": "fixed_stroke_clock_insufficient",
+  "summary": {
+    "checks": 63,
+    "histories": 16,
+    "intervals": 23040,
+    "access_files": 624,
+    "primary": [
+      "mujoco_0_joint_population_27",
+      "mujoco_2_joint_population_27",
+      "rapier_parry_0_joint_population_27",
+      "rapier_parry_2_joint_population_27",
+      "godot_jolt_metered_0_joint_population_27",
+      "godot_jolt_metered_2_joint_population_27"
+    ],
+    "priority": "spatial_or_response",
+    "blocked": 24,
+    "fields": [
+      "speed",
+      "required factor",
+      "variable time",
+      "displacement over variable time",
+      "saturated ticks"
+    ],
+    "roles": {
+      "godot_jolt_metered_2_joint_population_27": {
+        "eligible": true,
+        "status": "eligible",
+        "first": [
+          0.09224967161814372,
+          2.168029397740034,
+          2.229759363467255,
+          0.12411609045744247,
+          295
+        ],
+        "second": [
+          0.10110292832056682,
+          1.9781820697206762,
+          2.261954241997058,
+          0.1340914768876633,
+          291
+        ],
+        "third": [
+          0.11732544501622517,
+          1.704660058799194,
+          2.2677101148227914,
+          0.15521222609009727,
+          259
+        ],
+        "fourth": [
+          0.11963546276092529,
+          1.6717451112273625,
+          2.2554611729420824,
+          0.1591277174656964,
+          256
+        ],
+        "post": [
+          0.11268794536590576,
+          1.7748127304174888,
+          6.785125529761932,
+          0.14947277008281623,
+          800
+        ],
+        "full": [
+          0.10757837692896526,
+          1.859109662270341,
+          9.014884893229187,
+          0.14320099906291317,
+          1105
+        ]
+      },
+      "godot_jolt_metered_2_baseline": {
+        "eligible": true,
+        "status": "eligible",
+        "first": [
+          0.0880969762802124,
+          2.2702254770226697,
+          2.2366223555060407,
+          0.11816520039246448,
+          295
+        ],
+        "second": [
+          0.10342301925023396,
+          1.9338054666156692,
+          2.317950288065832,
+          0.1338549231828435,
+          288
+        ],
+        "third": [
+          0.10744673013687134,
+          1.8613874963456722,
+          2.2838759737889993,
+          0.14113734463253041,
+          270
+        ],
+        "fourth": [
+          0.10509872436523438,
+          1.902972668868644,
+          2.3097506890933484,
+          0.1365065825435329,
+          280
+        ],
+        "post": [
+          0.10532282458411323,
+          1.8989236263814346,
+          6.911576950948179,
+          0.13714748862442727,
+          833
+        ],
+        "full": [
+          0.10101636250813802,
+          1.979877269723385,
+          9.14819930645422,
+          0.13250655232690764,
+          1151
+        ]
+      },
+      "godot_jolt_metered_0_joint_population_27": {
+        "eligible": true,
+        "status": "eligible",
+        "first": [
+          0.1031328837076823,
+          1.9392456877951352,
+          2.2003515746962012,
+          0.14061327956909114,
+          279
+        ],
+        "second": [
+          0.10754599173863728,
+          1.8596694936436895,
+          2.2532910680000593,
+          0.14318521907703377,
+          282
+        ],
+        "third": [
+          0.10184043645858765,
+          1.9638564695402494,
+          2.281243671485388,
+          0.13392752084954984,
+          300
+        ],
+        "fourth": [
+          0.09216856956481934,
+          2.1699371157034846,
+          2.2167369256259333,
+          0.1247354638694359,
+          305
+        ],
+        "post": [
+          0.10051833258734809,
+          1.9896868049040175,
+          6.75127166511138,
+          0.1339991986933632,
+          889
+        ],
+        "full": [
+          0.10117197036743164,
+          1.9768321134168818,
+          8.951623239807581,
+          0.13562497123541545,
+          1168
+        ]
+      },
+      "godot_jolt_metered_0_baseline": {
+        "eligible": false,
+        "status": "miss",
+        "first": [
+          0.080334077278773,
+          2.489603500466755,
+          2.247463416715787,
+          0.1072329943365641,
+          316
+        ],
+        "second": [
+          0.10727724432945251,
+          1.864328276235288,
+          2.3304119836856274,
+          0.13810078871949907,
+          284
+        ],
+        "third": [
+          0.09411410490671794,
+          2.1250799781630167,
+          2.2965763618809434,
+          0.12294052982802176,
+          313
+        ],
+        "fourth": [
+          -0.07412304480870564,
+          null,
+          2.2083579127112527,
+          -0.10069433634202399,
+          null
+        ],
+        "post": [
+          0.04242276814248827,
+          4.7144495457780184,
+          6.8353462582778235,
+          0.055857435579070545,
+          1080
+        ],
+        "full": [
+          0.05190059542655945,
+          3.853520337411248,
+          9.08280967499361,
+          0.06856987731818255,
+          1408
+        ]
+      },
+      "godot_jolt_2_joint_population_27": {
+        "eligible": false,
+        "status": "unknown",
+        "first": [
+          0.09224967161814372,
+          2.168029397740034,
+          2.229759363467255,
+          0.12411609045744247,
+          295
+        ],
+        "second": [
+          0.10110292832056682,
+          1.9781820697206762,
+          2.261954241997058,
+          0.1340914768876633,
+          291
+        ],
+        "third": [
+          0.11732544501622517,
+          1.704660058799194,
+          2.2677101148227914,
+          0.15521222609009727,
+          259
+        ],
+        "fourth": [
+          0.11963546276092529,
+          1.6717451112273625,
+          2.2554611729420824,
+          0.1591277174656964,
+          256
+        ],
+        "post": [
+          0.11268794536590576,
+          1.7748127304174888,
+          6.785125529761932,
+          0.14947277008281623,
+          800
+        ],
+        "full": [
+          0.10757837692896526,
+          1.859109662270341,
+          9.014884893229187,
+          0.14320099906291317,
+          1105
+        ]
+      },
+      "godot_jolt_2_baseline": {
+        "eligible": false,
+        "status": "unknown",
+        "first": [
+          0.0880969762802124,
+          2.2702254770226697,
+          2.2366223555060407,
+          0.11816520039246448,
+          295
+        ],
+        "second": [
+          0.10342301925023396,
+          1.9338054666156692,
+          2.317950288065832,
+          0.1338549231828435,
+          288
+        ],
+        "third": [
+          0.10744673013687134,
+          1.8613874963456722,
+          2.2838759737889993,
+          0.14113734463253041,
+          270
+        ],
+        "fourth": [
+          0.10509872436523438,
+          1.902972668868644,
+          2.3097506890933484,
+          0.1365065825435329,
+          280
+        ],
+        "post": [
+          0.10532282458411323,
+          1.8989236263814346,
+          6.911576950948179,
+          0.13714748862442727,
+          833
+        ],
+        "full": [
+          0.10101636250813802,
+          1.979877269723385,
+          9.14819930645422,
+          0.13250655232690764,
+          1151
+        ]
+      },
+      "godot_jolt_0_joint_population_27": {
+        "eligible": false,
+        "status": "unknown",
+        "first": [
+          0.1031328837076823,
+          1.9392456877951352,
+          2.2003515746962012,
+          0.14061327956909114,
+          279
+        ],
+        "second": [
+          0.10754599173863728,
+          1.8596694936436895,
+          2.2532910680000593,
+          0.14318521907703377,
+          282
+        ],
+        "third": [
+          0.10184043645858765,
+          1.9638564695402494,
+          2.281243671485388,
+          0.13392752084954984,
+          300
+        ],
+        "fourth": [
+          0.09216856956481934,
+          2.1699371157034846,
+          2.2167369256259333,
+          0.1247354638694359,
+          305
+        ],
+        "post": [
+          0.10051833258734809,
+          1.9896868049040175,
+          6.75127166511138,
+          0.1339991986933632,
+          889
+        ],
+        "full": [
+          0.10117197036743164,
+          1.9768321134168818,
+          8.951623239807581,
+          0.13562497123541545,
+          1168
+        ]
+      },
+      "godot_jolt_0_baseline": {
+        "eligible": false,
+        "status": "miss",
+        "first": [
+          0.080334077278773,
+          2.489603500466755,
+          2.247463416715787,
+          0.1072329943365641,
+          316
+        ],
+        "second": [
+          0.10727724432945251,
+          1.864328276235288,
+          2.3304119836856274,
+          0.13810078871949907,
+          284
+        ],
+        "third": [
+          0.09411410490671794,
+          2.1250799781630167,
+          2.2965763618809434,
+          0.12294052982802176,
+          313
+        ],
+        "fourth": [
+          -0.07412304480870564,
+          null,
+          2.2083579127112527,
+          -0.10069433634202399,
+          null
+        ],
+        "post": [
+          0.04242276814248827,
+          4.7144495457780184,
+          6.8353462582778235,
+          0.055857435579070545,
+          1080
+        ],
+        "full": [
+          0.05190059542655945,
+          3.853520337411248,
+          9.08280967499361,
+          0.06856987731818255,
+          1408
+        ]
+      },
+      "rapier_parry_2_joint_population_27": {
+        "eligible": true,
+        "status": "eligible",
+        "first": [
+          0.09917617837587993,
+          2.0166132964107124,
+          2.239826555760675,
+          0.1328355244125566,
+          297
+        ],
+        "second": [
+          0.12070734302202861,
+          1.656900027726572,
+          2.260667444907546,
+          0.16018367932966604,
+          255
+        ],
+        "third": [
+          0.1210775375366211,
+          1.6518340566639627,
+          2.262185666576892,
+          0.16056710904702257,
+          251
+        ],
+        "fourth": [
+          0.12035036087036133,
+          1.6618147095997118,
+          2.260327135922205,
+          0.15973399463869045,
+          255
+        ],
+        "post": [
+          0.12071174714300367,
+          1.6568395763758257,
+          6.7831802474066425,
+          0.16016170655385276,
+          765
+        ],
+        "full": [
+          0.11532785495122273,
+          1.7341864208311937,
+          9.023006803167318,
+          0.15337839033091216,
+          1062
+        ]
+      },
+      "rapier_parry_2_baseline": {
+        "eligible": false,
+        "status": "miss",
+        "first": [
+          -0.12214172879854839,
+          null,
+          2.1328309079222656,
+          -0.17180226760339132,
+          null
+        ],
+        "second": [
+          -0.00025130311648050946,
+          null,
+          2.1036483042081966,
+          -0.00035838183974640014,
+          null
+        ],
+        "third": [
+          -0.0002054274082183838,
+          null,
+          2.1039034708473507,
+          -0.0002929232415814888,
+          null
+        ],
+        "fourth": [
+          -0.00019723176956176758,
+          null,
+          2.1039024288082646,
+          -0.00028123704815553776,
+          null
+        ],
+        "post": [
+          -0.00021798743142022027,
+          null,
+          6.3114542038638115,
+          -0.0003108454596059549,
+          null
+        ],
+        "full": [
+          -0.03069892277320226,
+          null,
+          8.444285111786078,
+          -0.04362560813635394,
+          null
+        ]
+      },
+      "rapier_parry_0_joint_population_27": {
+        "eligible": true,
+        "status": "eligible",
+        "first": [
+          0.09728410840034485,
+          2.055834229131827,
+          2.2380989829734257,
+          0.1304018845552998,
+          299
+        ],
+        "second": [
+          0.12005697687466939,
+          1.6658756967434325,
+          2.2623442050071785,
+          0.15920253417974714,
+          256
+        ],
+        "third": [
+          0.11988745133082072,
+          1.668231310115306,
+          2.2619319088440144,
+          0.15900671129232694,
+          255
+        ],
+        "fourth": [
+          0.11989672978719075,
+          1.6681022105856231,
+          2.2615425608432966,
+          0.15904639408044083,
+          255
+        ],
+        "post": [
+          0.11994705266422695,
+          1.6674023709433592,
+          6.78581867469449,
+          0.15908522253973204,
+          766
+        ],
+        "full": [
+          0.11428131659825642,
+          1.75006734218051,
+          9.023917657667916,
+          0.15197122261125406,
+          1056
+        ]
+      },
+      "rapier_parry_0_baseline": {
+        "eligible": true,
+        "status": "eligible",
+        "first": [
+          0.08933087189992268,
+          2.238867658473768,
+          2.2886264996853125,
+          0.11709757609492734,
+          312
+        ],
+        "second": [
+          0.11982800563176473,
+          1.6690589061008525,
+          2.312964191042675,
+          0.15542134992294898,
+          258
+        ],
+        "third": [
+          0.11982953548431396,
+          1.6690375973808278,
+          2.312881312177532,
+          0.15542890357589967,
+          258
+        ],
+        "fourth": [
+          0.1198631723721822,
+          1.6685692197348845,
+          2.3127998869116384,
+          0.15547800704743156,
+          258
+        ],
+        "post": [
+          0.1198402378294203,
+          1.668888543801778,
+          6.938645390131845,
+          0.15544275284606932,
+          774
+        ],
+        "full": [
+          0.1122128963470459,
+          1.7823263324515837,
+          9.227271889817159,
+          0.14593205578460886,
+          1087
+        ]
+      },
+      "mujoco_2_joint_population_27": {
+        "eligible": true,
+        "status": "eligible",
+        "first": [
+          0.09848944610889784,
+          2.0306744316427974,
+          2.1681595415838153,
+          0.13627610545248775,
+          294
+        ],
+        "second": [
+          0.1147762528965848,
+          1.7425207301392138,
+          2.2280885082253628,
+          0.15453998232952013,
+          256
+        ],
+        "third": [
+          0.11517954908158463,
+          1.7364193695387267,
+          2.220196782345157,
+          0.15563424377174673,
+          257
+        ],
+        "fourth": [
+          0.11468451562281978,
+          1.743914589636234,
+          2.226964202640863,
+          0.15449442180546089,
+          259
+        ],
+        "post": [
+          0.11488010586699643,
+          1.7409454708507317,
+          6.675249493211383,
+          0.15488873544793316,
+          772
+        ],
+        "full": [
+          0.11078244092747176,
+          1.805340253614182,
+          8.843409034795199,
+          0.15032543286181357,
+          1059
+        ]
+      },
+      "mujoco_2_baseline": {
+        "eligible": false,
+        "status": "miss",
+        "first": [
+          -0.16340229815568624,
+          null,
+          2.1772437285512973,
+          -0.22515021540249625,
+          null
+        ],
+        "second": [
+          -0.0004891834005030608,
+          null,
+          2.1458355321270606,
+          -0.0006839061892383115,
+          null
+        ],
+        "third": [
+          0.0011768760564148106,
+          169.94143003407873,
+          2.135156200602036,
+          0.0016535690308038932,
+          360
+        ],
+        "fourth": [
+          0.0011622978861431377,
+          172.07292758972628,
+          2.134602984682455,
+          0.0016335092208952973,
+          360
+        ],
+        "post": [
+          0.0006166635140182959,
+          324.32598240937307,
+          6.415594717411551,
+          0.000865075159922799,
+          1080
+        ],
+        "full": [
+          -0.04038807690340784,
+          null,
+          8.592838445962848,
+          -0.056402424634039196,
+          null
+        ]
+      },
+      "mujoco_0_joint_population_27": {
+        "eligible": true,
+        "status": "eligible",
+        "first": [
+          0.09005444334908289,
+          2.220878754696526,
+          2.203779885404886,
+          0.12259088661098898,
+          308
+        ],
+        "second": [
+          0.11390832559764343,
+          1.7557979098600471,
+          2.2329364797179463,
+          0.15303837789245817,
+          257
+        ],
+        "third": [
+          0.11435155638704608,
+          1.7489923733356054,
+          2.233762640801667,
+          0.15357704659167395,
+          258
+        ],
+        "fourth": [
+          0.11367430067229285,
+          1.7594126272795125,
+          2.2323785654378,
+          0.1527621288327499,
+          261
+        ],
+        "post": [
+          0.1139780608856608,
+          1.7547236586226336,
+          6.699077685957413,
+          0.15312593704074093,
+          777
+        ],
+        "full": [
+          0.10799715650151633,
+          1.8519006099683002,
+          8.902857571362299,
+          0.14556740547966437,
+          1080
+        ]
+      },
+      "mujoco_0_baseline": {
+        "eligible": true,
+        "status": "eligible",
+        "first": [
+          0.09002670159241899,
+          2.2215631191895375,
+          2.2564890570522147,
+          0.11969041194025493,
+          311
+        ],
+        "second": [
+          0.11571991088331837,
+          1.7283110440835212,
+          2.2829686415430763,
+          0.15206504650686187,
+          260
+        ],
+        "third": [
+          0.11621323268504553,
+          1.7209744138348564,
+          2.2785957943668085,
+          0.15300638178875378,
+          260
+        ],
+        "fourth": [
+          0.11622693963090729,
+          1.7207714548376154,
+          2.279108655341875,
+          0.1529899937308686,
+          261
+        ],
+        "post": [
+          0.11605336106642372,
+          1.723345176410091,
+          6.84067309125176,
+          0.15268676571221537,
+          781
+        ],
+        "full": [
+          0.10954669619792254,
+          1.825705447461891,
+          9.097162148303974,
+          0.14450224508971185,
+          1081
+        ]
+      }
+    }
+  },
+  "interpretation": "Every primary profile-27 history remained below the requested forward speed after startup. Keeping both recorded displacement and each target integral fixed, even variable ideal timing exceeded the available motor speed on all 18 later three-second windows and all six nine-second aggregates. Speed limits constrain target rates. A changed response could alter displacement or the integral. This gives no universal speed ceiling or cross-engine equivalence.",
+  "next_gate": "Change spatial stroke, support allocation or mechanical response. Measure sustained displacement and all exposure limits. Keep unmetered Jolt separate from the measured intersection."
+}

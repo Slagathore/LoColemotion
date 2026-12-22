@@ -1,0 +1,1004 @@
+{
+  "schema_version": "locolemotion_creature_support_impulse_contrast_result_v1",
+  "date": "2026-12-22",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "mujoco_cpu",
+    "authority_mode": "archive_only",
+    "question_class": "development"
+  },
+  "source_commit": "ac50fff27b5528e47206ec7d37ca3d6d7a7c7114",
+  "component": {
+    "path": "sdk/discovery/creature_comparison_component_v16.json",
+    "sha256": "92da160b20f89039339157ecfeae76979fb548516d667965b28823f2d57e0cf8",
+    "byte_length": 447614
+  },
+  "retained_in": "SporeSpore_Evidence",
+  "step": "swing",
+  "question": "Does the active push improve directed ground impulse or angle early, only to lose it later? Is any opposition from the assigned feet, remaining support, upper legs or the torso, through vertical force, transverse force or contact couple?",
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "training_data_authority": false,
+  "physical_acceptance_authority": false,
+  "release_authority": false,
+  "challenge_execution_authority": false,
+  "automatic_adoption": false,
+  "model_trained": false,
+  "equivalence_authority": false,
+  "all_attempts_retained": true,
+  "design": {
+    "schema_version": "locolemotion_support_impulse_contrast_design_v2",
+    "ledger_scope": {
+      "subsystem": "discovery",
+      "engine_scope": "mujoco_cpu",
+      "authority_mode": "archive_only",
+      "question_class": "development"
+    },
+    "step": "swing",
+    "why": "The six programs delivered on each exposed body. The 104 compressed starts had no standing or strict peak lead, no joint crossing and no nonconvergence. Compare where the new supporting stroke sent the impulse. A failed delivery or disagreement about the first changed state is a refusal, not a scientific loss.",
+    "alternatives": [
+      "Try another compression depth with the same push.",
+      "Change the support sequence or its timing if the stroke produces mostly opposing contact moments or if reversal precedes the stroke."
+    ],
+    "question": "Does the active push improve directed ground impulse or angle early, only to lose it later? Is any opposition from the assigned feet, remaining support, upper legs or the torso, through vertical force, transverse force or contact couple?",
+    "comparison": "Matched push minus return isolates the change on the assigned side. Push minus lift isolates the withdrawal of the opposite side. Preserve the symmetric lift versus return edge and the frozen aggregate over all other controls. No new world. Both signs of bodies 0, 1, 3 and 6. No other profiles, pilot starts or exposed bodies enter the contrast. No score or terminal grade changes.",
+    "evaluator": "Use measured first numerical target changes, check the common prefix, and anchor at first unload solve. Reconstruct the original two windows of 60 and their first loss, assigned contact, directed angle and per-source impulses. Keep actual unload to bend separate from an eight-block 480-solve clock from onset. Use a 60-solve prestroke window, eight consecutive 60-solve blocks beginning at onset, all solved samples through the change and full native and independent receipt links. Keep any transition inside that fixed window visible. For each block report positive vertical load counts, signed vertical impulse and signed angular impulse from vertical, lateral and direct moments at each source. Project the X ground moment by negative side sign about the reported center of mass and use 1/600 s. Reconstruct forces from local axes and check reported world values. Track directed angular progress with the original quaternion rule, sign times angle (zero at an ambiguous side) and signed X velocity. Keep assigned loss, instantaneous change, earliest return to nonpositive total from positive, joint and progress flags. Compare reaccumulated 60, 120 and 480-solve sums and endpoint signed angle against both alternatives. Continuous results within 1e-9, integers and chronology exactly. Never infer total body spin from external ground moment alone.",
+    "split": "Retain 24 histories on CPU only. All outcomes already exposed to the frozen classifier, underlying new moment decomposition and aggregate sign table unexamined. Keep the common-prefix and actual delivery checks and all six original control predicates. Do not pool sign pairs as independent bodies.",
+    "rule": "For each of push minus return and push minus lift tabulate the number of positive impulse and signed-angle differences at 60, 120 and 480, ties within 1e-9 and each strongest negative source and component. If both contrasts are positive in both quantities by 60 on every case but at least one loses unanimity by 480, prioritize an earlier transition or capture. Otherwise if a single opposing source is largest at 120 in all eight push-minus-return cases, prioritize changing that support rather than retiming the same push. Otherwise keep the loss mixed and compare a different coordinated mechanism before any retiming. None is a physical success, dominance test or forecast.",
+    "controls": "Both ground orders, both signs, normal, lateral and couple impulses, torso, upper, opposite and assigned sites, unloaded intervals, cancellation, quaternion direction and exactly the original five-degree rule. Reject nonfinite and inconsistent force, changed contact, wrong sign, controller, body or index, malformed chronology, changed onset, duplicated or missing record, changed first delivery or differing original grade. Prove all decision branches including ties.",
+    "stop": "Stop on missing or changed receipts, artifacts, claim, stages, mismatched forced edges, timing gaps, comparison of a different role, failed checks, disagreement or timeout. Keep all earlier IDs and equalities. A disagreement cannot be a reason to alter the original numerical criteria.",
+    "budget": "One 120-second fixture pass and two independent 600-second archive passes at below-normal priority. Hash the 24 full histories and 11,520 control records, at most 57,600 archived solves per pass. No native child, model, solver, training, selection or hardware action.",
+    "limits": "Observation of a fixed four-second development screen. First divergence and signed impulses here are measured, while mechanism credit, new program performance and sustained recovery remain unestablished. No Jolt, Rapier or Warp inference.",
+    "parents": [
+      [
+        "sdk2-drive-compression-route-v1",
+        "5730740a844b48f573314472d2653e30e1e9cdee5dc2c11a37b6f4bf8d40206d"
+      ],
+      [
+        "sdk2-drive-compression-route-v1-verification-59f1eaa28eb5469cb8d1819de991bf17",
+        "09f300ef5bf63e0062db6c2deaa3c55d2885e294a7ad70c6c9488df40125c197"
+      ],
+      [
+        "sdk2-drive-compression-v1",
+        "253b003fd0b077675c3a6fdaa2c712ac45762c1dc6c72477284f8ce97fd5c020"
+      ],
+      [
+        "sdk2-drive-compression-v1-verification-e109259a5fee44cb96f334763d1ddaf4",
+        "3d71beccbfc8db98bb9d961988f2a02d028de6e0d02c83a243247bb6cacced12"
+      ],
+      [
+        "sdk2-support-impulse-contrast-declaration-verification-de905ce0f6d24ad1836cb19137f299a1",
+        "7fb19e8fafc2d46090ee350c2ada22744371cd57422c910618464d8d96358067"
+      ]
+    ],
+    "inputs": [
+      "creature_compressed_gather_design_v1.json",
+      "creature_compressed_gather_v1.json",
+      "creature_compressed_readback.py",
+      "creature_gather_readback.py",
+      "creature_support_readback.py",
+      "creature_compressed_gather.py",
+      "creature_gather_contact_result_v1.json",
+      "check_creature_compressed_gather.py",
+      "check_creature_drive_delay.py"
+    ],
+    "automatic_adoption": false,
+    "equivalence_authority": false,
+    "model_trained": false,
+    "format": "Before any new torque results, field inspection identified local six-word wrenches, contact frames and reported world moments by source over 60-solve intervals. No per-solve world wrench array is in this archive. Retain the initial proposal unexecuted. Check all reported aggregate world values and the original projections on both planned and actual clocks. Independently reconstruct and digest all six world components for every contact from the recorded frames and local reactions. Any missing frame, altered component or disagreement blocks the comparison. The raw independent streams must still match their full file hashes. This does not turn a reconstructed component into a second observation.",
+    "record": "Use minus side times body X velocity as the signed rate and the original directed angle convention. Report any first nonpositive cumulative impulse after a positive cumulative impulse and first sign loss at a single solve. An opposing source must have strictly negative push-minus-return difference, be unique by 1e-9 and be the same on all eight pairs. Zero, ties or changing identity count as mixed. Keep the initial plan, controls, budget and earlier claim boundaries.",
+    "sources": [
+      {
+        "path": "sdk/discovery/creature_compressed_gather_design_v1.json",
+        "sha256": "a6b3cc3de3b350db82291d6d80c28574338cfcb8b1e5b62d8013ad483e867377",
+        "byte_length": 25239
+      },
+      {
+        "path": "sdk/discovery/creature_compressed_gather_v1.json",
+        "sha256": "436114f862b02957dd43a4d07d2f6043f3c3a98929e5fa4a4a5ef83233638185",
+        "byte_length": 450430
+      },
+      {
+        "path": "sdk/discovery/creature_compressed_readback.py",
+        "sha256": "8b3dbd8ccac73e5ef3b12d238b562178350f706928e2bfe3b4bde0106e42ae60",
+        "byte_length": 5739
+      },
+      {
+        "path": "sdk/discovery/creature_gather_readback.py",
+        "sha256": "91f05bdd314dcf9469daf2238e541634bc9bc5062a1aeec075e8c5bae194bb68",
+        "byte_length": 10133
+      },
+      {
+        "path": "sdk/discovery/creature_support_readback.py",
+        "sha256": "a5d6abb70f00eb38eb39a96938118da48cedcbcbb8d00ac66581693b7833521b",
+        "byte_length": 22810
+      },
+      {
+        "path": "sdk/discovery/creature_compressed_gather.py",
+        "sha256": "3d7a701c44f20e0cc52df875ba5ada46d7374d0592aba3ff5826571115225a63",
+        "byte_length": 4923
+      },
+      {
+        "path": "sdk/discovery/creature_gather_contact_result_v1.json",
+        "sha256": "ecbe18c2b5ec88ab1e21af2b9f4f57322e476339d7209ed00fc5e2c2cbaf7b91",
+        "byte_length": 36781
+      },
+      {
+        "path": "sdk/discovery/check_creature_compressed_gather.py",
+        "sha256": "3ef1d29b08deb0a72ed8612dfba1597dfa49e9e91267ec5aee267349026d08d2",
+        "byte_length": 389
+      },
+      {
+        "path": "sdk/discovery/check_creature_drive_delay.py",
+        "sha256": "0ec0c33fde8fe4ebce9174f52e72bcf1c58ed079775d52ea7ca6919b1359542f",
+        "byte_length": 14207
+      }
+    ],
+    "world_build_count": 0,
+    "solver_steps": 0,
+    "training_data_authority": false,
+    "physical_acceptance_authority": false,
+    "release_authority": false,
+    "challenge_execution_authority": false,
+    "source": "ac50fff27b5528e47206ec7d37ca3d6d7a7c7114",
+    "component": "92da160b20f89039339157ecfeae76979fb548516d667965b28823f2d57e0cf8"
+  },
+  "retained": [
+    {
+      "archive_relative_path": "sdk2-support-impulse-contrast-declaration-verification-de905ce0f6d24ad1836cb19137f299a1",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "7fb19e8fafc2d46090ee350c2ada22744371cd57422c910618464d8d96358067",
+        "byte_length": 1488
+      },
+      "ok": true,
+      "exit_code": 0,
+      "input_count": 4,
+      "retained_files": 4,
+      "wall_s": 1.2501271000073757,
+      "stdout": {
+        "byte_length": 7805,
+        "path": "stdout.log",
+        "sha256": "bb583b5857724ddb5c97cdcc6a1d5585a4a10b6a128b233760c2f796545c1fa2"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invocation": {
+        "byte_length": 9872,
+        "path": "invocation.json",
+        "sha256": "e7d736feb4d20d60ff1c6a5e9980b062e5f869675c3976b29c3011c3583701d2"
+      },
+      "source_commit": "ac50fff27b5528e47206ec7d37ca3d6d7a7c7114",
+      "disposition": "Superseded before controls. The original windows retain world aggregates and local frames, without a per-solve world moment array."
+    },
+    {
+      "archive_relative_path": "sdk2-support-impulse-format-declaration-verification-f81c4e990c5c48a48e92be21cf379101",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "fea61846fb9aa8ee61089a0eec3d4d1116540b6e25ab1d9d90ff5f7a77d0ec3f",
+        "byte_length": 1652
+      },
+      "ok": true,
+      "exit_code": 0,
+      "input_count": 5,
+      "retained_files": 4,
+      "wall_s": 1.2731818000029307,
+      "stdout": {
+        "byte_length": 9166,
+        "path": "stdout.log",
+        "sha256": "669c5dc0c5e274bd99b9d49b0286078e5d94dbad85eecbfb56d8b1d3c4fb3a55"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invocation": {
+        "byte_length": 11434,
+        "path": "invocation.json",
+        "sha256": "b70408d34c802a2d1112ef7dde677f61837d8638a1bc14bb9a80cd1b7ac1fe42"
+      },
+      "source_commit": "ac50fff27b5528e47206ec7d37ca3d6d7a7c7114"
+    },
+    {
+      "archive_relative_path": "sdk2-support-impulse-controls-verification-381bc95808804fb79029ce4f8eef3d0f",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "211f68e47528d059fb7e8e0ffba3f2c5e980e624b618ea26e923579a33366579",
+        "byte_length": 1812
+      },
+      "ok": true,
+      "exit_code": 0,
+      "input_count": 6,
+      "retained_files": 4,
+      "wall_s": 0.5030926000035834,
+      "stdout": {
+        "byte_length": 258,
+        "path": "stdout.log",
+        "sha256": "1a89657a272ed760e1666111ee789f314de4c71d3bac7eb62d95c33f5d2a533c"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invocation": {
+        "byte_length": 28058,
+        "path": "invocation.json",
+        "sha256": "adcb662327610c559ba308f484628d17a769b6acea3c426202e7563f2de097bc"
+      },
+      "source_commit": "ac50fff27b5528e47206ec7d37ca3d6d7a7c7114"
+    },
+    {
+      "archive_relative_path": "sdk2-support-impulse-observed-verification-7ce2eb37bcd64ebeaec0d0d9761e706e",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "ad83c62695f2de95297c0b399fbcc53ad50fd164c09c05be9b77603c66d9a0b8",
+        "byte_length": 1966
+      },
+      "ok": true,
+      "exit_code": 0,
+      "input_count": 7,
+      "retained_files": 4,
+      "wall_s": 16.412352899991674,
+      "stdout": {
+        "byte_length": 227004,
+        "path": "stdout.log",
+        "sha256": "bc46710aecc5c5547a2531766591158f016ee5fd3e955bfed4dc5430f8c2c03d"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invocation": {
+        "byte_length": 17953,
+        "path": "invocation.json",
+        "sha256": "ae27fa86e3a1a36df50ebdc92a6c3c3264b033aa9e584c7dd5df2fff6323bbf6"
+      },
+      "source_commit": "ac50fff27b5528e47206ec7d37ca3d6d7a7c7114"
+    },
+    {
+      "archive_relative_path": "sdk2-support-impulse-verified-verification-ac95024866854471842ade018374eb6c",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "5309d409afc48c815bda9d2d03c33169318d3540d83b2dc2c9fd7b4474f8e83b",
+        "byte_length": 2117
+      },
+      "ok": true,
+      "exit_code": 0,
+      "input_count": 8,
+      "retained_files": 4,
+      "wall_s": 15.549826200003736,
+      "stdout": {
+        "byte_length": 226965,
+        "path": "stdout.log",
+        "sha256": "720ecea1b02c7059fc55201c5b15575fc583cafcd9276612d32f4d2f6e9b238c"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invocation": {
+        "byte_length": 18473,
+        "path": "invocation.json",
+        "sha256": "224b9ddc5eeb71f8ed9f468a50475cec883d10aa1daa9fc52444865a2b2fc036"
+      },
+      "source_commit": "ac50fff27b5528e47206ec7d37ca3d6d7a7c7114"
+    }
+  ],
+  "status": "early_impulse_and_angle_without_sustained_gain",
+  "summary": {
+    "checks": [
+      [
+        "A",
+        48,
+        31
+      ],
+      [
+        "B",
+        48,
+        31
+      ]
+    ],
+    "archived_decisions": 11520,
+    "archived_solves": 57600,
+    "earlier": {
+      "direct": {
+        "peak": false,
+        "terminal": false
+      },
+      "lift": {
+        "peak": false,
+        "terminal": false
+      },
+      "push": {
+        "peak": false,
+        "terminal": false
+      },
+      "return": {
+        "peak": false,
+        "terminal": false
+      },
+      "together": {
+        "peak": false,
+        "terminal": false
+      },
+      "transfer": {
+        "peak": false,
+        "terminal": false
+      }
+    },
+    "contrast": {
+      "tally": {
+        "lift": {
+          "480": {
+            "impulse": [
+              8,
+              0,
+              0
+            ],
+            "angle": [
+              8,
+              0,
+              0
+            ],
+            "source": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "component": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "both": 8
+          },
+          "120": {
+            "impulse": [
+              0,
+              0,
+              8
+            ],
+            "angle": [
+              8,
+              0,
+              0
+            ],
+            "source": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "component": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "both": 0
+          },
+          "60": {
+            "impulse": [
+              4,
+              0,
+              4
+            ],
+            "angle": [
+              8,
+              0,
+              0
+            ],
+            "source": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "component": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "both": 4
+          }
+        },
+        "return": {
+          "480": {
+            "impulse": [
+              8,
+              0,
+              0
+            ],
+            "angle": [
+              8,
+              0,
+              0
+            ],
+            "source": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "component": [
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4
+            ],
+            "both": 8
+          },
+          "120": {
+            "impulse": [
+              8,
+              0,
+              0
+            ],
+            "angle": [
+              8,
+              0,
+              0
+            ],
+            "source": [
+              1,
+              1,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2
+            ],
+            "component": [
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4
+            ],
+            "both": 8
+          },
+          "60": {
+            "impulse": [
+              8,
+              0,
+              0
+            ],
+            "angle": [
+              8,
+              0,
+              0
+            ],
+            "source": [
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2
+            ],
+            "component": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6
+            ],
+            "both": 8
+          }
+        }
+      },
+      "priority": "mixed"
+    },
+    "support": {
+      "6/1": {
+        "first": {
+          "start": 601,
+          "both": true,
+          "first_unsupported": 631,
+          "first_progress_loss": 601,
+          "impulse_nms": 0.025689829284241752,
+          "sources_nms": {
+            "torso": -0.2028667894314612,
+            "assigned": 0.35119292164182214,
+            "opposite": -0.1226363029261192,
+            "upper": 0.0
+          }
+        },
+        "sign_change": {
+          "instant": [
+            601,
+            614
+          ],
+          "accumulated": [
+            601,
+            662
+          ]
+        },
+        "edges": {
+          "lift.return": {
+            "speed": 601,
+            "pose": 601,
+            "force": 601,
+            "command": 601,
+            "load": 601,
+            "actuator": 601,
+            "contacts": 602,
+            "prepared": 602
+          },
+          "lift.push": {
+            "speed": 601,
+            "pose": 601,
+            "force": 601,
+            "command": 601,
+            "load": 601,
+            "actuator": 601,
+            "contacts": 602,
+            "prepared": 602
+          },
+          "return.push": {
+            "speed": 601,
+            "pose": 601,
+            "force": 601,
+            "command": 601,
+            "load": 601,
+            "actuator": 601,
+            "contacts": 602,
+            "prepared": 602
+          }
+        }
+      },
+      "6/-1": {
+        "first": {
+          "start": 601,
+          "both": true,
+          "first_unsupported": 631,
+          "first_progress_loss": 601,
+          "impulse_nms": 0.0256898292842377,
+          "sources_nms": {
+            "torso": -0.2028667894314632,
+            "assigned": 0.35119292164181815,
+            "opposite": -0.12263630292611725,
+            "upper": 0.0
+          }
+        },
+        "sign_change": {
+          "instant": [
+            601,
+            614
+          ],
+          "accumulated": [
+            601,
+            662
+          ]
+        },
+        "edges": {
+          "lift.return": {
+            "speed": 601,
+            "pose": 601,
+            "force": 601,
+            "command": 601,
+            "load": 601,
+            "actuator": 601,
+            "contacts": 602,
+            "prepared": 602
+          },
+          "lift.push": {
+            "speed": 601,
+            "pose": 601,
+            "force": 601,
+            "command": 601,
+            "load": 601,
+            "actuator": 601,
+            "contacts": 602,
+            "prepared": 602
+          },
+          "return.push": {
+            "speed": 601,
+            "pose": 601,
+            "force": 601,
+            "command": 601,
+            "load": 601,
+            "actuator": 601,
+            "contacts": 602,
+            "prepared": 602
+          }
+        }
+      },
+      "3/1": {
+        "first": {
+          "start": 601,
+          "both": true,
+          "first_unsupported": 651,
+          "first_progress_loss": 601,
+          "impulse_nms": -0.035838601299796394,
+          "sources_nms": {
+            "torso": -0.3146484292569469,
+            "assigned": 0.40263188770377945,
+            "opposite": -0.12382205974662892,
+            "upper": 0.0
+          }
+        },
+        "sign_change": {
+          "instant": [
+            601,
+            613
+          ],
+          "accumulated": [
+            601,
+            646
+          ]
+        },
+        "edges": {
+          "lift.return": {
+            "speed": 601,
+            "pose": 601,
+            "force": 601,
+            "command": 601,
+            "load": 601,
+            "actuator": 601,
+            "contacts": 602,
+            "prepared": 602
+          },
+          "lift.push": {
+            "speed": 601,
+            "pose": 601,
+            "force": 601,
+            "command": 601,
+            "load": 601,
+            "actuator": 601,
+            "contacts": 602,
+            "prepared": 602
+          },
+          "return.push": {
+            "speed": 601,
+            "pose": 601,
+            "force": 601,
+            "command": 601,
+            "load": 601,
+            "actuator": 601,
+            "contacts": 602,
+            "prepared": 602
+          }
+        }
+      },
+      "3/-1": {
+        "first": {
+          "start": 601,
+          "both": true,
+          "first_unsupported": 651,
+          "first_progress_loss": 601,
+          "impulse_nms": -0.03583860129979649,
+          "sources_nms": {
+            "torso": -0.314648429256947,
+            "assigned": 0.4026318877037794,
+            "opposite": -0.12382205974662885,
+            "upper": 0.0
+          }
+        },
+        "sign_change": {
+          "instant": [
+            601,
+            613
+          ],
+          "accumulated": [
+            601,
+            646
+          ]
+        },
+        "edges": {
+          "lift.return": {
+            "speed": 601,
+            "pose": 601,
+            "force": 601,
+            "command": 601,
+            "load": 601,
+            "actuator": 601,
+            "contacts": 602,
+            "prepared": 602
+          },
+          "lift.push": {
+            "speed": 601,
+            "pose": 601,
+            "force": 601,
+            "command": 601,
+            "load": 601,
+            "actuator": 601,
+            "contacts": 602,
+            "prepared": 602
+          },
+          "return.push": {
+            "speed": 601,
+            "pose": 601,
+            "force": 601,
+            "command": 601,
+            "load": 601,
+            "actuator": 601,
+            "contacts": 602,
+            "prepared": 602
+          }
+        }
+      },
+      "1/1": {
+        "first": {
+          "start": 601,
+          "both": true,
+          "first_unsupported": 632,
+          "first_progress_loss": 601,
+          "impulse_nms": 0.026635416405019124,
+          "sources_nms": {
+            "torso": -0.20458519849505308,
+            "assigned": 0.36451960103320463,
+            "opposite": -0.13329898613313243,
+            "upper": 0.0
+          }
+        },
+        "sign_change": {
+          "instant": [
+            601,
+            613
+          ],
+          "accumulated": [
+            601,
+            662
+          ]
+        },
+        "edges": {
+          "lift.return": {
+            "speed": 601,
+            "pose": 601,
+            "force": 601,
+            "command": 601,
+            "load": 601,
+            "actuator": 601,
+            "contacts": 602,
+            "prepared": 602
+          },
+          "lift.push": {
+            "speed": 601,
+            "pose": 601,
+            "force": 601,
+            "command": 601,
+            "load": 601,
+            "actuator": 601,
+            "contacts": 602,
+            "prepared": 602
+          },
+          "return.push": {
+            "speed": 601,
+            "pose": 601,
+            "force": 601,
+            "command": 601,
+            "load": 601,
+            "actuator": 601,
+            "contacts": 602,
+            "prepared": 602
+          }
+        }
+      },
+      "1/-1": {
+        "first": {
+          "start": 601,
+          "both": true,
+          "first_unsupported": 632,
+          "first_progress_loss": 601,
+          "impulse_nms": 0.02663541640501904,
+          "sources_nms": {
+            "torso": -0.20458519849505263,
+            "assigned": 0.3645196010332043,
+            "opposite": -0.13329898613313262,
+            "upper": 0.0
+          }
+        },
+        "sign_change": {
+          "instant": [
+            601,
+            613
+          ],
+          "accumulated": [
+            601,
+            662
+          ]
+        },
+        "edges": {
+          "lift.return": {
+            "speed": 601,
+            "pose": 601,
+            "force": 601,
+            "command": 601,
+            "load": 601,
+            "actuator": 601,
+            "contacts": 602,
+            "prepared": 602
+          },
+          "lift.push": {
+            "speed": 601,
+            "pose": 601,
+            "force": 601,
+            "command": 601,
+            "load": 601,
+            "actuator": 601,
+            "contacts": 602,
+            "prepared": 602
+          },
+          "return.push": {
+            "speed": 601,
+            "pose": 601,
+            "force": 601,
+            "command": 601,
+            "load": 601,
+            "actuator": 601,
+            "contacts": 602,
+            "prepared": 602
+          }
+        }
+      },
+      "0/1": {
+        "first": {
+          "start": 601,
+          "both": true,
+          "first_unsupported": 627,
+          "first_progress_loss": 601,
+          "impulse_nms": -0.032883218934774625,
+          "sources_nms": {
+            "torso": -0.30115307686284876,
+            "assigned": 0.3817472306514258,
+            "opposite": -0.11347737272335166,
+            "upper": 0.0
+          }
+        },
+        "sign_change": {
+          "instant": [
+            601,
+            613
+          ],
+          "accumulated": [
+            601,
+            648
+          ]
+        },
+        "edges": {
+          "lift.return": {
+            "speed": 601,
+            "pose": 601,
+            "force": 601,
+            "command": 601,
+            "load": 601,
+            "actuator": 601,
+            "contacts": 602,
+            "prepared": 602
+          },
+          "lift.push": {
+            "speed": 601,
+            "pose": 601,
+            "force": 601,
+            "command": 601,
+            "load": 601,
+            "actuator": 601,
+            "contacts": 602,
+            "prepared": 602
+          },
+          "return.push": {
+            "speed": 601,
+            "pose": 601,
+            "force": 601,
+            "command": 601,
+            "load": 601,
+            "actuator": 601,
+            "contacts": 602,
+            "prepared": 602
+          }
+        }
+      },
+      "0/-1": {
+        "first": {
+          "start": 601,
+          "both": true,
+          "first_unsupported": 627,
+          "first_progress_loss": 601,
+          "impulse_nms": -0.032883218934774694,
+          "sources_nms": {
+            "torso": -0.30115307686284887,
+            "assigned": 0.38174723065142574,
+            "opposite": -0.11347737272335157,
+            "upper": 0.0
+          }
+        },
+        "sign_change": {
+          "instant": [
+            601,
+            613
+          ],
+          "accumulated": [
+            601,
+            648
+          ]
+        },
+        "edges": {
+          "lift.return": {
+            "speed": 601,
+            "pose": 601,
+            "force": 601,
+            "command": 601,
+            "load": 601,
+            "actuator": 601,
+            "contacts": 602,
+            "prepared": 602
+          },
+          "lift.push": {
+            "speed": 601,
+            "pose": 601,
+            "force": 601,
+            "command": 601,
+            "load": 601,
+            "actuator": 601,
+            "contacts": 602,
+            "prepared": 602
+          },
+          "return.push": {
+            "speed": 601,
+            "pose": 601,
+            "force": 601,
+            "command": 601,
+            "load": 601,
+            "actuator": 601,
+            "contacts": 602,
+            "prepared": 602
+          }
+        }
+      }
+    }
+  },
+  "interpretation": "Compared with returning the assigned pair, pushing increased both early directed impulse and angle in all eight cases at each checkpoint. Relative to lifting the improvement in impulse depended on the time window. No single opposing source met the rule. All push cases lost progress at the very start of unloading. The all-window comparison cannot establish that moving the release time would fix it. World moments per solve are reconstructions from retained local contact data, checked against earlier windows.",
+  "next_gate": "Change how a second support is acquired before unloading. Preserve the lift and return contrasts, measure support through the transfer and retain peak and standing vetoes."
+}

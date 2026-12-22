@@ -41,7 +41,11 @@ def expected(cell, row, item):
     profile, step = cell["profile"], row["outer_step"]
     if profile["factor"] is None:
         return None, None
-    if "support" in profile:
+    if "stroke" in profile:
+        import creature_stroke_action as stroke
+        proposal = stroke.request(step, stroke.verify(profile))
+        source = stroke.PROVIDER
+    elif "support" in profile:
         settings = provider.verify(profile)
         proposal = provider.correction(cell["descriptor"], step, row["prepared_qpos"][7:],
             item["orientation"], item["rate"], item["contacts"], settings)

@@ -30,6 +30,10 @@ SPLIT_ROLES = {
     "sdk2-cpu-stopping-v1": (False, 72),
     "sdk2-cpu-prepared-release-route-v1": (True, 10),
     "sdk2-cpu-prepared-release-v1": (False, 48),
+    "sdk2-cpu-fold-route-v1": (True, 14),
+    "sdk2-cpu-fold-v1": (False, 60),
+    "sdk2-drive-rocking-route-v1": (True, 41),
+    "sdk2-drive-rocking-v1": (False, 128),
     "sdk2-cpu-arrival-route-v2": (True, 14),
     "sdk2-cpu-arrival-v2": (False, 84),
     "sdk2-cpu-seek-duration-route-v2": (True, 12),
@@ -40,11 +44,13 @@ SPLIT_ROLES = {
 
 
 def reader_count(attempt):
-    # Use the wider split only for the approved gather and prepared protocols.
+    # Use the wider split only for the enumerated four-reader roles.
     return 4 if attempt in (
         "sdk2-drive-gather-route-v1", "sdk2-drive-gather-v1",
         "sdk2-drive-compression-route-v1", "sdk2-drive-compression-v1",
         "sdk2-cpu-prepared-release-route-v1", "sdk2-cpu-prepared-release-v1",
+        "sdk2-cpu-fold-route-v1", "sdk2-cpu-fold-v1",
+        "sdk2-drive-rocking-route-v1", "sdk2-drive-rocking-v1",
     ) else 2
 
 
@@ -175,7 +181,7 @@ def reduce_all(folder, claim, specs, records):
         pairs, coverage, comparison = creature_cpu_decisions.resolve(study, route, specs, details, timing)
     else:
         pairs = repeats(root, report, details)
-        repeats_needed = 4 if study is permit.compression else 2
+        repeats_needed = 10 if study is permit.rocking else 4 if study is permit.compression else 2
         require(len(pairs) == (repeats_needed if route else 0), "Changed repeat population")
         timing = study.contrasts(specs, root)
         coverage = study.coverage(rows, details, timing, pairs) if route else None

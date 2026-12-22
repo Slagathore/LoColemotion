@@ -1,0 +1,1835 @@
+{
+  "schema_version": "locolemotion_creature_acquired_posture_bridge_result_v1",
+  "date": "2026-12-22",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "mujoco_cpu",
+    "authority_mode": "archive_only",
+    "question_class": "development"
+  },
+  "source_commit": "ac50fff27b5528e47206ec7d37ca3d6d7a7c7114",
+  "component": {
+    "path": "sdk/discovery/creature_comparison_component_v16.json",
+    "sha256": "92da160b20f89039339157ecfeae76979fb548516d667965b28823f2d57e0cf8",
+    "byte_length": 447614
+  },
+  "retained_in": "SporeSpore_Evidence",
+  "step": "swing",
+  "question": "On the twelve shared exposed body, tilt-sign and approach-rate cases, are both acquired histories already less upright, moving away from upright, or lacking distal load at release compared with prepared stands? Does the difference already occur at acquisition? Keep the two prepared misses visible.",
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "training_data_authority": false,
+  "physical_acceptance_authority": false,
+  "release_authority": false,
+  "challenge_execution_authority": false,
+  "automatic_adoption": false,
+  "model_trained": false,
+  "equivalence_authority": false,
+  "all_attempts_retained": true,
+  "design": {
+    "schema_version": "locolemotion_acquired_posture_bridge_design_v1",
+    "ledger_scope": {
+      "subsystem": "discovery",
+      "engine_scope": "mujoco_cpu",
+      "authority_mode": "archive_only",
+      "question_class": "development"
+    },
+    "step": "swing",
+    "why": "The stopping arm acquired the required posture 72 to 76 solves before the long proportional arm, but neither stood. Prepared brake and spread previously stood on ten of twelve cases. A joint pose is only one part of the state. Compare when the body loses usable orientation or distal support before choosing a new mechanism.",
+    "alternatives": [
+      "Adjust proportional gain or stopping time again.",
+      "Change the transition from acquisition to loaded extension, or change preparation itself if attitude is already lost before reaching the pose."
+    ],
+    "question": "On the twelve shared exposed body, tilt-sign and approach-rate cases, are both acquired histories already less upright, moving away from upright, or lacking distal load at release compared with prepared stands? Does the difference already occur at acquisition? Keep the two prepared misses visible.",
+    "comparison": "Pair four distinct roles per case. Use the prepared brake and spread arm 3, unprepared brake and spread arm 3, long proportional arm 4 and stopping arm 5. Compare physical starts, solve 60, the first all-eight five-solve completion for 4 and 5, the last pre-release solve, and 30 and 120 solves after each handoff. Inspect the first 360 solves for the first completed up value below the prepared start and the first loaded foot, torso or upper leg. These are landmarks, not new vetoes.",
+    "split": "Three matching descriptor digests on two published revisions, two signs and two rates each. Both owners had 1.45 rad roll and 0.25 rad/s rate magnitudes, different preparations, seeds and later control. Keep the ten successful and two failing prepared starts separate. Retain 48 paired histories, both signs, all eight targets, body indices and each owner grade. No counterfactual efficacy, selection or causal claim from this archive.",
+    "evaluator": "Use x,y,z,w quaternion components from recorded position [w,x,y,z] and up = 1 - 2*(x*x+y*y), signed body-x angular velocity = sign times qvel[3], mass-center height, maximum absolute measured joint gap from the signed 1.44 posture and geometric contact flags. Compare the last 30 solves through each handoff and the next 30 and 120. For each interval count positive ground load above 1e-8 N on distal bodies, torso and upper segments, and integrate positive and signed vertical impulses. Reconstruct world reactions directly from local axes a second way. Report continuous values, every case, differences and strict counts. Check identical header and command bindings from the two owners, terminal grade, joint vetoes, release times and starts. Compare within 1e-10 on sums, exactly on labels, keys, first events and counts.",
+    "rule": "On the ten prepared successes, for each of long and stopping count cases with lower up at release and at acquisition relative to prepared release, absent distal load over the last thirty versus present on prepared, and positive signed axial velocity at release versus nonpositive. If all ten in both arms are lower at acquisition and release, prioritize changing preparation or applying support during approach. Otherwise if all ten in both arms lack the load present before prepared release, prioritize contact transfer. If neither separates, follow the joint comparison and compare an active extension after acquisition with neutral withdrawal. Report any proxy that disagrees including the two prepared misses. Never infer the prepared result can be reproduced by a static joint reset.",
+    "controls": "Prove an upright and tipped pose, negative and positive rate, both ground orders, equivalent world and local force, full and no support, threshold equality and both decision paths including mixed signs. Reject wrong frame, magnitude, phase, count, order, nonfinite pose, broken timing, crossed body, host or sign, repeated and omitted paths, altered inventory and eligibility.",
+    "stop": "Refuse if the parents, descriptors, direction, timing, commands, clocks or recorded authority disagree, any control fails, states are incomplete, a timeout occurs or readers differ. Distinguish signed and absolute motion. Keep original source commits, observation schedules, all statuses, and failed diagnostics. No rerun of a physical identity.",
+    "budget": "One 120-second offline check and two 900-second archive-only passes on the 48 histories. Hash full selected command and solve streams. At most the first 640 completed solves per history feed the diagnostic. No simulation, engine step, refitting or replay on new initial states.",
+    "parents": [
+      [
+        "sdk2-cpu-prepared-release-v1-verification-0703916748b14ed1bd9ec3b5b493e4c6",
+        "d04c1d02fc4fc34bef73bec7347416d30dbc958e77e406e2de7d112ea574a834"
+      ],
+      [
+        "sdk2-cpu-prepared-release-v1",
+        "0014f69260f4d57a4684a3efcd91cd4241ff9db484d953eb520fe32b9f6a0175"
+      ],
+      [
+        "sdk2-cpu-stopping-v1",
+        "48cfc12152b730d2a95ee7c9a10798f7bc1046cf8ef62074ba379ed3bb8daebc"
+      ],
+      [
+        "sdk2-cpu-stopping-v1-verification-fdd281a027d24d3e817b527c0a794c59",
+        "018b754ab92ff924bcd0c86dfbb7b3c202c7157df151aaea914530581bd5bd18"
+      ],
+      [
+        "sdk2-stopping-dwell-reconstructed-verification-240129265d4048cd8854e1ed884fd12f",
+        "5edb26e3149a2b1f0c091256abda82a53fbcce99edd4cccbaff99b955b38d607"
+      ]
+    ],
+    "expected": {
+      "sdk2-cpu-prepared-release-v1": {
+        "shapes": {
+          "0": "ba42ecf4106f57786e14447e3aba5318697cf79d5aa5a9db81db3d5333c85a12",
+          "1": "bec58e73e3f48e48142565341a9adfe84a2f8e558700917701c747486fc80374",
+          "2": "391d5d96f905fd8e2130f40960c51ccaaed2cda72b5e6964bae6cfb72d668a3f"
+        },
+        "seed": 1061531
+      },
+      "sdk2-cpu-stopping-v1": {
+        "shapes": {
+          "0": "ba42ecf4106f57786e14447e3aba5318697cf79d5aa5a9db81db3d5333c85a12",
+          "1": "bec58e73e3f48e48142565341a9adfe84a2f8e558700917701c747486fc80374",
+          "2": "391d5d96f905fd8e2130f40960c51ccaaed2cda72b5e6964bae6cfb72d668a3f"
+        },
+        "seed": 1061723
+      }
+    },
+    "inputs": [
+      "creature_prepared_gap_result_v1.json",
+      "creature_prepared_cpu_grade.py",
+      "creature_prepared_cpu_readback.py",
+      "creature_cpu_prepared_release_v1.json",
+      "creature_cpu_stopping_v1.json",
+      "creature_cpu_stopping_grade.py",
+      "creature_seek_stopping.py",
+      "creature_cpu_trials.py",
+      "creature_cpu_history.py",
+      "creature_cpu_scoring.py",
+      "creature_prepared_turn.py",
+      "creature_feedback_replay.py"
+    ],
+    "limits": "Within each case posture, height, elapsed motion, contacts and commanded paths differ. No hardware, qualification or transfer claim. Do not attribute a difference to one mechanism. This is development diagnosis only.",
+    "automatic_adoption": false,
+    "model_trained": false,
+    "equivalence_authority": false,
+    "sources": [
+      {
+        "path": "sdk/discovery/creature_prepared_gap_result_v1.json",
+        "sha256": "b3fe25eceb2a3ba114386aa52e4b1ca720dfa0c99ae1e417065cb75be43cc276",
+        "byte_length": 23810
+      },
+      {
+        "path": "sdk/discovery/creature_prepared_cpu_grade.py",
+        "sha256": "0bfcadad87e8b224664f84d8e2c7eb167b2237a9aa2a21aa5805031bd7078839",
+        "byte_length": 6188
+      },
+      {
+        "path": "sdk/discovery/creature_prepared_cpu_readback.py",
+        "sha256": "002d4133b903f445b1222374feb2b4620a39144494ec27646d5a0b762c6f7799",
+        "byte_length": 10336
+      },
+      {
+        "path": "sdk/discovery/creature_cpu_prepared_release_v1.json",
+        "sha256": "b426646fd06e9f4a2b5ccc46d78ceb8de86c3ac73aa7dab4b07eeeadbda4aa74",
+        "byte_length": 428603
+      },
+      {
+        "path": "sdk/discovery/creature_cpu_stopping_v1.json",
+        "sha256": "89d467602332e85250042870a5dac2ff1dd94ebbd4592dbe641d6d877b2e58d8",
+        "byte_length": 439297
+      },
+      {
+        "path": "sdk/discovery/creature_cpu_stopping_grade.py",
+        "sha256": "26960a925503e85f93b7b1042a7dfa6d2918d6a4828ef77456a035d4f78e0a43",
+        "byte_length": 3757
+      },
+      {
+        "path": "sdk/discovery/creature_seek_stopping.py",
+        "sha256": "0fa9b5650e1559ee3a0d2f422b3bc286645853babce7e7ccd5edc03c740c4dbf",
+        "byte_length": 3758
+      },
+      {
+        "path": "sdk/discovery/creature_cpu_trials.py",
+        "sha256": "8a529077fd8690769ad85cec952eca1754948f40b4b07221ea0258e85b431902",
+        "byte_length": 15078
+      },
+      {
+        "path": "sdk/discovery/creature_cpu_history.py",
+        "sha256": "37328828fc2fa5b209d5d8ec9969afae8addacad4097e3ec42a0afcde9e8ab8a",
+        "byte_length": 8012
+      },
+      {
+        "path": "sdk/discovery/creature_cpu_scoring.py",
+        "sha256": "6db4be511c6abe8384cff62bb8393cc84a98bc4cdb1e88763576360e66bdbc38",
+        "byte_length": 8495
+      },
+      {
+        "path": "sdk/discovery/creature_prepared_turn.py",
+        "sha256": "43b7c40db4da28ea0a515a80c2686379257c7fbcb993f72576b7ec3a8e003112",
+        "byte_length": 11942
+      },
+      {
+        "path": "sdk/discovery/creature_feedback_replay.py",
+        "sha256": "aea143356dee79ecb84587d44edc6a09c847db20c9e4db390de352aea234cfde",
+        "byte_length": 39523
+      }
+    ],
+    "world_build_count": 0,
+    "solver_steps": 0,
+    "training_data_authority": false,
+    "physical_acceptance_authority": false,
+    "release_authority": false,
+    "challenge_execution_authority": false,
+    "source": "ac50fff27b5528e47206ec7d37ca3d6d7a7c7114",
+    "component": "92da160b20f89039339157ecfeae76979fb548516d667965b28823f2d57e0cf8"
+  },
+  "retained": [
+    {
+      "archive_relative_path": "sdk2-acquired-posture-bridge-declaration-verification-6f69ffd8be984bfcabde6135e7ea68a6",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "320e97b0a6caafb677f984089072d753caca0e064e8ede53ccd53b27de4b0479",
+        "byte_length": 1628
+      },
+      "ok": true,
+      "exit_code": 0,
+      "input_count": 5,
+      "retained_files": 4,
+      "wall_s": 1.2235809999983758,
+      "stdout": {
+        "byte_length": 8865,
+        "path": "stdout.log",
+        "sha256": "24b178850725c8c7bf0b5b179d3b287d3f55e8867c3e63e39ca391090cb40acd"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invocation": {
+        "byte_length": 11383,
+        "path": "invocation.json",
+        "sha256": "dc46181545c06c6e54096b966b6b782d390da45287eeecbe046c752608e83d41"
+      },
+      "source_commit": "ac50fff27b5528e47206ec7d37ca3d6d7a7c7114"
+    },
+    {
+      "archive_relative_path": "sdk2-acquired-posture-bridge-controls-verification-91fd8cd0a4a34ff88b730e940985f20c",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "0b13c52bfab898b98ccb78a622ec959cd7024f7a98891b62696defc15946e734",
+        "byte_length": 1788
+      },
+      "ok": true,
+      "exit_code": 0,
+      "input_count": 6,
+      "retained_files": 4,
+      "wall_s": 0.56420039999648,
+      "stdout": {
+        "byte_length": 1659,
+        "path": "stdout.log",
+        "sha256": "2fd20e358ca13c245976910920920b2f3f001627115811bccd8710ea3b33791c"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invocation": {
+        "byte_length": 26678,
+        "path": "invocation.json",
+        "sha256": "baf012494e3b8368f447fa6d6bacdcbf86a48c714c0e34ea5e49fedb6827777c"
+      },
+      "source_commit": "ac50fff27b5528e47206ec7d37ca3d6d7a7c7114"
+    },
+    {
+      "archive_relative_path": "sdk2-acquired-posture-bridge-observed-verification-abe03e4f946a45c29b2651f06bad6f35",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "0da04e32679817e6cb5093903084a4df703778388dc9c93a6557d4e7429eaa8c",
+        "byte_length": 1951
+      },
+      "ok": true,
+      "exit_code": 0,
+      "input_count": 7,
+      "retained_files": 4,
+      "wall_s": 26.404753500013612,
+      "stdout": {
+        "byte_length": 152684,
+        "path": "stdout.log",
+        "sha256": "36b2cf3e7cb354b38dfc0af8a684196fabfc7196cfa26857d86e85545c3797a6"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invocation": {
+        "byte_length": 18018,
+        "path": "invocation.json",
+        "sha256": "8677ae5591715a5fc69dfcd5d0bf01b46329ef9c3197d4a180e7d8718a5000e7"
+      },
+      "source_commit": "ac50fff27b5528e47206ec7d37ca3d6d7a7c7114"
+    },
+    {
+      "archive_relative_path": "sdk2-acquired-posture-bridge-verified-verification-ff627747150b45fcbb28d2346d180e7f",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "adcf945cc3440cf01bfe7387f7cbdf4848da718ae057a1933cc3847c885ab019",
+        "byte_length": 2110
+      },
+      "ok": true,
+      "exit_code": 0,
+      "input_count": 8,
+      "retained_files": 4,
+      "wall_s": 13.729172799998196,
+      "stdout": {
+        "byte_length": 152685,
+        "path": "stdout.log",
+        "sha256": "cc29138a2c3a90bcd7f7f55ed5aa7ea2a33d9c52cf3eac343aa7196530e23444"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invocation": {
+        "byte_length": 18706,
+        "path": "invocation.json",
+        "sha256": "0071b5df452df7dcbbb41aa937e38b7d762c5f89797bd06fc39a78659c63fcbc"
+      },
+      "source_commit": "ac50fff27b5528e47206ec7d37ca3d6d7a7c7114"
+    }
+  ],
+  "status": "inverted_before_acquisition",
+  "summary": {
+    "checks": [
+      33,
+      83
+    ],
+    "histories": 48,
+    "archived_solves": 26880,
+    "selected": {
+      "cpu_stop_2_1_1_5": {
+        "eligible": false,
+        "host": "sdk2-cpu-stopping-v1",
+        "arm": "seek_stopping_envelope",
+        "first_loaded": [
+          16,
+          197,
+          99
+        ],
+        "acquired": [
+          436,
+          [
+            -0.9999998423551222,
+            0.007056857876154602,
+            0.09484419050449355,
+            0.04120299267112748
+          ]
+        ],
+        "release": [
+          520,
+          [
+            -0.999999932261012,
+            -0.040380786571404904,
+            0.09329303764938084,
+            0.010173767221226093
+          ]
+        ],
+        "loaded_last_30": [
+          0,
+          30,
+          0
+        ]
+      },
+      "cpu_stop_2_1_1_4": {
+        "eligible": false,
+        "host": "sdk2-cpu-stopping-v1",
+        "arm": "seek_prepared_extended",
+        "first_loaded": [
+          16,
+          197,
+          99
+        ],
+        "acquired": [
+          512,
+          [
+            -0.9999999825326409,
+            -0.0007530937165804945,
+            0.09500615360955345,
+            0.04725981868422924
+          ]
+        ],
+        "release": [
+          520,
+          [
+            -0.9999999851713746,
+            -0.0014988270844230405,
+            0.09486544493829037,
+            0.042566274167252116
+          ]
+        ],
+        "loaded_last_30": [
+          0,
+          30,
+          0
+        ]
+      },
+      "cpu_stop_2_1_1_3": {
+        "eligible": false,
+        "host": "sdk2-cpu-stopping-v1",
+        "arm": "brief_brake_then_spread",
+        "first_loaded": [
+          16,
+          207,
+          99
+        ],
+        "acquired": [
+          null,
+          null
+        ],
+        "release": [
+          360,
+          [
+            -0.9991050116467675,
+            0.6185366556191417,
+            0.0879108856611171,
+            0.9715977796283255
+          ]
+        ],
+        "loaded_last_30": [
+          0,
+          23,
+          0
+        ]
+      },
+      "cpu_stop_2_1_0_5": {
+        "eligible": false,
+        "host": "sdk2-cpu-stopping-v1",
+        "arm": "seek_stopping_envelope",
+        "first_loaded": [
+          16,
+          197,
+          99
+        ],
+        "acquired": [
+          436,
+          [
+            -0.9999998423551217,
+            0.007056857876154557,
+            0.09484419050449354,
+            0.04120299267112748
+          ]
+        ],
+        "release": [
+          520,
+          [
+            -0.9999999322610116,
+            -0.040380786571405446,
+            0.09329303764938082,
+            0.010173767221226315
+          ]
+        ],
+        "loaded_last_30": [
+          0,
+          30,
+          0
+        ]
+      },
+      "cpu_stop_2_1_0_4": {
+        "eligible": false,
+        "host": "sdk2-cpu-stopping-v1",
+        "arm": "seek_prepared_extended",
+        "first_loaded": [
+          16,
+          197,
+          99
+        ],
+        "acquired": [
+          512,
+          [
+            -0.9999999825326404,
+            -0.0007530937165804998,
+            0.09500615360955345,
+            0.04725981868422924
+          ]
+        ],
+        "release": [
+          520,
+          [
+            -0.9999999851713741,
+            -0.0014988270844230914,
+            0.09486544493829038,
+            0.042566274167252116
+          ]
+        ],
+        "loaded_last_30": [
+          0,
+          30,
+          0
+        ]
+      },
+      "cpu_stop_2_1_0_3": {
+        "eligible": false,
+        "host": "sdk2-cpu-stopping-v1",
+        "arm": "brief_brake_then_spread",
+        "first_loaded": [
+          16,
+          207,
+          99
+        ],
+        "acquired": [
+          null,
+          null
+        ],
+        "release": [
+          360,
+          [
+            -0.9991050116467675,
+            0.6185366556191443,
+            0.08791088566111713,
+            0.9715977796283255
+          ]
+        ],
+        "loaded_last_30": [
+          0,
+          23,
+          0
+        ]
+      },
+      "cpu_stop_2_0_1_5": {
+        "eligible": false,
+        "host": "sdk2-cpu-stopping-v1",
+        "arm": "seek_stopping_envelope",
+        "first_loaded": [
+          26,
+          202,
+          94
+        ],
+        "acquired": [
+          434,
+          [
+            -0.9999998574487752,
+            0.004992446139798379,
+            0.09474512609254827,
+            0.04123469288565795
+          ]
+        ],
+        "release": [
+          520,
+          [
+            -0.9999999555689467,
+            0.0023178712697834057,
+            0.09331335481512079,
+            0.008837623936620131
+          ]
+        ],
+        "loaded_last_30": [
+          0,
+          30,
+          0
+        ]
+      },
+      "cpu_stop_2_0_1_4": {
+        "eligible": false,
+        "host": "sdk2-cpu-stopping-v1",
+        "arm": "seek_prepared_extended",
+        "first_loaded": [
+          26,
+          202,
+          94
+        ],
+        "acquired": [
+          509,
+          [
+            -0.9999999827741661,
+            -0.0011918880320059273,
+            0.09499982158617702,
+            0.04705043587024327
+          ]
+        ],
+        "release": [
+          520,
+          [
+            -0.9999999861838729,
+            -0.001443880468672132,
+            0.09480999445673889,
+            0.04071350769058202
+          ]
+        ],
+        "loaded_last_30": [
+          0,
+          30,
+          0
+        ]
+      },
+      "cpu_stop_2_0_1_3": {
+        "eligible": false,
+        "host": "sdk2-cpu-stopping-v1",
+        "arm": "brief_brake_then_spread",
+        "first_loaded": [
+          26,
+          205,
+          96
+        ],
+        "acquired": [
+          null,
+          null
+        ],
+        "release": [
+          360,
+          [
+            -0.9991809660275757,
+            0.37069425187884086,
+            0.08811810655437442,
+            0.9725052048783903
+          ]
+        ],
+        "loaded_last_30": [
+          0,
+          23,
+          0
+        ]
+      },
+      "cpu_stop_2_0_0_5": {
+        "eligible": false,
+        "host": "sdk2-cpu-stopping-v1",
+        "arm": "seek_stopping_envelope",
+        "first_loaded": [
+          26,
+          202,
+          94
+        ],
+        "acquired": [
+          434,
+          [
+            -0.9999998574487747,
+            0.004992446139799306,
+            0.09474512609254825,
+            0.04123469288565795
+          ]
+        ],
+        "release": [
+          520,
+          [
+            -0.9999999555689463,
+            0.002317871269783415,
+            0.09331335481512078,
+            0.008837623936620131
+          ]
+        ],
+        "loaded_last_30": [
+          0,
+          30,
+          0
+        ]
+      },
+      "cpu_stop_2_0_0_4": {
+        "eligible": false,
+        "host": "sdk2-cpu-stopping-v1",
+        "arm": "seek_prepared_extended",
+        "first_loaded": [
+          26,
+          202,
+          94
+        ],
+        "acquired": [
+          509,
+          [
+            -0.9999999827741657,
+            -0.001191888032006013,
+            0.09499982158617701,
+            0.04705043587024327
+          ]
+        ],
+        "release": [
+          520,
+          [
+            -0.9999999861838724,
+            -0.0014438804686721114,
+            0.09480999445673888,
+            0.04071350769058202
+          ]
+        ],
+        "loaded_last_30": [
+          0,
+          30,
+          0
+        ]
+      },
+      "cpu_stop_2_0_0_3": {
+        "eligible": false,
+        "host": "sdk2-cpu-stopping-v1",
+        "arm": "brief_brake_then_spread",
+        "first_loaded": [
+          26,
+          205,
+          96
+        ],
+        "acquired": [
+          null,
+          null
+        ],
+        "release": [
+          360,
+          [
+            -0.9991809660275757,
+            0.3706942518788459,
+            0.08811810655437448,
+            0.9725052048783902
+          ]
+        ],
+        "loaded_last_30": [
+          0,
+          23,
+          0
+        ]
+      },
+      "cpu_stop_1_1_1_5": {
+        "eligible": false,
+        "host": "sdk2-cpu-stopping-v1",
+        "arm": "seek_stopping_envelope",
+        "first_loaded": [
+          16,
+          221,
+          86
+        ],
+        "acquired": [
+          435,
+          [
+            -0.9999859693592634,
+            0.16307045232030132,
+            0.09243634814611147,
+            0.040589132008417295
+          ]
+        ],
+        "release": [
+          520,
+          [
+            -0.9999999214089006,
+            -0.008838665862734147,
+            0.09211490259699491,
+            0.006797630179543157
+          ]
+        ],
+        "loaded_last_30": [
+          0,
+          30,
+          0
+        ]
+      },
+      "cpu_stop_1_1_1_4": {
+        "eligible": false,
+        "host": "sdk2-cpu-stopping-v1",
+        "arm": "seek_prepared_extended",
+        "first_loaded": [
+          16,
+          221,
+          86
+        ],
+        "acquired": [
+          510,
+          [
+            -0.9999999885585813,
+            -0.00014564206809352976,
+            0.0935884570284009,
+            0.04753053274931163
+          ]
+        ],
+        "release": [
+          520,
+          [
+            -0.9999999884421318,
+            -0.000696777166305627,
+            0.09342858316567793,
+            0.04186097520324705
+          ]
+        ],
+        "loaded_last_30": [
+          0,
+          30,
+          0
+        ]
+      },
+      "cpu_stop_1_1_1_3": {
+        "eligible": false,
+        "host": "sdk2-cpu-stopping-v1",
+        "arm": "brief_brake_then_spread",
+        "first_loaded": [
+          16,
+          227,
+          88
+        ],
+        "acquired": [
+          null,
+          null
+        ],
+        "release": [
+          360,
+          [
+            -0.9999511254339468,
+            5.525109409330913,
+            0.09314256131478213,
+            0.9573057363718455
+          ]
+        ],
+        "loaded_last_30": [
+          0,
+          27,
+          0
+        ]
+      },
+      "cpu_stop_1_1_0_5": {
+        "eligible": false,
+        "host": "sdk2-cpu-stopping-v1",
+        "arm": "seek_stopping_envelope",
+        "first_loaded": [
+          16,
+          221,
+          86
+        ],
+        "acquired": [
+          435,
+          [
+            -0.9999859693592634,
+            0.163070452320305,
+            0.09243634814611146,
+            0.040589132008417295
+          ]
+        ],
+        "release": [
+          520,
+          [
+            -0.9999999214089006,
+            -0.008838665862734114,
+            0.0921149025969949,
+            0.006797630179543157
+          ]
+        ],
+        "loaded_last_30": [
+          0,
+          30,
+          0
+        ]
+      },
+      "cpu_stop_1_1_0_4": {
+        "eligible": false,
+        "host": "sdk2-cpu-stopping-v1",
+        "arm": "seek_prepared_extended",
+        "first_loaded": [
+          16,
+          221,
+          86
+        ],
+        "acquired": [
+          510,
+          [
+            -0.9999999885585813,
+            -0.00014564206809356244,
+            0.09358845702840092,
+            0.04753053274931163
+          ]
+        ],
+        "release": [
+          520,
+          [
+            -0.9999999884421318,
+            -0.0006967771663055725,
+            0.09342858316567793,
+            0.04186097520324705
+          ]
+        ],
+        "loaded_last_30": [
+          0,
+          30,
+          0
+        ]
+      },
+      "cpu_stop_1_1_0_3": {
+        "eligible": false,
+        "host": "sdk2-cpu-stopping-v1",
+        "arm": "brief_brake_then_spread",
+        "first_loaded": [
+          16,
+          227,
+          88
+        ],
+        "acquired": [
+          null,
+          null
+        ],
+        "release": [
+          360,
+          [
+            -0.9999511254339464,
+            5.525109409329521,
+            0.09314256131478206,
+            0.9573057363718458
+          ]
+        ],
+        "loaded_last_30": [
+          0,
+          27,
+          0
+        ]
+      },
+      "cpu_stop_1_0_1_5": {
+        "eligible": false,
+        "host": "sdk2-cpu-stopping-v1",
+        "arm": "seek_stopping_envelope",
+        "first_loaded": [
+          26,
+          234,
+          82
+        ],
+        "acquired": [
+          434,
+          [
+            -0.9999826997607402,
+            -0.2627029056858542,
+            0.09183189743412272,
+            0.04010015718628801
+          ]
+        ],
+        "release": [
+          520,
+          [
+            -0.9999999924877048,
+            -0.011393879778245587,
+            0.09213438089683341,
+            0.004670031741080161
+          ]
+        ],
+        "loaded_last_30": [
+          0,
+          30,
+          0
+        ]
+      },
+      "cpu_stop_1_0_1_4": {
+        "eligible": false,
+        "host": "sdk2-cpu-stopping-v1",
+        "arm": "seek_prepared_extended",
+        "first_loaded": [
+          26,
+          234,
+          82
+        ],
+        "acquired": [
+          507,
+          [
+            -0.9999999981778007,
+            0.00424126378427368,
+            0.09357106592914263,
+            0.04733212403997844
+          ]
+        ],
+        "release": [
+          520,
+          [
+            -0.9999999940824775,
+            0.0007627743279411364,
+            0.09337657174085696,
+            0.04009897964735476
+          ]
+        ],
+        "loaded_last_30": [
+          0,
+          30,
+          0
+        ]
+      },
+      "cpu_stop_1_0_1_3": {
+        "eligible": false,
+        "host": "sdk2-cpu-stopping-v1",
+        "arm": "brief_brake_then_spread",
+        "first_loaded": [
+          26,
+          227,
+          85
+        ],
+        "acquired": [
+          null,
+          null
+        ],
+        "release": [
+          360,
+          [
+            -0.9999820669324999,
+            6.415334409950964,
+            0.0956104514840409,
+            0.9567473898779693
+          ]
+        ],
+        "loaded_last_30": [
+          0,
+          28,
+          0
+        ]
+      },
+      "cpu_stop_1_0_0_5": {
+        "eligible": false,
+        "host": "sdk2-cpu-stopping-v1",
+        "arm": "seek_stopping_envelope",
+        "first_loaded": [
+          26,
+          234,
+          82
+        ],
+        "acquired": [
+          434,
+          [
+            -0.9999826997607402,
+            -0.26270290568585664,
+            0.09183189743412276,
+            0.04010015718628823
+          ]
+        ],
+        "release": [
+          520,
+          [
+            -0.9999999924877048,
+            -0.011393879778245821,
+            0.09213438089683341,
+            0.004670031741080161
+          ]
+        ],
+        "loaded_last_30": [
+          0,
+          30,
+          0
+        ]
+      },
+      "cpu_stop_1_0_0_4": {
+        "eligible": false,
+        "host": "sdk2-cpu-stopping-v1",
+        "arm": "seek_prepared_extended",
+        "first_loaded": [
+          26,
+          234,
+          82
+        ],
+        "acquired": [
+          507,
+          [
+            -0.9999999981778007,
+            0.0042412637842735405,
+            0.09357106592914263,
+            0.04733212403997844
+          ]
+        ],
+        "release": [
+          520,
+          [
+            -0.9999999940824775,
+            0.0007627743279411783,
+            0.09337657174085696,
+            0.04009897964735476
+          ]
+        ],
+        "loaded_last_30": [
+          0,
+          30,
+          0
+        ]
+      },
+      "cpu_stop_1_0_0_3": {
+        "eligible": false,
+        "host": "sdk2-cpu-stopping-v1",
+        "arm": "brief_brake_then_spread",
+        "first_loaded": [
+          26,
+          227,
+          85
+        ],
+        "acquired": [
+          null,
+          null
+        ],
+        "release": [
+          360,
+          [
+            -0.9999820669325012,
+            6.415334409950976,
+            0.09561045148404054,
+            0.9567473898779693
+          ]
+        ],
+        "loaded_last_30": [
+          0,
+          28,
+          0
+        ]
+      },
+      "cpu_stop_0_1_1_5": {
+        "eligible": false,
+        "host": "sdk2-cpu-stopping-v1",
+        "arm": "seek_stopping_envelope",
+        "first_loaded": [
+          16,
+          272,
+          90
+        ],
+        "acquired": [
+          439,
+          [
+            -0.9999875685157602,
+            -1.442673267556215,
+            0.09535310758500175,
+            0.04078780644724311
+          ]
+        ],
+        "release": [
+          520,
+          [
+            -0.9999999851166903,
+            -0.023887878507468072,
+            0.09434482215206105,
+            0.007895581918307748
+          ]
+        ],
+        "loaded_last_30": [
+          0,
+          30,
+          0
+        ]
+      },
+      "cpu_stop_0_1_1_4": {
+        "eligible": false,
+        "host": "sdk2-cpu-stopping-v1",
+        "arm": "seek_prepared_extended",
+        "first_loaded": [
+          16,
+          272,
+          90
+        ],
+        "acquired": [
+          513,
+          [
+            -0.9999999994280457,
+            0.0078090241196079845,
+            0.09594551566772824,
+            0.046933628868358834
+          ]
+        ],
+        "release": [
+          520,
+          [
+            -0.9999999993389117,
+            0.004027776637537059,
+            0.09583560293491539,
+            0.042881184587387766
+          ]
+        ],
+        "loaded_last_30": [
+          0,
+          30,
+          0
+        ]
+      },
+      "cpu_stop_0_1_1_3": {
+        "eligible": false,
+        "host": "sdk2-cpu-stopping-v1",
+        "arm": "brief_brake_then_spread",
+        "first_loaded": [
+          16,
+          284,
+          92
+        ],
+        "acquired": [
+          null,
+          null
+        ],
+        "release": [
+          360,
+          [
+            -0.9999999163919193,
+            6.673773440407313,
+            0.09727718145697481,
+            0.9556994933148628
+          ]
+        ],
+        "loaded_last_30": [
+          0,
+          23,
+          0
+        ]
+      },
+      "cpu_stop_0_1_0_5": {
+        "eligible": false,
+        "host": "sdk2-cpu-stopping-v1",
+        "arm": "seek_stopping_envelope",
+        "first_loaded": [
+          16,
+          272,
+          90
+        ],
+        "acquired": [
+          439,
+          [
+            -0.9999875685157602,
+            -1.4426732675562148,
+            0.09535310758500169,
+            0.04078780644724311
+          ]
+        ],
+        "release": [
+          520,
+          [
+            -0.9999999851166903,
+            -0.023887878507468,
+            0.09434482215206105,
+            0.007895581918307748
+          ]
+        ],
+        "loaded_last_30": [
+          0,
+          30,
+          0
+        ]
+      },
+      "cpu_stop_0_1_0_4": {
+        "eligible": false,
+        "host": "sdk2-cpu-stopping-v1",
+        "arm": "seek_prepared_extended",
+        "first_loaded": [
+          16,
+          272,
+          90
+        ],
+        "acquired": [
+          513,
+          [
+            -0.9999999994280457,
+            0.007809024119608087,
+            0.09594551566772823,
+            0.046933628868358834
+          ]
+        ],
+        "release": [
+          520,
+          [
+            -0.9999999993389117,
+            0.004027776637537201,
+            0.09583560293491539,
+            0.042881184587387766
+          ]
+        ],
+        "loaded_last_30": [
+          0,
+          30,
+          0
+        ]
+      },
+      "cpu_stop_0_1_0_3": {
+        "eligible": false,
+        "host": "sdk2-cpu-stopping-v1",
+        "arm": "brief_brake_then_spread",
+        "first_loaded": [
+          16,
+          284,
+          92
+        ],
+        "acquired": [
+          null,
+          null
+        ],
+        "release": [
+          360,
+          [
+            -0.9999999163919189,
+            6.673773440407311,
+            0.09727718145697492,
+            0.9556994933148628
+          ]
+        ],
+        "loaded_last_30": [
+          0,
+          23,
+          0
+        ]
+      },
+      "cpu_stop_0_0_1_5": {
+        "eligible": false,
+        "host": "sdk2-cpu-stopping-v1",
+        "arm": "seek_stopping_envelope",
+        "first_loaded": [
+          26,
+          292,
+          85
+        ],
+        "acquired": [
+          436,
+          [
+            -0.9992740876543666,
+            -1.2285324451547306,
+            0.10080595467678805,
+            0.041042037224030326
+          ]
+        ],
+        "release": [
+          520,
+          [
+            -0.999999997607312,
+            0.0006038224582917558,
+            0.09441440373956028,
+            0.005245360496678675
+          ]
+        ],
+        "loaded_last_30": [
+          0,
+          30,
+          0
+        ]
+      },
+      "cpu_stop_0_0_1_4": {
+        "eligible": false,
+        "host": "sdk2-cpu-stopping-v1",
+        "arm": "seek_prepared_extended",
+        "first_loaded": [
+          26,
+          292,
+          85
+        ],
+        "acquired": [
+          508,
+          [
+            -0.9999997466239712,
+            0.03602470980904218,
+            0.09589251040265978,
+            0.04736743919885256
+          ]
+        ],
+        "release": [
+          520,
+          [
+            -0.9999999701682996,
+            0.0150091049345803,
+            0.0957496034873351,
+            0.040581482266695224
+          ]
+        ],
+        "loaded_last_30": [
+          0,
+          30,
+          0
+        ]
+      },
+      "cpu_stop_0_0_1_3": {
+        "eligible": false,
+        "host": "sdk2-cpu-stopping-v1",
+        "arm": "brief_brake_then_spread",
+        "first_loaded": [
+          26,
+          283,
+          89
+        ],
+        "acquired": [
+          null,
+          null
+        ],
+        "release": [
+          360,
+          [
+            -0.9999720479214438,
+            6.7575594052691885,
+            0.09625938671653901,
+            0.9556303415253719
+          ]
+        ],
+        "loaded_last_30": [
+          0,
+          21,
+          0
+        ]
+      },
+      "cpu_stop_0_0_0_5": {
+        "eligible": false,
+        "host": "sdk2-cpu-stopping-v1",
+        "arm": "seek_stopping_envelope",
+        "first_loaded": [
+          26,
+          292,
+          85
+        ],
+        "acquired": [
+          436,
+          [
+            -0.9992740876543666,
+            -1.228532445154724,
+            0.10080595467678814,
+            0.041042037224030326
+          ]
+        ],
+        "release": [
+          520,
+          [
+            -0.999999997607312,
+            0.0006038224582911285,
+            0.09441440373956028,
+            0.005245360496678675
+          ]
+        ],
+        "loaded_last_30": [
+          0,
+          30,
+          0
+        ]
+      },
+      "cpu_stop_0_0_0_4": {
+        "eligible": false,
+        "host": "sdk2-cpu-stopping-v1",
+        "arm": "seek_prepared_extended",
+        "first_loaded": [
+          26,
+          292,
+          85
+        ],
+        "acquired": [
+          508,
+          [
+            -0.9999997466239712,
+            0.036024709809043154,
+            0.09589251040265978,
+            0.04736743919885256
+          ]
+        ],
+        "release": [
+          520,
+          [
+            -0.9999999701682996,
+            0.015009104934580488,
+            0.0957496034873351,
+            0.040581482266695224
+          ]
+        ],
+        "loaded_last_30": [
+          0,
+          30,
+          0
+        ]
+      },
+      "cpu_stop_0_0_0_3": {
+        "eligible": false,
+        "host": "sdk2-cpu-stopping-v1",
+        "arm": "brief_brake_then_spread",
+        "first_loaded": [
+          26,
+          283,
+          89
+        ],
+        "acquired": [
+          null,
+          null
+        ],
+        "release": [
+          360,
+          [
+            -0.9999720479214438,
+            6.757559405269188,
+            0.09625938671653905,
+            0.9556303415253719
+          ]
+        ],
+        "loaded_last_30": [
+          0,
+          21,
+          0
+        ]
+      },
+      "cpu_prepared_2_1_1_3": {
+        "eligible": true,
+        "host": "sdk2-cpu-prepared-release-v1",
+        "arm": "brief_brake_then_spread",
+        "first_loaded": [
+          20,
+          null,
+          null
+        ],
+        "acquired": [
+          null,
+          null
+        ],
+        "release": [
+          360,
+          [
+            0.7614402323527508,
+            -2.83267082191,
+            0.21309679008624685,
+            0.9547164111395179
+          ]
+        ],
+        "loaded_last_30": [
+          30,
+          0,
+          0
+        ]
+      },
+      "cpu_prepared_2_1_0_3": {
+        "eligible": true,
+        "host": "sdk2-cpu-prepared-release-v1",
+        "arm": "brief_brake_then_spread",
+        "first_loaded": [
+          20,
+          null,
+          null
+        ],
+        "acquired": [
+          null,
+          null
+        ],
+        "release": [
+          360,
+          [
+            0.7614402323527503,
+            -2.8326708219099954,
+            0.21309679008624705,
+            0.9547164111395177
+          ]
+        ],
+        "loaded_last_30": [
+          30,
+          0,
+          0
+        ]
+      },
+      "cpu_prepared_2_0_1_3": {
+        "eligible": true,
+        "host": "sdk2-cpu-prepared-release-v1",
+        "arm": "brief_brake_then_spread",
+        "first_loaded": [
+          21,
+          null,
+          null
+        ],
+        "acquired": [
+          null,
+          null
+        ],
+        "release": [
+          360,
+          [
+            0.41194429066636484,
+            -0.6118710593553851,
+            0.2368072130565782,
+            0.954505883705766
+          ]
+        ],
+        "loaded_last_30": [
+          30,
+          0,
+          0
+        ]
+      },
+      "cpu_prepared_2_0_0_3": {
+        "eligible": true,
+        "host": "sdk2-cpu-prepared-release-v1",
+        "arm": "brief_brake_then_spread",
+        "first_loaded": [
+          21,
+          null,
+          null
+        ],
+        "acquired": [
+          null,
+          null
+        ],
+        "release": [
+          360,
+          [
+            0.4119442906663642,
+            -0.6118710593553819,
+            0.23680721305657826,
+            0.954505883705766
+          ]
+        ],
+        "loaded_last_30": [
+          30,
+          0,
+          0
+        ]
+      },
+      "cpu_prepared_1_1_1_3": {
+        "eligible": true,
+        "host": "sdk2-cpu-prepared-release-v1",
+        "arm": "brief_brake_then_spread",
+        "first_loaded": [
+          20,
+          null,
+          null
+        ],
+        "acquired": [
+          null,
+          null
+        ],
+        "release": [
+          360,
+          [
+            0.7195615624900242,
+            -2.458666016504066,
+            0.19837745237706975,
+            0.9549789370848832
+          ]
+        ],
+        "loaded_last_30": [
+          30,
+          0,
+          0
+        ]
+      },
+      "cpu_prepared_1_1_0_3": {
+        "eligible": true,
+        "host": "sdk2-cpu-prepared-release-v1",
+        "arm": "brief_brake_then_spread",
+        "first_loaded": [
+          20,
+          null,
+          null
+        ],
+        "acquired": [
+          null,
+          null
+        ],
+        "release": [
+          360,
+          [
+            0.7195615624900251,
+            -2.458666016504074,
+            0.19837745237706955,
+            0.9549789370848832
+          ]
+        ],
+        "loaded_last_30": [
+          30,
+          0,
+          0
+        ]
+      },
+      "cpu_prepared_1_0_1_3": {
+        "eligible": false,
+        "host": "sdk2-cpu-prepared-release-v1",
+        "arm": "brief_brake_then_spread",
+        "first_loaded": [
+          21,
+          null,
+          null
+        ],
+        "acquired": [
+          null,
+          null
+        ],
+        "release": [
+          360,
+          [
+            0.2911205629151391,
+            0.25040006363770567,
+            0.21117799269392956,
+            0.9547858042489044
+          ]
+        ],
+        "loaded_last_30": [
+          30,
+          0,
+          0
+        ]
+      },
+      "cpu_prepared_1_0_0_3": {
+        "eligible": false,
+        "host": "sdk2-cpu-prepared-release-v1",
+        "arm": "brief_brake_then_spread",
+        "first_loaded": [
+          21,
+          null,
+          null
+        ],
+        "acquired": [
+          null,
+          null
+        ],
+        "release": [
+          360,
+          [
+            0.29112056291514177,
+            0.25040006363769357,
+            0.21117799269392928,
+            0.9547858042489044
+          ]
+        ],
+        "loaded_last_30": [
+          30,
+          0,
+          0
+        ]
+      },
+      "cpu_prepared_0_1_1_3": {
+        "eligible": true,
+        "host": "sdk2-cpu-prepared-release-v1",
+        "arm": "brief_brake_then_spread",
+        "first_loaded": [
+          20,
+          null,
+          null
+        ],
+        "acquired": [
+          null,
+          null
+        ],
+        "release": [
+          360,
+          [
+            0.8274016630066872,
+            -3.450819525224738,
+            0.1982175822096718,
+            0.9551724115116719
+          ]
+        ],
+        "loaded_last_30": [
+          30,
+          0,
+          0
+        ]
+      },
+      "cpu_prepared_0_1_0_3": {
+        "eligible": true,
+        "host": "sdk2-cpu-prepared-release-v1",
+        "arm": "brief_brake_then_spread",
+        "first_loaded": [
+          20,
+          null,
+          null
+        ],
+        "acquired": [
+          null,
+          null
+        ],
+        "release": [
+          360,
+          [
+            0.8274016630066888,
+            -3.450819525224752,
+            0.19821758220967145,
+            0.9551724115116719
+          ]
+        ],
+        "loaded_last_30": [
+          30,
+          0,
+          0
+        ]
+      },
+      "cpu_prepared_0_0_1_3": {
+        "eligible": true,
+        "host": "sdk2-cpu-prepared-release-v1",
+        "arm": "brief_brake_then_spread",
+        "first_loaded": [
+          21,
+          null,
+          null
+        ],
+        "acquired": [
+          null,
+          null
+        ],
+        "release": [
+          360,
+          [
+            0.489856412636422,
+            -1.0720545592593378,
+            0.2310019398400834,
+            0.9548938812963795
+          ]
+        ],
+        "loaded_last_30": [
+          30,
+          0,
+          0
+        ]
+      },
+      "cpu_prepared_0_0_0_3": {
+        "eligible": true,
+        "host": "sdk2-cpu-prepared-release-v1",
+        "arm": "brief_brake_then_spread",
+        "first_loaded": [
+          21,
+          null,
+          null
+        ],
+        "acquired": [
+          null,
+          null
+        ],
+        "release": [
+          360,
+          [
+            0.4898564126364213,
+            -1.0720545592593367,
+            0.23100193984008358,
+            0.9548938812963795
+          ]
+        ],
+        "loaded_last_30": [
+          30,
+          0,
+          0
+        ]
+      }
+    },
+    "landmarks": [
+      "up_at_completed_step",
+      "signed_body_angular_rate",
+      "recorded_center_z_in_that_solve",
+      "largest_abs_joint_error_rad"
+    ],
+    "load_order": [
+      "distal",
+      "torso",
+      "proximal"
+    ],
+    "counts": {
+      "stand": {
+        "5": [
+          10,
+          10,
+          10,
+          10,
+          4
+        ],
+        "4": [
+          10,
+          10,
+          10,
+          10,
+          4
+        ],
+        "3": [
+          10,
+          10,
+          0,
+          10,
+          10
+        ]
+      },
+      "miss": {
+        "5": [
+          2,
+          2,
+          2,
+          2,
+          0
+        ],
+        "4": [
+          2,
+          2,
+          2,
+          2,
+          0
+        ],
+        "3": [
+          2,
+          2,
+          0,
+          2,
+          0
+        ]
+      }
+    },
+    "priority": "approach"
+  },
+  "interpretation": "The two straight-leg approaches reached the pose with a nearly inverted trunk. The torso carried load and the feet carried none throughout each final 30-solve window. The prepared history reversed that pattern in all 12 cases, even in its two standing misses. Match the exposed descriptors, signs and speeds only. The seeds, paths, initial heights, biases and release times differ. These are diagnostic contrasts across retained trials.",
+  "next_gate": "Shift the question to support before first upper-leg contact. Separate an externally prepared start from reaching the pose under drive."
+}

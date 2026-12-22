@@ -1,0 +1,794 @@
+{
+  "schema_version": "locolemotion_creature_receiver_boundary_result_v1",
+  "date": "2026-12-22",
+  "ledger_scope": {
+    "subsystem": "adaptation",
+    "engine_scope": "mujoco_cpu",
+    "authority_mode": "zero_world_diagnostic",
+    "question_class": "development"
+  },
+  "source_commit": "ac50fff27b5528e47206ec7d37ca3d6d7a7c7114",
+  "component": {
+    "path": "sdk/discovery/creature_comparison_component_v16.json",
+    "sha256": "92da160b20f89039339157ecfeae76979fb548516d667965b28823f2d57e0cf8",
+    "byte_length": 447614
+  },
+  "retained_in": "SporeSpore_Evidence",
+  "step": "swing",
+  "question": "Under controlled interruption, which accepted CPU replies change the output array, leave a complete delivery record, or still return control to the calling loop for a possible solve?",
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "training_data_authority": false,
+  "physical_acceptance_authority": false,
+  "release_authority": false,
+  "challenge_execution_authority": false,
+  "automatic_adoption": false,
+  "model_trained": false,
+  "equivalence_authority": false,
+  "all_attempts_retained": true,
+  "design": {
+    "schema_version": "locolemotion_receiver_boundary_design_v2",
+    "ledger_scope": {
+      "subsystem": "adaptation",
+      "engine_scope": "mujoco_cpu",
+      "authority_mode": "zero_world_diagnostic",
+      "question_class": "development"
+    },
+    "step": "swing",
+    "why": "A guard at file publication withheld replies after retirement on the induced schedules. Publication cannot tell whether the receiver has copied the words or would continue into a solve. Shift the intervention to the last local decision before the solver. Keep the caller outside this test.",
+    "alternatives": [
+      "Require the issuer to reserve a non-revocable interval at publication. This changes caller authority and leaves loss during receiver journaling unresolved.",
+      "Independently inspect the actual received words and the committed journal record at the receiver just before it would call advance. Recheck cancellation and expiry there."
+    ],
+    "question": "Under controlled interruption, which accepted CPU replies change the output array, leave a complete delivery record, or still return control to the calling loop for a possible solve?",
+    "comparison": "As checked in versus a final recipient-side check after guarded_interval and journal flush, at the same tick. Use the real exchange, acceptance, guarded copy, and eight binary64 words. Observe the return boundary without constructing physics. The additional check compares stored record, clock, receipt, current array and abort marker. It may prevent handoff, never roll back a write or erase evidence.",
+    "bodies": [
+      0,
+      2
+    ],
+    "tick": 1,
+    "engine": "mujoco",
+    "arm": "joint_population_27",
+    "split": "Use the frozen CPU feedback v5 pilot of exposed bodies 0 and 2, profile 27, tick 1. Require its original hashes, tick 0 control, and both later acknowledgments. Replay neither engine state nor contact outcomes. For each body and boundary use a new folder and the same packet, ask and reply. The second body reverses arm order. This is a finite set of controlled events, not frequency estimation.",
+    "cases": [
+      "clean",
+      "malformed",
+      "stale_reply",
+      "pre_copy",
+      "during_copy",
+      "write_begin",
+      "flush_end",
+      "post_return",
+      "short_write",
+      "write_error",
+      "after_decision"
+    ],
+    "controls": "Exercise both outcome paths before the comparison. Require valid originals on both bodies. Corrupt fresh copies of receipt, request, timestamp, binary words, clock order, record membership, current array, expiry, cancellation, and evidence. Check late and absent aborts, exception and partial delivery. No advancement, engine setup, retries, caller writes, rollout or waiver.",
+    "rule": "Report the first divergence in receiver acceptance, buffer mutation, delivery record bytes, return to caller and intent to enter the solver. Require every clean case to return the exact control and receipt through both paths. Before the final decision, require the candidate to withhold on all cuts, corrupt requests, stale replies and short writes, apart from after_decision which is deliberately too late. Count each write even after refusal. Prefer a further integration test only if both bodies prevent at least one unsafe return, none are lost on clean input and all original refusals remain. Treat a late cut as unresolved even when other cuts are blocked.",
+    "stop": "Any invalid parent, ambiguous reference, wrong signal order, missing event, sensor mismatch, drift, time limit, child failure, failed control or independent disagreement blocks credit. Preserve nonreturns, partial writes and every completed cell. Never infer cancellation of a physical solve, write reversal or process safety.",
+    "budget": "One contained child per stage, controls then 44 independent local sessions from retained inputs, 180 seconds per invocation and original 30-second exchange and control limit, no synthetic clock during a measured cut. One operation owner. Zero new worlds and zero solver steps.",
+    "limits": "The array is an instrumented binary64 buffer with no model, steps or physics. An acknowledgment binds a prior message, not proof that an engine stepped. No claim of active issuer authorization, application by another process, cancellation after the check, persistent freshness, deadline compliance, host parity, deployment or recovery. Do not enable automatic resume.",
+    "parents": [
+      [
+        "sdk2-feedback-walk-route-v5",
+        "2f57178f7dbddc86a9dccc4ba3fad58004cad980326d20fe236fb87465909508"
+      ],
+      [
+        "sdk2-feedback-walk-route-v5-verification-9872ee34c3204409a9ad496e43a82146",
+        "38a99a9aef4e118cc318a17fac2e82c20158f2d3c1f17460fceaa7fe5a1da912"
+      ],
+      [
+        "sdk2-caller-race-contrast-verification-22df10fb690b439287933b09b03f7726",
+        "d63a488f19622078add05cfb78458ef261147cabd8f200a1e6da498de8484d52"
+      ],
+      [
+        "sdk2-caller-race-reconstructed-verification-9f9d9916c4134a21b15512e8c0730d5d",
+        "3a931f815fb8241f16f01bc6eb0cbdb5fe8514db689c59371f8e5dc2c734b804"
+      ]
+    ],
+    "inputs": [
+      "creature_feedback_cpu.py",
+      "creature_feedback_session.py",
+      "creature_command_packet.py",
+      "creature_command_observation.py",
+      "test_creature_feedback_witness.py",
+      "creature_feedback_result_v5.json",
+      "creature_caller_retirement_race_result_v1.json",
+      "creature_feedback_handoff_full_result_v1.json",
+      "creature_feedback_v5.json",
+      "run_contact_sequence_native_v2.py",
+      "contained_stage_owner_v2.py",
+      "creature_batch.py",
+      "creature_command_cpu.py",
+      "creature_native_model.py",
+      "gpu_portable_search.py",
+      "actuation_measurement.py",
+      "run_residual_native.py"
+    ],
+    "images": {
+      "exe": "21bb438c0d4a6f1f164b9a646f6ee000340185e5871180aec06db8d3f07c0082",
+      "SPORESPORE_LOCOMOTION_LIBRARY": "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99",
+      "QUADRUPED_TEST_CORE": "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99",
+      "PORTABLE_BATCH_BASELINE_CORE": "5fafe9a27578e4fbd642d7dd83599ff221853b095ab628e54a9c4f1e09d5f977"
+    },
+    "automatic_adoption": false,
+    "equivalence_authority": false,
+    "automatic_cold_resume": false,
+    "record": "Irreversible copy means a change in one or more of the 64 stored bytes compared with the prior command, never proof of a solve. A complete record is precisely one canonical line for this isolated interval, with the accepted request and reply hashes, start, ordered finite times inside the deadline, and exact binary64 words. Freshness is checked again after reading back the flushed record and comparing the current array. The short write returns the first half of that line. The write error emits no bytes. Stall or overshoot unrelated to an injected cut invalidates the comparison.",
+    "interruptions": "Pre-copy marks abort after exchange returns. During copy marks abort after mutating the buffer but before returning to guarded_interval. Write-begin marks abort on journal entry. Flush-end marks abort after flushing and before returning. Post-return marks abort immediately after guarded_interval. After-decision marks abort after both paths have committed to handoff. Malformed flips one stored word. Stale uses the unmodified tick 0 reply. All other inputs are the prior certified exchange. Record callback times and the actual prefix of the journal even when a write fails.",
+    "evaluation": "Per visit retain the exact request, candidate reply, buffer before and after, return or refusal and reason, abort marker and time, raw journal bytes, timestamps for each event, and the handoff decision. Independently reconstruct from retained inputs and file contents. Tabulate handed off despite a marker already present or incomplete evidence, changed buffer despite refusal, missing or malformed records, and late unresolved cuts. Stop without credit on any missing or extraneous visit.",
+    "earlier_attempts": [
+      [
+        "sdk2-receiver-interval-declaration-verification-6fc581346e9241b8a5996cb3592329d9",
+        "46897e330005417f4004471fd7f3dac0736009f6cd8d43412f62aead3944eb2d",
+        true
+      ],
+      [
+        "sdk2-receiver-interval-controls-verification-6a07648157ce4ea6b08a182fef3479d5",
+        "30e894b456c9ee178ca908037952e8364baf003acc0ae0adcb454775237c2bdc",
+        true
+      ],
+      [
+        "sdk2-receiver-control-recomputed-verification-a7ebce814ae84250bc78b94a00424211",
+        "5704c0a85a6fb3d253a282138722e0986d12222875fad0334ac82e9114a6a143",
+        false
+      ]
+    ],
+    "disposition": "The previous control child completed. Its external reader looked for live members after normal exit. The owned job was already empty at shutdown, so this could not prove retained live membership. Withhold all 44 dependent visits from that identity.",
+    "lifecycle": "Keep every ordinary cleanup check. Require the child to signal before proceeding, verify exact live job membership for both the launcher and the waiting visitor, retain handles until they signal termination, recheck every final wait and require cleanup after exit. No reopened process. Deny credit if a visit could not prove live membership. One active job and unchanged measurement rules. This witness runs before any timed section or controlled interruption.",
+    "owner_digest": "1702e858718d10287f85fdce1bb90e57f7f51b8ea20ff4f79801fae1845fbca7",
+    "sources": [
+      {
+        "path": "sdk/discovery/creature_feedback_cpu.py",
+        "sha256": "7076611593bfba44242b08d89c86f93ce3f5de40af44f7e2331fa4ecbfe27271",
+        "byte_length": 13189
+      },
+      {
+        "path": "sdk/discovery/creature_feedback_session.py",
+        "sha256": "94aa2656add5f613f42bf135ccc804963752a7e781912e6351e36f43502c18c3",
+        "byte_length": 19604
+      },
+      {
+        "path": "sdk/discovery/creature_command_packet.py",
+        "sha256": "e775dc1473c3e72ca57389fca4e53dbfa202f0a370ad784314c456166855567e",
+        "byte_length": 7363
+      },
+      {
+        "path": "sdk/discovery/creature_command_observation.py",
+        "sha256": "fc5c69878b8eca890ec7ce24c359dda23bc32f781a47d0774f851fc78f6e954a",
+        "byte_length": 17550
+      },
+      {
+        "path": "sdk/discovery/test_creature_feedback_witness.py",
+        "sha256": "96fea028765bb5ca62001a4da6cbd7748eab96b53d816a8c8e6f9f2385837441",
+        "byte_length": 9724
+      },
+      {
+        "path": "sdk/discovery/creature_feedback_result_v5.json",
+        "sha256": "48568f3d5f267a2d6134b2bddf6bb9d7baaf18ab1de1d3573c7269ad8656eed6",
+        "byte_length": 75902
+      },
+      {
+        "path": "sdk/discovery/creature_caller_retirement_race_result_v1.json",
+        "sha256": "c324c55cfee46b99a36db0bcad09bda7b9682addf867c4c34803819104568af1",
+        "byte_length": 20992
+      },
+      {
+        "path": "sdk/discovery/creature_feedback_handoff_full_result_v1.json",
+        "sha256": "626cd7d27aefc37d0f5112d8db072712d7637e496cfa2269173c9e7c87689075",
+        "byte_length": 49674
+      },
+      {
+        "path": "sdk/discovery/creature_feedback_v5.json",
+        "sha256": "8ac80a86ba4c7b34857af88c6475d3138e95dcb5c194280680df03c1484ff879",
+        "byte_length": 440859
+      },
+      {
+        "path": "sdk/discovery/run_contact_sequence_native_v2.py",
+        "sha256": "d7ea038ebf5031cfbe107b78d856f9ff8903dde73be2c074f23625c0e1cd0ad6",
+        "byte_length": 12151
+      },
+      {
+        "path": "sdk/discovery/contained_stage_owner_v2.py",
+        "sha256": "3b5081db40a1f2187470eaa9893b153824e9dc41fc8a1189bb88ff815f773590",
+        "byte_length": 5013
+      },
+      {
+        "path": "sdk/discovery/creature_batch.py",
+        "sha256": "be2e002b67960beeadffcfeb28e43511df8a619094dc7ab496a24c88d53c9fc5",
+        "byte_length": 17795
+      },
+      {
+        "path": "sdk/discovery/creature_command_cpu.py",
+        "sha256": "269aab29d947e8b6bdcdff198dc0c51f0820ab4518fbd77d2ad27beb2f6481a1",
+        "byte_length": 7711
+      },
+      {
+        "path": "sdk/discovery/creature_native_model.py",
+        "sha256": "c76c5196bc085e260939067f8b5c887a5167f47e3aefef1314f0222889bfc2c2",
+        "byte_length": 12734
+      },
+      {
+        "path": "sdk/discovery/gpu_portable_search.py",
+        "sha256": "d2ee99bb18834bf589c1d5c363be342bdb1696211602e09566b10992ffef37f6",
+        "byte_length": 16199
+      },
+      {
+        "path": "sdk/discovery/actuation_measurement.py",
+        "sha256": "1ea8c7704760a27c7c13471432f234c7ef58ee6a2b8783b71f294c17be65b4b0",
+        "byte_length": 4925
+      },
+      {
+        "path": "sdk/discovery/run_residual_native.py",
+        "sha256": "dff4a72b0a7702d250f600dbd17419edf1c48673a5be6eba6ac66c523415c288",
+        "byte_length": 10059
+      },
+      {
+        "path": "sdk/conformance/r10v_windows_job.py",
+        "sha256": "f49015c867d860915c471f79d4d90fed0560d1d31283d0c9ace56d0f8a35ebef",
+        "byte_length": 3394
+      },
+      {
+        "path": "sdk/explorer/showcase_owner.py",
+        "sha256": "c1a9e16571f17039c0617248b0fa94b665a15f72bfd009e699e9b733aed08e2d",
+        "byte_length": 25868
+      }
+    ],
+    "modules_bytes": [
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/numpy/__init__.py",
+        "sha256": "65d5e777b6d662ba19cb80800bef3eb999eda7aee51eea62c308feabf679dba4",
+        "byte_length": 27550
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/numpy/_core/_multiarray_umath.cp311-win_amd64.pyd",
+        "sha256": "4fb4c5d62a6bd766eea716350eaf5396580e33cf7dc159e305488d1b7d72dad2",
+        "byte_length": 3703296
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/__init__.py",
+        "sha256": "131342cd035fa2022b8ea46e1380aaa80641ee1d983d65c427a694517c3c6790",
+        "byte_length": 8067
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/_functions.cp311-win_amd64.pyd",
+        "sha256": "558529970ab8da0f96a85e80f7c396331ed80f04ed9592e77431202ab621d3a2",
+        "byte_length": 1129472
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/_specs.cp311-win_amd64.pyd",
+        "sha256": "75eced76d82f0f76c958c8208630b10d4a8ce9245bc66cffdcaed0b2930cf971",
+        "byte_length": 5107712
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/_structs.cp311-win_amd64.pyd",
+        "sha256": "bb5cf4133c28c887c587d53ac2a627251a22beab818a4e849784d221eee6da72",
+        "byte_length": 5912576
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/mujoco.dll",
+        "sha256": "5144ebd4c805290c8be5a25702ab83ebc137bea67cf4a767164b38fc8c69b2dc",
+        "byte_length": 5256704
+      }
+    ],
+    "programs": {
+      "visitor": "ea0289a52a48f0cf376f2cc46cd71a532ecb0938ef35a13225f0dd86e564fbb1",
+      "witness": "90e42e122138fd22977f2508949738ac3d37e64c4122334e5b67025c5083932f",
+      "reconstructor": "99b9146890900ca98d3db4bc782efd4afb430b7f64f7f6a3b02fafe7374f347f"
+    },
+    "world_build_count": 0,
+    "solver_steps": 0,
+    "training_data_authority": false,
+    "physical_acceptance_authority": false,
+    "release_authority": false,
+    "challenge_execution_authority": false,
+    "source": "ac50fff27b5528e47206ec7d37ca3d6d7a7c7114",
+    "component": "92da160b20f89039339157ecfeae76979fb548516d667965b28823f2d57e0cf8"
+  },
+  "retained": [
+    {
+      "archive_relative_path": "sdk2-receiver-interval-declaration-verification-6fc581346e9241b8a5996cb3592329d9",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "46897e330005417f4004471fd7f3dac0736009f6cd8d43412f62aead3944eb2d",
+        "byte_length": 1542
+      },
+      "ok": true,
+      "exit_code": 0,
+      "input_count": 4,
+      "retained_files": 4,
+      "wall_s": 1.222477200004505,
+      "stdout": {
+        "byte_length": 12023,
+        "path": "stdout.log",
+        "sha256": "ddee95f1286f2487e2f28c19ca64d7639fa331e78b3ee6e20f4a99632cee0c92"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invocation": {
+        "byte_length": 14945,
+        "path": "invocation.json",
+        "sha256": "a3b1d2ae43be52d2eb568d2452b31098b1724b0dc9cdecc9cf71ace02e445132"
+      },
+      "source_commit": "ac50fff27b5528e47206ec7d37ca3d6d7a7c7114"
+    },
+    {
+      "archive_relative_path": "sdk2-receiver-interval-controls-verification-6a07648157ce4ea6b08a182fef3479d5",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "30e894b456c9ee178ca908037952e8364baf003acc0ae0adcb454775237c2bdc",
+        "byte_length": 1855
+      },
+      "ok": true,
+      "exit_code": 0,
+      "input_count": 5,
+      "retained_files": 12,
+      "wall_s": 3.229889500013087,
+      "stdout": {
+        "byte_length": 270,
+        "path": "stdout.log",
+        "sha256": "12dbb7cc84669fa7954f0c05d967b12e095016ba47a420effc81ad1e2c340de0"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invocation": {
+        "byte_length": 25938,
+        "path": "invocation.json",
+        "sha256": "1d37507d8dbb088715ee6a28422a0fcb6f25dd55c3254e1d0c46fd962e0621f8"
+      },
+      "file_inventory": {
+        "byte_length": 1094,
+        "path": "files.json",
+        "sha256": "2a42da129fc25337e581c07ccb26acee1b1576791a91e6dda408639fd431ab74"
+      },
+      "source_commit": "ac50fff27b5528e47206ec7d37ca3d6d7a7c7114"
+    },
+    {
+      "archive_relative_path": "sdk2-receiver-control-recomputed-verification-a7ebce814ae84250bc78b94a00424211",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "5704c0a85a6fb3d253a282138722e0986d12222875fad0334ac82e9114a6a143",
+        "byte_length": 1839
+      },
+      "ok": false,
+      "exit_code": 1,
+      "input_count": 6,
+      "retained_files": 4,
+      "wall_s": 0.543936499976553,
+      "stdout": {
+        "byte_length": 0,
+        "path": "stdout.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "byte_length": 92,
+        "path": "stderr.log",
+        "sha256": "6a2e771fb3f2b40e78fd38285ed4cad75dbe6021d770db8df138cf9b2922a7bd"
+      },
+      "invocation": {
+        "byte_length": 15369,
+        "path": "invocation.json",
+        "sha256": "59ab160006341b541bac721a99779bfb118b7d25bbfc17490ca515daa59861c1"
+      },
+      "source_commit": "ac50fff27b5528e47206ec7d37ca3d6d7a7c7114",
+      "disposition": "Independent controls could not establish membership from a handle observed after exit. No measurement under that declaration."
+    },
+    {
+      "archive_relative_path": "sdk2-receiver-interval-v2-declaration-verification-6d39e93549d44721a8585341f9144c9f",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "5d58c2a71505e588f1081bb16568d4dcce103044b400119ebeb27bd5f18ba8b6",
+        "byte_length": 1543
+      },
+      "ok": true,
+      "exit_code": 0,
+      "input_count": 4,
+      "retained_files": 4,
+      "wall_s": 1.3314361000084318,
+      "stdout": {
+        "byte_length": 13720,
+        "path": "stdout.log",
+        "sha256": "325dd329ab47cbcf222d458504f003db278d4ca177811fe908f09e6b9912d0ea"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invocation": {
+        "byte_length": 16860,
+        "path": "invocation.json",
+        "sha256": "44fd2929f04e6d138167ffd0e575c547437c13c1233499007c432272965cdd73"
+      },
+      "source_commit": "ac50fff27b5528e47206ec7d37ca3d6d7a7c7114"
+    },
+    {
+      "archive_relative_path": "sdk2-receiver-interval-v2-controls-verification-2f3219c414a04622a3196a62832095db",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "044d1b39565857bb4081d243f01b97c61e07b1db50cee144fcf27397515e7599",
+        "byte_length": 1858
+      },
+      "ok": true,
+      "exit_code": 0,
+      "input_count": 5,
+      "retained_files": 15,
+      "wall_s": 3.033013399981428,
+      "stdout": {
+        "byte_length": 270,
+        "path": "stdout.log",
+        "sha256": "958eed69f7b314a05d4156b2e7b5896180be05b86f93a1204a56d4ef0e4826a8"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invocation": {
+        "byte_length": 30479,
+        "path": "invocation.json",
+        "sha256": "77ad4ba8405526f80c0cfda9d09f1fee7273c33f6510cb99075d12f3893ba37a"
+      },
+      "file_inventory": {
+        "byte_length": 1561,
+        "path": "files.json",
+        "sha256": "41e670f33e3300af81b95c8bf982c9b10e5030f22ecd827c3562d62f469d3091"
+      },
+      "source_commit": "ac50fff27b5528e47206ec7d37ca3d6d7a7c7114"
+    },
+    {
+      "archive_relative_path": "sdk2-receiver-control-v2-recomputed-verification-d224758bb7e140569e2e17bb2d1183cd",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "8c19fd7bd396a6780d41e6c082afadd0b96857ef549a18c575ab222bd6ade754",
+        "byte_length": 1847
+      },
+      "ok": true,
+      "exit_code": 0,
+      "input_count": 6,
+      "retained_files": 4,
+      "wall_s": 0.49650589999509975,
+      "stdout": {
+        "byte_length": 552,
+        "path": "stdout.log",
+        "sha256": "b330098c50251d75b6b5477c90590a1ec21a0591fd2514ac2cfec4e1d8892f8e"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invocation": {
+        "byte_length": 16944,
+        "path": "invocation.json",
+        "sha256": "6b9253aa9bd9205d4d045a70d9a5f889db82992309ff31536ff52e8107f23efb"
+      },
+      "source_commit": "ac50fff27b5528e47206ec7d37ca3d6d7a7c7114"
+    },
+    {
+      "archive_relative_path": "sdk2-receiver-interval-v2-cuts-verification-998b8d0ba63346c89b8b6f26ba7d16a8",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "93eb8d096d094902e5b1aec5366f55a41f12f83b918e4b675cb7621a847a5129",
+        "byte_length": 2172
+      },
+      "ok": true,
+      "exit_code": 0,
+      "input_count": 7,
+      "retained_files": 301,
+      "wall_s": 4.584761300007813,
+      "stdout": {
+        "byte_length": 263,
+        "path": "stdout.log",
+        "sha256": "cfe060d07f52d1c5dd96ad17d684d5cb4b90116cf97c63fad4b104d431ce2e18"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invocation": {
+        "byte_length": 30785,
+        "path": "invocation.json",
+        "sha256": "0ce9ae514cad408e62b2ac6e130059cd592215208d00c5a79d24c332d886863b"
+      },
+      "file_inventory": {
+        "byte_length": 50763,
+        "path": "files.json",
+        "sha256": "d7228bdf9218695587c6a3b54e58da49d447d41be3319b39e6759d13c81ac98e"
+      },
+      "source_commit": "ac50fff27b5528e47206ec7d37ca3d6d7a7c7114"
+    },
+    {
+      "archive_relative_path": "sdk2-receiver-interval-v2-recomputed-verification-1925ccb836b648e7ae5891fa7dc7b97f",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "29d4fbd8cc15d282f22101605d98f7629df46790f8cce8a4a45f90fb5d52faec",
+        "byte_length": 2157
+      },
+      "ok": true,
+      "exit_code": 0,
+      "input_count": 8,
+      "retained_files": 4,
+      "wall_s": 0.5831427999946754,
+      "stdout": {
+        "byte_length": 14784,
+        "path": "stdout.log",
+        "sha256": "95c69240dedb45278227b8aef4047950974c23e71826e5df105777d21fcdd46f"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invocation": {
+        "byte_length": 17560,
+        "path": "invocation.json",
+        "sha256": "7d6de859b3585a6c6ce45f564b90c5a0554f89d1d9ceefdda5551497ed118d0c"
+      },
+      "source_commit": "ac50fff27b5528e47206ec7d37ca3d6d7a7c7114"
+    }
+  ],
+  "status": "four_handoffs_withheld_six_buffer_changes",
+  "summary": {
+    "checks": 50,
+    "refusal_controls": 48,
+    "visits": 44,
+    "by_body": {
+      "0": {
+        "stopped": [
+          "write_begin",
+          "flush_end",
+          "post_return",
+          "short_write"
+        ],
+        "lost_refusals": [],
+        "current": {
+          "accepted": [
+            "clean",
+            "pre_copy",
+            "during_copy",
+            "write_begin",
+            "flush_end",
+            "post_return",
+            "short_write",
+            "write_error",
+            "after_decision"
+          ],
+          "copied": [
+            "clean",
+            "during_copy",
+            "write_begin",
+            "flush_end",
+            "post_return",
+            "short_write",
+            "write_error",
+            "after_decision"
+          ],
+          "complete": [
+            "clean",
+            "write_begin",
+            "flush_end",
+            "post_return",
+            "after_decision"
+          ],
+          "returned": [
+            "clean",
+            "write_begin",
+            "flush_end",
+            "post_return",
+            "short_write",
+            "after_decision"
+          ],
+          "forward": [
+            "clean",
+            "write_begin",
+            "flush_end",
+            "post_return",
+            "short_write",
+            "after_decision"
+          ],
+          "invalid_handoff": [
+            "write_begin",
+            "flush_end",
+            "post_return",
+            "short_write"
+          ],
+          "changed_on_refusal": [
+            "during_copy",
+            "write_error"
+          ],
+          "late": [
+            "after_decision"
+          ]
+        },
+        "guard": {
+          "accepted": [
+            "clean",
+            "pre_copy",
+            "during_copy",
+            "write_begin",
+            "flush_end",
+            "post_return",
+            "short_write",
+            "write_error",
+            "after_decision"
+          ],
+          "copied": [
+            "clean",
+            "during_copy",
+            "write_begin",
+            "flush_end",
+            "post_return",
+            "short_write",
+            "write_error",
+            "after_decision"
+          ],
+          "complete": [
+            "clean",
+            "write_begin",
+            "flush_end",
+            "post_return",
+            "after_decision"
+          ],
+          "returned": [
+            "clean",
+            "write_begin",
+            "flush_end",
+            "post_return",
+            "short_write",
+            "after_decision"
+          ],
+          "forward": [
+            "clean",
+            "after_decision"
+          ],
+          "invalid_handoff": [],
+          "changed_on_refusal": [
+            "during_copy",
+            "write_begin",
+            "flush_end",
+            "post_return",
+            "short_write",
+            "write_error"
+          ],
+          "late": [
+            "after_decision"
+          ]
+        }
+      },
+      "2": {
+        "stopped": [
+          "write_begin",
+          "flush_end",
+          "post_return",
+          "short_write"
+        ],
+        "lost_refusals": [],
+        "current": {
+          "accepted": [
+            "clean",
+            "pre_copy",
+            "during_copy",
+            "write_begin",
+            "flush_end",
+            "post_return",
+            "short_write",
+            "write_error",
+            "after_decision"
+          ],
+          "copied": [
+            "clean",
+            "during_copy",
+            "write_begin",
+            "flush_end",
+            "post_return",
+            "short_write",
+            "write_error",
+            "after_decision"
+          ],
+          "complete": [
+            "clean",
+            "write_begin",
+            "flush_end",
+            "post_return",
+            "after_decision"
+          ],
+          "returned": [
+            "clean",
+            "write_begin",
+            "flush_end",
+            "post_return",
+            "short_write",
+            "after_decision"
+          ],
+          "forward": [
+            "clean",
+            "write_begin",
+            "flush_end",
+            "post_return",
+            "short_write",
+            "after_decision"
+          ],
+          "invalid_handoff": [
+            "write_begin",
+            "flush_end",
+            "post_return",
+            "short_write"
+          ],
+          "changed_on_refusal": [
+            "during_copy",
+            "write_error"
+          ],
+          "late": [
+            "after_decision"
+          ]
+        },
+        "guard": {
+          "accepted": [
+            "clean",
+            "pre_copy",
+            "during_copy",
+            "write_begin",
+            "flush_end",
+            "post_return",
+            "short_write",
+            "write_error",
+            "after_decision"
+          ],
+          "copied": [
+            "clean",
+            "during_copy",
+            "write_begin",
+            "flush_end",
+            "post_return",
+            "short_write",
+            "write_error",
+            "after_decision"
+          ],
+          "complete": [
+            "clean",
+            "write_begin",
+            "flush_end",
+            "post_return",
+            "after_decision"
+          ],
+          "returned": [
+            "clean",
+            "write_begin",
+            "flush_end",
+            "post_return",
+            "short_write",
+            "after_decision"
+          ],
+          "forward": [
+            "clean",
+            "after_decision"
+          ],
+          "invalid_handoff": [],
+          "changed_on_refusal": [
+            "during_copy",
+            "write_begin",
+            "flush_end",
+            "post_return",
+            "short_write",
+            "write_error"
+          ],
+          "late": [
+            "after_decision"
+          ]
+        }
+      }
+    },
+    "solver_application_proven": false,
+    "late_cancellation_resolved": false
+  },
+  "interpretation": "A post-return check intercepted four invalid handoffs on each body without losing a refusal. Six refused calls still changed the borrowed output buffer on each body. An interruption after the final decision still passed. Event cuts on two archived requests give no frequency or engine application estimate.",
+  "next_gate": "Test explicit restoration, a poisoned state when restoration fails and a second check at the first attempted step. Keep automatic resumption disabled."
+}

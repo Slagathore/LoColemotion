@@ -1,0 +1,247 @@
+{
+  "schema_version": "locolemotion_creature_native_v1",
+  "campaign_id": "creature_support_sweep_b2_p0_v3",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "mujoco_warp",
+    "authority_mode": "development_discovery",
+    "question_class": "development"
+  },
+  "mode": "development_discovery",
+  "purpose": "Can a full-amplitude, coordinated stroke starting at command zero preserve both impaired lateral starts on either exposed body for 288 decisions with every original veto?",
+  "controller_component": {
+    "path": "sdk/discovery/creature_batch_component_v1.json",
+    "sha256": "48641c186f4e33e3386f71d24af522309d567ae2cbdd49fa30c26deb7835bdbc"
+  },
+  "core_sha256": "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99",
+  "baseline_core_sha256": "5fafe9a27578e4fbd642d7dd83599ff221853b095ab628e54a9c4f1e09d5f977",
+  "runtime": {
+    "mujoco": "3.11.0",
+    "mujoco-warp": "3.11.0",
+    "warp-lang": "1.16.0",
+    "numpy": "2.4.6"
+  },
+  "device": "cuda:0",
+  "seed": 1062259,
+  "outer_steps": 288,
+  "internal_steps_per_outer": 5,
+  "timestep_s": 0.0016666666666666668,
+  "naconmax_per_world": 64,
+  "njmax": 128,
+  "njmax_nnz": 1792,
+  "nvmax": 14,
+  "cpu_warning_count": 7,
+  "capture_mode": "compact_v1",
+  "native_reads_reduced": true,
+  "maximum_trace_bytes_per_stream": 268435456,
+  "minimum_free_storage_bytes": 51539607552,
+  "maximum_worker_wall_seconds": 3600,
+  "maximum_reader_wall_seconds": 3600,
+  "coverage": "Keep the fixed factorial and fixed seed. Execute four owners on fresh starts in the declared order. Every block of 28 has 24 candidate profiles, fixed 27, a same-slot fresh 27, absent and unaltered wave_0. Require every group without replacement. Use only the new pilot, source, IDs and bindings for this comparison. No use of prior screens in eligibility or ranking.",
+  "not_covered": [
+    "No intervention feedback from the solver, qualification, training, automatic adoption, nominal retention, generalization or engine transfer",
+    "No full replay claim for compact-only discovery. Require separate fresh trials of any lead."
+  ],
+  "physical_acceptance_authority": false,
+  "release_authority": false,
+  "equivalence_authority": false,
+  "training_data_authority": false,
+  "safety_controls": [
+    {
+      "name": "measurement",
+      "module": "test_actuation_measurement",
+      "count": 7
+    },
+    {
+      "name": "quadruped",
+      "module": "test_gpu_quadruped_probe",
+      "count": 10
+    },
+    {
+      "name": "portable",
+      "module": "test_portable_search",
+      "count": 11
+    },
+    {
+      "name": "host-batch",
+      "module": "test_portable_batch",
+      "count": 7
+    },
+    {
+      "name": "graph-execution",
+      "module": "test_gpu_batch_execution",
+      "count": 7
+    },
+    {
+      "name": "motor-task",
+      "module": "test_motor_effectiveness_task",
+      "count": 7
+    },
+    {
+      "name": "motor-route",
+      "module": "test_gpu_motor_effectiveness",
+      "count": 5
+    },
+    {
+      "name": "stage-lifecycle",
+      "module": "test_contained_stage_owner_v2",
+      "count": 17
+    },
+    {
+      "name": "containment",
+      "module": "test_contact_sequence_containment_v2",
+      "count": 1
+    },
+    {
+      "name": "provider",
+      "module": "adaptation_provider.test_conformance",
+      "count": 2
+    },
+    {
+      "name": "creature-controller",
+      "module": "test_creature_batch",
+      "count": 14
+    },
+    {
+      "name": "creature-native",
+      "module": "test_creature_native",
+      "count": 22
+    },
+    {
+      "name": "creature-readback",
+      "module": "test_creature_readback",
+      "count": 12
+    },
+    {
+      "name": "creature-capture",
+      "module": "test_creature_capture",
+      "count": 10
+    },
+    {
+      "name": "creature-trajectory",
+      "module": "test_creature_trajectory_search",
+      "count": 6
+    },
+    {
+      "name": "comparison",
+      "module": "test_creature_comparison",
+      "count": 11
+    },
+    {
+      "name": "gait-action",
+      "module": "test_creature_gait_action",
+      "count": 11
+    },
+    {
+      "name": "gait-map",
+      "module": "test_creature_gait_map",
+      "count": 14
+    },
+    {
+      "name": "gait-coverage",
+      "module": "test_creature_gait_schedule",
+      "count": 12
+    },
+    {
+      "name": "gait-transfer",
+      "module": "test_creature_gait_transfer",
+      "count": 18
+    },
+    {
+      "name": "gait-pairing",
+      "module": "test_creature_gait_pairing",
+      "count": 14
+    },
+    {
+      "name": "support-feedback",
+      "module": "test_creature_support_feedback",
+      "count": 27
+    },
+    {
+      "name": "preventive-stroke",
+      "module": "test_creature_stroke_action",
+      "count": 20
+    },
+    {
+      "name": "support-sweep",
+      "module": "test_creature_support_sweep",
+      "count": 20
+    },
+    {
+      "name": "support-rank",
+      "module": "test_creature_support_rank",
+      "count": 16
+    }
+  ],
+  "batch_partition": "body_shape",
+  "predecessor": {
+    "path": "sdk/discovery/creature_support_sweep_result_v2.json",
+    "sha256": "823f12dd4fde18f512b71df10408be38f57f76d6746dfe0db575f5cd35cc3744",
+    "byte_length": 64130
+  },
+  "production_entrypoints": [
+    "sdk/discovery/run_creature_native.py",
+    "sdk/discovery/creature_native.py",
+    "sdk/discovery/creature_batch.py",
+    "sdk/discovery/creature_comparison.py",
+    "sdk/discovery/creature_gait_action.py",
+    "sdk/discovery/creature_gait_map.py",
+    "sdk/discovery/creature_gait_schedule.py",
+    "sdk/discovery/creature_gait_transfer.py",
+    "sdk/discovery/creature_gait_pairing.py",
+    "sdk/discovery/creature_capture.py",
+    "sdk/discovery/creature_rear_cue.py",
+    "sdk/discovery/creature_support_feedback.py",
+    "sdk/discovery/creature_stroke_action.py",
+    "sdk/discovery/creature_support_sweep.py",
+    "sdk/discovery/creature_support_delivery.py",
+    "sdk/discovery/creature_support_rank.py"
+  ],
+  "readback": {
+    "mode": "shared_snapshot",
+    "reference_check": false
+  },
+  "maximum_worlds_per_batch": 4,
+  "study": "support_sweep_v3",
+  "selection": {
+    "minimum_height_m": 0.25,
+    "maximum_tilt_rad": 0.6,
+    "maximum_torso_contact_steps": 0,
+    "maximum_safe_no_actuation_steps": 0,
+    "minimum_ground_contact_steps": 1,
+    "minimum_nonzero_force_steps": 1,
+    "target_planar_velocity_m_s": [
+      0.2,
+      0.0
+    ],
+    "shortlist_per_body_condition": 2,
+    "minimum_mean_absolute_coefficient_distance": 0.1
+  },
+  "covered_code_path_risks": [
+    "All factor levels, held and reversed joints, return to initial sign, initial slew and command caps on a mixed four-cell batch",
+    "Equal first inputs in the same local slots, independent replay, cap and slew, absence fallback, shared readback and compact projection",
+    "Fixed body separation, lateral starts and late load-transfer interval. Contact presence is not normal load.",
+    "Exercise real compiler identities through the score interface before simulation. Retain the full algorithm tag and the complete 64-character lowercase hexadecimal payload. Keep JSON file digests separate."
+  ],
+  "decision": {
+    "unit": "One exposed geometry at impairment and one fixed complete two-start pair. The same candidate ID, power and both signs define a pair. Score the two measured velocity errors only if both starts are eligible. A repeated control does not create a new body.",
+    "stop": "A failure to bind, a failed gate or cleanup, invalid pilot, incomplete projection, missing claimed result, invalid action, independent disagreement, time, storage or resource limit ends dependent work. Retain all attempted histories and every unstarted role without replacement or ranking. If the complete screen has no leads, record where vetoes first eliminated each pair, keep the unmodified references and move to a distinct alternative. A valid scientific miss is not a reason to stop another arm.",
+    "design": "creature_support_sweep_design_v3.json"
+  },
+  "support_inputs": {
+    "cells": 252,
+    "sha256": "ad769d24c0f2fb63df3ea5fe1609358d17ba9c6e6cbb0708b75260d1eb43fd74"
+  },
+  "design_sha256": "9c50a763f2869285409cd50be695c72ef2acfd8eb73343186c4681ddfb559332",
+  "compact_capture": {
+    "schema_version": "locolemotion_creature_compact_capture_v1",
+    "native_reads_changed": false,
+    "file_buffering_changed": false,
+    "substeps_discarded": false,
+    "qualification_requires_fresh_full_capture": true
+  },
+  "capture_reference": {
+    "path": "sdk/discovery/creature_support_sweep_route_v3.json",
+    "sha256": "c56af20e39279e734702d9c0742cbc4e9054af3b1547346e9078c318f9b48710"
+  }
+}

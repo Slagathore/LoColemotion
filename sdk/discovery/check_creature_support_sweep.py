@@ -189,15 +189,15 @@ def verify_bindings(pre,records):
 def assignment(file,pos):
  # Derive each factor from the slot index rather than the generated candidate table.
  order=[(2,0),(4,1),(4,0),(2,1)]
- if file=="creature_support_sweep_route_v2.json":
+ if file=="creature_support_sweep_route_v3.json":
   assert 0<=pos<24
   body=(2,4)[pos//12];start=pos%2
   slot=pos%12;g=0
   name=["fixed27","baseline","repeat","scheduler"][slot//2] if slot<8 else "candidate"
-  index=([0,71,72,143,144,215,36,177][4*(pos//12)+slot-8]if slot>=8 else None)
+  index=([0,67,86,141,172,215,49,158][4*(pos//12)+slot-8]if slot>=8 else None)
  else:
   assert 0<=pos<252
-  body,phase=next((b,p) for b,p in order if file==f"creature_support_sweep_b{b}_p{p}_v2.json")
+  body,phase=next((b,p) for b,p in order if file==f"creature_support_sweep_b{b}_p{p}_v3.json")
   g=(pos//28,8-pos//28)[phase]
   start=phase ^ (pos//28 & 1)
   shift=order.index((body,start))
@@ -210,14 +210,16 @@ def assignment(file,pos):
  # must also exercise every factor exactly once in each role.
  if name=="candidate":
   i=index
-  fields=dict(joints=("hip","knee","both")[i//72],clock=i//24%3,lookahead_ms=(0,40,90)[i//8%3],
-              mask=("all","stance")[i//4%2],scale_mm=12 if i%4<2 else 36,polarity=-1 if i%2==0 else 1)
-  profile=f"support_{i:03d}"
+  layout=("fore","side","diagonal")
+  fields=dict(hips=layout[i//72],hip_sign=1 if i//36%2 else -1,
+              knees=layout[i//12%3],knee_sign=1 if i//6%2 else -1,
+              reverse=("hips","knees","both")[i//2%3],boundary=54 if i%2 else 24)
+  profile=f"stroke_{i:03d}"
  else:
   fields=None
   profile=dict(fixed27="joint_population_27",repeat="joint_population_27",baseline="baseline",scheduler="wave_0")[name]
- key=f"support2_b{body}_s{start}_g{g}_{pos:03d}"
- return dict(cell_id=key,body=body,start=start,condition=1,arm=name,group=g,index=index,seed=1061603,profile_id=profile),fields
+ key=f"support3_b{body}_s{start}_g{g}_{pos:03d}"
+ return dict(cell_id=key,body=body,start=start,condition=1,arm=name,group=g,index=index,seed=1062259,profile_id=profile),fields
 def verify_grid(file,c):
  source=j(D/"creature_breadth_v1.json")["population_spec"]
  coeff,=[r for r in source["profiles"]if r["id"]=="joint_population_27"]
@@ -229,24 +231,24 @@ def verify_grid(file,c):
   if factors is None:
    value={"baseline":absent,"joint_population_27":coeff,"wave_0":clock}[row["profile_id"]]
   else:
-   value=dict(id=row["profile_id"],factor=0,ordered_coefficients=[0.]*8,index=row["index"],support=factors)
+   value=dict(id=row["profile_id"],factor=0,ordered_coefficients=[0.]*8,index=row["index"],stroke=factors)
   expected=dict(cell_id=row["cell_id"],descriptor=source["descriptors"][row["body"]],
                 profile=value,motor_effectiveness=source["conditions"][1]["motor_effectiveness"])
   assert exact(expected,cell)and velocity==(-.0045 if row["start"]==0 else .0045)
   records.append(row)
- assert len(records)==(24 if file=="creature_support_sweep_route_v2.json"else 252)
+ assert len(records)==(24 if file=="creature_support_sweep_route_v3.json"else 252)
  raw=json.dumps([c["cells"],c["initial_lateral_velocities_m_s"],records],sort_keys=True,separators=(",",":"),allow_nan=False).encode()
  assert c["support_inputs"]==dict(cells=len(records),sha256=hashlib.sha256(raw).hexdigest())
  return records
 
 
 def retain_request(c,tick,qpos,data):
- # Derive control changes from public observations and independently indexed factors.
+ # Derive the signed stroke from the clock and independently decoded axes.
  p=c["profile"]
  if p["factor"] is None:return None,None,None
  gains=p["ordered_coefficients"]
  scale=[gains[n]*data["baseline"][n] for n in range(8)]
- if "support" not in p and "schedule" not in p:return ["bounded_creature_search",p["id"]],scale,None
+ if "stroke" not in p and "schedule" not in p:return ["bounded_creature_search",p["id"]],scale,None
  def gait(period,slide,delay,peak):
   rows=[]
   for n in range(4):
@@ -264,32 +266,31 @@ def retain_request(c,tick,qpos,data):
   target=gait(348,72,90,1835)
   proposal=[scale[i]+clamp(8.*(target[i]-nominal[i]))for i in range(8)]
   return ["creature_clocked_gait",p["id"]],proposal,None
- spec=p["support"]
- option=[(336,60,72,1450),(360,72,90,1835),(384,82,108,1950)][spec["clock"]]
- programmed=gait(*option)
- clock=[clamp(8.*(programmed[i]-nominal[i]))for i in range(8)]
- proposal=list(clock)
- desc=c["descriptor"]
- a,b,d,w=data["orientation"]
- inv=2./(a*a+b*b+d*d+w*w)
- vertical=[inv*(a*b+d*w),1.-inv*(a*a+d*d),inv*(b*d-a*w)]
- forward=[1.-inv*(b*b+d*d),inv*(a*d+b*w)]
- side=[inv*(a*d-b*w),1.-inv*(a*a+b*b)]
- upper=.35*desc["upper_length_fraction"]
- lower=.35-upper
- turns=data["rate"]
- def derivative(theta):return vertical[0]*math.cos(theta)+vertical[1]*math.sin(theta)
- for n,(x0,z0) in enumerate(((.2,-.18),(.2,.18),(-.2,-.18),(-.2,.18))):
-  if spec["mask"]!="all" and not data["contacts"][n]:continue
-  x=x0*desc["hip_span_scale"];z=z0*desc["hip_span_scale"]
-  altitude=vertical[0]*x+vertical[2]*z
-  delta=turns[1]*(forward[0]*x+forward[1]*z)-turns[0]*(side[0]*x+side[1]*z)
-  gain=spec["polarity"]*math.tanh((altitude+(spec["lookahead_ms"]/1000.)*delta)/(spec["scale_mm"]/1000.))
-  start=qpos[7+2*n];tip=start+qpos[8+2*n]
-  knee=lower*derivative(tip)
-  if spec["joints"]!="hip":proposal[2*n+1]=clamp(proposal[2*n+1]+.25*gain*math.tanh(knee/.02))
-  if spec["joints"]!="knee":proposal[2*n]=clamp(proposal[2*n]+.25*gain*math.tanh((upper*derivative(start)+knee)/.02))
- return ["creature_corner_feedback",p["id"]],proposal,clock
+ spec=p["stroke"]
+ # Enumerate each limb independently in the native motor order. The host,
+ # not the request generator, carries applied history across the boundary.
+ word=[]
+ quarter=tick-90*(tick//90)
+ for n in range(8):
+  limb=n//2
+  joint="knees" if n%2 else "hips"
+  split=spec[joint]
+  positive={"fore":limb<2,"side":limb in (0,2),"diagonal":limb in (0,3)}[split]
+  sign=spec["knee_sign" if n%2 else "hip_sign"]
+  flip=(spec["reverse"]in ("both",joint) and quarter>=spec["boundary"])
+  word.append((1 if bool(positive)!=flip else -1)*sign/4)
+ return ["creature_preventive_stroke",p["id"]],word,[0.]*8
+
+def witness(profile,t,delivery,targets):
+ cfg=profile["stroke"]
+ cut=cfg["boundary"]
+ stage="opening" if t<cut else "reversal" if t<90 else "return" if t<90+cut else None
+ if stage is None:return set()
+ def hit(k):
+  delta=targets[k]-narrow(delivery["baseline"][k])
+  return (delta>0 and delivery["proposed"][k]>0)or(delta<0 and delivery["proposed"][k]<0)
+ return {(stage,joint) for i,joint in enumerate(("hips","knees"))
+         if cfg["reverse"]in ("both",joint)and any(hit(k)for k in range(i,8,2))}
 
 def verify_delivery(c,row,prior,maximum,control=None):
  t=row["outer_step"]
@@ -336,12 +337,12 @@ def study_sweep(folder,file,commit):
  pre=r["preflight"]["bindings"]
  identities=verify_grid(file,c)
  verify_bindings(pre,identities)
- assert c["study"]=="support_sweep_v2" and c["seed"]==1061603 and c["timestep_s"]==1/600
+ assert c["study"]=="support_sweep_v3" and c["seed"]==1062259 and c["timestep_s"]==1/600
  n=len(c["cells"]);length=c["outer_steps"]
  full=file==trial.ROUTE
- assert (n,length)==((24,90) if full else (252,288))
+ assert (n,length)==((24,120) if full else (252,288))
  assert all(not r[k] for k in native.FLAGS)
- metrics=[];events=[]
+ metrics=[];events=[];stroke_hits=collections.defaultdict(set)
  deliveries=[[0]*4 for _ in range(n)];corrections=[[0.]*8 for _ in range(n)]
  for ix,g in enumerate(a["batches"]):
   base="native/"+g["batch_id"]+"/"
@@ -379,6 +380,8 @@ def study_sweep(folder,file,commit):
    for slot,(i,x) in enumerate(zip(ids,rows,strict=True)):
     assert set(x)==set("schema_version cell outer_step binding prepared_time_s prepared_qpos prepared_qvel native_targets safe_no_actuation delivery samples".split())
     corrections[i],seen=verify_delivery(c["cells"][i],x,corrections[i],tracks[slot]["speed"],public[slot])
+    if full and "stroke" in c["cells"][i]["profile"]:
+     stroke_hits[i].update(witness(c["cells"][i]["profile"],tick,x["delivery"],x["native_targets"]))
     deliveries[i]=[a+b for a,b in zip(deliveries[i],seen,strict=True)]
   for stream0 in (stream,ctl,trace):
    if stream0 is not None:assert next(stream0,None)is None
@@ -391,8 +394,15 @@ def study_sweep(folder,file,commit):
  out["delivery"]=dict(ordered_counts=deliveries,fields=["decisions","provider_applied","nonzero","changed_from_same_history_clock"])
  if full:
   assert out["coverage"]["complete"] and out["coverage"]["worlds"]==24 and out["coverage"]["matched_repeats"]==4
-  assert out["coverage"]["reference_checked"]==out["coverage"]["compact_checked"]==2160
+  assert out["coverage"]["reference_checked"]==out["coverage"]["compact_checked"]==2880
   assert out["coverage"]["identities_checked"]==24
+  assert set(stroke_hits)=={8,9,10,11,20,21,22,23}
+  for ix,seen in stroke_hits.items():
+   swap=c["cells"][ix]["profile"]["stroke"]["reverse"]
+   assert {k for k,j in seen}=={"opening","reversal","return"}
+   assert all({j for k,j in seen if k==name}==({"hips","knees"}if swap=="both"else{swap})
+              for name in ("opening","reversal","return"))
+  assert {str(k):sorted(map(list,u))for k,u in stroke_hits.items()}==out["coverage"]["stroke_delivery"]
  else:
   episodes=primary.episodes(file,metrics,pre)
   for i,row in enumerate(episodes):
@@ -410,11 +420,11 @@ def outcome(items):
  all_starts={};hits={};losses=collections.Counter();agree=[]
  references={b:expected_digests(b) for b in (2,4)}
  for item,(b,phase) in zip(items,((2,0),(4,1),(4,0),(2,1)),strict=True):
-  assert item["file"]==f"creature_support_sweep_b{b}_p{phase}_v2.json" and len(item["episodes"])==252
+  assert item["file"]==f"creature_support_sweep_b{b}_p{phase}_v3.json" and len(item["episodes"])==252
   assert item["validation_agreement"] and not item["confirmed_gain"]
   for pos,row in enumerate(item["episodes"]):
    t=phase if (pos//28)%2==0 else 1-phase
-   assert (row["body"],row["start"],row["condition"],row["seed"])==(b,t,1,1061603)
+   assert (row["body"],row["start"],row["condition"],row["seed"])==(b,t,1,1062259)
    assert all(row[k]==v for k,v in references[b].items())
    identity,_=assignment(item["file"],pos)
    assert exact(identity,{q:row[q]for q in identity})
@@ -495,9 +505,9 @@ def fixtures():
   c=trial.expanded(file)
   assert verify_grid(file,c)==trial.panel(file)[2];checks+=1
   cells=c["cells"]
-  pos=next(i for i,x in enumerate(cells) if "support"in x["profile"])
-  for k,v in [("polarity",0),("mask","never"),("scale_mm",77),("joints","ankle"),("lookahead_ms",30),("clock",3)]:
-   e=copy.deepcopy(c);e["cells"][pos]["profile"]["support"][k]=v
+  pos=next(i for i,x in enumerate(cells) if "stroke"in x["profile"])
+  for k,v in [("hips","leg"),("knees","never"),("hip_sign",0),("knee_sign",True),("reverse","ankle"),("boundary",90)]:
+   e=copy.deepcopy(c);e["cells"][pos]["profile"]["stroke"][k]=v
    checks+=bad(verify_grid,file,e)
   e=copy.deepcopy(c);e["initial_lateral_velocities_m_s"][pos]*=-1
   checks+=bad(verify_grid,file,e)

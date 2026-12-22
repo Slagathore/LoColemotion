@@ -361,7 +361,8 @@ def grade(root, route, report):
 
 def recover(root, route, report, design, roles, clock_reader, evaluate, repeat_arm, *, per_body=False):
     # The compressed campaign keeps the original pair and adds one new repeat per sign.
-    compressed = per_body and repeat_arm == ("transfer", "push")
+    rocking = per_body and repeat_arm == ("transfer", "push", "counter", "fore", "hind")
+    compressed = rocking or (per_body and repeat_arm == ("transfer", "push"))
     repeat_modes = repeat_arm if compressed else (repeat_arm,)
     families = set()
     rows = []
@@ -408,7 +409,8 @@ def recover(root, route, report, design, roles, clock_reader, evaluate, repeat_a
             evidence[str(side)] += 1
             evidence["feedback"] += int("feedback" in events)
             if "feedback" in events:
-                families.add(mode in ("lift", "return", "push"))
+                families.add(2 if mode in ("counter", "fore", "hind")
+                             else int(mode in ("lift", "return", "push")))
             key = n, side, mode
             require(spec["repeat"] is (key in first))
             if key in first:
@@ -447,10 +449,10 @@ def recover(root, route, report, design, roles, clock_reader, evaluate, repeat_a
         require(
             len(clocks) == 2
             and all(t["delivered"] for t in clocks)
-            and evidence["feedback"] and (not compressed or families == {True, False})
-            and evidence["1"] == evidence["-1"] == (9 if compressed else 5)
+            and evidence["feedback"] and (not compressed or families == ({0, 1, 2} if rocking else {0, 1}))
+            and evidence["1"] == evidence["-1"] == (15 if rocking else 9 if compressed else 5)
             and all(evidence[k] == 1 for k in ANCHORS)
-            and evidence["withdrawal"] == evidence["upright"] == (2 if compressed else 1)
+            and evidence["withdrawal"] == evidence["upright"] == (3 if rocking else 2 if compressed else 1)
         )
         coverage = dict(complete=True, counts=dict(evidence))
         outcome = None

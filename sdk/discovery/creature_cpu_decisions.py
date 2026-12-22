@@ -4,7 +4,7 @@ import itertools
 
 from creature_batch import require
 import creature_cpu_contrasts as contrast
-from creature_cpu_trials import SEEK, ARRIVAL, TURN, STOP, standing, walking
+from creature_cpu_trials import SEEK, ARRIVAL, TURN, STOP, FOLD, standing, walking
 from creature_point_history import equal
 
 COLUMNS = {"observation", "command", "request", "control", "state", "prepared", "warm",
@@ -18,6 +18,8 @@ def repetitions(trial, route, groups, details):
         replicas = [(3, 4)] if route else []
     if trial is STOP:
         replicas = [(4, 6), (5, 7)] if route else []
+    if trial is FOLD:
+        replicas = [(1, 5), (4, 6)] if route else []
     result = []
     def physical(row):
         return {k: v for k, v in row.items() if k not in ("spec_sha256", "cell_id", "arm", "repeat")}
@@ -53,7 +55,7 @@ def validate(trial, route, specs, groups, details):
         require(r["body"] == s["body"] and r["decisions"] == s["decisions"] and r["steps"] == 5*s["decisions"]
                 and r["arm"] == s["arm"] and r["repeat"] is s["repeat"]
                 and r["eligible"] is (not r["failure_codes"]), "CPU role or horizon mismatch")
-        if trial is TURN:
+        if trial in (TURN, FOLD):
             from creature_prepared_cpu_grade import validate_turn
             validate_turn(r, s)
         elif trial in (SEEK, STOP):
@@ -171,6 +173,9 @@ def gait_result(groups, details):
 def resolve(trial, route, specs, details, groups):
     validate(trial, route, specs, groups, details)
     pairs = repetitions(trial, route, groups, details)
+    if trial is FOLD:
+        from creature_cpu_fold_grade import decision
+        return (pairs, *decision(route, details, groups, pairs))
     if trial is STOP:
         from creature_cpu_stopping_grade import decision
         return (pairs, *decision(route, details, groups, pairs))

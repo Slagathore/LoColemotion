@@ -8,6 +8,7 @@ import creature_drive_history as replay
 import creature_drive_permit as gate
 import creature_inverted_gather as gather
 import creature_compressed_gather as compression
+import creature_rocking_drive as rocking
 
 # List the expected clock and attempt identities independently of the production map.
 ROLES = (
@@ -23,11 +24,15 @@ ROLES = (
     ("sdk2-cpu-stopping-v1", False, 72),
     ("sdk2-drive-compression-route-v1", True, 27),
     ("sdk2-drive-compression-v1", False, 104),
+    ("sdk2-cpu-fold-route-v1", True, 14),
+    ("sdk2-cpu-fold-v1", False, 60),
+    ("sdk2-drive-rocking-route-v1", True, 41),
+    ("sdk2-drive-rocking-v1", False, 128),
 )
 
 
 def width(name):
-    return 4 if any(k in name for k in ("gather", "prepared", "compression")) else 2
+    return 4 if any(k in name for k in ("gather", "prepared", "compression", "fold", "rocking")) else 2
 
 
 def specimen(role):
@@ -45,13 +50,13 @@ class ReplayRoles(unittest.TestCase):
         self.assertEqual({k: (r, n) for k, r, n in ROLES}, replay.SPLIT_ROLES)
         for k, r, _ in ROLES:
             expected = {"arrival": cpu.ARRIVAL, "seek": cpu.SEEK, "gather": gather, "prepared": cpu.TURN,
-                        "stopping": cpu.STOP, "compression": compression}
+                        "stopping": cpu.STOP, "compression": compression, "fold": cpu.FOLD, "rocking": rocking}
             self.assertIs(gate.select(k), expected[k.split("-")[2]])
             self.assertEqual(r, "-route-" in k)
 
     def test_full_plan_order(self):
-        owners = (cpu.ARRIVAL, cpu.SEEK, gather, cpu.TURN, cpu.STOP, compression)
-        for study, start in zip(owners, range(0, 12, 2), strict=True):
+        owners = (cpu.ARRIVAL, cpu.SEEK, gather, cpu.TURN, cpu.STOP, compression, cpu.FOLD, rocking)
+        for study, start in zip(owners, range(0, len(ROLES), 2), strict=True):
             pair = ROLES[start:start+2]
             plan = dict(route=pair[0][0], id=pair[1][0], route_worlds=pair[0][2], worlds=pair[1][2],
                         reader_parts=width(pair[0][0]))

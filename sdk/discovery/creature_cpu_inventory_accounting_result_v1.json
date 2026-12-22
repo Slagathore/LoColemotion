@@ -1,0 +1,585 @@
+{
+  "schema_version": "locolemotion_creature_cpu_inventory_accounting_result_v1",
+  "date": "2026-12-22",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "mujoco_cpu",
+    "authority_mode": "archive_only",
+    "question_class": "development"
+  },
+  "source_commit": "ac50fff27b5528e47206ec7d37ca3d6d7a7c7114",
+  "component": {
+    "path": "sdk/discovery/creature_comparison_component_v16.json",
+    "sha256": "92da160b20f89039339157ecfeae76979fb548516d667965b28823f2d57e0cf8",
+    "byte_length": 447614
+  },
+  "retained_in": "SporeSpore_Evidence",
+  "step": "swing",
+  "question": "For the four registered CPU roles, how much observed time is inside the safety suites, the worker, the reader, the independent check and other stages that include the episode inventories? Which costs warrant a measured comparison?",
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "training_data_authority": false,
+  "physical_acceptance_authority": false,
+  "release_authority": false,
+  "challenge_execution_authority": false,
+  "automatic_adoption": false,
+  "model_trained": false,
+  "equivalence_authority": false,
+  "all_attempts_retained": true,
+  "design": {
+    "schema_version": "locolemotion_cpu_inventory_accounting_design_v3",
+    "ledger_scope": {
+      "subsystem": "discovery",
+      "engine_scope": "mujoco_cpu",
+      "authority_mode": "archive_only",
+      "question_class": "development"
+    },
+    "step": "swing",
+    "why": "The pilot took far more time to check than to simulate. Controller changes alone do not address time spent verifying or reading immutable evidence. Bound the opportunity before attempting any new storage implementation.",
+    "alternatives": [
+      "Optimize the inner simulated control or solve routine.",
+      "Check elapsed time around repeated inventory and supervision stages separately, while keeping exactly the same archived streams and refusals."
+    ],
+    "question": "For the four registered CPU roles, how much observed time is inside the safety suites, the worker, the reader, the independent check and other stages that include the episode inventories? Which costs warrant a measured comparison?",
+    "comparison": "Decompose owner time and the independent verifier by role. Use the recorded before and after reader boundaries, the recorded finalization order and high-resolution file creation times from the same archived directories to estimate the additional tail outside the reported owner interval. Report the first pilot as already exposed. Never infer the duration of a single inventory from a mixed gap.",
+    "split": "The stopping and compressed-gather routes and their own main arms on this one revision. No repeated or new owner. Preserve refusals, omissions and the pilot versus full distinction. Report vetoes or unavailable windows for each execution. Only complete clean owners with verified receipts yield time estimates. The ongoing time spent on the full stopping run is also visible. No estimates are blinded.",
+    "evaluator": "For an owner with reliable chronological creation times measure declaration through final receipt. The internal monotonic duration less the sum of stage times includes two episode inventory scans and other coordination. An external residual is creation-time duration less that monotonic duration. File creation can follow the start of timing and the system clock can shift. Cross-check order with native and reader stage timestamps. Report the signed residual even where zero or negative, and omit timing priority on unreliable chronology. Treat the all-inventory bucket as an opportunity estimate including adjacent setup, never a measured speedup. Report final independent audit duration separately and count bytes by captured filename. Reader partitions overlap, use only the owner reader envelope.",
+    "controls": "Prove a valid chronology and reject missing stages, repeated rows, wrong revision, altered clocks or digests, inconsistent counts, nonfinite or negative durations, incomplete cleanup and double-counted partitions. Include a nonpositive external residual in the timing diagnostics. Recompute using an independent grouping over the unchanged original receipts. Hash sentinels and full file sizes. The independent primary checker already verified every artifact digest. Also check both summary formats. Reject unexpected fixture types, a bad production job named like a fixture, invalid approved fixture status, wrong depth, missing membership, extra nested failure or incomplete expected ownership. Compare the full schema on all roles, positive and negative lists, repeat packets and counts. Use only field names and completion metadata for this check.",
+    "rule": "Only put a dedicated inventory throughput comparison ahead of further controller work when the combined mixed internal and external residual is at least one fifth of the observed interval including independent checking on both full arms. Otherwise report the largest verified stage per arm and keep both inventory checks plus final capture. No code removal, speedup, timing transfer, operational or product conclusion.",
+    "stop": "Refuse comparisons on absent or unverified owners, drift, contradictory coverage, missing cleanup, unclosed gate, negative monotonic residual beyond clock quantization, or reader disagreement. An unstarted role remains withheld. An inconsistent external timestamp remains a diagnostic with no priority.",
+    "budget": "One 120 second fixture pass then two 240 second archive metadata passes under this new identity. No new owner, caller or physics. Recheck all previous dispositions. No change to any estimate or rule based on observed stage costs.",
+    "parents": [
+      [
+        "sdk2-cpu-stopping-route-v1",
+        "6d36d151f18d5a7eb905ac2127ca7490cb6834b5c6a68c248d0da8954829c14d"
+      ],
+      [
+        "sdk2-cpu-stopping-route-v1-verification-98c66aba2e4d4f6eb68d5a329b737212",
+        "777703f5d5197d6cdcfa9a83efcbd75ea695e66f749fc6600bf67962acf830b5"
+      ],
+      [
+        "sdk2-cpu-inventory-accounting-declaration-verification-34d943df66af48b79abd12879baa8c94",
+        "0cd7372867cb62eff37b128425542d1706533033a937d01c6c7063da9784892a"
+      ],
+      [
+        "sdk2-cpu-inventory-controls-verification-ddd48b80995242e093f1db750098fedb",
+        "5b2cea95ac8cdd5a04ccefb085d643d4bfd81a5c60c171084700e891e00ad278"
+      ],
+      [
+        "sdk2-cpu-inventory-v2-declaration-verification-c8c0604a03f840df94c026c5321046c1",
+        "b4657c589db124641bf2963c5baa3dfa9ed72bf77fa5a45dcb33e5f742be9336"
+      ],
+      [
+        "sdk2-cpu-window-v2-controls-verification-def7377e258044b29e4eb4f72c7a2c30",
+        "7952f27bf8c2ae5e06006bd68b67fde187ece7cab15fc5a3781f40c53081e4e6"
+      ]
+    ],
+    "images": {
+      "exe": "21bb438c0d4a6f1f164b9a646f6ee000340185e5871180aec06db8d3f07c0082",
+      "SPORESPORE_LOCOMOTION_LIBRARY": "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99",
+      "QUADRUPED_TEST_CORE": "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99",
+      "PORTABLE_BATCH_BASELINE_CORE": "5fafe9a27578e4fbd642d7dd83599ff221853b095ab628e54a9c4f1e09d5f977"
+    },
+    "inputs": [
+      "run_creature_drive_delay.py",
+      "run_creature_native.py",
+      "gpu_quadruped_model.py",
+      "check_creature_drive_delay.py",
+      "creature_cpu_stopping_v1.json",
+      "creature_compressed_gather_v1.json",
+      "run_contained_stage_diagnostic_v2.py",
+      "test_contained_stage_owner_v2.py",
+      "run_contact_sequence_native_v2.py"
+    ],
+    "designated": [
+      "sdk2-cpu-stopping-route-v1",
+      "sdk2-cpu-stopping-v1",
+      "sdk2-drive-compression-route-v1",
+      "sdk2-drive-compression-v1"
+    ],
+    "automatic_adoption": false,
+    "equivalence_authority": false,
+    "model_trained": false,
+    "limits": "One host and one revision. Passive timing accounting only. Delivery, independent validation and finite scientific outcomes remain distinct.",
+    "world_build_count": 0,
+    "solver_steps": 0,
+    "training_data_authority": false,
+    "physical_acceptance_authority": false,
+    "release_authority": false,
+    "challenge_execution_authority": false,
+    "source": "ac50fff27b5528e47206ec7d37ca3d6d7a7c7114",
+    "component": "92da160b20f89039339157ecfeae76979fb548516d667965b28823f2d57e0cf8",
+    "earlier_attempts": [
+      [
+        "sdk2-cpu-inventory-accounting-declaration-verification-34d943df66af48b79abd12879baa8c94",
+        "0cd7372867cb62eff37b128425542d1706533033a937d01c6c7063da9784892a",
+        true
+      ],
+      [
+        "sdk2-cpu-inventory-controls-verification-ddd48b80995242e093f1db750098fedb",
+        "5b2cea95ac8cdd5a04ccefb085d643d4bfd81a5c60c171084700e891e00ad278",
+        true
+      ],
+      [
+        "sdk2-cpu-window-observed-verification-f19a1f7ba52a46088c5a7511bca28108",
+        "0b99ad9eec4eb6481fa6601133e7998ec8242e7fadb2adf32d076f7892659243",
+        false
+      ],
+      [
+        "sdk2-cpu-inventory-v2-declaration-verification-c8c0604a03f840df94c026c5321046c1",
+        "b4657c589db124641bf2963c5baa3dfa9ed72bf77fa5a45dcb33e5f742be9336",
+        true
+      ],
+      [
+        "sdk2-cpu-window-v2-controls-verification-def7377e258044b29e4eb4f72c7a2c30",
+        "7952f27bf8c2ae5e06006bd68b67fde187ece7cab15fc5a3781f40c53081e4e6",
+        true
+      ],
+      [
+        "sdk2-cpu-window-v2-observed-verification-f76da6b567c4483ea917e16dc6d4755a",
+        "1f7bdf7f0a1dfabb67a97ccd0c6b8316215ea933726c8a8f91706186c5d0ced4",
+        false
+      ]
+    ],
+    "preflight_stderr": {
+      "byte_length": 174,
+      "path": "stderr.log",
+      "sha256": "cc5812fe250dba7867e7bf3603a3da0f42afc997c26020077f3782440d4a8070"
+    },
+    "resolution": "The first observation refused before producing time accounting. Its all-depth cleanup lookup combined real owner jobs and the intentional nested negative controls. Keep the original 37 tests, decline that ungraded attempt, and bind the actual stage names, the precise fixture classes and expected rejected modes before comparing any times. Keep both input reader formats, costs, vetoes and thresholds unchanged. The second observation required omitted lists on compression based on a compact display. Reinspection of the proven complete stdout files shows both lists on both owners. Retain that refusal and require exact lists on all four without changing the timing definitions, cutoff or vetoes.",
+    "formats": "Bind both owner formats using the independent summary and per-episode claims, completions and reader entries. Require both full verifier receipts to enumerate the exact sorted names of claims and completions, with equal claim and report paths and no extras. Check both repeat pair counts against the bound report, by list on stopping and by count on compression. Do not use the console projection or assume a field is absent because of that projection. Require full equality with the exact direct-child cleanup set of all completed production stages, expanding reader parts and route serial comparison. Every direct-child cleanup must pass the original exact owner conditions. Nested cleanup files under lifecycle-artifacts (14), search-artifacts (24), and for stopping only panel-containment-artifacts (1) remain hashed and counted separately including errors. The two deliberate lifecycle exceptions per owner are membership-error and uncertain-exit. They must fail as declared, with stable handles, exact membership and no PID reopening. No other failure or unknown class is allowed. Explicitly compare exact rejection paths.",
+    "preflight2_stderr": {
+      "byte_length": 175,
+      "path": "stderr.log",
+      "sha256": "59c5b871e561186753970a6f467d8c1915dc8b4cfaa3749abfdcfff1c8fb324f"
+    },
+    "sources": [
+      {
+        "path": "sdk/discovery/run_creature_drive_delay.py",
+        "sha256": "a438f14f9bfd55ab5fc4887ce8dbc0b339879f052cd69ce69aeb2e8367fa3333",
+        "byte_length": 13226
+      },
+      {
+        "path": "sdk/discovery/run_creature_native.py",
+        "sha256": "6fc69b6d831f34685a89c6872c8c53985fd07df97270ef8ff5b61568c5772dce",
+        "byte_length": 17146
+      },
+      {
+        "path": "sdk/discovery/gpu_quadruped_model.py",
+        "sha256": "49ce9a6f9d22aa8e7ed655c53362e84144a249492131a5a74196b118375629d9",
+        "byte_length": 6323
+      },
+      {
+        "path": "sdk/discovery/check_creature_drive_delay.py",
+        "sha256": "0ec0c33fde8fe4ebce9174f52e72bcf1c58ed079775d52ea7ca6919b1359542f",
+        "byte_length": 14207
+      },
+      {
+        "path": "sdk/discovery/creature_cpu_stopping_v1.json",
+        "sha256": "89d467602332e85250042870a5dac2ff1dd94ebbd4592dbe641d6d877b2e58d8",
+        "byte_length": 439297
+      },
+      {
+        "path": "sdk/discovery/creature_compressed_gather_v1.json",
+        "sha256": "436114f862b02957dd43a4d07d2f6043f3c3a98929e5fa4a4a5ef83233638185",
+        "byte_length": 450430
+      },
+      {
+        "path": "sdk/discovery/run_contained_stage_diagnostic_v2.py",
+        "sha256": "e78325c3cd916d6da7ead812d65e66ac6d455d5b79f01591a21518e7eecf2dfe",
+        "byte_length": 9252
+      },
+      {
+        "path": "sdk/discovery/test_contained_stage_owner_v2.py",
+        "sha256": "4e2d55e85f9414610b48931b4e5fdb60bda2f3a588ec820476fba69e5c1e9d41",
+        "byte_length": 10528
+      },
+      {
+        "path": "sdk/discovery/run_contact_sequence_native_v2.py",
+        "sha256": "d7ea038ebf5031cfbe107b78d856f9ff8903dde73be2c074f23625c0e1cd0ad6",
+        "byte_length": 12151
+      }
+    ]
+  },
+  "retained": [
+    {
+      "archive_relative_path": "sdk2-cpu-inventory-accounting-declaration-verification-34d943df66af48b79abd12879baa8c94",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "0cd7372867cb62eff37b128425542d1706533033a937d01c6c7063da9784892a",
+        "byte_length": 1230
+      },
+      "ok": true,
+      "exit_code": 0,
+      "input_count": 2,
+      "retained_files": 4,
+      "wall_s": 1.2533258000039496,
+      "stdout": {
+        "byte_length": 6499,
+        "path": "stdout.log",
+        "sha256": "adbd1ca41d108fa6278c961f522831cea46f67280810f1ebdb2bd93bd820ba77"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invocation": {
+        "byte_length": 8184,
+        "path": "invocation.json",
+        "sha256": "be7bb6a672fda7f45e753fe1b21fdb960a65a5497142ae4b5b8d934890cd4b5c"
+      },
+      "source_commit": "ac50fff27b5528e47206ec7d37ca3d6d7a7c7114"
+    },
+    {
+      "archive_relative_path": "sdk2-cpu-inventory-controls-verification-ddd48b80995242e093f1db750098fedb",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "5b2cea95ac8cdd5a04ccefb085d643d4bfd81a5c60c171084700e891e00ad278",
+        "byte_length": 1393
+      },
+      "ok": true,
+      "exit_code": 0,
+      "input_count": 3,
+      "retained_files": 4,
+      "wall_s": 0.6332895000232384,
+      "stdout": {
+        "byte_length": 318,
+        "path": "stdout.log",
+        "sha256": "e7059e983b41e89ff1d8621048878b22361a7732ea9d73cb7622c2e89b15648f"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invocation": {
+        "byte_length": 11248,
+        "path": "invocation.json",
+        "sha256": "6f9cfc30e413e4d0845641bbd07ce003a8c25c50ca6beb95e8dc997df899abbf"
+      },
+      "source_commit": "ac50fff27b5528e47206ec7d37ca3d6d7a7c7114"
+    },
+    {
+      "archive_relative_path": "sdk2-cpu-window-observed-verification-f19a1f7ba52a46088c5a7511bca28108",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "0b99ad9eec4eb6481fa6601133e7998ec8242e7fadb2adf32d076f7892659243",
+        "byte_length": 2288
+      },
+      "ok": false,
+      "exit_code": 1,
+      "input_count": 10,
+      "retained_files": 4,
+      "wall_s": 0.803379799996037,
+      "stdout": {
+        "byte_length": 0,
+        "path": "stdout.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "byte_length": 174,
+        "path": "stderr.log",
+        "sha256": "cc5812fe250dba7867e7bf3603a3da0f42afc997c26020077f3782440d4a8070"
+      },
+      "invocation": {
+        "byte_length": 12062,
+        "path": "invocation.json",
+        "sha256": "784e6e7dd0c6526ad6f54810d4b2b3630214c390c72c948a0bb04da67cb5599f"
+      },
+      "source_commit": "ac50fff27b5528e47206ec7d37ca3d6d7a7c7114",
+      "disposition": "An intentional nested cleanup refusal invalidated the initial all-success inventory assumption."
+    },
+    {
+      "archive_relative_path": "sdk2-cpu-inventory-v2-declaration-verification-c8c0604a03f840df94c026c5321046c1",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "b4657c589db124641bf2963c5baa3dfa9ed72bf77fa5a45dcb33e5f742be9336",
+        "byte_length": 1543
+      },
+      "ok": true,
+      "exit_code": 0,
+      "input_count": 4,
+      "retained_files": 4,
+      "wall_s": 1.3723212000040803,
+      "stdout": {
+        "byte_length": 9622,
+        "path": "stdout.log",
+        "sha256": "a869b7d44dd5163703f3324a2b106cc9b13b9578a72aa55ee5d637228cfb4a70"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invocation": {
+        "byte_length": 11971,
+        "path": "invocation.json",
+        "sha256": "8ca695612bec8a3900dc557e7dfac72bba88787c053386b6758ecc0b44e51ff5"
+      },
+      "source_commit": "ac50fff27b5528e47206ec7d37ca3d6d7a7c7114"
+    },
+    {
+      "archive_relative_path": "sdk2-cpu-window-v2-controls-verification-def7377e258044b29e4eb4f72c7a2c30",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "7952f27bf8c2ae5e06006bd68b67fde187ece7cab15fc5a3781f40c53081e4e6",
+        "byte_length": 1697
+      },
+      "ok": true,
+      "exit_code": 0,
+      "input_count": 5,
+      "retained_files": 4,
+      "wall_s": 0.4893265999853611,
+      "stdout": {
+        "byte_length": 387,
+        "path": "stdout.log",
+        "sha256": "865349257e44ea81d4c49eca9a3d912510450f4d1d0935b76f5468ba94e6dbe3"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invocation": {
+        "byte_length": 17080,
+        "path": "invocation.json",
+        "sha256": "034eb8fba16a8adcd253dbe636c782f126992bf4af264ef8f7263cda6fc85726"
+      },
+      "source_commit": "ac50fff27b5528e47206ec7d37ca3d6d7a7c7114"
+    },
+    {
+      "archive_relative_path": "sdk2-cpu-window-v2-observed-verification-f76da6b567c4483ea917e16dc6d4755a",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "1f7bdf7f0a1dfabb67a97ccd0c6b8316215ea933726c8a8f91706186c5d0ced4",
+        "byte_length": 2593
+      },
+      "ok": false,
+      "exit_code": 1,
+      "input_count": 12,
+      "retained_files": 4,
+      "wall_s": 1.8543590999906883,
+      "stdout": {
+        "byte_length": 0,
+        "path": "stdout.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "byte_length": 175,
+        "path": "stderr.log",
+        "sha256": "59c5b871e561186753970a6f467d8c1915dc8b4cfaa3749abfdcfff1c8fb324f"
+      },
+      "invocation": {
+        "byte_length": 16408,
+        "path": "invocation.json",
+        "sha256": "5b41801ab774397658396747abc569fe2c3da13328b9376cc290173bd2b7a263"
+      },
+      "source_commit": "ac50fff27b5528e47206ec7d37ca3d6d7a7c7114",
+      "disposition": "The expected shape of the claim arrays came from a projected display. The complete archives retain the arrays."
+    },
+    {
+      "archive_relative_path": "sdk2-cpu-inventory-v3-declaration-verification-f73c1c914a2a41f688d1a2e2d494b071",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "99329f85ba940cb5a557e5cf5e7f86c2d95ffcc430bf1581cf80ee4ef5852da0",
+        "byte_length": 1848
+      },
+      "ok": true,
+      "exit_code": 0,
+      "input_count": 6,
+      "retained_files": 4,
+      "wall_s": 1.3587464999873191,
+      "stdout": {
+        "byte_length": 11205,
+        "path": "stdout.log",
+        "sha256": "771bf5a29e252fe01c1387a7d2b76356dc5a437e7e2f222a0fcf505436337bc7"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invocation": {
+        "byte_length": 14060,
+        "path": "invocation.json",
+        "sha256": "c64bd5b50c4b74647b0cbaed9658e390fa039d15e7d04d05d111079d48603414"
+      },
+      "source_commit": "ac50fff27b5528e47206ec7d37ca3d6d7a7c7114"
+    },
+    {
+      "archive_relative_path": "sdk2-cpu-window-v3-controls-verification-19ebabe2dcb54b12b0e72aeea020597b",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "26c45063d099f8de3045aaa1cc4e75b60d94f01cae1beba4e704a4262e3b6b3a",
+        "byte_length": 2001
+      },
+      "ok": true,
+      "exit_code": 0,
+      "input_count": 7,
+      "retained_files": 4,
+      "wall_s": 0.5100962999858893,
+      "stdout": {
+        "byte_length": 387,
+        "path": "stdout.log",
+        "sha256": "65e038df6678d7cb2b57e0d8e69f65132b1c8ac715625ade657319f5062dbf11"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invocation": {
+        "byte_length": 17874,
+        "path": "invocation.json",
+        "sha256": "5b697ebd28aec4b3fc4653083da073a9a5258430e11cbe37c76a08da0b08d180"
+      },
+      "source_commit": "ac50fff27b5528e47206ec7d37ca3d6d7a7c7114"
+    },
+    {
+      "archive_relative_path": "sdk2-cpu-window-v3-observed-verification-47b4a09e43224063936229d655a74b7d",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "af6b65d5ca5841c3c9dad244b17f1006a83bf4cf44a0e83bcfe4bd687c5762d1",
+        "byte_length": 2897
+      },
+      "ok": true,
+      "exit_code": 0,
+      "input_count": 14,
+      "retained_files": 4,
+      "wall_s": 2.749663299997337,
+      "stdout": {
+        "byte_length": 46535,
+        "path": "stdout.log",
+        "sha256": "01facbe474a7df335ff9c89294c3a461494ba0338db039af0fe6f4cbc045958e"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invocation": {
+        "byte_length": 17202,
+        "path": "invocation.json",
+        "sha256": "731bee82d2de137ed8dda225f2ad0397f60d41c55ac4a4b06ef21aa36fee4154"
+      },
+      "source_commit": "ac50fff27b5528e47206ec7d37ca3d6d7a7c7114"
+    },
+    {
+      "archive_relative_path": "sdk2-cpu-window-v3-reconstruction-verification-1a99e30c2fe943a7b8216e32bd33f0a3",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "bd098b0933d785eb9c4c9d1e3a5d713b75d82ebdf4a0cd5b0ca7619e943f9d87",
+        "byte_length": 3047
+      },
+      "ok": true,
+      "exit_code": 0,
+      "input_count": 15,
+      "retained_files": 4,
+      "wall_s": 2.5373415000212844,
+      "stdout": {
+        "byte_length": 46540,
+        "path": "stdout.log",
+        "sha256": "c9d7222447daa42d1f80897c08f0c9322b76504d694bd866b77f9aca4989c6d7"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invocation": {
+        "byte_length": 17869,
+        "path": "invocation.json",
+        "sha256": "5ea0913509f56729142fbcade5c04b71c7007eeccc6a8545db0f1a96fc6e0dbc"
+      },
+      "source_commit": "ac50fff27b5528e47206ec7d37ca3d6d7a7c7114"
+    }
+  ],
+  "status": "small_unallocated_share_no_inventory_trial",
+  "summary": {
+    "checks": 37,
+    "extra": {
+      "clean": 4,
+      "denied": 10,
+      "format_valid": 4,
+      "format_denied": 28
+    },
+    "owners": {
+      "sdk2-drive-compression-v1": {
+        "sections": {
+          "safety": 215.3179999999702,
+          "probe": 5.0939999999827705,
+          "native": 335.18799999999464,
+          "replay": 150.5,
+          "independent": 57.461154100019485
+        },
+        "opportunity": 30.446181900052466,
+        "owner_observed": 736.5461819000001,
+        "supervision": 24.103000000061,
+        "external": 6.34318189999135,
+        "full": 794.0073360000196,
+        "clock_order": true,
+        "share": 0.03834496297405962,
+        "priority": false,
+        "most": "native"
+      },
+      "sdk2-drive-compression-route-v1": {
+        "sections": {
+          "safety": 230.04799999995157,
+          "probe": 5.5,
+          "native": 67.25,
+          "replay": 134.03200000000652,
+          "independent": 22.18929730000673
+        },
+        "opportunity": 19.387109300041914,
+        "owner_observed": 456.2171093,
+        "supervision": 12.52900000003865,
+        "external": 6.858109300003264,
+        "full": 478.40640660000673,
+        "clock_order": true,
+        "share": 0.04052435133096238,
+        "priority": false,
+        "most": "safety"
+      },
+      "sdk2-cpu-stopping-v1": {
+        "sections": {
+          "safety": 260.0459999999439,
+          "probe": 4.0,
+          "native": 418.14100000000326,
+          "replay": 564.4379999999946,
+          "independent": 317.337689100008
+        },
+        "opportunity": 40.744353300058265,
+        "owner_observed": 1287.3693533,
+        "supervision": 25.281000000075437,
+        "external": 15.463353299982828,
+        "full": 1604.707042400008,
+        "clock_order": true,
+        "share": 0.025390524390745368,
+        "priority": false,
+        "most": "replay"
+      },
+      "sdk2-cpu-stopping-route-v1": {
+        "sections": {
+          "safety": 261.65500000008615,
+          "probe": 4.187000000005355,
+          "native": 8.469000000011874,
+          "replay": 23.655999999988126,
+          "independent": 6.7464048999827355
+        },
+        "opportunity": 16.24728349990852,
+        "owner_observed": 314.2142835,
+        "supervision": 10.642999999894528,
+        "external": 5.604283500013992,
+        "full": 320.96068839998276,
+        "clock_order": true,
+        "share": 0.050620789670232376,
+        "priority": false,
+        "most": "safety"
+      }
+    },
+    "inventory_priority": false
+  },
+  "interpretation": "The measured remainder includes supervision, launch and other work beyond inventory. Even assigning that entire remainder to inventory would leave both main runs below the planning threshold. Safety checks dominate both pilots. Replay is the largest section for stopping and native work for the push. External and internal clocks have different scope. No measured saving.",
+  "next_gate": "Profile complete replay and native stages separately. Retain the inventory, job and cleanup checks."
+}

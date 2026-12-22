@@ -24,7 +24,7 @@ class Panel:
 
     @property
     def version(self):
-        return "v1" if self.selector in ("cpu_prepared_release", "cpu_stopping") else "v2"
+        return "v1" if self.selector in ("cpu_prepared_release", "cpu_stopping", "cpu_fold") else "v2"
 
     @property
     def PLAN(self):
@@ -36,7 +36,10 @@ class Panel:
 
     def source_roles(self, route):
         require(type(route) is bool and digest(self.DESIGN) == self.expected)
-        if self is TURN:
+        if self is FOLD:
+            from creature_cpu_fold_readback import roles
+            rows = roles(route)
+        elif self is TURN:
             from creature_prepared_cpu_readback import roles
             rows = roles(route)
         elif self is STOP:
@@ -54,6 +57,9 @@ class Panel:
         return rebuild(folder, self, route, report)
 
 
+FOLD = Panel("cpu_fold", "3524912871c2fc93b2cddaae9d777150decfdb912c7e830d95ab4c12aac1d335", (14, 60), (74, 1440),
+             ("40f62481887a933a92676c83d1a5d6b7ae2818f884e2b2d84b7e0e913da3e1a6",
+              "b350ef78da98309db7fba0f6b25bf6b3022ec449ddc8132cb31b39f200765ebd"))
 STOP = Panel("cpu_stopping", "6ed8c40d1050b0785899bbb1ef46979ad622263d976aeb886403eea541baf875",
              (16, 72), (106, 1440), ("528776ceb6f9959b05867a9ecbfefeff632ec12d4580813b3adce192c8135706",
                                      "4c380b209b62a5f28bd1dda8852273c4483ef706ab7ed3c32d2f7e951df36574"))
@@ -129,7 +135,10 @@ def start(path, role):
         speed = role["sign"] * (-.25 if role["inward"] else .25)
         rot = [math.sin(a/2), 0., 0., math.cos(a/2)]
         angles = [0.]*8
-        if role["trial"] == "prepared_release":
+        if role["trial"] == "fold":
+            from creature_cpu_fold_readback import columns
+            angles = columns(role)
+        elif role["trial"] == "prepared_release":
             hip = 2 if role["sign"] > 0 else 0
             angles[hip], angles[hip+4] = 1.44, -1.44
         else:

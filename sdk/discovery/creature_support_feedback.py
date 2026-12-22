@@ -36,6 +36,11 @@ def request_offsets(descriptor, state, settings):
     The opposing polarities test that hypothesis. Project the lever derivative
     into world height for each hinge, before the usual cap and slew resolver.
     """
+    return correction(descriptor, *public_inputs(descriptor, state), settings)
+
+
+def public_inputs(descriptor, state):
+    """Validate all support inputs, including those a clock-only proposal ignores."""
     wave.validate_descriptor(descriptor)
     tick = state["semantic_step"]
     require(type(tick) is int and tick >= 0, "Unexpected support clock")
@@ -55,7 +60,8 @@ def request_offsets(descriptor, state, settings):
         require(type(contact) is bool and row["bears_support"] is contact
                 and row["contact_site_id"] == name + "_foot", "Invalid support contact")
         contacts.append(contact)
-    return correction(descriptor, tick, angles, (x, y, z, w), (wx, wz), contacts, settings)
+    require(abs(x*x + y*y + z*z + w*w - 1.) <= 2.e-5, "Invalid public rotation")
+    return tick, angles, (x, y, z, w), (wx, wz), contacts
 
 
 def correction(descriptor, tick, angles, orientation, rate, contacts, settings):
@@ -95,10 +101,16 @@ def correction(descriptor, tick, angles, orientation, rate, contacts, settings):
 
 def propose(core, packet, value):
     settings = verify(value)
+    return checked_response(core, packet, value, settings, request_offsets, KIND, PROVIDER, VERSION,
+                            "untrained development support feedback within declared command scope")
+
+
+def checked_response(core, packet, value, settings, action, kind, provider, version, diagnostic):
+    """Bind the selected action to this provider and the original walking envelope."""
     sha = lambda v: core.canonicalize_json(v)["sha256"]
-    model = dict(kind=KIND, candidate=value, trained=False)
-    require(packet["provider_id"] == packet["provider_memory"]["provider_id"] == PROVIDER
-            and packet["expected_provider_version"] == VERSION and packet["expected_model_id"] == value["id"]
+    model = dict(kind=kind, candidate=value, trained=False)
+    require(packet["provider_id"] == packet["provider_memory"]["provider_id"] == provider
+            and packet["expected_provider_version"] == version and packet["expected_model_id"] == value["id"]
             and packet["expected_model_sha256"] == sha(model)
             and packet["expected_training_corpus_id"] == "untrained_no_training_corpus"
             and packet["expected_training_corpus_sha256"] == sha(wave.base.EMPTY_CORPUS),
@@ -116,7 +128,7 @@ def propose(core, packet, value):
     require([v["actuator_id"] for v in rows] == wave.MOTORS == [v["actuator_id"] for v in limits]
             and all(v["maximum_absolute_correction_rad_s"] == .25
                     and v["maximum_slew_per_step_rad_s"] == .02 for v in limits), "Support envelope")
-    offsets = request_offsets(packet["descriptor"], state, settings)
+    offsets = action(packet["descriptor"], state, settings)
     memory = copy.deepcopy(packet["provider_memory"])
     memory["sequence"] += 1
     return dict(
@@ -126,39 +138,43 @@ def propose(core, packet, value):
         ordered_corrections=[dict(actuator_id=k, canonical_velocity_delta_rad_s=v)
                              for k, v in zip(wave.MOTORS, offsets, strict=True)],
         provenance=dict(
-            provider_id=PROVIDER, provider_version=VERSION, model_id=packet["expected_model_id"],
+            provider_id=provider, provider_version=version, model_id=packet["expected_model_id"],
             model_sha256=packet["expected_model_sha256"], training_corpus_id=packet["expected_training_corpus_id"],
             training_corpus_sha256=packet["expected_training_corpus_sha256"], seed=packet["seed"],
             engine_specific_logic_used=False, direct_world_access_used=False, weights_mutated=False,
             physical_acceptance_authority=False,
         ),
         candidate_experience=None, physical_acceptance_authority=False,
-        diagnostics=["untrained development support feedback within declared command scope"],
+        diagnostics=[diagnostic],
     )
 
 
 class Cell(wave.GaitCell):
+    FIELD, KIND, PROVIDER, VERSION = "support", KIND, PROVIDER, VERSION
+    check_profile = staticmethod(verify)
+    respond = staticmethod(propose)
+
     def __init__(self, core, declaration, *, seed, phase_mode="clocked"):
         value = declaration["profile"]
-        self.feedback = "support" in value
+        self.feedback = self.FIELD in value
         if self.feedback:
-            verify(value)
-            declaration = dict(declaration, profile={k: v for k, v in value.items() if k not in ("support", "index")})
+            self.check_profile(value)
+            declaration = dict(declaration, profile={k: v for k, v in value.items() if k not in (self.FIELD, "index")})
         super().__init__(core, declaration, seed=seed, phase_mode=phase_mode)
         if self.feedback:
             self.candidate = copy.deepcopy(value)
-            self.contract["provider"]["kind"] = KIND
-            self.provider_memory["provider_id"] = PROVIDER
+            self.contract["provider"]["kind"] = self.KIND
+            self.provider_memory["provider_id"] = self.PROVIDER
 
     def proposal_input(self, core, request, baseline):
         packet = super().proposal_input(core, request, baseline)
         if self.feedback:
-            packet.update(provider_id=PROVIDER, expected_provider_version=VERSION)
+            packet.update(provider_id=self.PROVIDER, expected_provider_version=self.VERSION)
         return packet
 
     def proposal_output(self, core, packet):
         if self.feedback:
-            return propose(core, packet, self.candidate)
+            return self.respond(core, packet, self.candidate)
         return super().proposal_output(core, packet)
 
 

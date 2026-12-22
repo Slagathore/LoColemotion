@@ -1,0 +1,682 @@
+{
+  "schema_version": "locolemotion_creature_motor_headroom_result_v1",
+  "date": "2026-12-22",
+  "ledger_scope": {
+    "authority_mode": "archive_only",
+    "engine_scope": "mujoco_warp",
+    "question_class": "development",
+    "subsystem": "discovery"
+  },
+  "source_commit": "ac50fff27b5528e47206ec7d37ca3d6d7a7c7114",
+  "component": {
+    "path": "sdk/discovery/creature_comparison_component_v16.json",
+    "sha256": "92da160b20f89039339157ecfeae76979fb548516d667965b28823f2d57e0cf8",
+    "byte_length": 447614
+  },
+  "retained_in": "SporeSpore_Evidence",
+  "step": "swing",
+  "question": "At the recorded velocities, can any allowed instantaneous correction change actuator torque or its sign during early support and the final 100 ms before failure?",
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "training_data_authority": false,
+  "physical_acceptance_authority": false,
+  "release_authority": false,
+  "challenge_execution_authority": false,
+  "automatic_adoption": false,
+  "model_trained": false,
+  "equivalence_authority": false,
+  "all_attempts_retained": true,
+  "design": {
+    "automatic_adoption": false,
+    "budget": "Read the four compact inputs twice, one process per method with 1200 seconds each. No simulation or training. 414720 actuator samples across both windows per method, no caching of physical controls.",
+    "comparison": "For each retained control, each motor and each pre-solve velocity in solves 1 to 300 and the last 60 ending at first tilt, compare the two clipped commands for plus and minus .25 rad per second around the recorded baseline. Ignore slew only in this outer relaxation. Under a velocity servo with recorded gain and force caps count where both endpoints are at the same force cap, where opposite signs are available, and sum the torque interval width as a fraction of the full cap range. Also count sign reversals of actual motor rate against issued target. Report per body and all motors, not only the left rear hip. Use actual force as a validity check, not a score.",
+    "component": "92da160b20f89039339157ecfeae76979fb548516d667965b28823f2d57e0cf8",
+    "controls": "Require monotone endpoints, nominal zero, force saturation on both signs, speed clipping, sign change, opposed motion, exact boundary, nonfinite and malformed inputs, bad gain or caps, mismatched recorded force, crossed identity and horizon refusal. Check all 144 controls, reread source with a second implementation.",
+    "evaluator": "Compute velocity gain times target minus velocity clipped to the original force bounds. Use the original single precision target, force limit and gain encodings for the reference, error at most 2^-18 times the maximum absolute cap plus 1e-6 N m. Require primary and reader agreement on all integer counts. Require normalized width agreement within 1e-11 per motor and window. An exact cap counts as pinned. A zero endpoint does not reverse sign. Raw failed controls stay failed.",
+    "ledger_scope": {
+      "authority_mode": "archive_only",
+      "engine_scope": "mujoco_warp",
+      "question_class": "development",
+      "subsystem": "discovery"
+    },
+    "limits": "A frozen-state outer range ignoring slew is neither available feedback nor a trajectory bound or evidence of support force. It is an upper estimate of immediate torque room at an observed state. No gain, cross-engine claim, adoption, holdout access or gate change.",
+    "physical_acceptance_authority": false,
+    "preflight": "The shell rejected the original declaration invocation before process creation. No archive or observation was created. This declaration uses a direct data-only write with its own identity and digest.",
+    "question": "At the recorded velocities, can any allowed instantaneous correction change actuator torque or its sign during early support and the final 100 ms before failure?",
+    "release_authority": false,
+    "rule": "If in all four body by sign cohorts the rear left hip is pinned for more than half of the final 60 solves across controls, prefer a combined preventive whole-stroke approach from the start over emergency hip intervention. If either body lacks any motor with torque room in the early window, prioritize a separate morphology intervention. Otherwise test a sustained combined strategy covering both axes. This guides the next comparison only.",
+    "schema_version": "locolemotion_creature_motor_headroom_design_v1",
+    "solver_steps": 0,
+    "source": "ac50fff27b5528e47206ec7d37ca3d6d7a7c7114",
+    "split": "All 144 matched controls in the four exposed compact blocks of the second support sweep. Exclude all proposals from the diagnostic. Use both signs, each body, both copies of 27, the absent provider and clock. No holdouts or new world.",
+    "step": "swing",
+    "stop": "Missing bindings, vetoes, horizon, malformed input, time, force disagreement or independent mismatch ends the diagnosis and bars interpretation. Keep all attempts. No native authorization.",
+    "training_data_authority": false,
+    "why": "The corner sweep failed tilt first on 1008 starts. All starts have early lateral tilt and the later axis differs by body. Compare controller leverage against velocity servo saturation before choosing a whole stroke or changing the question to body design.",
+    "world_build_count": 0
+  },
+  "retained": [
+    {
+      "archive_relative_path": "sdk2-support-motor-interval-design-b1f3652bf5374401be7aa50d89c802b0",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "ce1ccaa9bca553824dc431ab86d1008b6b0718f5cf158d14ee9cdf7ca1255377",
+        "byte_length": 1270
+      },
+      "ok": true,
+      "exit_code": 0,
+      "input_count": 2,
+      "retained_files": 4,
+      "wall_s": 0.5230795000097714,
+      "stdout": {
+        "byte_length": 4162,
+        "path": "stdout.log",
+        "sha256": "1a3a5e5799ebb5a0f6968579d6e684c269fd5db7f2b95b4eb9fda224a98bd492"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invocation": {
+        "byte_length": 5057,
+        "path": "invocation.json",
+        "sha256": "832059b93f5c62d5c06e990bda7e313f75fccab491794496c6ad5a8e58535327"
+      },
+      "source_commit": "ac50fff27b5528e47206ec7d37ca3d6d7a7c7114"
+    },
+    {
+      "archive_relative_path": "sdk2-support-headroom-tests-verification-19a55f26d0c440158058e7c38a19abfa",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "365267f772e539fe3ac0c3f480ce059561aaa7cfb536bc90714112d7eb14b5f0",
+        "byte_length": 2946
+      },
+      "ok": true,
+      "exit_code": 0,
+      "input_count": 12,
+      "retained_files": 4,
+      "wall_s": 0.7349213999987114,
+      "stdout": {
+        "byte_length": 290,
+        "path": "stdout.log",
+        "sha256": "fee2ef354e7c451e9ecb633868d21d811d22514ac1762796e9e231e579d21683"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invocation": {
+        "byte_length": 10027,
+        "path": "invocation.json",
+        "sha256": "51dbf1cb8242e232d90fdd868191294ab348e2e959cd861d6c85f1b781d845c0"
+      },
+      "source_commit": "ac50fff27b5528e47206ec7d37ca3d6d7a7c7114"
+    },
+    {
+      "archive_relative_path": "sdk2-support-headroom-primary-verification-50443f19c3114613ab4c5a78e11573dd",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "690b11a1b99b0511150eea16df2854a66e4ac88b50fd7a9b9758e42c28701ef1",
+        "byte_length": 3097
+      },
+      "ok": true,
+      "exit_code": 0,
+      "input_count": 13,
+      "retained_files": 4,
+      "wall_s": 6.023406599997543,
+      "stdout": {
+        "byte_length": 149275,
+        "path": "stdout.log",
+        "sha256": "e74b99f659dedc82d918d412d598d16eb6442460e550325908b48e069d51becf"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invocation": {
+        "byte_length": 11959,
+        "path": "invocation.json",
+        "sha256": "b9fda87e9adc0ef04c9a9fcaeb29f1ec34c3e298769d710a0ee2987be747c4fa"
+      },
+      "source_commit": "ac50fff27b5528e47206ec7d37ca3d6d7a7c7114"
+    },
+    {
+      "archive_relative_path": "sdk2-support-headroom-recount-verification-0e5e453250e74167bb452c21f8a73f1a",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "9fbb0399c482553d40cd9e201cd5d114fb1386e8c5a1278370d86afd7248560a",
+        "byte_length": 3246
+      },
+      "ok": true,
+      "exit_code": 0,
+      "input_count": 14,
+      "retained_files": 4,
+      "wall_s": 5.579253400006564,
+      "stdout": {
+        "byte_length": 3774,
+        "path": "stdout.log",
+        "sha256": "a9c9b938e3ea1ad0ec4dd45e4a7cc9d3cc1e01a0bde8e7042031a7c4a5f15ee3"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invocation": {
+        "byte_length": 12475,
+        "path": "invocation.json",
+        "sha256": "de29f6760e901d935524af18ee7b287718592bb8cc51d59f9cdf1a879e2c2edb"
+      },
+      "source_commit": "ac50fff27b5528e47206ec7d37ca3d6d7a7c7114"
+    }
+  ],
+  "status": "early_torque_room_late_hip_saturation",
+  "summary": {
+    "independent_agreement": true,
+    "aggregate_by_body_and_start": {
+      "2_0": {
+        "early": [
+          [
+            10800.0,
+            4527.0,
+            180.0,
+            621.0,
+            1439.4645071760783
+          ],
+          [
+            10800.0,
+            0.0,
+            369.0,
+            10314.0,
+            4237.168104543963
+          ],
+          [
+            10800.0,
+            909.0,
+            9243.0,
+            189.0,
+            4097.263722432214
+          ],
+          [
+            10800.0,
+            0.0,
+            9891.0,
+            1152.0,
+            5452.889350741876
+          ],
+          [
+            10800.0,
+            252.0,
+            9639.0,
+            99.0,
+            3599.2115423361383
+          ],
+          [
+            10800.0,
+            387.0,
+            9648.0,
+            153.0,
+            3662.0992906666625
+          ],
+          [
+            10800.0,
+            36.0,
+            2538.0,
+            7569.0,
+            3646.4704798579623
+          ],
+          [
+            10800.0,
+            0.0,
+            10764.0,
+            10170.0,
+            4543.469700268865
+          ]
+        ],
+        "late": [
+          [
+            2160.0,
+            0.0,
+            2016.0,
+            0.0,
+            878.78587977372
+          ],
+          [
+            2160.0,
+            54.0,
+            1818.0,
+            36.0,
+            1032.5268241524852
+          ],
+          [
+            2160.0,
+            0.0,
+            2160.0,
+            0.0,
+            909.0908974917811
+          ],
+          [
+            2160.0,
+            0.0,
+            2160.0,
+            135.0,
+            1111.1110826714928
+          ],
+          [
+            2160.0,
+            2142.0,
+            0.0,
+            2034.0,
+            2.033708428799282
+          ],
+          [
+            2160.0,
+            0.0,
+            0.0,
+            0.0,
+            719.3823435465682
+          ],
+          [
+            2160.0,
+            0.0,
+            2160.0,
+            36.0,
+            743.8016285092685
+          ],
+          [
+            2160.0,
+            0.0,
+            2160.0,
+            0.0,
+            909.090900283397
+          ]
+        ]
+      },
+      "2_1": {
+        "early": [
+          [
+            10800.0,
+            4293.0,
+            180.0,
+            369.0,
+            1541.855982537364
+          ],
+          [
+            10800.0,
+            0.0,
+            369.0,
+            10260.0,
+            4250.802056164903
+          ],
+          [
+            10800.0,
+            891.0,
+            9324.0,
+            163.0,
+            4077.91522051662
+          ],
+          [
+            10800.0,
+            0.0,
+            10017.0,
+            1035.0,
+            5455.0415108183015
+          ],
+          [
+            10800.0,
+            252.0,
+            9666.0,
+            135.0,
+            3585.1861369602752
+          ],
+          [
+            10800.0,
+            567.0,
+            9413.0,
+            243.0,
+            3633.9286821499113
+          ],
+          [
+            10800.0,
+            36.0,
+            2079.0,
+            7650.0,
+            3647.370764592134
+          ],
+          [
+            10800.0,
+            0.0,
+            10764.0,
+            10269.0,
+            4543.550169407763
+          ]
+        ],
+        "late": [
+          [
+            2160.0,
+            107.0,
+            1700.0,
+            361.0,
+            798.0564265225075
+          ],
+          [
+            2160.0,
+            27.0,
+            1379.0,
+            18.0,
+            930.9019928486035
+          ],
+          [
+            2160.0,
+            0.0,
+            2160.0,
+            0.0,
+            909.0909000607576
+          ],
+          [
+            2160.0,
+            0.0,
+            2160.0,
+            422.0,
+            1111.111077689109
+          ],
+          [
+            2160.0,
+            2160.0,
+            0.0,
+            2160.0,
+            0.0
+          ],
+          [
+            2160.0,
+            0.0,
+            0.0,
+            0.0,
+            760.4412819983962
+          ],
+          [
+            2160.0,
+            0.0,
+            2124.0,
+            98.0,
+            743.2723850978269
+          ],
+          [
+            2160.0,
+            0.0,
+            2160.0,
+            36.0,
+            909.0908993802964
+          ]
+        ]
+      },
+      "4_0": {
+        "early": [
+          [
+            10800.0,
+            3879.0,
+            207.0,
+            513.0,
+            1742.6854005751813
+          ],
+          [
+            10800.0,
+            0.0,
+            369.0,
+            10215.0,
+            4137.424270061398
+          ],
+          [
+            10800.0,
+            927.0,
+            9450.0,
+            198.0,
+            4086.819531573971
+          ],
+          [
+            10800.0,
+            0.0,
+            9882.0,
+            1107.0,
+            5414.338667967388
+          ],
+          [
+            10800.0,
+            252.0,
+            9540.0,
+            117.0,
+            3598.314182789814
+          ],
+          [
+            10800.0,
+            441.0,
+            9513.0,
+            63.0,
+            3675.5818182168177
+          ],
+          [
+            10800.0,
+            36.0,
+            2457.0,
+            7614.0,
+            3655.7585782926426
+          ],
+          [
+            10800.0,
+            0.0,
+            10719.0,
+            10179.0,
+            4560.7537344003
+          ]
+        ],
+        "late": [
+          [
+            2160.0,
+            387.0,
+            1206.0,
+            729.0,
+            640.5822255423557
+          ],
+          [
+            2160.0,
+            261.0,
+            900.0,
+            0.0,
+            749.6619275577549
+          ],
+          [
+            2160.0,
+            0.0,
+            2160.0,
+            0.0,
+            904.8411474303609
+          ],
+          [
+            2160.0,
+            0.0,
+            2160.0,
+            1035.0,
+            1105.916974604464
+          ],
+          [
+            2160.0,
+            2160.0,
+            0.0,
+            2160.0,
+            0.0
+          ],
+          [
+            2160.0,
+            0.0,
+            0.0,
+            0.0,
+            763.8575107769389
+          ],
+          [
+            2160.0,
+            0.0,
+            1197.0,
+            990.0,
+            686.9163354699363
+          ],
+          [
+            2160.0,
+            0.0,
+            1593.0,
+            1026.0,
+            912.5978250746039
+          ]
+        ]
+      },
+      "4_1": {
+        "early": [
+          [
+            10800.0,
+            3897.0,
+            180.0,
+            369.0,
+            1756.7199908332
+          ],
+          [
+            10800.0,
+            0.0,
+            378.0,
+            10161.0,
+            4141.669689839204
+          ],
+          [
+            10800.0,
+            801.0,
+            9432.0,
+            189.0,
+            4138.32482993402
+          ],
+          [
+            10800.0,
+            0.0,
+            10017.0,
+            873.0,
+            5431.407586587685
+          ],
+          [
+            10800.0,
+            252.0,
+            9756.0,
+            108.0,
+            3602.2892916302776
+          ],
+          [
+            10800.0,
+            486.0,
+            9414.0,
+            36.0,
+            3697.942607938591
+          ],
+          [
+            10800.0,
+            36.0,
+            1845.0,
+            7695.0,
+            3656.8708402624115
+          ],
+          [
+            10800.0,
+            0.0,
+            10674.0,
+            10341.0,
+            4560.847972790584
+          ]
+        ],
+        "late": [
+          [
+            2160.0,
+            9.0,
+            1962.0,
+            99.0,
+            859.1724796809659
+          ],
+          [
+            2160.0,
+            63.0,
+            405.0,
+            0.0,
+            669.8567421206112
+          ],
+          [
+            2160.0,
+            0.0,
+            2160.0,
+            0.0,
+            904.8411465100122
+          ],
+          [
+            2160.0,
+            0.0,
+            2160.0,
+            1233.0,
+            1105.9169767254298
+          ],
+          [
+            2160.0,
+            2160.0,
+            0.0,
+            2160.0,
+            0.0
+          ],
+          [
+            2160.0,
+            0.0,
+            0.0,
+            0.0,
+            797.0940585325178
+          ],
+          [
+            2160.0,
+            0.0,
+            801.0,
+            1107.0,
+            730.1666496543857
+          ],
+          [
+            2160.0,
+            0.0,
+            1953.0,
+            1800.0,
+            912.5509356737612
+          ]
+        ]
+      }
+    },
+    "columns": [
+      "n",
+      "pinned",
+      "reversible",
+      "opposed",
+      "sum_width"
+    ],
+    "histories": 144,
+    "actuators": [
+      "front left hip",
+      "front left knee",
+      "front right hip",
+      "front right knee",
+      "rear left hip",
+      "rear left knee",
+      "rear right hip",
+      "rear right knee"
+    ],
+    "early": "First 300 solves",
+    "late": "Final 60 solves through first veto",
+    "observations": 414720,
+    "max_error_nm": 1.0728836059570312e-06,
+    "max_normalized_width_difference": 2.6645352591003757e-15,
+    "valid_controls": 11,
+    "refusal_controls": 17,
+    "source_ranking_sha256": "e8a187715d405485d1e6a8fb29380b79957394916dbf68456186ffd2596e2197"
+  },
+  "interpretation": "At the recorded states, both allowed command extremes pinned the left rear hip to the same force limit in 8622 of 8640 final samples. In the first 300 solves this happened in 1008 of 43200. Opposite signs were available at 38601 early samples and zero late samples for that motor. Every cohort had early room. The calculation omits slew to bound immediate torque at fixed inputs only. A different history could give different limits and support.",
+  "next_gate": "Prefer an early whole-body stroke addressing both axes. Keep all limits including slew. Measure actual delivered corrections, every reference and every veto. Avoid another late hip cue."
+}

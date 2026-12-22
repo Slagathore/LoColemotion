@@ -301,6 +301,23 @@ stopped before scoring. Two hosts checked setup speed after it changed.
 The cause of one request read failure remains unknown. Do not count
 an unstarted or invalid case as a walking loss.
 
+The [seventeenth component](../sdk/discovery/creature_comparison_component_v17.json)
+closes nine runs at ac50fff2. Among 1,251 starts, the two CPU main
+comparisons accounted for 176. [Stopping](../sdk/discovery/creature_cpu_stopping_result_v1.json)
+acquired the pose sooner and [pushing](../sdk/discovery/creature_compressed_gather_result_v1.json)
+improved early motion against withdrawal. Neither produced an eligible
+stand. Keep the [prepared placement](../sdk/discovery/creature_cpu_fold_design_v1.json)
+and [new stroke](../sdk/discovery/creature_rocking_drive_design_v1.json)
+questions separate.
+
+All 1,008 [screened Warp starts](../sdk/discovery/creature_support_sweep_result_v2.json)
+failed tilt first. No profile advanced. The [new program](../sdk/discovery/creature_support_sweep_design_v3.json)
+acts from the first command, when more motors could still change torque.
+Verify its full pilot and require every compact group before ranking.
+Three fresh full repeats with controls and targeted engine measurements
+remain necessary for any lead. The development evidence grants no
+qualification, training, automatic deployment or release.
+
 The [sixteenth component](../sdk/discovery/creature_comparison_component_v16.json)
 follows the [stopped screen](../sdk/discovery/creature_support_sweep_result_v1.json)
 at fb47775c. All 276 attempted identities matched. The reader expected

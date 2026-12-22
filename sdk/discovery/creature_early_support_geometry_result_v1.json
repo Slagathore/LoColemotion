@@ -1,0 +1,660 @@
+{
+  "schema_version": "locolemotion_creature_early_support_geometry_result_v1",
+  "date": "2026-12-22",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "mujoco_cpu",
+    "authority_mode": "archive_only",
+    "question_class": "development"
+  },
+  "source_commit": "ac50fff27b5528e47206ec7d37ca3d6d7a7c7114",
+  "component": {
+    "path": "sdk/discovery/creature_comparison_component_v16.json",
+    "sha256": "92da160b20f89039339157ecfeae76979fb548516d667965b28823f2d57e0cf8",
+    "byte_length": 447614
+  },
+  "retained_in": "SporeSpore_Evidence",
+  "step": "swing",
+  "question": "At 1.45 rad roll, can even an ideal speed-limited sagittal command integral place either end of each downhill distal capsule favorably before the observed first upper-leg load? Can a smaller hip angle and concurrent knee bend shorten ideal placement while preserving the earlier placed lever on these three bodies?",
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "training_data_authority": false,
+  "physical_acceptance_authority": false,
+  "release_authority": false,
+  "challenge_execution_authority": false,
+  "automatic_adoption": false,
+  "model_trained": false,
+  "equivalence_authority": false,
+  "all_attempts_retained": true,
+  "design": {
+    "schema_version": "locolemotion_early_support_geometry_design_v2",
+    "ledger_scope": {
+      "subsystem": "discovery",
+      "engine_scope": "mujoco_cpu",
+      "authority_mode": "archive_only",
+      "question_class": "development"
+    },
+    "step": "swing",
+    "why": "Both acquired policies were nearly inverted by acquisition. In all 24 approaches the first upper leg load preceded acquisition. Earlier braking at the destination is unlikely to change entry support. Compare upper bounds on ideal access before choosing a physically different approach.",
+    "alternatives": [
+      "Continue trying to reach the same straight-knee pose faster.",
+      "Use a simultaneous bend of the downhill hip and knee to bring the required supporting lever closer to neutral. If the early load window still closes before an ideal move, test earlier preparation or a dynamic pivot separately."
+    ],
+    "question": "At 1.45 rad roll, can even an ideal speed-limited sagittal command integral place either end of each downhill distal capsule favorably before the observed first upper-leg load? Can a smaller hip angle and concurrent knee bend shorten ideal placement while preserving the earlier placed lever on these three bodies?",
+    "comparison": "First bound the maximum favorable lever at every completed solve 0 through 520 from straight joints under (1) every actuator at its own target speed cap immediately, (2) 2.5 rad/s immediately, (3) from rest with 0.10 rad/s increments at 120 Hz up to 2.5. No stopping needed in this bound. Then examine a prescribed grid of placements at the same fixed roll under rest-to-rest timing. Use the 1.44 hip with zero knee and the all-zero pose as fixed references. Change the two downhill hips and knees together, uphill straight. Positive fore and negative aft. Run no engine.",
+    "evaluator": "Let positive signed lateral point uphill. Rotate about longitudinal X by roll magnitude theta. Signed transverse location is signed lateral times cos(theta) minus local height times sin(theta). The most favorable vertical lever is center minus support. For the bound relax center height to its lowest possible value with all limbs straight and let each downhill distal capsule use its more favorable endpoint, even when higher than ground. Bound each hip and knee magnitude by the speed integral and 90 percent of its mechanical limit. Cosine decreases on the resulting summed range [0, 2.43]. Use the associated least depth at either endpoint. Require both relaxed levers above 1e-10 m. Compare the first qualifying solve and lever at the witnessed upper-leg and torso onset separately for the 24 approaches. This ignores the contact constraints and couples incompatible postures, by design.",
+    "grid": "For all 17 hip values from 0 to 1.44 and 12 knee values 0 to .99 at .09 rad increments use the earlier projection contract on the actual box and capsule geometry recorded with the CPU episodes. Check all tied minima within 1e-10 m including the torso and upper legs. Require exactly the two downhill distal capsules. Require every minimizing point to have a favorable lever above 1e-10 m and bracket the longitudinal center between fore and aft. Reject equal or wrong-end brackets. Keep every nonpassing reason. For each joint the fastest rest-to-rest count n has sum min(2.5,.10*j,.10*(n-j)), j=1..n, divided by 120, at least the requested magnitude. Include the final zero. Unmoved joints take zero. Use the largest of the eight counts. Rank unanimous poses by least count, then largest minimum lever (round only this tie key to 12 decimal places), least total hip and knee magnitude, then ascending hip and knee indices.",
+    "split": "Only three previously exposed descriptor and exact model hashes from CPU stopping at both signs. Use the earlier bridge reader for the two controls x two initial rates per sign. A repeated measured window is not another body. Retain outcomes and inputs separately on the six geometries. Fixed 1.45 rad roll and neutral uphill hips. No action during a fall, new seed, execution budget or geometric test on the challenge.",
+    "rule": "If even the instantaneous hardware target caps cannot meet the relaxed condition before first upper-leg load on any of the 24 histories, give earlier preparation or a different support sequence priority over a straight-to-pose speed adjustment. If a unanimously favorable coupled placement requires fewer rest-to-rest intervals than the known prepared pose, admit the first such ranked placement for a new physically loaded comparison only. Otherwise keep the 1.44 rad reference and prioritize the dynamic rather than static alternative. Report all exceptions and whether any upper bound arrives before torso load.",
+    "controls": "Reproduce signed fore and aft positions, upright and rotated axes, the two capsule endpoints, center shift and torque direction on known geometry. Opposite signs, tied contacts, torso ties, bad brackets, nonfinite data, changed axes or bounds, incorrect count, wrong body or parent and a missed final zero must be exercised. Prove the relaxed estimate never understates the lever of any enumerated grid pose when inside its box. Confirm the prepared reference and the straight-leg miss on all six. Verify with a second formulation and different iteration order. Dispositions and clocks must agree exactly, floats within 1e-10. Include the round trip and refusal cases described in the amendment.",
+    "stop": "No credit on changed models, authority or input drift, failed control, absent case, disagreement or timeout. Keep both statuses and all archived evaluations. The bound is on a static construction from commanded integrals, never a limit on actual joint velocities or what a dynamic controller can do.",
+    "budget": "One fixture run limited to 120 seconds and two independent 240 second metadata and arithmetic passes. Each retains all 1224 placements and 9378 bound samples at the original 600 Hz solver spacing. No full stream reread or simulation. Zero new worlds.",
+    "limits": "Only a pure roll and vertical load lever question. A contact-driven joint can exceed its requested velocity. No proof of actual contact, energy, effort, recovery, robustness, continuous reach, selection for training, acceptance, or release. Measured onsets belong only to the earlier interventions.",
+    "inputs": [
+      "creature_unilateral_preparation_result_v1.json",
+      "creature_knee_preparation_result_v1.json",
+      "creature_distal_pivot_limit_result_v1.json",
+      "creature_cpu_stopping_v1.json",
+      "creature_seek_stopping.py",
+      "creature_cpu_trials.py"
+    ],
+    "parents": [
+      [
+        "sdk2-cpu-stopping-v1",
+        "48cfc12152b730d2a95ee7c9a10798f7bc1046cf8ef62074ba379ed3bb8daebc"
+      ],
+      [
+        "sdk2-cpu-stopping-v1-verification-fdd281a027d24d3e817b527c0a794c59",
+        "018b754ab92ff924bcd0c86dfbb7b3c202c7157df151aaea914530581bd5bd18"
+      ],
+      [
+        "sdk2-acquired-posture-bridge-declaration-verification-6f69ffd8be984bfcabde6135e7ea68a6",
+        "320e97b0a6caafb677f984089072d753caca0e064e8ede53ccd53b27de4b0479"
+      ],
+      [
+        "sdk2-acquired-posture-bridge-controls-verification-91fd8cd0a4a34ff88b730e940985f20c",
+        "0b13c52bfab898b98ccb78a622ec959cd7024f7a98891b62696defc15946e734"
+      ],
+      [
+        "sdk2-acquired-posture-bridge-observed-verification-abe03e4f946a45c29b2651f06bad6f35",
+        "0da04e32679817e6cb5093903084a4df703778388dc9c93a6557d4e7429eaa8c"
+      ],
+      [
+        "sdk2-acquired-posture-bridge-verified-verification-ff627747150b45fcbb28d2346d180e7f",
+        "adcf945cc3440cf01bfe7387f7cbdf4848da718ae057a1933cc3847c885ab019"
+      ],
+      [
+        "sdk2-early-support-geometry-declaration-verification-f3d8ad70b2374a289666da322786f508",
+        "e39cda54baa0f9be4360d77d5e549cb43520568f1e616b61060466e0cac596b7"
+      ],
+      [
+        "sdk2-early-support-controls-verification-25dffd3a02eb4db39ca1c9a6e021147e",
+        "5dfbf7337607b0f680fae9be8509dbcb77090615cab6ead36f509e3e16a9f071"
+      ],
+      [
+        "sdk2-early-support-observed-verification-00826b0cc184436f8155bdbe0a0c2c54",
+        "8117ae338622cd54b601ef68f33301a58c79ba78c7d31772f4d4d5563ed6a04e"
+      ]
+    ],
+    "shapes": {
+      "0": "ba42ecf4106f57786e14447e3aba5318697cf79d5aa5a9db81db3d5333c85a12",
+      "1": "bec58e73e3f48e48142565341a9adfe84a2f8e558700917701c747486fc80374",
+      "2": "391d5d96f905fd8e2130f40960c51ccaaed2cda72b5e6964bae6cfb72d668a3f"
+    },
+    "automatic_adoption": false,
+    "equivalence_authority": false,
+    "model_trained": false,
+    "predecessor": [
+      [
+        "sdk2-early-support-geometry-declaration-verification-f3d8ad70b2374a289666da322786f508",
+        "e39cda54baa0f9be4360d77d5e549cb43520568f1e616b61060466e0cac596b7"
+      ],
+      [
+        "sdk2-early-support-controls-verification-25dffd3a02eb4db39ca1c9a6e021147e",
+        "5dfbf7337607b0f680fae9be8509dbcb77090615cab6ead36f509e3e16a9f071"
+      ],
+      [
+        "sdk2-early-support-observed-verification-00826b0cc184436f8155bdbe0a0c2c54",
+        "8117ae338622cd54b601ef68f33301a58c79ba78c7d31772f4d4d5563ed6a04e"
+      ],
+      [
+        "sdk2-early-support-verified-verification-16188870e5084a0f8b60bbae4acf27ea",
+        "66235895991886b478b7b081a3620b3bc59a6c88db35c4031aa1777e0eb248de"
+      ]
+    ],
+    "refusal": {
+      "byte_length": 129,
+      "path": "stderr.log",
+      "sha256": "c9a183ab5f707850104655e6b14b2e19c0aee38a428eb7d5e2b560b51d846349"
+    },
+    "amendment": "The earlier second reader refused on strict mapping-key equality. Its model table used integer keys in memory and the original saved result uses the exact JSON strings 0, 1 and 2. Require the earlier refusal, raw program and artifact bindings. Test the old mismatch on a synthetic round trip and reject missing, repeated, non-integer or crossed labels. Use the three canonical strings on both sides at the model output only. Recompute the frozen arithmetic with both implementations in a new identity. Require both to reproduce every V1 output including model table and bounds. Do not replace the V1 refusal. Do not change any decision, numeric tolerance or claim. No scientific conclusion based on the old attempt alone.",
+    "sources": [
+      {
+        "path": "sdk/discovery/creature_unilateral_preparation_result_v1.json",
+        "sha256": "26a91b025334c0520bb0a453a2f35fa17912876381c9511f7eebbfeb2893ab95",
+        "byte_length": 111271
+      },
+      {
+        "path": "sdk/discovery/creature_knee_preparation_result_v1.json",
+        "sha256": "3ddd7a637151c4a2b0f4ee307842e023e52d89a63100bb8a5a4db056108af3f7",
+        "byte_length": 82224
+      },
+      {
+        "path": "sdk/discovery/creature_distal_pivot_limit_result_v1.json",
+        "sha256": "6379cd7e0e1f5e09d8dc8c5bbc0875582c1915f00c89619fbffe95c53c72c504",
+        "byte_length": 111095
+      },
+      {
+        "path": "sdk/discovery/creature_cpu_stopping_v1.json",
+        "sha256": "89d467602332e85250042870a5dac2ff1dd94ebbd4592dbe641d6d877b2e58d8",
+        "byte_length": 439297
+      },
+      {
+        "path": "sdk/discovery/creature_seek_stopping.py",
+        "sha256": "0fa9b5650e1559ee3a0d2f422b3bc286645853babce7e7ccd5edc03c740c4dbf",
+        "byte_length": 3758
+      },
+      {
+        "path": "sdk/discovery/creature_cpu_trials.py",
+        "sha256": "8a529077fd8690769ad85cec952eca1754948f40b4b07221ea0258e85b431902",
+        "byte_length": 15078
+      }
+    ],
+    "world_build_count": 0,
+    "solver_steps": 0,
+    "training_data_authority": false,
+    "physical_acceptance_authority": false,
+    "release_authority": false,
+    "challenge_execution_authority": false,
+    "source": "ac50fff27b5528e47206ec7d37ca3d6d7a7c7114",
+    "component": "92da160b20f89039339157ecfeae76979fb548516d667965b28823f2d57e0cf8"
+  },
+  "retained": [
+    {
+      "archive_relative_path": "sdk2-early-support-geometry-declaration-verification-f3d8ad70b2374a289666da322786f508",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "e39cda54baa0f9be4360d77d5e549cb43520568f1e616b61060466e0cac596b7",
+        "byte_length": 1858
+      },
+      "ok": true,
+      "exit_code": 0,
+      "input_count": 6,
+      "retained_files": 4,
+      "wall_s": 1.3281492000096478,
+      "stdout": {
+        "byte_length": 8925,
+        "path": "stdout.log",
+        "sha256": "eb9a03e5f1ab67174348059e5f06254b10ea34e2e55ba0ad607aec0c9b4a7ec5"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invocation": {
+        "byte_length": 11321,
+        "path": "invocation.json",
+        "sha256": "cb1fea63f24d2771b2a92012907c6e93b2aa16ee27743280aa8a30431629e889"
+      },
+      "source_commit": "ac50fff27b5528e47206ec7d37ca3d6d7a7c7114"
+    },
+    {
+      "archive_relative_path": "sdk2-early-support-controls-verification-25dffd3a02eb4db39ca1c9a6e021147e",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "5dfbf7337607b0f680fae9be8509dbcb77090615cab6ead36f509e3e16a9f071",
+        "byte_length": 2018
+      },
+      "ok": true,
+      "exit_code": 0,
+      "input_count": 7,
+      "retained_files": 4,
+      "wall_s": 0.5914371999970172,
+      "stdout": {
+        "byte_length": 248,
+        "path": "stdout.log",
+        "sha256": "944277b9a9baf4c5157ffabb2a478cbe1eefcb012d59d47e29c11c66c3312680"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invocation": {
+        "byte_length": 19110,
+        "path": "invocation.json",
+        "sha256": "f459f343d67386f462a20ba576863e15c0b4113020e433e7ff8a07b76f1b2655"
+      },
+      "source_commit": "ac50fff27b5528e47206ec7d37ca3d6d7a7c7114"
+    },
+    {
+      "archive_relative_path": "sdk2-early-support-observed-verification-00826b0cc184436f8155bdbe0a0c2c54",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "8117ae338622cd54b601ef68f33301a58c79ba78c7d31772f4d4d5563ed6a04e",
+        "byte_length": 2170
+      },
+      "ok": true,
+      "exit_code": 0,
+      "input_count": 8,
+      "retained_files": 4,
+      "wall_s": 1.1834117000107653,
+      "stdout": {
+        "byte_length": 867148,
+        "path": "stdout.log",
+        "sha256": "e2a46356dd4597a183d1857ae25f76657329c775b6452e4ff08618b94db7c199"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invocation": {
+        "byte_length": 14236,
+        "path": "invocation.json",
+        "sha256": "c8ce6ebdb473c3cfd075d693ce13d66cab04038ca4dc212f4d31d8a7802663f7"
+      },
+      "source_commit": "ac50fff27b5528e47206ec7d37ca3d6d7a7c7114"
+    },
+    {
+      "archive_relative_path": "sdk2-early-support-verified-verification-16188870e5084a0f8b60bbae4acf27ea",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "66235895991886b478b7b081a3620b3bc59a6c88db35c4031aa1777e0eb248de",
+        "byte_length": 2317
+      },
+      "ok": false,
+      "exit_code": 1,
+      "input_count": 9,
+      "retained_files": 4,
+      "wall_s": 0.7117682000098284,
+      "stdout": {
+        "byte_length": 0,
+        "path": "stdout.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "byte_length": 129,
+        "path": "stderr.log",
+        "sha256": "c9a183ab5f707850104655e6b14b2e19c0aee38a428eb7d5e2b560b51d846349"
+      },
+      "invocation": {
+        "byte_length": 15223,
+        "path": "invocation.json",
+        "sha256": "e25054eee67438068e3c642ab1f8f919d9a0e5fe6089f23d837661146900bf34"
+      },
+      "source_commit": "ac50fff27b5528e47206ec7d37ca3d6d7a7c7114",
+      "disposition": "Independent table comparison refused integer keys against JSON strings. Retain the first table and compare its serialized keys in the successor."
+    },
+    {
+      "archive_relative_path": "sdk2-early-support-geometry-v2-declaration-verification-1d978c8042ce49f8bf1c98bf3b35fa58",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "0f9d7968d33d5ff48f593a1ace3ea0c88e7c78e0c5aa50c28f89fda6b8ffcf7a",
+        "byte_length": 2317
+      },
+      "ok": true,
+      "exit_code": 0,
+      "input_count": 9,
+      "retained_files": 4,
+      "wall_s": 1.328327299997909,
+      "stdout": {
+        "byte_length": 10935,
+        "path": "stdout.log",
+        "sha256": "36e4a40894ff42a8b3e18979d6eb37ee4698447a66b2b5aa3c5496bcb28dfed6"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invocation": {
+        "byte_length": 14042,
+        "path": "invocation.json",
+        "sha256": "744ba280e52d94b15d332ac3f93b5f235f8f37e57dde0c43f4187241406d5c43"
+      },
+      "source_commit": "ac50fff27b5528e47206ec7d37ca3d6d7a7c7114"
+    },
+    {
+      "archive_relative_path": "sdk2-early-support-v2-controls-verification-fd3a05eb82074f59a901c8f6518696f1",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "75af9195a1905cf74f8b4e1765d2bb874aff848595dc729c85025668099adb6d",
+        "byte_length": 2479
+      },
+      "ok": true,
+      "exit_code": 0,
+      "input_count": 10,
+      "retained_files": 4,
+      "wall_s": 0.580884299997706,
+      "stdout": {
+        "byte_length": 251,
+        "path": "stdout.log",
+        "sha256": "26f622e1017d8719271e1560925454a28e715d1e3f3ce60fd3725769d54e40dc"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invocation": {
+        "byte_length": 21390,
+        "path": "invocation.json",
+        "sha256": "2d9c3084dd6df5f8fa045e014144de91a939eb5a202d2b13e4c906de9ca3df27"
+      },
+      "source_commit": "ac50fff27b5528e47206ec7d37ca3d6d7a7c7114"
+    },
+    {
+      "archive_relative_path": "sdk2-early-support-v2-observed-verification-e509f80549fc4ffdbe27e577254c895f",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "d4c28fcfbbc75962a2e28d8f70da3d5529bf758f18e1f5c6c269fb411618b125",
+        "byte_length": 2635
+      },
+      "ok": true,
+      "exit_code": 0,
+      "input_count": 11,
+      "retained_files": 4,
+      "wall_s": 1.1995711000054143,
+      "stdout": {
+        "byte_length": 867154,
+        "path": "stdout.log",
+        "sha256": "35e73d3f3d1a423aa249a74bc700325cb89e1d064371ced1c1001d32602db0f8"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invocation": {
+        "byte_length": 16411,
+        "path": "invocation.json",
+        "sha256": "4ea93e8c9a4970690ba43406271d1fea6d74ff1c669fc1f655d3bd18ee965577"
+      },
+      "source_commit": "ac50fff27b5528e47206ec7d37ca3d6d7a7c7114"
+    },
+    {
+      "archive_relative_path": "sdk2-early-support-v2-verified-verification-86c5e83f0db04bb29b39ffd2f3a9ca03",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "34812977cd74d282109321fe08eacbac2930451a6ceaecb1dab385e2971abbe2",
+        "byte_length": 2786
+      },
+      "ok": true,
+      "exit_code": 0,
+      "input_count": 12,
+      "retained_files": 4,
+      "wall_s": 0.773905099980766,
+      "stdout": {
+        "byte_length": 908830,
+        "path": "stdout.log",
+        "sha256": "a71122022f982ca5ec10d68a740ef829bceea29e82a0b1ddffdedca88b1a5a57"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invocation": {
+        "byte_length": 17404,
+        "path": "invocation.json",
+        "sha256": "b9339baf5db9727c0751dcec39fa0a0ff110c2a064176b81f48a74fb5c585dc9"
+      },
+      "source_commit": "ac50fff27b5528e47206ec7d37ca3d6d7a7c7114"
+    }
+  ],
+  "status": "no_early_lever_fourteen_shorter_placements",
+  "summary": {
+    "checks": [
+      62,
+      32
+    ],
+    "placements": 1224,
+    "samples": 9378,
+    "coverage": 3672,
+    "columns": [
+      "decisions",
+      "negative limiting margin in m",
+      "combined tick count",
+      "hip ticks",
+      "knee ticks"
+    ],
+    "tick_rad": 0.09,
+    "ordered": [
+      [
+        86,
+        -0.001974851448,
+        18,
+        14,
+        4
+      ],
+      [
+        86,
+        -0.001433992814,
+        19,
+        14,
+        5
+      ],
+      [
+        86,
+        -0.000899916164,
+        20,
+        14,
+        6
+      ],
+      [
+        86,
+        -0.000376944599,
+        21,
+        14,
+        7
+      ],
+      [
+        90,
+        -0.015821700006,
+        18,
+        15,
+        3
+      ],
+      [
+        90,
+        -0.01520454873,
+        19,
+        15,
+        4
+      ],
+      [
+        90,
+        -0.014595136094,
+        20,
+        15,
+        5
+      ],
+      [
+        90,
+        -0.013998395009,
+        21,
+        15,
+        6
+      ],
+      [
+        90,
+        -0.013419155816,
+        22,
+        15,
+        7
+      ],
+      [
+        90,
+        -0.012862107187,
+        23,
+        15,
+        8
+      ],
+      [
+        90,
+        -0.01233175817,
+        24,
+        15,
+        9
+      ],
+      [
+        90,
+        -0.011832401694,
+        25,
+        15,
+        10
+      ],
+      [
+        90,
+        -0.011368079817,
+        26,
+        15,
+        11
+      ],
+      [
+        90,
+        -0.009072812859,
+        17,
+        15,
+        2
+      ],
+      [
+        95,
+        -0.028685909038,
+        18,
+        16,
+        2
+      ],
+      [
+        95,
+        -0.028068757762,
+        19,
+        16,
+        3
+      ],
+      [
+        95,
+        -0.027459345126,
+        20,
+        16,
+        4
+      ],
+      [
+        95,
+        -0.026862604041,
+        21,
+        16,
+        5
+      ],
+      [
+        95,
+        -0.026283364849,
+        22,
+        16,
+        6
+      ],
+      [
+        95,
+        -0.025726316219,
+        23,
+        16,
+        7
+      ],
+      [
+        95,
+        -0.025195967203,
+        24,
+        16,
+        8
+      ],
+      [
+        95,
+        -0.024696610726,
+        25,
+        16,
+        9
+      ],
+      [
+        95,
+        -0.024232288849,
+        26,
+        16,
+        10
+      ],
+      [
+        95,
+        -0.023806760039,
+        27,
+        16,
+        11
+      ],
+      [
+        95,
+        -0.021937021891,
+        17,
+        16,
+        1
+      ],
+      [
+        95,
+        -0.006359280677,
+        16,
+        16,
+        0
+      ]
+    ],
+    "reference": 95,
+    "faster": 14,
+    "common": 26,
+    "admit": [
+      86,
+      -0.001974851448,
+      18,
+      14,
+      4
+    ],
+    "timing": {
+      "slew": {
+        "earliest": {
+          "2/1": 272,
+          "2/-1": 272,
+          "1/1": 270,
+          "1/-1": 270,
+          "0/1": 276,
+          "0/-1": 276
+        },
+        "upper": 0,
+        "torso": 4
+      },
+      "policy": {
+        "earliest": {
+          "2/1": 212,
+          "2/-1": 212,
+          "1/1": 210,
+          "1/-1": 210,
+          "0/1": 216,
+          "0/-1": 216
+        },
+        "upper": 0,
+        "torso": 16
+      },
+      "hardware": {
+        "earliest": {
+          "2/1": 152,
+          "2/-1": 152,
+          "1/1": 150,
+          "1/-1": 150,
+          "0/1": 154,
+          "0/-1": 154
+        },
+        "upper": 0,
+        "torso": 24
+      }
+    },
+    "earlier": true
+  },
+  "interpretation": "Even a relaxed endpoint and instantaneous target cap placed the lever after first upper-leg loading in every matched history. Simultaneous hip and knee motion shortened the projected command budget for 14 common placements. The ordered lead saves nine ideal decisions but has less than two millimetres of worst-case projected margin. This is an integral of prescribed targets at fixed roll. Gravity, inertia, impact and backdrive can change actual speeds and geometry.",
+  "next_gate": "Compare the selected bent placement with hip shortening alone, knee bending alone, the established placement and straight legs on the same controller. Give no physical credit for projected leverage."
+}

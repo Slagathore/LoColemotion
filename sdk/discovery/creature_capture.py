@@ -36,8 +36,8 @@ def options(c):
     else:
         # Exercise both independent readback and compact projection on the
         # full support pilot. A reduced worker can never act as its own pilot.
-        dual = (c.get("study") == "support_sweep_v2" and mode == "full"
-                and c.get("mode") == "route_ghost" and c.get("campaign_id") == "creature_support_sweep_route_v2")
+        dual = (c.get("study") == "support_sweep_v3" and mode == "full"
+                and c.get("mode") == "route_ghost" and c.get("campaign_id") == "creature_support_sweep_route_v3")
         require(policy == POLICY and c.get("mode") in ("route_ghost", "development_discovery")
                 and "confirmation_spec" not in c and (dual or not c.get("readback", {}).get("reference_check", False)),
                 "Compact discovery scope or policy")
@@ -126,7 +126,7 @@ class Reader:
         self.n = len(creatures)
         self.positions, self.velocities = positions.tolist(), velocities.tolist()
         self.previous = [None]*self.n
-        self.support = c.get("study") == "support_sweep_v2"
+        self.support = c.get("study") == "support_sweep_v3"
         if self.support:
             self.corrections = [[0.] * 8 for _ in creatures]
         self.response_states = [dict(action_index=0,next_replan_step=0) for _ in creatures]
@@ -269,7 +269,7 @@ def canary_receipt(path, c, source_commit, bindings, evidence_root):
                 and hashlib.sha256(declared.read_bytes()).hexdigest()==reference["sha256"]
                 and full["bindings"]["source"].get(reference["path"])==reference["sha256"],
                 "Full canary reference declaration binding")
-        if c.get("study") == "support_sweep_v2":
+        if c.get("study") == "support_sweep_v3":
             import creature_support_sweep as sweep
             sweep.check_projection(c, full, declared)
         else:

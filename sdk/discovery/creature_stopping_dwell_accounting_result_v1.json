@@ -1,0 +1,649 @@
+{
+  "schema_version": "locolemotion_creature_stopping_dwell_accounting_result_v1",
+  "date": "2026-12-22",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "mujoco_cpu",
+    "authority_mode": "archive_only",
+    "question_class": "development"
+  },
+  "source_commit": "ac50fff27b5528e47206ec7d37ca3d6d7a7c7114",
+  "component": {
+    "path": "sdk/discovery/creature_comparison_component_v16.json",
+    "sha256": "92da160b20f89039339157ecfeae76979fb548516d667965b28823f2d57e0cf8",
+    "byte_length": 447614
+  },
+  "retained_in": "SporeSpore_Evidence",
+  "step": "swing",
+  "question": "On the 12 stopping and 12 matched long-approach histories, where is a common five-solve dwell won or lost? At the limiting sample is the commanded displacement integral alone short, or does measured motion depart from that integral?",
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "training_data_authority": false,
+  "physical_acceptance_authority": false,
+  "release_authority": false,
+  "challenge_execution_authority": false,
+  "automatic_adoption": false,
+  "model_trained": false,
+  "equivalence_authority": false,
+  "all_attempts_retained": true,
+  "design": {
+    "schema_version": "locolemotion_stopping_dwell_accounting_design_v1",
+    "ledger_scope": {
+      "subsystem": "discovery",
+      "engine_scope": "mujoco_cpu",
+      "authority_mode": "archive_only",
+      "question_class": "development"
+    },
+    "step": "swing",
+    "why": "The duration-only predecessor never delivered a different target at its assigned boundary. The new pilot does deliver the two commands. Before considering another gain or speed adjustment, separate target travel from contact-induced tracking differences, the six nominally neutral joints and their simultaneous timing. This is an accounting diagnostic. It cannot identify a force cause.",
+    "alternatives": [
+      "Change speed gains at the same boundary.",
+      "Account for measured travel, commanded travel and simultaneous joint readiness before choosing between a different approach, coordination or a new supporting pose."
+    ],
+    "question": "On the 12 stopping and 12 matched long-approach histories, where is a common five-solve dwell won or lost? At the limiting sample is the commanded displacement integral alone short, or does measured motion depart from that integral?",
+    "comparison": "Use only indices 4 and 5 on the same body, sign and approach rate. Hold all other roles in the primary owner grade. Reproduce all eight errors for every active solve through release. Require the originally recorded all-eight hit, longest and tail run, closest pose, first exit and active duration. Report the first valid five-solve completion and the earliest minimum of the maximum absolute error across all 40 joint-sample positions. This diagnostic window never changes the grade.",
+    "accounting": "Use completed qpos[7:15] against zero except for assigned hips (2,6) at positive sign or (0,4) at negative sign with targets +1.44 and -1.44. At the limiting solve of each best window subtract measured position from target. Split that signed gap into target less initial position less the applied velocity integral, and that integral less measured displacement. Accumulate each solve's actual ctrl / 600. Require the identity at all eight joints. This is an integral of targets, not an assertion of ideal joint dynamics or attribution to contacts.",
+    "split": "Two registered arms, three exposed bodies, two signs and two approach rates, paired by exact declaration. Primary acquisition and standing retain their full 72-start denominator, approvals and vetoes. Do not use the route as data. No pooling or independent replicate inference. No other world, training or protected case.",
+    "controls": "Test clean positive, negative sign, exact boundary, tie, and all disjoint readiness classes, including two individual hits without common timing. Reject changed target, sign, arm, start, order, nonfinite state, lost sample, wrong integral, missed exit, prefix divergence, changed grade and duration. Bind the clean checked-in controller, phase definitions, parent, one authorized main receipt and independent verification before reading main. Close on any failure.",
+    "evaluator": "At each five-solve window preserve individual and pair indicators for the two hips, the six others and all eight. Classify a hit, no hip-pair dwell and no other-six dwell, hip-pair only missing, other-six only missing, or nonoverlapping group dwells. Further divide a hip-pair miss by individual dwells. Order ties by first window end then earliest solve and lowest joint. Require agreement from an independent window enumeration and reconstruction of all summaries. Exact indices, signs, categories and eligibility. Tolerance 1e-10 for accumulated arithmetic, no tolerance change for a 0.05 hit.",
+    "rule": "Count each class and every transition across matched starts. Preserve separate gains and losses. Preserve standing and crossings even on a hit. If the physical plan awards priority, refine that lead on the next frozen trial. Otherwise for every stopping miss with no hip-pair dwell prioritize commanded travel if the assigned hip has an absolute commanded-only gap above 0.05 at its own best pair window, or measured tracking if that proxy is in tolerance. If the hip pair holds but other joints never do, examine the unloaded joints. If both groups hold separately, examine their overlap. Mixed cases stay mixed. Never count a diagnostic as another physical successor.",
+    "stop": "Do not open outcomes until the complete main owner and independent reader have passed, including exact route and component bindings. Stop on any failure, inconsistent denominator, unexpected early release, missing data, prefix mismatch, parent drift, disagreement or wall limit. Keep every failure and original result. Never tune or regrade.",
+    "budget": "One offline fixture pass within 120 seconds and one writer-free archive read at a time, maximum two full primary and independent passes of the 24 fixed histories within 900 seconds each. Rehash all selected streams. Inspect at most 104 commands and 520 solves before handoff per selected history, retaining every active interval metric. No re-execution, altered command or simulation.",
+    "designated_main": {
+      "id": "sdk2-cpu-stopping-v1",
+      "plan": "89d467602332e85250042870a5dac2ff1dd94ebbd4592dbe641d6d877b2e58d8",
+      "n": 72,
+      "commands": 103680,
+      "steps": 518400,
+      "role": "main",
+      "verification": "check_creature_cpu_stopping.py",
+      "require_complete": true
+    },
+    "parents": [
+      [
+        "sdk2-cpu-stopping-route-v1",
+        "6d36d151f18d5a7eb905ac2127ca7490cb6834b5c6a68c248d0da8954829c14d"
+      ],
+      [
+        "sdk2-cpu-stopping-route-v1-verification-98c66aba2e4d4f6eb68d5a329b737212",
+        "777703f5d5197d6cdcfa9a83efcbd75ea695e66f749fc6600bf67962acf830b5"
+      ]
+    ],
+    "inputs": [
+      "creature_cpu_stopping_v1.json",
+      "creature_cpu_stopping_design_v1.json",
+      "creature_cpu_scoring.py",
+      "creature_cpu_stopping_grade.py",
+      "creature_cpu_stopping_readback.py",
+      "creature_cpu_history.py",
+      "creature_cpu_reconstruction.py",
+      "creature_seek_stopping.py",
+      "creature_seek_window.py",
+      "check_creature_drive_delay.py",
+      "check_creature_cpu_stopping.py"
+    ],
+    "images": {
+      "exe": "21bb438c0d4a6f1f164b9a646f6ee000340185e5871180aec06db8d3f07c0082",
+      "SPORESPORE_LOCOMOTION_LIBRARY": "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99",
+      "QUADRUPED_TEST_CORE": "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99",
+      "PORTABLE_BATCH_BASELINE_CORE": "5fafe9a27578e4fbd642d7dd83599ff221853b095ab628e54a9c4f1e09d5f977"
+    },
+    "limits": "Finite command accounting only. A shift in measured motion can reflect saturation, loads, contacts, feedback or integration. No causal attribution, stride, transfer, robustness, product or recovery claim.",
+    "automatic_adoption": false,
+    "model_trained": false,
+    "equivalence_authority": false,
+    "sources": [
+      {
+        "path": "sdk/discovery/creature_cpu_stopping_v1.json",
+        "sha256": "89d467602332e85250042870a5dac2ff1dd94ebbd4592dbe641d6d877b2e58d8",
+        "byte_length": 439297
+      },
+      {
+        "path": "sdk/discovery/creature_cpu_stopping_design_v1.json",
+        "sha256": "6ed8c40d1050b0785899bbb1ef46979ad622263d976aeb886403eea541baf875",
+        "byte_length": 13951
+      },
+      {
+        "path": "sdk/discovery/creature_cpu_scoring.py",
+        "sha256": "6db4be511c6abe8384cff62bb8393cc84a98bc4cdb1e88763576360e66bdbc38",
+        "byte_length": 8495
+      },
+      {
+        "path": "sdk/discovery/creature_cpu_stopping_grade.py",
+        "sha256": "26960a925503e85f93b7b1042a7dfa6d2918d6a4828ef77456a035d4f78e0a43",
+        "byte_length": 3757
+      },
+      {
+        "path": "sdk/discovery/creature_cpu_stopping_readback.py",
+        "sha256": "bca18f3e0a51ad1b1947cc9c23d23f5b2837a45135e01ab4f33b8edfe88fcce6",
+        "byte_length": 7829
+      },
+      {
+        "path": "sdk/discovery/creature_cpu_history.py",
+        "sha256": "37328828fc2fa5b209d5d8ec9969afae8addacad4097e3ec42a0afcde9e8ab8a",
+        "byte_length": 8012
+      },
+      {
+        "path": "sdk/discovery/creature_cpu_reconstruction.py",
+        "sha256": "c088138a7aff2ac2339631b230a65bdbd70f7dc7b59247a534ce6d0fc1c602b6",
+        "byte_length": 19549
+      },
+      {
+        "path": "sdk/discovery/creature_seek_stopping.py",
+        "sha256": "0fa9b5650e1559ee3a0d2f422b3bc286645853babce7e7ccd5edc03c740c4dbf",
+        "byte_length": 3758
+      },
+      {
+        "path": "sdk/discovery/creature_seek_window.py",
+        "sha256": "b3fe4cbd8777d86e315138f72cd3e86b783be97aa532e19c641439367a137ea7",
+        "byte_length": 9732
+      },
+      {
+        "path": "sdk/discovery/check_creature_drive_delay.py",
+        "sha256": "0ec0c33fde8fe4ebce9174f52e72bcf1c58ed079775d52ea7ca6919b1359542f",
+        "byte_length": 14207
+      },
+      {
+        "path": "sdk/discovery/check_creature_cpu_stopping.py",
+        "sha256": "040a7ea433e3f52763b0def51bb3b665dc2d290ed496ba7f3569fa82a3e9616b",
+        "byte_length": 364
+      }
+    ],
+    "world_build_count": 0,
+    "solver_steps": 0,
+    "training_data_authority": false,
+    "physical_acceptance_authority": false,
+    "release_authority": false,
+    "challenge_execution_authority": false,
+    "source": "ac50fff27b5528e47206ec7d37ca3d6d7a7c7114",
+    "component": "92da160b20f89039339157ecfeae76979fb548516d667965b28823f2d57e0cf8"
+  },
+  "retained": [
+    {
+      "archive_relative_path": "sdk2-stopping-dwell-declaration-verification-d08593ec95ba44f28e5c323a70f73fee",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "00634ef1c3e4a4791e210eb4ccb9ff5b74599089be27f1bb218141fc0c10b7ee",
+        "byte_length": 1231
+      },
+      "ok": true,
+      "exit_code": 0,
+      "input_count": 2,
+      "retained_files": 4,
+      "wall_s": 1.3759603000071365,
+      "stdout": {
+        "byte_length": 8646,
+        "path": "stdout.log",
+        "sha256": "079e7d1102056f387ec8a448150ce028f4f1014d35c7fedbc3fe10b7111adff8"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invocation": {
+        "byte_length": 10579,
+        "path": "invocation.json",
+        "sha256": "e241abbb4b8c89aef08ed1c0a1bafde0f59ee3f0b76f8303df90821eb73ab981"
+      },
+      "source_commit": "ac50fff27b5528e47206ec7d37ca3d6d7a7c7114"
+    },
+    {
+      "archive_relative_path": "sdk2-stopping-dwell-controls-verification-bd5282b61a414d959eed97518e500c74",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "76681c9f20d9a95186b5e41204fc9b5c8c3529e84b466689d15cc21afff5b066",
+        "byte_length": 1384
+      },
+      "ok": true,
+      "exit_code": 0,
+      "input_count": 3,
+      "retained_files": 4,
+      "wall_s": 0.4681077999994159,
+      "stdout": {
+        "byte_length": 1199,
+        "path": "stdout.log",
+        "sha256": "6e47afad590fa03550f5c992d71d8393a50093dd4c486c27a6f6239028fa4885"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invocation": {
+        "byte_length": 18517,
+        "path": "invocation.json",
+        "sha256": "7dada9f44cf158aa5c872edc7cf3ad0d8492fe738a8ea884e06e2096f477198f"
+      },
+      "source_commit": "ac50fff27b5528e47206ec7d37ca3d6d7a7c7114"
+    },
+    {
+      "archive_relative_path": "sdk2-stopping-dwell-primary-verification-b8964f7175c045029c8d7a2cb3ebbfc4",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "0055ad78eb9495a7b05f7af77389a22f3efdc4dad7e8ff02074d6396d46fd639",
+        "byte_length": 1773
+      },
+      "ok": true,
+      "exit_code": 0,
+      "input_count": 6,
+      "retained_files": 4,
+      "wall_s": 4.73111299998709,
+      "stdout": {
+        "byte_length": 1378421,
+        "path": "stdout.log",
+        "sha256": "1a850efe199b439f09a4e196b6326a1d9ace498a02bd71eee5676f4d7c72f894"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invocation": {
+        "byte_length": 12892,
+        "path": "invocation.json",
+        "sha256": "1d33b678546a1eacfe302ff89e1814e4172b4a27e0bbc8dcd3c91b063c9081ce"
+      },
+      "source_commit": "ac50fff27b5528e47206ec7d37ca3d6d7a7c7114"
+    },
+    {
+      "archive_relative_path": "sdk2-stopping-dwell-reconstructed-verification-240129265d4048cd8854e1ed884fd12f",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "5edb26e3149a2b1f0c091256abda82a53fbcce99edd4cccbaff99b955b38d607",
+        "byte_length": 1922
+      },
+      "ok": true,
+      "exit_code": 0,
+      "input_count": 7,
+      "retained_files": 4,
+      "wall_s": 5.00074260000838,
+      "stdout": {
+        "byte_length": 1378495,
+        "path": "stdout.log",
+        "sha256": "ad4fb7c39c4902aac9cf6f9bf6be95f6e88135172078037a88dc7bc568854432"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invocation": {
+        "byte_length": 13800,
+        "path": "invocation.json",
+        "sha256": "2e65b4af0bd3917b660a3f950eedc52f016458e932a036b41ed06e1a72b91ea7"
+      },
+      "source_commit": "ac50fff27b5528e47206ec7d37ca3d6d7a7c7114"
+    }
+  ],
+  "status": "acquired_earlier_no_conversion",
+  "summary": {
+    "checks": [
+      12,
+      57
+    ],
+    "histories": 24,
+    "archived_solves": 12480,
+    "outcome": {
+      "table": {
+        "4": {
+          "reason": {
+            "acquired": 12
+          },
+          "proposed": {
+            "None": 12
+          },
+          "hip_miss": {
+            "None": 12
+          }
+        },
+        "5": {
+          "reason": {
+            "acquired": 12
+          },
+          "proposed": {
+            "None": 12
+          },
+          "hip_miss": {
+            "None": 12
+          }
+        }
+      },
+      "changes": {
+        "acquired to acquired": 12
+      }
+    },
+    "timing_gain_solves": [
+      72,
+      74,
+      72,
+      74,
+      73,
+      75,
+      73,
+      75,
+      75,
+      76,
+      75,
+      76
+    ],
+    "fields": [
+      "body, sign and inward flag",
+      "long approach",
+      "stopping"
+    ],
+    "clock": [
+      "first completed dwell",
+      "loss",
+      "longest",
+      "tail",
+      "best solve",
+      "best error",
+      "end"
+    ],
+    "chronology": [
+      [
+        [
+          0,
+          -1,
+          false
+        ],
+        [
+          508,
+          null,
+          17,
+          17,
+          520,
+          0.040581482266695224,
+          520
+        ],
+        [
+          436,
+          null,
+          89,
+          89,
+          462,
+          0.0021030304015841406,
+          520
+        ]
+      ],
+      [
+        [
+          0,
+          -1,
+          true
+        ],
+        [
+          513,
+          null,
+          12,
+          12,
+          520,
+          0.042881184587387766,
+          520
+        ],
+        [
+          439,
+          null,
+          86,
+          86,
+          462,
+          0.0023431548160768876,
+          520
+        ]
+      ],
+      [
+        [
+          0,
+          1,
+          false
+        ],
+        [
+          508,
+          null,
+          17,
+          17,
+          520,
+          0.040581482266695224,
+          520
+        ],
+        [
+          436,
+          null,
+          89,
+          89,
+          462,
+          0.002103030401584133,
+          520
+        ]
+      ],
+      [
+        [
+          0,
+          1,
+          true
+        ],
+        [
+          513,
+          null,
+          12,
+          12,
+          520,
+          0.042881184587387766,
+          520
+        ],
+        [
+          439,
+          null,
+          86,
+          86,
+          462,
+          0.0023431548160768915,
+          520
+        ]
+      ],
+      [
+        [
+          1,
+          -1,
+          false
+        ],
+        [
+          507,
+          null,
+          18,
+          18,
+          520,
+          0.04009897964735476,
+          520
+        ],
+        [
+          434,
+          null,
+          91,
+          91,
+          459,
+          0.0026174332403466455,
+          520
+        ]
+      ],
+      [
+        [
+          1,
+          -1,
+          true
+        ],
+        [
+          510,
+          null,
+          15,
+          15,
+          520,
+          0.04186097520324705,
+          520
+        ],
+        [
+          435,
+          null,
+          90,
+          90,
+          461,
+          0.0026219227449117612,
+          520
+        ]
+      ],
+      [
+        [
+          1,
+          1,
+          false
+        ],
+        [
+          507,
+          null,
+          18,
+          18,
+          520,
+          0.04009897964735476,
+          520
+        ],
+        [
+          434,
+          null,
+          91,
+          91,
+          459,
+          0.002617433240346646,
+          520
+        ]
+      ],
+      [
+        [
+          1,
+          1,
+          true
+        ],
+        [
+          510,
+          null,
+          15,
+          15,
+          520,
+          0.04186097520324705,
+          520
+        ],
+        [
+          435,
+          null,
+          90,
+          90,
+          461,
+          0.002621922744911764,
+          520
+        ]
+      ],
+      [
+        [
+          2,
+          -1,
+          false
+        ],
+        [
+          509,
+          null,
+          16,
+          16,
+          520,
+          0.04071350769058202,
+          520
+        ],
+        [
+          434,
+          null,
+          91,
+          91,
+          459,
+          0.002187954988208373,
+          520
+        ]
+      ],
+      [
+        [
+          2,
+          -1,
+          true
+        ],
+        [
+          512,
+          null,
+          13,
+          13,
+          520,
+          0.042566274167252116,
+          520
+        ],
+        [
+          436,
+          null,
+          89,
+          89,
+          461,
+          0.0021777997904632155,
+          520
+        ]
+      ],
+      [
+        [
+          2,
+          1,
+          false
+        ],
+        [
+          509,
+          null,
+          16,
+          16,
+          520,
+          0.04071350769058202,
+          520
+        ],
+        [
+          434,
+          null,
+          91,
+          91,
+          459,
+          0.0021879549882083717,
+          520
+        ]
+      ],
+      [
+        [
+          2,
+          1,
+          true
+        ],
+        [
+          512,
+          null,
+          13,
+          13,
+          520,
+          0.042566274167252116,
+          520
+        ],
+        [
+          436,
+          null,
+          89,
+          89,
+          461,
+          0.0021777997904632133,
+          520
+        ]
+      ]
+    ]
+  },
+  "interpretation": "Both motion plans met the original simultaneous five-solve test in every case. Braking with the stopping envelope reached it 72 to 76 solves sooner but added no stands. This is a timing difference on 12 paired cases. No acquisition miss remains to assign to a particular joint or tracking error.",
+  "next_gate": "Use measured attitude and distal loading at acquisition and release to distinguish support from joint placement."
+}

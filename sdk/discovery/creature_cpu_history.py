@@ -65,7 +65,10 @@ def examine(path, trial, spec, cell):
     sites = c["compiled"]["morphology"]["morphology_spec"]["contact_sites"]
     feet = {model["ordered_geoms"].index(s["body_id"] + "_geom") for s in sites}
     require(feet == {3, 5, 7, 9}, "Unknown CPU contact site")
-    if trial is trials.TURN:
+    if trial is trials.FOLD:
+        from creature_cpu_fold_grade import SupportScore
+        score = SupportScore(spec, c)
+    elif trial is trials.TURN:
         from creature_prepared_cpu_grade import PreparedScore
         score = PreparedScore(spec, c)
     elif trial is trials.STOP:
@@ -151,7 +154,7 @@ def examine(path, trial, spec, cell):
                   sampled_positive_j=positive, sampled_negative_j=negative, active_motors=sorted(active_joints),
                   impulses_ns=forces, maximum_residual=residual, maximum_iterations=peak_iterations,
                   iteration_limit_samples=capped)
-    if trial in (trials.SEEK, trials.TURN, trials.STOP):
+    if trial in (trials.SEEK, trials.TURN, trials.STOP, trials.FOLD):
         result.update(sign=spec["sign"], inward=spec["inward"], eligible=terminal >= 300 and not violations,
                       failure_codes=[k for k, bad in (("terminal", terminal < 300), ("joint", violations)) if bad])
     else:
