@@ -62,6 +62,30 @@ from creature_feedback_replay import (
 )
 
 
+def reconstruct_shutdown(raw, packet):
+    """Enumerate the eight legal callback schedules for this terminal decision."""
+    prefix = "LOCO_ROUTE_SHUTDOWN "
+    suffix = "LOCO_ROUTE_RESULT "
+    before, result, after = raw.partition(suffix)
+    assert result and suffix not in after and prefix not in after and before.count(prefix) == 1
+    row, = [line for line in before.splitlines() if line.startswith(prefix)]
+
+    def unique(fields):
+        assert len(fields) == len(dict(fields))
+        return dict(fields)
+
+    observed = json.loads(row.removeprefix(prefix), object_pairs_hook=unique)
+    assert type(observed) is dict and type(observed.get("initial")) is int and observed["initial"] >= 0
+    base = observed["initial"]
+    n = packet["decisions"]
+    # JSON identity also distinguishes integer counts from booleans and floats.
+    expected = [dict(cell=packet["cell_id"], initial=base, terminal=base+n, tick=n,
+                     empty=base+n+delay, finish=base+n+delay+2, nodes=29, remaining=0)
+                for delay in range(1, 9)]
+    assert json.dumps(observed, sort_keys=True) in [json.dumps(x, sort_keys=True) for x in expected]
+    return observed
+
+
 def marker(folder, role, kind):
     f = folder / role
     assert not (f / "stderr.log").read_bytes().strip()
@@ -270,7 +294,7 @@ def inspect_feedback(name, effort=False, *, signed=False):
     assert d.resolve().parent == E.resolve()
     f = D / ("creature_jolt_effort_v1.json" if effort else "creature_feedback_v5.json")
     if signed:
-        f = D / "creature_signed_feedback_v1.json"
+        f = D / "creature_signed_feedback_v2.json"
     plan = j(f)
     prior = transfer.design(plan) if signed else meter.design(plan) if effort else plan
     r = j(d / "receipt.json")
@@ -282,7 +306,7 @@ def inspect_feedback(name, effort=False, *, signed=False):
         s = j(D / ("creature_comparison_component_v13.json" if effort else "creature_comparison_component_v12.json"))
         field = "jolt_effort" if effort else "feedback"
         if signed:
-            s = j(D/"creature_comparison_component_v22.json")
+            s = j(D/"creature_comparison_component_v23.json")
             field = "signed_feedback"
             assert subprocess.check_output(["git","rev-parse","HEAD^"]).decode().strip() == plan["source_parent_commit"]
         assert verified(P("."), s[field]) == f and name == plan["route" if route else "id"]
@@ -323,7 +347,7 @@ def inspect_feedback(name, effort=False, *, signed=False):
     assert hashlib.sha256(identity(r["bindings"])).hexdigest() == plan["binding_digest"]
     tools = dict(plan["executables"], **plan["runtime"], feedback=plan["controller_sha256"])
     if effort:
-        schema = "locolemotion_signed_feedback_attempt_v1" if signed else "locolemotion_jolt_effort_attempt_v1"
+        schema = "locolemotion_signed_feedback_attempt_v2" if signed else "locolemotion_jolt_effort_attempt_v1"
         assert r["schema_version"] == schema and r["ledger_scope"] == plan["ledger_scope"]
         if signed:
             assert r["world_limit"] == plan["route_worlds" if route else "main_worlds"]
@@ -401,7 +425,7 @@ def inspect_feedback(name, effort=False, *, signed=False):
     ids = list(packets)
     assert (
         r["safety_controls"] == {k: n for k, _, n in plan["gates"]}
-        and sum(r["safety_controls"].values()) == (717 if signed else 379 if effort else 325)
+        and sum(r["safety_controls"].values()) == (729 if signed else 379 if effort else 325)
         and r["safety_controls"]["feedback-witness"] == 32
     )
     for k, _, count in plan["gates"]:
@@ -519,6 +543,8 @@ def inspect_feedback(name, effort=False, *, signed=False):
         case = r["observations"][k]
         metadata = marker(d, path, "LOCO_ROUTE_RESULT ")
         assert metadata == case["metadata"] and metadata["engine"] == p["host"]
+        if signed and p["host"] == "godot_jolt":
+            reconstruct_shutdown((where / "stdout.log").read_text(encoding="utf8"), p)
         raw, full, stamps = messages(where, p, metadata)
         solved = meter.reconstruct(full, raw["samples"], case) if effort else None
         version = plan["instrumented_version"] if solved is not None else plan["godot_version"]

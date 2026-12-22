@@ -274,7 +274,137 @@ func _point_checks() -> bool:
 	return true
 
 
+# Signed roles only. The last observation already covers the last body step.
+# Keep the original space until two further intervals have elapsed empty.
+const WAIT_FOR_REMOVAL := 0
+const ENABLE_EMPTY := 1
+const KEEP_EMPTY := 2
+const DRAIN_DONE := 3
+var shutdown_nodes: Array[int] = []
+var shutdown_frame := -1
+var last_callback := -1
+var empty_frame := -1
+var viewport_id := -1
+
+
+func _drain_state(start: int, previous: int, frame: int, empty: int, gone: bool,
+		same_site: bool, same_tick: bool) -> int:
+	if not same_site or not same_tick or frame != previous + 1 or previous < start:
+		return -1
+	if empty == -1:
+		if frame - start > 8 or (frame - start == 8 and not gone):
+			return -1
+		return ENABLE_EMPTY if gone else WAIT_FOR_REMOVAL
+	if not gone or empty <= start or empty - start > 8:
+		return -1
+	match frame - empty:
+		1: return KEEP_EMPTY
+		2: return DRAIN_DONE
+	return -1
+
+
+func _drain_checks() -> bool:
+	# No nodes, server changes or callbacks during validation.
+	var cases := [
+		[10,10,11,-1,false,true,true,WAIT_FOR_REMOVAL],
+		[10,17,18,-1,true,true,true,ENABLE_EMPTY],
+		[10,11,12,11,true,true,true,KEEP_EMPTY],
+		[10,12,13,11,true,true,true,DRAIN_DONE],
+		[10,10,12,-1,true,true,true,-1],
+		[10,18,19,-1,true,true,true,-1],
+		[10,10,11,-1,true,false,true,-1],
+		[10,11,12,11,false,true,true,-1],
+		[10,12,13,11,true,true,false,-1],
+		[10,13,14,11,true,true,true,-1],
+		[10,10,11,10,true,true,true,-1],
+		[10,19,20,19,true,true,true,-1]]
+	for row in cases:
+		if _drain_state(row[0],row[1],row[2],row[3],row[4],row[5],row[6]) != row[7]:
+			return false
+	return true
+
+
+func _remember_subtree(node: Node) -> void:
+	shutdown_nodes.append(node.get_instance_id())
+	for child in node.get_children(true):
+		_remember_subtree(child)
+
+
+func _begin_drain() -> bool:
+	if not site.own_world_3d or site.get_child_count(true) != 1:
+		return false
+	viewport_id = site.get_instance_id()
+	var world := site.get_child(0, true)
+	_remember_subtree(world)
+	# World root, ground and its shape, nine bodies with shapes, eight hinges.
+	if shutdown_nodes.size() != 29 or bodies.size() != 9 or hinges.size() != 8:
+		return false
+	if not ground.get_instance_id() in shutdown_nodes:
+		return false
+	for body in bodies.values():
+		if not body.get_instance_id() in shutdown_nodes:
+			return false
+	for hinge in hinges:
+		if not hinge.get_instance_id() in shutdown_nodes:
+			return false
+	shutdown_frame = Engine.get_physics_frames()
+	last_callback = shutdown_frame
+	world.queue_free()
+	bodies.clear()
+	hinges.clear()
+	ground = null
+	return true
+
+
+func _finish_drain(delta: float) -> bool:
+	var frame := Engine.get_physics_frames()
+	var same := is_instance_valid(site) and site.get_instance_id() == viewport_id \
+		and site.own_world_3d and site.is_inside_tree() and not site.is_queued_for_deletion()
+	var gone := same and site.get_child_count(true) == 0
+	for id in shutdown_nodes:
+		if is_instance_id_valid(id):
+			gone = false
+	var stopped := not armed and tick_index == int(packet["decisions"]) \
+		and shutdown_frame == initial_tick + tick_index and absf(delta - DT) <= 1.0e-10
+	var state := _drain_state(shutdown_frame, last_callback, frame, empty_frame, gone, same, stopped)
+	last_callback = frame
+	match state:
+		WAIT_FOR_REMOVAL, KEEP_EMPTY:
+			return true
+		ENABLE_EMPTY:
+			empty_frame = frame
+			PhysicsServer3D.set_active(true)
+			return true
+		DRAIN_DONE:
+			PhysicsServer3D.set_active(false)
+			print("LOCO_ROUTE_SHUTDOWN ", Transport.stringify({"cell":packet["cell_id"],
+				"tick":tick_index,"initial":initial_tick,"terminal":shutdown_frame,
+				"empty":empty_frame,"finish":frame,"nodes":shutdown_nodes.size(),"remaining":0}))
+			shutdown_frame = -1
+			_report_terminal()
+			return true
+	return false
+
+
+func _refuse_shutdown() -> void:
+	PhysicsServer3D.set_active(false)
+	shutdown_frame = -1
+	printerr("Signed Jolt shutdown refused at ", tick_index)
+	quit(20)
+
+
+func _report_terminal() -> void:
+	print("LOCO_ROUTE_RESULT ", Transport.stringify({"engine":"godot_jolt","name":packet["name"],
+		"cell_id":packet["cell_id"],"version":identity,"gravity":ProjectSettings.get_setting("physics/3d/default_gravity"),
+		"native_steps":tick_index,"worlds":1,
+		"contact_stage":"monitor_at_next_physics_callback","backend":PhysicsServer3D.get_class()}))
+	site.queue_free()
+	quit(0)
+
+
 func _feedback_tests() -> bool:
+	if _signed_mode() and not _drain_checks():
+		return false
 	var ok := {"tick":2, "cell_id":packet["cell_id"], "attempt":packet["attempt_id"],
 		"engine":"godot_jolt", "sha256":"x", "canonical":[], "targets":[], "words":[],
 		"limits":{"step":2, "ids":packet["morphology"]["ordered_actuator_ids"], "mapped":[], "resolved":[]}}
@@ -424,7 +554,7 @@ func _initialize() -> void:
 		if not _gated_input() or not _feedback_tests() or not _replay_checks() or not _point_checks():
 			quit(4)
 			return
-		print("LOCO_ROUTE_CHECK ", Transport.stringify({"body":packet["name"],"controls":(73 if _signed_mode() else 55),"worlds":0}))
+		print("LOCO_ROUTE_CHECK ", Transport.stringify({"body":packet["name"],"controls":(85 if _signed_mode() else 55),"worlds":0}))
 		quit(0)
 		return
 	var leaf := OS.get_environment("LOCO_ROUTE_LEAF")
@@ -453,6 +583,10 @@ func _initialize() -> void:
 
 
 func _physics_process(delta: float) -> bool:
+	if shutdown_frame >= 0:
+		if not _finish_drain(delta):
+			_refuse_shutdown()
+		return false
 	if not armed:
 		return false
 	if tick_index == 0:
@@ -472,12 +606,11 @@ func _physics_process(delta: float) -> bool:
 	if tick_index == int(packet["decisions"]):
 		PhysicsServer3D.set_active(false)
 		armed = false
-		print("LOCO_ROUTE_RESULT ", Transport.stringify({"engine":"godot_jolt","name":packet["name"],
-			"cell_id":packet["cell_id"],"version":identity,"gravity":ProjectSettings.get_setting("physics/3d/default_gravity"),
-			"native_steps":tick_index,"worlds":1,
-			"contact_stage":"monitor_at_next_physics_callback","backend":PhysicsServer3D.get_class()}))
-		site.queue_free()
-		quit(0)
+		if _signed_mode():
+			if not _begin_drain():
+				_refuse_shutdown()
+		else:
+			_report_terminal()
 		return false
 	for i in range(8):
 		hinges[i].set_param(HingeJoint3D.PARAM_MOTOR_TARGET_VELOCITY, answer["targets"][i])

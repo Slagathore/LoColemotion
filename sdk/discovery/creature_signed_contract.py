@@ -17,15 +17,15 @@ from creature_signed_comparison import decision as decision
 from run_creature_host_caps import ROOT, D, ARCHIVE, sha, load
 
 
-PLAN = D / "creature_signed_feedback_v1.json"
-DESIGN = D / "creature_signed_feedback_design_v1.json"
-COMPONENT = D / "creature_comparison_component_v22.json"
+PLAN = D / "creature_signed_feedback_v2.json"
+DESIGN = D / "creature_signed_feedback_design_v2.json"
+COMPONENT = D / "creature_comparison_component_v23.json"
 FIELD = "signed_feedback"
 READER = D / "check_creature_signed_feedback.py"
-ATTEMPT = "locolemotion_signed_feedback_attempt_v1"
-DESIGN_SHA = "4ad5af8500ea29c6459ad207caabd0c748fd7ac6bed4650823388037fe333969"
+ATTEMPT = "locolemotion_signed_feedback_attempt_v2"
+DESIGN_SHA = "6dacf52fcb89ceb34b02e2755642271e5482a47106a761453e6fde8e01b497e6"
 SCRIPTS = ("sdk/discovery/creature_signed_feedback.gd", "sdk/discovery/creature_signed_effort.gd")
-CHECKS = dict(mujoco=46, rapier_parry=65, godot_jolt=73, godot_jolt_metered=81)
+CHECKS = dict(mujoco=46, rapier_parry=65, godot_jolt=85, godot_jolt_metered=93)
 GATES = instrument.GATES + [
     ("warp-containment", "test_contact_sequence_containment_v2", 1),
     ("creature-native", "test_creature_native", 22),
@@ -46,6 +46,7 @@ GATES = instrument.GATES + [
     ("amplitude-repeat", "test_creature_amplitude_repeat", 45),
     ("signed-agreement", "test_creature_signed_agreement", 19),
     ("signed-inputs", "test_creature_signed_inputs", 25),
+    ("signed-shutdown", "test_creature_signed_shutdown", 12),
 ]
 
 
@@ -63,6 +64,16 @@ def keys(route=True):
 def template():
     require(sha(DESIGN) == DESIGN_SHA, "Signed comparison design drift")
     design = load(DESIGN)
+    failed = load(checked(ROOT, design["prior_failure"]))
+    replay = load(checked(ROOT, design["exit_sequence"]))
+    old, exit_log = failed["summary"], replay["summary"]
+    require(failed["source_commit"] == replay["source_commit"] == design["source_parent_commit"]
+            and old["status"] == "invalid" and not old["accepted_as_comparison"]
+            and old["started"] == 61 and old["main_withheld"] == 128 and old["invalid"] == 1
+            and old["archive_relative_path"] == "sdk2-signed-feedback-route-v1"
+            and exit_log["agreement"] and exit_log["result"]["priority"] == "shutdown"
+            and exit_log["result"]["failed"] == old["invalid_cell"]
+            and not exit_log["result"]["overruled"], "Earlier refusal or independent review changed")
     repeat = load(checked(ROOT, design["prior_repeat"]))
     measured = repeat["comparison"]
     require(repeat["schema_version"] == "locolemotion_creature_amplitude_repeat_result_v2"
@@ -95,7 +106,7 @@ def template():
                 "physical_acceptance_authority")), "Transfer scope drift")
     inherited = {k:previous[k] for k in ("provider","controller_sha256","godot_version","instrumented_version",
                  "executables","runtime","reply_policy","witness_policy")}
-    return dict(design, **inherited, id="sdk2-signed-feedback-v1", route="sdk2-signed-feedback-route-v1",
+    return dict(design, **inherited, id="sdk2-signed-feedback-v2", route="sdk2-signed-feedback-route-v2",
         gate_only_controls=CHECKS, gates=[list(g) for g in GATES],
         experiment=dict(binaries=previous["experiment"]["binaries"]),
         independent_reader=READER.relative_to(ROOT).as_posix(),

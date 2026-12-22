@@ -4326,3 +4326,35 @@ in the first solved states. The [signed trial](../../sdk/discovery/creature_sign
 carries all four openings forward. Retain the earlier motor projection
 sources, licensing limits and distinction between Jolt images.
 These comparisons add no outside data, training authority or release claim.
+
+### 2026-12-22. Jolt shutdown, leg travel and opposition to turn
+
+The [twenty-third comparison](../../sdk/discovery/creature_comparison_component_v23.json)
+retains the [first signed transfer refusal](../../sdk/discovery/creature_signed_feedback_result_v1.json).
+Two independent [message reconstructions](../../sdk/discovery/creature_jolt_exit_sequence_result_v1.json)
+matched 4,234 observations and 4,205 replies. Two stock starts with
+access retries exited cleanly. A retry on the instrumented start with
+the assertion does not establish its cause. Separate output streams
+cannot establish the order of the assertion and the terminal message.
+
+At Godot revision 5b4e0cb0f the [pool destructor](https://github.com/godotengine/godot/blob/5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88/thirdparty/jolt_physics/Jolt/Core/FixedSizeFreeList.inl#L8-L14)
+checks that all slots are free. The [job system](https://github.com/godotengine/godot/blob/5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88/modules/jolt_physics/spaces/jolt_job_system.cpp#L150-L172)
+collects completed work after a step. The [server](https://github.com/godotengine/godot/blob/5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88/modules/jolt_physics/jolt_physics_server_3d.cpp#L1611-L1634)
+requires active physics to reach that path. Jolt handles [an empty space](https://github.com/godotengine/godot/blob/5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88/thirdparty/jolt_physics/Jolt/Physics/PhysicsSystem.cpp#L190-L205)
+separately. The pool file and job implementation and header match the
+local instrumented source byte for byte. The server, space and physics
+system sources differ. Treat delayed collection as a hypothesis. No
+pool type, outstanding job or allocation lifetime was observed directly.
+The [successor](../../sdk/discovery/creature_signed_feedback_design_v2.json)
+tests an empty space after verified removal with the same binaries.
+Keep the engine diagnostic veto and record every callback.
+
+[Leg marker accounting](../../sdk/discovery/creature_continuing_travel_result_v1.json)
+covers 691,200 retained solves across 96 starts. A distal marker is
+neither the instantaneous contact point nor a measure of slip. The
+[geometric comparison](../../sdk/discovery/creature_stride_envelope_result_v1.json)
+bounds ideal reference motion without a loaded-body prediction.
+The separately reconstructed [turning impulses](../../sdk/discovery/creature_turn_moment_reversal_result_v2.json)
+cover 76,800 retained CPU solves. The direction of the contact moment
+helps prioritize leverage tests. It cannot isolate the effect of
+changing contact geometry. No holdout or training data was added.

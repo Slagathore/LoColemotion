@@ -301,17 +301,33 @@ stopped before scoring. Two hosts checked setup speed after it changed.
 The cause of one request read failure remains unknown. Do not count
 an unstarted or invalid case as a walking loss.
 
+The [twenty-third component](../sdk/discovery/creature_comparison_component_v23.json)
+closes the [first pilot](../sdk/discovery/creature_signed_feedback_result_v1.json)
+at a369c331. The instrumented Jolt assertion invalidated start 61.
+Retain all 60 reconstructed starts, the fault and 131 withheld starts.
+The [exchange audit](../sdk/discovery/creature_jolt_exit_sequence_result_v1.json)
+accounts for all 4,205 replies. The [second plan](../sdk/discovery/creature_signed_feedback_v2.json)
+changes only how both Jolt images finish after the final observation
+and how that finish is checked. Repeat the entire safety gate and all
+64 pilot starts. Require independent replay before the 128 full starts.
+Preserve the same four controls, four openings, signed launches, delivery
+and effort checks. A common addition requires fresh confirmation.
+
+The [travel audit](../sdk/discovery/creature_continuing_travel_result_v1.json)
+and [ideal geometry](../sdk/discovery/creature_stride_envelope_result_v1.json)
+support a separate sweep of cadence, stroke and swing fraction. The
+[moment audit](../sdk/discovery/creature_turn_moment_reversal_result_v2.json)
+points to torso opposition during the first loss of turn. Neither
+analysis added a start or changed an earlier grade.
+
 The [twenty-second component](../sdk/discovery/creature_comparison_component_v22.json)
 retains 50 [CPU starts](../sdk/discovery/creature_braced_pitch_result_v1.json)
 and 96 [Warp starts](../sdk/discovery/creature_pair_clock_result_v1.json)
 at 41f459df. Signed pitch stayed below five degrees on every one-end
 start throughout four seconds despite the intended early loading.
 Four slots saved 15.38% and 13.64% including verification. All 96 signed comparisons agreed on eligibility. None matched exactly, including the 32 same-width comparisons.
-The [signed plan](../sdk/discovery/creature_signed_feedback_v1.json)
-uses every opening below on exposed impaired 2 and 4. Require independent
-verification of 64 pilot starts before 128 full starts. Preserve each
-control, actual delivery, host and build. A common addition could
-support fresh confirmation. No qualification follows.
+The [original signed plan](../sdk/discovery/creature_signed_feedback_v1.json)
+was consumed by the incomplete pilot above. Its main role stays closed.
 
 The [twenty-first component](../sdk/discovery/creature_comparison_component_v21.json)
 retains the [new walking panels](../sdk/discovery/creature_amplitude_repeat_result_v2.json)

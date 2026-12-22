@@ -254,7 +254,7 @@ def case(folder, p, metadata, plan, route):
     require(
         all(q["fallback_reason"] in (path, "safe_no_actuation") for q in responses), "Wrong provider route"
     )
-    signed = plan.get("schema_version") == "locolemotion_signed_feedback_design_v1"
+    signed = plan.get("schema_version") == "locolemotion_signed_feedback_design_v2"
     require(signed == (p["feedback_schema"] == "locolemotion_signed_feedback_session_v1"), "Feedback design")
     compare = (signed or plan.get("schema_version") == "locolemotion_jolt_effort_v1") and p["host"] == "godot_jolt"
     ledger = None

@@ -89,7 +89,7 @@ def command(folder, tools, image, site, packet, prefix, record, study=stock):
         )
     signed = packet.get("feedback_schema") == "locolemotion_signed_feedback_session_v1"
     if signed:
-        require(study is not stock and study.ATTEMPT == "locolemotion_signed_feedback_attempt_v1",
+        require(study is not stock and study.ATTEMPT == "locolemotion_signed_feedback_attempt_v2",
                 "Wrong owner for signed transfer")
     if host == "mujoco":
         if signed:
@@ -154,8 +154,27 @@ def handshake(run, folder, label, args, env, p, core, seconds, study=stock):
     return where, spent
 
 
+def check_shutdown(raw, packet):
+    """Account for enabled empty intervals independently of the commanded steps."""
+    label, end = "LOCO_ROUTE_SHUTDOWN ", "LOCO_ROUTE_RESULT "
+    require(raw.count(label) == raw.count(end) == 1 and raw.index(label) < raw.index(end),
+            "Missing, reordered or repeated signed shutdown")
+    rows = [s[len(label):] for s in raw.splitlines() if s.startswith(label)]
+    require(len(rows) == 1, "Malformed shutdown line")
+    pairs = json.loads(rows[0], object_pairs_hook=lambda items: tuple(items))
+    require(type(pairs) is tuple and len(pairs) == 8, "Shutdown fields")
+    proof = dict(pairs)
+    fields = {"initial", "terminal", "tick", "empty", "finish", "nodes", "remaining"}
+    require(set(proof) == fields | {"cell"} and proof["cell"] == packet["cell_id"]
+            and all(type(proof[k]) is int for k in fields), "Shutdown identity or number")
+    require(proof["nodes"] == 29 and proof["remaining"] == 0 and proof["initial"] >= 0
+            and proof["tick"] == packet["decisions"] == proof["terminal"] - proof["initial"]
+            and 1 <= proof["empty"] - proof["terminal"] <= 8
+            and proof["finish"] == proof["empty"] + 2, "Incomplete signed shutdown")
+
+
 def signed_role(record):
-    return record.get("schema_version") == "locolemotion_signed_feedback_attempt_v1"
+    return record.get("schema_version") == "locolemotion_signed_feedback_attempt_v2"
 
 
 def child(run, folder, tools, image, site, packet, record, core, plan, study=stock):
@@ -191,6 +210,8 @@ def child(run, folder, tools, image, site, packet, record, core, plan, study=sto
         record["adapter_controls"][packet["cell_id"]] = m["controls"]
     else:
         require(ticket.read_text(encoding="utf8") == packet["name"], "Missing host claim")
+        if signed_role(record) and packet["host"] == "godot_jolt":
+            check_shutdown(raw, packet)
         return case(where, packet, m, plan, record["route"])
 
 
@@ -231,7 +252,7 @@ def execute(folder, plan, record, bindings, study=stock):
     if study is not stock:
         study.identify(run, folder, tools, site, record, plan)
     python_controls(folder, record, run, study.GATES)
-    signed = plan.get("schema_version") == "locolemotion_signed_feedback_design_v1"
+    signed = plan.get("schema_version") == "locolemotion_signed_feedback_design_v2"
     builder = study.rapier_image if signed else rust_image
     image = builder(folder, tools, record, run)
     for p in packets:
@@ -302,7 +323,7 @@ def execute(folder, plan, record, bindings, study=stock):
 
 def run_once(physical, route, review, study=stock):
     plan = load(study.PLAN)
-    signed = plan.get("schema_version") == "locolemotion_signed_feedback_design_v1"
+    signed = plan.get("schema_version") == "locolemotion_signed_feedback_design_v2"
     initial = study.inputs(plan, physical)
     commit, tools, bindings = initial
     require((route and review is None) or (not route and physical and review)

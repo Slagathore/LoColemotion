@@ -61,7 +61,7 @@ def value_difference(left, right):
 
 
 def decision(packets, observed, signals, route):
-    plan = load(D / "creature_signed_feedback_v1.json")
+    plan = load(D / "creature_signed_feedback_v2.json")
     n = plan["route_steps" if route else "steps"]
     arms = plan["arms"]
     bodies = plan["pilot_bodies" if route else "bodies"]

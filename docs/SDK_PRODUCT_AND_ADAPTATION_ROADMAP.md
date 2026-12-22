@@ -11,38 +11,39 @@ earlier decisions stay in the [dated history](SDK_PRODUCT_AND_ADAPTATION_ROADMAP
 <a id="current-execution-order---2026-12-20"></a>
 <a id="current-execution-order---2026-12-19"></a>
 
-**Resume from [comparison twenty-two](../sdk/discovery/creature_comparison_component_v22.json).**
+**Resume from [comparison twenty-three](../sdk/discovery/creature_comparison_component_v23.json).**
 [Verify the published source, receipts and ownership](#resume-and-close-a-decision).
-At 41f459df, [prepared support](../sdk/discovery/creature_braced_pitch_result_v1.json)
-moved the load without enough turn. The [full recording trial](../sdk/discovery/creature_pair_clock_result_v1.json)
-keeps speed and exact replay separate. The two comparisons covered
-146 starts, 124,484 decisions and 622,420 solver steps. Keep the earlier
-[four openings](../sdk/discovery/creature_amplitude_repeat_result_v2.json)
-and their costs. All four served the two impaired pairs that the
-reference programs missed on three full Warp panels.
+At a369c331 the [first signed pilot](../sdk/discovery/creature_signed_feedback_result_v1.json)
+stopped at start 61. The instrumented Jolt build reported a pool
+assertion alongside its terminal result. Retain 60 reconstructed starts,
+one invalid start, three unstarted pilot cases and all 128 withheld
+main cases. Close that identity without grading carryover.
 
-**Swing to the receiving hosts.** A larger search on Warp cannot tell us
-whether the measured additions carry over. Keep the four openings and
-the four references fixed. Test their actual delivery and behavior on
-CPU MuJoCo, Rapier, stock Jolt and instrumented Jolt. Measure each
-host separately. Keep stock effort unknown. Attribute differences to
-the host and its projection together until a separate test isolates them.
+**Swing to a different Jolt shutdown.** The [exchange audit](../sdk/discovery/creature_jolt_exit_sequence_result_v1.json)
+matched all 4,205 replies, including the last one in the invalid start.
+Keep the exchange, controller, two engine images, comparisons and stop
+rules fixed. On both Jolt images remove the whole body scene after the
+terminal observation. Verify destruction, service the empty space for
+two intervals and require a clean exit. Count these intervals separately.
+This tests whether the route can finish. It cannot identify a leaked
+object or estimate a fault rate.
 
 1. **Check the route.** On the same clean checked revision use the
    [signed owner](../sdk/discovery/run_creature_signed_feedback.py)
-   and the [frozen plan](../sdk/discovery/creature_signed_feedback_v1.json).
+   and the [frozen plan](../sdk/discovery/creature_signed_feedback_v2.json).
    Run its full safety gate and 64 starts of 145 decisions on impaired
    body 2. Verify both signs, the four openings, both copies of fixed 27,
    the absent provider and the scheduler. Require complete independent
    [reconstruction](../sdk/discovery/check_creature_signed_feedback.py),
-   including the actual replies, projection, exposure and timing checks.
+   including actual replies, projection, exposure, timing and the new
+   shutdown witness on each Jolt start.
 2. **Require the verified route before main.** Keep its exact identity
    and source. Repeat the safety gate. Run 128 fresh starts for twelve
    seconds each on impaired 2 and 4. Reconstruct every veto, unknown,
    first difference and tracking window. Count agreement with each
    earlier Warp panel by host and on the same cases across the three
    measured hosts. Preserve any differences between Jolt images.
-3. **Close against the [declared rule](../sdk/discovery/creature_signed_feedback_design_v1.json).**
+3. **Close against the [declared rule](../sdk/discovery/creature_signed_feedback_design_v2.json).**
    A lead needs the same new pair on all measured hosts and in all three
    prior Warp repeats. Require positive total and post-return progress
    on both signs for every addition. Retain all pairs served by any
@@ -148,6 +149,14 @@ freeze. Never substitute that work for the blocked gate.
    Reconstruct the next step from receipts on every restart.
 
 ## Paired withdrawal and recovery
+
+**The prepared end kept pushing.** In the [moment reconstruction](../sdk/discovery/creature_turn_moment_reversal_result_v2.json),
+all eight front and eight rear preparations still carried load at peak
+turn and at the first one-degree loss. Their contribution favored the
+turn. Torso contact provided the largest opposing contribution. The
+first short synthetic fixture failed before reading any histories.
+Retain that refusal. Test a change in support geometry or leverage
+against the unchanged posture before another timing adjustment.
 
 **Load shifted and the turn receded.** The [18-start pilot and 32 main starts](../sdk/discovery/creature_braced_pitch_result_v1.json)
 kept the counterstroke fixed. Front and rear preparations each put the
@@ -788,6 +797,13 @@ disjoint from the [challenge](#100-body-challenge).
 
 ### Measure cost before optimizing
 
+**Signed gate cost.** The two [zero-world rehearsals](../sdk/discovery/creature_comparison_component_v23.json)
+took 358.78 and 462.42 seconds before independent review. The same
+46 Python test modules took 183.95 and 180.25 seconds. Validate-only
+host checks took 81.73 and 173.61 seconds for 64 and 128 inputs. Measure
+startup separately before changing test isolation. Keep every control,
+the full containment checks and both fresh gates.
+
 **Complete recording at both widths.** The [two-order trial](../sdk/discovery/creature_pair_clock_result_v1.json)
 compared two then four slots and reversed the order. With four slots,
 worker savings were 27.79% and 27.94%. Owner savings were 15.56% and
@@ -1115,6 +1131,23 @@ opening its error was lower on 13 of 24 matched starts and higher on 11.
 This comparison does not establish superiority. Eligibility and strictly
 positive displacement do not establish accurate tracking of 0.20 m/s.
 
+**Where the travel went.** Across seconds two through twelve the two
+returns fell short by 0.862 and 0.874 m on average on impaired 2 and 4.
+In [all 24 return starts and 24 holds](../sdk/discovery/creature_continuing_travel_result_v1.json),
+too little travel relative to grounded leg markers contributed more
+than half of the positive shortfall in every two-second block. The
+markers themselves moved forward on average on the returns. Their
+motion cannot measure contact slip.
+
+**Sweep cadence and stroke together.** In the [ideal geometry check](../sdk/discovery/creature_stride_envelope_result_v1.json),
+neither the six period changes alone nor the six stroke changes alone
+covered the request. Of 108 combinations, 18 covered it within the hip
+position and speed limits on both bodies. All exceeded nominal knee
+reference limits, as did the original wave. This justifies a physical
+screen on exposed bodies. Keep the full grid, unchanged controls and
+measured vetoes. Check delivery through the controller before scoring.
+Schedule this separately from the signed transfer freeze.
+
 At a1a8929f the [216 coordinated programs](../sdk/discovery/creature_support_sweep_result_v3.json)
 each changed the motor request relative to their own clock on at least
 216 of 288 decisions. All 864 proposals and 144 controls failed tilt
@@ -1415,7 +1448,7 @@ before testing delivery on CPU MuJoCo with the same vetoes.
 
 ## Transfer and adaptation
 
-**Signed host delivery.** The [signed comparison](../sdk/discovery/creature_signed_feedback_design_v1.json)
+**Signed host delivery.** The [successor](../sdk/discovery/creature_signed_feedback_design_v2.json)
 retains each measured reply on its own fresh state. Check the requested
 motor target, delivered word, solver input and available effort evidence.
 Keep the nominal descriptor separate from the impaired cap. A final

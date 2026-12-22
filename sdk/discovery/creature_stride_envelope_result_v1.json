@@ -1,0 +1,1386 @@
+{
+  "date": "2026-12-22",
+  "source_commit": "a369c3315a6bd1a3f432c815fdb2b226b1fc8eb6",
+  "component": {
+    "path": "sdk/discovery/creature_comparison_component_v22.json",
+    "sha256": "cb047f4ce6f9717073d9065960fa936b5fa634a27e52e0e0f92ee9359ac30804",
+    "byte_length": 470761
+  },
+  "retained_in": "SporeSpore_Evidence",
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "all_attempts_retained": true,
+  "confirmed_gain": false,
+  "training_data_authority": false,
+  "model_trained": false,
+  "equivalence_authority": false,
+  "physical_acceptance_authority": false,
+  "challenge_execution_authority": false,
+  "automatic_adoption": false,
+  "release_authority": false,
+  "schema_version": "locolemotion_creature_stride_envelope_result_v1",
+  "step": "swing",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "mujoco_warp",
+    "authority_mode": "archive_only",
+    "question_class": "development"
+  },
+  "question": "Under straight leg, level body geometry, can any of 108 complete wave references span the requested travel over one stance with peak smooth hip reference speed below the existing limit on both exposed bodies? How does the stock lateral wave compare?",
+  "status": "combined_references_cover_ideal_travel_and_hip_limits",
+  "interpretation": "The stock wave misses ideal travel. So do the period-only and stroke-only groups. Of 108 joint choices, 57 span the distance, 69 meet hip reference speed and 18 meet both with hip position in range on both bodies. Even the stock knee reference exceeds nominal limits. This idealized check cannot rank physical candidates or verify motor delivery.",
+  "next_gate": "Use an exposed development sweep of cadence, stroke and swing fraction with the unchanged reference and both return programs. Preserve measured motor vetoes and verify actual activation.",
+  "design": {
+    "schema_version": "locolemotion_stride_envelope_declaration_v1",
+    "ledger_scope": {
+      "subsystem": "discovery",
+      "engine_scope": "mujoco_warp",
+      "authority_mode": "archive_only",
+      "question_class": "development"
+    },
+    "step": "swing",
+    "why": "Both signed returns fell short after the opening. In all 24 histories the largest positive component was travel relative to distal markers in shared contact, in every two-second block and over ten seconds. A changed wave, a higher-frequency correction at the same clock, and a change of body dimensions are different interventions. Test whether changing the reference trajectory can supply the missing travel in an idealized stance before selecting physical work.",
+    "question": "Under straight leg, level body geometry, can any of 108 complete wave references span the requested travel over one stance with peak smooth hip reference speed below the existing limit on both exposed bodies? How does the stock lateral wave compare?",
+    "comparison": "Compare the stock 360-decision period, 72 swing, 0.30 rad half-stroke to the Cartesian product of six periods, six half-strokes and three duty choices. Use an integer swing of floor(period times numerator divided by 40) for 8, 9 and 10. Keep both signs of the same impaired 2 and 4. Verify the input geometry of all eight arms in the first repeated Warp panel. A single shape cannot be counted as several independent discoveries. No new or reserved morphologies.",
+    "split": "Use only the verified first repeat for shape and caps, and the independent late-window diagnostic for the question. This is a shape and reference calculation. It reads no new outcomes, runs no physics or controllers and has no unseen evaluation set.",
+    "evaluator": "At 120 decisions per second integrate the forward arc projection of the fully straight leg through the symmetric smoothstep hip stroke. Use the compiled XML offsets of both segments to the distal cap center. Compare displacement with 0.20 m/s times stance duration and peak absolute smoothstep derivative with each hip target speed limit. Record position slack to both target limits. Read all four leg lengths and motor caps for each body. The second reader uses rotations of the two link vectors at both endpoints and the quadratic velocity maximum recovered from the cubic coefficients. Count timing, distance and both together separately. Also report the unassisted knee reference peak and its initial slope against knee caps. Clipping in this secondary diagnostic is neither a rejection nor proof of tracking.",
+    "rule": "An ideal witness needs distance margin and speed margin each above 1e-9 and nominal hip targets strictly inside the declared joint and actuator interval by more than 1e-9 on all four legs of each of the two bodies. Keep all ties and negative margins. Report whether a period change alone or stroke change alone can produce the same ideal witness by also computing the six period-only cases at 0.30 rad with original duty and the six half-strokes at period 360 with original duty. Show the full factorial and common counts. Prioritize the combined reference for a prospective physical sweep if at least one combined case covers both and stock misses. Otherwise reconsider the reference mechanism. Do not use the diagnostic to choose winners or reject individual physical trials.",
+    "controls": "Require independent numerical agreement to 1e-10 absolute and identical classifications. Check direct positions, mirrored strokes, duty rounding, separation, speed and distance boundaries, and inconsistent model, manifest, axis, actuator, body, clock and denominator refusals. Retain every failure.",
+    "budget": "One fixture job then two archive-only reads, one thread up to 240 seconds each. Read 32 compiled shape inputs per implementation. Retain each unique reference once per shape with its margins and labels. Count overlaps between the controls and the generated family only once in the unique inventory.",
+    "limits": "This hypothetical level, straight stance ignores joint lag, contact timing, moving feet, bent legs, support, body rotation, damping and actuator torque. An unloaded reference speed is not a measured joint rate. No physical feasibility, eligibility, adoption or transfer claim.",
+    "stop": "Stop on any failed control, binding, count or reader disagreement. A negative reference comparison retains its original label.",
+    "periods": [
+      180,
+      200,
+      220,
+      240,
+      260,
+      280
+    ],
+    "hip_mrad": [
+      300,
+      360,
+      420,
+      480,
+      540,
+      600
+    ],
+    "duty_numerator": [
+      8,
+      9,
+      10
+    ],
+    "baseline": [
+      360,
+      300,
+      8
+    ],
+    "target": 0.2,
+    "frequency": 120,
+    "speed": 3.5,
+    "seed": 1062259,
+    "source_owner": "f82c327a605179d316629c864f7ff292085de5e9",
+    "parents": [
+      [
+        "sdk2-creature-amplitude-repeat-1-v2-08f696c7d50940089b92253e8ef0c67f",
+        "0cdc5272fa752411b636aa7243380d027c552f07412c3ead48a98c30e14a6193"
+      ],
+      [
+        "sdk2-creature-amplitude-repeat-1-v2-08f696c7d50940089b92253e8ef0c67f-verification-2e915d4b62c04819b568ce7f79a179ba",
+        "9472f0aef8aa21abab475bc6d00fdf031dca6035246440ae797313947bc7dc59"
+      ],
+      [
+        "sdk2-continuing-travel-v1-declaration-verification-8827fd89b0e849749a3da8d223c53d3a",
+        "b664b9d3302355accd677048d834663d23073d5deff4d8d53fe94d75d77abe6d"
+      ],
+      [
+        "sdk2-continuing-travel-controls-v1-verification-d3f5a2408c1c4f29b354e19f37120459",
+        "a48faec6a4e773362d4e8d3c88451894b5d505f78324e54e78d835750bd5ca52"
+      ],
+      [
+        "sdk2-continuing-travel-read-v1-verification-acac984554664f51977d21d36551a995",
+        "d7a21a7eb4e8194b28994a9befc69ce30a078ce72bf356d55c5b5b2ff3d3e679"
+      ],
+      [
+        "sdk2-continuing-travel-verify-v1-verification-4a8ea2ba9cc148b0960f2e23dd32105a",
+        "02f022507f49be8d5153fcef9f6b3296fc9c97e1a4cdb158c9bd268e36e87fc3"
+      ]
+    ],
+    "world_build_count": 0,
+    "solver_steps": 0,
+    "physical_acceptance_authority": false,
+    "training_data_authority": false,
+    "equivalence_authority": false,
+    "release_authority": false,
+    "model_trained": false,
+    "automatic_adoption": false,
+    "challenge_execution_authority": false,
+    "component": "cb047f4ce6f9717073d9065960fa936b5fa634a27e52e0e0f92ee9359ac30804",
+    "source": "a369c3315a6bd1a3f432c815fdb2b226b1fc8eb6",
+    "programs": {
+      "controls": "5f22b4b503ab4ef21c9cad7d54780e8b6499ce0ee763f535a8efe88168af6329",
+      "read": "6b66bd2056d1a8c13f2402a534cc32534c1885ebbc6bba58b08a1c8a571b254d",
+      "verify": "786306b5f76f06d67c4a3072f8b82703f6dbbbe52df796a4091b50d5a3e2e78e"
+    },
+    "modules_bytes": [],
+    "sources": [
+      {
+        "path": "sdk/discovery/creature_signed_tracking_windows_result_v1.json",
+        "sha256": "b125c408fcef02c79ea1852ff1b1665869fe65a8479dcc6f002c9cf19ff2e92f",
+        "byte_length": 54291
+      },
+      {
+        "path": "sdk/discovery/creature_amplitude_repeat_result_v2.json",
+        "sha256": "09c789143d0eb90b393cd4caa0f5dcc10467a091c94edcbb664b0bdc3d4bc494",
+        "byte_length": 658610
+      },
+      {
+        "path": "sdk/discovery/creature_amplitude_repeat_1_v2.json",
+        "sha256": "a73ff3751ed5cfcf7c2a697433e58bdd7e8814dc08bc0b9020fa525f7640307e",
+        "byte_length": 104528
+      },
+      {
+        "path": "sdk/core/src/runtime.rs",
+        "sha256": "5b9b5256c8479fb928db6152aca27392ea943cdb611cbed569f05e81f944092e",
+        "byte_length": 181026
+      }
+    ]
+  },
+  "earlier_declarations": [],
+  "retained": [
+    {
+      "archive_relative_path": "sdk2-stride-envelope-v1-declaration-verification-611940e05afe44019345377820e90e62",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "adbd1937e2d2a309539df7684ea7734c5627bab9494f281daf7a6c00e4fbb58b",
+        "byte_length": 1936
+      },
+      "input_count": 6,
+      "retained_files": 4,
+      "retained_bytes": 18209,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 0.5468653999851085,
+      "source_commit": "a369c3315a6bd1a3f432c815fdb2b226b1fc8eb6",
+      "invocation": {
+        "byte_length": 9336,
+        "path": "invocation.json",
+        "sha256": "29bba436ef62d77a00bc3803c0fc4ba7f961f4639ab83bd8040d63695708fff0"
+      },
+      "stdout": {
+        "byte_length": 6937,
+        "path": "stdout.log",
+        "sha256": "076d4b7c05fdbc65e9a98d0817478fdc1e917dad94760286dfaccecdc9b63092"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "archive_relative_path": "sdk2-stride-envelope-controls-v1-verification-649f9dc755404044ad81568971fe6500",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "b3581f3b823433cbfb530ab95d7a55a4e119014767ede9b8766cd0a37f81a15c",
+        "byte_length": 2093
+      },
+      "input_count": 7,
+      "retained_files": 4,
+      "retained_bytes": 19179,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 0.6544387999747414,
+      "source_commit": "a369c3315a6bd1a3f432c815fdb2b226b1fc8eb6",
+      "invocation": {
+        "byte_length": 16766,
+        "path": "invocation.json",
+        "sha256": "ed6e8d2f2276746c0616e2aa3d30a48aec6ad4ba62c09e1a16b8de81909036eb"
+      },
+      "stdout": {
+        "byte_length": 320,
+        "path": "stdout.log",
+        "sha256": "8b2f4f440906dd7cdb917174f9f521309e41ef72102a70ca5a6aa07eefea0723"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "archive_relative_path": "sdk2-stride-envelope-read-v1-verification-f8fb4edf56f14e66aa61aba50be939cc",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "824f0684413559060c578b0d9803dff2221a9300027f20a6360bf6c845540aa5",
+        "byte_length": 2250
+      },
+      "input_count": 8,
+      "retained_files": 4,
+      "retained_bytes": 116194,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 0.7763476000109222,
+      "source_commit": "a369c3315a6bd1a3f432c815fdb2b226b1fc8eb6",
+      "invocation": {
+        "byte_length": 13517,
+        "path": "invocation.json",
+        "sha256": "45d7386f46da70043304b51d8b8fc97e34836bf8f9453ac79767b4441abd5a3a"
+      },
+      "stdout": {
+        "byte_length": 100427,
+        "path": "stdout.log",
+        "sha256": "42cd813618fa1cc72ad089e8a055fcde4f26ea09222a6b16df3c89f4416bc887"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "archive_relative_path": "sdk2-stride-envelope-verify-v1-verification-b1d02cde2c664469ba380969c7fd765e",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "42097de357937f49a145e25bb7ee80f0649374d8455c2efbe019a7821b1696a4",
+        "byte_length": 2399
+      },
+      "input_count": 9,
+      "retained_files": 4,
+      "retained_bytes": 116584,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 0.7779849999933504,
+      "source_commit": "a369c3315a6bd1a3f432c815fdb2b226b1fc8eb6",
+      "invocation": {
+        "byte_length": 14756,
+        "path": "invocation.json",
+        "sha256": "dc966d8ed0bb519d84cd721446dbe89c8e93efc5985b48e3db75d66530c6ad93"
+      },
+      "stdout": {
+        "byte_length": 99429,
+        "path": "stdout.log",
+        "sha256": "cc37a188216cb867230864c56493e5be3910e5a79586946290ccfea2dd0ab7d4"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "summary": {
+    "controls": {
+      "positive": 51,
+      "negative": 49,
+      "valid": true,
+      "proposal": [
+        "sdk2-stride-envelope-v1-declaration-verification-611940e05afe44019345377820e90e62",
+        "adbd1937e2d2a309539df7684ea7734c5627bab9494f281daf7a6c00e4fbb58b"
+      ],
+      "source_commit": "a369c3315a6bd1a3f432c815fdb2b226b1fc8eb6",
+      "world_build_count": 0,
+      "solver_steps": 0
+    },
+    "result": {
+      "wave": [
+        false,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "primary": {
+        "references": 108,
+        "counts": [
+          57,
+          108,
+          69,
+          18,
+          0,
+          0
+        ]
+      },
+      "period_only": {
+        "references": 6,
+        "counts": [
+          0,
+          6,
+          6,
+          0,
+          0,
+          0
+        ]
+      },
+      "stroke_grid": {
+        "references": 6,
+        "counts": [
+          0,
+          6,
+          6,
+          0,
+          0,
+          0
+        ]
+      },
+      "both_parameters": {
+        "references": 90,
+        "counts": [
+          57,
+          90,
+          51,
+          18,
+          0,
+          0
+        ]
+      },
+      "priority": true,
+      "comparisons": 228,
+      "variants": 108,
+      "inputs": 32,
+      "solves": 0,
+      "columns": [
+        "travel",
+        "hip_position",
+        "hip_speed",
+        "common",
+        "knee_position",
+        "knee_speed"
+      ],
+      "classified": {
+        "280-600-10": [
+          true,
+          true,
+          true,
+          true,
+          false,
+          false
+        ],
+        "260-600-10": [
+          true,
+          true,
+          true,
+          true,
+          false,
+          false
+        ],
+        "240-600-10": [
+          true,
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        "220-600-10": [
+          true,
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        "200-600-10": [
+          true,
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        "180-600-10": [
+          true,
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        "280-540-10": [
+          true,
+          true,
+          true,
+          true,
+          false,
+          false
+        ],
+        "260-540-10": [
+          true,
+          true,
+          true,
+          true,
+          false,
+          false
+        ],
+        "240-540-10": [
+          true,
+          true,
+          true,
+          true,
+          false,
+          false
+        ],
+        "220-540-10": [
+          true,
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        "200-540-10": [
+          true,
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        "180-540-10": [
+          true,
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        "280-480-10": [
+          false,
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "260-480-10": [
+          false,
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "240-480-10": [
+          true,
+          true,
+          true,
+          true,
+          false,
+          false
+        ],
+        "220-480-10": [
+          true,
+          true,
+          true,
+          true,
+          false,
+          false
+        ],
+        "200-480-10": [
+          true,
+          true,
+          true,
+          true,
+          false,
+          false
+        ],
+        "180-480-10": [
+          true,
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        "280-420-10": [
+          false,
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "260-420-10": [
+          false,
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "240-420-10": [
+          false,
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "220-420-10": [
+          true,
+          true,
+          true,
+          true,
+          false,
+          false
+        ],
+        "200-420-10": [
+          true,
+          true,
+          true,
+          true,
+          false,
+          false
+        ],
+        "180-420-10": [
+          true,
+          true,
+          true,
+          true,
+          false,
+          false
+        ],
+        "280-360-10": [
+          false,
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "260-360-10": [
+          false,
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "240-360-10": [
+          false,
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "220-360-10": [
+          false,
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "200-360-10": [
+          false,
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "180-360-10": [
+          true,
+          true,
+          true,
+          true,
+          false,
+          false
+        ],
+        "280-300-10": [
+          false,
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "260-300-10": [
+          false,
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "240-300-10": [
+          false,
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "220-300-10": [
+          false,
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "200-300-10": [
+          false,
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "180-300-10": [
+          false,
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "280-600-9": [
+          true,
+          true,
+          true,
+          true,
+          false,
+          false
+        ],
+        "260-600-9": [
+          true,
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        "240-600-9": [
+          true,
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        "220-600-9": [
+          true,
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        "200-600-9": [
+          true,
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        "180-600-9": [
+          true,
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        "280-540-9": [
+          false,
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "260-540-9": [
+          true,
+          true,
+          true,
+          true,
+          false,
+          false
+        ],
+        "240-540-9": [
+          true,
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        "220-540-9": [
+          true,
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        "200-540-9": [
+          true,
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        "180-540-9": [
+          true,
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        "280-480-9": [
+          false,
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "260-480-9": [
+          false,
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "240-480-9": [
+          true,
+          true,
+          true,
+          true,
+          false,
+          false
+        ],
+        "220-480-9": [
+          true,
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        "200-480-9": [
+          true,
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        "180-480-9": [
+          true,
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        "280-420-9": [
+          false,
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "260-420-9": [
+          false,
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "240-420-9": [
+          false,
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "220-420-9": [
+          true,
+          true,
+          true,
+          true,
+          false,
+          false
+        ],
+        "200-420-9": [
+          true,
+          true,
+          true,
+          true,
+          false,
+          false
+        ],
+        "180-420-9": [
+          true,
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        "280-360-9": [
+          false,
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "260-360-9": [
+          false,
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "240-360-9": [
+          false,
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "220-360-9": [
+          false,
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "200-360-9": [
+          false,
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "180-360-9": [
+          true,
+          true,
+          true,
+          true,
+          false,
+          false
+        ],
+        "280-300-9": [
+          false,
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "260-300-9": [
+          false,
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "240-300-9": [
+          false,
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "220-300-9": [
+          false,
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "200-300-9": [
+          false,
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "180-300-9": [
+          false,
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "360-600-8": [
+          false,
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "280-600-8": [
+          true,
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        "260-600-8": [
+          true,
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        "240-600-8": [
+          true,
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        "220-600-8": [
+          true,
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        "200-600-8": [
+          true,
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        "180-600-8": [
+          true,
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        "360-540-8": [
+          false,
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "280-540-8": [
+          false,
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "260-540-8": [
+          true,
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        "240-540-8": [
+          true,
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        "220-540-8": [
+          true,
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        "200-540-8": [
+          true,
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        "180-540-8": [
+          true,
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        "360-480-8": [
+          false,
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "280-480-8": [
+          false,
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "260-480-8": [
+          false,
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "240-480-8": [
+          true,
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        "220-480-8": [
+          true,
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        "200-480-8": [
+          true,
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        "180-480-8": [
+          true,
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        "360-420-8": [
+          false,
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "280-420-8": [
+          false,
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "260-420-8": [
+          false,
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "240-420-8": [
+          false,
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "220-420-8": [
+          false,
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "200-420-8": [
+          true,
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        "180-420-8": [
+          true,
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        "360-360-8": [
+          false,
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "280-360-8": [
+          false,
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "260-360-8": [
+          false,
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "240-360-8": [
+          false,
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "220-360-8": [
+          false,
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "200-360-8": [
+          false,
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "180-360-8": [
+          true,
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        "360-300-8": [
+          false,
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "280-300-8": [
+          false,
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "260-300-8": [
+          false,
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "240-300-8": [
+          false,
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "220-300-8": [
+          false,
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "200-300-8": [
+          false,
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "180-300-8": [
+          false,
+          true,
+          true,
+          false,
+          false,
+          false
+        ]
+      },
+      "swings": {
+        "280-600-10": 70,
+        "260-600-10": 65,
+        "240-600-10": 60,
+        "220-600-10": 55,
+        "200-600-10": 50,
+        "180-600-10": 45,
+        "280-540-10": 70,
+        "260-540-10": 65,
+        "240-540-10": 60,
+        "220-540-10": 55,
+        "200-540-10": 50,
+        "180-540-10": 45,
+        "280-480-10": 70,
+        "260-480-10": 65,
+        "240-480-10": 60,
+        "220-480-10": 55,
+        "200-480-10": 50,
+        "180-480-10": 45,
+        "280-420-10": 70,
+        "260-420-10": 65,
+        "240-420-10": 60,
+        "220-420-10": 55,
+        "200-420-10": 50,
+        "180-420-10": 45,
+        "280-360-10": 70,
+        "260-360-10": 65,
+        "240-360-10": 60,
+        "220-360-10": 55,
+        "200-360-10": 50,
+        "180-360-10": 45,
+        "280-300-10": 70,
+        "260-300-10": 65,
+        "240-300-10": 60,
+        "220-300-10": 55,
+        "200-300-10": 50,
+        "180-300-10": 45,
+        "280-600-9": 63,
+        "260-600-9": 58,
+        "240-600-9": 54,
+        "220-600-9": 49,
+        "200-600-9": 45,
+        "180-600-9": 40,
+        "280-540-9": 63,
+        "260-540-9": 58,
+        "240-540-9": 54,
+        "220-540-9": 49,
+        "200-540-9": 45,
+        "180-540-9": 40,
+        "280-480-9": 63,
+        "260-480-9": 58,
+        "240-480-9": 54,
+        "220-480-9": 49,
+        "200-480-9": 45,
+        "180-480-9": 40,
+        "280-420-9": 63,
+        "260-420-9": 58,
+        "240-420-9": 54,
+        "220-420-9": 49,
+        "200-420-9": 45,
+        "180-420-9": 40,
+        "280-360-9": 63,
+        "260-360-9": 58,
+        "240-360-9": 54,
+        "220-360-9": 49,
+        "200-360-9": 45,
+        "180-360-9": 40,
+        "280-300-9": 63,
+        "260-300-9": 58,
+        "240-300-9": 54,
+        "220-300-9": 49,
+        "200-300-9": 45,
+        "180-300-9": 40,
+        "360-600-8": 72,
+        "280-600-8": 56,
+        "260-600-8": 52,
+        "240-600-8": 48,
+        "220-600-8": 44,
+        "200-600-8": 40,
+        "180-600-8": 36,
+        "360-540-8": 72,
+        "280-540-8": 56,
+        "260-540-8": 52,
+        "240-540-8": 48,
+        "220-540-8": 44,
+        "200-540-8": 40,
+        "180-540-8": 36,
+        "360-480-8": 72,
+        "280-480-8": 56,
+        "260-480-8": 52,
+        "240-480-8": 48,
+        "220-480-8": 44,
+        "200-480-8": 40,
+        "180-480-8": 36,
+        "360-420-8": 72,
+        "280-420-8": 56,
+        "260-420-8": 52,
+        "240-420-8": 48,
+        "220-420-8": 44,
+        "200-420-8": 40,
+        "180-420-8": 36,
+        "360-360-8": 72,
+        "280-360-8": 56,
+        "260-360-8": 52,
+        "240-360-8": 48,
+        "220-360-8": 44,
+        "200-360-8": 40,
+        "180-360-8": 36,
+        "360-300-8": 72,
+        "280-300-8": 56,
+        "260-300-8": 52,
+        "240-300-8": 48,
+        "220-300-8": 44,
+        "200-300-8": 40,
+        "180-300-8": 36
+      }
+    },
+    "agreement": true,
+    "max_difference": 3.552713678800501e-15
+  },
+  "independent_reader": 3
+}

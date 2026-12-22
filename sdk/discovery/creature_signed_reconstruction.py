@@ -42,14 +42,24 @@ def read(directory, reference):
 
 
 def design(plan):
-    source = D / "creature_signed_feedback_design_v1.json"
-    assert digest(source) == "4ad5af8500ea29c6459ad207caabd0c748fd7ac6bed4650823388037fe333969"
+    source = D / "creature_signed_feedback_design_v2.json"
+    assert digest(source) == "6dacf52fcb89ceb34b02e2755642271e5482a47106a761453e6fde8e01b497e6"
     expected = json.loads(source.read_bytes())
     assert identity({k:plan[k] for k in expected}) == identity(expected)
-    assert plan["schema_version"] == "locolemotion_signed_feedback_design_v1"
-    assert plan["id"] == "sdk2-signed-feedback-v1" and plan["route"] == "sdk2-signed-feedback-route-v1"
+    assert plan["schema_version"] == "locolemotion_signed_feedback_design_v2"
+    assert plan["id"] == "sdk2-signed-feedback-v2" and plan["route"] == "sdk2-signed-feedback-route-v2"
     assert plan["hosts"] == list(HOSTS) and plan["measured_hosts"] == [HOSTS[0], HOSTS[1], HOSTS[-1]]
     assert plan["steps"] == 1440 and plan["route_steps"] == 145 and plan["seed"] == 1062259
+    old = read(Path("."), plan["prior_failure"])
+    audit = read(Path("."), plan["exit_sequence"])
+    prior = old["summary"]
+    sequence = audit["summary"]["result"]
+    assert old["source_commit"] == audit["source_commit"] == plan["source_parent_commit"]
+    assert prior["started"] == prior["observed"] + prior["invalid"] == 61
+    assert prior["invalid"] == 1 and not prior["success"] and not prior["main_started"]
+    assert prior["invalid_cell"] == sequence["failed"] and not sequence["route_complete"]
+    assert audit["summary"]["agreement"] and sequence["replies"] == 4205
+    assert plan["shutdown"]["nodes"] == 29 and plan["shutdown"]["empty_callbacks"] == 2
     earlier = read(Path("."), plan["prior_repeat"])
     assert earlier["source_commit"] == plan["repeat_source"] and earlier["independent_agreement"]
     assert earlier["accepted_worlds"] == 304 and earlier["solver_steps"] == 2096720
@@ -61,14 +71,14 @@ def design(plan):
     assert plan["arms"] == [0,1,2,3] + carried
     assert plan["route_worlds"] == 8*len(plan["arms"]) and plan["main_worlds"] == 16*len(plan["arms"])
     assert plan["route_controls"] == plan["route_worlds"]*145 and plan["main_controls"] == plan["main_worlds"]*1440
-    assert plan["gate_only_controls"] == dict(zip(HOSTS, (46,65,73,81), strict=True))
+    assert plan["gate_only_controls"] == dict(zip(HOSTS, (46,65,85,93), strict=True))
     original = read(Path("."),plan["effort"])
     assert all(plan[k] == original[k] for k in ("eligibility","godot_version","instrumented_version",
            "runtime","executables","controller_sha256","provider","reply_policy","witness_policy","worker_limit_s"))
     assert plan["experiment"]["binaries"] == original["experiment"]["binaries"]
     assert plan["gates"][:26] == original["gates"]
-    assert len(plan["gates"]) == len({g[1] for g in plan["gates"]}) == len({g[0] for g in plan["gates"]}) == 45
-    assert sum(g[2] for g in plan["gates"]) == 717
+    assert len(plan["gates"]) == len({g[1] for g in plan["gates"]}) == len({g[0] for g in plan["gates"]}) == 46
+    assert sum(g[2] for g in plan["gates"]) == 729
     for anchor in ("mapper","budgets","inward"):
         a = read(Path("."),plan[anchor])
         assert a["source_commit"] == plan["repeat_source"] and a["world_build_count"] == a["solver_steps"] == 0

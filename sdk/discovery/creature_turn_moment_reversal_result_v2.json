@@ -1,0 +1,1186 @@
+{
+  "date": "2026-12-22",
+  "source_commit": "a369c3315a6bd1a3f432c815fdb2b226b1fc8eb6",
+  "component": {
+    "path": "sdk/discovery/creature_comparison_component_v22.json",
+    "sha256": "cb047f4ce6f9717073d9065960fa936b5fa634a27e52e0e0f92ee9359ac30804",
+    "byte_length": 470761
+  },
+  "retained_in": "SporeSpore_Evidence",
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "all_attempts_retained": true,
+  "confirmed_gain": false,
+  "training_data_authority": false,
+  "model_trained": false,
+  "equivalence_authority": false,
+  "physical_acceptance_authority": false,
+  "challenge_execution_authority": false,
+  "automatic_adoption": false,
+  "release_authority": false,
+  "schema_version": "locolemotion_creature_turn_moment_reversal_result_v2",
+  "step": "swing",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "mujoco_cpu",
+    "authority_mode": "archive_only",
+    "question_class": "development"
+  },
+  "question": "As each one-end placement loses one degree from its peak, does the prepared end lose contact load, oppose the rise or keep delivering favorable impulse against larger opposition? Where does this begin relative to the peak?",
+  "status": "both_loaded_and_opposed_by_torso",
+  "interpretation": "The prepared end still carries load at peak and at the first one degree drop. Its turning impulse remains favorable while the torso contributes the largest opposing term in each of eight front and eight rear cases. This accounting does not identify causality or show a successful recovery.",
+  "next_gate": "Test a change in leverage or support geometry against unchanged posture before another timing refinement.",
+  "design": {
+    "schema_version": "locolemotion_turn_load_loss_proposal_v2",
+    "ledger_scope": {
+      "subsystem": "discovery",
+      "engine_scope": "mujoco_cpu",
+      "authority_mode": "archive_only",
+      "question_class": "development"
+    },
+    "step": "swing",
+    "why": "The fixed drive with one end prepared shifted the load and nevertheless lost the turn. The peak came early on every one-end case and never crossed the original threshold. Test the feasibility of sustaining an end contact versus changing the moment about the torso before another pulse change.",
+    "alternatives": [
+      "Maintain distal loading with a different hip and knee extension strategy.",
+      "Change which contacts act or where they act, including lateral leverage, when the loaded end is already pushing at reversal.",
+      "Change the internal motion while keeping support intact if the measured ground contribution remains favorable."
+    ],
+    "question": "As each one-end placement loses one degree from its peak, does the prepared end lose contact load, oppose the rise or keep delivering favorable impulse against larger opposition? Where does this begin relative to the peak?",
+    "comparison": "Use all 32 exposed braced starts on CPU. One-end contrasts on both signs of 0, 1, 3 and 6 are the 16 primary cases. For each, compare neutral, the other end and both ends on the same exact clocks in the same direction. The 18-start route is provenance only. No challenge or new starts.",
+    "split": "Use the archived independent peak, drop by one degree and negative crossing. Verify all three again from the solved poses. Divide solves into 1 through peak, peak+1 through first one-degree loss, and the following solve through first negative crossing. Retain 1 to 120 as a source reconciliation. Read all solves. Report each program and signed case, including the failed ones.",
+    "evaluator": "At each solve use world vertical impulse and angular impulse about the reported whole-body center, with positive elevation along world +x taken about -y for front and +y for rear. Use recorded points, wrenches and frames in one reader and independently indexed solver constraints in the other. Split torso, two distal pairs and all other contacts. Keep the contributions of the vertical force and of all remaining terms separate. Check upward shares at solve 120 against the original verification. Record the first positive load, first subsequent absence and return, load at peak and drop, loaded solves per interval and signed moment sums. This fixed world axis describes external impulse only. A change in torso angle can also involve motion relative to the rest of the body.",
+    "rule": "In the second interval label zero loaded solves absent. If loaded, classify nonpositive signed impulse of the prepared end as opposing or tied. With positive end impulse and negative net signed impulse record the greatest opposing group or a tie. With positive end impulse and nonnegative total record favorable or balanced. Use 1e-10 N m s as the zero and tie tolerance on integrated angular impulses and strict positive vertical force for loaded. Assign a shared priority only if every signed case of an end agrees. For complete absence target contact maintenance. With a loaded but opposing end or dominant opposition change leverage or the distribution of support. If the signed total and end are positive examine internal motion. Otherwise report the interactions. Do not infer a causal effect or credit any checkpoint.",
+    "controls": "Require both implementations to agree on categorical outputs and recover the signed stages and all 32 histories. Refuse absolute discrepancies of more than 1e-9 on results or 1e-8 degrees on the checked angles. Exercise each dominant group, a tie, loss and return, simultaneous contacts, zero force, reversed geom order and off-axis terms. Reject corrupt frames, impulses, geometry indices, clocks, nonfinite values, missing cells and bad constraints.",
+    "budget": "One control job and two serial CPU archive readers, one numerical thread and up to 300 seconds each. Reconstruct 76800 solves and 64 matched histories per read, with 256 interval summaries. Retain only the comparisons and provenance as additional evidence. No replay of commands, fresh simulator, optimization, or study of reserved bodies.",
+    "stop": "Retain every changed input, refusal and discrepancy. Stop on broken provenance, failed controls, disagreement or missing results. Advance no scientific claim on a failed computation.",
+    "parents": [
+      [
+        "sdk2-drive-braced-route-v1",
+        "6d3cf6b9abc8b499a3a20949e70fa4aab0136c685c6734819d88539950ffcb62"
+      ],
+      [
+        "sdk2-drive-braced-route-v1-verification-59cb7506ce7845d3b19c5b29de4f03ea",
+        "50e90f364a6b33aeab65c6f6830f842664efcbbfa1037505409940b338ef0182"
+      ],
+      [
+        "sdk2-drive-braced-v1",
+        "b7875f955da416feaf824a5f311c7c63c2ca2e6ceb1660dba2338bc3c1acbde8"
+      ],
+      [
+        "sdk2-drive-braced-v1-verification-2988c6fee1b24f1499c85ae8793e5bca",
+        "cb7e68f0c3120a2359d91e2848f57657b277e8a749d60124136255a47033592a"
+      ],
+      [
+        "sdk2-braced-turn-windows-v3-declaration-verification-2f68e614a76340a0986bb94f6e3d6f35",
+        "300dddda4671c2d558579d27776ff5523ee9af486ec31a554df2028eb38a50a4"
+      ],
+      [
+        "sdk2-braced-turn-windows-controls-v3-verification-b6aeefdd5aa04774b1b254bc861050b6",
+        "859f3f293c01647060f4ecc97cec9da5b593883203638493b5caf7553b19216c"
+      ],
+      [
+        "sdk2-braced-turn-windows-read-v3-verification-259c50c5abd44061a9df1e48d25a5a0c",
+        "5454d84963298aaf453ee2d6e2407a6aad6d4c72a201d70e9aa7627f61a966d3"
+      ],
+      [
+        "sdk2-braced-turn-windows-verify-v3-verification-ed655925ef944c4688223289df5e3590",
+        "eb9b1bda027db9b9dfe3f0beeb8db7fa17918d517a799c42750ffd5dedee871a"
+      ],
+      [
+        "sdk2-turn-moment-reversal-v1-declaration-verification-6fc953208f924b0f8b5bbe5723b1c90b",
+        "08df5c5d54f4c2fb758a4fe4afb1b5f0b40eb82155d8751f1799c42489eb632d"
+      ],
+      [
+        "sdk2-turn-moment-reversal-controls-v1-verification-db8e3893797e4a19809efdd14eaaf3ce",
+        "25c828e14e682d5dd0270ea3fdd29aec4eb47f78aa584b06c44d26b07bed1249"
+      ]
+    ],
+    "recorded": "41f459dfb241bab74e71312d5e745822d311cc71",
+    "world_build_count": 0,
+    "solver_steps": 0,
+    "physical_acceptance_authority": false,
+    "training_data_authority": false,
+    "equivalence_authority": false,
+    "release_authority": false,
+    "model_trained": false,
+    "automatic_adoption": false,
+    "challenge_execution_authority": false,
+    "amendments": [
+      {
+        "prior": [
+          [
+            "sdk2-turn-moment-reversal-v1-declaration-verification-6fc953208f924b0f8b5bbe5723b1c90b",
+            "08df5c5d54f4c2fb758a4fe4afb1b5f0b40eb82155d8751f1799c42489eb632d"
+          ],
+          [
+            "sdk2-turn-moment-reversal-controls-v1-verification-db8e3893797e4a19809efdd14eaaf3ce",
+            "25c828e14e682d5dd0270ea3fdd29aec4eb47f78aa584b06c44d26b07bed1249"
+          ]
+        ],
+        "why": "The first control stopped before any physical records were read. Its short fixture supplied 120 of the 2400 required frames to the first reader. Keep it as a refusal. Test all event patterns over full-length histories, extending the final state, and reject the truncated histories in both implementations. The comparison, rule, budget and raw inputs remain fixed.",
+        "failed_stage": "loadLossControl23"
+      }
+    ],
+    "component": "cb047f4ce6f9717073d9065960fa936b5fa634a27e52e0e0f92ee9359ac30804",
+    "source": "a369c3315a6bd1a3f432c815fdb2b226b1fc8eb6",
+    "programs": {
+      "controls": "206642c381152131c090c1c8a8d97b45a3419aa72dc13e387c0dd5b72b461bed",
+      "read": "2f541638e02745ea7dfb69779b45796b92a5d476ddb72aa38efeafe5284344d2",
+      "verify": "6c5c1853c3da714230fe6de96e5c841e27ad259c5f3c38a7ebf534e89d4822d6"
+    },
+    "modules_bytes": [],
+    "sources": [
+      {
+        "path": "sdk/discovery/creature_braced_turn_windows_result_v3.json",
+        "sha256": "6a07e32479e3bf9d592241ea761c1bf69a2b5b5fa930be62d259b6b4df985ed8",
+        "byte_length": 54791
+      },
+      {
+        "path": "sdk/discovery/creature_braced_pitch_result_v1.json",
+        "sha256": "5497c206012d73575112688c00be26dc6fb8bab27016850d91e9712d88533b97",
+        "byte_length": 124786
+      },
+      {
+        "path": "sdk/discovery/creature_braced_pitch_v1.json",
+        "sha256": "5765284ca136d9553f9ab0d52cd56361d69bcb1d15e3b512ef43cfc28322c60b",
+        "byte_length": 460597
+      },
+      {
+        "path": "sdk/discovery/creature_braced_evidence.py",
+        "sha256": "c640eb50be9aa2b1b84c1ecde15f5d66e82f3fd8bf03bc26a930901d79cc4300",
+        "byte_length": 10393
+      },
+      {
+        "path": "sdk/discovery/creature_braced_pitch_design_v1.json",
+        "sha256": "4d2768202f74853d5abd5c42ba2c304a3c1d0e5f1634a4869e94c47ac8fc776e",
+        "byte_length": 9910
+      },
+      {
+        "path": "sdk/discovery/check_creature_braced_pitch.py",
+        "sha256": "e8f6d7924180b486cd1d3dde7d85508ab851de63b690d16aba047dfd78b742f8",
+        "byte_length": 380
+      }
+    ]
+  },
+  "earlier_declarations": [
+    {
+      "schema_version": "locolemotion_turn_load_loss_proposal_v1",
+      "ledger_scope": {
+        "subsystem": "discovery",
+        "engine_scope": "mujoco_cpu",
+        "authority_mode": "archive_only",
+        "question_class": "development"
+      },
+      "step": "swing",
+      "why": "The fixed drive with one end prepared shifted the load and nevertheless lost the turn. The peak came early on every one-end case and never crossed the original threshold. Test the feasibility of sustaining an end contact versus changing the moment about the torso before another pulse change.",
+      "alternatives": [
+        "Maintain distal loading with a different hip and knee extension strategy.",
+        "Change which contacts act or where they act, including lateral leverage, when the loaded end is already pushing at reversal.",
+        "Change the internal motion while keeping support intact if the measured ground contribution remains favorable."
+      ],
+      "question": "As each one-end placement loses one degree from its peak, does the prepared end lose contact load, oppose the rise or keep delivering favorable impulse against larger opposition? Where does this begin relative to the peak?",
+      "comparison": "Use all 32 exposed braced starts on CPU. One-end contrasts on both signs of 0, 1, 3 and 6 are the 16 primary cases. For each, compare neutral, the other end and both ends on the same exact clocks in the same direction. The 18-start route is provenance only. No challenge or new starts.",
+      "split": "Use the archived independent peak, drop by one degree and negative crossing. Verify all three again from the solved poses. Divide solves into 1 through peak, peak+1 through first one-degree loss, and the following solve through first negative crossing. Retain 1 to 120 as a source reconciliation. Read all solves. Report each program and signed case, including the failed ones.",
+      "evaluator": "At each solve use world vertical impulse and angular impulse about the reported whole-body center, with positive elevation along world +x taken about -y for front and +y for rear. Use recorded points, wrenches and frames in one reader and independently indexed solver constraints in the other. Split torso, two distal pairs and all other contacts. Keep the contributions of the vertical force and of all remaining terms separate. Check upward shares at solve 120 against the original verification. Record the first positive load, first subsequent absence and return, load at peak and drop, loaded solves per interval and signed moment sums. This fixed world axis describes external impulse only. A change in torso angle can also involve motion relative to the rest of the body.",
+      "rule": "In the second interval label zero loaded solves absent. If loaded, classify nonpositive signed impulse of the prepared end as opposing or tied. With positive end impulse and negative net signed impulse record the greatest opposing group or a tie. With positive end impulse and nonnegative total record favorable or balanced. Use 1e-10 N m s as the zero and tie tolerance on integrated angular impulses and strict positive vertical force for loaded. Assign a shared priority only if every signed case of an end agrees. For complete absence target contact maintenance. With a loaded but opposing end or dominant opposition change leverage or the distribution of support. If the signed total and end are positive examine internal motion. Otherwise report the interactions. Do not infer a causal effect or credit any checkpoint.",
+      "controls": "Require both implementations to agree on categorical outputs and recover the signed stages and all 32 histories. Refuse absolute discrepancies of more than 1e-9 on results or 1e-8 degrees on the checked angles. Exercise each dominant group, a tie, loss and return, simultaneous contacts, zero force, reversed geom order and off-axis terms. Reject corrupt frames, impulses, geometry indices, clocks, nonfinite values, missing cells and bad constraints.",
+      "budget": "One control job and two serial CPU archive readers, one numerical thread and up to 300 seconds each. Reconstruct 76800 solves and 64 matched histories per read, with 256 interval summaries. Retain only the comparisons and provenance as additional evidence. No replay of commands, fresh simulator, optimization, or study of reserved bodies.",
+      "stop": "Retain every changed input, refusal and discrepancy. Stop on broken provenance, failed controls, disagreement or missing results. Advance no scientific claim on a failed computation.",
+      "parents": [
+        [
+          "sdk2-drive-braced-route-v1",
+          "6d3cf6b9abc8b499a3a20949e70fa4aab0136c685c6734819d88539950ffcb62"
+        ],
+        [
+          "sdk2-drive-braced-route-v1-verification-59cb7506ce7845d3b19c5b29de4f03ea",
+          "50e90f364a6b33aeab65c6f6830f842664efcbbfa1037505409940b338ef0182"
+        ],
+        [
+          "sdk2-drive-braced-v1",
+          "b7875f955da416feaf824a5f311c7c63c2ca2e6ceb1660dba2338bc3c1acbde8"
+        ],
+        [
+          "sdk2-drive-braced-v1-verification-2988c6fee1b24f1499c85ae8793e5bca",
+          "cb7e68f0c3120a2359d91e2848f57657b277e8a749d60124136255a47033592a"
+        ],
+        [
+          "sdk2-braced-turn-windows-v3-declaration-verification-2f68e614a76340a0986bb94f6e3d6f35",
+          "300dddda4671c2d558579d27776ff5523ee9af486ec31a554df2028eb38a50a4"
+        ],
+        [
+          "sdk2-braced-turn-windows-controls-v3-verification-b6aeefdd5aa04774b1b254bc861050b6",
+          "859f3f293c01647060f4ecc97cec9da5b593883203638493b5caf7553b19216c"
+        ],
+        [
+          "sdk2-braced-turn-windows-read-v3-verification-259c50c5abd44061a9df1e48d25a5a0c",
+          "5454d84963298aaf453ee2d6e2407a6aad6d4c72a201d70e9aa7627f61a966d3"
+        ],
+        [
+          "sdk2-braced-turn-windows-verify-v3-verification-ed655925ef944c4688223289df5e3590",
+          "eb9b1bda027db9b9dfe3f0beeb8db7fa17918d517a799c42750ffd5dedee871a"
+        ]
+      ],
+      "recorded": "41f459dfb241bab74e71312d5e745822d311cc71",
+      "world_build_count": 0,
+      "solver_steps": 0,
+      "physical_acceptance_authority": false,
+      "training_data_authority": false,
+      "equivalence_authority": false,
+      "release_authority": false,
+      "model_trained": false,
+      "automatic_adoption": false,
+      "challenge_execution_authority": false,
+      "component": "cb047f4ce6f9717073d9065960fa936b5fa634a27e52e0e0f92ee9359ac30804",
+      "source": "a369c3315a6bd1a3f432c815fdb2b226b1fc8eb6",
+      "programs": {
+        "controls": "7eafed64a8fc9a64373916e161c1a49c9b0788c6f3116d8634b106cb1585a13f",
+        "read": "af7a8c0c92564d11d8231d10effc9acb8e103cdbe5449b26ec9e27b10ad4b2c5",
+        "verify": "9ab08cb8ac3571c04ad94816a93e467b38ed5eef0a88cd6fb3d9085571ab08d2"
+      },
+      "modules_bytes": [],
+      "sources": [
+        {
+          "path": "sdk/discovery/creature_braced_turn_windows_result_v3.json",
+          "sha256": "6a07e32479e3bf9d592241ea761c1bf69a2b5b5fa930be62d259b6b4df985ed8",
+          "byte_length": 54791
+        },
+        {
+          "path": "sdk/discovery/creature_braced_pitch_result_v1.json",
+          "sha256": "5497c206012d73575112688c00be26dc6fb8bab27016850d91e9712d88533b97",
+          "byte_length": 124786
+        },
+        {
+          "path": "sdk/discovery/creature_braced_pitch_v1.json",
+          "sha256": "5765284ca136d9553f9ab0d52cd56361d69bcb1d15e3b512ef43cfc28322c60b",
+          "byte_length": 460597
+        },
+        {
+          "path": "sdk/discovery/creature_braced_evidence.py",
+          "sha256": "c640eb50be9aa2b1b84c1ecde15f5d66e82f3fd8bf03bc26a930901d79cc4300",
+          "byte_length": 10393
+        },
+        {
+          "path": "sdk/discovery/creature_braced_pitch_design_v1.json",
+          "sha256": "4d2768202f74853d5abd5c42ba2c304a3c1d0e5f1634a4869e94c47ac8fc776e",
+          "byte_length": 9910
+        },
+        {
+          "path": "sdk/discovery/check_creature_braced_pitch.py",
+          "sha256": "e8f6d7924180b486cd1d3dde7d85508ab851de63b690d16aba047dfd78b742f8",
+          "byte_length": 380
+        }
+      ]
+    }
+  ],
+  "retained": [
+    {
+      "archive_relative_path": "sdk2-turn-moment-reversal-v1-declaration-verification-6fc953208f924b0f8b5bbe5723b1c90b",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "08df5c5d54f4c2fb758a4fe4afb1b5f0b40eb82155d8751f1799c42489eb632d",
+        "byte_length": 2096
+      },
+      "input_count": 8,
+      "retained_files": 4,
+      "retained_bytes": 18892,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 0.588850200001616,
+      "source_commit": "a369c3315a6bd1a3f432c815fdb2b226b1fc8eb6",
+      "invocation": {
+        "byte_length": 9535,
+        "path": "invocation.json",
+        "sha256": "072b1f5517f01c0df9d02a4a3257830da43413d6e617a699d72fcbc697f3187c"
+      },
+      "stdout": {
+        "byte_length": 7261,
+        "path": "stdout.log",
+        "sha256": "c7ed6703695e457cfad63161ddfcd8800d6e25ce311f0da815f2db29cc0cbf7b"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "archive_relative_path": "sdk2-turn-moment-reversal-controls-v1-verification-db8e3893797e4a19809efdd14eaaf3ce",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "25c828e14e682d5dd0270ea3fdd29aec4eb47f78aa584b06c44d26b07bed1249",
+        "byte_length": 2260
+      },
+      "input_count": 9,
+      "retained_files": 4,
+      "retained_bytes": 19419,
+      "ok": false,
+      "exit_code": 1,
+      "wall_s": 0.6937921000062488,
+      "source_commit": "a369c3315a6bd1a3f432c815fdb2b226b1fc8eb6",
+      "invocation": {
+        "byte_length": 16924,
+        "path": "invocation.json",
+        "sha256": "8f29cd74415e4e6125469dd2f0b26e0dcf9e87eb4b90a0d87b12f577de7fe91d"
+      },
+      "stdout": {
+        "byte_length": 0,
+        "path": "stdout.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "byte_length": 235,
+        "path": "stderr.log",
+        "sha256": "18afd6f7bf3cf5125e891637edbb7196464823a3b82d4394b4bf05beade98df5"
+      }
+    },
+    {
+      "archive_relative_path": "sdk2-turn-moment-reversal-v2-declaration-verification-1d1b88d17d554880aa8da647cdde7957",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "da8bd6a456d70f3361c2fa6c261ed651c5994391f73388969c0d6e4a6b2ac5bc",
+        "byte_length": 2419
+      },
+      "input_count": 10,
+      "retained_files": 4,
+      "retained_bytes": 22276,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 0.5888177000160795,
+      "source_commit": "a369c3315a6bd1a3f432c815fdb2b226b1fc8eb6",
+      "invocation": {
+        "byte_length": 11522,
+        "path": "invocation.json",
+        "sha256": "f3f18ff7fb78930a6df24218f4c8acfd573c6ef3ea7671bf6f44402c93f5b14a"
+      },
+      "stdout": {
+        "byte_length": 8335,
+        "path": "stdout.log",
+        "sha256": "c2413b972bcfe1f577a43d1cf0c062b0509b3c8ee7c58b2115e30f6fff24ac14"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "archive_relative_path": "sdk2-turn-moment-reversal-controls-v2-verification-f4c85631b6df485da4d3e884d9e8264e",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "84ca933f83ea3a7c023cb33ef3b5ec6282c807d977f7bf444f60a42b3c8aa422",
+        "byte_length": 2580
+      },
+      "input_count": 11,
+      "retained_files": 4,
+      "retained_bytes": 20341,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 0.6369811999902595,
+      "source_commit": "a369c3315a6bd1a3f432c815fdb2b226b1fc8eb6",
+      "invocation": {
+        "byte_length": 17435,
+        "path": "invocation.json",
+        "sha256": "c51c7e14dcfe56ead97ddf5119862304445ad13835463eba8d10497416b2bacc"
+      },
+      "stdout": {
+        "byte_length": 326,
+        "path": "stdout.log",
+        "sha256": "02b1a38377caaf14f33c6c39ec77a2fea245d266edee38393c235b289eaef91f"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "archive_relative_path": "sdk2-turn-moment-reversal-read-v2-verification-0ca6ea5d9d7347c5ac8a73fa155b797b",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "b8d7f4afcc63ad833771b851f9649eb496bb801d50307d088bfd02ffb6ce380f",
+        "byte_length": 2741
+      },
+      "input_count": 12,
+      "retained_files": 4,
+      "retained_bytes": 111637,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 14.068656899995403,
+      "source_commit": "a369c3315a6bd1a3f432c815fdb2b226b1fc8eb6",
+      "invocation": {
+        "byte_length": 13739,
+        "path": "invocation.json",
+        "sha256": "039cf0de792d962c7845077f6f67d4eb29969b2149eed965a9c2b2d9baddaaa1"
+      },
+      "stdout": {
+        "byte_length": 95157,
+        "path": "stdout.log",
+        "sha256": "4a2b1eda0360f2a18922dbe87c92cb00f47da39e62158cce7c6a5da80aebba61"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "archive_relative_path": "sdk2-turn-moment-reversal-verify-v2-verification-b0e4979ec7ae42928fdcb76dd3d10a62",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "7b02aef0516c036fa5b6230a90173e608b4bd51cedd15a95bd2fe900f579c89e",
+        "byte_length": 2895
+      },
+      "input_count": 13,
+      "retained_files": 4,
+      "retained_bytes": 112427,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 9.849878500011982,
+      "source_commit": "a369c3315a6bd1a3f432c815fdb2b226b1fc8eb6",
+      "invocation": {
+        "byte_length": 14548,
+        "path": "invocation.json",
+        "sha256": "35adaaf4da25acd9036dafbf371fd0e5c0debe2232f7d09ad39960767354cdda"
+      },
+      "stdout": {
+        "byte_length": 94984,
+        "path": "stdout.log",
+        "sha256": "e1132df097342e59bfc2dbf6679699c6cdb8ed181b78f676b9803454c7fbb62b"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "summary": {
+    "controls": {
+      "positive": 106,
+      "negative": 50,
+      "valid": true,
+      "proposal": [
+        "sdk2-turn-moment-reversal-v2-declaration-verification-1d1b88d17d554880aa8da647cdde7957",
+        "da8bd6a456d70f3361c2fa6c261ed651c5994391f73388969c0d6e4a6b2ac5bc"
+      ],
+      "source_commit": "a369c3315a6bd1a3f432c815fdb2b226b1fc8eb6",
+      "world_build_count": 0,
+      "solver_steps": 0
+    },
+    "result": {
+      "cases": {
+        "front/0/-1": {
+          "marks": [
+            80,
+            124,
+            655
+          ],
+          "grades": {
+            "neutral": "absent",
+            "front": "opposed_by_torso",
+            "rear": "absent",
+            "both": "opposed_by_rear"
+          },
+          "loads": {
+            "neutral": {
+              "first": 315,
+              "loss": 628,
+              "returns": 629,
+              "at_peak": false,
+              "at_drop": false
+            },
+            "front": {
+              "first": 23,
+              "loss": 40,
+              "returns": 47,
+              "at_peak": true,
+              "at_drop": true
+            },
+            "rear": {
+              "first": 298,
+              "loss": 616,
+              "returns": 617,
+              "at_peak": false,
+              "at_drop": false
+            },
+            "both": {
+              "first": 30,
+              "loss": 47,
+              "returns": 51,
+              "at_peak": true,
+              "at_drop": true
+            }
+          }
+        },
+        "rear/0/-1": {
+          "marks": [
+            80,
+            127,
+            617
+          ],
+          "grades": {
+            "neutral": "absent",
+            "front": "absent",
+            "rear": "opposed_by_torso",
+            "both": "favorable"
+          },
+          "loads": {
+            "neutral": {
+              "first": 314,
+              "loss": 648,
+              "returns": 649,
+              "at_peak": false,
+              "at_drop": false
+            },
+            "front": {
+              "first": 297,
+              "loss": 636,
+              "returns": 638,
+              "at_peak": false,
+              "at_drop": false
+            },
+            "rear": {
+              "first": 23,
+              "loss": 41,
+              "returns": 48,
+              "at_peak": true,
+              "at_drop": true
+            },
+            "both": {
+              "first": 29,
+              "loss": 47,
+              "returns": 51,
+              "at_peak": true,
+              "at_drop": true
+            }
+          }
+        },
+        "front/0/1": {
+          "marks": [
+            80,
+            124,
+            655
+          ],
+          "grades": {
+            "neutral": "absent",
+            "front": "opposed_by_torso",
+            "rear": "absent",
+            "both": "opposed_by_rear"
+          },
+          "loads": {
+            "neutral": {
+              "first": 315,
+              "loss": 628,
+              "returns": 629,
+              "at_peak": false,
+              "at_drop": false
+            },
+            "front": {
+              "first": 23,
+              "loss": 40,
+              "returns": 47,
+              "at_peak": true,
+              "at_drop": true
+            },
+            "rear": {
+              "first": 298,
+              "loss": 616,
+              "returns": 617,
+              "at_peak": false,
+              "at_drop": false
+            },
+            "both": {
+              "first": 30,
+              "loss": 47,
+              "returns": 51,
+              "at_peak": true,
+              "at_drop": true
+            }
+          }
+        },
+        "rear/0/1": {
+          "marks": [
+            80,
+            127,
+            617
+          ],
+          "grades": {
+            "neutral": "absent",
+            "front": "absent",
+            "rear": "opposed_by_torso",
+            "both": "favorable"
+          },
+          "loads": {
+            "neutral": {
+              "first": 314,
+              "loss": 648,
+              "returns": 649,
+              "at_peak": false,
+              "at_drop": false
+            },
+            "front": {
+              "first": 297,
+              "loss": 636,
+              "returns": 638,
+              "at_peak": false,
+              "at_drop": false
+            },
+            "rear": {
+              "first": 23,
+              "loss": 41,
+              "returns": 48,
+              "at_peak": true,
+              "at_drop": true
+            },
+            "both": {
+              "first": 29,
+              "loss": 47,
+              "returns": 51,
+              "at_peak": true,
+              "at_drop": true
+            }
+          }
+        },
+        "front/1/-1": {
+          "marks": [
+            89,
+            132,
+            655
+          ],
+          "grades": {
+            "neutral": "absent",
+            "front": "opposed_by_torso",
+            "rear": "absent",
+            "both": "favorable"
+          },
+          "loads": {
+            "neutral": {
+              "first": 282,
+              "loss": 334,
+              "returns": 335,
+              "at_peak": false,
+              "at_drop": false
+            },
+            "front": {
+              "first": 23,
+              "loss": 39,
+              "returns": 49,
+              "at_peak": true,
+              "at_drop": true
+            },
+            "rear": {
+              "first": 260,
+              "loss": 616,
+              "returns": 617,
+              "at_peak": false,
+              "at_drop": false
+            },
+            "both": {
+              "first": 30,
+              "loss": 45,
+              "returns": 52,
+              "at_peak": true,
+              "at_drop": true
+            }
+          }
+        },
+        "rear/1/-1": {
+          "marks": [
+            89,
+            133,
+            630
+          ],
+          "grades": {
+            "neutral": "absent",
+            "front": "absent",
+            "rear": "opposed_by_torso",
+            "both": "opposed_by_front"
+          },
+          "loads": {
+            "neutral": {
+              "first": 281,
+              "loss": 340,
+              "returns": 341,
+              "at_peak": false,
+              "at_drop": false
+            },
+            "front": {
+              "first": 259,
+              "loss": 643,
+              "returns": 644,
+              "at_peak": false,
+              "at_drop": false
+            },
+            "rear": {
+              "first": 23,
+              "loss": 39,
+              "returns": 48,
+              "at_peak": true,
+              "at_drop": true
+            },
+            "both": {
+              "first": 29,
+              "loss": 45,
+              "returns": 51,
+              "at_peak": true,
+              "at_drop": true
+            }
+          }
+        },
+        "front/1/1": {
+          "marks": [
+            89,
+            132,
+            655
+          ],
+          "grades": {
+            "neutral": "absent",
+            "front": "opposed_by_torso",
+            "rear": "absent",
+            "both": "favorable"
+          },
+          "loads": {
+            "neutral": {
+              "first": 282,
+              "loss": 334,
+              "returns": 335,
+              "at_peak": false,
+              "at_drop": false
+            },
+            "front": {
+              "first": 23,
+              "loss": 39,
+              "returns": 49,
+              "at_peak": true,
+              "at_drop": true
+            },
+            "rear": {
+              "first": 260,
+              "loss": 616,
+              "returns": 617,
+              "at_peak": false,
+              "at_drop": false
+            },
+            "both": {
+              "first": 30,
+              "loss": 45,
+              "returns": 52,
+              "at_peak": true,
+              "at_drop": true
+            }
+          }
+        },
+        "rear/1/1": {
+          "marks": [
+            89,
+            133,
+            630
+          ],
+          "grades": {
+            "neutral": "absent",
+            "front": "absent",
+            "rear": "opposed_by_torso",
+            "both": "opposed_by_front"
+          },
+          "loads": {
+            "neutral": {
+              "first": 281,
+              "loss": 340,
+              "returns": 341,
+              "at_peak": false,
+              "at_drop": false
+            },
+            "front": {
+              "first": 259,
+              "loss": 643,
+              "returns": 644,
+              "at_peak": false,
+              "at_drop": false
+            },
+            "rear": {
+              "first": 23,
+              "loss": 39,
+              "returns": 48,
+              "at_peak": true,
+              "at_drop": true
+            },
+            "both": {
+              "first": 29,
+              "loss": 45,
+              "returns": 51,
+              "at_peak": true,
+              "at_drop": true
+            }
+          }
+        },
+        "front/3/-1": {
+          "marks": [
+            80,
+            137,
+            637
+          ],
+          "grades": {
+            "neutral": "absent",
+            "front": "opposed_by_torso",
+            "rear": "absent",
+            "both": "favorable"
+          },
+          "loads": {
+            "neutral": {
+              "first": 321,
+              "loss": 634,
+              "returns": 635,
+              "at_peak": false,
+              "at_drop": false
+            },
+            "front": {
+              "first": 23,
+              "loss": 41,
+              "returns": 49,
+              "at_peak": true,
+              "at_drop": true
+            },
+            "rear": {
+              "first": 302,
+              "loss": 634,
+              "returns": 635,
+              "at_peak": false,
+              "at_drop": false
+            },
+            "both": {
+              "first": 30,
+              "loss": 47,
+              "returns": 52,
+              "at_peak": true,
+              "at_drop": true
+            }
+          }
+        },
+        "rear/3/-1": {
+          "marks": [
+            80,
+            125,
+            619
+          ],
+          "grades": {
+            "neutral": "absent",
+            "front": "absent",
+            "rear": "opposed_by_torso",
+            "both": "opposed_by_front"
+          },
+          "loads": {
+            "neutral": {
+              "first": 319,
+              "loss": 651,
+              "returns": 653,
+              "at_peak": false,
+              "at_drop": false
+            },
+            "front": {
+              "first": 301,
+              "loss": 635,
+              "returns": 637,
+              "at_peak": false,
+              "at_drop": false
+            },
+            "rear": {
+              "first": 23,
+              "loss": 42,
+              "returns": 50,
+              "at_peak": true,
+              "at_drop": true
+            },
+            "both": {
+              "first": 29,
+              "loss": 48,
+              "returns": 52,
+              "at_peak": true,
+              "at_drop": true
+            }
+          }
+        },
+        "front/3/1": {
+          "marks": [
+            80,
+            137,
+            637
+          ],
+          "grades": {
+            "neutral": "absent",
+            "front": "opposed_by_torso",
+            "rear": "absent",
+            "both": "favorable"
+          },
+          "loads": {
+            "neutral": {
+              "first": 321,
+              "loss": 634,
+              "returns": 635,
+              "at_peak": false,
+              "at_drop": false
+            },
+            "front": {
+              "first": 23,
+              "loss": 41,
+              "returns": 49,
+              "at_peak": true,
+              "at_drop": true
+            },
+            "rear": {
+              "first": 302,
+              "loss": 634,
+              "returns": 635,
+              "at_peak": false,
+              "at_drop": false
+            },
+            "both": {
+              "first": 30,
+              "loss": 47,
+              "returns": 52,
+              "at_peak": true,
+              "at_drop": true
+            }
+          }
+        },
+        "rear/3/1": {
+          "marks": [
+            80,
+            125,
+            619
+          ],
+          "grades": {
+            "neutral": "absent",
+            "front": "absent",
+            "rear": "opposed_by_torso",
+            "both": "opposed_by_front"
+          },
+          "loads": {
+            "neutral": {
+              "first": 319,
+              "loss": 651,
+              "returns": 653,
+              "at_peak": false,
+              "at_drop": false
+            },
+            "front": {
+              "first": 301,
+              "loss": 635,
+              "returns": 637,
+              "at_peak": false,
+              "at_drop": false
+            },
+            "rear": {
+              "first": 23,
+              "loss": 42,
+              "returns": 50,
+              "at_peak": true,
+              "at_drop": true
+            },
+            "both": {
+              "first": 29,
+              "loss": 48,
+              "returns": 52,
+              "at_peak": true,
+              "at_drop": true
+            }
+          }
+        },
+        "front/6/-1": {
+          "marks": [
+            89,
+            134,
+            638
+          ],
+          "grades": {
+            "neutral": "absent",
+            "front": "opposed_by_torso",
+            "rear": "absent",
+            "both": "opposed_by_rear"
+          },
+          "loads": {
+            "neutral": {
+              "first": 280,
+              "loss": 333,
+              "returns": 334,
+              "at_peak": false,
+              "at_drop": false
+            },
+            "front": {
+              "first": 23,
+              "loss": 39,
+              "returns": 48,
+              "at_peak": true,
+              "at_drop": true
+            },
+            "rear": {
+              "first": 260,
+              "loss": 632,
+              "returns": 635,
+              "at_peak": false,
+              "at_drop": false
+            },
+            "both": {
+              "first": 30,
+              "loss": 46,
+              "returns": 52,
+              "at_peak": true,
+              "at_drop": true
+            }
+          }
+        },
+        "rear/6/-1": {
+          "marks": [
+            89,
+            129,
+            631
+          ],
+          "grades": {
+            "neutral": "absent",
+            "front": "absent",
+            "rear": "opposed_by_torso",
+            "both": "favorable"
+          },
+          "loads": {
+            "neutral": {
+              "first": 280,
+              "loss": 334,
+              "returns": 335,
+              "at_peak": false,
+              "at_drop": false
+            },
+            "front": {
+              "first": 260,
+              "loss": 628,
+              "returns": 630,
+              "at_peak": false,
+              "at_drop": false
+            },
+            "rear": {
+              "first": 23,
+              "loss": 39,
+              "returns": 48,
+              "at_peak": true,
+              "at_drop": true
+            },
+            "both": {
+              "first": 29,
+              "loss": 44,
+              "returns": 49,
+              "at_peak": true,
+              "at_drop": true
+            }
+          }
+        },
+        "front/6/1": {
+          "marks": [
+            89,
+            134,
+            638
+          ],
+          "grades": {
+            "neutral": "absent",
+            "front": "opposed_by_torso",
+            "rear": "absent",
+            "both": "opposed_by_rear"
+          },
+          "loads": {
+            "neutral": {
+              "first": 280,
+              "loss": 333,
+              "returns": 334,
+              "at_peak": false,
+              "at_drop": false
+            },
+            "front": {
+              "first": 23,
+              "loss": 39,
+              "returns": 48,
+              "at_peak": true,
+              "at_drop": true
+            },
+            "rear": {
+              "first": 260,
+              "loss": 632,
+              "returns": 635,
+              "at_peak": false,
+              "at_drop": false
+            },
+            "both": {
+              "first": 30,
+              "loss": 46,
+              "returns": 52,
+              "at_peak": true,
+              "at_drop": true
+            }
+          }
+        },
+        "rear/6/1": {
+          "marks": [
+            89,
+            129,
+            631
+          ],
+          "grades": {
+            "neutral": "absent",
+            "front": "absent",
+            "rear": "opposed_by_torso",
+            "both": "favorable"
+          },
+          "loads": {
+            "neutral": {
+              "first": 280,
+              "loss": 334,
+              "returns": 335,
+              "at_peak": false,
+              "at_drop": false
+            },
+            "front": {
+              "first": 260,
+              "loss": 628,
+              "returns": 630,
+              "at_peak": false,
+              "at_drop": false
+            },
+            "rear": {
+              "first": 23,
+              "loss": 39,
+              "returns": 48,
+              "at_peak": true,
+              "at_drop": true
+            },
+            "both": {
+              "first": 29,
+              "loss": 44,
+              "returns": 49,
+              "at_peak": true,
+              "at_drop": true
+            }
+          }
+        }
+      },
+      "programs": {
+        "front": {
+          "counts": {
+            "opposed_by_torso": 8
+          },
+          "common": "opposed_by_torso"
+        },
+        "rear": {
+          "counts": {
+            "opposed_by_torso": 8
+          },
+          "common": "opposed_by_torso"
+        }
+      },
+      "histories": 32,
+      "solves": 76800,
+      "windows": 256,
+      "comparisons": 64,
+      "original_changed": false
+    },
+    "agreement": true,
+    "max_difference": 3.197442310920451e-14,
+    "prior_refusal": "The 120-sample synthetic fixture was shorter than the 2400-sample contract. An IndexError stopped the first controls before any recorded histories. V2 checks the required extent and rejects that fixture with both readers."
+  },
+  "independent_reader": 5
+}

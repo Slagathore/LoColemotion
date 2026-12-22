@@ -1,0 +1,278 @@
+{
+  "date": "2026-12-22",
+  "source_commit": "a369c3315a6bd1a3f432c815fdb2b226b1fc8eb6",
+  "component": {
+    "path": "sdk/discovery/creature_comparison_component_v22.json",
+    "sha256": "cb047f4ce6f9717073d9065960fa936b5fa634a27e52e0e0f92ee9359ac30804",
+    "byte_length": 470761
+  },
+  "retained_in": "SporeSpore_Evidence",
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "all_attempts_retained": true,
+  "confirmed_gain": false,
+  "training_data_authority": false,
+  "model_trained": false,
+  "equivalence_authority": false,
+  "physical_acceptance_authority": false,
+  "challenge_execution_authority": false,
+  "automatic_adoption": false,
+  "release_authority": false,
+  "schema_version": "locolemotion_creature_jolt_exit_sequence_result_v1",
+  "step": "swing",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "godot",
+    "authority_mode": "archive_only",
+    "question_class": "development"
+  },
+  "question": "In all started Jolt cells, is there any missing, duplicate, reordered or unacknowledged observation or reply? Which sequences have a terminal result alongside an engine diagnostic? Is a transient access failure unique to the invalid cell?",
+  "status": "all_exchanges_complete_assertion_retained",
+  "interpretation": "Both reconstructions match every response to its request and following observation. Two stock starts also logged a retry and exited cleanly. This rules out a missing reply in these files. It does not identify the allocated object or the cause of the assertion.",
+  "next_gate": "Keep the exchange unchanged. Require confirmed removal of the body and joints and two empty space callbacks before accepting a signed Jolt terminal result.",
+  "design": {
+    "schema_version": "locolemotion_jolt_exit_sequence_declaration_v1",
+    "ledger_scope": {
+      "subsystem": "discovery",
+      "engine_scope": "godot",
+      "authority_mode": "archive_only",
+      "question_class": "development"
+    },
+    "step": "swing",
+    "why": "The pilot failed after the last observed valid cell on an engine assertion. Check transport loss against a complete record with a host diagnostic before changing receiver shutdown. The exit fault cannot be waived.",
+    "question": "In all started Jolt cells, is there any missing, duplicate, reordered or unacknowledged observation or reply? Which sequences have a terminal result alongside an engine diagnostic? Is a transient access failure unique to the invalid cell?",
+    "comparison": "Use all 16 stock and 13 instrumented starts on exposed impaired body 2. Keep the same stock case for the failed role and preserve all opened and unopened pilot roles. Do not open the dependent main role. The other two hosts provide verified counts only.",
+    "split": "Check every recorded observation at ticks 0 through 145 and all 145 replies. Count the first input separately from the terminal acknowledgement. Do not read performance or select an opening.",
+    "evaluator": "Verify SHA-256, request references, exact wire words against the controller record and the next request's consumed digest, native frame continuity, terminal marker, retry sidecars and stderr. Compare forward reconstruction by encoding controller replies to a backward walk that decodes the reply words. Reconcile physical and reader receipts and all claim identities. Count stock and instrumented cells separately. Output one row per start.",
+    "rule": "With a gap, retain it and revisit message handling. With complete transport and a terminal marker alongside an assertion, prioritize teardown over changing message retries. A marker cannot clear an error. Stdout and stderr are separate streams and do not establish the order of writes. Report retry counts without causal attribution. Do not infer the object type from a pool assertion or regrade a refused start.",
+    "controls": "Exercise valid transactions, signed zero, tagged numeric words, multiple transient failures and absent sidecars. Reject crossed frames, cells, identities and digests, lost terminal acknowledgements, changed clocks and replies, malformed words, unsuccessful retries, duplicate or missing files and overwritten evidence.",
+    "budget": "One control process and two serial archive readers up to 240 seconds each. No simulation, controller calls or changes to retained evidence.",
+    "stop": "Stop on any failed control or reader discrepancy. Keep the first pilot invalid and all remaining roles withheld regardless of the reconstruction.",
+    "parents": [
+      [
+        "sdk2-signed-feedback-route-v1",
+        "1e0af160de9e1e1e26303bb6e201331b93baa685481be7d378a19114cb2b8529"
+      ],
+      [
+        "sdk2-signed-feedback-route-v1-verification-c3758124c3d846c29cb3c431d50e9514",
+        "6f39d9fe5f8259f3c0ff932c7c6500d6c51e1c2bbb15fbce5f27344f6eb1ddfa"
+      ]
+    ],
+    "failed": "godot_jolt_metered_2_1_5_0",
+    "world_build_count": 0,
+    "solver_steps": 0,
+    "training_data_authority": false,
+    "physical_acceptance_authority": false,
+    "model_trained": false,
+    "equivalence_authority": false,
+    "automatic_adoption": false,
+    "release_authority": false,
+    "challenge_execution_authority": false,
+    "component": "cb047f4ce6f9717073d9065960fa936b5fa634a27e52e0e0f92ee9359ac30804",
+    "source": "a369c3315a6bd1a3f432c815fdb2b226b1fc8eb6",
+    "programs": {
+      "controls": "d757ca1a5682e8891d2667b7ccec1a01c3822545c4038400b7079688c3a31600",
+      "read": "fd1b55547da96ba89ff84646310f5871ab56eae3c3b2995b4bedf69dc2e9188d",
+      "verify": "c9af422a0fef06059f39961f57b1da0f2dafc7bb37c27bdd89ccb1e8252d6420"
+    },
+    "modules_bytes": [],
+    "sources": [
+      {
+        "path": "sdk/discovery/creature_signed_feedback_v1.json",
+        "sha256": "0a9327e0761f64daabedab9bca7b248c42e04766b63cd3987ac11846893dbc4c",
+        "byte_length": 472273
+      },
+      {
+        "path": "sdk/discovery/creature_feedback.gd",
+        "sha256": "312c1e52a2d60e4895caa4ad758ad7676678d151a37980dbf542e04edc0ffd7a",
+        "byte_length": 19069
+      },
+      {
+        "path": "sdk/discovery/creature_feedback_session.py",
+        "sha256": "cd1b6e9d65d70443870be51d4635cd74edc8dfcafc6e23ba48d4214fa196b2b6",
+        "byte_length": 19814
+      },
+      {
+        "path": "sdk/discovery/creature_feedback_replay.py",
+        "sha256": "d5ea04914c88fd1f6dbc0102f924637bc456db1d0830c7e3285476db63ba1e93",
+        "byte_length": 41631
+      },
+      {
+        "path": "sdk/discovery/run_creature_feedback.py",
+        "sha256": "a54dc0f386b21b7ff96c7aef610d6fa6be8fe7e96ea54267c19b5301ae4a0060",
+        "byte_length": 17404
+      },
+      {
+        "path": "sdk/discovery/creature_jolt_effort.gd",
+        "sha256": "8b393af01bc1c9a9ed1e5f863bd153de2880cf8c38312b4d54ba0445324cf241",
+        "byte_length": 5546
+      }
+    ]
+  },
+  "earlier_declarations": [],
+  "retained": [
+    {
+      "archive_relative_path": "sdk2-jolt-exit-sequence-v1-declaration-verification-4a76d96386544e4a8cf8b07f6905e5f8",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "ed41de0e293ebbc000c9e597ffcca8f1a184df3205337a280d015a96c81d8e3d",
+        "byte_length": 1231
+      },
+      "input_count": 2,
+      "retained_files": 4,
+      "retained_bytes": 11808,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 0.6674098999937996,
+      "source_commit": "a369c3315a6bd1a3f432c815fdb2b226b1fc8eb6",
+      "invocation": {
+        "byte_length": 5963,
+        "path": "invocation.json",
+        "sha256": "b83553614de00cfa79d4f19079cd15d942d18c30c82e7f20cdade2468b47aa59"
+      },
+      "stdout": {
+        "byte_length": 4614,
+        "path": "stdout.log",
+        "sha256": "989ea88505386a635b3c19dffc85d67a35586aa60283ce7e4999b4886c5781b4"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "archive_relative_path": "sdk2-jolt-exit-sequence-controls-v1-verification-7ad21c7195484a129ce94f27a84f1fdb",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "c3c25a2de19136ef885200874df5d01c50df847808a9c9f250efde57034f26b1",
+        "byte_length": 1390
+      },
+      "input_count": 3,
+      "retained_files": 4,
+      "retained_bytes": 14395,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 0.627151299995603,
+      "source_commit": "a369c3315a6bd1a3f432c815fdb2b226b1fc8eb6",
+      "invocation": {
+        "byte_length": 12682,
+        "path": "invocation.json",
+        "sha256": "ffc767f3d1453ff76af49d4af2b93f2463f3898e41f1fda2d8a904abd7168725"
+      },
+      "stdout": {
+        "byte_length": 323,
+        "path": "stdout.log",
+        "sha256": "a4bcb7e123d4f4bfb605a87a4c0d4649f2ffab08b112383af69ddadf730fc2b9"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "archive_relative_path": "sdk2-jolt-exit-sequence-read-v1-verification-ce818baa7a594632a7a14e93e9a1a504",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "71e4676c44dac197c41a5dfa37b56fa6273799de1ea0c99b3462d86d8db4a054",
+        "byte_length": 1549
+      },
+      "input_count": 4,
+      "retained_files": 4,
+      "retained_bytes": 28464,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 6.566357800009428,
+      "source_commit": "a369c3315a6bd1a3f432c815fdb2b226b1fc8eb6",
+      "invocation": {
+        "byte_length": 10896,
+        "path": "invocation.json",
+        "sha256": "ab1ffc15ba845976a233e44994587e46b017a70e5f12173b21ca40110e36681f"
+      },
+      "stdout": {
+        "byte_length": 16019,
+        "path": "stdout.log",
+        "sha256": "a8303c169c119784c49d2a6c05b1e8776aa1a01d23fd05a5ba2aff1a914c5143"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "archive_relative_path": "sdk2-jolt-exit-sequence-verify-v1-verification-e31baa2da3a64c3a94b45ca155b60186",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "bdfacd04ac27daed132bc0ae038c5c9e0d2a428b5828302a64d66f6a27ebd82c",
+        "byte_length": 1702
+      },
+      "input_count": 5,
+      "retained_files": 4,
+      "retained_bytes": 29529,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 6.771852500009118,
+      "source_commit": "a369c3315a6bd1a3f432c815fdb2b226b1fc8eb6",
+      "invocation": {
+        "byte_length": 11624,
+        "path": "invocation.json",
+        "sha256": "6b06d5a74d101419af0c79856fdc74531e2fb7a8552d95b11e2c0db1f93a3034"
+      },
+      "stdout": {
+        "byte_length": 16203,
+        "path": "stdout.log",
+        "sha256": "a47fa80be88288c7f24f5527fac02f512c906860ae07b79ef9a61d8c4bc09104"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "summary": {
+    "controls": {
+      "valid": true,
+      "positive": 11,
+      "negative": 61,
+      "proposal": [
+        "sdk2-jolt-exit-sequence-v1-declaration-verification-4a76d96386544e4a8cf8b07f6905e5f8",
+        "ed41de0e293ebbc000c9e597ffcca8f1a184df3205337a280d015a96c81d8e3d"
+      ],
+      "source_commit": "a369c3315a6bd1a3f432c815fdb2b226b1fc8eb6",
+      "world_build_count": 0,
+      "solver_steps": 0
+    },
+    "result": {
+      "stock": {
+        "starts": 16,
+        "retries": 2,
+        "with_retry": 2,
+        "covered": 2320,
+        "terminal": 16,
+        "diagnostics": 0,
+        "assertions": 0
+      },
+      "instrumented": {
+        "starts": 13,
+        "retries": 1,
+        "with_retry": 1,
+        "covered": 1885,
+        "terminal": 13,
+        "diagnostics": 1,
+        "assertions": 1
+      },
+      "observations": 4234,
+      "replies": 4205,
+      "failed": "godot_jolt_metered_2_1_5_0",
+      "route_complete": false,
+      "overruled": false,
+      "solves": 0,
+      "priority": "shutdown"
+    },
+    "agreement": true
+  },
+  "independent_reader": 3
+}
