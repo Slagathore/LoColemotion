@@ -301,6 +301,23 @@ stopped before scoring. Two hosts checked setup speed after it changed.
 The cause of one request read failure remains unknown. Do not count
 an unstarted or invalid case as a walking loss.
 
+The [twentieth component](../sdk/discovery/creature_comparison_component_v20.json)
+retains the [pilot refusal](../sdk/discovery/creature_amplitude_repeat_result_v1.json)
+at 0291c827. All 16 starts reached the native audit. Reconstruction
+stopped when the four-slot check received a signed pair. No full panel
+ran. The new gate replays the captured batches through both
+width checks, with the original path required to refuse. This checks
+the repair only. The [fresh pilot](../sdk/discovery/creature_amplitude_repeat_route_v2.json)
+must succeed on the new revision before the three new panels can start.
+
+The [support warning](../sdk/discovery/creature_early_warning_result_v2.json)
+gave no primary fall time to deploy. The [load calculation](../sdk/discovery/creature_torso_load_result_v1.json)
+indicates front leverage on the recorded paths. Neither measures recovery.
+[Process exits](../sdk/discovery/creature_receiver_exit_result_v1.json)
+left some never-attempted intervals unavailable. The
+[timing check](../sdk/discovery/creature_gate_latency_result_v1.json)
+preserves the serial default. No support or release claim changes.
+
 The [nineteenth component](../sdk/discovery/creature_comparison_component_v19.json)
 closes six native roles at 33f7e8b9. Independent reads cover 395 starts,
 199,370 controller decisions and 996,850 solves. The
@@ -312,7 +329,7 @@ torso loading.
 
 All four [opening programs](../sdk/discovery/creature_opening_amplitude_result_v1.json)
 served twelve short starts each, including both impaired pairs missed
-by all four controls. [Repeat every program](../sdk/discovery/creature_amplitude_repeat_design_v1.json)
+by all four controls. [Repeat every program](../sdk/discovery/creature_amplitude_repeat_design_v2.json)
 with the same speed request, starts and limits. Run one pilot and three
 full panels with fresh controls. Keep both signed starts of each arm
 together in a full-capture batch. Require a new progressing impaired

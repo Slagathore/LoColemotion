@@ -336,5 +336,124 @@ class RepeatedPanels(unittest.TestCase):
             reader.verify_repeats(self.history, decision)
 
 
+class ReplayWidth(unittest.TestCase):
+    """Exercise the exact accounting call that receives the two physical streams."""
+
+    @staticmethod
+    def frames(width):
+        xml = dict(spec=dict(initial_qpos=[0., 0., .38, 1.]+[0.]*11, force_ranges=[[-2., 2.]]*8),
+                   compiled=dict(morphology=dict(morphology_spec=dict(
+                       actuators=[dict(maximum_target_speed_rad_s=1.)]*8))))
+        tracks = [reader.episode(dict(id=i), xml, 0.) for i in range(width)]
+        packets = []
+        for i, v in enumerate(tracks):
+            samples = [dict(qpos=v["q"][:], qvel=v["v"][:], time_s=(k+1)/600,
+                            batch_contacts=width, overflow=0, nefc=1, warnings=[],
+                            contacts=[dict(native_index=i, geom=[0, 3])],
+                            actuator_force_nm=[1.]*8, joint_force_nm=[1.]*8) for k in range(5)]
+            packets.append(dict(schema_version="locolemotion_creature_compact_capture_v1",
+                                cell=i, outer_step=0, prepared_time_s=0., binding=dict(id=i),
+                                prepared_qpos=v["q"][:], prepared_qvel=v["v"][:],
+                                safe_no_actuation=False, native_targets=[0.]*8, samples=samples))
+        return packets, tracks
+
+    def assert_invalid(self, raw, live, full):
+        with self.assertRaises(AssertionError):
+            reader.check_samples(raw, live, 0, 1/600, full=full)
+
+    def test_pair_and_original_width(self):
+        for w in (2, 4):
+            packets, tracks = self.frames(w)
+            reader.check_samples(packets, tracks, 0, 1/600, full=w == 2)
+            for t in tracks:
+                self.assertEqual(t["t"], 5/600)
+                self.assertEqual(t["metrics"]["ground_contact_steps"], 5)
+                self.assertEqual(t["metrics"]["nonzero_force_steps"], 5)
+
+    def test_no_width_inference(self):
+        for n in (0, 1, 2, 3, 4, 5):
+            for full in (True, False):
+                if n != (2 if full else 4):
+                    self.assert_invalid(*self.frames(n), full)
+
+    def test_incorrect_protocol_type(self):
+        for tag in (1, 0, 2, None, "full"):
+            self.assert_invalid(*self.frames(2), tag)
+
+    def test_missing_slot_or_record(self):
+        for w in (2, 4):
+            packets, tracks = self.frames(w)
+            self.assert_invalid(packets, tracks[:-1], w == 2)
+            self.assert_invalid(packets[:-1], tracks, w == 2)
+
+    def test_slot_identity(self):
+        for w in (2, 4):
+            packets, tracks = self.frames(w)
+            self.assert_invalid(packets[::-1], tracks, w == 2)
+            self.assert_invalid(packets, tracks[::-1], w == 2)
+
+    def test_strict_solve_count(self):
+        for w in (2, 4):
+            for length in (0, 4, 6):
+                packets, tracks = self.frames(w)
+                packets[-1]["samples"] = packets[-1]["samples"][:1] * length
+                self.assert_invalid(packets, tracks, w == 2)
+
+    def test_prepared_continuity(self):
+        for w in (2, 4):
+            for field in ("prepared_qpos", "prepared_qvel"):
+                packets, tracks = self.frames(w)
+                packets[-1][field][0] = .125
+                self.assert_invalid(packets, tracks, w == 2)
+
+    def test_force_at_last_solve(self):
+        for w in (2, 4):
+            for field in ("actuator_force_nm", "joint_force_nm"):
+                packets, tracks = self.frames(w)
+                packets[-1]["samples"][-1][field][7] = 3.
+                self.assert_invalid(packets, tracks, w == 2)
+
+    def test_contact_identity_and_capacity(self):
+        for w in (2, 4):
+            for count in (w, 64*w, 64*w+1):
+                packets, tracks = self.frames(w)
+                for i, packet in enumerate(packets):
+                    sample = packet["samples"][4]
+                    sample.update(batch_contacts=count, contacts=[
+                        dict(native_index=k, geom=[0, 3]) for k in range(i, count, w)])
+                if count == w:
+                    packets[1]["samples"][4]["contacts"][0]["native_index"] = 0
+                if count != 64*w:
+                    self.assert_invalid(packets, tracks, w == 2)
+                else:
+                    reader.check_samples(packets, tracks, 0, 1/600, full=w == 2)
+
+    def test_second_solve_torso_veto(self):
+        for w in (2, 4):
+            packets, tracks = self.frames(w)
+            packets[-1]["samples"][1]["contacts"][0]["geom"] = [0, 1]
+            reader.check_samples(packets, tracks, 0, 1/600, full=w == 2)
+            self.assertEqual(tracks[-1]["diagnostics"], {"torso_contact": 2})
+            self.assertTrue(all(not t["diagnostics"] for t in tracks[:-1]))
+
+    def test_refuse_old_repeat_contract(self):
+        spec = trial.read("creature_amplitude_repeat_route_v1.json")
+        for test in (trial.validate, lambda c: native.declaration(trial.HERE/(c["campaign_id"]+".json"))):
+            with self.assertRaises(ValueError):
+                test(deepcopy(spec))
+
+    def test_missing_refusal_binding(self):
+        spec = trial.declaration(trial.ROUTE)
+        def wrong(file):
+            result = original(file)
+            if file == "creature_amplitude_repeat_result_v1.json":
+                result["accepted_worlds"] = 16
+            return result
+        original = trial.read
+        with patch.object(trial, "read", side_effect=wrong):
+            with self.assertRaises(ValueError):
+                trial.validate(spec)
+
+
 if __name__ == "__main__":
     unittest.main()

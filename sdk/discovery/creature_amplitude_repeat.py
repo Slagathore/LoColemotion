@@ -11,14 +11,14 @@ from audit_gpu_batch_execution import same_bits
 from creature_batch import require
 from creature_gait_schedule import HERE, read
 
-STUDY = "amplitude_repeat_v1"
-PLAN = "creature_amplitude_repeat_design_v1.json"
-ROUTE = "creature_amplitude_repeat_route_v1.json"
-MAINS = tuple(f"creature_amplitude_repeat_{i}_v1.json" for i in range(1, 4))
+STUDY = "amplitude_repeat_v2"
+PLAN = "creature_amplitude_repeat_design_v2.json"
+ROUTE = "creature_amplitude_repeat_route_v2.json"
+MAINS = tuple(f"creature_amplitude_repeat_{i}_v2.json" for i in range(1, 4))
 PRIOR = "creature_opening_amplitude_result_v1.json"
-DESIGN_SHA = "5de36154b30f523540b487f3456ec958dda4b035be690973960bca69361ea358"
+DESIGN_SHA = "e75b272f62d898bd6641c81ada5beed1972eb15df75b613ac0ebbf36a507213f"
 WIDTH = 2
-GATES = screen.GATES + [("amplitude-repeat", "test_creature_amplitude_repeat", 33)]
+GATES = screen.GATES + [("amplitude-repeat", "test_creature_amplitude_repeat", 45)]
 NO_CLAIMS = ("automatic_adoption", "training_data_authority", "release_authority",
              "physical_acceptance_authority", "equivalence_authority")
 
@@ -86,6 +86,18 @@ def validate(c):
         path = HERE.parent.parent / row["path"]
         require(path.stat().st_size == row["byte_length"] and hashlib.sha256(path.read_bytes()).hexdigest() == row["sha256"],
                 "Changed opening amplitude predecessor")
+    refused = read("creature_amplitude_repeat_result_v1.json")
+    require(refused["source_commit"] == plan["technical_predecessor_source"]
+            and refused["status"] == "reader_refused_panels_withheld"
+            and refused["accepted_worlds"] == 0 and refused["withheld_worlds"] == 288
+            and refused["world_build_count"] == refused["invalid_worlds"] == 16
+            and refused["all_owners"][0]["reader_record"]["ok"] is False
+            and plan["technical_step"] == "refine", "Repeat refusal missing")
+    original = read("creature_amplitude_repeat_design_v1.json")
+    require(all(same_bits(plan[k], v) for k, v in original.items()
+                if k not in ("schema_version", "antecedents", "risks"))
+            and plan["risks"][:len(original["risks"])] == original["risks"],
+            "Changed scientific decision after reader refusal")
     previous = read(PRIOR)
     require(previous["source_commit"] == plan["predecessor_source"]
             and previous["comparison"]["leads"] == plan["shortlist"]

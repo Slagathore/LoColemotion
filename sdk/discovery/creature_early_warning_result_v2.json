@@ -1,0 +1,767 @@
+{
+  "schema_version": "locolemotion_creature_early_warning_result_v2",
+  "date": "2026-12-22",
+  "source_commit": "0291c827683ee31c8ee415b0a3fd4c2fecbc0245",
+  "component": {
+    "path": "sdk/discovery/creature_comparison_component_v19.json",
+    "sha256": "ecf4cb8e5902cfdb483fe3dc86be748d9e836c2c3bce3db825a7c331c1b81e20",
+    "byte_length": 310663
+  },
+  "retained_in": "SporeSpore_Evidence",
+  "step": "swing",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "mujoco_warp",
+    "authority_mode": "archive_only",
+    "question_class": "development"
+  },
+  "question": "Can the fresh controller detect a side-specific preparation opportunity before the first visible lean without also intervening during eligible walking?",
+  "status": "direction_without_preparation_time",
+  "interpretation": "Across 84 recorded walks, adding the rear tracking condition to a support departure identified the arrival side in eight of eight primary cases and alerted on zero of 52 eligible controls. None of the eight gave time to deploy even at the instantaneous limit. Support alone missed the direction twice and alerted four times on eligible controls. The reference 0.20 rad cue still offers no from-rest window.",
+  "next_gate": "Stop refining these late cues. Test whether the actual limb positions give an alternative reachable starting geometry, or change the initial support.",
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "all_attempts_retained": true,
+  "confirmed_gain": false,
+  "training_data_authority": false,
+  "model_trained": false,
+  "equivalence_authority": false,
+  "physical_acceptance_authority": false,
+  "challenge_execution_authority": false,
+  "automatic_adoption": false,
+  "release_authority": false,
+  "design": {
+    "schema_version": "locolemotion_gait_early_cues_v2",
+    "ledger_scope": {
+      "subsystem": "discovery",
+      "engine_scope": "mujoco_warp",
+      "authority_mode": "archive_only",
+      "question_class": "development"
+    },
+    "step": "swing",
+    "why": "Only two primary walking falls left ideal time from the 0.20 rad cue and none had time under the from-rest clock. Twelve eligible controls also crossed that cue. Test support and joint tracking observations instead of reducing the tilt threshold.",
+    "alternatives": [
+      "Project lateral torso travel against the current support contacts.",
+      "Use the same projection only when the rear hip on that side has stopped following its request."
+    ],
+    "question": "Can the fresh controller detect a side-specific preparation opportunity before the first visible lean without also intervening during eligible walking?",
+    "comparison": "Keep the two earlier lean observations, 0.20 and 0.60, as references on the same 120 initial decisions. Compare the first three consecutive same-direction projected support departures, then the same cue gated by rear hip motion opposite its most recent requested velocity on each of those three observations. Require absolute prior request at least 0.25 rad/s to count opposition. Keep the actual earlier comparison unchanged. Use causal observations only, with no body index, injected status or future signal in the cue. Use the previous delivered velocity on command t-1 and the measured rate at t. On command zero the tracking gate is unavailable. A support point must be present and bearing. Use the observed height above the flat surface in the source coordinates and the measured gravity norm. Keep first command numbers zero based.",
+    "split": "All 84 fixed histories, 42 two-world sets, three development bodies, both powers, two signed starts and seven arms. Primary rows are impaired profile 27 on bodies 2 and 4, both copies on both signs. Require original tilt failure in all eight. Keep weak 19 and every nominal and other role separately. No challenged or held out population. Preserve all 52 eligible controls when scoring false alarms. No new entrants.",
+    "evaluator": "At each command on the original histories, project torso lateral position by its measured lateral velocity times sqrt(torso height over gravity magnitude). Compare with the min and max of present support point coordinates in the fixed task frame. No extrapolation without a positive height and at least one bearing point. No tolerance at the boundary. Negative means toward left legs, positive toward right, using the canonical coordinate transform. The optional tracking guard uses the previous applied target of that side's rear hip and the current measured joint rate. Reset a run on absence, equality or sign reversal. Keep first issue per predictor. Use the same .05 band, eight joints, fifth solve strictly before recorded arrival, direction at arrival and both speed envelopes. Keep absent or wrong directions and all original failed and eligible identities. Check opposite-order independent reconstruction and preserve all cue inputs. Compare each candidate onset with the first 0.20 reference. Require a strictly earlier command for an early preparation lead. Report the knee placement at 0.36 rad as primary. Keep 0 and 0.18 rad as diagnostics. Preserve every role, first landing side and first loss. Check the two reference times against the prior readings on the prefix.",
+    "rule": "A direct cue requires the original from-rest placement test in all eight primary cases and no alerts on the 52 eligible histories in the observed prefix. Retain a partial lead only if all eight pass the instantaneous envelope and there is no alert on the same controls. Prefer the gated cue on a tie. Withhold otherwise and investigate an earlier change to initial support or a different strategy. A cue remains observational. No autonomous intervention from this study. The new candidate must also precede the first 0.20 cue in all eight primary histories. Prefer from-rest feasibility to instantaneous feasibility before the tie rule. Missing baseline or incorrect direction does not count as earlier access.",
+    "budget": "Read the initial 120 decisions of all 84 histories and verify the rest of each controller stream by digest. One control and two archive passes, each at most 900 seconds. Keep compact causal inputs and all dispositions. No native, adaptation, new population or GPU work.",
+    "controls": "Check sign, coordinate, prior command versus measured motion, exact support edge, no contacts, interrupted detection, opposition speed boundary, missing or stale commands, support disagreement, corrupted records, wrong roles and counts. Check first event, false alarms, addressable and unaddressable clocks, all-or-none and partial lead rules. Match independent counts, claims, samples and first choices exactly. Exercise a nonzero angular velocity, an offset body, inconsistent origin and root, and mismatches of spatial or generalized velocity against each source.",
+    "stop": "Stop on the first invalid control or inconsistency. Require all status and event labels, signed vectors and counts exactly. Classify with no change in thresholds or cohort. Archive all roles, controls, and refusals. Do not modify the current four-role freeze.",
+    "limits": "The support projection uses torso velocity as a screening feature. It is not measured ground reaction, a stability proof or a prediction of an intervened trajectory. The onset differences are on the 120-command prefix only. No claim about the transfer of a standing pose between different morphologies.",
+    "parents": [
+      [
+        "sdk2-creature-gait-transfer-v1-87a9797b127d4796a1e11df669cd7157",
+        "b1be6e6ffb4e66ebda2a7ffb5760cc3e92e019c45341b949b540d708de80706f"
+      ],
+      [
+        "sdk2-walk-main-recount-verification-3f5d7b3489ff4b26a3612c64f0d4989c",
+        "6656d5303a3f135349a141c30be4bf9183b5e2109d9fe65d58bcd0533edd8f49"
+      ],
+      [
+        "sdk2-gait-fall-access-design-v1-declaration-verification-a436c8b76e7c44f1a66b4752186e2999",
+        "5716cc373b0e95ccc7b82ad951b9c73c86ee5d935947b851a4b33164b37c21e6"
+      ],
+      [
+        "sdk2-fall-access-controls-v1-verification-60639a1ee9844e1c995e8dd5bf79587a",
+        "b0cb7799cc9fc37f896bf06671acc151e6d05f58cf4a2a1ca0beff78c9bd7c2e"
+      ],
+      [
+        "sdk2-fall-access-read-v1-verification-2190a45188d641df89775294b4d38efc",
+        "21befdb5992c14d467949e8e1829cb90c72590fdca1297761c6208b3a69f2593"
+      ],
+      [
+        "sdk2-fall-access-verify-v1-verification-0a0778fcfb0f4309b85583d94757d001",
+        "b8cb5c2a66514972c0297ec18040109a595ec16d59630236977b366253e220d3"
+      ],
+      [
+        "sdk2-gait-early-cues-v1-declaration-verification-ede88beb63f9449e8516e0ad1632164b",
+        "c88a501a7ee496cd0df15d5f9f73e5d244ae768c94a44f4f9fec104613e572b3"
+      ],
+      [
+        "sdk2-early-cues-controls-v1-verification-d15ad2f02e2b406eab5b155ad9e0579d",
+        "afecd28d925e9dcc16030dfcbbb1a65a6ad03929c2bf31b7e1c9e400d13078f8"
+      ],
+      [
+        "sdk2-early-cues-read-v1-verification-0343c33d6fea494cac646e63c44b7a16",
+        "5c15b218e1fa99e04f74cff6860e90102b8f6f914db77b5ee13488a987c96aa9"
+      ]
+    ],
+    "prior_source": "6f25a44bcfde29ee91051512fead48864c33ae35",
+    "additional": [
+      "sdk/core/src/runtime.rs",
+      "sdk/core/src/controller.rs",
+      "sdk/core/src/bw19v_batch.rs",
+      "sdk/adapters/mujoco/sporespore_mujoco_adapter/selected_policy_development.py"
+    ],
+    "inputs": [
+      "creature_gait_transfer_native_result_v1.json",
+      "creature_gait_transfer_v1.json",
+      "creature_batch.py",
+      "creature_gait_action.py",
+      "creature_cpu_side_design_v1.json",
+      "creature_seek_stopping.py",
+      "creature_gait_fall_time_result_v1.json",
+      "audit_gpu_portable_search.py",
+      "audit_gpu_batch_execution.py",
+      "gpu_batch_execution.py"
+    ],
+    "image": "21bb438c0d4a6f1f164b9a646f6ee000340185e5871180aec06db8d3f07c0082",
+    "images": {
+      "exe": "21bb438c0d4a6f1f164b9a646f6ee000340185e5871180aec06db8d3f07c0082",
+      "SPORESPORE_LOCOMOTION_LIBRARY": "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99",
+      "QUADRUPED_TEST_CORE": "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99",
+      "PORTABLE_BATCH_BASELINE_CORE": "5fafe9a27578e4fbd642d7dd83599ff221853b095ab628e54a9c4f1e09d5f977"
+    },
+    "automatic_adoption": false,
+    "equivalence_authority": false,
+    "model_trained": false,
+    "earlier_attempts": [
+      [
+        "sdk2-gait-early-cues-v1-declaration-verification-ede88beb63f9449e8516e0ad1632164b",
+        "c88a501a7ee496cd0df15d5f9f73e5d244ae768c94a44f4f9fec104613e572b3",
+        true
+      ],
+      [
+        "sdk2-early-cues-controls-v1-verification-d15ad2f02e2b406eab5b155ad9e0579d",
+        "afecd28d925e9dcc16030dfcbbb1a65a6ad03929c2bf31b7e1c9e400d13078f8",
+        true
+      ],
+      [
+        "sdk2-early-cues-read-v1-verification-0343c33d6fea494cac646e63c44b7a16",
+        "5c15b218e1fa99e04f74cff6860e90102b8f6f914db77b5ee13488a987c96aa9",
+        false
+      ]
+    ],
+    "revision": "The first reader required an exact match between an observation of the torso and the generalized linear velocity. That is not the operation used in the original adapter. Retain the failed reader and all previous settings. Reconstruct the exact spatial velocity at the torso using cvel, xipos and the model root subtree center. Check both generalized state vectors against the original solver input at the corresponding decision separately. Require full SHA-256 verification of the original controller and solver streams. No change to any scoring rule, cue, case, band, horizon or time limit.",
+    "sources": [
+      {
+        "path": "sdk/discovery/creature_gait_transfer_native_result_v1.json",
+        "sha256": "448361c747658736a0ef795ff253920406d83010ed079391e690a878c8d805b6",
+        "byte_length": 476703
+      },
+      {
+        "path": "sdk/discovery/creature_gait_transfer_v1.json",
+        "sha256": "6e7b4f27bf5da5fbe69c6b140b0a3f59271a2af4ca70b911c6fce084e496583c",
+        "byte_length": 97028
+      },
+      {
+        "path": "sdk/discovery/creature_batch.py",
+        "sha256": "be2e002b67960beeadffcfeb28e43511df8a619094dc7ab496a24c88d53c9fc5",
+        "byte_length": 17795
+      },
+      {
+        "path": "sdk/discovery/creature_gait_action.py",
+        "sha256": "971f6f60d54f646a5d79b208ef91c6d3af0cc0ebe4702d9366108627ed726f97",
+        "byte_length": 6666
+      },
+      {
+        "path": "sdk/discovery/creature_cpu_side_design_v1.json",
+        "sha256": "b4d15d6662935d815fe85b24500ec17aeedbe9ecede6d6c065715ee199a0861d",
+        "byte_length": 7010
+      },
+      {
+        "path": "sdk/discovery/creature_seek_stopping.py",
+        "sha256": "0fa9b5650e1559ee3a0d2f422b3bc286645853babce7e7ccd5edc03c740c4dbf",
+        "byte_length": 3758
+      },
+      {
+        "path": "sdk/discovery/creature_gait_fall_time_result_v1.json",
+        "sha256": "6dce985b08e4a1e866d9885a8f1b4926c90b55098096a4581770ff52b5fbdc13",
+        "byte_length": 19437
+      },
+      {
+        "path": "sdk/discovery/audit_gpu_portable_search.py",
+        "sha256": "67a798f5be978ca866f6c21e7ffc61d185ec879ffea6a2fd00348ac5a8707fe7",
+        "byte_length": 23079
+      },
+      {
+        "path": "sdk/discovery/audit_gpu_batch_execution.py",
+        "sha256": "2e7bc9102deece8185839a357651813021875fc9e355b79ab7dbe2e74ddbf810",
+        "byte_length": 15557
+      },
+      {
+        "path": "sdk/discovery/gpu_batch_execution.py",
+        "sha256": "0dcc30739f95db71fbd0bceec3f488c09e416f4178998fa05de531c40dcf7ca0",
+        "byte_length": 22110
+      },
+      {
+        "path": "sdk/core/src/runtime.rs",
+        "sha256": "5b9b5256c8479fb928db6152aca27392ea943cdb611cbed569f05e81f944092e",
+        "byte_length": 181026
+      },
+      {
+        "path": "sdk/core/src/controller.rs",
+        "sha256": "c6c089690744fee3cebfdf766d57f8cc82dec7812de209ad5833afd2300e036e",
+        "byte_length": 109334
+      },
+      {
+        "path": "sdk/core/src/bw19v_batch.rs",
+        "sha256": "7009031438b6e2351cd187a7c7c789a4a3f57020ff99e4fa058f33de6e910f11",
+        "byte_length": 9281
+      },
+      {
+        "path": "sdk/adapters/mujoco/sporespore_mujoco_adapter/selected_policy_development.py",
+        "sha256": "306669481601cc91c8146e84a202a57228672e23c3f9daa0c531d2eb9d077e46",
+        "byte_length": 49444
+      }
+    ],
+    "modules_bytes": [
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/numpy/__init__.py",
+        "sha256": "65d5e777b6d662ba19cb80800bef3eb999eda7aee51eea62c308feabf679dba4",
+        "byte_length": 27550
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/numpy/_core/_multiarray_umath.cp311-win_amd64.pyd",
+        "sha256": "4fb4c5d62a6bd766eea716350eaf5396580e33cf7dc159e305488d1b7d72dad2",
+        "byte_length": 3703296
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/__init__.py",
+        "sha256": "131342cd035fa2022b8ea46e1380aaa80641ee1d983d65c427a694517c3c6790",
+        "byte_length": 8067
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/_functions.cp311-win_amd64.pyd",
+        "sha256": "558529970ab8da0f96a85e80f7c396331ed80f04ed9592e77431202ab621d3a2",
+        "byte_length": 1129472
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/_specs.cp311-win_amd64.pyd",
+        "sha256": "75eced76d82f0f76c958c8208630b10d4a8ce9245bc66cffdcaed0b2930cf971",
+        "byte_length": 5107712
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/_structs.cp311-win_amd64.pyd",
+        "sha256": "bb5cf4133c28c887c587d53ac2a627251a22beab818a4e849784d221eee6da72",
+        "byte_length": 5912576
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/mujoco.dll",
+        "sha256": "5144ebd4c805290c8be5a25702ab83ebc137bea67cf4a767164b38fc8c69b2dc",
+        "byte_length": 5256704
+      }
+    ],
+    "programs": {
+      "controls": "a438daa796bc09e74e3d5dee086c0f43411d6f58c11b748124100bd90e04189e",
+      "read": "aba8b01d99ac756aa1a4c321f53add0fad878cf0b6a0f46468fe49f48169c206",
+      "verify": "6d74a5582498235cd58c97465294ca6b395159ec051b809fb686198be296e12e"
+    },
+    "world_build_count": 0,
+    "solver_steps": 0,
+    "training_data_authority": false,
+    "physical_acceptance_authority": false,
+    "release_authority": false,
+    "challenge_execution_authority": false,
+    "source": "0291c827683ee31c8ee415b0a3fd4c2fecbc0245",
+    "component": "ecf4cb8e5902cfdb483fe3dc86be748d9e836c2c3bce3db825a7c331c1b81e20"
+  },
+  "earlier_declarations": [
+    {
+      "schema_version": "locolemotion_gait_early_cues_v1",
+      "ledger_scope": {
+        "subsystem": "discovery",
+        "engine_scope": "mujoco_warp",
+        "authority_mode": "archive_only",
+        "question_class": "development"
+      },
+      "step": "swing",
+      "why": "Only two primary walking falls left ideal time from the 0.20 rad cue and none had time under the from-rest clock. Twelve eligible controls also crossed that cue. Test support and joint tracking observations instead of reducing the tilt threshold.",
+      "alternatives": [
+        "Project lateral torso travel against the current support contacts.",
+        "Use the same projection only when the rear hip on that side has stopped following its request."
+      ],
+      "question": "Can the fresh controller detect a side-specific preparation opportunity before the first visible lean without also intervening during eligible walking?",
+      "comparison": "Keep the two earlier lean observations, 0.20 and 0.60, as references on the same 120 initial decisions. Compare the first three consecutive same-direction projected support departures, then the same cue gated by rear hip motion opposite its most recent requested velocity on each of those three observations. Require absolute prior request at least 0.25 rad/s to count opposition. Keep the actual earlier comparison unchanged. Use causal observations only, with no body index, injected status or future signal in the cue. Use the previous delivered velocity on command t-1 and the measured rate at t. On command zero the tracking gate is unavailable. A support point must be present and bearing. Use the observed height above the flat surface in the source coordinates and the measured gravity norm. Keep first command numbers zero based.",
+      "split": "All 84 fixed histories, 42 two-world sets, three development bodies, both powers, two signed starts and seven arms. Primary rows are impaired profile 27 on bodies 2 and 4, both copies on both signs. Require original tilt failure in all eight. Keep weak 19 and every nominal and other role separately. No challenged or held out population. Preserve all 52 eligible controls when scoring false alarms. No new entrants.",
+      "evaluator": "At each command on the original histories, project torso lateral position by its measured lateral velocity times sqrt(torso height over gravity magnitude). Compare with the min and max of present support point coordinates in the fixed task frame. No extrapolation without a positive height and at least one bearing point. No tolerance at the boundary. Negative means toward left legs, positive toward right, using the canonical coordinate transform. The optional tracking guard uses the previous applied target of that side's rear hip and the current measured joint rate. Reset a run on absence, equality or sign reversal. Keep first issue per predictor. Use the same .05 band, eight joints, fifth solve strictly before recorded arrival, direction at arrival and both speed envelopes. Keep absent or wrong directions and all original failed and eligible identities. Check opposite-order independent reconstruction and preserve all cue inputs. Compare each candidate onset with the first 0.20 reference. Require a strictly earlier command for an early preparation lead. Report the knee placement at 0.36 rad as primary. Keep 0 and 0.18 rad as diagnostics. Preserve every role, first landing side and first loss. Check the two reference times against the prior readings on the prefix.",
+      "rule": "A direct cue requires the original from-rest placement test in all eight primary cases and no alerts on the 52 eligible histories in the observed prefix. Retain a partial lead only if all eight pass the instantaneous envelope and there is no alert on the same controls. Prefer the gated cue on a tie. Withhold otherwise and investigate an earlier change to initial support or a different strategy. A cue remains observational. No autonomous intervention from this study. The new candidate must also precede the first 0.20 cue in all eight primary histories. Prefer from-rest feasibility to instantaneous feasibility before the tie rule. Missing baseline or incorrect direction does not count as earlier access.",
+      "budget": "Read the initial 120 decisions of all 84 histories and verify the rest of each controller stream by digest. One control and two archive passes, each at most 900 seconds. Keep compact causal inputs and all dispositions. No native, adaptation, new population or GPU work.",
+      "controls": "Check sign, coordinate, prior command versus measured motion, exact support edge, no contacts, interrupted detection, opposition speed boundary, missing or stale commands, support disagreement, corrupted records, wrong roles and counts. Check first event, false alarms, addressable and unaddressable clocks, all-or-none and partial lead rules. Match independent counts, claims, samples and first choices exactly.",
+      "stop": "Stop on the first invalid control or inconsistency. Require all status and event labels, signed vectors and counts exactly. Classify with no change in thresholds or cohort. Archive all roles, controls, and refusals. Do not modify the current four-role freeze.",
+      "limits": "The support projection uses torso velocity as a screening feature. It is not measured ground reaction, a stability proof or a prediction of an intervened trajectory. The onset differences are on the 120-command prefix only. No claim about the transfer of a standing pose between different morphologies.",
+      "parents": [
+        [
+          "sdk2-creature-gait-transfer-v1-87a9797b127d4796a1e11df669cd7157",
+          "b1be6e6ffb4e66ebda2a7ffb5760cc3e92e019c45341b949b540d708de80706f"
+        ],
+        [
+          "sdk2-walk-main-recount-verification-3f5d7b3489ff4b26a3612c64f0d4989c",
+          "6656d5303a3f135349a141c30be4bf9183b5e2109d9fe65d58bcd0533edd8f49"
+        ],
+        [
+          "sdk2-gait-fall-access-design-v1-declaration-verification-a436c8b76e7c44f1a66b4752186e2999",
+          "5716cc373b0e95ccc7b82ad951b9c73c86ee5d935947b851a4b33164b37c21e6"
+        ],
+        [
+          "sdk2-fall-access-controls-v1-verification-60639a1ee9844e1c995e8dd5bf79587a",
+          "b0cb7799cc9fc37f896bf06671acc151e6d05f58cf4a2a1ca0beff78c9bd7c2e"
+        ],
+        [
+          "sdk2-fall-access-read-v1-verification-2190a45188d641df89775294b4d38efc",
+          "21befdb5992c14d467949e8e1829cb90c72590fdca1297761c6208b3a69f2593"
+        ],
+        [
+          "sdk2-fall-access-verify-v1-verification-0a0778fcfb0f4309b85583d94757d001",
+          "b8cb5c2a66514972c0297ec18040109a595ec16d59630236977b366253e220d3"
+        ]
+      ],
+      "prior_source": "6f25a44bcfde29ee91051512fead48864c33ae35",
+      "additional": [
+        "sdk/core/src/runtime.rs",
+        "sdk/core/src/controller.rs",
+        "sdk/core/src/bw19v_batch.rs",
+        "sdk/adapters/mujoco/sporespore_mujoco_adapter/selected_policy_development.py"
+      ],
+      "inputs": [
+        "creature_gait_transfer_native_result_v1.json",
+        "creature_gait_transfer_v1.json",
+        "creature_batch.py",
+        "creature_gait_action.py",
+        "creature_cpu_side_design_v1.json",
+        "creature_seek_stopping.py",
+        "creature_gait_fall_time_result_v1.json"
+      ],
+      "image": "21bb438c0d4a6f1f164b9a646f6ee000340185e5871180aec06db8d3f07c0082",
+      "images": {
+        "exe": "21bb438c0d4a6f1f164b9a646f6ee000340185e5871180aec06db8d3f07c0082",
+        "SPORESPORE_LOCOMOTION_LIBRARY": "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99",
+        "QUADRUPED_TEST_CORE": "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99",
+        "PORTABLE_BATCH_BASELINE_CORE": "5fafe9a27578e4fbd642d7dd83599ff221853b095ab628e54a9c4f1e09d5f977"
+      },
+      "automatic_adoption": false,
+      "equivalence_authority": false,
+      "model_trained": false,
+      "sources": [
+        {
+          "path": "sdk/discovery/creature_gait_transfer_native_result_v1.json",
+          "sha256": "448361c747658736a0ef795ff253920406d83010ed079391e690a878c8d805b6",
+          "byte_length": 476703
+        },
+        {
+          "path": "sdk/discovery/creature_gait_transfer_v1.json",
+          "sha256": "6e7b4f27bf5da5fbe69c6b140b0a3f59271a2af4ca70b911c6fce084e496583c",
+          "byte_length": 97028
+        },
+        {
+          "path": "sdk/discovery/creature_batch.py",
+          "sha256": "be2e002b67960beeadffcfeb28e43511df8a619094dc7ab496a24c88d53c9fc5",
+          "byte_length": 17795
+        },
+        {
+          "path": "sdk/discovery/creature_gait_action.py",
+          "sha256": "971f6f60d54f646a5d79b208ef91c6d3af0cc0ebe4702d9366108627ed726f97",
+          "byte_length": 6666
+        },
+        {
+          "path": "sdk/discovery/creature_cpu_side_design_v1.json",
+          "sha256": "b4d15d6662935d815fe85b24500ec17aeedbe9ecede6d6c065715ee199a0861d",
+          "byte_length": 7010
+        },
+        {
+          "path": "sdk/discovery/creature_seek_stopping.py",
+          "sha256": "0fa9b5650e1559ee3a0d2f422b3bc286645853babce7e7ccd5edc03c740c4dbf",
+          "byte_length": 3758
+        },
+        {
+          "path": "sdk/discovery/creature_gait_fall_time_result_v1.json",
+          "sha256": "6dce985b08e4a1e866d9885a8f1b4926c90b55098096a4581770ff52b5fbdc13",
+          "byte_length": 19437
+        },
+        {
+          "path": "sdk/core/src/runtime.rs",
+          "sha256": "5b9b5256c8479fb928db6152aca27392ea943cdb611cbed569f05e81f944092e",
+          "byte_length": 181026
+        },
+        {
+          "path": "sdk/core/src/controller.rs",
+          "sha256": "c6c089690744fee3cebfdf766d57f8cc82dec7812de209ad5833afd2300e036e",
+          "byte_length": 109334
+        },
+        {
+          "path": "sdk/core/src/bw19v_batch.rs",
+          "sha256": "7009031438b6e2351cd187a7c7c789a4a3f57020ff99e4fa058f33de6e910f11",
+          "byte_length": 9281
+        },
+        {
+          "path": "sdk/adapters/mujoco/sporespore_mujoco_adapter/selected_policy_development.py",
+          "sha256": "306669481601cc91c8146e84a202a57228672e23c3f9daa0c531d2eb9d077e46",
+          "byte_length": 49444
+        }
+      ],
+      "modules_bytes": [
+        {
+          "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/numpy/__init__.py",
+          "sha256": "65d5e777b6d662ba19cb80800bef3eb999eda7aee51eea62c308feabf679dba4",
+          "byte_length": 27550
+        },
+        {
+          "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/numpy/_core/_multiarray_umath.cp311-win_amd64.pyd",
+          "sha256": "4fb4c5d62a6bd766eea716350eaf5396580e33cf7dc159e305488d1b7d72dad2",
+          "byte_length": 3703296
+        },
+        {
+          "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/__init__.py",
+          "sha256": "131342cd035fa2022b8ea46e1380aaa80641ee1d983d65c427a694517c3c6790",
+          "byte_length": 8067
+        },
+        {
+          "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/_functions.cp311-win_amd64.pyd",
+          "sha256": "558529970ab8da0f96a85e80f7c396331ed80f04ed9592e77431202ab621d3a2",
+          "byte_length": 1129472
+        },
+        {
+          "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/_specs.cp311-win_amd64.pyd",
+          "sha256": "75eced76d82f0f76c958c8208630b10d4a8ce9245bc66cffdcaed0b2930cf971",
+          "byte_length": 5107712
+        },
+        {
+          "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/_structs.cp311-win_amd64.pyd",
+          "sha256": "bb5cf4133c28c887c587d53ac2a627251a22beab818a4e849784d221eee6da72",
+          "byte_length": 5912576
+        },
+        {
+          "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/mujoco.dll",
+          "sha256": "5144ebd4c805290c8be5a25702ab83ebc137bea67cf4a767164b38fc8c69b2dc",
+          "byte_length": 5256704
+        }
+      ],
+      "programs": {
+        "controls": "1c5f2b461825585f800cebf4df2f9ff831953e2e21c0b3536e1a2e7d6c10cd32",
+        "read": "9304b190d379ac6805ee090e37fd66c1937e2d2701489f808738efb36e8bc69c",
+        "verify": "be8cc9a2b338a7b347105b956cb8a2991768f0d0a3025f95883be22acecd025f"
+      },
+      "world_build_count": 0,
+      "solver_steps": 0,
+      "training_data_authority": false,
+      "physical_acceptance_authority": false,
+      "release_authority": false,
+      "challenge_execution_authority": false,
+      "source": "0291c827683ee31c8ee415b0a3fd4c2fecbc0245",
+      "component": "ecf4cb8e5902cfdb483fe3dc86be748d9e836c2c3bce3db825a7c331c1b81e20"
+    }
+  ],
+  "retained": [
+    {
+      "archive_relative_path": "sdk2-gait-early-cues-v1-declaration-verification-ede88beb63f9449e8516e0ad1632164b",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "c88a501a7ee496cd0df15d5f9f73e5d244ae768c94a44f4f9fec104613e572b3",
+        "byte_length": 1875
+      },
+      "input_count": 6,
+      "retained_files": 4,
+      "retained_bytes": 26805,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 1.4250760999857448,
+      "invocation": {
+        "byte_length": 13943,
+        "path": "invocation.json",
+        "sha256": "898645f4da40228c48053f480e7893e1fa01bfbd245b8c6208f4d7df57f11ec8"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "byte_length": 10987,
+        "path": "stdout.log",
+        "sha256": "0bddc3683c0d5db88b66f2a145f3360771f6af3d2b63dadc514c853a6a54edae"
+      },
+      "source_commit": "0291c827683ee31c8ee415b0a3fd4c2fecbc0245"
+    },
+    {
+      "archive_relative_path": "sdk2-early-cues-controls-v1-verification-d15ad2f02e2b406eab5b155ad9e0579d",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "afecd28d925e9dcc16030dfcbbb1a65a6ad03929c2bf31b7e1c9e400d13078f8",
+        "byte_length": 2186
+      },
+      "input_count": 7,
+      "retained_files": 5,
+      "retained_bytes": 28269,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 0.5266987000068184,
+      "invocation": {
+        "byte_length": 25816,
+        "path": "invocation.json",
+        "sha256": "8546edd772f0aad42710fbaea3a280bb2716ae457651315dc95b888e10dd7435"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "byte_length": 264,
+        "path": "stdout.log",
+        "sha256": "2840ddee5b382119bcebea229ab3ba19230c37612f89040bab5868d8ede056f8"
+      },
+      "file_inventory": {
+        "byte_length": 3,
+        "path": "files.json",
+        "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      },
+      "source_commit": "0291c827683ee31c8ee415b0a3fd4c2fecbc0245"
+    },
+    {
+      "archive_relative_path": "sdk2-early-cues-read-v1-verification-0343c33d6fea494cac646e63c44b7a16",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "5c15b218e1fa99e04f74cff6860e90102b8f6f914db77b5ee13488a987c96aa9",
+        "byte_length": 2335
+      },
+      "input_count": 8,
+      "retained_files": 5,
+      "retained_bytes": 21743,
+      "ok": false,
+      "exit_code": 1,
+      "wall_s": 0.915375300013693,
+      "invocation": {
+        "byte_length": 19269,
+        "path": "invocation.json",
+        "sha256": "d233161e3b0a5e3f5bb9f10953940fa697d2f8f2b11a339c87177df200f18461"
+      },
+      "stderr": {
+        "byte_length": 136,
+        "path": "stderr.log",
+        "sha256": "10b69384832ed2e63b9d4694f14a640a1720acf1637922309f8cd5f183f6bba4"
+      },
+      "stdout": {
+        "byte_length": 0,
+        "path": "stdout.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "file_inventory": {
+        "byte_length": 3,
+        "path": "files.json",
+        "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      },
+      "source_commit": "0291c827683ee31c8ee415b0a3fd4c2fecbc0245",
+      "disposition": "The first reader compared the adapter's torso velocity directly with the reordered generalized velocity and refused the input. No result was scored. The successor reconstructs the spatial velocity at the torso, checks the generalized velocity against the solver input and preserves the original decision."
+    },
+    {
+      "archive_relative_path": "sdk2-gait-early-cues-v2-declaration-verification-42c80ecf39b84822a15cbc401a552ece",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "d3db4fd2d8adf89b831059eff6d1809d92212660b41c81e24e9620262d057f28",
+        "byte_length": 2326
+      },
+      "input_count": 9,
+      "retained_files": 4,
+      "retained_bytes": 32545,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 1.3359447999973781,
+      "invocation": {
+        "byte_length": 16988,
+        "path": "invocation.json",
+        "sha256": "e066e8a4a1bb802b7cf14eb3af41d76d4dbec44f90e8f9226d8a7b3346ad6858"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "byte_length": 13231,
+        "path": "stdout.log",
+        "sha256": "e5fff21501301af6743c2de84472e1626cf589a0b17b27c6778bba5579cf3bc6"
+      },
+      "source_commit": "0291c827683ee31c8ee415b0a3fd4c2fecbc0245"
+    },
+    {
+      "archive_relative_path": "sdk2-early-cues-controls-v2-verification-6606db59b36e41d79e589d0a060480ee",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "d710c7a8190a2853eda28150cd22193c4e983a144a5def67dff8c22ad41e0749",
+        "byte_length": 2637
+      },
+      "input_count": 10,
+      "retained_files": 5,
+      "retained_bytes": 32062,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 0.5381790999963414,
+      "invocation": {
+        "byte_length": 29158,
+        "path": "invocation.json",
+        "sha256": "cb025350aaad85be1d0d2e29f4e3ab0ae309a9077f6c135271c4da20034049b4"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "byte_length": 264,
+        "path": "stdout.log",
+        "sha256": "f479e1d3e4e08a3cd8177c1c504499dae6d5d24c583a9fd8fdc8a73dce9a37f6"
+      },
+      "file_inventory": {
+        "byte_length": 3,
+        "path": "files.json",
+        "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      },
+      "source_commit": "0291c827683ee31c8ee415b0a3fd4c2fecbc0245"
+    },
+    {
+      "archive_relative_path": "sdk2-early-cues-read-v2-verification-9f83965634604ff0a2d962f44acb7f3a",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "449aa84d4a2941af98495d7989ff1d376c8c77d9328e48a3bdd9ea49f4fa284a",
+        "byte_length": 2793
+      },
+      "input_count": 11,
+      "retained_files": 89,
+      "retained_bytes": 5990818,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 120.67773870000383,
+      "invocation": {
+        "byte_length": 22242,
+        "path": "invocation.json",
+        "sha256": "a4be8931dab7952a09105142667e1cb17ccb55c20692f63157294f3661d84ac2"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "byte_length": 128673,
+        "path": "stdout.log",
+        "sha256": "e9f0a20efe687c59a1ab72922a2fe68b0ffc2f9646197b9a07d0a7aee828fec7"
+      },
+      "file_inventory": {
+        "byte_length": 13303,
+        "path": "files.json",
+        "sha256": "c6e6ddf261959fed4a0ce149268e99995ea7aa1601d8c48e404c6643bb487f15"
+      },
+      "source_commit": "0291c827683ee31c8ee415b0a3fd4c2fecbc0245"
+    },
+    {
+      "archive_relative_path": "sdk2-early-cues-verify-v2-verification-f080e01496a1457fa66ca4d1d4d2fb5a",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "0416f00131a3c5c1ace954ede1ffc30b2425dcd4f54acd001273751eb017b77b",
+        "byte_length": 2937
+      },
+      "input_count": 12,
+      "retained_files": 89,
+      "retained_bytes": 5991599,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 17.81229699999676,
+      "invocation": {
+        "byte_length": 22880,
+        "path": "invocation.json",
+        "sha256": "0d93ab22ca0a4d801ea191d9dbc3b1dad3803bc9555677d527ed74f6fc53eaae"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "byte_length": 128672,
+        "path": "stdout.log",
+        "sha256": "410ab94b9bdcec8240e83b3abbb39a8170c566a0dac0562d439abbce0755d824"
+      },
+      "file_inventory": {
+        "byte_length": 13303,
+        "path": "files.json",
+        "sha256": "c6e6ddf261959fed4a0ce149268e99995ea7aa1601d8c48e404c6643bb487f15"
+      },
+      "source_commit": "0291c827683ee31c8ee415b0a3fd4c2fecbc0245"
+    }
+  ],
+  "summary": {
+    "episodes": 84,
+    "requests": 10080,
+    "bytes": 10114456155,
+    "result": {
+      "cues": {
+        "lean": {
+          "alarms": 8,
+          "same": 8,
+          "early": 0,
+          "false": 12,
+          "fast": [
+            2,
+            2,
+            2
+          ],
+          "rest": [
+            0,
+            0,
+            0
+          ],
+          "lead": null
+        },
+        "veto": {
+          "alarms": 6,
+          "same": 6,
+          "early": 0,
+          "false": 0,
+          "fast": [
+            0,
+            0,
+            0
+          ],
+          "rest": [
+            0,
+            0,
+            0
+          ],
+          "lead": null
+        },
+        "support": {
+          "alarms": 8,
+          "same": 6,
+          "early": 0,
+          "false": 4,
+          "fast": [
+            0,
+            0,
+            0
+          ],
+          "rest": [
+            0,
+            0,
+            0
+          ],
+          "lead": null
+        },
+        "tracking": {
+          "alarms": 8,
+          "same": 8,
+          "early": 0,
+          "false": 0,
+          "fast": [
+            0,
+            0,
+            0
+          ],
+          "rest": [
+            0,
+            0,
+            0
+          ],
+          "lead": null
+        }
+      },
+      "choice": null
+    },
+    "agreement": true
+  },
+  "independent_reader": 6
+}

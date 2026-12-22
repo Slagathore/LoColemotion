@@ -44,7 +44,7 @@ def check(d,path,commit,control_count):
  assert w["controller_rows"]==a["controller_rows_replayed"]==rows
  assert w["native_rows"]==a["native_rows_verified"]==rows*5
  assert a["readback"]["reference_observations_checked"]==(rows if c["mode"]=="route_ghost"else 0)
- width=2 if c["study"]=="amplitude_repeat_v1" else 4
+ width=2 if c["study"]=="amplitude_repeat_v2" else 4
  assert c["maximum_worlds_per_batch"]==width
  assert all(v["batch_id"]==f"batch_{k:03d}" and v["cell_indices"]==list(range(k*width,k*width+width)) for k,v in enumerate(a["batches"]))
  assert [i for batch in a["batches"] for i in batch["cell_indices"]] and sorted(i for batch in a['batches'] for i in batch['cell_indices'])==list(range(n))
@@ -92,7 +92,7 @@ import creature_opening_amplitude as trial
 import creature_amplitude_repeat as repeat
 import creature_amplitude_reconstruction as screen
 from creature_support_delivery import project as resolved_fields
-from check_creature_support_sweep import exact,narrow,vector,episode,block,recompute,verify_delivery
+from check_creature_support_sweep import exact,narrow,vector,episode,block,block_pair,recompute,verify_delivery
 
 def expected_digests(body):
  # Restricted to the positive scales of these three exposed descriptors.
@@ -225,21 +225,20 @@ def window(ctrl,samples,t,slot):
              safe_no_actuation=ctrl["resolution"]["safe_no_actuation"],native_targets=words,samples=samples,
              delivery=resolved_fields(ctrl))
 
-def reconstruct(folder,file,commit):
- receipt,arc,out=study_base(folder,file,commit)
+def check_samples(packets,tracks,t,dt,*,full):
+ assert type(full)is bool
+ if full:block_pair(packets,tracks,t,dt)
+ else:block(packets,tracks,t,dt)
+
+
+def replay_streams(arc,receipt,roles,core,*,full,pilot):
+ """Rebuild delivery and motion from the captured streams. Authorization stays with reconstruct."""
  c=receipt["contract"];audit=receipt["audit"]
- full=file in (repeat.ROUTE,*repeat.MAINS)
- study=repeat if full else trial
- pilot=file==study.ROUTE
- roles=identify(c,pilot);length=c["outer_steps"]
- assert c["study"]==study.STUDY and c["seed"]==1062259 and c["timestep_s"]==1/600
- assert all(not receipt[k]for k in native.FLAGS)
- n=len(roles);width=2 if full else 4
- assert n==(16 if pilot else 96) and length==((289 if pilot else 1440) if full else (144 if pilot else 288))
- if full:assert c["repetition"]==(0 if pilot else 1+repeat.MAINS.index(file))
- path=P(os.environ["SPORESPORE_LOCOMOTION_LIBRARY"]).resolve(strict=True)
- assert h(path)==c["core_sha256"]
- core=base.bridge.LocomotionCore(path)
+ n=len(roles);width=2 if full else 4;length=c["outer_steps"]
+ assert type(full)is type(pilot)is bool
+ assert c["maximum_worlds_per_batch"]==width and c["naconmax_per_world"]==64
+ assert n==(16 if pilot else 96)and len(audit["batches"])*width==n
+ assert length==((289 if pilot else 1440)if full else(144 if pilot else 288))
  pre=receipt["preflight"]["bindings"]
  all_metrics=[];episodes=[];effects=[];initial={}
  for number,report in enumerate(audit["batches"]):
@@ -276,7 +275,7 @@ def reconstruct(folder,file,commit):
       ident=arm["body"],arm["condition"],arm["start"],arm["index"]
       assert ident not in initial
       initial[ident]=[frame["prepared_qpos"],frame["prepared_qvel"],slot,frame["native_targets"]]
-    block(packets,tracks,t,c["timestep_s"])
+    check_samples(packets,tracks,t,c["timestep_s"],full=full)
     if t==135:
      begins=[[a["metrics"][k+"_displacement_m"]for k in ("forward","lateral")]for a in tracks]
    assert next(requests,None)is None and next(ticks,None)is None
@@ -292,7 +291,6 @@ def reconstruct(folder,file,commit):
     score=screen.full_episode if full else screen.episode
     episodes.append(score(arm,entry["metrics"],entry["diagnostics"],at))
  complete(arc)
- assert h(path)==c["core_sha256"] and h(folder/"receipt.json")==out["owner_receipt"]["sha256"]
  assert len(pre)==len(all_metrics)==len(initial)==n and exact(all_metrics,audit["metrics"])
  for key,values in initial.items():
   b,p,s,k=key
@@ -300,6 +298,26 @@ def reconstruct(folder,file,commit):
   if k in (1,5,7):assert exact(values,initial[b,p,s,k-1])
   if k==4:
    assert native_event(dict(native_targets=values[3]),dict(native_targets=initial[b,p,s,6][3]),0)
+ return episodes,effects
+
+
+def reconstruct(folder,file,commit):
+ receipt,arc,out=study_base(folder,file,commit)
+ c=receipt["contract"]
+ full=file in (repeat.ROUTE,*repeat.MAINS)
+ study=repeat if full else trial
+ pilot=file==study.ROUTE
+ roles=identify(c,pilot);length=c["outer_steps"]
+ assert c["study"]==study.STUDY and c["seed"]==1062259 and c["timestep_s"]==1/600
+ assert all(not receipt[k]for k in native.FLAGS)
+ n=len(roles)
+ assert n==(16 if pilot else 96) and length==((289 if pilot else 1440) if full else (144 if pilot else 288))
+ if full:assert c["repetition"]==(0 if pilot else 1+repeat.MAINS.index(file))
+ path=P(os.environ["SPORESPORE_LOCOMOTION_LIBRARY"]).resolve(strict=True)
+ assert h(path)==c["core_sha256"]
+ core=base.bridge.LocomotionCore(path)
+ episodes,effects=replay_streams(arc,receipt,roles,core,full=full,pilot=pilot)
+ assert h(path)==c["core_sha256"] and h(folder/"receipt.json")==out["owner_receipt"]["sha256"]
  if pilot:
   proof=out["coverage"]
   assert exact(proof["delivery"],effects)and proof["matched_repeats"]==2 and proof["matched_return_starts"]==4

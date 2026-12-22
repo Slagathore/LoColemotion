@@ -1,0 +1,381 @@
+{
+  "schema_version": "locolemotion_creature_gate_latency_result_v1",
+  "date": "2026-12-22",
+  "source_commit": "0291c827683ee31c8ee415b0a3fd4c2fecbc0245",
+  "component": {
+    "path": "sdk/discovery/creature_comparison_component_v19.json",
+    "sha256": "ecf4cb8e5902cfdb483fe3dc86be748d9e836c2c3bce3db825a7c331c1b81e20",
+    "byte_length": 310663
+  },
+  "retained_in": "SporeSpore_Evidence",
+  "step": "refine",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "mujoco_cpu",
+    "authority_mode": "archive_only",
+    "question_class": "development"
+  },
+  "question": "Did accumulated test span growth or unused slots most limit the axial comparison, and does the same component dominate across order and family?",
+  "status": "stage_growth_limits_axial_pair",
+  "interpretation": "The two timing decompositions agreed on 404 stages and the original verdict. In the missed axial pair longer summed stage spans account for 77.68 seconds of the gap relative to half the serial schedule. Other one-slot time, exclusive time and all-idle changes account for about 6.81, 3.36 and 1.34 seconds respectively. No one module accounts for most positive growth. The two side pairs have no majority component.",
+  "next_gate": "Keep the original scheduler. Before changing concurrency, separate costs inside tests from dispatch and process lifetime by matched order and machine load.",
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "all_attempts_retained": true,
+  "confirmed_gain": false,
+  "training_data_authority": false,
+  "model_trained": false,
+  "equivalence_authority": false,
+  "physical_acceptance_authority": false,
+  "challenge_execution_authority": false,
+  "automatic_adoption": false,
+  "release_authority": false,
+  "design": {
+    "schema_version": "locolemotion_gate_latency_partition_v1",
+    "ledger_scope": {
+      "subsystem": "discovery",
+      "engine_scope": "mujoco_cpu",
+      "authority_mode": "archive_only",
+      "question_class": "development"
+    },
+    "step": "refine",
+    "why": "Width two reduced overall elapsed test time, but missed the fixed reduction requirement on the first axial comparison. Resolve whether that miss coincides with longer test execution or unoccupied capacity. Keep the original verdict.",
+    "question": "Did accumulated test span growth or unused slots most limit the axial comparison, and does the same component dominate across order and family?",
+    "alternatives": [
+      "Change the queue or split tests now.",
+      "Decompose all eight captured schedules before designing another live comparison."
+    ],
+    "comparison": "Pair serial 1 with parallel 1 and serial 2 with parallel 2 within each family. For each pass account for every slot-nanosecond in actual stage execution, a deliberately exclusive test blocking a second slot, no test running, and other one-slot periods. For each pair compare elapsed time with half the serial schedule, allocating the excess exactly to changes in summed stage durations, exclusive intervals and remaining idle capacity net of serial gaps. Preserve negative terms. Reproduce the original per-pair rule and both published family dispositions.",
+    "split": "Only the eight complete passes retained in the side and axial timing study. 404 declared jobs and 7700 total test invocations. No reordering or extrapolation to other hosts. Compare both orders separately.",
+    "evaluator": "Use half-open stage intervals and monotonic integer times. Double all wall times before attributing to avoid rounding. For serial measure gaps between passes of the same schedule only within first and end. Double each observed parallel all-idle period. Attribute one idle slot per exclusive module interval and account separately for other one-slot intervals. Require total change in stage work plus three idle changes to equal twice parallel schedule minus serial schedule. Show signed differences per module. Report the rounded unittest durations separately from the exact span clocks. Do not label the difference as process startup or as a cause. Check overlap with a second implementation using interval unions and pair intersections. Treat parallel slot growth by term as the unmodified sum of test span differences, the blocked exclusive length, twice the all-idle length less the single serial gap and nonexclusive single occupancy. Exclude pre- and post-pass verification from that identity and report those elapsed times separately.",
+    "rule": "Name a limiting cost in a pair only for a unique largest positive term supplying more than half of all positive terms. Name a common target for both families only if all four pairwise labels agree. If stage growth dominates the missed pair, retain every stage delta and test whether any one module supplies more than half of positive growth in that pair. Never use decomposition as a scheduling prescription or speedup. Leave the 20 percent cutoff, paid end-to-end cost and measured verdict unchanged.",
+    "controls": "Synthetic contiguous, partial, idle, overlapping and exclusive spans, both orders, ties, exact boundary and extra capacity. Reject negative durations, reversed or missing intervals, changed identity or invocation counts, overlapping exclusive and serial tests, more than two occupied slots, reversed clock, changed support or missing receipts. Include one deliberately nonexistent module and a modified execution log with the same name list.",
+    "budget": "One fixture pass followed by two independent archive reads of the 404 job intervals. At most 240 seconds each, no re-execution of measured suites, controller, simulator, physics, native or timing runs.",
+    "stop": "Preserve and stop on a bad identity, missing or duplicate test, unclosed accounting, disagreement with retained clocks or either reader. No repair of the retained timings.",
+    "limits": "An accounting decomposition of one existing host order. It cannot assign a cause to process startup or OS contention. It provides no evidence for changing the production scheduler.",
+    "parents": [
+      [
+        "sdk2-cpu-stage-width-v1-declaration-verification-2080e56544114f68866b260b8f6db824",
+        "ab1217c8a6d4aa3b51b0174d7c6a47f62562f4ff772633d1a6e44316cc3eb336"
+      ],
+      [
+        "sdk2-width1-controls-verification-d63047ab648d402493f882455f2110e7",
+        "ca804d99fec659abc144c76b903201573f3c78c9ba4898c6dce1b92a53036730"
+      ],
+      [
+        "sdk2-gate-width-v1-control-recomputed-verification-6341709b1ff1461ead375b3e380b935e",
+        "6ede9ec5a21f4c37dbf5a431d745a117127b1bf0276add17e93939a60e5b7366"
+      ],
+      [
+        "sdk2-width1-runs-verification-a156613cb3f6463295520bf067fa43b0",
+        "1155549608684fe34764ab733f3de246dbed6ca1b55a2a2fa047dea1c5727da4"
+      ],
+      [
+        "sdk2-gate-width-v1-recomputed-verification-30764ea4ebb2475ebec2bbe84d7434ac",
+        "9e742d08f32d217ac32f80677e094942f08ae601a8649a60d5abf2dcd6583628"
+      ]
+    ],
+    "inputs": [
+      "creature_gate_width_result_v1.json",
+      "creature_gate_schedule.py",
+      "run_residual_native.py",
+      "run_contact_sequence_native_v2.py",
+      "creature_drive_permit.py"
+    ],
+    "images": {
+      "exe": "21bb438c0d4a6f1f164b9a646f6ee000340185e5871180aec06db8d3f07c0082",
+      "SPORESPORE_LOCOMOTION_LIBRARY": "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99",
+      "QUADRUPED_TEST_CORE": "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99",
+      "PORTABLE_BATCH_BASELINE_CORE": "5fafe9a27578e4fbd642d7dd83599ff221853b095ab628e54a9c4f1e09d5f977"
+    },
+    "prior_source": "33f7e8b9ec392b084c82d659d38289958882a034",
+    "automatic_adoption": false,
+    "equivalence_authority": false,
+    "model_trained": false,
+    "earlier_attempts": [],
+    "sources": [
+      {
+        "path": "sdk/discovery/creature_gate_width_result_v1.json",
+        "sha256": "40230d5a4440e7b2242b33ad934b531a798d84045362e91810040ad4583b7740",
+        "byte_length": 31625
+      },
+      {
+        "path": "sdk/discovery/creature_gate_schedule.py",
+        "sha256": "52037480efd96927fb18d8f0e61b4653de26835a96c127351de2b017ebdc4140",
+        "byte_length": 7120
+      },
+      {
+        "path": "sdk/discovery/run_residual_native.py",
+        "sha256": "dff4a72b0a7702d250f600dbd17419edf1c48673a5be6eba6ac66c523415c288",
+        "byte_length": 10059
+      },
+      {
+        "path": "sdk/discovery/run_contact_sequence_native_v2.py",
+        "sha256": "d7ea038ebf5031cfbe107b78d856f9ff8903dde73be2c074f23625c0e1cd0ad6",
+        "byte_length": 12151
+      },
+      {
+        "path": "sdk/discovery/creature_drive_permit.py",
+        "sha256": "6368ba5a23861ee972c6baf594f371d100a49058f0292976dff0443712092e9e",
+        "byte_length": 25922
+      }
+    ],
+    "modules_bytes": [
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/numpy/__init__.py",
+        "sha256": "65d5e777b6d662ba19cb80800bef3eb999eda7aee51eea62c308feabf679dba4",
+        "byte_length": 27550
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/numpy/_core/_multiarray_umath.cp311-win_amd64.pyd",
+        "sha256": "4fb4c5d62a6bd766eea716350eaf5396580e33cf7dc159e305488d1b7d72dad2",
+        "byte_length": 3703296
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/__init__.py",
+        "sha256": "131342cd035fa2022b8ea46e1380aaa80641ee1d983d65c427a694517c3c6790",
+        "byte_length": 8067
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/_functions.cp311-win_amd64.pyd",
+        "sha256": "558529970ab8da0f96a85e80f7c396331ed80f04ed9592e77431202ab621d3a2",
+        "byte_length": 1129472
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/_specs.cp311-win_amd64.pyd",
+        "sha256": "75eced76d82f0f76c958c8208630b10d4a8ce9245bc66cffdcaed0b2930cf971",
+        "byte_length": 5107712
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/_structs.cp311-win_amd64.pyd",
+        "sha256": "bb5cf4133c28c887c587d53ac2a627251a22beab818a4e849784d221eee6da72",
+        "byte_length": 5912576
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/mujoco.dll",
+        "sha256": "5144ebd4c805290c8be5a25702ab83ebc137bea67cf4a767164b38fc8c69b2dc",
+        "byte_length": 5256704
+      }
+    ],
+    "programs": {
+      "controls": "4ff8fc1981f86676e90cb69365be6cd7c74a03340ba1eed49e4c720a0c67f62d",
+      "read": "8ed4b8a2d89bbcd4b95694f88fd739c54fbe984af38f8e42aa78bd2a959e8f01",
+      "verify": "c4abb4c929de0061adda0fa969967ed316d29e2b47eddd1d7cd94d58e14d6c01"
+    },
+    "world_build_count": 0,
+    "solver_steps": 0,
+    "training_data_authority": false,
+    "physical_acceptance_authority": false,
+    "release_authority": false,
+    "challenge_execution_authority": false,
+    "source": "0291c827683ee31c8ee415b0a3fd4c2fecbc0245",
+    "component": "ecf4cb8e5902cfdb483fe3dc86be748d9e836c2c3bce3db825a7c331c1b81e20"
+  },
+  "retained": [
+    {
+      "archive_relative_path": "sdk2-stage-accounting-v1-declaration-verification-31e938018d8b4a2f806f2287463db85d",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "b888096322434d2874d1de42da7c32ca3f286aae2a162e8edf44d3bf0047de1c",
+        "byte_length": 1728
+      },
+      "input_count": 5,
+      "retained_files": 4,
+      "retained_bytes": 20918,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 1.4010381999833044,
+      "invocation": {
+        "byte_length": 10848,
+        "path": "invocation.json",
+        "sha256": "e2adc8153161e3878993ec2d9d83cb6d380feca009d48050cdab6010adfdec71"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "byte_length": 8342,
+        "path": "stdout.log",
+        "sha256": "7ceb71f70517f1fc4d24fa2262b4ec0b656ba465a38a108768b02cbb97ab9d28"
+      },
+      "source_commit": "0291c827683ee31c8ee415b0a3fd4c2fecbc0245"
+    },
+    {
+      "archive_relative_path": "sdk2-stage-accounting-controls-v1-verification-c71724883d3f4f52bd43811f539daba5",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "f200d9f2a1c0ff23de97a039f9216dc5f66ea5ff84c6b29c79e48fbd7c180328",
+        "byte_length": 1885
+      },
+      "input_count": 6,
+      "retained_files": 4,
+      "retained_bytes": 13878,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 0.7080772999906912,
+      "invocation": {
+        "byte_length": 11776,
+        "path": "invocation.json",
+        "sha256": "2546b297e021dfa2025948d7c77967a37c1f512a6e60be09c886a074151150a2"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "byte_length": 217,
+        "path": "stdout.log",
+        "sha256": "ca53d84dd10b12e629f996f9ab9f7c034f334216a9d74354908c9b8211fc3a35"
+      },
+      "source_commit": "0291c827683ee31c8ee415b0a3fd4c2fecbc0245"
+    },
+    {
+      "archive_relative_path": "sdk2-stage-accounting-read-v1-verification-c842982f11a94885840b833e6358ae7b",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "41216a2295ed707569adeb5f570e0e0176e7c1bf737bf0ef42d495236d5340ef",
+        "byte_length": 2042
+      },
+      "input_count": 7,
+      "retained_files": 4,
+      "retained_bytes": 154744,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 9.749580000003334,
+      "invocation": {
+        "byte_length": 14290,
+        "path": "invocation.json",
+        "sha256": "93b5422457c56a2563d3ce1361f66e4227523ee927ff3303d3ef35fdfe956c37"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "byte_length": 138412,
+        "path": "stdout.log",
+        "sha256": "653d39c6f75e81b208f95f29eb7bd4786906675f166ce0a177091384c1766e5c"
+      },
+      "source_commit": "0291c827683ee31c8ee415b0a3fd4c2fecbc0245"
+    },
+    {
+      "archive_relative_path": "sdk2-stage-accounting-verify-v1-verification-a4d092aa5dd84e04af0d3a017f78d8c3",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "7c8fc6414f012d5638cff22f5cbc2e9f9fd77aa31cd3f57d874dc30ac9eed4a2",
+        "byte_length": 2194
+      },
+      "input_count": 8,
+      "retained_files": 4,
+      "retained_bytes": 155796,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 1.2826694000104908,
+      "invocation": {
+        "byte_length": 15008,
+        "path": "invocation.json",
+        "sha256": "a9d1a6af8a1a8b6655fd972a70366a2ab1d7378aad32ff2a2c65cd5dc933321b"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "byte_length": 138594,
+        "path": "stdout.log",
+        "sha256": "e1a12f88b12b251f1a15842528cabcd90c8a84048ac3eaabb1c04d1e46669524"
+      },
+      "source_commit": "0291c827683ee31c8ee415b0a3fd4c2fecbc0245"
+    }
+  ],
+  "summary": {
+    "decision": {
+      "common": null,
+      "by_pair": [
+        {
+          "family": "side",
+          "order": 1,
+          "limiting": null,
+          "one": null,
+          "cutoff": true
+        },
+        {
+          "family": "side",
+          "order": 2,
+          "limiting": null,
+          "one": null,
+          "cutoff": true
+        },
+        {
+          "family": "axial",
+          "order": 1,
+          "limiting": "work",
+          "one": null,
+          "cutoff": false
+        },
+        {
+          "family": "axial",
+          "order": 2,
+          "limiting": "work",
+          "one": null,
+          "cutoff": true
+        }
+      ],
+      "lead": false
+    },
+    "tests": 7700,
+    "stages": 404,
+    "original": {
+      "families": [
+        {
+          "pairs": [
+            {
+              "delta": 110150982800,
+              "owner_delta": 110188374500,
+              "supports": true
+            },
+            {
+              "delta": 114150906600,
+              "owner_delta": 114224998100,
+              "supports": true
+            }
+          ],
+          "serial": 501034223300,
+          "paired": 276732333900,
+          "estimated_pilot_fraction": 0.3863940163795625,
+          "lead": true
+        },
+        {
+          "pairs": [
+            {
+              "delta": 41443430300,
+              "owner_delta": 41386409900,
+              "supports": false
+            },
+            {
+              "delta": 122182804300,
+              "owner_delta": 123602990000,
+              "supports": true
+            }
+          ],
+          "serial": 593782711000,
+          "paired": 430156476400,
+          "estimated_pilot_fraction": 0.08052527193896818,
+          "lead": false
+        }
+      ],
+      "lead": false
+    },
+    "agreement": true,
+    "recomputed": [
+      "sdk2-stage-accounting-read-v1-verification-c842982f11a94885840b833e6358ae7b",
+      "41216a2295ed707569adeb5f570e0e0176e7c1bf737bf0ef42d495236d5340ef"
+    ]
+  },
+  "independent_reader": 3
+}

@@ -108,7 +108,19 @@ def episode(binding,xml,side):
   diagnostics={},metrics=dict(minimum_height_m=math.inf,maximum_tilt_rad=0.,torso_contact_steps=0,
     safe_no_actuation_steps=0,ground_contact_steps=0,nonzero_force_steps=0,forward_displacement_m=0.,lateral_displacement_m=0.))
 def block(raw,track,tick,dt):
+ """The original compact sweep and short opening comparisons have four slots."""
  assert len(raw)==len(track)==4
+ _samples(raw,track,tick,dt,4)
+
+
+def block_pair(raw,track,tick,dt):
+ """Full-length opening comparisons bind each signed pair to its own batch."""
+ assert len(raw)==len(track)==2
+ _samples(raw,track,tick,dt,2)
+
+
+def _samples(raw,track,tick,dt,width):
+ assert type(width)is int and width in (2,4) and len(raw)==len(track)==width
  for slot,(r,live) in enumerate(zip(raw,track,strict=True)):
   assert r["schema_version"]=="locolemotion_creature_compact_capture_v1"
   assert type(r["cell"])==type(r["outer_step"])==int and r["cell"]==slot and r["outer_step"]==tick
@@ -125,7 +137,7 @@ def block(raw,track,tick,dt):
   solve=1+tick*5+sub
   hits=[]
   total=raw[0]["samples"][sub]["batch_contacts"]
-  assert type(total)==int and 0<=total<=256
+  assert type(total)==int and 0<=total<=64*width
   for r,live in zip(raw,track,strict=True):
    s=r["samples"][sub]
    p,v,t=s["qpos"],s["qvel"],s["time_s"]

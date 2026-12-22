@@ -4262,3 +4262,25 @@ uses exposed histories. Neither calculation supplies a physical
 recovery. The [walking comparison](../../sdk/discovery/creature_opening_amplitude_result_v1.json)
 contains new physical development starts. Its four short leads are the
 complete input to the [duration test](../../sdk/discovery/creature_amplitude_repeat_design_v1.json).
+
+### 2026-12-22. Signed batches and receiver exits
+
+The [twentieth comparison](../../sdk/discovery/creature_comparison_component_v20.json)
+retains the rejected two-slot pilot as a reader regression. The earlier
+four-slot reader must reject that input. The new pair reader must rebuild
+the same deliveries and final metrics under the original physical identity.
+Neither operation replaces a fresh pilot.
+
+The [early warning study](../../sdk/discovery/creature_early_warning_result_v2.json)
+reconstructs observed velocity from the recorded spatial quantities and
+compares the generalized inputs separately. The
+[load study](../../sdk/discovery/creature_torso_load_result_v1.json)
+integrates measured moment changes forward and independently sums the
+remaining inverse-inertia projections backward. Both are calculations
+on existing histories. Neither changes the original outcomes.
+
+The [exit study](../../sdk/discovery/creature_receiver_exit_result_v1.json)
+uses separate contained callers and a sentinel before integration.
+The [schedule accounting](../../sdk/discovery/creature_gate_latency_result_v1.json)
+uses both event boundaries and pairwise intersections on the same
+eight retained schedules. No new external data or release evidence.

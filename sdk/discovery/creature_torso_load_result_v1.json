@@ -1,0 +1,706 @@
+{
+  "schema_version": "locolemotion_creature_torso_load_result_v1",
+  "date": "2026-12-22",
+  "source_commit": "0291c827683ee31c8ee415b0a3fd4c2fecbc0245",
+  "component": {
+    "path": "sdk/discovery/creature_comparison_component_v19.json",
+    "sha256": "ecf4cb8e5902cfdb483fe3dc86be748d9e836c2c3bce3db825a7c331c1b81e20",
+    "byte_length": 310663
+  },
+  "retained_in": "SporeSpore_Evidence",
+  "step": "swing",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "mujoco_cpu",
+    "authority_mode": "archive_only",
+    "question_class": "development"
+  },
+  "question": "At the recorded end contacts, how much simultaneous ground load would have to move from the torso for added pitch impulse to offset the measured opposition to shape rotation?",
+  "status": "front_load_leverage_only",
+  "interpretation": "The front contact location supplied enough leverage in all 26 opposing cases in this fixed-motion calculation. The required share of the torso force ranged from about 0.77 to 24.77 percent. The rear location did so in ten. Redirecting force at fixed kinematics is a sensitivity calculation. It cannot show that the commanded legs can shift this load or retain ground contact.",
+  "next_gate": "Measure whether an altered preparation or support order actually transfers load from the torso to the front contact while preserving the useful signed motion. Keep the observed and hypothetical forces separate.",
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "all_attempts_retained": true,
+  "confirmed_gain": false,
+  "training_data_authority": false,
+  "model_trained": false,
+  "equivalence_authority": false,
+  "physical_acceptance_authority": false,
+  "challenge_execution_authority": false,
+  "automatic_adoption": false,
+  "release_authority": false,
+  "design": {
+    "schema_version": "locolemotion_axial_torso_share_v1",
+    "ledger_scope": {
+      "subsystem": "discovery",
+      "engine_scope": "mujoco_cpu",
+      "authority_mode": "archive_only",
+      "question_class": "development"
+    },
+    "step": "swing",
+    "why": "All three families of launch strokes failed to stand. Torque attribution put the torso first in 26 opposing contrasts. Stop refining pulse delays. Test whether a different load path can even supply favorable pitch leverage at the times these starts provided a distal contact.",
+    "question": "At the recorded end contacts, how much simultaneous ground load would have to move from the torso for added pitch impulse to offset the measured opposition to shape rotation?",
+    "alternatives": [
+      "Shorten the delay on a second knee pulse while keeping the contact order.",
+      "Move a share of the torso force to an already loaded end. Test both end choices without changing net force.",
+      "Acquire a side pose without launching from the inverted contact set."
+    ],
+    "comparison": "Hold the full measured histories, centroid, inertia, end contacts, counter strokes and original first shape maxima fixed. On a solve where a torso point and a distal point on the specified end both have positive upward force, assign the same fraction of each loaded torso force to that end's upward-force-weighted ground location. Leave any free couples at their original value. Keep all other forces fixed. Compare zero, full and required fractional changes, using both the requested end and the other end on all four stroke arms. Keep the matched counter unchanged. A single fixed fraction applies across the prefix. No interpolation into absent contacts.",
+    "split": "Only the 40 exposed axial histories, two signs for each of four bodies and five arms. Report all 32 original contrasts, including the six outside the original opposition rule. Do not rescore or select a peak.",
+    "evaluator": "For every transferred force take the change of torque about the recorded center, integrate the impulse at 600 Hz and project through each completed state's inverse locked inertia as in the prior attribution. Accumulate to each original cut. Separately calculate the same effect by summing the future inverse-inertia projections against each earlier torque shift. Keep the signed net change, first and last loaded solve, simultaneous counts, vertical impulse offered and the exact constant share necessary to cancel the signed rigid deficit. Record both absent and unhelpful support. Require reconstruction of prior torque and load coverage to 1e-8 degrees. Report floating ties within 1e-8 degrees separately. For nonzero effects compare reported fractions between readers at 1e-8 absolute or relative precision. Record full and null projections in degrees and total upward impulse in newton seconds.",
+    "rule": "Use an end as a development priority for a given arm only if the same end supplies enough signed leverage at full transfer on both signs for at least two bodies in the originally opposed cases. Keep every such end, including the other end. A zero deficit does not count. Keep the share required per start and worst share per body pair. If neither end reaches that scale, change preparation or initial contacts. No implication that observed forces can be redistributed in a live step. Treat differences of at most 1e-8 degrees at zero and at full coverage as ties that confer no priority. A nonpositive deficit, absent joint loading or a nonpositive gain cannot supply a lead.",
+    "controls": "Before processing, require exact direction and scale on known levers, equal result after translating the origin, two-foot weighting and repeated contacts, missing and zero-load cases, front vs rear, zero and full share, tie boundaries, sign, changed centers, reversed order, nonfinite values, repeated contact identity, invalid frames, wrong force direction and missing evidence. Independently reconstruct both the primary and null controls.",
+    "budget": "One fixture and two archive passes with one CPU thread each and 420 s per process. At most 26400 actual post-switch states per pass plus identity and prefix checks on 40 histories. No new world or integration.",
+    "stop": "Refuse inconsistent manifests, controls, failed identity or clock checks, missing matched observation, mismatched component or unclosed motion. Keep the refusal. No selection or change to a published attempt.",
+    "limits": "A frozen-trajectory sensitivity of the angular impulse balance only. Relocating a load changes future motion and contact reactions. No friction, actuator, support or dynamical feasibility claim. No proof of recovery, adaptation, hardware transfer or physical improvement.",
+    "parents": [
+      [
+        "sdk2-drive-axial-v1",
+        "6bca8ea3e9df51dc3e711383dd17feca263ca97bce0f3e35f034682bf8a1df5a"
+      ],
+      [
+        "sdk2-drive-axial-v1-verification-b3159bccb87d48aaa7cbc5e1124e8118",
+        "0f5e53f36d02695fb22cc619a61e37a3f8b01d3d1c260a329dac388e5f844ab1"
+      ],
+      [
+        "sdk2-axial-contact-balance-design-v1-declaration-verification-1f79f104b91940d4a1e73222cd8881f7",
+        "673957d445c5bcf6688fbdad68db259352d7f05f942c0080358ede9b44c11fed"
+      ],
+      [
+        "sdk2-rocking-lateral-v1-declaration-verification-40be6cb7c2134cc5b13ce6596c986049",
+        "549308b50021e148cfb83de98c4d2845bb90c37104bb7d741563f47c5c2a2c22"
+      ],
+      [
+        "sdk2-rocking-lateral-controls-v1-verification-d0faf55faf194157af4ab70da92a438c",
+        "cede7f3be2afbd37fa9bde457880cd7a05674924efc7670cf8bb76c6cd9bd25c"
+      ],
+      [
+        "sdk2-rocking-lateral-read-v1-verification-16b42e077372419b926ecc35b848d94b",
+        "6f8da5565e1c464c67f686bdeb75db5827c2f884d1caab82d7f91307ed2b5f77"
+      ],
+      [
+        "sdk2-rocking-lateral-verify-v1-verification-b985650dce28425ab289409f80f38a47",
+        "10f26ce4439b8dbbe3317f6803c21954d0dfbb783d2d1a1e2d949f0508ebbf55"
+      ],
+      [
+        "sdk2-axial-spin-design-v1-declaration-verification-11f747ea4f6d4247a9d6a54c9ae3a6f6",
+        "20e7ec152751de59cd36339c14f94ee19887aaeea1c539a7ab35c4e9b6b73276"
+      ],
+      [
+        "sdk2-axial-spin-controls-v1-verification-6aefd4aefa474e749c09c7ce716393b1",
+        "1fd524418b33d6b59211fd25de978ffe7a3974122b9e768be89e65c9291ce3fa"
+      ],
+      [
+        "sdk2-axial-rotor-design-v2-declaration-verification-7ee0aebb4f684c8599a490e6bd537c45",
+        "309dfa1d1fc5de879e6ca44ba9ec0cba8bc99bdb7e8cef67bfdf619dcb05c03e"
+      ],
+      [
+        "sdk2-axial-rotor-controls-v2-verification-79c5bc4b3eeb481b90f9c760eb79b2f6",
+        "b1b4fb6c508c4d7176c9703b370f45d559e785c482a8950db34f9f1e1096f7f4"
+      ],
+      [
+        "sdk2-axial-rotor-read-v2-verification-f0b0ec46b603435faa412efa2efb495e",
+        "2336f30c7d8e6f81be620d4efdb0d3cda6aa11f79dd1bc0d05a34ebee39fae4c"
+      ],
+      [
+        "sdk2-axial-rotor-verify-v2-verification-df2e6c8e42154a0a91fd36ee82189c28",
+        "bd239d89594d5dc0fbcb54059a5d3fbadd6fde356c60f46d4b55b3890a519bfe"
+      ],
+      [
+        "sdk2-drive-axial-route-v1",
+        "5da5eaa3156a1121c1600704e966559d58d199cabe62c7425dfdd0d27c3f9bc8"
+      ],
+      [
+        "sdk2-drive-axial-route-v1-verification-80c499d50a2b4d9381de842f8f232a61",
+        "e9129299de8d706584c356a2dfe6dabdd05d8e8c4bf82cd31f219c0a35769f7a"
+      ],
+      [
+        "sdk2-axial-contact-balance-design-v2-declaration-verification-1753624c456b46b489054b6f3176c458",
+        "173832707c076356103c9db8ece316f47ade343bba81427c62ef7e03847a0932"
+      ],
+      [
+        "sdk2-axial-contact-balance-controls-v2-verification-cbfcc1bf8489422c822e87e90987a49c",
+        "5e58712b292c2e1cc5fe9b51aa01827f1ad8e9572ce3fee82a44bdc09236c9a7"
+      ],
+      [
+        "sdk2-axial-contact-balance-read-v2-verification-f8faeb1e2d86460698b82c13ae0b63c5",
+        "16cddb63e0710a10e14a99369229ec22e9edd22724953af4848c5ad1b78dd883"
+      ],
+      [
+        "sdk2-axial-contact-balance-verify-v2-verification-178af61be97c431ca278f465b37caedb",
+        "560baff60438b0bc7b94363b41b1372373291e8f7a680915054cd56f1480543a"
+      ]
+    ],
+    "designated_main": {
+      "owner": "sdk2-drive-axial-v1",
+      "contract": "creature_axial_drive_v1.json",
+      "sha256": "fbf7b05d2c4a6a397c637ec1f389ef1766b3a2095f9238e1f5e33f3def120f4e",
+      "seed": 1061228,
+      "total": 160,
+      "route": 59,
+      "bodies": [
+        0,
+        1,
+        3,
+        6
+      ],
+      "arms": [
+        "counter",
+        "front",
+        "front_lag",
+        "rear",
+        "rear_lag"
+      ],
+      "signs": [
+        1,
+        -1
+      ],
+      "offsets": [
+        120,
+        660
+      ],
+      "levels": [
+        16
+      ],
+      "prerequisite": "the first successful independent receipt attached to this exact completed main role"
+    },
+    "inputs": [
+      "creature_axial_drive_v1.json",
+      "creature_axial_drive_design_v1.json",
+      "creature_axial_readback.py",
+      "creature_axial_evidence.py",
+      "creature_axial_drive.py",
+      "creature_drive_history.py",
+      "creature_point_native.py",
+      "actuation_recovery_mechanics.py",
+      "creature_contact_moment.py",
+      "check_creature_drive_delay.py",
+      "creature_rocking_drive_result_v1.json",
+      "creature_pitch_impulse_result_v1.json",
+      "creature_pitch_exchange_result_v1.json",
+      "creature_axial_drive_result_v1.json"
+    ],
+    "images": {
+      "exe": "21bb438c0d4a6f1f164b9a646f6ee000340185e5871180aec06db8d3f07c0082",
+      "SPORESPORE_LOCOMOTION_LIBRARY": "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99",
+      "QUADRUPED_TEST_CORE": "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99",
+      "PORTABLE_BATCH_BASELINE_CORE": "5fafe9a27578e4fbd642d7dd83599ff221853b095ab628e54a9c4f1e09d5f977"
+    },
+    "automatic_adoption": false,
+    "equivalence_authority": false,
+    "model_trained": false,
+    "earlier_attempts": [],
+    "prior_source": "33f7e8b9ec392b084c82d659d38289958882a034",
+    "sources": [
+      {
+        "path": "sdk/discovery/creature_axial_drive_v1.json",
+        "sha256": "fbf7b05d2c4a6a397c637ec1f389ef1766b3a2095f9238e1f5e33f3def120f4e",
+        "byte_length": 470277
+      },
+      {
+        "path": "sdk/discovery/creature_axial_drive_design_v1.json",
+        "sha256": "a02d635c44bd9fd10e5360a89f02fdb8cb76459a2f9059137810dc1e6a76af38",
+        "byte_length": 27420
+      },
+      {
+        "path": "sdk/discovery/creature_axial_readback.py",
+        "sha256": "eca651149fddf6a393c7c72530b2ed3124c36266e04d7f5e3a44c59295e407b7",
+        "byte_length": 8404
+      },
+      {
+        "path": "sdk/discovery/creature_axial_evidence.py",
+        "sha256": "f986a41430e9aba3baeba3834a12ebd6be2aac9623bdbefe817a16bf639de5ca",
+        "byte_length": 8573
+      },
+      {
+        "path": "sdk/discovery/creature_axial_drive.py",
+        "sha256": "24b24dbf040cba669c48b8ed0725c306a737448380fdece01d86cbabd2b5f310",
+        "byte_length": 5312
+      },
+      {
+        "path": "sdk/discovery/creature_drive_history.py",
+        "sha256": "4e3c136b4e4daea861c4cc23a276ed7d9e8f5604c13b58dd0ace6bd5591cb0dc",
+        "byte_length": 13821
+      },
+      {
+        "path": "sdk/discovery/creature_point_native.py",
+        "sha256": "02141ee31bd338c0e4b9b7c3478f770ab3c061d28761d0365a0e2bb10fb91ee8",
+        "byte_length": 11145
+      },
+      {
+        "path": "sdk/discovery/actuation_recovery_mechanics.py",
+        "sha256": "1da330ed9e39fd249f8ee21fc9316e82b14fe7259d6c124099a76e6ece1b976e",
+        "byte_length": 10269
+      },
+      {
+        "path": "sdk/discovery/creature_contact_moment.py",
+        "sha256": "4ceccb99956670d3855bf0f5889aff2825f2d88e57ff273d3fbb87c37a161877",
+        "byte_length": 27635
+      },
+      {
+        "path": "sdk/discovery/check_creature_drive_delay.py",
+        "sha256": "3de30dce686ca37fde4e7071f6019f090f7c2830aa9ce83b6b6ee9d1a16c5da7",
+        "byte_length": 15618
+      },
+      {
+        "path": "sdk/discovery/creature_rocking_drive_result_v1.json",
+        "sha256": "a427fbd15b74fe7ca720323a20523eede4599dacf6820a7fb2dba6576c34757d",
+        "byte_length": 581756
+      },
+      {
+        "path": "sdk/discovery/creature_pitch_impulse_result_v1.json",
+        "sha256": "d00e26d8b9ccc37992ae7a3946e2e0e9ac511b1674201769040d8b02ab31425c",
+        "byte_length": 38111
+      },
+      {
+        "path": "sdk/discovery/creature_pitch_exchange_result_v1.json",
+        "sha256": "45bfc461910a8a01a663fcfd5d5c6642aa70215345170bd0b4978f468909c2d8",
+        "byte_length": 35506
+      },
+      {
+        "path": "sdk/discovery/creature_axial_drive_result_v1.json",
+        "sha256": "82aa0296a9e670f6809bdc480804c41dc52e27b1e2e908adc1ab3129a257d5d9",
+        "byte_length": 13511
+      }
+    ],
+    "modules_bytes": [
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/numpy/__init__.py",
+        "sha256": "65d5e777b6d662ba19cb80800bef3eb999eda7aee51eea62c308feabf679dba4",
+        "byte_length": 27550
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/numpy/_core/_multiarray_umath.cp311-win_amd64.pyd",
+        "sha256": "4fb4c5d62a6bd766eea716350eaf5396580e33cf7dc159e305488d1b7d72dad2",
+        "byte_length": 3703296
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/__init__.py",
+        "sha256": "131342cd035fa2022b8ea46e1380aaa80641ee1d983d65c427a694517c3c6790",
+        "byte_length": 8067
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/_functions.cp311-win_amd64.pyd",
+        "sha256": "558529970ab8da0f96a85e80f7c396331ed80f04ed9592e77431202ab621d3a2",
+        "byte_length": 1129472
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/_specs.cp311-win_amd64.pyd",
+        "sha256": "75eced76d82f0f76c958c8208630b10d4a8ce9245bc66cffdcaed0b2930cf971",
+        "byte_length": 5107712
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/_structs.cp311-win_amd64.pyd",
+        "sha256": "bb5cf4133c28c887c587d53ac2a627251a22beab818a4e849784d221eee6da72",
+        "byte_length": 5912576
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/mujoco.dll",
+        "sha256": "5144ebd4c805290c8be5a25702ab83ebc137bea67cf4a767164b38fc8c69b2dc",
+        "byte_length": 5256704
+      }
+    ],
+    "programs": {
+      "controls": "0750f8a8d83813ac03642e78f90085b95041ef93a8c104469e13adbf4bbec3bd",
+      "read": "fa90ef79b9705472a05be1cbace452a097279b60b4117c574a307804c81058e4",
+      "verify": "f9ad3257c8f5d3e46439c266d40fc1550895e293ffa90b3513c3756635043c6c"
+    },
+    "world_build_count": 0,
+    "solver_steps": 0,
+    "training_data_authority": false,
+    "physical_acceptance_authority": false,
+    "release_authority": false,
+    "challenge_execution_authority": false,
+    "source": "0291c827683ee31c8ee415b0a3fd4c2fecbc0245",
+    "component": "ecf4cb8e5902cfdb483fe3dc86be748d9e836c2c3bce3db825a7c331c1b81e20"
+  },
+  "retained": [
+    {
+      "archive_relative_path": "sdk2-axial-torso-load-v1-declaration-verification-e8cde0c24d1145b2970da8914e595e36",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "9cb66f7d25a503655e72209830cfd7dc1024fb67038a88e770fa67c514e65ca5",
+        "byte_length": 3804
+      },
+      "input_count": 19,
+      "retained_files": 4,
+      "retained_bytes": 35612,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 1.526095000008354,
+      "invocation": {
+        "byte_length": 18723,
+        "path": "invocation.json",
+        "sha256": "09d41dbe8b9abeec66d9e5aa6ada4e8b7f9e9ec0eaf75018647bc8ee8df24332"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "byte_length": 13085,
+        "path": "stdout.log",
+        "sha256": "ccb661f11415a0ca61fbb5a13a5bf5d50c2de5e66e3cf1fbf85ae692a93f7939"
+      },
+      "source_commit": "0291c827683ee31c8ee415b0a3fd4c2fecbc0245"
+    },
+    {
+      "archive_relative_path": "sdk2-axial-torso-load-controls-v1-verification-9d13dc301f9049f182955a1b18adb714",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "2298d7b3eca54697df1744b255d8bf52c45cf32b7e91a06fd6757994fd3cc1ab",
+        "byte_length": 3960
+      },
+      "input_count": 20,
+      "retained_files": 4,
+      "retained_bytes": 37839,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 0.803035999997519,
+      "invocation": {
+        "byte_length": 33662,
+        "path": "invocation.json",
+        "sha256": "6282022bcec8193b54ed33eb7c652f97285f44f52f9f1323681bccbe7454f2a4"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "byte_length": 217,
+        "path": "stdout.log",
+        "sha256": "c88b5c1c554015b9bf94b3cd66e1dae6565506d21f9372f73894d73df23dabad"
+      },
+      "source_commit": "0291c827683ee31c8ee415b0a3fd4c2fecbc0245"
+    },
+    {
+      "archive_relative_path": "sdk2-axial-torso-load-read-v1-verification-ee84f0910de94527bdea85fe0c06e5b7",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "82b26fe33bba9b1542727fe7e204ff52005d657e398ecd0cf543f0488ddb1882",
+        "byte_length": 4117
+      },
+      "input_count": 21,
+      "retained_files": 4,
+      "retained_bytes": 69733,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 63.00281150001683,
+      "invocation": {
+        "byte_length": 26234,
+        "path": "invocation.json",
+        "sha256": "8e14bc39c3424ba05aea364c55f69965717a3a2d71a2c437ddbfe9a12e6bc536"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "byte_length": 39382,
+        "path": "stdout.log",
+        "sha256": "d4101df02ba87f7e615ba7828a86667a79403840b9fcb52ce0f7c9674e422139"
+      },
+      "source_commit": "0291c827683ee31c8ee415b0a3fd4c2fecbc0245"
+    },
+    {
+      "archive_relative_path": "sdk2-axial-torso-load-verify-v1-verification-ebddc5c5e94e43028fff7a1add8c820a",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "da55706ced403f2c0c9be59d5185eb063bb77a2033fa82d9d914766c0890a4fd",
+        "byte_length": 4268
+      },
+      "input_count": 22,
+      "retained_files": 4,
+      "retained_bytes": 69414,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 56.76051250001183,
+      "invocation": {
+        "byte_length": 25581,
+        "path": "invocation.json",
+        "sha256": "60ec1b9bb077565f1130e12aac5b034cd5a99ddbfd5cc812f6a959157b6181f3"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "byte_length": 39565,
+        "path": "stdout.log",
+        "sha256": "c75ccbf7b5a425b3d8d614a56cf308a08a5e2bc0bba0f9d660997e3d8e68963d"
+      },
+      "source_commit": "0291c827683ee31c8ee415b0a3fd4c2fecbc0245"
+    }
+  ],
+  "summary": {
+    "samples": 26400,
+    "comparisons": 32,
+    "decision": {
+      "priority": [
+        [
+          "front",
+          "front"
+        ],
+        [
+          "front_lag",
+          "front"
+        ],
+        [
+          "rear",
+          "front"
+        ],
+        [
+          "rear",
+          "rear"
+        ],
+        [
+          "rear_lag",
+          "front"
+        ],
+        [
+          "rear_lag",
+          "rear"
+        ]
+      ],
+      "panels": [
+        {
+          "arm": "front",
+          "destination": "front",
+          "meets": true,
+          "pairs": [
+            [
+              0,
+              true,
+              0.00887373264126568
+            ],
+            [
+              1,
+              true,
+              0.008211828699691748
+            ],
+            [
+              3,
+              true,
+              0.00897642263672925
+            ],
+            [
+              6,
+              true,
+              0.008066346970177388
+            ]
+          ]
+        },
+        {
+          "arm": "front",
+          "destination": "rear",
+          "meets": false,
+          "pairs": [
+            [
+              0,
+              false,
+              null
+            ],
+            [
+              1,
+              false,
+              null
+            ],
+            [
+              3,
+              false,
+              null
+            ],
+            [
+              6,
+              false,
+              null
+            ]
+          ]
+        },
+        {
+          "arm": "front_lag",
+          "destination": "front",
+          "meets": true,
+          "pairs": [
+            [
+              0,
+              true,
+              0.008876319026689216
+            ],
+            [
+              1,
+              true,
+              0.007902373475289489
+            ],
+            [
+              3,
+              true,
+              0.009076559355092951
+            ],
+            [
+              6,
+              true,
+              0.007672127562824111
+            ]
+          ]
+        },
+        {
+          "arm": "front_lag",
+          "destination": "rear",
+          "meets": false,
+          "pairs": [
+            [
+              0,
+              false,
+              null
+            ],
+            [
+              1,
+              false,
+              null
+            ],
+            [
+              3,
+              false,
+              null
+            ],
+            [
+              6,
+              false,
+              null
+            ]
+          ]
+        },
+        {
+          "arm": "rear",
+          "destination": "front",
+          "meets": true,
+          "pairs": [
+            [
+              0,
+              true,
+              0.14562310934431344
+            ],
+            [
+              1,
+              false,
+              null
+            ],
+            [
+              3,
+              true,
+              0.1549381396634927
+            ],
+            [
+              6,
+              false,
+              null
+            ]
+          ]
+        },
+        {
+          "arm": "rear",
+          "destination": "rear",
+          "meets": true,
+          "pairs": [
+            [
+              0,
+              true,
+              0.0035815422247023913
+            ],
+            [
+              1,
+              false,
+              null
+            ],
+            [
+              3,
+              true,
+              0.0035699364125825767
+            ],
+            [
+              6,
+              false,
+              null
+            ]
+          ]
+        },
+        {
+          "arm": "rear_lag",
+          "destination": "front",
+          "meets": true,
+          "pairs": [
+            [
+              0,
+              true,
+              0.15710014810038486
+            ],
+            [
+              1,
+              true,
+              0.12030145450467299
+            ],
+            [
+              3,
+              true,
+              0.2476750562293796
+            ],
+            [
+              6,
+              false,
+              null
+            ]
+          ]
+        },
+        {
+          "arm": "rear_lag",
+          "destination": "rear",
+          "meets": true,
+          "pairs": [
+            [
+              0,
+              true,
+              0.0038326356945443904
+            ],
+            [
+              1,
+              true,
+              0.0031744398668323223
+            ],
+            [
+              3,
+              true,
+              0.0039560882238826485
+            ],
+            [
+              6,
+              false,
+              null
+            ]
+          ]
+        }
+      ],
+      "originally_opposed": 26,
+      "scale_by_end": {
+        "front": {
+          "covers": 32
+        },
+        "rear": {
+          "opposed": 16,
+          "covers": 16
+        }
+      }
+    },
+    "recomputed": [
+      "sdk2-axial-torso-load-read-v1-verification-ee84f0910de94527bdea85fe0c06e5b7",
+      "82b26fe33bba9b1542727fe7e204ff52005d657e398ecd0cf543f0488ddb1882"
+    ],
+    "agreement": true
+  },
+  "independent_reader": 3
+}
