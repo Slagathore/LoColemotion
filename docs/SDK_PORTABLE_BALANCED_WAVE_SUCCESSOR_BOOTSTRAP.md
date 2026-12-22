@@ -301,6 +301,25 @@ stopped before scoring. Two hosts checked setup speed after it changed.
 The cause of one request read failure remains unknown. Do not count
 an unstarted or invalid case as a walking loss.
 
+The [eighteenth component](../sdk/discovery/creature_comparison_component_v18.json)
+closes nine roles at a1a8929f. All 1,275 starts have independent reads.
+[Long placement with bent knees](../sdk/discovery/creature_cpu_fold_result_v1.json)
+gained two outward starts over the original ten stands in twelve.
+The shorter pose lost four of those ten. No [rocking start](../sdk/discovery/creature_rocking_drive_result_v1.json)
+finished standing. On CPU MuJoCo, check the longer bend on fresh
+matched starts, then measure its reach to the exact side. Separately
+compare the [coordinated strokes](../sdk/discovery/creature_axial_drive_design_v1.json)
+against the original and recent controls.
+
+All 864 [new stroke starts](../sdk/discovery/creature_support_sweep_result_v3.json)
+and 144 controls failed tilt first. Keep 27, a fresh copy, the absent
+provider and the clock as controls. [Change the opening amplitude](../sdk/discovery/creature_opening_amplitude_design_v1.json)
+under the same speed request. Require verified delivery with full
+streams. Preserve all previously served pairs and check for forward
+motion after restoration. A successful screen still needs new full
+confirmations and matched engine trials. No protected access, automatic
+resumption, training or qualification follows.
+
 The [seventeenth component](../sdk/discovery/creature_comparison_component_v17.json)
 closes nine runs at ac50fff2. Among 1,251 starts, the two CPU main
 comparisons accounted for 176. [Stopping](../sdk/discovery/creature_cpu_stopping_result_v1.json)
@@ -313,7 +332,7 @@ questions separate.
 All 1,008 [screened Warp starts](../sdk/discovery/creature_support_sweep_result_v2.json)
 failed tilt first. No profile advanced. The [new program](../sdk/discovery/creature_support_sweep_design_v3.json)
 acts from the first command, when more motors could still change torque.
-Verify its full pilot and require every compact group before ranking.
+The ranker required its full pilot and every compact group.
 Three fresh full repeats with controls and targeted engine measurements
 remain necessary for any lead. The development evidence grants no
 qualification, training, automatic deployment or release.

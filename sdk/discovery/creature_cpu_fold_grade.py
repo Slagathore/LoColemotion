@@ -37,22 +37,27 @@ class SupportScore(PreparedScore):
                     deadline=self.deadline, loaded=self.loaded, torso_loaded=self.torso)
 
 
-def verify_pairs(group, rows, route):
-    slots = [0, 1, 2, 3, 4] + ([1, 4] if route else [])
+def verify_pairs(group, rows, route, *, side=False):
+    first = [0, 1] if side else list(range(5))
+    slots = first + (([0, 1] if side else [1, 4]) if route else [])
     ids = group["ids"]
     require(len(ids) == len(set(ids)) == len(slots), "Placement group size")
     for n, (slot, name) in enumerate(zip(slots, ids, strict=True)):
         row = rows[name]
         failures = [k for k, failed in (("terminal", row["terminal"] < 300),
                                          ("joint", row["violations"] > 0)) if failed]
-        require([row["body"], row["sign"], row["inward"]] == group["case"]
+        case = [row["body"], row["sign"], row["inward"]]
+        if side:
+            require(type(row["tilt"]) is int, "Unbound side angle")
+            case.append(row["tilt"])
+        require(case == group["case"]
                 and type(row["violations"]) is int and type(row["terminal"]) is int
                 and row["failure_codes"] == failures and type(row["placement"]) is int
                 and len(row["deadline"]) == 3 and all(type(x) in (int, float) and math.isfinite(x)
                         for x in [row["initial_com_z"], *row["deadline"]]), "Incomplete pose or veto")
         require(row["placement"] == slot and row["candidate_index"] == 3 and row["brake"] == 12
                 and row["first"].get("control") == 61 and 12 <= row["release"] <= 72
-                and row["repeat"] is (n >= 5)
+                and row["repeat"] is (n >= len(first))
                 and all(type(row[k]) is int and 0 <= row[k] <= 30 for k in ("loaded", "torso_loaded")),
                 "Placement role or pre-deadline sample")
         for a in range(n):

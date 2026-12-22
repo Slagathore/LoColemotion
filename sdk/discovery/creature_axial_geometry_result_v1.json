@@ -1,0 +1,441 @@
+{
+  "schema_version": "locolemotion_creature_axial_geometry_result_v1",
+  "date": "2026-12-22",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "mujoco_cpu",
+    "authority_mode": "archive_only",
+    "question_class": "development"
+  },
+  "source_commit": "a1a8929f04eb05448821a3259d015ad67c2b4494",
+  "component": {
+    "path": "sdk/discovery/creature_comparison_component_v17.json",
+    "sha256": "22ce066b9e16a0472787ebeb5545c2a01263715e21772b3a3a03aa1a93c50ab5",
+    "byte_length": 461222
+  },
+  "retained_in": "SporeSpore_Evidence",
+  "step": "swing",
+  "question": "Which, if any, common knee target leaves the prescribed equal-direction paths clear of new nonadjacent intersections before asking whether the motors deliver them?",
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "training_data_authority": false,
+  "physical_acceptance_authority": false,
+  "release_authority": false,
+  "challenge_execution_authority": false,
+  "automatic_adoption": false,
+  "model_trained": false,
+  "equivalence_authority": false,
+  "all_attempts_retained": true,
+  "design": {
+    "schema_version": "locolemotion_axial_geometry_design_v1",
+    "ledger_scope": {
+      "subsystem": "discovery",
+      "engine_scope": "mujoco_cpu",
+      "authority_mode": "archive_only",
+      "question_class": "development"
+    },
+    "step": "swing",
+    "why": "No signed rocking program reached 16 degrees from inversion. Earlier pitch variations moved only one end at a time. In every counter stroke the actuator braking exceeded half of gross work and was nearly all outside the opposing and zero target classes. A small change in reversal time is not commensurate with this gap.",
+    "alternatives": [
+      "Change timing while keeping the reflected lateral drive",
+      "Direct all four legs toward the same end and separate hip and knee commands"
+    ],
+    "question": "Which, if any, common knee target leaves the prescribed equal-direction paths clear of new nonadjacent intersections before asking whether the motors deliver them?",
+    "comparison": "Hold the original counter stroke through 120 gather commands and 24 opposite-side commands. Its old drive, bend and neutral knots are the control. Replace the reflected drive by directing all four hips toward the same end at magnitude 0.90. Use noseward and tailward signs, with knees set at the same time or after a 24-command hip lead. Keep the joint request through command 276 and then use neutral. Consider knee fractions 0.90, 0.45, 0 and -0.45 relative to that new direction. The four strokes of any one magnitude are one inseparable comparison.",
+    "evaluator": "Compare the normalized knots for the existing unload, first request, second request and neutral, on 16 equal subdivisions per segment, endpoints once. In delayed arms the first request keeps the unload knees. Synchronous arms repeat the same target. Test all nonadjacent capsules and box against capsule gaps using the original minus 1e-9 m cutoff. The primary reader uses the existing pose geometry. The other reconstructs the rigid tree and searches segment distances independently. Require agreement on all collision bits and normalized targets. Retain order, path, masks and first conflict for each role.",
+    "split": "Use the exposed main bodies 0, 1, 3 and 6 on both roll signs. Check pilot body 2 separately for readiness. Require both panels clear for a candidate group. Keep all 17 paths in every case including the unchanged reference. No native command, reserved family or physical world.",
+    "rule": "Take the first completely clear knee group in order 0.90, 0.45, 0, -0.45 for a separate command replay. Preserve every conflict including any in the reference. If the unchanged path intersects or none is clear, do not proceed with that path and isolate the first disputed segment. Geometry alone cannot establish delivery, motion, safety, standing or acceptance.",
+    "controls": "Test all knee options, directions, delays, reflection and endpoints, neutral, timing, interpolation, adjacency, touching and penetration, missing arm, pilot and reference vetoes. Refuse incorrect axes, angle, targets, knots, role order, phase count, source, population and nonfinite inputs.",
+    "budget": "One fixture and two read-only checks up to 900 seconds each, each pass 5 bodies by 2 signs by 17 paths by 49 samples, 8330 static poses. No stepping or policy search.",
+    "stop": "Stop for source drift, refusal, control failure, role mismatch or disputed geometry. Keep every attempt. A path crossing is a measured outcome.",
+    "limits": "A prescribed shape interpolation is a geometric screen. The controller may never reach the targets. The interpolation is not a rate model, a feasibility witness, support measurement or a continuous guarantee.",
+    "parents": [
+      [
+        "sdk2-rocking-implicit-v1-declaration-verification-0577a083304248ca952b894267e74df9",
+        "65933a012d59db578ef38e7f89f0636bd2a79205e1394b207649f333dd0c2f36"
+      ],
+      [
+        "sdk2-rocking-implicit-verify-v1-verification-1878471f06ca458ab7fe1c0de53894a2",
+        "03cad9a83680118c16f83df44b5dfab7d0cf7f7c88bcb941d84083fd0df63b3e"
+      ],
+      [
+        "sdk2-tilted-support-verify-v1-verification-5c1ebaa2606f4d5fb5d517eda4f3da57",
+        "5b52a797cc277d38510b2b69ed76afcf82dad53e2f27c6d5f600b3c2e391f044"
+      ],
+      [
+        "sdk2-drive-rocking-route-v1",
+        "9ecc628c75770dac9b9b3c28eb9e0ebe68dad16ad4f6f909f250f0051778ae6b"
+      ],
+      [
+        "sdk2-drive-rocking-route-v1-verification-fe044cf542c24a6bb2df6e94706eb3b5",
+        "e5a98eae10757c14e0d3cf8065eb7038a6fffa3bf66e4bf940ff1282804b4258"
+      ],
+      [
+        "sdk2-drive-rocking-v1",
+        "e381d36482f56ef0a6d4ad24bf9b7f4a00743534e1870609ba3399c90bd4b137"
+      ],
+      [
+        "sdk2-drive-rocking-v1-verification-bd5f82e2ca4c4bb6ab7026d7b1babaee",
+        "284da76ccdba0eedcaf8d6a4cb4c6293d49e8d55d94c548dd8c70a0d678bb560"
+      ]
+    ],
+    "inputs": [
+      "creature_rocking_drive_v1.json",
+      "creature_rocking_drive_design_v1.json",
+      "creature_rocking_readback.py",
+      "creature_rocking_evidence.py",
+      "creature_gather_evidence.py",
+      "creature_point_native.py",
+      "actuation_recovery_mechanics.py",
+      "creature_contact_moment.py",
+      "check_creature_drive_delay.py",
+      "creature_righting_sequence.py",
+      "creature_rocking_drive.py",
+      "creature_righting_geometry.py",
+      "creature_compressed_gather.py",
+      "creature_control_points.py",
+      "creature_inverted_gather.py"
+    ],
+    "images": {
+      "exe": "21bb438c0d4a6f1f164b9a646f6ee000340185e5871180aec06db8d3f07c0082",
+      "SPORESPORE_LOCOMOTION_LIBRARY": "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99",
+      "QUADRUPED_TEST_CORE": "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99",
+      "PORTABLE_BATCH_BASELINE_CORE": "5fafe9a27578e4fbd642d7dd83599ff221853b095ab628e54a9c4f1e09d5f977"
+    },
+    "designated_main": {
+      "owner": "sdk2-drive-rocking-v1",
+      "contract": "creature_rocking_drive_v1.json",
+      "sha256": "81844f7c6a47961c6c84f5d9c96eeba6e9c68e520522dc4f9a9f0f474e111e68",
+      "seed": 1061228,
+      "total": 128,
+      "route": 41,
+      "bodies": [
+        0,
+        1,
+        3,
+        6
+      ],
+      "arms": [
+        "push",
+        "counter",
+        "fore",
+        "hind"
+      ],
+      "signs": [
+        1,
+        -1
+      ],
+      "offsets": [
+        0,
+        120,
+        480
+      ],
+      "levels": [
+        24,
+        40,
+        55
+      ],
+      "prerequisite": "the first successful independent receipt attached to this exact completed main role"
+    },
+    "knees": [
+      0.9,
+      0.45,
+      0,
+      -0.45
+    ],
+    "ends": [
+      1,
+      -1
+    ],
+    "lag": [
+      false,
+      true
+    ],
+    "subdivisions": 16,
+    "automatic_adoption": false,
+    "model_trained": false,
+    "equivalence_authority": false,
+    "sources": [
+      {
+        "path": "sdk/discovery/creature_rocking_drive_v1.json",
+        "sha256": "81844f7c6a47961c6c84f5d9c96eeba6e9c68e520522dc4f9a9f0f474e111e68",
+        "byte_length": 453593
+      },
+      {
+        "path": "sdk/discovery/creature_rocking_drive_design_v1.json",
+        "sha256": "c0b55ae36311355d250d78db55190618aa5ef2448237e4194724f091646fe666",
+        "byte_length": 20649
+      },
+      {
+        "path": "sdk/discovery/creature_rocking_readback.py",
+        "sha256": "7531ff4f7c83dc39bc117c152fee64f75a6bc0b39b710638a69ab96e387d81a1",
+        "byte_length": 6940
+      },
+      {
+        "path": "sdk/discovery/creature_rocking_evidence.py",
+        "sha256": "2cc8cbefacd32e45d9163834081a720380f1847a5617f442d8412ff28afc6074",
+        "byte_length": 7352
+      },
+      {
+        "path": "sdk/discovery/creature_gather_evidence.py",
+        "sha256": "75a07a2fe0380bbd6505569d4841e72ff2868319b1d0f30db92b24a1e51c9853",
+        "byte_length": 12163
+      },
+      {
+        "path": "sdk/discovery/creature_point_native.py",
+        "sha256": "03b2439fc8f0047b20dc851c9253856d63694f3be234dd974d2d060fca839bc1",
+        "byte_length": 11009
+      },
+      {
+        "path": "sdk/discovery/actuation_recovery_mechanics.py",
+        "sha256": "1da330ed9e39fd249f8ee21fc9316e82b14fe7259d6c124099a76e6ece1b976e",
+        "byte_length": 10269
+      },
+      {
+        "path": "sdk/discovery/creature_contact_moment.py",
+        "sha256": "4ceccb99956670d3855bf0f5889aff2825f2d88e57ff273d3fbb87c37a161877",
+        "byte_length": 27635
+      },
+      {
+        "path": "sdk/discovery/check_creature_drive_delay.py",
+        "sha256": "2c3663ccd0f4464b3d66a41ce5abdcce110df0a39a991e9123d3890e4653f7a9",
+        "byte_length": 14621
+      },
+      {
+        "path": "sdk/discovery/creature_righting_sequence.py",
+        "sha256": "34866a12e3333f230f48a21d945942544360fa67cdd2fa661053384db76f4bc0",
+        "byte_length": 12311
+      },
+      {
+        "path": "sdk/discovery/creature_rocking_drive.py",
+        "sha256": "88faf6b90147daf24e8e0115d73c5778c689a1f78e43447150c34764b0ed8507",
+        "byte_length": 5188
+      },
+      {
+        "path": "sdk/discovery/creature_righting_geometry.py",
+        "sha256": "42d575c4cfe6a3e0c58a74adb8b9828b2cd21a1793ae16fdef1ec074ba9f816d",
+        "byte_length": 19057
+      },
+      {
+        "path": "sdk/discovery/creature_compressed_gather.py",
+        "sha256": "3d7a701c44f20e0cc52df875ba5ada46d7374d0592aba3ff5826571115225a63",
+        "byte_length": 4923
+      },
+      {
+        "path": "sdk/discovery/creature_control_points.py",
+        "sha256": "f5748e8a7f3ca3ee783a618643f5860bbce5fc18b5bea4348de746bafdaa860a",
+        "byte_length": 18046
+      },
+      {
+        "path": "sdk/discovery/creature_inverted_gather.py",
+        "sha256": "bb27bf66f2145ae98b177b576540f2248a7d1a55c49e790e77d9cb9d27c4a2a4",
+        "byte_length": 5561
+      }
+    ],
+    "modules_bytes": [
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/numpy/__init__.py",
+        "sha256": "65d5e777b6d662ba19cb80800bef3eb999eda7aee51eea62c308feabf679dba4",
+        "byte_length": 27550
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/numpy/_core/_multiarray_umath.cp311-win_amd64.pyd",
+        "sha256": "4fb4c5d62a6bd766eea716350eaf5396580e33cf7dc159e305488d1b7d72dad2",
+        "byte_length": 3703296
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/__init__.py",
+        "sha256": "131342cd035fa2022b8ea46e1380aaa80641ee1d983d65c427a694517c3c6790",
+        "byte_length": 8067
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/_functions.cp311-win_amd64.pyd",
+        "sha256": "558529970ab8da0f96a85e80f7c396331ed80f04ed9592e77431202ab621d3a2",
+        "byte_length": 1129472
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/_specs.cp311-win_amd64.pyd",
+        "sha256": "75eced76d82f0f76c958c8208630b10d4a8ce9245bc66cffdcaed0b2930cf971",
+        "byte_length": 5107712
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/_structs.cp311-win_amd64.pyd",
+        "sha256": "bb5cf4133c28c887c587d53ac2a627251a22beab818a4e849784d221eee6da72",
+        "byte_length": 5912576
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/mujoco.dll",
+        "sha256": "5144ebd4c805290c8be5a25702ab83ebc137bea67cf4a767164b38fc8c69b2dc",
+        "byte_length": 5256704
+      }
+    ],
+    "programs": {
+      "controls": "7e4cdcf9048a37e184ec6cd4c06693728f0b93c7a56f25570db06e40f9e8bcee",
+      "read": "3aafe70404eca396ae1155aef363eea95be3e0ec389193d262467527e3e2f1d8",
+      "verify": "8f0d99eba38ade2bfb5f258f82b5510ed8cf70042028d8ecec293ca3c8f08ab2"
+    },
+    "world_build_count": 0,
+    "solver_steps": 0,
+    "training_data_authority": false,
+    "physical_acceptance_authority": false,
+    "release_authority": false,
+    "challenge_execution_authority": false,
+    "source": "a1a8929f04eb05448821a3259d015ad67c2b4494",
+    "component": "22ce066b9e16a0472787ebeb5545c2a01263715e21772b3a3a03aa1a93c50ab5"
+  },
+  "retained": [
+    {
+      "archive_relative_path": "sdk2-axial-geometry-v1-declaration-verification-40511b646dc54df49f7473bbe04444f1",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "b6555a28d5e9274759aa103d65c5b277f5e508654a36c5d66ada98b86a6cd8ad",
+        "byte_length": 1936
+      },
+      "ok": true,
+      "exit_code": 0,
+      "input_count": 7,
+      "retained_files": 4,
+      "wall_s": 1.2964400999771897,
+      "invocation": {
+        "byte_length": 13872,
+        "path": "invocation.json",
+        "sha256": "c31b994724c514e9126d32e9fdc78128e4a5448409f89dec0688ab8e60c206d1"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "byte_length": 10335,
+        "path": "stdout.log",
+        "sha256": "8da8c6d46aaf73036f24488b5547c7c23ad263ce0f0290bc0e9424e34b328ec2"
+      },
+      "source_commit": "a1a8929f04eb05448821a3259d015ad67c2b4494"
+    },
+    {
+      "archive_relative_path": "sdk2-axial-geometry-controls-v1-verification-228d3eb3a9bc40d894b445c8616d7b6b",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "db3d732df6fe40976838f3951bf1f537780d796fb1b961d04ff546359c35ffd6",
+        "byte_length": 2090
+      },
+      "ok": true,
+      "exit_code": 0,
+      "input_count": 8,
+      "retained_files": 4,
+      "wall_s": 1.0811837999790441,
+      "invocation": {
+        "byte_length": 13886,
+        "path": "invocation.json",
+        "sha256": "13d5e827fbe18df7ff7913bd32290f221dfb82839f4b3c1ce70fe681008dd78e"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "byte_length": 249,
+        "path": "stdout.log",
+        "sha256": "95c4c9334888fb53020b53be4048859d89a6df25d543eac0c6242bb1ad57c56b"
+      },
+      "source_commit": "a1a8929f04eb05448821a3259d015ad67c2b4494"
+    },
+    {
+      "archive_relative_path": "sdk2-axial-geometry-read-v1-verification-3e8058d9263741e08f99a3e02a6d6c27",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "8aa34ffee84e50a9685ffc7028337fd013f4889f3fbaacf4fa70dad2bbdb33a4",
+        "byte_length": 2245
+      },
+      "ok": true,
+      "exit_code": 0,
+      "input_count": 9,
+      "retained_files": 4,
+      "wall_s": 1.3631565000105184,
+      "invocation": {
+        "byte_length": 10276,
+        "path": "invocation.json",
+        "sha256": "9075045a0f82a8949c623f90173f625485f0b29d9045ecb7816fe3fd018e23b1"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "byte_length": 48642,
+        "path": "stdout.log",
+        "sha256": "3a78711b372184bbd55443aadbe238f959e55252a155a84d8f1bf449f6c6fa2f"
+      },
+      "source_commit": "a1a8929f04eb05448821a3259d015ad67c2b4494"
+    },
+    {
+      "archive_relative_path": "sdk2-axial-geometry-verify-v1-verification-47f1417f6a0b407d9b587998d5383db3",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "31980cb0320ae9f53b34e88065e6980c8ac636f4a1af12d1e186025d67ebf53d",
+        "byte_length": 2393
+      },
+      "ok": true,
+      "exit_code": 0,
+      "input_count": 10,
+      "retained_files": 4,
+      "wall_s": 6.845172000001185,
+      "invocation": {
+        "byte_length": 13046,
+        "path": "invocation.json",
+        "sha256": "e41427814f82c5e2158a2fb84127e5a7e2c33a5a434548e897d182376a52bc6d"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "byte_length": 48817,
+        "path": "stdout.log",
+        "sha256": "c357ea5d2a17011fa9ddc055e591749516ad3140016f4e7dbb529cedaa3169df"
+      },
+      "source_commit": "a1a8929f04eb05448821a3259d015ad67c2b4494"
+    }
+  ],
+  "status": "first_prescribed_knee_clear_on_samples",
+  "summary": {
+    "checks": {
+      "total": 75,
+      "refusals": 33
+    },
+    "pose_count": 8330,
+    "decision": {
+      "groups": [
+        {
+          "knee": 0.9,
+          "main": true,
+          "pilot": true
+        },
+        {
+          "knee": 0.45,
+          "main": true,
+          "pilot": true
+        },
+        {
+          "knee": 0,
+          "main": true,
+          "pilot": true
+        },
+        {
+          "knee": -0.45,
+          "main": true,
+          "pilot": true
+        }
+      ],
+      "knee": 0.9,
+      "proceed": true,
+      "reference": true
+    }
+  },
+  "interpretation": "Both calculations agreed on 8330 sampled poses across the four exposed bodies and the pilot body. The first prescribed knee setting, 0.90, cleared the sampled nonadjacent geometry check in both directions. No continuous clearance or dynamic reachability follows.",
+  "next_gate": "Check the exact phase schedules with the real profile validator and replay the first altered action from matched counter observations."
+}

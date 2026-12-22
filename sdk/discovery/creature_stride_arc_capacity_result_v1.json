@@ -1,0 +1,1037 @@
+{
+  "schema_version": "locolemotion_creature_stride_arc_capacity_result_v1",
+  "date": "2026-12-22",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "3e",
+    "authority_mode": "archive_only",
+    "question_class": "development"
+  },
+  "source_commit": "a1a8929f04eb05448821a3259d015ad67c2b4494",
+  "component": {
+    "path": "sdk/discovery/creature_comparison_component_v17.json",
+    "sha256": "22ce066b9e16a0472787ebeb5545c2a01263715e21772b3a3a03aa1a93c50ab5",
+    "byte_length": 461222
+  },
+  "retained_in": "SporeSpore_Evidence",
+  "step": "swing",
+  "question": "Keeping the existing gait clock, can a common wider hip swing supply enough projected forward travel to cover each recorded distance deficit within the nominal hip position and speed limits?",
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "training_data_authority": false,
+  "physical_acceptance_authority": false,
+  "release_authority": false,
+  "challenge_execution_authority": false,
+  "automatic_adoption": false,
+  "model_trained": false,
+  "equivalence_authority": false,
+  "all_attempts_retained": true,
+  "design": {
+    "schema_version": "locolemotion_stride_arc_capacity_design_v1",
+    "ledger_scope": {
+      "subsystem": "discovery",
+      "engine_scope": "3e",
+      "authority_mode": "archive_only",
+      "question_class": "development"
+    },
+    "step": "swing",
+    "why": "A quarter radian per second of hypothetical target change covered zero of twelve gaps. Even twice that covered only six. A new underlying gait is a larger change. Test its geometry before adding a policy.",
+    "alternatives": [
+      "Increase the underlying stance and swing excursion at fixed cadence",
+      "Replace the contact and phase schedule",
+      "Change the support geometry"
+    ],
+    "question": "Keeping the existing gait clock, can a common wider hip swing supply enough projected forward travel to cover each recorded distance deficit within the nominal hip position and speed limits?",
+    "comparison": "Prescribe symmetric hip endpoints of 0.30 radians (control), 0.45, 0.60 and 0.70 in either direction with the original 360 step clock and 72 step swing. The larger endpoint is at the analytical peak rate of 3.5 rad/s. Verify 0.72 rad nominal hip stops and each hip speed cap from the bound morphologies. Use the fresh retained direction, orientation and knee motion per host. Compare each new arc against the synthetic control at the same points, including zero change against itself. Do not perturb any recorded state.",
+    "evaluator": "For limb offsets rear left 0, front left 90, rear right 180 and front right 270, apply cubic smoothstep from rear to forward through swing and back through stance. At each snapshot project the hip to site vector B + K C through this positive z rotation and the measured torso orientation onto forward x. The hip parent anchor cancels. Sum old minus new projected x over sites shared by each interval, weighting equally. Estimate the extra distance relative to 0.30 using identical knees and contacts. Compare that increment with the gap assuming other terms and the control tracking residual stay fixed. One implementation rotates each discrete vector and accumulates interval differences. Another uses independent clock polynomials in integer ticks and accumulates coefficients on snapshot endpoints before evaluating sine and cosine differences. Retain endpoint and interval contributions and all role classifications.",
+    "split": "Two exposed bodies, two fixed arms, four host builds, 16 histories with 1440 steps each. Score the full 12 seconds and the same closed suffix after 240 commands. Windows are dependent. Never pool engine, body or arm denominators. No fresh bodies, training, selection populations or challenge access.",
+    "unit": "The two exposed bodies on each of three measured engines, fixed profile 27. Stock Jolt remains distinct and descriptive. All baseline and failed roles are retained, with their original eligibility and unknowns. No challenge, new solver, eligibility change, engine pooling or training.",
+    "rule": "For each fixed endpoint report count of the twelve eligible profile 27 windows with added travel greater than or equal to the measured gap. Require one common endpoint to cover all twelve. In that case check the smallest such endpoint for command feasibility under the production control law and caps. Otherwise change the schedule or support before proposing new physical work. No interpolation and no physical ranking.",
+    "controls": "Before the histories, check both directions, rotation, bounds, peak rate, phase and wrap, swing and stance endpoints, forward sign, single and shared contact, empty intervals, varying contact weights and exact cancellation. Reject malformed membership, missing rows, wrong orientation and shape, wrong phase, bounds violations and threshold changes. Reconstruct masks, measured torso distance and original shortfall. Require agreement within 1e-9 m for each added projection, 1e-8 m for each aggregate and exact decisions with both original and second readers.",
+    "budget": "One fixture run and two serial archive reads. Each reads 23056 recorded snapshots and 23040 shared contact intervals across 16 histories. Four prescribed amplitudes, no parameter fitting. No controller, solver, new model, training or evaluation population. At most 900 seconds per call.",
+    "stop": "Preserve refusals. Stop on malformed source, data, phase, cap, test failure, missing role, count or independent disagreement. Stop at these four fixed arcs.",
+    "limits": "A kinematic comparison with unchanged contacts, projected knee motion, torso orientation and tracking error. It gives no physical bound. The estimated motion may be dynamically impossible, in particular under measured torque limits, altered contact or imperfect tracking. No modified command is sent. The specified arc excludes feedback terms and does not certify the feasible set of the production controller.",
+    "parents": [
+      [
+        "sdk2-jolt-effort-v1",
+        "f94b900f229a858e75690439e4584ed24a646c4e2cf3770ec59edd7881539c3b"
+      ],
+      [
+        "sdk2-jolt-effort-v1-verification-956bfcf1ca8d45cc8c202735812d5afa",
+        "2ac5a9d9c3f90a2076d11f8322736631830f5a7a76059e8063a3a322a590f894"
+      ],
+      [
+        "sdk2-grounded-excursion-v1-declaration-verification-6801fc58a5884fccb92abc571f70159d",
+        "04a9121969713bdf33126d8acb26b043494d2d6e79301eb12fb1355bd9d9ca72"
+      ],
+      [
+        "sdk2-grounded-excursion-controls-v1-verification-af662f00c5e94153a64aad79010145f2",
+        "1be99c8c87800498d2436990dd1abf3a81d232b5299dbfd733a102c546328b8f"
+      ],
+      [
+        "sdk2-grounded-excursion-read-v1-verification-421c87b32d0541209c5f7dcd633f641e",
+        "1e4ca97a7fdd3394f46f6d55e2a3b964659156ee49d3a819ae765f1f05931959"
+      ],
+      [
+        "sdk2-grounded-excursion-verify-v1-verification-7ab357cb5afd47d1982aa130fdf6095d",
+        "5247fe7f9061da894c5deee36140904736968b189b8667628da072f153e001c1"
+      ],
+      [
+        "sdk2-hip-retiming-v2-declaration-verification-b2f1479a20984382a175b7bd6b69fd78",
+        "b39714861c8bc7d5be8c1e1325ca94d70da58b00a24d77b8c03d761e042db6d9"
+      ],
+      [
+        "sdk2-hip-retiming-controls-v2-verification-002800c2e63f465f9f2fdd795ca40a44",
+        "fb42dadb70e12348e0a15c88dcb3cc1ea10ecbf78dd4f15a22b0d142db09190b"
+      ],
+      [
+        "sdk2-hip-retiming-read-v2-verification-edc959180d8147a0859cbc96952fa223",
+        "31d7254afb55025e494c4d0973a5c3fa0e00470c091f722b2cbda6464b678535"
+      ],
+      [
+        "sdk2-hip-retiming-verify-v2-verification-4dde0b292233403d85104f1e45e01906",
+        "309504e50190d750dabad6abd228f5f9f1e3cdb3374061ee1aeb7980c91af347"
+      ]
+    ],
+    "hosts": [
+      "mujoco",
+      "rapier_parry",
+      "godot_jolt",
+      "godot_jolt_metered"
+    ],
+    "arms": [
+      "baseline",
+      "joint_population_27"
+    ],
+    "bodies": [
+      0,
+      2
+    ],
+    "descriptor_keys": {
+      "0": "sha256:ae7a0872b8b15dfb294c388931899cf82822293417d125dd72ee2a5a847e09e0",
+      "2": "sha256:9777213fe6fea78b07f88015373706fa9469e1020075cd48d2345976ebceb97b"
+    },
+    "prior_source": "baf61d06a13c47e3340b9d3e3dff1303ef46fa72",
+    "image": "21bb438c0d4a6f1f164b9a646f6ee000340185e5871180aec06db8d3f07c0082",
+    "images": {
+      "exe": "21bb438c0d4a6f1f164b9a646f6ee000340185e5871180aec06db8d3f07c0082",
+      "SPORESPORE_LOCOMOTION_LIBRARY": "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99",
+      "QUADRUPED_TEST_CORE": "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99",
+      "PORTABLE_BATCH_BASELINE_CORE": "5fafe9a27578e4fbd642d7dd83599ff221853b095ab628e54a9c4f1e09d5f977"
+    },
+    "inputs": [
+      "creature_foot_center_motion_result_v1.json",
+      "creature_stride_clock_envelope_result_v1.json",
+      "creature_jolt_effort_result_v1.json",
+      "creature_feedback_replay.py",
+      "creature_feedback_session.py",
+      "creature_command_observation.py",
+      "creature_feedback_observation.py",
+      "actuation_recovery_mechanics.py",
+      "creature_batch.py",
+      "portable_search_control.py",
+      "creature_gait_action.py"
+    ],
+    "automatic_adoption": false,
+    "model_trained": false,
+    "equivalence_authority": false,
+    "additional": [
+      "sdk/core/src/runtime.rs",
+      "sdk/core/src/bw19v_batch.rs"
+    ],
+    "endpoint_mrad": [
+      300,
+      450,
+      600,
+      700
+    ],
+    "sources": [
+      {
+        "path": "sdk/discovery/creature_foot_center_motion_result_v1.json",
+        "sha256": "63a57763e978ccea713273a29e713cae77f4a02da771be8f365611e3643824fa",
+        "byte_length": 28203
+      },
+      {
+        "path": "sdk/discovery/creature_stride_clock_envelope_result_v1.json",
+        "sha256": "d037290417bca4474285afdeb4af5cd596de560e5da041e7c2676ae91b5a843f",
+        "byte_length": 48952
+      },
+      {
+        "path": "sdk/discovery/creature_jolt_effort_result_v1.json",
+        "sha256": "173fc105be07310fb03bcde2db70ea9e4e3c8cdbe2557503e2a4a91d426f083c",
+        "byte_length": 324375
+      },
+      {
+        "path": "sdk/discovery/creature_feedback_replay.py",
+        "sha256": "aea143356dee79ecb84587d44edc6a09c847db20c9e4db390de352aea234cfde",
+        "byte_length": 39523
+      },
+      {
+        "path": "sdk/discovery/creature_feedback_session.py",
+        "sha256": "94aa2656add5f613f42bf135ccc804963752a7e781912e6351e36f43502c18c3",
+        "byte_length": 19604
+      },
+      {
+        "path": "sdk/discovery/creature_command_observation.py",
+        "sha256": "fc5c69878b8eca890ec7ce24c359dda23bc32f781a47d0774f851fc78f6e954a",
+        "byte_length": 17550
+      },
+      {
+        "path": "sdk/discovery/creature_feedback_observation.py",
+        "sha256": "0b595d0550ca057f27a1e7c55a0c888484ba27aab9d411ef748c9255d81e79c7",
+        "byte_length": 16096
+      },
+      {
+        "path": "sdk/discovery/actuation_recovery_mechanics.py",
+        "sha256": "1da330ed9e39fd249f8ee21fc9316e82b14fe7259d6c124099a76e6ece1b976e",
+        "byte_length": 10269
+      },
+      {
+        "path": "sdk/discovery/creature_batch.py",
+        "sha256": "be2e002b67960beeadffcfeb28e43511df8a619094dc7ab496a24c88d53c9fc5",
+        "byte_length": 17795
+      },
+      {
+        "path": "sdk/discovery/portable_search_control.py",
+        "sha256": "b6d7fcdc7fe12c979848305c41733b6df4c02a69325738d553632160d63d9449",
+        "byte_length": 11043
+      },
+      {
+        "path": "sdk/discovery/creature_gait_action.py",
+        "sha256": "971f6f60d54f646a5d79b208ef91c6d3af0cc0ebe4702d9366108627ed726f97",
+        "byte_length": 6666
+      },
+      {
+        "path": "sdk/core/src/runtime.rs",
+        "sha256": "5b9b5256c8479fb928db6152aca27392ea943cdb611cbed569f05e81f944092e",
+        "byte_length": 181026
+      },
+      {
+        "path": "sdk/core/src/bw19v_batch.rs",
+        "sha256": "7009031438b6e2351cd187a7c7c789a4a3f57020ff99e4fa058f33de6e910f11",
+        "byte_length": 9281
+      }
+    ],
+    "modules_bytes": [
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/numpy/__init__.py",
+        "sha256": "65d5e777b6d662ba19cb80800bef3eb999eda7aee51eea62c308feabf679dba4",
+        "byte_length": 27550
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/numpy/_core/_multiarray_umath.cp311-win_amd64.pyd",
+        "sha256": "4fb4c5d62a6bd766eea716350eaf5396580e33cf7dc159e305488d1b7d72dad2",
+        "byte_length": 3703296
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/__init__.py",
+        "sha256": "131342cd035fa2022b8ea46e1380aaa80641ee1d983d65c427a694517c3c6790",
+        "byte_length": 8067
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/_functions.cp311-win_amd64.pyd",
+        "sha256": "558529970ab8da0f96a85e80f7c396331ed80f04ed9592e77431202ab621d3a2",
+        "byte_length": 1129472
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/_specs.cp311-win_amd64.pyd",
+        "sha256": "75eced76d82f0f76c958c8208630b10d4a8ce9245bc66cffdcaed0b2930cf971",
+        "byte_length": 5107712
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/_structs.cp311-win_amd64.pyd",
+        "sha256": "bb5cf4133c28c887c587d53ac2a627251a22beab818a4e849784d221eee6da72",
+        "byte_length": 5912576
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/mujoco.dll",
+        "sha256": "5144ebd4c805290c8be5a25702ab83ebc137bea67cf4a767164b38fc8c69b2dc",
+        "byte_length": 5256704
+      }
+    ],
+    "programs": {
+      "controls": "b59555a2c2fbc3db2fef2b345680037d3ac5f889a307bd7ca4e02416655df8f5",
+      "read": "5b99953f77404af5426813bf65e4a9f8ef40b5ed12b8923bd13c2b9bb598078f",
+      "verify": "7648990594428f497f58148051bbb3c937e75910762c402b995cd0a6a2742446"
+    },
+    "world_build_count": 0,
+    "solver_steps": 0,
+    "training_data_authority": false,
+    "physical_acceptance_authority": false,
+    "release_authority": false,
+    "challenge_execution_authority": false,
+    "source": "a1a8929f04eb05448821a3259d015ad67c2b4494",
+    "component": "22ce066b9e16a0472787ebeb5545c2a01263715e21772b3a3a03aa1a93c50ab5"
+  },
+  "retained": [
+    {
+      "archive_relative_path": "sdk2-stride-arc-v1-declaration-verification-b9d9ec33052d44609b706247a846ba8b",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "4671450bd0a10f3a0e458ab7c11e96f9cef70e93a652ecd7e1e8ab136c99f761",
+        "byte_length": 2436
+      },
+      "ok": true,
+      "exit_code": 0,
+      "input_count": 10,
+      "retained_files": 4,
+      "wall_s": 1.3267904999956954,
+      "invocation": {
+        "byte_length": 15472,
+        "path": "invocation.json",
+        "sha256": "adc82343ddc8cd803b605b8f8a8d00f7f16512654eb397f672cf649dc6edd87f"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "byte_length": 11603,
+        "path": "stdout.log",
+        "sha256": "32fafd233e6ccddcc59f519cd0ebb3db04bb284662457266bd7f4477e28b5c10"
+      },
+      "source_commit": "a1a8929f04eb05448821a3259d015ad67c2b4494"
+    },
+    {
+      "archive_relative_path": "sdk2-stride-arc-controls-v1-verification-b7602054b8324ee0bc063ee9cd3e9448",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "1fe6ba8fe8f38befe97329ed295328afe69b56609097a3f8d4509452addcecbc",
+        "byte_length": 2742
+      },
+      "ok": true,
+      "exit_code": 0,
+      "input_count": 11,
+      "retained_files": 5,
+      "wall_s": 1.2557965999876615,
+      "invocation": {
+        "byte_length": 22525,
+        "path": "invocation.json",
+        "sha256": "0ecd0ff41b7a7d7f01b5695c3148e564145012af7443c8fa0e349fcbdb5ef717"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "byte_length": 259,
+        "path": "stdout.log",
+        "sha256": "46a647442327fdc9a08ad7153c0487a9b3af65dbfecc60a58fd46cbf24ffd558"
+      },
+      "file_inventory": {
+        "byte_length": 3,
+        "path": "files.json",
+        "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      },
+      "inventory_bytes": 0,
+      "inventory_files": 0,
+      "source_commit": "a1a8929f04eb05448821a3259d015ad67c2b4494"
+    },
+    {
+      "archive_relative_path": "sdk2-stride-arc-read-v1-verification-b5e2a123ffb54c16bb84c4b29a46e481",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "706312f559be6de24a3f1faa7504cd202795c68c2920633cb90d7a1aa7a3e385",
+        "byte_length": 2895
+      },
+      "ok": true,
+      "exit_code": 0,
+      "input_count": 12,
+      "retained_files": 21,
+      "wall_s": 17.38431870000204,
+      "invocation": {
+        "byte_length": 21495,
+        "path": "invocation.json",
+        "sha256": "b54e53fa32bbde3c655f9fbb5cf97569b0570760ddde37540e277e62506622db"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "byte_length": 10091,
+        "path": "stdout.log",
+        "sha256": "51d08e577e5ff653a8472f8d50ae4c4a88ade54fdcde7d4a6836b1a3da959fc7"
+      },
+      "file_inventory": {
+        "byte_length": 2739,
+        "path": "files.json",
+        "sha256": "009a2823d18431c10045be73d5fbf5c94136e118068824b6e758f438f0dc24d8"
+      },
+      "inventory_bytes": 9278051,
+      "inventory_files": 16,
+      "source_commit": "a1a8929f04eb05448821a3259d015ad67c2b4494"
+    },
+    {
+      "archive_relative_path": "sdk2-stride-arc-verify-v1-verification-ff1d939df0e74c27ae14cda826d29a4d",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "1c7473d61789b4442874715a27f8648d410a8b8575221925e53fa4a4dad072d6",
+        "byte_length": 3041
+      },
+      "ok": true,
+      "exit_code": 0,
+      "input_count": 13,
+      "retained_files": 21,
+      "wall_s": 13.993557600013446,
+      "invocation": {
+        "byte_length": 22321,
+        "path": "invocation.json",
+        "sha256": "2808120b38646e803ba8e3d704ddfd18e9abbbd955a9e4bfea40c8e6ed444053"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "byte_length": 10089,
+        "path": "stdout.log",
+        "sha256": "8e90dd4a8cc50ce585d5a4f239fd02a08cf597107e7be345028f04b47f11b7c1"
+      },
+      "file_inventory": {
+        "byte_length": 2739,
+        "path": "files.json",
+        "sha256": "f60fdc8e22ac363f7bf6cf6e51aba904d63228905de6fb8de52639665f71277d"
+      },
+      "inventory_bytes": 7287117,
+      "inventory_files": 16,
+      "source_commit": "a1a8929f04eb05448821a3259d015ad67c2b4494"
+    }
+  ],
+  "status": "widest_swing_covers_only_cpu_windows",
+  "summary": {
+    "checks": {
+      "total": 133,
+      "refusals": 72
+    },
+    "requests": 23056,
+    "intervals": 23040,
+    "result": {
+      "covered": {
+        "300": 0,
+        "450": 0,
+        "600": 0,
+        "700": 4
+      },
+      "primary": 12,
+      "endpoint": null,
+      "branch": "support"
+    },
+    "cases": {
+      "rapier_parry_2_joint_population_27": {
+        "eligible": true,
+        "disposition": "eligible",
+        "windows": {
+          "full": {
+            "distance": 1.3839342594146729,
+            "gap": 1.016065740585327,
+            "extra": {
+              "300": 0.0,
+              "450": 0.29837826615418067,
+              "600": 0.5829084444068049,
+              "700": 0.7628974628042686
+            },
+            "covered": {
+              "300": false,
+              "450": false,
+              "600": false,
+              "700": false
+            }
+          },
+          "post_two_seconds": {
+            "distance": 1.1673414409160614,
+            "gap": 0.8326585590839386,
+            "extra": {
+              "300": 0.0,
+              "450": 0.24747046090137167,
+              "600": 0.4833643295737031,
+              "700": 0.6325119204417633
+            },
+            "covered": {
+              "300": false,
+              "450": false,
+              "600": false,
+              "700": false
+            }
+          }
+        }
+      },
+      "rapier_parry_2_baseline": {
+        "eligible": false,
+        "disposition": "miss",
+        "windows": {
+          "full": {
+            "distance": -0.3683870732784271,
+            "gap": 2.768387073278427,
+            "extra": {
+              "300": 0.0,
+              "450": 0.05575281181443604,
+              "600": 0.11293316801360864,
+              "700": 0.1513372192188178
+            },
+            "covered": {
+              "300": false,
+              "450": false,
+              "600": false,
+              "700": false
+            }
+          },
+          "post_two_seconds": {
+            "distance": -0.012494295835494995,
+            "gap": 2.012494295835495,
+            "extra": {
+              "300": 0.0,
+              "450": 0.004612856961206975,
+              "600": 0.009905802846394314,
+              "700": 0.01379424442025685
+            },
+            "covered": {
+              "300": false,
+              "450": false,
+              "600": false,
+              "700": false
+            }
+          }
+        }
+      },
+      "rapier_parry_0_joint_population_27": {
+        "eligible": true,
+        "disposition": "eligible",
+        "windows": {
+          "full": {
+            "distance": 1.3713757991790771,
+            "gap": 1.0286242008209228,
+            "extra": {
+              "300": 0.0,
+              "450": 0.3148892208755911,
+              "600": 0.6164849277721058,
+              "700": 0.8081117118196791
+            },
+            "covered": {
+              "300": false,
+              "450": false,
+              "600": false,
+              "700": false
+            }
+          },
+          "post_two_seconds": {
+            "distance": 1.1571186631917953,
+            "gap": 0.8428813368082047,
+            "extra": {
+              "300": 0.0,
+              "450": 0.2595965573417253,
+              "600": 0.5075570201786529,
+              "700": 0.664638018590498
+            },
+            "covered": {
+              "300": false,
+              "450": false,
+              "600": false,
+              "700": false
+            }
+          }
+        }
+      },
+      "rapier_parry_0_baseline": {
+        "eligible": true,
+        "disposition": "eligible",
+        "windows": {
+          "full": {
+            "distance": 1.3465547561645508,
+            "gap": 1.0534452438354491,
+            "extra": {
+              "300": 0.0,
+              "450": 0.32260516931770183,
+              "600": 0.6319394000584914,
+              "700": 0.8287468577589927
+            },
+            "covered": {
+              "300": false,
+              "450": false,
+              "600": false,
+              "700": false
+            }
+          },
+          "post_two_seconds": {
+            "distance": 1.1619111895561218,
+            "gap": 0.8380888104438782,
+            "extra": {
+              "300": 0.0,
+              "450": 0.2685723743119698,
+              "600": 0.5256326295725569,
+              "700": 0.6888624301101012
+            },
+            "covered": {
+              "300": false,
+              "450": false,
+              "600": false,
+              "700": false
+            }
+          }
+        }
+      },
+      "mujoco_2_joint_population_27": {
+        "eligible": true,
+        "disposition": "eligible",
+        "windows": {
+          "full": {
+            "distance": 1.3293892911296612,
+            "gap": 1.0706107088703387,
+            "extra": {
+              "300": 0.0,
+              "450": 0.45017331044471215,
+              "600": 0.876880286716991,
+              "700": 1.1448346955494153
+            },
+            "covered": {
+              "300": false,
+              "450": false,
+              "600": false,
+              "700": true
+            }
+          },
+          "post_two_seconds": {
+            "distance": 1.1127028619134147,
+            "gap": 0.8872971380865853,
+            "extra": {
+              "300": 0.0,
+              "450": 0.3657396419278263,
+              "600": 0.7129620586254078,
+              "700": 0.9314093671867304
+            },
+            "covered": {
+              "300": false,
+              "450": false,
+              "600": false,
+              "700": true
+            }
+          }
+        }
+      },
+      "mujoco_2_baseline": {
+        "eligible": false,
+        "disposition": "miss",
+        "windows": {
+          "full": {
+            "distance": -0.484656922840894,
+            "gap": 2.884656922840894,
+            "extra": {
+              "300": 0.0,
+              "450": 0.15670471838980385,
+              "600": 0.3427372429070354,
+              "700": 0.48101120375638173
+            },
+            "covered": {
+              "300": false,
+              "450": false,
+              "600": false,
+              "700": false
+            }
+          },
+          "post_two_seconds": {
+            "distance": -0.03109852160250981,
+            "gap": 2.0310985216025097,
+            "extra": {
+              "300": 0.0,
+              "450": 0.08316297547344857,
+              "600": 0.19827229154527296,
+              "700": 0.29138906773614554
+            },
+            "covered": {
+              "300": false,
+              "450": false,
+              "600": false,
+              "700": false
+            }
+          }
+        }
+      },
+      "mujoco_0_joint_population_27": {
+        "eligible": true,
+        "disposition": "eligible",
+        "windows": {
+          "full": {
+            "distance": 1.2959658780181957,
+            "gap": 1.1040341219818042,
+            "extra": {
+              "300": 0.0,
+              "450": 0.4443596457268933,
+              "600": 0.8673100077324667,
+              "700": 1.1341430257927259
+            },
+            "covered": {
+              "300": false,
+              "450": false,
+              "600": false,
+              "700": true
+            }
+          },
+          "post_two_seconds": {
+            "distance": 1.0970486250685783,
+            "gap": 0.9029513749314217,
+            "extra": {
+              "300": 0.0,
+              "450": 0.3670698723938286,
+              "600": 0.7162618677566996,
+              "700": 0.9364385552988693
+            },
+            "covered": {
+              "300": false,
+              "450": false,
+              "600": false,
+              "700": true
+            }
+          }
+        }
+      },
+      "mujoco_0_baseline": {
+        "eligible": true,
+        "disposition": "eligible",
+        "windows": {
+          "full": {
+            "distance": 1.3145603543750706,
+            "gap": 1.0854396456249293,
+            "extra": {
+              "300": 0.0,
+              "450": 0.4429092542401615,
+              "600": 0.8646498743364603,
+              "700": 1.130828176399384
+            },
+            "covered": {
+              "300": false,
+              "450": false,
+              "600": false,
+              "700": true
+            }
+          },
+          "post_two_seconds": {
+            "distance": 1.1211026735932261,
+            "gap": 0.8788973264067739,
+            "extra": {
+              "300": 0.0,
+              "450": 0.37109892102799075,
+              "600": 0.7243163521370434,
+              "700": 0.947145183398796
+            },
+            "covered": {
+              "300": false,
+              "450": false,
+              "600": false,
+              "700": true
+            }
+          }
+        }
+      },
+      "godot_jolt_metered_2_joint_population_27": {
+        "eligible": true,
+        "disposition": "eligible",
+        "windows": {
+          "full": {
+            "distance": 1.290940523147583,
+            "gap": 1.109059476852417,
+            "extra": {
+              "300": 0.0,
+              "450": 0.2598532905014213,
+              "600": 0.5017580366409766,
+              "700": 0.6508451749368186
+            },
+            "covered": {
+              "300": false,
+              "450": false,
+              "600": false,
+              "700": false
+            }
+          },
+          "post_two_seconds": {
+            "distance": 1.102376565337181,
+            "gap": 0.8976234346628189,
+            "extra": {
+              "300": 0.0,
+              "450": 0.213248594137343,
+              "600": 0.4119427611308883,
+              "700": 0.5345101298456704
+            },
+            "covered": {
+              "300": false,
+              "450": false,
+              "600": false,
+              "700": false
+            }
+          }
+        }
+      },
+      "godot_jolt_metered_2_baseline": {
+        "eligible": true,
+        "disposition": "eligible",
+        "windows": {
+          "full": {
+            "distance": 1.2121963500976562,
+            "gap": 1.1878036499023437,
+            "extra": {
+              "300": 0.0,
+              "450": 0.2787774543615851,
+              "600": 0.5371666929701958,
+              "700": 0.6957285509238935
+            },
+            "covered": {
+              "300": false,
+              "450": false,
+              "600": false,
+              "700": false
+            }
+          },
+          "post_two_seconds": {
+            "distance": 1.039322480559349,
+            "gap": 0.9606775194406509,
+            "extra": {
+              "300": 0.0,
+              "450": 0.22827945233669317,
+              "600": 0.4405051185923582,
+              "700": 0.5711272334991191
+            },
+            "covered": {
+              "300": false,
+              "450": false,
+              "600": false,
+              "700": false
+            }
+          }
+        }
+      },
+      "godot_jolt_metered_0_joint_population_27": {
+        "eligible": true,
+        "disposition": "eligible",
+        "windows": {
+          "full": {
+            "distance": 1.2140636444091797,
+            "gap": 1.1859363555908202,
+            "extra": {
+              "300": 0.0,
+              "450": 0.27745835746405817,
+              "600": 0.5329100957536419,
+              "700": 0.6884288798777977
+            },
+            "covered": {
+              "300": false,
+              "450": false,
+              "600": false,
+              "700": false
+            }
+          },
+          "post_two_seconds": {
+            "distance": 1.0547717213630676,
+            "gap": 0.9452282786369324,
+            "extra": {
+              "300": 0.0,
+              "450": 0.2363083637766825,
+              "600": 0.45403786681415725,
+              "700": 0.5866926579662789
+            },
+            "covered": {
+              "300": false,
+              "450": false,
+              "600": false,
+              "700": false
+            }
+          }
+        }
+      },
+      "godot_jolt_metered_0_baseline": {
+        "eligible": false,
+        "disposition": "miss",
+        "windows": {
+          "full": {
+            "distance": 0.6228071451187134,
+            "gap": 1.7771928548812865,
+            "extra": {
+              "300": 0.0,
+              "450": 0.27917822770806866,
+              "600": 0.5374628097495758,
+              "700": 0.6953327215346968
+            },
+            "covered": {
+              "300": false,
+              "450": false,
+              "600": false,
+              "700": false
+            }
+          },
+          "post_two_seconds": {
+            "distance": 0.46386808156967163,
+            "gap": 1.5361319184303284,
+            "extra": {
+              "300": 0.0,
+              "450": 0.2233985030838264,
+              "600": 0.4305604078590046,
+              "700": 0.5574575370912398
+            },
+            "covered": {
+              "300": false,
+              "450": false,
+              "600": false,
+              "700": false
+            }
+          }
+        }
+      },
+      "godot_jolt_2_joint_population_27": {
+        "eligible": false,
+        "disposition": "unknown",
+        "windows": {
+          "full": {
+            "distance": 1.290940523147583,
+            "gap": 1.109059476852417,
+            "extra": {
+              "300": 0.0,
+              "450": 0.2598532905014213,
+              "600": 0.5017580366409766,
+              "700": 0.6508451749368186
+            },
+            "covered": {
+              "300": false,
+              "450": false,
+              "600": false,
+              "700": false
+            }
+          },
+          "post_two_seconds": {
+            "distance": 1.102376565337181,
+            "gap": 0.8976234346628189,
+            "extra": {
+              "300": 0.0,
+              "450": 0.213248594137343,
+              "600": 0.4119427611308883,
+              "700": 0.5345101298456704
+            },
+            "covered": {
+              "300": false,
+              "450": false,
+              "600": false,
+              "700": false
+            }
+          }
+        }
+      },
+      "godot_jolt_2_baseline": {
+        "eligible": false,
+        "disposition": "unknown",
+        "windows": {
+          "full": {
+            "distance": 1.2121963500976562,
+            "gap": 1.1878036499023437,
+            "extra": {
+              "300": 0.0,
+              "450": 0.2787774543615851,
+              "600": 0.5371666929701958,
+              "700": 0.6957285509238935
+            },
+            "covered": {
+              "300": false,
+              "450": false,
+              "600": false,
+              "700": false
+            }
+          },
+          "post_two_seconds": {
+            "distance": 1.039322480559349,
+            "gap": 0.9606775194406509,
+            "extra": {
+              "300": 0.0,
+              "450": 0.22827945233669317,
+              "600": 0.4405051185923582,
+              "700": 0.5711272334991191
+            },
+            "covered": {
+              "300": false,
+              "450": false,
+              "600": false,
+              "700": false
+            }
+          }
+        }
+      },
+      "godot_jolt_0_joint_population_27": {
+        "eligible": false,
+        "disposition": "unknown",
+        "windows": {
+          "full": {
+            "distance": 1.2140636444091797,
+            "gap": 1.1859363555908202,
+            "extra": {
+              "300": 0.0,
+              "450": 0.27745835746405817,
+              "600": 0.5329100957536419,
+              "700": 0.6884288798777977
+            },
+            "covered": {
+              "300": false,
+              "450": false,
+              "600": false,
+              "700": false
+            }
+          },
+          "post_two_seconds": {
+            "distance": 1.0547717213630676,
+            "gap": 0.9452282786369324,
+            "extra": {
+              "300": 0.0,
+              "450": 0.2363083637766825,
+              "600": 0.45403786681415725,
+              "700": 0.5866926579662789
+            },
+            "covered": {
+              "300": false,
+              "450": false,
+              "600": false,
+              "700": false
+            }
+          }
+        }
+      },
+      "godot_jolt_0_baseline": {
+        "eligible": false,
+        "disposition": "miss",
+        "windows": {
+          "full": {
+            "distance": 0.6228071451187134,
+            "gap": 1.7771928548812865,
+            "extra": {
+              "300": 0.0,
+              "450": 0.27917822770806866,
+              "600": 0.5374628097495758,
+              "700": 0.6953327215346968
+            },
+            "covered": {
+              "300": false,
+              "450": false,
+              "600": false,
+              "700": false
+            }
+          },
+          "post_two_seconds": {
+            "distance": 0.46386808156967163,
+            "gap": 1.5361319184303284,
+            "extra": {
+              "300": 0.0,
+              "450": 0.2233985030838264,
+              "600": 0.4305604078590046,
+              "700": 0.5574575370912398
+            },
+            "covered": {
+              "300": false,
+              "450": false,
+              "600": false,
+              "700": false
+            }
+          }
+        }
+      }
+    }
+  },
+  "interpretation": "At the original cadence neither 0.45 nor 0.60 radians of hip amplitude covered any measured shortfall. The 0.70 radian arc reached the nominal peak of 3.5 rad/s. Its added projection covered all four CPU MuJoCo windows and none of the four Rapier or four metered Jolt windows. This assumes fixed recorded contacts and tracking residuals.",
+  "next_gate": "Change support timing or contact allocation before pursuing a new motion policy. Do not adopt the wider arc from this projection."
+}

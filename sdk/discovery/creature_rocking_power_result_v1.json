@@ -1,0 +1,393 @@
+{
+  "schema_version": "locolemotion_creature_rocking_power_result_v1",
+  "date": "2026-12-22",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "mujoco_cpu",
+    "authority_mode": "archive_only",
+    "question_class": "development"
+  },
+  "source_commit": "a1a8929f04eb05448821a3259d015ad67c2b4494",
+  "component": {
+    "path": "sdk/discovery/creature_comparison_component_v17.json",
+    "sha256": "22ce066b9e16a0472787ebeb5545c2a01263715e21772b3a3a03aa1a93c50ab5",
+    "byte_length": 461222
+  },
+  "retained_in": "SporeSpore_Evidence",
+  "step": "swing",
+  "question": "During the common drive, how much of the counter stroke's measured positive work is offset by simultaneous or later negative motor work, the velocity sample convention and net constraint work? Does the remainder close against the measured change in energy?",
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "training_data_authority": false,
+  "physical_acceptance_authority": false,
+  "release_authority": false,
+  "challenge_execution_authority": false,
+  "automatic_adoption": false,
+  "model_trained": false,
+  "equivalence_authority": false,
+  "all_attempts_retained": true,
+  "design": {
+    "schema_version": "locolemotion_rocking_power_design_v1",
+    "ledger_scope": {
+      "subsystem": "discovery",
+      "engine_scope": "mujoco_cpu",
+      "authority_mode": "archive_only",
+      "question_class": "development"
+    },
+    "step": "swing",
+    "why": "Counter-stroking supplied enough gross sampled work to cover a relaxed height estimate on all eight starts. No launch had enough instantaneous kinetic energy and little of the sampled work appeared as total mechanical gain. Distinguish three mechanisms before changing the motion.",
+    "question": "During the common drive, how much of the counter stroke's measured positive work is offset by simultaneous or later negative motor work, the velocity sample convention and net constraint work? Does the remainder close against the measured change in energy?",
+    "comparison": "Compare push, counter, fore and hind in all 32 signed histories. The counter stroke is the prospectively designated primary because only its gross work covered the bound in every start. Keep all others as contrasts and preserve the original work and onset definitions. Separate the six consecutive 60-solve bands, positive and negative components and joint work.",
+    "evaluator": "For every solve verify the original joint-force times hinge displacement work and the end-speed displacement identity. Split signs by joint before summing. Compute midpoint motor work as the mean of left- and right-speed estimates at the same force, and the end minus midpoint correction. Compute net generalized constraint work with all 14 recorded force components and midpoint speeds. Keep the free-root and hinge terms, and constraint work at both endpoint speeds. Verify zero explicit passive hinge damping. The residual is measured kinetic plus potential change over 360 solves less midpoint motor and constraint work. This is an accounting diagnostic. It does not assign exact friction, solver error or dissipation.",
+    "rule": "Use the unchanged gross positive motor work as denominator. Retain four signed offsets from that gross value to energy change, namely negative motor work magnitude, end minus midpoint motor work, minus midpoint constraint work and minus residual. A closure needs absolute residual at most max(0.01 J, 5 percent of gross). If all eight primary cases close, report any single largest offset strictly above half of gross in every case. A tie within 1e-8 J is mixed. If braking dominates and more than half the negative work is in the first 60 solves in every case, prioritize a different reversal or a stroke that avoids reversal. If braking dominates later, prioritize antagonist timing. If velocity convention dominates, prioritize smooth commands and an energy-consistent trace before comparing work. If constraints dominate, prioritize contact and axis selection. Otherwise split by case or resolve the unassigned change. These are directions for development only.",
+    "split": "No selection, holdouts or pooling. Use the two signs and four exposed CPU bodies, the exact original controls and +120 to +479 window for every arm. Compare also the gap to the unmodified favorable 40 degree lower bound under signed midpoint motor work alone. No physical run.",
+    "controls": "Check both readers for constant velocity, pure braking, sign cancellation, paired directions, zero and opposing constraint work, free and joint contributions, endpoint quadrature and early versus later bands. Reject nonfinite input, wrong dimension, discontinuity, displaced clock, wrong onset, nonzero passive damping, broken component sums, faulty joins, missing and duplicate starts. Check dominance, tie and closure branches separately.",
+    "budget": "One synthetic control call and two archive passes within 900 seconds per call. Check 76800 samples and 15360 commands in 32 roles per pass. Compute work in 11520 drive solves and 192 fixed bands, compare independently reproduced ledgers. No additional population.",
+    "stop": "Stop on drift, an invalid source, assignment, control, sign, time, stage, force, identity, incomplete reconstruction or inconsistent observation. Preserve every receipt. Do not reject an energy discrepancy as an invalid outcome.",
+    "limits": "The midpoint expression is an alternative quadrature on the observed discrete step. The mixed coordinates and velocity-dependent actuation need not yield an exact work formula. No intervention, exclusive causal attribution, training, controller advantage, qualification or release claim.",
+    "parents": [
+      [
+        "sdk2-rocking-coast-question-v1-declaration-verification-ce873a18ea60438dac1d7c44213083c8",
+        "0cbda33746a11f5d6c6275a423926dd962afe8ce4abe1873eb36ded1b9e1dbe1"
+      ],
+      [
+        "sdk2-rocking-coast-v1-declaration-verification-b74f7c89bd0d431b87966eac436f6b50",
+        "818a845a71195a6832134cd2a14b262fd7c0cabd3b34886fb481ec8f5215924c"
+      ],
+      [
+        "sdk2-rocking-coast-controls-v1-verification-f1b13e23e50c47679f7b37845795fafa",
+        "26e0f934647edffa183c71059ea299001e107f9a3f44bf219d6682b4d4de6a49"
+      ],
+      [
+        "sdk2-rocking-coast-read-v1-verification-1f3d59f01a5749ccaff6659ba0916886",
+        "f477be16f64b39fdb61ba34affae5a91ea8a70dfb58b866501a13e2191728dc5"
+      ],
+      [
+        "sdk2-rocking-coast-verify-v1-verification-634dacb7fe4645f2ad2d60218f0b0ace",
+        "fcd5e2897d651932933b6a11d79053b67fad49f52a16c148228c39e9124ae563"
+      ],
+      [
+        "sdk2-rocking-work-v1-declaration-verification-8b1b33f164f94364878b6f4ffc15a0d6",
+        "210913330aaed23e56f842516483f687874fd8aef9fb6ac263d9829c3af1fab0"
+      ],
+      [
+        "sdk2-rocking-work-controls-v1-verification-40743cc70d44434eaffc4dbd4742b449",
+        "06e5c33f0fccbc43677339e669af199a8e99e4ba6dbc1fd329600ae949ead071"
+      ],
+      [
+        "sdk2-rocking-work-read-v1-verification-4cb45e41fc03423cb256637193b954d0",
+        "f064f9917dc2609ad1ed2ea811d050775457f88f3a395c27ac5c99c3dac1e31b"
+      ],
+      [
+        "sdk2-rocking-work-verify-v1-verification-5cfa2615f86e45d3b0b945a3f4416ece",
+        "9d286b08a7b5a03b744ed6d240d46999b9fc76da948ba7ccbc73adc9cde972db"
+      ],
+      [
+        "sdk2-drive-rocking-route-v1",
+        "9ecc628c75770dac9b9b3c28eb9e0ebe68dad16ad4f6f909f250f0051778ae6b"
+      ],
+      [
+        "sdk2-drive-rocking-route-v1-verification-fe044cf542c24a6bb2df6e94706eb3b5",
+        "e5a98eae10757c14e0d3cf8065eb7038a6fffa3bf66e4bf940ff1282804b4258"
+      ]
+    ],
+    "inputs": [
+      "creature_rocking_drive_v1.json",
+      "creature_rocking_drive_design_v1.json",
+      "creature_rocking_readback.py",
+      "creature_rocking_evidence.py",
+      "creature_gather_evidence.py",
+      "creature_point_native.py",
+      "actuation_recovery_mechanics.py",
+      "creature_contact_moment.py",
+      "check_creature_drive_delay.py",
+      "creature_righting_sequence.py"
+    ],
+    "images": {
+      "exe": "21bb438c0d4a6f1f164b9a646f6ee000340185e5871180aec06db8d3f07c0082",
+      "SPORESPORE_LOCOMOTION_LIBRARY": "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99",
+      "QUADRUPED_TEST_CORE": "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99",
+      "PORTABLE_BATCH_BASELINE_CORE": "5fafe9a27578e4fbd642d7dd83599ff221853b095ab628e54a9c4f1e09d5f977"
+    },
+    "designated_main": {
+      "owner": "sdk2-drive-rocking-v1",
+      "contract": "creature_rocking_drive_v1.json",
+      "sha256": "81844f7c6a47961c6c84f5d9c96eeba6e9c68e520522dc4f9a9f0f474e111e68",
+      "seed": 1061228,
+      "total": 128,
+      "route": 41,
+      "bodies": [
+        0,
+        1,
+        3,
+        6
+      ],
+      "arms": [
+        "push",
+        "counter",
+        "fore",
+        "hind"
+      ],
+      "signs": [
+        1,
+        -1
+      ],
+      "offsets": [
+        0,
+        120,
+        480
+      ],
+      "levels": [
+        24,
+        40,
+        55
+      ],
+      "prerequisite": "the first successful independent receipt attached to this exact completed main role"
+    },
+    "automatic_adoption": false,
+    "model_trained": false,
+    "equivalence_authority": false,
+    "sources": [
+      {
+        "path": "sdk/discovery/creature_rocking_drive_v1.json",
+        "sha256": "81844f7c6a47961c6c84f5d9c96eeba6e9c68e520522dc4f9a9f0f474e111e68",
+        "byte_length": 453593
+      },
+      {
+        "path": "sdk/discovery/creature_rocking_drive_design_v1.json",
+        "sha256": "c0b55ae36311355d250d78db55190618aa5ef2448237e4194724f091646fe666",
+        "byte_length": 20649
+      },
+      {
+        "path": "sdk/discovery/creature_rocking_readback.py",
+        "sha256": "7531ff4f7c83dc39bc117c152fee64f75a6bc0b39b710638a69ab96e387d81a1",
+        "byte_length": 6940
+      },
+      {
+        "path": "sdk/discovery/creature_rocking_evidence.py",
+        "sha256": "2cc8cbefacd32e45d9163834081a720380f1847a5617f442d8412ff28afc6074",
+        "byte_length": 7352
+      },
+      {
+        "path": "sdk/discovery/creature_gather_evidence.py",
+        "sha256": "75a07a2fe0380bbd6505569d4841e72ff2868319b1d0f30db92b24a1e51c9853",
+        "byte_length": 12163
+      },
+      {
+        "path": "sdk/discovery/creature_point_native.py",
+        "sha256": "03b2439fc8f0047b20dc851c9253856d63694f3be234dd974d2d060fca839bc1",
+        "byte_length": 11009
+      },
+      {
+        "path": "sdk/discovery/actuation_recovery_mechanics.py",
+        "sha256": "1da330ed9e39fd249f8ee21fc9316e82b14fe7259d6c124099a76e6ece1b976e",
+        "byte_length": 10269
+      },
+      {
+        "path": "sdk/discovery/creature_contact_moment.py",
+        "sha256": "4ceccb99956670d3855bf0f5889aff2825f2d88e57ff273d3fbb87c37a161877",
+        "byte_length": 27635
+      },
+      {
+        "path": "sdk/discovery/check_creature_drive_delay.py",
+        "sha256": "2c3663ccd0f4464b3d66a41ce5abdcce110df0a39a991e9123d3890e4653f7a9",
+        "byte_length": 14621
+      },
+      {
+        "path": "sdk/discovery/creature_righting_sequence.py",
+        "sha256": "34866a12e3333f230f48a21d945942544360fa67cdd2fa661053384db76f4bc0",
+        "byte_length": 12311
+      }
+    ],
+    "modules_bytes": [
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/numpy/__init__.py",
+        "sha256": "65d5e777b6d662ba19cb80800bef3eb999eda7aee51eea62c308feabf679dba4",
+        "byte_length": 27550
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/numpy/_core/_multiarray_umath.cp311-win_amd64.pyd",
+        "sha256": "4fb4c5d62a6bd766eea716350eaf5396580e33cf7dc159e305488d1b7d72dad2",
+        "byte_length": 3703296
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/__init__.py",
+        "sha256": "131342cd035fa2022b8ea46e1380aaa80641ee1d983d65c427a694517c3c6790",
+        "byte_length": 8067
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/_functions.cp311-win_amd64.pyd",
+        "sha256": "558529970ab8da0f96a85e80f7c396331ed80f04ed9592e77431202ab621d3a2",
+        "byte_length": 1129472
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/_specs.cp311-win_amd64.pyd",
+        "sha256": "75eced76d82f0f76c958c8208630b10d4a8ce9245bc66cffdcaed0b2930cf971",
+        "byte_length": 5107712
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/_structs.cp311-win_amd64.pyd",
+        "sha256": "bb5cf4133c28c887c587d53ac2a627251a22beab818a4e849784d221eee6da72",
+        "byte_length": 5912576
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/mujoco.dll",
+        "sha256": "5144ebd4c805290c8be5a25702ab83ebc137bea67cf4a767164b38fc8c69b2dc",
+        "byte_length": 5256704
+      }
+    ],
+    "programs": {
+      "controls": "7b3bb41a7f78299503a693b56a2f97b9986f5e60d420950c602a6e05fe7d1e0b",
+      "read": "45953780a6100e152751da8fbd75ada78a23632985a358dab48cf24d98d94f1a",
+      "verify": "207850eb4eab53d56f90fb041936859731fe164fff62056bc2de69c0f7f62995"
+    },
+    "world_build_count": 0,
+    "solver_steps": 0,
+    "training_data_authority": false,
+    "physical_acceptance_authority": false,
+    "release_authority": false,
+    "challenge_execution_authority": false,
+    "source": "a1a8929f04eb05448821a3259d015ad67c2b4494",
+    "component": "22ce066b9e16a0472787ebeb5545c2a01263715e21772b3a3a03aa1a93c50ab5"
+  },
+  "retained": [
+    {
+      "archive_relative_path": "sdk2-rocking-power-v1-declaration-verification-1086010b7a3a40948a99c985f865a5b2",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "b3d56048c0b33150ad5c3064c625781ced644f919ba359e657db9946d0fe547c",
+        "byte_length": 2604
+      },
+      "ok": true,
+      "exit_code": 0,
+      "input_count": 11,
+      "retained_files": 4,
+      "wall_s": 1.3188114000076894,
+      "invocation": {
+        "byte_length": 14810,
+        "path": "invocation.json",
+        "sha256": "d10e5ae46597a36b8e12bc61f915cefad3caed422d9c92d04aa001115224f782"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "byte_length": 10809,
+        "path": "stdout.log",
+        "sha256": "069f02fc3fc8a5c01dda6d157b8b3dfc4ea362602a67ef2708082f4a24f9b1b1"
+      },
+      "source_commit": "a1a8929f04eb05448821a3259d015ad67c2b4494"
+    },
+    {
+      "archive_relative_path": "sdk2-rocking-power-controls-v1-verification-e4ebea15405d4f3bae84f7a78afb2434",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "32756f98615bafa4af6245d84159f9b26094a6ecc4509f20da7a73f6d4ce6242",
+        "byte_length": 2756
+      },
+      "ok": true,
+      "exit_code": 0,
+      "input_count": 12,
+      "retained_files": 4,
+      "wall_s": 0.690014699997846,
+      "invocation": {
+        "byte_length": 21568,
+        "path": "invocation.json",
+        "sha256": "fa3046319688391d9ac4cadabeb34c26e0743ae12530560b652dd858bad60323"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "byte_length": 244,
+        "path": "stdout.log",
+        "sha256": "bed57cb68ebd530c99cb6751e77eac3895bead27f40bb43f3caa1a2311f5b3b6"
+      },
+      "source_commit": "a1a8929f04eb05448821a3259d015ad67c2b4494"
+    },
+    {
+      "archive_relative_path": "sdk2-rocking-power-read-v1-verification-750a47bd6c0e45718a35f0677ee5af98",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "2416f946333849cc144023baf1acec3541901d01472963b37f4ade40edb2a4c1",
+        "byte_length": 3151
+      },
+      "ok": true,
+      "exit_code": 0,
+      "input_count": 15,
+      "retained_files": 4,
+      "wall_s": 11.494274299999233,
+      "invocation": {
+        "byte_length": 20278,
+        "path": "invocation.json",
+        "sha256": "966d06f12b84dc2874d588eea867e19907ab8923fca7ca968a265903a4d49cb2"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "byte_length": 91797,
+        "path": "stdout.log",
+        "sha256": "8c587a1f3cd49f513afdcfac82f1e7d67393f73f7fa3ba01ad07511176e685e5"
+      },
+      "source_commit": "a1a8929f04eb05448821a3259d015ad67c2b4494"
+    },
+    {
+      "archive_relative_path": "sdk2-rocking-power-verify-v1-verification-4d88512ca95940e8be1efe3a8d89ab6c",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "e4d5dbce879355ad858e296b765b1a6091f037adadc6bc4fc15180fc7bb63cf2",
+        "byte_length": 3299
+      },
+      "ok": true,
+      "exit_code": 0,
+      "input_count": 16,
+      "retained_files": 4,
+      "wall_s": 11.247256400005426,
+      "invocation": {
+        "byte_length": 20772,
+        "path": "invocation.json",
+        "sha256": "ef94f526246e949d87afc2ebf7efe44ac34e14f45d13fda741de1e2e91a597a0"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "byte_length": 92031,
+        "path": "stdout.log",
+        "sha256": "f6c362a10046c80ce5f3aa3039fe46abf0858053411fe75f72d3a548df5600ef"
+      },
+      "source_commit": "a1a8929f04eb05448821a3259d015ad67c2b4494"
+    }
+  ],
+  "status": "energy_account_incomplete",
+  "summary": {
+    "checks": {
+      "total": 87,
+      "refusals": 56
+    },
+    "starts": 32,
+    "observed": 76800,
+    "commands": 15360,
+    "selected": 11520,
+    "bands": 192,
+    "report": {
+      "closed": 0,
+      "dominance": {
+        "brake": 8
+      },
+      "early": 0,
+      "branch": "unassigned"
+    }
+  },
+  "interpretation": "Every primary comparison failed closure. The unexplained term was roughly 0.396 to 0.409 joules. The measured signed actuator work alone does not establish the cause.",
+  "next_gate": "Reconstruct the actual implicit velocity update, keeping this unclosed result and its threshold unchanged."
+}

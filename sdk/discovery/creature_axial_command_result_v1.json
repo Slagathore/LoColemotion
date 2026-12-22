@@ -1,0 +1,1403 @@
+{
+  "schema_version": "locolemotion_creature_axial_command_result_v1",
+  "date": "2026-12-22",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "mujoco_cpu",
+    "authority_mode": "archive_only",
+    "question_class": "development"
+  },
+  "source_commit": "a1a8929f04eb05448821a3259d015ad67c2b4494",
+  "component": {
+    "path": "sdk/discovery/creature_comparison_component_v17.json",
+    "sha256": "22ce066b9e16a0472787ebeb5545c2a01263715e21772b3a3a03aa1a93c50ab5",
+    "byte_length": 461222
+  },
+  "retained_in": "SporeSpore_Evidence",
+  "step": "swing",
+  "question": "Does each of the four new target sequences first differ numerically from the unchanged counter stroke during the 24-command opening on both signs of the pilot and all four exposed main bodies?",
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "training_data_authority": false,
+  "physical_acceptance_authority": false,
+  "release_authority": false,
+  "challenge_execution_authority": false,
+  "automatic_adoption": false,
+  "model_trained": false,
+  "equivalence_authority": false,
+  "all_attempts_retained": true,
+  "design": {
+    "schema_version": "locolemotion_axial_command_design_v2",
+    "ledger_scope": {
+      "subsystem": "discovery",
+      "engine_scope": "mujoco_cpu",
+      "authority_mode": "archive_only",
+      "question_class": "development"
+    },
+    "step": "swing",
+    "why": "The static interpolation had no nonadjacent intersections at the specified samples. Test the first actual commanded effect of coordinated endward strokes before declaring the pilot. The first command test was invalid because its simultaneous target appeared twice consecutively. The existing profile guard refused all four simultaneous profiles. Keep that refusal and test the legal single hold.",
+    "question": "Does each of the four new target sequences first differ numerically from the unchanged counter stroke during the 24-command opening on both signs of the pilot and all four exposed main bodies?",
+    "comparison": "On each of ten signed histories, use a fresh controller for the original and each of four sequences. Preserve the gather and counter pulse through command index 143. At index 144 request hips toward the front or rear at the 0.90 fraction. Set knees to the same fraction immediately or keep the existing unload knee targets for 24 commands. At index 168 request both together until index 276, then neutral. Keep every existing limit, protection, skill boundary and mechanism. These are commands on observations up to and including the first different target only. In the simultaneous arms express the full 132 commands with one lead phase. Do not add a new transition at 168 when the request is unchanged. Only the delayed arms have two distinct targets. As before keep actual progress, upright and safety exits.",
+    "split": "Use both signs of the first complete nonrepeat inverted counter episode of body 2 in the pilot and 0, 1, 3, 6 in main. Keep them separate. No new observations, physical steps, case selection or evolution after a numerical or bitwise command change.",
+    "evaluator": "Use the unchanged measured control request and native observation, fresh policies and original input identity for replay only. Independently reconstruct declarations and compare upper policy stepping with direct planning and committing. Check the original commands exactly. Require identical native targets through index 143 and retain full output digests, first command difference, motor mask and direction, actual first reference velocities and candidate velocities and bit-only differences. Check the intended normalized targets at the opening. Stop a comparison on the first bit difference, including signed zero, or after command 167. Never use a later observation when a counterfactual target differs.",
+    "rule": "Require the original control to reproduce through index 167 and each of the forty contrasts to show its first numerical change at 144 through 167, without earlier bit changes, invalid clock, nonconvergence or substitution. A signed-zero-only split or no change has no numerical delivery. If all are delivered retain the measured first masks for a prospective route, independently of whether they improve any behavior. Otherwise isolate the first non-delivery.",
+    "controls": "Check bounded profiles, mirrors and handoff, no changed prefix, positive and refused timing cases, signed zeros, partial motor masks, illegal or nonfinite command and broken history. Reject altered order, omitted subjects, changed source, role or earlier command. Use no physics in any stage. Exercise the real sequence profile parser on all cases and require refusal of each earlier duplicate.",
+    "budget": "One synthetic call and two independent read-only passes up to 900 seconds each, with the global operation mutex for each controller pass. Each pass at most 8400 controller calls, ten original histories and fifty fresh controller sessions. No simulator, native model or training.",
+    "stop": "Stop on any bad prerequisite, binding, controller exception, timer, disagreement or incomplete case. Preserve all dispositions, including code refusals. Do not advance an affected lane after a failed check.",
+    "limits": "Recorded states come only from prior counter strokes. A first control change says nothing about the resulting force, trajectory, future delivery, efficacy or qualification.",
+    "parents": [
+      [
+        "sdk2-axial-geometry-v1-declaration-verification-40511b646dc54df49f7473bbe04444f1",
+        "b6555a28d5e9274759aa103d65c5b277f5e508654a36c5d66ada98b86a6cd8ad"
+      ],
+      [
+        "sdk2-axial-geometry-controls-v1-verification-228d3eb3a9bc40d894b445c8616d7b6b",
+        "db3d732df6fe40976838f3951bf1f537780d796fb1b961d04ff546359c35ffd6"
+      ],
+      [
+        "sdk2-axial-geometry-read-v1-verification-3e8058d9263741e08f99a3e02a6d6c27",
+        "8aa34ffee84e50a9685ffc7028337fd013f4889f3fbaacf4fa70dad2bbdb33a4"
+      ],
+      [
+        "sdk2-axial-geometry-verify-v1-verification-47f1417f6a0b407d9b587998d5383db3",
+        "31980cb0320ae9f53b34e88065e6980c8ac636f4a1af12d1e186025d67ebf53d"
+      ],
+      [
+        "sdk2-axial-command-v1-refusal-verification-d59e7f5f67ca4c1589be95520d43663e",
+        "a0ba402f7fa947924c2bb440ac81cdd3c31ee3e9dcdb1023d6a91d82fc0f70b4"
+      ],
+      [
+        "sdk2-drive-rocking-route-v1",
+        "9ecc628c75770dac9b9b3c28eb9e0ebe68dad16ad4f6f909f250f0051778ae6b"
+      ],
+      [
+        "sdk2-drive-rocking-route-v1-verification-fe044cf542c24a6bb2df6e94706eb3b5",
+        "e5a98eae10757c14e0d3cf8065eb7038a6fffa3bf66e4bf940ff1282804b4258"
+      ],
+      [
+        "sdk2-drive-rocking-v1",
+        "e381d36482f56ef0a6d4ad24bf9b7f4a00743534e1870609ba3399c90bd4b137"
+      ],
+      [
+        "sdk2-drive-rocking-v1-verification-bd5f82e2ca4c4bb6ab7026d7b1babaee",
+        "284da76ccdba0eedcaf8d6a4cb4c6293d49e8d55d94c548dd8c70a0d678bb560"
+      ]
+    ],
+    "inputs": [
+      "creature_rocking_drive_v1.json",
+      "creature_rocking_drive_design_v1.json",
+      "creature_rocking_readback.py",
+      "creature_rocking_evidence.py",
+      "creature_gather_evidence.py",
+      "creature_point_native.py",
+      "actuation_recovery_mechanics.py",
+      "creature_contact_moment.py",
+      "check_creature_drive_delay.py",
+      "creature_righting_sequence.py",
+      "creature_rocking_drive.py",
+      "creature_righting_geometry.py",
+      "creature_compressed_gather.py",
+      "creature_control_points.py",
+      "creature_inverted_gather.py",
+      "creature_point_history.py",
+      "creature_response_search.py",
+      "creature_restoring_search.py",
+      "creature_righting.py",
+      "creature_batch.py",
+      "run_contact_sequence_native_v2.py"
+    ],
+    "images": {
+      "exe": "21bb438c0d4a6f1f164b9a646f6ee000340185e5871180aec06db8d3f07c0082",
+      "SPORESPORE_LOCOMOTION_LIBRARY": "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99",
+      "QUADRUPED_TEST_CORE": "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99",
+      "PORTABLE_BATCH_BASELINE_CORE": "5fafe9a27578e4fbd642d7dd83599ff221853b095ab628e54a9c4f1e09d5f977"
+    },
+    "designated_main": {
+      "owner": "sdk2-drive-rocking-v1",
+      "contract": "creature_rocking_drive_v1.json",
+      "sha256": "81844f7c6a47961c6c84f5d9c96eeba6e9c68e520522dc4f9a9f0f474e111e68",
+      "seed": 1061228,
+      "total": 128,
+      "route": 41,
+      "bodies": [
+        0,
+        1,
+        3,
+        6
+      ],
+      "arms": [
+        "push",
+        "counter",
+        "fore",
+        "hind"
+      ],
+      "signs": [
+        1,
+        -1
+      ],
+      "offsets": [
+        0,
+        120,
+        480
+      ],
+      "levels": [
+        24,
+        40,
+        55
+      ],
+      "prerequisite": "the first successful independent receipt attached to this exact completed main role"
+    },
+    "arms": [
+      "front",
+      "front_lag",
+      "rear",
+      "rear_lag"
+    ],
+    "seed": 1061228,
+    "automatic_adoption": false,
+    "model_trained": false,
+    "equivalence_authority": false,
+    "earlier": [
+      "sdk2-axial-command-read-v1-verification-1dc68cdb08b34392ab5befb6cae54aa0",
+      "345edd6fce39f416fa6856ec3b9476de16493ca75efacceb54248b5f16779b98"
+    ],
+    "sources": [
+      {
+        "path": "sdk/discovery/creature_rocking_drive_v1.json",
+        "sha256": "81844f7c6a47961c6c84f5d9c96eeba6e9c68e520522dc4f9a9f0f474e111e68",
+        "byte_length": 453593
+      },
+      {
+        "path": "sdk/discovery/creature_rocking_drive_design_v1.json",
+        "sha256": "c0b55ae36311355d250d78db55190618aa5ef2448237e4194724f091646fe666",
+        "byte_length": 20649
+      },
+      {
+        "path": "sdk/discovery/creature_rocking_readback.py",
+        "sha256": "7531ff4f7c83dc39bc117c152fee64f75a6bc0b39b710638a69ab96e387d81a1",
+        "byte_length": 6940
+      },
+      {
+        "path": "sdk/discovery/creature_rocking_evidence.py",
+        "sha256": "2cc8cbefacd32e45d9163834081a720380f1847a5617f442d8412ff28afc6074",
+        "byte_length": 7352
+      },
+      {
+        "path": "sdk/discovery/creature_gather_evidence.py",
+        "sha256": "75a07a2fe0380bbd6505569d4841e72ff2868319b1d0f30db92b24a1e51c9853",
+        "byte_length": 12163
+      },
+      {
+        "path": "sdk/discovery/creature_point_native.py",
+        "sha256": "03b2439fc8f0047b20dc851c9253856d63694f3be234dd974d2d060fca839bc1",
+        "byte_length": 11009
+      },
+      {
+        "path": "sdk/discovery/actuation_recovery_mechanics.py",
+        "sha256": "1da330ed9e39fd249f8ee21fc9316e82b14fe7259d6c124099a76e6ece1b976e",
+        "byte_length": 10269
+      },
+      {
+        "path": "sdk/discovery/creature_contact_moment.py",
+        "sha256": "4ceccb99956670d3855bf0f5889aff2825f2d88e57ff273d3fbb87c37a161877",
+        "byte_length": 27635
+      },
+      {
+        "path": "sdk/discovery/check_creature_drive_delay.py",
+        "sha256": "2c3663ccd0f4464b3d66a41ce5abdcce110df0a39a991e9123d3890e4653f7a9",
+        "byte_length": 14621
+      },
+      {
+        "path": "sdk/discovery/creature_righting_sequence.py",
+        "sha256": "34866a12e3333f230f48a21d945942544360fa67cdd2fa661053384db76f4bc0",
+        "byte_length": 12311
+      },
+      {
+        "path": "sdk/discovery/creature_rocking_drive.py",
+        "sha256": "88faf6b90147daf24e8e0115d73c5778c689a1f78e43447150c34764b0ed8507",
+        "byte_length": 5188
+      },
+      {
+        "path": "sdk/discovery/creature_righting_geometry.py",
+        "sha256": "42d575c4cfe6a3e0c58a74adb8b9828b2cd21a1793ae16fdef1ec074ba9f816d",
+        "byte_length": 19057
+      },
+      {
+        "path": "sdk/discovery/creature_compressed_gather.py",
+        "sha256": "3d7a701c44f20e0cc52df875ba5ada46d7374d0592aba3ff5826571115225a63",
+        "byte_length": 4923
+      },
+      {
+        "path": "sdk/discovery/creature_control_points.py",
+        "sha256": "f5748e8a7f3ca3ee783a618643f5860bbce5fc18b5bea4348de746bafdaa860a",
+        "byte_length": 18046
+      },
+      {
+        "path": "sdk/discovery/creature_inverted_gather.py",
+        "sha256": "bb27bf66f2145ae98b177b576540f2248a7d1a55c49e790e77d9cb9d27c4a2a4",
+        "byte_length": 5561
+      },
+      {
+        "path": "sdk/discovery/creature_point_history.py",
+        "sha256": "4fdfd479d1778e0cf11a989775d0c6f67f1fcda6a1070a62beba2e0b31c5b313",
+        "byte_length": 23989
+      },
+      {
+        "path": "sdk/discovery/creature_response_search.py",
+        "sha256": "7648a75bd3182aa39fbf3e26804cc41fdfd0e7c78c939bb5eab3c1c177c9ff43",
+        "byte_length": 39430
+      },
+      {
+        "path": "sdk/discovery/creature_restoring_search.py",
+        "sha256": "ec78d7b59155ab9a75a284fd9badf8fe246f17c7468d3154f47d074782c3084f",
+        "byte_length": 17911
+      },
+      {
+        "path": "sdk/discovery/creature_righting.py",
+        "sha256": "cbf8b399eb34f763968ca44c36718d300907e9a4121fecb3c3cd30f5b6663467",
+        "byte_length": 34538
+      },
+      {
+        "path": "sdk/discovery/creature_batch.py",
+        "sha256": "be2e002b67960beeadffcfeb28e43511df8a619094dc7ab496a24c88d53c9fc5",
+        "byte_length": 17795
+      },
+      {
+        "path": "sdk/discovery/run_contact_sequence_native_v2.py",
+        "sha256": "d7ea038ebf5031cfbe107b78d856f9ff8903dde73be2c074f23625c0e1cd0ad6",
+        "byte_length": 12151
+      }
+    ],
+    "modules_bytes": [
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/numpy/__init__.py",
+        "sha256": "65d5e777b6d662ba19cb80800bef3eb999eda7aee51eea62c308feabf679dba4",
+        "byte_length": 27550
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/numpy/_core/_multiarray_umath.cp311-win_amd64.pyd",
+        "sha256": "4fb4c5d62a6bd766eea716350eaf5396580e33cf7dc159e305488d1b7d72dad2",
+        "byte_length": 3703296
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/__init__.py",
+        "sha256": "131342cd035fa2022b8ea46e1380aaa80641ee1d983d65c427a694517c3c6790",
+        "byte_length": 8067
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/_functions.cp311-win_amd64.pyd",
+        "sha256": "558529970ab8da0f96a85e80f7c396331ed80f04ed9592e77431202ab621d3a2",
+        "byte_length": 1129472
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/_specs.cp311-win_amd64.pyd",
+        "sha256": "75eced76d82f0f76c958c8208630b10d4a8ce9245bc66cffdcaed0b2930cf971",
+        "byte_length": 5107712
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/_structs.cp311-win_amd64.pyd",
+        "sha256": "bb5cf4133c28c887c587d53ac2a627251a22beab818a4e849784d221eee6da72",
+        "byte_length": 5912576
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/mujoco.dll",
+        "sha256": "5144ebd4c805290c8be5a25702ab83ebc137bea67cf4a767164b38fc8c69b2dc",
+        "byte_length": 5256704
+      }
+    ],
+    "programs": {
+      "controls": "f31e2e098b1fcac512d434e4f6b60d407a436c818e2edc8d0a13e721c64ca15d",
+      "read": "2368f099fa931f045daead1be090ddd1adcb6626b8f509c44be8139d08c373fb",
+      "verify": "64364bb813e3effce7fe688457863949d0aef46f5b286c5f659c6ffdecb95d34"
+    },
+    "world_build_count": 0,
+    "solver_steps": 0,
+    "training_data_authority": false,
+    "physical_acceptance_authority": false,
+    "release_authority": false,
+    "challenge_execution_authority": false,
+    "source": "a1a8929f04eb05448821a3259d015ad67c2b4494",
+    "component": "22ce066b9e16a0472787ebeb5545c2a01263715e21772b3a3a03aa1a93c50ab5"
+  },
+  "earlier_declarations": [
+    {
+      "schema_version": "locolemotion_axial_command_design_v1",
+      "ledger_scope": {
+        "subsystem": "discovery",
+        "engine_scope": "mujoco_cpu",
+        "authority_mode": "archive_only",
+        "question_class": "development"
+      },
+      "step": "swing",
+      "why": "The static interpolation had no nonadjacent intersections at the specified samples. Test the first actual commanded effect of coordinated endward strokes before declaring the pilot.",
+      "question": "Does each of the four new target sequences first differ numerically from the unchanged counter stroke during the 24-command opening on both signs of the pilot and all four exposed main bodies?",
+      "comparison": "On each of ten signed histories, use a fresh controller for the original and each of four sequences. Preserve the gather and counter pulse through command index 143. At index 144 request hips toward the front or rear at the 0.90 fraction. Set knees to the same fraction immediately or keep the existing unload knee targets for 24 commands. At index 168 request both together until index 276, then neutral. Keep every existing limit, protection, skill boundary and mechanism. These are commands on observations up to and including the first different target only.",
+      "split": "Use both signs of the first complete nonrepeat inverted counter episode of body 2 in the pilot and 0, 1, 3, 6 in main. Keep them separate. No new observations, physical steps, case selection or evolution after a numerical or bitwise command change.",
+      "evaluator": "Use the unchanged measured control request and native observation, fresh policies and original input identity for replay only. Independently reconstruct declarations and compare upper policy stepping with direct planning and committing. Check the original commands exactly. Require identical native targets through index 143 and retain full output digests, first command difference, motor mask and direction, actual first reference velocities and candidate velocities and bit-only differences. Check the intended normalized targets at the opening. Stop a comparison on the first bit difference, including signed zero, or after command 167. Never use a later observation when a counterfactual target differs.",
+      "rule": "Require the original control to reproduce through index 167 and each of the forty contrasts to show its first numerical change at 144 through 167, without earlier bit changes, invalid clock, nonconvergence or substitution. A signed-zero-only split or no change has no numerical delivery. If all are delivered retain the measured first masks for a prospective route, independently of whether they improve any behavior. Otherwise isolate the first non-delivery.",
+      "controls": "Check bounded profiles, mirrors and handoff, no changed prefix, positive and refused timing cases, signed zeros, partial motor masks, illegal or nonfinite command and broken history. Reject altered order, omitted subjects, changed source, role or earlier command. Use no physics in any stage.",
+      "budget": "One synthetic call and two independent read-only passes up to 900 seconds each, with the global operation mutex for each controller pass. Each pass at most 8400 controller calls, ten original histories and fifty fresh controller sessions. No simulator, native model or training.",
+      "stop": "Stop on any bad prerequisite, binding, controller exception, timer, disagreement or incomplete case. Preserve all dispositions, including code refusals. Do not advance an affected lane after a failed check.",
+      "limits": "Recorded states come only from prior counter strokes. A first control change says nothing about the resulting force, trajectory, future delivery, efficacy or qualification.",
+      "parents": [
+        [
+          "sdk2-axial-geometry-v1-declaration-verification-40511b646dc54df49f7473bbe04444f1",
+          "b6555a28d5e9274759aa103d65c5b277f5e508654a36c5d66ada98b86a6cd8ad"
+        ],
+        [
+          "sdk2-axial-geometry-controls-v1-verification-228d3eb3a9bc40d894b445c8616d7b6b",
+          "db3d732df6fe40976838f3951bf1f537780d796fb1b961d04ff546359c35ffd6"
+        ],
+        [
+          "sdk2-axial-geometry-read-v1-verification-3e8058d9263741e08f99a3e02a6d6c27",
+          "8aa34ffee84e50a9685ffc7028337fd013f4889f3fbaacf4fa70dad2bbdb33a4"
+        ],
+        [
+          "sdk2-axial-geometry-verify-v1-verification-47f1417f6a0b407d9b587998d5383db3",
+          "31980cb0320ae9f53b34e88065e6980c8ac636f4a1af12d1e186025d67ebf53d"
+        ],
+        [
+          "sdk2-drive-rocking-route-v1",
+          "9ecc628c75770dac9b9b3c28eb9e0ebe68dad16ad4f6f909f250f0051778ae6b"
+        ],
+        [
+          "sdk2-drive-rocking-route-v1-verification-fe044cf542c24a6bb2df6e94706eb3b5",
+          "e5a98eae10757c14e0d3cf8065eb7038a6fffa3bf66e4bf940ff1282804b4258"
+        ],
+        [
+          "sdk2-drive-rocking-v1",
+          "e381d36482f56ef0a6d4ad24bf9b7f4a00743534e1870609ba3399c90bd4b137"
+        ],
+        [
+          "sdk2-drive-rocking-v1-verification-bd5f82e2ca4c4bb6ab7026d7b1babaee",
+          "284da76ccdba0eedcaf8d6a4cb4c6293d49e8d55d94c548dd8c70a0d678bb560"
+        ]
+      ],
+      "inputs": [
+        "creature_rocking_drive_v1.json",
+        "creature_rocking_drive_design_v1.json",
+        "creature_rocking_readback.py",
+        "creature_rocking_evidence.py",
+        "creature_gather_evidence.py",
+        "creature_point_native.py",
+        "actuation_recovery_mechanics.py",
+        "creature_contact_moment.py",
+        "check_creature_drive_delay.py",
+        "creature_righting_sequence.py",
+        "creature_rocking_drive.py",
+        "creature_righting_geometry.py",
+        "creature_compressed_gather.py",
+        "creature_control_points.py",
+        "creature_inverted_gather.py",
+        "creature_point_history.py",
+        "creature_response_search.py",
+        "creature_restoring_search.py",
+        "creature_righting.py",
+        "creature_batch.py",
+        "run_contact_sequence_native_v2.py"
+      ],
+      "images": {
+        "exe": "21bb438c0d4a6f1f164b9a646f6ee000340185e5871180aec06db8d3f07c0082",
+        "SPORESPORE_LOCOMOTION_LIBRARY": "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99",
+        "QUADRUPED_TEST_CORE": "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99",
+        "PORTABLE_BATCH_BASELINE_CORE": "5fafe9a27578e4fbd642d7dd83599ff221853b095ab628e54a9c4f1e09d5f977"
+      },
+      "designated_main": {
+        "owner": "sdk2-drive-rocking-v1",
+        "contract": "creature_rocking_drive_v1.json",
+        "sha256": "81844f7c6a47961c6c84f5d9c96eeba6e9c68e520522dc4f9a9f0f474e111e68",
+        "seed": 1061228,
+        "total": 128,
+        "route": 41,
+        "bodies": [
+          0,
+          1,
+          3,
+          6
+        ],
+        "arms": [
+          "push",
+          "counter",
+          "fore",
+          "hind"
+        ],
+        "signs": [
+          1,
+          -1
+        ],
+        "offsets": [
+          0,
+          120,
+          480
+        ],
+        "levels": [
+          24,
+          40,
+          55
+        ],
+        "prerequisite": "the first successful independent receipt attached to this exact completed main role"
+      },
+      "arms": [
+        "front",
+        "front_lag",
+        "rear",
+        "rear_lag"
+      ],
+      "seed": 1061228,
+      "automatic_adoption": false,
+      "model_trained": false,
+      "equivalence_authority": false,
+      "sources": [
+        {
+          "path": "sdk/discovery/creature_rocking_drive_v1.json",
+          "sha256": "81844f7c6a47961c6c84f5d9c96eeba6e9c68e520522dc4f9a9f0f474e111e68",
+          "byte_length": 453593
+        },
+        {
+          "path": "sdk/discovery/creature_rocking_drive_design_v1.json",
+          "sha256": "c0b55ae36311355d250d78db55190618aa5ef2448237e4194724f091646fe666",
+          "byte_length": 20649
+        },
+        {
+          "path": "sdk/discovery/creature_rocking_readback.py",
+          "sha256": "7531ff4f7c83dc39bc117c152fee64f75a6bc0b39b710638a69ab96e387d81a1",
+          "byte_length": 6940
+        },
+        {
+          "path": "sdk/discovery/creature_rocking_evidence.py",
+          "sha256": "2cc8cbefacd32e45d9163834081a720380f1847a5617f442d8412ff28afc6074",
+          "byte_length": 7352
+        },
+        {
+          "path": "sdk/discovery/creature_gather_evidence.py",
+          "sha256": "75a07a2fe0380bbd6505569d4841e72ff2868319b1d0f30db92b24a1e51c9853",
+          "byte_length": 12163
+        },
+        {
+          "path": "sdk/discovery/creature_point_native.py",
+          "sha256": "03b2439fc8f0047b20dc851c9253856d63694f3be234dd974d2d060fca839bc1",
+          "byte_length": 11009
+        },
+        {
+          "path": "sdk/discovery/actuation_recovery_mechanics.py",
+          "sha256": "1da330ed9e39fd249f8ee21fc9316e82b14fe7259d6c124099a76e6ece1b976e",
+          "byte_length": 10269
+        },
+        {
+          "path": "sdk/discovery/creature_contact_moment.py",
+          "sha256": "4ceccb99956670d3855bf0f5889aff2825f2d88e57ff273d3fbb87c37a161877",
+          "byte_length": 27635
+        },
+        {
+          "path": "sdk/discovery/check_creature_drive_delay.py",
+          "sha256": "2c3663ccd0f4464b3d66a41ce5abdcce110df0a39a991e9123d3890e4653f7a9",
+          "byte_length": 14621
+        },
+        {
+          "path": "sdk/discovery/creature_righting_sequence.py",
+          "sha256": "34866a12e3333f230f48a21d945942544360fa67cdd2fa661053384db76f4bc0",
+          "byte_length": 12311
+        },
+        {
+          "path": "sdk/discovery/creature_rocking_drive.py",
+          "sha256": "88faf6b90147daf24e8e0115d73c5778c689a1f78e43447150c34764b0ed8507",
+          "byte_length": 5188
+        },
+        {
+          "path": "sdk/discovery/creature_righting_geometry.py",
+          "sha256": "42d575c4cfe6a3e0c58a74adb8b9828b2cd21a1793ae16fdef1ec074ba9f816d",
+          "byte_length": 19057
+        },
+        {
+          "path": "sdk/discovery/creature_compressed_gather.py",
+          "sha256": "3d7a701c44f20e0cc52df875ba5ada46d7374d0592aba3ff5826571115225a63",
+          "byte_length": 4923
+        },
+        {
+          "path": "sdk/discovery/creature_control_points.py",
+          "sha256": "f5748e8a7f3ca3ee783a618643f5860bbce5fc18b5bea4348de746bafdaa860a",
+          "byte_length": 18046
+        },
+        {
+          "path": "sdk/discovery/creature_inverted_gather.py",
+          "sha256": "bb27bf66f2145ae98b177b576540f2248a7d1a55c49e790e77d9cb9d27c4a2a4",
+          "byte_length": 5561
+        },
+        {
+          "path": "sdk/discovery/creature_point_history.py",
+          "sha256": "4fdfd479d1778e0cf11a989775d0c6f67f1fcda6a1070a62beba2e0b31c5b313",
+          "byte_length": 23989
+        },
+        {
+          "path": "sdk/discovery/creature_response_search.py",
+          "sha256": "7648a75bd3182aa39fbf3e26804cc41fdfd0e7c78c939bb5eab3c1c177c9ff43",
+          "byte_length": 39430
+        },
+        {
+          "path": "sdk/discovery/creature_restoring_search.py",
+          "sha256": "ec78d7b59155ab9a75a284fd9badf8fe246f17c7468d3154f47d074782c3084f",
+          "byte_length": 17911
+        },
+        {
+          "path": "sdk/discovery/creature_righting.py",
+          "sha256": "cbf8b399eb34f763968ca44c36718d300907e9a4121fecb3c3cd30f5b6663467",
+          "byte_length": 34538
+        },
+        {
+          "path": "sdk/discovery/creature_batch.py",
+          "sha256": "be2e002b67960beeadffcfeb28e43511df8a619094dc7ab496a24c88d53c9fc5",
+          "byte_length": 17795
+        },
+        {
+          "path": "sdk/discovery/run_contact_sequence_native_v2.py",
+          "sha256": "d7ea038ebf5031cfbe107b78d856f9ff8903dde73be2c074f23625c0e1cd0ad6",
+          "byte_length": 12151
+        }
+      ],
+      "modules_bytes": [
+        {
+          "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/numpy/__init__.py",
+          "sha256": "65d5e777b6d662ba19cb80800bef3eb999eda7aee51eea62c308feabf679dba4",
+          "byte_length": 27550
+        },
+        {
+          "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/numpy/_core/_multiarray_umath.cp311-win_amd64.pyd",
+          "sha256": "4fb4c5d62a6bd766eea716350eaf5396580e33cf7dc159e305488d1b7d72dad2",
+          "byte_length": 3703296
+        },
+        {
+          "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/__init__.py",
+          "sha256": "131342cd035fa2022b8ea46e1380aaa80641ee1d983d65c427a694517c3c6790",
+          "byte_length": 8067
+        },
+        {
+          "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/_functions.cp311-win_amd64.pyd",
+          "sha256": "558529970ab8da0f96a85e80f7c396331ed80f04ed9592e77431202ab621d3a2",
+          "byte_length": 1129472
+        },
+        {
+          "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/_specs.cp311-win_amd64.pyd",
+          "sha256": "75eced76d82f0f76c958c8208630b10d4a8ce9245bc66cffdcaed0b2930cf971",
+          "byte_length": 5107712
+        },
+        {
+          "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/_structs.cp311-win_amd64.pyd",
+          "sha256": "bb5cf4133c28c887c587d53ac2a627251a22beab818a4e849784d221eee6da72",
+          "byte_length": 5912576
+        },
+        {
+          "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/mujoco.dll",
+          "sha256": "5144ebd4c805290c8be5a25702ab83ebc137bea67cf4a767164b38fc8c69b2dc",
+          "byte_length": 5256704
+        }
+      ],
+      "programs": {
+        "controls": "a6c525ccf5a867ec6c2faf29b7c5a71bfedcbfc6ffa1bc43e887151c15b15b4b",
+        "read": "5d03f4f84e8e506c351fab2316a8f8152e4b42e637120d5a51eb21e736063329",
+        "verify": "c76b46c768d0e5ff98845b5d3775a498c131a80b33bd9733362c82cd94085e72"
+      },
+      "world_build_count": 0,
+      "solver_steps": 0,
+      "training_data_authority": false,
+      "physical_acceptance_authority": false,
+      "release_authority": false,
+      "challenge_execution_authority": false,
+      "source": "a1a8929f04eb05448821a3259d015ad67c2b4494",
+      "component": "22ce066b9e16a0472787ebeb5545c2a01263715e21772b3a3a03aa1a93c50ab5"
+    }
+  ],
+  "retained": [
+    {
+      "archive_relative_path": "sdk2-axial-command-v1-declaration-verification-8166e481515d430b83bcc951b798a3a7",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "33d8337786273a148ef22d120c807ae9aead3a99910421019108edf2e8e1e4ec",
+        "byte_length": 2083
+      },
+      "ok": true,
+      "exit_code": 0,
+      "input_count": 8,
+      "retained_files": 4,
+      "wall_s": 1.4160540000011679,
+      "invocation": {
+        "byte_length": 15514,
+        "path": "invocation.json",
+        "sha256": "e8fb533b891c4407e90f59c3d053579d035f92e7730e45988847ed6be76a8474"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "byte_length": 11602,
+        "path": "stdout.log",
+        "sha256": "822f15b383219db695909f5f91823d9f0da2313e5a2545c3f350b56393c29cc5"
+      },
+      "source_commit": "a1a8929f04eb05448821a3259d015ad67c2b4494"
+    },
+    {
+      "archive_relative_path": "sdk2-axial-command-controls-v1-verification-e157b180dbb44632b48aab7396a2932a",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "e6af16d8b3b96c464a628f3ed1addab4d660eae85e9c77f323ae260de84bd3ff",
+        "byte_length": 2236
+      },
+      "ok": true,
+      "exit_code": 0,
+      "input_count": 9,
+      "retained_files": 4,
+      "wall_s": 2.0347077999904286,
+      "invocation": {
+        "byte_length": 15959,
+        "path": "invocation.json",
+        "sha256": "8281d36b4da8408e44cb1e236b7c0a2935ef6a1e34e61830bf31922b1b7303e5"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "byte_length": 248,
+        "path": "stdout.log",
+        "sha256": "071a23e6f367b2fc26770d9995b175577c1ff147453019bb324c83deb774e248"
+      },
+      "source_commit": "a1a8929f04eb05448821a3259d015ad67c2b4494"
+    },
+    {
+      "archive_relative_path": "sdk2-axial-command-read-v1-verification-1dc68cdb08b34392ab5befb6cae54aa0",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "345edd6fce39f416fa6856ec3b9476de16493ca75efacceb54248b5f16779b98",
+        "byte_length": 2390
+      },
+      "ok": false,
+      "exit_code": 1,
+      "input_count": 10,
+      "retained_files": 4,
+      "wall_s": 3.5087105999991763,
+      "invocation": {
+        "byte_length": 13746,
+        "path": "invocation.json",
+        "sha256": "e7bff699664d85d3482885307172c27a02e0d2b2ec75b6adebb507f0ab808ad3"
+      },
+      "stderr": {
+        "byte_length": 1766,
+        "path": "stderr.log",
+        "sha256": "441914406ae640bb40b0d92e7d4143ff231a9d1a296c2c8bfb5c616380ca7952"
+      },
+      "stdout": {
+        "byte_length": 0,
+        "path": "stdout.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "source_commit": "a1a8929f04eb05448821a3259d015ad67c2b4494",
+      "disposition": "The production profile parser refused adjacent identical poses. No completed comparison."
+    },
+    {
+      "archive_relative_path": "sdk2-axial-command-v1-refusal-verification-d59e7f5f67ca4c1589be95520d43663e",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "a0ba402f7fa947924c2bb440ac81cdd3c31ee3e9dcdb1023d6a91d82fc0f70b4",
+        "byte_length": 1434
+      },
+      "ok": true,
+      "exit_code": 0,
+      "input_count": 3,
+      "retained_files": 4,
+      "wall_s": 1.2728924000111874,
+      "invocation": {
+        "byte_length": 4994,
+        "path": "invocation.json",
+        "sha256": "0535007b2bc8c60e3feeef41305ef0d43fa8008f0ca9c9938239e98a70d69ba8"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "byte_length": 765,
+        "path": "stdout.log",
+        "sha256": "ad8bcda777b4806ebdcb38e5c6810a773f4c8e8f87a1b3a6e1748ff2250e75b4"
+      },
+      "source_commit": "a1a8929f04eb05448821a3259d015ad67c2b4494"
+    },
+    {
+      "archive_relative_path": "sdk2-axial-command-v2-declaration-verification-c504aee11c454405b32bbddbc8ee9a47",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "3d8e8474876ba4008aeb89ee2b393aa52e2a6a8410b04c3942807ddc4b2376dc",
+        "byte_length": 2234
+      },
+      "ok": true,
+      "exit_code": 0,
+      "input_count": 9,
+      "retained_files": 4,
+      "wall_s": 1.3639366999850608,
+      "invocation": {
+        "byte_length": 16588,
+        "path": "invocation.json",
+        "sha256": "9bc43649ec2bbc06a020f94bbf3543e6f0af6d426a01000f5f0c433a5214b5ac"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "byte_length": 12473,
+        "path": "stdout.log",
+        "sha256": "216a87b982512ecacd4f98fa8d8e82d32c738587a62d8422cb25fdab7e885e59"
+      },
+      "source_commit": "a1a8929f04eb05448821a3259d015ad67c2b4494"
+    },
+    {
+      "archive_relative_path": "sdk2-axial-command-controls-v2-verification-864210b3e3cd46e699a100f171871296",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "aad090f6c7a3340c452f43922b405e6374625aac95df7f11ad16ac189c6b66b4",
+        "byte_length": 2386
+      },
+      "ok": true,
+      "exit_code": 0,
+      "input_count": 10,
+      "retained_files": 4,
+      "wall_s": 2.108668399974704,
+      "invocation": {
+        "byte_length": 17405,
+        "path": "invocation.json",
+        "sha256": "11d7c53c7b482a2ecc78f9943ccb10d865481c6c06a9630be182e429c790cb4a"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "byte_length": 248,
+        "path": "stdout.log",
+        "sha256": "7ca23ac52492031f2365f74683bc9c0cb5258d17a755a7634a2542b5a2f1ce33"
+      },
+      "source_commit": "a1a8929f04eb05448821a3259d015ad67c2b4494"
+    },
+    {
+      "archive_relative_path": "sdk2-axial-command-read-v2-verification-9c8c2e6c09f2464f810e8949f96b997f",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "31386168fb23533d3fbb4837a7fd11932450a639272e0b3462157e312a4e2ad9",
+        "byte_length": 2543
+      },
+      "ok": true,
+      "exit_code": 0,
+      "input_count": 11,
+      "retained_files": 4,
+      "wall_s": 54.299506899988046,
+      "invocation": {
+        "byte_length": 14720,
+        "path": "invocation.json",
+        "sha256": "75c339845106754279f7f1db2b8d560d734b4b14840cc2b34b1d0ff4c0dc8e3a"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "byte_length": 1469832,
+        "path": "stdout.log",
+        "sha256": "f0f35494411c371ca6304b2b990ed9051b88368645ddc183d87a00f25c0fdad2"
+      },
+      "source_commit": "a1a8929f04eb05448821a3259d015ad67c2b4494"
+    },
+    {
+      "archive_relative_path": "sdk2-axial-command-verify-v2-verification-c8b7a358d1394cfe8f1c6850b0cba7ef",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "9beb988a99f0d8b50d6b4d7a83248ae14eaf015bf2c961d6770d44949a6271c5",
+        "byte_length": 2690
+      },
+      "ok": true,
+      "exit_code": 0,
+      "input_count": 12,
+      "retained_files": 4,
+      "wall_s": 53.59002230002079,
+      "invocation": {
+        "byte_length": 15629,
+        "path": "invocation.json",
+        "sha256": "66fca81d51777ca00d3013720859e2f2f63930ac6b937477dfa27f2e8557e42f"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "byte_length": 1470006,
+        "path": "stdout.log",
+        "sha256": "79d90b15b15fd44f63a612d9e955ec1afe291084ed06dfecf3e1701a42ee6124"
+      },
+      "source_commit": "a1a8929f04eb05448821a3259d015ad67c2b4494"
+    }
+  ],
+  "status": "all_four_strokes_delivered_on_recorded_inputs",
+  "summary": {
+    "checks": {
+      "total": 136,
+      "refusals": 62
+    },
+    "earlier": {
+      "profiles": 8,
+      "refused": 4,
+      "status": "incomplete",
+      "cause": "identical adjacent targets on both simultaneous arms",
+      "next_order": "unstarted"
+    },
+    "calls": 7480,
+    "decision": {
+      "counts": {
+        "counter": {
+          "reference": 10
+        },
+        "front": {
+          "delivered": 10
+        },
+        "front_lag": {
+          "delivered": 10
+        },
+        "rear": {
+          "delivered": 10
+        },
+        "rear_lag": {
+          "delivered": 10
+        }
+      },
+      "proceed": true
+    },
+    "effects": {
+      "0.-1.front": {
+        "solve": 721,
+        "direction": [
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "0.-1.front_lag": {
+        "solve": 721,
+        "direction": [
+          1,
+          1,
+          0,
+          -1,
+          0,
+          -1,
+          1,
+          1
+        ]
+      },
+      "0.-1.rear": {
+        "solve": 721,
+        "direction": [
+          0,
+          0,
+          -1,
+          -1,
+          -1,
+          -1,
+          0,
+          0
+        ]
+      },
+      "0.-1.rear_lag": {
+        "solve": 721,
+        "direction": [
+          0,
+          1,
+          -1,
+          -1,
+          -1,
+          -1,
+          0,
+          1
+        ]
+      },
+      "0.1.front": {
+        "solve": 721,
+        "direction": [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ]
+      },
+      "0.1.front_lag": {
+        "solve": 721,
+        "direction": [
+          0,
+          -1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          -1
+        ]
+      },
+      "0.1.rear": {
+        "solve": 721,
+        "direction": [
+          -1,
+          -1,
+          0,
+          0,
+          0,
+          0,
+          -1,
+          -1
+        ]
+      },
+      "0.1.rear_lag": {
+        "solve": 721,
+        "direction": [
+          -1,
+          -1,
+          0,
+          1,
+          0,
+          1,
+          -1,
+          -1
+        ]
+      },
+      "1.-1.front": {
+        "solve": 721,
+        "direction": [
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "1.-1.front_lag": {
+        "solve": 721,
+        "direction": [
+          1,
+          1,
+          0,
+          -1,
+          0,
+          -1,
+          1,
+          1
+        ]
+      },
+      "1.-1.rear": {
+        "solve": 721,
+        "direction": [
+          0,
+          0,
+          -1,
+          -1,
+          -1,
+          -1,
+          0,
+          0
+        ]
+      },
+      "1.-1.rear_lag": {
+        "solve": 721,
+        "direction": [
+          0,
+          1,
+          -1,
+          -1,
+          -1,
+          -1,
+          0,
+          1
+        ]
+      },
+      "1.1.front": {
+        "solve": 721,
+        "direction": [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ]
+      },
+      "1.1.front_lag": {
+        "solve": 721,
+        "direction": [
+          0,
+          -1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          -1
+        ]
+      },
+      "1.1.rear": {
+        "solve": 721,
+        "direction": [
+          -1,
+          -1,
+          0,
+          0,
+          0,
+          0,
+          -1,
+          -1
+        ]
+      },
+      "1.1.rear_lag": {
+        "solve": 721,
+        "direction": [
+          -1,
+          -1,
+          0,
+          1,
+          0,
+          1,
+          -1,
+          -1
+        ]
+      },
+      "2.-1.front": {
+        "solve": 721,
+        "direction": [
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "2.-1.front_lag": {
+        "solve": 721,
+        "direction": [
+          1,
+          1,
+          0,
+          -1,
+          0,
+          -1,
+          1,
+          1
+        ]
+      },
+      "2.-1.rear": {
+        "solve": 721,
+        "direction": [
+          0,
+          0,
+          -1,
+          -1,
+          -1,
+          -1,
+          0,
+          0
+        ]
+      },
+      "2.-1.rear_lag": {
+        "solve": 721,
+        "direction": [
+          0,
+          1,
+          -1,
+          -1,
+          -1,
+          -1,
+          0,
+          1
+        ]
+      },
+      "2.1.front": {
+        "solve": 721,
+        "direction": [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ]
+      },
+      "2.1.front_lag": {
+        "solve": 721,
+        "direction": [
+          0,
+          -1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          -1
+        ]
+      },
+      "2.1.rear": {
+        "solve": 721,
+        "direction": [
+          -1,
+          -1,
+          0,
+          0,
+          0,
+          0,
+          -1,
+          -1
+        ]
+      },
+      "2.1.rear_lag": {
+        "solve": 721,
+        "direction": [
+          -1,
+          -1,
+          0,
+          1,
+          0,
+          1,
+          -1,
+          -1
+        ]
+      },
+      "3.-1.front": {
+        "solve": 721,
+        "direction": [
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "3.-1.front_lag": {
+        "solve": 721,
+        "direction": [
+          1,
+          1,
+          0,
+          -1,
+          0,
+          -1,
+          1,
+          1
+        ]
+      },
+      "3.-1.rear": {
+        "solve": 721,
+        "direction": [
+          0,
+          0,
+          -1,
+          -1,
+          -1,
+          -1,
+          0,
+          0
+        ]
+      },
+      "3.-1.rear_lag": {
+        "solve": 721,
+        "direction": [
+          0,
+          1,
+          -1,
+          -1,
+          -1,
+          -1,
+          0,
+          1
+        ]
+      },
+      "3.1.front": {
+        "solve": 721,
+        "direction": [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ]
+      },
+      "3.1.front_lag": {
+        "solve": 721,
+        "direction": [
+          0,
+          -1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          -1
+        ]
+      },
+      "3.1.rear": {
+        "solve": 721,
+        "direction": [
+          -1,
+          -1,
+          0,
+          0,
+          0,
+          0,
+          -1,
+          -1
+        ]
+      },
+      "3.1.rear_lag": {
+        "solve": 721,
+        "direction": [
+          -1,
+          -1,
+          0,
+          1,
+          0,
+          1,
+          -1,
+          -1
+        ]
+      },
+      "6.-1.front": {
+        "solve": 721,
+        "direction": [
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "6.-1.front_lag": {
+        "solve": 721,
+        "direction": [
+          1,
+          1,
+          0,
+          -1,
+          0,
+          -1,
+          1,
+          1
+        ]
+      },
+      "6.-1.rear": {
+        "solve": 721,
+        "direction": [
+          0,
+          0,
+          -1,
+          -1,
+          -1,
+          -1,
+          0,
+          0
+        ]
+      },
+      "6.-1.rear_lag": {
+        "solve": 721,
+        "direction": [
+          0,
+          1,
+          -1,
+          -1,
+          -1,
+          -1,
+          0,
+          1
+        ]
+      },
+      "6.1.front": {
+        "solve": 721,
+        "direction": [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ]
+      },
+      "6.1.front_lag": {
+        "solve": 721,
+        "direction": [
+          0,
+          -1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          -1
+        ]
+      },
+      "6.1.rear": {
+        "solve": 721,
+        "direction": [
+          -1,
+          -1,
+          0,
+          0,
+          0,
+          0,
+          -1,
+          -1
+        ]
+      },
+      "6.1.rear_lag": {
+        "solve": 721,
+        "direction": [
+          -1,
+          -1,
+          0,
+          1,
+          0,
+          1,
+          -1,
+          -1
+        ]
+      }
+    }
+  },
+  "interpretation": "The first proposal duplicated adjacent poses in four simultaneous profiles. The production parser refused them. A fresh declaration uses one 132 decision phase for the simultaneous motion and separate 24 and 108 decision phases for the delays. Both readings of 7480 calls found ten identical references and 40 first changes at solve 721, without a preceding signed zero.",
+  "next_gate": "Bind each motor direction and the solve of first change to the physical trial. Verify delayed versus simultaneous knees directly on fresh states."
+}

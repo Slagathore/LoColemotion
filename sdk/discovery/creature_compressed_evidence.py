@@ -56,10 +56,11 @@ def stroke(edge, onset, sign):
             and first.get("signed_zero", 2401) > t and edge["changed"] == expected)
 
 
-def collect(roles, sign, arms, comparisons, visit=None):
+def collect(roles, sign, arms, comparisons, visit=None, *, switch=None, planned=601):
     """Stream one matched group, preserving every difference before scoring."""
     controls = {a: prior.sequence(roles[a]) for a in arms}
-    times = {a: prior.first_request(controls[a]) for a in arms}
+    times = {a: (prior.first_request(controls[a]) if switch is None else switch(a, controls[a]))
+             for a in arms}
     trace = {a: [] for a in arms}
     impulses = {a: [] for a in arms}
     edges = []
@@ -98,7 +99,7 @@ def collect(roles, sign, arms, comparisons, visit=None):
                     first["signed_zero"] = i
             before = {name: row["ctrl"] for name, row in frame.items()}
     require(all(len(z) == 2400 for z in trace.values()), "Incomplete supporting stroke")
-    records = {k: dict(planned=periods(trace[k], impulses[k], 601, sign),
+    records = {k: dict(planned=periods(trace[k], impulses[k], planned, sign),
                        observed=periods(trace[k], impulses[k], times[k], sign)) for k in arms}
     return controls, times, edges, records
 

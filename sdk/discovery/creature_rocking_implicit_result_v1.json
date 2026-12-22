@@ -1,0 +1,426 @@
+{
+  "schema_version": "locolemotion_creature_rocking_implicit_result_v1",
+  "date": "2026-12-22",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "mujoco_cpu",
+    "authority_mode": "archive_only",
+    "question_class": "development"
+  },
+  "source_commit": "a1a8929f04eb05448821a3259d015ad67c2b4494",
+  "component": {
+    "path": "sdk/discovery/creature_comparison_component_v17.json",
+    "sha256": "22ce066b9e16a0472787ebeb5545c2a01263715e21772b3a3a03aa1a93c50ab5",
+    "byte_length": 461222
+  },
+  "retained_in": "SporeSpore_Evidence",
+  "step": "refine",
+  "question": "Does accounting for the velocity-servo term in the actual discrete update close the earlier gap on all counter starts? Where in those same commands does measured braking occur?",
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "training_data_authority": false,
+  "physical_acceptance_authority": false,
+  "release_authority": false,
+  "challenge_execution_authority": false,
+  "automatic_adoption": false,
+  "model_trained": false,
+  "equivalence_authority": false,
+  "all_attempts_retained": true,
+  "design": {
+    "schema_version": "locolemotion_rocking_implicit_design_v1",
+    "ledger_scope": {
+      "subsystem": "discovery",
+      "engine_scope": "mujoco_cpu",
+      "authority_mode": "archive_only",
+      "question_class": "development"
+    },
+    "step": "refine",
+    "why": "With the measured counter stroke, endpoint joint work, midpoint constraint work and terminal mechanical change left 0.396 to 0.409 joules unassigned. None of its eight cases closed. MuJoCo 3.11.0 implicitfast updates velocity with a modified mass matrix. Isolate the unsaturated velocity-servo term. Leave the failed uncorrected reconstruction in force.",
+    "sources_reviewed": [
+      [
+        "MuJoCo 3.11.0 velocity update",
+        "https://github.com/google-deepmind/mujoco/blob/3.11.0/src/engine/engine_forward.c#L1430-L1503"
+      ],
+      [
+        "Actuator clipping and velocity derivatives",
+        "https://github.com/google-deepmind/mujoco/blob/3.11.0/src/engine/engine_derivative.c#L1878-L1966"
+      ],
+      [
+        "Implicit integration",
+        "https://mujoco.readthedocs.io/en/3.11.0/computation/index.html#numerical-integration"
+      ]
+    ],
+    "license_review": "Public engine source and documentation reviewed for numerical interpretation. MuJoCo engine Apache 2.0. No imported implementation or changes to SDK licensing.",
+    "question": "Does accounting for the velocity-servo term in the actual discrete update close the earlier gap on all counter starts? Where in those same commands does measured braking occur?",
+    "comparison": "The unchanged midpoint accounting is the control. Add only the correction implied by the velocity derivative at unit gear for non-saturated velocity servos. Do not give a clipped force a derivative. Report, without using it for the decision, the expression with every velocity derivative as a check on clipping. Retain the 24 secondary cases.",
+    "evaluator": "Let h be 1/600 second and k the XML velocity gain. For a force strictly between the two bounds, add h k times (old velocity squared minus new velocity squared) / 2. At or beyond a bound add zero. Compare against the original residual in every arm. One reader uses the signed square difference and XML channels, the other uses the velocity increment against mean velocity and declared actuator limits. Recompute actual force from target and initial speed, verify the original signed and split drive work, count clipped samples and test the all-joint telescoping identity. Split original absolute negative work by target opposite to velocity at interval start, exactly zero target, or other. Also split by hips and knees and keep the original six bands.",
+    "rule": "Keep the previous residual bound, max(0.01 J, 5 percent of gross positive work), on each individual role. Call this explanation useful only if every primary case closes and improves its absolute residual. Otherwise retain the remaining discrepancy and investigate the time or force convention. On closure, if braking exceeded half the gross in every primary case and one target class holds more than half of braking in each, choose that class for intervention. Opposing commands favor a stroke without that reversal. A zero target favors unloading earlier. Other favors coordinating the slowing joints. If mixed, separate the motion axes and consider a different support strategy. No authority change.",
+    "split": "No selection, holdouts or pooling. Use the two signs and four exposed CPU bodies, the exact original controls and +120 to +479 window for every arm. No physical run.",
+    "controls": "Exercise exact force ties and interior speeds, acceleration, slowing, cancellation, pure reversal, zero target, split signs, mixed ties and no improvement. Oppose a constant-gain estimate to the clipped derivative. Reject invalid versions, gains, gear, passive damping, exposures, bounds, timing, vectors, commands, actuator values, work and parent mismatch.",
+    "budget": "One synthetic job and two archive passes, at most 900 seconds each. Check all 76800 samples and 15360 commands in 32 roles. Per pass 11520 drive solves, 92160 motor intervals in 192 fixed bands, no model compilation or solver.",
+    "stop": "Stop on incomplete or disputed raw data, sources, controls, archive binding, timing, clip identity or arithmetic. Preserve all disagreements. An unresolved residual stays an outcome.",
+    "limits": "Finite analysis on the archived CPU integrator and discrete force law. The correction is a numerical work term. It need not be recoverable energy. Keep the prior endpoint metrics and all physical results. No extra actuation, time step, selection, training or generalization.",
+    "parents": [
+      [
+        "sdk2-rocking-coast-question-v1-declaration-verification-ce873a18ea60438dac1d7c44213083c8",
+        "0cbda33746a11f5d6c6275a423926dd962afe8ce4abe1873eb36ded1b9e1dbe1"
+      ],
+      [
+        "sdk2-rocking-coast-v1-declaration-verification-b74f7c89bd0d431b87966eac436f6b50",
+        "818a845a71195a6832134cd2a14b262fd7c0cabd3b34886fb481ec8f5215924c"
+      ],
+      [
+        "sdk2-rocking-coast-controls-v1-verification-f1b13e23e50c47679f7b37845795fafa",
+        "26e0f934647edffa183c71059ea299001e107f9a3f44bf219d6682b4d4de6a49"
+      ],
+      [
+        "sdk2-rocking-coast-read-v1-verification-1f3d59f01a5749ccaff6659ba0916886",
+        "f477be16f64b39fdb61ba34affae5a91ea8a70dfb58b866501a13e2191728dc5"
+      ],
+      [
+        "sdk2-rocking-coast-verify-v1-verification-634dacb7fe4645f2ad2d60218f0b0ace",
+        "fcd5e2897d651932933b6a11d79053b67fad49f52a16c148228c39e9124ae563"
+      ],
+      [
+        "sdk2-rocking-work-v1-declaration-verification-8b1b33f164f94364878b6f4ffc15a0d6",
+        "210913330aaed23e56f842516483f687874fd8aef9fb6ac263d9829c3af1fab0"
+      ],
+      [
+        "sdk2-rocking-work-controls-v1-verification-40743cc70d44434eaffc4dbd4742b449",
+        "06e5c33f0fccbc43677339e669af199a8e99e4ba6dbc1fd329600ae949ead071"
+      ],
+      [
+        "sdk2-rocking-work-read-v1-verification-4cb45e41fc03423cb256637193b954d0",
+        "f064f9917dc2609ad1ed2ea811d050775457f88f3a395c27ac5c99c3dac1e31b"
+      ],
+      [
+        "sdk2-rocking-work-verify-v1-verification-5cfa2615f86e45d3b0b945a3f4416ece",
+        "9d286b08a7b5a03b744ed6d240d46999b9fc76da948ba7ccbc73adc9cde972db"
+      ],
+      [
+        "sdk2-rocking-power-v1-declaration-verification-1086010b7a3a40948a99c985f865a5b2",
+        "b3d56048c0b33150ad5c3064c625781ced644f919ba359e657db9946d0fe547c"
+      ],
+      [
+        "sdk2-rocking-power-controls-v1-verification-e4ebea15405d4f3bae84f7a78afb2434",
+        "32756f98615bafa4af6245d84159f9b26094a6ecc4509f20da7a73f6d4ce6242"
+      ],
+      [
+        "sdk2-rocking-power-read-v1-verification-750a47bd6c0e45718a35f0677ee5af98",
+        "2416f946333849cc144023baf1acec3541901d01472963b37f4ade40edb2a4c1"
+      ],
+      [
+        "sdk2-rocking-power-verify-v1-verification-4d88512ca95940e8be1efe3a8d89ab6c",
+        "e4d5dbce879355ad858e296b765b1a6091f037adadc6bc4fc15180fc7bb63cf2"
+      ],
+      [
+        "sdk2-drive-rocking-route-v1",
+        "9ecc628c75770dac9b9b3c28eb9e0ebe68dad16ad4f6f909f250f0051778ae6b"
+      ],
+      [
+        "sdk2-drive-rocking-route-v1-verification-fe044cf542c24a6bb2df6e94706eb3b5",
+        "e5a98eae10757c14e0d3cf8065eb7038a6fffa3bf66e4bf940ff1282804b4258"
+      ]
+    ],
+    "inputs": [
+      "creature_rocking_drive_v1.json",
+      "creature_rocking_drive_design_v1.json",
+      "creature_rocking_readback.py",
+      "creature_rocking_evidence.py",
+      "creature_gather_evidence.py",
+      "creature_point_native.py",
+      "actuation_recovery_mechanics.py",
+      "creature_contact_moment.py",
+      "check_creature_drive_delay.py",
+      "creature_righting_sequence.py"
+    ],
+    "images": {
+      "exe": "21bb438c0d4a6f1f164b9a646f6ee000340185e5871180aec06db8d3f07c0082",
+      "SPORESPORE_LOCOMOTION_LIBRARY": "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99",
+      "QUADRUPED_TEST_CORE": "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99",
+      "PORTABLE_BATCH_BASELINE_CORE": "5fafe9a27578e4fbd642d7dd83599ff221853b095ab628e54a9c4f1e09d5f977"
+    },
+    "designated_main": {
+      "owner": "sdk2-drive-rocking-v1",
+      "contract": "creature_rocking_drive_v1.json",
+      "sha256": "81844f7c6a47961c6c84f5d9c96eeba6e9c68e520522dc4f9a9f0f474e111e68",
+      "seed": 1061228,
+      "total": 128,
+      "route": 41,
+      "bodies": [
+        0,
+        1,
+        3,
+        6
+      ],
+      "arms": [
+        "push",
+        "counter",
+        "fore",
+        "hind"
+      ],
+      "signs": [
+        1,
+        -1
+      ],
+      "offsets": [
+        0,
+        120,
+        480
+      ],
+      "levels": [
+        24,
+        40,
+        55
+      ],
+      "prerequisite": "the first successful independent receipt attached to this exact completed main role"
+    },
+    "automatic_adoption": false,
+    "model_trained": false,
+    "equivalence_authority": false,
+    "sources": [
+      {
+        "path": "sdk/discovery/creature_rocking_drive_v1.json",
+        "sha256": "81844f7c6a47961c6c84f5d9c96eeba6e9c68e520522dc4f9a9f0f474e111e68",
+        "byte_length": 453593
+      },
+      {
+        "path": "sdk/discovery/creature_rocking_drive_design_v1.json",
+        "sha256": "c0b55ae36311355d250d78db55190618aa5ef2448237e4194724f091646fe666",
+        "byte_length": 20649
+      },
+      {
+        "path": "sdk/discovery/creature_rocking_readback.py",
+        "sha256": "7531ff4f7c83dc39bc117c152fee64f75a6bc0b39b710638a69ab96e387d81a1",
+        "byte_length": 6940
+      },
+      {
+        "path": "sdk/discovery/creature_rocking_evidence.py",
+        "sha256": "2cc8cbefacd32e45d9163834081a720380f1847a5617f442d8412ff28afc6074",
+        "byte_length": 7352
+      },
+      {
+        "path": "sdk/discovery/creature_gather_evidence.py",
+        "sha256": "75a07a2fe0380bbd6505569d4841e72ff2868319b1d0f30db92b24a1e51c9853",
+        "byte_length": 12163
+      },
+      {
+        "path": "sdk/discovery/creature_point_native.py",
+        "sha256": "03b2439fc8f0047b20dc851c9253856d63694f3be234dd974d2d060fca839bc1",
+        "byte_length": 11009
+      },
+      {
+        "path": "sdk/discovery/actuation_recovery_mechanics.py",
+        "sha256": "1da330ed9e39fd249f8ee21fc9316e82b14fe7259d6c124099a76e6ece1b976e",
+        "byte_length": 10269
+      },
+      {
+        "path": "sdk/discovery/creature_contact_moment.py",
+        "sha256": "4ceccb99956670d3855bf0f5889aff2825f2d88e57ff273d3fbb87c37a161877",
+        "byte_length": 27635
+      },
+      {
+        "path": "sdk/discovery/check_creature_drive_delay.py",
+        "sha256": "2c3663ccd0f4464b3d66a41ce5abdcce110df0a39a991e9123d3890e4653f7a9",
+        "byte_length": 14621
+      },
+      {
+        "path": "sdk/discovery/creature_righting_sequence.py",
+        "sha256": "34866a12e3333f230f48a21d945942544360fa67cdd2fa661053384db76f4bc0",
+        "byte_length": 12311
+      }
+    ],
+    "modules_bytes": [
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/numpy/__init__.py",
+        "sha256": "65d5e777b6d662ba19cb80800bef3eb999eda7aee51eea62c308feabf679dba4",
+        "byte_length": 27550
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/numpy/_core/_multiarray_umath.cp311-win_amd64.pyd",
+        "sha256": "4fb4c5d62a6bd766eea716350eaf5396580e33cf7dc159e305488d1b7d72dad2",
+        "byte_length": 3703296
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/__init__.py",
+        "sha256": "131342cd035fa2022b8ea46e1380aaa80641ee1d983d65c427a694517c3c6790",
+        "byte_length": 8067
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/_functions.cp311-win_amd64.pyd",
+        "sha256": "558529970ab8da0f96a85e80f7c396331ed80f04ed9592e77431202ab621d3a2",
+        "byte_length": 1129472
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/_specs.cp311-win_amd64.pyd",
+        "sha256": "75eced76d82f0f76c958c8208630b10d4a8ce9245bc66cffdcaed0b2930cf971",
+        "byte_length": 5107712
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/_structs.cp311-win_amd64.pyd",
+        "sha256": "bb5cf4133c28c887c587d53ac2a627251a22beab818a4e849784d221eee6da72",
+        "byte_length": 5912576
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/mujoco.dll",
+        "sha256": "5144ebd4c805290c8be5a25702ab83ebc137bea67cf4a767164b38fc8c69b2dc",
+        "byte_length": 5256704
+      }
+    ],
+    "programs": {
+      "controls": "b53e39f83d3f6624b2e4b4291a6bf49627571fff2a66cb82a72d20064412a3a0",
+      "read": "2cec9b409318c1d5d66678d9f24bdbf685f0c055830acaa436effc7f23b09a4e",
+      "verify": "02e305f066694b9b817183c4a22ba535be85224f57793a88197423a5ddb01ae0"
+    },
+    "world_build_count": 0,
+    "solver_steps": 0,
+    "training_data_authority": false,
+    "physical_acceptance_authority": false,
+    "release_authority": false,
+    "challenge_execution_authority": false,
+    "source": "a1a8929f04eb05448821a3259d015ad67c2b4494",
+    "component": "22ce066b9e16a0472787ebeb5545c2a01263715e21772b3a3a03aa1a93c50ab5"
+  },
+  "retained": [
+    {
+      "archive_relative_path": "sdk2-rocking-implicit-v1-declaration-verification-0577a083304248ca952b894267e74df9",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "65933a012d59db578ef38e7f89f0636bd2a79205e1394b207649f333dd0c2f36",
+        "byte_length": 3209
+      },
+      "ok": true,
+      "exit_code": 0,
+      "input_count": 15,
+      "retained_files": 4,
+      "wall_s": 1.3876418999861926,
+      "invocation": {
+        "byte_length": 16286,
+        "path": "invocation.json",
+        "sha256": "a1a97f4e191c30e525369692d8659acde9faea0c7da393f533535eeab3a8b132"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "byte_length": 11456,
+        "path": "stdout.log",
+        "sha256": "36915e0da668e9414c6988041121448d62178dcf018ea4cc66892fda903aa669"
+      },
+      "source_commit": "a1a8929f04eb05448821a3259d015ad67c2b4494"
+    },
+    {
+      "archive_relative_path": "sdk2-rocking-implicit-controls-v1-verification-7ea2fbfd0eb34ec9b297cfae9a620281",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "0b03ced4b0a770c83c991a122eabc0d6e206f034e74ca24e22fb091b3e617f91",
+        "byte_length": 3365
+      },
+      "ok": true,
+      "exit_code": 0,
+      "input_count": 16,
+      "retained_files": 4,
+      "wall_s": 0.7910560000163969,
+      "invocation": {
+        "byte_length": 24393,
+        "path": "invocation.json",
+        "sha256": "978d56a79d77627bda503c4f4fe69dd808829014b234c3611bb43249d98daf99"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "byte_length": 247,
+        "path": "stdout.log",
+        "sha256": "002e2cab5ab670d047b97f9c9c1b2fe3a90eda2d21baef2dd9884b8f986936dc"
+      },
+      "source_commit": "a1a8929f04eb05448821a3259d015ad67c2b4494"
+    },
+    {
+      "archive_relative_path": "sdk2-rocking-implicit-read-v1-verification-d015176d8497498180113ef1cca4cb19",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "6563e6d5f9f6cb2ad148ec5456a92c43cd7c1e4536dc03fe72ab7e9c7bd5fac5",
+        "byte_length": 3762
+      },
+      "ok": true,
+      "exit_code": 0,
+      "input_count": 19,
+      "retained_files": 4,
+      "wall_s": 11.870382699999027,
+      "invocation": {
+        "byte_length": 22740,
+        "path": "invocation.json",
+        "sha256": "e12832a75241dead62837a672675963ea48acbdb940acf908c6a9bc760c5a04e"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "byte_length": 76349,
+        "path": "stdout.log",
+        "sha256": "d7040c88956d7907b3a24a1801ce3a290e5289580662ca54ced87e2deb61e56e"
+      },
+      "source_commit": "a1a8929f04eb05448821a3259d015ad67c2b4494"
+    },
+    {
+      "archive_relative_path": "sdk2-rocking-implicit-verify-v1-verification-1878471f06ca458ab7fe1c0de53894a2",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "03cad9a83680118c16f83df44b5dfab7d0cf7f7c88bcb941d84083fd0df63b3e",
+        "byte_length": 3913
+      },
+      "ok": true,
+      "exit_code": 0,
+      "input_count": 20,
+      "retained_files": 4,
+      "wall_s": 11.533595200016862,
+      "invocation": {
+        "byte_length": 23450,
+        "path": "invocation.json",
+        "sha256": "6544e3735d2b36cfc9e61b94464f16d97575117501660dfe49c85f416cca89db"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "byte_length": 76551,
+        "path": "stdout.log",
+        "sha256": "ee58a4953cfdc14b274809b9cdc2665a46e3c352041fd48825108dc7d2be1c4c"
+      },
+      "source_commit": "a1a8929f04eb05448821a3259d015ad67c2b4494"
+    }
+  ],
+  "status": "velocity_update_accounts_for_primary_residual",
+  "summary": {
+    "checks": {
+      "total": 117,
+      "refusals": 52
+    },
+    "starts": 32,
+    "observed": 76800,
+    "commands": 15360,
+    "selected": 11520,
+    "motors": 92160,
+    "bands": 192,
+    "report": {
+      "closed": 8,
+      "improved": 8,
+      "primary_brake": true,
+      "categories": {
+        "other": 8
+      },
+      "branch": "coordinate"
+    }
+  },
+  "interpretation": "With the measured unclamped servo derivative, the discrete velocity update accounted for approximately 0.399 to 0.413 joules on the eight counter strokes. The residual fell to about minus 0.0042 to minus 0.0037 joules. All eight closed under the original check. The negative work attributed to targets opposing motion was below 0.001 joule in each. This is accounting on CPU MuJoCo only.",
+  "next_gate": "Change the coordination after the common counter stroke. Inspect the geometry and actual delivered motor change before physical comparison."
+}

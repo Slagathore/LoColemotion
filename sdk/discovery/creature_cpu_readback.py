@@ -24,7 +24,7 @@ class Panel:
 
     @property
     def version(self):
-        return "v1" if self.selector in ("cpu_prepared_release", "cpu_stopping", "cpu_fold") else "v2"
+        return "v1" if self.selector in ("cpu_prepared_release", "cpu_stopping", "cpu_fold", "cpu_side") else "v2"
 
     @property
     def PLAN(self):
@@ -36,7 +36,10 @@ class Panel:
 
     def source_roles(self, route):
         require(type(route) is bool and digest(self.DESIGN) == self.expected)
-        if self is FOLD:
+        if self is SIDE:
+            from creature_cpu_side_readback import roles
+            rows = roles(route)
+        elif self is FOLD:
             from creature_cpu_fold_readback import roles
             rows = roles(route)
         elif self is TURN:
@@ -57,6 +60,9 @@ class Panel:
         return rebuild(folder, self, route, report)
 
 
+SIDE = Panel("cpu_side", "b4d15d6662935d815fe85b24500ec17aeedbe9ecede6d6c065715ee199a0861d", (16, 48), (74, 1440),
+             ("a532a345301da421f2a88ef9b2f8ea5f08377fb225dd1aeb6df610c848df440f",
+              "02f195bc791a91cc788bacd8cc1d4af37d5bed6cbfd14e1759ab66ff9f4c46a7"))
 FOLD = Panel("cpu_fold", "3524912871c2fc93b2cddaae9d777150decfdb912c7e830d95ab4c12aac1d335", (14, 60), (74, 1440),
              ("40f62481887a933a92676c83d1a5d6b7ae2818f884e2b2d84b7e0e913da3e1a6",
               "b350ef78da98309db7fba0f6b25bf6b3022ec449ddc8132cb31b39f200765ebd"))
@@ -133,9 +139,11 @@ def start(path, role):
         tree = RigidTree(c["compiled"]["morphology"]["morphology_spec"])
         a = role["sign"] * 1.45
         speed = role["sign"] * (-.25 if role["inward"] else .25)
-        rot = [math.sin(a/2), 0., 0., math.cos(a/2)]
         angles = [0.]*8
-        if role["trial"] == "fold":
+        if role["trial"] == "side":
+            from creature_cpu_side_readback import placed
+            a, angles = placed(role)
+        elif role["trial"] == "fold":
             from creature_cpu_fold_readback import columns
             angles = columns(role)
         elif role["trial"] == "prepared_release":
@@ -143,6 +151,7 @@ def start(path, role):
             angles[hip], angles[hip+4] = 1.44, -1.44
         else:
             require(role["trial"] in ("seek_duration", "stopping"))
+        rot = [math.sin(a/2), 0., 0., math.cos(a/2)]
         pose = tree.kinematics([0., 0., 0.], rot, angles)
         low = []
         for body, center, mat in zip(tree.bodies, pose["positions"], pose["rotations"], strict=True):

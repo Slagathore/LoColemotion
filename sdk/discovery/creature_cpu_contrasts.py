@@ -49,12 +49,15 @@ def delivered(first, end):
                 and all(first.get(key, end + 1) > t for key in ("prepared", "warm", "observation")))
 
 
-def compare(paths, n, *, prepared=False, stopping=False, fold=False):
+def compare(paths, n, *, prepared=False, stopping=False, fold=False, side=False):
     """Read each trace once per matched group, including duplicate and untreated roles."""
     shape = ((len(paths), n) in ((5, 74), (4, 1440)) if prepared
              else len(paths) in (5, 6, 7) and n in (106, 108, 288, 1440))
     require(type(stopping) is bool and not (prepared and stopping), "Mixed approach panels")
     require(type(fold) is bool and not (fold and (prepared or stopping)), "Mixed placement panel")
+    require(type(side) is bool and not (side and (prepared or stopping or fold)), "Mixed tilt comparison")
+    if side:
+        shape = (len(paths), n) in ((4, 74), (2, 1440))
     if fold:
         shape = (len(paths), n) in ((7, 74), (5, 1440))
     if stopping:
@@ -101,7 +104,14 @@ def order(rows, trial, route):
     require(len(rows) == trial.total(route)[0], "Missing comparison arm")
     groups = {}
     for record in rows:
-        if trial is trials.FOLD:
+        if trial is trials.SIDE:
+            tilt, slot = record["tilt"], record["placement"]
+            require(type(tilt) is type(slot) is int and slot in (0, 1) and tilt in (0, 1)
+                    and type(record["repeat"]) is bool and (route or not record["repeat"])
+                    and record["index"] == 3, "Changed side placement")
+            case = (record["body"], record["sign"], record["inward"], tilt)
+            k = slot + (2 if record["repeat"] else 0)
+        elif trial is trials.FOLD:
             case = (record["body"], record["sign"], record["inward"])
             k = record["placement"]
             require(type(k) is int and 0 <= k < 5 and record["index"] == 3
@@ -125,7 +135,8 @@ def order(rows, trial, route):
         bank = groups.setdefault(case, {})
         require(k not in bank, "Duplicate comparison role")
         bank[k] = record["declaration"]["cell_id"]
-    size = {trials.FOLD: 7 if route else 5, trials.STOP: 8 if route else 6, trials.SEEK: 6 if route else 5, trials.TURN: 5 if route else 4, trials.ARRIVAL: 7}[trial]
+    size = {trials.SIDE: 4 if route else 2, trials.FOLD: 7 if route else 5,
+             trials.STOP: 8 if route else 6, trials.SEEK: 6 if route else 5, trials.TURN: 5 if route else 4, trials.ARRIVAL: 7}[trial]
     require(all(set(row) == set(range(size)) for row in groups.values()), "Missing start or motor arm")
     return [(list(case), [items[i] for i in range(size)]) for case, items in groups.items()]
 
@@ -133,7 +144,7 @@ def order(rows, trial, route):
 def reduce_history(root, specs, trial, route):
     n = trial.steps[not route]
     return [dict(case=case, ids=keys, edges=compare([root / key for key in keys], n, prepared=trial is trials.TURN,
-                       stopping=trial is trials.STOP, fold=trial is trials.FOLD))
+                       stopping=trial is trials.STOP, fold=trial is trials.FOLD, side=trial is trials.SIDE))
             for case, keys in order(specs, trial, route)]
 
 

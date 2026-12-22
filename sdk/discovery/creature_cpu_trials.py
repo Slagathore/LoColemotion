@@ -37,7 +37,7 @@ class Trial:
 
     @property
     def version(self):
-        return "v1" if self.code in ("prepared_release", "stopping", "fold") else "v2"
+        return "v1" if self.code in ("prepared_release", "stopping", "fold", "side") else "v2"
 
     @property
     def DESIGN(self):
@@ -59,6 +59,11 @@ class Trial:
     def design(self):
         require(sha(self.DESIGN) == self.DESIGN_SHA, "Changed prospective trial")
         v = load(self.DESIGN)
+        if self is SIDE:
+            for item in v["antecedents"]:
+                path = ROOT / item["path"]
+                require(path.stat().st_size == item["byte_length"] and sha(path) == item["sha256"],
+                        "Side trial evidence changed")
         require(v["seed"] == self.seed and v["route_steps"] == self.steps[0]
                 and v["main_steps" if self is SEEK else "outer_steps"] == self.steps[1]
                 and v["world_build_count"] == v["solver_steps"] == 0
@@ -70,8 +75,9 @@ class Trial:
     def schedule(self, route):
         n, decisions, _ = self.total(route)
         self.design()
-        rows = list({SEEK: seek, ARRIVAL: arrival, TURN: prepared_rows, STOP: stopping_rows, FOLD: fold_rows}[self](route))
-        if self in (TURN, STOP, FOLD):
+        rows = list({SEEK: seek, ARRIVAL: arrival, TURN: prepared_rows, STOP: stopping_rows,
+                     FOLD: fold_rows, SIDE: side_rows}[self](route))
+        if self in (TURN, STOP, FOLD, SIDE):
             require(identity(rows) == self.design()["assignments"]["route" if route else "main"],
                     "CPU assignment drift")
         require(len(rows) == n == len({s["declaration"]["cell_id"] for s in rows})
@@ -99,7 +105,9 @@ STOP = Trial("stopping", "6ed8c40d1050b0785899bbb1ef46979ad622263d976aeb886403ee
              (0, 1, 2), ("cpu-stopping", "test_creature_cpu_stopping", 27))
 FOLD = Trial("fold", "3524912871c2fc93b2cddaae9d777150decfdb912c7e830d95ab4c12aac1d335", 1061921, (14, 60), (74, 1440),
              (0, 1, 2), ("cpu-fold", "test_creature_cpu_fold", 28))
-TRIALS = (SEEK, ARRIVAL, TURN, STOP, FOLD)
+SIDE = Trial("side", "b4d15d6662935d815fe85b24500ec17aeedbe9ecede6d6c065715ee199a0861d", 1062331, (16, 48), (74, 1440),
+             (0, 1, 2), ("cpu-side", "test_creature_cpu_side", 30))
+TRIALS = (SEEK, ARRIVAL, TURN, STOP, FOLD, SIDE)
 ATTEMPTS = {v.name(role): v for v in TRIALS for role in (True, False)}
 
 
@@ -182,9 +190,49 @@ def fold_angles(side, placement):
     require(type(side) is int and side in (1, -1) and type(placement) is int and 0 <= placement < 5,
             "Unknown initial fold")
     _, hip, knee = FOLD.design()["placements"][placement]
+    return placed_angles(side, hip, knee)
+
+
+def placed_angles(side, hip, knee):
     hip, knee = float(hip), float(knee)
     fore = [hip, knee, 0., 0.] if side < 0 else [0., 0., hip, knee]
     return fore + [-x if x else 0. for x in fore]
+
+
+def side_rows(route):
+    # Replicate the original angle before testing the side-lying panel.
+    template, plan = prepared.population(False), SIDE.design()
+    controller = template["profiles"][3]
+    require(controller["id"] == plan["profile"] == "brief_brake_then_spread"
+            and plan["rolls_rad"] == [1.45, math.pi/2]
+            and plan["placements"] == [["prepared", 1.44, 0], ["long_bent", 1.44, .36]],
+            "Changed side-lying comparison")
+    cases = [(1, 1, False), (1, -1, True)] if route else [
+        (b, s, inward) for b in SIDE.bodies for s in (1, -1) for inward in (True, False)
+    ]
+    for tilt in range(2):
+        for body, side, inward in cases:
+            for index in range(4 if route else 2):
+                key = f"cpu_side_{tilt}_{body}_{int(side < 0)}_{int(inward)}_{index}"
+                decl = dict(cell_id=key, profile=controller, descriptor=template["descriptors"][body],
+                            motor_effectiveness=[1]*8)
+                yield dict(trial=SIDE.code, tilt=tilt, body=body, index=3, arm=controller["id"],
+                           inward=inward, sign=side, declaration=decl, decisions=SIDE.steps[not route],
+                           placement=index % 2, repeat=index >= 2)
+
+
+def side_initial(c, spec):
+    side, tilt, slot = spec["sign"], spec["tilt"], spec["placement"]
+    require(type(tilt) is type(slot) is type(side) is int and side in (-1, 1)
+            and tilt in (0, 1) and slot in (0, 1) and type(spec["inward"]) is bool,
+            "Unknown tilt, rate or placement")
+    angle = side * (1.45, math.pi/2)[tilt]
+    _, hip, knee = SIDE.design()["placements"][slot]
+    pose = placed_angles(side, hip, knee)
+    height = .005 - prepared.righting.ground_clearance(c, angle, pose)
+    spin = side * (-.25 if spec["inward"] else .25)
+    return ([0., 0., height, math.cos(angle/2), math.sin(angle/2), 0., 0.] + pose,
+            [0., 0., 0., spin] + [0.]*10)
 
 
 def arrival(route):
@@ -209,6 +257,8 @@ def arrival(route):
 
 
 def initial(c, spec):
+    if spec["trial"] == SIDE.code:
+        return side_initial(c, spec)
     if spec["trial"] == ARRIVAL.code:
         return c["spec"]["initial_qpos"][:], [0., spec["velocity"]] + [0.] * 12
     if spec["trial"] in (TURN.code, FOLD.code):
@@ -229,14 +279,15 @@ def initial(c, spec):
 
 def controller(trial, core, spec):
     require(trial in TRIALS and spec["trial"] == trial.code, "Crossed CPU program")
-    kind = {SEEK: standing.Cell, ARRIVAL: walking.Cell, TURN: prepared.Cell, STOP: braking.Cell, FOLD: prepared.Cell}[trial]
+    kind = {SEEK: standing.Cell, ARRIVAL: walking.Cell, TURN: prepared.Cell, STOP: braking.Cell, FOLD: prepared.Cell,
+            SIDE: prepared.Cell}[trial]
     return kind(core, spec["declaration"], seed=trial.seed)
 
 
 def controls(trial, inherited):
     from creature_native import gates as native_gates
     c = (standing.declaration("route") if trial in (SEEK, STOP) else
-         prepared.declaration("route") if trial in (TURN, FOLD) else walking.declaration(True))
+         prepared.declaration("route") if trial in (TURN, FOLD, SIDE) else walking.declaration(True))
     tests = list(inherited)
     known = {m: count for _, m, count in tests}
     for name, module, count in native_gates(c):
@@ -248,8 +299,10 @@ def controls(trial, inherited):
     checks = tests + [CORE_CONTROLS, trial.controls, REPLAY_CONTROLS]
     if trial is STOP:
         checks.append(SEEK_CONTROLS)
-    if trial is FOLD:
+    if trial in (FOLD, SIDE):
         checks.append(TURN.controls)
+    if trial is SIDE:
+        checks.append(FOLD.controls)
     require(len({r[0] for r in checks}) == len({r[1] for r in checks}) == len(checks),
             "Duplicate comparison check")
     return checks
@@ -261,9 +314,9 @@ def plan_template(trial, gates):
                      sha256=trial.DESIGN_SHA, byte_length=trial.DESIGN.stat().st_size)
     return dict(schema_version="locolemotion_" + trial.selector + "_" + trial.version, ledger_scope=base["ledger_scope"],
                  id=trial.name(False), route=trial.name(True), worlds=trial.counts[1], route_worlds=trial.counts[0],
-                 reader_parts=4 if trial in (TURN, FOLD) else 2, serial_pilot_required=True, source_parent_commit=base["source"],
+                 reader_parts=4 if trial in (TURN, FOLD, SIDE) else 2, serial_pilot_required=True, source_parent_commit=base["source"],
                  design=reference, experiment=base, gates=[list(g) for g in gates], seed=trial.seed,
-                 bodies=list(trial.bodies), route_body=1 if trial is FOLD else trial.bodies[0], solver_hz=600, decision_hz=120,
+                 bodies=list(trial.bodies), route_body=1 if trial in (FOLD, SIDE) else trial.bodies[0], solver_hz=600, decision_hz=120,
                  steps=trial.steps[1], route_steps=trial.steps[0], substeps=5, maximum_bytes=2**28,
                  storage_min_gib=30, worker_wall_seconds=3600, reader_wall_seconds=3600,
                  qualification_authority=False, equivalence_authority=False, physical_acceptance_authority=False,
@@ -290,10 +343,12 @@ def bound_sources(study):
     if study is STOP:
         names.extend(["creature_seek_stopping.py", "creature_cpu_stopping_grade.py",
                       "creature_cpu_stopping_readback.py", "test_creature_cpu_seek_duration.py"])
-    if study is FOLD:
+    if study is SIDE:
+        names.extend(["creature_cpu_side_grade.py", "creature_cpu_side_readback.py", "test_creature_cpu_fold.py"])
+    if study in (FOLD, SIDE):
         names.extend(["creature_cpu_fold_grade.py", "creature_cpu_fold_readback.py",
                       "test_creature_cpu_prepared_release.py"])
-    if study in (TURN, FOLD):
+    if study in (TURN, FOLD, SIDE):
         names.extend([prepared.file(role) for role in prepared.ROLES] + [
             "creature_prepared_turn.py", "creature_prepared_turn_design_v1.json", "creature_turn_outcomes.py",
             "creature_prepared_cpu_grade.py", "creature_prepared_cpu_readback.py",

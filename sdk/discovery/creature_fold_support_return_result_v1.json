@@ -1,0 +1,922 @@
+{
+  "schema_version": "locolemotion_creature_fold_support_return_result_v1",
+  "date": "2026-12-22",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "mujoco_cpu",
+    "authority_mode": "archive_only",
+    "question_class": "development"
+  },
+  "source_commit": "a1a8929f04eb05448821a3259d015ad67c2b4494",
+  "component": {
+    "path": "sdk/discovery/creature_comparison_component_v17.json",
+    "sha256": "22ce066b9e16a0472787ebeb5545c2a01263715e21772b3a3a03aa1a93c50ab5",
+    "byte_length": 461222
+  },
+  "retained_in": "SporeSpore_Evidence",
+  "step": "refine",
+  "question": "After the release check at solve 720, do both signed outward misses on prepared body 1 remain without distal loading, regain it while the torso or upper limbs support them, or transfer support off the body? How does each case change with the other four placements?",
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "training_data_authority": false,
+  "physical_acceptance_authority": false,
+  "release_authority": false,
+  "challenge_execution_authority": false,
+  "automatic_adoption": false,
+  "model_trained": false,
+  "equivalence_authority": false,
+  "all_attempts_retained": true,
+  "design": {
+    "schema_version": "locolemotion_fold_support_return_design_v2",
+    "ledger_scope": {
+      "subsystem": "discovery",
+      "engine_scope": "mujoco_cpu",
+      "authority_mode": "archive_only",
+      "question_class": "development"
+    },
+    "step": "refine",
+    "why": "Ten of twelve prepared brake starts stood under the confirmed controller. The last window ended during the longest foot gap on the outward misses of body 1. A return past the boundary could still be a touch, a brief load, sustained load against the trunk, or a handoff. Follow it through the retained end without changing the controller, grading window or credit.",
+    "alternatives": [
+      "Search new release times without resolving the previous truncated gap.",
+      "Follow the identical observations through the end of each available history. Score first geometric return, first upward force, and persistent load independently."
+    ],
+    "question": "After the release check at solve 720, do both signed outward misses on prepared body 1 remain without distal loading, regain it while the torso or upper limbs support them, or transfer support off the body? How does each case change with the other four placements?",
+    "comparison": "Read all 60 main histories from the 17th frozen placement trial, grouped by body, sign, inward rate and placement. Reproduce the 361 to 720 contact window, solve 331 to 360 force counts and all eligibility labels. Keep the challenge sealed. For all five poses, extend the last uninterrupted distal gap ending at 720 back to at most 361, then read actual returns on 721 to 7200. At 720 separate geometric touch, no touch and positive vertical load. Carry every successful or failing reference start in the same panel as the short bent placement. Use all 12 matches per placement. No ranking or new winner.",
+    "split": "Expose only the three published placement bodies, both signs and both rates. The primary pair is body 1, outward, placement 1. The other ten reference cases test preservation. The other 48 are descriptive placement contrasts. Neither repeated starts, solver rows nor signed cases create independent morphology replicates. The prior pilot is only a prerequisite.",
+    "accounting": "At each solve group floor contacts by the non-floor part. Distal parts are 3,5,7,9, torso 1 and proximal limbs 2,4,6,8. Count geometry with any floor pair and positive load with any strictly upward vertical reaction on that part. Rebuild world reactions separately from contact frames in the second read and compare stored wrenches. Keep order and sign. Count first geometric touch and upward force inclusive of 720 and again strictly after 720. Record each part by a bit at its geometry index. Group positive load as distal bit 0, torso bit 1, proximal bit 2. Compute contact and reaction at the input to that solve and sample the attitude and mass center at completion. Find first five and sixty consecutive solves of any distal upward load wholly after 720, then first sixty consecutive with distal load and no torso or proximal upward reaction. Use completion indices. Absence stays censored at 7200. Count all 6480 later solves by the three force flags. Report measured up, signed roll speed, mass-center height and part masks at solve 720, first later load, first sustained load, first exclusive sustained load and end. Count highest runs for all starts. Distinguish persistent distal support without a stand from no load.",
+    "controls": "Before analysis require exact comparison of both independent reducers on generated floor-only fixtures including contact with zero force, opposite contact order, nonvertical frames, no contact, mixed support, intervals already active at 720, late isolated touch, exact 5 and 60, 59 at the end, breaks across the boundary, and missing load. Reject invalid geometry, clock, reaction sign, frame, identity, duplicates, missing rows or roles, wrong terminal or eligibility, changed input bytes and counterfeit returns. Also distinguish the 60-solve interior stand from zero terminal dwell in the final case and check the 300-solve threshold with an interior run and a one-solve break.",
+    "evaluator": "Read each entire raw solve file twice with independent reductions in opposite history order. Require full owner and independent audit, captured role, model, actuation schedule, stream counts, summary and report identities; no extra or missing assignments. Verify events and every terminal label before grouping. Retain complete per-case results from both readers. Require exact agreement. The sealed score and comparison in the published component take precedence. Rebuild terminal standing per solve with all four distal contacts, torso clear, up at least .95, root height at least .75 times the reference, angular speed at most .5 and no joint out of bounds. Require 300 consecutive final qualifying solves with zero crossing solves in the whole history for the unchanged scientific label.",
+    "rule": "Apply the branch only if the new reference reproduces ten eligible starts, with just body 1 outward ineligible on both signs and its last gap extending to 720. For each of those two separately choose absent if no upward distal force after 720, transient if no 60-solve run, shared if there is a run but no exclusive run, and transferred if an exclusive run completes. Equal classifications prioritize respectively reaching the ground, maintaining the first load, shifting weight off upper parts or stabilizing after transfer. If they differ keep the split. If earlier facts do not reproduce, mark nonrecurrence and report new facts without using this branch. Count the new pose's gains and losses against each control separately under the original label. No action from a descriptive win.",
+    "stop": "No main receipt or failed audit closes this study unstarted. Any missing source or runtime binding, control failure, incomplete history, job drift, digest mismatch or independent disagreement closes the analysis with a refusal. Never use a partial set or change the stopping or eligibility rule.",
+    "budget": "One control process then two serial archive readers, at most 900 seconds each. Cover 60 complete solve streams of 7200 rows and 60 decision streams of 1440 entries per read. Verify identity of all files used. One complete storage pass for each reducer with no additional simulations. No clock-based performance claim.",
+    "limits": "Finite descriptive CPU MuJoCo traces. Five solves mark one control interval. Sixty mark one tenth of a second only. Neither threshold is a standing gate. A contact reaction belongs to its own solve. Pose snapshots are the completed states. Actual contact does not demonstrate useful balance, recovery, an engine agreement or a causal effect of placement.",
+    "parents": [
+      [
+        "sdk2-prepared-gap-declaration-verification-f4644771bf9f4974b55c8415e2afe3eb",
+        "360958c7a57985f00f208157de76e2ff40ca059c40ef38c124b3040902def3e2"
+      ],
+      [
+        "sdk2-prepared-gap-test-a-verification-8c02b49ac1a0475d982bdfc07ab20763",
+        "37384b422bc75e7f86aa753094908b21eb75d67dd2fdc598018e742d6e3dc583"
+      ],
+      [
+        "sdk2-prepared-gap-test-b-verification-02397359229e40178926b9fcb16b4c28",
+        "43d80c9b009487f63d5089fddc3a2d97f2b108ca4c46298167bc80d0485b021f"
+      ],
+      [
+        "sdk2-prepared-gap-read-a-verification-c6e33cbdd71d478d98b05f6ce0776783",
+        "94c8643835ba0e8eec80a9dbc68edb69d177b51793de8bd35b75cd7ee7ba9c99"
+      ],
+      [
+        "sdk2-prepared-gap-read-b-verification-f995fe99843a4c32a12eedb3d02343f8",
+        "5f0cf7e7a6818cacfa2f63c967b9bc481d4431e17946fcb0d58f257e720286c7"
+      ],
+      [
+        "sdk2-prepared-gap-matched-verification-4ecdfc29781240f39045123dcacbce07",
+        "d126a283a42a5b44e6a45ab74fd32ff9ef5ac239255395c95a81f9afa57e253b"
+      ],
+      [
+        "sdk2-fold-support-return-v1-declaration-verification-f34a79215e224b1b862e6079c52c8f20",
+        "f78d2126f0c4ac5cad5bec8941625188aa323d9dbba09be31e586ec28dd1ed2a"
+      ],
+      [
+        "sdk2-cpu-fold-route-v1",
+        "8d181a1c994b087971b6f35e79ba7886baed78550f7cee2f27cee2b82a127fef"
+      ],
+      [
+        "sdk2-cpu-fold-route-v1-verification-ff23b99449f14407a9d860f7d8cecf14",
+        "07876d4acab0bad9119932d2cf08e4b6ff4ad7a055bbb08105ccad9941b08e67"
+      ]
+    ],
+    "inputs": [
+      "creature_cpu_fold_v1.json",
+      "run_creature_cpu_fold.py",
+      "check_creature_cpu_fold.py",
+      "creature_prepared_gap_result_v1.json",
+      "creature_cpu_fold_readback.py",
+      "creature_cpu_fold_grade.py",
+      "creature_prepared_cpu_grade.py",
+      "creature_cpu_readback.py",
+      "creature_cpu_reconstruction.py"
+    ],
+    "designated_main": {
+      "owner": "sdk2-cpu-fold-v1",
+      "contract": "creature_cpu_fold_v1.json",
+      "sha256": "907a1d5075b54417f8ea009474bacaa8e396852a0657c56d62c766429f2f8e3c",
+      "seed": 1061921,
+      "total": 60,
+      "choices": [
+        [
+          "straight",
+          0,
+          0
+        ],
+        [
+          "prepared",
+          1.44,
+          0
+        ],
+        [
+          "short_hip",
+          1.26,
+          0
+        ],
+        [
+          "long_bent",
+          1.44,
+          0.36
+        ],
+        [
+          "short_bent",
+          1.26,
+          0.36
+        ]
+      ],
+      "prerequisite": "the first independent receipt attached to this exact successful CPU role"
+    },
+    "automatic_adoption": false,
+    "equivalence_authority": false,
+    "model_trained": false,
+    "images": {
+      "exe": "21bb438c0d4a6f1f164b9a646f6ee000340185e5871180aec06db8d3f07c0082",
+      "SPORESPORE_LOCOMOTION_LIBRARY": "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99",
+      "QUADRUPED_TEST_CORE": "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99",
+      "PORTABLE_BATCH_BASELINE_CORE": "5fafe9a27578e4fbd642d7dd83599ff221853b095ab628e54a9c4f1e09d5f977"
+    },
+    "earlier": {
+      "proposal": [
+        "sdk2-fold-support-return-v1-declaration-verification-f34a79215e224b1b862e6079c52c8f20",
+        "f78d2126f0c4ac5cad5bec8941625188aa323d9dbba09be31e586ec28dd1ed2a"
+      ],
+      "refusal": [
+        "sdk2-fold-support-return-controls-v1-verification-da38b1893d8742f89d60a9aad76d9464",
+        "cb738b47ea98de9c8d604643c1db938f1621577d4399f74c2f9a6a581c98385e"
+      ],
+      "stderr": {
+        "byte_length": 93,
+        "path": "stderr.log",
+        "sha256": "e69243cb102d5c6c7080cff77e01221266d606bf9e92764d0965b45e053a4e9f"
+      }
+    },
+    "diagnosis": "The first synthetic control read stopped at the check of gap, touch and terminal count before any main input was bound. Its last fixture expected terminal 60 from a standing run on solves 841 through 900 followed by 6300 nonstanding solves. That run is the longest. It cannot be terminal. Retain the refusal, assert both values and refuse promotion from the longest run. The physical role, algorithms, sample ranges, labels and decision rule are unchanged.",
+    "sources": [
+      {
+        "path": "sdk/discovery/creature_cpu_fold_v1.json",
+        "sha256": "907a1d5075b54417f8ea009474bacaa8e396852a0657c56d62c766429f2f8e3c",
+        "byte_length": 440323
+      },
+      {
+        "path": "sdk/discovery/run_creature_cpu_fold.py",
+        "sha256": "83fba058e3898462ef8bcad662269897da5d28d885b9324eda7366367ebc997d",
+        "byte_length": 205
+      },
+      {
+        "path": "sdk/discovery/check_creature_cpu_fold.py",
+        "sha256": "5aa9828d3c762ebfca0ee13e85ba00ecca16eaf730280e860f732e027c4eedd0",
+        "byte_length": 361
+      },
+      {
+        "path": "sdk/discovery/creature_prepared_gap_result_v1.json",
+        "sha256": "b3fe25eceb2a3ba114386aa52e4b1ca720dfa0c99ae1e417065cb75be43cc276",
+        "byte_length": 23810
+      },
+      {
+        "path": "sdk/discovery/creature_cpu_fold_readback.py",
+        "sha256": "9ead4c76c365e0d48ea779b8d6c3a10c6993f0ad97c7fc7c758ef9f5a5c8f4d7",
+        "byte_length": 6323
+      },
+      {
+        "path": "sdk/discovery/creature_cpu_fold_grade.py",
+        "sha256": "e7c54be89bc336b543d5f17fb293f8cc27b4acfd665807f3db32c5b7bc1d712d",
+        "byte_length": 5137
+      },
+      {
+        "path": "sdk/discovery/creature_prepared_cpu_grade.py",
+        "sha256": "0bfcadad87e8b224664f84d8e2c7eb167b2237a9aa2a21aa5805031bd7078839",
+        "byte_length": 6188
+      },
+      {
+        "path": "sdk/discovery/creature_cpu_readback.py",
+        "sha256": "259864477881737e0c0958708b1986b605c99d0cf6e5b476a71497a8feaa9bc2",
+        "byte_length": 20339
+      },
+      {
+        "path": "sdk/discovery/creature_cpu_reconstruction.py",
+        "sha256": "f6b32e2038c6bcfde612c06b46028dfca02992c47df87ef99687d0ae071dc147",
+        "byte_length": 20116
+      }
+    ],
+    "modules_bytes": [
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/numpy/__init__.py",
+        "sha256": "65d5e777b6d662ba19cb80800bef3eb999eda7aee51eea62c308feabf679dba4",
+        "byte_length": 27550
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/numpy/_core/_multiarray_umath.cp311-win_amd64.pyd",
+        "sha256": "4fb4c5d62a6bd766eea716350eaf5396580e33cf7dc159e305488d1b7d72dad2",
+        "byte_length": 3703296
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/__init__.py",
+        "sha256": "131342cd035fa2022b8ea46e1380aaa80641ee1d983d65c427a694517c3c6790",
+        "byte_length": 8067
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/_functions.cp311-win_amd64.pyd",
+        "sha256": "558529970ab8da0f96a85e80f7c396331ed80f04ed9592e77431202ab621d3a2",
+        "byte_length": 1129472
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/_specs.cp311-win_amd64.pyd",
+        "sha256": "75eced76d82f0f76c958c8208630b10d4a8ce9245bc66cffdcaed0b2930cf971",
+        "byte_length": 5107712
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/_structs.cp311-win_amd64.pyd",
+        "sha256": "bb5cf4133c28c887c587d53ac2a627251a22beab818a4e849784d221eee6da72",
+        "byte_length": 5912576
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/mujoco.dll",
+        "sha256": "5144ebd4c805290c8be5a25702ab83ebc137bea67cf4a767164b38fc8c69b2dc",
+        "byte_length": 5256704
+      }
+    ],
+    "programs": {
+      "controls": "74b0bd5d23b6aa79030cc7dfd4c397ab20b891bda519517879731f131033dd41",
+      "read": "ff77dc818455b4c495137c2e6b7a40b39891b4842ecee363c29a98b43b25c288",
+      "verify": "7a87fb1bb782d4f78d7efaf04a0d9a28cad31120ba53326773a75c0c35d71fe3"
+    },
+    "world_build_count": 0,
+    "solver_steps": 0,
+    "training_data_authority": false,
+    "physical_acceptance_authority": false,
+    "release_authority": false,
+    "challenge_execution_authority": false,
+    "source": "a1a8929f04eb05448821a3259d015ad67c2b4494",
+    "component": "22ce066b9e16a0472787ebeb5545c2a01263715e21772b3a3a03aa1a93c50ab5"
+  },
+  "earlier_declarations": [
+    {
+      "schema_version": "locolemotion_fold_support_return_design_v1",
+      "ledger_scope": {
+        "subsystem": "discovery",
+        "engine_scope": "mujoco_cpu",
+        "authority_mode": "archive_only",
+        "question_class": "development"
+      },
+      "step": "refine",
+      "why": "Ten of twelve prepared brake starts stood under the confirmed controller. The last window ended during the longest foot gap on the outward misses of body 1. A return past the boundary could still be a touch, a brief load, sustained load against the trunk, or a handoff. Follow it through the retained end without changing the controller, grading window or credit.",
+      "alternatives": [
+        "Search new release times without resolving the previous truncated gap.",
+        "Follow the identical observations through the end of each available history. Score first geometric return, first upward force, and persistent load independently."
+      ],
+      "question": "After the release check at solve 720, do both signed outward misses on prepared body 1 remain without distal loading, regain it while the torso or upper limbs support them, or transfer support off the body? How does each case change with the other four placements?",
+      "comparison": "Read all 60 main histories from the 17th frozen placement trial, grouped by body, sign, inward rate and placement. Reproduce the 361 to 720 contact window, solve 331 to 360 force counts and all eligibility labels. Keep the challenge sealed. For all five poses, extend the last uninterrupted distal gap ending at 720 back to at most 361, then read actual returns on 721 to 7200. At 720 separate geometric touch, no touch and positive vertical load. Carry every successful or failing reference start in the same panel as the short bent placement. Use all 12 matches per placement. No ranking or new winner.",
+      "split": "Expose only the three published placement bodies, both signs and both rates. The primary pair is body 1, outward, placement 1. The other ten reference cases test preservation. The other 48 are descriptive placement contrasts. Neither repeated starts, solver rows nor signed cases create independent morphology replicates. The prior pilot is only a prerequisite.",
+      "accounting": "At each solve group floor contacts by the non-floor part. Distal parts are 3,5,7,9, torso 1 and proximal limbs 2,4,6,8. Count geometry with any floor pair and positive load with any strictly upward vertical reaction on that part. Rebuild world reactions separately from contact frames in the second read and compare stored wrenches. Keep order and sign. Count first geometric touch and upward force inclusive of 720 and again strictly after 720. Record each part by a bit at its geometry index. Group positive load as distal bit 0, torso bit 1, proximal bit 2. Compute contact and reaction at the input to that solve and sample the attitude and mass center at completion. Find first five and sixty consecutive solves of any distal upward load wholly after 720, then first sixty consecutive with distal load and no torso or proximal upward reaction. Use completion indices. Absence stays censored at 7200. Count all 6480 later solves by the three force flags. Report measured up, signed roll speed, mass-center height and part masks at solve 720, first later load, first sustained load, first exclusive sustained load and end. Count highest runs for all starts. Distinguish persistent distal support without a stand from no load.",
+      "controls": "Before analysis require exact comparison of both independent reducers on generated floor-only fixtures including contact with zero force, opposite contact order, nonvertical frames, no contact, mixed support, intervals already active at 720, late isolated touch, exact 5 and 60, 59 at the end, breaks across the boundary, and missing load. Reject invalid geometry, clock, reaction sign, frame, identity, duplicates, missing rows or roles, wrong terminal or eligibility, changed input bytes and counterfeit returns.",
+      "evaluator": "Read each entire raw solve file twice with independent reductions in opposite history order. Require full owner and independent audit, captured role, model, actuation schedule, stream counts, summary and report identities; no extra or missing assignments. Verify events and every terminal label before grouping. Retain complete per-case results from both readers. Require exact agreement. The sealed score and comparison in the published component take precedence. Rebuild terminal standing per solve with all four distal contacts, torso clear, up at least .95, root height at least .75 times the reference, angular speed at most .5 and no joint out of bounds. Require 300 consecutive final qualifying solves with zero crossing solves in the whole history for the unchanged scientific label.",
+      "rule": "Apply the branch only if the new reference reproduces ten eligible starts, with just body 1 outward ineligible on both signs and its last gap extending to 720. For each of those two separately choose absent if no upward distal force after 720, transient if no 60-solve run, shared if there is a run but no exclusive run, and transferred if an exclusive run completes. Equal classifications prioritize respectively reaching the ground, maintaining the first load, shifting weight off upper parts or stabilizing after transfer. If they differ keep the split. If earlier facts do not reproduce, mark nonrecurrence and report new facts without using this branch. Count the new pose's gains and losses against each control separately under the original label. No action from a descriptive win.",
+      "stop": "No main receipt or failed audit closes this study unstarted. Any missing source or runtime binding, control failure, incomplete history, job drift, digest mismatch or independent disagreement closes the analysis with a refusal. Never use a partial set or change the stopping or eligibility rule.",
+      "budget": "One control process then two serial archive readers, at most 900 seconds each. Cover 60 complete solve streams of 7200 rows and 60 decision streams of 1440 entries per read. Verify identity of all files used. One complete storage pass for each reducer with no additional simulations. No clock-based performance claim.",
+      "limits": "Finite descriptive CPU MuJoCo traces. Five solves mark one control interval. Sixty mark one tenth of a second only. Neither threshold is a standing gate. A contact reaction belongs to its own solve. Pose snapshots are the completed states. Actual contact does not demonstrate useful balance, recovery, an engine agreement or a causal effect of placement.",
+      "parents": [
+        [
+          "sdk2-prepared-gap-declaration-verification-f4644771bf9f4974b55c8415e2afe3eb",
+          "360958c7a57985f00f208157de76e2ff40ca059c40ef38c124b3040902def3e2"
+        ],
+        [
+          "sdk2-prepared-gap-test-a-verification-8c02b49ac1a0475d982bdfc07ab20763",
+          "37384b422bc75e7f86aa753094908b21eb75d67dd2fdc598018e742d6e3dc583"
+        ],
+        [
+          "sdk2-prepared-gap-test-b-verification-02397359229e40178926b9fcb16b4c28",
+          "43d80c9b009487f63d5089fddc3a2d97f2b108ca4c46298167bc80d0485b021f"
+        ],
+        [
+          "sdk2-prepared-gap-read-a-verification-c6e33cbdd71d478d98b05f6ce0776783",
+          "94c8643835ba0e8eec80a9dbc68edb69d177b51793de8bd35b75cd7ee7ba9c99"
+        ],
+        [
+          "sdk2-prepared-gap-read-b-verification-f995fe99843a4c32a12eedb3d02343f8",
+          "5f0cf7e7a6818cacfa2f63c967b9bc481d4431e17946fcb0d58f257e720286c7"
+        ],
+        [
+          "sdk2-prepared-gap-matched-verification-4ecdfc29781240f39045123dcacbce07",
+          "d126a283a42a5b44e6a45ab74fd32ff9ef5ac239255395c95a81f9afa57e253b"
+        ],
+        [
+          "sdk2-cpu-fold-route-v1",
+          "8d181a1c994b087971b6f35e79ba7886baed78550f7cee2f27cee2b82a127fef"
+        ],
+        [
+          "sdk2-cpu-fold-route-v1-verification-ff23b99449f14407a9d860f7d8cecf14",
+          "07876d4acab0bad9119932d2cf08e4b6ff4ad7a055bbb08105ccad9941b08e67"
+        ]
+      ],
+      "inputs": [
+        "creature_cpu_fold_v1.json",
+        "run_creature_cpu_fold.py",
+        "check_creature_cpu_fold.py",
+        "creature_prepared_gap_result_v1.json",
+        "creature_cpu_fold_readback.py",
+        "creature_cpu_fold_grade.py",
+        "creature_prepared_cpu_grade.py",
+        "creature_cpu_readback.py",
+        "creature_cpu_reconstruction.py"
+      ],
+      "designated_main": {
+        "owner": "sdk2-cpu-fold-v1",
+        "contract": "creature_cpu_fold_v1.json",
+        "sha256": "907a1d5075b54417f8ea009474bacaa8e396852a0657c56d62c766429f2f8e3c",
+        "seed": 1061921,
+        "total": 60,
+        "choices": [
+          [
+            "straight",
+            0,
+            0
+          ],
+          [
+            "prepared",
+            1.44,
+            0
+          ],
+          [
+            "short_hip",
+            1.26,
+            0
+          ],
+          [
+            "long_bent",
+            1.44,
+            0.36
+          ],
+          [
+            "short_bent",
+            1.26,
+            0.36
+          ]
+        ],
+        "prerequisite": "the first independent receipt attached to this exact successful CPU role"
+      },
+      "automatic_adoption": false,
+      "equivalence_authority": false,
+      "model_trained": false,
+      "images": {
+        "exe": "21bb438c0d4a6f1f164b9a646f6ee000340185e5871180aec06db8d3f07c0082",
+        "SPORESPORE_LOCOMOTION_LIBRARY": "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99",
+        "QUADRUPED_TEST_CORE": "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99",
+        "PORTABLE_BATCH_BASELINE_CORE": "5fafe9a27578e4fbd642d7dd83599ff221853b095ab628e54a9c4f1e09d5f977"
+      },
+      "sources": [
+        {
+          "path": "sdk/discovery/creature_cpu_fold_v1.json",
+          "sha256": "907a1d5075b54417f8ea009474bacaa8e396852a0657c56d62c766429f2f8e3c",
+          "byte_length": 440323
+        },
+        {
+          "path": "sdk/discovery/run_creature_cpu_fold.py",
+          "sha256": "83fba058e3898462ef8bcad662269897da5d28d885b9324eda7366367ebc997d",
+          "byte_length": 205
+        },
+        {
+          "path": "sdk/discovery/check_creature_cpu_fold.py",
+          "sha256": "5aa9828d3c762ebfca0ee13e85ba00ecca16eaf730280e860f732e027c4eedd0",
+          "byte_length": 361
+        },
+        {
+          "path": "sdk/discovery/creature_prepared_gap_result_v1.json",
+          "sha256": "b3fe25eceb2a3ba114386aa52e4b1ca720dfa0c99ae1e417065cb75be43cc276",
+          "byte_length": 23810
+        },
+        {
+          "path": "sdk/discovery/creature_cpu_fold_readback.py",
+          "sha256": "9ead4c76c365e0d48ea779b8d6c3a10c6993f0ad97c7fc7c758ef9f5a5c8f4d7",
+          "byte_length": 6323
+        },
+        {
+          "path": "sdk/discovery/creature_cpu_fold_grade.py",
+          "sha256": "e7c54be89bc336b543d5f17fb293f8cc27b4acfd665807f3db32c5b7bc1d712d",
+          "byte_length": 5137
+        },
+        {
+          "path": "sdk/discovery/creature_prepared_cpu_grade.py",
+          "sha256": "0bfcadad87e8b224664f84d8e2c7eb167b2237a9aa2a21aa5805031bd7078839",
+          "byte_length": 6188
+        },
+        {
+          "path": "sdk/discovery/creature_cpu_readback.py",
+          "sha256": "259864477881737e0c0958708b1986b605c99d0cf6e5b476a71497a8feaa9bc2",
+          "byte_length": 20339
+        },
+        {
+          "path": "sdk/discovery/creature_cpu_reconstruction.py",
+          "sha256": "f6b32e2038c6bcfde612c06b46028dfca02992c47df87ef99687d0ae071dc147",
+          "byte_length": 20116
+        }
+      ],
+      "modules_bytes": [
+        {
+          "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/numpy/__init__.py",
+          "sha256": "65d5e777b6d662ba19cb80800bef3eb999eda7aee51eea62c308feabf679dba4",
+          "byte_length": 27550
+        },
+        {
+          "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/numpy/_core/_multiarray_umath.cp311-win_amd64.pyd",
+          "sha256": "4fb4c5d62a6bd766eea716350eaf5396580e33cf7dc159e305488d1b7d72dad2",
+          "byte_length": 3703296
+        },
+        {
+          "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/__init__.py",
+          "sha256": "131342cd035fa2022b8ea46e1380aaa80641ee1d983d65c427a694517c3c6790",
+          "byte_length": 8067
+        },
+        {
+          "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/_functions.cp311-win_amd64.pyd",
+          "sha256": "558529970ab8da0f96a85e80f7c396331ed80f04ed9592e77431202ab621d3a2",
+          "byte_length": 1129472
+        },
+        {
+          "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/_specs.cp311-win_amd64.pyd",
+          "sha256": "75eced76d82f0f76c958c8208630b10d4a8ce9245bc66cffdcaed0b2930cf971",
+          "byte_length": 5107712
+        },
+        {
+          "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/_structs.cp311-win_amd64.pyd",
+          "sha256": "bb5cf4133c28c887c587d53ac2a627251a22beab818a4e849784d221eee6da72",
+          "byte_length": 5912576
+        },
+        {
+          "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/mujoco.dll",
+          "sha256": "5144ebd4c805290c8be5a25702ab83ebc137bea67cf4a767164b38fc8c69b2dc",
+          "byte_length": 5256704
+        }
+      ],
+      "programs": {
+        "controls": "5913fe9056ddc35e03fc39179c819280994e8b3d30f5efb14a3b76f7c14303c3",
+        "read": "0aaa71f5171d4ed321aac6c110c9b99cabdbfd6ab7f9d7c167b81a10a577953d",
+        "verify": "6c6dadb4591775388ade1075c76f566f1386ec437092f052bf31053d0c0857af"
+      },
+      "world_build_count": 0,
+      "solver_steps": 0,
+      "training_data_authority": false,
+      "physical_acceptance_authority": false,
+      "release_authority": false,
+      "challenge_execution_authority": false,
+      "source": "a1a8929f04eb05448821a3259d015ad67c2b4494",
+      "component": "22ce066b9e16a0472787ebeb5545c2a01263715e21772b3a3a03aa1a93c50ab5"
+    }
+  ],
+  "retained": [
+    {
+      "archive_relative_path": "sdk2-fold-support-return-v1-declaration-verification-f34a79215e224b1b862e6079c52c8f20",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "f78d2126f0c4ac5cad5bec8941625188aa323d9dbba09be31e586ec28dd1ed2a",
+        "byte_length": 2105
+      },
+      "ok": true,
+      "exit_code": 0,
+      "input_count": 8,
+      "retained_files": 4,
+      "wall_s": 1.485908600006951,
+      "invocation": {
+        "byte_length": 15592,
+        "path": "invocation.json",
+        "sha256": "1a644383d8f5c21e8a46f00474cb088c2ea4d403b4f7a35083274fa887463517"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "byte_length": 12147,
+        "path": "stdout.log",
+        "sha256": "d47482d4a9408da57e021e799b8c551315605291fea3d97d2874e326130618ff"
+      },
+      "source_commit": "a1a8929f04eb05448821a3259d015ad67c2b4494"
+    },
+    {
+      "archive_relative_path": "sdk2-fold-support-return-controls-v1-verification-da38b1893d8742f89d60a9aad76d9464",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "cb738b47ea98de9c8d604643c1db938f1621577d4399f74c2f9a6a581c98385e",
+        "byte_length": 2265
+      },
+      "ok": false,
+      "exit_code": 1,
+      "input_count": 9,
+      "retained_files": 4,
+      "wall_s": 1.2351057000050787,
+      "invocation": {
+        "byte_length": 23323,
+        "path": "invocation.json",
+        "sha256": "b116d634d2bf171bf43ed73254e10fe3d181353fd50cfa7bb6dbe1e97a672a3e"
+      },
+      "stderr": {
+        "byte_length": 93,
+        "path": "stderr.log",
+        "sha256": "e69243cb102d5c6c7080cff77e01221266d606bf9e92764d0965b45e053a4e9f"
+      },
+      "stdout": {
+        "byte_length": 0,
+        "path": "stdout.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "source_commit": "a1a8929f04eb05448821a3259d015ad67c2b4494",
+      "disposition": "Synthetic transient interval mislabeled. The assertion stopped before measurement."
+    },
+    {
+      "archive_relative_path": "sdk2-fold-support-return-v2-declaration-verification-b3a65014a05d461c9876a98a41c457f8",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "af688bcdd267bff7f6ed815669b6905db4ff72ebb1539bc3e1582725e2a6709a",
+        "byte_length": 2267
+      },
+      "ok": true,
+      "exit_code": 0,
+      "input_count": 9,
+      "retained_files": 4,
+      "wall_s": 1.4173101999913342,
+      "invocation": {
+        "byte_length": 17175,
+        "path": "invocation.json",
+        "sha256": "cc0cee00e3eba2400e4e2aaaa89ba1373ed6eaaf194a48c4fbb448bb0a0df8a6"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "byte_length": 13427,
+        "path": "stdout.log",
+        "sha256": "8db53cd08116e08b847857691d984f70ddcb2e6b53cba80d20c6d24783b6b18e"
+      },
+      "source_commit": "a1a8929f04eb05448821a3259d015ad67c2b4494"
+    },
+    {
+      "archive_relative_path": "sdk2-fold-support-return-controls-v2-verification-61ea2632ba1b49cdb4cdab067aab4307",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "9e9ae198623fc76a8b689812cd6c4508704df93312e801f6a19b45c8139d4730",
+        "byte_length": 2426
+      },
+      "ok": true,
+      "exit_code": 0,
+      "input_count": 10,
+      "retained_files": 4,
+      "wall_s": 1.3326179000141565,
+      "invocation": {
+        "byte_length": 25031,
+        "path": "invocation.json",
+        "sha256": "e874c8e799b844c9d0a0a11826a93a965e2a4740792d67fe022b76e54fb2c367"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "byte_length": 320,
+        "path": "stdout.log",
+        "sha256": "4f76eb8395c0fb2801120dcadd25f3037cc26318c64278f027c293efc002ca50"
+      },
+      "source_commit": "a1a8929f04eb05448821a3259d015ad67c2b4494"
+    },
+    {
+      "archive_relative_path": "sdk2-fold-support-return-read-v2-verification-b747a0623c8540739f8648ff9a86d81b",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "df6108e2730eedb9cf331c64105897b16d08545aee256b98aeb2b8d72b2f5a12",
+        "byte_length": 2815
+      },
+      "ok": true,
+      "exit_code": 0,
+      "input_count": 13,
+      "retained_files": 4,
+      "wall_s": 82.72847219998948,
+      "invocation": {
+        "byte_length": 19661,
+        "path": "invocation.json",
+        "sha256": "9c1af318ae0bfb26a0c1c57646adb8702f45d06d142a2bcf0d69a416682d8ed0"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "byte_length": 48162,
+        "path": "stdout.log",
+        "sha256": "622806a6dcd82c53f10f39c1fe5074624079889aee9f4ea397c49ef02abb285b"
+      },
+      "source_commit": "a1a8929f04eb05448821a3259d015ad67c2b4494"
+    },
+    {
+      "archive_relative_path": "sdk2-fold-support-return-verify-v2-verification-d10c20474029483da3b9cf60a2f30e63",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "7b19c863e9f088599b56acac60c01da65fdc43283f82c8c84c423ba2e66d9199",
+        "byte_length": 2968
+      },
+      "ok": true,
+      "exit_code": 0,
+      "input_count": 14,
+      "retained_files": 4,
+      "wall_s": 91.7389775000047,
+      "invocation": {
+        "byte_length": 20769,
+        "path": "invocation.json",
+        "sha256": "cd43755adfd325dca3834028ca558015e37b40c895fa183219c7e77f2cc8f028"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "byte_length": 48347,
+        "path": "stdout.log",
+        "sha256": "ab63e1da502c9dcc3743572cbdd240ec28a3ac755521af9a79f18ae98c304984"
+      },
+      "source_commit": "a1a8929f04eb05448821a3259d015ad67c2b4494"
+    }
+  ],
+  "status": "no_distal_load_return_in_both_original_misses",
+  "summary": {
+    "checks": {
+      "total": 55,
+      "refusals": 33
+    },
+    "earlier": "The first synthetic fixture treated a transient return at solves 841 through 900 as absent. That fixture failed before the raw read. The successor distinguishes a transient interval from 300 consecutive solves.",
+    "starts": 60,
+    "samples": 432000,
+    "commands": 86400,
+    "digest": "9dee514c46cb311fac491bf2b58a6c7a46534ac41f710ce794ee5a813217ef8e",
+    "panel": {
+      "reference_repeated": true,
+      "case_order": [
+        [
+          0,
+          -1,
+          false
+        ],
+        [
+          0,
+          -1,
+          true
+        ],
+        [
+          0,
+          1,
+          false
+        ],
+        [
+          0,
+          1,
+          true
+        ],
+        [
+          1,
+          -1,
+          false
+        ],
+        [
+          1,
+          -1,
+          true
+        ],
+        [
+          1,
+          1,
+          false
+        ],
+        [
+          1,
+          1,
+          true
+        ],
+        [
+          2,
+          -1,
+          false
+        ],
+        [
+          2,
+          -1,
+          true
+        ],
+        [
+          2,
+          1,
+          false
+        ],
+        [
+          2,
+          1,
+          true
+        ]
+      ],
+      "focus": [
+        4,
+        6
+      ],
+      "disposition": "absent",
+      "paired": [
+        "absent",
+        "absent"
+      ],
+      "tallies": [
+        {
+          "index": 0,
+          "eligible": [],
+          "unsafe": [],
+          "classes": {
+            "absent": 12
+          },
+          "gaps_at_edge": 12,
+          "duration_after": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "gains": [
+            1,
+            3,
+            5,
+            7,
+            9,
+            11
+          ],
+          "losses": []
+        },
+        {
+          "index": 1,
+          "eligible": [
+            0,
+            1,
+            2,
+            3,
+            5,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "unsafe": [],
+          "classes": {
+            "transferred": 10,
+            "absent": 2
+          },
+          "gaps_at_edge": 2,
+          "duration_after": [
+            6384,
+            6480,
+            6384,
+            6480,
+            0,
+            6480,
+            0,
+            6480,
+            6441,
+            6480,
+            6441,
+            6480
+          ],
+          "gains": [],
+          "losses": [
+            0,
+            2,
+            8,
+            10
+          ]
+        },
+        {
+          "index": 2,
+          "eligible": [],
+          "unsafe": [],
+          "classes": {
+            "absent": 12
+          },
+          "gaps_at_edge": 12,
+          "duration_after": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "gains": [
+            1,
+            3,
+            5,
+            7,
+            9,
+            11
+          ],
+          "losses": []
+        },
+        {
+          "index": 3,
+          "eligible": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "unsafe": [],
+          "classes": {
+            "transferred": 12
+          },
+          "gaps_at_edge": 0,
+          "duration_after": [
+            6480,
+            6429,
+            6480,
+            6429,
+            6474,
+            6480,
+            6474,
+            6480,
+            6480,
+            6480,
+            6480,
+            6480
+          ],
+          "gains": [],
+          "losses": [
+            0,
+            2,
+            4,
+            6,
+            8,
+            10
+          ]
+        },
+        {
+          "index": 4,
+          "eligible": [
+            1,
+            3,
+            5,
+            7,
+            9,
+            11
+          ],
+          "unsafe": [],
+          "classes": {
+            "absent": 6,
+            "transferred": 6
+          },
+          "gaps_at_edge": 6,
+          "duration_after": [
+            0,
+            6480,
+            0,
+            6480,
+            0,
+            6440,
+            0,
+            6440,
+            0,
+            6437,
+            0,
+            6437
+          ]
+        }
+      ]
+    }
+  },
+  "interpretation": "On body 1 moving outward, both 1.44 rad placements with a straight knee failed to regain the missing distal load after solve 720. Both signed cases had load at solves 720 and 721 with knee bend 0.36 at that hip setting. This is a comparison of prepared starts on one exposed panel.",
+  "next_gate": "Repeat the same two placements on the original panel and exact side at the same brake setting. Require the original contrast again and protect every standing case."
+}

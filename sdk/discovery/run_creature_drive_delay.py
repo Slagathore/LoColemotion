@@ -82,9 +82,12 @@ def read_history(folder, record, plan, claim, core, env):
         remaining(limit)
         specs = guard.select(plan["id"]).schedule(claim["route"])
         packets = [read(folder / name / "packet.json") for name in names]
+        timing = None
+        if guard.select(plan["id"]) is guard.cpu.SIDE:
+            packets, timing = replay.join_pairs(packets, specs, claim)
         rows = replay.ordered(packets, specs, claim)
         stats["parts"] = [p["indices"] for p in packets]
-        result = replay.reduce_all(folder, claim, specs, rows)
+        result = replay.reduce_all(folder, claim, specs, rows, split_timing=timing)
         replay.store(reader / "result.json", result)
         stats["parallel_s"] = time.monotonic() - start
         remaining(limit)
@@ -249,6 +252,7 @@ def run_once(live, route, review, study=guard.delay):
                             else "locolemotion_inverted_gather_attempt_v1" if study is guard.gather
                             else "locolemotion_compressed_gather_attempt_v1" if study is guard.compression
                             else "locolemotion_rocking_drive_attempt_v1" if study is guard.rocking
+                            else "locolemotion_axial_drive_attempt_v1" if study is guard.axial
                             else "locolemotion_drive_stagger_attempt_v1" if study is guard.stagger
                             else "locolemotion_drive_release_attempt_v1" if study is guard.release
                             else "locolemotion_drive_support_attempt_v1" if study is guard.support

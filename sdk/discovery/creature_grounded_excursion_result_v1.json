@@ -1,0 +1,2423 @@
+{
+  "schema_version": "locolemotion_creature_grounded_excursion_result_v1",
+  "date": "2026-12-22",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "3e",
+    "authority_mode": "archive_only",
+    "question_class": "development"
+  },
+  "source_commit": "a1a8929f04eb05448821a3259d015ad67c2b4494",
+  "component": {
+    "path": "sdk/discovery/creature_comparison_component_v17.json",
+    "sha256": "22ce066b9e16a0472787ebeb5545c2a01263715e21772b3a3a03aa1a93c50ab5",
+    "byte_length": 461222
+  },
+  "retained_in": "SporeSpore_Evidence",
+  "step": "swing",
+  "question": "Which rotational change contributes most consistently to forward torso travel relative to grounded sites? Does another rotation cancel enough of it to motivate a coordination change?",
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "training_data_authority": false,
+  "physical_acceptance_authority": false,
+  "release_authority": false,
+  "challenge_execution_authority": false,
+  "automatic_adoption": false,
+  "model_trained": false,
+  "equivalence_authority": false,
+  "all_attempts_retained": true,
+  "design": {
+    "schema_version": "locolemotion_grounded_excursion_design_v1",
+    "ledger_scope": {
+      "subsystem": "discovery",
+      "engine_scope": "3e",
+      "authority_mode": "archive_only",
+      "question_class": "development"
+    },
+    "step": "swing",
+    "why": "Across the six eligible profile 27 development histories, motion relative to common sites accounted for most forward shortfall. Replaying the same displacement and target integrals faster would exceed at least one target cap. Change the spatial question.",
+    "alternatives": [
+      "Change how far the limbs travel through support",
+      "Change the support schedule or body geometry",
+      "Increase cycle rate with a different target pattern"
+    ],
+    "question": "Which rotational change contributes most consistently to forward torso travel relative to grounded sites? Does another rotation cancel enough of it to motivate a coordination change?",
+    "comparison": "Decompose measured displacement into torso orientation, upper relative to torso, distal relative to upper, and joint anchor mismatch. At each site present at both snapshots assign finite changes by averaging all six replacement orders. Keep center displacement and transitions with no common site separate. Preserve each sign, zero, residual, non-site contact and full role.",
+    "evaluator": "In the right handed SDK basis, x of a site relative to the torso equals the x row of the torso rotation applied to A + H(B + K C), plus measured closure error. A is the hip parent anchor. B is the knee parent anchor minus hip child anchor. C is the site minus knee child anchor. H and K are measured relative rotations. Use old minus new for forward travel. One implementation evaluates mixed rotations with permutation walks. One contracts rotation differences with the other two factors in four endpoint combinations weighted by predecessor count. Normalize every measured quaternion. Keep a closure term equal to the change in measured minus modeled relative position. Test adding that term recovers measured relative travel. Keep full contributions per site, equal-weighted at each shared interval, without counting the same step twice.",
+    "split": "Two exposed bodies, two fixed arms, four host builds, 16 histories with 1440 steps each. Score the full 12 seconds and the same closed suffix after 240 commands. Windows are dependent. Never pool engine, body or arm denominators. No fresh bodies, training, selection populations or challenge access.",
+    "unit": "The two exposed bodies on each of three measured engines, fixed profile 27. Stock Jolt remains distinct and descriptive. All baseline and failed roles are retained, with their original eligibility and unknowns. No challenge, new solver, eligibility change, engine pooling or training.",
+    "rule": "Use all twelve primary windows. A common contributor must exceed half the sum of positive aggregate rotational contributions in each window, with the same identity everywhere. Preserve ties and mixed windows. Independently compare the magnitude of each negative rotation total with the original forward distance gap. If one negative component covers that gap by itself everywhere, examine opposing motion first. Otherwise test greater travel of a common dominant contribution or, if mixed, change support allocation. If absolute closure contribution exceeds one percent of the measured relative distance in a primary window, isolate assembly or observation differences before acting on its rotational ranking. The one percent check is a diagnostic trigger only.",
+    "controls": "Before raw read, check isolated hip, knee and torso motion, interactions, reversed direction, closure drift, both quaternion signs, order, zero support and transition masks, equal averaging and strict ranking boundaries. Refuse missing states, duplicate roles, invalid anchors, wrong host, membership or window, invalid quaternions, altered times and arithmetic drift. Require per-site agreement within 1e-9 m, derived totals within 1e-8 m, exact roles, shared sets and decisions. Rebuild the original site-motion tracking, common counts and gap from retained endpoints and link to all native and independently verified receipts.",
+    "budget": "One fixture run and two serial archive reads of 23056 snapshots, 23040 transitions each. At most 900 seconds per call. Retain all 16 role histories with site-level contributions per pass. Zero engine launches, model construction, training or controller invocations.",
+    "stop": "Keep any refusal, unmeasured window or incomplete attempt. Stop before scoring if any receipt, raw input, check, closure identity, independent calculation, role count or authority fails. Stop after the fixed panel with no search.",
+    "limits": "An exact accounting split, not the effect of changing any command. Mixed poses are unexecuted arithmetic. Shared sites at sampled endpoints do not prove load, no slip or uninterrupted contact. Contributions depend on the ordering convention. No delivery, equivalence, physical success or tracking improvement claim.",
+    "parents": [
+      [
+        "sdk2-jolt-effort-v1",
+        "f94b900f229a858e75690439e4584ed24a646c4e2cf3770ec59edd7881539c3b"
+      ],
+      [
+        "sdk2-jolt-effort-v1-verification-956bfcf1ca8d45cc8c202735812d5afa",
+        "2ac5a9d9c3f90a2076d11f8322736631830f5a7a76059e8063a3a322a590f894"
+      ],
+      [
+        "sdk2-site-motion-declaration-verification-db12c284472c44c78e4e06579cfc8f3f",
+        "53d57a50997a1ffba10b1364269ab7c99016d0819af21158b8d1cb75931ea86a"
+      ],
+      [
+        "sdk2-site-motion-fixtures-verification-b86a81a2ac92436698a38c66e110d411",
+        "01028f55d26647fb92af9b12498cb17874829d32ed6ceff4a6804b37b3a4d7d1"
+      ],
+      [
+        "sdk2-site-motion-measure-verification-7361e0275ddf447e93bf962e1264763d",
+        "10f2a46abe518ad58da500fd7681284a84b258dccccbb865f566d4d4fa5aae4d"
+      ],
+      [
+        "sdk2-site-motion-recount-verification-74b9cadc66ef484aa8f91ee3d0590492",
+        "d62f5d1165200c15e0a35b598be790d4b5fd2ae918ede51c291007b1e47fcbe7"
+      ],
+      [
+        "sdk2-stride-clock-v4-recount-verification-e5f10acd4b4840659f2ad6b79e756b8d",
+        "d20d29d19884ab7c276a443fb985bf1684d0dec775603634b9899d44489e5347"
+      ]
+    ],
+    "hosts": [
+      "mujoco",
+      "rapier_parry",
+      "godot_jolt",
+      "godot_jolt_metered"
+    ],
+    "arms": [
+      "baseline",
+      "joint_population_27"
+    ],
+    "bodies": [
+      0,
+      2
+    ],
+    "descriptor_keys": {
+      "0": "sha256:ae7a0872b8b15dfb294c388931899cf82822293417d125dd72ee2a5a847e09e0",
+      "2": "sha256:9777213fe6fea78b07f88015373706fa9469e1020075cd48d2345976ebceb97b"
+    },
+    "prior_source": "baf61d06a13c47e3340b9d3e3dff1303ef46fa72",
+    "image": "21bb438c0d4a6f1f164b9a646f6ee000340185e5871180aec06db8d3f07c0082",
+    "images": {
+      "exe": "21bb438c0d4a6f1f164b9a646f6ee000340185e5871180aec06db8d3f07c0082",
+      "SPORESPORE_LOCOMOTION_LIBRARY": "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99",
+      "QUADRUPED_TEST_CORE": "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99",
+      "PORTABLE_BATCH_BASELINE_CORE": "5fafe9a27578e4fbd642d7dd83599ff221853b095ab628e54a9c4f1e09d5f977"
+    },
+    "inputs": [
+      "creature_foot_center_motion_result_v1.json",
+      "creature_stride_clock_envelope_result_v1.json",
+      "creature_jolt_effort_result_v1.json",
+      "creature_feedback_replay.py",
+      "creature_feedback_session.py",
+      "creature_command_observation.py",
+      "creature_feedback_observation.py",
+      "actuation_recovery_mechanics.py"
+    ],
+    "automatic_adoption": false,
+    "model_trained": false,
+    "equivalence_authority": false,
+    "sources": [
+      {
+        "path": "sdk/discovery/creature_foot_center_motion_result_v1.json",
+        "sha256": "63a57763e978ccea713273a29e713cae77f4a02da771be8f365611e3643824fa",
+        "byte_length": 28203
+      },
+      {
+        "path": "sdk/discovery/creature_stride_clock_envelope_result_v1.json",
+        "sha256": "d037290417bca4474285afdeb4af5cd596de560e5da041e7c2676ae91b5a843f",
+        "byte_length": 48952
+      },
+      {
+        "path": "sdk/discovery/creature_jolt_effort_result_v1.json",
+        "sha256": "173fc105be07310fb03bcde2db70ea9e4e3c8cdbe2557503e2a4a91d426f083c",
+        "byte_length": 324375
+      },
+      {
+        "path": "sdk/discovery/creature_feedback_replay.py",
+        "sha256": "aea143356dee79ecb84587d44edc6a09c847db20c9e4db390de352aea234cfde",
+        "byte_length": 39523
+      },
+      {
+        "path": "sdk/discovery/creature_feedback_session.py",
+        "sha256": "94aa2656add5f613f42bf135ccc804963752a7e781912e6351e36f43502c18c3",
+        "byte_length": 19604
+      },
+      {
+        "path": "sdk/discovery/creature_command_observation.py",
+        "sha256": "fc5c69878b8eca890ec7ce24c359dda23bc32f781a47d0774f851fc78f6e954a",
+        "byte_length": 17550
+      },
+      {
+        "path": "sdk/discovery/creature_feedback_observation.py",
+        "sha256": "0b595d0550ca057f27a1e7c55a0c888484ba27aab9d411ef748c9255d81e79c7",
+        "byte_length": 16096
+      },
+      {
+        "path": "sdk/discovery/actuation_recovery_mechanics.py",
+        "sha256": "1da330ed9e39fd249f8ee21fc9316e82b14fe7259d6c124099a76e6ece1b976e",
+        "byte_length": 10269
+      }
+    ],
+    "modules_bytes": [
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/numpy/__init__.py",
+        "sha256": "65d5e777b6d662ba19cb80800bef3eb999eda7aee51eea62c308feabf679dba4",
+        "byte_length": 27550
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/numpy/_core/_multiarray_umath.cp311-win_amd64.pyd",
+        "sha256": "4fb4c5d62a6bd766eea716350eaf5396580e33cf7dc159e305488d1b7d72dad2",
+        "byte_length": 3703296
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/__init__.py",
+        "sha256": "131342cd035fa2022b8ea46e1380aaa80641ee1d983d65c427a694517c3c6790",
+        "byte_length": 8067
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/_functions.cp311-win_amd64.pyd",
+        "sha256": "558529970ab8da0f96a85e80f7c396331ed80f04ed9592e77431202ab621d3a2",
+        "byte_length": 1129472
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/_specs.cp311-win_amd64.pyd",
+        "sha256": "75eced76d82f0f76c958c8208630b10d4a8ce9245bc66cffdcaed0b2930cf971",
+        "byte_length": 5107712
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/_structs.cp311-win_amd64.pyd",
+        "sha256": "bb5cf4133c28c887c587d53ac2a627251a22beab818a4e849784d221eee6da72",
+        "byte_length": 5912576
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/mujoco.dll",
+        "sha256": "5144ebd4c805290c8be5a25702ab83ebc137bea67cf4a767164b38fc8c69b2dc",
+        "byte_length": 5256704
+      }
+    ],
+    "programs": {
+      "controls": "73ef50e2986cce700d7c1afe5e9800cddcd40bbf29da173559a030b51cf196b5",
+      "read": "e33cca9ebfcf417aa8e94cf31ad34c6e72724e7bea840310883eb2a2f82e3950",
+      "verify": "9084aa7147dcde5d6642b6f136aea1ae3985f56c406db9290900a2f843e04981"
+    },
+    "world_build_count": 0,
+    "solver_steps": 0,
+    "training_data_authority": false,
+    "physical_acceptance_authority": false,
+    "release_authority": false,
+    "challenge_execution_authority": false,
+    "source": "a1a8929f04eb05448821a3259d015ad67c2b4494",
+    "component": "22ce066b9e16a0472787ebeb5545c2a01263715e21772b3a3a03aa1a93c50ab5"
+  },
+  "retained": [
+    {
+      "archive_relative_path": "sdk2-grounded-excursion-v1-declaration-verification-6801fc58a5884fccb92abc571f70159d",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "04a9121969713bdf33126d8acb26b043494d2d6e79301eb12fb1355bd9d9ca72",
+        "byte_length": 1949
+      },
+      "ok": true,
+      "exit_code": 0,
+      "input_count": 7,
+      "retained_files": 4,
+      "wall_s": 1.4191385000012815,
+      "invocation": {
+        "byte_length": 13425,
+        "path": "invocation.json",
+        "sha256": "67513085934d250b2dbb7c5e13ff75949842f4f1e482872a5d93180c905c5947"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "byte_length": 10397,
+        "path": "stdout.log",
+        "sha256": "8a181bd2f1dc01e2db04887a535ad4cc1836b5c9f52810bc9a4a50b5a8c3baef"
+      },
+      "source_commit": "a1a8929f04eb05448821a3259d015ad67c2b4494"
+    },
+    {
+      "archive_relative_path": "sdk2-grounded-excursion-controls-v1-verification-af662f00c5e94153a64aad79010145f2",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "1be99c8c87800498d2436990dd1abf3a81d232b5299dbfd733a102c546328b8f",
+        "byte_length": 2263
+      },
+      "ok": true,
+      "exit_code": 0,
+      "input_count": 8,
+      "retained_files": 5,
+      "wall_s": 0.5997718999860808,
+      "invocation": {
+        "byte_length": 23778,
+        "path": "invocation.json",
+        "sha256": "27f7106de36d501ccbc3deded9e057f8465352d0819737ac02c957395df48985"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "byte_length": 267,
+        "path": "stdout.log",
+        "sha256": "ee5eff9a96f69adb98051cb032aa7605e4f51922c15fe9867ab834b755af8c1e"
+      },
+      "file_inventory": {
+        "byte_length": 3,
+        "path": "files.json",
+        "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      },
+      "inventory_bytes": 0,
+      "inventory_files": 0,
+      "source_commit": "a1a8929f04eb05448821a3259d015ad67c2b4494"
+    },
+    {
+      "archive_relative_path": "sdk2-grounded-excursion-read-v1-verification-421c87b32d0541209c5f7dcd633f641e",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "1e4ca97a7fdd3394f46f6d55e2a3b964659156ee49d3a819ae765f1f05931959",
+        "byte_length": 2424
+      },
+      "ok": true,
+      "exit_code": 0,
+      "input_count": 9,
+      "retained_files": 21,
+      "wall_s": 298.3823341000243,
+      "invocation": {
+        "byte_length": 19594,
+        "path": "invocation.json",
+        "sha256": "e9a542608924955ad5ff069ea5f4ce035b741ffe0f863933c1974ae9f0bb22e6"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "byte_length": 29675,
+        "path": "stdout.log",
+        "sha256": "280ad1b9e60b68f484f2ce9312391cab50951f56b200f790a628d803db5452ad"
+      },
+      "file_inventory": {
+        "byte_length": 2738,
+        "path": "files.json",
+        "sha256": "a30e2d35adf357c53bd3b7bc069a18a10aee23b558b5ac4a52263a15c86a6f24"
+      },
+      "inventory_bytes": 7894373,
+      "inventory_files": 16,
+      "source_commit": "a1a8929f04eb05448821a3259d015ad67c2b4494"
+    },
+    {
+      "archive_relative_path": "sdk2-grounded-excursion-verify-v1-verification-7ab357cb5afd47d1982aa130fdf6095d",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "5247fe7f9061da894c5deee36140904736968b189b8667628da072f153e001c1",
+        "byte_length": 2577
+      },
+      "ok": true,
+      "exit_code": 0,
+      "input_count": 10,
+      "retained_files": 21,
+      "wall_s": 14.47433140000794,
+      "invocation": {
+        "byte_length": 20410,
+        "path": "invocation.json",
+        "sha256": "fa2a733cc61fa76f1bbc8e3876feac086b9ed8e2d0a8a215e87b23dda4841176"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "byte_length": 29594,
+        "path": "stdout.log",
+        "sha256": "a1127f8ba7609140f952e4087e50b9618cf367090a7e881476735aebd976caa2"
+      },
+      "file_inventory": {
+        "byte_length": 2738,
+        "path": "files.json",
+        "sha256": "0eb716372be83dc13e98be9e62e8c3788c7af7da2085815b5e1313ef8a8020fd"
+      },
+      "inventory_bytes": 7907823,
+      "inventory_files": 16,
+      "source_commit": "a1a8929f04eb05448821a3259d015ad67c2b4494"
+    }
+  ],
+  "status": "hip_rotation_dominates_measured_travel",
+  "summary": {
+    "checks": {
+      "total": 76,
+      "refusals": 38
+    },
+    "requests": 23056,
+    "intervals": 23040,
+    "result": {
+      "branch": "travel",
+      "dominant": "hip",
+      "opposing": [],
+      "review": 0,
+      "windows": 12
+    },
+    "cases": {
+      "rapier_parry_2_joint_population_27": {
+        "disposition": "eligible",
+        "eligible": true,
+        "windows": {
+          "full": {
+            "steps": 1440,
+            "meters": 1.3839342594146729,
+            "gap": 1.016065740585327,
+            "hist": [
+              1,
+              0,
+              449,
+              758,
+              232
+            ],
+            "relative": 0.711156788803507,
+            "credits": [
+              -0.010115820948553057,
+              1.0811875605480994,
+              -0.35988001378165363,
+              -3.493701438573765e-05
+            ],
+            "sites": {
+              "front_left_distal": {
+                "ticks": 971,
+                "sums": [
+                  -0.065961361671117,
+                  0.7241287025717762,
+                  -0.4070766247274535,
+                  1.3624811843775722e-06
+                ]
+              },
+              "front_right_distal": {
+                "ticks": 856,
+                "sums": [
+                  -0.015485461580797038,
+                  0.6407553563684215,
+                  -0.47639480931143874,
+                  2.1321644132768345e-05
+                ]
+              },
+              "rear_left_distal": {
+                "ticks": 1131,
+                "sums": [
+                  -0.015280219887250267,
+                  0.7282862385427138,
+                  -0.14267694833557903,
+                  -2.7320515303614296e-05
+                ]
+              },
+              "rear_right_distal": {
+                "ticks": 1142,
+                "sums": [
+                  -0.02926638483543884,
+                  0.6882277203439103,
+                  -0.19937516472338415,
+                  1.2884264114925603e-05
+                ]
+              }
+            },
+            "non_site": 0,
+            "dominant": "hip",
+            "counter": [],
+            "check": false
+          },
+          "post_two_seconds": {
+            "steps": 1200,
+            "meters": 1.1673414409160614,
+            "gap": 0.8326585590839386,
+            "hist": [
+              0,
+              0,
+              317,
+              661,
+              222
+            ],
+            "relative": 0.5960784271888381,
+            "credits": [
+              -0.015871209091518047,
+              0.9043133480973479,
+              -0.29234096350537303,
+              -2.2748311618718022e-05
+            ],
+            "sites": {
+              "front_left_distal": {
+                "ticks": 850,
+                "sums": [
+                  -0.03638863658834567,
+                  0.6265023086320144,
+                  -0.3108238029018223,
+                  1.2693467326600129e-05
+                ]
+              },
+              "front_right_distal": {
+                "ticks": 743,
+                "sums": [
+                  -0.0301173592740038,
+                  0.5649592233032006,
+                  -0.479048467035695,
+                  2.1935513424441714e-05
+                ]
+              },
+              "rear_left_distal": {
+                "ticks": 972,
+                "sums": [
+                  -0.04874179388390926,
+                  0.5940664586047452,
+                  -0.11612940393693494,
+                  -1.5096361886564346e-05
+                ]
+              },
+              "rear_right_distal": {
+                "ticks": 940,
+                "sums": [
+                  -0.02883240293854227,
+                  0.587456046687093,
+                  -0.11491328626251844,
+                  5.777965089252782e-06
+                ]
+              }
+            },
+            "non_site": 0,
+            "dominant": "hip",
+            "counter": [],
+            "check": false
+          }
+        }
+      },
+      "rapier_parry_2_baseline": {
+        "disposition": "miss",
+        "eligible": false,
+        "windows": {
+          "full": {
+            "steps": 1440,
+            "meters": -0.3683870732784271,
+            "gap": 2.768387073278427,
+            "hist": [
+              1228,
+              43,
+              140,
+              19,
+              10
+            ],
+            "relative": -0.29394693758150625,
+            "credits": [
+              -0.3590814173673656,
+              0.08117168299767712,
+              -0.016082086248046707,
+              4.488303622895825e-05
+            ],
+            "sites": {
+              "front_left_distal": {
+                "ticks": 101,
+                "sums": [
+                  -0.09665625010567667,
+                  0.09460227038486621,
+                  -0.03834324717203055,
+                  3.051862429810021e-05
+                ]
+              },
+              "front_right_distal": {
+                "ticks": 10,
+                "sums": [
+                  0.002832222185889403,
+                  -0.0315630705363712,
+                  -4.732383144731452e-05,
+                  6.62379170033949e-06
+                ]
+              },
+              "rear_left_distal": {
+                "ticks": 140,
+                "sums": [
+                  -0.2900105243853574,
+                  0.024552661339745725,
+                  -0.02908488767873496,
+                  -1.1591707836075131e-05
+                ]
+              },
+              "rear_right_distal": {
+                "ticks": 169,
+                "sums": [
+                  -0.33346500925178835,
+                  0.06675892958532245,
+                  -5.767756793087847e-05,
+                  6.505400607465393e-06
+                ]
+              }
+            },
+            "non_site": 1272,
+            "dominant": "hip",
+            "counter": [],
+            "check": false
+          },
+          "post_two_seconds": {
+            "steps": 1200,
+            "meters": -0.012494295835494995,
+            "gap": 2.012494295835495,
+            "hist": [
+              1180,
+              20,
+              0,
+              0,
+              0
+            ],
+            "relative": 0.00026103346073307114,
+            "credits": [
+              -0.008797959416767694,
+              0.008039463980039463,
+              0.0009841270264470364,
+              3.5401871014266106e-05
+            ],
+            "sites": {
+              "front_left_distal": {
+                "ticks": 2,
+                "sums": [
+                  -0.0007823148826403353,
+                  -5.8709609851573534e-05,
+                  3.4690710654009464e-05,
+                  3.83544807153538e-05
+                ]
+              },
+              "front_right_distal": {
+                "ticks": 0,
+                "sums": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "rear_left_distal": {
+                "ticks": 18,
+                "sums": [
+                  -0.00801564453412736,
+                  0.008098173589891036,
+                  0.0009494363157930269,
+                  -2.9526097010876974e-06
+                ]
+              },
+              "rear_right_distal": {
+                "ticks": 0,
+                "sums": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "non_site": 1201,
+            "dominant": "hip",
+            "counter": [],
+            "check": true
+          }
+        }
+      },
+      "rapier_parry_0_joint_population_27": {
+        "disposition": "eligible",
+        "eligible": true,
+        "windows": {
+          "full": {
+            "steps": 1440,
+            "meters": 1.3713757991790771,
+            "gap": 1.0286242008209228,
+            "hist": [
+              1,
+              0,
+              325,
+              892,
+              222
+            ],
+            "relative": 0.72476126757448,
+            "credits": [
+              -0.011132591637258167,
+              1.1205595617136022,
+              -0.38464237964073883,
+              -2.3322861125153875e-05
+            ],
+            "sites": {
+              "front_left_distal": {
+                "ticks": 1015,
+                "sums": [
+                  -0.04989938261991974,
+                  0.8092879964080999,
+                  -0.46306485152012167,
+                  1.4969466175908909e-05
+                ]
+              },
+              "front_right_distal": {
+                "ticks": 972,
+                "sums": [
+                  -0.026191760325243944,
+                  0.7341778111442122,
+                  -0.4689763261866697,
+                  3.455275190212352e-05
+                ]
+              },
+              "rear_left_distal": {
+                "ticks": 1098,
+                "sums": [
+                  -0.04115823994529552,
+                  0.7830967888737442,
+                  -0.18554700585404593,
+                  -2.6811556721204762e-05
+                ]
+              },
+              "rear_right_distal": {
+                "ticks": 1129,
+                "sums": [
+                  -0.03027639753587573,
+                  0.6684368396671878,
+                  -0.19159813769285594,
+                  9.634888466497214e-06
+                ]
+              }
+            },
+            "non_site": 0,
+            "dominant": "hip",
+            "counter": [],
+            "check": false
+          },
+          "post_two_seconds": {
+            "steps": 1200,
+            "meters": 1.1571186631917953,
+            "gap": 0.8428813368082047,
+            "hist": [
+              0,
+              0,
+              217,
+              782,
+              201
+            ],
+            "relative": 0.6066094838995559,
+            "credits": [
+              -0.016064377320854254,
+              0.9300950550723887,
+              -0.307414401646839,
+              -6.792205139489368e-06
+            ],
+            "sites": {
+              "front_left_distal": {
+                "ticks": 884,
+                "sums": [
+                  -0.04946955813892,
+                  0.6990463751176119,
+                  -0.3425297489937475,
+                  2.4534209319246505e-05
+                ]
+              },
+              "front_right_distal": {
+                "ticks": 815,
+                "sums": [
+                  -0.02956485675006927,
+                  0.6297580991088064,
+                  -0.46836731557881045,
+                  3.5449490557345077e-05
+                ]
+              },
+              "rear_left_distal": {
+                "ticks": 957,
+                "sums": [
+                  -0.04468985718421846,
+                  0.6397934152536254,
+                  -0.1410026080389965,
+                  -9.004981302736315e-06
+                ]
+              },
+              "rear_right_distal": {
+                "ticks": 928,
+                "sums": [
+                  -0.02323898535518502,
+                  0.5669655462713019,
+                  -0.1087713936266932,
+                  2.2714492221981015e-06
+                ]
+              }
+            },
+            "non_site": 0,
+            "dominant": "hip",
+            "counter": [],
+            "check": false
+          }
+        }
+      },
+      "rapier_parry_0_baseline": {
+        "disposition": "eligible",
+        "eligible": true,
+        "windows": {
+          "full": {
+            "steps": 1440,
+            "meters": 1.3465547561645508,
+            "gap": 1.0534452438354491,
+            "hist": [
+              1,
+              0,
+              370,
+              875,
+              194
+            ],
+            "relative": 0.7447260417056849,
+            "credits": [
+              -0.00837730305298604,
+              1.158972710276664,
+              -0.4058380144606578,
+              -3.135105733528633e-05
+            ],
+            "sites": {
+              "front_left_distal": {
+                "ticks": 978,
+                "sums": [
+                  -0.03967075880041135,
+                  0.8245900905601783,
+                  -0.47669417676206366,
+                  1.657146899160731e-06
+                ]
+              },
+              "front_right_distal": {
+                "ticks": 930,
+                "sums": [
+                  -0.01544919710418884,
+                  0.7701244282761742,
+                  -0.5062706746171636,
+                  2.9463643049949538e-05
+                ]
+              },
+              "rear_left_distal": {
+                "ticks": 1118,
+                "sums": [
+                  -0.015987870128939343,
+                  0.7673293744908068,
+                  -0.16817040426997454,
+                  -2.4502364450007516e-05
+                ]
+              },
+              "rear_right_distal": {
+                "ticks": 1115,
+                "sums": [
+                  -0.03292421674726151,
+                  0.6916509708640345,
+                  -0.20351469883822026,
+                  -1.5391326787172106e-05
+                ]
+              }
+            },
+            "non_site": 0,
+            "dominant": "hip",
+            "counter": [],
+            "check": false
+          },
+          "post_two_seconds": {
+            "steps": 1200,
+            "meters": 1.1619111895561218,
+            "gap": 0.8380888104438782,
+            "hist": [
+              0,
+              0,
+              248,
+              774,
+              178
+            ],
+            "relative": 0.6279714543610019,
+            "credits": [
+              -0.012857400906338,
+              0.9686549231425006,
+              -0.3277982352058673,
+              -2.7832669293370855e-05
+            ],
+            "sites": {
+              "front_left_distal": {
+                "ticks": 856,
+                "sums": [
+                  -0.036762414585068334,
+                  0.703040634578608,
+                  -0.3567618002357815,
+                  9.298496565367382e-06
+                ]
+              },
+              "front_right_distal": {
+                "ticks": 797,
+                "sums": [
+                  -0.023362371110784607,
+                  0.6798089114145247,
+                  -0.5062354389731772,
+                  6.398411593094231e-06
+                ]
+              },
+              "rear_left_distal": {
+                "ticks": 963,
+                "sums": [
+                  -0.03897755911608867,
+                  0.6311188045949416,
+                  -0.13966113476933323,
+                  -1.0247510154159367e-05
+                ]
+              },
+              "rear_right_distal": {
+                "ticks": 914,
+                "sums": [
+                  -0.027790574200280437,
+                  0.5934736141785971,
+                  -0.1192471284913987,
+                  -2.2822890851012526e-05
+                ]
+              }
+            },
+            "non_site": 0,
+            "dominant": "hip",
+            "counter": [],
+            "check": false
+          }
+        }
+      },
+      "mujoco_2_joint_population_27": {
+        "disposition": "eligible",
+        "eligible": true,
+        "windows": {
+          "full": {
+            "steps": 1440,
+            "meters": 1.3293892911296612,
+            "gap": 1.0706107088703387,
+            "hist": [
+              1,
+              16,
+              727,
+              688,
+              8
+            ],
+            "relative": 1.136705697937653,
+            "credits": [
+              -0.010529444512632219,
+              1.2311861487914413,
+              -0.08395100634115442,
+              -1.6163754678978047e-15
+            ],
+            "sites": {
+              "front_left_distal": {
+                "ticks": 855,
+                "sums": [
+                  -0.0753044691962352,
+                  0.872558520588518,
+                  -0.1981874481577909,
+                  -4.3593736476568723e-16
+                ]
+              },
+              "front_right_distal": {
+                "ticks": 786,
+                "sums": [
+                  -0.02353258347164904,
+                  0.8719391333161802,
+                  -0.25035961983407146,
+                  -2.1885840579063953e-15
+                ]
+              },
+              "rear_left_distal": {
+                "ticks": 982,
+                "sums": [
+                  0.010102177859902063,
+                  0.6706291477911815,
+                  0.09590559919620802,
+                  -2.626465363286031e-15
+                ]
+              },
+              "rear_right_distal": {
+                "ticks": 943,
+                "sums": [
+                  -0.026677567922621,
+                  0.6459605475308634,
+                  0.06200789689686004,
+                  5.512185488869975e-16
+                ]
+              }
+            },
+            "non_site": 0,
+            "dominant": "hip",
+            "counter": [],
+            "check": false
+          },
+          "post_two_seconds": {
+            "steps": 1200,
+            "meters": 1.1127028619134147,
+            "gap": 0.8872971380865853,
+            "hist": [
+              0,
+              11,
+              499,
+              683,
+              7
+            ],
+            "relative": 0.9416509497742985,
+            "credits": [
+              -0.008800475025310079,
+              1.030473297880786,
+              -0.08002187308117581,
+              -1.630796486169125e-15
+            ],
+            "sites": {
+              "front_left_distal": {
+                "ticks": 755,
+                "sums": [
+                  -0.024433951578082865,
+                  0.7447311730611742,
+                  -0.15934725635843555,
+                  -3.627808231772278e-16
+                ]
+              },
+              "front_right_distal": {
+                "ticks": 690,
+                "sums": [
+                  -0.02909538924489496,
+                  0.7782124413101542,
+                  -0.2534200932840386,
+                  -2.342974447268331e-15
+                ]
+              },
+              "rear_left_distal": {
+                "ticks": 844,
+                "sums": [
+                  -0.03395238694930787,
+                  0.5797523607390128,
+                  0.06967506902740764,
+                  -2.371948903295059e-15
+                ]
+              },
+              "rear_right_distal": {
+                "ticks": 797,
+                "sums": [
+                  -0.025891246835683113,
+                  0.5670786022644402,
+                  0.06634377162845849,
+                  6.58466472536548e-16
+                ]
+              }
+            },
+            "non_site": 0,
+            "dominant": "hip",
+            "counter": [],
+            "check": false
+          }
+        }
+      },
+      "mujoco_2_baseline": {
+        "disposition": "miss",
+        "eligible": false,
+        "windows": {
+          "full": {
+            "steps": 1440,
+            "meters": -0.484656922840894,
+            "gap": 2.884656922840894,
+            "hist": [
+              429,
+              833,
+              174,
+              4,
+              0
+            ],
+            "relative": -0.438027186967039,
+            "credits": [
+              -0.5695228031309277,
+              0.11600934638335081,
+              0.015486269780537328,
+              5.807850809438561e-16
+            ],
+            "sites": {
+              "front_left_distal": {
+                "ticks": 94,
+                "sums": [
+                  -0.07416119362381636,
+                  0.10619848049742704,
+                  -0.01891837154470986,
+                  -8.864030386426802e-17
+                ]
+              },
+              "front_right_distal": {
+                "ticks": 2,
+                "sums": [
+                  0.0005961101064402667,
+                  -0.005427644355974948,
+                  0.0004410704713489128,
+                  -1.4354836763708079e-16
+                ]
+              },
+              "rear_left_distal": {
+                "ticks": 563,
+                "sums": [
+                  -0.4071960292866374,
+                  0.004317478461140639,
+                  0.033809801384141046,
+                  1.1993419021046232e-15
+                ]
+              },
+              "rear_right_distal": {
+                "ticks": 534,
+                "sums": [
+                  -0.27985618755404246,
+                  0.09845159284209709,
+                  0.0012939659366997247,
+                  -5.991868717229558e-16
+                ]
+              }
+            },
+            "non_site": 1213,
+            "dominant": "hip",
+            "counter": [],
+            "check": false
+          },
+          "post_two_seconds": {
+            "steps": 1200,
+            "meters": -0.03109852160250981,
+            "gap": 2.0310985216025097,
+            "hist": [
+              412,
+              788,
+              0,
+              0,
+              0
+            ],
+            "relative": -0.14497625279831025,
+            "credits": [
+              -0.1985741827974618,
+              0.04601258997119445,
+              0.007585340027955776,
+              1.3200381678577303e-15
+            ],
+            "sites": {
+              "front_left_distal": {
+                "ticks": 0,
+                "sums": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "front_right_distal": {
+                "ticks": 0,
+                "sums": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "rear_left_distal": {
+                "ticks": 431,
+                "sums": [
+                  -0.1086890853835279,
+                  0.025190274456955528,
+                  0.009435811013807704,
+                  1.5936662322376012e-15
+                ]
+              },
+              "rear_right_distal": {
+                "ticks": 357,
+                "sums": [
+                  -0.08988509741393391,
+                  0.02082231551423892,
+                  -0.0018504709858519278,
+                  -2.7362806437987094e-16
+                ]
+              }
+            },
+            "non_site": 1194,
+            "dominant": "hip",
+            "counter": [],
+            "check": false
+          }
+        }
+      },
+      "mujoco_0_joint_population_27": {
+        "disposition": "eligible",
+        "eligible": true,
+        "windows": {
+          "full": {
+            "steps": 1440,
+            "meters": 1.2959658780181957,
+            "gap": 1.1040341219818042,
+            "hist": [
+              1,
+              21,
+              619,
+              793,
+              6
+            ],
+            "relative": 1.104110352132348,
+            "credits": [
+              -0.013904590346478748,
+              1.2447079467459508,
+              -0.12669300426712468,
+              8.067042969139445e-16
+            ],
+            "sites": {
+              "front_left_distal": {
+                "ticks": 897,
+                "sums": [
+                  -0.05095079866398954,
+                  0.9270464282447332,
+                  -0.2340053867304456,
+                  6.628981489165825e-16
+                ]
+              },
+              "front_right_distal": {
+                "ticks": 860,
+                "sums": [
+                  -0.036666975999729165,
+                  0.9297550056326699,
+                  -0.2519082776383234,
+                  5.604241029577572e-16
+                ]
+              },
+              "rear_left_distal": {
+                "ticks": 945,
+                "sums": [
+                  -0.027590934477864454,
+                  0.6903924494657651,
+                  0.07188987225558688,
+                  4.995935848177424e-16
+                ]
+              },
+              "rear_right_distal": {
+                "ticks": 960,
+                "sums": [
+                  -0.02612386589332701,
+                  0.6613389688003907,
+                  0.0368683375461504,
+                  7.555415304895743e-16
+                ]
+              }
+            },
+            "non_site": 0,
+            "dominant": "hip",
+            "counter": [],
+            "check": false
+          },
+          "post_two_seconds": {
+            "steps": 1200,
+            "meters": 1.0970486250685783,
+            "gap": 0.9029513749314217,
+            "hist": [
+              0,
+              11,
+              461,
+              722,
+              6
+            ],
+            "relative": 0.9274373044419839,
+            "credits": [
+              -0.019331859158480836,
+              1.0425100308088022,
+              -0.09574086720833792,
+              4.840787646672012e-16
+            ],
+            "sites": {
+              "front_left_distal": {
+                "ticks": 776,
+                "sums": [
+                  -0.04408295864216874,
+                  0.7939372305006751,
+                  -0.16495429907135412,
+                  8.4108677596457515e-16
+                ]
+              },
+              "front_right_distal": {
+                "ticks": 725,
+                "sums": [
+                  -0.03645088665582691,
+                  0.803726712958746,
+                  -0.25289043812391687,
+                  4.1214590334320844e-16
+                ]
+              },
+              "rear_left_distal": {
+                "ticks": 822,
+                "sums": [
+                  -0.04031425320944557,
+                  0.5859406058899079,
+                  0.06390016144589919,
+                  2.7574649378095395e-16
+                ]
+              },
+              "rear_right_distal": {
+                "ticks": 800,
+                "sums": [
+                  -0.021407973344294645,
+                  0.5673315202123628,
+                  0.046289976076949395,
+                  5.600446321973873e-16
+                ]
+              }
+            },
+            "non_site": 0,
+            "dominant": "hip",
+            "counter": [],
+            "check": false
+          }
+        }
+      },
+      "mujoco_0_baseline": {
+        "disposition": "eligible",
+        "eligible": true,
+        "windows": {
+          "full": {
+            "steps": 1440,
+            "meters": 1.3145603543750706,
+            "gap": 1.0854396456249293,
+            "hist": [
+              2,
+              13,
+              611,
+              809,
+              5
+            ],
+            "relative": 1.1472681335681396,
+            "credits": [
+              -0.008078820201830457,
+              1.294480398978806,
+              -0.13913344520883683,
+              7.785847794753121e-16
+            ],
+            "sites": {
+              "front_left_distal": {
+                "ticks": 881,
+                "sums": [
+                  -0.047769614588052275,
+                  0.966141343647825,
+                  -0.2606460380236205,
+                  1.699242959882219e-15
+                ]
+              },
+              "front_right_distal": {
+                "ticks": 834,
+                "sums": [
+                  -0.01329512345942195,
+                  0.9680571357906848,
+                  -0.27975694314085203,
+                  1.6596018179507177e-15
+                ]
+              },
+              "rear_left_distal": {
+                "ticks": 981,
+                "sums": [
+                  -0.011433678240421985,
+                  0.7167552522764751,
+                  0.07292228049926681,
+                  -2.326426811610771e-16
+                ]
+              },
+              "rear_right_distal": {
+                "ticks": 986,
+                "sums": [
+                  -0.044943401149875745,
+                  0.684278259407751,
+                  0.06240460646754655,
+                  -1.355334030769817e-15
+                ]
+              }
+            },
+            "non_site": 0,
+            "dominant": "hip",
+            "counter": [],
+            "check": false
+          },
+          "post_two_seconds": {
+            "steps": 1200,
+            "meters": 1.1211026735932261,
+            "gap": 0.8788973264067739,
+            "hist": [
+              0,
+              7,
+              458,
+              730,
+              5
+            ],
+            "relative": 0.9653531856161939,
+            "credits": [
+              -0.015560264751608996,
+              1.081322979827608,
+              -0.10040952945980583,
+              6.729721941025939e-16
+            ],
+            "sites": {
+              "front_left_distal": {
+                "ticks": 762,
+                "sums": [
+                  -0.034757949526723717,
+                  0.8110646238290132,
+                  -0.1791347640420599,
+                  1.3156522312568475e-15
+                ]
+              },
+              "front_right_distal": {
+                "ticks": 710,
+                "sums": [
+                  -0.020720575950667463,
+                  0.8499039555990944,
+                  -0.2808150655755425,
+                  1.7068188225624614e-15
+                ]
+              },
+              "rear_left_distal": {
+                "ticks": 850,
+                "sums": [
+                  -0.03465458291022636,
+                  0.6199175856987861,
+                  0.05012511037276969,
+                  -4.899238566918873e-16
+                ]
+              },
+              "rear_right_distal": {
+                "ticks": 811,
+                "sums": [
+                  -0.03101645485358538,
+                  0.5790499268026474,
+                  0.07545879897649016,
+                  -9.722718507035322e-16
+                ]
+              }
+            },
+            "non_site": 0,
+            "dominant": "hip",
+            "counter": [],
+            "check": false
+          }
+        }
+      },
+      "godot_jolt_metered_2_joint_population_27": {
+        "disposition": "eligible",
+        "eligible": true,
+        "windows": {
+          "full": {
+            "steps": 1440,
+            "meters": 1.290940523147583,
+            "gap": 1.109059476852417,
+            "hist": [
+              1,
+              0,
+              20,
+              1006,
+              413
+            ],
+            "relative": 0.3834644144053454,
+            "credits": [
+              -0.07159405813611257,
+              0.8158193886974301,
+              -0.3610773429731869,
+              0.00031642681721474544
+            ],
+            "sites": {
+              "front_left_distal": {
+                "ticks": 1165,
+                "sums": [
+                  -0.09361152626504064,
+                  0.7812109535841583,
+                  -0.41701766437903937,
+                  -0.0003777536292204186
+                ]
+              },
+              "front_right_distal": {
+                "ticks": 1168,
+                "sums": [
+                  -0.038653252406304225,
+                  0.6835415108407803,
+                  -0.4774536041293165,
+                  0.0012856098637835677
+                ]
+              },
+              "rear_left_distal": {
+                "ticks": 1195,
+                "sums": [
+                  -0.11190979367402756,
+                  0.613677638694806,
+                  -0.22237898357411112,
+                  -0.0009279174228819092
+                ]
+              },
+              "rear_right_distal": {
+                "ticks": 1182,
+                "sums": [
+                  -0.03807056905230426,
+                  0.47796402220706663,
+                  -0.20732797843574755,
+                  0.000353457404342769
+                ]
+              }
+            },
+            "non_site": 0,
+            "dominant": "hip",
+            "counter": [],
+            "check": false
+          },
+          "post_two_seconds": {
+            "steps": 1200,
+            "meters": 1.102376565337181,
+            "gap": 0.8976234346628189,
+            "hist": [
+              0,
+              0,
+              0,
+              882,
+              318
+            ],
+            "relative": 0.3312705698728757,
+            "credits": [
+              -0.07568646531688754,
+              0.711880414746669,
+              -0.3052744249487038,
+              0.0003510453917981009
+            ],
+            "sites": {
+              "front_left_distal": {
+                "ticks": 974,
+                "sums": [
+                  -0.09245059121665429,
+                  0.7013209089053917,
+                  -0.3365437651335898,
+                  -0.0002757910639788383
+                ]
+              },
+              "front_right_distal": {
+                "ticks": 929,
+                "sums": [
+                  -0.03711762750651561,
+                  0.6132972035179719,
+                  -0.4788123565558648,
+                  0.0010533298131263804
+                ]
+              },
+              "rear_left_distal": {
+                "ticks": 1016,
+                "sums": [
+                  -0.12471133353030868,
+                  0.5029531836427169,
+                  -0.16638798348520925,
+                  -0.0001341908256071217
+                ]
+              },
+              "rear_right_distal": {
+                "ticks": 999,
+                "sums": [
+                  -0.033214391160311905,
+                  0.41515952526078825,
+                  -0.11804132201340604,
+                  -0.0001880093913976477
+                ]
+              }
+            },
+            "non_site": 0,
+            "dominant": "hip",
+            "counter": [],
+            "check": false
+          }
+        }
+      },
+      "godot_jolt_metered_2_baseline": {
+        "disposition": "eligible",
+        "eligible": true,
+        "windows": {
+          "full": {
+            "steps": 1440,
+            "meters": 1.2121963500976562,
+            "gap": 1.1878036499023437,
+            "hist": [
+              1,
+              0,
+              79,
+              987,
+              373
+            ],
+            "relative": 0.452846867752538,
+            "credits": [
+              -0.06495037702363415,
+              0.798569495937904,
+              -0.2812159675456986,
+              0.0004437163839667368
+            ],
+            "sites": {
+              "front_left_distal": {
+                "ticks": 1180,
+                "sums": [
+                  -0.1088050796341219,
+                  0.7169069985813697,
+                  -0.3725797302059659,
+                  -2.348627513027033e-05
+                ]
+              },
+              "front_right_distal": {
+                "ticks": 1156,
+                "sums": [
+                  -0.02629758910963847,
+                  0.6536433527545891,
+                  -0.43687184914569205,
+                  0.0012502639428833772
+                ]
+              },
+              "rear_left_distal": {
+                "ticks": 1155,
+                "sums": [
+                  -0.10007944561475239,
+                  0.6024089118880882,
+                  -0.1462558717945156,
+                  -0.000812977233872761
+                ]
+              },
+              "rear_right_distal": {
+                "ticks": 1120,
+                "sums": [
+                  -0.03712729003205329,
+                  0.48365969459466346,
+                  -0.1348881889475323,
+                  0.00044873670048611533
+                ]
+              }
+            },
+            "non_site": 0,
+            "dominant": "hip",
+            "counter": [],
+            "check": false
+          },
+          "post_two_seconds": {
+            "steps": 1200,
+            "meters": 1.039322480559349,
+            "gap": 0.9606775194406509,
+            "hist": [
+              0,
+              0,
+              22,
+              876,
+              302
+            ],
+            "relative": 0.35811108402413044,
+            "credits": [
+              -0.07641875554607516,
+              0.7119965574705759,
+              -0.2780626730080325,
+              0.0005959551076622065
+            ],
+            "sites": {
+              "front_left_distal": {
+                "ticks": 970,
+                "sums": [
+                  -0.10108490651218115,
+                  0.7062187179400055,
+                  -0.3559073137583136,
+                  0.0005243772631449537
+                ]
+              },
+              "front_right_distal": {
+                "ticks": 955,
+                "sums": [
+                  -0.027461078831251453,
+                  0.6056880883687151,
+                  -0.4377163314991889,
+                  0.0004306579989115344
+                ]
+              },
+              "rear_left_distal": {
+                "ticks": 970,
+                "sums": [
+                  -0.13543588633898834,
+                  0.5011907736125462,
+                  -0.10041567658135,
+                  0.00027786077232556575
+                ]
+              },
+              "rear_right_distal": {
+                "ticks": 985,
+                "sums": [
+                  -0.01498755732681607,
+                  0.4158495951650826,
+                  -0.13497698837812955,
+                  -6.309724656474233e-05
+                ]
+              }
+            },
+            "non_site": 0,
+            "dominant": "hip",
+            "counter": [],
+            "check": false
+          }
+        }
+      },
+      "godot_jolt_metered_0_joint_population_27": {
+        "disposition": "eligible",
+        "eligible": true,
+        "windows": {
+          "full": {
+            "steps": 1440,
+            "meters": 1.2140636444091797,
+            "gap": 1.1859363555908202,
+            "hist": [
+              1,
+              0,
+              122,
+              976,
+              341
+            ],
+            "relative": 0.4748102080203841,
+            "credits": [
+              -0.06430220077539309,
+              0.7929059000289328,
+              -0.254223747922238,
+              0.00043025668908241337
+            ],
+            "sites": {
+              "front_left_distal": {
+                "ticks": 1105,
+                "sums": [
+                  -0.04248797526800592,
+                  0.6527914493823624,
+                  -0.3857790415302658,
+                  -0.0002514717199065371
+                ]
+              },
+              "front_right_distal": {
+                "ticks": 1152,
+                "sums": [
+                  -0.14532256007188307,
+                  0.6354378902449456,
+                  -0.33527435922355153,
+                  0.0011323731016386368
+                ]
+              },
+              "rear_left_distal": {
+                "ticks": 1171,
+                "sums": [
+                  -0.10114015952352821,
+                  0.7096941769260448,
+                  -0.2351828035887903,
+                  -0.0013230308604073402
+                ]
+              },
+              "rear_right_distal": {
+                "ticks": 1108,
+                "sums": [
+                  -0.024310305912485022,
+                  0.4191551640621461,
+                  -0.05219173373421168,
+                  0.001031671961993187
+                ]
+              }
+            },
+            "non_site": 0,
+            "dominant": "hip",
+            "counter": [],
+            "check": false
+          },
+          "post_two_seconds": {
+            "steps": 1200,
+            "meters": 1.0547717213630676,
+            "gap": 0.9452282786369324,
+            "hist": [
+              0,
+              0,
+              79,
+              861,
+              260
+            ],
+            "relative": 0.4577690535250493,
+            "credits": [
+              -0.03369795470037478,
+              0.6978500208874496,
+              -0.2070341780744963,
+              0.0006511654124707702
+            ],
+            "sites": {
+              "front_left_distal": {
+                "ticks": 933,
+                "sums": [
+                  -0.039345187702157655,
+                  0.6181610259018208,
+                  -0.32398208453495797,
+                  0.00032738672355727127
+                ]
+              },
+              "front_right_distal": {
+                "ticks": 913,
+                "sums": [
+                  -0.09687616780976249,
+                  0.562294164274276,
+                  -0.33703491010387215,
+                  2.5401108190886408e-05
+                ]
+              },
+              "rear_left_distal": {
+                "ticks": 993,
+                "sums": [
+                  -0.07266543169397892,
+                  0.597949016368296,
+                  -0.17625765132273302,
+                  0.00020631503334830062
+                ]
+              },
+              "rear_right_distal": {
+                "ticks": 942,
+                "sums": [
+                  -0.0013716005261486825,
+                  0.371518393514263,
+                  0.03369370013766928,
+                  0.00047981798306241435
+                ]
+              }
+            },
+            "non_site": 0,
+            "dominant": "hip",
+            "counter": [],
+            "check": false
+          }
+        }
+      },
+      "godot_jolt_metered_0_baseline": {
+        "disposition": "miss",
+        "eligible": false,
+        "windows": {
+          "full": {
+            "steps": 1440,
+            "meters": 0.6228071451187134,
+            "gap": 1.7771928548812865,
+            "hist": [
+              54,
+              12,
+              278,
+              786,
+              310
+            ],
+            "relative": 0.10960878162851655,
+            "credits": [
+              -0.40369964306502726,
+              0.6799230438754249,
+              -0.16605009065579995,
+              -0.0005645285260811474
+            ],
+            "sites": {
+              "front_left_distal": {
+                "ticks": 1021,
+                "sums": [
+                  -0.12679053116478595,
+                  0.5358092231033543,
+                  -0.23435225180632308,
+                  -0.0010557693158085816
+                ]
+              },
+              "front_right_distal": {
+                "ticks": 1053,
+                "sums": [
+                  -0.22775206056679828,
+                  0.5177195637291527,
+                  -0.2872535327266653,
+                  0.0010394050352157424
+                ]
+              },
+              "rear_left_distal": {
+                "ticks": 1041,
+                "sums": [
+                  -0.41548354665664805,
+                  0.5548075278404074,
+                  -0.08501327896762727,
+                  -0.0018656754961797453
+                ]
+              },
+              "rear_right_distal": {
+                "ticks": 1051,
+                "sums": [
+                  -0.2657101005983356,
+                  0.3809872394017628,
+                  -0.12840898234653217,
+                  0.000630325024309703
+                ]
+              }
+            },
+            "non_site": 72,
+            "dominant": "hip",
+            "counter": [],
+            "check": false
+          },
+          "post_two_seconds": {
+            "steps": 1200,
+            "meters": 0.46386808156967163,
+            "gap": 1.5361319184303284,
+            "hist": [
+              53,
+              12,
+              262,
+              626,
+              247
+            ],
+            "relative": 0.02607011808759499,
+            "credits": [
+              -0.4071788090665103,
+              0.5768130417816949,
+              -0.14279698439169947,
+              -0.0007671302358901161
+            ],
+            "sites": {
+              "front_left_distal": {
+                "ticks": 825,
+                "sums": [
+                  -0.13170711942575822,
+                  0.4693782873701697,
+                  -0.17070217124121234,
+                  -0.0008303213651857718
+                ]
+              },
+              "front_right_distal": {
+                "ticks": 814,
+                "sums": [
+                  -0.21878196560107516,
+                  0.45492848999967184,
+                  -0.28708333750036763,
+                  -0.0002169122791230653
+                ]
+              },
+              "rear_left_distal": {
+                "ticks": 865,
+                "sums": [
+                  -0.4330495415751881,
+                  0.44055821138423124,
+                  -0.027290618777711113,
+                  -0.0002672268947244448
+                ]
+              },
+              "rear_right_distal": {
+                "ticks": 898,
+                "sums": [
+                  -0.2401222266911977,
+                  0.3118161196832956,
+                  -0.12830086827403123,
+                  -0.0001264435847933954
+                ]
+              }
+            },
+            "non_site": 72,
+            "dominant": "hip",
+            "counter": [],
+            "check": true
+          }
+        }
+      },
+      "godot_jolt_2_joint_population_27": {
+        "disposition": "unknown",
+        "eligible": false,
+        "windows": {
+          "full": {
+            "steps": 1440,
+            "meters": 1.290940523147583,
+            "gap": 1.109059476852417,
+            "hist": [
+              1,
+              0,
+              20,
+              1006,
+              413
+            ],
+            "relative": 0.3834644144053454,
+            "credits": [
+              -0.07159405813611257,
+              0.8158193886974301,
+              -0.3610773429731869,
+              0.00031642681721474544
+            ],
+            "sites": {
+              "front_left_distal": {
+                "ticks": 1165,
+                "sums": [
+                  -0.09361152626504064,
+                  0.7812109535841583,
+                  -0.41701766437903937,
+                  -0.0003777536292204186
+                ]
+              },
+              "front_right_distal": {
+                "ticks": 1168,
+                "sums": [
+                  -0.038653252406304225,
+                  0.6835415108407803,
+                  -0.4774536041293165,
+                  0.0012856098637835677
+                ]
+              },
+              "rear_left_distal": {
+                "ticks": 1195,
+                "sums": [
+                  -0.11190979367402756,
+                  0.613677638694806,
+                  -0.22237898357411112,
+                  -0.0009279174228819092
+                ]
+              },
+              "rear_right_distal": {
+                "ticks": 1182,
+                "sums": [
+                  -0.03807056905230426,
+                  0.47796402220706663,
+                  -0.20732797843574755,
+                  0.000353457404342769
+                ]
+              }
+            },
+            "non_site": 0,
+            "dominant": "hip",
+            "counter": [],
+            "check": false
+          },
+          "post_two_seconds": {
+            "steps": 1200,
+            "meters": 1.102376565337181,
+            "gap": 0.8976234346628189,
+            "hist": [
+              0,
+              0,
+              0,
+              882,
+              318
+            ],
+            "relative": 0.3312705698728757,
+            "credits": [
+              -0.07568646531688754,
+              0.711880414746669,
+              -0.3052744249487038,
+              0.0003510453917981009
+            ],
+            "sites": {
+              "front_left_distal": {
+                "ticks": 974,
+                "sums": [
+                  -0.09245059121665429,
+                  0.7013209089053917,
+                  -0.3365437651335898,
+                  -0.0002757910639788383
+                ]
+              },
+              "front_right_distal": {
+                "ticks": 929,
+                "sums": [
+                  -0.03711762750651561,
+                  0.6132972035179719,
+                  -0.4788123565558648,
+                  0.0010533298131263804
+                ]
+              },
+              "rear_left_distal": {
+                "ticks": 1016,
+                "sums": [
+                  -0.12471133353030868,
+                  0.5029531836427169,
+                  -0.16638798348520925,
+                  -0.0001341908256071217
+                ]
+              },
+              "rear_right_distal": {
+                "ticks": 999,
+                "sums": [
+                  -0.033214391160311905,
+                  0.41515952526078825,
+                  -0.11804132201340604,
+                  -0.0001880093913976477
+                ]
+              }
+            },
+            "non_site": 0,
+            "dominant": "hip",
+            "counter": [],
+            "check": false
+          }
+        }
+      },
+      "godot_jolt_2_baseline": {
+        "disposition": "unknown",
+        "eligible": false,
+        "windows": {
+          "full": {
+            "steps": 1440,
+            "meters": 1.2121963500976562,
+            "gap": 1.1878036499023437,
+            "hist": [
+              1,
+              0,
+              79,
+              987,
+              373
+            ],
+            "relative": 0.452846867752538,
+            "credits": [
+              -0.06495037702363415,
+              0.798569495937904,
+              -0.2812159675456986,
+              0.0004437163839667368
+            ],
+            "sites": {
+              "front_left_distal": {
+                "ticks": 1180,
+                "sums": [
+                  -0.1088050796341219,
+                  0.7169069985813697,
+                  -0.3725797302059659,
+                  -2.348627513027033e-05
+                ]
+              },
+              "front_right_distal": {
+                "ticks": 1156,
+                "sums": [
+                  -0.02629758910963847,
+                  0.6536433527545891,
+                  -0.43687184914569205,
+                  0.0012502639428833772
+                ]
+              },
+              "rear_left_distal": {
+                "ticks": 1155,
+                "sums": [
+                  -0.10007944561475239,
+                  0.6024089118880882,
+                  -0.1462558717945156,
+                  -0.000812977233872761
+                ]
+              },
+              "rear_right_distal": {
+                "ticks": 1120,
+                "sums": [
+                  -0.03712729003205329,
+                  0.48365969459466346,
+                  -0.1348881889475323,
+                  0.00044873670048611533
+                ]
+              }
+            },
+            "non_site": 0,
+            "dominant": "hip",
+            "counter": [],
+            "check": false
+          },
+          "post_two_seconds": {
+            "steps": 1200,
+            "meters": 1.039322480559349,
+            "gap": 0.9606775194406509,
+            "hist": [
+              0,
+              0,
+              22,
+              876,
+              302
+            ],
+            "relative": 0.35811108402413044,
+            "credits": [
+              -0.07641875554607516,
+              0.7119965574705759,
+              -0.2780626730080325,
+              0.0005959551076622065
+            ],
+            "sites": {
+              "front_left_distal": {
+                "ticks": 970,
+                "sums": [
+                  -0.10108490651218115,
+                  0.7062187179400055,
+                  -0.3559073137583136,
+                  0.0005243772631449537
+                ]
+              },
+              "front_right_distal": {
+                "ticks": 955,
+                "sums": [
+                  -0.027461078831251453,
+                  0.6056880883687151,
+                  -0.4377163314991889,
+                  0.0004306579989115344
+                ]
+              },
+              "rear_left_distal": {
+                "ticks": 970,
+                "sums": [
+                  -0.13543588633898834,
+                  0.5011907736125462,
+                  -0.10041567658135,
+                  0.00027786077232556575
+                ]
+              },
+              "rear_right_distal": {
+                "ticks": 985,
+                "sums": [
+                  -0.01498755732681607,
+                  0.4158495951650826,
+                  -0.13497698837812955,
+                  -6.309724656474233e-05
+                ]
+              }
+            },
+            "non_site": 0,
+            "dominant": "hip",
+            "counter": [],
+            "check": false
+          }
+        }
+      },
+      "godot_jolt_0_joint_population_27": {
+        "disposition": "unknown",
+        "eligible": false,
+        "windows": {
+          "full": {
+            "steps": 1440,
+            "meters": 1.2140636444091797,
+            "gap": 1.1859363555908202,
+            "hist": [
+              1,
+              0,
+              122,
+              976,
+              341
+            ],
+            "relative": 0.4748102080203841,
+            "credits": [
+              -0.06430220077539309,
+              0.7929059000289328,
+              -0.254223747922238,
+              0.00043025668908241337
+            ],
+            "sites": {
+              "front_left_distal": {
+                "ticks": 1105,
+                "sums": [
+                  -0.04248797526800592,
+                  0.6527914493823624,
+                  -0.3857790415302658,
+                  -0.0002514717199065371
+                ]
+              },
+              "front_right_distal": {
+                "ticks": 1152,
+                "sums": [
+                  -0.14532256007188307,
+                  0.6354378902449456,
+                  -0.33527435922355153,
+                  0.0011323731016386368
+                ]
+              },
+              "rear_left_distal": {
+                "ticks": 1171,
+                "sums": [
+                  -0.10114015952352821,
+                  0.7096941769260448,
+                  -0.2351828035887903,
+                  -0.0013230308604073402
+                ]
+              },
+              "rear_right_distal": {
+                "ticks": 1108,
+                "sums": [
+                  -0.024310305912485022,
+                  0.4191551640621461,
+                  -0.05219173373421168,
+                  0.001031671961993187
+                ]
+              }
+            },
+            "non_site": 0,
+            "dominant": "hip",
+            "counter": [],
+            "check": false
+          },
+          "post_two_seconds": {
+            "steps": 1200,
+            "meters": 1.0547717213630676,
+            "gap": 0.9452282786369324,
+            "hist": [
+              0,
+              0,
+              79,
+              861,
+              260
+            ],
+            "relative": 0.4577690535250493,
+            "credits": [
+              -0.03369795470037478,
+              0.6978500208874496,
+              -0.2070341780744963,
+              0.0006511654124707702
+            ],
+            "sites": {
+              "front_left_distal": {
+                "ticks": 933,
+                "sums": [
+                  -0.039345187702157655,
+                  0.6181610259018208,
+                  -0.32398208453495797,
+                  0.00032738672355727127
+                ]
+              },
+              "front_right_distal": {
+                "ticks": 913,
+                "sums": [
+                  -0.09687616780976249,
+                  0.562294164274276,
+                  -0.33703491010387215,
+                  2.5401108190886408e-05
+                ]
+              },
+              "rear_left_distal": {
+                "ticks": 993,
+                "sums": [
+                  -0.07266543169397892,
+                  0.597949016368296,
+                  -0.17625765132273302,
+                  0.00020631503334830062
+                ]
+              },
+              "rear_right_distal": {
+                "ticks": 942,
+                "sums": [
+                  -0.0013716005261486825,
+                  0.371518393514263,
+                  0.03369370013766928,
+                  0.00047981798306241435
+                ]
+              }
+            },
+            "non_site": 0,
+            "dominant": "hip",
+            "counter": [],
+            "check": false
+          }
+        }
+      },
+      "godot_jolt_0_baseline": {
+        "disposition": "miss",
+        "eligible": false,
+        "windows": {
+          "full": {
+            "steps": 1440,
+            "meters": 0.6228071451187134,
+            "gap": 1.7771928548812865,
+            "hist": [
+              54,
+              12,
+              278,
+              786,
+              310
+            ],
+            "relative": 0.10960878162851655,
+            "credits": [
+              -0.40369964306502726,
+              0.6799230438754249,
+              -0.16605009065579995,
+              -0.0005645285260811474
+            ],
+            "sites": {
+              "front_left_distal": {
+                "ticks": 1021,
+                "sums": [
+                  -0.12679053116478595,
+                  0.5358092231033543,
+                  -0.23435225180632308,
+                  -0.0010557693158085816
+                ]
+              },
+              "front_right_distal": {
+                "ticks": 1053,
+                "sums": [
+                  -0.22775206056679828,
+                  0.5177195637291527,
+                  -0.2872535327266653,
+                  0.0010394050352157424
+                ]
+              },
+              "rear_left_distal": {
+                "ticks": 1041,
+                "sums": [
+                  -0.41548354665664805,
+                  0.5548075278404074,
+                  -0.08501327896762727,
+                  -0.0018656754961797453
+                ]
+              },
+              "rear_right_distal": {
+                "ticks": 1051,
+                "sums": [
+                  -0.2657101005983356,
+                  0.3809872394017628,
+                  -0.12840898234653217,
+                  0.000630325024309703
+                ]
+              }
+            },
+            "non_site": 72,
+            "dominant": "hip",
+            "counter": [],
+            "check": false
+          },
+          "post_two_seconds": {
+            "steps": 1200,
+            "meters": 0.46386808156967163,
+            "gap": 1.5361319184303284,
+            "hist": [
+              53,
+              12,
+              262,
+              626,
+              247
+            ],
+            "relative": 0.02607011808759499,
+            "credits": [
+              -0.4071788090665103,
+              0.5768130417816949,
+              -0.14279698439169947,
+              -0.0007671302358901161
+            ],
+            "sites": {
+              "front_left_distal": {
+                "ticks": 825,
+                "sums": [
+                  -0.13170711942575822,
+                  0.4693782873701697,
+                  -0.17070217124121234,
+                  -0.0008303213651857718
+                ]
+              },
+              "front_right_distal": {
+                "ticks": 814,
+                "sums": [
+                  -0.21878196560107516,
+                  0.45492848999967184,
+                  -0.28708333750036763,
+                  -0.0002169122791230653
+                ]
+              },
+              "rear_left_distal": {
+                "ticks": 865,
+                "sums": [
+                  -0.4330495415751881,
+                  0.44055821138423124,
+                  -0.027290618777711113,
+                  -0.0002672268947244448
+                ]
+              },
+              "rear_right_distal": {
+                "ticks": 898,
+                "sums": [
+                  -0.2401222266911977,
+                  0.3118161196832956,
+                  -0.12830086827403123,
+                  -0.0001264435847933954
+                ]
+              }
+            },
+            "non_site": 72,
+            "dominant": "hip",
+            "counter": [],
+            "check": true
+          }
+        }
+      }
+    }
+  },
+  "interpretation": "Upper limb rotation relative to the torso supplied more than half the positive rotation contribution in each of twelve primary windows. Knee rotation opposed it, but did not explain enough to cover the shortfall in every window. Both decompositions closed within the declared tolerance.",
+  "next_gate": "Measure the available target speed range before attributing the gap to the current correction profile."
+}

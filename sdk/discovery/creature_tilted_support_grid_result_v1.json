@@ -1,0 +1,495 @@
+{
+  "schema_version": "locolemotion_creature_tilted_support_grid_result_v1",
+  "date": "2026-12-22",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "mujoco_cpu",
+    "authority_mode": "archive_only",
+    "question_class": "development"
+  },
+  "source_commit": "a1a8929f04eb05448821a3259d015ad67c2b4494",
+  "component": {
+    "path": "sdk/discovery/creature_comparison_component_v17.json",
+    "sha256": "22ce066b9e16a0472787ebeb5545c2a01263715e21772b3a3a03aa1a93c50ab5",
+    "byte_length": 461222
+  },
+  "retained_in": "SporeSpore_Evidence",
+  "step": "sweep",
+  "question": "Is any sampled diagonal or pitch axis open to favorable distal normals through the previously excluded tilt band on all four bodies? Can a single sampled pose cover every angle of that interval?",
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "training_data_authority": false,
+  "physical_acceptance_authority": false,
+  "release_authority": false,
+  "challenge_execution_authority": false,
+  "automatic_adoption": false,
+  "model_trained": false,
+  "equivalence_authority": false,
+  "all_attempts_retained": true,
+  "design": {
+    "schema_version": "locolemotion_tilted_support_grid_v1",
+    "ledger_scope": {
+      "subsystem": "discovery",
+      "engine_scope": "mujoco_cpu",
+      "authority_mode": "archive_only",
+      "question_class": "development"
+    },
+    "step": "sweep",
+    "why": "Full hinge ranges excluded a favorable normal contact under pure roll at each sampled angle from 24 through 40 degrees. Testing new amplitudes along that path cannot remove the geometric obstruction under the same assumptions. Many inclined axes are cheap to screen without any world.",
+    "alternatives": [
+      "Carry momentum or use tangential force across the roll gap.",
+      "Change the rotation axis and seek a supporting foot toward one end."
+    ],
+    "question": "Is any sampled diagonal or pitch axis open to favorable distal normals through the previously excluded tilt band on all four bodies? Can a single sampled pose cover every angle of that interval?",
+    "comparison": "Keep all 321 one-leg poses, box corners, capsule ends, tilt range and contact tolerance from the hinge study. Rotate the sweep axis from pure roll toward either end by 15-degree increments up to pure pitch, including the prior path at zero as an exact byte control. At inclination f and roll sign s the directed axis a is (s cos f,0,sin f). The body up observation is u=(sin(f) sin(t),-cos(t),-s cos(f) sin(t)) at tilt t from inversion. Favorable means the signed normal lever -a dot ((point minus mass center) cross u) exceeds 1e-9 m at a lowest point within 1e-9 m. Preserve geometric clashes below -1e-9 m and withhold their credit.",
+    "bodies": [
+      0,
+      1,
+      3,
+      6
+    ],
+    "signs": [
+      1,
+      -1
+    ],
+    "single": [
+      -0.9,
+      -0.825,
+      -0.675,
+      -0.5,
+      0,
+      0.5,
+      0.675,
+      0.825,
+      0.9
+    ],
+    "inclinations": [
+      -90,
+      -75,
+      -60,
+      -45,
+      -30,
+      -15,
+      0,
+      15,
+      30,
+      45,
+      60,
+      75,
+      90
+    ],
+    "angles": [
+      0,
+      90
+    ],
+    "band": [
+      24,
+      40
+    ],
+    "context": [
+      16,
+      54
+    ],
+    "split": "Four exposed push bodies 0,1,3,6 only, two roll directions separately. The two signs at a pitch endpoint denote the same axis and are duplicate checks only. Reuse no test or sealed population. This is a deterministic grid with no pseudorandom seed. The unit is one specified body, roll sign and inclination. Do not pool solver or angle counts as independent evidence.",
+    "evaluator": "For each of 104 signed configurations retain all pose-by-angle masks for contact, positive lever and geometric overlap. Count contributing poses per tilt for any part and for distal parts. At the original gap report the union across individually legal poses, the number of fixed poses across the whole band, and the first such pose in declaration order if one exists. Also report longest continuous band, missing inclinations and fixed-pose coverage across 16 to 54 degrees. Recompute every mask using separate rigid transforms and a derivative projection and check the original pure-roll bytes plus equality across duplicated pitch endpoints.",
+    "controls": "Verify angle endpoints, unit vectors, directional sign, angular derivative, reversed axes, strict positive lever as distinct from permitted ties, paired lowest tie, overlap veto and no inference of fixed coverage from an angle-wise union. Reject malformed vectors, out-of-range or repeated inclinations, modified signed source role, changed shape, mismatched mask lengths, impossible mask and altered comparison. Require all earlier control and independent receipts before activating the measurement.",
+    "rule": "First ask whether the same nonzero inclination has at least one fixed pose per signed case with favorable distal normals throughout 24 through 40 degrees. If so retain the complete set, with the smallest absolute inclination then signed ascending for the first follow-up. Otherwise, if the same inclination has full union coverage on every signed case, move to transition feasibility only. If neither holds, retain individual openings, and prioritize dynamic momentum or tangential support on a distinct successor. Keep any-part coverage descriptive. Preserve every tie and negative. No physical promotion.",
+    "stop": "Unknown inputs, changed bindings, wrong geometry, unproven tolerance behavior, missed pose, disagreement, original control mismatch or timeout stops dependent analysis. Retain every diagnostic and its exact identity. Never substitute a relaxed joint model if the original geometry fails.",
+    "budget": "One control process followed by two independent serial processes of at most 600 seconds each on one CPU thread. Each measured pass covers 4 times 2 times 13 times 321 times 91 positions, 3037944 comparisons. Retain all 32-bit masks compressed losslessly in the first read and an independently recomputed digest and coverage in the second. No simulated platforms or physical solver work.",
+    "limits": "Discrete static geometry only. A favorable normal lever is neither a loaded contact nor an achievable support transition. Axis changes are prescribed observations. A fixed joint pose can still require different supporting contacts. No motion, balance, energy, motor authority, dynamic progress, cross-engine agreement, qualification or training is established.",
+    "parents": [
+      [
+        "sdk2-drive-compression-v1-verification-e109259a5fee44cb96f334763d1ddaf4",
+        "3d71beccbfc8db98bb9d961988f2a02d028de6e0d02c83a243247bb6cacced12"
+      ],
+      [
+        "sdk2-drive-compression-v1",
+        "253b003fd0b077675c3a6fdaa2c712ac45762c1dc6c72477284f8ce97fd5c020"
+      ],
+      [
+        "sdk2-support-impulse-verified-verification-ac95024866854471842ade018374eb6c",
+        "5309d409afc48c815bda9d2d03c33169318d3540d83b2dc2c9fd7b4474f8e83b"
+      ],
+      [
+        "sdk2-roll-support-envelope-measurement-verification-2df409c68b094127a865622d7064069a",
+        "90c9e5e2ef7ff676862a8039e1565df5f0a6d914ecbd4fed0e864a2f9f1c2ae5"
+      ],
+      [
+        "sdk2-roll-support-envelope-verification-verification-065fab673f1e4a29a50aaaea0012ea5f",
+        "ad6275a4de72db44529f676ca91b027f7ea25c1c8de89e944642934bf93c8fb8"
+      ],
+      [
+        "sdk2-roll-axis-relaxation-measurement-verification-aadd4037d6a047708548329498520155",
+        "d0ddf5509dae33acec13679b252cf31834653b5126f3d2580b62904b9d762dec"
+      ],
+      [
+        "sdk2-roll-axis-relaxation-verification-verification-6a3f3ca95de94796bb413779a3f76f27",
+        "968db17e2114c07ef7761de92cfc83acc0299fc8170acfb9f43ef17e29547b24"
+      ],
+      [
+        "sdk2-roll-hinge-envelope-declaration-verification-6fa2b6222ea04c0fa637a2da420c8f5f",
+        "34dc6878270a61cc9d63a03d0511c5d27df792e6d0a3daa994dbd09e231e154d"
+      ],
+      [
+        "sdk2-roll-hinge-envelope-controls-verification-7e8842801c2c4161a58083d080778c47",
+        "832b95091330b0401c2fd999ffb3b9ee13d523a8a162e796a16bfd90df7ca17c"
+      ],
+      [
+        "sdk2-roll-hinge-envelope-measurement-verification-e2e1a7abc54749fb885b3fb22907519b",
+        "5654a52aa908570758fc8290d10ce5779af0bdc0dd3905beeef2ecd80facca5a"
+      ],
+      [
+        "sdk2-roll-hinge-envelope-verification-verification-936c0dd053ae43f9867e26a8288e8395",
+        "292b63d9cd3cfbc88f9d0d327c729922171796b10d49fc07d23db333cb45728e"
+      ]
+    ],
+    "inputs": [
+      "creature_contact_moment.py",
+      "creature_righting_geometry.py",
+      "actuation_recovery_mechanics.py",
+      "creature_compressed_gather.py",
+      "creature_inverted_gather.py",
+      "creature_compressed_support_geometry_result_v1.json",
+      "creature_roll_hinge_envelope_result_v1.json"
+    ],
+    "images": {
+      "exe": "21bb438c0d4a6f1f164b9a646f6ee000340185e5871180aec06db8d3f07c0082",
+      "SPORESPORE_LOCOMOTION_LIBRARY": "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99",
+      "QUADRUPED_TEST_CORE": "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99",
+      "PORTABLE_BATCH_BASELINE_CORE": "5fafe9a27578e4fbd642d7dd83599ff221853b095ab628e54a9c4f1e09d5f977"
+    },
+    "earlier_source": "ac50fff27b5528e47206ec7d37ca3d6d7a7c7114",
+    "automatic_adoption": false,
+    "model_trained": false,
+    "equivalence_authority": false,
+    "sources": [
+      {
+        "path": "sdk/discovery/creature_contact_moment.py",
+        "sha256": "4ceccb99956670d3855bf0f5889aff2825f2d88e57ff273d3fbb87c37a161877",
+        "byte_length": 27635
+      },
+      {
+        "path": "sdk/discovery/creature_righting_geometry.py",
+        "sha256": "42d575c4cfe6a3e0c58a74adb8b9828b2cd21a1793ae16fdef1ec074ba9f816d",
+        "byte_length": 19057
+      },
+      {
+        "path": "sdk/discovery/actuation_recovery_mechanics.py",
+        "sha256": "1da330ed9e39fd249f8ee21fc9316e82b14fe7259d6c124099a76e6ece1b976e",
+        "byte_length": 10269
+      },
+      {
+        "path": "sdk/discovery/creature_compressed_gather.py",
+        "sha256": "3d7a701c44f20e0cc52df875ba5ada46d7374d0592aba3ff5826571115225a63",
+        "byte_length": 4923
+      },
+      {
+        "path": "sdk/discovery/creature_inverted_gather.py",
+        "sha256": "bb27bf66f2145ae98b177b576540f2248a7d1a55c49e790e77d9cb9d27c4a2a4",
+        "byte_length": 5561
+      },
+      {
+        "path": "sdk/discovery/creature_compressed_support_geometry_result_v1.json",
+        "sha256": "82c0f19aa455f71f9a8d319692c938c384e68025e59aecb77a3d1c50116dbeca",
+        "byte_length": 51114
+      },
+      {
+        "path": "sdk/discovery/creature_roll_hinge_envelope_result_v1.json",
+        "sha256": "82e98ab3600f36e451b27107c2a44519d46cb5699151eb98e2dd1327c0849aa2",
+        "byte_length": 34737
+      }
+    ],
+    "modules_bytes": [
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/numpy/__init__.py",
+        "sha256": "65d5e777b6d662ba19cb80800bef3eb999eda7aee51eea62c308feabf679dba4",
+        "byte_length": 27550
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/numpy/_core/_multiarray_umath.cp311-win_amd64.pyd",
+        "sha256": "4fb4c5d62a6bd766eea716350eaf5396580e33cf7dc159e305488d1b7d72dad2",
+        "byte_length": 3703296
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/__init__.py",
+        "sha256": "131342cd035fa2022b8ea46e1380aaa80641ee1d983d65c427a694517c3c6790",
+        "byte_length": 8067
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/_functions.cp311-win_amd64.pyd",
+        "sha256": "558529970ab8da0f96a85e80f7c396331ed80f04ed9592e77431202ab621d3a2",
+        "byte_length": 1129472
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/_specs.cp311-win_amd64.pyd",
+        "sha256": "75eced76d82f0f76c958c8208630b10d4a8ce9245bc66cffdcaed0b2930cf971",
+        "byte_length": 5107712
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/_structs.cp311-win_amd64.pyd",
+        "sha256": "bb5cf4133c28c887c587d53ac2a627251a22beab818a4e849784d221eee6da72",
+        "byte_length": 5912576
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/mujoco.dll",
+        "sha256": "5144ebd4c805290c8be5a25702ab83ebc137bea67cf4a767164b38fc8c69b2dc",
+        "byte_length": 5256704
+      }
+    ],
+    "programs": {
+      "controls": "c800deb451e5236f590052d4906597dadd40f66c7a97ec7e95f0d7d83511e9d4",
+      "read": "4b50957b8712fbc3cd1443ed17c1bed62edc4a7a2eef2d30d9978f9fd8b11edf",
+      "verify": "dbf4eace03e616bfd2d9f8f05d66837f2e396176ff67070cc2e07a09ee80fff6"
+    },
+    "world_build_count": 0,
+    "solver_steps": 0,
+    "training_data_authority": false,
+    "physical_acceptance_authority": false,
+    "release_authority": false,
+    "challenge_execution_authority": false,
+    "source": "a1a8929f04eb05448821a3259d015ad67c2b4494",
+    "component": "22ce066b9e16a0472787ebeb5545c2a01263715e21772b3a3a03aa1a93c50ab5"
+  },
+  "retained": [
+    {
+      "archive_relative_path": "sdk2-tilted-support-grid-v1-declaration-verification-a79bdceed40d406b8fa23c73a4fcefc8",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "b4be11ab574a723f97ba3408718321b843ec75a6895551abe0df34776d0d8793",
+        "byte_length": 2651
+      },
+      "ok": true,
+      "exit_code": 0,
+      "input_count": 11,
+      "retained_files": 4,
+      "wall_s": 1.3406307000259403,
+      "invocation": {
+        "byte_length": 14494,
+        "path": "invocation.json",
+        "sha256": "f215949fd82a4b8d30d3157308d541b149bdb0cd08f25bbc17eb3d44fa8d2905"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "byte_length": 10528,
+        "path": "stdout.log",
+        "sha256": "260f649364602a28b9962bb244155e0241f74080423c35a20083be135843cdd6"
+      },
+      "source_commit": "a1a8929f04eb05448821a3259d015ad67c2b4494"
+    },
+    {
+      "archive_relative_path": "sdk2-tilted-support-controls-v1-verification-89980de516bd43718d659213f84636bd",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "504e65c9e1c08f613969f80a32656b5591561b57cd0a2c6fc2eac500ad122904",
+        "byte_length": 2810
+      },
+      "ok": true,
+      "exit_code": 0,
+      "input_count": 12,
+      "retained_files": 4,
+      "wall_s": 1.0160156000056304,
+      "invocation": {
+        "byte_length": 22421,
+        "path": "invocation.json",
+        "sha256": "7f3544ee8dee9a35160e71904217b1d8225376062d5f64266cb8b5b9e2c05b0a"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "byte_length": 352,
+        "path": "stdout.log",
+        "sha256": "ece82293d8180750560c7f27f1fa98154d8b24205e6ba13a79edef4aa9ccaf54"
+      },
+      "source_commit": "a1a8929f04eb05448821a3259d015ad67c2b4494"
+    },
+    {
+      "archive_relative_path": "sdk2-tilted-support-read-v1-verification-4c5f7047a4144471bc1787c69ca7d296",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "c398f7f36447edf9638ff87fe24a394e2b0501bad14666423be900a3f1514660",
+        "byte_length": 2966
+      },
+      "ok": true,
+      "exit_code": 0,
+      "input_count": 13,
+      "retained_files": 4,
+      "wall_s": 2.8058756999962498,
+      "invocation": {
+        "byte_length": 15297,
+        "path": "invocation.json",
+        "sha256": "cdbf0777c384382a42f2e50a0fbc98f19db23f451b0c98528a5902ef5216fe30"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "byte_length": 263415,
+        "path": "stdout.log",
+        "sha256": "b7b8c9a3567e644691eefa974bf2e890cae12a3bd135e00e3141a954d5a82e2a"
+      },
+      "source_commit": "a1a8929f04eb05448821a3259d015ad67c2b4494"
+    },
+    {
+      "archive_relative_path": "sdk2-tilted-support-verify-v1-verification-5c1ebaa2606f4d5fb5d517eda4f3da57",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "5b52a797cc277d38510b2b69ed76afcf82dad53e2f27c6d5f600b3c2e391f044",
+        "byte_length": 3113
+      },
+      "ok": true,
+      "exit_code": 0,
+      "input_count": 14,
+      "retained_files": 4,
+      "wall_s": 13.345976300013717,
+      "invocation": {
+        "byte_length": 18188,
+        "path": "invocation.json",
+        "sha256": "3cec896b7c03fc288fca2787bd59819b93ce28c296f7943743d851d039a61ce5"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "byte_length": 8915,
+        "path": "stdout.log",
+        "sha256": "714fe5cc9d71d2a6eba5cc827a4ae24aab4c535f6a22ab42a5cdf5cfd5b4fb4d"
+      },
+      "source_commit": "a1a8929f04eb05448821a3259d015ad67c2b4494"
+    }
+  ],
+  "status": "no_unbroken_sampled_tilt_path",
+  "summary": {
+    "checks": {
+      "total": 85,
+      "refusals": 28
+    },
+    "comparisons": 3037944,
+    "decision": {
+      "fixed": [],
+      "union": [],
+      "any_part": [],
+      "wider_fixed": [],
+      "followup": null,
+      "direction": "dynamic"
+    },
+    "digests": {
+      "6/-1/90": "ced346e5128bd62928b2a377022bc405a1e702a8c7593ebd393823b6a5956267",
+      "6/1/90": "ced346e5128bd62928b2a377022bc405a1e702a8c7593ebd393823b6a5956267",
+      "6/-1/75": "b6afe200189378055048ca89826ff57e6147a9a29bdb16fbf280c3ad53aa74e5",
+      "6/1/75": "ec3b7be9c4a29cb7e3a34e2b15dacce4301a27fbd298b4d103544c8cfb0fc33e",
+      "6/-1/60": "608c22a3d229fe0a2014cd44d23afd61cb7749e4358a65aeccf644d8238c7d83",
+      "6/1/60": "1ceac1cfbdb0afdbe8a9f5409e8f6b2c424a76b9320e56544e5e1b675922a92f",
+      "6/-1/45": "17ec6532aa733e36221db3c5d7913d43fa01f1b58e5f9dfcd4e17498826192b9",
+      "6/1/45": "db4ce9239e3c9e7ea5aac07902c8efabe25504d5bdcd5d25c92e28c2e3c56aec",
+      "6/-1/30": "3ab529e6ce66be6f34c57093f5e7d0e4c461d15a0b42ed4d507455fac2ede2ea",
+      "6/1/30": "8de1c20f1e3fe0219044824c03aea08a1df55e7d008f2502659e8ad6b909866e",
+      "6/-1/15": "696edbbf32bc2ee5c5f6b9703899aa32d52bbfc4d67be2159533c54bfd0467e3",
+      "6/1/15": "a99c328767bc9b496c986ad3a2fb58d5e05558d7dcf03ed4166e47aab6c3aace",
+      "6/-1/0": "c9a3da2f94276c085d6e9d999d08e39746dc48a543470fd1aa22c446d3d3c203",
+      "6/1/0": "f75c0bf18d7abc8a9c536520bf6aef354e31c32593d9a93f0fae8ad6e2a1e1b2",
+      "6/-1/-15": "aba6f9b7b23dfd6ed0db64eeeda0dad30192561a40ebdbf629e5965368546445",
+      "6/1/-15": "b025004c4608ade754bf59b37b71e91c037b0e9ddaadf4c9c68896183d6ef202",
+      "6/-1/-30": "8a832de8df5a3692a1eb391a2eb5eb07290f54f5235d0c675a7ac9f683233f65",
+      "6/1/-30": "99322415adfedfe48fceeb26cfbc41b8538d8e784dca96b9fefd16676a92677e",
+      "6/-1/-45": "1a2583733470a48af6c57330abc775bac63884bb14d7d8b101ba706333ab9318",
+      "6/1/-45": "8e9f3cc5661523091691619126db54beee856741765cb3e015425f2f37829f9f",
+      "6/-1/-60": "09fddb40664ade49b1fc1151ffcff1b394a5d553c95b70e6406cbc3bfa277f95",
+      "6/1/-60": "667ba57b18aa9ba895497bb9e222f354b8056781b71ab924c86b5c0c306fba36",
+      "6/-1/-75": "2474f4336909de2a036977fc42c4f0222997253f21aec33ccc3b21a973f16352",
+      "6/1/-75": "f79cfedd94bb0c10cfcacfd20558bbf368a66ebbaf714a84aec93c98d468dd9a",
+      "6/-1/-90": "5367e75b8507ba19a2fa1a9fc8bea7d64e8028b6918c136589ef25b358d53c56",
+      "6/1/-90": "5367e75b8507ba19a2fa1a9fc8bea7d64e8028b6918c136589ef25b358d53c56",
+      "3/-1/90": "8c5ed87b28c4fee57298067c675c7417486f91834af5196976dec9f6fda3253a",
+      "3/1/90": "8c5ed87b28c4fee57298067c675c7417486f91834af5196976dec9f6fda3253a",
+      "3/-1/75": "f028a2ca6bc470bfd525be9e18a818d69b37e7b26f748250bd3bbeb07600bc11",
+      "3/1/75": "d27d1e403031c75e963a8cdcbe57a00e5ff2acaf32abf89c3546cd051132ecab",
+      "3/-1/60": "ca1f2ffc3a7c9e02be6621e4ed4924e4e8ccc0651c7ac95d009bf4c4d63cb765",
+      "3/1/60": "3ad17cc9bff4626a707062fcdae21b57f8059150ca3a21ad1877f16da5530b90",
+      "3/-1/45": "1cec90bdbadf4d212dea576c26c2ce77197caf94f5988e41443ed21c9eecb169",
+      "3/1/45": "7b48fa39153ba4d345a139946b9f8a971efb8cccfa5e31fa3cbc051df26e7be6",
+      "3/-1/30": "d874f5ff84de33cec1923608853460b6fe2a31a708713bed687eaf9be8a23266",
+      "3/1/30": "57ad67bffb0c5440c6ccfa04df40c2865d01733fd93f80086cf6a083ffede4a2",
+      "3/-1/15": "cd296365472ab60c3d30af21464b8004faec45d8979721fedaba4a319e5f7d0e",
+      "3/1/15": "b56b685f29c4c7158d45713ade78d882e160c422ff5ccb429c267795149a385c",
+      "3/-1/0": "b1bdcafcf9f38e81dbbc71ffed95b829539f33e463d443e56459befc22c3eab8",
+      "3/1/0": "bd3cc667bcb2a558bf676b57da273ac727c242b817585ffeb3302f1912099464",
+      "3/-1/-15": "99ff10f95995978b3d64278f1e355a4a92514c81a4654dccf6bf25359913e4ab",
+      "3/1/-15": "4e6d5160eef3b8924bfbcf1e025c3afe532168ca2f6bdedb7ed3794ae0af4bd8",
+      "3/-1/-30": "98c98efb46e5387b10bbd0295d3d5f98a548a0dc433995ecfc1c7d276bd51416",
+      "3/1/-30": "ba6b24183488f53ea0fd84551d2bb844986c65e4a8a315e793fe454431d845fd",
+      "3/-1/-45": "2d509bc1225b176e638011b42178c7ef638d97dc488624f796dbd1108aa21270",
+      "3/1/-45": "98840f854b7e9620ce5f673d50e797c4f296debdb31192431bcf25eac1693b4a",
+      "3/-1/-60": "08c6e55b91a79b19edf5f0df3e361d5e12bb726de5df81d2e9c81dc38a01b413",
+      "3/1/-60": "712506a07df4f9a28e5283640a42131a2a91aaabf61bd65a1250db1f8376ca11",
+      "3/-1/-75": "fc5e9d0de33b2b6f6ff7656ca50568861d5d97146ee15763fef2cd89fe0d4131",
+      "3/1/-75": "802ea6dd7e8244cb6d8b6ab820157178c7aff3b8bd3ab914a7d1f5f8e5a7b2dd",
+      "3/-1/-90": "34449234e6b950c15d0d844581cbf7f463e5ac2c2b44b81e00d4496c08016ab6",
+      "3/1/-90": "34449234e6b950c15d0d844581cbf7f463e5ac2c2b44b81e00d4496c08016ab6",
+      "1/-1/90": "33f50ce0fe00fe2f39755ba068c4097435a2691b48a81b3740b7832a7906acaa",
+      "1/1/90": "33f50ce0fe00fe2f39755ba068c4097435a2691b48a81b3740b7832a7906acaa",
+      "1/-1/75": "4a534cc3e9fc5a0d82536c36fff978e3de27fdbb163cdb17a34e6e2d04058a7b",
+      "1/1/75": "53dea4c71c915e27c324ac261312fc6b9c1da10e8a0680a70145d45bf7726ecc",
+      "1/-1/60": "e9c821d3013875820c2a2e1cd600c18cf57c95a629ae07399bc7d8a1b3c32746",
+      "1/1/60": "90ae339d5540f6f277a31084ccb20a35c77ac77b4b879c73fd5907b74f1a9e9c",
+      "1/-1/45": "8d1fa26c37f3dbc78731f45f23e4a5be9be7fcdba1bba4dd78ecf4794a6384cb",
+      "1/1/45": "7016930da6218d6e884ad4a4e10833b2d2c15e2c52e791494d08e9e13c7c4924",
+      "1/-1/30": "eeb7ef77dff0fa23c2a01debb5a69bd5e79dc8420cc3eb7924a4ce90d13f8b28",
+      "1/1/30": "a15ad1cb13f584ac6be533e216ccd01755002c3ff8132015009f4707f0dc2aa7",
+      "1/-1/15": "409a16bc9178e80e58a265c7ea61e09ee5a8f6c7cb252a906c20b05a084dbeeb",
+      "1/1/15": "9e938b5dcfa1c58805142542fdde530ee13c6951e1eae8dad53967bb7c2f5fe5",
+      "1/-1/0": "920f6992f5a6bc3a1273211da284143764c43955b40be83f68542f821ee7432c",
+      "1/1/0": "58106a9809e65e11940624822a0c3867023fa00199d5f757dc5ac6796f088364",
+      "1/-1/-15": "63164f4260f153249b76d77fd3a9ec84aff00b1bfc1d9d313f9bb69a69925882",
+      "1/1/-15": "490e47e2465a01a3f35477369f0424eb415aeb56db07d80372b0eea67e37744a",
+      "1/-1/-30": "8ac96b6af19460a2e114ecec6fe4aca7d6144a2f5509ccd506ab7595d083dac0",
+      "1/1/-30": "7a7ebac027def1902ac2de8967cfe2742c7eac80a7cf6a1aa912900e368e507b",
+      "1/-1/-45": "5a696a4f7a55dcf865f0a1fd33b4a089c20760b8864cbd87cb14c70d8f60c041",
+      "1/1/-45": "631d4792899cd9f7434bdb087c73293744e0b9fe9dc60a8c7575206066a2c075",
+      "1/-1/-60": "fe57b6592b9165f1c050e7bc10c6507f39a960edfcd684843126eac97dcf0a07",
+      "1/1/-60": "628a96380529f0bf7098eaf8b27f30467f2583994b3698d639711e57c9842f4e",
+      "1/-1/-75": "b75085c8582d5bc5d0f67519c44070f8a5363376198681e2f84c8664703f4b9e",
+      "1/1/-75": "430153c18ad7ddf82d5c6e562f8d4c69deba3006d2c6117e3e06c10d2f12548a",
+      "1/-1/-90": "56cdaf4b65343148787d9e32a493eef620a1b6c606a38e170c977a8e67b35c2d",
+      "1/1/-90": "56cdaf4b65343148787d9e32a493eef620a1b6c606a38e170c977a8e67b35c2d",
+      "0/-1/90": "094f4e9c607c183253b292113470de007426415e4fba1a8afd528c2ae477e287",
+      "0/1/90": "094f4e9c607c183253b292113470de007426415e4fba1a8afd528c2ae477e287",
+      "0/-1/75": "4a0d1491359c02f699f9c9b701cae8ae47413e96c28bddd546fcbd47f6befca4",
+      "0/1/75": "2b3a2b8715200cab2310cd2ff145a1f3e3c56be5ca37ef61b12d9149a68c6056",
+      "0/-1/60": "58a5520abfe159f468ab75f143f812656d6aa502bbb8c5bd0b5011705ae2f5c8",
+      "0/1/60": "32c4345cbeb75f4013060ae21f9f9b4b43660f1e238be1b5ea7726021cf2ad4d",
+      "0/-1/45": "f1e0e53a57d4dc3157a8726bdbf650a23e5541896df3011d772552b2abb2f956",
+      "0/1/45": "7f56570000543c0f99e0b935010b0902ed4817a1db4019ecf9bccac5101e08dc",
+      "0/-1/30": "011da37ef377450ff0762cfe0d553f9a9d43c7dd04af2d3c18382d08c5a13f3b",
+      "0/1/30": "4484d44f6f8738d637e58d10147a058ad7fee10764e79d9332f2e9c890c97ea5",
+      "0/-1/15": "3cb0735a11f2bf49a111869def63251587dea08a630909445cb71a257e42c9a7",
+      "0/1/15": "b68cafe26cf9752758648bb9d5d603e3f35105fa1bb055485010b9e78e9dd1bb",
+      "0/-1/0": "3e696047ba9a17fbfd65a97f1286ec513facc80fd3bf888190ebee2133788265",
+      "0/1/0": "9ff6615cea0188d14642ee47fb93ce3ead81963ffd53fa50b958776741f8b7c4",
+      "0/-1/-15": "a82ceaac2a4c08e849bddfa5509d5fbc4c33c9be011107183eda8ebfd18e1a92",
+      "0/1/-15": "23061edb4998b0749be7cb0d70ce0569a744801f89eb38681da2c4e28a52b6ae",
+      "0/-1/-30": "74040f10118c7eba873b792703b9fb58f39f1a671e5d996aee30c89dde6d998a",
+      "0/1/-30": "624152a4483d059d4435282bab403f3e1806c25937c39e11702424928d3effeb",
+      "0/-1/-45": "4405ba6af2a03fcf284325a06534137653329afd7559d6921292adde7bbf745e",
+      "0/1/-45": "248e12033a67b865c270859ba66cccebbe85097ad9c1944ffcf942232ca6fcc4",
+      "0/-1/-60": "829d7fa73a74055a33fa93e626bffc5060202eb3a691acf4879ae49005057b95",
+      "0/1/-60": "382bd933b08a9e5184b81ba19f67a1a7ea28d774240daf674fd505a9b51f8d76",
+      "0/-1/-75": "14009f1dbe274dc49399fecb51347661b959357135b604502ab657c49a191006",
+      "0/1/-75": "79dd7a26d161a2631da66aec9a9de63bb6a22de8031c72d6865816a661e82b32",
+      "0/-1/-90": "e186ca7b94f2aa9f3184d4c41819c688af0e8772b041981d945666224c466600",
+      "0/1/-90": "e186ca7b94f2aa9f3184d4c41819c688af0e8772b041981d945666224c466600"
+    }
+  },
+  "interpretation": "Both methods evaluated 3037944 cases. No sampled axis provided favorable static normal support throughout 24 to 40 degrees. Even taking the union across axes left uncovered positions. The sampled rotations and poses cannot exclude another trajectory.",
+  "next_gate": "Study work and momentum over measured motion. Keep full joint and standing safeguards."
+}

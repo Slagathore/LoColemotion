@@ -1,0 +1,2023 @@
+{
+  "schema_version": "locolemotion_creature_gait_amplitude_delivery_result_v1",
+  "date": "2026-12-22",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "core",
+    "authority_mode": "zero_world_diagnostic",
+    "question_class": "development"
+  },
+  "source_commit": "a1a8929f04eb05448821a3259d015ad67c2b4494",
+  "component": {
+    "path": "sdk/discovery/creature_comparison_component_v17.json",
+    "sha256": "22ce066b9e16a0472787ebeb5545c2a01263715e21772b3a3a03aa1a93c50ab5",
+    "byte_length": 461222
+  },
+  "retained_in": "SporeSpore_Evidence",
+  "step": "swing",
+  "question": "Can the existing gait amplitude input deliver distinct opening and return commands across all twelve archived profile 27 settings, with identical scalar and batch results and no change in load transfer planning?",
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "training_data_authority": false,
+  "physical_acceptance_authority": false,
+  "release_authority": false,
+  "challenge_execution_authority": false,
+  "automatic_adoption": false,
+  "model_trained": false,
+  "equivalence_authority": false,
+  "all_attempts_retained": true,
+  "design": {
+    "schema_version": "locolemotion_gait_amplitude_delivery_design_v1",
+    "ledger_scope": {
+      "subsystem": "discovery",
+      "engine_scope": "core",
+      "authority_mode": "zero_world_diagnostic",
+      "question_class": "development"
+    },
+    "step": "swing",
+    "why": "The contact clock held front right until the original tilt in all eight impaired copies. No archived return had a better scheduled interval. Explore an earlier, larger change upstream of the bounded correction. Modify the public motion command while leaving the controller, requested speed, plant and adaptive limits fixed.",
+    "alternatives": [
+      "Scale down the opening leg motion together, either keeping its scale or restoring it over the next transfer",
+      "Change the base support phase offsets or the underlying control law"
+    ],
+    "question": "Can the existing gait amplitude input deliver distinct opening and return commands across all twelve archived profile 27 settings, with identical scalar and batch results and no change in load transfer planning?",
+    "comparison": "Use each original profile 27 record through 144 decisions unchanged and four fresh isolated sessions on exactly its retained observations. Request fixed amplitudes 0.25 and 0.625, one quarter and halfway from that to the original. Independently for each level compare retaining it throughout with restoring it after step 72 through 136 using cubic smoothstep. All keep the original clock, host torque, velocity and adaptation limits, target forward velocity and load planning path. Only the command and derived session histories may respond. No visit to a new state.",
+    "unit": "Twelve exposed fixed27 histories on 2, 4 and 19, both powers and both signs. Use only the original fixed27 packet from each. No repeat, donor, frozen population, model training or selection. First 144 observations predeclared.",
+    "evaluator": "Read each controller stream with original digest and independently checked member identities. Run one 4-cell public batch for changed commands with a separate matched baseline. Another implementation generates the same requests in scalar sessions in reverse traversal. Verify complete encoded step digests. Require a fresh unaltered replay to reproduce each original control exactly. Independently call the public scheduled load transfer planner with the actual requested positive amplitude and compare the whole result with the fixed 1.0 planning path. Preserve every response, fallback and native velocity sign. Keep engine and controller input and output words in the archive. Determine the first numerical float32 actuator change and any preceding signed zero changes.",
+    "split": "Evaluate every profile and both contrasts for each level on every history. The two powers and starts share a descriptor, and input histories are fixed. No solver call. No role may be replaced.",
+    "controls": "Reject wrong stage, target, clock, mode, level, profile, reader or archive binding. Test smoothstep endpoints and return onsets, signed zeros, cap, prefix, missing or extra markers, clipping and no difference, unsuccessful comparison, state drift and source identity before the main reads. Require the archived twelve original histories, hash every contributing stream and match the applied host request and every public planning result.",
+    "rule": "For each start require a numerical output difference at opening tick zero versus unchanged and between the two levels. The two same-level arms must match targets through 72 inclusive. Require an actual numerical change after 72 through 135 for each return relative to holding its opening level. No earlier signed zero, fallback, mismatch or planning change allowed. Advance all four to a protected comparison only if every role clears these tests. Otherwise isolate the first mechanism and stop before proposing these arms.",
+    "budget": "One synthetic suite, then one ordered batch and one independent scalar reading. 8640 controller decisions and 6912 extra planner checks per reading at most. Each call at most 900 s. Serialize the real controller readers with the global physical operation lock. No worlds, native integrations or new compilation of runtime binaries.",
+    "stop": "Retain refusals. Stop before any dependent stage if source, input, control, ABI, state identity, time budget or claimed agreement fails. No threshold or phase changes after the first profile response.",
+    "limits": "This is a controller-only check. Beyond the first changed command the recorded contacts and poses need not be reachable. Different outputs, exact planning equivalence on these calls and cross-implementation agreement cannot predict travel, survival, transfer, qualification or adoption.",
+    "parents": [
+      [
+        "sdk2-creature-gait-transfer-v1-87a9797b127d4796a1e11df669cd7157",
+        "b1be6e6ffb4e66ebda2a7ffb5760cc3e92e019c45341b949b540d708de80706f"
+      ],
+      [
+        "sdk2-walk-main-recount-verification-3f5d7b3489ff4b26a3612c64f0d4989c",
+        "6656d5303a3f135349a141c30be4bf9183b5e2109d9fe65d58bcd0533edd8f49"
+      ],
+      [
+        "sdk2-stride-arc-v1-declaration-verification-b9d9ec33052d44609b706247a846ba8b",
+        "4671450bd0a10f3a0e458ab7c11e96f9cef70e93a652ecd7e1e8ab136c99f761"
+      ],
+      [
+        "sdk2-stride-arc-controls-v1-verification-b7602054b8324ee0bc063ee9cd3e9448",
+        "1fe6ba8fe8f38befe97329ed295328afe69b56609097a3f8d4509452addcecbc"
+      ],
+      [
+        "sdk2-stride-arc-read-v1-verification-b5e2a123ffb54c16bb84c4b29a46e481",
+        "706312f559be6de24a3f1faa7504cd202795c68c2920633cb90d7a1aa7a3e385"
+      ],
+      [
+        "sdk2-stride-arc-verify-v1-verification-ff1d939df0e74c27ae14cda826d29a4d",
+        "1c7473d61789b4442874715a27f8648d410a8b8575221925e53fa4a4dad072d6"
+      ],
+      [
+        "sdk2-contact-clock-v1-declaration-verification-302dc50e68824e009386e95a94371aa4",
+        "93aecc8376bce140a30b2f0d1556375253fae18296ded271eb3a0dd6afa721ab"
+      ],
+      [
+        "sdk2-contact-clock-controls-v1-verification-0d3ae6b4a4b948c0baa3059f6ab34a14",
+        "0c701808fceb2a263d4e5c94acc6ad98f6f1698ba94a0dc19c6660c034cc11d7"
+      ],
+      [
+        "sdk2-contact-clock-read-v1-verification-376df6d3997b433fb54e0501e187253e",
+        "62a5923712b2737673447460fde9add29279e80f61e566995a746466f790864d"
+      ],
+      [
+        "sdk2-contact-clock-verify-v1-verification-b7afed80b9114ae798767b488187ec29",
+        "e2de74d93e2e049f90c0cf336fad32ddd9bf1acc76342d89f22f222aae488425"
+      ]
+    ],
+    "prior_source": "6f25a44bcfde29ee91051512fead48864c33ae35",
+    "inputs": [
+      "creature_gait_transfer_native_result_v1.json",
+      "creature_gait_transfer_v1.json",
+      "creature_batch.py",
+      "creature_gait_action.py",
+      "portable_search_control.py",
+      "portable_batch_control.py",
+      "audit_gpu_batch_execution.py",
+      "run_contact_sequence_native_v2.py"
+    ],
+    "additional": [
+      "sdk/core/src/runtime.rs",
+      "sdk/core/src/controller.rs",
+      "sdk/core/src/bw19v_batch.rs",
+      "sdk/adapters/mujoco/sporespore_mujoco_adapter/selected_policy_development.py"
+    ],
+    "image": "21bb438c0d4a6f1f164b9a646f6ee000340185e5871180aec06db8d3f07c0082",
+    "images": {
+      "exe": "21bb438c0d4a6f1f164b9a646f6ee000340185e5871180aec06db8d3f07c0082",
+      "SPORESPORE_LOCOMOTION_LIBRARY": "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99",
+      "QUADRUPED_TEST_CORE": "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99",
+      "PORTABLE_BATCH_BASELINE_CORE": "5fafe9a27578e4fbd642d7dd83599ff221853b095ab628e54a9c4f1e09d5f977"
+    },
+    "automatic_adoption": false,
+    "equivalence_authority": false,
+    "model_trained": false,
+    "levels": [
+      0.25,
+      0.625
+    ],
+    "ticks": [
+      0,
+      72,
+      136,
+      144
+    ],
+    "seed": 1061227,
+    "sources": [
+      {
+        "path": "sdk/discovery/creature_gait_transfer_native_result_v1.json",
+        "sha256": "448361c747658736a0ef795ff253920406d83010ed079391e690a878c8d805b6",
+        "byte_length": 476703
+      },
+      {
+        "path": "sdk/discovery/creature_gait_transfer_v1.json",
+        "sha256": "6e7b4f27bf5da5fbe69c6b140b0a3f59271a2af4ca70b911c6fce084e496583c",
+        "byte_length": 97028
+      },
+      {
+        "path": "sdk/discovery/creature_batch.py",
+        "sha256": "be2e002b67960beeadffcfeb28e43511df8a619094dc7ab496a24c88d53c9fc5",
+        "byte_length": 17795
+      },
+      {
+        "path": "sdk/discovery/creature_gait_action.py",
+        "sha256": "971f6f60d54f646a5d79b208ef91c6d3af0cc0ebe4702d9366108627ed726f97",
+        "byte_length": 6666
+      },
+      {
+        "path": "sdk/discovery/portable_search_control.py",
+        "sha256": "b6d7fcdc7fe12c979848305c41733b6df4c02a69325738d553632160d63d9449",
+        "byte_length": 11043
+      },
+      {
+        "path": "sdk/discovery/portable_batch_control.py",
+        "sha256": "31d741a54e9db41ed030bfa70730d1408fcb22876beaf36e4edac885fe9c42e1",
+        "byte_length": 6799
+      },
+      {
+        "path": "sdk/discovery/audit_gpu_batch_execution.py",
+        "sha256": "2e7bc9102deece8185839a357651813021875fc9e355b79ab7dbe2e74ddbf810",
+        "byte_length": 15557
+      },
+      {
+        "path": "sdk/discovery/run_contact_sequence_native_v2.py",
+        "sha256": "d7ea038ebf5031cfbe107b78d856f9ff8903dde73be2c074f23625c0e1cd0ad6",
+        "byte_length": 12151
+      },
+      {
+        "path": "sdk/core/src/runtime.rs",
+        "sha256": "5b9b5256c8479fb928db6152aca27392ea943cdb611cbed569f05e81f944092e",
+        "byte_length": 181026
+      },
+      {
+        "path": "sdk/core/src/controller.rs",
+        "sha256": "c6c089690744fee3cebfdf766d57f8cc82dec7812de209ad5833afd2300e036e",
+        "byte_length": 109334
+      },
+      {
+        "path": "sdk/core/src/bw19v_batch.rs",
+        "sha256": "7009031438b6e2351cd187a7c7c789a4a3f57020ff99e4fa058f33de6e910f11",
+        "byte_length": 9281
+      },
+      {
+        "path": "sdk/adapters/mujoco/sporespore_mujoco_adapter/selected_policy_development.py",
+        "sha256": "306669481601cc91c8146e84a202a57228672e23c3f9daa0c531d2eb9d077e46",
+        "byte_length": 49444
+      }
+    ],
+    "modules_bytes": [
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/numpy/__init__.py",
+        "sha256": "65d5e777b6d662ba19cb80800bef3eb999eda7aee51eea62c308feabf679dba4",
+        "byte_length": 27550
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/numpy/_core/_multiarray_umath.cp311-win_amd64.pyd",
+        "sha256": "4fb4c5d62a6bd766eea716350eaf5396580e33cf7dc159e305488d1b7d72dad2",
+        "byte_length": 3703296
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/__init__.py",
+        "sha256": "131342cd035fa2022b8ea46e1380aaa80641ee1d983d65c427a694517c3c6790",
+        "byte_length": 8067
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/_functions.cp311-win_amd64.pyd",
+        "sha256": "558529970ab8da0f96a85e80f7c396331ed80f04ed9592e77431202ab621d3a2",
+        "byte_length": 1129472
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/_specs.cp311-win_amd64.pyd",
+        "sha256": "75eced76d82f0f76c958c8208630b10d4a8ce9245bc66cffdcaed0b2930cf971",
+        "byte_length": 5107712
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/_structs.cp311-win_amd64.pyd",
+        "sha256": "bb5cf4133c28c887c587d53ac2a627251a22beab818a4e849784d221eee6da72",
+        "byte_length": 5912576
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/mujoco.dll",
+        "sha256": "5144ebd4c805290c8be5a25702ab83ebc137bea67cf4a767164b38fc8c69b2dc",
+        "byte_length": 5256704
+      }
+    ],
+    "programs": {
+      "controls": "95f7a6cc6fb48f17a2578fd21e0024121f4243bcca2338bb8149705b7c3495d3",
+      "read": "83f26f4a6d3b0eff7bef689d29cf7a4b6b03adcba41350d7e8e3e029ecc155d8",
+      "verify": "f85a8c1a3a2b07cc45b14d1a0a5caadb8e78268b56af2034e960c47e92ccd2eb"
+    },
+    "world_build_count": 0,
+    "solver_steps": 0,
+    "training_data_authority": false,
+    "physical_acceptance_authority": false,
+    "release_authority": false,
+    "challenge_execution_authority": false,
+    "source": "a1a8929f04eb05448821a3259d015ad67c2b4494",
+    "component": "22ce066b9e16a0472787ebeb5545c2a01263715e21772b3a3a03aa1a93c50ab5"
+  },
+  "retained": [
+    {
+      "archive_relative_path": "sdk2-command-amplitude-v1-declaration-verification-12ebb2299ff14b90b60bc712199e8a0a",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "e823943a3b3cfc9f909e8cf49601ae09e0d41cb1b9a0518351183762fca5ef1a",
+        "byte_length": 2466
+      },
+      "ok": true,
+      "exit_code": 0,
+      "input_count": 10,
+      "retained_files": 4,
+      "wall_s": 1.2911324000160675,
+      "invocation": {
+        "byte_length": 14805,
+        "path": "invocation.json",
+        "sha256": "1f06347365457a2f0b510f718ed4b8693ae9493fa133c4c79980da46181dd84a"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "byte_length": 11030,
+        "path": "stdout.log",
+        "sha256": "35c298d9190f5abd25adfe7832e3b7f9200fccb7abb699fcda7d4c18cf0b9dbf"
+      },
+      "source_commit": "a1a8929f04eb05448821a3259d015ad67c2b4494"
+    },
+    {
+      "archive_relative_path": "sdk2-command-amplitude-controls-v1-verification-3109b951c09542f7bb673740e461cf84",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "87e1bb07aec37b822452cfe17fc126bd02dc1b21b5a66f02595f88b3cdc149d1",
+        "byte_length": 2769
+      },
+      "ok": true,
+      "exit_code": 0,
+      "input_count": 11,
+      "retained_files": 5,
+      "wall_s": 1.673171700007515,
+      "invocation": {
+        "byte_length": 18422,
+        "path": "invocation.json",
+        "sha256": "c053612e8efe1c55f5a80e2e3b6875af0e09fe384e452e0f283e724649db17fd"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "byte_length": 266,
+        "path": "stdout.log",
+        "sha256": "ca76285d193f6fa843c0c5eab988e76ceee061eabeab9b83e40b30ab6c247b9b"
+      },
+      "file_inventory": {
+        "byte_length": 3,
+        "path": "files.json",
+        "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      },
+      "inventory_bytes": 0,
+      "inventory_files": 0,
+      "source_commit": "a1a8929f04eb05448821a3259d015ad67c2b4494"
+    },
+    {
+      "archive_relative_path": "sdk2-command-amplitude-read-v1-verification-2bc318b9e2d149dbab787e95a20e3106",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "d324d86f090b414d813eaa988f9bf7e2e1e2665b3778abd886c1a41eb04fbc3a",
+        "byte_length": 2931
+      },
+      "ok": true,
+      "exit_code": 0,
+      "input_count": 12,
+      "retained_files": 17,
+      "wall_s": 51.803235700004734,
+      "invocation": {
+        "byte_length": 19089,
+        "path": "invocation.json",
+        "sha256": "9ff40e5f0d8fe0eb6abfc36639404e6b406f68e967a829ad70ee0ba63db35577"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "byte_length": 16489,
+        "path": "stdout.log",
+        "sha256": "d1c00647ec000390acc271363585a96d93038c20f8b13833e054eeb2b8849200"
+      },
+      "file_inventory": {
+        "byte_length": 1951,
+        "path": "files.json",
+        "sha256": "1e9ac06b857af5ca29362cce4607f7af4dc24d822c870202474e7723fc508105"
+      },
+      "inventory_bytes": 550398218,
+      "inventory_files": 12,
+      "source_commit": "a1a8929f04eb05448821a3259d015ad67c2b4494"
+    },
+    {
+      "archive_relative_path": "sdk2-command-amplitude-verify-v1-verification-b74cbdb751ae47afb0acec17f4cff262",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "2bac8babbf0152796672a334bd8ae7bec6675cd7a761480bb43bba486f53d36d",
+        "byte_length": 3082
+      },
+      "ok": true,
+      "exit_code": 0,
+      "input_count": 13,
+      "retained_files": 17,
+      "wall_s": 70.75290779999341,
+      "invocation": {
+        "byte_length": 19320,
+        "path": "invocation.json",
+        "sha256": "f5209335dbd57b47ccb0d2ae6e1a8a8bf89fda3ae9b6b4f4de10038d3c419458"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "byte_length": 16488,
+        "path": "stdout.log",
+        "sha256": "fbbbc41af6489d3443db5b4a432e4b9eea39be2081145276421b3fa240c7f8d8"
+      },
+      "file_inventory": {
+        "byte_length": 1951,
+        "path": "files.json",
+        "sha256": "1e9ac06b857af5ca29362cce4607f7af4dc24d822c870202474e7723fc508105"
+      },
+      "inventory_bytes": 550398218,
+      "inventory_files": 12,
+      "source_commit": "a1a8929f04eb05448821a3259d015ad67c2b4494"
+    }
+  ],
+  "status": "all_openings_and_returns_delivered",
+  "summary": {
+    "checks": {
+      "total": 91,
+      "refusals": 36
+    },
+    "calls": 8640,
+    "plans": 6912,
+    "result": {
+      "rows": 12,
+      "delivered": 84,
+      "proceed": true
+    },
+    "cases": {
+      "transfer_19_1_0_0": {
+        "record": {
+          "path": "transfer_19_1_0_0.jsonl",
+          "sha256": "41a00efc7ddd851b1e7b3fa6938e9f77a84333afd6d40da825aeb702b28b97e0",
+          "byte_length": 46429359
+        },
+        "baseline": true,
+        "source": {
+          "path": "native/batch_035/controller.jsonl",
+          "bytes": 211785301,
+          "sha256": "32f9bf880268d99999700e8e87e6a29eb4c25798e86fc6aa3aef0192b0c8c9b5"
+        },
+        "fallback": {
+          "reference": 0,
+          "rise_mid": 0,
+          "hold_mid": 0,
+          "rise_low": 0,
+          "hold_low": 0
+        },
+        "plan_differences": 0,
+        "changes": {
+          "reference.hold_low": {
+            "first": 0,
+            "mask": [
+              1,
+              0,
+              -1,
+              0,
+              1,
+              0,
+              -1,
+              0
+            ],
+            "signed_zero": null,
+            "n": 144,
+            "delivered": true
+          },
+          "reference.rise_low": {
+            "first": 0,
+            "mask": [
+              1,
+              0,
+              -1,
+              0,
+              1,
+              0,
+              -1,
+              0
+            ],
+            "signed_zero": null,
+            "n": 136,
+            "delivered": true
+          },
+          "reference.hold_mid": {
+            "first": 0,
+            "mask": [
+              1,
+              0,
+              -1,
+              0,
+              1,
+              0,
+              -1,
+              0
+            ],
+            "signed_zero": null,
+            "n": 144,
+            "delivered": true
+          },
+          "reference.rise_mid": {
+            "first": 0,
+            "mask": [
+              1,
+              0,
+              -1,
+              0,
+              1,
+              0,
+              -1,
+              0
+            ],
+            "signed_zero": null,
+            "n": 136,
+            "delivered": true
+          },
+          "hold_low.hold_mid": {
+            "first": 0,
+            "mask": [
+              -1,
+              0,
+              1,
+              0,
+              -1,
+              0,
+              1,
+              0
+            ],
+            "signed_zero": null,
+            "n": 144,
+            "delivered": true
+          },
+          "hold_low.rise_low": {
+            "first": 73,
+            "mask": [
+              -1,
+              0,
+              1,
+              0,
+              1,
+              0,
+              -1,
+              0
+            ],
+            "signed_zero": null,
+            "n": 71,
+            "delivered": true
+          },
+          "hold_mid.rise_mid": {
+            "first": 73,
+            "mask": [
+              -1,
+              0,
+              1,
+              0,
+              1,
+              0,
+              -1,
+              0
+            ],
+            "signed_zero": null,
+            "n": 71,
+            "delivered": true
+          }
+        }
+      },
+      "transfer_19_1_0_1": {
+        "record": {
+          "path": "transfer_19_1_0_1.jsonl",
+          "sha256": "ba8326493c4eb44a1058ad9a656924c5ce53f6fa1a8429105d60888ebeea05cb",
+          "byte_length": 46359594
+        },
+        "baseline": true,
+        "source": {
+          "path": "native/batch_035/controller.jsonl",
+          "bytes": 211785301,
+          "sha256": "32f9bf880268d99999700e8e87e6a29eb4c25798e86fc6aa3aef0192b0c8c9b5"
+        },
+        "fallback": {
+          "reference": 0,
+          "rise_mid": 0,
+          "hold_mid": 0,
+          "rise_low": 0,
+          "hold_low": 0
+        },
+        "plan_differences": 0,
+        "changes": {
+          "reference.hold_low": {
+            "first": 0,
+            "mask": [
+              1,
+              0,
+              -1,
+              0,
+              1,
+              0,
+              -1,
+              0
+            ],
+            "signed_zero": null,
+            "n": 144,
+            "delivered": true
+          },
+          "reference.rise_low": {
+            "first": 0,
+            "mask": [
+              1,
+              0,
+              -1,
+              0,
+              1,
+              0,
+              -1,
+              0
+            ],
+            "signed_zero": null,
+            "n": 136,
+            "delivered": true
+          },
+          "reference.hold_mid": {
+            "first": 0,
+            "mask": [
+              1,
+              0,
+              -1,
+              0,
+              1,
+              0,
+              -1,
+              0
+            ],
+            "signed_zero": null,
+            "n": 144,
+            "delivered": true
+          },
+          "reference.rise_mid": {
+            "first": 0,
+            "mask": [
+              1,
+              0,
+              -1,
+              0,
+              1,
+              0,
+              -1,
+              0
+            ],
+            "signed_zero": null,
+            "n": 136,
+            "delivered": true
+          },
+          "hold_low.hold_mid": {
+            "first": 0,
+            "mask": [
+              -1,
+              0,
+              1,
+              0,
+              -1,
+              0,
+              1,
+              0
+            ],
+            "signed_zero": null,
+            "n": 144,
+            "delivered": true
+          },
+          "hold_low.rise_low": {
+            "first": 73,
+            "mask": [
+              -1,
+              0,
+              1,
+              0,
+              1,
+              0,
+              -1,
+              0
+            ],
+            "signed_zero": null,
+            "n": 71,
+            "delivered": true
+          },
+          "hold_mid.rise_mid": {
+            "first": 73,
+            "mask": [
+              -1,
+              0,
+              1,
+              0,
+              1,
+              0,
+              -1,
+              0
+            ],
+            "signed_zero": null,
+            "n": 71,
+            "delivered": true
+          }
+        }
+      },
+      "transfer_19_0_0_1": {
+        "record": {
+          "path": "transfer_19_0_0_1.jsonl",
+          "sha256": "75592d5ab18537e7fa5e27a54ae84199417f8d09ada4394944a29f73ebabb2fd",
+          "byte_length": 48845767
+        },
+        "baseline": true,
+        "source": {
+          "path": "native/batch_028/controller.jsonl",
+          "bytes": 212443471,
+          "sha256": "6f8e8a4eb5410c010849805f9cd62b156f687a692be8b87cc4bafc49ed940163"
+        },
+        "fallback": {
+          "reference": 0,
+          "rise_mid": 0,
+          "hold_mid": 0,
+          "rise_low": 0,
+          "hold_low": 0
+        },
+        "plan_differences": 0,
+        "changes": {
+          "reference.hold_low": {
+            "first": 0,
+            "mask": [
+              1,
+              0,
+              -1,
+              0,
+              1,
+              0,
+              -1,
+              0
+            ],
+            "signed_zero": null,
+            "n": 144,
+            "delivered": true
+          },
+          "reference.rise_low": {
+            "first": 0,
+            "mask": [
+              1,
+              0,
+              -1,
+              0,
+              1,
+              0,
+              -1,
+              0
+            ],
+            "signed_zero": null,
+            "n": 136,
+            "delivered": true
+          },
+          "reference.hold_mid": {
+            "first": 0,
+            "mask": [
+              1,
+              0,
+              -1,
+              0,
+              1,
+              0,
+              -1,
+              0
+            ],
+            "signed_zero": null,
+            "n": 144,
+            "delivered": true
+          },
+          "reference.rise_mid": {
+            "first": 0,
+            "mask": [
+              1,
+              0,
+              -1,
+              0,
+              1,
+              0,
+              -1,
+              0
+            ],
+            "signed_zero": null,
+            "n": 136,
+            "delivered": true
+          },
+          "hold_low.hold_mid": {
+            "first": 0,
+            "mask": [
+              -1,
+              0,
+              1,
+              0,
+              -1,
+              0,
+              1,
+              0
+            ],
+            "signed_zero": null,
+            "n": 144,
+            "delivered": true
+          },
+          "hold_low.rise_low": {
+            "first": 73,
+            "mask": [
+              -1,
+              0,
+              1,
+              0,
+              1,
+              0,
+              -1,
+              0
+            ],
+            "signed_zero": null,
+            "n": 71,
+            "delivered": true
+          },
+          "hold_mid.rise_mid": {
+            "first": 73,
+            "mask": [
+              -1,
+              0,
+              1,
+              0,
+              1,
+              0,
+              -1,
+              0
+            ],
+            "signed_zero": null,
+            "n": 71,
+            "delivered": true
+          }
+        }
+      },
+      "transfer_19_0_0_0": {
+        "record": {
+          "path": "transfer_19_0_0_0.jsonl",
+          "sha256": "97beb4305cb30b3dae87876a55eb97eb4d35c95e9ddd084d52dc10a0d8a8a573",
+          "byte_length": 48806512
+        },
+        "baseline": true,
+        "source": {
+          "path": "native/batch_028/controller.jsonl",
+          "bytes": 212443471,
+          "sha256": "6f8e8a4eb5410c010849805f9cd62b156f687a692be8b87cc4bafc49ed940163"
+        },
+        "fallback": {
+          "reference": 0,
+          "rise_mid": 0,
+          "hold_mid": 0,
+          "rise_low": 0,
+          "hold_low": 0
+        },
+        "plan_differences": 0,
+        "changes": {
+          "reference.hold_low": {
+            "first": 0,
+            "mask": [
+              1,
+              0,
+              -1,
+              0,
+              1,
+              0,
+              -1,
+              0
+            ],
+            "signed_zero": null,
+            "n": 144,
+            "delivered": true
+          },
+          "reference.rise_low": {
+            "first": 0,
+            "mask": [
+              1,
+              0,
+              -1,
+              0,
+              1,
+              0,
+              -1,
+              0
+            ],
+            "signed_zero": null,
+            "n": 136,
+            "delivered": true
+          },
+          "reference.hold_mid": {
+            "first": 0,
+            "mask": [
+              1,
+              0,
+              -1,
+              0,
+              1,
+              0,
+              -1,
+              0
+            ],
+            "signed_zero": null,
+            "n": 144,
+            "delivered": true
+          },
+          "reference.rise_mid": {
+            "first": 0,
+            "mask": [
+              1,
+              0,
+              -1,
+              0,
+              1,
+              0,
+              -1,
+              0
+            ],
+            "signed_zero": null,
+            "n": 136,
+            "delivered": true
+          },
+          "hold_low.hold_mid": {
+            "first": 0,
+            "mask": [
+              -1,
+              0,
+              1,
+              0,
+              -1,
+              0,
+              1,
+              0
+            ],
+            "signed_zero": null,
+            "n": 144,
+            "delivered": true
+          },
+          "hold_low.rise_low": {
+            "first": 73,
+            "mask": [
+              -1,
+              0,
+              1,
+              0,
+              1,
+              0,
+              -1,
+              0
+            ],
+            "signed_zero": null,
+            "n": 71,
+            "delivered": true
+          },
+          "hold_mid.rise_mid": {
+            "first": 73,
+            "mask": [
+              -1,
+              0,
+              1,
+              0,
+              1,
+              0,
+              -1,
+              0
+            ],
+            "signed_zero": null,
+            "n": 71,
+            "delivered": true
+          }
+        }
+      },
+      "transfer_4_1_0_1": {
+        "record": {
+          "path": "transfer_4_1_0_1.jsonl",
+          "sha256": "893f6f64695d63cf1eeb2ba02bd72073b1b754db64035c61872b39c3d8866080",
+          "byte_length": 45082798
+        },
+        "baseline": true,
+        "source": {
+          "path": "native/batch_021/controller.jsonl",
+          "bytes": 194511414,
+          "sha256": "855f8abe15a9ae5e9901bb865adc36648f6379f6f852312a95cb71495b3ad767"
+        },
+        "fallback": {
+          "reference": 0,
+          "rise_mid": 0,
+          "hold_mid": 0,
+          "rise_low": 0,
+          "hold_low": 0
+        },
+        "plan_differences": 0,
+        "changes": {
+          "reference.hold_low": {
+            "first": 0,
+            "mask": [
+              1,
+              0,
+              -1,
+              0,
+              1,
+              0,
+              -1,
+              0
+            ],
+            "signed_zero": null,
+            "n": 144,
+            "delivered": true
+          },
+          "reference.rise_low": {
+            "first": 0,
+            "mask": [
+              1,
+              0,
+              -1,
+              0,
+              1,
+              0,
+              -1,
+              0
+            ],
+            "signed_zero": null,
+            "n": 136,
+            "delivered": true
+          },
+          "reference.hold_mid": {
+            "first": 0,
+            "mask": [
+              1,
+              0,
+              -1,
+              0,
+              1,
+              0,
+              -1,
+              0
+            ],
+            "signed_zero": null,
+            "n": 144,
+            "delivered": true
+          },
+          "reference.rise_mid": {
+            "first": 0,
+            "mask": [
+              1,
+              0,
+              -1,
+              0,
+              1,
+              0,
+              -1,
+              0
+            ],
+            "signed_zero": null,
+            "n": 136,
+            "delivered": true
+          },
+          "hold_low.hold_mid": {
+            "first": 0,
+            "mask": [
+              -1,
+              0,
+              1,
+              0,
+              -1,
+              0,
+              1,
+              0
+            ],
+            "signed_zero": null,
+            "n": 144,
+            "delivered": true
+          },
+          "hold_low.rise_low": {
+            "first": 73,
+            "mask": [
+              -1,
+              0,
+              1,
+              0,
+              1,
+              0,
+              -1,
+              0
+            ],
+            "signed_zero": null,
+            "n": 71,
+            "delivered": true
+          },
+          "hold_mid.rise_mid": {
+            "first": 73,
+            "mask": [
+              -1,
+              0,
+              1,
+              0,
+              1,
+              0,
+              -1,
+              0
+            ],
+            "signed_zero": null,
+            "n": 71,
+            "delivered": true
+          }
+        }
+      },
+      "transfer_4_1_0_0": {
+        "record": {
+          "path": "transfer_4_1_0_0.jsonl",
+          "sha256": "f80e3f5ff3b9653a4c8d49a7bc0574f89219b4a42ff72edaf52738081c357590",
+          "byte_length": 44759689
+        },
+        "baseline": true,
+        "source": {
+          "path": "native/batch_021/controller.jsonl",
+          "bytes": 194511414,
+          "sha256": "855f8abe15a9ae5e9901bb865adc36648f6379f6f852312a95cb71495b3ad767"
+        },
+        "fallback": {
+          "reference": 0,
+          "rise_mid": 0,
+          "hold_mid": 0,
+          "rise_low": 0,
+          "hold_low": 0
+        },
+        "plan_differences": 0,
+        "changes": {
+          "reference.hold_low": {
+            "first": 0,
+            "mask": [
+              1,
+              0,
+              -1,
+              0,
+              1,
+              0,
+              -1,
+              0
+            ],
+            "signed_zero": null,
+            "n": 144,
+            "delivered": true
+          },
+          "reference.rise_low": {
+            "first": 0,
+            "mask": [
+              1,
+              0,
+              -1,
+              0,
+              1,
+              0,
+              -1,
+              0
+            ],
+            "signed_zero": null,
+            "n": 136,
+            "delivered": true
+          },
+          "reference.hold_mid": {
+            "first": 0,
+            "mask": [
+              1,
+              0,
+              -1,
+              0,
+              1,
+              0,
+              -1,
+              0
+            ],
+            "signed_zero": null,
+            "n": 144,
+            "delivered": true
+          },
+          "reference.rise_mid": {
+            "first": 0,
+            "mask": [
+              1,
+              0,
+              -1,
+              0,
+              1,
+              0,
+              -1,
+              0
+            ],
+            "signed_zero": null,
+            "n": 136,
+            "delivered": true
+          },
+          "hold_low.hold_mid": {
+            "first": 0,
+            "mask": [
+              -1,
+              0,
+              1,
+              0,
+              -1,
+              0,
+              1,
+              0
+            ],
+            "signed_zero": null,
+            "n": 144,
+            "delivered": true
+          },
+          "hold_low.rise_low": {
+            "first": 73,
+            "mask": [
+              -1,
+              0,
+              1,
+              0,
+              1,
+              0,
+              -1,
+              0
+            ],
+            "signed_zero": null,
+            "n": 71,
+            "delivered": true
+          },
+          "hold_mid.rise_mid": {
+            "first": 73,
+            "mask": [
+              -1,
+              0,
+              1,
+              0,
+              1,
+              0,
+              -1,
+              0
+            ],
+            "signed_zero": null,
+            "n": 71,
+            "delivered": true
+          }
+        }
+      },
+      "transfer_4_0_0_0": {
+        "record": {
+          "path": "transfer_4_0_0_0.jsonl",
+          "sha256": "718e9a165587ad1b63e0ebaa6ead55b7803e99252624120d098197b35de0138c",
+          "byte_length": 45158173
+        },
+        "baseline": true,
+        "source": {
+          "path": "native/batch_014/controller.jsonl",
+          "bytes": 210025887,
+          "sha256": "4839b44ad515223cb6cd2b3d183ba18f3f4fcd3bbdcc2b75043d58cbe6f02b58"
+        },
+        "fallback": {
+          "reference": 0,
+          "rise_mid": 0,
+          "hold_mid": 0,
+          "rise_low": 0,
+          "hold_low": 0
+        },
+        "plan_differences": 0,
+        "changes": {
+          "reference.hold_low": {
+            "first": 0,
+            "mask": [
+              1,
+              0,
+              -1,
+              0,
+              1,
+              0,
+              -1,
+              0
+            ],
+            "signed_zero": null,
+            "n": 144,
+            "delivered": true
+          },
+          "reference.rise_low": {
+            "first": 0,
+            "mask": [
+              1,
+              0,
+              -1,
+              0,
+              1,
+              0,
+              -1,
+              0
+            ],
+            "signed_zero": null,
+            "n": 136,
+            "delivered": true
+          },
+          "reference.hold_mid": {
+            "first": 0,
+            "mask": [
+              1,
+              0,
+              -1,
+              0,
+              1,
+              0,
+              -1,
+              0
+            ],
+            "signed_zero": null,
+            "n": 144,
+            "delivered": true
+          },
+          "reference.rise_mid": {
+            "first": 0,
+            "mask": [
+              1,
+              0,
+              -1,
+              0,
+              1,
+              0,
+              -1,
+              0
+            ],
+            "signed_zero": null,
+            "n": 136,
+            "delivered": true
+          },
+          "hold_low.hold_mid": {
+            "first": 0,
+            "mask": [
+              -1,
+              0,
+              1,
+              0,
+              -1,
+              0,
+              1,
+              0
+            ],
+            "signed_zero": null,
+            "n": 144,
+            "delivered": true
+          },
+          "hold_low.rise_low": {
+            "first": 73,
+            "mask": [
+              -1,
+              0,
+              1,
+              0,
+              1,
+              0,
+              -1,
+              0
+            ],
+            "signed_zero": null,
+            "n": 71,
+            "delivered": true
+          },
+          "hold_mid.rise_mid": {
+            "first": 73,
+            "mask": [
+              -1,
+              0,
+              1,
+              0,
+              1,
+              0,
+              -1,
+              0
+            ],
+            "signed_zero": null,
+            "n": 71,
+            "delivered": true
+          }
+        }
+      },
+      "transfer_4_0_0_1": {
+        "record": {
+          "path": "transfer_4_0_0_1.jsonl",
+          "sha256": "3d4ae0790c728d0048786b11841e0d6a39fac7849d281a058e830842eb30999b",
+          "byte_length": 45164131
+        },
+        "baseline": true,
+        "source": {
+          "path": "native/batch_014/controller.jsonl",
+          "bytes": 210025887,
+          "sha256": "4839b44ad515223cb6cd2b3d183ba18f3f4fcd3bbdcc2b75043d58cbe6f02b58"
+        },
+        "fallback": {
+          "reference": 0,
+          "rise_mid": 0,
+          "hold_mid": 0,
+          "rise_low": 0,
+          "hold_low": 0
+        },
+        "plan_differences": 0,
+        "changes": {
+          "reference.hold_low": {
+            "first": 0,
+            "mask": [
+              1,
+              0,
+              -1,
+              0,
+              1,
+              0,
+              -1,
+              0
+            ],
+            "signed_zero": null,
+            "n": 144,
+            "delivered": true
+          },
+          "reference.rise_low": {
+            "first": 0,
+            "mask": [
+              1,
+              0,
+              -1,
+              0,
+              1,
+              0,
+              -1,
+              0
+            ],
+            "signed_zero": null,
+            "n": 136,
+            "delivered": true
+          },
+          "reference.hold_mid": {
+            "first": 0,
+            "mask": [
+              1,
+              0,
+              -1,
+              0,
+              1,
+              0,
+              -1,
+              0
+            ],
+            "signed_zero": null,
+            "n": 144,
+            "delivered": true
+          },
+          "reference.rise_mid": {
+            "first": 0,
+            "mask": [
+              1,
+              0,
+              -1,
+              0,
+              1,
+              0,
+              -1,
+              0
+            ],
+            "signed_zero": null,
+            "n": 136,
+            "delivered": true
+          },
+          "hold_low.hold_mid": {
+            "first": 0,
+            "mask": [
+              -1,
+              0,
+              1,
+              0,
+              -1,
+              0,
+              1,
+              0
+            ],
+            "signed_zero": null,
+            "n": 144,
+            "delivered": true
+          },
+          "hold_low.rise_low": {
+            "first": 73,
+            "mask": [
+              -1,
+              0,
+              1,
+              0,
+              1,
+              0,
+              -1,
+              0
+            ],
+            "signed_zero": null,
+            "n": 71,
+            "delivered": true
+          },
+          "hold_mid.rise_mid": {
+            "first": 73,
+            "mask": [
+              -1,
+              0,
+              1,
+              0,
+              1,
+              0,
+              -1,
+              0
+            ],
+            "signed_zero": null,
+            "n": 71,
+            "delivered": true
+          }
+        }
+      },
+      "transfer_2_1_0_1": {
+        "record": {
+          "path": "transfer_2_1_0_1.jsonl",
+          "sha256": "eb5d8fcad82b1dedb185a6998e2208bf7e839a60fdde36581d519c2fc5094772",
+          "byte_length": 44797408
+        },
+        "baseline": true,
+        "source": {
+          "path": "native/batch_007/controller.jsonl",
+          "bytes": 194355469,
+          "sha256": "0f88e523d4dd24443a46f4f14c1c30e496dbde7c1b06e9d06a7b5bb88b943363"
+        },
+        "fallback": {
+          "reference": 0,
+          "rise_mid": 0,
+          "hold_mid": 0,
+          "rise_low": 0,
+          "hold_low": 0
+        },
+        "plan_differences": 0,
+        "changes": {
+          "reference.hold_low": {
+            "first": 0,
+            "mask": [
+              1,
+              0,
+              -1,
+              0,
+              1,
+              0,
+              -1,
+              0
+            ],
+            "signed_zero": null,
+            "n": 144,
+            "delivered": true
+          },
+          "reference.rise_low": {
+            "first": 0,
+            "mask": [
+              1,
+              0,
+              -1,
+              0,
+              1,
+              0,
+              -1,
+              0
+            ],
+            "signed_zero": null,
+            "n": 136,
+            "delivered": true
+          },
+          "reference.hold_mid": {
+            "first": 0,
+            "mask": [
+              1,
+              0,
+              -1,
+              0,
+              1,
+              0,
+              -1,
+              0
+            ],
+            "signed_zero": null,
+            "n": 144,
+            "delivered": true
+          },
+          "reference.rise_mid": {
+            "first": 0,
+            "mask": [
+              1,
+              0,
+              -1,
+              0,
+              1,
+              0,
+              -1,
+              0
+            ],
+            "signed_zero": null,
+            "n": 136,
+            "delivered": true
+          },
+          "hold_low.hold_mid": {
+            "first": 0,
+            "mask": [
+              -1,
+              0,
+              1,
+              0,
+              -1,
+              0,
+              1,
+              0
+            ],
+            "signed_zero": null,
+            "n": 144,
+            "delivered": true
+          },
+          "hold_low.rise_low": {
+            "first": 73,
+            "mask": [
+              -1,
+              0,
+              1,
+              0,
+              1,
+              0,
+              -1,
+              0
+            ],
+            "signed_zero": null,
+            "n": 71,
+            "delivered": true
+          },
+          "hold_mid.rise_mid": {
+            "first": 73,
+            "mask": [
+              -1,
+              0,
+              1,
+              0,
+              1,
+              0,
+              -1,
+              0
+            ],
+            "signed_zero": null,
+            "n": 71,
+            "delivered": true
+          }
+        }
+      },
+      "transfer_2_1_0_0": {
+        "record": {
+          "path": "transfer_2_1_0_0.jsonl",
+          "sha256": "9b506d18cfce3a6cb48f8af7c54c10b0f036c34a2056c5a4782908115b420329",
+          "byte_length": 44610112
+        },
+        "baseline": true,
+        "source": {
+          "path": "native/batch_007/controller.jsonl",
+          "bytes": 194355469,
+          "sha256": "0f88e523d4dd24443a46f4f14c1c30e496dbde7c1b06e9d06a7b5bb88b943363"
+        },
+        "fallback": {
+          "reference": 0,
+          "rise_mid": 0,
+          "hold_mid": 0,
+          "rise_low": 0,
+          "hold_low": 0
+        },
+        "plan_differences": 0,
+        "changes": {
+          "reference.hold_low": {
+            "first": 0,
+            "mask": [
+              1,
+              0,
+              -1,
+              0,
+              1,
+              0,
+              -1,
+              0
+            ],
+            "signed_zero": null,
+            "n": 144,
+            "delivered": true
+          },
+          "reference.rise_low": {
+            "first": 0,
+            "mask": [
+              1,
+              0,
+              -1,
+              0,
+              1,
+              0,
+              -1,
+              0
+            ],
+            "signed_zero": null,
+            "n": 136,
+            "delivered": true
+          },
+          "reference.hold_mid": {
+            "first": 0,
+            "mask": [
+              1,
+              0,
+              -1,
+              0,
+              1,
+              0,
+              -1,
+              0
+            ],
+            "signed_zero": null,
+            "n": 144,
+            "delivered": true
+          },
+          "reference.rise_mid": {
+            "first": 0,
+            "mask": [
+              1,
+              0,
+              -1,
+              0,
+              1,
+              0,
+              -1,
+              0
+            ],
+            "signed_zero": null,
+            "n": 136,
+            "delivered": true
+          },
+          "hold_low.hold_mid": {
+            "first": 0,
+            "mask": [
+              -1,
+              0,
+              1,
+              0,
+              -1,
+              0,
+              1,
+              0
+            ],
+            "signed_zero": null,
+            "n": 144,
+            "delivered": true
+          },
+          "hold_low.rise_low": {
+            "first": 73,
+            "mask": [
+              -1,
+              0,
+              1,
+              0,
+              1,
+              0,
+              -1,
+              0
+            ],
+            "signed_zero": null,
+            "n": 71,
+            "delivered": true
+          },
+          "hold_mid.rise_mid": {
+            "first": 73,
+            "mask": [
+              -1,
+              0,
+              1,
+              0,
+              1,
+              0,
+              -1,
+              0
+            ],
+            "signed_zero": null,
+            "n": 71,
+            "delivered": true
+          }
+        }
+      },
+      "transfer_2_0_0_0": {
+        "record": {
+          "path": "transfer_2_0_0_0.jsonl",
+          "sha256": "4c8a6c2c5dfd45134d8e955430bd3284a3dd3b842645423f5f4ef4c731e14c30",
+          "byte_length": 45234152
+        },
+        "baseline": true,
+        "source": {
+          "path": "native/batch_000/controller.jsonl",
+          "bytes": 209597440,
+          "sha256": "88c2a817e409a5946b93762460293e1d0c38e0438a7046a330dd318a9a5b634c"
+        },
+        "fallback": {
+          "reference": 0,
+          "rise_mid": 0,
+          "hold_mid": 0,
+          "rise_low": 0,
+          "hold_low": 0
+        },
+        "plan_differences": 0,
+        "changes": {
+          "reference.hold_low": {
+            "first": 0,
+            "mask": [
+              1,
+              0,
+              -1,
+              0,
+              1,
+              0,
+              -1,
+              0
+            ],
+            "signed_zero": null,
+            "n": 144,
+            "delivered": true
+          },
+          "reference.rise_low": {
+            "first": 0,
+            "mask": [
+              1,
+              0,
+              -1,
+              0,
+              1,
+              0,
+              -1,
+              0
+            ],
+            "signed_zero": null,
+            "n": 136,
+            "delivered": true
+          },
+          "reference.hold_mid": {
+            "first": 0,
+            "mask": [
+              1,
+              0,
+              -1,
+              0,
+              1,
+              0,
+              -1,
+              0
+            ],
+            "signed_zero": null,
+            "n": 144,
+            "delivered": true
+          },
+          "reference.rise_mid": {
+            "first": 0,
+            "mask": [
+              1,
+              0,
+              -1,
+              0,
+              1,
+              0,
+              -1,
+              0
+            ],
+            "signed_zero": null,
+            "n": 136,
+            "delivered": true
+          },
+          "hold_low.hold_mid": {
+            "first": 0,
+            "mask": [
+              -1,
+              0,
+              1,
+              0,
+              -1,
+              0,
+              1,
+              0
+            ],
+            "signed_zero": null,
+            "n": 144,
+            "delivered": true
+          },
+          "hold_low.rise_low": {
+            "first": 73,
+            "mask": [
+              -1,
+              0,
+              1,
+              0,
+              1,
+              0,
+              -1,
+              0
+            ],
+            "signed_zero": null,
+            "n": 71,
+            "delivered": true
+          },
+          "hold_mid.rise_mid": {
+            "first": 73,
+            "mask": [
+              -1,
+              0,
+              1,
+              0,
+              1,
+              0,
+              -1,
+              0
+            ],
+            "signed_zero": null,
+            "n": 71,
+            "delivered": true
+          }
+        }
+      },
+      "transfer_2_0_0_1": {
+        "record": {
+          "path": "transfer_2_0_0_1.jsonl",
+          "sha256": "f5007cbc738aeec1854e255567dc84bb0f3b8e2f7cf9dd1811c8b0ecab115cc4",
+          "byte_length": 45150523
+        },
+        "baseline": true,
+        "source": {
+          "path": "native/batch_000/controller.jsonl",
+          "bytes": 209597440,
+          "sha256": "88c2a817e409a5946b93762460293e1d0c38e0438a7046a330dd318a9a5b634c"
+        },
+        "fallback": {
+          "reference": 0,
+          "rise_mid": 0,
+          "hold_mid": 0,
+          "rise_low": 0,
+          "hold_low": 0
+        },
+        "plan_differences": 0,
+        "changes": {
+          "reference.hold_low": {
+            "first": 0,
+            "mask": [
+              1,
+              0,
+              -1,
+              0,
+              1,
+              0,
+              -1,
+              0
+            ],
+            "signed_zero": null,
+            "n": 144,
+            "delivered": true
+          },
+          "reference.rise_low": {
+            "first": 0,
+            "mask": [
+              1,
+              0,
+              -1,
+              0,
+              1,
+              0,
+              -1,
+              0
+            ],
+            "signed_zero": null,
+            "n": 136,
+            "delivered": true
+          },
+          "reference.hold_mid": {
+            "first": 0,
+            "mask": [
+              1,
+              0,
+              -1,
+              0,
+              1,
+              0,
+              -1,
+              0
+            ],
+            "signed_zero": null,
+            "n": 144,
+            "delivered": true
+          },
+          "reference.rise_mid": {
+            "first": 0,
+            "mask": [
+              1,
+              0,
+              -1,
+              0,
+              1,
+              0,
+              -1,
+              0
+            ],
+            "signed_zero": null,
+            "n": 136,
+            "delivered": true
+          },
+          "hold_low.hold_mid": {
+            "first": 0,
+            "mask": [
+              -1,
+              0,
+              1,
+              0,
+              -1,
+              0,
+              1,
+              0
+            ],
+            "signed_zero": null,
+            "n": 144,
+            "delivered": true
+          },
+          "hold_low.rise_low": {
+            "first": 73,
+            "mask": [
+              -1,
+              0,
+              1,
+              0,
+              1,
+              0,
+              -1,
+              0
+            ],
+            "signed_zero": null,
+            "n": 71,
+            "delivered": true
+          },
+          "hold_mid.rise_mid": {
+            "first": 73,
+            "mask": [
+              -1,
+              0,
+              1,
+              0,
+              1,
+              0,
+              -1,
+              0
+            ],
+            "signed_zero": null,
+            "n": 71,
+            "delivered": true
+          }
+        }
+      }
+    }
+  },
+  "interpretation": "Each reader replayed 8640 controller decisions and recomputed 6912 load plans at the actual requested amplitude. All twelve control histories reproduced exactly. All 84 comparisons changed the expected motor output. The two smaller levels first differed from each other and from the original at zero. The restored commands first differed from holding each level at 73 on all twelve inputs. No fallback or positive amplitude planning discrepancy occurred.",
+  "next_gate": "Require the same provider limits and a verified first change on fresh recorded inputs. Keep both levels and both return programs with protected cases."
+}

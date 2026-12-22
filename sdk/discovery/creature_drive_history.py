@@ -30,10 +30,14 @@ SPLIT_ROLES = {
     "sdk2-cpu-stopping-v1": (False, 72),
     "sdk2-cpu-prepared-release-route-v1": (True, 10),
     "sdk2-cpu-prepared-release-v1": (False, 48),
+    "sdk2-cpu-side-route-v1": (True, 16),
+    "sdk2-cpu-side-v1": (False, 48),
     "sdk2-cpu-fold-route-v1": (True, 14),
     "sdk2-cpu-fold-v1": (False, 60),
     "sdk2-drive-rocking-route-v1": (True, 41),
     "sdk2-drive-rocking-v1": (False, 128),
+    "sdk2-drive-axial-route-v1": (True, 59),
+    "sdk2-drive-axial-v1": (False, 160),
     "sdk2-cpu-arrival-route-v2": (True, 14),
     "sdk2-cpu-arrival-v2": (False, 84),
     "sdk2-cpu-seek-duration-route-v2": (True, 12),
@@ -49,8 +53,10 @@ def reader_count(attempt):
         "sdk2-drive-gather-route-v1", "sdk2-drive-gather-v1",
         "sdk2-drive-compression-route-v1", "sdk2-drive-compression-v1",
         "sdk2-cpu-prepared-release-route-v1", "sdk2-cpu-prepared-release-v1",
+        "sdk2-cpu-side-route-v1", "sdk2-cpu-side-v1",
         "sdk2-cpu-fold-route-v1", "sdk2-cpu-fold-v1",
         "sdk2-drive-rocking-route-v1", "sdk2-drive-rocking-v1",
+        "sdk2-drive-axial-route-v1", "sdk2-drive-axial-v1",
     ) else 2
 
 
@@ -151,7 +157,47 @@ def ordered(packets, specs, claim):
     return records
 
 
-def reduce_all(folder, claim, specs, records):
+
+def include_pairs(packet, claim, entries):
+    """Bind complete treatment groups to the same replay worker as its episode packet."""
+    slot = packet["slot"]
+    require("contrasts" not in packet and packet["source"] == permit.identity(claim)
+            and packet["attempt"] == claim["attempt_id"] and type(slot) is int and slot in range(4)
+            and type(claim["route"]) is bool and permit.select(claim["attempt_id"]) is permit.cpu.SIDE
+            and claim["attempt_id"] == permit.cpu.SIDE.name(claim["route"]),
+            "Unregistered comparison worker")
+    n = 4 if claim["route"] else 24
+    indexes = list(range(slot, n, 4))
+    require(type(entries) is list and len(entries) == len(indexes), "Missing signed placement comparison")
+    group = dict(slot=slot, source=packet["source"], indices=indexes, data=entries)
+    return dict(packet, contrasts=dict(group, digest=hashlib.sha256(encode(group)).hexdigest()))
+
+
+def join_pairs(packets, specs, claim):
+    import creature_cpu_contrasts as clocks
+
+    require(len(packets) == 4, "Require four placement workers")
+    expected = clocks.order(specs, permit.cpu.SIDE, claim["route"])
+    combined = [None] * len(expected)
+    bare = []
+    for slot, packet in enumerate(packets):
+        require(type(packet) is dict and type(packet.get("contrasts")) is dict
+                and type(packet["contrasts"].get("data")) is list, "Missing contrast packet")
+        item = {k: v for k, v in packet.items() if k != "contrasts"}
+        verify_packet(item, slot, specs, claim)
+        block = packet["contrasts"]
+        require(equal(packet, include_pairs(item, claim, block["data"])), "Comparison digest or partition")
+        for i, row in zip(block["indices"], block["data"], strict=True):
+            case, cells = expected[i]
+            require(combined[i] is None and type(row) is dict and set(row) == {"case", "ids", "edges"}
+                    and equal(row["case"], case) and equal(row["ids"], cells), "Comparison row substitution")
+            combined[i] = row
+        bare.append(item)
+    require(all(combined), "Missing comparison")
+    return bare, combined
+
+
+def reduce_all(folder, claim, specs, records, *, split_timing=None):
     root = folder / "episodes"
     route = claim["route"]
     study = permit.select(claim["attempt_id"])
@@ -159,6 +205,7 @@ def reduce_all(folder, claim, specs, records):
         equal(specs, study.schedule(route)) and len(records) == len(specs) == claim["world_limit"],
         "Changed replay schedule",
     )
+    require(split_timing is None or study is permit.cpu.SIDE, "Unregistered comparison path")
     details = {}
     rows = []
     for s, item in zip(specs, records, strict=True):
@@ -177,11 +224,13 @@ def reduce_all(folder, claim, specs, records):
     if study in permit.cpu.TRIALS:
         import creature_cpu_contrasts
         import creature_cpu_decisions
-        timing = creature_cpu_contrasts.reduce_history(root, specs, study, route)
+        timing = (creature_cpu_contrasts.reduce_history(root, specs, study, route)
+                  if split_timing is None else split_timing)
         pairs, coverage, comparison = creature_cpu_decisions.resolve(study, route, specs, details, timing)
     else:
         pairs = repeats(root, report, details)
-        repeats_needed = 10 if study is permit.rocking else 4 if study is permit.compression else 2
+        repeats_needed = (18 if study is permit.axial else 10 if study is permit.rocking
+                          else 4 if study is permit.compression else 2)
         require(len(pairs) == (repeats_needed if route else 0), "Changed repeat population")
         timing = study.contrasts(specs, root)
         coverage = study.coverage(rows, details, timing, pairs) if route else None
@@ -245,6 +294,20 @@ def run(home, attempt, image, role):
         rows = [one(root, core, claim, specs[i]) for i in assigned(slot, len(specs), claim)]
         packet = make_packet(slot, specs, claim, rows)
         verify_packet(packet, slot, specs, claim)
+        if permit.select(attempt) is permit.cpu.SIDE:
+            # Preserve cyclic episode ownership. Each comparison also needs all
+            # members of its own signed start, even if they were graded elsewhere.
+            import creature_cpu_contrasts as clocks
+            matches = clocks.order(specs, permit.cpu.SIDE, claim["route"])[slot::4]
+            for _, ids in matches:
+                for key in ids:
+                    require((root / key).resolve(strict=True) == root / key
+                            and (root / key).parent == root, "Foreign comparison path")
+            n = permit.cpu.SIDE.steps[not claim["route"]]
+            entries = [dict(case=case, ids=ids,
+                            edges=clocks.compare([root / key for key in ids], n, side=True))
+                       for case, ids in matches]
+            packet = include_pairs(packet, claim, entries)
         store(home / role / "packet.json", packet)
 
 

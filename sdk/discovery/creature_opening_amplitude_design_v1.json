@@ -1,0 +1,115 @@
+{
+  "schema_version": "locolemotion_creature_opening_amplitude_design_v1",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "mujoco_warp",
+    "authority_mode": "development_discovery",
+    "question_class": "finite decision"
+  },
+  "step": "swing",
+  "why": "All three sweeps at the bounded correction layer missed on exposed weakened pairs. Change the motion request before controller targets are calculated. The contact clock also failed to schedule the first handoff before the observed tilt on earlier retained inputs.",
+  "alternatives": [
+    "Reduce the size of the whole opening movement and then restore it",
+    "Replace the support timing and unload sequence",
+    "Change the geometry and test it separately"
+  ],
+  "question": "Does a smaller opening movement under the same forward request permit either weakened body to walk through the original short screen without losing the previously eligible pairs? Does the effect persist after returning to full amplitude?",
+  "comparison": "Use the same production policy, clocked phase, actuator limits, public provider 27 and unaltered 0.20 m/s forward request. Vary only the gait amplitude in the motion command. At 0.25 and 0.625 hold the amplitude or restore it to 1.0 with cubic smoothstep between decisions 72 and 136. The unaltered profile 27, its independent repeat, absent provider and reference wave_0 each have freshly constructed histories. Preserve the load transfer planner and check that its actual output is unchanged against a positive amplitude replay on the recorded inputs.",
+  "unit": "One two-start pair per body, power and arm. All twelve signed cases per arm, 28.8 seconds simulated per arm, eight equal budgets. A withheld or invalid counterpart cannot count as a passing pair. No engine pooling.",
+  "split": "Only exposed 2, 4 and 19 under nominal and fixed impairment. Use -0.0045 and +0.0045 m/s transverse velocity in each. Fresh setups and no cached controls. First two bodies target the measured impairment. Keep 19 and every nominal pair. Use both profile 27 copies, the absent provider and the original clock separately.",
+  "evaluation": "Preserve the unrounded tilt threshold 0.6 rad, height 0.25 m, no torso contact, presence of ground and actuator response over the interval and no safe-no-actuation step. Keep every veto and first step including ties. Distance and forward and transverse motion stay descriptive. Compute planar velocity error only among eligible starts. Count gains and losses against each of four controls by start and pair. Record disagreement between the repeat controls. Report full and post-restoration motion separately. No ranking among failed pairs.",
+  "rule": "Shortlist a program only if both starts of an impaired pair on 2 or 4 are eligible while every control fails to serve that pair, the program preserves every pair served by any control across both powers and all three bodies, and both starts of each new pair move forward across the full interval and again after decision 136. Report eligible pairs without progress separately. A stationary or transient stand cannot establish walking. Keep all programs meeting the rule. Screen only.",
+  "confirmation": "Before claiming a gain, rerun all shortlisted arms and fresh controls three times in full twelve-second histories on the same two signed starts, two powers and three bodies under unchanged safety and paired vetoes. Require a new impaired pair on each repeat and preserve all served pairs. Report forward travel, post-restoration tracking and cost. Measure CPU MuJoCo, Rapier and Jolt agreement on matching survivors. No automatic adoption or held-out access.",
+  "delivery": "Replay each changed program and compare resolved native words with the original amplitude on its opening observation. Compare each rise against its own fixed level on the same actual observations until the first numerical command change between decisions 73 and 135. Require identical commands through 72. Check signed zeros separately. Measure direct low versus middle separation. Verify same-history output changes, all provider requests and caps, matching control state before the first step, the whole positive-amplitude planning receipt and the entire scalar replay. Reject an unobserved path.",
+  "budget": "One 16-start route with 144 commands and 720 solves per start, then one 96-start comparison at 288 commands and 1440 solves per start. Four worlds per batch under a serial native owner. Full capture throughout. Ceiling 29952 decisions, 149760 solves, 112 starts. Keep all original time and resource protections.",
+  "stop": "Stop before the main comparison on any invalid route, missing coverage, gate refusal, changed role, incomplete cleanup or independent disagreement. Stop after these fixed cases. Retain every attempted, failed or withheld role. On a miss locate the lost support interval before selecting another design.",
+  "risks": [
+    "Positive public command amplitudes and restoration",
+    "Same-state delivery and intact adaptation limits",
+    "Fresh control replicas in matching local slots",
+    "Full setup, stepping, retention, reference readback and scalar reconstruction"
+  ],
+  "excluded": [
+    "Motion quality at twelve seconds",
+    "Unsupported or unseen shapes",
+    "Held-out populations",
+    "Cross-engine equivalence or release",
+    "Policy training or automatic selection"
+  ],
+  "pilot": [
+    "Only impaired body 2, both starts of each of eight arms, four batches",
+    "Observe both returns and a full amplitude tail on each",
+    "Original, duplicate, absent and wave controls with reference extraction on every outer step"
+  ],
+  "discovery": [
+    "Three development bodies at both powers and signed starts, all eight arms",
+    "Complete retained control and solver streams with independent replay and motor comparisons"
+  ],
+  "seed": 1062259,
+  "levels": [
+    0.25,
+    0.625
+  ],
+  "clock": [
+    72,
+    136
+  ],
+  "route_steps": 144,
+  "outer_steps": 288,
+  "route_worlds": 16,
+  "worlds": 96,
+  "decision_hz": 120,
+  "solver_hz": 600,
+  "automatic_adoption": false,
+  "physical_acceptance_authority": false,
+  "release_authority": false,
+  "training_data_authority": false,
+  "equivalence_authority": false,
+  "challenge_execution_authority": false,
+  "model_trained": false,
+  "limits": "Development screening only. Runs do not establish adoption, robust movement, natural starting or a cross-engine improvement.",
+  "antecedents": [
+    {
+      "path": "sdk/discovery/creature_support_sweep_result_v3.json",
+      "sha256": "96d24b78884a4baec70621967dcbfd9d9bba36fb03ebc5b3e7c4fa384421f6e0",
+      "byte_length": 66233
+    },
+    {
+      "path": "sdk/discovery/creature_stroke_opening_contacts_result_v1.json",
+      "sha256": "735d23309b8a74b9aca7d738e888fd1656ba5cb365578883eaa6aeb5e93f3701",
+      "byte_length": 34356
+    },
+    {
+      "path": "sdk/discovery/creature_grounded_excursion_result_v1.json",
+      "sha256": "2d5ae331cb1c5faace1b16f38a523db467bb7ab5d706628100a28cbe32682311",
+      "byte_length": 77723
+    },
+    {
+      "path": "sdk/discovery/creature_hip_retiming_envelope_result_v1.json",
+      "sha256": "76d8c4f88c4534cda3992fdd6006700d9dbe66d3c91ed7b0f321c2e278828bdc",
+      "byte_length": 55896
+    },
+    {
+      "path": "sdk/discovery/creature_stride_arc_capacity_result_v1.json",
+      "sha256": "f33e5b89ea719d1547aad6a5c5e52f6df7fa77c4d227e1738e4af2ba862af4bb",
+      "byte_length": 36846
+    },
+    {
+      "path": "sdk/discovery/creature_contact_clock_opportunity_result_v1.json",
+      "sha256": "ab9b73a8267a371466525c433d2a8d719b04bd69f9851ae6c6eeca4c950760a5",
+      "byte_length": 248142
+    },
+    {
+      "path": "sdk/discovery/creature_gait_amplitude_delivery_result_v1.json",
+      "sha256": "948983b29ce30fafd7ce7e8cef2fd239f50d5bf038b399e713fab8d69df1c82a",
+      "byte_length": 55218
+    }
+  ],
+  "source": "a1a8929f04eb05448821a3259d015ad67c2b4494",
+  "component": "22ce066b9e16a0472787ebeb5545c2a01263715e21772b3a3a03aa1a93c50ab5",
+  "predecessor": {
+    "path": "sdk/discovery/creature_support_sweep_result_v3.json",
+    "sha256": "96d24b78884a4baec70621967dcbfd9d9bba36fb03ebc5b3e7c4fa384421f6e0",
+    "byte_length": 66233
+  }
+}

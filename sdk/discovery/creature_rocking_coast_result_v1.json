@@ -1,0 +1,795 @@
+{
+  "schema_version": "locolemotion_creature_rocking_coast_result_v1",
+  "date": "2026-12-22",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "mujoco_cpu",
+    "authority_mode": "archive_only",
+    "question_class": "development"
+  },
+  "source_commit": "a1a8929f04eb05448821a3259d015ad67c2b4494",
+  "component": {
+    "path": "sdk/discovery/creature_comparison_component_v17.json",
+    "sha256": "22ce066b9e16a0472787ebeb5545c2a01263715e21772b3a3a03aa1a93c50ab5",
+    "byte_length": 461222
+  },
+  "retained_in": "SporeSpore_Evidence",
+  "step": "swing",
+  "question": "How much height could the kinetic energy at each pulse boundary buy, even with perfect redirection? Compare that with the largest lift along the remaining fixed-pitch, fixed-shape roll through 24, 40 and 55 degrees. Can both signs on the same body close a deficit the straight push retains?",
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "training_data_authority": false,
+  "physical_acceptance_authority": false,
+  "release_authority": false,
+  "challenge_execution_authority": false,
+  "automatic_adoption": false,
+  "model_trained": false,
+  "equivalence_authority": false,
+  "all_attempts_retained": true,
+  "design": {
+    "schema_version": "locolemotion_rocking_coast_design_v1",
+    "ledger_scope": {
+      "subsystem": "discovery",
+      "engine_scope": "mujoco_cpu",
+      "authority_mode": "archive_only",
+      "question_class": "development"
+    },
+    "step": "swing",
+    "why": "The static hinge sample left no favorable single-leg normal moment through 24 to 40 degrees in pure roll. Changing the tilt direction still left gaps. Test whether motion acquired before this interval can pay for a fixed-shape path.",
+    "alternatives": [
+      "Dynamic coast at measured speed with shape fixed",
+      "Change the contact geometry during the rise and keep doing work against the floor"
+    ],
+    "question": "How much height could the kinetic energy at each pulse boundary buy, even with perfect redirection? Compare that with the largest lift along the remaining fixed-pitch, fixed-shape roll through 24, 40 and 55 degrees. Can both signs on the same body close a deficit the straight push retains?",
+    "comparison": "Never choose the best instant. For the matched inverted push, counter, fore and hind starts on 0, 1, 3 and 6, take the prepared state at the actual common first unload solve, then exactly 120 and 480 solves later regardless of transitions. Require equal prestate across the four arms at onset. Preserve actual switches and the observed peak and first crossings separately. Primary contrast is the 40 degree mark after 120 solves. Other marks, times, pitch, angular direction, kinetic components and the result relative to measured height are diagnostic.",
+    "evaluator": "Use the local X hinge-free torso axis. Signed roll is atan2(side times up_y, minus up_z) in torso coordinates. Hold up_x and all joint angles fixed and sweep projected roll in that direction to the stated mark. If already past the mark, mark it reached and give no budget credit. Maximize required COM height continuously for all eight box corners and both axial ends plus radius on each capsule. Gravity is 9.8. Start from the higher of measured COM height and the current nonpenetrating support height, with a separate account from the measured height. Credit all translational, rotational and 0.01 hinge armature kinetic energy divided by total weight, even energy in the wrong direction. Ignore further motor work and stored contact energy. Score a deficit if the optimistic margin is less than -1e-8 m, coverage above +1e-8 m, otherwise indeterminate. Do not infer success or impossibility.",
+    "rule": "For each arm count both signed cases where the push has a deficit and the new stroke has coverage at the primary cut. Preserve all opposite changes, ties, prior crossings and partial pairs. If the same stroke adds at least two complete bodies with no loss, examine direction and dissipation separately. If every case still has a deficit, prioritize doing work through the gap or changing support geometry. Otherwise distinguish timing and body effects before proposing changes. This is a diagnostic branch choice only.",
+    "split": "The 32 preassigned full development starts form eight four-arm blocks. No searching other arms, optimizing offsets, opening sealed data or changing original disposition. Use the approved fresh comparison and its independent read only. No models or simulation.",
+    "controls": "Before archive read, both readers must recover pure roll, reversed sign, pitch, level, endpoint, interior extrema, reached and indeterminate cases, analytic translation, hinge rotation and mixed energy. Reject invalid measurements, mismatched geometry, corrupt frame, clocks, signatures or roles, duplicate or missing groups. Check all samples for identity, continuity and crossings. Reconstruct independently in reverse case order using XML recursion with trigonometric extremes versus canonical morphology Jacobians with stationary directions. Agreement to 1e-8 absolute on real-valued diagnostics and exact on categories and clocks. Verify solver COM at every selected boundary.",
+    "stop": "Stop on failed fixture, incomplete receipt, unbound input, timing or raw stream, model or interpretation mismatch, nonfinite or singular projection, missing delivery or disagreement. Preserve any failure. Do not replace any role.",
+    "budget": "One synthetic controls call and two archive-only measurement calls, 900 seconds per call, 15360 controller and 76800 solve records per reader, 96 fixed snapshots and 288 path maxima per reader. Zero new worlds, no adoption.",
+    "limits": "Fixed pitch and joint pose are hypothetical. The elevated starting height grants free penetration correction. Rotation direction, loss, tangential work, actuator work, contact recovery and path changes prevent a positive budget being evidence of recovery. A deficit is limited to the stated geometric and energy bookkeeping. No release, equivalence, hardware or training claim.",
+    "parents": [
+      [
+        "sdk2-rocking-coast-question-v1-declaration-verification-ce873a18ea60438dac1d7c44213083c8",
+        "0cbda33746a11f5d6c6275a423926dd962afe8ce4abe1873eb36ded1b9e1dbe1"
+      ],
+      [
+        "sdk2-tilted-support-grid-v1-declaration-verification-a79bdceed40d406b8fa23c73a4fcefc8",
+        "b4be11ab574a723f97ba3408718321b843ec75a6895551abe0df34776d0d8793"
+      ],
+      [
+        "sdk2-tilted-support-verify-v1-verification-5c1ebaa2606f4d5fb5d517eda4f3da57",
+        "5b52a797cc277d38510b2b69ed76afcf82dad53e2f27c6d5f600b3c2e391f044"
+      ],
+      [
+        "sdk2-drive-rocking-route-v1",
+        "9ecc628c75770dac9b9b3c28eb9e0ebe68dad16ad4f6f909f250f0051778ae6b"
+      ],
+      [
+        "sdk2-drive-rocking-route-v1-verification-fe044cf542c24a6bb2df6e94706eb3b5",
+        "e5a98eae10757c14e0d3cf8065eb7038a6fffa3bf66e4bf940ff1282804b4258"
+      ]
+    ],
+    "inputs": [
+      "creature_rocking_drive_v1.json",
+      "creature_rocking_drive_design_v1.json",
+      "creature_rocking_readback.py",
+      "creature_rocking_evidence.py",
+      "creature_gather_evidence.py",
+      "creature_point_native.py",
+      "actuation_recovery_mechanics.py",
+      "creature_contact_moment.py",
+      "check_creature_drive_delay.py"
+    ],
+    "designated_main": {
+      "owner": "sdk2-drive-rocking-v1",
+      "contract": "creature_rocking_drive_v1.json",
+      "sha256": "81844f7c6a47961c6c84f5d9c96eeba6e9c68e520522dc4f9a9f0f474e111e68",
+      "seed": 1061228,
+      "total": 128,
+      "route": 41,
+      "bodies": [
+        0,
+        1,
+        3,
+        6
+      ],
+      "arms": [
+        "push",
+        "counter",
+        "fore",
+        "hind"
+      ],
+      "signs": [
+        1,
+        -1
+      ],
+      "offsets": [
+        0,
+        120,
+        480
+      ],
+      "levels": [
+        24,
+        40,
+        55
+      ],
+      "prerequisite": "the first successful independent receipt attached to this exact completed main role"
+    },
+    "images": {
+      "exe": "21bb438c0d4a6f1f164b9a646f6ee000340185e5871180aec06db8d3f07c0082",
+      "SPORESPORE_LOCOMOTION_LIBRARY": "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99",
+      "QUADRUPED_TEST_CORE": "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99",
+      "PORTABLE_BATCH_BASELINE_CORE": "5fafe9a27578e4fbd642d7dd83599ff221853b095ab628e54a9c4f1e09d5f977"
+    },
+    "automatic_adoption": false,
+    "equivalence_authority": false,
+    "model_trained": false,
+    "sources": [
+      {
+        "path": "sdk/discovery/creature_rocking_drive_v1.json",
+        "sha256": "81844f7c6a47961c6c84f5d9c96eeba6e9c68e520522dc4f9a9f0f474e111e68",
+        "byte_length": 453593
+      },
+      {
+        "path": "sdk/discovery/creature_rocking_drive_design_v1.json",
+        "sha256": "c0b55ae36311355d250d78db55190618aa5ef2448237e4194724f091646fe666",
+        "byte_length": 20649
+      },
+      {
+        "path": "sdk/discovery/creature_rocking_readback.py",
+        "sha256": "7531ff4f7c83dc39bc117c152fee64f75a6bc0b39b710638a69ab96e387d81a1",
+        "byte_length": 6940
+      },
+      {
+        "path": "sdk/discovery/creature_rocking_evidence.py",
+        "sha256": "2cc8cbefacd32e45d9163834081a720380f1847a5617f442d8412ff28afc6074",
+        "byte_length": 7352
+      },
+      {
+        "path": "sdk/discovery/creature_gather_evidence.py",
+        "sha256": "75a07a2fe0380bbd6505569d4841e72ff2868319b1d0f30db92b24a1e51c9853",
+        "byte_length": 12163
+      },
+      {
+        "path": "sdk/discovery/creature_point_native.py",
+        "sha256": "03b2439fc8f0047b20dc851c9253856d63694f3be234dd974d2d060fca839bc1",
+        "byte_length": 11009
+      },
+      {
+        "path": "sdk/discovery/actuation_recovery_mechanics.py",
+        "sha256": "1da330ed9e39fd249f8ee21fc9316e82b14fe7259d6c124099a76e6ece1b976e",
+        "byte_length": 10269
+      },
+      {
+        "path": "sdk/discovery/creature_contact_moment.py",
+        "sha256": "4ceccb99956670d3855bf0f5889aff2825f2d88e57ff273d3fbb87c37a161877",
+        "byte_length": 27635
+      },
+      {
+        "path": "sdk/discovery/check_creature_drive_delay.py",
+        "sha256": "2c3663ccd0f4464b3d66a41ce5abdcce110df0a39a991e9123d3890e4653f7a9",
+        "byte_length": 14621
+      }
+    ],
+    "modules_bytes": [
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/numpy/__init__.py",
+        "sha256": "65d5e777b6d662ba19cb80800bef3eb999eda7aee51eea62c308feabf679dba4",
+        "byte_length": 27550
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/numpy/_core/_multiarray_umath.cp311-win_amd64.pyd",
+        "sha256": "4fb4c5d62a6bd766eea716350eaf5396580e33cf7dc159e305488d1b7d72dad2",
+        "byte_length": 3703296
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/__init__.py",
+        "sha256": "131342cd035fa2022b8ea46e1380aaa80641ee1d983d65c427a694517c3c6790",
+        "byte_length": 8067
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/_functions.cp311-win_amd64.pyd",
+        "sha256": "558529970ab8da0f96a85e80f7c396331ed80f04ed9592e77431202ab621d3a2",
+        "byte_length": 1129472
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/_specs.cp311-win_amd64.pyd",
+        "sha256": "75eced76d82f0f76c958c8208630b10d4a8ce9245bc66cffdcaed0b2930cf971",
+        "byte_length": 5107712
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/_structs.cp311-win_amd64.pyd",
+        "sha256": "bb5cf4133c28c887c587d53ac2a627251a22beab818a4e849784d221eee6da72",
+        "byte_length": 5912576
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/mujoco.dll",
+        "sha256": "5144ebd4c805290c8be5a25702ab83ebc137bea67cf4a767164b38fc8c69b2dc",
+        "byte_length": 5256704
+      }
+    ],
+    "programs": {
+      "controls": "6e985e7cdc77e2c45c474bc3187effd9446098b301a25be91c6cd8f9020c4507",
+      "read": "fd8545e1e415e2e5a250d8df588b8efef7013a15cf5cd3b8895780cafb1e9ed2",
+      "verify": "6f14510a52949764c69204ebac70a92fac26d6a08890d9faac46fae5f6959e5b"
+    },
+    "world_build_count": 0,
+    "solver_steps": 0,
+    "training_data_authority": false,
+    "physical_acceptance_authority": false,
+    "release_authority": false,
+    "challenge_execution_authority": false,
+    "source": "a1a8929f04eb05448821a3259d015ad67c2b4494",
+    "component": "22ce066b9e16a0472787ebeb5545c2a01263715e21772b3a3a03aa1a93c50ab5"
+  },
+  "earlier_declarations": [
+    {
+      "schema_version": "locolemotion_rocking_coast_question_v1",
+      "ledger_scope": {
+        "subsystem": "discovery",
+        "engine_scope": "mujoco_cpu",
+        "authority_mode": "archive_only",
+        "question_class": "development"
+      },
+      "step": "swing",
+      "why": "The static hinge sample left no favorable single-leg normal moment through 24 to 40 degrees in pure roll. Changing the tilt direction still left gaps. Test whether motion acquired before this interval can pay for a fixed-shape path.",
+      "alternatives": [
+        "Dynamic coast at measured speed with shape fixed",
+        "Change the contact geometry during the rise and keep doing work against the floor"
+      ],
+      "question": "How much height could the kinetic energy at each pulse boundary buy, even with perfect redirection? Compare that with the largest lift along the remaining fixed-pitch, fixed-shape roll through 24, 40 and 55 degrees. Can both signs on the same body close a deficit the straight push retains?",
+      "comparison": "Never choose the best instant. For the matched inverted push, counter, fore and hind starts on 0, 1, 3 and 6, take the prepared state at the actual common first unload solve, then exactly 120 and 480 solves later regardless of transitions. Require equal prestate across the four arms at onset. Preserve actual switches and the observed peak and first crossings separately. Primary contrast is the 40 degree mark after 120 solves. Other marks, times, pitch, angular direction, kinetic components and the result relative to measured height are diagnostic.",
+      "evaluator": "Use the local X hinge-free torso axis. Signed roll is atan2(side times up_y, minus up_z) in torso coordinates. Hold up_x and all joint angles fixed and sweep projected roll in that direction to the stated mark. If already past the mark, mark it reached and give no budget credit. Maximize required COM height continuously for all eight box corners and both axial ends plus radius on each capsule. Gravity is 9.8. Start from the higher of measured COM height and the current nonpenetrating support height, with a separate account from the measured height. Credit all translational, rotational and 0.01 hinge armature kinetic energy divided by total weight, even energy in the wrong direction. Ignore further motor work and stored contact energy. Score a deficit if the optimistic margin is less than -1e-8 m, coverage above +1e-8 m, otherwise indeterminate. Do not infer success or impossibility.",
+      "rule": "For each arm count both signed cases where the push has a deficit and the new stroke has coverage at the primary cut. Preserve all opposite changes, ties, prior crossings and partial pairs. If the same stroke adds at least two complete bodies with no loss, examine direction and dissipation separately. If every case still has a deficit, prioritize doing work through the gap or changing support geometry. Otherwise distinguish timing and body effects before proposing changes. This is a diagnostic branch choice only.",
+      "split": "The 32 preassigned full development starts form eight four-arm blocks. No searching other arms, optimizing offsets, opening sealed data or changing original disposition. Use the approved fresh comparison and its independent read only. No models or simulation.",
+      "controls": "Before archive read, both readers must recover pure roll, reversed sign, pitch, level, endpoint, interior extrema, reached and indeterminate cases, analytic translation, hinge rotation and mixed energy. Reject invalid measurements, mismatched geometry, corrupt frame, clocks, signatures or roles, duplicate or missing groups. Check all samples for identity, continuity and crossings. Reconstruct independently in reverse case order using XML recursion with trigonometric extremes versus canonical morphology Jacobians with stationary directions. Agreement to 1e-8 absolute on real-valued diagnostics and exact on categories and clocks. Verify solver COM at every selected boundary.",
+      "stop": "Stop on failed fixture, incomplete receipt, unbound input, timing or raw stream, model or interpretation mismatch, nonfinite or singular projection, missing delivery or disagreement. Preserve any failure. Do not replace any role.",
+      "budget": "One synthetic controls call and two archive-only measurement calls, 900 seconds per call, 15360 controller and 76800 solve records per reader, 96 fixed snapshots and 288 path maxima per reader. Zero new worlds, no adoption.",
+      "limits": "Fixed pitch and joint pose are hypothetical. The elevated starting height grants free penetration correction. Rotation direction, loss, tangential work, actuator work, contact recovery and path changes prevent a positive budget being evidence of recovery. A deficit is limited to the stated geometric and energy bookkeeping. No release, equivalence, hardware or training claim.",
+      "parents": [
+        [
+          "sdk2-tilted-support-grid-v1-declaration-verification-a79bdceed40d406b8fa23c73a4fcefc8",
+          "b4be11ab574a723f97ba3408718321b843ec75a6895551abe0df34776d0d8793"
+        ],
+        [
+          "sdk2-tilted-support-verify-v1-verification-5c1ebaa2606f4d5fb5d517eda4f3da57",
+          "5b52a797cc277d38510b2b69ed76afcf82dad53e2f27c6d5f600b3c2e391f044"
+        ],
+        [
+          "sdk2-drive-rocking-route-v1",
+          "9ecc628c75770dac9b9b3c28eb9e0ebe68dad16ad4f6f909f250f0051778ae6b"
+        ],
+        [
+          "sdk2-drive-rocking-route-v1-verification-fe044cf542c24a6bb2df6e94706eb3b5",
+          "e5a98eae10757c14e0d3cf8065eb7038a6fffa3bf66e4bf940ff1282804b4258"
+        ]
+      ],
+      "inputs": [
+        "creature_rocking_drive_v1.json",
+        "creature_rocking_drive_design_v1.json",
+        "creature_rocking_readback.py",
+        "creature_rocking_evidence.py",
+        "creature_gather_evidence.py",
+        "creature_point_native.py",
+        "actuation_recovery_mechanics.py",
+        "creature_contact_moment.py",
+        "check_creature_drive_delay.py"
+      ],
+      "designated_main": {
+        "owner": "sdk2-drive-rocking-v1",
+        "contract": "creature_rocking_drive_v1.json",
+        "sha256": "81844f7c6a47961c6c84f5d9c96eeba6e9c68e520522dc4f9a9f0f474e111e68",
+        "seed": 1061228,
+        "total": 128,
+        "route": 41,
+        "bodies": [
+          0,
+          1,
+          3,
+          6
+        ],
+        "arms": [
+          "push",
+          "counter",
+          "fore",
+          "hind"
+        ],
+        "signs": [
+          1,
+          -1
+        ],
+        "offsets": [
+          0,
+          120,
+          480
+        ],
+        "levels": [
+          24,
+          40,
+          55
+        ],
+        "prerequisite": "the first successful independent receipt attached to this exact completed main role"
+      },
+      "images": {
+        "exe": "21bb438c0d4a6f1f164b9a646f6ee000340185e5871180aec06db8d3f07c0082",
+        "SPORESPORE_LOCOMOTION_LIBRARY": "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99",
+        "QUADRUPED_TEST_CORE": "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99",
+        "PORTABLE_BATCH_BASELINE_CORE": "5fafe9a27578e4fbd642d7dd83599ff221853b095ab628e54a9c4f1e09d5f977"
+      },
+      "automatic_adoption": false,
+      "equivalence_authority": false,
+      "model_trained": false,
+      "binding": "Bind these choices to the exact two readers before opening measured outcomes.",
+      "world_build_count": 0,
+      "solver_steps": 0,
+      "training_data_authority": false,
+      "physical_acceptance_authority": false,
+      "release_authority": false,
+      "challenge_execution_authority": false,
+      "source": "a1a8929f04eb05448821a3259d015ad67c2b4494",
+      "component": "22ce066b9e16a0472787ebeb5545c2a01263715e21772b3a3a03aa1a93c50ab5"
+    }
+  ],
+  "retained": [
+    {
+      "archive_relative_path": "sdk2-rocking-coast-question-v1-declaration-verification-ce873a18ea60438dac1d7c44213083c8",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "0cbda33746a11f5d6c6275a423926dd962afe8ce4abe1873eb36ded1b9e1dbe1",
+        "byte_length": 1543
+      },
+      "ok": true,
+      "exit_code": 0,
+      "input_count": 4,
+      "retained_files": 4,
+      "wall_s": 1.281159000005573,
+      "invocation": {
+        "byte_length": 9049,
+        "path": "invocation.json",
+        "sha256": "b4051a7a8d4d8a46bffd2d876f6e47614647af96b0a166093c428e983ef7282e"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "byte_length": 6990,
+        "path": "stdout.log",
+        "sha256": "6ce416ca0714282355734718cbcbb75102e6d560cc816115f86576bcc0e3203a"
+      },
+      "source_commit": "a1a8929f04eb05448821a3259d015ad67c2b4494"
+    },
+    {
+      "archive_relative_path": "sdk2-rocking-coast-v1-declaration-verification-b74f7c89bd0d431b87966eac436f6b50",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "818a845a71195a6832134cd2a14b262fd7c0cabd3b34886fb481ec8f5215924c",
+        "byte_length": 1710
+      },
+      "ok": true,
+      "exit_code": 0,
+      "input_count": 5,
+      "retained_files": 4,
+      "wall_s": 1.3804106999887154,
+      "invocation": {
+        "byte_length": 12975,
+        "path": "invocation.json",
+        "sha256": "79884059b9b3705890e08809cc7de93db0c7d627fea6b05c883363db58bda644"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "byte_length": 10070,
+        "path": "stdout.log",
+        "sha256": "f49fb94601ab041452a7287bedd529392b6718e59daaf862c8eafabea3b44bce"
+      },
+      "source_commit": "a1a8929f04eb05448821a3259d015ad67c2b4494"
+    },
+    {
+      "archive_relative_path": "sdk2-rocking-coast-controls-v1-verification-f1b13e23e50c47679f7b37845795fafa",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "26e0f934647edffa183c71059ea299001e107f9a3f44bf219d6682b4d4de6a49",
+        "byte_length": 1863
+      },
+      "ok": true,
+      "exit_code": 0,
+      "input_count": 6,
+      "retained_files": 4,
+      "wall_s": 0.9216098999895621,
+      "invocation": {
+        "byte_length": 27274,
+        "path": "invocation.json",
+        "sha256": "b98d35773abaceb0ca2f2803ab5dacb6d8b593f52ae1fa146666f158ccc9a647"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "byte_length": 253,
+        "path": "stdout.log",
+        "sha256": "f1dc6ee3ef442541720eee32e2dc1b24d4f13b5a9cb0a977f1cc40fab844a6d3"
+      },
+      "source_commit": "a1a8929f04eb05448821a3259d015ad67c2b4494"
+    },
+    {
+      "archive_relative_path": "sdk2-rocking-coast-read-v1-verification-1f3d59f01a5749ccaff6659ba0916886",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "f477be16f64b39fdb61ba34affae5a91ea8a70dfb58b866501a13e2191728dc5",
+        "byte_length": 2258
+      },
+      "ok": true,
+      "exit_code": 0,
+      "input_count": 9,
+      "retained_files": 4,
+      "wall_s": 11.369089499989059,
+      "invocation": {
+        "byte_length": 21593,
+        "path": "invocation.json",
+        "sha256": "f2a105df081c3b35009c9bec17af1331f2995fba1ea2ccc42e7dd7d022bf546e"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "byte_length": 110289,
+        "path": "stdout.log",
+        "sha256": "a6fa2d8c1569149cb8734448b59069713c453b9d8ef32d1a04cdbbb2cea77c5a"
+      },
+      "source_commit": "a1a8929f04eb05448821a3259d015ad67c2b4494"
+    },
+    {
+      "archive_relative_path": "sdk2-rocking-coast-verify-v1-verification-634dacb7fe4645f2ad2d60218f0b0ace",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "fcd5e2897d651932933b6a11d79053b67fad49f52a16c148228c39e9124ae563",
+        "byte_length": 2406
+      },
+      "ok": true,
+      "exit_code": 0,
+      "input_count": 10,
+      "retained_files": 4,
+      "wall_s": 10.646364999993239,
+      "invocation": {
+        "byte_length": 21016,
+        "path": "invocation.json",
+        "sha256": "ff5cfebbc77abe888134341aeebd38aa63e1433283920da0a29ad32213ee2972"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "byte_length": 109148,
+        "path": "stdout.log",
+        "sha256": "fec1a31ed2bd0abd957a97ffaf64f7e4c502efd2df8fb6dfd46d6e02fd2786f1"
+      },
+      "source_commit": "a1a8929f04eb05448821a3259d015ad67c2b4494"
+    }
+  ],
+  "status": "fixed_shape_coasting_deficit",
+  "summary": {
+    "checks": {
+      "total": 91,
+      "refusals": 50
+    },
+    "starts": 32,
+    "samples": 76800,
+    "commands": 15360,
+    "snapshots": 96,
+    "paths": 288,
+    "panel": {
+      "totals": {
+        "0/24": {
+          "push": {
+            "deficit": 8
+          },
+          "counter": {
+            "deficit": 8
+          },
+          "fore": {
+            "deficit": 8
+          },
+          "hind": {
+            "deficit": 8
+          }
+        },
+        "0/40": {
+          "push": {
+            "deficit": 8
+          },
+          "counter": {
+            "deficit": 8
+          },
+          "fore": {
+            "deficit": 8
+          },
+          "hind": {
+            "deficit": 8
+          }
+        },
+        "0/55": {
+          "push": {
+            "deficit": 8
+          },
+          "counter": {
+            "deficit": 8
+          },
+          "fore": {
+            "deficit": 8
+          },
+          "hind": {
+            "deficit": 8
+          }
+        },
+        "120/24": {
+          "push": {
+            "deficit": 8
+          },
+          "counter": {
+            "deficit": 8
+          },
+          "fore": {
+            "deficit": 8
+          },
+          "hind": {
+            "deficit": 8
+          }
+        },
+        "120/40": {
+          "push": {
+            "deficit": 8
+          },
+          "counter": {
+            "deficit": 8
+          },
+          "fore": {
+            "deficit": 8
+          },
+          "hind": {
+            "deficit": 8
+          }
+        },
+        "120/55": {
+          "push": {
+            "deficit": 8
+          },
+          "counter": {
+            "deficit": 8
+          },
+          "fore": {
+            "deficit": 8
+          },
+          "hind": {
+            "deficit": 8
+          }
+        },
+        "480/24": {
+          "push": {
+            "deficit": 8
+          },
+          "counter": {
+            "deficit": 8
+          },
+          "fore": {
+            "deficit": 8
+          },
+          "hind": {
+            "deficit": 8
+          }
+        },
+        "480/40": {
+          "push": {
+            "deficit": 8
+          },
+          "counter": {
+            "deficit": 8
+          },
+          "fore": {
+            "deficit": 8
+          },
+          "hind": {
+            "deficit": 8
+          }
+        },
+        "480/55": {
+          "push": {
+            "deficit": 8
+          },
+          "counter": {
+            "deficit": 8
+          },
+          "fore": {
+            "deficit": 8
+          },
+          "hind": {
+            "deficit": 8
+          }
+        }
+      },
+      "contrasts": {
+        "counter": {
+          "gains": [],
+          "losses": [],
+          "paired": [],
+          "other": [
+            [
+              0,
+              1,
+              "deficit",
+              "deficit"
+            ],
+            [
+              0,
+              -1,
+              "deficit",
+              "deficit"
+            ],
+            [
+              1,
+              1,
+              "deficit",
+              "deficit"
+            ],
+            [
+              1,
+              -1,
+              "deficit",
+              "deficit"
+            ],
+            [
+              3,
+              1,
+              "deficit",
+              "deficit"
+            ],
+            [
+              3,
+              -1,
+              "deficit",
+              "deficit"
+            ],
+            [
+              6,
+              1,
+              "deficit",
+              "deficit"
+            ],
+            [
+              6,
+              -1,
+              "deficit",
+              "deficit"
+            ]
+          ]
+        },
+        "fore": {
+          "gains": [],
+          "losses": [],
+          "paired": [],
+          "other": [
+            [
+              0,
+              1,
+              "deficit",
+              "deficit"
+            ],
+            [
+              0,
+              -1,
+              "deficit",
+              "deficit"
+            ],
+            [
+              1,
+              1,
+              "deficit",
+              "deficit"
+            ],
+            [
+              1,
+              -1,
+              "deficit",
+              "deficit"
+            ],
+            [
+              3,
+              1,
+              "deficit",
+              "deficit"
+            ],
+            [
+              3,
+              -1,
+              "deficit",
+              "deficit"
+            ],
+            [
+              6,
+              1,
+              "deficit",
+              "deficit"
+            ],
+            [
+              6,
+              -1,
+              "deficit",
+              "deficit"
+            ]
+          ]
+        },
+        "hind": {
+          "gains": [],
+          "losses": [],
+          "paired": [],
+          "other": [
+            [
+              0,
+              1,
+              "deficit",
+              "deficit"
+            ],
+            [
+              0,
+              -1,
+              "deficit",
+              "deficit"
+            ],
+            [
+              1,
+              1,
+              "deficit",
+              "deficit"
+            ],
+            [
+              1,
+              -1,
+              "deficit",
+              "deficit"
+            ],
+            [
+              3,
+              1,
+              "deficit",
+              "deficit"
+            ],
+            [
+              3,
+              -1,
+              "deficit",
+              "deficit"
+            ],
+            [
+              6,
+              1,
+              "deficit",
+              "deficit"
+            ],
+            [
+              6,
+              -1,
+              "deficit",
+              "deficit"
+            ]
+          ]
+        }
+      },
+      "focus": [],
+      "branch": "active"
+    }
+  },
+  "interpretation": "At the 120 solve offset all 32 paths had a deficit to 40 degrees under the fixed shape accounting. Total kinetic energy bought about 10.84 to 12.10 millimetres of height. Shortfalls ranged from 40.91 to 131.33 millimetres. The fixed shape assumption restricts this comparison.",
+  "next_gate": "Allow changing joint configuration and examine the positive and signed drive work separately."
+}

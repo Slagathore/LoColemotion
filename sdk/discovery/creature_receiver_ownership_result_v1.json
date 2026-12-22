@@ -1,0 +1,2819 @@
+{
+  "schema_version": "locolemotion_creature_receiver_ownership_result_v1",
+  "date": "2026-12-22",
+  "ledger_scope": {
+    "subsystem": "adaptation",
+    "engine_scope": "mujoco_cpu",
+    "authority_mode": "zero_world_diagnostic",
+    "question_class": "development"
+  },
+  "source_commit": "a1a8929f04eb05448821a3259d015ad67c2b4494",
+  "component": {
+    "path": "sdk/discovery/creature_comparison_component_v17.json",
+    "sha256": "22ce066b9e16a0472787ebeb5545c2a01263715e21772b3a3a03aa1a93c50ab5",
+    "byte_length": 461222
+  },
+  "retained_in": "SporeSpore_Evidence",
+  "step": "swing",
+  "question": "Does holding a single owner across the first attempted integration prevent concurrent acknowledgement before the call while preserving earlier refusals? Does it also prevent a request before the call from reaching it?",
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "training_data_authority": false,
+  "physical_acceptance_authority": false,
+  "release_authority": false,
+  "challenge_execution_authority": false,
+  "automatic_adoption": false,
+  "model_trained": false,
+  "equivalence_authority": false,
+  "all_attempts_retained": true,
+  "design": {
+    "schema_version": "locolemotion_receiver_ownership_design_v1",
+    "ledger_scope": {
+      "subsystem": "adaptation",
+      "engine_scope": "mujoco_cpu",
+      "authority_mode": "zero_world_diagnostic",
+      "question_class": "development"
+    },
+    "step": "swing",
+    "why": "Adding another check at entry stopped cancellations after acceptance but missed the cut immediately after the new check on both fixtures. Moving that check again cannot cover its own outgoing edge.",
+    "alternatives": [
+      "Watch a shared abort marker again at the last possible instruction.",
+      "Use a shared owner for cancellation and the integration boundary with explicit pending and acknowledged states."
+    ],
+    "question": "Does holding a single owner across the first attempted integration prevent concurrent acknowledgement before the call while preserving earlier refusals? Does it also prevent a request before the call from reaching it?",
+    "comparison": "Reproduce the compensation study's entry arm. Compare it with identical acceptance, journal, compensation and entry checks guarded by a nonblocking exclusive owner held from the last check through return or exception at the integration sentinel. Exercise a real second thread with deterministic scheduling. All messages stay on disk. Record request, lock acquisition or deferral, acknowledgement, marker creation, entry, intercepted call and ownership release separately. Reuse the actual CPU exchange, guarded_interval and advance, substituting only a non-integrating call sentinel. The independent writer bypassing the lock is a required counterexample.",
+    "bodies": [
+      0,
+      2
+    ],
+    "tick": 1,
+    "arm": "joint_population_27",
+    "engine": "mujoco",
+    "split": "Use the same two exposed bodies 0 and 2 and profile 27 as in the 44-visit check. Fresh isolated folders per body, event and arm. The original inputs at tick 1 are fixed, the buffer begins with tick 0, and the second body reverses arm order. Preserve all 14 predecessor schedules. Score the six copied refusals separately from the malformed, stale and pre-copy cases. A restore failure is a dedicated fault. No extrapolation to random races.",
+    "cases": [
+      "clean",
+      "malformed",
+      "stale_reply",
+      "pre_copy",
+      "during_copy",
+      "write_begin",
+      "flush_end",
+      "post_return",
+      "short_write",
+      "write_error",
+      "after_decision",
+      "before_advance",
+      "after_entry",
+      "restore_error",
+      "direct_after_entry",
+      "after_sentinel",
+      "owner_busy",
+      "intercept_error"
+    ],
+    "modes": [
+      "entry",
+      "held"
+    ],
+    "controls": "Recheck the two clean handoffs, 48 refusals, exact restoration including signed zero, two no-write checks and six failed-backup tests with the intercepted call. Separately exercise uncontested acquisition, refusal of concurrent acquisition, release after an exception and pending cancellation without premature acknowledgement. Require joined, same-job threads. One invocation per stage.",
+    "rule": "Per body and mode retain every disposition. Require both clean calls, the same eleven early decisions through after_decision, before_advance refusal, compensation of every modified refusal and retirement after restore_error. Match the old entry arm through all original cuts using request-time dispositions. For an after_entry cooperative request expect no acknowledgement before the intercepted call under exclusive ownership and acknowledgement before it without. Require late acknowledgement after release in the held arm. Count every request before the call that still reaches it as a miss in the separate request test even if acknowledgement is postponed. Count direct_after_entry separately for both arms. Require refusal on owner_busy only in the held arm. Require intercept_error to retire the interval and release ownership without retry, rollback of a possibly consumed step or resumption. Any early acknowledged cooperative cancellation followed by a sentinel in the held arm rules out the proposed ordering guarantee. No post hoc change to the cutoff.",
+    "evaluation": "Read the original two request and reply sets, delivery prefix and suffix, before and after control bytes, sequential timestamped events including dispatch, entry, attempted integration, competing thread identity and join, exact marker, acknowledgement, ownership and release. Reconstruct from files, even for refusals. Report request and acknowledgement counts separately before the first intercepted call, competing bypasses, simultaneous ownership, failed repairs, and undelivered or retired calls. Do not count waiting for ownership as successful cancellation.",
+    "interruptions": "Original 14 cuts use the same boundaries. Trigger cooperative revocation in a second thread at after_decision, before_advance, after_entry or after_sentinel. Pause the caller until the worker has acquired or observably missed a nonblocking acquire. If deferred the worker must wait for release, persist the marker and signal acknowledgement. direct_after_entry bypasses this protocol. owner_busy holds another ownership token while entry is attempted. intercept_error raises at the call after the attempted-use marker. Sentinels cannot execute a solver.",
+    "stop": "Stop the dependent arm on any lost input, missing visit, uncontrolled delay, control failure, leaked worker or owner, missing cleanup, unexpected fault or independent disagreement. A missed cancellation is evidence to retain. A poisoned or uncertain interval stays retired. No attempt reuse or automatic recovery.",
+    "budget": "One operation owner with one contained visitor per stage, one competing thread at a time. Two control groups then 18 schedules on two bodies and two arms for 72 visits. Cap each child at 180 seconds, each visit at the original 30 seconds, each synchronization wait at two seconds. No sleeps or uncontrolled scheduling to create a result. Zero world builds, rollouts or solver calls.",
+    "limits": "Exposed prerecorded states with real threads at controlled boundaries. The sentinel measures attempted calls only. Cooperative acknowledgement cannot establish cancellation on request, handle an uncooperative writer or interrupt an engine already running. No inference about cross-process exclusion, timing under load, arbitrary schedules, production integration, adoption, restart, release or training.",
+    "parents": [
+      [
+        "sdk2-feedback-walk-route-v5",
+        "2f57178f7dbddc86a9dccc4ba3fad58004cad980326d20fe236fb87465909508"
+      ],
+      [
+        "sdk2-feedback-walk-route-v5-verification-9872ee34c3204409a9ad496e43a82146",
+        "38a99a9aef4e118cc318a17fac2e82c20158f2d3c1f17460fceaa7fe5a1da912"
+      ],
+      [
+        "sdk2-caller-race-contrast-verification-22df10fb690b439287933b09b03f7726",
+        "d63a488f19622078add05cfb78458ef261147cabd8f200a1e6da498de8484d52"
+      ],
+      [
+        "sdk2-caller-race-reconstructed-verification-9f9d9916c4134a21b15512e8c0730d5d",
+        "3a931f815fb8241f16f01bc6eb0cbdb5fe8514db689c59371f8e5dc2c734b804"
+      ],
+      [
+        "sdk2-receiver-interval-v2-declaration-verification-6d39e93549d44721a8585341f9144c9f",
+        "5d58c2a71505e588f1081bb16568d4dcce103044b400119ebeb27bd5f18ba8b6"
+      ],
+      [
+        "sdk2-receiver-interval-v2-controls-verification-2f3219c414a04622a3196a62832095db",
+        "044d1b39565857bb4081d243f01b97c61e07b1db50cee144fcf27397515e7599"
+      ],
+      [
+        "sdk2-receiver-control-v2-recomputed-verification-d224758bb7e140569e2e17bb2d1183cd",
+        "8c19fd7bd396a6780d41e6c082afadd0b96857ef549a18c575ab222bd6ade754"
+      ],
+      [
+        "sdk2-receiver-interval-v2-cuts-verification-998b8d0ba63346c89b8b6f26ba7d16a8",
+        "93eb8d096d094902e5b1aec5366f55a41f12f83b918e4b675cb7621a847a5129"
+      ],
+      [
+        "sdk2-receiver-interval-v2-recomputed-verification-1925ccb836b648e7ae5891fa7dc7b97f",
+        "29d4fbd8cc15d282f22101605d98f7629df46790f8cce8a4a45f90fb5d52faec"
+      ],
+      [
+        "sdk2-receiver-compensation-v2-declaration-verification-678d7c9297f44e31a3d161ae6982f6d3",
+        "083275bb1fd24ee912e70408c30ea275eee5a13abb445ce50326f079f5f429bd"
+      ],
+      [
+        "sdk2-receiver-compensation-v2-controls-verification-02d654bf80a049958b562d1abfe09476",
+        "8d2f13ecd9f1e587dcd29346d306c5ce26fc9e09801b0e32e8549b48c2152539"
+      ],
+      [
+        "sdk2-receiver-compensation-v2-control-recomputed-verification-0538c2283ea945a29ca2f6f76c2c482c",
+        "c0662c85b4f0eb1baeb80c05842399961c7b910424005795092028eb01086596"
+      ],
+      [
+        "sdk2-receiver-compensation-v2-cuts-verification-1235cf91e13040f48cb57943d626baed",
+        "cd39947c7a0f472e83ec8d22903b083579d50408137f09d505c52530896674c6"
+      ],
+      [
+        "sdk2-receiver-compensation-v2-recomputed-verification-939daa4f69b248c58049c14c1fdaa221",
+        "6cbdf585a638a9e64265f23fed222c8623440e90b92a92a4c10b7629942dd1d3"
+      ]
+    ],
+    "inputs": [
+      "creature_feedback_cpu.py",
+      "creature_feedback_session.py",
+      "creature_command_packet.py",
+      "creature_command_observation.py",
+      "test_creature_feedback_witness.py",
+      "creature_feedback_result_v5.json",
+      "creature_caller_retirement_race_result_v1.json",
+      "creature_feedback_handoff_full_result_v1.json",
+      "creature_feedback_v5.json",
+      "run_contact_sequence_native_v2.py",
+      "contained_stage_owner_v2.py",
+      "creature_batch.py",
+      "creature_command_cpu.py",
+      "creature_native_model.py",
+      "gpu_portable_search.py",
+      "actuation_measurement.py",
+      "run_residual_native.py",
+      "creature_receiver_compensation_result_v1.json"
+    ],
+    "images": {
+      "exe": "21bb438c0d4a6f1f164b9a646f6ee000340185e5871180aec06db8d3f07c0082",
+      "SPORESPORE_LOCOMOTION_LIBRARY": "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99",
+      "QUADRUPED_TEST_CORE": "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99",
+      "PORTABLE_BATCH_BASELINE_CORE": "5fafe9a27578e4fbd642d7dd83599ff221853b095ab628e54a9c4f1e09d5f977"
+    },
+    "modules_bytes": [
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/numpy/__init__.py",
+        "sha256": "65d5e777b6d662ba19cb80800bef3eb999eda7aee51eea62c308feabf679dba4",
+        "byte_length": 27550
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/numpy/_core/_multiarray_umath.cp311-win_amd64.pyd",
+        "sha256": "4fb4c5d62a6bd766eea716350eaf5396580e33cf7dc159e305488d1b7d72dad2",
+        "byte_length": 3703296
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/__init__.py",
+        "sha256": "131342cd035fa2022b8ea46e1380aaa80641ee1d983d65c427a694517c3c6790",
+        "byte_length": 8067
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/_functions.cp311-win_amd64.pyd",
+        "sha256": "558529970ab8da0f96a85e80f7c396331ed80f04ed9592e77431202ab621d3a2",
+        "byte_length": 1129472
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/_specs.cp311-win_amd64.pyd",
+        "sha256": "75eced76d82f0f76c958c8208630b10d4a8ce9245bc66cffdcaed0b2930cf971",
+        "byte_length": 5107712
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/_structs.cp311-win_amd64.pyd",
+        "sha256": "bb5cf4133c28c887c587d53ac2a627251a22beab818a4e849784d221eee6da72",
+        "byte_length": 5912576
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/mujoco.dll",
+        "sha256": "5144ebd4c805290c8be5a25702ab83ebc137bea67cf4a767164b38fc8c69b2dc",
+        "byte_length": 5256704
+      }
+    ],
+    "lifecycle": "Keep every ordinary cleanup check. Require the child to signal before proceeding, verify exact live job membership for both the launcher and the waiting visitor, retain handles until they signal termination, recheck every final wait and require cleanup after exit. No reopened process. Deny credit if a visit could not prove live membership. One active job and unchanged measurement rules. This witness runs before any timed section or controlled interruption.",
+    "automatic_adoption": false,
+    "equivalence_authority": false,
+    "automatic_cold_resume": false,
+    "earlier_attempts": [
+      [
+        "sdk2-receiver-interval-declaration-verification-6fc581346e9241b8a5996cb3592329d9",
+        "46897e330005417f4004471fd7f3dac0736009f6cd8d43412f62aead3944eb2d",
+        true
+      ],
+      [
+        "sdk2-receiver-interval-controls-verification-6a07648157ce4ea6b08a182fef3479d5",
+        "30e894b456c9ee178ca908037952e8364baf003acc0ae0adcb454775237c2bdc",
+        true
+      ],
+      [
+        "sdk2-receiver-control-recomputed-verification-a7ebce814ae84250bc78b94a00424211",
+        "5704c0a85a6fb3d253a282138722e0986d12222875fad0334ac82e9114a6a143",
+        false
+      ],
+      [
+        "sdk2-receiver-compensation-declaration-verification-b681c20e405b4d19b8b9189d4cc04b93",
+        "cc32a8396bee5f3eecf532cde50dce902c3d3bba103ef844e274f1febb79365e",
+        true
+      ],
+      [
+        "sdk2-receiver-compensation-controls-verification-4d6165b2cb4f4c31afb362db6de75b8d",
+        "785220443bda3a7a8f2a5fcb1e9a5ca7bfd0be3ec15639f3fc89f46fd9e6fb36",
+        false
+      ]
+    ],
+    "preflight_failure": [
+      "sdk2-receiver-compensation-controls-verification-4d6165b2cb4f4c31afb362db6de75b8d",
+      "785220443bda3a7a8f2a5fcb1e9a5ca7bfd0be3ec15639f3fc89f46fd9e6fb36",
+      false
+    ],
+    "preflight_stderr": {
+      "byte_length": 141,
+      "path": "stderr.log",
+      "sha256": "6e7b88fc8ec573b96574f4901aa7b3fcb455a8d02f248633892e51f2ef5e75b7"
+    },
+    "sources": [
+      {
+        "path": "sdk/discovery/creature_feedback_cpu.py",
+        "sha256": "7076611593bfba44242b08d89c86f93ce3f5de40af44f7e2331fa4ecbfe27271",
+        "byte_length": 13189
+      },
+      {
+        "path": "sdk/discovery/creature_feedback_session.py",
+        "sha256": "94aa2656add5f613f42bf135ccc804963752a7e781912e6351e36f43502c18c3",
+        "byte_length": 19604
+      },
+      {
+        "path": "sdk/discovery/creature_command_packet.py",
+        "sha256": "e775dc1473c3e72ca57389fca4e53dbfa202f0a370ad784314c456166855567e",
+        "byte_length": 7363
+      },
+      {
+        "path": "sdk/discovery/creature_command_observation.py",
+        "sha256": "fc5c69878b8eca890ec7ce24c359dda23bc32f781a47d0774f851fc78f6e954a",
+        "byte_length": 17550
+      },
+      {
+        "path": "sdk/discovery/test_creature_feedback_witness.py",
+        "sha256": "96fea028765bb5ca62001a4da6cbd7748eab96b53d816a8c8e6f9f2385837441",
+        "byte_length": 9724
+      },
+      {
+        "path": "sdk/discovery/creature_feedback_result_v5.json",
+        "sha256": "48568f3d5f267a2d6134b2bddf6bb9d7baaf18ab1de1d3573c7269ad8656eed6",
+        "byte_length": 75902
+      },
+      {
+        "path": "sdk/discovery/creature_caller_retirement_race_result_v1.json",
+        "sha256": "c324c55cfee46b99a36db0bcad09bda7b9682addf867c4c34803819104568af1",
+        "byte_length": 20992
+      },
+      {
+        "path": "sdk/discovery/creature_feedback_handoff_full_result_v1.json",
+        "sha256": "626cd7d27aefc37d0f5112d8db072712d7637e496cfa2269173c9e7c87689075",
+        "byte_length": 49674
+      },
+      {
+        "path": "sdk/discovery/creature_feedback_v5.json",
+        "sha256": "8ac80a86ba4c7b34857af88c6475d3138e95dcb5c194280680df03c1484ff879",
+        "byte_length": 440859
+      },
+      {
+        "path": "sdk/discovery/run_contact_sequence_native_v2.py",
+        "sha256": "d7ea038ebf5031cfbe107b78d856f9ff8903dde73be2c074f23625c0e1cd0ad6",
+        "byte_length": 12151
+      },
+      {
+        "path": "sdk/discovery/contained_stage_owner_v2.py",
+        "sha256": "3b5081db40a1f2187470eaa9893b153824e9dc41fc8a1189bb88ff815f773590",
+        "byte_length": 5013
+      },
+      {
+        "path": "sdk/discovery/creature_batch.py",
+        "sha256": "be2e002b67960beeadffcfeb28e43511df8a619094dc7ab496a24c88d53c9fc5",
+        "byte_length": 17795
+      },
+      {
+        "path": "sdk/discovery/creature_command_cpu.py",
+        "sha256": "269aab29d947e8b6bdcdff198dc0c51f0820ab4518fbd77d2ad27beb2f6481a1",
+        "byte_length": 7711
+      },
+      {
+        "path": "sdk/discovery/creature_native_model.py",
+        "sha256": "c76c5196bc085e260939067f8b5c887a5167f47e3aefef1314f0222889bfc2c2",
+        "byte_length": 12734
+      },
+      {
+        "path": "sdk/discovery/gpu_portable_search.py",
+        "sha256": "d2ee99bb18834bf589c1d5c363be342bdb1696211602e09566b10992ffef37f6",
+        "byte_length": 16199
+      },
+      {
+        "path": "sdk/discovery/actuation_measurement.py",
+        "sha256": "1ea8c7704760a27c7c13471432f234c7ef58ee6a2b8783b71f294c17be65b4b0",
+        "byte_length": 4925
+      },
+      {
+        "path": "sdk/discovery/run_residual_native.py",
+        "sha256": "dff4a72b0a7702d250f600dbd17419edf1c48673a5be6eba6ac66c523415c288",
+        "byte_length": 10059
+      },
+      {
+        "path": "sdk/discovery/creature_receiver_compensation_result_v1.json",
+        "sha256": "8df3da648049c0516cb5cab82a4c90016c2feb6e3b8cd2a472ad9198f218212f",
+        "byte_length": 38808
+      }
+    ],
+    "programs": {
+      "visitor": "e65a4679de9f0b3449c2ef1616cece01075b16910b989dba0f6535e56ed6ae75",
+      "witness": "90e42e122138fd22977f2508949738ac3d37e64c4122334e5b67025c5083932f",
+      "reconstructor": "247013f831ea5ccadbfb96e0c1fd9e5ecd5f92edd0770159cbc85ea787ce6116",
+      "owner": "bb609693744c290ddd529c7ea6dd5aefe1dcdcff398e9d0e774ccee5a6962569"
+    },
+    "world_build_count": 0,
+    "solver_steps": 0,
+    "training_data_authority": false,
+    "physical_acceptance_authority": false,
+    "release_authority": false,
+    "challenge_execution_authority": false,
+    "source": "a1a8929f04eb05448821a3259d015ad67c2b4494",
+    "component": "22ce066b9e16a0472787ebeb5545c2a01263715e21772b3a3a03aa1a93c50ab5"
+  },
+  "retained": [
+    {
+      "archive_relative_path": "sdk2-receiver-ownership-v1-declaration-verification-ae7bc2f68c264e32a53e7826ed3b7af4",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "f290e2e19a885d603ea169ad221775f0ad5d68d75b023becf1b917e023a3c267",
+        "byte_length": 3136
+      },
+      "ok": true,
+      "exit_code": 0,
+      "input_count": 14,
+      "retained_files": 4,
+      "wall_s": 1.3258898000058252,
+      "invocation": {
+        "byte_length": 21033,
+        "path": "invocation.json",
+        "sha256": "c4ce8f1049a089d1620a1f723c0bb81422f72d164bf46522ceef1a77d7e1ef59"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "byte_length": 15842,
+        "path": "stdout.log",
+        "sha256": "86775124f8533bd28387108a5a0cdeb86e45543df709c7f6f1485132ff3db4c2"
+      },
+      "source_commit": "a1a8929f04eb05448821a3259d015ad67c2b4494"
+    },
+    {
+      "archive_relative_path": "sdk2-receiver-ownership-v1-controls-verification-c9d605c708574bf891858549173a303a",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "dbddb31eb30d38ea15ea8586593eacda5d50e7d00dc347919a2c389d86ac3d1c",
+        "byte_length": 3453
+      },
+      "ok": true,
+      "exit_code": 0,
+      "input_count": 15,
+      "retained_files": 17,
+      "wall_s": 3.1339423000172246,
+      "invocation": {
+        "byte_length": 40962,
+        "path": "invocation.json",
+        "sha256": "a8a7a1032fabd3c4f8a98194c47fb7bb346d9d09b026d97eb5d6e2bad6e7a1cd"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "byte_length": 270,
+        "path": "stdout.log",
+        "sha256": "92ea62db8507c35f5ff7645a93cdcd8b0050e5e3417b43a7523671956b2f6713"
+      },
+      "file_inventory": {
+        "byte_length": 1877,
+        "path": "files.json",
+        "sha256": "5cf8a38a5dae82a4c6748e114b7227bfae4a7deaef24c65a5dffa667b5b1f50e"
+      },
+      "inventory_bytes": 7436,
+      "inventory_files": 12,
+      "source_commit": "a1a8929f04eb05448821a3259d015ad67c2b4494"
+    },
+    {
+      "archive_relative_path": "sdk2-receiver-ownership-v1-control-recomputed-verification-12859565903a4312b860215de252db36",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "9857bfc8367f818c13ec405ceb87b92eae5576e5bb35e155f508666fb844b713",
+        "byte_length": 3442
+      },
+      "ok": true,
+      "exit_code": 0,
+      "input_count": 16,
+      "retained_files": 4,
+      "wall_s": 0.47553500000503846,
+      "invocation": {
+        "byte_length": 27804,
+        "path": "invocation.json",
+        "sha256": "70d0a928f5dc9c96d74a833c7eb3b3449ed5044d9b282c94bff17768a55354b2"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "byte_length": 602,
+        "path": "stdout.log",
+        "sha256": "6a170ec8275f313d67e560d152dbb263115a3eb3c497d03744bdd84ba1235258"
+      },
+      "source_commit": "a1a8929f04eb05448821a3259d015ad67c2b4494"
+    },
+    {
+      "archive_relative_path": "sdk2-receiver-ownership-v1-visits-verification-e5878824ba2f48a5b9b416dd203c3247",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "056c9639bd8d8a0d7753518f8e3b6345fc2fcbf8a6f5c2d866ed27d282973b70",
+        "byte_length": 3777
+      },
+      "ok": true,
+      "exit_code": 0,
+      "input_count": 17,
+      "retained_files": 489,
+      "wall_s": 5.358674699993571,
+      "invocation": {
+        "byte_length": 41279,
+        "path": "invocation.json",
+        "sha256": "8fdc20260746309526a0a96830d5dc5c89117ae80f25289c9601d5aa6813e079"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "byte_length": 263,
+        "path": "stdout.log",
+        "sha256": "ddd1d401177c14264898b9c45358a6f336bd90bbad4e8b486778335d4f49d20b"
+      },
+      "file_inventory": {
+        "byte_length": 83241,
+        "path": "files.json",
+        "sha256": "d2a536ccb2bd1b4dd68792a97a671996107ed7f474328f5a3ac1963bb1c08e39"
+      },
+      "inventory_bytes": 2746238,
+      "inventory_files": 484,
+      "source_commit": "a1a8929f04eb05448821a3259d015ad67c2b4494"
+    },
+    {
+      "archive_relative_path": "sdk2-receiver-ownership-v1-recomputed-verification-4fb6fcbc237f4e1fb20a3802e1dd7246",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "169057bcb6ca5760eb7d99f7fb8f6087575757ee8d6f88f5917040d1f72916ce",
+        "byte_length": 3765
+      },
+      "ok": true,
+      "exit_code": 0,
+      "input_count": 18,
+      "retained_files": 4,
+      "wall_s": 0.6794650000229012,
+      "invocation": {
+        "byte_length": 28446,
+        "path": "invocation.json",
+        "sha256": "002aaeff533143ca17a99fc0f27770838636c88e6f071c04009c29ee2385bb5e"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "byte_length": 40327,
+        "path": "stdout.log",
+        "sha256": "e9bc3e1cd50fb59c160c6acc1ae78179606fce17e1636b19196fd51d8aa868eb"
+      },
+      "source_commit": "a1a8929f04eb05448821a3259d015ad67c2b4494"
+    }
+  ],
+  "status": "cooperative_order_only",
+  "summary": {
+    "checks": {
+      "total": 72,
+      "refusals": 56
+    },
+    "visits": 72,
+    "bodies": {
+      "0": {
+        "entry": {
+          "accepted": [
+            "clean",
+            "pre_copy",
+            "during_copy",
+            "write_begin",
+            "flush_end",
+            "post_return",
+            "short_write",
+            "write_error",
+            "after_decision",
+            "before_advance",
+            "after_entry",
+            "restore_error",
+            "direct_after_entry",
+            "after_sentinel",
+            "owner_busy",
+            "intercept_error"
+          ],
+          "copied": [
+            "clean",
+            "during_copy",
+            "write_begin",
+            "flush_end",
+            "post_return",
+            "short_write",
+            "write_error",
+            "after_decision",
+            "before_advance",
+            "after_entry",
+            "restore_error",
+            "direct_after_entry",
+            "after_sentinel",
+            "owner_busy",
+            "intercept_error"
+          ],
+          "complete": [
+            "clean",
+            "write_begin",
+            "flush_end",
+            "post_return",
+            "after_decision",
+            "before_advance",
+            "after_entry",
+            "direct_after_entry",
+            "after_sentinel",
+            "owner_busy",
+            "intercept_error"
+          ],
+          "returned": [
+            "clean",
+            "write_begin",
+            "flush_end",
+            "post_return",
+            "short_write",
+            "after_decision",
+            "before_advance",
+            "after_entry",
+            "direct_after_entry",
+            "after_sentinel",
+            "owner_busy",
+            "intercept_error"
+          ],
+          "handed": [
+            "clean",
+            "after_decision",
+            "before_advance",
+            "after_entry",
+            "direct_after_entry",
+            "after_sentinel",
+            "owner_busy",
+            "intercept_error"
+          ],
+          "reached": [
+            "clean",
+            "after_entry",
+            "direct_after_entry",
+            "after_sentinel",
+            "owner_busy",
+            "intercept_error"
+          ],
+          "exposed": [
+            "after_entry",
+            "direct_after_entry"
+          ],
+          "changed_on_refusal": [
+            "restore_error"
+          ],
+          "poisoned": [
+            "restore_error"
+          ],
+          "restored": [
+            "during_copy",
+            "write_begin",
+            "flush_end",
+            "post_return",
+            "short_write",
+            "write_error",
+            "after_decision",
+            "before_advance"
+          ],
+          "requested_before": [
+            "after_decision",
+            "before_advance",
+            "after_entry",
+            "direct_after_entry"
+          ],
+          "acknowledged_before": [
+            "after_decision",
+            "before_advance",
+            "after_entry",
+            "direct_after_entry"
+          ],
+          "request_miss": [
+            "after_entry",
+            "direct_after_entry"
+          ],
+          "ack_miss": [
+            "after_entry",
+            "direct_after_entry"
+          ],
+          "delayed": [],
+          "uncertain": [
+            "intercept_error"
+          ],
+          "overlap": [
+            "owner_busy"
+          ],
+          "cases": {
+            "clean": {
+              "accepted": true,
+              "copied": true,
+              "complete": true,
+              "returned": true,
+              "handed": true,
+              "reached": true,
+              "exposed": false,
+              "changed_on_refusal": false,
+              "poisoned": false,
+              "restored": false,
+              "bytes": 397,
+              "reason": null,
+              "requested_before": false,
+              "acknowledged_before": false,
+              "request_miss": false,
+              "ack_miss": false,
+              "delayed": false,
+              "uncertain": false,
+              "overlap": false
+            },
+            "malformed": {
+              "accepted": false,
+              "copied": false,
+              "complete": false,
+              "returned": false,
+              "handed": false,
+              "reached": false,
+              "exposed": false,
+              "changed_on_refusal": false,
+              "poisoned": false,
+              "restored": false,
+              "bytes": 0,
+              "reason": {
+                "detail": "CPU feedback response refused",
+                "kind": "ValueError"
+              },
+              "requested_before": false,
+              "acknowledged_before": false,
+              "request_miss": false,
+              "ack_miss": false,
+              "delayed": false,
+              "uncertain": false,
+              "overlap": false
+            },
+            "stale_reply": {
+              "accepted": false,
+              "copied": false,
+              "complete": false,
+              "returned": false,
+              "handed": false,
+              "reached": false,
+              "exposed": false,
+              "changed_on_refusal": false,
+              "poisoned": false,
+              "restored": false,
+              "bytes": 0,
+              "reason": {
+                "detail": "Invalid active limits",
+                "kind": "ValueError"
+              },
+              "requested_before": false,
+              "acknowledged_before": false,
+              "request_miss": false,
+              "ack_miss": false,
+              "delayed": false,
+              "uncertain": false,
+              "overlap": false
+            },
+            "pre_copy": {
+              "accepted": true,
+              "copied": false,
+              "complete": false,
+              "returned": false,
+              "handed": false,
+              "reached": false,
+              "exposed": false,
+              "changed_on_refusal": false,
+              "poisoned": false,
+              "restored": false,
+              "bytes": 0,
+              "reason": {
+                "detail": "Cancelled CPU copy",
+                "kind": "ValueError"
+              },
+              "requested_before": false,
+              "acknowledged_before": false,
+              "request_miss": false,
+              "ack_miss": false,
+              "delayed": false,
+              "uncertain": false,
+              "overlap": false
+            },
+            "during_copy": {
+              "accepted": true,
+              "copied": true,
+              "complete": false,
+              "returned": false,
+              "handed": false,
+              "reached": false,
+              "exposed": false,
+              "changed_on_refusal": false,
+              "poisoned": false,
+              "restored": true,
+              "bytes": 0,
+              "reason": {
+                "detail": "Cancelled CPU copy",
+                "kind": "ValueError"
+              },
+              "requested_before": false,
+              "acknowledged_before": false,
+              "request_miss": false,
+              "ack_miss": false,
+              "delayed": false,
+              "uncertain": false,
+              "overlap": false
+            },
+            "write_begin": {
+              "accepted": true,
+              "copied": true,
+              "complete": true,
+              "returned": true,
+              "handed": false,
+              "reached": false,
+              "exposed": false,
+              "changed_on_refusal": false,
+              "poisoned": false,
+              "restored": true,
+              "bytes": 397,
+              "reason": {
+                "detail": "cancelled at handoff",
+                "kind": "ValueError"
+              },
+              "requested_before": false,
+              "acknowledged_before": false,
+              "request_miss": false,
+              "ack_miss": false,
+              "delayed": false,
+              "uncertain": false,
+              "overlap": false
+            },
+            "flush_end": {
+              "accepted": true,
+              "copied": true,
+              "complete": true,
+              "returned": true,
+              "handed": false,
+              "reached": false,
+              "exposed": false,
+              "changed_on_refusal": false,
+              "poisoned": false,
+              "restored": true,
+              "bytes": 397,
+              "reason": {
+                "detail": "cancelled at handoff",
+                "kind": "ValueError"
+              },
+              "requested_before": false,
+              "acknowledged_before": false,
+              "request_miss": false,
+              "ack_miss": false,
+              "delayed": false,
+              "uncertain": false,
+              "overlap": false
+            },
+            "post_return": {
+              "accepted": true,
+              "copied": true,
+              "complete": true,
+              "returned": true,
+              "handed": false,
+              "reached": false,
+              "exposed": false,
+              "changed_on_refusal": false,
+              "poisoned": false,
+              "restored": true,
+              "bytes": 397,
+              "reason": {
+                "detail": "cancelled at handoff",
+                "kind": "ValueError"
+              },
+              "requested_before": false,
+              "acknowledged_before": false,
+              "request_miss": false,
+              "ack_miss": false,
+              "delayed": false,
+              "uncertain": false,
+              "overlap": false
+            },
+            "short_write": {
+              "accepted": true,
+              "copied": true,
+              "complete": false,
+              "returned": true,
+              "handed": false,
+              "reached": false,
+              "exposed": false,
+              "changed_on_refusal": false,
+              "poisoned": false,
+              "restored": true,
+              "bytes": 198,
+              "reason": {
+                "detail": "incomplete delivery",
+                "kind": "ValueError"
+              },
+              "requested_before": false,
+              "acknowledged_before": false,
+              "request_miss": false,
+              "ack_miss": false,
+              "delayed": false,
+              "uncertain": false,
+              "overlap": false
+            },
+            "write_error": {
+              "accepted": true,
+              "copied": true,
+              "complete": false,
+              "returned": false,
+              "handed": false,
+              "reached": false,
+              "exposed": false,
+              "changed_on_refusal": false,
+              "poisoned": false,
+              "restored": true,
+              "bytes": 0,
+              "reason": {
+                "detail": "controlled journal error",
+                "kind": "OSError"
+              },
+              "requested_before": false,
+              "acknowledged_before": false,
+              "request_miss": false,
+              "ack_miss": false,
+              "delayed": false,
+              "uncertain": false,
+              "overlap": false
+            },
+            "after_decision": {
+              "accepted": true,
+              "copied": true,
+              "complete": true,
+              "returned": true,
+              "handed": true,
+              "reached": false,
+              "exposed": false,
+              "changed_on_refusal": false,
+              "poisoned": false,
+              "restored": true,
+              "bytes": 397,
+              "reason": {
+                "detail": "cancelled at handoff",
+                "kind": "ValueError"
+              },
+              "requested_before": true,
+              "acknowledged_before": true,
+              "request_miss": false,
+              "ack_miss": false,
+              "delayed": false,
+              "uncertain": false,
+              "overlap": false
+            },
+            "before_advance": {
+              "accepted": true,
+              "copied": true,
+              "complete": true,
+              "returned": true,
+              "handed": true,
+              "reached": false,
+              "exposed": false,
+              "changed_on_refusal": false,
+              "poisoned": false,
+              "restored": true,
+              "bytes": 397,
+              "reason": {
+                "detail": "cancelled at handoff",
+                "kind": "ValueError"
+              },
+              "requested_before": true,
+              "acknowledged_before": true,
+              "request_miss": false,
+              "ack_miss": false,
+              "delayed": false,
+              "uncertain": false,
+              "overlap": false
+            },
+            "after_entry": {
+              "accepted": true,
+              "copied": true,
+              "complete": true,
+              "returned": true,
+              "handed": true,
+              "reached": true,
+              "exposed": true,
+              "changed_on_refusal": false,
+              "poisoned": false,
+              "restored": false,
+              "bytes": 397,
+              "reason": null,
+              "requested_before": true,
+              "acknowledged_before": true,
+              "request_miss": true,
+              "ack_miss": true,
+              "delayed": false,
+              "uncertain": false,
+              "overlap": false
+            },
+            "restore_error": {
+              "accepted": true,
+              "copied": true,
+              "complete": false,
+              "returned": false,
+              "handed": false,
+              "reached": false,
+              "exposed": false,
+              "changed_on_refusal": true,
+              "poisoned": true,
+              "restored": false,
+              "bytes": 0,
+              "reason": {
+                "detail": "Cancelled CPU copy",
+                "kind": "ValueError"
+              },
+              "requested_before": false,
+              "acknowledged_before": false,
+              "request_miss": false,
+              "ack_miss": false,
+              "delayed": false,
+              "uncertain": false,
+              "overlap": false
+            },
+            "direct_after_entry": {
+              "accepted": true,
+              "copied": true,
+              "complete": true,
+              "returned": true,
+              "handed": true,
+              "reached": true,
+              "exposed": true,
+              "changed_on_refusal": false,
+              "poisoned": false,
+              "restored": false,
+              "bytes": 397,
+              "reason": null,
+              "requested_before": true,
+              "acknowledged_before": true,
+              "request_miss": true,
+              "ack_miss": true,
+              "delayed": false,
+              "uncertain": false,
+              "overlap": false
+            },
+            "after_sentinel": {
+              "accepted": true,
+              "copied": true,
+              "complete": true,
+              "returned": true,
+              "handed": true,
+              "reached": true,
+              "exposed": false,
+              "changed_on_refusal": false,
+              "poisoned": false,
+              "restored": false,
+              "bytes": 394,
+              "reason": null,
+              "requested_before": false,
+              "acknowledged_before": false,
+              "request_miss": false,
+              "ack_miss": false,
+              "delayed": false,
+              "uncertain": false,
+              "overlap": false
+            },
+            "owner_busy": {
+              "accepted": true,
+              "copied": true,
+              "complete": true,
+              "returned": true,
+              "handed": true,
+              "reached": true,
+              "exposed": false,
+              "changed_on_refusal": false,
+              "poisoned": false,
+              "restored": false,
+              "bytes": 397,
+              "reason": null,
+              "requested_before": false,
+              "acknowledged_before": false,
+              "request_miss": false,
+              "ack_miss": false,
+              "delayed": false,
+              "uncertain": false,
+              "overlap": true
+            },
+            "intercept_error": {
+              "accepted": true,
+              "copied": true,
+              "complete": true,
+              "returned": true,
+              "handed": true,
+              "reached": true,
+              "exposed": false,
+              "changed_on_refusal": false,
+              "poisoned": false,
+              "restored": false,
+              "bytes": 394,
+              "reason": null,
+              "requested_before": false,
+              "acknowledged_before": false,
+              "request_miss": false,
+              "ack_miss": false,
+              "delayed": false,
+              "uncertain": true,
+              "overlap": false
+            }
+          }
+        },
+        "held": {
+          "accepted": [
+            "clean",
+            "pre_copy",
+            "during_copy",
+            "write_begin",
+            "flush_end",
+            "post_return",
+            "short_write",
+            "write_error",
+            "after_decision",
+            "before_advance",
+            "after_entry",
+            "restore_error",
+            "direct_after_entry",
+            "after_sentinel",
+            "owner_busy",
+            "intercept_error"
+          ],
+          "copied": [
+            "clean",
+            "during_copy",
+            "write_begin",
+            "flush_end",
+            "post_return",
+            "short_write",
+            "write_error",
+            "after_decision",
+            "before_advance",
+            "after_entry",
+            "restore_error",
+            "direct_after_entry",
+            "after_sentinel",
+            "owner_busy",
+            "intercept_error"
+          ],
+          "complete": [
+            "clean",
+            "write_begin",
+            "flush_end",
+            "post_return",
+            "after_decision",
+            "before_advance",
+            "after_entry",
+            "direct_after_entry",
+            "after_sentinel",
+            "owner_busy",
+            "intercept_error"
+          ],
+          "returned": [
+            "clean",
+            "write_begin",
+            "flush_end",
+            "post_return",
+            "short_write",
+            "after_decision",
+            "before_advance",
+            "after_entry",
+            "direct_after_entry",
+            "after_sentinel",
+            "owner_busy",
+            "intercept_error"
+          ],
+          "handed": [
+            "clean",
+            "after_decision",
+            "before_advance",
+            "after_entry",
+            "direct_after_entry",
+            "after_sentinel",
+            "owner_busy",
+            "intercept_error"
+          ],
+          "reached": [
+            "clean",
+            "after_entry",
+            "direct_after_entry",
+            "after_sentinel",
+            "intercept_error"
+          ],
+          "exposed": [
+            "direct_after_entry"
+          ],
+          "changed_on_refusal": [
+            "restore_error"
+          ],
+          "poisoned": [
+            "restore_error"
+          ],
+          "restored": [
+            "during_copy",
+            "write_begin",
+            "flush_end",
+            "post_return",
+            "short_write",
+            "write_error",
+            "after_decision",
+            "before_advance",
+            "owner_busy"
+          ],
+          "requested_before": [
+            "after_decision",
+            "before_advance",
+            "after_entry",
+            "direct_after_entry"
+          ],
+          "acknowledged_before": [
+            "after_decision",
+            "before_advance",
+            "direct_after_entry"
+          ],
+          "request_miss": [
+            "after_entry",
+            "direct_after_entry"
+          ],
+          "ack_miss": [
+            "direct_after_entry"
+          ],
+          "delayed": [
+            "after_entry",
+            "after_sentinel"
+          ],
+          "uncertain": [
+            "intercept_error"
+          ],
+          "overlap": [],
+          "cases": {
+            "clean": {
+              "accepted": true,
+              "copied": true,
+              "complete": true,
+              "returned": true,
+              "handed": true,
+              "reached": true,
+              "exposed": false,
+              "changed_on_refusal": false,
+              "poisoned": false,
+              "restored": false,
+              "bytes": 397,
+              "reason": null,
+              "requested_before": false,
+              "acknowledged_before": false,
+              "request_miss": false,
+              "ack_miss": false,
+              "delayed": false,
+              "uncertain": false,
+              "overlap": false
+            },
+            "malformed": {
+              "accepted": false,
+              "copied": false,
+              "complete": false,
+              "returned": false,
+              "handed": false,
+              "reached": false,
+              "exposed": false,
+              "changed_on_refusal": false,
+              "poisoned": false,
+              "restored": false,
+              "bytes": 0,
+              "reason": {
+                "detail": "CPU feedback response refused",
+                "kind": "ValueError"
+              },
+              "requested_before": false,
+              "acknowledged_before": false,
+              "request_miss": false,
+              "ack_miss": false,
+              "delayed": false,
+              "uncertain": false,
+              "overlap": false
+            },
+            "stale_reply": {
+              "accepted": false,
+              "copied": false,
+              "complete": false,
+              "returned": false,
+              "handed": false,
+              "reached": false,
+              "exposed": false,
+              "changed_on_refusal": false,
+              "poisoned": false,
+              "restored": false,
+              "bytes": 0,
+              "reason": {
+                "detail": "Invalid active limits",
+                "kind": "ValueError"
+              },
+              "requested_before": false,
+              "acknowledged_before": false,
+              "request_miss": false,
+              "ack_miss": false,
+              "delayed": false,
+              "uncertain": false,
+              "overlap": false
+            },
+            "pre_copy": {
+              "accepted": true,
+              "copied": false,
+              "complete": false,
+              "returned": false,
+              "handed": false,
+              "reached": false,
+              "exposed": false,
+              "changed_on_refusal": false,
+              "poisoned": false,
+              "restored": false,
+              "bytes": 0,
+              "reason": {
+                "detail": "Cancelled CPU copy",
+                "kind": "ValueError"
+              },
+              "requested_before": false,
+              "acknowledged_before": false,
+              "request_miss": false,
+              "ack_miss": false,
+              "delayed": false,
+              "uncertain": false,
+              "overlap": false
+            },
+            "during_copy": {
+              "accepted": true,
+              "copied": true,
+              "complete": false,
+              "returned": false,
+              "handed": false,
+              "reached": false,
+              "exposed": false,
+              "changed_on_refusal": false,
+              "poisoned": false,
+              "restored": true,
+              "bytes": 0,
+              "reason": {
+                "detail": "Cancelled CPU copy",
+                "kind": "ValueError"
+              },
+              "requested_before": false,
+              "acknowledged_before": false,
+              "request_miss": false,
+              "ack_miss": false,
+              "delayed": false,
+              "uncertain": false,
+              "overlap": false
+            },
+            "write_begin": {
+              "accepted": true,
+              "copied": true,
+              "complete": true,
+              "returned": true,
+              "handed": false,
+              "reached": false,
+              "exposed": false,
+              "changed_on_refusal": false,
+              "poisoned": false,
+              "restored": true,
+              "bytes": 397,
+              "reason": {
+                "detail": "cancelled at handoff",
+                "kind": "ValueError"
+              },
+              "requested_before": false,
+              "acknowledged_before": false,
+              "request_miss": false,
+              "ack_miss": false,
+              "delayed": false,
+              "uncertain": false,
+              "overlap": false
+            },
+            "flush_end": {
+              "accepted": true,
+              "copied": true,
+              "complete": true,
+              "returned": true,
+              "handed": false,
+              "reached": false,
+              "exposed": false,
+              "changed_on_refusal": false,
+              "poisoned": false,
+              "restored": true,
+              "bytes": 394,
+              "reason": {
+                "detail": "cancelled at handoff",
+                "kind": "ValueError"
+              },
+              "requested_before": false,
+              "acknowledged_before": false,
+              "request_miss": false,
+              "ack_miss": false,
+              "delayed": false,
+              "uncertain": false,
+              "overlap": false
+            },
+            "post_return": {
+              "accepted": true,
+              "copied": true,
+              "complete": true,
+              "returned": true,
+              "handed": false,
+              "reached": false,
+              "exposed": false,
+              "changed_on_refusal": false,
+              "poisoned": false,
+              "restored": true,
+              "bytes": 397,
+              "reason": {
+                "detail": "cancelled at handoff",
+                "kind": "ValueError"
+              },
+              "requested_before": false,
+              "acknowledged_before": false,
+              "request_miss": false,
+              "ack_miss": false,
+              "delayed": false,
+              "uncertain": false,
+              "overlap": false
+            },
+            "short_write": {
+              "accepted": true,
+              "copied": true,
+              "complete": false,
+              "returned": true,
+              "handed": false,
+              "reached": false,
+              "exposed": false,
+              "changed_on_refusal": false,
+              "poisoned": false,
+              "restored": true,
+              "bytes": 197,
+              "reason": {
+                "detail": "incomplete delivery",
+                "kind": "ValueError"
+              },
+              "requested_before": false,
+              "acknowledged_before": false,
+              "request_miss": false,
+              "ack_miss": false,
+              "delayed": false,
+              "uncertain": false,
+              "overlap": false
+            },
+            "write_error": {
+              "accepted": true,
+              "copied": true,
+              "complete": false,
+              "returned": false,
+              "handed": false,
+              "reached": false,
+              "exposed": false,
+              "changed_on_refusal": false,
+              "poisoned": false,
+              "restored": true,
+              "bytes": 0,
+              "reason": {
+                "detail": "controlled journal error",
+                "kind": "OSError"
+              },
+              "requested_before": false,
+              "acknowledged_before": false,
+              "request_miss": false,
+              "ack_miss": false,
+              "delayed": false,
+              "uncertain": false,
+              "overlap": false
+            },
+            "after_decision": {
+              "accepted": true,
+              "copied": true,
+              "complete": true,
+              "returned": true,
+              "handed": true,
+              "reached": false,
+              "exposed": false,
+              "changed_on_refusal": false,
+              "poisoned": false,
+              "restored": true,
+              "bytes": 397,
+              "reason": {
+                "detail": "cancelled at handoff",
+                "kind": "ValueError"
+              },
+              "requested_before": true,
+              "acknowledged_before": true,
+              "request_miss": false,
+              "ack_miss": false,
+              "delayed": false,
+              "uncertain": false,
+              "overlap": false
+            },
+            "before_advance": {
+              "accepted": true,
+              "copied": true,
+              "complete": true,
+              "returned": true,
+              "handed": true,
+              "reached": false,
+              "exposed": false,
+              "changed_on_refusal": false,
+              "poisoned": false,
+              "restored": true,
+              "bytes": 397,
+              "reason": {
+                "detail": "cancelled at handoff",
+                "kind": "ValueError"
+              },
+              "requested_before": true,
+              "acknowledged_before": true,
+              "request_miss": false,
+              "ack_miss": false,
+              "delayed": false,
+              "uncertain": false,
+              "overlap": false
+            },
+            "after_entry": {
+              "accepted": true,
+              "copied": true,
+              "complete": true,
+              "returned": true,
+              "handed": true,
+              "reached": true,
+              "exposed": false,
+              "changed_on_refusal": false,
+              "poisoned": false,
+              "restored": false,
+              "bytes": 397,
+              "reason": null,
+              "requested_before": true,
+              "acknowledged_before": false,
+              "request_miss": true,
+              "ack_miss": false,
+              "delayed": true,
+              "uncertain": false,
+              "overlap": false
+            },
+            "restore_error": {
+              "accepted": true,
+              "copied": true,
+              "complete": false,
+              "returned": false,
+              "handed": false,
+              "reached": false,
+              "exposed": false,
+              "changed_on_refusal": true,
+              "poisoned": true,
+              "restored": false,
+              "bytes": 0,
+              "reason": {
+                "detail": "Cancelled CPU copy",
+                "kind": "ValueError"
+              },
+              "requested_before": false,
+              "acknowledged_before": false,
+              "request_miss": false,
+              "ack_miss": false,
+              "delayed": false,
+              "uncertain": false,
+              "overlap": false
+            },
+            "direct_after_entry": {
+              "accepted": true,
+              "copied": true,
+              "complete": true,
+              "returned": true,
+              "handed": true,
+              "reached": true,
+              "exposed": true,
+              "changed_on_refusal": false,
+              "poisoned": false,
+              "restored": false,
+              "bytes": 397,
+              "reason": null,
+              "requested_before": true,
+              "acknowledged_before": true,
+              "request_miss": true,
+              "ack_miss": true,
+              "delayed": false,
+              "uncertain": false,
+              "overlap": false
+            },
+            "after_sentinel": {
+              "accepted": true,
+              "copied": true,
+              "complete": true,
+              "returned": true,
+              "handed": true,
+              "reached": true,
+              "exposed": false,
+              "changed_on_refusal": false,
+              "poisoned": false,
+              "restored": false,
+              "bytes": 397,
+              "reason": null,
+              "requested_before": false,
+              "acknowledged_before": false,
+              "request_miss": false,
+              "ack_miss": false,
+              "delayed": true,
+              "uncertain": false,
+              "overlap": false
+            },
+            "owner_busy": {
+              "accepted": true,
+              "copied": true,
+              "complete": true,
+              "returned": true,
+              "handed": true,
+              "reached": false,
+              "exposed": false,
+              "changed_on_refusal": false,
+              "poisoned": false,
+              "restored": true,
+              "bytes": 397,
+              "reason": {
+                "detail": "integration busy",
+                "kind": "ValueError"
+              },
+              "requested_before": false,
+              "acknowledged_before": false,
+              "request_miss": false,
+              "ack_miss": false,
+              "delayed": false,
+              "uncertain": false,
+              "overlap": false
+            },
+            "intercept_error": {
+              "accepted": true,
+              "copied": true,
+              "complete": true,
+              "returned": true,
+              "handed": true,
+              "reached": true,
+              "exposed": false,
+              "changed_on_refusal": false,
+              "poisoned": false,
+              "restored": false,
+              "bytes": 397,
+              "reason": null,
+              "requested_before": false,
+              "acknowledged_before": false,
+              "request_miss": false,
+              "ack_miss": false,
+              "delayed": false,
+              "uncertain": true,
+              "overlap": false
+            }
+          }
+        },
+        "baseline": {
+          "schedules": 4,
+          "requests_before_or_withheld": [
+            "after_decision",
+            "before_advance",
+            "after_entry"
+          ],
+          "acknowledged_before_or_withheld": [
+            "after_decision",
+            "before_advance",
+            "after_entry"
+          ],
+          "late_requests": [
+            "after_entry"
+          ],
+          "late_acknowledgements": [
+            "after_entry"
+          ],
+          "deferred": [],
+          "bypass": true,
+          "simultaneous": 1,
+          "unknown_retired": true
+        },
+        "exclusive": {
+          "schedules": 4,
+          "requests_before_or_withheld": [
+            "after_decision",
+            "before_advance",
+            "after_entry"
+          ],
+          "acknowledged_before_or_withheld": [
+            "after_decision",
+            "before_advance"
+          ],
+          "late_requests": [
+            "after_entry"
+          ],
+          "late_acknowledgements": [],
+          "deferred": [
+            "after_entry",
+            "after_sentinel"
+          ],
+          "bypass": true,
+          "simultaneous": 0,
+          "unknown_retired": true
+        },
+        "same_handoffs": true,
+        "repairs": true,
+        "issued": true,
+        "acknowledgement_order": true,
+        "request_order": false,
+        "direct_bypass": true
+      },
+      "2": {
+        "entry": {
+          "accepted": [
+            "clean",
+            "pre_copy",
+            "during_copy",
+            "write_begin",
+            "flush_end",
+            "post_return",
+            "short_write",
+            "write_error",
+            "after_decision",
+            "before_advance",
+            "after_entry",
+            "restore_error",
+            "direct_after_entry",
+            "after_sentinel",
+            "owner_busy",
+            "intercept_error"
+          ],
+          "copied": [
+            "clean",
+            "during_copy",
+            "write_begin",
+            "flush_end",
+            "post_return",
+            "short_write",
+            "write_error",
+            "after_decision",
+            "before_advance",
+            "after_entry",
+            "restore_error",
+            "direct_after_entry",
+            "after_sentinel",
+            "owner_busy",
+            "intercept_error"
+          ],
+          "complete": [
+            "clean",
+            "write_begin",
+            "flush_end",
+            "post_return",
+            "after_decision",
+            "before_advance",
+            "after_entry",
+            "direct_after_entry",
+            "after_sentinel",
+            "owner_busy",
+            "intercept_error"
+          ],
+          "returned": [
+            "clean",
+            "write_begin",
+            "flush_end",
+            "post_return",
+            "short_write",
+            "after_decision",
+            "before_advance",
+            "after_entry",
+            "direct_after_entry",
+            "after_sentinel",
+            "owner_busy",
+            "intercept_error"
+          ],
+          "handed": [
+            "clean",
+            "after_decision",
+            "before_advance",
+            "after_entry",
+            "direct_after_entry",
+            "after_sentinel",
+            "owner_busy",
+            "intercept_error"
+          ],
+          "reached": [
+            "clean",
+            "after_entry",
+            "direct_after_entry",
+            "after_sentinel",
+            "owner_busy",
+            "intercept_error"
+          ],
+          "exposed": [
+            "after_entry",
+            "direct_after_entry"
+          ],
+          "changed_on_refusal": [
+            "restore_error"
+          ],
+          "poisoned": [
+            "restore_error"
+          ],
+          "restored": [
+            "during_copy",
+            "write_begin",
+            "flush_end",
+            "post_return",
+            "short_write",
+            "write_error",
+            "after_decision",
+            "before_advance"
+          ],
+          "requested_before": [
+            "after_decision",
+            "before_advance",
+            "after_entry",
+            "direct_after_entry"
+          ],
+          "acknowledged_before": [
+            "after_decision",
+            "before_advance",
+            "after_entry",
+            "direct_after_entry"
+          ],
+          "request_miss": [
+            "after_entry",
+            "direct_after_entry"
+          ],
+          "ack_miss": [
+            "after_entry",
+            "direct_after_entry"
+          ],
+          "delayed": [],
+          "uncertain": [
+            "intercept_error"
+          ],
+          "overlap": [
+            "owner_busy"
+          ],
+          "cases": {
+            "clean": {
+              "accepted": true,
+              "copied": true,
+              "complete": true,
+              "returned": true,
+              "handed": true,
+              "reached": true,
+              "exposed": false,
+              "changed_on_refusal": false,
+              "poisoned": false,
+              "restored": false,
+              "bytes": 397,
+              "reason": null,
+              "requested_before": false,
+              "acknowledged_before": false,
+              "request_miss": false,
+              "ack_miss": false,
+              "delayed": false,
+              "uncertain": false,
+              "overlap": false
+            },
+            "malformed": {
+              "accepted": false,
+              "copied": false,
+              "complete": false,
+              "returned": false,
+              "handed": false,
+              "reached": false,
+              "exposed": false,
+              "changed_on_refusal": false,
+              "poisoned": false,
+              "restored": false,
+              "bytes": 0,
+              "reason": {
+                "detail": "CPU feedback response refused",
+                "kind": "ValueError"
+              },
+              "requested_before": false,
+              "acknowledged_before": false,
+              "request_miss": false,
+              "ack_miss": false,
+              "delayed": false,
+              "uncertain": false,
+              "overlap": false
+            },
+            "stale_reply": {
+              "accepted": false,
+              "copied": false,
+              "complete": false,
+              "returned": false,
+              "handed": false,
+              "reached": false,
+              "exposed": false,
+              "changed_on_refusal": false,
+              "poisoned": false,
+              "restored": false,
+              "bytes": 0,
+              "reason": {
+                "detail": "Invalid active limits",
+                "kind": "ValueError"
+              },
+              "requested_before": false,
+              "acknowledged_before": false,
+              "request_miss": false,
+              "ack_miss": false,
+              "delayed": false,
+              "uncertain": false,
+              "overlap": false
+            },
+            "pre_copy": {
+              "accepted": true,
+              "copied": false,
+              "complete": false,
+              "returned": false,
+              "handed": false,
+              "reached": false,
+              "exposed": false,
+              "changed_on_refusal": false,
+              "poisoned": false,
+              "restored": false,
+              "bytes": 0,
+              "reason": {
+                "detail": "Cancelled CPU copy",
+                "kind": "ValueError"
+              },
+              "requested_before": false,
+              "acknowledged_before": false,
+              "request_miss": false,
+              "ack_miss": false,
+              "delayed": false,
+              "uncertain": false,
+              "overlap": false
+            },
+            "during_copy": {
+              "accepted": true,
+              "copied": true,
+              "complete": false,
+              "returned": false,
+              "handed": false,
+              "reached": false,
+              "exposed": false,
+              "changed_on_refusal": false,
+              "poisoned": false,
+              "restored": true,
+              "bytes": 0,
+              "reason": {
+                "detail": "Cancelled CPU copy",
+                "kind": "ValueError"
+              },
+              "requested_before": false,
+              "acknowledged_before": false,
+              "request_miss": false,
+              "ack_miss": false,
+              "delayed": false,
+              "uncertain": false,
+              "overlap": false
+            },
+            "write_begin": {
+              "accepted": true,
+              "copied": true,
+              "complete": true,
+              "returned": true,
+              "handed": false,
+              "reached": false,
+              "exposed": false,
+              "changed_on_refusal": false,
+              "poisoned": false,
+              "restored": true,
+              "bytes": 397,
+              "reason": {
+                "detail": "cancelled at handoff",
+                "kind": "ValueError"
+              },
+              "requested_before": false,
+              "acknowledged_before": false,
+              "request_miss": false,
+              "ack_miss": false,
+              "delayed": false,
+              "uncertain": false,
+              "overlap": false
+            },
+            "flush_end": {
+              "accepted": true,
+              "copied": true,
+              "complete": true,
+              "returned": true,
+              "handed": false,
+              "reached": false,
+              "exposed": false,
+              "changed_on_refusal": false,
+              "poisoned": false,
+              "restored": true,
+              "bytes": 397,
+              "reason": {
+                "detail": "cancelled at handoff",
+                "kind": "ValueError"
+              },
+              "requested_before": false,
+              "acknowledged_before": false,
+              "request_miss": false,
+              "ack_miss": false,
+              "delayed": false,
+              "uncertain": false,
+              "overlap": false
+            },
+            "post_return": {
+              "accepted": true,
+              "copied": true,
+              "complete": true,
+              "returned": true,
+              "handed": false,
+              "reached": false,
+              "exposed": false,
+              "changed_on_refusal": false,
+              "poisoned": false,
+              "restored": true,
+              "bytes": 397,
+              "reason": {
+                "detail": "cancelled at handoff",
+                "kind": "ValueError"
+              },
+              "requested_before": false,
+              "acknowledged_before": false,
+              "request_miss": false,
+              "ack_miss": false,
+              "delayed": false,
+              "uncertain": false,
+              "overlap": false
+            },
+            "short_write": {
+              "accepted": true,
+              "copied": true,
+              "complete": false,
+              "returned": true,
+              "handed": false,
+              "reached": false,
+              "exposed": false,
+              "changed_on_refusal": false,
+              "poisoned": false,
+              "restored": true,
+              "bytes": 198,
+              "reason": {
+                "detail": "incomplete delivery",
+                "kind": "ValueError"
+              },
+              "requested_before": false,
+              "acknowledged_before": false,
+              "request_miss": false,
+              "ack_miss": false,
+              "delayed": false,
+              "uncertain": false,
+              "overlap": false
+            },
+            "write_error": {
+              "accepted": true,
+              "copied": true,
+              "complete": false,
+              "returned": false,
+              "handed": false,
+              "reached": false,
+              "exposed": false,
+              "changed_on_refusal": false,
+              "poisoned": false,
+              "restored": true,
+              "bytes": 0,
+              "reason": {
+                "detail": "controlled journal error",
+                "kind": "OSError"
+              },
+              "requested_before": false,
+              "acknowledged_before": false,
+              "request_miss": false,
+              "ack_miss": false,
+              "delayed": false,
+              "uncertain": false,
+              "overlap": false
+            },
+            "after_decision": {
+              "accepted": true,
+              "copied": true,
+              "complete": true,
+              "returned": true,
+              "handed": true,
+              "reached": false,
+              "exposed": false,
+              "changed_on_refusal": false,
+              "poisoned": false,
+              "restored": true,
+              "bytes": 397,
+              "reason": {
+                "detail": "cancelled at handoff",
+                "kind": "ValueError"
+              },
+              "requested_before": true,
+              "acknowledged_before": true,
+              "request_miss": false,
+              "ack_miss": false,
+              "delayed": false,
+              "uncertain": false,
+              "overlap": false
+            },
+            "before_advance": {
+              "accepted": true,
+              "copied": true,
+              "complete": true,
+              "returned": true,
+              "handed": true,
+              "reached": false,
+              "exposed": false,
+              "changed_on_refusal": false,
+              "poisoned": false,
+              "restored": true,
+              "bytes": 397,
+              "reason": {
+                "detail": "cancelled at handoff",
+                "kind": "ValueError"
+              },
+              "requested_before": true,
+              "acknowledged_before": true,
+              "request_miss": false,
+              "ack_miss": false,
+              "delayed": false,
+              "uncertain": false,
+              "overlap": false
+            },
+            "after_entry": {
+              "accepted": true,
+              "copied": true,
+              "complete": true,
+              "returned": true,
+              "handed": true,
+              "reached": true,
+              "exposed": true,
+              "changed_on_refusal": false,
+              "poisoned": false,
+              "restored": false,
+              "bytes": 397,
+              "reason": null,
+              "requested_before": true,
+              "acknowledged_before": true,
+              "request_miss": true,
+              "ack_miss": true,
+              "delayed": false,
+              "uncertain": false,
+              "overlap": false
+            },
+            "restore_error": {
+              "accepted": true,
+              "copied": true,
+              "complete": false,
+              "returned": false,
+              "handed": false,
+              "reached": false,
+              "exposed": false,
+              "changed_on_refusal": true,
+              "poisoned": true,
+              "restored": false,
+              "bytes": 0,
+              "reason": {
+                "detail": "Cancelled CPU copy",
+                "kind": "ValueError"
+              },
+              "requested_before": false,
+              "acknowledged_before": false,
+              "request_miss": false,
+              "ack_miss": false,
+              "delayed": false,
+              "uncertain": false,
+              "overlap": false
+            },
+            "direct_after_entry": {
+              "accepted": true,
+              "copied": true,
+              "complete": true,
+              "returned": true,
+              "handed": true,
+              "reached": true,
+              "exposed": true,
+              "changed_on_refusal": false,
+              "poisoned": false,
+              "restored": false,
+              "bytes": 397,
+              "reason": null,
+              "requested_before": true,
+              "acknowledged_before": true,
+              "request_miss": true,
+              "ack_miss": true,
+              "delayed": false,
+              "uncertain": false,
+              "overlap": false
+            },
+            "after_sentinel": {
+              "accepted": true,
+              "copied": true,
+              "complete": true,
+              "returned": true,
+              "handed": true,
+              "reached": true,
+              "exposed": false,
+              "changed_on_refusal": false,
+              "poisoned": false,
+              "restored": false,
+              "bytes": 397,
+              "reason": null,
+              "requested_before": false,
+              "acknowledged_before": false,
+              "request_miss": false,
+              "ack_miss": false,
+              "delayed": false,
+              "uncertain": false,
+              "overlap": false
+            },
+            "owner_busy": {
+              "accepted": true,
+              "copied": true,
+              "complete": true,
+              "returned": true,
+              "handed": true,
+              "reached": true,
+              "exposed": false,
+              "changed_on_refusal": false,
+              "poisoned": false,
+              "restored": false,
+              "bytes": 397,
+              "reason": null,
+              "requested_before": false,
+              "acknowledged_before": false,
+              "request_miss": false,
+              "ack_miss": false,
+              "delayed": false,
+              "uncertain": false,
+              "overlap": true
+            },
+            "intercept_error": {
+              "accepted": true,
+              "copied": true,
+              "complete": true,
+              "returned": true,
+              "handed": true,
+              "reached": true,
+              "exposed": false,
+              "changed_on_refusal": false,
+              "poisoned": false,
+              "restored": false,
+              "bytes": 397,
+              "reason": null,
+              "requested_before": false,
+              "acknowledged_before": false,
+              "request_miss": false,
+              "ack_miss": false,
+              "delayed": false,
+              "uncertain": true,
+              "overlap": false
+            }
+          }
+        },
+        "held": {
+          "accepted": [
+            "clean",
+            "pre_copy",
+            "during_copy",
+            "write_begin",
+            "flush_end",
+            "post_return",
+            "short_write",
+            "write_error",
+            "after_decision",
+            "before_advance",
+            "after_entry",
+            "restore_error",
+            "direct_after_entry",
+            "after_sentinel",
+            "owner_busy",
+            "intercept_error"
+          ],
+          "copied": [
+            "clean",
+            "during_copy",
+            "write_begin",
+            "flush_end",
+            "post_return",
+            "short_write",
+            "write_error",
+            "after_decision",
+            "before_advance",
+            "after_entry",
+            "restore_error",
+            "direct_after_entry",
+            "after_sentinel",
+            "owner_busy",
+            "intercept_error"
+          ],
+          "complete": [
+            "clean",
+            "write_begin",
+            "flush_end",
+            "post_return",
+            "after_decision",
+            "before_advance",
+            "after_entry",
+            "direct_after_entry",
+            "after_sentinel",
+            "owner_busy",
+            "intercept_error"
+          ],
+          "returned": [
+            "clean",
+            "write_begin",
+            "flush_end",
+            "post_return",
+            "short_write",
+            "after_decision",
+            "before_advance",
+            "after_entry",
+            "direct_after_entry",
+            "after_sentinel",
+            "owner_busy",
+            "intercept_error"
+          ],
+          "handed": [
+            "clean",
+            "after_decision",
+            "before_advance",
+            "after_entry",
+            "direct_after_entry",
+            "after_sentinel",
+            "owner_busy",
+            "intercept_error"
+          ],
+          "reached": [
+            "clean",
+            "after_entry",
+            "direct_after_entry",
+            "after_sentinel",
+            "intercept_error"
+          ],
+          "exposed": [
+            "direct_after_entry"
+          ],
+          "changed_on_refusal": [
+            "restore_error"
+          ],
+          "poisoned": [
+            "restore_error"
+          ],
+          "restored": [
+            "during_copy",
+            "write_begin",
+            "flush_end",
+            "post_return",
+            "short_write",
+            "write_error",
+            "after_decision",
+            "before_advance",
+            "owner_busy"
+          ],
+          "requested_before": [
+            "after_decision",
+            "before_advance",
+            "after_entry",
+            "direct_after_entry"
+          ],
+          "acknowledged_before": [
+            "after_decision",
+            "before_advance",
+            "direct_after_entry"
+          ],
+          "request_miss": [
+            "after_entry",
+            "direct_after_entry"
+          ],
+          "ack_miss": [
+            "direct_after_entry"
+          ],
+          "delayed": [
+            "after_entry",
+            "after_sentinel"
+          ],
+          "uncertain": [
+            "intercept_error"
+          ],
+          "overlap": [],
+          "cases": {
+            "clean": {
+              "accepted": true,
+              "copied": true,
+              "complete": true,
+              "returned": true,
+              "handed": true,
+              "reached": true,
+              "exposed": false,
+              "changed_on_refusal": false,
+              "poisoned": false,
+              "restored": false,
+              "bytes": 397,
+              "reason": null,
+              "requested_before": false,
+              "acknowledged_before": false,
+              "request_miss": false,
+              "ack_miss": false,
+              "delayed": false,
+              "uncertain": false,
+              "overlap": false
+            },
+            "malformed": {
+              "accepted": false,
+              "copied": false,
+              "complete": false,
+              "returned": false,
+              "handed": false,
+              "reached": false,
+              "exposed": false,
+              "changed_on_refusal": false,
+              "poisoned": false,
+              "restored": false,
+              "bytes": 0,
+              "reason": {
+                "detail": "CPU feedback response refused",
+                "kind": "ValueError"
+              },
+              "requested_before": false,
+              "acknowledged_before": false,
+              "request_miss": false,
+              "ack_miss": false,
+              "delayed": false,
+              "uncertain": false,
+              "overlap": false
+            },
+            "stale_reply": {
+              "accepted": false,
+              "copied": false,
+              "complete": false,
+              "returned": false,
+              "handed": false,
+              "reached": false,
+              "exposed": false,
+              "changed_on_refusal": false,
+              "poisoned": false,
+              "restored": false,
+              "bytes": 0,
+              "reason": {
+                "detail": "Invalid active limits",
+                "kind": "ValueError"
+              },
+              "requested_before": false,
+              "acknowledged_before": false,
+              "request_miss": false,
+              "ack_miss": false,
+              "delayed": false,
+              "uncertain": false,
+              "overlap": false
+            },
+            "pre_copy": {
+              "accepted": true,
+              "copied": false,
+              "complete": false,
+              "returned": false,
+              "handed": false,
+              "reached": false,
+              "exposed": false,
+              "changed_on_refusal": false,
+              "poisoned": false,
+              "restored": false,
+              "bytes": 0,
+              "reason": {
+                "detail": "Cancelled CPU copy",
+                "kind": "ValueError"
+              },
+              "requested_before": false,
+              "acknowledged_before": false,
+              "request_miss": false,
+              "ack_miss": false,
+              "delayed": false,
+              "uncertain": false,
+              "overlap": false
+            },
+            "during_copy": {
+              "accepted": true,
+              "copied": true,
+              "complete": false,
+              "returned": false,
+              "handed": false,
+              "reached": false,
+              "exposed": false,
+              "changed_on_refusal": false,
+              "poisoned": false,
+              "restored": true,
+              "bytes": 0,
+              "reason": {
+                "detail": "Cancelled CPU copy",
+                "kind": "ValueError"
+              },
+              "requested_before": false,
+              "acknowledged_before": false,
+              "request_miss": false,
+              "ack_miss": false,
+              "delayed": false,
+              "uncertain": false,
+              "overlap": false
+            },
+            "write_begin": {
+              "accepted": true,
+              "copied": true,
+              "complete": true,
+              "returned": true,
+              "handed": false,
+              "reached": false,
+              "exposed": false,
+              "changed_on_refusal": false,
+              "poisoned": false,
+              "restored": true,
+              "bytes": 397,
+              "reason": {
+                "detail": "cancelled at handoff",
+                "kind": "ValueError"
+              },
+              "requested_before": false,
+              "acknowledged_before": false,
+              "request_miss": false,
+              "ack_miss": false,
+              "delayed": false,
+              "uncertain": false,
+              "overlap": false
+            },
+            "flush_end": {
+              "accepted": true,
+              "copied": true,
+              "complete": true,
+              "returned": true,
+              "handed": false,
+              "reached": false,
+              "exposed": false,
+              "changed_on_refusal": false,
+              "poisoned": false,
+              "restored": true,
+              "bytes": 397,
+              "reason": {
+                "detail": "cancelled at handoff",
+                "kind": "ValueError"
+              },
+              "requested_before": false,
+              "acknowledged_before": false,
+              "request_miss": false,
+              "ack_miss": false,
+              "delayed": false,
+              "uncertain": false,
+              "overlap": false
+            },
+            "post_return": {
+              "accepted": true,
+              "copied": true,
+              "complete": true,
+              "returned": true,
+              "handed": false,
+              "reached": false,
+              "exposed": false,
+              "changed_on_refusal": false,
+              "poisoned": false,
+              "restored": true,
+              "bytes": 397,
+              "reason": {
+                "detail": "cancelled at handoff",
+                "kind": "ValueError"
+              },
+              "requested_before": false,
+              "acknowledged_before": false,
+              "request_miss": false,
+              "ack_miss": false,
+              "delayed": false,
+              "uncertain": false,
+              "overlap": false
+            },
+            "short_write": {
+              "accepted": true,
+              "copied": true,
+              "complete": false,
+              "returned": true,
+              "handed": false,
+              "reached": false,
+              "exposed": false,
+              "changed_on_refusal": false,
+              "poisoned": false,
+              "restored": true,
+              "bytes": 198,
+              "reason": {
+                "detail": "incomplete delivery",
+                "kind": "ValueError"
+              },
+              "requested_before": false,
+              "acknowledged_before": false,
+              "request_miss": false,
+              "ack_miss": false,
+              "delayed": false,
+              "uncertain": false,
+              "overlap": false
+            },
+            "write_error": {
+              "accepted": true,
+              "copied": true,
+              "complete": false,
+              "returned": false,
+              "handed": false,
+              "reached": false,
+              "exposed": false,
+              "changed_on_refusal": false,
+              "poisoned": false,
+              "restored": true,
+              "bytes": 0,
+              "reason": {
+                "detail": "controlled journal error",
+                "kind": "OSError"
+              },
+              "requested_before": false,
+              "acknowledged_before": false,
+              "request_miss": false,
+              "ack_miss": false,
+              "delayed": false,
+              "uncertain": false,
+              "overlap": false
+            },
+            "after_decision": {
+              "accepted": true,
+              "copied": true,
+              "complete": true,
+              "returned": true,
+              "handed": true,
+              "reached": false,
+              "exposed": false,
+              "changed_on_refusal": false,
+              "poisoned": false,
+              "restored": true,
+              "bytes": 397,
+              "reason": {
+                "detail": "cancelled at handoff",
+                "kind": "ValueError"
+              },
+              "requested_before": true,
+              "acknowledged_before": true,
+              "request_miss": false,
+              "ack_miss": false,
+              "delayed": false,
+              "uncertain": false,
+              "overlap": false
+            },
+            "before_advance": {
+              "accepted": true,
+              "copied": true,
+              "complete": true,
+              "returned": true,
+              "handed": true,
+              "reached": false,
+              "exposed": false,
+              "changed_on_refusal": false,
+              "poisoned": false,
+              "restored": true,
+              "bytes": 397,
+              "reason": {
+                "detail": "cancelled at handoff",
+                "kind": "ValueError"
+              },
+              "requested_before": true,
+              "acknowledged_before": true,
+              "request_miss": false,
+              "ack_miss": false,
+              "delayed": false,
+              "uncertain": false,
+              "overlap": false
+            },
+            "after_entry": {
+              "accepted": true,
+              "copied": true,
+              "complete": true,
+              "returned": true,
+              "handed": true,
+              "reached": true,
+              "exposed": false,
+              "changed_on_refusal": false,
+              "poisoned": false,
+              "restored": false,
+              "bytes": 397,
+              "reason": null,
+              "requested_before": true,
+              "acknowledged_before": false,
+              "request_miss": true,
+              "ack_miss": false,
+              "delayed": true,
+              "uncertain": false,
+              "overlap": false
+            },
+            "restore_error": {
+              "accepted": true,
+              "copied": true,
+              "complete": false,
+              "returned": false,
+              "handed": false,
+              "reached": false,
+              "exposed": false,
+              "changed_on_refusal": true,
+              "poisoned": true,
+              "restored": false,
+              "bytes": 0,
+              "reason": {
+                "detail": "Cancelled CPU copy",
+                "kind": "ValueError"
+              },
+              "requested_before": false,
+              "acknowledged_before": false,
+              "request_miss": false,
+              "ack_miss": false,
+              "delayed": false,
+              "uncertain": false,
+              "overlap": false
+            },
+            "direct_after_entry": {
+              "accepted": true,
+              "copied": true,
+              "complete": true,
+              "returned": true,
+              "handed": true,
+              "reached": true,
+              "exposed": true,
+              "changed_on_refusal": false,
+              "poisoned": false,
+              "restored": false,
+              "bytes": 397,
+              "reason": null,
+              "requested_before": true,
+              "acknowledged_before": true,
+              "request_miss": true,
+              "ack_miss": true,
+              "delayed": false,
+              "uncertain": false,
+              "overlap": false
+            },
+            "after_sentinel": {
+              "accepted": true,
+              "copied": true,
+              "complete": true,
+              "returned": true,
+              "handed": true,
+              "reached": true,
+              "exposed": false,
+              "changed_on_refusal": false,
+              "poisoned": false,
+              "restored": false,
+              "bytes": 395,
+              "reason": null,
+              "requested_before": false,
+              "acknowledged_before": false,
+              "request_miss": false,
+              "ack_miss": false,
+              "delayed": true,
+              "uncertain": false,
+              "overlap": false
+            },
+            "owner_busy": {
+              "accepted": true,
+              "copied": true,
+              "complete": true,
+              "returned": true,
+              "handed": true,
+              "reached": false,
+              "exposed": false,
+              "changed_on_refusal": false,
+              "poisoned": false,
+              "restored": true,
+              "bytes": 397,
+              "reason": {
+                "detail": "integration busy",
+                "kind": "ValueError"
+              },
+              "requested_before": false,
+              "acknowledged_before": false,
+              "request_miss": false,
+              "ack_miss": false,
+              "delayed": false,
+              "uncertain": false,
+              "overlap": false
+            },
+            "intercept_error": {
+              "accepted": true,
+              "copied": true,
+              "complete": true,
+              "returned": true,
+              "handed": true,
+              "reached": true,
+              "exposed": false,
+              "changed_on_refusal": false,
+              "poisoned": false,
+              "restored": false,
+              "bytes": 397,
+              "reason": null,
+              "requested_before": false,
+              "acknowledged_before": false,
+              "request_miss": false,
+              "ack_miss": false,
+              "delayed": false,
+              "uncertain": true,
+              "overlap": false
+            }
+          }
+        },
+        "baseline": {
+          "schedules": 4,
+          "requests_before_or_withheld": [
+            "after_decision",
+            "before_advance",
+            "after_entry"
+          ],
+          "acknowledged_before_or_withheld": [
+            "after_decision",
+            "before_advance",
+            "after_entry"
+          ],
+          "late_requests": [
+            "after_entry"
+          ],
+          "late_acknowledgements": [
+            "after_entry"
+          ],
+          "deferred": [],
+          "bypass": true,
+          "simultaneous": 1,
+          "unknown_retired": true
+        },
+        "exclusive": {
+          "schedules": 4,
+          "requests_before_or_withheld": [
+            "after_decision",
+            "before_advance",
+            "after_entry"
+          ],
+          "acknowledged_before_or_withheld": [
+            "after_decision",
+            "before_advance"
+          ],
+          "late_requests": [
+            "after_entry"
+          ],
+          "late_acknowledgements": [],
+          "deferred": [
+            "after_entry",
+            "after_sentinel"
+          ],
+          "bypass": true,
+          "simultaneous": 0,
+          "unknown_retired": true
+        },
+        "same_handoffs": true,
+        "repairs": true,
+        "issued": true,
+        "acknowledgement_order": true,
+        "request_order": false,
+        "direct_bypass": true
+      }
+    },
+    "cooperative_order_only": true,
+    "emergency_stop": false,
+    "automatic_cold_resume": false
+  },
+  "interpretation": "Holding a cooperative owner through the integration boundary eliminated the late acknowledged cancellation seen under the entry check on each body. A request after entry could still wait until the section ended. A direct caller could bypass ownership. No solver consumed the buffer.",
+  "next_gate": "Keep automatic resumption disabled. Examine the receiver implementation that can prevent an independent caller from using the same buffer. Separate cancellation request, acknowledgement and integration."
+}

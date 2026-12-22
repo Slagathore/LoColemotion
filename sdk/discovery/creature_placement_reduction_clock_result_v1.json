@@ -1,0 +1,435 @@
+{
+  "schema_version": "locolemotion_creature_placement_reduction_clock_result_v1",
+  "date": "2026-12-22",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "mujoco_cpu",
+    "authority_mode": "zero_world_diagnostic",
+    "question_class": "development"
+  },
+  "source_commit": "a1a8929f04eb05448821a3259d015ad67c2b4494",
+  "component": {
+    "path": "sdk/discovery/creature_comparison_component_v17.json",
+    "sha256": "22ce066b9e16a0472787ebeb5545c2a01263715e21772b3a3a03aa1a93c50ab5",
+    "byte_length": 461222
+  },
+  "retained_in": "SporeSpore_Evidence",
+  "step": "refine",
+  "question": "What fraction of elapsed time and CPU time after the reader join is consumed by the twelve complete matched history comparisons?",
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "training_data_authority": false,
+  "physical_acceptance_authority": false,
+  "release_authority": false,
+  "challenge_execution_authority": false,
+  "automatic_adoption": false,
+  "model_trained": false,
+  "equivalence_authority": false,
+  "all_attempts_retained": true,
+  "design": {
+    "schema_version": "locolemotion_placement_reduction_clock_design_v1",
+    "ledger_scope": {
+      "subsystem": "discovery",
+      "engine_scope": "mujoco_cpu",
+      "authority_mode": "zero_world_diagnostic",
+      "question_class": "development"
+    },
+    "step": "refine",
+    "why": "All four placement replay workers finished within 174 seconds. The coordinator reported more than 309 seconds through output. The difference cannot identify where the time went.",
+    "question": "What fraction of elapsed time and CPU time after the reader join is consumed by the twelve complete matched history comparisons?",
+    "comparison": "On the same 60 closed placement histories, bracket the exact schedule, loading of four packets, ordering, reduction including the original comparator, serialization and exclusive output. Within reduction bracket all twelve comparator calls separately. Contrast their summed cost against the entire measured interval less the comparator calls. Leave probes and all other reduction costs in the remainder.",
+    "controls": "Twenty-four clock and artifact checks in a separate contained process. Require valid typed intervals and exact 12 by 5 groups. Refuse crossed, nonfinite, repeated, missing, foreign and inconsistent measurements, plus timing and payload mutation. Require byte-for-byte output agreement with the original result. No model or replay worker starts.",
+    "split": "One exposed CPU MuJoCo development comparison only. No pilot data, previous histories, fresh physics, challenge or ranking. Check every contributing artifact before and after, outside the measured interval. File caching, contention and probe overhead limit inference.",
+    "accounting": "Retain ordered raw nanosecond wall and process tick pairs, group identities, horizon, edge digests and fresh output bytes. A separate reader reconstructs the groups and cost shares from recorded ticks and original result with no timing helper. Require original histories, original four packet identities and active job membership at both ends.",
+    "rule": "Investigate group placement only if the comparisons occupy at least 75 percent of both elapsed time and CPU time in this measured interval. Otherwise target the largest remaining measured stage. No change to physical costs, evaluation, acceptance, rollout or evidence retention.",
+    "stop": "Skip timing on any failed control. Stop on a missing stream, identity or byte mismatch, negative elapsed interval, containment failure or deadline. Retain refusals and unattempted work. No retries here.",
+    "budget": "One controls process within 240 seconds, one measured pass within 900 seconds. At most two independent audit calls at 240 seconds each. One operation mutex, pinned Windows job, no worlds. Recompute 86400 requests, 432000 solver rows and 120 pair edges.",
+    "limits": "Descriptive profile after packet production on this machine. No throughput, equivalence or solver claim. No adoption.",
+    "parents": [
+      [
+        "sdk2-cpu-fold-v1",
+        "f935ce72c4dd610c5878dfa184222f819c82a14dc6dd9dbc31de3e0df7a49743"
+      ],
+      [
+        "sdk2-cpu-fold-v1-verification-c73aa51e84aa4d15bc50d8a7040d2c81",
+        "5605414a87d7c841d695095c17a5ba3399e541c5aee51a3d7e36e3e5049fb33e"
+      ]
+    ],
+    "claim": {
+      "path": "consumed.json",
+      "sha256": "cf1b2056521fa5342a7df4f0b356d235eccafbe5138c1ddb7b73afa0f8487969",
+      "byte_length": 1133
+    },
+    "answer": {
+      "path": "reader/result.json",
+      "sha256": "7e4158ec9caef5cc03f7903969a69bd7e7eb25f343ddbe794f72d528f5cb1660",
+      "byte_length": 145020
+    },
+    "inputs": [
+      "creature_cpu_fold_v1.json",
+      "creature_cpu_fold_design_v1.json",
+      "creature_cpu_trials.py",
+      "creature_cpu_contrasts.py",
+      "creature_cpu_fold_grade.py",
+      "creature_cpu_decisions.py",
+      "creature_drive_history.py",
+      "creature_drive_permit.py",
+      "creature_point_history.py",
+      "run_creature_drive_delay.py",
+      "contained_stage_owner_v2.py",
+      "run_contact_sequence_native_v2.py"
+    ],
+    "images": {
+      "exe": "21bb438c0d4a6f1f164b9a646f6ee000340185e5871180aec06db8d3f07c0082",
+      "SPORESPORE_LOCOMOTION_LIBRARY": "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99",
+      "QUADRUPED_TEST_CORE": "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99",
+      "PORTABLE_BATCH_BASELINE_CORE": "5fafe9a27578e4fbd642d7dd83599ff221853b095ab628e54a9c4f1e09d5f977"
+    },
+    "earlier_attempts": [],
+    "automatic_adoption": false,
+    "model_trained": false,
+    "equivalence_authority": false,
+    "lifecycle": "Keep every ordinary cleanup check. Require the child to signal before proceeding, verify exact live job membership for both the launcher and the waiting visitor, retain handles until they signal termination, recheck every final wait and require cleanup after exit. No reopened process. Deny credit if a visit could not prove live membership. One active job and unchanged measurement rules. This witness runs before any timed section or controlled interruption.",
+    "sources": [
+      {
+        "path": "sdk/discovery/creature_cpu_fold_v1.json",
+        "sha256": "907a1d5075b54417f8ea009474bacaa8e396852a0657c56d62c766429f2f8e3c",
+        "byte_length": 440323
+      },
+      {
+        "path": "sdk/discovery/creature_cpu_fold_design_v1.json",
+        "sha256": "3524912871c2fc93b2cddaae9d777150decfdb912c7e830d95ab4c12aac1d335",
+        "byte_length": 7355
+      },
+      {
+        "path": "sdk/discovery/creature_cpu_trials.py",
+        "sha256": "454ea11e41e36ac368932e9340b07e602b247e0e862e407232e15eab59d293bd",
+        "byte_length": 17056
+      },
+      {
+        "path": "sdk/discovery/creature_cpu_contrasts.py",
+        "sha256": "86a521b9ed3d04da2f89603f8aae60cb4f88ab8ea3f4480f1978500f7953e6b4",
+        "byte_length": 7816
+      },
+      {
+        "path": "sdk/discovery/creature_cpu_fold_grade.py",
+        "sha256": "e7c54be89bc336b543d5f17fb293f8cc27b4acfd665807f3db32c5b7bc1d712d",
+        "byte_length": 5137
+      },
+      {
+        "path": "sdk/discovery/creature_cpu_decisions.py",
+        "sha256": "0bddbb952d361d10966ca08952495fadf970c33e36b9468b9e94ad615c2b905c",
+        "byte_length": 10652
+      },
+      {
+        "path": "sdk/discovery/creature_drive_history.py",
+        "sha256": "142301e9fe446195603afd363d14983ca855653e02d8b30d18536d50bcf34fd1",
+        "byte_length": 10273
+      },
+      {
+        "path": "sdk/discovery/creature_drive_permit.py",
+        "sha256": "fb35804324a60b3c633184e713257e6142d9763ca095835f576b3a1433faa3b0",
+        "byte_length": 24834
+      },
+      {
+        "path": "sdk/discovery/creature_point_history.py",
+        "sha256": "4fdfd479d1778e0cf11a989775d0c6f67f1fcda6a1070a62beba2e0b31c5b313",
+        "byte_length": 23989
+      },
+      {
+        "path": "sdk/discovery/run_creature_drive_delay.py",
+        "sha256": "d658957477c6085a5b65e197cb0bedc56de70c7927a330fca4d308d8cea16ac8",
+        "byte_length": 13325
+      },
+      {
+        "path": "sdk/discovery/contained_stage_owner_v2.py",
+        "sha256": "3b5081db40a1f2187470eaa9893b153824e9dc41fc8a1189bb88ff815f773590",
+        "byte_length": 5013
+      },
+      {
+        "path": "sdk/discovery/run_contact_sequence_native_v2.py",
+        "sha256": "d7ea038ebf5031cfbe107b78d856f9ff8903dde73be2c074f23625c0e1cd0ad6",
+        "byte_length": 12151
+      }
+    ],
+    "modules_bytes": [
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/numpy/__init__.py",
+        "sha256": "65d5e777b6d662ba19cb80800bef3eb999eda7aee51eea62c308feabf679dba4",
+        "byte_length": 27550
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/numpy/_core/_multiarray_umath.cp311-win_amd64.pyd",
+        "sha256": "4fb4c5d62a6bd766eea716350eaf5396580e33cf7dc159e305488d1b7d72dad2",
+        "byte_length": 3703296
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/__init__.py",
+        "sha256": "131342cd035fa2022b8ea46e1380aaa80641ee1d983d65c427a694517c3c6790",
+        "byte_length": 8067
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/_functions.cp311-win_amd64.pyd",
+        "sha256": "558529970ab8da0f96a85e80f7c396331ed80f04ed9592e77431202ab621d3a2",
+        "byte_length": 1129472
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/_specs.cp311-win_amd64.pyd",
+        "sha256": "75eced76d82f0f76c958c8208630b10d4a8ce9245bc66cffdcaed0b2930cf971",
+        "byte_length": 5107712
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/_structs.cp311-win_amd64.pyd",
+        "sha256": "bb5cf4133c28c887c587d53ac2a627251a22beab818a4e849784d221eee6da72",
+        "byte_length": 5912576
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/mujoco.dll",
+        "sha256": "5144ebd4c805290c8be5a25702ab83ebc137bea67cf4a767164b38fc8c69b2dc",
+        "byte_length": 5256704
+      }
+    ],
+    "programs": {
+      "visitor": "d9cae4884f8232e7414d2bfb583dd0fa92f3e2913abcd263a18ad6de759601f8",
+      "reconstructor": "ce948e875be9181a0c12dfbbf99cc042efcbc7675e1fc14a165cc818e29b31a4",
+      "owner": "3fb90aeab1e9718df3f5e99926b5347c038d172777bd762f457dbfb421742833",
+      "witness": "90e42e122138fd22977f2508949738ac3d37e64c4122334e5b67025c5083932f"
+    },
+    "world_build_count": 0,
+    "solver_steps": 0,
+    "training_data_authority": false,
+    "physical_acceptance_authority": false,
+    "release_authority": false,
+    "challenge_execution_authority": false,
+    "source": "a1a8929f04eb05448821a3259d015ad67c2b4494",
+    "component": "22ce066b9e16a0472787ebeb5545c2a01263715e21772b3a3a03aa1a93c50ab5"
+  },
+  "retained": [
+    {
+      "archive_relative_path": "sdk2-placement-reduction-clock-v1-declaration-verification-f8fcff1667be4662aa4e4796406ea706",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "f4b81f89376e0d279a71db55824f36c1e6e694076a0e7cfa65e01625575e1a9a",
+        "byte_length": 1220
+      },
+      "ok": true,
+      "exit_code": 0,
+      "input_count": 2,
+      "retained_files": 4,
+      "wall_s": 1.3606844000169076,
+      "invocation": {
+        "byte_length": 10864,
+        "path": "invocation.json",
+        "sha256": "ba997abfe6b87686bad0d32e8bdc756ef686ed1fbf1cc5365a6fbc9f6cae64f1"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "byte_length": 8608,
+        "path": "stdout.log",
+        "sha256": "18e3e04edbd82fc9f472b9f2a9e51050ab6372a7ab1a87c0f259830c1104f4e1"
+      },
+      "source_commit": "a1a8929f04eb05448821a3259d015ad67c2b4494"
+    },
+    {
+      "archive_relative_path": "sdk2-placement-reduction-clock-v1-controls-verification-33c87735eae54289a188ca533069f944",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "64f43b3e01fe5c3cff4fa9f96213684ec43f7b63e7ccfc59501ccaa3b28372bb",
+        "byte_length": 1544
+      },
+      "ok": true,
+      "exit_code": 0,
+      "input_count": 3,
+      "retained_files": 13,
+      "wall_s": 2.510883900016779,
+      "invocation": {
+        "byte_length": 19902,
+        "path": "invocation.json",
+        "sha256": "d56497c32b8310198f553e8f2b779c355df377256f801f2d1edc850a37a88fc9"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "byte_length": 269,
+        "path": "stdout.log",
+        "sha256": "bb285356be0cada60b366894f8e41216bc944569baeec2233aa12b30eee1af96"
+      },
+      "file_inventory": {
+        "byte_length": 1254,
+        "path": "files.json",
+        "sha256": "5abacdf7f628fda1ff50a731832ec4de10b9f42f442b6839ed6ee18b1cb018c5"
+      },
+      "inventory_bytes": 3829,
+      "inventory_files": 8,
+      "source_commit": "a1a8929f04eb05448821a3259d015ad67c2b4494"
+    },
+    {
+      "archive_relative_path": "sdk2-placement-reduction-clock-v1-controls-recomputed-verification-fd2bbfaad14c49cb99432aede89dfdcc",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "ec0b44e2a43440fff8abff36bf480bf105f0eed3aea8ddfb3c581ec766eafda1",
+        "byte_length": 1541
+      },
+      "ok": true,
+      "exit_code": 0,
+      "input_count": 4,
+      "retained_files": 4,
+      "wall_s": 0.4930146999831777,
+      "invocation": {
+        "byte_length": 10156,
+        "path": "invocation.json",
+        "sha256": "d1554f735c89fe11f04658cf730f7d92b4f4e8587788fb743243112dcad5f312"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "byte_length": 556,
+        "path": "stdout.log",
+        "sha256": "a6723c8b401a0a60b793962bb1666897b8beb9fd0176571abf2695cfd5169318"
+      },
+      "source_commit": "a1a8929f04eb05448821a3259d015ad67c2b4494"
+    },
+    {
+      "archive_relative_path": "sdk2-placement-reduction-clock-v1-first-verification-8b55c84556e74fdf9bb5580e80f53527",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "d65f5495f41f380aea087ed3a3417327b41ab9503c8abcb99fdb4af15edde28a",
+        "byte_length": 1884
+      },
+      "ok": true,
+      "exit_code": 0,
+      "input_count": 5,
+      "retained_files": 14,
+      "wall_s": 147.81487129998277,
+      "invocation": {
+        "byte_length": 20235,
+        "path": "invocation.json",
+        "sha256": "ea61a123dd891da72402650d6ccc7b1cbe916ece20f309c441aa0df08395d53a"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "byte_length": 264,
+        "path": "stdout.log",
+        "sha256": "206115ec306f9817baebae3a32f205e41fc016b7f1a545b054aa95b66a74dde6"
+      },
+      "file_inventory": {
+        "byte_length": 1386,
+        "path": "files.json",
+        "sha256": "8ee86574d17ccde6c7333200468b9a7a27d5a653b79cb0a258603210418419d1"
+      },
+      "inventory_bytes": 152657,
+      "inventory_files": 9,
+      "source_commit": "a1a8929f04eb05448821a3259d015ad67c2b4494"
+    },
+    {
+      "archive_relative_path": "sdk2-placement-reduction-clock-v1-first-recomputed-verification-e2f82da0eb0948b5a315eb3cff5b6a0e",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "eea30d7e6476f96deb67caaa0d31dcd07cb578414964e118ce267e3408fe9495",
+        "byte_length": 1877
+      },
+      "ok": true,
+      "exit_code": 0,
+      "input_count": 6,
+      "retained_files": 4,
+      "wall_s": 5.267591799987713,
+      "invocation": {
+        "byte_length": 10826,
+        "path": "invocation.json",
+        "sha256": "4da029b373f2a1ae26b7dfba3789e8a0b264140f1e8d87b779e3ff02343caa15"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "byte_length": 1428,
+        "path": "stdout.log",
+        "sha256": "c83b8581bd04839ad8bebe645c18f6fa062a630ad0ad894d730d5f51f882b8a4"
+      },
+      "source_commit": "a1a8929f04eb05448821a3259d015ad67c2b4494"
+    }
+  ],
+  "status": "group_comparisons_dominate_after_join",
+  "summary": {
+    "checks": {
+      "total": 24,
+      "refusals": 21
+    },
+    "wall": {
+      "total": 134978947200,
+      "comparisons": 134925083000,
+      "other": {
+        "schedule": 1953000,
+        "packets": 3937300,
+        "order": 6507800,
+        "remaining_reduction": 39417500,
+        "store": 2048600
+      },
+      "per_group": [
+        11062959200,
+        11152084900,
+        11370527800,
+        11272516900,
+        11242963900,
+        11224361900,
+        11400710600,
+        11343955600,
+        11270303300,
+        11273425500,
+        11073374000,
+        11237899400
+      ],
+      "investigate": true
+    },
+    "cpu": {
+      "total": 133843750000,
+      "comparisons": 133796875000,
+      "other": {
+        "schedule": 0,
+        "packets": 0,
+        "order": 15625000,
+        "remaining_reduction": 15625000,
+        "store": 15625000
+      },
+      "per_group": [
+        11031250000,
+        11046875000,
+        11171875000,
+        11187500000,
+        11125000000,
+        11156250000,
+        11312500000,
+        11171875000,
+        11109375000,
+        11234375000,
+        11031250000,
+        11218750000
+      ],
+      "investigate": true
+    },
+    "investigate": true,
+    "bytes": 5797157754,
+    "matches": 12,
+    "edges": 120,
+    "identical": true,
+    "output": "7e4158ec9caef5cc03f7903969a69bd7e7eb25f343ddbe794f72d528f5cb1660"
+  },
+  "interpretation": "Comparing 120 matched pairs across twelve groups used 134.925 of 134.979 seconds after the episode readers had joined. This isolates the tail of one retained placement run.",
+  "next_gate": "Measure whether separate workers can compare complete groups without changing output order, digest or interpretation."
+}

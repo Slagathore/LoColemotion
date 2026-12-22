@@ -4218,3 +4218,33 @@ motion, observed motion and the cases that met every terminal requirement.
 - **Transfer.** [Buffer restoration](../../sdk/discovery/creature_receiver_compensation_result_v1.json)
   addresses writes before integration. It leaves a later cancellation
   window. No engine stepped in that diagnostic.
+
+## 2026-12-22 - Account for the velocity update and test earlier changes
+
+The [eighteenth comparison](../../sdk/discovery/creature_comparison_component_v18.json)
+separates three questions raised by results at a1a8929f.
+
+- **Preparation.** [Distal contact forces](../../sdk/discovery/creature_fold_support_return_result_v1.json)
+  distinguished the two original outward misses at solves 720 and 721.
+  Repeat the contrast without changing the brake. Reaching that state
+  without preparation is a further question.
+- **Numerical work.** The [first energy account](../../sdk/discovery/creature_rocking_power_result_v1.json)
+  left 0.396 to 0.409 J unexplained on the eight primary cases.
+  The [second reading](../../sdk/discovery/creature_rocking_implicit_result_v1.json)
+  included the unclamped velocity servo derivative. Each absolute residual
+  fell below 0.005 J and met the original bound. This is a discrete
+  update on CPU MuJoCo. The term cannot be treated as a supply of
+  mechanical energy or carried to another engine without measurement.
+- **Walking.** The [recorded contact clocks](../../sdk/discovery/creature_contact_clock_opportunity_result_v1.json)
+  waited beyond the first tilt veto. The [opening replay](../../sdk/discovery/creature_gait_amplitude_delivery_result_v1.json)
+  separated both held amplitudes at decision zero and both restorations
+  at decision 73. Only new physical histories can test the consequences.
+
+For the numerical interpretation, consult MuJoCo 3.11.0
+[numerical integration](https://mujoco.readthedocs.io/en/3.11.0/computation/index.html#numerical-integration),
+[velocity update](https://github.com/google-deepmind/mujoco/blob/3.11.0/src/engine/engine_forward.c#L1430-L1503)
+and [velocity derivatives and force clipping](https://github.com/google-deepmind/mujoco/blob/3.11.0/src/engine/engine_derivative.c#L1878-L1966).
+We used the [Apache 2.0 source](https://github.com/google-deepmind/mujoco/blob/3.11.0/LICENSE)
+to check timing, derivative and clipping conventions. No engine code
+was imported. The local readings bind the compiled runtime, original
+motion and balance checks.

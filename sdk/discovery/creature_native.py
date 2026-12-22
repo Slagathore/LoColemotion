@@ -220,7 +220,7 @@ def declaration(path):
     require(c["runtime"] == {"mujoco": "3.11.0", "mujoco-warp": "3.11.0", "warp-lang": "1.16.0", "numpy": "2.4.6"}
             and c["ledger_scope"] == dict(subsystem="discovery", engine_scope="mujoco_warp",
                 authority_mode="development_route_ghost" if c["mode"] == "route_ghost" else c["mode"],
-                question_class="finite decision" if confirming or ((response_confirmation.enabled(c) or selector.confirming(c) or c.get("study") in ("stand_entry_v1","prepared_repeat_v1","wider_repeat_v1","loaded_repeat_v1","loaded_hold_v1","reaction_timing_v1","loaded_reach_v1","seek_window_v1","prepared_turn_v1","grounded_action_v1","knee_phase_v1","knee_transfer_v1","rear_arrival_v1"))
+                question_class="finite decision" if confirming or ((response_confirmation.enabled(c) or selector.confirming(c) or c.get("study") in ("opening_amplitude_v1","stand_entry_v1","prepared_repeat_v1","wider_repeat_v1","loaded_repeat_v1","loaded_hold_v1","reaction_timing_v1","loaded_reach_v1","seek_window_v1","prepared_turn_v1","grounded_action_v1","knee_phase_v1","knee_transfer_v1","rear_arrival_v1"))
                     and c["mode"] != "route_ghost") else "development"), "Creature runtime or ledger scope")
     require(len(c["initial_lateral_velocities_m_s"]) == len(c["cells"])
             and all(type(v) in (int, float) and math.isfinite(v) and abs(v) <= .005
@@ -256,7 +256,7 @@ def initial_arrays(creatures, c):
 
 
 def controller_types(c):
-    if c.get("study") in ("support_sweep_v3","first_stance_v1","pulse_return_v1","grounded_action_v1","knee_phase_v1","knee_transfer_v1","rear_arrival_v1"):
+    if c.get("study") in ("opening_amplitude_v1","support_sweep_v3","first_stance_v1","pulse_return_v1","grounded_action_v1","knee_phase_v1","knee_transfer_v1","rear_arrival_v1"):
         study=comparison.lane(c)
         return study.Batch,study.Cell
     if c.get("study") in ("gait_schedule_v1","gait_transfer_v1"):
@@ -876,6 +876,9 @@ def audit_batch(folder, c, core_path, *, synthetic=False):
         controllers = []
         try:
             controllers = [controller_types(c)[1](core, cell, seed=c["seed"]) for cell in c["cells"]]
+            probes = []
+            if c.get("study") == "opening_amplitude_v1" and not synthetic:
+                probes = [comparison.lane(c).Probe(core, cell, trap) for cell in c["cells"]]
             creatures = [controller.creature for controller in controllers]
             metadata = [json.loads((folder / ("cell_" + str(i)) / "native-model.json").read_text()) for i in range(nworld)]
             transport = json.loads((folder / "model-transport.json").read_text())
@@ -918,6 +921,8 @@ def audit_batch(folder, c, core_path, *, synthetic=False):
                             if 'response_search' in c:observation=response_search.observe(controller,observation,row['native_observation'])
                             replay = controller.step(observation)
                             require(same_bits(replay, {key: row[key] for key in replay}), "Creature scalar replay differs")
+                            if probes:
+                                probes[cell].observe(controller, observation, row, outer)
                     if journal is not None:
                         counts = readback.validate_record(json.loads(next(journal)), c, outer, controls)
                         for key, value in counts.items():
@@ -962,6 +967,8 @@ def audit_batch(folder, c, core_path, *, synthetic=False):
                 report["capture"] = capture.report(result["controller_rows"], recording["full"])
             if shared:
                 report["readback"] = read_totals
+            if probes:
+                report["amplitude_delivery"] = [probe.finish(c["outer_steps"]) for probe in probes]
             return report
         finally:
             for controller in controllers:

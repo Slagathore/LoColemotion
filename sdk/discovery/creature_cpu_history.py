@@ -65,7 +65,7 @@ def examine(path, trial, spec, cell):
     sites = c["compiled"]["morphology"]["morphology_spec"]["contact_sites"]
     feet = {model["ordered_geoms"].index(s["body_id"] + "_geom") for s in sites}
     require(feet == {3, 5, 7, 9}, "Unknown CPU contact site")
-    if trial is trials.FOLD:
+    if trial in (trials.FOLD, trials.SIDE):
         from creature_cpu_fold_grade import SupportScore
         score = SupportScore(spec, c)
     elif trial is trials.TURN:
@@ -154,10 +154,12 @@ def examine(path, trial, spec, cell):
                   sampled_positive_j=positive, sampled_negative_j=negative, active_motors=sorted(active_joints),
                   impulses_ns=forces, maximum_residual=residual, maximum_iterations=peak_iterations,
                   iteration_limit_samples=capped)
-    if trial in (trials.SEEK, trials.TURN, trials.STOP, trials.FOLD):
+    if trial in (trials.SEEK, trials.TURN, trials.STOP, trials.FOLD, trials.SIDE):
         result.update(sign=spec["sign"], inward=spec["inward"], eligible=terminal >= 300 and not violations,
                       failure_codes=[k for k, bad in (("terminal", terminal < 300), ("joint", violations)) if bad])
     else:
         result.update(profile_id=spec["declaration"]["profile"]["id"])
     result.update(score.finish())
+    if trial is trials.SIDE:
+        result["tilt"] = spec["tilt"]
     return grade, result
