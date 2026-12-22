@@ -1,0 +1,406 @@
+{
+  "schema_version": "locolemotion_creature_gait_fall_time_result_v1",
+  "date": "2026-12-22",
+  "source_commit": "33f7e8b9ec392b084c82d659d38289958882a034",
+  "component": {
+    "path": "sdk/discovery/creature_comparison_component_v18.json",
+    "sha256": "dadffb1a6e89de2b89efb1ca827f4614ac1da3304cc612293fe087a1b47fe9ef",
+    "byte_length": 465515
+  },
+  "retained_in": "SporeSpore_Evidence",
+  "step": "swing",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "mujoco_warp",
+    "authority_mode": "archive_only",
+    "question_class": "development"
+  },
+  "question": "Is a 0.20 rad lean early and specific enough for an attempt to reach the full prepared placement before landing on the original walking histories? Compare the existing 0.60 rad walking boundary and the last time a target-only transfer was even conceivable.",
+  "status": "lean_warning_insufficient",
+  "interpretation": "All eight primary falls contacted the torso before the 1.45 rad arrival. At the 0.20 rad cue only two had even the ideal fast interval and none could finish from rest. Twelve successful controls also triggered. The 0.60 rad cue supplied no from-rest opportunity and no false triggers.",
+  "next_gate": "Compare causal earlier evidence and reachable residual postures on exposed histories before a physical transition test.",
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "all_attempts_retained": true,
+  "confirmed_gain": false,
+  "training_data_authority": false,
+  "model_trained": false,
+  "equivalence_authority": false,
+  "physical_acceptance_authority": false,
+  "challenge_execution_authority": false,
+  "automatic_adoption": false,
+  "release_authority": false,
+  "design": {
+    "schema_version": "locolemotion_gait_to_placement_clock_v1",
+    "ledger_scope": {
+      "subsystem": "discovery",
+      "engine_scope": "mujoco_warp",
+      "authority_mode": "archive_only",
+      "question_class": "development"
+    },
+    "step": "swing",
+    "why": "At first load the prepared bend already had an advantage by solve 20, while even ideal knee-only targets need 135 solves to enter the band. Instead of another late attempt, test preparation before a witnessed walking fall. Body sets and engines differ. Keep their evidence separate.",
+    "alternatives": [
+      "Wait until the walking tilt veto, then begin preparing the legs.",
+      "Use an earlier observable lean before the veto.",
+      "Use a different support or prepare only part of the bend before the lean."
+    ],
+    "question": "Is a 0.20 rad lean early and specific enough for an attempt to reach the full prepared placement before landing on the original walking histories? Compare the existing 0.60 rad walking boundary and the last time a target-only transfer was even conceivable.",
+    "comparison": "Within every gait-transfer episode compare two shadow cues on the original 120 Hz observation boundary. Begin at the first measured upright tilt strictly over 0.20 or 0.60 rad respectively. Choose the downhill side from the sign of the current world vertical component of the local lateral unit axis. Zero is ambiguous. Require the same sign at arrival. Compare all eight joints against forward and backward 1.44 rad ipsilateral hips with 0.36 rad knees, other angles zero. Also report straight and half-bent versions. No hindsight sign for a cue.",
+    "split": "All 84 fixed histories, 42 two-world sets, three development bodies, both powers, two signed starts and seven arms. Primary rows are impaired profile 27 on bodies 2 and 4, both copies on both signs. Require original tilt failure in all eight. Keep weak 19 and every nominal and other role separately. No challenged or held out population. Preserve all 52 eligible controls when scoring false alarms. No new entrants.",
+    "evaluator": "Read every solve in all 84 histories. Reconstruct first tilt over 0.60 rad and first torso contact, first tilt at least 1.45 and at least pi/2. Set arrival to the first of torso contact and 1.45 rad. Score access strictly before arrival. On the prior completed state at each control boundary, use the most distant of eight joint gaps beyond the 0.05 rad band. Give ideal commands immediate speed 2.5 rad/s, ignoring slew and braking. Separately integrate from rest at 0.1 rad/s increments per control up to the cap. One solve at 600 Hz per integration. Record the fifth consecutive solve including first passage assuming ideal hold. The rest result ignores braking. Report each latest possible decision under the immediate envelope, signs and actual band occupation before arrival. Check actual observed poses at all starts and first lean, gate and arrival with the logged raw states. Compare prior command observation at the two cue ticks with the trace. Clock under instantaneous caps is a command-space diagnostic. Do not use integrals as a hard limit on externally driven motion.",
+    "rule": "A cue is worth direct proactive testing only if it reaches the full placement under the from-rest estimate on every primary fall with stable direction at arrival and never fires on any eligible start. If neither qualifies, but the early immediate envelope permits all eight primary transfers, prioritize earlier discriminating support observations or moving entry. If even one primary is too late under the immediate envelope, prioritize an earlier partial placement, another support or changing the fall trajectory. Report no-arrival and ambiguous cases explicitly, never as access. Compare the half-bend and straight requirements without changing the primary rule.",
+    "budget": "One zero-world fixture and two archive passes of up to 900 seconds each. Read 42 trace and 42 controller streams, 604800 completed steps and up to 168 cue observations per reader. No construction, target delivery or physics.",
+    "controls": "Check identity, continuity, clock, sign inversion, pitch, mirrored knees and hip direction, straight, half and bent poses, exact band and boundary, all eight joints, speed cap and slew, missing contacts, ambiguity, sign change, missing arrival, false cue, short clock and tied events. Refuse altered roles, digests, duplicate slots, skipped steps, nonfinite vectors, dropped histories and any reader disagreement.",
+    "stop": "Stop on the first invalid control or inconsistency. Require all status and event labels, signed vectors and counts exactly. Classify with no change in thresholds or cohort. Archive all roles, controls, and refusals. Do not modify the current six-role freeze.",
+    "limits": "Retrospective shadow computation only. The measured trajectory would change under intervention. This does not establish physical reach, admission to an action, stable standing, recovery from walking or transfer from the CPU placement bodies. The active walking proposal remains sealed from these findings.",
+    "parents": [
+      [
+        "sdk2-creature-gait-transfer-v1-87a9797b127d4796a1e11df669cd7157",
+        "b1be6e6ffb4e66ebda2a7ffb5760cc3e92e019c45341b949b540d708de80706f"
+      ],
+      [
+        "sdk2-walk-main-recount-verification-3f5d7b3489ff4b26a3612c64f0d4989c",
+        "6656d5303a3f135349a141c30be4bf9183b5e2109d9fe65d58bcd0533edd8f49"
+      ],
+      [
+        "sdk2-contact-clock-v1-declaration-verification-302dc50e68824e009386e95a94371aa4",
+        "93aecc8376bce140a30b2f0d1556375253fae18296ded271eb3a0dd6afa721ab"
+      ],
+      [
+        "sdk2-contact-clock-controls-v1-verification-0d3ae6b4a4b948c0baa3059f6ab34a14",
+        "0c701808fceb2a263d4e5c94acc6ad98f6f1698ba94a0dc19c6660c034cc11d7"
+      ],
+      [
+        "sdk2-contact-clock-read-v1-verification-376df6d3997b433fb54e0501e187253e",
+        "62a5923712b2737673447460fde9add29279e80f61e566995a746466f790864d"
+      ],
+      [
+        "sdk2-contact-clock-verify-v1-verification-b7afed80b9114ae798767b488187ec29",
+        "e2de74d93e2e049f90c0cf336fad32ddd9bf1acc76342d89f22f222aae488425"
+      ],
+      [
+        "sdk2-prepared-knee-clock-design-v1-declaration-verification-849026ecc9a24f888214b6b03ea17c02",
+        "6ea8e77bea3d458a0c617979afdbe3359268548aa528171a2ef917b7c7753237"
+      ],
+      [
+        "sdk2-prepared-knee-clock-controls-v1-verification-d045580d06a6406896eb3237131ff7cb",
+        "e9958980ffd3efe8600a072e15af9af49d72afdadb1a0d3144b29c24e13b57ef"
+      ],
+      [
+        "sdk2-prepared-knee-clock-read-v1-verification-b8a2a63a1a4348c1b45108363ced1fac",
+        "1a63b1bca4e4bd0c2b5c3b122f6ca930a4a623a6d84a772a85afb3195588c57e"
+      ],
+      [
+        "sdk2-prepared-knee-clock-verify-v1-verification-1f0343c34f1443caad7f4cd6501f9b66",
+        "34083de503fc82ef910a9b2306556bfb3d4db7ab590efc63f77757efa7238df1"
+      ]
+    ],
+    "prior_source": "6f25a44bcfde29ee91051512fead48864c33ae35",
+    "additional": [
+      "sdk/core/src/runtime.rs",
+      "sdk/core/src/controller.rs",
+      "sdk/core/src/bw19v_batch.rs",
+      "sdk/adapters/mujoco/sporespore_mujoco_adapter/selected_policy_development.py"
+    ],
+    "inputs": [
+      "creature_gait_transfer_native_result_v1.json",
+      "creature_gait_transfer_v1.json",
+      "creature_batch.py",
+      "creature_gait_action.py",
+      "creature_cpu_side_design_v1.json",
+      "creature_seek_stopping.py"
+    ],
+    "image": "21bb438c0d4a6f1f164b9a646f6ee000340185e5871180aec06db8d3f07c0082",
+    "images": {
+      "exe": "21bb438c0d4a6f1f164b9a646f6ee000340185e5871180aec06db8d3f07c0082",
+      "SPORESPORE_LOCOMOTION_LIBRARY": "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99",
+      "QUADRUPED_TEST_CORE": "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99",
+      "PORTABLE_BATCH_BASELINE_CORE": "5fafe9a27578e4fbd642d7dd83599ff221853b095ab628e54a9c4f1e09d5f977"
+    },
+    "automatic_adoption": false,
+    "equivalence_authority": false,
+    "model_trained": false,
+    "sources": [
+      {
+        "path": "sdk/discovery/creature_gait_transfer_native_result_v1.json",
+        "sha256": "448361c747658736a0ef795ff253920406d83010ed079391e690a878c8d805b6",
+        "byte_length": 476703
+      },
+      {
+        "path": "sdk/discovery/creature_gait_transfer_v1.json",
+        "sha256": "6e7b4f27bf5da5fbe69c6b140b0a3f59271a2af4ca70b911c6fce084e496583c",
+        "byte_length": 97028
+      },
+      {
+        "path": "sdk/discovery/creature_batch.py",
+        "sha256": "be2e002b67960beeadffcfeb28e43511df8a619094dc7ab496a24c88d53c9fc5",
+        "byte_length": 17795
+      },
+      {
+        "path": "sdk/discovery/creature_gait_action.py",
+        "sha256": "971f6f60d54f646a5d79b208ef91c6d3af0cc0ebe4702d9366108627ed726f97",
+        "byte_length": 6666
+      },
+      {
+        "path": "sdk/discovery/creature_cpu_side_design_v1.json",
+        "sha256": "b4d15d6662935d815fe85b24500ec17aeedbe9ecede6d6c065715ee199a0861d",
+        "byte_length": 7010
+      },
+      {
+        "path": "sdk/discovery/creature_seek_stopping.py",
+        "sha256": "0fa9b5650e1559ee3a0d2f422b3bc286645853babce7e7ccd5edc03c740c4dbf",
+        "byte_length": 3758
+      },
+      {
+        "path": "sdk/core/src/runtime.rs",
+        "sha256": "5b9b5256c8479fb928db6152aca27392ea943cdb611cbed569f05e81f944092e",
+        "byte_length": 181026
+      },
+      {
+        "path": "sdk/core/src/controller.rs",
+        "sha256": "c6c089690744fee3cebfdf766d57f8cc82dec7812de209ad5833afd2300e036e",
+        "byte_length": 109334
+      },
+      {
+        "path": "sdk/core/src/bw19v_batch.rs",
+        "sha256": "7009031438b6e2351cd187a7c7c789a4a3f57020ff99e4fa058f33de6e910f11",
+        "byte_length": 9281
+      },
+      {
+        "path": "sdk/adapters/mujoco/sporespore_mujoco_adapter/selected_policy_development.py",
+        "sha256": "306669481601cc91c8146e84a202a57228672e23c3f9daa0c531d2eb9d077e46",
+        "byte_length": 49444
+      }
+    ],
+    "modules_bytes": [
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/numpy/__init__.py",
+        "sha256": "65d5e777b6d662ba19cb80800bef3eb999eda7aee51eea62c308feabf679dba4",
+        "byte_length": 27550
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/numpy/_core/_multiarray_umath.cp311-win_amd64.pyd",
+        "sha256": "4fb4c5d62a6bd766eea716350eaf5396580e33cf7dc159e305488d1b7d72dad2",
+        "byte_length": 3703296
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/__init__.py",
+        "sha256": "131342cd035fa2022b8ea46e1380aaa80641ee1d983d65c427a694517c3c6790",
+        "byte_length": 8067
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/_functions.cp311-win_amd64.pyd",
+        "sha256": "558529970ab8da0f96a85e80f7c396331ed80f04ed9592e77431202ab621d3a2",
+        "byte_length": 1129472
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/_specs.cp311-win_amd64.pyd",
+        "sha256": "75eced76d82f0f76c958c8208630b10d4a8ce9245bc66cffdcaed0b2930cf971",
+        "byte_length": 5107712
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/_structs.cp311-win_amd64.pyd",
+        "sha256": "bb5cf4133c28c887c587d53ac2a627251a22beab818a4e849784d221eee6da72",
+        "byte_length": 5912576
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/mujoco.dll",
+        "sha256": "5144ebd4c805290c8be5a25702ab83ebc137bea67cf4a767164b38fc8c69b2dc",
+        "byte_length": 5256704
+      }
+    ],
+    "programs": {
+      "controls": "e03fd8ca10e506cfd9672465e815241991a6f98231b8d6c158ec8d14c6caa742",
+      "read": "e90316469392e0f2f3ec702dca456042575531b800ffcd8354915bb919355dcf",
+      "verify": "92a214e68419ae7dd350c784d203843397c4edb9d3106e7332ec3fbb7609d9bb"
+    },
+    "world_build_count": 0,
+    "solver_steps": 0,
+    "training_data_authority": false,
+    "physical_acceptance_authority": false,
+    "release_authority": false,
+    "challenge_execution_authority": false,
+    "source": "33f7e8b9ec392b084c82d659d38289958882a034",
+    "component": "dadffb1a6e89de2b89efb1ca827f4614ac1da3304cc612293fe087a1b47fe9ef"
+  },
+  "retained": [
+    {
+      "archive_relative_path": "sdk2-gait-fall-access-design-v1-declaration-verification-a436c8b76e7c44f1a66b4752186e2999",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "5716cc373b0e95ccc7b82ad951b9c73c86ee5d935947b851a4b33164b37c21e6",
+        "byte_length": 2506
+      },
+      "input_count": 10,
+      "retained_files": 4,
+      "retained_bytes": 28184,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 1.304575099988142,
+      "invocation": {
+        "byte_length": 14674,
+        "path": "invocation.json",
+        "sha256": "e863114a692fb4a8d51532f1c942634ab0889e6ded2531710b36c788051db0aa"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "byte_length": 11004,
+        "path": "stdout.log",
+        "sha256": "b86e552bae734779f24d1d39f295117dbc9a10e41d6b7c4c219e20800fdab062"
+      },
+      "source_commit": "33f7e8b9ec392b084c82d659d38289958882a034"
+    },
+    {
+      "archive_relative_path": "sdk2-fall-access-controls-v1-verification-60639a1ee9844e1c995e8dd5bf79587a",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "b0cb7799cc9fc37f896bf06671acc151e6d05f58cf4a2a1ca0beff78c9bd7c2e",
+        "byte_length": 2826
+      },
+      "input_count": 11,
+      "retained_files": 5,
+      "retained_bytes": 25736,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 0.6686686000030022,
+      "invocation": {
+        "byte_length": 22635,
+        "path": "invocation.json",
+        "sha256": "b71fe8f73d8905d90841df453eb85db83df47d60d1fc7adc12fb2edb8ae52582"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "byte_length": 272,
+        "path": "stdout.log",
+        "sha256": "19199d6259e405018e496b171a64c39b4931626a66f4e7864e73b35eccfba8bd"
+      },
+      "file_inventory": {
+        "byte_length": 3,
+        "path": "files.json",
+        "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      },
+      "source_commit": "33f7e8b9ec392b084c82d659d38289958882a034"
+    },
+    {
+      "archive_relative_path": "sdk2-fall-access-read-v1-verification-2190a45188d641df89775294b4d38efc",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "21befdb5992c14d467949e8e1829cb90c72590fdca1297761c6208b3a69f2593",
+        "byte_length": 2982
+      },
+      "input_count": 12,
+      "retained_files": 89,
+      "retained_bytes": 324773,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 118.6053310999996,
+      "invocation": {
+        "byte_length": 18300,
+        "path": "invocation.json",
+        "sha256": "f833bee2279cbdd5232b4667e9cc43ecf76b898340384a66c4cfde6c43213839"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "byte_length": 116392,
+        "path": "stdout.log",
+        "sha256": "34ce07f85a8c907c6dd0f3e45402bc7fd188750764deab90b90ac0c3554f425d"
+      },
+      "file_inventory": {
+        "byte_length": 13179,
+        "path": "files.json",
+        "sha256": "f8e05c0a4e80ed74a503ca386cc3b0d4296cd175830f606b30a06ef73fa077ab"
+      },
+      "source_commit": "33f7e8b9ec392b084c82d659d38289958882a034"
+    },
+    {
+      "archive_relative_path": "sdk2-fall-access-verify-v1-verification-0a0778fcfb0f4309b85583d94757d001",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "b8cb5c2a66514972c0297ec18040109a595ec16d59630236977b366253e220d3",
+        "byte_length": 3128
+      },
+      "input_count": 13,
+      "retained_files": 89,
+      "retained_bytes": 325994,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 38.89810189997661,
+      "invocation": {
+        "byte_length": 19376,
+        "path": "invocation.json",
+        "sha256": "689a4ab7414a334701b5ce102c5effc3394928df08e3a02f9c8c219bdd23a965"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "byte_length": 116391,
+        "path": "stdout.log",
+        "sha256": "01202e4ec8176283c1e453265e9d85f27d51f5eda6bb708be85c7ab1ab381c9f"
+      },
+      "file_inventory": {
+        "byte_length": 13179,
+        "path": "files.json",
+        "sha256": "f8e05c0a4e80ed74a503ca386cc3b0d4296cd175830f606b30a06ef73fa077ab"
+      },
+      "source_commit": "33f7e8b9ec392b084c82d659d38289958882a034"
+    }
+  ],
+  "summary": {
+    "episodes": 84,
+    "requests": 120960,
+    "observations": 76,
+    "steps": 604800,
+    "bytes": 10114456155,
+    "result": {
+      "cues": [
+        {
+          "fast": [
+            2,
+            2,
+            2
+          ],
+          "rest": [
+            0,
+            0,
+            0
+          ],
+          "false": 12,
+          "lead": false
+        },
+        {
+          "fast": [
+            0,
+            0,
+            0
+          ],
+          "rest": [
+            0,
+            0,
+            0
+          ],
+          "false": 0,
+          "lead": false
+        }
+      ],
+      "priority": "partial_or_redirect",
+      "arrivals": 8
+    }
+  },
+  "independent_reader": 3
+}

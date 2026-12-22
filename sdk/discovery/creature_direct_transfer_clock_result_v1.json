@@ -1,0 +1,875 @@
+{
+  "schema_version": "locolemotion_creature_direct_transfer_clock_result_v1",
+  "date": "2026-12-22",
+  "source_commit": "33f7e8b9ec392b084c82d659d38289958882a034",
+  "component": {
+    "path": "sdk/discovery/creature_comparison_component_v18.json",
+    "sha256": "dadffb1a6e89de2b89efb1ca827f4614ac1da3304cc612293fe087a1b47fe9ef",
+    "byte_length": 465515
+  },
+  "retained_in": "SporeSpore_Evidence",
+  "step": "refine",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "mujoco_cpu",
+    "authority_mode": "zero_world_diagnostic",
+    "question_class": "development"
+  },
+  "question": "In the faster direct transfer, do per-command request and reply file publication or the controller response dominate the period overrun? Does the observation itself disturb timing enough to change the decision?",
+  "status": "interval_cost_priority_withheld",
+  "interpretation": "The two orders agree on all recorded bytes. 917 control and 942 instrumented intervals exceeded the command period out of 960 each. No cost group met the timing priority on all eight measured groups.",
+  "next_gate": "Check individual subphases and measurement overhead before making any changes to the receiver.",
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "all_attempts_retained": true,
+  "confirmed_gain": false,
+  "training_data_authority": false,
+  "model_trained": false,
+  "equivalence_authority": false,
+  "physical_acceptance_authority": false,
+  "challenge_execution_authority": false,
+  "automatic_adoption": false,
+  "release_authority": false,
+  "design": {
+    "schema_version": "locolemotion_direct_cost_design_v1",
+    "ledger_scope": {
+      "subsystem": "discovery",
+      "engine_scope": "mujoco_cpu",
+      "authority_mode": "zero_world_diagnostic",
+      "question_class": "development"
+    },
+    "step": "refine",
+    "why": "Direct transfer retained byte identity and a large wall gain, yet all 11520 archived command copies exceeded 1/120 s. Measure the remaining cost before selecting another optimization.",
+    "question": "In the faster direct transfer, do per-command request and reply file publication or the controller response dominate the period overrun? Does the observation itself disturb timing enough to change the decision?",
+    "comparison": "Use the same isolated synchronous session and compiled core. A keeps the existing direct function. B splits it with monotonic stamps at encoding, request file publication, request validation, controller response with input digest, ledger serialization, ledger write and flush, reply encoding and deadline, reply publication, caller acceptance with hashing, then the same guarded copy and journal. Neither changes a byte of the policy input, output or delivery specification. Reverse timing order in the second pair. Preserve exact request and reply bytes and controller transactions in both. No changed transport or actuator delivery.",
+    "split": "Take precisely the first 120 commands of all four exposed CPU feedback v5 main histories, bodies 0 and 2 with baseline and profile 27. Same order in each pass ABBA, fresh session and buffers per cell. Use tick 120 as a separate consumption acknowledgement in a 120-interval fixture with unchanged packet identity except declared decisions. Exclude its time from the command denominator. Timings describe archive replay of a prefix, not independent samples or full episodes.",
+    "budget": "ABBA, 16 runs, 1920 copied intervals plus 16 closing snapshots. Before measuring, use two fresh two-command sessions plus protocol and accounting fixtures. One contained zero-world visitor under the operation mutex per stage, 300 s each plus two separate archive checks at most 300 s each. No physical, challenge or native worker overlap. One process and one CPU thread for replay.",
+    "controls": "Reject stale or malformed bytes, altered actor, tick, digest, limits, consumption, target bits, unavailable or expired delivery, nonexclusive writes, bad timestamps, excess clock span, incomplete histories and indistinguishable storage and response costs. Include successful and deliberately refused protocol cases plus independent verification of actual retained files and each lifecycle proof.",
+    "rule": "Within each order compare total measured command time B/A across all four cells. Require both ratios between 0.80 and 1.25 inclusive and complete byte agreement before any optimization priority. Require a single bucket to be strictly largest and at least 40 percent of timed command duration in every cell of both B slots. Group the two publication stages together, and combine request/ledger/reply encoding into one serialization bucket. Keep all other stages separate. If the same bucket qualifies in all eight groups, focus a follow-up there. If not, report the two largest in each and time finer subphases before changing the policy or archive path. Count overruns by cell and slot, and how many would remain even with the largest bucket subtracted as a favorable arithmetic limit. Never credit a projected saving as measured.",
+    "evaluation": "perf_counter_ns timestamps for every interval, exact conservation of the sum of adjacent stage intervals, with startup, close and intercommand time retained separately. Recompute test identity, lifecycle, inputs, delivery words, deadlines, hash chain, ratios, nearest-rank p95, maximum, bucket contributions and decisions from original archive bytes and new retained output by a separate program. Ties by bucket name for display only. Use the full 120 Hz nominal period in integer arithmetic.",
+    "stop": "Stop on binding drift, fixture failure, budget overrun, missing bytes, failed cleanup, unverified output, invalid clocks or reconstruction mismatch. Retain all refusals. No changes to host code or defaults within this comparison.",
+    "limits": "One machine replaying prefixes on a process-local direct caller. The response stage includes its Python wrapper and request digest. Files remain on the original evidence volume. No estimate of physics, release performance, command reliability under adversarial timing or real time.",
+    "parents": [
+      [
+        "sdk2-feedback-walk-route-v5-verification-9872ee34c3204409a9ad496e43a82146",
+        "38a99a9aef4e118cc318a17fac2e82c20158f2d3c1f17460fceaa7fe5a1da912"
+      ],
+      [
+        "sdk2-feedback-walk-v5-verification-c072d999b46345feb12cdda473e0b012",
+        "298030e4b22de7912490ef716a6177c248f990e4f588cff28d0e9055ffe47344"
+      ],
+      [
+        "sdk2-cpu-handoff-full-declaration-verification-09c9a42099f34e818bb1c9b59fdc97e9",
+        "3d41ba9a0284f45f4864ed8ebb6deb20d3bf0a14d6750c81fbaade66c99cfb48"
+      ],
+      [
+        "sdk2-cpu-handoff-full-controls-verification-eb29416629e640618c8a0fcaa64aa59e",
+        "5f00c557f6efdc24bb56776dc38a991d3fac9b0b519f2cf670e8ceac5384e14f"
+      ],
+      [
+        "sdk2-cpu-handoff-full-timing-verification-1672a787608e4e71af595d33e3da592c",
+        "d48e4a209880731080042868e7dee07cbd1299259f097a471e6d802f174c51e6"
+      ],
+      [
+        "sdk2-cpu-handoff-full-independent-verification-1887d556aa6c43eea2a53f7e25206ef9",
+        "0f721834ae119ae8bc10c82a9e95fe8bc2f6e336bea11c7c71fe1ceef20a7c90"
+      ]
+    ],
+    "inputs": [
+      "creature_feedback_files.py",
+      "creature_feedback_replay.py",
+      "creature_feedback_session.py",
+      "creature_feedback_cpu.py",
+      "creature_feedback_contract.py",
+      "creature_command_packet.py",
+      "creature_batch.py",
+      "creature_feedback_copy_clock_result_v1.json",
+      "creature_feedback_replay_cost_result_v1.json",
+      "creature_command_observation.py",
+      "test_creature_feedback_witness.py",
+      "creature_feedback_result_v5.json",
+      "creature_caller_retirement_race_result_v1.json",
+      "creature_feedback_handoff_full_result_v1.json",
+      "creature_feedback_v5.json",
+      "run_contact_sequence_native_v2.py",
+      "contained_stage_owner_v2.py",
+      "creature_command_cpu.py",
+      "creature_native_model.py",
+      "gpu_portable_search.py",
+      "actuation_measurement.py",
+      "run_residual_native.py",
+      "creature_receiver_compensation_result_v1.json",
+      "creature_receiver_ownership_result_v1.json"
+    ],
+    "images": {
+      "exe": "21bb438c0d4a6f1f164b9a646f6ee000340185e5871180aec06db8d3f07c0082",
+      "SPORESPORE_LOCOMOTION_LIBRARY": "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99",
+      "QUADRUPED_TEST_CORE": "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99",
+      "PORTABLE_BATCH_BASELINE_CORE": "5fafe9a27578e4fbd642d7dd83599ff221853b095ab628e54a9c4f1e09d5f977"
+    },
+    "earlier_attempts": [],
+    "original": "a77abb439405172e6ee2cf677e63efd0ae7a0306",
+    "core": "dea0c355f417b4bb6186a448135e8be4a0f996828f19dc4dfbaafbf7e8a34b2e",
+    "old_plan": {
+      "path": "sdk/discovery/creature_feedback_v5.json",
+      "sha256": "8ac80a86ba4c7b34857af88c6475d3138e95dcb5c194280680df03c1484ff879",
+      "byte_length": 440859
+    },
+    "orders": "ABBA",
+    "n": 120,
+    "lifecycle": "Keep every ordinary cleanup check. Require the child to signal before proceeding, verify exact live job membership for both the launcher and the waiting visitor, retain handles until they signal termination, recheck every final wait and require cleanup after exit. No reopened process. Deny credit if a visit could not prove live membership. One active job and unchanged measurement rules. This witness runs before any timed section or controlled interruption.",
+    "automatic_adoption": false,
+    "equivalence_authority": false,
+    "model_trained": false,
+    "sources": [
+      {
+        "path": "sdk/discovery/creature_feedback_files.py",
+        "sha256": "5a2c86eac966664d1733b8034a6d45a43895a1a8834e4d7028140a40e7fa479a",
+        "byte_length": 3160
+      },
+      {
+        "path": "sdk/discovery/creature_feedback_replay.py",
+        "sha256": "aea143356dee79ecb84587d44edc6a09c847db20c9e4db390de352aea234cfde",
+        "byte_length": 39523
+      },
+      {
+        "path": "sdk/discovery/creature_feedback_session.py",
+        "sha256": "94aa2656add5f613f42bf135ccc804963752a7e781912e6351e36f43502c18c3",
+        "byte_length": 19604
+      },
+      {
+        "path": "sdk/discovery/creature_feedback_cpu.py",
+        "sha256": "7076611593bfba44242b08d89c86f93ce3f5de40af44f7e2331fa4ecbfe27271",
+        "byte_length": 13189
+      },
+      {
+        "path": "sdk/discovery/creature_feedback_contract.py",
+        "sha256": "054ab6ac5600eefc23ff69e19369df5ccc062f49d222130ff9291c98bb4169f8",
+        "byte_length": 17285
+      },
+      {
+        "path": "sdk/discovery/creature_command_packet.py",
+        "sha256": "e775dc1473c3e72ca57389fca4e53dbfa202f0a370ad784314c456166855567e",
+        "byte_length": 7363
+      },
+      {
+        "path": "sdk/discovery/creature_batch.py",
+        "sha256": "be2e002b67960beeadffcfeb28e43511df8a619094dc7ab496a24c88d53c9fc5",
+        "byte_length": 17795
+      },
+      {
+        "path": "sdk/discovery/creature_feedback_copy_clock_result_v1.json",
+        "sha256": "f1adc174e306d4b9a265c5c9dc1e145ef63684da2fc11ed9682eb8f49d83895b",
+        "byte_length": 12705
+      },
+      {
+        "path": "sdk/discovery/creature_feedback_replay_cost_result_v1.json",
+        "sha256": "f2ade62d7f8166c73664073d8a0efc3f430f18954be93ed68a66943b2fb10022",
+        "byte_length": 47298
+      },
+      {
+        "path": "sdk/discovery/creature_command_observation.py",
+        "sha256": "fc5c69878b8eca890ec7ce24c359dda23bc32f781a47d0774f851fc78f6e954a",
+        "byte_length": 17550
+      },
+      {
+        "path": "sdk/discovery/test_creature_feedback_witness.py",
+        "sha256": "96fea028765bb5ca62001a4da6cbd7748eab96b53d816a8c8e6f9f2385837441",
+        "byte_length": 9724
+      },
+      {
+        "path": "sdk/discovery/creature_feedback_result_v5.json",
+        "sha256": "48568f3d5f267a2d6134b2bddf6bb9d7baaf18ab1de1d3573c7269ad8656eed6",
+        "byte_length": 75902
+      },
+      {
+        "path": "sdk/discovery/creature_caller_retirement_race_result_v1.json",
+        "sha256": "c324c55cfee46b99a36db0bcad09bda7b9682addf867c4c34803819104568af1",
+        "byte_length": 20992
+      },
+      {
+        "path": "sdk/discovery/creature_feedback_handoff_full_result_v1.json",
+        "sha256": "626cd7d27aefc37d0f5112d8db072712d7637e496cfa2269173c9e7c87689075",
+        "byte_length": 49674
+      },
+      {
+        "path": "sdk/discovery/creature_feedback_v5.json",
+        "sha256": "8ac80a86ba4c7b34857af88c6475d3138e95dcb5c194280680df03c1484ff879",
+        "byte_length": 440859
+      },
+      {
+        "path": "sdk/discovery/run_contact_sequence_native_v2.py",
+        "sha256": "d7ea038ebf5031cfbe107b78d856f9ff8903dde73be2c074f23625c0e1cd0ad6",
+        "byte_length": 12151
+      },
+      {
+        "path": "sdk/discovery/contained_stage_owner_v2.py",
+        "sha256": "3b5081db40a1f2187470eaa9893b153824e9dc41fc8a1189bb88ff815f773590",
+        "byte_length": 5013
+      },
+      {
+        "path": "sdk/discovery/creature_command_cpu.py",
+        "sha256": "269aab29d947e8b6bdcdff198dc0c51f0820ab4518fbd77d2ad27beb2f6481a1",
+        "byte_length": 7711
+      },
+      {
+        "path": "sdk/discovery/creature_native_model.py",
+        "sha256": "c76c5196bc085e260939067f8b5c887a5167f47e3aefef1314f0222889bfc2c2",
+        "byte_length": 12734
+      },
+      {
+        "path": "sdk/discovery/gpu_portable_search.py",
+        "sha256": "d2ee99bb18834bf589c1d5c363be342bdb1696211602e09566b10992ffef37f6",
+        "byte_length": 16199
+      },
+      {
+        "path": "sdk/discovery/actuation_measurement.py",
+        "sha256": "1ea8c7704760a27c7c13471432f234c7ef58ee6a2b8783b71f294c17be65b4b0",
+        "byte_length": 4925
+      },
+      {
+        "path": "sdk/discovery/run_residual_native.py",
+        "sha256": "dff4a72b0a7702d250f600dbd17419edf1c48673a5be6eba6ac66c523415c288",
+        "byte_length": 10059
+      },
+      {
+        "path": "sdk/discovery/creature_receiver_compensation_result_v1.json",
+        "sha256": "8df3da648049c0516cb5cab82a4c90016c2feb6e3b8cd2a472ad9198f218212f",
+        "byte_length": 38808
+      },
+      {
+        "path": "sdk/discovery/creature_receiver_ownership_result_v1.json",
+        "sha256": "c3aafe896a4be935791b49aa55f3da40f9abe664ff19cb37043f65ed492b9ccf",
+        "byte_length": 95868
+      }
+    ],
+    "modules_bytes": [
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/numpy/__init__.py",
+        "sha256": "65d5e777b6d662ba19cb80800bef3eb999eda7aee51eea62c308feabf679dba4",
+        "byte_length": 27550
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/numpy/_core/_multiarray_umath.cp311-win_amd64.pyd",
+        "sha256": "4fb4c5d62a6bd766eea716350eaf5396580e33cf7dc159e305488d1b7d72dad2",
+        "byte_length": 3703296
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/__init__.py",
+        "sha256": "131342cd035fa2022b8ea46e1380aaa80641ee1d983d65c427a694517c3c6790",
+        "byte_length": 8067
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/_functions.cp311-win_amd64.pyd",
+        "sha256": "558529970ab8da0f96a85e80f7c396331ed80f04ed9592e77431202ab621d3a2",
+        "byte_length": 1129472
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/_specs.cp311-win_amd64.pyd",
+        "sha256": "75eced76d82f0f76c958c8208630b10d4a8ce9245bc66cffdcaed0b2930cf971",
+        "byte_length": 5107712
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/_structs.cp311-win_amd64.pyd",
+        "sha256": "bb5cf4133c28c887c587d53ac2a627251a22beab818a4e849784d221eee6da72",
+        "byte_length": 5912576
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/mujoco.dll",
+        "sha256": "5144ebd4c805290c8be5a25702ab83ebc137bea67cf4a767164b38fc8c69b2dc",
+        "byte_length": 5256704
+      }
+    ],
+    "programs": {
+      "visitor": "48bb803efd2bdea0570aeeef7967334cbd3fe156edf0614bc948da23ee13dc90",
+      "reconstructor": "6d8d565829d58edb7c14e887f97d84fcde6b79682de4098b6d8fc5f8518fe90e",
+      "witness": "90e42e122138fd22977f2508949738ac3d37e64c4122334e5b67025c5083932f",
+      "owner": "a873ac28282cf523ef302b175f821faa91294761c91497dd5541978ade29eeb0"
+    },
+    "world_build_count": 0,
+    "solver_steps": 0,
+    "training_data_authority": false,
+    "physical_acceptance_authority": false,
+    "release_authority": false,
+    "challenge_execution_authority": false,
+    "source": "33f7e8b9ec392b084c82d659d38289958882a034",
+    "component": "dadffb1a6e89de2b89efb1ca827f4614ac1da3304cc612293fe087a1b47fe9ef"
+  },
+  "retained": [
+    {
+      "archive_relative_path": "sdk2-cpu-direct-cost-v1-declaration-verification-7f5a88510fae48f2b5eaa4bcb85ac59a",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "72d01a32272ec301e627402315f7f80d8201c2d7321a6d683ecc224b7f9d0df2",
+        "byte_length": 1895
+      },
+      "input_count": 6,
+      "retained_files": 4,
+      "retained_bytes": 32123,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 1.4463401999964844,
+      "invocation": {
+        "byte_length": 16897,
+        "path": "invocation.json",
+        "sha256": "87dee4a464b3e4f3439a16744aa161d10c8378f7388bae64e99e4bcb9966ec66"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "byte_length": 13331,
+        "path": "stdout.log",
+        "sha256": "a1ef6fd9325af239543a60987de8447ae1f622fdedb66a20cc0bd8837e5d3859"
+      },
+      "source_commit": "33f7e8b9ec392b084c82d659d38289958882a034"
+    },
+    {
+      "archive_relative_path": "sdk2-relay1-test-verification-458983cbff0e4f118727567a66e6c0ef",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "0747d92ded391c47c83280d9e4ac2b7ee70ad70c30feac6b4228e3aac157d2c4",
+        "byte_length": 2209
+      },
+      "input_count": 7,
+      "retained_files": 30,
+      "retained_bytes": 403322,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 39.51309759999276,
+      "invocation": {
+        "byte_length": 36460,
+        "path": "invocation.json",
+        "sha256": "b20cf06127f27c0230019ac16ec9fca02d55446397bf3aebe34c48e39a5cb44d"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "byte_length": 272,
+        "path": "stdout.log",
+        "sha256": "2a2cb2b9e7e627a655bbb9017e91099f566cdecd60a7b0310f508657e0705ddb"
+      },
+      "file_inventory": {
+        "byte_length": 4260,
+        "path": "files.json",
+        "sha256": "f722d59555a3ca917470da4eade0952aa84741f0f07814d2c9d1a9ec8fea891b"
+      },
+      "source_commit": "33f7e8b9ec392b084c82d659d38289958882a034"
+    },
+    {
+      "archive_relative_path": "sdk2-direct-cost-v1-control-recomputed-verification-f56897ba58e54f1fbd441819ddbe02a1",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "a1ff1235ed93731b5b9aae342bf4050fb2e42d268ba54102a29b5ae32dea6bb7",
+        "byte_length": 2180
+      },
+      "input_count": 8,
+      "retained_files": 4,
+      "retained_bytes": 15938,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 0.9789570000139065,
+      "invocation": {
+        "byte_length": 12487,
+        "path": "invocation.json",
+        "sha256": "9dd7a3b63ed90d287217804d51923eb6d71568bc8bae4072a8dcdbd470f29d9c"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "byte_length": 1271,
+        "path": "stdout.log",
+        "sha256": "1a1ad916878abc65b2094e6019f814d7c91e51d46d80b9a3410e2723dfbb93c4"
+      },
+      "source_commit": "33f7e8b9ec392b084c82d659d38289958882a034"
+    },
+    {
+      "archive_relative_path": "sdk2-relay1-run-verification-936137aed53340f9953fb20533bf3001",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "d5dee421850585f3866f6e492e5aa9ee5c05d3a161340072c8855e1af7925c97",
+        "byte_length": 2509
+      },
+      "input_count": 9,
+      "retained_files": 3917,
+      "retained_bytes": 169320929,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 63.28735910000978,
+      "invocation": {
+        "byte_length": 36750,
+        "path": "invocation.json",
+        "sha256": "1940872c5f01e2de851b131ce23a3fd15b260dbf14744bd7dc72249f602381eb"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "byte_length": 265,
+        "path": "stdout.log",
+        "sha256": "8f29b41339e2b2ac3b1cde1e216b5352e24d16006cfb4562f2ce205f1e5403e2"
+      },
+      "file_inventory": {
+        "byte_length": 705847,
+        "path": "files.json",
+        "sha256": "2f1c7c14578f4b80edbd67016cd93cb8926d9252d92f9eac43b853c5fa596033"
+      },
+      "source_commit": "33f7e8b9ec392b084c82d659d38289958882a034"
+    },
+    {
+      "archive_relative_path": "sdk2-direct-cost-v1-recomputed-verification-03ab5d3910824107aa26ce17df5977cb",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "e6e4ed782f41aa4d354efd0d032711be63eb7020e29132555b49c08ed2ea08ec",
+        "byte_length": 2476
+      },
+      "input_count": 10,
+      "retained_files": 4,
+      "retained_bytes": 21969,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 8.229171199986013,
+      "invocation": {
+        "byte_length": 13079,
+        "path": "invocation.json",
+        "sha256": "6813f872f75006483b284dec57cb7d59eb54c2c67f54d3fa722d8a8b8d5a658e"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "byte_length": 6414,
+        "path": "stdout.log",
+        "sha256": "76708db14579d404dfb5a7f1632b80d16b877abbb1b28dd6345c9e29f2f3db9d"
+      },
+      "source_commit": "33f7e8b9ec392b084c82d659d38289958882a034"
+    }
+  ],
+  "summary": {
+    "intervals": 1920,
+    "matched": true,
+    "signals_checked": true,
+    "requests": 1936,
+    "decision": {
+      "measured_baseline": [
+        [
+          7105762400,
+          7307716600
+        ],
+        [
+          9590772600,
+          7725852800
+        ]
+      ],
+      "bounded": true,
+      "priority": null
+    },
+    "rows": [
+      {
+        "arm": "A",
+        "name": "0-mujoco_0_baseline",
+        "wall": 2358336400,
+        "commands": 2351376100,
+        "close": 1409200,
+        "outside": 5551100,
+        "over": 110,
+        "p95": 51502800,
+        "maximum": 199526700
+      },
+      {
+        "arm": "A",
+        "name": "0-mujoco_0_joint_population_27",
+        "wall": 1411008300,
+        "commands": 1402024700,
+        "close": 1092400,
+        "outside": 7891200,
+        "over": 120,
+        "p95": 16533300,
+        "maximum": 72030600
+      },
+      {
+        "arm": "A",
+        "name": "0-mujoco_2_baseline",
+        "wall": 1469394800,
+        "commands": 1463317600,
+        "close": 1110900,
+        "outside": 4966300,
+        "over": 108,
+        "p95": 21445700,
+        "maximum": 69293500
+      },
+      {
+        "arm": "A",
+        "name": "0-mujoco_2_joint_population_27",
+        "wall": 2101446700,
+        "commands": 2090998200,
+        "close": 5721700,
+        "outside": 4726800,
+        "over": 120,
+        "p95": 55447600,
+        "maximum": 114102600
+      },
+      {
+        "arm": "B",
+        "name": "1-mujoco_0_baseline",
+        "wall": 2009822300,
+        "commands": 1993710200,
+        "close": 1143600,
+        "outside": 14968500,
+        "over": 117,
+        "p95": 45443100,
+        "maximum": 127045800,
+        "stages": [
+          37879300,
+          468091600,
+          62518700,
+          810651900,
+          83763700,
+          6873000,
+          3444300,
+          470937300,
+          16236800,
+          33313600
+        ],
+        "buckets": {
+          "response": 810651900,
+          "request": 62518700,
+          "accept": 16236800,
+          "copy": 33313600,
+          "publish": 939028900,
+          "write": 6873000,
+          "serial": 125087300
+        },
+        "top": [
+          "publish",
+          "response"
+        ],
+        "winner": "publish",
+        "remaining": 56
+      },
+      {
+        "arm": "B",
+        "name": "1-mujoco_0_joint_population_27",
+        "wall": 1931236900,
+        "commands": 1925172400,
+        "close": 1160100,
+        "outside": 4904400,
+        "over": 120,
+        "p95": 51676700,
+        "maximum": 95393000,
+        "stages": [
+          36555700,
+          115002600,
+          56487800,
+          911286100,
+          84450500,
+          51931200,
+          3296500,
+          613614200,
+          15859400,
+          36688400
+        ],
+        "buckets": {
+          "response": 911286100,
+          "request": 56487800,
+          "accept": 15859400,
+          "copy": 36688400,
+          "publish": 728616800,
+          "write": 51931200,
+          "serial": 124302700
+        },
+        "top": [
+          "response",
+          "publish"
+        ],
+        "winner": "response",
+        "remaining": 21
+      },
+      {
+        "arm": "B",
+        "name": "1-mujoco_2_baseline",
+        "wall": 1452153300,
+        "commands": 1444845500,
+        "close": 1429300,
+        "outside": 5878500,
+        "over": 119,
+        "p95": 17026500,
+        "maximum": 54449100,
+        "stages": [
+          43479900,
+          173947100,
+          74210400,
+          918613600,
+          94380400,
+          7446900,
+          4554000,
+          82021400,
+          18572500,
+          27619300
+        ],
+        "buckets": {
+          "response": 918613600,
+          "request": 74210400,
+          "accept": 18572500,
+          "copy": 27619300,
+          "publish": 255968500,
+          "write": 7446900,
+          "serial": 142414300
+        },
+        "top": [
+          "response",
+          "publish"
+        ],
+        "winner": "response",
+        "remaining": 6
+      },
+      {
+        "arm": "B",
+        "name": "1-mujoco_2_joint_population_27",
+        "wall": 1749574100,
+        "commands": 1742034300,
+        "close": 1886000,
+        "outside": 5653800,
+        "over": 120,
+        "p95": 18919800,
+        "maximum": 63524400,
+        "stages": [
+          47890500,
+          68182400,
+          73116200,
+          1146920200,
+          105184100,
+          8288400,
+          4888800,
+          237811700,
+          21197400,
+          28554600
+        ],
+        "buckets": {
+          "response": 1146920200,
+          "request": 73116200,
+          "accept": 21197400,
+          "copy": 28554600,
+          "publish": 305994100,
+          "write": 8288400,
+          "serial": 157963400
+        },
+        "top": [
+          "response",
+          "publish"
+        ],
+        "winner": "response",
+        "remaining": 6
+      },
+      {
+        "arm": "B",
+        "name": "2-mujoco_0_baseline",
+        "wall": 1490975100,
+        "commands": 1482434100,
+        "close": 1732700,
+        "outside": 6808300,
+        "over": 120,
+        "p95": 16210900,
+        "maximum": 70710900,
+        "stages": [
+          45738200,
+          161863500,
+          72390800,
+          963807600,
+          102246400,
+          9352500,
+          4705000,
+          78223200,
+          19115000,
+          24991900
+        ],
+        "buckets": {
+          "response": 963807600,
+          "request": 72390800,
+          "accept": 19115000,
+          "copy": 24991900,
+          "publish": 240086700,
+          "write": 9352500,
+          "serial": 152689600
+        },
+        "top": [
+          "response",
+          "publish"
+        ],
+        "winner": "response",
+        "remaining": 4
+      },
+      {
+        "arm": "B",
+        "name": "2-mujoco_0_joint_population_27",
+        "wall": 1841895100,
+        "commands": 1835688800,
+        "close": 1184900,
+        "outside": 5021400,
+        "over": 120,
+        "p95": 36343700,
+        "maximum": 176273800,
+        "stages": [
+          35691800,
+          221861400,
+          55753600,
+          902289600,
+          84749500,
+          39753800,
+          3463400,
+          450962700,
+          15681200,
+          25481800
+        ],
+        "buckets": {
+          "response": 902289600,
+          "request": 55753600,
+          "accept": 15681200,
+          "copy": 25481800,
+          "publish": 672824100,
+          "write": 39753800,
+          "serial": 123904700
+        },
+        "top": [
+          "response",
+          "publish"
+        ],
+        "winner": "response",
+        "remaining": 21
+      },
+      {
+        "arm": "B",
+        "name": "2-mujoco_2_baseline",
+        "wall": 3642472100,
+        "commands": 3587546000,
+        "close": 50133000,
+        "outside": 4793100,
+        "over": 106,
+        "p95": 120188500,
+        "maximum": 424011800,
+        "stages": [
+          36510900,
+          2192181700,
+          59052200,
+          782874800,
+          81360400,
+          9607400,
+          3432800,
+          343821300,
+          14965800,
+          63738700
+        ],
+        "buckets": {
+          "response": 782874800,
+          "request": 59052200,
+          "accept": 14965800,
+          "copy": 63738700,
+          "publish": 2536003000,
+          "write": 9607400,
+          "serial": 121304100
+        },
+        "top": [
+          "publish",
+          "response"
+        ],
+        "winner": "publish",
+        "remaining": 47
+      },
+      {
+        "arm": "B",
+        "name": "2-mujoco_2_joint_population_27",
+        "wall": 2997274400,
+        "commands": 2685103700,
+        "close": 1886100,
+        "outside": 310284600,
+        "over": 120,
+        "p95": 59519700,
+        "maximum": 448225700,
+        "stages": [
+          44283400,
+          143159000,
+          68063900,
+          1068040400,
+          96506300,
+          74211300,
+          4417100,
+          1002514900,
+          18592500,
+          165314900
+        ],
+        "buckets": {
+          "response": 1068040400,
+          "request": 68063900,
+          "accept": 18592500,
+          "copy": 165314900,
+          "publish": 1145673900,
+          "write": 74211300,
+          "serial": 145206800
+        },
+        "top": [
+          "publish",
+          "response"
+        ],
+        "winner": "publish",
+        "remaining": 111
+      },
+      {
+        "arm": "A",
+        "name": "3-mujoco_0_baseline",
+        "wall": 1751861300,
+        "commands": 1743440000,
+        "close": 1199100,
+        "outside": 7222200,
+        "over": 107,
+        "p95": 23908200,
+        "maximum": 160231900
+      },
+      {
+        "arm": "A",
+        "name": "3-mujoco_0_joint_population_27",
+        "wall": 1931385000,
+        "commands": 1924938700,
+        "close": 1122400,
+        "outside": 5323900,
+        "over": 120,
+        "p95": 16575400,
+        "maximum": 441596200
+      },
+      {
+        "arm": "A",
+        "name": "3-mujoco_2_baseline",
+        "wall": 2294993000,
+        "commands": 2277122200,
+        "close": 1682800,
+        "outside": 16188000,
+        "over": 112,
+        "p95": 33549800,
+        "maximum": 409311300
+      },
+      {
+        "arm": "A",
+        "name": "3-mujoco_2_joint_population_27",
+        "wall": 1797401700,
+        "commands": 1780351900,
+        "close": 1131100,
+        "outside": 15918700,
+        "over": 120,
+        "p95": 16712500,
+        "maximum": 240808300
+      }
+    ]
+  },
+  "independent_reader": 4
+}

@@ -1,0 +1,414 @@
+{
+  "schema_version": "locolemotion_creature_slip_cone_result_v1",
+  "date": "2026-12-22",
+  "source_commit": "33f7e8b9ec392b084c82d659d38289958882a034",
+  "component": {
+    "path": "sdk/discovery/creature_comparison_component_v18.json",
+    "sha256": "dadffb1a6e89de2b89efb1ca827f4614ac1da3304cc612293fe087a1b47fe9ef",
+    "byte_length": 465515
+  },
+  "retained_in": "SporeSpore_Evidence",
+  "step": "swing",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "mujoco_cpu",
+    "authority_mode": "archive_only",
+    "question_class": "development"
+  },
+  "question": "Where would the recorded CPU model disk permit a positive roll moment if direction were free, and where can an ideal sliding contact point in that direction while the mass center is stationary?",
+  "status": "kinematic_witness_only",
+  "interpretation": "The ideal disk, free projection and sliding direction each admitted a distal witness in every signed group. Sliding feasibility here permits normal separation or penetration. It supplies no actual contact force.",
+  "next_gate": "Require a planted contact and account for motion of the mass center.",
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "all_attempts_retained": true,
+  "confirmed_gain": false,
+  "training_data_authority": false,
+  "model_trained": false,
+  "equivalence_authority": false,
+  "physical_acceptance_authority": false,
+  "challenge_execution_authority": false,
+  "automatic_adoption": false,
+  "release_authority": false,
+  "design": {
+    "schema_version": "locolemotion_pure_roll_shear_v1",
+    "ledger_scope": {
+      "subsystem": "discovery",
+      "engine_scope": "mujoco_cpu",
+      "authority_mode": "archive_only",
+      "question_class": "development"
+    },
+    "step": "swing",
+    "why": "The earlier 334-body fixed-pose survey found optimistic positive friction moments across side rolls at coarser increments. Normals alone still leave a gap on the exposed grid. A force pointing the useful way is not necessarily compatible with sliding. Measure both horizontal velocity components and the minimum required shear. Use actual model friction, not the higher foot descriptor.",
+    "alternatives": [
+      "Carry enough kinetic energy to coast past the gap.",
+      "Generate a favorable moment using lateral force at the floor."
+    ],
+    "question": "Where would the recorded CPU model disk permit a positive roll moment if direction were free, and where can an ideal sliding contact point in that direction while the mass center is stationary?",
+    "comparison": "First recheck identical recorded ground and body coefficients, contact geometry, model options, hinge ranges, and descriptor material. Use the ground geometry coefficient 0.95 for a deliberately favorable tangential disk. Compare it to normal support alone on the same 321 sampled poses, 17 angles and eight cases. Check all 24 points, exclude the earlier self intersections and keep 1e-9 m height ties. Record the minimum required shear to vertical load ratio and disk margin, including a separate distal tally.",
+    "evaluator": "In the body frame take the horizontal tangent equal to roll axis cross up. Directed moment per unit normal is the normal lever plus center height times favorable lateral force ratio. All loaded contacts share center height. Use a floor tolerance for ties. For each endpoint take its largest possible y and smallest mass center y independently across symmetric hinge limits. Keep exact lateral offsets and reject endpoints that cannot reach the torso plane with the earlier margins. Lower-bound the net shear ratio necessary at full range and 90 percent. Reproduce all normal exclusions at the 17 angles. Report individual and common disk exclusions with the same conservative 1e-7 m margin.",
+    "motion": "For sampled contacts, assume instantaneous pure roll at 0.25 rad/s in the favorable direction, stationary mass center and independent target-sized joint speeds up to the recorded 3.5 rad/s. A rigid material point moves along the tangent at rate times height. Subtract the sum of absolute tangential hinge Jacobian entries times speed, including the compensating center velocity. Compare moment alone to moment plus a nonpositive projected slip opportunity with strict 1e-9 m/s margin. Use an idealized point-contact disk, not a claim about the solver. Then include longitudinal surface speed and demand actual direction compatibility with ideal sliding. Write R for minus the normal lever over center height, u for tangential speed, v for longitudinal speed. Require disk radius mu greater than R and sqrt(mu^2-R^2)*u+R*abs(v) below -1e-9 m/s. Include the rotating capsule radius in material-point velocity. Compare a bounded dual maximization at slope changes to a separately constructed projected polygon.",
+    "split": "Four exposed compression cases and both signs. Solve no worlds. Keep signs paired. No validation, holdout or challenge data. Reference the frozen 104-start compression archive and earlier normal and inclined grids.",
+    "controls": "Both methods on synthetic sign, radius, tangent, CoM and tie fixtures. Refuse changed frame, ranges, XML coefficient, malformed inputs, non-finite values, missing or duplicate cases, invalid model timestep and unsupported contact models. Match the prior normal table on every sampled pose and angle. Test both speed optimizers on known rectangles, mirrored signs, degenerate projections and zero speed. Retain collision, contact and normal masks, the two speed masks and all feasible witness indices compactly.",
+    "rule": "If any integer angle still excludes every full-range feature even with shear on each signed case, deprioritize shear-only continuous roll. Otherwise require at least one collision-free sampled witness with favorable disk moment and target-sized sliding-direction compatibility at every angle in all eight cases to prioritize a contact-direction experiment. Record whether that changes when only distal contact is counted. If incomplete, inspect the first missing angle and the residual lateral speed or force requirement before a new proposal. No witness is a controller lead.",
+    "stop": "Stop on input drift, mismatched XML, invalid controls, differing masks or point estimates above 1e-8, prior normal table mismatch or reader failure. Preserve every disposition.",
+    "budget": "One fixture pass outside the scored angles and two independent passes, each at most 240 s CPU-only. Each reader evaluates 43656 pose angles, plus 6528 independent point bounds, no physics, no training.",
+    "limits": "Pure roll, rigid nonpenetrating placements, no twisting moment, friction disk assumption and illustrative speed limits only. The projection check ignores longitudinal slip. Both speed checks ignore dynamics, torque, realized speed, balance, joint-limit direction and changes of contact. Favorable force ratios need not be realizable. A missed sampled pose does not exclude another.",
+    "parents": [
+      [
+        "sdk2-drive-compression-v1-verification-e109259a5fee44cb96f334763d1ddaf4",
+        "3d71beccbfc8db98bb9d961988f2a02d028de6e0d02c83a243247bb6cacced12"
+      ],
+      [
+        "sdk2-drive-compression-v1",
+        "253b003fd0b077675c3a6fdaa2c712ac45762c1dc6c72477284f8ce97fd5c020"
+      ],
+      [
+        "sdk2-support-impulse-verified-verification-ac95024866854471842ade018374eb6c",
+        "5309d409afc48c815bda9d2d03c33169318d3540d83b2dc2c9fd7b4474f8e83b"
+      ],
+      [
+        "sdk2-roll-support-envelope-measurement-verification-2df409c68b094127a865622d7064069a",
+        "90c9e5e2ef7ff676862a8039e1565df5f0a6d914ecbd4fed0e864a2f9f1c2ae5"
+      ],
+      [
+        "sdk2-roll-support-envelope-verification-verification-065fab673f1e4a29a50aaaea0012ea5f",
+        "ad6275a4de72db44529f676ca91b027f7ea25c1c8de89e944642934bf93c8fb8"
+      ],
+      [
+        "sdk2-roll-axis-relaxation-measurement-verification-aadd4037d6a047708548329498520155",
+        "d0ddf5509dae33acec13679b252cf31834653b5126f3d2580b62904b9d762dec"
+      ],
+      [
+        "sdk2-roll-axis-relaxation-verification-verification-6a3f3ca95de94796bb413779a3f76f27",
+        "968db17e2114c07ef7761de92cfc83acc0299fc8170acfb9f43ef17e29547b24"
+      ],
+      [
+        "sdk2-roll-hinge-envelope-declaration-verification-6fa2b6222ea04c0fa637a2da420c8f5f",
+        "34dc6878270a61cc9d63a03d0511c5d27df792e6d0a3daa994dbd09e231e154d"
+      ],
+      [
+        "sdk2-roll-hinge-envelope-controls-verification-7e8842801c2c4161a58083d080778c47",
+        "832b95091330b0401c2fd999ffb3b9ee13d523a8a162e796a16bfd90df7ca17c"
+      ],
+      [
+        "sdk2-roll-hinge-envelope-measurement-verification-e2e1a7abc54749fb885b3fb22907519b",
+        "5654a52aa908570758fc8290d10ce5779af0bdc0dd3905beeef2ecd80facca5a"
+      ],
+      [
+        "sdk2-roll-hinge-envelope-verification-verification-936c0dd053ae43f9867e26a8288e8395",
+        "292b63d9cd3cfbc88f9d0d327c729922171796b10d49fc07d23db333cb45728e"
+      ],
+      [
+        "sdk2-tilted-support-grid-v1-declaration-verification-a79bdceed40d406b8fa23c73a4fcefc8",
+        "b4be11ab574a723f97ba3408718321b843ec75a6895551abe0df34776d0d8793"
+      ],
+      [
+        "sdk2-tilted-support-controls-v1-verification-89980de516bd43718d659213f84636bd",
+        "504e65c9e1c08f613969f80a32656b5591561b57cd0a2c6fc2eac500ad122904"
+      ],
+      [
+        "sdk2-tilted-support-read-v1-verification-4c5f7047a4144471bc1787c69ca7d296",
+        "c398f7f36447edf9638ff87fe24a394e2b0501bad14666423be900a3f1514660"
+      ],
+      [
+        "sdk2-tilted-support-verify-v1-verification-5c1ebaa2606f4d5fb5d517eda4f3da57",
+        "5b52a797cc277d38510b2b69ed76afcf82dad53e2f27c6d5f600b3c2e391f044"
+      ]
+    ],
+    "images": {
+      "exe": "21bb438c0d4a6f1f164b9a646f6ee000340185e5871180aec06db8d3f07c0082",
+      "SPORESPORE_LOCOMOTION_LIBRARY": "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99",
+      "QUADRUPED_TEST_CORE": "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99",
+      "PORTABLE_BATCH_BASELINE_CORE": "5fafe9a27578e4fbd642d7dd83599ff221853b095ab628e54a9c4f1e09d5f977"
+    },
+    "inputs": [
+      "creature_contact_moment.py",
+      "creature_righting_geometry.py",
+      "actuation_recovery_mechanics.py",
+      "creature_compressed_gather.py",
+      "creature_inverted_gather.py",
+      "creature_compressed_support_geometry_result_v1.json",
+      "creature_roll_hinge_envelope_result_v1.json",
+      "creature_tilted_support_grid_result_v1.json",
+      "creature_contact_moment_result_v1.json"
+    ],
+    "earlier_source": "ac50fff27b5528e47206ec7d37ca3d6d7a7c7114",
+    "bodies": [
+      0,
+      1,
+      3,
+      6
+    ],
+    "signs": [
+      1,
+      -1
+    ],
+    "band": [
+      24,
+      40
+    ],
+    "single": [
+      -0.9,
+      -0.825,
+      -0.675,
+      -0.5,
+      0,
+      0.5,
+      0.675,
+      0.825,
+      0.9
+    ],
+    "rate": 0.25,
+    "speed": 3.5,
+    "disk": 0.95,
+    "automatic_adoption": false,
+    "equivalence_authority": false,
+    "model_trained": false,
+    "sources": [
+      {
+        "path": "sdk/discovery/creature_contact_moment.py",
+        "sha256": "4ceccb99956670d3855bf0f5889aff2825f2d88e57ff273d3fbb87c37a161877",
+        "byte_length": 27635
+      },
+      {
+        "path": "sdk/discovery/creature_righting_geometry.py",
+        "sha256": "42d575c4cfe6a3e0c58a74adb8b9828b2cd21a1793ae16fdef1ec074ba9f816d",
+        "byte_length": 19057
+      },
+      {
+        "path": "sdk/discovery/actuation_recovery_mechanics.py",
+        "sha256": "1da330ed9e39fd249f8ee21fc9316e82b14fe7259d6c124099a76e6ece1b976e",
+        "byte_length": 10269
+      },
+      {
+        "path": "sdk/discovery/creature_compressed_gather.py",
+        "sha256": "3d7a701c44f20e0cc52df875ba5ada46d7374d0592aba3ff5826571115225a63",
+        "byte_length": 4923
+      },
+      {
+        "path": "sdk/discovery/creature_inverted_gather.py",
+        "sha256": "bb27bf66f2145ae98b177b576540f2248a7d1a55c49e790e77d9cb9d27c4a2a4",
+        "byte_length": 5561
+      },
+      {
+        "path": "sdk/discovery/creature_compressed_support_geometry_result_v1.json",
+        "sha256": "82c0f19aa455f71f9a8d319692c938c384e68025e59aecb77a3d1c50116dbeca",
+        "byte_length": 51114
+      },
+      {
+        "path": "sdk/discovery/creature_roll_hinge_envelope_result_v1.json",
+        "sha256": "82e98ab3600f36e451b27107c2a44519d46cb5699151eb98e2dd1327c0849aa2",
+        "byte_length": 34737
+      },
+      {
+        "path": "sdk/discovery/creature_tilted_support_grid_result_v1.json",
+        "sha256": "e0f02cc6291f945473e39ade353daf652353c40631c34d7f7f45d4a95fbfdb8c",
+        "byte_length": 26719
+      },
+      {
+        "path": "sdk/discovery/creature_contact_moment_result_v1.json",
+        "sha256": "dbb39a0802b9a357778671b6b9b33848b85f2e15b899f548d79b9a2ef43a1cd5",
+        "byte_length": 24253
+      }
+    ],
+    "modules_bytes": [
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/numpy/__init__.py",
+        "sha256": "65d5e777b6d662ba19cb80800bef3eb999eda7aee51eea62c308feabf679dba4",
+        "byte_length": 27550
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/numpy/_core/_multiarray_umath.cp311-win_amd64.pyd",
+        "sha256": "4fb4c5d62a6bd766eea716350eaf5396580e33cf7dc159e305488d1b7d72dad2",
+        "byte_length": 3703296
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/__init__.py",
+        "sha256": "131342cd035fa2022b8ea46e1380aaa80641ee1d983d65c427a694517c3c6790",
+        "byte_length": 8067
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/_functions.cp311-win_amd64.pyd",
+        "sha256": "558529970ab8da0f96a85e80f7c396331ed80f04ed9592e77431202ab621d3a2",
+        "byte_length": 1129472
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/_specs.cp311-win_amd64.pyd",
+        "sha256": "75eced76d82f0f76c958c8208630b10d4a8ce9245bc66cffdcaed0b2930cf971",
+        "byte_length": 5107712
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/_structs.cp311-win_amd64.pyd",
+        "sha256": "bb5cf4133c28c887c587d53ac2a627251a22beab818a4e849784d221eee6da72",
+        "byte_length": 5912576
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/mujoco.dll",
+        "sha256": "5144ebd4c805290c8be5a25702ab83ebc137bea67cf4a767164b38fc8c69b2dc",
+        "byte_length": 5256704
+      }
+    ],
+    "programs": {
+      "controls": "14670d94d395be4855a2eb70208e65c80aa3b1b250a23d88dab8df0849cd096e",
+      "read": "8b635351e73e4daaf9b67ae88055c1401072f204ce818a9375f3d1bfd24441c7",
+      "verify": "691c6f17304117bd8be3d5d8c5ec86e4ccfdc6d2cd450d58161cbe1a8968c235"
+    },
+    "world_build_count": 0,
+    "solver_steps": 0,
+    "training_data_authority": false,
+    "physical_acceptance_authority": false,
+    "release_authority": false,
+    "challenge_execution_authority": false,
+    "source": "33f7e8b9ec392b084c82d659d38289958882a034",
+    "component": "dadffb1a6e89de2b89efb1ca827f4614ac1da3304cc612293fe087a1b47fe9ef"
+  },
+  "retained": [
+    {
+      "archive_relative_path": "sdk2-pure-roll-shear-v1-declaration-verification-06fe027ec1954342bf0ba806a3a2b4a2",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "377e0743fc6bfa54cd2b8d4022e8d2e2c6efde17706305c0998bf6f15a20ec9c",
+        "byte_length": 3265
+      },
+      "input_count": 15,
+      "retained_files": 4,
+      "retained_bytes": 32069,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 1.4416787999798544,
+      "invocation": {
+        "byte_length": 16738,
+        "path": "invocation.json",
+        "sha256": "b5f8de092665667923b586f73589e5ab591c63e516369bf87ed6e7f1f305b53b"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "byte_length": 12066,
+        "path": "stdout.log",
+        "sha256": "3b19a29491fc0f3d24aac322b6504d9f0899eac96330a136cb4cd4805eea3981"
+      },
+      "source_commit": "33f7e8b9ec392b084c82d659d38289958882a034"
+    },
+    {
+      "archive_relative_path": "sdk2-pure-roll-shear-controls-v1-verification-95b0c43a2be74452809801e8edd422d9",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "97c58cd4e90823606d185856ba043769c114ff363392b1260315f3fa59964c39",
+        "byte_length": 3419
+      },
+      "input_count": 16,
+      "retained_files": 4,
+      "retained_bytes": 32936,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 2.386328799999319,
+      "invocation": {
+        "byte_length": 29190,
+        "path": "invocation.json",
+        "sha256": "c0e8d9c42230eeddc887fc39cceb1abfbcf013009b54815d80d9fc9545593740"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "byte_length": 327,
+        "path": "stdout.log",
+        "sha256": "5018c6bf1b0d111d8e5a0bab0be03f160d5fa3e1fedb747003b5cc650c341ca5"
+      },
+      "source_commit": "33f7e8b9ec392b084c82d659d38289958882a034"
+    },
+    {
+      "archive_relative_path": "sdk2-pure-roll-shear-read-v1-verification-cfb7d1f04cde4a23a86748773d1ea0c6",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "ab4d0740ce82566c214c7e5107437733ae04752b2b84da2d9211a13998cc2a31",
+        "byte_length": 3578
+      },
+      "input_count": 17,
+      "retained_files": 4,
+      "retained_bytes": 1547528,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 2.6701793000102043,
+      "invocation": {
+        "byte_length": 20464,
+        "path": "invocation.json",
+        "sha256": "b31c7b7c7e43859429637e360829001d9267778d6d905aae1c954d928647e87c"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "byte_length": 1523486,
+        "path": "stdout.log",
+        "sha256": "adc23830c5aca1269077bd7607507125f223975236a07a7562a8a9fd4bc8f400"
+      },
+      "source_commit": "33f7e8b9ec392b084c82d659d38289958882a034"
+    },
+    {
+      "archive_relative_path": "sdk2-pure-roll-shear-verify-v1-verification-f2aab49bb104460787e080778d92a823",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "75089b2cdfda6dc3bc934e616c5948283a12328181d31302772ad5fefd235e07",
+        "byte_length": 3725
+      },
+      "input_count": 18,
+      "retained_files": 4,
+      "retained_bytes": 71949,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 4.000942999991821,
+      "invocation": {
+        "byte_length": 23267,
+        "path": "invocation.json",
+        "sha256": "5ee96a0b9e5c5fc9fffb3575836727dd808a689a816666b281d6942eb80a0d4c"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "byte_length": 44957,
+        "path": "stdout.log",
+        "sha256": "1bf37c1f6799f7af9123f6c289479b7231062d55658a3176ad7856c2f1b13f43"
+      },
+      "source_commit": "33f7e8b9ec392b084c82d659d38289958882a034"
+    }
+  ],
+  "summary": {
+    "decision": {
+      "excluded": [],
+      "counts": {
+        "disk": 136,
+        "projection": 136,
+        "sliding": 136,
+        "distal": 136
+      },
+      "missing": {
+        "disk": null,
+        "projection": null,
+        "sliding": null,
+        "distal": null
+      },
+      "step": "direction",
+      "blocked": 0
+    },
+    "comparisons": 43656,
+    "recomputed": [
+      "sdk2-pure-roll-shear-read-v1-verification-cfb7d1f04cde4a23a86748773d1ea0c6",
+      "ab4d0740ce82566c214c7e5107437733ae04752b2b84da2d9211a13998cc2a31"
+    ],
+    "agreement": true
+  },
+  "independent_reader": 3
+}

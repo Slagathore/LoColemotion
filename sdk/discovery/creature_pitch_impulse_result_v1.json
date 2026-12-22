@@ -1,0 +1,831 @@
+{
+  "schema_version": "locolemotion_creature_pitch_impulse_result_v1",
+  "date": "2026-12-22",
+  "source_commit": "33f7e8b9ec392b084c82d659d38289958882a034",
+  "component": {
+    "path": "sdk/discovery/creature_comparison_component_v18.json",
+    "sha256": "dadffb1a6e89de2b89efb1ca827f4614ac1da3304cc612293fe087a1b47fe9ef",
+    "byte_length": 465515
+  },
+  "retained_in": "SporeSpore_Evidence",
+  "step": "refine",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "mujoco_cpu",
+    "authority_mode": "archive_only",
+    "question_class": "development"
+  },
+  "question": "Can the difference in pitch from accumulated ground moments explain the measured opposing rigid rotation at the prior shape peak? Which contact group, if any, is the largest opposing contributor?",
+  "status": "torso_dominates_opposition",
+  "interpretation": "Impulse accounting closed on all 32 contrasts. The torso led the opposing group in all 26 opposed cases. Foot contributions can help, so increasing the stroke alone is poorly targeted. This is a finite diagnosis of the observed contacts.",
+  "next_gate": "Test support redistribution to unload the torso while retaining a foot moment. Compare a different pivot or initial load path before further timing changes.",
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "all_attempts_retained": true,
+  "confirmed_gain": false,
+  "training_data_authority": false,
+  "model_trained": false,
+  "equivalence_authority": false,
+  "physical_acceptance_authority": false,
+  "challenge_execution_authority": false,
+  "automatic_adoption": false,
+  "release_authority": false,
+  "design": {
+    "schema_version": "locolemotion_axial_support_balance_v2",
+    "ledger_scope": {
+      "subsystem": "discovery",
+      "engine_scope": "mujoco_cpu",
+      "authority_mode": "archive_only",
+      "question_class": "development"
+    },
+    "step": "refine",
+    "why": "The shape contribution was large on all 32 matched strokes and the rigid contribution opposed at least half of it on 26. Any contact counted before. Determine which surface, if any, consistently accounts for the opposing motion. A torso and a foot need different release strategies.",
+    "question": "Can the difference in pitch from accumulated ground moments explain the measured opposing rigid rotation at the prior shape peak? Which contact group, if any, is the largest opposing contributor?",
+    "alternatives": [
+      "Unload a specific distal end before the sweep.",
+      "Change the torso pivot or redistribute both end loads during the sweep."
+    ],
+    "comparison": "Keep the counter and all four end strokes on all eight CPU conditions. Use each of the 32 fixed matched first shape maxima from the accepted decomposition. Do not choose a new peak. Carry the intervals through the original active stroke and preserve earlier misses separately.",
+    "split": "All forty histories on the exposed inverted subset only. Four arms times two roll signs and four bodies plus eight counter controls. The overall misses and one early peak for body 0 are known. Do not redefine the primary comparison.",
+    "evaluator": "Initialize the world angular momentum of all physical links about their center after solve 720. Accumulate the world torque impulse of each ground reaction from the contact point, original force and free torque around the matching before-step center for solves 721..1380 at 600 Hz. Split into torso, upper legs, distal front and distal rear, and vertical vs all remaining terms. At each completed state project each accumulated vector through that state's inverse locked inertia onto local pitch. Sum pitches through the original peak. Retain the same projection of initial momentum and a separate discrepancy for the difference from measured locked rotation each solve. Sum signed front-positive and rear-negative differences to the matched counter through that arm's peak. Verify recorded rigid and internal motion and combined agreement. Report each group's contact and positive load count, including first and final loaded solve. Do not force physical balance by assigning discrepancy to contacts.",
+    "rule": "To prioritize a single release surface for one stroke, require both signs of at least two bodies on the earlier opposed cases to have the same unique most opposing contact group, providing at least half of the opposing rigid difference. In each case require the absolute signed integral discrepancy no larger than 1 degree and no larger than 10 percent of the opposing rigid difference. Treat differences within 1e-8 degree as a tie for attribution. Otherwise prioritize altered global support or isolate the balance error before a mechanism decision. Retain every exception and original estimate even on a poor balance.",
+    "controls": "Check frame transforms, force on each geom, center location, torque cross-product direction, free moments, positive load separate from membership, pure vertical and horizontal examples, contact group assignment, missing and malformed forces, repeated or wrong indices, locked inertia reconstruction and reader equality, asymmetric signs, ties and error cutoffs. Require matching discrete labels and quantitative agreement within 1e-8. No tolerance applies to physical acceptance.",
+    "budget": "One fixture and two archive passes with one CPU thread each and 420 s per process. At most 26400 actual post-switch states per pass plus identity and prefix checks on 40 histories. No new world or integration.",
+    "stop": "Refuse inconsistent manifests, controls, failed identity or clock checks, missing matched observation, mismatched component or unclosed motion. Keep the refusal. No selection or change to a published attempt.",
+    "limits": "Accounting on the observed constrained paths. Integrated pitch rate is not a finite orientation or the result of removing a contact. Noncontact contributions, time discretization and numerical error remain in the discrepancy. No acceptance or attribution outside this panel.",
+    "parents": [
+      [
+        "sdk2-drive-axial-v1",
+        "6bca8ea3e9df51dc3e711383dd17feca263ca97bce0f3e35f034682bf8a1df5a"
+      ],
+      [
+        "sdk2-drive-axial-v1-verification-b3159bccb87d48aaa7cbc5e1124e8118",
+        "0f5e53f36d02695fb22cc619a61e37a3f8b01d3d1c260a329dac388e5f844ab1"
+      ],
+      [
+        "sdk2-axial-contact-balance-design-v1-declaration-verification-1f79f104b91940d4a1e73222cd8881f7",
+        "673957d445c5bcf6688fbdad68db259352d7f05f942c0080358ede9b44c11fed"
+      ],
+      [
+        "sdk2-rocking-lateral-v1-declaration-verification-40be6cb7c2134cc5b13ce6596c986049",
+        "549308b50021e148cfb83de98c4d2845bb90c37104bb7d741563f47c5c2a2c22"
+      ],
+      [
+        "sdk2-rocking-lateral-controls-v1-verification-d0faf55faf194157af4ab70da92a438c",
+        "cede7f3be2afbd37fa9bde457880cd7a05674924efc7670cf8bb76c6cd9bd25c"
+      ],
+      [
+        "sdk2-rocking-lateral-read-v1-verification-16b42e077372419b926ecc35b848d94b",
+        "6f8da5565e1c464c67f686bdeb75db5827c2f884d1caab82d7f91307ed2b5f77"
+      ],
+      [
+        "sdk2-rocking-lateral-verify-v1-verification-b985650dce28425ab289409f80f38a47",
+        "10f26ce4439b8dbbe3317f6803c21954d0dfbb783d2d1a1e2d949f0508ebbf55"
+      ],
+      [
+        "sdk2-axial-spin-design-v1-declaration-verification-11f747ea4f6d4247a9d6a54c9ae3a6f6",
+        "20e7ec152751de59cd36339c14f94ee19887aaeea1c539a7ab35c4e9b6b73276"
+      ],
+      [
+        "sdk2-axial-spin-controls-v1-verification-6aefd4aefa474e749c09c7ce716393b1",
+        "1fd524418b33d6b59211fd25de978ffe7a3974122b9e768be89e65c9291ce3fa"
+      ],
+      [
+        "sdk2-axial-rotor-design-v2-declaration-verification-7ee0aebb4f684c8599a490e6bd537c45",
+        "309dfa1d1fc5de879e6ca44ba9ec0cba8bc99bdb7e8cef67bfdf619dcb05c03e"
+      ],
+      [
+        "sdk2-axial-rotor-controls-v2-verification-79c5bc4b3eeb481b90f9c760eb79b2f6",
+        "b1b4fb6c508c4d7176c9703b370f45d559e785c482a8950db34f9f1e1096f7f4"
+      ],
+      [
+        "sdk2-axial-rotor-read-v2-verification-f0b0ec46b603435faa412efa2efb495e",
+        "2336f30c7d8e6f81be620d4efdb0d3cda6aa11f79dd1bc0d05a34ebee39fae4c"
+      ],
+      [
+        "sdk2-axial-rotor-verify-v2-verification-df2e6c8e42154a0a91fd36ee82189c28",
+        "bd239d89594d5dc0fbcb54059a5d3fbadd6fde356c60f46d4b55b3890a519bfe"
+      ],
+      [
+        "sdk2-drive-axial-route-v1",
+        "5da5eaa3156a1121c1600704e966559d58d199cabe62c7425dfdd0d27c3f9bc8"
+      ],
+      [
+        "sdk2-drive-axial-route-v1-verification-80c499d50a2b4d9381de842f8f232a61",
+        "e9129299de8d706584c356a2dfe6dabdd05d8e8c4bf82cd31f219c0a35769f7a"
+      ]
+    ],
+    "designated_main": {
+      "owner": "sdk2-drive-axial-v1",
+      "contract": "creature_axial_drive_v1.json",
+      "sha256": "fbf7b05d2c4a6a397c637ec1f389ef1766b3a2095f9238e1f5e33f3def120f4e",
+      "seed": 1061228,
+      "total": 160,
+      "route": 59,
+      "bodies": [
+        0,
+        1,
+        3,
+        6
+      ],
+      "arms": [
+        "counter",
+        "front",
+        "front_lag",
+        "rear",
+        "rear_lag"
+      ],
+      "signs": [
+        1,
+        -1
+      ],
+      "offsets": [
+        120,
+        660
+      ],
+      "levels": [
+        16
+      ],
+      "prerequisite": "the first successful independent receipt attached to this exact completed main role"
+    },
+    "inputs": [
+      "creature_axial_drive_v1.json",
+      "creature_axial_drive_design_v1.json",
+      "creature_axial_readback.py",
+      "creature_axial_evidence.py",
+      "creature_axial_drive.py",
+      "creature_drive_history.py",
+      "creature_point_native.py",
+      "actuation_recovery_mechanics.py",
+      "creature_contact_moment.py",
+      "check_creature_drive_delay.py",
+      "creature_rocking_drive_result_v1.json"
+    ],
+    "images": {
+      "exe": "21bb438c0d4a6f1f164b9a646f6ee000340185e5871180aec06db8d3f07c0082",
+      "SPORESPORE_LOCOMOTION_LIBRARY": "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99",
+      "QUADRUPED_TEST_CORE": "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99",
+      "PORTABLE_BATCH_BASELINE_CORE": "5fafe9a27578e4fbd642d7dd83599ff221853b095ab628e54a9c4f1e09d5f977"
+    },
+    "automatic_adoption": false,
+    "equivalence_authority": false,
+    "model_trained": false,
+    "earlier_attempts": [
+      [
+        "sdk2-axial-spin-design-v1-declaration-verification-11f747ea4f6d4247a9d6a54c9ae3a6f6",
+        "20e7ec152751de59cd36339c14f94ee19887aaeea1c539a7ab35c4e9b6b73276",
+        true
+      ],
+      [
+        "sdk2-axial-spin-controls-v1-verification-6aefd4aefa474e749c09c7ce716393b1",
+        "1fd524418b33d6b59211fd25de978ffe7a3974122b9e768be89e65c9291ce3fa",
+        true
+      ],
+      [
+        "sdk2-axial-spin-read-v1-verification-b1905c71327346acbf47eef71cf2628c",
+        "d994017f8311ab1006febd8a79d9426f18cfdacf8b8b5fd03f3fd14eede736fa",
+        false
+      ],
+      [
+        "sdk2-axial-contact-balance-design-v1-declaration-verification-1f79f104b91940d4a1e73222cd8881f7",
+        "673957d445c5bcf6688fbdad68db259352d7f05f942c0080358ede9b44c11fed",
+        true
+      ],
+      [
+        "sdk2-axial-contact-balance-controls-v1-verification-7cd2c4e7695f4d17a9121d36eec460c6",
+        "c93f1e7a19b0ae26137b3892358fec6f899c49dbd059da49079d8c5b5e646304",
+        false
+      ]
+    ],
+    "revision": "The fixture reused the proposal variable for a synthetic torque vector and stopped before evaluating the physical histories. Scope the fixture variables locally and verify the proposal is unchanged. Preserve every prior refusal, setting and decision rule.",
+    "sources": [
+      {
+        "path": "sdk/discovery/creature_axial_drive_v1.json",
+        "sha256": "fbf7b05d2c4a6a397c637ec1f389ef1766b3a2095f9238e1f5e33f3def120f4e",
+        "byte_length": 470277
+      },
+      {
+        "path": "sdk/discovery/creature_axial_drive_design_v1.json",
+        "sha256": "a02d635c44bd9fd10e5360a89f02fdb8cb76459a2f9059137810dc1e6a76af38",
+        "byte_length": 27420
+      },
+      {
+        "path": "sdk/discovery/creature_axial_readback.py",
+        "sha256": "eca651149fddf6a393c7c72530b2ed3124c36266e04d7f5e3a44c59295e407b7",
+        "byte_length": 8404
+      },
+      {
+        "path": "sdk/discovery/creature_axial_evidence.py",
+        "sha256": "f986a41430e9aba3baeba3834a12ebd6be2aac9623bdbefe817a16bf639de5ca",
+        "byte_length": 8573
+      },
+      {
+        "path": "sdk/discovery/creature_axial_drive.py",
+        "sha256": "24b24dbf040cba669c48b8ed0725c306a737448380fdece01d86cbabd2b5f310",
+        "byte_length": 5312
+      },
+      {
+        "path": "sdk/discovery/creature_drive_history.py",
+        "sha256": "4e3c136b4e4daea861c4cc23a276ed7d9e8f5604c13b58dd0ace6bd5591cb0dc",
+        "byte_length": 13821
+      },
+      {
+        "path": "sdk/discovery/creature_point_native.py",
+        "sha256": "02141ee31bd338c0e4b9b7c3478f770ab3c061d28761d0365a0e2bb10fb91ee8",
+        "byte_length": 11145
+      },
+      {
+        "path": "sdk/discovery/actuation_recovery_mechanics.py",
+        "sha256": "1da330ed9e39fd249f8ee21fc9316e82b14fe7259d6c124099a76e6ece1b976e",
+        "byte_length": 10269
+      },
+      {
+        "path": "sdk/discovery/creature_contact_moment.py",
+        "sha256": "4ceccb99956670d3855bf0f5889aff2825f2d88e57ff273d3fbb87c37a161877",
+        "byte_length": 27635
+      },
+      {
+        "path": "sdk/discovery/check_creature_drive_delay.py",
+        "sha256": "3de30dce686ca37fde4e7071f6019f090f7c2830aa9ce83b6b6ee9d1a16c5da7",
+        "byte_length": 15618
+      },
+      {
+        "path": "sdk/discovery/creature_rocking_drive_result_v1.json",
+        "sha256": "a427fbd15b74fe7ca720323a20523eede4599dacf6820a7fb2dba6576c34757d",
+        "byte_length": 581756
+      }
+    ],
+    "modules_bytes": [
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/numpy/__init__.py",
+        "sha256": "65d5e777b6d662ba19cb80800bef3eb999eda7aee51eea62c308feabf679dba4",
+        "byte_length": 27550
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/numpy/_core/_multiarray_umath.cp311-win_amd64.pyd",
+        "sha256": "4fb4c5d62a6bd766eea716350eaf5396580e33cf7dc159e305488d1b7d72dad2",
+        "byte_length": 3703296
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/__init__.py",
+        "sha256": "131342cd035fa2022b8ea46e1380aaa80641ee1d983d65c427a694517c3c6790",
+        "byte_length": 8067
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/_functions.cp311-win_amd64.pyd",
+        "sha256": "558529970ab8da0f96a85e80f7c396331ed80f04ed9592e77431202ab621d3a2",
+        "byte_length": 1129472
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/_specs.cp311-win_amd64.pyd",
+        "sha256": "75eced76d82f0f76c958c8208630b10d4a8ce9245bc66cffdcaed0b2930cf971",
+        "byte_length": 5107712
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/_structs.cp311-win_amd64.pyd",
+        "sha256": "bb5cf4133c28c887c587d53ac2a627251a22beab818a4e849784d221eee6da72",
+        "byte_length": 5912576
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/mujoco.dll",
+        "sha256": "5144ebd4c805290c8be5a25702ab83ebc137bea67cf4a767164b38fc8c69b2dc",
+        "byte_length": 5256704
+      }
+    ],
+    "programs": {
+      "controls": "0c2d734fa0ae28e5494b02d516897b5c03620933fac13359fa7029a3dc37481c",
+      "read": "f7e6187271680b78b0c6c692333fa0e69e44e88a9f9f3c55df341bae7ad0cec5",
+      "verify": "f70c4d46a284df0912dada9fa8f63c636360431c1a8398a91d756c60911ed1fd"
+    },
+    "world_build_count": 0,
+    "solver_steps": 0,
+    "training_data_authority": false,
+    "physical_acceptance_authority": false,
+    "release_authority": false,
+    "challenge_execution_authority": false,
+    "source": "33f7e8b9ec392b084c82d659d38289958882a034",
+    "component": "dadffb1a6e89de2b89efb1ca827f4614ac1da3304cc612293fe087a1b47fe9ef"
+  },
+  "earlier_declarations": [
+    {
+      "schema_version": "locolemotion_axial_support_balance_v1",
+      "ledger_scope": {
+        "subsystem": "discovery",
+        "engine_scope": "mujoco_cpu",
+        "authority_mode": "archive_only",
+        "question_class": "development"
+      },
+      "step": "refine",
+      "why": "The shape contribution was large on all 32 matched strokes and the rigid contribution opposed at least half of it on 26. Any contact counted before. Determine which surface, if any, consistently accounts for the opposing motion. A torso and a foot need different release strategies.",
+      "question": "Can the difference in pitch from accumulated ground moments explain the measured opposing rigid rotation at the prior shape peak? Which contact group, if any, is the largest opposing contributor?",
+      "alternatives": [
+        "Unload a specific distal end before the sweep.",
+        "Change the torso pivot or redistribute both end loads during the sweep."
+      ],
+      "comparison": "Keep the counter and all four end strokes on all eight CPU conditions. Use each of the 32 fixed matched first shape maxima from the accepted decomposition. Do not choose a new peak. Carry the intervals through the original active stroke and preserve earlier misses separately.",
+      "split": "All forty histories on the exposed inverted subset only. Four arms times two roll signs and four bodies plus eight counter controls. The overall misses and one early peak for body 0 are known. Do not redefine the primary comparison.",
+      "evaluator": "Initialize the world angular momentum of all physical links about their center after solve 720. Accumulate the world torque impulse of each ground reaction from the contact point, original force and free torque around the matching before-step center for solves 721..1380 at 600 Hz. Split into torso, upper legs, distal front and distal rear, and vertical vs all remaining terms. At each completed state project each accumulated vector through that state's inverse locked inertia onto local pitch. Sum pitches through the original peak. Retain the same projection of initial momentum and a separate discrepancy for the difference from measured locked rotation each solve. Sum signed front-positive and rear-negative differences to the matched counter through that arm's peak. Verify recorded rigid and internal motion and combined agreement. Report each group's contact and positive load count, including first and final loaded solve. Do not force physical balance by assigning discrepancy to contacts.",
+      "rule": "To prioritize a single release surface for one stroke, require both signs of at least two bodies on the earlier opposed cases to have the same unique most opposing contact group, providing at least half of the opposing rigid difference. In each case require the absolute signed integral discrepancy no larger than 1 degree and no larger than 10 percent of the opposing rigid difference. Treat differences within 1e-8 degree as a tie for attribution. Otherwise prioritize altered global support or isolate the balance error before a mechanism decision. Retain every exception and original estimate even on a poor balance.",
+      "controls": "Check frame transforms, force on each geom, center location, torque cross-product direction, free moments, positive load separate from membership, pure vertical and horizontal examples, contact group assignment, missing and malformed forces, repeated or wrong indices, locked inertia reconstruction and reader equality, asymmetric signs, ties and error cutoffs. Require matching discrete labels and quantitative agreement within 1e-8. No tolerance applies to physical acceptance.",
+      "budget": "One fixture and two archive passes with one CPU thread each and 420 s per process. At most 26400 actual post-switch states per pass plus identity and prefix checks on 40 histories. No new world or integration.",
+      "stop": "Refuse inconsistent manifests, controls, failed identity or clock checks, missing matched observation, mismatched component or unclosed motion. Keep the refusal. No selection or change to a published attempt.",
+      "limits": "Accounting on the observed constrained paths. Integrated pitch rate is not a finite orientation or the result of removing a contact. Noncontact contributions, time discretization and numerical error remain in the discrepancy. No acceptance or attribution outside this panel.",
+      "parents": [
+        [
+          "sdk2-drive-axial-v1",
+          "6bca8ea3e9df51dc3e711383dd17feca263ca97bce0f3e35f034682bf8a1df5a"
+        ],
+        [
+          "sdk2-drive-axial-v1-verification-b3159bccb87d48aaa7cbc5e1124e8118",
+          "0f5e53f36d02695fb22cc619a61e37a3f8b01d3d1c260a329dac388e5f844ab1"
+        ],
+        [
+          "sdk2-rocking-lateral-v1-declaration-verification-40be6cb7c2134cc5b13ce6596c986049",
+          "549308b50021e148cfb83de98c4d2845bb90c37104bb7d741563f47c5c2a2c22"
+        ],
+        [
+          "sdk2-rocking-lateral-controls-v1-verification-d0faf55faf194157af4ab70da92a438c",
+          "cede7f3be2afbd37fa9bde457880cd7a05674924efc7670cf8bb76c6cd9bd25c"
+        ],
+        [
+          "sdk2-rocking-lateral-read-v1-verification-16b42e077372419b926ecc35b848d94b",
+          "6f8da5565e1c464c67f686bdeb75db5827c2f884d1caab82d7f91307ed2b5f77"
+        ],
+        [
+          "sdk2-rocking-lateral-verify-v1-verification-b985650dce28425ab289409f80f38a47",
+          "10f26ce4439b8dbbe3317f6803c21954d0dfbb783d2d1a1e2d949f0508ebbf55"
+        ],
+        [
+          "sdk2-axial-spin-design-v1-declaration-verification-11f747ea4f6d4247a9d6a54c9ae3a6f6",
+          "20e7ec152751de59cd36339c14f94ee19887aaeea1c539a7ab35c4e9b6b73276"
+        ],
+        [
+          "sdk2-axial-spin-controls-v1-verification-6aefd4aefa474e749c09c7ce716393b1",
+          "1fd524418b33d6b59211fd25de978ffe7a3974122b9e768be89e65c9291ce3fa"
+        ],
+        [
+          "sdk2-axial-rotor-design-v2-declaration-verification-7ee0aebb4f684c8599a490e6bd537c45",
+          "309dfa1d1fc5de879e6ca44ba9ec0cba8bc99bdb7e8cef67bfdf619dcb05c03e"
+        ],
+        [
+          "sdk2-axial-rotor-controls-v2-verification-79c5bc4b3eeb481b90f9c760eb79b2f6",
+          "b1b4fb6c508c4d7176c9703b370f45d559e785c482a8950db34f9f1e1096f7f4"
+        ],
+        [
+          "sdk2-axial-rotor-read-v2-verification-f0b0ec46b603435faa412efa2efb495e",
+          "2336f30c7d8e6f81be620d4efdb0d3cda6aa11f79dd1bc0d05a34ebee39fae4c"
+        ],
+        [
+          "sdk2-axial-rotor-verify-v2-verification-df2e6c8e42154a0a91fd36ee82189c28",
+          "bd239d89594d5dc0fbcb54059a5d3fbadd6fde356c60f46d4b55b3890a519bfe"
+        ],
+        [
+          "sdk2-drive-axial-route-v1",
+          "5da5eaa3156a1121c1600704e966559d58d199cabe62c7425dfdd0d27c3f9bc8"
+        ],
+        [
+          "sdk2-drive-axial-route-v1-verification-80c499d50a2b4d9381de842f8f232a61",
+          "e9129299de8d706584c356a2dfe6dabdd05d8e8c4bf82cd31f219c0a35769f7a"
+        ]
+      ],
+      "designated_main": {
+        "owner": "sdk2-drive-axial-v1",
+        "contract": "creature_axial_drive_v1.json",
+        "sha256": "fbf7b05d2c4a6a397c637ec1f389ef1766b3a2095f9238e1f5e33f3def120f4e",
+        "seed": 1061228,
+        "total": 160,
+        "route": 59,
+        "bodies": [
+          0,
+          1,
+          3,
+          6
+        ],
+        "arms": [
+          "counter",
+          "front",
+          "front_lag",
+          "rear",
+          "rear_lag"
+        ],
+        "signs": [
+          1,
+          -1
+        ],
+        "offsets": [
+          120,
+          660
+        ],
+        "levels": [
+          16
+        ],
+        "prerequisite": "the first successful independent receipt attached to this exact completed main role"
+      },
+      "inputs": [
+        "creature_axial_drive_v1.json",
+        "creature_axial_drive_design_v1.json",
+        "creature_axial_readback.py",
+        "creature_axial_evidence.py",
+        "creature_axial_drive.py",
+        "creature_drive_history.py",
+        "creature_point_native.py",
+        "actuation_recovery_mechanics.py",
+        "creature_contact_moment.py",
+        "check_creature_drive_delay.py",
+        "creature_rocking_drive_result_v1.json"
+      ],
+      "images": {
+        "exe": "21bb438c0d4a6f1f164b9a646f6ee000340185e5871180aec06db8d3f07c0082",
+        "SPORESPORE_LOCOMOTION_LIBRARY": "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99",
+        "QUADRUPED_TEST_CORE": "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99",
+        "PORTABLE_BATCH_BASELINE_CORE": "5fafe9a27578e4fbd642d7dd83599ff221853b095ab628e54a9c4f1e09d5f977"
+      },
+      "automatic_adoption": false,
+      "equivalence_authority": false,
+      "model_trained": false,
+      "earlier_attempts": [
+        [
+          "sdk2-axial-spin-design-v1-declaration-verification-11f747ea4f6d4247a9d6a54c9ae3a6f6",
+          "20e7ec152751de59cd36339c14f94ee19887aaeea1c539a7ab35c4e9b6b73276",
+          true
+        ],
+        [
+          "sdk2-axial-spin-controls-v1-verification-6aefd4aefa474e749c09c7ce716393b1",
+          "1fd524418b33d6b59211fd25de978ffe7a3974122b9e768be89e65c9291ce3fa",
+          true
+        ],
+        [
+          "sdk2-axial-spin-read-v1-verification-b1905c71327346acbf47eef71cf2628c",
+          "d994017f8311ab1006febd8a79d9426f18cfdacf8b8b5fd03f3fd14eede736fa",
+          false
+        ]
+      ],
+      "revision": "New question. Preserve the earlier spin measurements and all original and refused readings. Rebuild with position-dependent inertia and accumulated ground impulse separated by region.",
+      "sources": [
+        {
+          "path": "sdk/discovery/creature_axial_drive_v1.json",
+          "sha256": "fbf7b05d2c4a6a397c637ec1f389ef1766b3a2095f9238e1f5e33f3def120f4e",
+          "byte_length": 470277
+        },
+        {
+          "path": "sdk/discovery/creature_axial_drive_design_v1.json",
+          "sha256": "a02d635c44bd9fd10e5360a89f02fdb8cb76459a2f9059137810dc1e6a76af38",
+          "byte_length": 27420
+        },
+        {
+          "path": "sdk/discovery/creature_axial_readback.py",
+          "sha256": "eca651149fddf6a393c7c72530b2ed3124c36266e04d7f5e3a44c59295e407b7",
+          "byte_length": 8404
+        },
+        {
+          "path": "sdk/discovery/creature_axial_evidence.py",
+          "sha256": "f986a41430e9aba3baeba3834a12ebd6be2aac9623bdbefe817a16bf639de5ca",
+          "byte_length": 8573
+        },
+        {
+          "path": "sdk/discovery/creature_axial_drive.py",
+          "sha256": "24b24dbf040cba669c48b8ed0725c306a737448380fdece01d86cbabd2b5f310",
+          "byte_length": 5312
+        },
+        {
+          "path": "sdk/discovery/creature_drive_history.py",
+          "sha256": "4e3c136b4e4daea861c4cc23a276ed7d9e8f5604c13b58dd0ace6bd5591cb0dc",
+          "byte_length": 13821
+        },
+        {
+          "path": "sdk/discovery/creature_point_native.py",
+          "sha256": "02141ee31bd338c0e4b9b7c3478f770ab3c061d28761d0365a0e2bb10fb91ee8",
+          "byte_length": 11145
+        },
+        {
+          "path": "sdk/discovery/actuation_recovery_mechanics.py",
+          "sha256": "1da330ed9e39fd249f8ee21fc9316e82b14fe7259d6c124099a76e6ece1b976e",
+          "byte_length": 10269
+        },
+        {
+          "path": "sdk/discovery/creature_contact_moment.py",
+          "sha256": "4ceccb99956670d3855bf0f5889aff2825f2d88e57ff273d3fbb87c37a161877",
+          "byte_length": 27635
+        },
+        {
+          "path": "sdk/discovery/check_creature_drive_delay.py",
+          "sha256": "3de30dce686ca37fde4e7071f6019f090f7c2830aa9ce83b6b6ee9d1a16c5da7",
+          "byte_length": 15618
+        },
+        {
+          "path": "sdk/discovery/creature_rocking_drive_result_v1.json",
+          "sha256": "a427fbd15b74fe7ca720323a20523eede4599dacf6820a7fb2dba6576c34757d",
+          "byte_length": 581756
+        }
+      ],
+      "modules_bytes": [
+        {
+          "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/numpy/__init__.py",
+          "sha256": "65d5e777b6d662ba19cb80800bef3eb999eda7aee51eea62c308feabf679dba4",
+          "byte_length": 27550
+        },
+        {
+          "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/numpy/_core/_multiarray_umath.cp311-win_amd64.pyd",
+          "sha256": "4fb4c5d62a6bd766eea716350eaf5396580e33cf7dc159e305488d1b7d72dad2",
+          "byte_length": 3703296
+        },
+        {
+          "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/__init__.py",
+          "sha256": "131342cd035fa2022b8ea46e1380aaa80641ee1d983d65c427a694517c3c6790",
+          "byte_length": 8067
+        },
+        {
+          "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/_functions.cp311-win_amd64.pyd",
+          "sha256": "558529970ab8da0f96a85e80f7c396331ed80f04ed9592e77431202ab621d3a2",
+          "byte_length": 1129472
+        },
+        {
+          "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/_specs.cp311-win_amd64.pyd",
+          "sha256": "75eced76d82f0f76c958c8208630b10d4a8ce9245bc66cffdcaed0b2930cf971",
+          "byte_length": 5107712
+        },
+        {
+          "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/_structs.cp311-win_amd64.pyd",
+          "sha256": "bb5cf4133c28c887c587d53ac2a627251a22beab818a4e849784d221eee6da72",
+          "byte_length": 5912576
+        },
+        {
+          "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/mujoco.dll",
+          "sha256": "5144ebd4c805290c8be5a25702ab83ebc137bea67cf4a767164b38fc8c69b2dc",
+          "byte_length": 5256704
+        }
+      ],
+      "programs": {
+        "controls": "374b77615dd0511272ca9bc8197f6a2582dd834d9df4bdc707a8e70acdbadba4",
+        "read": "964644a1f53ca6a8d9860eff8da40ab66ad05809e771e6ce64a581c694dfd707",
+        "verify": "1065d8d85e66e26470ee9a15b5842abf7d3195ca7a8970e57f9b266023d6d75c"
+      },
+      "world_build_count": 0,
+      "solver_steps": 0,
+      "training_data_authority": false,
+      "physical_acceptance_authority": false,
+      "release_authority": false,
+      "challenge_execution_authority": false,
+      "source": "33f7e8b9ec392b084c82d659d38289958882a034",
+      "component": "dadffb1a6e89de2b89efb1ca827f4614ac1da3304cc612293fe087a1b47fe9ef"
+    }
+  ],
+  "retained": [
+    {
+      "archive_relative_path": "sdk2-axial-contact-balance-design-v1-declaration-verification-1f79f104b91940d4a1e73222cd8881f7",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "673957d445c5bcf6688fbdad68db259352d7f05f942c0080358ede9b44c11fed",
+        "byte_length": 2990
+      },
+      "input_count": 14,
+      "retained_files": 4,
+      "retained_bytes": 31438,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 1.406610300007742,
+      "invocation": {
+        "byte_length": 16552,
+        "path": "invocation.json",
+        "sha256": "86808d8eaaabc3ffe9d49f6080289898e7f6367a7dd31c2a150a9ed756f418d3"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "byte_length": 11896,
+        "path": "stdout.log",
+        "sha256": "becd507efdccdedf280ab519b73656785ccc34a98dd37a0f953ac4849b783839"
+      },
+      "source_commit": "33f7e8b9ec392b084c82d659d38289958882a034"
+    },
+    {
+      "archive_relative_path": "sdk2-axial-contact-balance-controls-v1-verification-7cd2c4e7695f4d17a9121d36eec460c6",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "c93f1e7a19b0ae26137b3892358fec6f899c49dbd059da49079d8c5b5e646304",
+        "byte_length": 3160
+      },
+      "input_count": 15,
+      "retained_files": 4,
+      "retained_bytes": 28718,
+      "ok": false,
+      "exit_code": 1,
+      "wall_s": 0.7639999000239186,
+      "invocation": {
+        "byte_length": 25309,
+        "path": "invocation.json",
+        "sha256": "c5ad4f3c3e2276b625899b94f248430eea779b000fd011a4fb59136b60313b12"
+      },
+      "stderr": {
+        "byte_length": 249,
+        "path": "stderr.log",
+        "sha256": "c29c7aad64f21448583d3e4c40632c3149ff49154c0890eabe9f403d146db64e"
+      },
+      "stdout": {
+        "byte_length": 0,
+        "path": "stdout.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "source_commit": "33f7e8b9ec392b084c82d659d38289958882a034",
+      "disposition": "A fixture name shadowed the intended helper. The corrected fixtures had to pass before any measured balance was admitted."
+    },
+    {
+      "archive_relative_path": "sdk2-axial-contact-balance-design-v2-declaration-verification-1753624c456b46b489054b6f3176c458",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "173832707c076356103c9db8ece316f47ade343bba81427c62ef7e03847a0932",
+        "byte_length": 3161
+      },
+      "input_count": 15,
+      "retained_files": 4,
+      "retained_bytes": 33043,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 1.3141191999893636,
+      "invocation": {
+        "byte_length": 17407,
+        "path": "invocation.json",
+        "sha256": "def3ac3ae5861a2805c2eb3a8377be41c50e33e1dc21d67eddaf3afd14e75a5b"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "byte_length": 12475,
+        "path": "stdout.log",
+        "sha256": "3c1bf688fc2cedca0294e0ab36abf9eefb479ddc431c5c13624df1bdd783ce89"
+      },
+      "source_commit": "33f7e8b9ec392b084c82d659d38289958882a034"
+    },
+    {
+      "archive_relative_path": "sdk2-axial-contact-balance-controls-v2-verification-cbfcc1bf8489422c822e87e90987a49c",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "5e58712b292c2e1cc5fe9b51aa01827f1ad8e9572ce3fee82a44bdc09236c9a7",
+        "byte_length": 3329
+      },
+      "input_count": 16,
+      "retained_files": 4,
+      "retained_bytes": 29215,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 0.9329284999985248,
+      "invocation": {
+        "byte_length": 25657,
+        "path": "invocation.json",
+        "sha256": "22c531273188d4be1af4a59c953663326dcba084fae398154f47e2bf1f70b910"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "byte_length": 229,
+        "path": "stdout.log",
+        "sha256": "af72bea1e2a0ff2cf9a69ed86b3d3e75105da4de3014e064c7220918dba3e346"
+      },
+      "source_commit": "33f7e8b9ec392b084c82d659d38289958882a034"
+    },
+    {
+      "archive_relative_path": "sdk2-axial-contact-balance-read-v2-verification-f8faeb1e2d86460698b82c13ae0b63c5",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "16cddb63e0710a10e14a99369229ec22e9edd22724953af4848c5ad1b78dd883",
+        "byte_length": 3491
+      },
+      "input_count": 17,
+      "retained_files": 4,
+      "retained_bytes": 80700,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 46.072361500002444,
+      "invocation": {
+        "byte_length": 22602,
+        "path": "invocation.json",
+        "sha256": "dd3c0657a514b6d7e68d099f8c6dfe1485917cb1d90ca448a4cacff9f61e55e1"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "byte_length": 54607,
+        "path": "stdout.log",
+        "sha256": "c7e91b0c84d105be81bf1e2a0cf514129986d4e10566a69e08c005460b54077e"
+      },
+      "source_commit": "33f7e8b9ec392b084c82d659d38289958882a034"
+    },
+    {
+      "archive_relative_path": "sdk2-axial-contact-balance-verify-v2-verification-178af61be97c431ca278f465b37caedb",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "560baff60438b0bc7b94363b41b1372373291e8f7a680915054cd56f1480543a",
+        "byte_length": 3647
+      },
+      "input_count": 18,
+      "retained_files": 4,
+      "retained_bytes": 80023,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 51.413964300008956,
+      "invocation": {
+        "byte_length": 21628,
+        "path": "invocation.json",
+        "sha256": "80653557730929067e3802b9910a6eb512668ddba41d82cc6d2219a97ca3f14b"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "byte_length": 54748,
+        "path": "stdout.log",
+        "sha256": "41fd50e22b1e720b9486e6b4040f2868719afdbfcd2244052a30d1b87a2bf960"
+      },
+      "source_commit": "33f7e8b9ec392b084c82d659d38289958882a034"
+    }
+  ],
+  "summary": {
+    "decision": {
+      "pairs": {
+        "front": {
+          "torso": [
+            0,
+            1,
+            3,
+            6
+          ],
+          "upper": [],
+          "front": [],
+          "rear": []
+        },
+        "front_lag": {
+          "torso": [
+            0,
+            1,
+            3,
+            6
+          ],
+          "upper": [],
+          "front": [],
+          "rear": []
+        },
+        "rear": {
+          "torso": [
+            0,
+            3
+          ],
+          "upper": [],
+          "front": [],
+          "rear": []
+        },
+        "rear_lag": {
+          "torso": [
+            0,
+            1,
+            3
+          ],
+          "upper": [],
+          "front": [],
+          "rear": []
+        }
+      },
+      "priority": [
+        [
+          "front",
+          "torso"
+        ],
+        [
+          "front_lag",
+          "torso"
+        ],
+        [
+          "rear",
+          "torso"
+        ],
+        [
+          "rear_lag",
+          "torso"
+        ]
+      ],
+      "balanced": 32,
+      "opposed": 26,
+      "assigned": 26
+    },
+    "comparisons": 32,
+    "recomputed": [
+      "sdk2-axial-contact-balance-read-v2-verification-f8faeb1e2d86460698b82c13ae0b63c5",
+      "16cddb63e0710a10e14a99369229ec22e9edd22724953af4848c5ad1b78dd883"
+    ],
+    "agreement": true
+  },
+  "independent_reader": 5
+}

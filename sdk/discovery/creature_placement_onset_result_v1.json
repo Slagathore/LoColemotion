@@ -1,0 +1,396 @@
+{
+  "schema_version": "locolemotion_creature_placement_onset_result_v1",
+  "date": "2026-12-22",
+  "source_commit": "33f7e8b9ec392b084c82d659d38289958882a034",
+  "component": {
+    "path": "sdk/discovery/creature_comparison_component_v18.json",
+    "sha256": "dadffb1a6e89de2b89efb1ca827f4614ac1da3304cc612293fe087a1b47fe9ef",
+    "byte_length": 465515
+  },
+  "retained_in": "SporeSpore_Evidence",
+  "step": "refine",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "mujoco_cpu",
+    "authority_mode": "archive_only",
+    "question_class": "development"
+  },
+  "question": "Do the straight and bent references already separate under identical zero targets before an ideal knee deployment starting from rest could first occupy the original placement band? Is that separation already present at first loading, or much later?",
+  "status": "initial_placement_precedes_reaction",
+  "interpretation": "All ten added exact-side starts had an early advantage. The two eventual misses also separated early. With the original motor limits a from-rest ideal command first enters the band at solve 135, after the observed difference in ground loading. This is a timing bound, not a realized deployment.",
+  "next_gate": "Check walking observation histories for available advance time or already favorable residual poses.",
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "all_attempts_retained": true,
+  "confirmed_gain": false,
+  "training_data_authority": false,
+  "model_trained": false,
+  "equivalence_authority": false,
+  "physical_acceptance_authority": false,
+  "challenge_execution_authority": false,
+  "automatic_adoption": false,
+  "release_authority": false,
+  "design": {
+    "schema_version": "locolemotion_prepared_knee_clock_design_v1",
+    "ledger_scope": {
+      "subsystem": "discovery",
+      "engine_scope": "mujoco_cpu",
+      "authority_mode": "archive_only",
+      "question_class": "development"
+    },
+    "step": "refine",
+    "why": "Refine a replicated placement lead. Starting with long hips, adding 0.36 rad of knee bend gave ten more stands at exact side. Determine when its advantage starts relative to a feasible knee command clock. Starting unprepared is a separate question.",
+    "question": "Do the straight and bent references already separate under identical zero targets before an ideal knee deployment starting from rest could first occupy the original placement band? Is that separation already present at first loading, or much later?",
+    "comparison": "Pair the straight and bent placement histories at fixed roll, rate, sign and body. Compare observed knee pose with two ideal target integrals on the assigned joints, beginning at the first command or after the existing twelve brake commands. Hold hip positions ideal only for computing access to the knee target. Carry all measured controls and all failures.",
+    "evaluator": "Use command period 1/120 s, five solves, speed cap 2.5 rad/s and slew 0.1 per command from rest. Integrate fastest signed targets with no stopping requirement and a symmetric stopped 0.36 rad pulse of 42 commands peaking at command 21 (one-based), including its return to zero. Prove minimal stopped command count by summing the lower of acceleration, braking and speed bounds. Count first and fifth consecutive solve within 0.05 rad of both opposed knee targets. For the maximum envelope use first passage through 0.31 without any hold inference. On both measured placements read all streams, score onset and first five consecutive solves of positive ground support by region, target knee and complete four-joint placement occupation, inward rate and increasing upright alignment. On 1..360 compare paired upright alignment, inward roll velocity and integrated signed support moment about the logged whole-body center. Retain first sustained differences, their signs at first load, at brake end, fastest and stopped clocks, and before release. Report separate moment terms by region. Exact integer clocks and labels, absolute 1e-10 for independent moment arithmetic. Ignore differences below 1e-10 when labeling a sign.",
+    "rule": "Use the full twelve exact-side pairs first, including two bent failures. If every successful bent rescue already has five consecutive solves jointly higher in upright alignment and inward roll speed ending strictly before the ideal immediate fastest passage, and the net signed contact impulse is higher through that fifth solve, give priority to entry before arrival or residual bend over an attempted from-zero reproduction. If any rescue separates only later, or moment advantage is absent on any early rescue, prioritize a direct powered entry test from zero with the long hips. Retain every earlier and later contrast and report tilt 1.45 separately. No causality from the moment or an ideal bound on real motor motion.",
+    "split": "All 12 exact-side pairs primary and all 12 original-tilt pairs descriptive. Preserve body, sign, rate and pose identities. No cohorts opened.",
+    "controls": "Enforce prior bindings, episode roles, identical first twelve brake targets, knee indexing, mirror signs, forward and reverse contact transforms, force versus contact, motion sign, one-solve boundary, stop and slew limits, paired map and all dispositions. Test refusal of malformed roles, duplicate or missing keys, inconsistent clocks, force frames, out of range inputs, mismatched results and reordered evidence. Independently reconstruct schedules, events, moments, comparison and disposition.",
+    "budget": "One fixture and two archive passes. 48 full episodes per reader. At most 300 wall seconds per pass, one CPU interpreter each. No worlds or solves.",
+    "stop": "Stop on reader disagreement or invalid prior, missing start, missing or changed stage, failed control or drift. Require identical events and dispositions with no numerical relaxation. Retain all outcomes.",
+    "limits": "An integrated target is a command-space calculation. External loads, other motors and tracking dynamics change actual joint motion. Only the two original placements were simulated. No controller, hardware, new physical outcome or acceptance claim.",
+    "parents": [
+      [
+        "sdk2-cpu-side-v1",
+        "5d7cb2548d146ce3cf6198b12100230805b982861ece485520bf34985387c10b"
+      ],
+      [
+        "sdk2-cpu-side-v1-verification-1f5443399a0340469a70e7f1b89c15d4",
+        "4b9a97906543e7c27bb368f80751502b03a1755cfa8cbccaedbe7d0e39c91ad9"
+      ],
+      [
+        "sdk2-side-limit-v1-declaration-verification-8ff6169f4cad44a2a4fcc2c5df158861",
+        "866c3e29bb2fc671dc7be8ee773342638607bf91b6eb246223052df6430dd9ba"
+      ],
+      [
+        "sdk2-side-limit-controls-v1-verification-505f6f1ba90e4163948a68cc12ba3ffc",
+        "c3eecc2f2d68788c44e1895a3c4f1e4195c7d7f0c213b242198fda72cfe3c02d"
+      ],
+      [
+        "sdk2-side-limit-read-v1-verification-3ff4d8ffd9c647ff9d6861a91ea72582",
+        "06337f413ca1e7e09d575f21cb7b257c7870e7dacb7591c1a283f820ff3f9800"
+      ],
+      [
+        "sdk2-side-limit-verify-v1-verification-0d2d111d636b48e6814d6526de8b2849",
+        "47de1ff23b7dd3be28465a5cb5d679432bd6d1e09c5d330c3366834a9808f6cf"
+      ],
+      [
+        "sdk2-support-impulse-observed-verification-7ce2eb37bcd64ebeaec0d0d9761e706e",
+        "ad83c62695f2de95297c0b399fbcc53ad50fd164c09c05be9b77603c66d9a0b8"
+      ],
+      [
+        "sdk2-support-impulse-verified-verification-ac95024866854471842ade018374eb6c",
+        "5309d409afc48c815bda9d2d03c33169318d3540d83b2dc2c9fd7b4474f8e83b"
+      ],
+      [
+        "sdk2-cpu-side-route-v1",
+        "353427e2a4582846edda7e17aa0ac0c2db342ce361c662de80b4e1a6a154f287"
+      ],
+      [
+        "sdk2-cpu-side-route-v1-verification-f82db3306060430d9c21728b0c7d2a6e",
+        "a25abb5475448174ef4403af4a0b7cbe831a011fc0fef476e4ff46d057afc8a1"
+      ]
+    ],
+    "images": {
+      "exe": "21bb438c0d4a6f1f164b9a646f6ee000340185e5871180aec06db8d3f07c0082",
+      "SPORESPORE_LOCOMOTION_LIBRARY": "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99",
+      "QUADRUPED_TEST_CORE": "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99",
+      "PORTABLE_BATCH_BASELINE_CORE": "5fafe9a27578e4fbd642d7dd83599ff221853b095ab628e54a9c4f1e09d5f977"
+    },
+    "inputs": [
+      "creature_cpu_side_v1.json",
+      "creature_cpu_side_design_v1.json",
+      "creature_cpu_side_grade.py",
+      "creature_cpu_side_readback.py",
+      "run_creature_cpu_side.py",
+      "check_creature_cpu_side.py",
+      "creature_cpu_trials.py",
+      "creature_cpu_readback.py",
+      "creature_cpu_reconstruction.py",
+      "creature_fold_support_return_result_v1.json",
+      "creature_seek_stopping.py",
+      "creature_loaded_repeat.py",
+      "creature_prepared_turn.py"
+    ],
+    "designated_main": {
+      "owner": "sdk2-cpu-side-v1",
+      "contract": "creature_cpu_side_v1.json",
+      "sha256": "3f54a126660feb6448efd6fd2147d7e6256607aa6c810d0e14f3c3cc886b8645",
+      "seed": 1062331,
+      "total": 48,
+      "choices": [
+        [
+          "prepared",
+          1.44,
+          0
+        ],
+        [
+          "long_bent",
+          1.44,
+          0.36
+        ]
+      ],
+      "angles": [
+        1.45,
+        1.5707963267948966
+      ]
+    },
+    "automatic_adoption": false,
+    "equivalence_authority": false,
+    "model_trained": false,
+    "prior_information": "Uses published eligibility and retrospective side contact and dwell results. No selection of favorable outcomes for the paired files. The decision tests all replicated exact-side rescues. The first brake is known to request all-zero velocity.",
+    "sources": [
+      {
+        "path": "sdk/discovery/creature_cpu_side_v1.json",
+        "sha256": "3f54a126660feb6448efd6fd2147d7e6256607aa6c810d0e14f3c3cc886b8645",
+        "byte_length": 448801
+      },
+      {
+        "path": "sdk/discovery/creature_cpu_side_design_v1.json",
+        "sha256": "b4d15d6662935d815fe85b24500ec17aeedbe9ecede6d6c065715ee199a0861d",
+        "byte_length": 7010
+      },
+      {
+        "path": "sdk/discovery/creature_cpu_side_grade.py",
+        "sha256": "ab95006fa4e24726199c3f6a0366907a3ed210df2d0f84107ed00578e908a0e7",
+        "byte_length": 3542
+      },
+      {
+        "path": "sdk/discovery/creature_cpu_side_readback.py",
+        "sha256": "1e3417c29d6887fed4ffea282f0a5d917887e123255757bdddefb5df7ca81c27",
+        "byte_length": 6387
+      },
+      {
+        "path": "sdk/discovery/run_creature_cpu_side.py",
+        "sha256": "9761e23be49c4bdb5a1e733809bcb592658c86c7e5bbd8ffffd90895735c6a32",
+        "byte_length": 211
+      },
+      {
+        "path": "sdk/discovery/check_creature_cpu_side.py",
+        "sha256": "1d2ecf0d87e0ced7dfc07a0ea13324993d3fbbe9016466e9c4d4d201fbbf654c",
+        "byte_length": 367
+      },
+      {
+        "path": "sdk/discovery/creature_cpu_trials.py",
+        "sha256": "886015060e527823b5279512f0069f2b099cecdb2fd36f0a0577eaefbe3aa585",
+        "byte_length": 19933
+      },
+      {
+        "path": "sdk/discovery/creature_cpu_readback.py",
+        "sha256": "c8d7a7dd41a678648a22d1e248589ecf5c3383ff853362d17b0a3b44583678c2",
+        "byte_length": 20880
+      },
+      {
+        "path": "sdk/discovery/creature_cpu_reconstruction.py",
+        "sha256": "f2f529917e5b4f3506f10888bf011f9339d9efb96f730c2ac9b29bc95da0fbde",
+        "byte_length": 20633
+      },
+      {
+        "path": "sdk/discovery/creature_fold_support_return_result_v1.json",
+        "sha256": "d84ac47f4f6606aef84a0b7e84fa47fb6fbc9e463d2650d04e3eb92f0eac454b",
+        "byte_length": 41725
+      },
+      {
+        "path": "sdk/discovery/creature_seek_stopping.py",
+        "sha256": "0fa9b5650e1559ee3a0d2f422b3bc286645853babce7e7ccd5edc03c740c4dbf",
+        "byte_length": 3758
+      },
+      {
+        "path": "sdk/discovery/creature_loaded_repeat.py",
+        "sha256": "ecc09dd60f71362c371e7b7d67576291c01e559142283dfe67a06c8dbede7a1d",
+        "byte_length": 23177
+      },
+      {
+        "path": "sdk/discovery/creature_prepared_turn.py",
+        "sha256": "43b7c40db4da28ea0a515a80c2686379257c7fbcb993f72576b7ec3a8e003112",
+        "byte_length": 11942
+      }
+    ],
+    "modules_bytes": [
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/numpy/__init__.py",
+        "sha256": "65d5e777b6d662ba19cb80800bef3eb999eda7aee51eea62c308feabf679dba4",
+        "byte_length": 27550
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/numpy/_core/_multiarray_umath.cp311-win_amd64.pyd",
+        "sha256": "4fb4c5d62a6bd766eea716350eaf5396580e33cf7dc159e305488d1b7d72dad2",
+        "byte_length": 3703296
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/__init__.py",
+        "sha256": "131342cd035fa2022b8ea46e1380aaa80641ee1d983d65c427a694517c3c6790",
+        "byte_length": 8067
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/_functions.cp311-win_amd64.pyd",
+        "sha256": "558529970ab8da0f96a85e80f7c396331ed80f04ed9592e77431202ab621d3a2",
+        "byte_length": 1129472
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/_specs.cp311-win_amd64.pyd",
+        "sha256": "75eced76d82f0f76c958c8208630b10d4a8ce9245bc66cffdcaed0b2930cf971",
+        "byte_length": 5107712
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/_structs.cp311-win_amd64.pyd",
+        "sha256": "bb5cf4133c28c887c587d53ac2a627251a22beab818a4e849784d221eee6da72",
+        "byte_length": 5912576
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/mujoco.dll",
+        "sha256": "5144ebd4c805290c8be5a25702ab83ebc137bea67cf4a767164b38fc8c69b2dc",
+        "byte_length": 5256704
+      }
+    ],
+    "programs": {
+      "controls": "f8fa372c190b3fa239fd4421a1e438247f6947365902ac8c967ba1dd14c49389",
+      "read": "65164bd497b28488d093e80e40f86a03813c69209a933d2ebdea6ccc39a5efa8",
+      "verify": "33dc9550d7401f58ffd09c226588b003e8104d66d11056179a0ea5adffbbb24c"
+    },
+    "world_build_count": 0,
+    "solver_steps": 0,
+    "training_data_authority": false,
+    "physical_acceptance_authority": false,
+    "release_authority": false,
+    "challenge_execution_authority": false,
+    "source": "33f7e8b9ec392b084c82d659d38289958882a034",
+    "component": "dadffb1a6e89de2b89efb1ca827f4614ac1da3304cc612293fe087a1b47fe9ef"
+  },
+  "retained": [
+    {
+      "archive_relative_path": "sdk2-prepared-knee-clock-design-v1-declaration-verification-849026ecc9a24f888214b6b03ea17c02",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "6ea8e77bea3d458a0c617979afdbe3359268548aa528171a2ef917b7c7753237",
+        "byte_length": 2349
+      },
+      "input_count": 10,
+      "retained_files": 4,
+      "retained_bytes": 28419,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 1.3844365999975707,
+      "invocation": {
+        "byte_length": 14926,
+        "path": "invocation.json",
+        "sha256": "8e7ee6245e37598b87809435bd335a995124a1dddd6b254ce2ed392193b79bfd"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "byte_length": 11144,
+        "path": "stdout.log",
+        "sha256": "d881a22c12a8128cea53320bc173b860c532f75363bf4f80298f3ebc3c2ad151"
+      },
+      "source_commit": "33f7e8b9ec392b084c82d659d38289958882a034"
+    },
+    {
+      "archive_relative_path": "sdk2-prepared-knee-clock-controls-v1-verification-d045580d06a6406896eb3237131ff7cb",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "e9958980ffd3efe8600a072e15af9af49d72afdadb1a0d3144b29c24e13b57ef",
+        "byte_length": 2515
+      },
+      "input_count": 11,
+      "retained_files": 4,
+      "retained_bytes": 28840,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 0.7315528000181075,
+      "invocation": {
+        "byte_length": 26098,
+        "path": "invocation.json",
+        "sha256": "02b6de86aad71bf12d01338426dcb1b08d1a19e550929174d9a9233ec498618e"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "byte_length": 227,
+        "path": "stdout.log",
+        "sha256": "8629af44ab3d4a5a766a08760d16214ced7e66d33ed407e4d299e36c995fefae"
+      },
+      "source_commit": "33f7e8b9ec392b084c82d659d38289958882a034"
+    },
+    {
+      "archive_relative_path": "sdk2-prepared-knee-clock-read-v1-verification-b8a2a63a1a4348c1b45108363ced1fac",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "1a63b1bca4e4bd0c2b5c3b122f6ca930a4a623a6d84a772a85afb3195588c57e",
+        "byte_length": 2676
+      },
+      "input_count": 12,
+      "retained_files": 4,
+      "retained_bytes": 139187,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 61.066452899976866,
+      "invocation": {
+        "byte_length": 18943,
+        "path": "invocation.json",
+        "sha256": "3d362128203733442300517d49fd8ffbea78c4bcf1992ffaf4ea76f21429dda3"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "byte_length": 117568,
+        "path": "stdout.log",
+        "sha256": "e76807180a277cc3c0fe830187ab55ac73464e607e91a337580419710dc876de"
+      },
+      "source_commit": "33f7e8b9ec392b084c82d659d38289958882a034"
+    },
+    {
+      "archive_relative_path": "sdk2-prepared-knee-clock-verify-v1-verification-1f0343c34f1443caad7f4cd6501f9b66",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "34083de503fc82ef910a9b2306556bfb3d4db7ab590efc63f77757efa7238df1",
+        "byte_length": 2830
+      },
+      "input_count": 13,
+      "retained_files": 4,
+      "retained_bytes": 140907,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 61.924867599998834,
+      "invocation": {
+        "byte_length": 20355,
+        "path": "invocation.json",
+        "sha256": "342ab717f87d4505e26730213317103063801e0917aacf25c46bfcf6b6c24339"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "byte_length": 117722,
+        "path": "stdout.log",
+        "sha256": "07e050af36590fd4171544f0fe3bea61603a378483e2388a8dda0c54bc6d3f64"
+      },
+      "source_commit": "33f7e8b9ec392b084c82d659d38289958882a034"
+    }
+  ],
+  "summary": {
+    "decision": {
+      "early": 10,
+      "of": 10,
+      "priority": "before_arrival_or_residual"
+    },
+    "comparisons": 24,
+    "recomputed": [
+      "sdk2-prepared-knee-clock-read-v1-verification-b8a2a63a1a4348c1b45108363ced1fac",
+      "1a63b1bca4e4bd0c2b5c3b122f6ca930a4a623a6d84a772a85afb3195588c57e"
+    ],
+    "agreement": true
+  },
+  "independent_reader": 3
+}

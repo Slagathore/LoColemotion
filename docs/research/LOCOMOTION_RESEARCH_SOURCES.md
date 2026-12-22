@@ -4248,3 +4248,17 @@ We used the [Apache 2.0 source](https://github.com/google-deepmind/mujoco/blob/3
 to check timing, derivative and clipping conventions. No engine code
 was imported. The local readings bind the compiled runtime, original
 motion and balance checks.
+
+### 2026-12-22. Placement timing, ground impulse and longer walking repeats
+
+The [nineteenth comparison](../../sdk/discovery/creature_comparison_component_v19.json)
+records new local evidence only. The two independent readers use
+retained model, state and contact data for the
+[external impulse comparison](../../sdk/discovery/creature_pitch_impulse_result_v1.json).
+They account for pitch about the moving mass center and distinguish
+torso support from the foot contributions. The
+[entry clock](../../sdk/discovery/creature_gait_fall_time_result_v1.json)
+uses exposed histories. Neither calculation supplies a physical
+recovery. The [walking comparison](../../sdk/discovery/creature_opening_amplitude_result_v1.json)
+contains new physical development starts. Its four short leads are the
+complete input to the [duration test](../../sdk/discovery/creature_amplitude_repeat_design_v1.json).

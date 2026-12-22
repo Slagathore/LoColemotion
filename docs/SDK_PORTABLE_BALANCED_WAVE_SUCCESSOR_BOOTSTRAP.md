@@ -301,24 +301,39 @@ stopped before scoring. Two hosts checked setup speed after it changed.
 The cause of one request read failure remains unknown. Do not count
 an unstarted or invalid case as a walking loss.
 
+The [nineteenth component](../sdk/discovery/creature_comparison_component_v19.json)
+closes six native roles at 33f7e8b9. Independent reads cover 395 starts,
+199,370 controller decisions and 996,850 solves. The
+[prepared bend](../sdk/discovery/creature_cpu_side_result_v1.json)
+added ten exact-side starts. Both remaining misses were inward on
+body 1. [Axial drive](../sdk/discovery/creature_axial_drive_result_v1.json)
+gave no paired lead. The next recovery questions are timely entry and
+torso loading.
+
+All four [opening programs](../sdk/discovery/creature_opening_amplitude_result_v1.json)
+served twelve short starts each, including both impaired pairs missed
+by all four controls. [Repeat every program](../sdk/discovery/creature_amplitude_repeat_design_v1.json)
+with the same speed request, starts and limits. Run one pilot and three
+full panels with fresh controls. Keep both signed starts of each arm
+together in a full-capture batch. Require a new progressing impaired
+pair and no loss of served pairs in every panel. Keep the per-repeat
+and common additions distinct. Carry survivors to targeted CPU MuJoCo,
+Rapier and Jolt trials under their own prospective gates. No protected
+access, automatic resumption, training or qualification follows.
+
 The [eighteenth component](../sdk/discovery/creature_comparison_component_v18.json)
 closes nine roles at a1a8929f. All 1,275 starts have independent reads.
 [Long placement with bent knees](../sdk/discovery/creature_cpu_fold_result_v1.json)
 gained two outward starts over the original ten stands in twelve.
 The shorter pose lost four of those ten. No [rocking start](../sdk/discovery/creature_rocking_drive_result_v1.json)
-finished standing. On CPU MuJoCo, check the longer bend on fresh
-matched starts, then measure its reach to the exact side. Separately
-compare the [coordinated strokes](../sdk/discovery/creature_axial_drive_design_v1.json)
-against the original and recent controls.
+finished standing. The next comparison tested the longer bend at two
+inclinations and separate coordinated strokes.
 
 All 864 [new stroke starts](../sdk/discovery/creature_support_sweep_result_v3.json)
-and 144 controls failed tilt first. Keep 27, a fresh copy, the absent
-provider and the clock as controls. [Change the opening amplitude](../sdk/discovery/creature_opening_amplitude_design_v1.json)
-under the same speed request. Require verified delivery with full
-streams. Preserve all previously served pairs and check for forward
-motion after restoration. A successful screen still needs new full
-confirmations and matched engine trials. No protected access, automatic
-resumption, training or qualification follows.
+and 144 controls failed tilt first. The next comparison kept 27,
+a fresh copy, the absent provider and the clock fixed and changed the
+[opening amplitude](../sdk/discovery/creature_opening_amplitude_design_v1.json)
+under the same speed request.
 
 The [seventeenth component](../sdk/discovery/creature_comparison_component_v17.json)
 closes nine runs at ac50fff2. Among 1,251 starts, the two CPU main

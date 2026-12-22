@@ -1,0 +1,732 @@
+{
+  "schema_version": "locolemotion_creature_stage_schedule_result_v1",
+  "date": "2026-12-22",
+  "source_commit": "33f7e8b9ec392b084c82d659d38289958882a034",
+  "component": {
+    "path": "sdk/discovery/creature_comparison_component_v18.json",
+    "sha256": "dadffb1a6e89de2b89efb1ca827f4614ac1da3304cc612293fe087a1b47fe9ef",
+    "byte_length": 465515
+  },
+  "retained_in": "SporeSpore_Evidence",
+  "step": "swing",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "mujoco_cpu",
+    "authority_mode": "archive_only",
+    "question_class": "development"
+  },
+  "question": "How much of each full historical round could a two-child synthetic schedule plausibly remove, and do slow tests or process launch dominate?",
+  "status": "profile_supports_timing_trial",
+  "interpretation": "Two concurrent independent gates would have saved about 46.8 and 47.5 percent of recorded test time in the ideal schedule model. The corresponding owner and reader projections were 16.0 and 14.0 percent. They assume no interference.",
+  "next_gate": "Time both orders with real containment and all original assertions in each family. Retain the serial default pending measurement.",
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "all_attempts_retained": true,
+  "confirmed_gain": false,
+  "training_data_authority": false,
+  "model_trained": false,
+  "equivalence_authority": false,
+  "physical_acceptance_authority": false,
+  "challenge_execution_authority": false,
+  "automatic_adoption": false,
+  "release_authority": false,
+  "design": {
+    "schema_version": "locolemotion_cpu_stage_cost_v2",
+    "ledger_scope": {
+      "subsystem": "discovery",
+      "engine_scope": "mujoco_cpu",
+      "authority_mode": "archive_only",
+      "question_class": "development"
+    },
+    "step": "swing",
+    "why": "The 12-stage synthetic prefix had a small aggregate ceiling on older campaigns. The current CPU owner instead runs over forty gates serially. The first side pilot spent 253.812 seconds in safety and 6.531 in native work. Check whether the longer serial tail is worth testing without removing tests.",
+    "question": "How much of each full historical round could a two-child synthetic schedule plausibly remove, and do slow tests or process launch dominate?",
+    "alternatives": [
+      "Reduce per-process setup work with the same isolated stages.",
+      "Schedule independent safety checks in pairs with every existing check and supervisor intact."
+    ],
+    "comparison": "Use the prior fold and rocking CPU pilots and mains only. Compare original serial charge, a two-worker ordered schedule allowing width two only for tests between exclusive barriers, and a looser upper bound with no exclusive barriers. Keep lifecycle, containment, packed readback and storage exclusively scheduled. Probe, inventory, worker, owner replay and independent verification remain serial and unchanged. No modification to a stage or runtime.",
+    "split": "Two roles per family, four complete owners on one prior source. Count each pilot and main in its family even if the bottleneck differs. Present per-owner and per-family totals. Keep the current side pilot out of this panel.",
+    "evaluator": "Reconstruct all stage seconds and original test counts from gate and owner records. Check durations against the original runner logs and inspect isolated process cleanup. Compare summed wall seconds with reported unittest seconds. Model earliest-free worker scheduling in original order with barrier drain, ties to lower slot, and use the maximum of half the stage sum and longest job as a lower bound on any width-two schedule. Report full round cost as owner plus independent verification. Recompute with a discrete-event queue.",
+    "rule": "Only propose an isolated width-two measurement if the modeled schedule saves at least 20 percent of test-stage duration and 5 percent of owner plus independent reader wall for each family. If it falls short, withhold parallel admission and address the larger measured cost first. If the ceiling due to time outside unittest exceeds savings from scheduling in both families, profile launch separately. No change of defaults without subsequent measured evidence.",
+    "controls": "Check fixed-duration reference schedules, unequal pairs, exclusive barriers, ties, a sole stage, duplicate or missing stages, bad times and counts, unsuccessful tests, digest drift, cleanup failure and wrong source. Match every input, integer, policy and scheduling decision exactly and numeric results within 1e-7 seconds.",
+    "budget": "One control pass and two archive passes, each up to 240 CPU seconds wall. Exactly four historical owners and all 198 synthetic test stages, no reruns, native work or solver steps.",
+    "stop": "Retain and stop on disagreement, changed plans or original receipts, invalid timing, missing tests or cleanup, unexpected artifacts in the compared stage logs, or an unreported role.",
+    "limits": "Constant-duration what-if accounting. Overlap may be unsafe or slower. Unittest times are rounded, can include test setup, and omit interpreter, import and surrounding supervisor work. Not an authority to overlap or skip checks or a measured speedup.",
+    "cases": [
+      [
+        "sdk2-cpu-fold-route-v1",
+        "8d181a1c994b087971b6f35e79ba7886baed78550f7cee2f27cee2b82a127fef",
+        "sdk2-cpu-fold-route-v1-verification-ff23b99449f14407a9d860f7d8cecf14",
+        "07876d4acab0bad9119932d2cf08e4b6ff4ad7a055bbb08105ccad9941b08e67",
+        "sdk/discovery/creature_cpu_fold_v1.json",
+        "907a1d5075b54417f8ea009474bacaa8e396852a0657c56d62c766429f2f8e3c",
+        "4fd3f5b48cf85c8b3bf19b10897e41c8fa5d85739a01677b96cbe552b493abfa",
+        1056,
+        14,
+        1
+      ],
+      [
+        "sdk2-cpu-fold-v1",
+        "f935ce72c4dd610c5878dfa184222f819c82a14dc6dd9dbc31de3e0df7a49743",
+        "sdk2-cpu-fold-v1-verification-c73aa51e84aa4d15bc50d8a7040d2c81",
+        "5605414a87d7c841d695095c17a5ba3399e541c5aee51a3d7e36e3e5049fb33e",
+        "sdk/discovery/creature_cpu_fold_v1.json",
+        "907a1d5075b54417f8ea009474bacaa8e396852a0657c56d62c766429f2f8e3c",
+        "815fc4da56a7f149cac83d3289fea31be1b332512727a0c42cdb78da2d491694",
+        1056,
+        60,
+        0
+      ],
+      [
+        "sdk2-drive-rocking-route-v1",
+        "9ecc628c75770dac9b9b3c28eb9e0ebe68dad16ad4f6f909f250f0051778ae6b",
+        "sdk2-drive-rocking-route-v1-verification-fe044cf542c24a6bb2df6e94706eb3b5",
+        "e5a98eae10757c14e0d3cf8065eb7038a6fffa3bf66e4bf940ff1282804b4258",
+        "sdk/discovery/creature_rocking_drive_v1.json",
+        "81844f7c6a47961c6c84f5d9c96eeba6e9c68e520522dc4f9a9f0f474e111e68",
+        "bfd437bd1d5d6cb16094ff7cc134863f17d2abd4801f83e28427e391ebecbcd8",
+        810,
+        41,
+        1
+      ],
+      [
+        "sdk2-drive-rocking-v1",
+        "e381d36482f56ef0a6d4ad24bf9b7f4a00743534e1870609ba3399c90bd4b137",
+        "sdk2-drive-rocking-v1-verification-bd5f82e2ca4c4bb6ab7026d7b1babaee",
+        "284da76ccdba0eedcaf8d6a4cb4c6293d49e8d55d94c548dd8c70a0d678bb560",
+        "sdk/discovery/creature_rocking_drive_v1.json",
+        "81844f7c6a47961c6c84f5d9c96eeba6e9c68e520522dc4f9a9f0f474e111e68",
+        "2466a84b664281931987ef8017b101af72e08c0010b57c20a2d3095354315ab7",
+        810,
+        128,
+        0
+      ]
+    ],
+    "parents": [
+      [
+        "sdk2-cpu-fold-route-v1",
+        "8d181a1c994b087971b6f35e79ba7886baed78550f7cee2f27cee2b82a127fef"
+      ],
+      [
+        "sdk2-cpu-fold-route-v1-verification-ff23b99449f14407a9d860f7d8cecf14",
+        "07876d4acab0bad9119932d2cf08e4b6ff4ad7a055bbb08105ccad9941b08e67"
+      ],
+      [
+        "sdk2-cpu-fold-v1",
+        "f935ce72c4dd610c5878dfa184222f819c82a14dc6dd9dbc31de3e0df7a49743"
+      ],
+      [
+        "sdk2-cpu-fold-v1-verification-c73aa51e84aa4d15bc50d8a7040d2c81",
+        "5605414a87d7c841d695095c17a5ba3399e541c5aee51a3d7e36e3e5049fb33e"
+      ],
+      [
+        "sdk2-drive-rocking-route-v1",
+        "9ecc628c75770dac9b9b3c28eb9e0ebe68dad16ad4f6f909f250f0051778ae6b"
+      ],
+      [
+        "sdk2-drive-rocking-route-v1-verification-fe044cf542c24a6bb2df6e94706eb3b5",
+        "e5a98eae10757c14e0d3cf8065eb7038a6fffa3bf66e4bf940ff1282804b4258"
+      ],
+      [
+        "sdk2-drive-rocking-v1",
+        "e381d36482f56ef0a6d4ad24bf9b7f4a00743534e1870609ba3399c90bd4b137"
+      ],
+      [
+        "sdk2-drive-rocking-v1-verification-bd5f82e2ca4c4bb6ab7026d7b1babaee",
+        "284da76ccdba0eedcaf8d6a4cb4c6293d49e8d55d94c548dd8c70a0d678bb560"
+      ]
+    ],
+    "prior_source": "a1a8929f04eb05448821a3259d015ad67c2b4494",
+    "exclusive": [
+      "stage-lifecycle",
+      "lifecycle",
+      "containment",
+      "panel-containment",
+      "packed-readback",
+      "storage"
+    ],
+    "inputs": [
+      "creature_cpu_fold_v1.json",
+      "creature_rocking_drive_v1.json",
+      "creature_gate_schedule.py",
+      "run_creature_drive_delay.py",
+      "run_residual_native.py",
+      "run_contact_sequence_native_v2.py",
+      "contained_stage_owner_v2.py",
+      "creature_cpu_fold_result_v1.json",
+      "creature_rocking_drive_result_v1.json"
+    ],
+    "images": {
+      "exe": "21bb438c0d4a6f1f164b9a646f6ee000340185e5871180aec06db8d3f07c0082",
+      "SPORESPORE_LOCOMOTION_LIBRARY": "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99",
+      "QUADRUPED_TEST_CORE": "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99",
+      "PORTABLE_BATCH_BASELINE_CORE": "5fafe9a27578e4fbd642d7dd83599ff221853b095ab628e54a9c4f1e09d5f977"
+    },
+    "automatic_adoption": false,
+    "equivalence_authority": false,
+    "model_trained": false,
+    "revision": "Before reading the timings, the line-based parser accepted two synthetic summaries when the second was pasted immediately after the first OK without a newline. Reject any extra summary, including one beginning inside another line. Keep all previous controls, times, schedules and thresholds.",
+    "earlier_attempts": [
+      [
+        "sdk2-cpu-stage-cost-v1-declaration-verification-1fd5f5aad88541b89e917158b9a7264a",
+        "69702b72a6223ff2ea3f44b198bfede851bf81732a534f8b4522bb3a6ddcfea2"
+      ],
+      [
+        "sdk2-cpu-stage-cost-controls-v1-verification-ee3d2baf74994705bb54f59242375ef9",
+        "f489ed3580f04aa718796a49b327134b7cd10e010bb234505d2437c09455a8ee"
+      ]
+    ],
+    "sources": [
+      {
+        "path": "sdk/discovery/creature_cpu_fold_v1.json",
+        "sha256": "907a1d5075b54417f8ea009474bacaa8e396852a0657c56d62c766429f2f8e3c",
+        "byte_length": 440323
+      },
+      {
+        "path": "sdk/discovery/creature_rocking_drive_v1.json",
+        "sha256": "81844f7c6a47961c6c84f5d9c96eeba6e9c68e520522dc4f9a9f0f474e111e68",
+        "byte_length": 453593
+      },
+      {
+        "path": "sdk/discovery/creature_gate_schedule.py",
+        "sha256": "52037480efd96927fb18d8f0e61b4653de26835a96c127351de2b017ebdc4140",
+        "byte_length": 7120
+      },
+      {
+        "path": "sdk/discovery/run_creature_drive_delay.py",
+        "sha256": "8c3543c5ff723be0cc6f64c0c08c34926b8cbd9b2701d21a786e77a3cc9d4366",
+        "byte_length": 13589
+      },
+      {
+        "path": "sdk/discovery/run_residual_native.py",
+        "sha256": "dff4a72b0a7702d250f600dbd17419edf1c48673a5be6eba6ac66c523415c288",
+        "byte_length": 10059
+      },
+      {
+        "path": "sdk/discovery/run_contact_sequence_native_v2.py",
+        "sha256": "d7ea038ebf5031cfbe107b78d856f9ff8903dde73be2c074f23625c0e1cd0ad6",
+        "byte_length": 12151
+      },
+      {
+        "path": "sdk/discovery/contained_stage_owner_v2.py",
+        "sha256": "3b5081db40a1f2187470eaa9893b153824e9dc41fc8a1189bb88ff815f773590",
+        "byte_length": 5013
+      },
+      {
+        "path": "sdk/discovery/creature_cpu_fold_result_v1.json",
+        "sha256": "a8679e87efb0b2d7391666661466a3b57acca51430770a54485d4c6847c437ed",
+        "byte_length": 152114
+      },
+      {
+        "path": "sdk/discovery/creature_rocking_drive_result_v1.json",
+        "sha256": "a427fbd15b74fe7ca720323a20523eede4599dacf6820a7fb2dba6576c34757d",
+        "byte_length": 581756
+      }
+    ],
+    "modules_bytes": [
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/numpy/__init__.py",
+        "sha256": "65d5e777b6d662ba19cb80800bef3eb999eda7aee51eea62c308feabf679dba4",
+        "byte_length": 27550
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/numpy/_core/_multiarray_umath.cp311-win_amd64.pyd",
+        "sha256": "4fb4c5d62a6bd766eea716350eaf5396580e33cf7dc159e305488d1b7d72dad2",
+        "byte_length": 3703296
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/__init__.py",
+        "sha256": "131342cd035fa2022b8ea46e1380aaa80641ee1d983d65c427a694517c3c6790",
+        "byte_length": 8067
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/_functions.cp311-win_amd64.pyd",
+        "sha256": "558529970ab8da0f96a85e80f7c396331ed80f04ed9592e77431202ab621d3a2",
+        "byte_length": 1129472
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/_specs.cp311-win_amd64.pyd",
+        "sha256": "75eced76d82f0f76c958c8208630b10d4a8ce9245bc66cffdcaed0b2930cf971",
+        "byte_length": 5107712
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/_structs.cp311-win_amd64.pyd",
+        "sha256": "bb5cf4133c28c887c587d53ac2a627251a22beab818a4e849784d221eee6da72",
+        "byte_length": 5912576
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/mujoco.dll",
+        "sha256": "5144ebd4c805290c8be5a25702ab83ebc137bea67cf4a767164b38fc8c69b2dc",
+        "byte_length": 5256704
+      }
+    ],
+    "programs": {
+      "controls": "2630d66284b253b633be673f1cb592c2d8e1f7598b3c3493210ed86439939dab",
+      "read": "00e2dd8d14adfadc0ec7e934c7fe1d218aba74bb35e014c6881f7dd5bf5a7ebf",
+      "verify": "d4b090b5b887eb68f1591559dc92d29f8c0e8c09c2e5f52a7901bd9735afa53f"
+    },
+    "world_build_count": 0,
+    "solver_steps": 0,
+    "training_data_authority": false,
+    "physical_acceptance_authority": false,
+    "release_authority": false,
+    "challenge_execution_authority": false,
+    "source": "33f7e8b9ec392b084c82d659d38289958882a034",
+    "component": "dadffb1a6e89de2b89efb1ca827f4614ac1da3304cc612293fe087a1b47fe9ef"
+  },
+  "earlier_declarations": [
+    {
+      "schema_version": "locolemotion_cpu_stage_cost_v1",
+      "ledger_scope": {
+        "subsystem": "discovery",
+        "engine_scope": "mujoco_cpu",
+        "authority_mode": "archive_only",
+        "question_class": "development"
+      },
+      "step": "swing",
+      "why": "The 12-stage synthetic prefix had a small aggregate ceiling on older campaigns. The current CPU owner instead runs over forty gates serially. The first side pilot spent 253.812 seconds in safety and 6.531 in native work. Check whether the longer serial tail is worth testing without removing tests.",
+      "question": "How much of each full historical round could a two-child synthetic schedule plausibly remove, and do slow tests or process launch dominate?",
+      "alternatives": [
+        "Reduce per-process setup work with the same isolated stages.",
+        "Schedule independent safety checks in pairs with every existing check and supervisor intact."
+      ],
+      "comparison": "Use the prior fold and rocking CPU pilots and mains only. Compare original serial charge, a two-worker ordered schedule allowing width two only for tests between exclusive barriers, and a looser upper bound with no exclusive barriers. Keep lifecycle, containment, packed readback and storage exclusively scheduled. Probe, inventory, worker, owner replay and independent verification remain serial and unchanged. No modification to a stage or runtime.",
+      "split": "Two roles per family, four complete owners on one prior source. Count each pilot and main in its family even if the bottleneck differs. Present per-owner and per-family totals. Keep the current side pilot out of this panel.",
+      "evaluator": "Reconstruct all stage seconds and original test counts from gate and owner records. Check durations against the original runner logs and inspect isolated process cleanup. Compare summed wall seconds with reported unittest seconds. Model earliest-free worker scheduling in original order with barrier drain, ties to lower slot, and use the maximum of half the stage sum and longest job as a lower bound on any width-two schedule. Report full round cost as owner plus independent verification. Recompute with a discrete-event queue.",
+      "rule": "Only propose an isolated width-two measurement if the modeled schedule saves at least 20 percent of test-stage duration and 5 percent of owner plus independent reader wall for each family. If it falls short, withhold parallel admission and address the larger measured cost first. If the ceiling due to time outside unittest exceeds savings from scheduling in both families, profile launch separately. No change of defaults without subsequent measured evidence.",
+      "controls": "Check fixed-duration reference schedules, unequal pairs, exclusive barriers, ties, a sole stage, duplicate or missing stages, bad times and counts, unsuccessful tests, digest drift, cleanup failure and wrong source. Match every input, integer, policy and scheduling decision exactly and numeric results within 1e-7 seconds.",
+      "budget": "One control pass and two archive passes, each up to 240 CPU seconds wall. Exactly four historical owners and all 198 synthetic test stages, no reruns, native work or solver steps.",
+      "stop": "Retain and stop on disagreement, changed plans or original receipts, invalid timing, missing tests or cleanup, unexpected artifacts in the compared stage logs, or an unreported role.",
+      "limits": "Constant-duration what-if accounting. Overlap may be unsafe or slower. Unittest times are rounded, can include test setup, and omit interpreter, import and surrounding supervisor work. Not an authority to overlap or skip checks or a measured speedup.",
+      "cases": [
+        [
+          "sdk2-cpu-fold-route-v1",
+          "8d181a1c994b087971b6f35e79ba7886baed78550f7cee2f27cee2b82a127fef",
+          "sdk2-cpu-fold-route-v1-verification-ff23b99449f14407a9d860f7d8cecf14",
+          "07876d4acab0bad9119932d2cf08e4b6ff4ad7a055bbb08105ccad9941b08e67",
+          "sdk/discovery/creature_cpu_fold_v1.json",
+          "907a1d5075b54417f8ea009474bacaa8e396852a0657c56d62c766429f2f8e3c",
+          "4fd3f5b48cf85c8b3bf19b10897e41c8fa5d85739a01677b96cbe552b493abfa",
+          1056,
+          14,
+          1
+        ],
+        [
+          "sdk2-cpu-fold-v1",
+          "f935ce72c4dd610c5878dfa184222f819c82a14dc6dd9dbc31de3e0df7a49743",
+          "sdk2-cpu-fold-v1-verification-c73aa51e84aa4d15bc50d8a7040d2c81",
+          "5605414a87d7c841d695095c17a5ba3399e541c5aee51a3d7e36e3e5049fb33e",
+          "sdk/discovery/creature_cpu_fold_v1.json",
+          "907a1d5075b54417f8ea009474bacaa8e396852a0657c56d62c766429f2f8e3c",
+          "815fc4da56a7f149cac83d3289fea31be1b332512727a0c42cdb78da2d491694",
+          1056,
+          60,
+          0
+        ],
+        [
+          "sdk2-drive-rocking-route-v1",
+          "9ecc628c75770dac9b9b3c28eb9e0ebe68dad16ad4f6f909f250f0051778ae6b",
+          "sdk2-drive-rocking-route-v1-verification-fe044cf542c24a6bb2df6e94706eb3b5",
+          "e5a98eae10757c14e0d3cf8065eb7038a6fffa3bf66e4bf940ff1282804b4258",
+          "sdk/discovery/creature_rocking_drive_v1.json",
+          "81844f7c6a47961c6c84f5d9c96eeba6e9c68e520522dc4f9a9f0f474e111e68",
+          "bfd437bd1d5d6cb16094ff7cc134863f17d2abd4801f83e28427e391ebecbcd8",
+          810,
+          41,
+          1
+        ],
+        [
+          "sdk2-drive-rocking-v1",
+          "e381d36482f56ef0a6d4ad24bf9b7f4a00743534e1870609ba3399c90bd4b137",
+          "sdk2-drive-rocking-v1-verification-bd5f82e2ca4c4bb6ab7026d7b1babaee",
+          "284da76ccdba0eedcaf8d6a4cb4c6293d49e8d55d94c548dd8c70a0d678bb560",
+          "sdk/discovery/creature_rocking_drive_v1.json",
+          "81844f7c6a47961c6c84f5d9c96eeba6e9c68e520522dc4f9a9f0f474e111e68",
+          "2466a84b664281931987ef8017b101af72e08c0010b57c20a2d3095354315ab7",
+          810,
+          128,
+          0
+        ]
+      ],
+      "parents": [
+        [
+          "sdk2-cpu-fold-route-v1",
+          "8d181a1c994b087971b6f35e79ba7886baed78550f7cee2f27cee2b82a127fef"
+        ],
+        [
+          "sdk2-cpu-fold-route-v1-verification-ff23b99449f14407a9d860f7d8cecf14",
+          "07876d4acab0bad9119932d2cf08e4b6ff4ad7a055bbb08105ccad9941b08e67"
+        ],
+        [
+          "sdk2-cpu-fold-v1",
+          "f935ce72c4dd610c5878dfa184222f819c82a14dc6dd9dbc31de3e0df7a49743"
+        ],
+        [
+          "sdk2-cpu-fold-v1-verification-c73aa51e84aa4d15bc50d8a7040d2c81",
+          "5605414a87d7c841d695095c17a5ba3399e541c5aee51a3d7e36e3e5049fb33e"
+        ],
+        [
+          "sdk2-drive-rocking-route-v1",
+          "9ecc628c75770dac9b9b3c28eb9e0ebe68dad16ad4f6f909f250f0051778ae6b"
+        ],
+        [
+          "sdk2-drive-rocking-route-v1-verification-fe044cf542c24a6bb2df6e94706eb3b5",
+          "e5a98eae10757c14e0d3cf8065eb7038a6fffa3bf66e4bf940ff1282804b4258"
+        ],
+        [
+          "sdk2-drive-rocking-v1",
+          "e381d36482f56ef0a6d4ad24bf9b7f4a00743534e1870609ba3399c90bd4b137"
+        ],
+        [
+          "sdk2-drive-rocking-v1-verification-bd5f82e2ca4c4bb6ab7026d7b1babaee",
+          "284da76ccdba0eedcaf8d6a4cb4c6293d49e8d55d94c548dd8c70a0d678bb560"
+        ]
+      ],
+      "prior_source": "a1a8929f04eb05448821a3259d015ad67c2b4494",
+      "exclusive": [
+        "stage-lifecycle",
+        "lifecycle",
+        "containment",
+        "panel-containment",
+        "packed-readback",
+        "storage"
+      ],
+      "inputs": [
+        "creature_cpu_fold_v1.json",
+        "creature_rocking_drive_v1.json",
+        "creature_gate_schedule.py",
+        "run_creature_drive_delay.py",
+        "run_residual_native.py",
+        "run_contact_sequence_native_v2.py",
+        "contained_stage_owner_v2.py",
+        "creature_cpu_fold_result_v1.json",
+        "creature_rocking_drive_result_v1.json"
+      ],
+      "images": {
+        "exe": "21bb438c0d4a6f1f164b9a646f6ee000340185e5871180aec06db8d3f07c0082",
+        "SPORESPORE_LOCOMOTION_LIBRARY": "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99",
+        "QUADRUPED_TEST_CORE": "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99",
+        "PORTABLE_BATCH_BASELINE_CORE": "5fafe9a27578e4fbd642d7dd83599ff221853b095ab628e54a9c4f1e09d5f977"
+      },
+      "automatic_adoption": false,
+      "equivalence_authority": false,
+      "model_trained": false,
+      "sources": [
+        {
+          "path": "sdk/discovery/creature_cpu_fold_v1.json",
+          "sha256": "907a1d5075b54417f8ea009474bacaa8e396852a0657c56d62c766429f2f8e3c",
+          "byte_length": 440323
+        },
+        {
+          "path": "sdk/discovery/creature_rocking_drive_v1.json",
+          "sha256": "81844f7c6a47961c6c84f5d9c96eeba6e9c68e520522dc4f9a9f0f474e111e68",
+          "byte_length": 453593
+        },
+        {
+          "path": "sdk/discovery/creature_gate_schedule.py",
+          "sha256": "52037480efd96927fb18d8f0e61b4653de26835a96c127351de2b017ebdc4140",
+          "byte_length": 7120
+        },
+        {
+          "path": "sdk/discovery/run_creature_drive_delay.py",
+          "sha256": "8c3543c5ff723be0cc6f64c0c08c34926b8cbd9b2701d21a786e77a3cc9d4366",
+          "byte_length": 13589
+        },
+        {
+          "path": "sdk/discovery/run_residual_native.py",
+          "sha256": "dff4a72b0a7702d250f600dbd17419edf1c48673a5be6eba6ac66c523415c288",
+          "byte_length": 10059
+        },
+        {
+          "path": "sdk/discovery/run_contact_sequence_native_v2.py",
+          "sha256": "d7ea038ebf5031cfbe107b78d856f9ff8903dde73be2c074f23625c0e1cd0ad6",
+          "byte_length": 12151
+        },
+        {
+          "path": "sdk/discovery/contained_stage_owner_v2.py",
+          "sha256": "3b5081db40a1f2187470eaa9893b153824e9dc41fc8a1189bb88ff815f773590",
+          "byte_length": 5013
+        },
+        {
+          "path": "sdk/discovery/creature_cpu_fold_result_v1.json",
+          "sha256": "a8679e87efb0b2d7391666661466a3b57acca51430770a54485d4c6847c437ed",
+          "byte_length": 152114
+        },
+        {
+          "path": "sdk/discovery/creature_rocking_drive_result_v1.json",
+          "sha256": "a427fbd15b74fe7ca720323a20523eede4599dacf6820a7fb2dba6576c34757d",
+          "byte_length": 581756
+        }
+      ],
+      "modules_bytes": [
+        {
+          "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/numpy/__init__.py",
+          "sha256": "65d5e777b6d662ba19cb80800bef3eb999eda7aee51eea62c308feabf679dba4",
+          "byte_length": 27550
+        },
+        {
+          "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/numpy/_core/_multiarray_umath.cp311-win_amd64.pyd",
+          "sha256": "4fb4c5d62a6bd766eea716350eaf5396580e33cf7dc159e305488d1b7d72dad2",
+          "byte_length": 3703296
+        },
+        {
+          "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/__init__.py",
+          "sha256": "131342cd035fa2022b8ea46e1380aaa80641ee1d983d65c427a694517c3c6790",
+          "byte_length": 8067
+        },
+        {
+          "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/_functions.cp311-win_amd64.pyd",
+          "sha256": "558529970ab8da0f96a85e80f7c396331ed80f04ed9592e77431202ab621d3a2",
+          "byte_length": 1129472
+        },
+        {
+          "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/_specs.cp311-win_amd64.pyd",
+          "sha256": "75eced76d82f0f76c958c8208630b10d4a8ce9245bc66cffdcaed0b2930cf971",
+          "byte_length": 5107712
+        },
+        {
+          "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/_structs.cp311-win_amd64.pyd",
+          "sha256": "bb5cf4133c28c887c587d53ac2a627251a22beab818a4e849784d221eee6da72",
+          "byte_length": 5912576
+        },
+        {
+          "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/mujoco.dll",
+          "sha256": "5144ebd4c805290c8be5a25702ab83ebc137bea67cf4a767164b38fc8c69b2dc",
+          "byte_length": 5256704
+        }
+      ],
+      "programs": {
+        "controls": "befc3335b8b6c27f68a2a167a70cdf271249a200578faf6f2776b3c4a34c5fa8",
+        "read": "5926837d23941c7ba57e09ffbdac1cd33943d9cf0e645f55642e6f714cb4b70d",
+        "verify": "09c01a9f1b278f5cb2a0d90067eae250dccca288e9518115a2bae69f65e6cf7c"
+      },
+      "world_build_count": 0,
+      "solver_steps": 0,
+      "training_data_authority": false,
+      "physical_acceptance_authority": false,
+      "release_authority": false,
+      "challenge_execution_authority": false,
+      "source": "33f7e8b9ec392b084c82d659d38289958882a034",
+      "component": "dadffb1a6e89de2b89efb1ca827f4614ac1da3304cc612293fe087a1b47fe9ef"
+    }
+  ],
+  "retained": [
+    {
+      "archive_relative_path": "sdk2-cpu-stage-cost-v1-declaration-verification-1fd5f5aad88541b89e917158b9a7264a",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "69702b72a6223ff2ea3f44b198bfede851bf81732a534f8b4522bb3a6ddcfea2",
+        "byte_length": 1946
+      },
+      "input_count": 8,
+      "retained_files": 4,
+      "retained_bytes": 26425,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 1.2623616000055335,
+      "invocation": {
+        "byte_length": 13948,
+        "path": "invocation.json",
+        "sha256": "4234f29f2b3ae28dc243e40166812b0f4be70c49a0aae349c980fc6bd01c1fa0"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "byte_length": 10531,
+        "path": "stdout.log",
+        "sha256": "7765ac2173758d330a435e93087564f857ba86e6c8966ada42bcb8ed11bfb20c"
+      },
+      "source_commit": "33f7e8b9ec392b084c82d659d38289958882a034"
+    },
+    {
+      "archive_relative_path": "sdk2-cpu-stage-cost-controls-v1-verification-ee3d2baf74994705bb54f59242375ef9",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "f489ed3580f04aa718796a49b327134b7cd10e010bb234505d2437c09455a8ee",
+        "byte_length": 2101
+      },
+      "input_count": 9,
+      "retained_files": 4,
+      "retained_bytes": 15569,
+      "ok": false,
+      "exit_code": 1,
+      "wall_s": 0.6198615000175778,
+      "invocation": {
+        "byte_length": 13301,
+        "path": "invocation.json",
+        "sha256": "a07c70a2bc7cdbef23fab2101ce7fe9e5e60ede7acdfb7e66a21c09575b09146"
+      },
+      "stderr": {
+        "byte_length": 167,
+        "path": "stderr.log",
+        "sha256": "c45e9935f83ee7c4326ff93b899eebd20a66a8cdf5201ff8974b8ab6365c70d5"
+      },
+      "stdout": {
+        "byte_length": 0,
+        "path": "stdout.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "source_commit": "33f7e8b9ec392b084c82d659d38289958882a034",
+      "disposition": "The original fixture did not reject a duplicate joined stage entry. The successor checks the parser before reading the histories."
+    },
+    {
+      "archive_relative_path": "sdk2-cpu-stage-cost-v2-declaration-verification-a17cd476617345ec89d2cd3871398f5a",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "cb7dd7f0784c561e6b60c42f51c74a6a39ed23b53c2cad66d199682262d4cc14",
+        "byte_length": 1946
+      },
+      "input_count": 8,
+      "retained_files": 4,
+      "retained_bytes": 27767,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 1.3303767000033986,
+      "invocation": {
+        "byte_length": 14656,
+        "path": "invocation.json",
+        "sha256": "c5f1a080fe9544b21f5e1454907555d08fc110517971e6c423b11d3c0c834b83"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "byte_length": 11165,
+        "path": "stdout.log",
+        "sha256": "8547366ca8ba6b37c3c7c4654b71fd09b4bd8379d221ff639944a84bcdfe3ff6"
+      },
+      "source_commit": "33f7e8b9ec392b084c82d659d38289958882a034"
+    },
+    {
+      "archive_relative_path": "sdk2-cpu-stage-cost-controls-v2-verification-5fe12704c6dd46d48a8d20684075a2df",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "904a64b0da2d277bddcd446a974a59e2675bc2fe23c526aed8343a5611efb14b",
+        "byte_length": 2100
+      },
+      "input_count": 9,
+      "retained_files": 4,
+      "retained_bytes": 16339,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 0.6181562999845482,
+      "invocation": {
+        "byte_length": 14024,
+        "path": "invocation.json",
+        "sha256": "301597e5ac1a81807bd3606f2ee518ba36b5339101a6eca697f86d0eb344454f"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "byte_length": 215,
+        "path": "stdout.log",
+        "sha256": "88d4bec162f4b1feace747b3e85faf614bb57df5375845c1fb1fd97340c19ed8"
+      },
+      "source_commit": "33f7e8b9ec392b084c82d659d38289958882a034"
+    },
+    {
+      "archive_relative_path": "sdk2-cpu-stage-cost-read-v2-verification-7087bf00c77c4d7783caf051dc102063",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "f86e7ddb5f3d7f13f249bbfdca3263352e555fa9b85e9ec741b8ff87b970e941",
+        "byte_length": 2254
+      },
+      "input_count": 10,
+      "retained_files": 4,
+      "retained_bytes": 37658,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 4.868986699992092,
+      "invocation": {
+        "byte_length": 12460,
+        "path": "invocation.json",
+        "sha256": "95c79708cab7b42a892292cad76cbc0faaf45011feb261291b95cd80e766dc89"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "byte_length": 22944,
+        "path": "stdout.log",
+        "sha256": "d56e502ce85d89ce7a2bea6f0d34c354231b1aeb8d7b5592aaa38a612dd509b2"
+      },
+      "source_commit": "33f7e8b9ec392b084c82d659d38289958882a034"
+    },
+    {
+      "archive_relative_path": "sdk2-cpu-stage-cost-verify-v2-verification-1c9627ea0e9f4147b8d02fe455b30739",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "7291922ff2f5bd45ae06fcf21a8c0228056ade11131be5e6500647bce48b3679",
+        "byte_length": 2404
+      },
+      "input_count": 11,
+      "retained_files": 4,
+      "retained_bytes": 38785,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 1.0332917000050656,
+      "invocation": {
+        "byte_length": 13257,
+        "path": "invocation.json",
+        "sha256": "09905a21c35c03b0924e34affd766087dc3264543127969c6b4cbe4e7c362625"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "byte_length": 23124,
+        "path": "stdout.log",
+        "sha256": "f3bc15e7a79463a96d26047471173c36740c9c21805b7b3ee5fdfd91a74256da"
+      },
+      "source_commit": "33f7e8b9ec392b084c82d659d38289958882a034"
+    }
+  ],
+  "summary": {
+    "decision": {
+      "families": {
+        "placement": {
+          "test_s": 497.56299999987823,
+          "overall_s": 1461.1360029000207,
+          "projected_delta": 233.0669999998645,
+          "ceiling": 248.78149999993911,
+          "test_fraction": 0.46841706477354933,
+          "end_to_end_fraction": 0.15951081866252,
+          "unassigned": 136.10999999987826,
+          "meets": true
+        },
+        "rocking": {
+          "test_s": 452.7030000000086,
+          "overall_s": 1539.7054829999688,
+          "projected_delta": 215.18800000008196,
+          "ceiling": 226.3515000000043,
+          "test_fraction": 0.4753403445527815,
+          "end_to_end_fraction": 0.1397591957526895,
+          "unassigned": 98.52400000000864,
+          "meets": true
+        }
+      },
+      "measure": true,
+      "launch_profile": false
+    },
+    "comparisons": 198,
+    "recomputed": [
+      "sdk2-cpu-stage-cost-read-v2-verification-7087bf00c77c4d7783caf051dc102063",
+      "f86e7ddb5f3d7f13f249bbfdca3263352e555fa9b85e9ec741b8ff87b970e941"
+    ],
+    "agreement": true
+  },
+  "independent_reader": 5
+}

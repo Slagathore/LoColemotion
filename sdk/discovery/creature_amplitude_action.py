@@ -29,6 +29,8 @@ def level(index, tick):
 
 
 class Cell(wave.GaitCell):
+    amplitude_at = staticmethod(level)
+
     def __init__(self, core, declaration, *, seed, phase_mode="clocked"):
         _, _, self.index, _ = parse(declaration["cell_id"])
         require(declaration["profile"]["id"] == PROFILES[self.index] and seed == SEED
@@ -41,7 +43,7 @@ class Cell(wave.GaitCell):
         require(command["gait_amplitude"] == 1. and command["phase_progression_mode"] == "clocked"
                 and command["desired_planar_velocity_task_m_s"] == {"x": .2, "y": 0., "z": 0.},
                 "Inherited gait command changed")
-        command["gait_amplitude"] = level(self.index, request["state"]["semantic_step"])
+        command["gait_amplitude"] = self.amplitude_at(self.index, request["state"]["semantic_step"])
         return request
 
 

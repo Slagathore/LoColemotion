@@ -1,0 +1,374 @@
+{
+  "schema_version": "locolemotion_creature_late_support_result_v1",
+  "date": "2026-12-22",
+  "source_commit": "33f7e8b9ec392b084c82d659d38289958882a034",
+  "component": {
+    "path": "sdk/discovery/creature_comparison_component_v18.json",
+    "sha256": "dadffb1a6e89de2b89efb1ca827f4614ac1da3304cc612293fe087a1b47fe9ef",
+    "byte_length": 465515
+  },
+  "retained_in": "SporeSpore_Evidence",
+  "step": "refine",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "mujoco_cpu",
+    "authority_mode": "archive_only",
+    "question_class": "development"
+  },
+  "question": "On both inward starts of body 1 at exact side, is support lost before neutral extension, during early return, during rise, or after a qualifying stand? Compare each prerequisite with the same pose moving outward and with both other bodies.",
+  "status": "late_dwell_loss",
+  "interpretation": "Both inward failures on body 1 held for 3973 consecutive solves and then lost support near the end. Their last break at solve 7193 left six terminal solves. Both outward controls recovered 1080 terminal solves after the last break at 6119. A long earlier dwell cannot replace the terminal test.",
+  "next_gate": "Check whether a causal warning separates the late loss from other exits before suggesting a new control.",
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "all_attempts_retained": true,
+  "confirmed_gain": false,
+  "training_data_authority": false,
+  "model_trained": false,
+  "equivalence_authority": false,
+  "physical_acceptance_authority": false,
+  "challenge_execution_authority": false,
+  "automatic_adoption": false,
+  "release_authority": false,
+  "design": {
+    "schema_version": "locolemotion_side_limit_design_v1",
+    "ledger_scope": {
+      "subsystem": "discovery",
+      "engine_scope": "mujoco_cpu",
+      "authority_mode": "archive_only",
+      "question_class": "development"
+    },
+    "step": "refine",
+    "why": "The long bent placement reproduced the original complete map and extended from zero to ten of twelve at exact side. Body 1 now misses the two inward cases. Determine the earliest missing prerequisite in the same frozen comparison before changing an entry command.",
+    "question": "On both inward starts of body 1 at exact side, is support lost before neutral extension, during early return, during rise, or after a qualifying stand? Compare each prerequisite with the same pose moving outward and with both other bodies.",
+    "comparison": "Keep the same controller. Use all 48 fresh starts, two angles, signed roll and rate, both poses. On exact-side bent cases compare the support sequence and ordered standing prerequisites with the twelve eligible original tilted and bent cases. Do not pool signs or rates, and keep both straight controls.",
+    "evaluator": "Reconstruct all 345600 solves and 69120 commands twice in opposite episode order. Preserve the original terminal and joint rules. Record each first and last crossing into the tilt, height, four distal contacts, torso clear and low angular speed criteria separately, first joint-clean simultaneous solve, longest run and last break. Use independent positive vertical load and contact masks. Compare the last 30 pre-extension solves 331..360, then 361..720, then 721..7200. Retain exact events on solves 60, 360, 361, 720, 721 and 7200. Count the consecutive absence of positive distal support reaching backward from solve 720. Keep presence separate from load.",
+    "rule": "Classify each miss by the first absent prerequisite in order. No positive distal support on 331..360, none on 361..720, none after 720, never upright, no qualifying simultaneous solve, no 300-solve dwell, lost dwell, or crossing veto. Report each independently even when earlier conditions fail. If both inward misses uniquely lack the same phase in exact-side bent cases, compare that phase against both outward matches before retiming. Otherwise inspect all earlier divergent signals. Start reachability research independently. No claim that contact causes eventual success.",
+    "split": "Original three development bodies only, all four signed rate cases per pose and tilt. Body 1 exact-side bent inward is the prespecified pair. No extra starts.",
+    "controls": "Check identity, geometry, sign, tilt, placement and mapped contact force, contact versus positive vertical load, exact dwell and last break, boundary events, crossing and classification including synthetic failed and clean runs. Reject inconsistent labels or original coverage, shifted clocks, duplicate roles, malformed contact axes, missing reads, changed loading choices, metadata drift or any comparator difference.",
+    "budget": "One fixture and two archive passes. 48 full episodes per reader. At most 300 wall seconds per pass, one CPU interpreter each. No worlds or solves.",
+    "stop": "Stop on reader disagreement or invalid prior, missing start, missing or changed stage, failed control or drift. Require identical events and dispositions with no numerical relaxation. Retain all outcomes.",
+    "limits": "Placement probe. Sign and rate effects are conditional on this pose, body, clock and engine. Simultaneous conditions and force histories cannot show the controller can enter the pose from a fall.",
+    "parents": [
+      [
+        "sdk2-cpu-side-v1",
+        "5d7cb2548d146ce3cf6198b12100230805b982861ece485520bf34985387c10b"
+      ],
+      [
+        "sdk2-cpu-side-v1-verification-1f5443399a0340469a70e7f1b89c15d4",
+        "4b9a97906543e7c27bb368f80751502b03a1755cfa8cbccaedbe7d0e39c91ad9"
+      ],
+      [
+        "sdk2-cpu-side-route-v1",
+        "353427e2a4582846edda7e17aa0ac0c2db342ce361c662de80b4e1a6a154f287"
+      ],
+      [
+        "sdk2-cpu-side-route-v1-verification-f82db3306060430d9c21728b0c7d2a6e",
+        "a25abb5475448174ef4403af4a0b7cbe831a011fc0fef476e4ff46d057afc8a1"
+      ]
+    ],
+    "images": {
+      "exe": "21bb438c0d4a6f1f164b9a646f6ee000340185e5871180aec06db8d3f07c0082",
+      "SPORESPORE_LOCOMOTION_LIBRARY": "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99",
+      "QUADRUPED_TEST_CORE": "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99",
+      "PORTABLE_BATCH_BASELINE_CORE": "5fafe9a27578e4fbd642d7dd83599ff221853b095ab628e54a9c4f1e09d5f977"
+    },
+    "inputs": [
+      "creature_cpu_side_v1.json",
+      "creature_cpu_side_design_v1.json",
+      "creature_cpu_side_grade.py",
+      "creature_cpu_side_readback.py",
+      "run_creature_cpu_side.py",
+      "check_creature_cpu_side.py",
+      "creature_cpu_trials.py",
+      "creature_cpu_readback.py",
+      "creature_cpu_reconstruction.py",
+      "creature_fold_support_return_result_v1.json"
+    ],
+    "designated_main": {
+      "owner": "sdk2-cpu-side-v1",
+      "contract": "creature_cpu_side_v1.json",
+      "sha256": "3f54a126660feb6448efd6fd2147d7e6256607aa6c810d0e14f3c3cc886b8645",
+      "seed": 1062331,
+      "total": 48,
+      "choices": [
+        [
+          "prepared",
+          1.44,
+          0
+        ],
+        [
+          "long_bent",
+          1.44,
+          0.36
+        ]
+      ],
+      "angles": [
+        1.45,
+        1.5707963267948966
+      ]
+    },
+    "automatic_adoption": false,
+    "equivalence_authority": false,
+    "model_trained": false,
+    "prior_information": "This is a retrospective diagnostic on the known grade. Checking the release clock also exposed the stored deadline triples on all arms after the question and rule were drafted. The 360-solve state is descriptive only. No comparison uses it to select participants or thresholds.",
+    "sources": [
+      {
+        "path": "sdk/discovery/creature_cpu_side_v1.json",
+        "sha256": "3f54a126660feb6448efd6fd2147d7e6256607aa6c810d0e14f3c3cc886b8645",
+        "byte_length": 448801
+      },
+      {
+        "path": "sdk/discovery/creature_cpu_side_design_v1.json",
+        "sha256": "b4d15d6662935d815fe85b24500ec17aeedbe9ecede6d6c065715ee199a0861d",
+        "byte_length": 7010
+      },
+      {
+        "path": "sdk/discovery/creature_cpu_side_grade.py",
+        "sha256": "ab95006fa4e24726199c3f6a0366907a3ed210df2d0f84107ed00578e908a0e7",
+        "byte_length": 3542
+      },
+      {
+        "path": "sdk/discovery/creature_cpu_side_readback.py",
+        "sha256": "1e3417c29d6887fed4ffea282f0a5d917887e123255757bdddefb5df7ca81c27",
+        "byte_length": 6387
+      },
+      {
+        "path": "sdk/discovery/run_creature_cpu_side.py",
+        "sha256": "9761e23be49c4bdb5a1e733809bcb592658c86c7e5bbd8ffffd90895735c6a32",
+        "byte_length": 211
+      },
+      {
+        "path": "sdk/discovery/check_creature_cpu_side.py",
+        "sha256": "1d2ecf0d87e0ced7dfc07a0ea13324993d3fbbe9016466e9c4d4d201fbbf654c",
+        "byte_length": 367
+      },
+      {
+        "path": "sdk/discovery/creature_cpu_trials.py",
+        "sha256": "886015060e527823b5279512f0069f2b099cecdb2fd36f0a0577eaefbe3aa585",
+        "byte_length": 19933
+      },
+      {
+        "path": "sdk/discovery/creature_cpu_readback.py",
+        "sha256": "c8d7a7dd41a678648a22d1e248589ecf5c3383ff853362d17b0a3b44583678c2",
+        "byte_length": 20880
+      },
+      {
+        "path": "sdk/discovery/creature_cpu_reconstruction.py",
+        "sha256": "f2f529917e5b4f3506f10888bf011f9339d9efb96f730c2ac9b29bc95da0fbde",
+        "byte_length": 20633
+      },
+      {
+        "path": "sdk/discovery/creature_fold_support_return_result_v1.json",
+        "sha256": "d84ac47f4f6606aef84a0b7e84fa47fb6fbc9e463d2650d04e3eb92f0eac454b",
+        "byte_length": 41725
+      }
+    ],
+    "modules_bytes": [
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/numpy/__init__.py",
+        "sha256": "65d5e777b6d662ba19cb80800bef3eb999eda7aee51eea62c308feabf679dba4",
+        "byte_length": 27550
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/numpy/_core/_multiarray_umath.cp311-win_amd64.pyd",
+        "sha256": "4fb4c5d62a6bd766eea716350eaf5396580e33cf7dc159e305488d1b7d72dad2",
+        "byte_length": 3703296
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/__init__.py",
+        "sha256": "131342cd035fa2022b8ea46e1380aaa80641ee1d983d65c427a694517c3c6790",
+        "byte_length": 8067
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/_functions.cp311-win_amd64.pyd",
+        "sha256": "558529970ab8da0f96a85e80f7c396331ed80f04ed9592e77431202ab621d3a2",
+        "byte_length": 1129472
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/_specs.cp311-win_amd64.pyd",
+        "sha256": "75eced76d82f0f76c958c8208630b10d4a8ce9245bc66cffdcaed0b2930cf971",
+        "byte_length": 5107712
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/_structs.cp311-win_amd64.pyd",
+        "sha256": "bb5cf4133c28c887c587d53ac2a627251a22beab818a4e849784d221eee6da72",
+        "byte_length": 5912576
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/mujoco.dll",
+        "sha256": "5144ebd4c805290c8be5a25702ab83ebc137bea67cf4a767164b38fc8c69b2dc",
+        "byte_length": 5256704
+      }
+    ],
+    "programs": {
+      "controls": "39301babb00380548f1bdd44fefd9174a61211d7121531185ff89e1951223c58",
+      "read": "2061065d7599bb03c5fe1c81ddb68b973f33a691b8591cb2adc864ecdd00c812",
+      "verify": "1a109d80e05770da0680fb57a7463cabb6bd9f8f8232ca836843720a07a97b50"
+    },
+    "world_build_count": 0,
+    "solver_steps": 0,
+    "training_data_authority": false,
+    "physical_acceptance_authority": false,
+    "release_authority": false,
+    "challenge_execution_authority": false,
+    "source": "33f7e8b9ec392b084c82d659d38289958882a034",
+    "component": "dadffb1a6e89de2b89efb1ca827f4614ac1da3304cc612293fe087a1b47fe9ef"
+  },
+  "retained": [
+    {
+      "archive_relative_path": "sdk2-side-limit-v1-declaration-verification-8ff6169f4cad44a2a4fcc2c5df158861",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "866c3e29bb2fc671dc7be8ee773342638607bf91b6eb246223052df6430dd9ba",
+        "byte_length": 1453
+      },
+      "input_count": 4,
+      "retained_files": 4,
+      "retained_bytes": 21772,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 1.3094475000107195,
+      "invocation": {
+        "byte_length": 11447,
+        "path": "invocation.json",
+        "sha256": "20e01e4b3a6b692669c7aa9cce06069cb29f6180b003943181780145df1df8b0"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "byte_length": 8872,
+        "path": "stdout.log",
+        "sha256": "cb08aca5814d51454be5f63b69b2d57302ef2cc5241bc8f2fe6c0f8bc369dc42"
+      },
+      "source_commit": "33f7e8b9ec392b084c82d659d38289958882a034"
+    },
+    {
+      "archive_relative_path": "sdk2-side-limit-controls-v1-verification-505f6f1ba90e4163948a68cc12ba3ffc",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "c3eecc2f2d68788c44e1895a3c4f1e4195c7d7f0c213b242198fda72cfe3c02d",
+        "byte_length": 1604
+      },
+      "input_count": 5,
+      "retained_files": 4,
+      "retained_bytes": 22064,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 0.9285298000031617,
+      "invocation": {
+        "byte_length": 20249,
+        "path": "invocation.json",
+        "sha256": "e1f463f2a165cd37e62230cef6ad9af80d0c8032a56e600dfe5990f6428c67f7"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "byte_length": 211,
+        "path": "stdout.log",
+        "sha256": "3b7efd62338857f2c2507b98524bae7a1a756209d0ed577cb74b0dd2ad5296c9"
+      },
+      "source_commit": "33f7e8b9ec392b084c82d659d38289958882a034"
+    },
+    {
+      "archive_relative_path": "sdk2-side-limit-read-v1-verification-3ff4d8ffd9c647ff9d6861a91ea72582",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "06337f413ca1e7e09d575f21cb7b257c7870e7dacb7591c1a283f820ff3f9800",
+        "byte_length": 1754
+      },
+      "input_count": 6,
+      "retained_files": 4,
+      "retained_bytes": 60200,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 71.56302800000412,
+      "invocation": {
+        "byte_length": 15858,
+        "path": "invocation.json",
+        "sha256": "a4296977d42c4707f086b0c6e77412a39274dc9f7e9d70f29e426121b1013d9b"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "byte_length": 42588,
+        "path": "stdout.log",
+        "sha256": "7f0486174b2120caf7cac20d4da2d784adb231ba1ca5a84966b9bbbaf73229dd"
+      },
+      "source_commit": "33f7e8b9ec392b084c82d659d38289958882a034"
+    },
+    {
+      "archive_relative_path": "sdk2-side-limit-verify-v1-verification-0d2d111d636b48e6814d6526de8b2849",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "47de1ff23b7dd3be28465a5cb5d679432bd6d1e09c5d330c3366834a9808f6cf",
+        "byte_length": 1899
+      },
+      "input_count": 7,
+      "retained_files": 4,
+      "retained_bytes": 61555,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 77.86125819999143,
+      "invocation": {
+        "byte_length": 16892,
+        "path": "invocation.json",
+        "sha256": "076ca7a716c414c1a2c6bd8f48d4796ddc8a37691d82122ddd3ef7ad4a19c067"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "byte_length": 42764,
+        "path": "stdout.log",
+        "sha256": "1a92ac1ef168fb7e4cd962150fa845822e0f525d24f9da81291dbb21a7a954e0"
+      },
+      "source_commit": "33f7e8b9ec392b084c82d659d38289958882a034"
+    }
+  ],
+  "summary": {
+    "decision": {
+      "totals": {
+        "0/0": {
+          "eligible": 10,
+          "no_late": 2
+        },
+        "0/1": {
+          "no_early": 4,
+          "no_late": 8
+        },
+        "1/0": {
+          "eligible": 12
+        },
+        "1/1": {
+          "eligible": 10,
+          "lost_dwell": 2
+        }
+      },
+      "specific": true,
+      "contrast": [
+        "lost_dwell",
+        "lost_dwell"
+      ],
+      "step": "phase"
+    },
+    "comparisons": 48,
+    "recomputed": [
+      "sdk2-side-limit-read-v1-verification-3ff4d8ffd9c647ff9d6861a91ea72582",
+      "06337f413ca1e7e09d575f21cb7b257c7870e7dacb7591c1a283f820ff3f9800"
+    ],
+    "agreement": true
+  },
+  "independent_reader": 3
+}

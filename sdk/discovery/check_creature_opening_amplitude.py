@@ -44,7 +44,9 @@ def check(d,path,commit,control_count):
  assert w["controller_rows"]==a["controller_rows_replayed"]==rows
  assert w["native_rows"]==a["native_rows_verified"]==rows*5
  assert a["readback"]["reference_observations_checked"]==(rows if c["mode"]=="route_ghost"else 0)
- assert all(v["batch_id"]==f"batch_{k:03d}" and v["cell_indices"]==list(range(k*4,k*4+4)) for k,v in enumerate(a["batches"]))
+ width=2 if c["study"]=="amplitude_repeat_v1" else 4
+ assert c["maximum_worlds_per_batch"]==width
+ assert all(v["batch_id"]==f"batch_{k:03d}" and v["cell_indices"]==list(range(k*width,k*width+width)) for k,v in enumerate(a["batches"]))
  assert [i for batch in a["batches"] for i in batch["cell_indices"]] and sorted(i for batch in a['batches'] for i in batch['cell_indices'])==list(range(n))
  assert all(x['cell_indices']==y['cell_indices'] and x['batch_id']==y['batch_id'] for x,y in zip(w["groups"],a["batches"],strict=True))
  return r,arc,dict(archive_relative_path=d.name,owner_receipt=pin(d/'receipt.json',d),
@@ -87,6 +89,7 @@ from contextlib import ExitStack
 from run_contact_sequence_native_v2 import jobs
 import creature_batch as base
 import creature_opening_amplitude as trial
+import creature_amplitude_repeat as repeat
 import creature_amplitude_reconstruction as screen
 from creature_support_delivery import project as resolved_fields
 from check_creature_support_sweep import exact,narrow,vector,episode,block,recompute,verify_delivery
@@ -131,8 +134,8 @@ def identify(c,pilot):
  assert len(rows)==len({x["cell_id"]for x in rows})==(16 if pilot else 96)
  return rows
 
-def amplitude(i,t):
- assert type(i)is type(t)is int and 0<=i<=7 and 0<=t<288
+def amplitude(i,t,*,full=False):
+ assert type(full)is bool and type(i)is type(t)is int and 0<=i<=7 and 0<=t<(1440 if full else 288)
  if i<4:return 1.
  offset=(2 if i<=5 else 5)
  n=min(64,max(0,t-72))if i%2 else 0
@@ -169,11 +172,11 @@ def make_shadow(stack,core,cell,role):
  return dict(plain=session(1.)if i>=4 else None,constant=session(.25 if i==5 else .625)if i in(5,7)else None,
              opening=None,restore=None)
 
-def replay_motion(ctrl,row,sh,t):
+def replay_motion(ctrl,row,sh,t,*,full=False):
  i=row["index"]
  want=dict(schema_version="sporespore_motion_command_v2",command_id=f"mujoco_development_step_{t}",
            desired_planar_velocity_task_m_s=dict(x=.2,y=0.,z=0.),desired_heading_rad=0.,desired_yaw_rate_rad_s=None,
-           gait_family_id="lateral_wave",speed_class="walk",gait_amplitude=amplitude(i,t),phase_progression_mode="clocked",
+           gait_family_id="lateral_wave",speed_class="walk",gait_amplitude=amplitude(i,t,full=full),phase_progression_mode="clocked",
            valid_from_step=t,valid_through_step=t,authority="test_fixture")
  assert exact(ctrl["request"]["command"],want) and exact(ctrl["resolution_request"]["provider_request"]["command"],want)
  assert ctrl["binding"]["cell_id"]==row["cell_id"] and ctrl["binding"]["candidate_id"]==row["profile_id"]
@@ -225,12 +228,15 @@ def window(ctrl,samples,t,slot):
 def reconstruct(folder,file,commit):
  receipt,arc,out=study_base(folder,file,commit)
  c=receipt["contract"];audit=receipt["audit"]
- roles=identify(c,file==trial.ROUTE);length=c["outer_steps"]
- assert c["study"]=="opening_amplitude_v1" and c["seed"]==1062259 and c["timestep_s"]==1/600
+ full=file in (repeat.ROUTE,*repeat.MAINS)
+ study=repeat if full else trial
+ pilot=file==study.ROUTE
+ roles=identify(c,pilot);length=c["outer_steps"]
+ assert c["study"]==study.STUDY and c["seed"]==1062259 and c["timestep_s"]==1/600
  assert all(not receipt[k]for k in native.FLAGS)
- pilot=file==trial.ROUTE
- n=len(roles)
- assert (n,length)==((16,144) if pilot else (96,288))
+ n=len(roles);width=2 if full else 4
+ assert n==(16 if pilot else 96) and length==((289 if pilot else 1440) if full else (144 if pilot else 288))
+ if full:assert c["repetition"]==(0 if pilot else 1+repeat.MAINS.index(file))
  path=P(os.environ["SPORESPORE_LOCOMOTION_LIBRARY"]).resolve(strict=True)
  assert h(path)==c["core_sha256"]
  core=base.bridge.LocomotionCore(path)
@@ -240,7 +246,7 @@ def reconstruct(folder,file,commit):
   indices=report["cell_indices"]
   place="native/"+report["batch_id"]+"/"
   assert place+"compact.jsonl"not in arc.inventory
-  assert indices==list(range(4*number,4*number+4))
+  assert indices==list(range(width*number,width*number+width))
   worlds=[];tracks=[];begins=[];arms=[]
   for slot,i in enumerate(indices):
    world=arc.document(place+f"cell_{slot}/creature.json")
@@ -263,7 +269,7 @@ def reconstruct(folder,file,commit):
      ctrl=public[slot];arm=arms[slot]
      frame=window(ctrl,[q[slot]for q in trace],t,slot)
      packets.append(frame)
-     replay_motion(ctrl,arm,alt[slot],t)
+     replay_motion(ctrl,arm,alt[slot],t,full=full)
      verify_transfer(core,worlds[slot],ctrl,t)
      old[slot],_=verify_delivery(c["cells"][i],frame,old[slot],tracks[slot]["speed"],ctrl)
      if t==0:
@@ -283,7 +289,8 @@ def reconstruct(folder,file,commit):
   all_metrics.extend(m)
   if not pilot:
    for arm,entry,at in zip(arms,tracks,begins,strict=True):
-    episodes.append(screen.episode(arm,entry["metrics"],entry["diagnostics"],at))
+    score=screen.full_episode if full else screen.episode
+    episodes.append(score(arm,entry["metrics"],entry["diagnostics"],at))
  complete(arc)
  assert h(path)==c["core_sha256"] and h(folder/"receipt.json")==out["owner_receipt"]["sha256"]
  assert len(pre)==len(all_metrics)==len(initial)==n and exact(all_metrics,audit["metrics"])
@@ -296,21 +303,24 @@ def reconstruct(folder,file,commit):
  if pilot:
   proof=out["coverage"]
   assert exact(proof["delivery"],effects)and proof["matched_repeats"]==2 and proof["matched_return_starts"]==4
-  assert proof["reference_checked"]==proof["controller_rows"]==2304
+  assert proof["reference_checked"]==proof["controller_rows"]==16*length
  else:
   decision=screen.compare(episodes)
-  verify_shortlist(episodes,decision)
+  verify_shortlist(episodes,decision,full=full)
   out.update(episodes=episodes,comparison=decision)
  return dict(out,file=file,planner_checks=n*length,delivery=effects,validation_agreement=True,source_commit=commit,
              confirmed_gain=False,physical_acceptance_authority=False,release_authority=False,
              training_data_authority=False,equivalence_authority=False,automatic_adoption=False)
 
-def verify_shortlist(rows,decision):
+def verify_shortlist(rows,decision,*,full=False):
+ assert type(full)is bool
+ length=1440 if full else 288
+ tail=length-136
  assert len(rows)==decision["screened"]==96
  entries={};errors=collections.Counter()
  for row in rows:
   m=row["metrics"];dx=m["forward_displacement_m"];dy=m["lateral_displacement_m"]
-  score=recompute(m,2.4)
+  score=recompute(m,length/120)
   assert exact(score,{k:row[k]for k in score})
   assert set(row["first_steps"])==set(score["failure_codes"])
   errors.update(score["failure_codes"])
@@ -319,7 +329,7 @@ def verify_shortlist(rows,decision):
   assert [k for k in score["failure_codes"]if row["first_steps"][k]==first]==row["first_ties"]
   x,y=row["through_136"]
   assert row["after_136"]==[dx-x,dy-y] and row["progress"]==(dx>0 and dx>x)
-  assert row["post_velocity_error_m_s"]==(math.hypot((dx-x)*120/152-.2,(dy-y)*120/152)if score["eligible"]else None)
+  assert row["post_velocity_error_m_s"]==(math.hypot((dx-x)*120/tail-.2,(dy-y)*120/tail)if score["eligible"]else None)
   key=row["body"],row["condition"],row["start"]
   entries[key,row["index"]]=(score["eligible"],dx>0 and dx>x)
  assert len(entries)==96 and dict(errors)==decision["failure_counts"]
@@ -355,10 +365,82 @@ def verify_shortlist(rows,decision):
  assert not any(decision[k]for k in ("confirmed_gain","physical_acceptance_authority","training_data_authority",
          "automatic_adoption","release_authority","equivalence_authority"))
 
+def verify_repeats(responses,summary):
+ """Rebuild each decision from the per-start stream reconstructions, including control overlap."""
+ if not __debug__:raise RuntimeError("The repeat audit requires active assertions")
+ assert len(responses)==4 and summary["repetitions"]==3 and summary["compared_worlds"]==288 and summary["roles"]==4
+ pilot,*panels=responses
+ assert pilot["file"]==repeat.ROUTE and pilot["coverage"]["complete"] and pilot["worlds"]==16
+ assert len({r["source_commit"]for r in responses})==1
+ assert len({r["owner_receipt"]["sha256"]for r in responses})==len({r["archive_relative_path"]for r in responses})==4
+ assert len(summary["arms"])==8
+ keys=[(b,p,s)for b in (2,4,19)for p in (0,1)for s in (0,1)]
+ runs=[];qualifying=[];discord=[];pair_discord=[]
+ for pos,panel in enumerate(panels):
+  assert panel["file"]==repeat.MAINS[pos] and panel["worlds"]==96 and panel["full_samples"]==691200
+  assert panel["validation_agreement"] and panel["planner_checks"]==138240
+  route=panel["route_prerequisite"]
+  assert route["archive_relative_path"]==pilot["archive_relative_path"]and route["receipt_sha256"]==pilot["owner_receipt"]["sha256"]
+  verify_shortlist(panel["episodes"],panel["comparison"],full=True)
+  data={(e["index"],e["body"],e["condition"],e["start"]):e for e in panel["episodes"]}
+  assert len(data)==96
+  runs.append(data)
+  served=[];new=[];inert=[]
+  for i in range(8):
+   pairs=[];no_motion=[]
+   for b,p,s in keys[::2]:
+    a,c=[data[i,b,p,start]for start in (0,1)]
+    if not(a["eligible"]and c["eligible"]):continue
+    pairs.append([b,p])
+    if any(e["metrics"]["forward_displacement_m"]<=max(0,e["through_136"][0])for e in (a,c)):
+     no_motion.append([b,p])
+   served.append(pairs)
+   inert.append(no_motion)
+  discord.append([list(k)for k in keys if data[0,*k]["eligible"]!=data[1,*k]["eligible"]])
+  pair_discord.append([[b,p]for b,p,_ in keys[::2]if ([b,p]in served[0])!=([b,p]in served[1])])
+  preserve=[k for k in ([b,p]for b,p,_ in keys[::2])if any(k in e for e in served[:4])]
+  for i,arm in enumerate(summary["arms"]):
+   assert arm["index"]==i and arm["arm"]==data[i,2,0,0]["arm"]
+   gained=[q for q in [[2,1],[4,1]]if q in served[i]and q not in preserve]
+   lost=[q for q in preserve if q not in served[i]]
+   stopped=[q for q in gained if q in inert[i]]
+   ok=i>3 and len(gained)>0 and not lost and not stopped
+   if ok:new.append(i)
+   assert arm["met_rule"][pos]is ok and arm["lost"][pos]==lost
+   assert arm["additions"][pos]==gained and arm["missed_progress"][pos]==stopped
+   assert arm["eligible"][pos]==sum(data[i,*k]["eligible"]for k in keys)
+   assert len(arm["matched_tracking"][pos])==4
+   for j,m in enumerate(arm["matched_tracking"][pos]):
+    common=[k for k in keys if data[i,*k]["eligible"]and data[j,*k]["eligible"]]
+    assert m["reference"]==j and m["starts"]==[list(k)for k in common]
+    for field in ("velocity_error_m_s","post_velocity_error_m_s"):
+     diff=[data[i,*k][field]-data[j,*k][field]for k in common]
+     assert exact(m[field]["differences"],diff)
+     assert exact(m[field]["mean"],math.fsum(diff)/len(diff)if diff else None)
+  qualifying.append(new)
+ assert summary["control_disagreement"]==discord and summary["control_pair_disagreement"]==pair_discord
+ assert summary["leads_by_repeat"]==qualifying
+ survivors=[i for i in range(4,8)if all(i in group for group in qualifying)]
+ assert survivors==summary["survivors"]
+ for i,arm in enumerate(summary["arms"]):
+  assert all(len(arm[k])==3 for k in ("met_rule","lost","additions","missed_progress","eligible","matched_tracking"))
+  assert arm["sustained"]is(i in survivors)
+  assert [q for q in [[2,1],[4,1]]if all(q in t for t in arm["additions"])]==arm["common_additions"]
+  expected=[]
+  for k in keys:
+   n=sum(bool(table[i,*k]["eligible"])for table in runs)
+   expected.append(dict(start=list(k),eligible_runs=n,agreement=n%3==0))
+  assert exact(expected,arm["cases"])and arm["agreement"]==sum(r["agreement"]for r in expected)
+ assert summary["next_engines"]==(["mujoco_cpu","rapier","jolt"]if survivors else [])
+ assert summary["evidence_scope"]=="exposed_development_repeats"
+ assert all(summary[k]is False for k in ("physical_acceptance_authority","training_data_authority",
+               "equivalence_authority","automatic_adoption","release_authority"))
+
+
 def verified_role(name,contract,commit):
  if not __debug__:
   raise RuntimeError("The amplitude audit requires active assertions")
- assert contract in (trial.ROUTE,trial.MAIN)
+ assert contract in (trial.ROUTE,trial.MAIN,repeat.ROUTE,*repeat.MAINS)
  assert name.startswith("sdk2-"+contract[:-5].replace("_","-")+"-")
  suffix=name[-32:]
  assert name=="sdk2-"+contract[:-5].replace("_","-")+"-"+suffix and set(suffix)<=set("0123456789abcdef")

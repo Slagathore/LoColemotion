@@ -1,0 +1,757 @@
+{
+  "schema_version": "locolemotion_creature_pitch_exchange_result_v1",
+  "date": "2026-12-22",
+  "source_commit": "33f7e8b9ec392b084c82d659d38289958882a034",
+  "component": {
+    "path": "sdk/discovery/creature_comparison_component_v18.json",
+    "sha256": "dadffb1a6e89de2b89efb1ca827f4614ac1da3304cc612293fe087a1b47fe9ef",
+    "byte_length": 465515
+  },
+  "retained_in": "SporeSpore_Evidence",
+  "step": "swing",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "mujoco_cpu",
+    "authority_mode": "archive_only",
+    "question_class": "development"
+  },
+  "question": "Do these eight-motor strokes actually generate the internal pitch motion needed to turn, or is a pitch contribution already present but opposed by rotation associated with the measured whole-body angular momentum?",
+  "status": "internal_pitch_opposed",
+  "interpretation": "All 32 selected contrasts excited the intended internal pitch component. In 26, the rigid component opposed at least half of it. The decomposition separates velocity contributions. It does not identify which external force supplied the difference.",
+  "next_gate": "Check accumulated angular impulse about the moving system mass center against the independently measured rigid component.",
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "all_attempts_retained": true,
+  "confirmed_gain": false,
+  "training_data_authority": false,
+  "model_trained": false,
+  "equivalence_authority": false,
+  "physical_acceptance_authority": false,
+  "challenge_execution_authority": false,
+  "automatic_adoption": false,
+  "release_authority": false,
+  "design": {
+    "schema_version": "locolemotion_axial_spin_design_v2",
+    "ledger_scope": {
+      "subsystem": "discovery",
+      "engine_scope": "mujoco_cpu",
+      "authority_mode": "archive_only",
+      "question_class": "development"
+    },
+    "step": "swing",
+    "why": "The compressed gather, reverse pulse and coordinated end strokes failed the paired peak. Before another motor policy, separate the shape term in torso motion from the motion of a rigid body with the same angular momentum. A large opposing term would justify a different contact sequence.",
+    "question": "Do these eight-motor strokes actually generate the internal pitch motion needed to turn, or is a pitch contribution already present but opposed by rotation associated with the measured whole-body angular momentum?",
+    "alternatives": [
+      "Change the initial support and release the feet before accelerating the legs.",
+      "Change the distribution of moving mass or the initial posture instead of changing the pulse again."
+    ],
+    "comparison": "Compare both endward strokes with and without delayed knees to the unchanged counter stroke on each of eight signed CPU starts. Use signed front-positive and rear-negative local pitch. Use the same control in both directions. Subtract the matched cumulative counter integral before summarizing. Retain raw along-axis and cross-axis motion for each trajectory plus actual orientation.",
+    "split": "All forty histories on the exposed inverted subset only. Four arms times two roll signs and four bodies plus eight counter controls. The overall misses and one early peak for body 0 are known. Do not redefine the primary comparison.",
+    "evaluator": "For every completed solve 721 through 1380 inclusive build the nine-link inertia about the system center, including each link tensor and parallel-axis mass term. Divide the physical angular momentum by that tensor for the instantaneous rigid component. Subtract it from the recorded base angular velocity for the component due to internal motion. Repeat in the world frame with independent kinematics and directly compute the shape contribution from relative limb motion. Exclude joint armature from the link sum in both. Express both in MuJoCo root coordinates. Sum rates at 600 Hz using the completed states. Compare the signed cumulative shape term minus the same counter term at the first maximum over 660 samples, and at 120 and 660. Report actual and rigid differences there, number of contact and loaded solves, first measured rotations and maximum tilt change. Keep all failures. Check sign of the delayed-minus-immediate effect within each direction.",
+    "rule": "A contact-release investigation has priority if a single stroke exceeds its matched counter in cumulative pitch shape contribution by at least the existing first 16-degree waypoint, loses at least half of this difference to opposing rigid motion at that cut and has ground load during the interval, on both signs of at least two bodies. Otherwise give a different distribution or initial posture priority. A difference of kinematic integrals does not predict an orientation. Retain every signed value and control. No search or reranking of the original physical outcomes.",
+    "controls": "Check both end signs, tensor positivity and inverse, independent velocity decompositions, geometric transforms, mirrored states, unaffected translation and uniform boost, pure rigid and zero spin, first maximum, cancellation boundary, exact 16 degrees, opposite and missing directions, absent load, changed roles, impossible clocks and nonfinite or malformed inputs. Require identical integer and disposition fields with independent values within absolute 1e-8. Resolve repeated extrema to the first within 1e-10 degree.",
+    "budget": "One fixture and two archive passes with one CPU thread each and 420 s per process. At most 26400 actual post-switch states per pass plus identity and prefix checks on 40 histories. No new world or integration.",
+    "stop": "Refuse inconsistent manifests, controls, failed identity or clock checks, missing matched observation, mismatched component or unclosed motion. Keep the refusal. No selection or change to a published attempt.",
+    "limits": "Instantaneous decomposition on measured motions, not a free-flight prediction, collision intervention, attribution to a specific force, live controller test, or stand. Treat the command-integral comparison as a mechanism diagnostic only.",
+    "parents": [
+      [
+        "sdk2-drive-axial-v1",
+        "6bca8ea3e9df51dc3e711383dd17feca263ca97bce0f3e35f034682bf8a1df5a"
+      ],
+      [
+        "sdk2-drive-axial-v1-verification-b3159bccb87d48aaa7cbc5e1124e8118",
+        "0f5e53f36d02695fb22cc619a61e37a3f8b01d3d1c260a329dac388e5f844ab1"
+      ],
+      [
+        "sdk2-rocking-lateral-v1-declaration-verification-40be6cb7c2134cc5b13ce6596c986049",
+        "549308b50021e148cfb83de98c4d2845bb90c37104bb7d741563f47c5c2a2c22"
+      ],
+      [
+        "sdk2-rocking-lateral-controls-v1-verification-d0faf55faf194157af4ab70da92a438c",
+        "cede7f3be2afbd37fa9bde457880cd7a05674924efc7670cf8bb76c6cd9bd25c"
+      ],
+      [
+        "sdk2-rocking-lateral-read-v1-verification-16b42e077372419b926ecc35b848d94b",
+        "6f8da5565e1c464c67f686bdeb75db5827c2f884d1caab82d7f91307ed2b5f77"
+      ],
+      [
+        "sdk2-rocking-lateral-verify-v1-verification-b985650dce28425ab289409f80f38a47",
+        "10f26ce4439b8dbbe3317f6803c21954d0dfbb783d2d1a1e2d949f0508ebbf55"
+      ],
+      [
+        "sdk2-axial-spin-design-v1-declaration-verification-11f747ea4f6d4247a9d6a54c9ae3a6f6",
+        "20e7ec152751de59cd36339c14f94ee19887aaeea1c539a7ab35c4e9b6b73276"
+      ],
+      [
+        "sdk2-axial-spin-controls-v1-verification-6aefd4aefa474e749c09c7ce716393b1",
+        "1fd524418b33d6b59211fd25de978ffe7a3974122b9e768be89e65c9291ce3fa"
+      ],
+      [
+        "sdk2-drive-axial-route-v1",
+        "5da5eaa3156a1121c1600704e966559d58d199cabe62c7425dfdd0d27c3f9bc8"
+      ],
+      [
+        "sdk2-drive-axial-route-v1-verification-80c499d50a2b4d9381de842f8f232a61",
+        "e9129299de8d706584c356a2dfe6dabdd05d8e8c4bf82cd31f219c0a35769f7a"
+      ]
+    ],
+    "designated_main": {
+      "owner": "sdk2-drive-axial-v1",
+      "contract": "creature_axial_drive_v1.json",
+      "sha256": "fbf7b05d2c4a6a397c637ec1f389ef1766b3a2095f9238e1f5e33f3def120f4e",
+      "seed": 1061228,
+      "total": 160,
+      "route": 59,
+      "bodies": [
+        0,
+        1,
+        3,
+        6
+      ],
+      "arms": [
+        "counter",
+        "front",
+        "front_lag",
+        "rear",
+        "rear_lag"
+      ],
+      "signs": [
+        1,
+        -1
+      ],
+      "offsets": [
+        120,
+        660
+      ],
+      "levels": [
+        16
+      ],
+      "prerequisite": "the first successful independent receipt attached to this exact completed main role"
+    },
+    "inputs": [
+      "creature_axial_drive_v1.json",
+      "creature_axial_drive_design_v1.json",
+      "creature_axial_readback.py",
+      "creature_axial_evidence.py",
+      "creature_axial_drive.py",
+      "creature_drive_history.py",
+      "creature_point_native.py",
+      "actuation_recovery_mechanics.py",
+      "creature_contact_moment.py",
+      "check_creature_drive_delay.py",
+      "creature_rocking_drive_result_v1.json"
+    ],
+    "images": {
+      "exe": "21bb438c0d4a6f1f164b9a646f6ee000340185e5871180aec06db8d3f07c0082",
+      "SPORESPORE_LOCOMOTION_LIBRARY": "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99",
+      "QUADRUPED_TEST_CORE": "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99",
+      "PORTABLE_BATCH_BASELINE_CORE": "5fafe9a27578e4fbd642d7dd83599ff221853b095ab628e54a9c4f1e09d5f977"
+    },
+    "automatic_adoption": false,
+    "equivalence_authority": false,
+    "model_trained": false,
+    "earlier_attempts": [
+      [
+        "sdk2-axial-spin-design-v1-declaration-verification-11f747ea4f6d4247a9d6a54c9ae3a6f6",
+        "20e7ec152751de59cd36339c14f94ee19887aaeea1c539a7ab35c4e9b6b73276",
+        true
+      ],
+      [
+        "sdk2-axial-spin-controls-v1-verification-6aefd4aefa474e749c09c7ce716393b1",
+        "1fd524418b33d6b59211fd25de978ffe7a3974122b9e768be89e65c9291ce3fa",
+        true
+      ],
+      [
+        "sdk2-axial-spin-read-v1-verification-b1905c71327346acbf47eef71cf2628c",
+        "d994017f8311ab1006febd8a79d9426f18cfdacf8b8b5fd03f3fd14eede736fa",
+        false
+      ]
+    ],
+    "revision": "The first reading refused an absent world-space wrench column. Axial records store the local wrench, frame and constraints. Transform the recorded local force directly and independently project the constraint rows after checking they agree with the stored wrench. Add controls on the actual schema. No change in study, estimate, cut or rule. Keep the refused reading.",
+    "sources": [
+      {
+        "path": "sdk/discovery/creature_axial_drive_v1.json",
+        "sha256": "fbf7b05d2c4a6a397c637ec1f389ef1766b3a2095f9238e1f5e33f3def120f4e",
+        "byte_length": 470277
+      },
+      {
+        "path": "sdk/discovery/creature_axial_drive_design_v1.json",
+        "sha256": "a02d635c44bd9fd10e5360a89f02fdb8cb76459a2f9059137810dc1e6a76af38",
+        "byte_length": 27420
+      },
+      {
+        "path": "sdk/discovery/creature_axial_readback.py",
+        "sha256": "eca651149fddf6a393c7c72530b2ed3124c36266e04d7f5e3a44c59295e407b7",
+        "byte_length": 8404
+      },
+      {
+        "path": "sdk/discovery/creature_axial_evidence.py",
+        "sha256": "f986a41430e9aba3baeba3834a12ebd6be2aac9623bdbefe817a16bf639de5ca",
+        "byte_length": 8573
+      },
+      {
+        "path": "sdk/discovery/creature_axial_drive.py",
+        "sha256": "24b24dbf040cba669c48b8ed0725c306a737448380fdece01d86cbabd2b5f310",
+        "byte_length": 5312
+      },
+      {
+        "path": "sdk/discovery/creature_drive_history.py",
+        "sha256": "4e3c136b4e4daea861c4cc23a276ed7d9e8f5604c13b58dd0ace6bd5591cb0dc",
+        "byte_length": 13821
+      },
+      {
+        "path": "sdk/discovery/creature_point_native.py",
+        "sha256": "02141ee31bd338c0e4b9b7c3478f770ab3c061d28761d0365a0e2bb10fb91ee8",
+        "byte_length": 11145
+      },
+      {
+        "path": "sdk/discovery/actuation_recovery_mechanics.py",
+        "sha256": "1da330ed9e39fd249f8ee21fc9316e82b14fe7259d6c124099a76e6ece1b976e",
+        "byte_length": 10269
+      },
+      {
+        "path": "sdk/discovery/creature_contact_moment.py",
+        "sha256": "4ceccb99956670d3855bf0f5889aff2825f2d88e57ff273d3fbb87c37a161877",
+        "byte_length": 27635
+      },
+      {
+        "path": "sdk/discovery/check_creature_drive_delay.py",
+        "sha256": "3de30dce686ca37fde4e7071f6019f090f7c2830aa9ce83b6b6ee9d1a16c5da7",
+        "byte_length": 15618
+      },
+      {
+        "path": "sdk/discovery/creature_rocking_drive_result_v1.json",
+        "sha256": "a427fbd15b74fe7ca720323a20523eede4599dacf6820a7fb2dba6576c34757d",
+        "byte_length": 581756
+      }
+    ],
+    "modules_bytes": [
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/numpy/__init__.py",
+        "sha256": "65d5e777b6d662ba19cb80800bef3eb999eda7aee51eea62c308feabf679dba4",
+        "byte_length": 27550
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/numpy/_core/_multiarray_umath.cp311-win_amd64.pyd",
+        "sha256": "4fb4c5d62a6bd766eea716350eaf5396580e33cf7dc159e305488d1b7d72dad2",
+        "byte_length": 3703296
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/__init__.py",
+        "sha256": "131342cd035fa2022b8ea46e1380aaa80641ee1d983d65c427a694517c3c6790",
+        "byte_length": 8067
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/_functions.cp311-win_amd64.pyd",
+        "sha256": "558529970ab8da0f96a85e80f7c396331ed80f04ed9592e77431202ab621d3a2",
+        "byte_length": 1129472
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/_specs.cp311-win_amd64.pyd",
+        "sha256": "75eced76d82f0f76c958c8208630b10d4a8ce9245bc66cffdcaed0b2930cf971",
+        "byte_length": 5107712
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/_structs.cp311-win_amd64.pyd",
+        "sha256": "bb5cf4133c28c887c587d53ac2a627251a22beab818a4e849784d221eee6da72",
+        "byte_length": 5912576
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/mujoco.dll",
+        "sha256": "5144ebd4c805290c8be5a25702ab83ebc137bea67cf4a767164b38fc8c69b2dc",
+        "byte_length": 5256704
+      }
+    ],
+    "programs": {
+      "controls": "5713777eadf0b72ded45ae8f81ce449f738330d33aa0b8aa1902e24a31c4458c",
+      "read": "a1ac08bf3ff8c78e931d9fb563f65eb643b0479de6c3a54f93ddf545be7b23d6",
+      "verify": "9d28f82545e7b63ea2817c2fd660d4f7fdf9fd95b5d5b39d1bbd1ecbfdaf1917"
+    },
+    "world_build_count": 0,
+    "solver_steps": 0,
+    "training_data_authority": false,
+    "physical_acceptance_authority": false,
+    "release_authority": false,
+    "challenge_execution_authority": false,
+    "source": "33f7e8b9ec392b084c82d659d38289958882a034",
+    "component": "dadffb1a6e89de2b89efb1ca827f4614ac1da3304cc612293fe087a1b47fe9ef"
+  },
+  "earlier_declarations": [
+    {
+      "schema_version": "locolemotion_axial_spin_design_v1",
+      "ledger_scope": {
+        "subsystem": "discovery",
+        "engine_scope": "mujoco_cpu",
+        "authority_mode": "archive_only",
+        "question_class": "development"
+      },
+      "step": "swing",
+      "why": "The compressed gather, reverse pulse and coordinated end strokes failed the paired peak. Before another motor policy, separate the shape term in torso motion from the motion of a rigid body with the same angular momentum. A large opposing term would justify a different contact sequence.",
+      "question": "Do these eight-motor strokes actually generate the internal pitch motion needed to turn, or is a pitch contribution already present but opposed by rotation associated with the measured whole-body angular momentum?",
+      "alternatives": [
+        "Change the initial support and release the feet before accelerating the legs.",
+        "Change the distribution of moving mass or the initial posture instead of changing the pulse again."
+      ],
+      "comparison": "Compare both endward strokes with and without delayed knees to the unchanged counter stroke on each of eight signed CPU starts. Use signed front-positive and rear-negative local pitch. Use the same control in both directions. Subtract the matched cumulative counter integral before summarizing. Retain raw along-axis and cross-axis motion for each trajectory plus actual orientation.",
+      "split": "All forty histories on the exposed inverted subset only. Four arms times two roll signs and four bodies plus eight counter controls. The overall misses and one early peak for body 0 are known. Do not redefine the primary comparison.",
+      "evaluator": "For every completed solve 721 through 1380 inclusive build the nine-link inertia about the system center, including each link tensor and parallel-axis mass term. Divide the physical angular momentum by that tensor for the instantaneous rigid component. Subtract it from the recorded base angular velocity for the component due to internal motion. Repeat in the world frame with independent kinematics and directly compute the shape contribution from relative limb motion. Exclude joint armature from the link sum in both. Express both in MuJoCo root coordinates. Sum rates at 600 Hz using the completed states. Compare the signed cumulative shape term minus the same counter term at the first maximum over 660 samples, and at 120 and 660. Report actual and rigid differences there, number of contact and loaded solves, first measured rotations and maximum tilt change. Keep all failures. Check sign of the delayed-minus-immediate effect within each direction.",
+      "rule": "A contact-release investigation has priority if a single stroke exceeds its matched counter in cumulative pitch shape contribution by at least the existing first 16-degree waypoint, loses at least half of this difference to opposing rigid motion at that cut and has ground load during the interval, on both signs of at least two bodies. Otherwise give a different distribution or initial posture priority. A difference of kinematic integrals does not predict an orientation. Retain every signed value and control. No search or reranking of the original physical outcomes.",
+      "controls": "Check both end signs, tensor positivity and inverse, independent velocity decompositions, geometric transforms, mirrored states, unaffected translation and uniform boost, pure rigid and zero spin, first maximum, cancellation boundary, exact 16 degrees, opposite and missing directions, absent load, changed roles, impossible clocks and nonfinite or malformed inputs. Require identical integer and disposition fields with independent values within absolute 1e-8. Resolve repeated extrema to the first within 1e-10 degree.",
+      "budget": "One fixture and two archive passes with one CPU thread each and 420 s per process. At most 26400 actual post-switch states per pass plus identity and prefix checks on 40 histories. No new world or integration.",
+      "stop": "Refuse inconsistent manifests, controls, failed identity or clock checks, missing matched observation, mismatched component or unclosed motion. Keep the refusal. No selection or change to a published attempt.",
+      "limits": "Instantaneous decomposition on measured motions, not a free-flight prediction, collision intervention, attribution to a specific force, live controller test, or stand. Treat the command-integral comparison as a mechanism diagnostic only.",
+      "parents": [
+        [
+          "sdk2-drive-axial-v1",
+          "6bca8ea3e9df51dc3e711383dd17feca263ca97bce0f3e35f034682bf8a1df5a"
+        ],
+        [
+          "sdk2-drive-axial-v1-verification-b3159bccb87d48aaa7cbc5e1124e8118",
+          "0f5e53f36d02695fb22cc619a61e37a3f8b01d3d1c260a329dac388e5f844ab1"
+        ],
+        [
+          "sdk2-rocking-lateral-v1-declaration-verification-40be6cb7c2134cc5b13ce6596c986049",
+          "549308b50021e148cfb83de98c4d2845bb90c37104bb7d741563f47c5c2a2c22"
+        ],
+        [
+          "sdk2-rocking-lateral-controls-v1-verification-d0faf55faf194157af4ab70da92a438c",
+          "cede7f3be2afbd37fa9bde457880cd7a05674924efc7670cf8bb76c6cd9bd25c"
+        ],
+        [
+          "sdk2-rocking-lateral-read-v1-verification-16b42e077372419b926ecc35b848d94b",
+          "6f8da5565e1c464c67f686bdeb75db5827c2f884d1caab82d7f91307ed2b5f77"
+        ],
+        [
+          "sdk2-rocking-lateral-verify-v1-verification-b985650dce28425ab289409f80f38a47",
+          "10f26ce4439b8dbbe3317f6803c21954d0dfbb783d2d1a1e2d949f0508ebbf55"
+        ],
+        [
+          "sdk2-drive-axial-route-v1",
+          "5da5eaa3156a1121c1600704e966559d58d199cabe62c7425dfdd0d27c3f9bc8"
+        ],
+        [
+          "sdk2-drive-axial-route-v1-verification-80c499d50a2b4d9381de842f8f232a61",
+          "e9129299de8d706584c356a2dfe6dabdd05d8e8c4bf82cd31f219c0a35769f7a"
+        ]
+      ],
+      "designated_main": {
+        "owner": "sdk2-drive-axial-v1",
+        "contract": "creature_axial_drive_v1.json",
+        "sha256": "fbf7b05d2c4a6a397c637ec1f389ef1766b3a2095f9238e1f5e33f3def120f4e",
+        "seed": 1061228,
+        "total": 160,
+        "route": 59,
+        "bodies": [
+          0,
+          1,
+          3,
+          6
+        ],
+        "arms": [
+          "counter",
+          "front",
+          "front_lag",
+          "rear",
+          "rear_lag"
+        ],
+        "signs": [
+          1,
+          -1
+        ],
+        "offsets": [
+          120,
+          660
+        ],
+        "levels": [
+          16
+        ],
+        "prerequisite": "the first successful independent receipt attached to this exact completed main role"
+      },
+      "inputs": [
+        "creature_axial_drive_v1.json",
+        "creature_axial_drive_design_v1.json",
+        "creature_axial_readback.py",
+        "creature_axial_evidence.py",
+        "creature_axial_drive.py",
+        "creature_drive_history.py",
+        "creature_point_native.py",
+        "actuation_recovery_mechanics.py",
+        "creature_contact_moment.py",
+        "check_creature_drive_delay.py",
+        "creature_rocking_drive_result_v1.json"
+      ],
+      "images": {
+        "exe": "21bb438c0d4a6f1f164b9a646f6ee000340185e5871180aec06db8d3f07c0082",
+        "SPORESPORE_LOCOMOTION_LIBRARY": "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99",
+        "QUADRUPED_TEST_CORE": "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99",
+        "PORTABLE_BATCH_BASELINE_CORE": "5fafe9a27578e4fbd642d7dd83599ff221853b095ab628e54a9c4f1e09d5f977"
+      },
+      "automatic_adoption": false,
+      "equivalence_authority": false,
+      "model_trained": false,
+      "sources": [
+        {
+          "path": "sdk/discovery/creature_axial_drive_v1.json",
+          "sha256": "fbf7b05d2c4a6a397c637ec1f389ef1766b3a2095f9238e1f5e33f3def120f4e",
+          "byte_length": 470277
+        },
+        {
+          "path": "sdk/discovery/creature_axial_drive_design_v1.json",
+          "sha256": "a02d635c44bd9fd10e5360a89f02fdb8cb76459a2f9059137810dc1e6a76af38",
+          "byte_length": 27420
+        },
+        {
+          "path": "sdk/discovery/creature_axial_readback.py",
+          "sha256": "eca651149fddf6a393c7c72530b2ed3124c36266e04d7f5e3a44c59295e407b7",
+          "byte_length": 8404
+        },
+        {
+          "path": "sdk/discovery/creature_axial_evidence.py",
+          "sha256": "f986a41430e9aba3baeba3834a12ebd6be2aac9623bdbefe817a16bf639de5ca",
+          "byte_length": 8573
+        },
+        {
+          "path": "sdk/discovery/creature_axial_drive.py",
+          "sha256": "24b24dbf040cba669c48b8ed0725c306a737448380fdece01d86cbabd2b5f310",
+          "byte_length": 5312
+        },
+        {
+          "path": "sdk/discovery/creature_drive_history.py",
+          "sha256": "4e3c136b4e4daea861c4cc23a276ed7d9e8f5604c13b58dd0ace6bd5591cb0dc",
+          "byte_length": 13821
+        },
+        {
+          "path": "sdk/discovery/creature_point_native.py",
+          "sha256": "02141ee31bd338c0e4b9b7c3478f770ab3c061d28761d0365a0e2bb10fb91ee8",
+          "byte_length": 11145
+        },
+        {
+          "path": "sdk/discovery/actuation_recovery_mechanics.py",
+          "sha256": "1da330ed9e39fd249f8ee21fc9316e82b14fe7259d6c124099a76e6ece1b976e",
+          "byte_length": 10269
+        },
+        {
+          "path": "sdk/discovery/creature_contact_moment.py",
+          "sha256": "4ceccb99956670d3855bf0f5889aff2825f2d88e57ff273d3fbb87c37a161877",
+          "byte_length": 27635
+        },
+        {
+          "path": "sdk/discovery/check_creature_drive_delay.py",
+          "sha256": "3de30dce686ca37fde4e7071f6019f090f7c2830aa9ce83b6b6ee9d1a16c5da7",
+          "byte_length": 15618
+        },
+        {
+          "path": "sdk/discovery/creature_rocking_drive_result_v1.json",
+          "sha256": "a427fbd15b74fe7ca720323a20523eede4599dacf6820a7fb2dba6576c34757d",
+          "byte_length": 581756
+        }
+      ],
+      "modules_bytes": [
+        {
+          "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/numpy/__init__.py",
+          "sha256": "65d5e777b6d662ba19cb80800bef3eb999eda7aee51eea62c308feabf679dba4",
+          "byte_length": 27550
+        },
+        {
+          "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/numpy/_core/_multiarray_umath.cp311-win_amd64.pyd",
+          "sha256": "4fb4c5d62a6bd766eea716350eaf5396580e33cf7dc159e305488d1b7d72dad2",
+          "byte_length": 3703296
+        },
+        {
+          "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/__init__.py",
+          "sha256": "131342cd035fa2022b8ea46e1380aaa80641ee1d983d65c427a694517c3c6790",
+          "byte_length": 8067
+        },
+        {
+          "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/_functions.cp311-win_amd64.pyd",
+          "sha256": "558529970ab8da0f96a85e80f7c396331ed80f04ed9592e77431202ab621d3a2",
+          "byte_length": 1129472
+        },
+        {
+          "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/_specs.cp311-win_amd64.pyd",
+          "sha256": "75eced76d82f0f76c958c8208630b10d4a8ce9245bc66cffdcaed0b2930cf971",
+          "byte_length": 5107712
+        },
+        {
+          "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/_structs.cp311-win_amd64.pyd",
+          "sha256": "bb5cf4133c28c887c587d53ac2a627251a22beab818a4e849784d221eee6da72",
+          "byte_length": 5912576
+        },
+        {
+          "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/mujoco.dll",
+          "sha256": "5144ebd4c805290c8be5a25702ab83ebc137bea67cf4a767164b38fc8c69b2dc",
+          "byte_length": 5256704
+        }
+      ],
+      "programs": {
+        "controls": "440c808d7d019a7f3b7f61e298bf003fa925db6074717cdd57b5df494af6af8e",
+        "read": "eeabbd2fafbefb914119992281ca9c3ba83028c365d5d8020b066638cb007152",
+        "verify": "68b99c41b9e77395ff3ac68ef37d7d2d6819dd5defe7d197876161a58f7eb2dc"
+      },
+      "world_build_count": 0,
+      "solver_steps": 0,
+      "training_data_authority": false,
+      "physical_acceptance_authority": false,
+      "release_authority": false,
+      "challenge_execution_authority": false,
+      "source": "33f7e8b9ec392b084c82d659d38289958882a034",
+      "component": "dadffb1a6e89de2b89efb1ca827f4614ac1da3304cc612293fe087a1b47fe9ef"
+    }
+  ],
+  "retained": [
+    {
+      "archive_relative_path": "sdk2-axial-spin-design-v1-declaration-verification-11f747ea4f6d4247a9d6a54c9ae3a6f6",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "20e7ec152751de59cd36339c14f94ee19887aaeea1c539a7ab35c4e9b6b73276",
+        "byte_length": 2078
+      },
+      "input_count": 8,
+      "retained_files": 4,
+      "retained_bytes": 26324,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 1.515514800004894,
+      "invocation": {
+        "byte_length": 13841,
+        "path": "invocation.json",
+        "sha256": "f2b4cef2528d1d4f635aedf91699c12856dcaf97983c7e6a7c9429b07ea56dee"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "byte_length": 10405,
+        "path": "stdout.log",
+        "sha256": "1a197448c4a9ad6d201ab6370a7f79977dedc15d0cb3955fdc21bf7a1ad7a906"
+      },
+      "source_commit": "33f7e8b9ec392b084c82d659d38289958882a034"
+    },
+    {
+      "archive_relative_path": "sdk2-axial-spin-controls-v1-verification-6aefd4aefa474e749c09c7ce716393b1",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "1fd524418b33d6b59211fd25de978ffe7a3974122b9e768be89e65c9291ce3fa",
+        "byte_length": 2235
+      },
+      "input_count": 9,
+      "retained_files": 4,
+      "retained_bytes": 27149,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 1.477408499980811,
+      "invocation": {
+        "byte_length": 24696,
+        "path": "invocation.json",
+        "sha256": "c1a50f17f7ddf1c232063b481b8c171faabf7ff717835e9f9788617b72184f7a"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "byte_length": 218,
+        "path": "stdout.log",
+        "sha256": "aa4dd94e0604c80c583cc9b100e30a3109201ff38ddbb8ff584ff03852a6778a"
+      },
+      "source_commit": "33f7e8b9ec392b084c82d659d38289958882a034"
+    },
+    {
+      "archive_relative_path": "sdk2-axial-spin-read-v1-verification-b1905c71327346acbf47eef71cf2628c",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "d994017f8311ab1006febd8a79d9426f18cfdacf8b8b5fd03f3fd14eede736fa",
+        "byte_length": 2386
+      },
+      "input_count": 10,
+      "retained_files": 4,
+      "retained_bytes": 22634,
+      "ok": false,
+      "exit_code": 1,
+      "wall_s": 0.9908043000032194,
+      "invocation": {
+        "byte_length": 20053,
+        "path": "invocation.json",
+        "sha256": "058ebbf3901bed8abc003043b94662527ae5d2f415849e70244ebd8bba6295c7"
+      },
+      "stderr": {
+        "byte_length": 195,
+        "path": "stderr.log",
+        "sha256": "5692866a4a41cff24a5895f56ca6a55c7a46f1211549b6feb302f822be9830a9"
+      },
+      "stdout": {
+        "byte_length": 0,
+        "path": "stdout.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "source_commit": "33f7e8b9ec392b084c82d659d38289958882a034",
+      "disposition": "The expected optional world wrench was absent in the axial capture. No estimate was admitted. The successor uses retained local contact quantities and constraints."
+    },
+    {
+      "archive_relative_path": "sdk2-axial-rotor-design-v2-declaration-verification-7ee0aebb4f684c8599a490e6bd537c45",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "309dfa1d1fc5de879e6ca44ba9ec0cba8bc99bdb7e8cef67bfdf619dcb05c03e",
+        "byte_length": 2387
+      },
+      "input_count": 10,
+      "retained_files": 4,
+      "retained_bytes": 29479,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 1.3873887000081595,
+      "invocation": {
+        "byte_length": 15512,
+        "path": "invocation.json",
+        "sha256": "84a717eeb8ee620d7dbb6a6188220b3f1053ca09a6d627c4109f961bc424d284"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "byte_length": 11580,
+        "path": "stdout.log",
+        "sha256": "e1da7cd8b5f5a20016cc5c095d2e3f5507f9f28f7f5235b9c480aef4391771c8"
+      },
+      "source_commit": "33f7e8b9ec392b084c82d659d38289958882a034"
+    },
+    {
+      "archive_relative_path": "sdk2-axial-rotor-controls-v2-verification-79c5bc4b3eeb481b90f9c760eb79b2f6",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "b1b4fb6c508c4d7176c9703b370f45d559e785c482a8950db34f9f1e1096f7f4",
+        "byte_length": 2544
+      },
+      "input_count": 11,
+      "retained_files": 4,
+      "retained_bytes": 29358,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 1.709417800011579,
+      "invocation": {
+        "byte_length": 26595,
+        "path": "invocation.json",
+        "sha256": "fdfad843b3a985eb799a55d632d486b319d045450e47030e84151ff061e2b8cf"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "byte_length": 219,
+        "path": "stdout.log",
+        "sha256": "b9fcf65e49a65d2ff3b5b13be76f3c67f8da14dc1d93d1722c05418f3ab8b193"
+      },
+      "source_commit": "33f7e8b9ec392b084c82d659d38289958882a034"
+    },
+    {
+      "archive_relative_path": "sdk2-axial-rotor-read-v2-verification-f0b0ec46b603435faa412efa2efb495e",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "2336f30c7d8e6f81be620d4efdb0d3cda6aa11f79dd1bc0d05a34ebee39fae4c",
+        "byte_length": 2697
+      },
+      "input_count": 12,
+      "retained_files": 4,
+      "retained_bytes": 86534,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 47.096232899988536,
+      "invocation": {
+        "byte_length": 20964,
+        "path": "invocation.json",
+        "sha256": "8fe139890f7a074a2befe76611ca9adca22222e90b8c20de80d7659134ad67fe"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "byte_length": 62873,
+        "path": "stdout.log",
+        "sha256": "a2f0f16a440a7766f2bb195c1ac8024de76acea77aed17202a0892006e411cfa"
+      },
+      "source_commit": "33f7e8b9ec392b084c82d659d38289958882a034"
+    },
+    {
+      "archive_relative_path": "sdk2-axial-rotor-verify-v2-verification-df2e6c8e42154a0a91fd36ee82189c28",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "bd239d89594d5dc0fbcb54059a5d3fbadd6fde356c60f46d4b55b3890a519bfe",
+        "byte_length": 2843
+      },
+      "input_count": 13,
+      "retained_files": 4,
+      "retained_bytes": 86344,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 54.936024499998894,
+      "invocation": {
+        "byte_length": 20474,
+        "path": "invocation.json",
+        "sha256": "747bae19c6e501bcf7357c79eeb71839b8a9fcdc61a4fdfec7e054d4b9d6974c"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "byte_length": 63027,
+        "path": "stdout.log",
+        "sha256": "94dc197a384f48cd08a789fcb479bafc250709c4073cb16a411e8da5ede00f43"
+      },
+      "source_commit": "33f7e8b9ec392b084c82d659d38289958882a034"
+    }
+  ],
+  "summary": {
+    "decision": {
+      "pairs": {
+        "front": [
+          0,
+          1,
+          3,
+          6
+        ],
+        "front_lag": [
+          0,
+          1,
+          3,
+          6
+        ],
+        "rear": [
+          0,
+          3
+        ],
+        "rear_lag": [
+          0,
+          1,
+          3
+        ]
+      },
+      "priority": [
+        "front",
+        "front_lag",
+        "rear",
+        "rear_lag"
+      ],
+      "focus": "release",
+      "opposed": 26,
+      "excited": 32
+    },
+    "comparisons": 32,
+    "recomputed": [
+      "sdk2-axial-rotor-read-v2-verification-f0b0ec46b603435faa412efa2efb495e",
+      "2336f30c7d8e6f81be620d4efdb0d3cda6aa11f79dd1bc0d05a34ebee39fae4c"
+    ],
+    "agreement": true
+  },
+  "independent_reader": 6
+}

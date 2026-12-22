@@ -11,7 +11,17 @@ CHANGES = range(4, 8)
 
 
 def episode(role, metrics, breaches, position_136):
+    return _episode(role, metrics, breaches, position_136, 288)
+
+
+def full_episode(role, metrics, breaches, position_136):
+    return _episode(role, metrics, breaches, position_136, 1440)
+
+
+def _episode(role, metrics, breaches, position_136, length):
     m = metrics
+    seconds = length/120
+    tail = length-136
     codes = [name for name, flag in (
         ("height", m["minimum_height_m"] < .25), ("tilt", m["maximum_tilt_rad"] > .6),
         ("torso_contact", m["torso_contact_steps"] != 0), ("safe_no_actuation", m["safe_no_actuation_steps"] != 0),
@@ -21,8 +31,8 @@ def episode(role, metrics, breaches, position_136):
     onset = dict(breaches)
     for reason in ("no_ground_contact", "no_actuator_force"):
         if reason in codes:
-            onset[reason] = 1440
-    require(set(codes) == set(onset) and all(type(i) is int and 1 <= i <= 1440 for i in onset.values()),
+            onset[reason] = length*5
+    require(set(codes) == set(onset) and all(type(i) is int and 1 <= i <= length*5 for i in onset.values()),
             "Missing first amplitude veto")
     first = min(onset.values(), default=None)
     dx, dy = m["forward_displacement_m"], m["lateral_displacement_m"]
@@ -30,8 +40,8 @@ def episode(role, metrics, breaches, position_136):
     return dict(role, metrics=m, eligible=not codes, failure_codes=codes, first_steps=onset,
                 first_ties=[k for k in codes if onset[k] == first], first_veto=first,
                 through_136=position_136, after_136=late, progress=(dx > 0 and late[0] > 0),
-                velocity_error_m_s=None if codes else math.hypot(dx/2.4-.2, dy/2.4),
-                post_velocity_error_m_s=None if codes else math.hypot(late[0]*120/152-.2, late[1]*120/152))
+                velocity_error_m_s=None if codes else math.hypot(dx/seconds-.2, dy/seconds),
+                post_velocity_error_m_s=None if codes else math.hypot(late[0]*120/tail-.2, late[1]*120/tail))
 
 
 def compare(rows):

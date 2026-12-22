@@ -146,9 +146,9 @@ class Protocol(unittest.TestCase):
                      seed=seed, phase_mode=clock)
 
 
-def commands(arm, tick, value=.02):
+def commands(arm, tick, value=.02, *, full=False):
     q = trial.wave.base.bridge._motion_command(tick, "clocked")
-    q["gait_amplitude"] = independent.amplitude(arm, tick)
+    q["gait_amplitude"] = independent.amplitude(arm, tick, full=full)
     source = trial.wave.PROVIDER if arm == 3 else trial.wave.base.PROVIDER_ID
     reply = None if arm == 2 else dict(provenance=dict(provider_id=source))
     return dict(request=dict(command=q, state=dict(semantic_step=tick)),
@@ -179,40 +179,42 @@ class MemoryStream:
         return io.BytesIO(self.items[self.path])
 
 
-def simulation_free():
-    c = native.declaration(trial.HERE/trial.ROUTE)
+def simulation_free(file=trial.ROUTE):
+    c = native.declaration(trial.HERE/file)
+    width, length = c["maximum_worlds_per_batch"], c["outer_steps"]
+    full = c["study"] == "amplitude_repeat_v1"
     cells, speeds, roles = trial.panel(True)
     batches = []
     items = {}
-    for start in range(0, 16, 4):
-        name = f"batch_{start//4:03d}"
-        indices = list(range(start, start+4))
+    for start in range(0, 16, width):
+        name = f"batch_{start//width:03d}"
+        indices = list(range(start, start+width))
         samples, rows, receipts = [], [], []
         for i in indices:
             k = roles[i]["index"]
-            receipts.append(dict(cell_id=cells[i]["cell_id"], plans=144, opening=hit(0) if k >= 4 else None,
+            receipts.append(dict(cell_id=cells[i]["cell_id"], plans=length, opening=hit(0) if k >= 4 else None,
                                  restore=hit(73) if k in (5, 7) else None))
-        for t in range(144):
+        for t in range(length):
             first = []
             for slot, i in enumerate(indices):
                 v = roles[i]
                 k = v["index"]
-                q = commands(k, t)
-                actual = [independent.amplitude(k, t)]*8
+                q = commands(k, t, full=full)
+                actual = [independent.amplitude(k, t, full=full)]*8
                 q.update(native_targets=actual, cell=slot, outer_step=t,
                          binding=dict(cell_id=v["cell_id"], candidate_id=v["profile_id"]),
                          native_observation=dict(qvel=[0., speeds[i]], qpos=[0.]))
                 rows.append(json.dumps(q))
                 first.append(dict(before_qpos=[0.], before_qvel=[0., speeds[i]], ctrl=actual))
             for sub in range(5):
-                for slot in range(4):
+                for slot in range(width):
                     samples.append(json.dumps(dict(first[slot] if t+sub == 0 else {}, cell=slot, step=1+5*t+sub)))
         for key, data in (("trace", samples), ("controller", rows)):
             items[f"/native/{name}/{key}.jsonl"] = ("\n".join(data)+"\n").encode()
         batches.append(dict(batch_id=name, cell_indices=indices, audit=dict(amplitude_delivery=receipts)))
     audit = dict(batches=batches, ok=True, synthetic=False, gpu_worlds=16, metrics=[{}]*16,
-                 reader_world_build_count=0, native_rows_verified=11520, controller_rows_replayed=2304,
-                 readback=dict(reference_observations_checked=2304))
+                 reader_world_build_count=0, native_rows_verified=80*length, controller_rows_replayed=16*length,
+                 readback=dict(reference_observations_checked=16*length))
     return MemoryStream(items), c, audit
 
 

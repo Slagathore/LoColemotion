@@ -11,57 +11,48 @@ earlier decisions stay in the [dated history](SDK_PRODUCT_AND_ADAPTATION_ROADMAP
 <a id="current-execution-order---2026-12-20"></a>
 <a id="current-execution-order---2026-12-19"></a>
 
-**Resume from [comparison eighteen](../sdk/discovery/creature_comparison_component_v18.json).**
+**Resume from [comparison nineteen](../sdk/discovery/creature_comparison_component_v19.json).**
 [Verify receipts and ownership](#resume-and-close-a-decision) before
-starting any role. At a1a8929f all nine roles finished. The
-[short bent pose](../sdk/discovery/creature_cpu_fold_result_v1.json)
-stood on six of twelve starts. The long bent control stood on twelve.
-[Rocking](../sdk/discovery/creature_rocking_drive_result_v1.json)
-gave no paired lead. All 1,008 [walking starts](../sdk/discovery/creature_support_sweep_result_v3.json)
-failed tilt first. No stroke goes to confirmation.
+starting a role. At 33f7e8b9 all six owners completed 395 starts.
+[Prepared placement](../sdk/discovery/creature_cpu_side_result_v1.json)
+repeated the earlier lead and extended to the exact side on two bodies.
+[Coordinated strokes](../sdk/discovery/creature_axial_drive_result_v1.json)
+produced no paired gain. Four [opening programs](../sdk/discovery/creature_opening_amplitude_result_v1.json)
+met the short walking screen. All four go forward together.
 
-Keep one source revision for all six new roles. Run the full applicable
-gate before each. Use one contained owner at a time. Check cleanup and
-reconstruct all outcomes independently. Both CPU pilots require serial
-and four-part agreement. Advance each lane only after its own accepted
-pilot. Stop that lane on a refusal, invalid evidence or missing coverage.
-Keep attempted, failed and withheld roles distinct. The
-[100-body challenge](#100-body-challenge) stays sealed.
+Use the same clean published source for the following four roles. Run
+the complete applicable gate on every launch. Use one contained native
+owner at a time. Keep original streams and check all motor requests,
+delivery, cleanup and independent replays. A technical refusal stops the
+lane. Retain every attempt and withhold unfinished comparisons. Keep the
+[100-body challenge](#100-body-challenge) sealed.
 
-1. **Refine the prepared pose on CPU MuJoCo.** Repeat the original
-   long placement with a straight or bent knee under the same brake.
-   Compare their reach on the [exact side](../sdk/discovery/creature_cpu_side_v1.json).
-   Check eight fresh repeat pairs in 16 pilot starts. Use 48 main
-   starts. Require the original 10/12 and 12/12 map again, no loss
-   or crossing with the bend and complete extension on two bodies
-   where the control misses. Prioritize entry research only on their
-   conjunction. Acquiring the pose remains a separate problem.
-2. **Swing to a coordinated stroke on CPU MuJoCo.** Follow a common
-   opposite stroke with [all eight motors](../sdk/discovery/creature_axial_drive_v1.json)
-   acting toward one end. Compare simultaneous movement with a delayed
-   knee change at both ends. Require the declared effects and 18 fresh
-   repeats among 59 pilot starts. In 160 main starts keep all prior
-   controls, every measured turn, crossing and terminal disposition.
-   Require a strict paired gain on at least two bodies without a loss
-   for priority. A lead still needs fresh full confirmation.
-3. **Swing to smaller opening movements in MuJoCo Warp.** The three
-   completed searches are [coefficient and gait settings](../sdk/discovery/creature_gait_schedule_native_result_v1.json),
-   [corner correction](../sdk/discovery/creature_support_sweep_result_v2.json)
-   and [early strokes](../sdk/discovery/creature_support_sweep_result_v3.json).
-   Exclude the interrupted first corner search. Change the motion
-   request before target generation. Keep the 0.20 m/s goal and
-   original safety limits. Run the [16-start pilot](../sdk/discovery/creature_opening_amplitude_route_v1.json)
-   with full streams. Verify every load plan, a changed opening and
-   both returns against held levels on the same observations.
-   Bind the [96-start screen](../sdk/discovery/creature_opening_amplitude_v1.json)
-   to that receipt. Retain both copies of 27 and both other controls
-   on all twelve cases. Preserve every served pair. A new impaired pair
-   on 2 or 4 must move forward on both starts overall and after the
-   ramp. If any program survives, lock the whole shortlist. Run three
-   fresh full twelve-second repeats against fresh controls. Require
-   retained coverage and a new impaired pair each time. Compare survivors
-   on matching CPU MuJoCo, Rapier and Jolt cases. Record within-engine
-   agreement and agreement across all three.
+1. **Refine by measuring duration and repeatability.** Follow the
+   [repeat design](../sdk/discovery/creature_amplitude_repeat_design_v1.json).
+   Run the [16-start pilot](../sdk/discovery/creature_amplitude_repeat_route_v1.json)
+   through command 288 to exercise the first additional command.
+   Use two worlds per batch for full capture under the existing stream
+   cap. Check reference extraction, fresh duplicate starts and delivered
+   openings and restorations on matched observations.
+2. **Repeat every arm on fresh starts.** Link [one](../sdk/discovery/creature_amplitude_repeat_1_v1.json),
+   [two](../sdk/discovery/creature_amplitude_repeat_2_v1.json) and
+   [three](../sdk/discovery/creature_amplitude_repeat_3_v1.json) to
+   that pilot and verify each panel before starting the next. Keep all
+   96 starts per panel through twelve seconds even after a walking miss.
+   Compare each opening with fresh copies of 27, the absent provider and
+   the scheduler. Preserve every pair served by any control. Add an
+   impaired pair on 2 or 4 served by none of the controls. Both signed
+   starts of every new impaired pair must move forward overall and
+   after the opening. Require all three panels. Report the intersection
+   of additions and signed agreement separately. Compare speed error on
+   common eligible starts over both time windows.
+3. **Decide transfer from the full comparison.** Keep every survivor.
+   Run a separately declared, matched comparison on CPU MuJoCo, Rapier
+   and Jolt with fresh controls. Record each engine's response, matching
+   and differing decisions, and the first supported explanation for
+   disagreement. If none survives, use the first vetoes and progress
+   losses to choose a different mechanism. No automatic fitting,
+   qualification, adoption or release follows.
 
 <a id="current-execution-order---2026-12-18"></a>
 
@@ -156,6 +147,37 @@ freeze. Never substitute that work for the blocked gate.
    Reconstruct the next step from receipts on every restart.
 
 ## Paired withdrawal and recovery
+
+**Prepared pose and loading.** On [fresh CPU starts](../sdk/discovery/creature_cpu_side_result_v1.json)
+a knee bend raised coverage from ten to twelve of twelve at 1.45 rad
+and from zero to ten at the exact side. The two inward starts on body 1
+[lost support](../sdk/discovery/creature_late_support_result_v1.json)
+at solve 7,193 after a 3,973-solve dwell. Neither [warning](../sdk/discovery/creature_exit_warning_result_v1.json)
+separated exits without errors. Keep the terminal test. The
+[early load difference](../sdk/discovery/creature_placement_onset_result_v1.json)
+on the added starts preceded even the ideal from-rest knee deployment.
+In [84 recorded walks](../sdk/discovery/creature_gait_fall_time_result_v1.json)
+a 0.20 rad tilt cue gave none of the eight primary falls time to deploy
+from rest and also fired on twelve successful controls. Check earlier
+causal cues and residual poses before assuming the bend can be reached.
+
+The [coordinated drive](../sdk/discovery/creature_axial_drive_result_v1.json)
+yielded no paired gain and no stand in 160 main starts.
+[Internal motion](../sdk/discovery/creature_pitch_exchange_result_v1.json)
+appeared in all 32 selected contrasts. In 26, rigid rotation opposed at
+least half of it. [Ground impulse](../sdk/discovery/creature_pitch_impulse_result_v1.json)
+accounted for the change in all 32. The torso led the opposition in
+all 26 cases. Shift load away from the torso while preserving a foot
+moment before refining another pulse delay.
+
+The [ideal disk](../sdk/discovery/creature_slip_cone_result_v1.json)
+admits a distal sliding direction in all 136 groups. Requiring
+[planted contact](../sdk/discovery/creature_planted_roll_result_v1.json)
+at a fixed mass center eliminates all 5,064 sampled witnesses in the
+24 to 40 degree band. At 0.25 rad/s the signed center speed must exceed
+a group minimum of about 0.014 to 0.027 m/s. [Counterstroke](../sdk/discovery/creature_center_motion_result_v1.json)
+reached that scale and roll direction on all eight starts only at the
+later sample, outside the band. Measure simultaneous load and motion.
 
 At a1a8929f the [five placements](../sdk/discovery/creature_cpu_fold_result_v1.json)
 stood on 0, 10, 0, 12 and 6 of twelve starts respectively. The last
@@ -723,6 +745,21 @@ disjoint from the [challenge](#100-body-challenge).
 
 ### Measure cost before optimizing
 
+**Measured schedules.** The [cost projection](../sdk/discovery/creature_stage_schedule_result_v1.json)
+led to [eight complete synthetic passes](../sdk/discovery/creature_gate_width_result_v1.json)
+with 404 contained jobs and 7,700 test invocations. The aggregate
+reduction in gate time at width two was 44.8 percent on the
+side panel and 27.6 percent on axial drive. The first axial pair saved 15.9 percent and missed the required 20 percent.
+Keep the serial schedule and inspect the limiting order.
+The projections for total trial time are still estimates. Across all
+eight passes, 582.2 seconds of setup, retention and other work fell outside
+the individual pass timers. Include that cost when estimating a round.
+
+On [four recorded handoffs](../sdk/discovery/creature_direct_transfer_clock_result_v1.json)
+917 of 960 uninstrumented and 942 of 960 instrumented intervals
+exceeded the 120 Hz period. No cost group met the timing priority on all eight measured groups.
+Keep timing and successful delivery separate from a real-time guarantee.
+
 At a1a8929f all nine owners and independent readers took 7,295.08 seconds
 in aggregate. They inventoried 16,045,096,751 artifact bytes. Ranking
 added 2.26 seconds. The four compact groups simulated 2,419.2 seconds
@@ -737,8 +774,7 @@ spent 134.925 of 134.979 seconds after joining on the comparisons.
 [Assigning complete groups](../sdk/discovery/creature_placement_group_comparison_result_v1.json)
 to four workers cut that phase from 135.37 to 44.78 and 44.11 seconds.
 All 120 comparisons matched. Process CPU time rose from about 134 to
-172 seconds. Apply this only to the new placement panel. Time the
-whole comparison and keep the independent reader and serial pilot.
+172 seconds. The placement panel retained its independent reader and serial pilot.
 
 At ac50fff2, the nine physical owners and separate readers used
 7,317.86 seconds in aggregate and inventoried 16,240,543,681 artifact
@@ -937,6 +973,14 @@ drive route. Measure the complete owner separately before claiming
 any gain in physical throughput.
 
 ### Recount the walking problem
+
+**The first short leads.** Changing the [opening request](../sdk/discovery/creature_opening_amplitude_result_v1.json)
+at 0.20 m/s served all twelve starts with each of four programs.
+Both copies of 27 and the scheduler served eight each. The absent
+provider served six. All four programs added both impaired pairs
+with no lost pair and positive displacement after the ramp. Slow
+progress remains visible in the held low program. [Full repeats](../sdk/discovery/creature_amplitude_repeat_design_v1.json)
+must resolve duration, tracking and disagreement before transfer.
 
 At a1a8929f the [216 coordinated programs](../sdk/discovery/creature_support_sweep_result_v3.json)
 each changed the motor request relative to their own clock on at least
@@ -1238,13 +1282,20 @@ before testing delivery on CPU MuJoCo with the same vetoes.
 
 ## Transfer and adaptation
 
+**Attempt ownership.** The [retry comparison](../sdk/discovery/creature_interval_retry_result_v1.json)
+recorded ten repeated attempts under the held interval and none under
+exclusive reservation. Interruption after reserving can withhold a
+never-started call. Late direct cancellation still reached the call
+at both positions. Test process death and partial records before any
+restart policy. The fixtures performed no integration.
+
 At a1a8929f [cooperative ownership](../sdk/discovery/creature_receiver_ownership_result_v1.json)
 through the first integration boundary prevented late acknowledged
 cancellations on the exposed cases. A cancellation request can wait
 while the section runs. A direct caller can still bypass the owner.
 No solver consumed the buffer. Keep automatic resumption disabled
-and failed restorations retired. Test whether the actual receiver
-can prevent a second caller from integrating the same buffer.
+and failed restorations retired. The retry comparison above checks
+entry to the integration call on the same buffer.
 
 The [receiver check](../sdk/discovery/creature_receiver_boundary_result_v1.json)
 intercepted four invalid handoffs per body after return. Six refusals

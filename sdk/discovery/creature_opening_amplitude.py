@@ -116,7 +116,10 @@ def changed(before, after):
 
 
 def command(row, arm, tick, prior_values, *, pilot=True):
-    value = level(arm, tick)
+    return _command(row, arm, tick, prior_values, level(arm, tick), pilot)
+
+
+def _command(row, arm, tick, prior_values, value, pilot):
     expected = wave.base.bridge._motion_command(tick, "clocked")
     expected["gait_amplitude"] = value
     request = row["resolution_request"]
@@ -142,15 +145,22 @@ def command(row, arm, tick, prior_values, *, pilot=True):
 
 
 def coverage(folder, c, audit):
-    require(c["naconmax"] == len(c["cells"])*c["naconmax_per_world"], "Amplitude contact allocation")
     validate({k: v for k, v in c.items() if k != "naconmax"})
+    return check_pilot(folder, c, audit, WIDTH, 144)
+
+
+def check_pilot(folder, c, audit, width, length, controller=Cell):
+    """Only called after the lane validates its pinned declaration."""
+    require(c["naconmax"] == len(c["cells"])*c["naconmax_per_world"], "Amplitude contact allocation")
     cells, speeds, roles = panel(True)
-    n, length = len(cells), 144
+    n = len(cells)
+    require(c["maximum_worlds_per_batch"] == width and c["outer_steps"] == length,
+            "Mismatched amplitude batch or controller horizon")
     require(c["mode"] == "route_ghost" and audit["ok"] and not audit["synthetic"]
             and audit["gpu_worlds"] == len(audit["metrics"]) == n
             and audit["reader_world_build_count"] == 0 and audit["native_rows_verified"] == n*length*5
             and audit["readback"]["reference_observations_checked"] == audit["controller_rows_replayed"] == n*length
-            and [x["cell_indices"] for x in audit["batches"]] == [list(range(j, j+4)) for j in range(0, n, 4)],
+            and [x["cell_indices"] for x in audit["batches"]] == [list(range(j, j+width)) for j in range(0, n, width)],
             "Incomplete full amplitude route")
     probes = delivery(audit, roles, length)
     steps = [0]*n
@@ -163,7 +173,7 @@ def coverage(folder, c, audit):
         with (path/"controller.jsonl").open("rb") as stream:
             for seq, line in enumerate(stream):
                 row = json.loads(line)
-                tick, slot = divmod(seq, WIDTH)
+                tick, slot = divmod(seq, width)
                 i = ids[slot]
                 r = roles[i]
                 require(row["cell"] == slot and row["outer_step"] == steps[i] == tick < length
@@ -175,7 +185,8 @@ def coverage(folder, c, audit):
                             "Amplitude lateral initialization")
                     first[key] = targets(row)
                     initial[key] = [row["native_observation"][v] for v in ("qpos", "qvel")]
-                current = command(row, r["index"], tick, previous[i])
+                value = controller.amplitude_at(r["index"], tick)
+                current = _command(row, r["index"], tick, previous[i], value, True)
                 if any(current):
                     active.add(i)
                 if any(abs(x-y) >= .01999999999 for x, y in zip(current, previous[i], strict=True)):
@@ -186,13 +197,13 @@ def coverage(folder, c, audit):
             count = 0
             for seq, line in enumerate(traces):
                 row = json.loads(line)
-                step, slot = divmod(seq, WIDTH)
+                step, slot = divmod(seq, width)
                 require(row["cell"] == slot and row["step"] == step+1, "Amplitude pilot solve order")
                 if not step:
                     r = roles[ids[slot]]
                     solved[r["index"], r["start"]] = row
                 count += 1
-            require(count == length*5*WIDTH, "Incomplete amplitude pilot trace")
+            require(count == length*5*width, "Incomplete amplitude pilot trace")
     expect = {i for i, r in enumerate(roles) if r["index"] != 2}
     require(steps == [length]*n and len(first) == len(solved) == n
             and active == expect and any(roles[i]["index"] >= 4 for i in limited), "Amplitude pilot paths")
@@ -247,6 +258,9 @@ def event(held, actual, tick, *, opening):
 
 class Probe:
     """Fresh non-stepping controllers on the observed history inside the contained reader."""
+    Controller = Cell
+    lengths = (144, 288)
+
     def __init__(self, core, cell, stack):
         self.name = cell["cell_id"]
         b, power, self.arm, start = parse(self.name)
@@ -256,7 +270,7 @@ class Probe:
 
         def comparison(index):
             copy = dict(cell, cell_id=f"amplitude_{b}_{power}_{index}_{start}")
-            shadow = Cell(core, copy, seed=SEED)
+            shadow = self.Controller(core, copy, seed=SEED)
             stack.callback(shadow.close)
             return shadow
 
@@ -266,8 +280,9 @@ class Probe:
     def observe(self, actual, observation, row, tick):
         require(self.count == tick and row["binding"]["cell_id"] == self.name
                 and actual.cell_id == self.name, "Amplitude replay order")
-        self.previous = command(row, self.arm, tick, self.previous, pilot=False)
-        positive_plan(actual, row, level(self.arm, tick))
+        expected = self.Controller.amplitude_at(self.arm, tick)
+        self.previous = _command(row, self.arm, tick, self.previous, expected, False)
+        positive_plan(actual, row, expected)
         if not tick and self.fixed is not None:
             other = self.fixed.step(dict(observation, cell_id=self.fixed.cell_id))
             self.opening = event(other, row, tick, opening=True)
@@ -277,13 +292,17 @@ class Probe:
         self.count += 1
 
     def finish(self, length):
-        require(length in (144, 288) and self.count == length and (self.opening is not None) == (self.arm >= 4)
+        require(length in self.lengths and self.count == length and (self.opening is not None) == (self.arm >= 4)
                 and (self.restore is not None) == (self.arm in (5, 7)), "Incomplete amplitude counterfactual")
         return dict(cell_id=self.name, plans=self.count, opening=self.opening, restore=self.restore)
 
 
 def delivery(audit, roles, length):
     effects = [v for group in audit["batches"] for v in group["audit"]["amplitude_delivery"]]
+    return check_delivery(effects, roles, length)
+
+
+def check_delivery(effects, roles, length):
     for v, r in zip(effects, roles, strict=True):
         require(v["cell_id"] == r["cell_id"] and v["plans"] == length, "Amplitude replay identity or length")
         for key, active, lo, hi in (("opening", r["index"] >= 4, 0, 0), ("restore", r["index"] in (5, 7), 73, 135)):

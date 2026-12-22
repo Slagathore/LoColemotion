@@ -1,0 +1,759 @@
+{
+  "schema_version": "locolemotion_creature_gate_width_result_v1",
+  "date": "2026-12-22",
+  "source_commit": "33f7e8b9ec392b084c82d659d38289958882a034",
+  "component": {
+    "path": "sdk/discovery/creature_comparison_component_v18.json",
+    "sha256": "dadffb1a6e89de2b89efb1ca827f4614ac1da3304cc612293fe087a1b47fe9ef",
+    "byte_length": 465515
+  },
+  "retained_in": "SporeSpore_Evidence",
+  "step": "refine",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "mujoco_cpu",
+    "authority_mode": "zero_world_diagnostic",
+    "question_class": "development"
+  },
+  "question": "Does allowing pairs of nonexclusive CPU synthetic checks in the existing order reduce measured elapsed time without changing any test identity, result or isolation?",
+  "status": "withhold_gate_schedule_change",
+  "interpretation": "All 7,700 tests and 404 isolated stage jobs were accounted for. Aggregate gate time reductions in the two families were 44.8 and 27.6 percent. The first axial pair saved 15.9 percent and missed the required 20 percent. Projected pilot savings of 38.6 and 8.1 percent are estimates only.",
+  "next_gate": "Keep the original dispatch and diagnose retained timings by family and order.",
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "all_attempts_retained": true,
+  "confirmed_gain": false,
+  "training_data_authority": false,
+  "model_trained": false,
+  "equivalence_authority": false,
+  "physical_acceptance_authority": false,
+  "challenge_execution_authority": false,
+  "automatic_adoption": false,
+  "release_authority": false,
+  "design": {
+    "schema_version": "locolemotion_cpu_stage_width_v1",
+    "ledger_scope": {
+      "subsystem": "discovery",
+      "engine_scope": "mujoco_cpu",
+      "authority_mode": "zero_world_diagnostic",
+      "question_class": "development"
+    },
+    "step": "refine",
+    "why": "Reconstruction of 198 test stages across four prior roles projected at least 46 percent shorter tests and at least 13 percent shorter total rounds. Check the schedule on actual isolated tests with their original interpreters, workloads and cleanup before deciding whether to use it.",
+    "question": "Does allowing pairs of nonexclusive CPU synthetic checks in the existing order reduce measured elapsed time without changing any test identity, result or isolation?",
+    "alternatives": [
+      "Leave all synthetic checks serial.",
+      "Use the existing bounded dispatcher on each independent stretch with four CPU barriers."
+    ],
+    "comparison": "For side then axial, run the full 57 and 44 CPU unit stages respectively at widths 1,2,2,1. Preserve gate order, process per module, stdout, stderr, baseline for the first three, exact test command and per-module artifact paths. In both schedules bind all temporary paths to the isolated stage on the evidence drive. Use the original invoke, cleanup and verify_tests functions. Keep probes, inventory, qualification, workers, replay and the independent physical reader out of the trial. No overlap with physical work.",
+    "split": "Order pairs (1,2) then (2,1) within each CPU family. All 1086 and 839 named tests must match the corresponding already accepted pilot each time. This is a within-host engineering comparison only.",
+    "evaluator": "Record monotonic ns before and after each full schedule and each invoke, check cleanup and output, and measure owner elapsed including plan verification for each pass. Require matching test names in order, command arguments, counts, core selection and semantic console content after substituting only the stage root and measured durations. Retain every artifact and original stream. Recompute occupancy, barriers, timing and decision independently from stage files. Compare paired elapsed times and aggregate elapsed by family. Report change against each pilot total by replacing just synthetic stage costs, as an estimate.",
+    "rule": "Recommend width two only if every pass is complete, each parallel pass actually overlaps two stages, all controls and identities agree, every paired schedule duration is at least 20 percent shorter and every paired pass including checks is faster, for both families. Require estimated pilot end-to-end savings of at least 5 percent on each. Failure in either family withholds default change in both. Even a lead still requires a published successor and complete prospective controls before use.",
+    "controls": "Test bounded dispatch including exclusive stages and drain on error, invalid test summary, extra output, malformed environment, missing, duplicate or reordered cases, missing stages, overlapping barriers, excess concurrency, incorrect cleanup and clock, exact boundary decisions and both order directions. Verify all controls before the first timed stage.",
+    "stop": "Abort on drift, failed test, timeout, child or cleanup failure, lock conflict, wrong count, lost file or any comparison refusal. No launch from a partial resumption. Keep all attempts and mark subsequent passes withheld. No inference from unmatched passes.",
+    "budget": "One test owner at a time. Four isolated zero-world passes on each family, 404 stage jobs and 7700 test invocations at most plus scheduler fixtures. Existing 900 s per test job maximum. Stop admitting after 3600 s. At most two isolated synthetic stage jobs under the full operation mutex. One control and one timing reader, 300 s each. Zero worlds or integration steps.",
+    "limits": "This experiment schedules only the CPU unit portion. No inference about GPU jobs, simulation concurrency, trial quality, release, or end-to-end timings on a later campaign. Preserve all barriers and run every applicable physical safety gate anew.",
+    "cases": [
+      [
+        [
+          "sdk2-cpu-side-route-v1",
+          "353427e2a4582846edda7e17aa0ac0c2db342ce361c662de80b4e1a6a154f287"
+        ],
+        [
+          "sdk2-cpu-side-route-v1-verification-f82db3306060430d9c21728b0c7d2a6e",
+          "a25abb5475448174ef4403af4a0b7cbe831a011fc0fef476e4ff46d057afc8a1"
+        ]
+      ],
+      [
+        [
+          "sdk2-drive-axial-route-v1",
+          "5da5eaa3156a1121c1600704e966559d58d199cabe62c7425dfdd0d27c3f9bc8"
+        ],
+        [
+          "sdk2-drive-axial-route-v1-verification-80c499d50a2b4d9381de842f8f232a61",
+          "e9129299de8d706584c356a2dfe6dabdd05d8e8c4bf82cd31f219c0a35769f7a"
+        ]
+      ]
+    ],
+    "parents": [
+      [
+        "sdk2-cpu-side-route-v1",
+        "353427e2a4582846edda7e17aa0ac0c2db342ce361c662de80b4e1a6a154f287"
+      ],
+      [
+        "sdk2-cpu-side-route-v1-verification-f82db3306060430d9c21728b0c7d2a6e",
+        "a25abb5475448174ef4403af4a0b7cbe831a011fc0fef476e4ff46d057afc8a1"
+      ],
+      [
+        "sdk2-drive-axial-route-v1",
+        "5da5eaa3156a1121c1600704e966559d58d199cabe62c7425dfdd0d27c3f9bc8"
+      ],
+      [
+        "sdk2-drive-axial-route-v1-verification-80c499d50a2b4d9381de842f8f232a61",
+        "e9129299de8d706584c356a2dfe6dabdd05d8e8c4bf82cd31f219c0a35769f7a"
+      ],
+      [
+        "sdk2-cpu-stage-cost-v2-declaration-verification-a17cd476617345ec89d2cd3871398f5a",
+        "cb7dd7f0784c561e6b60c42f51c74a6a39ed23b53c2cad66d199682262d4cc14"
+      ],
+      [
+        "sdk2-cpu-stage-cost-controls-v2-verification-5fe12704c6dd46d48a8d20684075a2df",
+        "904a64b0da2d277bddcd446a974a59e2675bc2fe23c526aed8343a5611efb14b"
+      ],
+      [
+        "sdk2-cpu-stage-cost-read-v2-verification-7087bf00c77c4d7783caf051dc102063",
+        "f86e7ddb5f3d7f13f249bbfdca3263352e555fa9b85e9ec741b8ff87b970e941"
+      ],
+      [
+        "sdk2-cpu-stage-cost-verify-v2-verification-1c9627ea0e9f4147b8d02fe455b30739",
+        "7291922ff2f5bd45ae06fcf21a8c0228056ade11131be5e6500647bce48b3679"
+      ]
+    ],
+    "exclusive": [
+      "stage-lifecycle",
+      "lifecycle",
+      "containment",
+      "panel-containment",
+      "packed-readback",
+      "storage"
+    ],
+    "images": {
+      "exe": "21bb438c0d4a6f1f164b9a646f6ee000340185e5871180aec06db8d3f07c0082",
+      "SPORESPORE_LOCOMOTION_LIBRARY": "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99",
+      "QUADRUPED_TEST_CORE": "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99",
+      "PORTABLE_BATCH_BASELINE_CORE": "5fafe9a27578e4fbd642d7dd83599ff221853b095ab628e54a9c4f1e09d5f977"
+    },
+    "inputs": [
+      "creature_gate_schedule.py",
+      "run_creature_drive_delay.py",
+      "creature_drive_permit.py",
+      "run_residual_native.py",
+      "run_contact_sequence_native_v2.py",
+      "contained_stage_owner_v2.py",
+      "creature_cpu_trials.py",
+      "creature_cpu_side_v1.json",
+      "creature_axial_drive_v1.json",
+      "creature_axial_drive.py"
+    ],
+    "automatic_adoption": false,
+    "equivalence_authority": false,
+    "model_trained": false,
+    "earlier_attempts": [],
+    "sources": [
+      {
+        "path": "sdk/discovery/creature_gate_schedule.py",
+        "sha256": "52037480efd96927fb18d8f0e61b4653de26835a96c127351de2b017ebdc4140",
+        "byte_length": 7120
+      },
+      {
+        "path": "sdk/discovery/run_creature_drive_delay.py",
+        "sha256": "8c3543c5ff723be0cc6f64c0c08c34926b8cbd9b2701d21a786e77a3cc9d4366",
+        "byte_length": 13589
+      },
+      {
+        "path": "sdk/discovery/creature_drive_permit.py",
+        "sha256": "6368ba5a23861ee972c6baf594f371d100a49058f0292976dff0443712092e9e",
+        "byte_length": 25922
+      },
+      {
+        "path": "sdk/discovery/run_residual_native.py",
+        "sha256": "dff4a72b0a7702d250f600dbd17419edf1c48673a5be6eba6ac66c523415c288",
+        "byte_length": 10059
+      },
+      {
+        "path": "sdk/discovery/run_contact_sequence_native_v2.py",
+        "sha256": "d7ea038ebf5031cfbe107b78d856f9ff8903dde73be2c074f23625c0e1cd0ad6",
+        "byte_length": 12151
+      },
+      {
+        "path": "sdk/discovery/contained_stage_owner_v2.py",
+        "sha256": "3b5081db40a1f2187470eaa9893b153824e9dc41fc8a1189bb88ff815f773590",
+        "byte_length": 5013
+      },
+      {
+        "path": "sdk/discovery/creature_cpu_trials.py",
+        "sha256": "886015060e527823b5279512f0069f2b099cecdb2fd36f0a0577eaefbe3aa585",
+        "byte_length": 19933
+      },
+      {
+        "path": "sdk/discovery/creature_cpu_side_v1.json",
+        "sha256": "3f54a126660feb6448efd6fd2147d7e6256607aa6c810d0e14f3c3cc886b8645",
+        "byte_length": 448801
+      },
+      {
+        "path": "sdk/discovery/creature_axial_drive_v1.json",
+        "sha256": "fbf7b05d2c4a6a397c637ec1f389ef1766b3a2095f9238e1f5e33f3def120f4e",
+        "byte_length": 470277
+      },
+      {
+        "path": "sdk/discovery/creature_axial_drive.py",
+        "sha256": "24b24dbf040cba669c48b8ed0725c306a737448380fdece01d86cbabd2b5f310",
+        "byte_length": 5312
+      },
+      {
+        "path": "sdk/discovery/test_actuation_measurement.py",
+        "sha256": "87bd53a3862649a526e66e4d44a1ddcc082bab69fd13eae7d343fb6cc5a1dfaf",
+        "byte_length": 4066
+      },
+      {
+        "path": "sdk/discovery/test_gpu_quadruped_probe.py",
+        "sha256": "6b407e3ad9b786120c9e119d0ff3e49b23dba4e0f29a4cac9e2d7127e2178a5c",
+        "byte_length": 9092
+      },
+      {
+        "path": "sdk/discovery/test_portable_search.py",
+        "sha256": "f8a8bd4ca897f4bb6e569f2100433328a38f0a3da4ccd847dd202f61af5411fa",
+        "byte_length": 15743
+      },
+      {
+        "path": "sdk/discovery/test_portable_batch.py",
+        "sha256": "ff633c01106ad6c33850deac83fb071fb1fbe7fe18f40fa5077cb1cf56584fe2",
+        "byte_length": 10564
+      },
+      {
+        "path": "sdk/discovery/test_gpu_batch_execution.py",
+        "sha256": "d227fc8ec229cf05cc8758fa74fa14bfa997a9b12be657d22f458c130b7760a9",
+        "byte_length": 12766
+      },
+      {
+        "path": "sdk/discovery/test_gpu_repertoire_v2.py",
+        "sha256": "831e268e5d375e5d2b35222b0453e3b9d4ef0c10f1e7325a623424e0b0a1fe97",
+        "byte_length": 11567
+      },
+      {
+        "path": "sdk/discovery/test_freeze_retrieval_corpus_v2.py",
+        "sha256": "69dbf545c2ad27724066c5c0b9b5c36ada53d1df686e07616523cb79d96ca007",
+        "byte_length": 3158
+      },
+      {
+        "path": "sdk/discovery/test_flat_retrieval.py",
+        "sha256": "e06bee4b5e797de9063ad8237f38903892d21ca8b3a27c9437334b66d5576f8b",
+        "byte_length": 14052
+      },
+      {
+        "path": "sdk/discovery/test_motor_effectiveness_task.py",
+        "sha256": "3ab5f08661f5e6a7a7ac02e0c706b0bfd380eaa8eff3c57ae8ed24029feb2998",
+        "byte_length": 10170
+      },
+      {
+        "path": "sdk/discovery/test_gpu_motor_effectiveness.py",
+        "sha256": "f570f86acb31fa190446f8b630e6eed24d47e85eab6ff3e1364e7470a33c29dd",
+        "byte_length": 11443
+      },
+      {
+        "path": "sdk/discovery/test_motor_batch_diagnostic.py",
+        "sha256": "7d6b49dd84263c4cfa8384c7ac57ec2ae4fa0c5c5bdbf7356fef0b7a03f44221",
+        "byte_length": 8232
+      },
+      {
+        "path": "sdk/discovery/test_cpu_motor_challenge.py",
+        "sha256": "4fc51bd5128c659a806bb9ad937238c06264ef4322b93aacf7f55df293312a0b",
+        "byte_length": 9274
+      },
+      {
+        "path": "sdk/adaptation_provider/test_conformance.py",
+        "sha256": "fcbaafe1bfcee46bc2eaec36a4a1e2b41b6045015b97714b9026370fe309930c",
+        "byte_length": 1226
+      },
+      {
+        "path": "sdk/explorer/test_showcase.py",
+        "sha256": "395a5dd729c2cde93ea22fc3662dca86ec8ef9ca6ae2019a6ece578cab1b013a",
+        "byte_length": 6255
+      },
+      {
+        "path": "sdk/discovery/test_contained_stage_owner_v2.py",
+        "sha256": "4e2d55e85f9414610b48931b4e5fdb60bda2f3a588ec820476fba69e5c1e9d41",
+        "byte_length": 10528
+      },
+      {
+        "path": "sdk/discovery/test_creature_batch.py",
+        "sha256": "68c1d464e8781667f601c1139ff4ab4ca5ece63665c6af7ba69fbb081b98d8f4",
+        "byte_length": 13772
+      },
+      {
+        "path": "sdk/discovery/test_creature_native.py",
+        "sha256": "1e068ce75fdab1e7e55aa11f43d804bc984cde83fd93df6f8832049b7be287a4",
+        "byte_length": 23988
+      },
+      {
+        "path": "sdk/discovery/test_creature_righting.py",
+        "sha256": "4bbcf2353445a52a52567535e8c20c340df7db7df4b1897eef6b6ddb7d18542a",
+        "byte_length": 27783
+      },
+      {
+        "path": "sdk/discovery/test_creature_righting_sequence.py",
+        "sha256": "3efddb659db8e6693801bc26671ff939d8e7d51a314987f9b15c79b6e6317dba",
+        "byte_length": 14946
+      },
+      {
+        "path": "sdk/discovery/test_creature_trajectory_search.py",
+        "sha256": "6d8118ed3c8b82686b1b1c738f8197d59430317a75b4a0b0792aa7cba13fa03e",
+        "byte_length": 9543
+      },
+      {
+        "path": "sdk/discovery/test_creature_contact_reactions.py",
+        "sha256": "a1884bc54b4f60643050290dd5bb6fe4081b0804412d2e580f1dabbe332150b2",
+        "byte_length": 11139
+      },
+      {
+        "path": "sdk/discovery/test_coupled_contact_response.py",
+        "sha256": "aab0c41fd0ee7aa834b23a97413b866c597ab4d184bf541978044db93a514314",
+        "byte_length": 8438
+      },
+      {
+        "path": "sdk/discovery/test_actuation_recovery_mechanics.py",
+        "sha256": "03080471ae7f82a43f944cb9711dcc5c22c93f7b425692607a8b7e21b647909b",
+        "byte_length": 14479
+      },
+      {
+        "path": "sdk/discovery/test_check_coupled_contact_response.py",
+        "sha256": "a5e8fe5770c7c5d445e22723347a7a67103f8328906c5c585e2e8f1b66bd71d2",
+        "byte_length": 3935
+      },
+      {
+        "path": "sdk/discovery/test_coupled_actuator_response.py",
+        "sha256": "bac79e80108fb507e0049b010f3485a71b44d08f02f23fbe643904fd23d60af7",
+        "byte_length": 10936
+      },
+      {
+        "path": "sdk/discovery/test_creature_response_actuator.py",
+        "sha256": "6f310d9f7eb838fac6feed81347a4ac75cbd530d05b0326c2611e95a7e2b4bf9",
+        "byte_length": 6344
+      },
+      {
+        "path": "sdk/discovery/test_creature_response_search.py",
+        "sha256": "421b5a230b963057efa3f062d94b3fd43b079dae230ec7ba4ea8c034ae95e5c8",
+        "byte_length": 17014
+      },
+      {
+        "path": "sdk/discovery/test_creature_joint_braking.py",
+        "sha256": "0fde4e09888a0f02d46cf3c03d125d3c3c533a77e6489e14df18f89c5905a12b",
+        "byte_length": 12470
+      },
+      {
+        "path": "sdk/discovery/test_creature_response_constraints.py",
+        "sha256": "a4f989e74e290455a717eb29d5f7ea236e22a000f43295c756033138064c478b",
+        "byte_length": 16470
+      },
+      {
+        "path": "sdk/discovery/test_creature_restoring_search.py",
+        "sha256": "110694ee1345576ae7840e6bf413f8be0415a6b8062f0942b6014b7f9e243927",
+        "byte_length": 21997
+      },
+      {
+        "path": "sdk/discovery/test_creature_restoring_selector.py",
+        "sha256": "166faa8011512dcf86fa0a7640708455fdab9309d564dde76be7765e9347f6a8",
+        "byte_length": 11829
+      },
+      {
+        "path": "sdk/discovery/test_creature_control_points.py",
+        "sha256": "4cd12ace8a4da10a920d5e33a684ce59d6a3a9ec0b14fa755e98b4b883708660",
+        "byte_length": 9641
+      },
+      {
+        "path": "sdk/discovery/test_creature_point_history.py",
+        "sha256": "8efa950e9583d175c9682ba3c6d5f3b69cfd463868d9f40f0412e9f8c86b0480",
+        "byte_length": 15469
+      },
+      {
+        "path": "sdk/discovery/test_creature_archive_location.py",
+        "sha256": "dca0c2e33f3a73b8eac4ac54c0c23101fc60c3a88cfdb82e163a941ac60012c5",
+        "byte_length": 2135
+      },
+      {
+        "path": "sdk/discovery/test_creature_drive_delay.py",
+        "sha256": "798be900b26c4be402eb25e59c7cf277b86fa0492687aa2f9be97faef024870f",
+        "byte_length": 14227
+      },
+      {
+        "path": "sdk/discovery/test_creature_drive_support.py",
+        "sha256": "5fe7e2f3957d00d98e62305dcc8b22fbcb18378abb89057a595c29d31d7db497",
+        "byte_length": 18464
+      },
+      {
+        "path": "sdk/discovery/test_creature_drive_release.py",
+        "sha256": "ea47e5104e36bacf4ad4178c1245fd51efa579cc3b60a38d53a09d8b09c009a8",
+        "byte_length": 17393
+      },
+      {
+        "path": "sdk/discovery/test_creature_drive_stagger.py",
+        "sha256": "d012d635a2418f8fe0dfaf3fc6eb19f0dff886425884d0d6e420952072971706",
+        "byte_length": 22733
+      },
+      {
+        "path": "sdk/discovery/test_creature_drive_easing.py",
+        "sha256": "3b91c7c90d23bf2622e6d4a5f6487097134e598eaf18555d02ac74c2250377fe",
+        "byte_length": 19597
+      },
+      {
+        "path": "sdk/discovery/test_contact_sequence_containment_v2.py",
+        "sha256": "fafcccd3dae26b6e8f71a853fb7c7db9c1d61672b1492b78540bd1f3cf3c8b09",
+        "byte_length": 692
+      },
+      {
+        "path": "sdk/discovery/test_creature_readback.py",
+        "sha256": "bfd21162c8f56adfa176efd48fae858f841701d6764bf4921ce4ad149b333e87",
+        "byte_length": 11021
+      },
+      {
+        "path": "sdk/discovery/test_creature_comparison.py",
+        "sha256": "2b3603946ad1170b9fd849e46eb33e708ea3a1970512783bdf4a055d99bae7fa",
+        "byte_length": 7034
+      },
+      {
+        "path": "sdk/discovery/test_creature_stand.py",
+        "sha256": "0e8037b99cc022458131528be2dd9a4602ca685c46efc47f6ef20104c8eb5c3c",
+        "byte_length": 3265
+      },
+      {
+        "path": "sdk/discovery/test_creature_spread.py",
+        "sha256": "6660a2f431e7f7f149529847b9d0bf8cc61b91bc1f08781d7dd3ed3635598393",
+        "byte_length": 7366
+      },
+      {
+        "path": "sdk/discovery/test_creature_gate_schedule.py",
+        "sha256": "d6e6440b44c8f779bcef7da6abe09ff260f9635c330003e38d9d9c0bdfa155b9",
+        "byte_length": 5381
+      },
+      {
+        "path": "sdk/discovery/test_creature_post_worker.py",
+        "sha256": "e2035e314c5eb91d77b9ea9987c3e4a72e5852844318777eb6ad20bdb1562a7f",
+        "byte_length": 6492
+      },
+      {
+        "path": "sdk/discovery/test_creature_distal_loading.py",
+        "sha256": "8a4ee2ae4292edd802da777d2b49bf86cf332cd6b5a46727e0679e0958b6f4a9",
+        "byte_length": 6755
+      },
+      {
+        "path": "sdk/discovery/test_creature_capture_projection.py",
+        "sha256": "84c2be5dd772eb4b36c9b6886011e2d4b1b20835de42803101554457963d7d9f",
+        "byte_length": 4961
+      },
+      {
+        "path": "sdk/discovery/test_creature_loaded_repeat.py",
+        "sha256": "23f1ad200f2910c8261708cbc8e3f92ad8f484b1a4a86fed9d358f8bbc30473c",
+        "byte_length": 14658
+      },
+      {
+        "path": "sdk/discovery/test_creature_loaded_hold.py",
+        "sha256": "ef36d8d3f5acdca3c45e88a20b943c840ba5f352106cd9276e8a937f3094ecda",
+        "byte_length": 9756
+      },
+      {
+        "path": "sdk/discovery/test_creature_loaded_reach.py",
+        "sha256": "6cfd9be1272aed771d9079bb4a2907384ed98cc6eb0156ee181d1f6902f6cb89",
+        "byte_length": 14490
+      },
+      {
+        "path": "sdk/discovery/test_creature_prepared_turn.py",
+        "sha256": "0b89dd81166d2d23d41a514db452c6d951dc5432aff09cbaff515e4927310c22",
+        "byte_length": 20322
+      },
+      {
+        "path": "sdk/discovery/test_creature_cpu_trials.py",
+        "sha256": "fc92a79e85f76727b46eba8e5247a1fdb3e46f9d5d2f19e06e3887cc4f4cab9d",
+        "byte_length": 21619
+      },
+      {
+        "path": "sdk/discovery/test_creature_cpu_side.py",
+        "sha256": "f42e4c9e1abf2528b5350556c2bb9356c706562a610868c5756a656da0f3cc95",
+        "byte_length": 13823
+      },
+      {
+        "path": "sdk/discovery/test_creature_replay_roles.py",
+        "sha256": "df080325ffca1bd4658312d8c798698638c0b2b9a133ae1b8f881dd2647720c3",
+        "byte_length": 8567
+      },
+      {
+        "path": "sdk/discovery/test_creature_cpu_prepared_release.py",
+        "sha256": "7bf33f7337fa7dff51f533205698cfd111f91c6fd646a9c0b9471f9d45c3ba2c",
+        "byte_length": 9888
+      },
+      {
+        "path": "sdk/discovery/test_creature_cpu_fold.py",
+        "sha256": "b4e004fe9f0c71783ca7a7fc5ada82f160e7089a6764393c72ace4be7f6a30ea",
+        "byte_length": 12023
+      },
+      {
+        "path": "sdk/discovery/test_creature_inverted_gather.py",
+        "sha256": "758a222be16f2a0f7ff1b7e8a4e51077836549aaad07d3e526bd5b3c548b4bb6",
+        "byte_length": 14226
+      },
+      {
+        "path": "sdk/discovery/test_creature_compressed_gather.py",
+        "sha256": "b32c495f42288208e1dd9fb8b667c40fc172f865558cb7b7c55c818e71442d8d",
+        "byte_length": 11885
+      },
+      {
+        "path": "sdk/discovery/test_creature_rocking_drive.py",
+        "sha256": "0aaa305d7f687b8d483c6b65858665a786fdbd41a8e348e743584e96132076e0",
+        "byte_length": 12364
+      },
+      {
+        "path": "sdk/discovery/test_creature_axial_drive.py",
+        "sha256": "ed57472581d8b3aa0a34fcd8799491c910f1129ea0cc2e179537dc4228e91ade",
+        "byte_length": 14361
+      }
+    ],
+    "modules_bytes": [
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/numpy/__init__.py",
+        "sha256": "65d5e777b6d662ba19cb80800bef3eb999eda7aee51eea62c308feabf679dba4",
+        "byte_length": 27550
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/numpy/_core/_multiarray_umath.cp311-win_amd64.pyd",
+        "sha256": "4fb4c5d62a6bd766eea716350eaf5396580e33cf7dc159e305488d1b7d72dad2",
+        "byte_length": 3703296
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/__init__.py",
+        "sha256": "131342cd035fa2022b8ea46e1380aaa80641ee1d983d65c427a694517c3c6790",
+        "byte_length": 8067
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/_functions.cp311-win_amd64.pyd",
+        "sha256": "558529970ab8da0f96a85e80f7c396331ed80f04ed9592e77431202ab621d3a2",
+        "byte_length": 1129472
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/_specs.cp311-win_amd64.pyd",
+        "sha256": "75eced76d82f0f76c958c8208630b10d4a8ce9245bc66cffdcaed0b2930cf971",
+        "byte_length": 5107712
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/_structs.cp311-win_amd64.pyd",
+        "sha256": "bb5cf4133c28c887c587d53ac2a627251a22beab818a4e849784d221eee6da72",
+        "byte_length": 5912576
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/mujoco.dll",
+        "sha256": "5144ebd4c805290c8be5a25702ab83ebc137bea67cf4a767164b38fc8c69b2dc",
+        "byte_length": 5256704
+      }
+    ],
+    "programs": {
+      "owner": "dc73a112cb2ed68a3bed5b1197b92ee20ffb22b53562c53941b64e71669e4839",
+      "visitor": "f98cb0ebc90f94e34010d01ad1b8b486772380bba8fa882638e64084f4b1fdab",
+      "reconstructor": "5aed81c1c278fb4ccf03299029fb4677366ded40d6bc98a781961a69f1f45a13"
+    },
+    "world_build_count": 0,
+    "solver_steps": 0,
+    "training_data_authority": false,
+    "physical_acceptance_authority": false,
+    "release_authority": false,
+    "challenge_execution_authority": false,
+    "source": "33f7e8b9ec392b084c82d659d38289958882a034",
+    "component": "dadffb1a6e89de2b89efb1ca827f4614ac1da3304cc612293fe087a1b47fe9ef"
+  },
+  "retained": [
+    {
+      "archive_relative_path": "sdk2-cpu-stage-width-v1-declaration-verification-2080e56544114f68866b260b8f6db824",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "ab1217c8a6d4aa3b51b0174d7c6a47f62562f4ff772633d1a6e44316cc3eb336",
+        "byte_length": 2090
+      },
+      "input_count": 8,
+      "retained_files": 4,
+      "retained_bytes": 46941,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 1.3554890000086743,
+      "invocation": {
+        "byte_length": 25289,
+        "path": "invocation.json",
+        "sha256": "677b2452324f4bcfe46b9858f356614968f2416cca2f3d80bf5f90d221839441"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "byte_length": 19562,
+        "path": "stdout.log",
+        "sha256": "b42294525bfd46ac44bcdad62410193837ee3925534ec9767c94318ac5961c15"
+      },
+      "source_commit": "33f7e8b9ec392b084c82d659d38289958882a034"
+    },
+    {
+      "archive_relative_path": "sdk2-width1-controls-verification-d63047ab648d402493f882455f2110e7",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "ca804d99fec659abc144c76b903201573f3c78c9ba4898c6dce1b92a53036730",
+        "byte_length": 2402
+      },
+      "input_count": 9,
+      "retained_files": 5,
+      "retained_bytes": 42023,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 2.489391799987061,
+      "invocation": {
+        "byte_length": 36901,
+        "path": "invocation.json",
+        "sha256": "70a20a7e4d6a769f1a4c2cc516c7e8c7affbef85a278fb8661be027d876236b8"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "byte_length": 2717,
+        "path": "stdout.log",
+        "sha256": "144f080647631ab83562ac4d9ec18992022a9a0d7fcfcd6075fbd1daf11f47ca"
+      },
+      "file_inventory": {
+        "byte_length": 3,
+        "path": "files.json",
+        "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      },
+      "source_commit": "33f7e8b9ec392b084c82d659d38289958882a034"
+    },
+    {
+      "archive_relative_path": "sdk2-gate-width-v1-control-recomputed-verification-6341709b1ff1461ead375b3e380b935e",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "6ede9ec5a21f4c37dbf5a431d745a117127b1bf0276add17e93939a60e5b7366",
+        "byte_length": 2379
+      },
+      "input_count": 10,
+      "retained_files": 4,
+      "retained_bytes": 14897,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 0.49227970000356436,
+      "invocation": {
+        "byte_length": 11955,
+        "path": "invocation.json",
+        "sha256": "4cf97f180f87b1ff4022156e35205aa9841f31bff8903a1b7200505ad6dc355a"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "byte_length": 563,
+        "path": "stdout.log",
+        "sha256": "153137dd7fac79e06f3c70a6bc96bc0a3d5468f7d4f0c7578b5ecfacbf8e6ffb"
+      },
+      "source_commit": "33f7e8b9ec392b084c82d659d38289958882a034"
+    },
+    {
+      "archive_relative_path": "sdk2-width1-runs-verification-a156613cb3f6463295520bf067fa43b0",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "1155549608684fe34764ab733f3de246dbed6ca1b55a2a2fa047dea1c5727da4",
+        "byte_length": 2704
+      },
+      "input_count": 11,
+      "retained_files": 25089,
+      "retained_bytes": 2583425084,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 2392.3285951,
+      "invocation": {
+        "byte_length": 37199,
+        "path": "invocation.json",
+        "sha256": "2465979efacf01952c63f700277b2398994a24b73e76ee6728e2d425dc0a1a6e"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "byte_length": 2424,
+        "path": "stdout.log",
+        "sha256": "a119a7a104a899138acb569e47550d6dd64bd50f0f0c35d4e175dd3801a966be"
+      },
+      "file_inventory": {
+        "byte_length": 6384155,
+        "path": "files.json",
+        "sha256": "c0729c6a220e511ae7244c26afb965051a53cd62889863159ff448ef2d3612bf"
+      },
+      "source_commit": "33f7e8b9ec392b084c82d659d38289958882a034"
+    },
+    {
+      "archive_relative_path": "sdk2-gate-width-v1-recomputed-verification-30764ea4ebb2475ebec2bbe84d7434ac",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "9e742d08f32d217ac32f80677e094942f08ae601a8649a60d5abf2dcd6583628",
+        "byte_length": 2676
+      },
+      "input_count": 12,
+      "retained_files": 4,
+      "retained_bytes": 18147,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 19.192123100016033,
+      "invocation": {
+        "byte_length": 12547,
+        "path": "invocation.json",
+        "sha256": "79d77b5a3b9ecbc77604c798e464531473b9d8bdb3b7b683e735bd308f03e5c8"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "byte_length": 2924,
+        "path": "stdout.log",
+        "sha256": "967b753fb18d965e6fb5e352304036d59589a305f5bc03036b01de26519e3ce2"
+      },
+      "source_commit": "33f7e8b9ec392b084c82d659d38289958882a034"
+    }
+  ],
+  "summary": {
+    "tests": 7700,
+    "stages": 404,
+    "files": 25084,
+    "decision": {
+      "families": [
+        {
+          "pairs": [
+            {
+              "delta": 110150982800,
+              "owner_delta": 110188374500,
+              "supports": true
+            },
+            {
+              "delta": 114150906600,
+              "owner_delta": 114224998100,
+              "supports": true
+            }
+          ],
+          "serial": 501034223300,
+          "paired": 276732333900,
+          "estimated_pilot_fraction": 0.3863940163795625,
+          "lead": true
+        },
+        {
+          "pairs": [
+            {
+              "delta": 41443430300,
+              "owner_delta": 41386409900,
+              "supports": false
+            },
+            {
+              "delta": 122182804300,
+              "owner_delta": 123602990000,
+              "supports": true
+            }
+          ],
+          "serial": 593782711000,
+          "paired": 430156476400,
+          "estimated_pilot_fraction": 0.08052527193896818,
+          "lead": false
+        }
+      ],
+      "lead": false
+    }
+  },
+  "independent_reader": 4
+}
