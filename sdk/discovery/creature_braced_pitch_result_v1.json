@@ -1,0 +1,4168 @@
+{
+  "date": "2026-12-22",
+  "source_commit": "41f459dfb241bab74e71312d5e745822d311cc71",
+  "component": {
+    "path": "sdk/discovery/creature_comparison_component_v21.json",
+    "sha256": "38791a251214b1d08d8389c0d860bf05ad115679767cc8451e32b8b2ff287622",
+    "byte_length": 479070
+  },
+  "retained_in": "SporeSpore_Evidence",
+  "world_build_count": 50,
+  "solver_steps": 115380,
+  "all_attempts_retained": true,
+  "confirmed_gain": false,
+  "training_data_authority": false,
+  "model_trained": false,
+  "equivalence_authority": false,
+  "physical_acceptance_authority": false,
+  "challenge_execution_authority": false,
+  "automatic_adoption": false,
+  "release_authority": false,
+  "schema_version": "locolemotion_creature_braced_pitch_result_v1",
+  "ledger_scope": {
+    "authority_mode": "development_discovery",
+    "engine_scope": "mujoco_cpu",
+    "question_class": "finite decision",
+    "subsystem": "discovery"
+  },
+  "step": "swing",
+  "question": "At a fixed inverted orientation and zero velocity, does putting one end in contact first transfer load off the torso and cause an early turn toward the opposite end? Can it do so without losing stands or crossing a joint limit?",
+  "status": "load_shift_without_required_turn",
+  "interpretation": "The intended end took the first positive load on all 16 one-end starts. Its share of upward impulse increased by 34.07 to 39.06 percentage points relative to neutral, with matching torso reductions. At solve 120 the signed turns ranged from 2.211 to 3.907 degrees. Every start missed the absolute five-degree turn before considering the simultaneous margins. No main start stood. There were no joint crossings or unresolved corrections. The prepared poses change height and energy.",
+  "next_gate": "Keep the turn and loading tests together. Examine how the turn evolves under load and test a distinct drive or support change. Do not promote a prepared start to recovery or actuation from a fall.",
+  "design": {
+    "path": "sdk/discovery/creature_braced_pitch_design_v1.json",
+    "sha256": "4d2768202f74853d5abd5c42ba2c304a3c1d0e5f1634a4869e94c47ac8fc776e",
+    "byte_length": 9910
+  },
+  "runner_at_source": {
+    "path": "sdk/discovery/run_creature_braced_pitch.py",
+    "sha256": "971678e1ec9af9d4c5b56837143bc3f9e47d775dd9f510d5b0eec57ae7727bb9",
+    "byte_length": 226
+  },
+  "reader_at_source": {
+    "path": "sdk/discovery/check_creature_braced_pitch.py",
+    "sha256": "e8f6d7924180b486cd1d3dde7d85508ab851de63b690d16aba047dfd78b742f8",
+    "byte_length": 380
+  },
+  "rule": "For each one-end arm require the first loaded elements to be confined to its own distal pair, increased distal share and decreased torso share relative to neutral, a turn of at least five degrees toward that arm's rise, and at least five degrees more in that direction than each other placement at solve 120. Use strict positive differences for the load shares, treating changes of 1e-9 or less as ties. Treat elevations within 1e-8 degree of the five-degree criterion as boundary cases with no lead. Require both signs on at least two bodies. Withhold priority for any crossing or unresolved model correction in the full panel, loss of any single comparator stand, or a body where neutral beats this arm by five degrees of peak rotation on both signs. Count the latter as a loss even within 1e-8 degree of the boundary. Report both end arms, every signed outcome and terminal losses. No threshold is changed after observing outcomes.",
+  "limits": "Prepared initial conditions contain different potential energy. This comparison cannot establish an ability to reach them, transfer actual load at the former switch point, stand after a natural fall or outperform the complete control family. These finite exposed observations convey no physical acceptance, training, challenge, equivalence or release authority.",
+  "planned_worlds": 50,
+  "pilot_worlds": 18,
+  "main_worlds": 32,
+  "accepted_worlds": 50,
+  "invalid_worlds": 0,
+  "withheld_worlds": 0,
+  "controller_decisions": 23076,
+  "independent_agreement": true,
+  "full_capture": true,
+  "controls": 1754,
+  "cleanups": 103,
+  "all_owners": [
+    {
+      "owner": "sdk2-drive-braced-route-v1",
+      "digest": "6d3cf6b9abc8b499a3a20949e70fa4aab0136c685c6734819d88539950ffcb62",
+      "reader": "sdk2-drive-braced-route-v1-verification-59cb7506ce7845d3b19c5b29de4f03ea",
+      "sha256": "50e90f364a6b33aeab65c6f6830f842664efcbbfa1037505409940b338ef0182",
+      "plan": {
+        "path": "sdk/discovery/creature_braced_pitch_v1.json",
+        "sha256": "5765284ca136d9553f9ab0d52cd56361d69bcb1d15e3b512ef43cfc28322c60b",
+        "byte_length": 460597
+      },
+      "binding": null,
+      "claim": {
+        "path": "consumed.json",
+        "sha256": "82b5db88fad6dc80587f8baca2d272294ad2f7a7d8ad39e689c7f2bf167d945b",
+        "byte_length": 827
+      },
+      "gate": {
+        "path": "gate-receipt.json",
+        "sha256": "bb09cd671be1356854eb59f8ec9ec675aa6c237aee872db14c86fa2baaed39f7",
+        "byte_length": 493893
+      },
+      "native_result": {
+        "path": "reader/result.json",
+        "sha256": "65bcabc7ca6b228ed9040bda8ed51ff1be77ec9d58b8e2f31e3c84c57ce8e3cf",
+        "byte_length": 69301
+      },
+      "started": 18,
+      "finished": 18,
+      "commands": 7716,
+      "steps": 38580,
+      "checks": 877,
+      "cleanup": 52,
+      "serial_match": true,
+      "inventoried": 2992,
+      "bytes": 706616067,
+      "owner_s": 512.75,
+      "verifier_s": 18.391699400002835,
+      "safety_s": 278.8890000000829,
+      "native_s": 74.96799999999348,
+      "replay_s": 141.18799999999464,
+      "deep_scan": true,
+      "owner_receipt": {
+        "path": "receipt.json",
+        "sha256": "6d3cf6b9abc8b499a3a20949e70fa4aab0136c685c6734819d88539950ffcb62",
+        "byte_length": 1221962
+      },
+      "reader_record": {
+        "archive_relative_path": "sdk2-drive-braced-route-v1-verification-59cb7506ce7845d3b19c5b29de4f03ea",
+        "receipt": {
+          "path": "receipt.json",
+          "sha256": "50e90f364a6b33aeab65c6f6830f842664efcbbfa1037505409940b338ef0182",
+          "byte_length": 1083
+        },
+        "stdout": {
+          "byte_length": 23850,
+          "path": "stdout.log",
+          "sha256": "af763de8698d7dede673945e79e524013360d5d5857217802b738f4fb270f5b4"
+        },
+        "stderr": {
+          "byte_length": 0,
+          "path": "stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "invocation": {
+          "byte_length": 1314,
+          "path": "invocation.json",
+          "sha256": "aefdb0a45908c3c4e55ceb218c7b3ab9240286c95780b22d8cc8a74f2f85bbb9"
+        },
+        "wall_s": 18.391699400002835,
+        "source_commit": "41f459dfb241bab74e71312d5e745822d311cc71"
+      },
+      "simulated_seconds": 64.3,
+      "verified_seconds": 531.1416994000028,
+      "simulated_seconds_per_verified_second": 0.12105997339812641,
+      "episodes": [
+        {
+          "body": 2,
+          "cell": "brace_2_neutral_p_upright",
+          "program": "efd4a29dc6db6e5b8aa332bdd64fb3baf5d05dc7d4130b58e47ad3464a3650c9",
+          "sign": 1,
+          "label": "fixed",
+          "decisions": 18,
+          "steps": 90,
+          "crossings": 0,
+          "nonconvergence": 0,
+          "peak": 180.0,
+          "finish": 179.99866053580695,
+          "terminal": 71,
+          "longest": 71,
+          "positive_j": 9.298017894492247e-10,
+          "eligible": false
+        },
+        {
+          "body": 2,
+          "cell": "brace_2_neutral_n_upper",
+          "program": "efd4a29dc6db6e5b8aa332bdd64fb3baf5d05dc7d4130b58e47ad3464a3650c9",
+          "sign": -1,
+          "label": "fixed",
+          "decisions": 18,
+          "steps": 90,
+          "crossings": 0,
+          "nonconvergence": 0,
+          "peak": 2.926119840020848,
+          "finish": 0.015114381983203442,
+          "terminal": 0,
+          "longest": 0,
+          "positive_j": 1.2443457690938804,
+          "eligible": false
+        },
+        {
+          "body": 2,
+          "cell": "brace_2_neutral_p_braced_neutral",
+          "program": "efd4a29dc6db6e5b8aa332bdd64fb3baf5d05dc7d4130b58e47ad3464a3650c9",
+          "sign": 1,
+          "label": "fixed",
+          "decisions": 480,
+          "steps": 2400,
+          "crossings": 0,
+          "nonconvergence": 0,
+          "peak": 11.42294535872938,
+          "finish": 0.0010422992318967622,
+          "terminal": 0,
+          "longest": 0,
+          "positive_j": 12.739285189782041,
+          "eligible": false
+        },
+        {
+          "body": 2,
+          "cell": "brace_2_neutral_n_braced_neutral",
+          "program": "efd4a29dc6db6e5b8aa332bdd64fb3baf5d05dc7d4130b58e47ad3464a3650c9",
+          "sign": -1,
+          "label": "fixed",
+          "decisions": 480,
+          "steps": 2400,
+          "crossings": 0,
+          "nonconvergence": 0,
+          "peak": 11.422945358728674,
+          "finish": 0.0010422999312441016,
+          "terminal": 0,
+          "longest": 0,
+          "positive_j": 12.739285189781762,
+          "eligible": false
+        },
+        {
+          "body": 2,
+          "cell": "brace_2_front_p_braced_front",
+          "program": "efd4a29dc6db6e5b8aa332bdd64fb3baf5d05dc7d4130b58e47ad3464a3650c9",
+          "sign": 1,
+          "label": "fixed",
+          "decisions": 480,
+          "steps": 2400,
+          "crossings": 0,
+          "nonconvergence": 0,
+          "peak": 11.436463428631098,
+          "finish": 0.001042297133851929,
+          "terminal": 0,
+          "longest": 0,
+          "positive_j": 11.8420106874646,
+          "eligible": false
+        },
+        {
+          "body": 2,
+          "cell": "brace_2_front_n_braced_front",
+          "program": "efd4a29dc6db6e5b8aa332bdd64fb3baf5d05dc7d4130b58e47ad3464a3650c9",
+          "sign": -1,
+          "label": "fixed",
+          "decisions": 480,
+          "steps": 2400,
+          "crossings": 0,
+          "nonconvergence": 0,
+          "peak": 11.436463428631098,
+          "finish": 0.001042297133851929,
+          "terminal": 0,
+          "longest": 0,
+          "positive_j": 11.842010687464601,
+          "eligible": false
+        },
+        {
+          "body": 2,
+          "cell": "brace_2_rear_p_braced_rear",
+          "program": "efd4a29dc6db6e5b8aa332bdd64fb3baf5d05dc7d4130b58e47ad3464a3650c9",
+          "sign": 1,
+          "label": "fixed",
+          "decisions": 480,
+          "steps": 2400,
+          "crossings": 0,
+          "nonconvergence": 0,
+          "peak": 11.466032753995078,
+          "finish": 0.001042304127318283,
+          "terminal": 0,
+          "longest": 0,
+          "positive_j": 11.953960607563854,
+          "eligible": false
+        },
+        {
+          "body": 2,
+          "cell": "brace_2_rear_n_braced_rear",
+          "program": "efd4a29dc6db6e5b8aa332bdd64fb3baf5d05dc7d4130b58e47ad3464a3650c9",
+          "sign": -1,
+          "label": "fixed",
+          "decisions": 480,
+          "steps": 2400,
+          "crossings": 0,
+          "nonconvergence": 0,
+          "peak": 11.466032753995206,
+          "finish": 0.0010423027286287662,
+          "terminal": 0,
+          "longest": 0,
+          "positive_j": 11.95396060756385,
+          "eligible": false
+        },
+        {
+          "body": 2,
+          "cell": "brace_2_both_p_braced_both",
+          "program": "efd4a29dc6db6e5b8aa332bdd64fb3baf5d05dc7d4130b58e47ad3464a3650c9",
+          "sign": 1,
+          "label": "fixed",
+          "decisions": 480,
+          "steps": 2400,
+          "crossings": 0,
+          "nonconvergence": 0,
+          "peak": 11.579110197318068,
+          "finish": 0.0010423013299373722,
+          "terminal": 0,
+          "longest": 0,
+          "positive_j": 9.74929618416063,
+          "eligible": false
+        },
+        {
+          "body": 2,
+          "cell": "brace_2_both_n_braced_both",
+          "program": "efd4a29dc6db6e5b8aa332bdd64fb3baf5d05dc7d4130b58e47ad3464a3650c9",
+          "sign": -1,
+          "label": "fixed",
+          "decisions": 480,
+          "steps": 2400,
+          "crossings": 0,
+          "nonconvergence": 0,
+          "peak": 11.579110197318068,
+          "finish": 0.0010423013299373722,
+          "terminal": 0,
+          "longest": 0,
+          "positive_j": 9.749296184160626,
+          "eligible": false
+        },
+        {
+          "body": 2,
+          "cell": "brace_2_neutral_again_p_braced_neutral",
+          "program": "efd4a29dc6db6e5b8aa332bdd64fb3baf5d05dc7d4130b58e47ad3464a3650c9",
+          "sign": 1,
+          "label": "fixed",
+          "decisions": 480,
+          "steps": 2400,
+          "crossings": 0,
+          "nonconvergence": 0,
+          "peak": 11.42294535872938,
+          "finish": 0.0010422992318967622,
+          "terminal": 0,
+          "longest": 0,
+          "positive_j": 12.739285189782041,
+          "eligible": false
+        },
+        {
+          "body": 2,
+          "cell": "brace_2_neutral_again_n_braced_neutral",
+          "program": "efd4a29dc6db6e5b8aa332bdd64fb3baf5d05dc7d4130b58e47ad3464a3650c9",
+          "sign": -1,
+          "label": "fixed",
+          "decisions": 480,
+          "steps": 2400,
+          "crossings": 0,
+          "nonconvergence": 0,
+          "peak": 11.422945358728674,
+          "finish": 0.0010422999312441016,
+          "terminal": 0,
+          "longest": 0,
+          "positive_j": 12.739285189781762,
+          "eligible": false
+        },
+        {
+          "body": 2,
+          "cell": "brace_2_front_again_p_braced_front",
+          "program": "efd4a29dc6db6e5b8aa332bdd64fb3baf5d05dc7d4130b58e47ad3464a3650c9",
+          "sign": 1,
+          "label": "fixed",
+          "decisions": 480,
+          "steps": 2400,
+          "crossings": 0,
+          "nonconvergence": 0,
+          "peak": 11.436463428631098,
+          "finish": 0.001042297133851929,
+          "terminal": 0,
+          "longest": 0,
+          "positive_j": 11.8420106874646,
+          "eligible": false
+        },
+        {
+          "body": 2,
+          "cell": "brace_2_front_again_n_braced_front",
+          "program": "efd4a29dc6db6e5b8aa332bdd64fb3baf5d05dc7d4130b58e47ad3464a3650c9",
+          "sign": -1,
+          "label": "fixed",
+          "decisions": 480,
+          "steps": 2400,
+          "crossings": 0,
+          "nonconvergence": 0,
+          "peak": 11.436463428631098,
+          "finish": 0.001042297133851929,
+          "terminal": 0,
+          "longest": 0,
+          "positive_j": 11.842010687464601,
+          "eligible": false
+        },
+        {
+          "body": 2,
+          "cell": "brace_2_rear_again_p_braced_rear",
+          "program": "efd4a29dc6db6e5b8aa332bdd64fb3baf5d05dc7d4130b58e47ad3464a3650c9",
+          "sign": 1,
+          "label": "fixed",
+          "decisions": 480,
+          "steps": 2400,
+          "crossings": 0,
+          "nonconvergence": 0,
+          "peak": 11.466032753995078,
+          "finish": 0.001042304127318283,
+          "terminal": 0,
+          "longest": 0,
+          "positive_j": 11.953960607563854,
+          "eligible": false
+        },
+        {
+          "body": 2,
+          "cell": "brace_2_rear_again_n_braced_rear",
+          "program": "efd4a29dc6db6e5b8aa332bdd64fb3baf5d05dc7d4130b58e47ad3464a3650c9",
+          "sign": -1,
+          "label": "fixed",
+          "decisions": 480,
+          "steps": 2400,
+          "crossings": 0,
+          "nonconvergence": 0,
+          "peak": 11.466032753995206,
+          "finish": 0.0010423027286287662,
+          "terminal": 0,
+          "longest": 0,
+          "positive_j": 11.95396060756385,
+          "eligible": false
+        },
+        {
+          "body": 2,
+          "cell": "brace_2_both_again_p_braced_both",
+          "program": "efd4a29dc6db6e5b8aa332bdd64fb3baf5d05dc7d4130b58e47ad3464a3650c9",
+          "sign": 1,
+          "label": "fixed",
+          "decisions": 480,
+          "steps": 2400,
+          "crossings": 0,
+          "nonconvergence": 0,
+          "peak": 11.579110197318068,
+          "finish": 0.0010423013299373722,
+          "terminal": 0,
+          "longest": 0,
+          "positive_j": 9.74929618416063,
+          "eligible": false
+        },
+        {
+          "body": 2,
+          "cell": "brace_2_both_again_n_braced_both",
+          "program": "efd4a29dc6db6e5b8aa332bdd64fb3baf5d05dc7d4130b58e47ad3464a3650c9",
+          "sign": -1,
+          "label": "fixed",
+          "decisions": 480,
+          "steps": 2400,
+          "crossings": 0,
+          "nonconvergence": 0,
+          "peak": 11.579110197318068,
+          "finish": 0.0010423013299373722,
+          "terminal": 0,
+          "longest": 0,
+          "positive_j": 9.749296184160626,
+          "eligible": false
+        }
+      ],
+      "coverage": {
+        "complete": true,
+        "counts": {
+          "1": 8,
+          "-1": 8,
+          "feedback": 16,
+          "withdrawal": 1,
+          "upright": 1
+        }
+      },
+      "replay": {
+        "serial_agreement": true,
+        "wall_s": {
+          "reader-part-0": 25.82799999997951,
+          "reader-part-1": 26.015999999974156,
+          "reader-part-2": 25.46899999998277,
+          "reader-part-3": 25.515999999974156,
+          "reader-serial": 102.40600000001723
+        },
+        "parts": [
+          [
+            0,
+            4,
+            8,
+            12,
+            16
+          ],
+          [
+            1,
+            5,
+            9,
+            13,
+            17
+          ],
+          [
+            2,
+            6,
+            10,
+            14
+          ],
+          [
+            3,
+            7,
+            11,
+            15
+          ]
+        ],
+        "parallel_s": 38.765999999974156
+      },
+      "crossings": 0,
+      "nonconvergence": 0,
+      "eligible": 0,
+      "controls_by_suite": {
+        "measurement": 7,
+        "quadruped": 10,
+        "portable": 11,
+        "host-batch": 7,
+        "graph-execution": 7,
+        "repertoire": 6,
+        "corpus": 3,
+        "retrieval": 9,
+        "motor-task": 7,
+        "motor-route": 5,
+        "motor-batch": 6,
+        "cpu-motor": 7,
+        "provider": 2,
+        "containment": 1,
+        "lifecycle": 17,
+        "controller": 14,
+        "creature-native": 22,
+        "righting": 12,
+        "sequence": 9,
+        "trajectory": 6,
+        "contact-reactions": 8,
+        "coupled": 14,
+        "mechanics": 25,
+        "coupled-check": 6,
+        "actuator-response": 13,
+        "probe": 3,
+        "search": 15,
+        "braking": 10,
+        "constraints": 22,
+        "restoring": 24,
+        "selector": 18,
+        "point-search": 28,
+        "point-ledger": 49,
+        "storage": 10,
+        "drive-timing": 53,
+        "drive-support": 67,
+        "drive-release": 54,
+        "drive-stagger": 74,
+        "drive-easing": 38,
+        "inverted-gather": 41,
+        "replay-roles": 13,
+        "compressed-gather": 28,
+        "rocking-drive": 29,
+        "axial-drive": 29,
+        "braced-pitch": 38
+      },
+      "windows": [
+        {
+          "cell": "brace_2_neutral_p_braced_neutral",
+          "energy": 5.983467282264719,
+          "height": 0.07212201599867567,
+          "windows": [
+            {
+              "at": 120,
+              "first": {
+                "parts": [
+                  "torso"
+                ],
+                "step": 20
+              },
+              "impulse": {
+                "front": 0.0,
+                "other": 0.0,
+                "rear": 0.0,
+                "torso": 8.60343832826498
+              },
+              "pitch": -0.0020523304782679953,
+              "share": {
+                "front": 0.0,
+                "other": 0.0,
+                "rear": 0.0,
+                "torso": 1.0
+              },
+              "total": 8.60343832826498
+            },
+            {
+              "at": 600,
+              "first": {
+                "parts": [
+                  "torso"
+                ],
+                "step": 20
+              },
+              "impulse": {
+                "front": 12.746902504317863,
+                "other": 0.0,
+                "rear": 12.078901556544988,
+                "torso": 21.470633777547274
+              },
+              "pitch": -0.016839330436247267,
+              "share": {
+                "front": 0.27533225231731145,
+                "other": 0.0,
+                "rear": 0.2609034759586547,
+                "torso": 0.4637642717240338
+              },
+              "total": 46.29643783841013
+            }
+          ]
+        },
+        {
+          "cell": "brace_2_neutral_n_braced_neutral",
+          "energy": 5.98346728226472,
+          "height": 0.07212201599867567,
+          "windows": [
+            {
+              "at": 120,
+              "first": {
+                "parts": [
+                  "torso"
+                ],
+                "step": 20
+              },
+              "impulse": {
+                "front": 0.0,
+                "other": 0.0,
+                "rear": 0.0,
+                "torso": 8.60343832826498
+              },
+              "pitch": -0.0020523304782679975,
+              "share": {
+                "front": 0.0,
+                "other": 0.0,
+                "rear": 0.0,
+                "torso": 1.0
+              },
+              "total": 8.60343832826498
+            },
+            {
+              "at": 600,
+              "first": {
+                "parts": [
+                  "torso"
+                ],
+                "step": 20
+              },
+              "impulse": {
+                "front": 12.746902504317863,
+                "other": 0.0,
+                "rear": 12.07890155654499,
+                "torso": 21.470633777547274
+              },
+              "pitch": -0.016839330436241775,
+              "share": {
+                "front": 0.27533225231731145,
+                "other": 0.0,
+                "rear": 0.2609034759586547,
+                "torso": 0.4637642717240338
+              },
+              "total": 46.29643783841013
+            }
+          ]
+        },
+        {
+          "cell": "brace_2_front_p_braced_front",
+          "energy": 8.280224805346826,
+          "height": 0.15544639344439337,
+          "windows": [
+            {
+              "at": 120,
+              "first": {
+                "parts": [
+                  "front"
+                ],
+                "step": 23
+              },
+              "impulse": {
+                "front": 3.381430336783085,
+                "other": 0.0,
+                "rear": 0.0,
+                "torso": 5.849305910744441
+              },
+              "pitch": 3.9073963830907394,
+              "share": {
+                "front": 0.36632292875758515,
+                "other": 0.0,
+                "rear": 0.0,
+                "torso": 0.6336770712424148
+              },
+              "total": 9.230736247527526
+            },
+            {
+              "at": 600,
+              "first": {
+                "parts": [
+                  "front"
+                ],
+                "step": 23
+              },
+              "impulse": {
+                "front": 20.10180206850718,
+                "other": 0.0,
+                "rear": 12.951349628053498,
+                "torso": 13.227452832048895
+              },
+              "pitch": 0.007704596727765645,
+              "share": {
+                "front": 0.43434614290919044,
+                "other": 0.0,
+                "rear": 0.2798440029029284,
+                "torso": 0.2858098541878812
+              },
+              "total": 46.28060452860957
+            }
+          ]
+        },
+        {
+          "cell": "brace_2_front_n_braced_front",
+          "energy": 8.280224805346826,
+          "height": 0.15544639344439337,
+          "windows": [
+            {
+              "at": 120,
+              "first": {
+                "parts": [
+                  "front"
+                ],
+                "step": 23
+              },
+              "impulse": {
+                "front": 3.3814303367830845,
+                "other": 0.0,
+                "rear": 0.0,
+                "torso": 5.84930591074444
+              },
+              "pitch": 3.9073963830907386,
+              "share": {
+                "front": 0.3663229287575852,
+                "other": 0.0,
+                "rear": 0.0,
+                "torso": 0.6336770712424149
+              },
+              "total": 9.230736247527524
+            },
+            {
+              "at": 600,
+              "first": {
+                "parts": [
+                  "front"
+                ],
+                "step": 23
+              },
+              "impulse": {
+                "front": 20.10180206850718,
+                "other": 0.0,
+                "rear": 12.951349628053498,
+                "torso": 13.227452832048895
+              },
+              "pitch": 0.007704596727765708,
+              "share": {
+                "front": 0.43434614290919044,
+                "other": 0.0,
+                "rear": 0.2798440029029284,
+                "torso": 0.2858098541878812
+              },
+              "total": 46.28060452860957
+            }
+          ]
+        },
+        {
+          "cell": "brace_2_rear_p_braced_rear",
+          "energy": 8.563405692628102,
+          "height": 0.15544639344439337,
+          "windows": [
+            {
+              "at": 120,
+              "first": {
+                "parts": [
+                  "rear"
+                ],
+                "step": 23
+              },
+              "impulse": {
+                "front": 0.0,
+                "other": 0.0,
+                "rear": 3.131150028740206,
+                "torso": 6.059507799790321
+              },
+              "pitch": -3.906129900165148,
+              "share": {
+                "front": 0.0,
+                "other": 0.0,
+                "rear": 0.3406883475761863,
+                "torso": 0.6593116524238136
+              },
+              "total": 9.190657828530528
+            },
+            {
+              "at": 600,
+              "first": {
+                "parts": [
+                  "rear"
+                ],
+                "step": 23
+              },
+              "impulse": {
+                "front": 13.659052007956685,
+                "other": 0.0,
+                "rear": 18.808884151013125,
+                "torso": 13.812870089350026
+              },
+              "pitch": -0.042227831473555834,
+              "share": {
+                "front": 0.2951342708825985,
+                "other": 0.0,
+                "rear": 0.40640787565570896,
+                "torso": 0.29845785346169257
+              },
+              "total": 46.280806248319834
+            }
+          ]
+        },
+        {
+          "cell": "brace_2_rear_n_braced_rear",
+          "energy": 8.563405692628102,
+          "height": 0.15544639344439337,
+          "windows": [
+            {
+              "at": 120,
+              "first": {
+                "parts": [
+                  "rear"
+                ],
+                "step": 23
+              },
+              "impulse": {
+                "front": 0.0,
+                "other": 0.0,
+                "rear": 3.1311500287402065,
+                "torso": 6.059507799790321
+              },
+              "pitch": -3.906129900165148,
+              "share": {
+                "front": 0.0,
+                "other": 0.0,
+                "rear": 0.3406883475761864,
+                "torso": 0.6593116524238136
+              },
+              "total": 9.190657828530528
+            },
+            {
+              "at": 600,
+              "first": {
+                "parts": [
+                  "rear"
+                ],
+                "step": 23
+              },
+              "impulse": {
+                "front": 13.659052007956685,
+                "other": 0.0,
+                "rear": 18.808884151013125,
+                "torso": 13.812870089350026
+              },
+              "pitch": -0.04222783147355569,
+              "share": {
+                "front": 0.2951342708825985,
+                "other": 0.0,
+                "rear": 0.40640787565570896,
+                "torso": 0.29845785346169257
+              },
+              "total": 46.280806248319834
+            }
+          ]
+        },
+        {
+          "cell": "brace_2_both_p_braced_both",
+          "energy": 7.005910812581087,
+          "height": 0.15544639344439337,
+          "windows": [
+            {
+              "at": 120,
+              "first": {
+                "parts": [
+                  "front"
+                ],
+                "step": 29
+              },
+              "impulse": {
+                "front": 4.598521455473012,
+                "other": 0.0,
+                "rear": 4.352065957837937,
+                "torso": 0.0
+              },
+              "pitch": -0.022424255532380984,
+              "share": {
+                "front": 0.5137675599519065,
+                "other": 0.0,
+                "rear": 0.4862324400480936,
+                "torso": 0.0
+              },
+              "total": 8.950587413310949
+            },
+            {
+              "at": 600,
+              "first": {
+                "parts": [
+                  "front"
+                ],
+                "step": 29
+              },
+              "impulse": {
+                "front": 23.703890051561746,
+                "other": 0.0,
+                "rear": 22.533458529903015,
+                "torso": 0.0
+              },
+              "pitch": -0.017538667885065324,
+              "share": {
+                "front": 0.5126567759351142,
+                "other": 0.0,
+                "rear": 0.48734322406488595,
+                "torso": 0.0
+              },
+              "total": 46.23734858146476
+            }
+          ]
+        },
+        {
+          "cell": "brace_2_both_n_braced_both",
+          "energy": 7.005910812581087,
+          "height": 0.15544639344439337,
+          "windows": [
+            {
+              "at": 120,
+              "first": {
+                "parts": [
+                  "front"
+                ],
+                "step": 29
+              },
+              "impulse": {
+                "front": 4.598521455473013,
+                "other": 0.0,
+                "rear": 4.3520659578379375,
+                "torso": 0.0
+              },
+              "pitch": -0.02242425553238095,
+              "share": {
+                "front": 0.5137675599519065,
+                "other": 0.0,
+                "rear": 0.4862324400480936,
+                "torso": 0.0
+              },
+              "total": 8.95058741331095
+            },
+            {
+              "at": 600,
+              "first": {
+                "parts": [
+                  "front"
+                ],
+                "step": 29
+              },
+              "impulse": {
+                "front": 23.703890051561746,
+                "other": 0.0,
+                "rear": 22.533458529903015,
+                "torso": 0.0
+              },
+              "pitch": -0.017538667885065525,
+              "share": {
+                "front": 0.5126567759351142,
+                "other": 0.0,
+                "rear": 0.48734322406488595,
+                "torso": 0.0
+              },
+              "total": 46.23734858146476
+            }
+          ]
+        },
+        {
+          "cell": "brace_2_neutral_again_p_braced_neutral",
+          "energy": 5.983467282264719,
+          "height": 0.07212201599867567,
+          "windows": [
+            {
+              "at": 120,
+              "first": {
+                "parts": [
+                  "torso"
+                ],
+                "step": 20
+              },
+              "impulse": {
+                "front": 0.0,
+                "other": 0.0,
+                "rear": 0.0,
+                "torso": 8.60343832826498
+              },
+              "pitch": -0.0020523304782679953,
+              "share": {
+                "front": 0.0,
+                "other": 0.0,
+                "rear": 0.0,
+                "torso": 1.0
+              },
+              "total": 8.60343832826498
+            },
+            {
+              "at": 600,
+              "first": {
+                "parts": [
+                  "torso"
+                ],
+                "step": 20
+              },
+              "impulse": {
+                "front": 12.746902504317863,
+                "other": 0.0,
+                "rear": 12.078901556544988,
+                "torso": 21.470633777547274
+              },
+              "pitch": -0.016839330436247267,
+              "share": {
+                "front": 0.27533225231731145,
+                "other": 0.0,
+                "rear": 0.2609034759586547,
+                "torso": 0.4637642717240338
+              },
+              "total": 46.29643783841013
+            }
+          ]
+        },
+        {
+          "cell": "brace_2_neutral_again_n_braced_neutral",
+          "energy": 5.98346728226472,
+          "height": 0.07212201599867567,
+          "windows": [
+            {
+              "at": 120,
+              "first": {
+                "parts": [
+                  "torso"
+                ],
+                "step": 20
+              },
+              "impulse": {
+                "front": 0.0,
+                "other": 0.0,
+                "rear": 0.0,
+                "torso": 8.60343832826498
+              },
+              "pitch": -0.0020523304782679975,
+              "share": {
+                "front": 0.0,
+                "other": 0.0,
+                "rear": 0.0,
+                "torso": 1.0
+              },
+              "total": 8.60343832826498
+            },
+            {
+              "at": 600,
+              "first": {
+                "parts": [
+                  "torso"
+                ],
+                "step": 20
+              },
+              "impulse": {
+                "front": 12.746902504317863,
+                "other": 0.0,
+                "rear": 12.07890155654499,
+                "torso": 21.470633777547274
+              },
+              "pitch": -0.016839330436241775,
+              "share": {
+                "front": 0.27533225231731145,
+                "other": 0.0,
+                "rear": 0.2609034759586547,
+                "torso": 0.4637642717240338
+              },
+              "total": 46.29643783841013
+            }
+          ]
+        },
+        {
+          "cell": "brace_2_front_again_p_braced_front",
+          "energy": 8.280224805346826,
+          "height": 0.15544639344439337,
+          "windows": [
+            {
+              "at": 120,
+              "first": {
+                "parts": [
+                  "front"
+                ],
+                "step": 23
+              },
+              "impulse": {
+                "front": 3.381430336783085,
+                "other": 0.0,
+                "rear": 0.0,
+                "torso": 5.849305910744441
+              },
+              "pitch": 3.9073963830907394,
+              "share": {
+                "front": 0.36632292875758515,
+                "other": 0.0,
+                "rear": 0.0,
+                "torso": 0.6336770712424148
+              },
+              "total": 9.230736247527526
+            },
+            {
+              "at": 600,
+              "first": {
+                "parts": [
+                  "front"
+                ],
+                "step": 23
+              },
+              "impulse": {
+                "front": 20.10180206850718,
+                "other": 0.0,
+                "rear": 12.951349628053498,
+                "torso": 13.227452832048895
+              },
+              "pitch": 0.007704596727765645,
+              "share": {
+                "front": 0.43434614290919044,
+                "other": 0.0,
+                "rear": 0.2798440029029284,
+                "torso": 0.2858098541878812
+              },
+              "total": 46.28060452860957
+            }
+          ]
+        },
+        {
+          "cell": "brace_2_front_again_n_braced_front",
+          "energy": 8.280224805346826,
+          "height": 0.15544639344439337,
+          "windows": [
+            {
+              "at": 120,
+              "first": {
+                "parts": [
+                  "front"
+                ],
+                "step": 23
+              },
+              "impulse": {
+                "front": 3.3814303367830845,
+                "other": 0.0,
+                "rear": 0.0,
+                "torso": 5.84930591074444
+              },
+              "pitch": 3.9073963830907386,
+              "share": {
+                "front": 0.3663229287575852,
+                "other": 0.0,
+                "rear": 0.0,
+                "torso": 0.6336770712424149
+              },
+              "total": 9.230736247527524
+            },
+            {
+              "at": 600,
+              "first": {
+                "parts": [
+                  "front"
+                ],
+                "step": 23
+              },
+              "impulse": {
+                "front": 20.10180206850718,
+                "other": 0.0,
+                "rear": 12.951349628053498,
+                "torso": 13.227452832048895
+              },
+              "pitch": 0.007704596727765708,
+              "share": {
+                "front": 0.43434614290919044,
+                "other": 0.0,
+                "rear": 0.2798440029029284,
+                "torso": 0.2858098541878812
+              },
+              "total": 46.28060452860957
+            }
+          ]
+        },
+        {
+          "cell": "brace_2_rear_again_p_braced_rear",
+          "energy": 8.563405692628102,
+          "height": 0.15544639344439337,
+          "windows": [
+            {
+              "at": 120,
+              "first": {
+                "parts": [
+                  "rear"
+                ],
+                "step": 23
+              },
+              "impulse": {
+                "front": 0.0,
+                "other": 0.0,
+                "rear": 3.131150028740206,
+                "torso": 6.059507799790321
+              },
+              "pitch": -3.906129900165148,
+              "share": {
+                "front": 0.0,
+                "other": 0.0,
+                "rear": 0.3406883475761863,
+                "torso": 0.6593116524238136
+              },
+              "total": 9.190657828530528
+            },
+            {
+              "at": 600,
+              "first": {
+                "parts": [
+                  "rear"
+                ],
+                "step": 23
+              },
+              "impulse": {
+                "front": 13.659052007956685,
+                "other": 0.0,
+                "rear": 18.808884151013125,
+                "torso": 13.812870089350026
+              },
+              "pitch": -0.042227831473555834,
+              "share": {
+                "front": 0.2951342708825985,
+                "other": 0.0,
+                "rear": 0.40640787565570896,
+                "torso": 0.29845785346169257
+              },
+              "total": 46.280806248319834
+            }
+          ]
+        },
+        {
+          "cell": "brace_2_rear_again_n_braced_rear",
+          "energy": 8.563405692628102,
+          "height": 0.15544639344439337,
+          "windows": [
+            {
+              "at": 120,
+              "first": {
+                "parts": [
+                  "rear"
+                ],
+                "step": 23
+              },
+              "impulse": {
+                "front": 0.0,
+                "other": 0.0,
+                "rear": 3.1311500287402065,
+                "torso": 6.059507799790321
+              },
+              "pitch": -3.906129900165148,
+              "share": {
+                "front": 0.0,
+                "other": 0.0,
+                "rear": 0.3406883475761864,
+                "torso": 0.6593116524238136
+              },
+              "total": 9.190657828530528
+            },
+            {
+              "at": 600,
+              "first": {
+                "parts": [
+                  "rear"
+                ],
+                "step": 23
+              },
+              "impulse": {
+                "front": 13.659052007956685,
+                "other": 0.0,
+                "rear": 18.808884151013125,
+                "torso": 13.812870089350026
+              },
+              "pitch": -0.04222783147355569,
+              "share": {
+                "front": 0.2951342708825985,
+                "other": 0.0,
+                "rear": 0.40640787565570896,
+                "torso": 0.29845785346169257
+              },
+              "total": 46.280806248319834
+            }
+          ]
+        },
+        {
+          "cell": "brace_2_both_again_p_braced_both",
+          "energy": 7.005910812581087,
+          "height": 0.15544639344439337,
+          "windows": [
+            {
+              "at": 120,
+              "first": {
+                "parts": [
+                  "front"
+                ],
+                "step": 29
+              },
+              "impulse": {
+                "front": 4.598521455473012,
+                "other": 0.0,
+                "rear": 4.352065957837937,
+                "torso": 0.0
+              },
+              "pitch": -0.022424255532380984,
+              "share": {
+                "front": 0.5137675599519065,
+                "other": 0.0,
+                "rear": 0.4862324400480936,
+                "torso": 0.0
+              },
+              "total": 8.950587413310949
+            },
+            {
+              "at": 600,
+              "first": {
+                "parts": [
+                  "front"
+                ],
+                "step": 29
+              },
+              "impulse": {
+                "front": 23.703890051561746,
+                "other": 0.0,
+                "rear": 22.533458529903015,
+                "torso": 0.0
+              },
+              "pitch": -0.017538667885065324,
+              "share": {
+                "front": 0.5126567759351142,
+                "other": 0.0,
+                "rear": 0.48734322406488595,
+                "torso": 0.0
+              },
+              "total": 46.23734858146476
+            }
+          ]
+        },
+        {
+          "cell": "brace_2_both_again_n_braced_both",
+          "energy": 7.005910812581087,
+          "height": 0.15544639344439337,
+          "windows": [
+            {
+              "at": 120,
+              "first": {
+                "parts": [
+                  "front"
+                ],
+                "step": 29
+              },
+              "impulse": {
+                "front": 4.598521455473013,
+                "other": 0.0,
+                "rear": 4.3520659578379375,
+                "torso": 0.0
+              },
+              "pitch": -0.02242425553238095,
+              "share": {
+                "front": 0.5137675599519065,
+                "other": 0.0,
+                "rear": 0.4862324400480936,
+                "torso": 0.0
+              },
+              "total": 8.95058741331095
+            },
+            {
+              "at": 600,
+              "first": {
+                "parts": [
+                  "front"
+                ],
+                "step": 29
+              },
+              "impulse": {
+                "front": 23.703890051561746,
+                "other": 0.0,
+                "rear": 22.533458529903015,
+                "torso": 0.0
+              },
+              "pitch": -0.017538667885065525,
+              "share": {
+                "front": 0.5126567759351142,
+                "other": 0.0,
+                "rear": 0.48734322406488595,
+                "torso": 0.0
+              },
+              "total": 46.23734858146476
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "owner": "sdk2-drive-braced-v1",
+      "digest": "b7875f955da416feaf824a5f311c7c63c2ca2e6ceb1660dba2338bc3c1acbde8",
+      "reader": "sdk2-drive-braced-v1-verification-2988c6fee1b24f1499c85ae8793e5bca",
+      "sha256": "cb7e68f0c3120a2359d91e2848f57657b277e8a749d60124136255a47033592a",
+      "plan": {
+        "path": "sdk/discovery/creature_braced_pitch_v1.json",
+        "sha256": "5765284ca136d9553f9ab0d52cd56361d69bcb1d15e3b512ef43cfc28322c60b",
+        "byte_length": 460597
+      },
+      "binding": {
+        "source": "sdk2-drive-braced-route-v1",
+        "owner_sha256": "6d3cf6b9abc8b499a3a20949e70fa4aab0136c685c6734819d88539950ffcb62",
+        "verification": "sdk2-drive-braced-route-v1-verification-59cb7506ce7845d3b19c5b29de4f03ea",
+        "verification_sha256": "50e90f364a6b33aeab65c6f6830f842664efcbbfa1037505409940b338ef0182"
+      },
+      "claim": {
+        "path": "consumed.json",
+        "sha256": "71d2590cb5752e72430eb07765d40b41877ad9dc1999483ff13a0e0b9a9f4571",
+        "byte_length": 1145
+      },
+      "gate": {
+        "path": "gate-receipt.json",
+        "sha256": "8fe999cd1f195c5058695d9c8e5136f98546587e82ebfccae5abd43eb3d81558",
+        "byte_length": 494271
+      },
+      "native_result": {
+        "path": "reader/result.json",
+        "sha256": "b2a16bc0988a433f47eb4df771758fae9deec99e8524bfb23e46aa5b354a6ac8",
+        "byte_length": 133631
+      },
+      "started": 32,
+      "finished": 32,
+      "commands": 15360,
+      "steps": 76800,
+      "checks": 877,
+      "cleanup": 51,
+      "serial_match": null,
+      "inventoried": 3098,
+      "bytes": 1102488797,
+      "owner_s": 523.1879999999946,
+      "verifier_s": 17.46126599999843,
+      "safety_s": 300.3949999999895,
+      "native_s": 144.09399999998277,
+      "replay_s": 48.109000000025844,
+      "deep_scan": true,
+      "owner_receipt": {
+        "path": "receipt.json",
+        "sha256": "b7875f955da416feaf824a5f311c7c63c2ca2e6ceb1660dba2338bc3c1acbde8",
+        "byte_length": 1242064
+      },
+      "reader_record": {
+        "archive_relative_path": "sdk2-drive-braced-v1-verification-2988c6fee1b24f1499c85ae8793e5bca",
+        "receipt": {
+          "path": "receipt.json",
+          "sha256": "cb7e68f0c3120a2359d91e2848f57657b277e8a749d60124136255a47033592a",
+          "byte_length": 1076
+        },
+        "stdout": {
+          "byte_length": 45233,
+          "path": "stdout.log",
+          "sha256": "174ec6c6ffb978a5ec44d7b2cd8286c1325da9c52c22dacf2772874fa2a3e86e"
+        },
+        "stderr": {
+          "byte_length": 0,
+          "path": "stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "invocation": {
+          "byte_length": 1303,
+          "path": "invocation.json",
+          "sha256": "88fc638cc0ce51a9cea74c20f2ee1a078b0301fbb7cf598fa11bdd217a6099bf"
+        },
+        "wall_s": 17.46126599999843,
+        "source_commit": "41f459dfb241bab74e71312d5e745822d311cc71"
+      },
+      "simulated_seconds": 128.0,
+      "verified_seconds": 540.6492659999931,
+      "simulated_seconds_per_verified_second": 0.23675237912928498,
+      "episodes": [
+        {
+          "body": 0,
+          "cell": "brace_0_neutral_p_braced_neutral",
+          "program": "efd4a29dc6db6e5b8aa332bdd64fb3baf5d05dc7d4130b58e47ad3464a3650c9",
+          "sign": 1,
+          "label": "fixed",
+          "decisions": 480,
+          "steps": 2400,
+          "crossings": 0,
+          "nonconvergence": 0,
+          "peak": 8.581259086452722,
+          "finish": 0.0007222985598404936,
+          "terminal": 0,
+          "longest": 0,
+          "positive_j": 11.673073322920759,
+          "eligible": false
+        },
+        {
+          "body": 0,
+          "cell": "brace_0_neutral_n_braced_neutral",
+          "program": "efd4a29dc6db6e5b8aa332bdd64fb3baf5d05dc7d4130b58e47ad3464a3650c9",
+          "sign": -1,
+          "label": "fixed",
+          "decisions": 480,
+          "steps": 2400,
+          "crossings": 0,
+          "nonconvergence": 0,
+          "peak": 8.581259086452722,
+          "finish": 0.0007222985598404936,
+          "terminal": 0,
+          "longest": 0,
+          "positive_j": 11.673073322920754,
+          "eligible": false
+        },
+        {
+          "body": 0,
+          "cell": "brace_0_front_p_braced_front",
+          "program": "efd4a29dc6db6e5b8aa332bdd64fb3baf5d05dc7d4130b58e47ad3464a3650c9",
+          "sign": 1,
+          "label": "fixed",
+          "decisions": 480,
+          "steps": 2400,
+          "crossings": 0,
+          "nonconvergence": 0,
+          "peak": 8.642136029753487,
+          "finish": 0.0007223025965502019,
+          "terminal": 0,
+          "longest": 0,
+          "positive_j": 10.81252505046988,
+          "eligible": false
+        },
+        {
+          "body": 0,
+          "cell": "brace_0_front_n_braced_front",
+          "program": "efd4a29dc6db6e5b8aa332bdd64fb3baf5d05dc7d4130b58e47ad3464a3650c9",
+          "sign": -1,
+          "label": "fixed",
+          "decisions": 480,
+          "steps": 2400,
+          "crossings": 0,
+          "nonconvergence": 0,
+          "peak": 8.642136029753487,
+          "finish": 0.0007223025965502019,
+          "terminal": 0,
+          "longest": 0,
+          "positive_j": 10.812525050469885,
+          "eligible": false
+        },
+        {
+          "body": 0,
+          "cell": "brace_0_rear_p_braced_rear",
+          "program": "efd4a29dc6db6e5b8aa332bdd64fb3baf5d05dc7d4130b58e47ad3464a3650c9",
+          "sign": 1,
+          "label": "fixed",
+          "decisions": 480,
+          "steps": 2400,
+          "crossings": 0,
+          "nonconvergence": 0,
+          "peak": 8.650354887056908,
+          "finish": 0.0007222965414771797,
+          "terminal": 0,
+          "longest": 0,
+          "positive_j": 10.735538949368351,
+          "eligible": false
+        },
+        {
+          "body": 0,
+          "cell": "brace_0_rear_n_braced_rear",
+          "program": "efd4a29dc6db6e5b8aa332bdd64fb3baf5d05dc7d4130b58e47ad3464a3650c9",
+          "sign": -1,
+          "label": "fixed",
+          "decisions": 480,
+          "steps": 2400,
+          "crossings": 0,
+          "nonconvergence": 0,
+          "peak": 8.650354887056908,
+          "finish": 0.0007222965414771797,
+          "terminal": 0,
+          "longest": 0,
+          "positive_j": 10.735538949368355,
+          "eligible": false
+        },
+        {
+          "body": 0,
+          "cell": "brace_0_both_p_braced_both",
+          "program": "efd4a29dc6db6e5b8aa332bdd64fb3baf5d05dc7d4130b58e47ad3464a3650c9",
+          "sign": 1,
+          "label": "fixed",
+          "decisions": 480,
+          "steps": 2400,
+          "crossings": 0,
+          "nonconvergence": 0,
+          "peak": 8.68143800231517,
+          "finish": 0.0007222985598404936,
+          "terminal": 0,
+          "longest": 0,
+          "positive_j": 9.455810699902454,
+          "eligible": false
+        },
+        {
+          "body": 0,
+          "cell": "brace_0_both_n_braced_both",
+          "program": "efd4a29dc6db6e5b8aa332bdd64fb3baf5d05dc7d4130b58e47ad3464a3650c9",
+          "sign": -1,
+          "label": "fixed",
+          "decisions": 480,
+          "steps": 2400,
+          "crossings": 0,
+          "nonconvergence": 0,
+          "peak": 8.68143800231517,
+          "finish": 0.0007222985598404936,
+          "terminal": 0,
+          "longest": 0,
+          "positive_j": 9.455810699902452,
+          "eligible": false
+        },
+        {
+          "body": 1,
+          "cell": "brace_1_front_p_braced_front",
+          "program": "efd4a29dc6db6e5b8aa332bdd64fb3baf5d05dc7d4130b58e47ad3464a3650c9",
+          "sign": 1,
+          "label": "fixed",
+          "decisions": 480,
+          "steps": 2400,
+          "crossings": 0,
+          "nonconvergence": 0,
+          "peak": 11.466032753995142,
+          "finish": 0.0010423048266623375,
+          "terminal": 0,
+          "longest": 0,
+          "positive_j": 11.953960607563854,
+          "eligible": false
+        },
+        {
+          "body": 1,
+          "cell": "brace_1_front_n_braced_front",
+          "program": "efd4a29dc6db6e5b8aa332bdd64fb3baf5d05dc7d4130b58e47ad3464a3650c9",
+          "sign": -1,
+          "label": "fixed",
+          "decisions": 480,
+          "steps": 2400,
+          "crossings": 0,
+          "nonconvergence": 0,
+          "peak": 11.466032753995142,
+          "finish": 0.0010423048266623375,
+          "terminal": 0,
+          "longest": 0,
+          "positive_j": 11.953960607563861,
+          "eligible": false
+        },
+        {
+          "body": 1,
+          "cell": "brace_1_rear_p_braced_rear",
+          "program": "efd4a29dc6db6e5b8aa332bdd64fb3baf5d05dc7d4130b58e47ad3464a3650c9",
+          "sign": 1,
+          "label": "fixed",
+          "decisions": 480,
+          "steps": 2400,
+          "crossings": 0,
+          "nonconvergence": 0,
+          "peak": 11.436463428631098,
+          "finish": 0.001042297133851929,
+          "terminal": 0,
+          "longest": 0,
+          "positive_j": 11.8420106874646,
+          "eligible": false
+        },
+        {
+          "body": 1,
+          "cell": "brace_1_rear_n_braced_rear",
+          "program": "efd4a29dc6db6e5b8aa332bdd64fb3baf5d05dc7d4130b58e47ad3464a3650c9",
+          "sign": -1,
+          "label": "fixed",
+          "decisions": 480,
+          "steps": 2400,
+          "crossings": 0,
+          "nonconvergence": 0,
+          "peak": 11.436463428631098,
+          "finish": 0.001042297133851929,
+          "terminal": 0,
+          "longest": 0,
+          "positive_j": 11.842010687464603,
+          "eligible": false
+        },
+        {
+          "body": 1,
+          "cell": "brace_1_both_p_braced_both",
+          "program": "efd4a29dc6db6e5b8aa332bdd64fb3baf5d05dc7d4130b58e47ad3464a3650c9",
+          "sign": 1,
+          "label": "fixed",
+          "decisions": 480,
+          "steps": 2400,
+          "crossings": 0,
+          "nonconvergence": 0,
+          "peak": 11.579110197318068,
+          "finish": 0.0010423013299373722,
+          "terminal": 0,
+          "longest": 0,
+          "positive_j": 9.749296184160631,
+          "eligible": false
+        },
+        {
+          "body": 1,
+          "cell": "brace_1_both_n_braced_both",
+          "program": "efd4a29dc6db6e5b8aa332bdd64fb3baf5d05dc7d4130b58e47ad3464a3650c9",
+          "sign": -1,
+          "label": "fixed",
+          "decisions": 480,
+          "steps": 2400,
+          "crossings": 0,
+          "nonconvergence": 0,
+          "peak": 11.579110197318068,
+          "finish": 0.0010423013299373722,
+          "terminal": 0,
+          "longest": 0,
+          "positive_j": 9.749296184160631,
+          "eligible": false
+        },
+        {
+          "body": 1,
+          "cell": "brace_1_neutral_p_braced_neutral",
+          "program": "efd4a29dc6db6e5b8aa332bdd64fb3baf5d05dc7d4130b58e47ad3464a3650c9",
+          "sign": 1,
+          "label": "fixed",
+          "decisions": 480,
+          "steps": 2400,
+          "crossings": 0,
+          "nonconvergence": 0,
+          "peak": 11.422945358729445,
+          "finish": 0.001042297833200676,
+          "terminal": 0,
+          "longest": 0,
+          "positive_j": 12.739285189782036,
+          "eligible": false
+        },
+        {
+          "body": 1,
+          "cell": "brace_1_neutral_n_braced_neutral",
+          "program": "efd4a29dc6db6e5b8aa332bdd64fb3baf5d05dc7d4130b58e47ad3464a3650c9",
+          "sign": -1,
+          "label": "fixed",
+          "decisions": 480,
+          "steps": 2400,
+          "crossings": 0,
+          "nonconvergence": 0,
+          "peak": 11.422945358729315,
+          "finish": 0.0010422992318967622,
+          "terminal": 0,
+          "longest": 0,
+          "positive_j": 12.73928518978204,
+          "eligible": false
+        },
+        {
+          "body": 3,
+          "cell": "brace_3_rear_p_braced_rear",
+          "program": "efd4a29dc6db6e5b8aa332bdd64fb3baf5d05dc7d4130b58e47ad3464a3650c9",
+          "sign": 1,
+          "label": "fixed",
+          "decisions": 480,
+          "steps": 2400,
+          "crossings": 0,
+          "nonconvergence": 0,
+          "peak": 7.965613551984899,
+          "finish": 0.0010516931960678644,
+          "terminal": 0,
+          "longest": 0,
+          "positive_j": 10.601608996175262,
+          "eligible": false
+        },
+        {
+          "body": 3,
+          "cell": "brace_3_rear_n_braced_rear",
+          "program": "efd4a29dc6db6e5b8aa332bdd64fb3baf5d05dc7d4130b58e47ad3464a3650c9",
+          "sign": -1,
+          "label": "fixed",
+          "decisions": 480,
+          "steps": 2400,
+          "crossings": 0,
+          "nonconvergence": 0,
+          "peak": 7.965613551984899,
+          "finish": 0.0010516931960678644,
+          "terminal": 0,
+          "longest": 0,
+          "positive_j": 10.601608996175266,
+          "eligible": false
+        },
+        {
+          "body": 3,
+          "cell": "brace_3_both_p_braced_both",
+          "program": "efd4a29dc6db6e5b8aa332bdd64fb3baf5d05dc7d4130b58e47ad3464a3650c9",
+          "sign": 1,
+          "label": "fixed",
+          "decisions": 480,
+          "steps": 2400,
+          "crossings": 0,
+          "nonconvergence": 0,
+          "peak": 8.011879287930418,
+          "finish": 0.0010516959684675757,
+          "terminal": 0,
+          "longest": 0,
+          "positive_j": 9.352512985388474,
+          "eligible": false
+        },
+        {
+          "body": 3,
+          "cell": "brace_3_both_n_braced_both",
+          "program": "efd4a29dc6db6e5b8aa332bdd64fb3baf5d05dc7d4130b58e47ad3464a3650c9",
+          "sign": -1,
+          "label": "fixed",
+          "decisions": 480,
+          "steps": 2400,
+          "crossings": 0,
+          "nonconvergence": 0,
+          "peak": 8.011879287930418,
+          "finish": 0.0010516959684675757,
+          "terminal": 0,
+          "longest": 0,
+          "positive_j": 9.35251298538847,
+          "eligible": false
+        },
+        {
+          "body": 3,
+          "cell": "brace_3_neutral_p_braced_neutral",
+          "program": "efd4a29dc6db6e5b8aa332bdd64fb3baf5d05dc7d4130b58e47ad3464a3650c9",
+          "sign": 1,
+          "label": "fixed",
+          "decisions": 480,
+          "steps": 2400,
+          "crossings": 0,
+          "nonconvergence": 0,
+          "peak": 7.997900289823186,
+          "finish": 0.0010516841857183285,
+          "terminal": 0,
+          "longest": 0,
+          "positive_j": 11.482950139852402,
+          "eligible": false
+        },
+        {
+          "body": 3,
+          "cell": "brace_3_neutral_n_braced_neutral",
+          "program": "efd4a29dc6db6e5b8aa332bdd64fb3baf5d05dc7d4130b58e47ad3464a3650c9",
+          "sign": -1,
+          "label": "fixed",
+          "decisions": 480,
+          "steps": 2400,
+          "crossings": 0,
+          "nonconvergence": 0,
+          "peak": 7.997900289823186,
+          "finish": 0.0010516841857183285,
+          "terminal": 0,
+          "longest": 0,
+          "positive_j": 11.482950139852399,
+          "eligible": false
+        },
+        {
+          "body": 3,
+          "cell": "brace_3_front_p_braced_front",
+          "program": "efd4a29dc6db6e5b8aa332bdd64fb3baf5d05dc7d4130b58e47ad3464a3650c9",
+          "sign": 1,
+          "label": "fixed",
+          "decisions": 480,
+          "steps": 2400,
+          "crossings": 0,
+          "nonconvergence": 0,
+          "peak": 8.009798335029982,
+          "finish": 0.0010516883443507838,
+          "terminal": 0,
+          "longest": 0,
+          "positive_j": 10.642383815112758,
+          "eligible": false
+        },
+        {
+          "body": 3,
+          "cell": "brace_3_front_n_braced_front",
+          "program": "efd4a29dc6db6e5b8aa332bdd64fb3baf5d05dc7d4130b58e47ad3464a3650c9",
+          "sign": -1,
+          "label": "fixed",
+          "decisions": 480,
+          "steps": 2400,
+          "crossings": 0,
+          "nonconvergence": 0,
+          "peak": 8.009798335029982,
+          "finish": 0.0010516883443507838,
+          "terminal": 0,
+          "longest": 0,
+          "positive_j": 10.642383815112758,
+          "eligible": false
+        },
+        {
+          "body": 6,
+          "cell": "brace_6_both_p_braced_both",
+          "program": "efd4a29dc6db6e5b8aa332bdd64fb3baf5d05dc7d4130b58e47ad3464a3650c9",
+          "sign": 1,
+          "label": "fixed",
+          "decisions": 480,
+          "steps": 2400,
+          "crossings": 0,
+          "nonconvergence": 0,
+          "peak": 11.779265464731647,
+          "finish": 0.00019103936545533017,
+          "terminal": 0,
+          "longest": 0,
+          "positive_j": 9.822034644651149,
+          "eligible": false
+        },
+        {
+          "body": 6,
+          "cell": "brace_6_both_n_braced_both",
+          "program": "efd4a29dc6db6e5b8aa332bdd64fb3baf5d05dc7d4130b58e47ad3464a3650c9",
+          "sign": -1,
+          "label": "fixed",
+          "decisions": 480,
+          "steps": 2400,
+          "crossings": 0,
+          "nonconvergence": 0,
+          "peak": 11.779265464731647,
+          "finish": 0.00019103936545533017,
+          "terminal": 0,
+          "longest": 0,
+          "positive_j": 9.822034644651147,
+          "eligible": false
+        },
+        {
+          "body": 6,
+          "cell": "brace_6_neutral_p_braced_neutral",
+          "program": "efd4a29dc6db6e5b8aa332bdd64fb3baf5d05dc7d4130b58e47ad3464a3650c9",
+          "sign": 1,
+          "label": "fixed",
+          "decisions": 480,
+          "steps": 2400,
+          "crossings": 0,
+          "nonconvergence": 0,
+          "peak": 11.635414214303353,
+          "finish": 0.00019110421961459245,
+          "terminal": 0,
+          "longest": 0,
+          "positive_j": 12.924547754636734,
+          "eligible": false
+        },
+        {
+          "body": 6,
+          "cell": "brace_6_neutral_n_braced_neutral",
+          "program": "efd4a29dc6db6e5b8aa332bdd64fb3baf5d05dc7d4130b58e47ad3464a3650c9",
+          "sign": -1,
+          "label": "fixed",
+          "decisions": 480,
+          "steps": 2400,
+          "crossings": 0,
+          "nonconvergence": 0,
+          "peak": 11.635414214303353,
+          "finish": 0.00019110421961459245,
+          "terminal": 0,
+          "longest": 0,
+          "positive_j": 12.92454775463679,
+          "eligible": false
+        },
+        {
+          "body": 6,
+          "cell": "brace_6_front_p_braced_front",
+          "program": "efd4a29dc6db6e5b8aa332bdd64fb3baf5d05dc7d4130b58e47ad3464a3650c9",
+          "sign": 1,
+          "label": "fixed",
+          "decisions": 480,
+          "steps": 2400,
+          "crossings": 0,
+          "nonconvergence": 0,
+          "peak": 11.649770877889738,
+          "finish": 0.00019105844249329979,
+          "terminal": 0,
+          "longest": 0,
+          "positive_j": 12.021968424152739,
+          "eligible": false
+        },
+        {
+          "body": 6,
+          "cell": "brace_6_front_n_braced_front",
+          "program": "efd4a29dc6db6e5b8aa332bdd64fb3baf5d05dc7d4130b58e47ad3464a3650c9",
+          "sign": -1,
+          "label": "fixed",
+          "decisions": 480,
+          "steps": 2400,
+          "crossings": 0,
+          "nonconvergence": 0,
+          "peak": 11.649770877888919,
+          "finish": 0.0001911118480687645,
+          "terminal": 0,
+          "longest": 0,
+          "positive_j": 12.021968424153554,
+          "eligible": false
+        },
+        {
+          "body": 6,
+          "cell": "brace_6_rear_p_braced_rear",
+          "program": "efd4a29dc6db6e5b8aa332bdd64fb3baf5d05dc7d4130b58e47ad3464a3650c9",
+          "sign": 1,
+          "label": "fixed",
+          "decisions": 480,
+          "steps": 2400,
+          "crossings": 0,
+          "nonconvergence": 0,
+          "peak": 11.639909255629483,
+          "finish": 0.00019107370275230924,
+          "terminal": 0,
+          "longest": 0,
+          "positive_j": 12.004225871425435,
+          "eligible": false
+        },
+        {
+          "body": 6,
+          "cell": "brace_6_rear_n_braced_rear",
+          "program": "efd4a29dc6db6e5b8aa332bdd64fb3baf5d05dc7d4130b58e47ad3464a3650c9",
+          "sign": -1,
+          "label": "fixed",
+          "decisions": 480,
+          "steps": 2400,
+          "crossings": 0,
+          "nonconvergence": 0,
+          "peak": 11.639909255629483,
+          "finish": 0.00019108133242479226,
+          "terminal": 0,
+          "longest": 0,
+          "positive_j": 12.004225871425433,
+          "eligible": false
+        }
+      ],
+      "coverage": null,
+      "replay": {
+        "serial_agreement": null,
+        "wall_s": {
+          "reader-part-0": 46.28100000001723,
+          "reader-part-1": 45.625,
+          "reader-part-2": 45.734000000025844,
+          "reader-part-3": 45.937000000005355
+        },
+        "parts": [
+          [
+            0,
+            4,
+            8,
+            12,
+            16,
+            20,
+            24,
+            28
+          ],
+          [
+            1,
+            5,
+            9,
+            13,
+            17,
+            21,
+            25,
+            29
+          ],
+          [
+            2,
+            6,
+            10,
+            14,
+            18,
+            22,
+            26,
+            30
+          ],
+          [
+            3,
+            7,
+            11,
+            15,
+            19,
+            23,
+            27,
+            31
+          ]
+        ],
+        "parallel_s": 48.109000000025844
+      },
+      "crossings": 0,
+      "nonconvergence": 0,
+      "eligible": 0,
+      "controls_by_suite": {
+        "measurement": 7,
+        "quadruped": 10,
+        "portable": 11,
+        "host-batch": 7,
+        "graph-execution": 7,
+        "repertoire": 6,
+        "corpus": 3,
+        "retrieval": 9,
+        "motor-task": 7,
+        "motor-route": 5,
+        "motor-batch": 6,
+        "cpu-motor": 7,
+        "provider": 2,
+        "containment": 1,
+        "lifecycle": 17,
+        "controller": 14,
+        "creature-native": 22,
+        "righting": 12,
+        "sequence": 9,
+        "trajectory": 6,
+        "contact-reactions": 8,
+        "coupled": 14,
+        "mechanics": 25,
+        "coupled-check": 6,
+        "actuator-response": 13,
+        "probe": 3,
+        "search": 15,
+        "braking": 10,
+        "constraints": 22,
+        "restoring": 24,
+        "selector": 18,
+        "point-search": 28,
+        "point-ledger": 49,
+        "storage": 10,
+        "drive-timing": 53,
+        "drive-support": 67,
+        "drive-release": 54,
+        "drive-stagger": 74,
+        "drive-easing": 38,
+        "inverted-gather": 41,
+        "replay-roles": 13,
+        "compressed-gather": 28,
+        "rocking-drive": 29,
+        "axial-drive": 29,
+        "braced-pitch": 38
+      },
+      "windows": [
+        {
+          "cell": "brace_0_neutral_p_braced_neutral",
+          "energy": 6.172874308120726,
+          "height": 0.07212250853344304,
+          "windows": [
+            {
+              "at": 120,
+              "first": {
+                "parts": [
+                  "torso"
+                ],
+                "step": 20
+              },
+              "impulse": {
+                "front": 0.0,
+                "other": 0.0,
+                "rear": 0.0,
+                "torso": 8.606515145996102
+              },
+              "pitch": 0.0016545272173047294,
+              "share": {
+                "front": 0.0,
+                "other": 0.0,
+                "rear": 0.0,
+                "torso": 1.0
+              },
+              "total": 8.606515145996102
+            },
+            {
+              "at": 600,
+              "first": {
+                "parts": [
+                  "torso"
+                ],
+                "step": 20
+              },
+              "impulse": {
+                "front": 10.769036060266831,
+                "other": 0.0,
+                "rear": 11.3081381049231,
+                "torso": 24.20193846707361
+              },
+              "pitch": 0.012523112481006429,
+              "share": {
+                "front": 0.23269754858608038,
+                "other": 0.0,
+                "rear": 0.24434647644993124,
+                "torso": 0.5229559749639884
+              },
+              "total": 46.27911263226354
+            }
+          ]
+        },
+        {
+          "cell": "brace_0_neutral_n_braced_neutral",
+          "energy": 6.172874308120726,
+          "height": 0.07212250853344304,
+          "windows": [
+            {
+              "at": 120,
+              "first": {
+                "parts": [
+                  "torso"
+                ],
+                "step": 20
+              },
+              "impulse": {
+                "front": 0.0,
+                "other": 0.0,
+                "rear": 0.0,
+                "torso": 8.606515145996102
+              },
+              "pitch": 0.001654527217304754,
+              "share": {
+                "front": 0.0,
+                "other": 0.0,
+                "rear": 0.0,
+                "torso": 1.0
+              },
+              "total": 8.606515145996102
+            },
+            {
+              "at": 600,
+              "first": {
+                "parts": [
+                  "torso"
+                ],
+                "step": 20
+              },
+              "impulse": {
+                "front": 10.769036060266831,
+                "other": 0.0,
+                "rear": 11.3081381049231,
+                "torso": 24.20193846707361
+              },
+              "pitch": 0.012523112481006375,
+              "share": {
+                "front": 0.23269754858608038,
+                "other": 0.0,
+                "rear": 0.24434647644993124,
+                "torso": 0.5229559749639884
+              },
+              "total": 46.27911263226354
+            }
+          ]
+        },
+        {
+          "cell": "brace_0_front_p_braced_front",
+          "energy": 7.821229159589507,
+          "height": 0.13672989416723644,
+          "windows": [
+            {
+              "at": 120,
+              "first": {
+                "parts": [
+                  "front"
+                ],
+                "step": 23
+              },
+              "impulse": {
+                "front": 3.3416904410514032,
+                "other": 0.0,
+                "rear": 0.0,
+                "torso": 5.68711107840574
+              },
+              "pitch": 2.3245050551533293,
+              "share": {
+                "front": 0.3701145089799606,
+                "other": 0.0,
+                "rear": 0.0,
+                "torso": 0.6298854910200393
+              },
+              "total": 9.028801519457144
+            },
+            {
+              "at": 600,
+              "first": {
+                "parts": [
+                  "front"
+                ],
+                "step": 23
+              },
+              "impulse": {
+                "front": 18.764102581269015,
+                "other": 0.0,
+                "rear": 11.986035983541093,
+                "torso": 15.513766022154963
+              },
+              "pitch": 0.03558663510755111,
+              "share": {
+                "front": 0.40558839010220143,
+                "other": 0.0,
+                "rear": 0.2590796451477677,
+                "torso": 0.3353319647500309
+              },
+              "total": 46.26390458696507
+            }
+          ]
+        },
+        {
+          "cell": "brace_0_front_n_braced_front",
+          "energy": 7.821229159589507,
+          "height": 0.13672989416723644,
+          "windows": [
+            {
+              "at": 120,
+              "first": {
+                "parts": [
+                  "front"
+                ],
+                "step": 23
+              },
+              "impulse": {
+                "front": 3.341690441051403,
+                "other": 0.0,
+                "rear": 0.0,
+                "torso": 5.6871110784057395
+              },
+              "pitch": 2.3245050551533293,
+              "share": {
+                "front": 0.3701145089799607,
+                "other": 0.0,
+                "rear": 0.0,
+                "torso": 0.6298854910200394
+              },
+              "total": 9.028801519457142
+            },
+            {
+              "at": 600,
+              "first": {
+                "parts": [
+                  "front"
+                ],
+                "step": 23
+              },
+              "impulse": {
+                "front": 18.764102581269015,
+                "other": 0.0,
+                "rear": 11.986035983541095,
+                "torso": 15.513766022154963
+              },
+              "pitch": 0.03558663510755105,
+              "share": {
+                "front": 0.40558839010220143,
+                "other": 0.0,
+                "rear": 0.25907964514776777,
+                "torso": 0.3353319647500309
+              },
+              "total": 46.26390458696507
+            }
+          ]
+        },
+        {
+          "cell": "brace_0_rear_p_braced_rear",
+          "energy": 7.570466873272219,
+          "height": 0.13672989416723644,
+          "windows": [
+            {
+              "at": 120,
+              "first": {
+                "parts": [
+                  "rear"
+                ],
+                "step": 23
+              },
+              "impulse": {
+                "front": 0.0,
+                "other": 0.0,
+                "rear": 3.5420936849454656,
+                "torso": 5.5263928430319265
+              },
+              "pitch": -2.3449434121517374,
+              "share": {
+                "front": 0.0,
+                "other": 0.0,
+                "rear": 0.3905936976382633,
+                "torso": 0.6094063023617368
+              },
+              "total": 9.068486527977392
+            },
+            {
+              "at": 600,
+              "first": {
+                "parts": [
+                  "rear"
+                ],
+                "step": 23
+              },
+              "impulse": {
+                "front": 11.427226961913755,
+                "other": 0.0,
+                "rear": 19.882387975091145,
+                "torso": 14.954076575069642
+              },
+              "pitch": -0.009897781634005327,
+              "share": {
+                "front": 0.24700205687069562,
+                "other": 0.0,
+                "rear": 0.42976224605643415,
+                "torso": 0.32323569707287014
+              },
+              "total": 46.263691512074544
+            }
+          ]
+        },
+        {
+          "cell": "brace_0_rear_n_braced_rear",
+          "energy": 7.570466873272219,
+          "height": 0.13672989416723644,
+          "windows": [
+            {
+              "at": 120,
+              "first": {
+                "parts": [
+                  "rear"
+                ],
+                "step": 23
+              },
+              "impulse": {
+                "front": 0.0,
+                "other": 0.0,
+                "rear": 3.5420936849454656,
+                "torso": 5.5263928430319265
+              },
+              "pitch": -2.3449434121517374,
+              "share": {
+                "front": 0.0,
+                "other": 0.0,
+                "rear": 0.3905936976382633,
+                "torso": 0.6094063023617368
+              },
+              "total": 9.068486527977392
+            },
+            {
+              "at": 600,
+              "first": {
+                "parts": [
+                  "rear"
+                ],
+                "step": 23
+              },
+              "impulse": {
+                "front": 11.427226961913757,
+                "other": 0.0,
+                "rear": 19.882387975091145,
+                "torso": 14.954076575069642
+              },
+              "pitch": -0.009897781634005365,
+              "share": {
+                "front": 0.24700205687069565,
+                "other": 0.0,
+                "rear": 0.42976224605643415,
+                "torso": 0.32323569707287014
+              },
+              "total": 46.263691512074544
+            }
+          ]
+        },
+        {
+          "cell": "brace_0_both_p_braced_both",
+          "energy": 6.230342494864251,
+          "height": 0.13672989416723644,
+          "windows": [
+            {
+              "at": 120,
+              "first": {
+                "parts": [
+                  "rear"
+                ],
+                "step": 29
+              },
+              "impulse": {
+                "front": 4.36249023595075,
+                "other": 0.0,
+                "rear": 4.576405664148418,
+                "torso": 0.0
+              },
+              "pitch": 0.01635028955080232,
+              "share": {
+                "front": 0.48803457213349494,
+                "other": 0.0,
+                "rear": 0.511965427866505,
+                "torso": 0.0
+              },
+              "total": 8.938895900099169
+            },
+            {
+              "at": 600,
+              "first": {
+                "parts": [
+                  "rear"
+                ],
+                "step": 29
+              },
+              "impulse": {
+                "front": 22.61477139253812,
+                "other": 0.0,
+                "rear": 23.628442724180342,
+                "torso": 0.0
+              },
+              "pitch": 0.01317578931737904,
+              "share": {
+                "front": 0.4890397829064855,
+                "other": 0.0,
+                "rear": 0.5109602170935146,
+                "torso": 0.0
+              },
+              "total": 46.24321411671846
+            }
+          ]
+        },
+        {
+          "cell": "brace_0_both_n_braced_both",
+          "energy": 6.230342494864251,
+          "height": 0.13672989416723644,
+          "windows": [
+            {
+              "at": 120,
+              "first": {
+                "parts": [
+                  "rear"
+                ],
+                "step": 29
+              },
+              "impulse": {
+                "front": 4.36249023595075,
+                "other": 0.0,
+                "rear": 4.576405664148418,
+                "torso": 0.0
+              },
+              "pitch": 0.016350289550802415,
+              "share": {
+                "front": 0.48803457213349494,
+                "other": 0.0,
+                "rear": 0.511965427866505,
+                "torso": 0.0
+              },
+              "total": 8.938895900099169
+            },
+            {
+              "at": 600,
+              "first": {
+                "parts": [
+                  "rear"
+                ],
+                "step": 29
+              },
+              "impulse": {
+                "front": 22.61477139253812,
+                "other": 0.0,
+                "rear": 23.628442724180342,
+                "torso": 0.0
+              },
+              "pitch": 0.013175789317379474,
+              "share": {
+                "front": 0.4890397829064855,
+                "other": 0.0,
+                "rear": 0.5109602170935146,
+                "torso": 0.0
+              },
+              "total": 46.24321411671846
+            }
+          ]
+        },
+        {
+          "cell": "brace_1_front_p_braced_front",
+          "energy": 8.563405692628098,
+          "height": 0.15544639344439337,
+          "windows": [
+            {
+              "at": 120,
+              "first": {
+                "parts": [
+                  "front"
+                ],
+                "step": 23
+              },
+              "impulse": {
+                "front": 3.1311500287402056,
+                "other": 0.0,
+                "rear": 0.0,
+                "torso": 6.059507799790319
+              },
+              "pitch": 3.906129900165149,
+              "share": {
+                "front": 0.3406883475761863,
+                "other": 0.0,
+                "rear": 0.0,
+                "torso": 0.6593116524238136
+              },
+              "total": 9.190657828530526
+            },
+            {
+              "at": 600,
+              "first": {
+                "parts": [
+                  "front"
+                ],
+                "step": 23
+              },
+              "impulse": {
+                "front": 18.808884151013128,
+                "other": 0.0,
+                "rear": 13.659052007956689,
+                "torso": 13.81287008935003
+              },
+              "pitch": 0.04222783147355616,
+              "share": {
+                "front": 0.4064078756557089,
+                "other": 0.0,
+                "rear": 0.2951342708825985,
+                "torso": 0.2984578534616925
+              },
+              "total": 46.28080624831985
+            }
+          ]
+        },
+        {
+          "cell": "brace_1_front_n_braced_front",
+          "energy": 8.563405692628098,
+          "height": 0.15544639344439337,
+          "windows": [
+            {
+              "at": 120,
+              "first": {
+                "parts": [
+                  "front"
+                ],
+                "step": 23
+              },
+              "impulse": {
+                "front": 3.131150028740206,
+                "other": 0.0,
+                "rear": 0.0,
+                "torso": 6.059507799790321
+              },
+              "pitch": 3.906129900165148,
+              "share": {
+                "front": 0.3406883475761863,
+                "other": 0.0,
+                "rear": 0.0,
+                "torso": 0.6593116524238136
+              },
+              "total": 9.190657828530528
+            },
+            {
+              "at": 600,
+              "first": {
+                "parts": [
+                  "front"
+                ],
+                "step": 23
+              },
+              "impulse": {
+                "front": 18.808884151013128,
+                "other": 0.0,
+                "rear": 13.659052007956685,
+                "torso": 13.81287008935003
+              },
+              "pitch": 0.04222783147355596,
+              "share": {
+                "front": 0.40640787565570896,
+                "other": 0.0,
+                "rear": 0.29513427088259847,
+                "torso": 0.29845785346169257
+              },
+              "total": 46.28080624831984
+            }
+          ]
+        },
+        {
+          "cell": "brace_1_rear_p_braced_rear",
+          "energy": 8.280224805346823,
+          "height": 0.15544639344439337,
+          "windows": [
+            {
+              "at": 120,
+              "first": {
+                "parts": [
+                  "rear"
+                ],
+                "step": 23
+              },
+              "impulse": {
+                "front": 0.0,
+                "other": 0.0,
+                "rear": 3.3814303367830845,
+                "torso": 5.849305910744439
+              },
+              "pitch": -3.9073963830907372,
+              "share": {
+                "front": 0.0,
+                "other": 0.0,
+                "rear": 0.3663229287575852,
+                "torso": 0.6336770712424148
+              },
+              "total": 9.230736247527524
+            },
+            {
+              "at": 600,
+              "first": {
+                "parts": [
+                  "rear"
+                ],
+                "step": 23
+              },
+              "impulse": {
+                "front": 12.951349628053496,
+                "other": 0.0,
+                "rear": 20.101802068507176,
+                "torso": 13.227452832048895
+              },
+              "pitch": -0.007704596727765582,
+              "share": {
+                "front": 0.2798440029029284,
+                "other": 0.0,
+                "rear": 0.43434614290919044,
+                "torso": 0.28580985418788124
+              },
+              "total": 46.280604528609565
+            }
+          ]
+        },
+        {
+          "cell": "brace_1_rear_n_braced_rear",
+          "energy": 8.280224805346823,
+          "height": 0.15544639344439337,
+          "windows": [
+            {
+              "at": 120,
+              "first": {
+                "parts": [
+                  "rear"
+                ],
+                "step": 23
+              },
+              "impulse": {
+                "front": 0.0,
+                "other": 0.0,
+                "rear": 3.381430336783084,
+                "torso": 5.849305910744439
+              },
+              "pitch": -3.907396383090738,
+              "share": {
+                "front": 0.0,
+                "other": 0.0,
+                "rear": 0.36632292875758515,
+                "torso": 0.6336770712424148
+              },
+              "total": 9.230736247527524
+            },
+            {
+              "at": 600,
+              "first": {
+                "parts": [
+                  "rear"
+                ],
+                "step": 23
+              },
+              "impulse": {
+                "front": 12.951349628053496,
+                "other": 0.0,
+                "rear": 20.10180206850718,
+                "torso": 13.227452832048895
+              },
+              "pitch": -0.007704596727764325,
+              "share": {
+                "front": 0.2798440029029283,
+                "other": 0.0,
+                "rear": 0.43434614290919044,
+                "torso": 0.2858098541878812
+              },
+              "total": 46.28060452860957
+            }
+          ]
+        },
+        {
+          "cell": "brace_1_both_p_braced_both",
+          "energy": 7.005910812581084,
+          "height": 0.15544639344439337,
+          "windows": [
+            {
+              "at": 120,
+              "first": {
+                "parts": [
+                  "rear"
+                ],
+                "step": 29
+              },
+              "impulse": {
+                "front": 4.352065957837937,
+                "other": 0.0,
+                "rear": 4.598521455473013,
+                "torso": 0.0
+              },
+              "pitch": 0.022424255532380963,
+              "share": {
+                "front": 0.4862324400480936,
+                "other": 0.0,
+                "rear": 0.5137675599519066,
+                "torso": 0.0
+              },
+              "total": 8.950587413310949
+            },
+            {
+              "at": 600,
+              "first": {
+                "parts": [
+                  "rear"
+                ],
+                "step": 29
+              },
+              "impulse": {
+                "front": 22.533458529903015,
+                "other": 0.0,
+                "rear": 23.703890051561746,
+                "torso": 0.0
+              },
+              "pitch": 0.017538667885064432,
+              "share": {
+                "front": 0.48734322406488595,
+                "other": 0.0,
+                "rear": 0.5126567759351142,
+                "torso": 0.0
+              },
+              "total": 46.23734858146476
+            }
+          ]
+        },
+        {
+          "cell": "brace_1_both_n_braced_both",
+          "energy": 7.005910812581084,
+          "height": 0.15544639344439337,
+          "windows": [
+            {
+              "at": 120,
+              "first": {
+                "parts": [
+                  "rear"
+                ],
+                "step": 29
+              },
+              "impulse": {
+                "front": 4.3520659578379375,
+                "other": 0.0,
+                "rear": 4.598521455473012,
+                "torso": 0.0
+              },
+              "pitch": 0.022424255532380838,
+              "share": {
+                "front": 0.48623244004809363,
+                "other": 0.0,
+                "rear": 0.5137675599519065,
+                "torso": 0.0
+              },
+              "total": 8.950587413310949
+            },
+            {
+              "at": 600,
+              "first": {
+                "parts": [
+                  "rear"
+                ],
+                "step": 29
+              },
+              "impulse": {
+                "front": 22.533458529903015,
+                "other": 0.0,
+                "rear": 23.703890051561746,
+                "torso": 0.0
+              },
+              "pitch": 0.017538667885065216,
+              "share": {
+                "front": 0.48734322406488595,
+                "other": 0.0,
+                "rear": 0.5126567759351142,
+                "torso": 0.0
+              },
+              "total": 46.23734858146476
+            }
+          ]
+        },
+        {
+          "cell": "brace_1_neutral_p_braced_neutral",
+          "energy": 5.983467282264719,
+          "height": 0.07212201599867567,
+          "windows": [
+            {
+              "at": 120,
+              "first": {
+                "parts": [
+                  "torso"
+                ],
+                "step": 20
+              },
+              "impulse": {
+                "front": 0.0,
+                "other": 0.0,
+                "rear": 0.0,
+                "torso": 8.60343832826498
+              },
+              "pitch": 0.0020523304782679593,
+              "share": {
+                "front": 0.0,
+                "other": 0.0,
+                "rear": 0.0,
+                "torso": 1.0
+              },
+              "total": 8.60343832826498
+            },
+            {
+              "at": 600,
+              "first": {
+                "parts": [
+                  "torso"
+                ],
+                "step": 20
+              },
+              "impulse": {
+                "front": 12.078901556544986,
+                "other": 0.0,
+                "rear": 12.74690250431786,
+                "torso": 21.470633777547274
+              },
+              "pitch": 0.01683933043624325,
+              "share": {
+                "front": 0.2609034759586547,
+                "other": 0.0,
+                "rear": 0.27533225231731145,
+                "torso": 0.46376427172403384
+              },
+              "total": 46.29643783841012
+            }
+          ]
+        },
+        {
+          "cell": "brace_1_neutral_n_braced_neutral",
+          "energy": 5.983467282264719,
+          "height": 0.07212201599867567,
+          "windows": [
+            {
+              "at": 120,
+              "first": {
+                "parts": [
+                  "torso"
+                ],
+                "step": 20
+              },
+              "impulse": {
+                "front": 0.0,
+                "other": 0.0,
+                "rear": 0.0,
+                "torso": 8.60343832826498
+              },
+              "pitch": 0.002052330478267977,
+              "share": {
+                "front": 0.0,
+                "other": 0.0,
+                "rear": 0.0,
+                "torso": 1.0
+              },
+              "total": 8.60343832826498
+            },
+            {
+              "at": 600,
+              "first": {
+                "parts": [
+                  "torso"
+                ],
+                "step": 20
+              },
+              "impulse": {
+                "front": 12.078901556544986,
+                "other": 0.0,
+                "rear": 12.746902504317859,
+                "torso": 21.470633777547274
+              },
+              "pitch": 0.016839330436249363,
+              "share": {
+                "front": 0.2609034759586547,
+                "other": 0.0,
+                "rear": 0.2753322523173114,
+                "torso": 0.46376427172403384
+              },
+              "total": 46.29643783841012
+            }
+          ]
+        },
+        {
+          "cell": "brace_3_rear_p_braced_rear",
+          "energy": 7.492140785124548,
+          "height": 0.1352350016653905,
+          "windows": [
+            {
+              "at": 120,
+              "first": {
+                "parts": [
+                  "rear"
+                ],
+                "step": 23
+              },
+              "impulse": {
+                "front": 0.0,
+                "other": 0.0,
+                "rear": 3.375804477278609,
+                "torso": 5.707867439850944
+              },
+              "pitch": -2.210957260120148,
+              "share": {
+                "front": 0.0,
+                "other": 0.0,
+                "rear": 0.37163434655898114,
+                "torso": 0.6283656534410189
+              },
+              "total": 9.083671917129553
+            },
+            {
+              "at": 600,
+              "first": {
+                "parts": [
+                  "rear"
+                ],
+                "step": 23
+              },
+              "impulse": {
+                "front": 11.216031224935666,
+                "other": 0.0,
+                "rear": 19.4302625984981,
+                "torso": 15.615391646727476
+              },
+              "pitch": -0.007245673551644629,
+              "share": {
+                "front": 0.24244752673721756,
+                "other": 0.0,
+                "rear": 0.42000766727426325,
+                "torso": 0.33754480598851927
+              },
+              "total": 46.26168547016124
+            }
+          ]
+        },
+        {
+          "cell": "brace_3_rear_n_braced_rear",
+          "energy": 7.492140785124548,
+          "height": 0.1352350016653905,
+          "windows": [
+            {
+              "at": 120,
+              "first": {
+                "parts": [
+                  "rear"
+                ],
+                "step": 23
+              },
+              "impulse": {
+                "front": 0.0,
+                "other": 0.0,
+                "rear": 3.3758044772786095,
+                "torso": 5.707867439850945
+              },
+              "pitch": -2.210957260120148,
+              "share": {
+                "front": 0.0,
+                "other": 0.0,
+                "rear": 0.37163434655898114,
+                "torso": 0.6283656534410188
+              },
+              "total": 9.083671917129555
+            },
+            {
+              "at": 600,
+              "first": {
+                "parts": [
+                  "rear"
+                ],
+                "step": 23
+              },
+              "impulse": {
+                "front": 11.216031224935666,
+                "other": 0.0,
+                "rear": 19.4302625984981,
+                "torso": 15.615391646727476
+              },
+              "pitch": -0.007245673551646811,
+              "share": {
+                "front": 0.24244752673721756,
+                "other": 0.0,
+                "rear": 0.42000766727426325,
+                "torso": 0.33754480598851927
+              },
+              "total": 46.26168547016124
+            }
+          ]
+        },
+        {
+          "cell": "brace_3_both_p_braced_both",
+          "energy": 6.169215478245563,
+          "height": 0.1352350016653905,
+          "windows": [
+            {
+              "at": 120,
+              "first": {
+                "parts": [
+                  "rear"
+                ],
+                "step": 29
+              },
+              "impulse": {
+                "front": 4.350519202720435,
+                "other": 0.0,
+                "rear": 4.5979547968738474,
+                "torso": 0.0
+              },
+              "pitch": 0.007184750131400752,
+              "share": {
+                "front": 0.48617442514977244,
+                "other": 0.0,
+                "rear": 0.5138255748502276,
+                "torso": 0.0
+              },
+              "total": 8.948473999594283
+            },
+            {
+              "at": 600,
+              "first": {
+                "parts": [
+                  "rear"
+                ],
+                "step": 29
+              },
+              "impulse": {
+                "front": 22.521612050730457,
+                "other": 0.0,
+                "rear": 23.72246961582295,
+                "torso": 0.0
+              },
+              "pitch": 0.015362300036398066,
+              "share": {
+                "front": 0.4870160945810172,
+                "other": 0.0,
+                "rear": 0.5129839054189828,
+                "torso": 0.0
+              },
+              "total": 46.244081666553406
+            }
+          ]
+        },
+        {
+          "cell": "brace_3_both_n_braced_both",
+          "energy": 6.169215478245563,
+          "height": 0.1352350016653905,
+          "windows": [
+            {
+              "at": 120,
+              "first": {
+                "parts": [
+                  "rear"
+                ],
+                "step": 29
+              },
+              "impulse": {
+                "front": 4.350519202720434,
+                "other": 0.0,
+                "rear": 4.597954796873847,
+                "torso": 0.0
+              },
+              "pitch": 0.007184750131402602,
+              "share": {
+                "front": 0.4861744251497723,
+                "other": 0.0,
+                "rear": 0.5138255748502276,
+                "torso": 0.0
+              },
+              "total": 8.948473999594281
+            },
+            {
+              "at": 600,
+              "first": {
+                "parts": [
+                  "rear"
+                ],
+                "step": 29
+              },
+              "impulse": {
+                "front": 22.521612050730457,
+                "other": 0.0,
+                "rear": 23.72246961582295,
+                "torso": 0.0
+              },
+              "pitch": 0.015362300036398336,
+              "share": {
+                "front": 0.4870160945810172,
+                "other": 0.0,
+                "rear": 0.5129839054189828,
+                "torso": 0.0
+              },
+              "total": 46.244081666553406
+            }
+          ]
+        },
+        {
+          "cell": "brace_3_neutral_p_braced_neutral",
+          "energy": 6.189695228532635,
+          "height": 0.07212201599867567,
+          "windows": [
+            {
+              "at": 120,
+              "first": {
+                "parts": [
+                  "torso"
+                ],
+                "step": 20
+              },
+              "impulse": {
+                "front": 0.0,
+                "other": 0.0,
+                "rear": 0.0,
+                "torso": 8.608323345867182
+              },
+              "pitch": 0.002029300656420015,
+              "share": {
+                "front": 0.0,
+                "other": 0.0,
+                "rear": 0.0,
+                "torso": 1.0
+              },
+              "total": 8.608323345867182
+            },
+            {
+              "at": 600,
+              "first": {
+                "parts": [
+                  "torso"
+                ],
+                "step": 20
+              },
+              "impulse": {
+                "front": 10.47887432935015,
+                "other": 0.0,
+                "rear": 11.141011774384843,
+                "torso": 24.65538850851323
+              },
+              "pitch": 0.014766301391962078,
+              "share": {
+                "front": 0.22644650771184363,
+                "other": 0.0,
+                "rear": 0.24075517363728446,
+                "torso": 0.5327983186508718
+              },
+              "total": 46.275274612248225
+            }
+          ]
+        },
+        {
+          "cell": "brace_3_neutral_n_braced_neutral",
+          "energy": 6.189695228532635,
+          "height": 0.07212201599867567,
+          "windows": [
+            {
+              "at": 120,
+              "first": {
+                "parts": [
+                  "torso"
+                ],
+                "step": 20
+              },
+              "impulse": {
+                "front": 0.0,
+                "other": 0.0,
+                "rear": 0.0,
+                "torso": 8.608323345867182
+              },
+              "pitch": 0.0020293006564200276,
+              "share": {
+                "front": 0.0,
+                "other": 0.0,
+                "rear": 0.0,
+                "torso": 1.0
+              },
+              "total": 8.608323345867182
+            },
+            {
+              "at": 600,
+              "first": {
+                "parts": [
+                  "torso"
+                ],
+                "step": 20
+              },
+              "impulse": {
+                "front": 10.478874329350152,
+                "other": 0.0,
+                "rear": 11.141011774384843,
+                "torso": 24.65538850851323
+              },
+              "pitch": 0.014766301391962078,
+              "share": {
+                "front": 0.2264465077118437,
+                "other": 0.0,
+                "rear": 0.24075517363728446,
+                "torso": 0.5327983186508718
+              },
+              "total": 46.275274612248225
+            }
+          ]
+        },
+        {
+          "cell": "brace_3_front_p_braced_front",
+          "energy": 7.78612418665321,
+          "height": 0.1352350016653905,
+          "windows": [
+            {
+              "at": 120,
+              "first": {
+                "parts": [
+                  "front"
+                ],
+                "step": 23
+              },
+              "impulse": {
+                "front": 3.1213409074353913,
+                "other": 0.0,
+                "rear": 0.0,
+                "torso": 5.8797399636429315
+              },
+              "pitch": 2.219029935005614,
+              "share": {
+                "front": 0.34677400993748175,
+                "other": 0.0,
+                "rear": 0.0,
+                "torso": 0.6532259900625182
+              },
+              "total": 9.001080871078322
+            },
+            {
+              "at": 600,
+              "first": {
+                "parts": [
+                  "front"
+                ],
+                "step": 23
+              },
+              "impulse": {
+                "front": 18.075635355957246,
+                "other": 0.0,
+                "rear": 11.865362061174242,
+                "torso": 16.32061838038917
+              },
+              "pitch": 0.03730765781325859,
+              "share": {
+                "front": 0.3907264163679728,
+                "other": 0.0,
+                "rear": 0.25648395233549437,
+                "torso": 0.3527896312965328
+              },
+              "total": 46.26161579752066
+            }
+          ]
+        },
+        {
+          "cell": "brace_3_front_n_braced_front",
+          "energy": 7.78612418665321,
+          "height": 0.1352350016653905,
+          "windows": [
+            {
+              "at": 120,
+              "first": {
+                "parts": [
+                  "front"
+                ],
+                "step": 23
+              },
+              "impulse": {
+                "front": 3.121340907435391,
+                "other": 0.0,
+                "rear": 0.0,
+                "torso": 5.8797399636429315
+              },
+              "pitch": 2.219029935005614,
+              "share": {
+                "front": 0.34677400993748175,
+                "other": 0.0,
+                "rear": 0.0,
+                "torso": 0.6532259900625182
+              },
+              "total": 9.001080871078322
+            },
+            {
+              "at": 600,
+              "first": {
+                "parts": [
+                  "front"
+                ],
+                "step": 23
+              },
+              "impulse": {
+                "front": 18.075635355957246,
+                "other": 0.0,
+                "rear": 11.865362061174242,
+                "torso": 16.32061838038917
+              },
+              "pitch": 0.03730765781325754,
+              "share": {
+                "front": 0.3907264163679728,
+                "other": 0.0,
+                "rear": 0.25648395233549437,
+                "torso": 0.3527896312965328
+              },
+              "total": 46.26161579752066
+            }
+          ]
+        },
+        {
+          "cell": "brace_6_both_p_braced_both",
+          "energy": 7.040479864813569,
+          "height": 0.15567008893897655,
+          "windows": [
+            {
+              "at": 120,
+              "first": {
+                "parts": [
+                  "rear"
+                ],
+                "step": 29
+              },
+              "impulse": {
+                "front": 4.449538647937741,
+                "other": 0.0,
+                "rear": 4.504264738508171,
+                "torso": 0.0
+              },
+              "pitch": 0.005848867662008667,
+              "share": {
+                "front": 0.4969439751908517,
+                "other": 0.0,
+                "rear": 0.5030560248091483,
+                "torso": 0.0
+              },
+              "total": 8.953803386445912
+            },
+            {
+              "at": 600,
+              "first": {
+                "parts": [
+                  "rear"
+                ],
+                "step": 29
+              },
+              "impulse": {
+                "front": 22.98841619297358,
+                "other": 0.0,
+                "rear": 23.24858045363169,
+                "torso": 0.0
+              },
+              "pitch": 0.003746794255195253,
+              "share": {
+                "front": 0.49718662240708916,
+                "other": 0.0,
+                "rear": 0.5028133775929109,
+                "torso": 0.0
+              },
+              "total": 46.23699664660527
+            }
+          ]
+        },
+        {
+          "cell": "brace_6_both_n_braced_both",
+          "energy": 7.040479864813567,
+          "height": 0.15567008893897655,
+          "windows": [
+            {
+              "at": 120,
+              "first": {
+                "parts": [
+                  "rear"
+                ],
+                "step": 29
+              },
+              "impulse": {
+                "front": 4.44953864793774,
+                "other": 0.0,
+                "rear": 4.504264738508169,
+                "torso": 0.0
+              },
+              "pitch": 0.005848867662008331,
+              "share": {
+                "front": 0.49694397519085176,
+                "other": 0.0,
+                "rear": 0.5030560248091483,
+                "torso": 0.0
+              },
+              "total": 8.953803386445909
+            },
+            {
+              "at": 600,
+              "first": {
+                "parts": [
+                  "rear"
+                ],
+                "step": 29
+              },
+              "impulse": {
+                "front": 22.988416192973578,
+                "other": 0.0,
+                "rear": 23.248580453631686,
+                "torso": 0.0
+              },
+              "pitch": 0.003746794255196019,
+              "share": {
+                "front": 0.49718662240708916,
+                "other": 0.0,
+                "rear": 0.5028133775929109,
+                "torso": 0.0
+              },
+              "total": 46.23699664660526
+            }
+          ]
+        },
+        {
+          "cell": "brace_6_neutral_p_braced_neutral",
+          "energy": 6.040923598966676,
+          "height": 0.07226448492826437,
+          "windows": [
+            {
+              "at": 120,
+              "first": {
+                "parts": [
+                  "torso"
+                ],
+                "step": 20
+              },
+              "impulse": {
+                "front": 0.0,
+                "other": 0.0,
+                "rear": 0.0,
+                "torso": 8.595733870157844
+              },
+              "pitch": 0.0004550028464500896,
+              "share": {
+                "front": 0.0,
+                "other": 0.0,
+                "rear": 0.0,
+                "torso": 1.0
+              },
+              "total": 8.595733870157844
+            },
+            {
+              "at": 600,
+              "first": {
+                "parts": [
+                  "torso"
+                ],
+                "step": 20
+              },
+              "impulse": {
+                "front": 12.398341519806722,
+                "other": 0.0,
+                "rear": 12.538920428060411,
+                "torso": 21.35945367011507
+              },
+              "pitch": 0.0035471087214147506,
+              "share": {
+                "front": 0.2678017512540578,
+                "other": 0.0,
+                "rear": 0.2708382281699081,
+                "torso": 0.46136002057603415
+              },
+              "total": 46.2967156179822
+            }
+          ]
+        },
+        {
+          "cell": "brace_6_neutral_n_braced_neutral",
+          "energy": 6.040923598966676,
+          "height": 0.07226448492826437,
+          "windows": [
+            {
+              "at": 120,
+              "first": {
+                "parts": [
+                  "torso"
+                ],
+                "step": 20
+              },
+              "impulse": {
+                "front": 0.0,
+                "other": 0.0,
+                "rear": 0.0,
+                "torso": 8.595733870157844
+              },
+              "pitch": 0.00045500284645010763,
+              "share": {
+                "front": 0.0,
+                "other": 0.0,
+                "rear": 0.0,
+                "torso": 1.0
+              },
+              "total": 8.595733870157844
+            },
+            {
+              "at": 600,
+              "first": {
+                "parts": [
+                  "torso"
+                ],
+                "step": 20
+              },
+              "impulse": {
+                "front": 12.398341519806724,
+                "other": 0.0,
+                "rear": 12.538920428060411,
+                "torso": 21.35945367011507
+              },
+              "pitch": 0.003547108721413676,
+              "share": {
+                "front": 0.26780175125405786,
+                "other": 0.0,
+                "rear": 0.2708382281699081,
+                "torso": 0.46136002057603415
+              },
+              "total": 46.2967156179822
+            }
+          ]
+        },
+        {
+          "cell": "brace_6_front_p_braced_front",
+          "energy": 8.501386404415479,
+          "height": 0.15567008893897655,
+          "windows": [
+            {
+              "at": 120,
+              "first": {
+                "parts": [
+                  "front"
+                ],
+                "step": 23
+              },
+              "impulse": {
+                "front": 3.409200811859234,
+                "other": 0.0,
+                "rear": 0.0,
+                "torso": 5.779612039893488
+              },
+              "pitch": 3.865548506936164,
+              "share": {
+                "front": 0.3710164595646265,
+                "other": 0.0,
+                "rear": 0.0,
+                "torso": 0.6289835404353735
+              },
+              "total": 9.188812851752722
+            },
+            {
+              "at": 600,
+              "first": {
+                "parts": [
+                  "front"
+                ],
+                "step": 23
+              },
+              "impulse": {
+                "front": 19.686253263002456,
+                "other": 0.0,
+                "rear": 13.342760165684245,
+                "torso": 13.25175708264045
+              },
+              "pitch": 0.02866676746457145,
+              "share": {
+                "front": 0.4253657198335597,
+                "other": 0.0,
+                "rear": 0.2883003030906459,
+                "torso": 0.28633397707579444
+              },
+              "total": 46.28077051132715
+            }
+          ]
+        },
+        {
+          "cell": "brace_6_front_n_braced_front",
+          "energy": 8.501386404415477,
+          "height": 0.15567008893897655,
+          "windows": [
+            {
+              "at": 120,
+              "first": {
+                "parts": [
+                  "front"
+                ],
+                "step": 23
+              },
+              "impulse": {
+                "front": 3.4092008118592334,
+                "other": 0.0,
+                "rear": 0.0,
+                "torso": 5.77961203989349
+              },
+              "pitch": 3.865548506936169,
+              "share": {
+                "front": 0.3710164595646264,
+                "other": 0.0,
+                "rear": 0.0,
+                "torso": 0.6289835404353736
+              },
+              "total": 9.188812851752722
+            },
+            {
+              "at": 600,
+              "first": {
+                "parts": [
+                  "front"
+                ],
+                "step": 23
+              },
+              "impulse": {
+                "front": 19.68625326300246,
+                "other": 0.0,
+                "rear": 13.342760165684247,
+                "torso": 13.25175708264045
+              },
+              "pitch": 0.028666767464575235,
+              "share": {
+                "front": 0.42536571983355975,
+                "other": 0.0,
+                "rear": 0.2883003030906459,
+                "torso": 0.2863339770757944
+              },
+              "total": 46.280770511327155
+            }
+          ]
+        },
+        {
+          "cell": "brace_6_rear_p_braced_rear",
+          "energy": 8.438026678484269,
+          "height": 0.15567008893897655,
+          "windows": [
+            {
+              "at": 120,
+              "first": {
+                "parts": [
+                  "rear"
+                ],
+                "step": 23
+              },
+              "impulse": {
+                "front": 0.0,
+                "other": 0.0,
+                "rear": 3.468831826689177,
+                "torso": 5.752551541568102
+              },
+              "pitch": -3.8562452551950694,
+              "share": {
+                "front": 0.0,
+                "other": 0.0,
+                "rear": 0.37617260753195875,
+                "torso": 0.6238273924680413
+              },
+              "total": 9.221383368257278
+            },
+            {
+              "at": 600,
+              "first": {
+                "parts": [
+                  "rear"
+                ],
+                "step": 23
+              },
+              "impulse": {
+                "front": 13.18942081670232,
+                "other": 0.0,
+                "rear": 19.96895781275722,
+                "torso": 13.122431537061772
+              },
+              "pitch": -0.021282142845703126,
+              "share": {
+                "front": 0.28498681784622915,
+                "other": 0.0,
+                "rear": 0.43147381692126036,
+                "torso": 0.2835393652325105
+              },
+              "total": 46.28081016652131
+            }
+          ]
+        },
+        {
+          "cell": "brace_6_rear_n_braced_rear",
+          "energy": 8.438026678484267,
+          "height": 0.15567008893897655,
+          "windows": [
+            {
+              "at": 120,
+              "first": {
+                "parts": [
+                  "rear"
+                ],
+                "step": 23
+              },
+              "impulse": {
+                "front": 0.0,
+                "other": 0.0,
+                "rear": 3.4688318266891778,
+                "torso": 5.752551541568102
+              },
+              "pitch": -3.8562452551950686,
+              "share": {
+                "front": 0.0,
+                "other": 0.0,
+                "rear": 0.37617260753195875,
+                "torso": 0.6238273924680412
+              },
+              "total": 9.22138336825728
+            },
+            {
+              "at": 600,
+              "first": {
+                "parts": [
+                  "rear"
+                ],
+                "step": 23
+              },
+              "impulse": {
+                "front": 13.18942081670232,
+                "other": 0.0,
+                "rear": 19.96895781275722,
+                "torso": 13.122431537061773
+              },
+              "pitch": -0.021282142845704954,
+              "share": {
+                "front": 0.28498681784622915,
+                "other": 0.0,
+                "rear": 0.43147381692126036,
+                "torso": 0.28353936523251055
+              },
+              "total": 46.28081016652131
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "costs": {
+    "simulated_seconds": 192.3,
+    "owner_seconds": 1035.9379999999946,
+    "independent_reader_seconds": 35.85296540000127,
+    "owner_inventory_files": 6090,
+    "owner_inventory_bytes": 1809104864,
+    "scope": "Owner inventories include gates, manifests, pilot and main streams. Reader files are separate. Owner and reader seconds are accumulated over distinct starts, including both pilots where applicable."
+  },
+  "summary": {
+    "turned": 0,
+    "loaded": 16,
+    "load_and_turn": 0,
+    "eligible": 0,
+    "signed_degrees": {
+      "minimum": 2.210957260120148,
+      "maximum": 3.907396383090738
+    },
+    "distal_share_gain": {
+      "minimum": 0.3406883475761863,
+      "maximum": 0.3905936976382633
+    },
+    "torso_share_reduction": {
+      "minimum": 0.3406883475761864,
+      "maximum": 0.39059369763826324
+    }
+  },
+  "follow_up": "sdk/discovery/creature_braced_turn_windows_result_v3.json",
+  "comparison": {
+    "arms": {
+      "front": {
+        "cases": [
+          {
+            "body": 0,
+            "sign": 1,
+            "complete": true,
+            "leading": true,
+            "distal": 0.3701145089799606,
+            "unload": 0.3701145089799607,
+            "load": true,
+            "turn": 2.3245050551533293,
+            "delta": {
+              "neutral": 2.3228505279360245,
+              "rear": 4.669448467305067,
+              "both": 2.3081547656025267
+            },
+            "moved": false,
+            "boundary": false,
+            "both": false
+          },
+          {
+            "body": 0,
+            "sign": -1,
+            "complete": true,
+            "leading": true,
+            "distal": 0.3701145089799607,
+            "unload": 0.37011450897996057,
+            "load": true,
+            "turn": 2.3245050551533293,
+            "delta": {
+              "neutral": 2.3228505279360245,
+              "rear": 4.669448467305067,
+              "both": 2.3081547656025267
+            },
+            "moved": false,
+            "boundary": false,
+            "both": false
+          },
+          {
+            "body": 1,
+            "sign": 1,
+            "complete": true,
+            "leading": true,
+            "distal": 0.3406883475761863,
+            "unload": 0.3406883475761864,
+            "load": true,
+            "turn": 3.906129900165149,
+            "delta": {
+              "rear": 7.813526283255886,
+              "both": 3.883705644632768,
+              "neutral": 3.9040775696868812
+            },
+            "moved": false,
+            "boundary": false,
+            "both": false
+          },
+          {
+            "body": 1,
+            "sign": -1,
+            "complete": true,
+            "leading": true,
+            "distal": 0.3406883475761863,
+            "unload": 0.3406883475761864,
+            "load": true,
+            "turn": 3.906129900165148,
+            "delta": {
+              "rear": 7.813526283255886,
+              "both": 3.883705644632767,
+              "neutral": 3.9040775696868804
+            },
+            "moved": false,
+            "boundary": false,
+            "both": false
+          },
+          {
+            "body": 3,
+            "sign": 1,
+            "complete": true,
+            "leading": true,
+            "distal": 0.34677400993748175,
+            "unload": 0.34677400993748175,
+            "load": true,
+            "turn": 2.219029935005614,
+            "delta": {
+              "rear": 4.429987195125762,
+              "both": 2.2118451848742136,
+              "neutral": 2.217000634349194
+            },
+            "moved": false,
+            "boundary": false,
+            "both": false
+          },
+          {
+            "body": 3,
+            "sign": -1,
+            "complete": true,
+            "leading": true,
+            "distal": 0.34677400993748175,
+            "unload": 0.34677400993748175,
+            "load": true,
+            "turn": 2.219029935005614,
+            "delta": {
+              "rear": 4.429987195125762,
+              "both": 2.211845184874212,
+              "neutral": 2.217000634349194
+            },
+            "moved": false,
+            "boundary": false,
+            "both": false
+          },
+          {
+            "body": 6,
+            "sign": 1,
+            "complete": true,
+            "leading": true,
+            "distal": 0.3710164595646265,
+            "unload": 0.3710164595646265,
+            "load": true,
+            "turn": 3.865548506936164,
+            "delta": {
+              "both": 3.8596996392741554,
+              "neutral": 3.865093504089714,
+              "rear": 7.721793762131234
+            },
+            "moved": false,
+            "boundary": false,
+            "both": false
+          },
+          {
+            "body": 6,
+            "sign": -1,
+            "complete": true,
+            "leading": true,
+            "distal": 0.3710164595646264,
+            "unload": 0.37101645956462637,
+            "load": true,
+            "turn": 3.865548506936169,
+            "delta": {
+              "both": 3.8596996392741607,
+              "neutral": 3.8650935040897187,
+              "rear": 7.721793762131238
+            },
+            "moved": false,
+            "boundary": false,
+            "both": false
+          }
+        ],
+        "pairs": [],
+        "stand_losses": [],
+        "lost_peaks": [],
+        "priority": false
+      },
+      "rear": {
+        "cases": [
+          {
+            "body": 0,
+            "sign": 1,
+            "complete": true,
+            "leading": true,
+            "distal": 0.3905936976382633,
+            "unload": 0.39059369763826324,
+            "load": true,
+            "turn": 2.3449434121517374,
+            "delta": {
+              "neutral": 2.346597939369042,
+              "front": 4.669448467305067,
+              "both": 2.36129370170254
+            },
+            "moved": false,
+            "boundary": false,
+            "both": false
+          },
+          {
+            "body": 0,
+            "sign": -1,
+            "complete": true,
+            "leading": true,
+            "distal": 0.3905936976382633,
+            "unload": 0.39059369763826324,
+            "load": true,
+            "turn": 2.3449434121517374,
+            "delta": {
+              "neutral": 2.346597939369042,
+              "front": 4.669448467305067,
+              "both": 2.36129370170254
+            },
+            "moved": false,
+            "boundary": false,
+            "both": false
+          },
+          {
+            "body": 1,
+            "sign": 1,
+            "complete": true,
+            "leading": true,
+            "distal": 0.3663229287575852,
+            "unload": 0.3663229287575852,
+            "load": true,
+            "turn": 3.9073963830907372,
+            "delta": {
+              "front": 7.813526283255886,
+              "both": 3.9298206386231183,
+              "neutral": 3.909448713569005
+            },
+            "moved": false,
+            "boundary": false,
+            "both": false
+          },
+          {
+            "body": 1,
+            "sign": -1,
+            "complete": true,
+            "leading": true,
+            "distal": 0.36632292875758515,
+            "unload": 0.3663229287575852,
+            "load": true,
+            "turn": 3.907396383090738,
+            "delta": {
+              "front": 7.813526283255886,
+              "both": 3.929820638623119,
+              "neutral": 3.909448713569006
+            },
+            "moved": false,
+            "boundary": false,
+            "both": false
+          },
+          {
+            "body": 3,
+            "sign": 1,
+            "complete": true,
+            "leading": true,
+            "distal": 0.37163434655898114,
+            "unload": 0.3716343465589811,
+            "load": true,
+            "turn": 2.210957260120148,
+            "delta": {
+              "both": 2.218142010251549,
+              "neutral": 2.212986560776568,
+              "front": 4.429987195125762
+            },
+            "moved": false,
+            "boundary": false,
+            "both": false
+          },
+          {
+            "body": 3,
+            "sign": -1,
+            "complete": true,
+            "leading": true,
+            "distal": 0.37163434655898114,
+            "unload": 0.3716343465589812,
+            "load": true,
+            "turn": 2.210957260120148,
+            "delta": {
+              "both": 2.2181420102515506,
+              "neutral": 2.212986560776568,
+              "front": 4.429987195125762
+            },
+            "moved": false,
+            "boundary": false,
+            "both": false
+          },
+          {
+            "body": 6,
+            "sign": 1,
+            "complete": true,
+            "leading": true,
+            "distal": 0.37617260753195875,
+            "unload": 0.3761726075319587,
+            "load": true,
+            "turn": 3.8562452551950694,
+            "delta": {
+              "both": 3.862094122857078,
+              "neutral": 3.8567002580415197,
+              "front": 7.721793762131234
+            },
+            "moved": false,
+            "boundary": false,
+            "both": false
+          },
+          {
+            "body": 6,
+            "sign": -1,
+            "complete": true,
+            "leading": true,
+            "distal": 0.37617260753195875,
+            "unload": 0.3761726075319588,
+            "load": true,
+            "turn": 3.8562452551950686,
+            "delta": {
+              "both": 3.862094122857077,
+              "neutral": 3.856700258041519,
+              "front": 7.721793762131238
+            },
+            "moved": false,
+            "boundary": false,
+            "both": false
+          }
+        ],
+        "pairs": [],
+        "stand_losses": [],
+        "lost_peaks": [],
+        "priority": false
+      }
+    },
+    "vetoes": [],
+    "paired_bodies": [
+      0,
+      1,
+      3,
+      6
+    ],
+    "eligible": 0,
+    "recovery_established": false,
+    "release_authority": false,
+    "automatic_adoption": false
+  }
+}

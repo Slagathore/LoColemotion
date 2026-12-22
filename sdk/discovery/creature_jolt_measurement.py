@@ -113,7 +113,12 @@ class Monitor:
         for i, values in enumerate(zip(group["rows"], spec["joints"], spec["actuators"], frame["hinges"],
                                        reply["words"], self.p["godot_caps"], strict=True)):
             try:
-                item = read_motor(values[0], i, *values[1:])
+                if self.p.get("feedback_schema") == "locolemotion_signed_feedback_session_v1":
+                    from creature_command_observation import effective
+                    actuator = dict(values[2], maximum_impulse_nms=effective(self.p, values[2], i))
+                    item = read_motor(values[0], i, values[1], actuator, *values[3:])
+                else:
+                    item = read_motor(values[0], i, *values[1:])
             except (KeyError, TypeError, ValueError, OverflowError) as exc:
                 raise ValueError(f"Motor reading step {tick}, hinge {i}, {exc}") from exc
             if self.space is None:
@@ -129,7 +134,9 @@ class Monitor:
         if not self.active:
             return None
         n = self.previous
-        require(n == len(self.solves) == len(self.digests) and n in (33, 1440), "Incomplete motor history")
+        allowed = ((145,1440) if self.p.get("feedback_schema") == "locolemotion_signed_feedback_session_v1"
+                   else (33,1440))
+        require(n == len(self.solves) == len(self.digests) and n in allowed, "Incomplete motor history")
         seen = []
         motors = []
         for i, trace in enumerate(zip(*self.solves, strict=True)):
@@ -186,7 +193,7 @@ def timeline(frames, controls, case):
     return history
 
 
-def compare_streams(packets, records):
+def compare_streams(packets, records, expected_pairs=4):
     pairs = []
     for p in packets:
         if not measured(p):
@@ -205,7 +212,7 @@ def compare_streams(packets, records):
                 if x[k] != y[k] and first[k] is None:
                     first[k] = dict(tick=t, stock=x[k], instrumented=y[k])
         pairs.append(dict(stock=other, instrumented=p["cell_id"], first=first))
-    require(len(pairs) == 4, "Missing Jolt pair")
+    require(len(pairs) == expected_pairs, "Missing Jolt pair")
     return pairs
 
 

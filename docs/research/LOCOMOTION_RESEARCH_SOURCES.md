@@ -4306,3 +4306,23 @@ The [two-image replay](../../sdk/discovery/creature_host_mapping_replay_result_v
 uses the original signed pilot inputs. All three checks leave host
 physics and delivered motor effort open. No new external
 sources, private populations or execution rights were used.
+
+### 2026-12-22. Prepared support, recording cost and signed transfer
+
+The [twenty-second comparison](../../sdk/discovery/creature_comparison_component_v22.json)
+links the [32 main CPU starts](../../sdk/discovery/creature_braced_pitch_result_v1.json)
+to the [full turn history check](../../sdk/discovery/creature_braced_turn_windows_result_v3.json).
+Two readers recovered elevation from the recorded quaternions. Keep
+the input refusals and separate prepared loading from entry and recovery.
+The [recording trial](../../sdk/discovery/creature_pair_clock_result_v1.json)
+keeps speed and per-start agreement separate. Four slots saved 15.38% and 13.64% including verification. All 96 signed comparisons agreed on eligibility. None matched exactly, including the 32 same-width comparisons.
+
+The [gate readback](../../sdk/discovery/creature_gate_lifetime_result_v1.json)
+uses the recorded test intervals and job lifetimes. The
+[tracking windows](../../sdk/discovery/creature_signed_tracking_windows_result_v1.json)
+and [first differences](../../sdk/discovery/creature_amplitude_first_change_result_v2.json)
+reuse exposed Warp histories. A common verdict can survive differences
+in the first solved states. The [signed trial](../../sdk/discovery/creature_signed_feedback_design_v1.json)
+carries all four openings forward. Retain the earlier motor projection
+sources, licensing limits and distinction between Jolt images.
+These comparisons add no outside data, training authority or release claim.

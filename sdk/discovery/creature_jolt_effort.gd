@@ -96,14 +96,14 @@ func _initialize() -> void:
 	if ProjectSettings.get_setting("physics/3d/default_gravity") != 9.8 or ProjectSettings.get_setting("physics/3d/default_gravity_vector") != Vector3.DOWN:
 		quit(13)
 		return
-	if not _metered(packet) or not _valid(packet) or not _setup_ok(packet) or Engine.physics_ticks_per_second != 120 or ProjectSettings.get_setting("physics/3d/physics_engine") != "Jolt Physics":
+	if not _metered(packet) or not _valid(packet, _signed_mode()) or not _setup_ok(packet) or Engine.physics_ticks_per_second != 120 or ProjectSettings.get_setting("physics/3d/physics_engine") != "Jolt Physics":
 		quit(3)
 		return
 	if packet["validate_only"]:
-		if not _tests(packet) or not _feedback_tests() or not _replay_checks() or not _point_checks() or not _meter_checks():
+		if not _gated_input() or not _feedback_tests() or not _replay_checks() or not _point_checks() or not _meter_checks():
 			quit(4)
 			return
-		print("LOCO_ROUTE_CHECK ", Transport.stringify({"body":packet["name"],"controls":63,"worlds":0}))
+		print("LOCO_ROUTE_CHECK ", Transport.stringify({"body":packet["name"],"controls":(81 if _signed_mode() else 63),"worlds":0}))
 		quit(0)
 		return
 	var leaf := OS.get_environment("LOCO_ROUTE_LEAF")

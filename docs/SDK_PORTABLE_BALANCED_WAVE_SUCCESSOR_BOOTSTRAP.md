@@ -301,6 +301,18 @@ stopped before scoring. Two hosts checked setup speed after it changed.
 The cause of one request read failure remains unknown. Do not count
 an unstarted or invalid case as a walking loss.
 
+The [twenty-second component](../sdk/discovery/creature_comparison_component_v22.json)
+retains 50 [CPU starts](../sdk/discovery/creature_braced_pitch_result_v1.json)
+and 96 [Warp starts](../sdk/discovery/creature_pair_clock_result_v1.json)
+at 41f459df. Signed pitch stayed below five degrees on every one-end
+start throughout four seconds despite the intended early loading.
+Four slots saved 15.38% and 13.64% including verification. All 96 signed comparisons agreed on eligibility. None matched exactly, including the 32 same-width comparisons.
+The [signed plan](../sdk/discovery/creature_signed_feedback_v1.json)
+uses every opening below on exposed impaired 2 and 4. Require independent
+verification of 64 pilot starts before 128 full starts. Preserve each
+control, actual delivery, host and build. A common addition could
+support fresh confirmation. No qualification follows.
+
 The [twenty-first component](../sdk/discovery/creature_comparison_component_v21.json)
 retains the [new walking panels](../sdk/discovery/creature_amplitude_repeat_result_v2.json)
 at f82c327a. Independent reconstruction covered 304 starts including
@@ -312,13 +324,8 @@ on both signs, with positive forward displacement over both windows.
 Each increased full-window tracking error on all eight starts shared
 with fixed 27 in every panel.
 
-The next [CPU comparison](../sdk/discovery/creature_braced_pitch_v1.json)
-changes initial support while keeping the counterstroke fixed.
-The [timing comparison](../sdk/discovery/creature_pair_clock_design_v1.json)
-keeps every command and solve. Use separate verified pilots for widths
-two and four. Check both orders, including differences within each
-width, before interpreting the wall times. Preserve unknown stock
-Jolt effort and the [measured input projections](../sdk/discovery/creature_signed_host_budgets_result_v2.json).
+Preserve unknown stock Jolt effort and the
+[measured input projections](../sdk/discovery/creature_signed_host_budgets_result_v2.json).
 
 The [twentieth component](../sdk/discovery/creature_comparison_component_v20.json)
 retains the [pilot refusal](../sdk/discovery/creature_amplitude_repeat_result_v1.json)

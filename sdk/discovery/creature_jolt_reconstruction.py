@@ -50,7 +50,8 @@ def reference(limit):
 
 def reconstruct(p, frames, report):
     n = p["decisions"]
-    assert n in (33, 1440) and n+1 == len(frames)
+    signed = p.get("feedback_schema") == "locolemotion_signed_feedback_session_v1"
+    assert n in ((145, 1440) if signed else (33, 1440)) and n+1 == len(frames)
     assert [x["tick"] for x in frames] == list(range(n+1)) and frames[0]["consumed_reply_sha256"] == ""
     assert "solved_motors" not in frames[0]
     if not p["cell_id"].startswith("godot_jolt_metered_"):
@@ -82,6 +83,9 @@ def reconstruct(p, frames, report):
         ident = joint["joint_id"]
         actuator = shape["actuators"][index]
         maximum = actuator["maximum_impulse_nms"]
+        if signed:
+            maximum *= 3/4 if index in (0,1,4,5) else 1
+            assert maximum == p["envelope"]["motors"][index]["desired_impulse"]
         cap, torque, limit = reference(maximum)
         assert cap == p["godot_caps"][index] and ident == actuator["joint_id"]
         positive, negative, net = [], [], []

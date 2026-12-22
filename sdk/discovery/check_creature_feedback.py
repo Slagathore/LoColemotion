@@ -259,15 +259,20 @@ def inputs(plan, rev, role, attempt):
     return packets, {a["id"]: a for a in library if a["id"] in plan["profiles"]}, image
 
 
-def inspect_feedback(name, effort=False):
+def inspect_feedback(name, effort=False, *, signed=False):
+    if signed:
+        import creature_signed_reconstruction as transfer
+        assert effort
     if effort:
         import creature_jolt_reconstruction as meter
     assert P(name).name == name
     d = E / name
     assert d.resolve().parent == E.resolve()
     f = D / ("creature_jolt_effort_v1.json" if effort else "creature_feedback_v5.json")
+    if signed:
+        f = D / "creature_signed_feedback_v1.json"
     plan = j(f)
-    prior = meter.design(plan) if effort else plan
+    prior = transfer.design(plan) if signed else meter.design(plan) if effort else plan
     r = j(d / "receipt.json")
     start = j(d / "declaration.json")
     live = r["physical_launch_requested"]
@@ -276,9 +281,13 @@ def inspect_feedback(name, effort=False):
     if live:
         s = j(D / ("creature_comparison_component_v13.json" if effort else "creature_comparison_component_v12.json"))
         field = "jolt_effort" if effort else "feedback"
+        if signed:
+            s = j(D/"creature_comparison_component_v22.json")
+            field = "signed_feedback"
+            assert subprocess.check_output(["git","rev-parse","HEAD^"]).decode().strip() == plan["source_parent_commit"]
         assert verified(P("."), s[field]) == f and name == plan["route" if route else "id"]
     else:
-        assert route and name.startswith(plan["id"] + "-gate-") and rev == plan["source_parent_commit"]
+        assert (signed or route) and name.startswith(plan["id"] + "-gate-") and rev == plan["source_parent_commit"]
     for ref in plan["source_pins"]:
         verified(P("."), ref)
     assert start.pop("plan") == plan and r["source_commit"] == start["source_commit"] == rev
@@ -314,7 +323,10 @@ def inspect_feedback(name, effort=False):
     assert hashlib.sha256(identity(r["bindings"])).hexdigest() == plan["binding_digest"]
     tools = dict(plan["executables"], **plan["runtime"], feedback=plan["controller_sha256"])
     if effort:
-        assert r["schema_version"] == "locolemotion_jolt_effort_attempt_v1" and r["ledger_scope"] == plan["ledger_scope"]
+        schema = "locolemotion_signed_feedback_attempt_v1" if signed else "locolemotion_jolt_effort_attempt_v1"
+        assert r["schema_version"] == schema and r["ledger_scope"] == plan["ledger_scope"]
+        if signed:
+            assert r["world_limit"] == plan["route_worlds" if route else "main_worlds"]
         for b in plan["experiment"]["binaries"]:
             tools[b["role"]] = h(verified(E, b))
     assert r["tool_bindings"] == tools
@@ -365,7 +377,7 @@ def inspect_feedback(name, effort=False):
             and not (d / "consumed.json").exists()
         )
         return dict(out, status="gate_refused", complete=False, success=False)
-    if route:
+    if route or (signed and not live):
         assert not r["review"] and not r["route_binding"]
     else:
         prv = r["route_binding"]
@@ -373,18 +385,23 @@ def inspect_feedback(name, effort=False):
         source = E / prv["source"]
         assert prev["success"] and prev["complete"] and prv["verification"] == r["review"]
         assert prev["archive_relative_path"] == prv["source"] == plan["route"]
-        assert prev["worlds"] == plan["worlds_per_role"] and prev["controls"] == 33 * prev["worlds"]
+        assert prev["worlds"] == plan["route_worlds" if signed else "worlds_per_role"]
+        assert prev["controls"] == (145 if signed else 33) * prev["worlds"]
         assert prev["route"] and prev["source_commit"] == check["source_commit"] == rev
         assert prev["receipt"]["sha256"] == prv["owner_sha256"] == h(source / "receipt.json")
         assert prev["decision"] == j(source / "receipt.json")["result"]
         assert not prev["decision"]["observed_before_response"] and prev["decision"]["all_delivered"]
-    packets, library, image = inputs(prior, rev, route, name)
-    if effort:
-        packets.update(meter.expand(packets))
+    if signed:
+        packets, library, image = transfer.inputs(plan, rev, route, name)
+        assert len(packets) == r["world_limit"]
+    else:
+        packets, library, image = inputs(prior, rev, route, name)
+        if effort:
+            packets.update(meter.expand(packets))
     ids = list(packets)
     assert (
         r["safety_controls"] == {k: n for k, _, n in plan["gates"]}
-        and sum(r["safety_controls"].values()) == (379 if effort else 325)
+        and sum(r["safety_controls"].values()) == (717 if signed else 379 if effort else 325)
         and r["safety_controls"]["feedback-witness"] == 32
     )
     for k, _, count in plan["gates"]:
@@ -480,7 +497,7 @@ def inspect_feedback(name, effort=False):
         if k not in r["started_cells"]:
             assert not where.exists() and status == "not_started" and not r["ok"]
             continue
-        assert lane(p) not in stopped
+        assert lane(p) not in stopped and (not signed or not stopped)
         assert h(d / (path + ".json")) == r["packets"][k]
         if status == "invalid":
             assert not r["ok"] and k in r["errors"] and k not in r["observations"]
@@ -505,12 +522,17 @@ def inspect_feedback(name, effort=False):
         raw, full, stamps = messages(where, p, metadata)
         solved = meter.reconstruct(full, raw["samples"], case) if effort else None
         version = plan["instrumented_version"] if solved is not None else plan["godot_version"]
-        views, failed = survey(k, full, raw, case["delivery"], version, solved)
+        if signed:
+            views, failed = survey(k, full, raw, case["delivery"], version, solved, signed=p["envelope"])
+        else:
+            views, failed = survey(k, full, raw, case["delivery"], version, solved)
         codes, first, condition = replay(full, where, core, library[p["arm"]], views, stamps, raw)
         grade = recount(full, views, raw, codes, first, condition, case, route, solved)
         if effort and p["host"] == "godot_jolt":
             traces[k] = meter.streams(where, raw, case)
             grade["solved_motors"] = solved
+        if signed:
+            grade["signed"] = transfer.row(p,grade,views,case,route)
         grade["tracking"] = case["screen"]["raw_tracking"]
         out["verified"][k] = grade
         logs[k] = [{field: x[field] for field in STATE + COMMAND if field in x} for x in views]
@@ -530,6 +552,14 @@ def inspect_feedback(name, effort=False):
         r["completed_stages"]
     )
     assert sorted(r["claimed_worlds"]) == sorted("motion-" + k for k in ids)
+    if signed:
+        decision = transfer.certify(d, packets, logs, out["verified"], r, route, traces, prior, plan)
+        assert out["controls"] == decision["controls"] == plan["route_controls" if route else "main_controls"]
+        assert out["worlds"] == r["world_limit"]
+        technical = decision["all_delivered"] and not decision["observed_before_response"]
+        return dict(out, status="signed_route" if route else "signed_comparison", complete=True,
+                    success=technical and (route or bool(decision["carryover"]["leads"])), decision=decision,
+                    delivery_review=technical)
     if effort:
         decision = meter.dual(packets, logs, out["verified"], route, traces)
         assert identity(decision) == identity(r["result"])

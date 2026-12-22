@@ -385,7 +385,7 @@ def linked_route(plan, rev, review, successor=None):
         and data["source_commit"] == rev
         and data["archive_relative_path"] == source.name
         and data["worlds"] == len(roster)
-        and data["controls"] == 33 * len(roster)
+        and data["controls"] == plan["route_steps"] * len(roster)
         and data["decision"] == owner["result"],
         "Unverified feedback route",
     )

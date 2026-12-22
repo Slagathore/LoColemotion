@@ -55,6 +55,16 @@ fn input() -> (
     CompiledQuadruped,
     Vec<VelocityOnlyHostMappingReceiptV1>,
 ) {
+    let (raw, compiled, frames) = verified_packet("locolemotion_motion_input_v1");
+    assert_eq!(raw["lateral_velocity_m_s"], 0.001);
+    (raw, compiled, frames)
+}
+
+fn verified_packet(schema: &str) -> (
+    Value,
+    CompiledQuadruped,
+    Vec<VelocityOnlyHostMappingReceiptV1>,
+) {
     let file = PathBuf::from(std::env::var_os("LOCO_ROUTE_INPUT").expect("missing route"));
     let data = std::fs::read(file).unwrap();
     assert_eq!(
@@ -63,7 +73,7 @@ fn input() -> (
     );
     let raw: Value = serde_json::from_slice(&data).unwrap();
     assert_eq!(raw["host"], "rapier_parry");
-    assert_eq!(raw["schema_version"], "locolemotion_motion_input_v1");
+    assert_eq!(raw["schema_version"], schema);
     let descriptor: BoundedQuadrupedDescriptor =
         serde_json::from_value(raw["descriptor"].clone()).unwrap();
     let compiled = compile_bounded_quadruped(descriptor).unwrap();
@@ -76,7 +86,6 @@ fn input() -> (
         serde_json::from_value(raw["frames"].clone()).unwrap();
     check_frames(&compiled, &frames).unwrap();
     assert_eq!(raw["name"], compiled.morphology_id);
-    assert_eq!(raw["lateral_velocity_m_s"], 0.001);
     for (t, frame) in frames.iter().enumerate() {
         for (i, cmd) in frame.ordered_commands.iter().enumerate() {
             let projected = (cmd.host_target_velocity_rad_s as f32).to_bits();

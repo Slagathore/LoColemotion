@@ -11,65 +11,49 @@ earlier decisions stay in the [dated history](SDK_PRODUCT_AND_ADAPTATION_ROADMAP
 <a id="current-execution-order---2026-12-20"></a>
 <a id="current-execution-order---2026-12-19"></a>
 
-**Resume from [comparison twenty-one](../sdk/discovery/creature_comparison_component_v21.json).**
+**Resume from [comparison twenty-two](../sdk/discovery/creature_comparison_component_v22.json).**
 [Verify the published source, receipts and ownership](#resume-and-close-a-decision).
-At f82c327a the [fresh pilot and full repeats](../sdk/discovery/creature_amplitude_repeat_result_v2.json)
-completed 304 starts, 419,344 decisions and 2,096,720 solves with
-independent checks. Keep the [earlier pilot refusal](../sdk/discovery/creature_amplitude_repeat_result_v1.json)
-and its three withheld roles separate.
+At 41f459df, [prepared support](../sdk/discovery/creature_braced_pitch_result_v1.json)
+moved the load without enough turn. The [full recording trial](../sdk/discovery/creature_pair_clock_result_v1.json)
+keeps speed and exact replay separate. The two comparisons covered
+146 starts, 124,484 decisions and 622,420 solver steps. Keep the earlier
+[four openings](../sdk/discovery/creature_amplitude_repeat_result_v2.json)
+and their costs. All four served the two impaired pairs that the
+reference programs missed on three full Warp panels.
 
-**All four openings lasted twelve seconds.** Each served all twelve
-signed starts on each of three fresh Warp panels. Both copies of fixed
-27 and the scheduler served eight each. The absent provider served six.
-The four openings retained all control pairs and added impaired 2 and 4
-on both signs, with positive forward displacement over both windows.
-Each increased full-window tracking error on all eight starts shared
-with fixed 27 in every panel.
+**Swing to the receiving hosts.** A larger search on Warp cannot tell us
+whether the measured additions carry over. Keep the four openings and
+the four references fixed. Test their actual delivery and behavior on
+CPU MuJoCo, Rapier, stock Jolt and instrumented Jolt. Measure each
+host separately. Keep stock effort unknown. Attribute differences to
+the host and its projection together until a separate test isolates them.
 
-**Carry all four into the next host comparison.** Keep both holds and
-both returns, both fresh copies of 27, the absent provider and the
-scheduler. Use both signed starts on impaired 2 and 4. Declare the
-transfer on a separate checked revision after the two comparisons below.
-Measure CPU MuJoCo, Rapier and Jolt separately and on the same cases.
-Keep stock Jolt effort unknown and measure the instrumented build
-separately. Check native budgets, gains and fresh command delivery before
-interpreting the first disagreement. No challenge, training or adoption
-follows from these exposed bodies.
+1. **Check the route.** On the same clean checked revision use the
+   [signed owner](../sdk/discovery/run_creature_signed_feedback.py)
+   and the [frozen plan](../sdk/discovery/creature_signed_feedback_v1.json).
+   Run its full safety gate and 64 starts of 145 decisions on impaired
+   body 2. Verify both signs, the four openings, both copies of fixed 27,
+   the absent provider and the scheduler. Require complete independent
+   [reconstruction](../sdk/discovery/check_creature_signed_feedback.py),
+   including the actual replies, projection, exposure and timing checks.
+2. **Require the verified route before main.** Keep its exact identity
+   and source. Repeat the safety gate. Run 128 fresh starts for twelve
+   seconds each on impaired 2 and 4. Reconstruct every veto, unknown,
+   first difference and tracking window. Count agreement with each
+   earlier Warp panel by host and on the same cases across the three
+   measured hosts. Preserve any differences between Jolt images.
+3. **Close against the [declared rule](../sdk/discovery/creature_signed_feedback_design_v1.json).**
+   A lead needs the same new pair on all measured hosts and in all three
+   prior Warp repeats. Require positive total and post-return progress
+   on both signs for every addition. Retain all pairs served by any
+   fresh control. Keep unresolved cases open when they could change
+   the decision. Require fresh confirmation of a lead.
 
-**Run two independent comparisons on one clean revision.** Use the full
-safety gate before each owner and one owner or independent controller
-reader at a time. Preserve all files, failures and withheld roles.
-A technical refusal stops dependent work. A valid behavioral miss leaves
-the rest of the panel in scope. Keep the [challenge](#100-body-challenge)
-sealed.
-
-1. **Swing to prepared support.** The earlier counterstrokes failed to
-   turn the inverted starts far enough. A further timing change and a
-   change to the initial support are distinct options. Test the
-   [support change](../sdk/discovery/creature_braced_pitch_design_v1.json)
-   with the same drive. Require [18 pilot starts](../sdk/discovery/creature_braced_pitch_v1.json)
-   and both serial and partitioned replay before the 32 main starts.
-   Measure support and pitch at each end. Report height, initial energy,
-   later rotation and terminal stand separately. A prepared start leaves
-   entry into that pose open.
-2. **Swing to wider full recording.** The measured cost of the repeat
-   panels warrants testing four worlds per batch. Faster test dispatch
-   would address a different part of the cost. Keep the
-   [existing stream limit and all samples](../sdk/discovery/creature_pair_clock_design_v1.json).
-   Run the [two-slot pilot](../sdk/discovery/creature_pair_clock_a_route_v1.json)
-   then the [four-slot pilot](../sdk/discovery/creature_pair_clock_b_route_v1.json).
-   Verify each independently. Link each main to its own width and
-   execute [two](../sdk/discovery/creature_pair_clock_a_1_v1.json),
-   [four](../sdk/discovery/creature_pair_clock_b_1_v1.json),
-   [four](../sdk/discovery/creature_pair_clock_b_2_v1.json),
-   [two](../sdk/discovery/creature_pair_clock_a_2_v1.json) in that order.
-   Measure worker, owner and verified totals in both orders. Reconstruct
-   the first differing field for every signed case across all six
-   comparisons. Report per-body dynamics separately where batch
-   bookkeeping differs. Keep the exact test unchanged.
-3. **Close both decisions.** Use separate readers and preserve all
-   dispositions before the next publication. No automatic change in
-   batch width, policy, training, qualification or release follows.
+A technical refusal stops dependent work. A behavioral miss stays in
+the panel. Check motor settings and delivery before interpreting a
+difference as behavior. Retain failures and unstarted roles. Never reuse
+a consumed identity. Keep the checkout unchanged through both roles
+and their readers. Leave the [challenge](#100-body-challenge) sealed.
 
 <a id="current-execution-order---2026-12-18"></a>
 
@@ -79,9 +63,9 @@ three engines, how long that takes, and whether experience improves it.
 
 | Priority | Work to take next | Decision that moves work forward |
 | --- | --- | --- |
-| 1 | [Paired withdrawal and recovery](#paired-withdrawal-and-recovery) | Change inverted support with the counterstroke fixed. Keep preparation and entry separate. |
-| 2 | [Throughput and walking](#throughput-and-walking) | Compare complete recordings at two batch widths. Separate elapsed time, exact histories and behavior. |
-| 3 | [Transfer and adaptation](#transfer-and-adaptation) | Measure signed motor delivery and preserve host differences. Keep receipt ownership through integration. |
+| 1 | [Paired withdrawal and recovery](#paired-withdrawal-and-recovery) | Sustain the initial turn after load shifts. Keep preparation and entry separate. |
+| 2 | [Throughput and walking](#throughput-and-walking) | Keep two slots for full recording. Test continuing speed separately from opening stability. |
+| 3 | [Transfer and adaptation](#transfer-and-adaptation) | Measure signed delivery and carryover on the three engines. Preserve build differences. |
 | 4 | [100-body challenge](#100-body-challenge) | Keep the reserved families sealed. Score the frozen system once after readiness checks. |
 
 Size each step to the question. Name the approach and explain the choice
@@ -165,15 +149,29 @@ freeze. Never substitute that work for the blocked gate.
 
 ## Paired withdrawal and recovery
 
-**Prepare the support before contact.** Of [224 static cases](../sdk/discovery/creature_inverted_placement_result_v2.json),
+**Load shifted and the turn receded.** The [18-start pilot and 32 main starts](../sdk/discovery/creature_braced_pitch_result_v1.json)
+kept the counterstroke fixed. Front and rear preparations each put the
+intended end under load first on all eight signed cases. They moved
+34.07 to 39.06 percentage points of upward impulse share off the torso.
+The turns at solve 120 reached only 2.211 to 3.907 degrees against five.
+No main start stood. There were no crossings or unresolved corrections.
+
+The [full turn histories](../sdk/discovery/creature_braced_turn_windows_result_v3.json)
+show why a new reading time would fail. Across all sixteen one-end
+starts, the rise peaked at 3.034 to 4.736 degrees on solves 80 to 89,
+lost a degree by solves 124 to 137 and crossed below zero on solves
+617 to 655. Both readers agreed over 76,800 solves. Keep both prior
+input refusals. Change how the drive or support sustains the turn.
+Keep body entry and the extra energy of preparation separate.
+
+**Initial support screen.** Of [224 static cases](../sdk/discovery/creature_inverted_placement_result_v2.json),
 only the front placement at hip 1.44 and knee 0.90 rad put a distal
 contact first with a favorable initial moment on both signs of all
 four bodies. Compared with neutral, it also added 1.5964 to 2.5799 J
 of potential energy. The [two force readers](../sdk/discovery/creature_braced_readback_result_v2.json)
 agreed over 4,800 old samples and on 32 proposed starts. Preserve the
-two failed fixtures. Run fresh neutral, front, rear and both-end
-preparations with the same counterstroke. Credit a change to the whole
-preparation until a separate test isolates it.
+two failed fixtures. The fresh comparison above tested the whole
+preparation. Its loading change does not isolate the effect of energy.
 
 **Change the starting support.** A [warning comparison](../sdk/discovery/creature_early_warning_result_v2.json)
 examined the first 120 commands in 84 previously exposed walking histories.
@@ -189,8 +187,8 @@ hold the recorded motion fixed and change only the point where part
 of the torso force acts. Moving it toward loaded front contacts could
 offset opposition in 26 of 26 cases. The required share ranged from
 0.77 to 24.77 percent. The corresponding rear location covered ten.
-No load actually moved. Measure whether changing preparation alters
-front support and the resulting turn together before refining timing.
+No load actually moved. The prepared starts above changed
+support but fell short on turn.
 Keep a reachable residual pose as a separate entry question.
 
 **Prepared pose and loading.** On [fresh CPU starts](../sdk/discovery/creature_cpu_side_result_v1.json)
@@ -790,14 +788,35 @@ disjoint from the [challenge](#100-body-challenge).
 
 ### Measure cost before optimizing
 
+**Complete recording at both widths.** The [two-order trial](../sdk/discovery/creature_pair_clock_result_v1.json)
+compared two then four slots and reversed the order. With four slots,
+worker savings were 27.79% and 27.94%. Owner savings were 15.56% and
+15.07%. Including independent verification, savings were 15.38% and
+13.64%. Both orders met all three timing requirements.
+
+Eligibility, veto sets and their onset agreed in every one of 96
+matched cases. Exact history failed in all 96, including all 32 at
+unchanged width. All 64 cross-width comparisons first differed in the
+batch contact count at solve two. After aligning contacts by identity,
+79 cases first differed in position coordinates and 16 in contact
+distance at solve two. One first differed in velocity at solve 71.
+These checks leave the cause open. Keep two slots for full recording.
+No equivalence or change of default follows.
+
+The [test duration comparison](../sdk/discovery/creature_gate_lifetime_result_v1.json)
+reconstructed 404 jobs and 7,700 test executions. Across both families
+in both orders, time inside the tests accounted for most of the increase
+in summed child lifetimes. The first axial order added 155.369 child
+seconds, including 148.625 to 148.713 in tests. Concurrent jobs overlap.
+Host load was unmeasured. Keep the full serial gate.
+
 **Full recording cost.** The [stream audit](../sdk/discovery/creature_full_batch_reassembly_result_v1.json)
 reassembled all 112 files byte for byte. At the measured mean rates,
 each of the 28 controller logs alone projects above the 256 MiB cap at
 1,440 decisions. Keeping [two controller files per batch](../sdk/discovery/creature_paired_controller_result_v1.json)
 preserved every record and left the other streams intact. The largest
-projection under the observed peak rate was 229,410,720 bytes. Test
-real lengths, timing and agreement on fresh starts before using that
-layout anywhere else.
+projection under the observed peak rate was 229,410,720 bytes. The
+fresh trial above tests actual lengths, timing and agreement.
 
 The [replay timing study](../sdk/discovery/creature_signed_replay_cost_result_v1.json)
 used the same four batches in both orders. Two readers took 57.00
@@ -1041,6 +1060,26 @@ drive route. Measure the complete owner separately before claiming
 any gain in physical throughput.
 
 ### Recount the walking problem
+
+**Preserve the openings and address the continuing gait.**
+The [time windows](../sdk/discovery/creature_signed_tracking_windows_result_v1.json)
+separate starting cost from later undertravel. On all twelve additional
+starts per program, every two-second block after second two fell short
+of 0.20 m/s. Both returns averaged about 0.113 m/s over the last ten
+seconds. On the 24 shared starts per return they reduced late tracking
+error on average. Each increased error over the first two seconds and
+the full run on all 24. Keep that tradeoff visible on the receiving
+hosts. A speed successor should change the continuing gait enough to
+test the remaining gap.
+
+[Comparing the short screen and three fresh panels](../sdk/discovery/creature_amplitude_first_change_result_v2.json)
+gave different solved states by command 288 on every one of 576
+contrasts. The contact identifiers also differed at the first changed
+clock on 72 cross-length comparisons. First veto timing differed in 24.
+Eligibility and progress agreed on each matched window. All 234 eligible
+short starts counted across repeats kept eligibility and progress at
+twelve seconds. None of the other 54 became eligible. Preserve the
+original file fixture refusal.
 
 **The first short leads.** Changing the [opening request](../sdk/discovery/creature_opening_amplitude_result_v1.json)
 at 0.20 m/s served all twelve starts with each of four programs.
@@ -1375,6 +1414,15 @@ before testing delivery on CPU MuJoCo with the same vetoes.
    retrieval. Archive size alone earns no adoption.
 
 ## Transfer and adaptation
+
+**Signed host delivery.** The [signed comparison](../sdk/discovery/creature_signed_feedback_design_v1.json)
+retains each measured reply on its own fresh state. Check the requested
+motor target, delivered word, solver input and available effort evidence.
+Keep the nominal descriptor separate from the impaired cap. A final
+Rapier substep cannot establish absence earlier in the step. An
+instrumented Jolt callback cannot certify stock effort. Count stock
+behavior, measured Jolt behavior and build differences separately.
+The prospective comparison adds no claim of equivalence.
 
 **Signed transfer inputs.** In [48 actuator cases](../sdk/discovery/creature_signed_host_budgets_result_v2.json),
 nearest rounding exceeded the intended impulse 22 times for Rapier

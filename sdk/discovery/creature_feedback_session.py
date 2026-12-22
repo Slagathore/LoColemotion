@@ -396,7 +396,7 @@ class Session:
         )
         state, support, kin = feedback(p, s)
         obs = dict(
-            cell_id=p["cell_id"],
+            cell_id=self.controller.cell_id,
             descriptor_sha256=p["descriptor_sha256"],
             model_xml_sha256=self.controller.binding["model_xml_sha256"],
             state=state,
@@ -449,7 +449,11 @@ def check_consumption(snapshot, expected):
 def conversation(folder, packet, core, child, limit, monitor=None):
     # Never advance from a partial message. The producer owns one file name at
     # each tick. Publish by exclusive create and a same-directory Windows rename.
-    policy = Session(core, packet)
+    if packet.get("feedback_schema") == "locolemotion_signed_feedback_session_v1":
+        from creature_signed_inputs import SignedSession
+        policy = SignedSession(core, packet)
+    else:
+        policy = Session(core, packet)
     timer = time.monotonic
     elapsed = 0.0
     observed = []

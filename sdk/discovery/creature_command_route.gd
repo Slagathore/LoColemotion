@@ -51,11 +51,60 @@ static func _budget(x: float) -> float:
 	return NAN
 
 
-static func _valid(doc: Dictionary) -> bool:
-	if doc.get("schema_version") != "locolemotion_motion_input_v1" or doc.get("host") != "godot_jolt":
+static func _signed_role(doc: Dictionary) -> bool:
+	if doc.get("schema_version") != "locolemotion_signed_feedback_input_v1" or doc.get("host") != "godot_jolt":
 		return false
-	if doc.get("lateral_velocity_m_s") != 0.001 or doc["name"] != doc["descriptor"]["morphology_id"]:
+	if doc.get("feedback_schema") != "locolemotion_signed_feedback_session_v1" or doc.get("seed") != 1062259:
 		return false
+	var shape := 0
+	match doc.get("descriptor_sha256"):
+		"sha256:9777213fe6fea78b07f88015373706fa9469e1020075cd48d2345976ebceb97b":
+			shape = 2
+			if doc.get("name") != "route_shape_b" or doc.get("morphology_sha256") != "sha256:8be939e379d1a3191968614223d5b072a71eaeba850b63fddb6a22a9877af354":
+				return false
+		"sha256:210cfd30c624e55dcd6c10726308948393bf736b8d03221e754478b9ce6cbb36":
+			shape = 4
+			if doc.get("name") != "explorer_seed_6101" or doc.get("morphology_sha256") != "sha256:94a3923da112054ba166ffbc8197ecde4733b8ac0a26c87bcfffc4dc402cb297":
+				return false
+		_: return false
+	var env: Dictionary = doc["envelope"]
+	var assignment: Dictionary = doc["assignment"]
+	var labels := ["fixed27", "repeat", "baseline", "scheduler", "hold_low", "rise_low", "hold_mid", "rise_mid"]
+	var role := int(env["index"])
+	var side := int(env["start"])
+	if role < 0 or role >= labels.size() or side not in [0, 1] or env["index"] != role or env["start"] != side:
+		return false
+	var suffix := "%d_1_%d_%d" % [shape, role, side]
+	var velocity := 0.0045 if side == 1 else -0.0045
+	var prefix := "godot_jolt_metered_" if doc.has("jolt_meter") else "godot_jolt_"
+	var profile := "joint_population_27"
+	if role == 2:
+		profile = "baseline"
+	if role == 3:
+		profile = "wave_0"
+	return (env["schema_version"] == "locolemotion_signed_envelope_v1" and env["body"] == shape
+		and env["condition"] == 1 and env["cell_id"] == "amplitude_" + suffix and doc["cell_id"] == prefix + suffix
+		and assignment["cell_id"] == env["cell_id"] and assignment["profile"]["id"] == profile
+		and assignment["descriptor"] == doc["descriptor"] and doc["name"] == doc["descriptor"]["morphology_id"]
+		and doc["morphology"]["morphology_spec_sha256"] == doc["morphology_sha256"]
+		and assignment["motor_effectiveness"].size() == 8 and doc["godot_caps"].size() == 8 and env["motors"].size() == 8
+		and doc["arm"] == labels[role] and doc["frequency"] == 120 and doc["input_only_controls"] == 8
+		and (doc["decisions"] == 1440 or (shape == 2 and doc["decisions"] == 145))
+		and doc["lateral_velocity_m_s"] == velocity and env["speed"] == velocity and env["initial_z_bits"] == _bits(-velocity)
+		and env["original_xml"] == doc["model_xml_sha256"] and not env["release_authority"]
+		and not env["training_data_authority"] and not env["physical_acceptance_authority"]
+		and not env["measured_impulse"] and not env["gain_equivalence"])
+
+
+static func _valid(doc: Dictionary, signed_mode: bool = false) -> bool:
+	if signed_mode:
+		if not _signed_role(doc):
+			return false
+	else:
+		if doc.get("schema_version") != "locolemotion_motion_input_v1" or doc.get("host") != "godot_jolt":
+			return false
+		if doc.get("lateral_velocity_m_s") != 0.001 or doc["name"] != doc["descriptor"]["morphology_id"]:
+			return false
 	var m: Dictionary = doc["morphology"]
 	var order: Array = m["ordered_actuator_ids"]
 	var caps := Adapter.resolve_authorized_maximum_impulse_by_actuator_id(m)
@@ -63,6 +112,14 @@ static func _valid(doc: Dictionary) -> bool:
 		return false
 	for i in range(8):
 		var cap := float(caps["maximum_impulse_by_actuator_id"][order[i]])
+		if signed_mode:
+			var ratio := 0.75 if i % 4 < 2 else 1.0
+			var entry: Dictionary = doc["envelope"]["motors"][i]
+			cap *= ratio
+			if entry["id"] != order[i] or entry["factor"] != ratio or doc["assignment"]["motor_effectiveness"][i] != ratio:
+				return false
+			if entry["desired_impulse"] != cap or entry["jolt_impulse"] != doc["godot_caps"][i] or entry["jolt_gain"] != null:
+				return false
 		if not is_finite(_budget(cap)) or _bits(_budget(cap)) != int(doc["godot_caps"][i]):
 			return false
 	for tick in range(8):
@@ -91,8 +148,8 @@ static func _valid(doc: Dictionary) -> bool:
 	return true
 
 
-static func _tests(doc: Dictionary) -> bool:
-	if not _valid(doc):
+static func _tests(doc: Dictionary, signed_mode: bool = false) -> bool:
+	if not _valid(doc, signed_mode):
 		return false
 	for i in range(10):
 		var bad := doc.duplicate(true)
@@ -109,7 +166,7 @@ static func _tests(doc: Dictionary) -> bool:
 			7: m["canonical_to_host_velocity_sign"] = 1
 			8: bad["godot_caps"][0] = 0
 			9: m["physical_acceptance_authority"] = true
-		if _valid(bad):
+		if _valid(bad, signed_mode):
 			return false
 	return _limit(false, -0.72) >= -0.72 and _limit(true, 1.1) <= 1.1
 
@@ -181,7 +238,7 @@ func _construct() -> void:
 		body.collision_mask = 1
 		body.physics_material_override = _material()
 		body.add_child(_shape(v.collision))
-		body.linear_velocity = Vector3(0.0, 0.0, -0.001)
+		body.linear_velocity = Vector3(0.0, 0.0, -float(packet["lateral_velocity_m_s"]))
 		world.add_child(body)
 		bodies[v.body_id] = body
 	for i in range(spec.joints.size()):

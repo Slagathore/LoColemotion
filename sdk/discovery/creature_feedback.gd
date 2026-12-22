@@ -139,7 +139,44 @@ func _replay_checks() -> bool:
 	return _reply_frame(path, deadline, fatal).is_empty() and FileAccess.get_sha256(path) == expected
 
 
+func _signed_mode() -> bool:
+	return false
+
+
+func _gated_input() -> bool:
+	if not _tests(packet, _signed_mode()):
+		return false
+	if not _signed_mode():
+		return true
+	if _valid(packet) or not _valid(packet, true):
+		return false
+	for i in range(16):
+		var bad := packet.duplicate(true)
+		match i:
+			0: bad["lateral_velocity_m_s"] = 0.001
+			1: bad["envelope"]["speed"] *= -1.0
+			2: bad["envelope"]["initial_z_bits"] = 0
+			3: bad["envelope"]["index"] = 8
+			4: bad["arm"] = "missing"
+			5: bad["decisions"] = 33
+			6: bad["assignment"]["motor_effectiveness"][0] = 1.0
+			7: bad["envelope"]["motors"][1]["desired_impulse"] = 0.1
+			8: bad["envelope"]["motors"][2]["jolt_impulse"] = 0
+			9: bad["envelope"]["motors"][3]["jolt_gain"] = 10.0
+			10: bad["envelope"]["motors"][4]["factor"] = 1.0
+			11: bad["envelope"]["motors"][5]["id"] = "missing"
+			12: bad["envelope"]["training_data_authority"] = true
+			13: bad["cell_id"] = "unrelated"
+			14: bad["seed"] = 0
+			_: bad["descriptor_sha256"] = "other"
+		if _valid(bad, true):
+			return false
+	return true
+
+
 func _setup_ok(doc: Dictionary) -> bool:
+	if _signed_mode():
+		return _signed_role(doc)
 	return (doc["feedback_schema"] == "locolemotion_feedback_session_v3"
 		and (doc["decisions"] == 33 or doc["decisions"] == 1440) and doc["arm"] in ["baseline", "joint_population_27"]
 		and doc["frequency"] == 120 and doc["input_only_controls"] == 8)
@@ -380,14 +417,14 @@ func _initialize() -> void:
 	if ProjectSettings.get_setting("physics/3d/default_gravity") != 9.8 or ProjectSettings.get_setting("physics/3d/default_gravity_vector") != Vector3.DOWN:
 		quit(13)
 		return
-	if not _valid(packet) or not _setup_ok(packet) or Engine.physics_ticks_per_second != 120 or ProjectSettings.get_setting("physics/3d/physics_engine") != "Jolt Physics":
+	if not _valid(packet, _signed_mode()) or not _setup_ok(packet) or Engine.physics_ticks_per_second != 120 or ProjectSettings.get_setting("physics/3d/physics_engine") != "Jolt Physics":
 		quit(3)
 		return
 	if packet["validate_only"]:
-		if not _tests(packet) or not _feedback_tests() or not _replay_checks() or not _point_checks():
+		if not _gated_input() or not _feedback_tests() or not _replay_checks() or not _point_checks():
 			quit(4)
 			return
-		print("LOCO_ROUTE_CHECK ", Transport.stringify({"body":packet["name"],"controls":55,"worlds":0}))
+		print("LOCO_ROUTE_CHECK ", Transport.stringify({"body":packet["name"],"controls":(73 if _signed_mode() else 55),"worlds":0}))
 		quit(0)
 		return
 	var leaf := OS.get_environment("LOCO_ROUTE_LEAF")

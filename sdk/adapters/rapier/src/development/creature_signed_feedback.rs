@@ -1,0 +1,146 @@
+//! Distinct feedback entry points for the signed impairment. No change to
+//! the stock velocity-only motor. Check the actual damping on every reply.
+use super::*;
+
+const INPUT: &str = "locolemotion_signed_feedback_input_v1";
+const SESSION: &str = "locolemotion_signed_feedback_session_v1";
+const LABELS: [&str; 8] = [
+    "fixed27", "repeat", "baseline", "scheduler",
+    "hold_low", "rise_low", "hold_mid", "rise_mid",
+];
+
+struct Prepared {
+    steps: u64,
+    pairs: Vec<[u32; 2]>,
+    start_z: f32,
+}
+
+fn prepare(raw: &Value, compiled: &CompiledQuadruped) -> Option<Prepared> {
+    let meta = &raw["envelope"];
+    let assignment = &raw["assignment"];
+    let shape = match compiled.descriptor_sha256.as_str() {
+        "sha256:9777213fe6fea78b07f88015373706fa9469e1020075cd48d2345976ebceb97b" => 2,
+        "sha256:210cfd30c624e55dcd6c10726308948393bf736b8d03221e754478b9ce6cbb36" => 4,
+        _ => return None,
+    };
+    let index = meta["index"].as_u64()?;
+    let arm = LABELS.get(usize::try_from(index).ok()?)?;
+    let side = meta["start"].as_u64()?;
+    let speed = *[-0.0045_f64, 0.0045_f64].get(usize::try_from(side).ok()?)?;
+    let start_z = -speed as f32;
+    let steps = raw["decisions"].as_u64()?;
+    let profile = match index {
+        2 => "baseline",
+        3 => "wave_0",
+        _ => "joint_population_27",
+    };
+    if raw["schema_version"] != INPUT
+        || raw["feedback_schema"] != SESSION
+        || raw["host"] != "rapier_parry"
+        || raw["seed"] != 1062259
+        || raw["frequency"] != 120
+        || raw["input_only_controls"] != 8
+        || !(steps == 1440 || (steps == 145 && shape == 2))
+        || raw["arm"] != *arm
+        || raw["descriptor"] != assignment["descriptor"]
+        || raw["cell_id"] != format!("rapier_parry_{shape}_1_{index}_{side}")
+        || assignment["profile"]["id"] != profile
+        || assignment["cell_id"] != format!("amplitude_{shape}_1_{index}_{side}")
+        || assignment["motor_effectiveness"].as_array()?.len() != 8
+        || meta["schema_version"] != "locolemotion_signed_envelope_v1"
+        || meta["body"] != shape
+        || meta["condition"] != 1
+        || meta["cell_id"] != assignment["cell_id"]
+        || meta["original_xml"] != raw["model_xml_sha256"]
+        || meta["speed"].as_f64()?.to_bits() != speed.to_bits()
+        || meta["initial_z_bits"] != start_z.to_bits()
+        || raw["lateral_velocity_m_s"].as_f64()?.to_bits() != speed.to_bits()
+        || meta["release_authority"] != false
+        || meta["physical_acceptance_authority"] != false
+        || meta["training_data_authority"] != false
+        || meta["gain_equivalence"] != false
+        || meta["measured_impulse"] != false
+        || meta["motors"].as_array()?.len() != 8
+        || compiled.morphology.morphology_spec.actuators.len() != 8
+    {
+        return None;
+    }
+    let mut pairs = Vec::new();
+    for (i, motor) in compiled.morphology.morphology_spec.actuators.iter().enumerate() {
+        let ratio = if i % 4 < 2 { 0.75_f64 } else { 1.0 };
+        let entry = &meta["motors"][i];
+        let budget = motor.maximum_impulse_nms * ratio;
+        let [stock, _] = inward_cap(motor.maximum_impulse_nms)?;
+        let [nearest, selected] = inward_cap(budget)?;
+        if motor.actuator_id != compiled.morphology.ordered_actuator_ids[i]
+            || entry["id"] != motor.actuator_id
+            || assignment["motor_effectiveness"][i].as_f64()? != ratio
+            || entry["factor"].as_f64()? != ratio
+            || entry["desired_impulse"].as_f64()?.to_bits() != budget.to_bits()
+            || entry["rapier_stock"] != stock
+            || entry["rapier_nearest"] != nearest
+            || entry["rapier_force"] != selected
+            || entry["rapier_damping"] != 10.0_f32.to_bits()
+            || entry["proposed_rapier_damping"] != ((10.0 * ratio) as f32).to_bits()
+        {
+            return None;
+        }
+        pairs.push([stock, selected]);
+    }
+    Some(Prepared { steps, pairs, start_z })
+}
+
+pub(super) fn damping_words(robot: &HostRobot, compiled: &CompiledQuadruped) -> Value {
+    let mut words = Vec::with_capacity(8);
+    for key in &compiled.morphology.ordered_actuator_ids {
+        let handle = robot.joints[&robot.actuator_joints[key]];
+        let joint = robot.world.impulse_joints.get(handle).unwrap();
+        let motor = joint.data.as_revolute().unwrap().motor().unwrap();
+        assert_eq!(motor.damping.to_bits(), 10.0_f32.to_bits());
+        words.push(motor.damping.to_bits());
+    }
+    json!(words)
+}
+
+#[test]
+#[ignore = "requires the signed feedback preparation"]
+fn checks() {
+    let (raw, compiled, frames) = verified_packet(INPUT);
+    assert_eq!(raw["validate_only"], true);
+    assert!(prepare(&raw, &compiled).is_some());
+    for i in 0..20 {
+        let mut bad = raw.clone();
+        match i {
+            0 => bad["schema_version"] = json!("locolemotion_motion_input_v1"),
+            1 => bad["feedback_schema"] = json!("locolemotion_feedback_session_v3"),
+            2 => bad["decisions"] = json!(33),
+            3 => bad["arm"] = json!("unknown"),
+            4 => bad["cell_id"] = json!("other"),
+            5 => bad["envelope"]["index"] = json!(8),
+            6 => bad["envelope"]["condition"] = json!(0),
+            7 => bad["envelope"]["initial_z_bits"] = json!(0),
+            8 => bad["lateral_velocity_m_s"] = json!(0.001),
+            9 => bad["envelope"]["motors"][0]["factor"] = json!(1.0),
+            10 => bad["envelope"]["motors"][1]["rapier_stock"] = json!(0),
+            11 => bad["envelope"]["motors"][2]["rapier_force"] = json!(0),
+            12 => bad["envelope"]["motors"][3]["rapier_nearest"] = json!(0),
+            13 => bad["envelope"]["motors"][4]["rapier_damping"] = json!(7.5_f32.to_bits()),
+            14 => bad["envelope"]["motors"][5]["desired_impulse"] = json!(0),
+            15 => bad["envelope"]["motors"][6]["id"] = json!("unknown"),
+            16 => bad["assignment"]["motor_effectiveness"][7] = json!(0.75),
+            17 => bad["envelope"]["gain_equivalence"] = json!(true),
+            18 => bad["envelope"]["motors"][0]["proposed_rapier_damping"] = json!(10.0_f32.to_bits()),
+            _ => bad["seed"] = json!(0),
+        }
+        assert!(prepare(&bad, &compiled).is_none());
+    }
+    check_delivery(raw, compiled, frames, 44 + 21);
+}
+
+#[test]
+#[ignore = "requires a clean checked publication, complete gate and exclusive claim"]
+fn run() {
+    let (raw, compiled, _) = verified_packet(INPUT);
+    let setup = prepare(&raw, &compiled).expect("invalid signed settings");
+    walk(raw, compiled, setup.steps, setup.pairs, setup.start_z, true);
+}

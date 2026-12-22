@@ -78,11 +78,18 @@ def feedback_forces(packet):
     return pairs
 
 
-def survey(key, p, body, record, version, motor=None):
+def survey(key, p, body, record, version, motor=None, *, signed=None):
     steps = p["decisions"]
-    assert p["feedback_schema"] == "locolemotion_feedback_session_v3"
+    if signed is None:
+        assert p["feedback_schema"] == "locolemotion_feedback_session_v3"
+    else:
+        assert p["feedback_schema"] == "locolemotion_signed_feedback_session_v1"
+        assert identity(signed) == identity(p["envelope"]) and steps in (145,1440)
+        assert signed["condition"] == 1 and signed["speed"] in (-.0045, .0045)
     if p["host"] == "rapier_parry":
-        projection = feedback_forces(p)
+        projection = feedback_forces(p) if signed is None else [
+            [m["rapier_stock"], m["rapier_force"]] for m in signed["motors"]
+        ]
         assert body["force_projection"] == projection
 
     def xyz(d):
@@ -136,11 +143,26 @@ def survey(key, p, body, record, version, motor=None):
     if cpu:
         assert body["dt"] == 1 / 600 and body["version"] == "3.11.0" and len(body["updates"]) == steps * 5
         hit("settings", body["gravity"] == [0.0, 0.0, -9.8] and body["integrator"] == 3, 0)
-        force = [float(a.get("forcerange").split()[1]) for a in fromstring(p["xml"]).find("actuator")]
-        assert force == [m["maximum_impulse_nms"] / (5.0 / 600) for m in motors]
+        source = p["xml"] if signed is None else signed["cpu_xml"]
+        force = [float(a.get("forcerange").split()[1]) for a in fromstring(source).find("actuator")]
+        gains = [10] * 8
+        if signed is None:
+            assert force == [m["maximum_impulse_nms"] / (5.0 / 600) for m in motors]
+        else:
+            assert force == [m["cpu_force"] for m in signed["motors"]]
+            assert body["cpu_xml_sha256"] == hashlib.sha256(source.encode()).hexdigest()
+            gains = [7.5,7.5,10.,10.]*2
+            actual = body["parsed_actuators"]
+            assert actual["forcerange"] == [[-z,z] for z in force]
+            assert actual["gainprm"] == [[k]+9*[0] for k in gains]
+            assert actual["biasprm"] == [[0,0,-k]+7*[0] for k in gains]
+            assert actual["gear"] == [[1]+5*[0]]*8 and actual["trnid"] == [[i,-1] for i in range(1,9)]
+            assert actual["forcelimited"] == [True]*8 and actual["ctrllimited"] == [False]*8
+            assert actual["gaintype"] == actual["dyntype"] == actual["trntype"] == [0]*8
+            assert actual["biastype"] == [1]*8
         hit(
             "motor_configuration",
-            body["gain"] == [10] * 8
+            body["gain"] == gains
             and body["forcelimited"] == [True] * 8
             and body["ctrllimited"] == [False] * 8
             and body["ranges"] == [[-x, x] for x in force]
@@ -223,6 +245,10 @@ def survey(key, p, body, record, version, motor=None):
             rates = [j["velocity_rad_s"] for j in reading]
             for i, y in enumerate(row["motors"]):
                 lim = motors[i]["maximum_impulse_nms"]
+                if signed is not None:
+                    lim *= .75 if i in (0,1,4,5) else 1.
+                    assert row["damping_words"] == [0x41200000]*8
+                    assert lim == signed["motors"][i]["desired_impulse"]
                 assert y["id"] == motors[i]["actuator_id"]
                 f = decode(projection[i][1])
                 assert f * f32(1 / 120) <= lim and f32(f * f32(1 / 120)) <= lim
@@ -267,6 +293,9 @@ def survey(key, p, body, record, version, motor=None):
                     return min(x for x in near if x >= v) if lower else max(x for x in near if x <= v)
 
                 ceiling = motors[i]["maximum_impulse_nms"]
+                if signed is not None:
+                    ceiling *= .75 if i in (0,1,4,5) else 1.
+                    assert y["cap"] == signed["motors"][i]["jolt_impulse"]
                 hit(
                     "motor_configuration",
                     y["enabled"]
@@ -294,7 +323,7 @@ def survey(key, p, body, record, version, motor=None):
                 for tag, a, b in zip(
                     ("p", "q", "v", "w"),
                     (p0, q0, v0, w0),
-                    (start[n], [0, 0, 0, 1], [0, 0, -0.001], [0] * 3),
+                    (start[n], [0, 0, 0, 1], [0, 0, -0.001 if signed is None else -signed["speed"]], [0] * 3),
                     strict=True,
                 ):
                     error = max(abs(x - y) for x, y in zip(a, b, strict=True))
@@ -619,9 +648,14 @@ def replay(p, where, core, profile, views, stamps, raw):
     arm = p["arm"]
     gd = p["host"] == "godot_jolt"
     with (where / "control.jsonl").open("rb") as file:
-        controller = CreatureController(
-            core, dict(cell_id=p["cell_id"], descriptor=p["descriptor"], profile=profile), seed=1061250
-        )
+        if p["feedback_schema"] == "locolemotion_signed_feedback_session_v1":
+            from creature_amplitude_repeat import Cell
+            assert p["seed"] == 1062259 and identity(profile) == identity(p["assignment"]["profile"])
+            controller = Cell(core, p["assignment"], seed=1062259)
+        else:
+            controller = CreatureController(
+                core, dict(cell_id=p["cell_id"], descriptor=p["descriptor"], profile=profile), seed=1061250
+            )
         try:
             assert (
                 controller.creature["compiled"]["morphology"] == p["morphology"]
@@ -641,7 +675,7 @@ def replay(p, where, core, profile, views, stamps, raw):
                 state, stability, kin = observed(p, r, s, event["command"], k)
                 x = controller.step(
                     dict(
-                        cell_id=p["cell_id"],
+                        cell_id=controller.cell_id,
                         descriptor_sha256=p["descriptor_sha256"],
                         model_xml_sha256=controller.binding["model_xml_sha256"],
                         state=state,

@@ -99,6 +99,27 @@ def ground(row,bodies,geom_body):
     return sorted(hit)
 
 
+def signed_terms(packet):
+    if packet.get("feedback_schema") != "locolemotion_signed_feedback_session_v1":
+        return None
+    require(packet["schema_version"] == "locolemotion_signed_feedback_input_v1"
+            and packet["decisions"] in (145,1440) and packet["envelope"]["condition"] == 1,
+            "Signed transfer observation")
+    return packet["envelope"]["motors"]
+
+
+def effective(packet, motor, index):
+    budget = motor["maximum_impulse_nms"]
+    terms = signed_terms(packet)
+    if terms is None:
+        return budget
+    factor = (.75,.75,1.,1.)[index%4]
+    require(terms[index]["id"] == motor["actuator_id"]
+            and terms[index]["factor"] == factor
+            and terms[index]["desired_impulse"] == budget * factor, "Wrong motor budget")
+    return budget * factor
+
+
 def native_mujoco(m,packet,mark,count=8):
     samples=m["samples"]
     updates=m["updates"]
@@ -106,10 +127,20 @@ def native_mujoco(m,packet,mark,count=8):
             and len(m["bodies"])==len(m["geom_body"])==10 and m["geom_body"]==list(range(10)),
             "CPU clock or geometry")
     spec=packet["morphology"]["morphology_spec"]
-    limits=[v["maximum_impulse_nms"]/(5*m["dt"]) for v in spec["actuators"]]
+    terms = signed_terms(packet)
+    if terms is None:
+        limits=[v["maximum_impulse_nms"]/(5*m["dt"]) for v in spec["actuators"]]
+        gains = [10.]*8
+    else:
+        from motor_effectiveness_task import expected_actuator_arrays
+        gains = [motor["cpu_gain"] for motor in terms]
+        limits = [motor["cpu_force"] for motor in terms]
+        setup = dict(velocity_gains=gains, force_ranges=[[-x,x] for x in limits])
+        require(gains == [7.5,7.5,10.,10.]*2 and m["parsed_actuators"] == expected_actuator_arrays(setup)
+                and m["cpu_xml_sha256"] == packet["envelope"]["cpu_xml_sha256"], "Parsed signed CPU model")
     joints=[[q[k+"_limit_rad"] for k in ("lower","upper")] for q in spec["joints"]]
     mark(m["gravity"]==[0,0,-9.8] and m["integrator"]==3,"settings",0)
-    mark(m["ranges"]==[[-x,x] for x in limits] and m["gain"]==[10]*8 and
+    mark(m["ranges"]==[[-x,x] for x in limits] and m["gain"]==gains and
          m["forcelimited"]==[True]*8 and m["ctrllimited"]==[False]*8 and m["joint_ranges"]==joints,
          "motor_configuration",0)
     result=[];ratios=[]
@@ -153,11 +184,11 @@ def native_mujoco(m,packet,mark,count=8):
     return result,dict(channel=f"All {5*count} solved actuator forces and joint sensors",observed=len(ratios),peak_fraction=max(ratios))
 
 def interior_force_words(packet,dt):
-    """The v3 route alone applies an inward budget on these two exposed bodies."""
+    """Check inward projections against the budget applicable on the named route."""
     motors=packet["morphology"]["morphology_spec"]["actuators"]
     words=[]
-    for motor in motors:
-        maximum=motor["maximum_impulse_nms"]
+    for index,motor in enumerate(motors):
+        maximum=effective(packet, motor, index)
         require(type(maximum) is float and math.isfinite(maximum) and 1e-6<=maximum<=1e4,
                 "Unsupported impulse budget")
         old=bits(maximum/dt)
@@ -175,7 +206,8 @@ def native_rapier(m,packet,mark,count=8):
     spec=packet["morphology"]["morphology_spec"]
     joints=spec["joints"]
     dt=rounded(1/120)
-    stricter=packet.get("feedback_schema")=="locolemotion_feedback_session_v3"
+    terms = signed_terms(packet)
+    stricter=packet.get("feedback_schema")=="locolemotion_feedback_session_v3" or terms is not None
     inner=interior_force_words(packet,dt) if stricter else None
     if stricter:
         require(m["force_projection"]==[[bits(v["maximum_impulse_nms"]/dt),k]
@@ -184,6 +216,9 @@ def native_rapier(m,packet,mark,count=8):
          [bits(v) for v in vec(m["gravity"])]==[0,bits(-9.8),0],"settings",0)
     result=[];ratios=[];authored=[];configured=[]
     for t,row in enumerate(m["samples"]):
+        if terms is not None:
+            require(row["damping_words"] == [bits(10.)]*8 == [x["rapier_damping"] for x in terms],
+                    "Changed live Rapier damping")
         s=row["state"];snap=row["snapshot"]
         require(s["semantic_step"]==t and len(snap["ordered_bodies"])==9 and
                 len(row["motors"])==8 and len(s["ordered_joint_observations"])==8,"Rapier frame")
@@ -205,7 +240,7 @@ def native_rapier(m,packet,mark,count=8):
         applied=[]
         for i,(motor,w) in enumerate(zip(spec["actuators"],row["motors"],strict=True)):
             require(w["id"]==motor["actuator_id"],"Reordered Rapier motor")
-            limit=motor["maximum_impulse_nms"]
+            limit=effective(packet, motor, i)
             force=single(inner[i]) if stricter else rounded(limit/dt)
             step_cap=rounded(rounded(force*dt)/16)
             mark(w["force_bits"]==bits(force) and bits(w["small_step_limit"])==bits(step_cap),
@@ -254,7 +289,7 @@ def native_godot(m,packet,mark,count=8):
             angle.append(row["angle"]);rate.append(row["rate"])
             lo=permitted_limit(-j["upper_limit_rad"],False)
             hi=permitted_limit(-j["lower_limit_rad"],True)
-            cap=single(row["cap"]);maximum=a["maximum_impulse_nms"]
+            cap=single(row["cap"]);maximum=effective(packet, a, i)
             mark(row["enabled"] is True and row["cap"]==packet["godot_caps"][i] and
                  row["limits"]==[lo,hi] and 0<cap<=maximum and
                  rounded(rounded(cap/(1/120))*rounded(1/120))<=maximum,"motor_configuration",tick,i)
@@ -273,7 +308,10 @@ def assess_one(m,packet,*,count=8):
     finite(m)
     fresh = (packet.get("feedback_schema") in ("locolemotion_feedback_session_v2","locolemotion_feedback_session_v3")
              and packet.get("decisions") == count == 33)
-    require(type(count) is int and (count in (8,18,1440) or fresh),"Unknown observation protocol")
+    if signed_terms(packet) is not None:
+        require(type(count) is int and count == packet["decisions"], "Transfer observation length")
+    else:
+        require(type(count) is int and (count in (8,18,1440) or fresh),"Unknown observation protocol")
     host=packet["host"];steps=5*count if host=="mujoco" else count
     require(host in HOSTS and m["engine"]==host and m["worlds"]==1 and m["name"]==packet["name"] and
             m["cell_id"]==packet["cell_id"] and m["native_steps"]==steps and

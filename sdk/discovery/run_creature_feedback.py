@@ -87,11 +87,19 @@ def command(folder, tools, image, site, packet, prefix, record, study=stock):
         env.update(
             LOCO_FEEDBACK_CORE=str(tools["feedback"]), LOCO_FEEDBACK_CLAIM=sha(folder / "consumed.json")
         )
+    signed = packet.get("feedback_schema") == "locolemotion_signed_feedback_session_v1"
+    if signed:
+        require(study is not stock and study.ATTEMPT == "locolemotion_signed_feedback_attempt_v1",
+                "Wrong owner for signed transfer")
     if host == "mujoco":
-        args = [tools["python"], "-B", D / "creature_feedback_cpu.py"]
+        if signed:
+            env["LOCO_FEEDBACK_CORE"] = str(tools["feedback"])
+        args = [tools["python"], "-B", D / ("creature_signed_cpu.py" if signed else "creature_feedback_cpu.py")]
     elif host == "rapier_parry":
         require(sha(image) == record["image_sha256"], "Changed Rapier binary")
         name = "feedback_checks" if validate else "feedback_walk"
+        if signed:
+            name = "signed::checks" if validate else "signed::run"
         args = [image, RUST_MODULE + name, "--ignored", "--exact", "--nocapture", "--test-threads=1"]
     else:
         require(
@@ -146,6 +154,10 @@ def handshake(run, folder, label, args, env, p, core, seconds, study=stock):
     return where, spent
 
 
+def signed_role(record):
+    return record.get("schema_version") == "locolemotion_signed_feedback_attempt_v1"
+
+
 def child(run, folder, tools, image, site, packet, record, core, plan, study=stock):
     validate = packet["validate_only"]
     prefix = "probe-" if validate else "motion-"
@@ -173,7 +185,7 @@ def child(run, folder, tools, image, site, packet, record, core, plan, study=sto
     if validate:
         require(
             not ticket.exists()
-            and m == dict(body=packet["name"], worlds=0, controls=study.keys()[packet["cell_id"]]),
+            and m == dict(body=packet["name"], worlds=0, controls=(study.keys(record["route"]) if signed_role(record) else study.keys())[packet["cell_id"]]),
             "Failed route control",
         )
         record["adapter_controls"][packet["cell_id"]] = m["controls"]
@@ -219,7 +231,9 @@ def execute(folder, plan, record, bindings, study=stock):
     if study is not stock:
         study.identify(run, folder, tools, site, record, plan)
     python_controls(folder, record, run, study.GATES)
-    image = rust_image(folder, tools, record, run)
+    signed = plan.get("schema_version") == "locolemotion_signed_feedback_design_v1"
+    builder = study.rapier_image if signed else rust_image
+    image = builder(folder, tools, record, run)
     for p in packets:
         child(run, folder, tools, image, site, dict(p, validate_only=True), record, None, plan, study)
     unchanged()
@@ -275,19 +289,24 @@ def execute(folder, plan, record, bindings, study=stock):
                 record["errors"][key] = type(e).__name__ + ": " + str(e)
                 validate_cleanup(load(folder / ("motion-" + key) / "cleanup.json"))
                 unchanged()
+                if signed:
+                    raise
                 break
     unchanged()
     record["source_runtime_unchanged"] = True
-    require(len(observed) == len(study.keys()) and set(observed) == set(record["packets"]), "Interrupted host sequence")
+    require(len(observed) == len(record["dispositions"]) and set(observed) == set(record["packets"]),
+            "Interrupted host sequence")
     aggregate = summarize if study is stock else study.decision
     record["result"] = aggregate(packets, observed, signals, route)
 
 
 def run_once(physical, route, review, study=stock):
     plan = load(study.PLAN)
+    signed = plan.get("schema_version") == "locolemotion_signed_feedback_design_v1"
     initial = study.inputs(plan, physical)
     commit, tools, bindings = initial
-    require((route and review is None) or (not route and physical and review), "Wrong feedback role")
+    require((route and review is None) or (not route and physical and review)
+            or (signed and not physical and review is None), "Wrong feedback role")
     identifier = plan["route"] if route else plan["id"]
     identity = identifier if physical else plan["id"] + "-gate-" + uuid.uuid4().hex
     physical_root = archive_location(ARCHIVE)
@@ -309,7 +328,7 @@ def run_once(physical, route, review, study=stock):
         require(jobs.wait(handle, 0) == 0, "Active operation")
         acquired = True
         require(study.inputs(plan, physical) == initial, "Drift before ownership")
-        prior = None if route else study.linked_route(plan, commit, review)
+        prior = None if route or not physical else study.linked_route(plan, commit, review)
         folder.mkdir()
         print(folder, flush=True)
         record = dict(
@@ -335,7 +354,7 @@ def run_once(physical, route, review, study=stock):
             started_cells=[],
             observations={},
             errors={},
-            dispositions={k: "not_started" for k in study.keys()},
+            dispositions={k: "not_started" for k in (study.keys(route) if signed else study.keys())},
             source_runtime_unchanged=False,
             ok=False,
             model_trained=False,
@@ -356,7 +375,7 @@ def run_once(physical, route, review, study=stock):
             record["claimed_worlds"] = sorted(
                 path.parent.name for path in folder.glob("motion-*/world-claimed.txt")
             )
-            record["world_limit"] = plan["worlds_per_role"]
+            record["world_limit"] = (plan["route_worlds" if route else "main_worlds"] if signed else plan["worlds_per_role"])
             record["wall_s"] = time.monotonic() - tick
             record["artifacts"] = inventory(folder)
             write_new(folder / "receipt.json", record)

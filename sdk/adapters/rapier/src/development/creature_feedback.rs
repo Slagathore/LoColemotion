@@ -193,6 +193,17 @@ fn receive(
 #[ignore = "requires the immutable command route"]
 fn feedback_checks() {
     let (raw, compiled, frames) = input();
+    let _ = spec(&raw);
+    let _ = force_pairs(&compiled);
+    check_delivery(raw, compiled, frames, 44);
+}
+
+fn check_delivery(
+    raw: Value,
+    compiled: CompiledQuadruped,
+    frames: Vec<VelocityOnlyHostMappingReceiptV1>,
+    controls: u64,
+) {
     assert_eq!(raw["validate_only"], true);
     assert!(check_frames(&compiled, &frames[1..]).is_err());
     for i in 0..10 {
@@ -212,7 +223,6 @@ fn feedback_checks() {
         }
         assert!(check_frames(&compiled, &f).is_err());
     }
-    let _ = spec(&raw);
     let caps = limits(&raw);
     let test = json!({"attempt":raw["attempt_id"],"engine":"rapier_parry","cell_id":raw["cell_id"],
       "limits":{"step":1,"ids":raw["morphology"]["ordered_actuator_ids"],"resolved":caps,"mapped":caps},
@@ -253,7 +263,6 @@ fn feedback_checks() {
         };
         assert!(approved(&raw, &bad, "test", 1, &caps).is_none());
     }
-    let _ = force_pairs(&compiled);
     assert_eq!(inward_cap(RAPIER_DT_S as f64), Some([1.0f32.to_bits(); 2]));
     for cap in [0.0, -1.0, f64::INFINITY, f64::NAN, 1e-22, 1e11] {
         assert!(inward_cap(cap).is_none());
@@ -279,7 +288,7 @@ fn feedback_checks() {
     assert_eq!(format!("{:x}", Sha256::digest(payload)), std::env::var("LOCO_ROUTE_SHA256").unwrap());
     println!(
         "LOCO_ROUTE_CHECK {}",
-        json!({"body":compiled.morphology_id,"controls":44,"worlds":0})
+        json!({"body":compiled.morphology_id,"controls":controls,"worlds":0})
     );
 }
 
@@ -362,6 +371,18 @@ fn exchange(
 fn feedback_walk() {
     let (raw, compiled, _frames) = input();
     let steps = spec(&raw);
+    let pairs = force_pairs(&compiled);
+    walk(raw, compiled, steps, pairs, -0.001, false);
+}
+
+fn walk(
+    raw: Value,
+    compiled: CompiledQuadruped,
+    steps: u64,
+    pairs: Vec<[u32; 2]>,
+    start_z: f32,
+    signed_input: bool,
+) {
     assert_eq!(raw["validate_only"], false);
     let directory = PathBuf::from(std::env::var_os("LOCO_ROUTE_LEAF").unwrap());
     assert!(directory.join("contained.permit").is_file());
@@ -384,18 +405,20 @@ fn feedback_walk() {
     let mut marker = std::fs::File::create_new(directory.join("world-claimed.txt")).unwrap();
     std::io::Write::write_all(&mut marker, compiled.morphology_id.as_bytes()).unwrap();
     let mut robot = build_bw19v_velocity_only_v4_robot(&compiled).unwrap();
-    let pairs = force_pairs(&compiled);
     install_inward(&mut robot, &compiled, &pairs);
     let mut digest = String::new();
     let origin = robot.torso_position();
     for &handle in robot.bodies.values() {
-        robot.world.bodies[handle].set_linvel(Vector::new(0.0, 0.0, -0.001), true);
+        robot.world.bodies[handle].set_linvel(Vector::new(0.0, 0.0, start_z), true);
     }
     let limits = limits(&raw);
     let mut previous = Value::Null;
     for step in 0..=steps {
         assert_eq!(step, robot.solver_step_count);
         let mut state = snapshot(&robot, &compiled, origin);
+        if signed_input {
+            state["damping_words"] = signed::damping_words(&robot, &compiled);
+        }
         let stability = robot.bw19v_stability_state(&compiled, step).unwrap();
         let kine = robot
             .bw19v_endpoint_kinematics(&compiled, &stability)
@@ -417,3 +440,6 @@ fn feedback_walk() {
         })
     );
 }
+
+#[path = "creature_signed_feedback.rs"]
+mod signed;
