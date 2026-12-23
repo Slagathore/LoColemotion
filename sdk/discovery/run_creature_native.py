@@ -50,6 +50,7 @@ def main():
     parser.add_argument("--contract", type=Path, required=True)
     parser.add_argument("--core", type=Path, required=True)
     parser.add_argument("--baseline-core", type=Path, required=True)
+    parser.add_argument("--fixture-core", type=Path, help="Earlier image for pinned stride tests only")
     parser.add_argument("--run", action="store_true")
     parser.add_argument("--full-canary", type=Path, help="Verified same-freeze full-capture owner receipt for compact native execution")
     parser.add_argument("--response-route", type=Path, help="Completed same-freeze response route receipt for closed-loop discovery")
@@ -64,10 +65,20 @@ def main():
     logical = ROOT.parent / "SporeSpore_Evidence"
     evidence = archive_location(logical)
     require(shutil.disk_usage(evidence).free >= c["minimum_free_storage_bytes"], "Creature evidence storage")
+    fixture = None
+    if c.get("study") == "stride_sweep_v1":
+        import creature_stride_sweep as stride
+        fixture = stride.fixture_path(c, args.fixture_core, evidence)
+        require(c["gate_images"] == stride.gate_images(c, gates(c)), "Stride gate roles")
+    else:
+        require(args.fixture_core is None, "Unexpected fixture image")
     sources = source_paths(contract_path, c)
     def bindings():
         require(archive_location(logical) == evidence, "Evidence location drift")
         bound = inherited_bindings(core, baseline)
+        if fixture is not None:
+            require(fixture == stride.fixture_path(c, args.fixture_core, evidence), "Stride fixture drift")
+            bound["runtime"][str(fixture)] = sha(fixture)
         bound["source"].update({p.relative_to(ROOT).as_posix(): sha(p) for p in sources})
         return bound
     schedule = comparison.schedule(c)
@@ -107,9 +118,9 @@ def main():
             require(args.response_route is None,'Response route receipt outside broad native discovery')
         if args.run and comparison.requires_route(c):
             require(args.comparison_route is not None,"Missing full comparison route")
-            if c.get("study") == "support_sweep_v3":
+            if c.get("study") in ("support_sweep_v3", "stride_sweep_v1"):
                 require(args.full_canary is not None and args.full_canary.resolve(strict=True)
-                        == args.comparison_route.resolve(strict=True), "Support sweep needs one verified pilot")
+                        == args.comparison_route.resolve(strict=True), "Sweep needs one verified pilot")
             if c["study"] in ("controller_timing_v1","selector_schedule_v1"):
                 require(args.response_route is not None and args.response_route.resolve()==args.comparison_route.resolve(),
                         "Controller study needs the same verified response and comparison route")
@@ -129,14 +140,23 @@ def main():
             SPORESPORE_LOCOMOTION_LIBRARY=str(baseline), PYTHONIOENCODING="utf-8",
             OPENBLAS_NUM_THREADS="1", OMP_NUM_THREADS="1", MKL_NUM_THREADS="1")
         batch_env = dict(env, QUADRUPED_TEST_CORE=str(core), SPORESPORE_LOCOMOTION_LIBRARY=str(core))
+        if fixture is not None:
+            batch_env["LOCO_STRIDE_TEST_DESIGN"] = c["design_sha256"]
+            fixture_env = dict(env, QUADRUPED_TEST_CORE=str(fixture), SPORESPORE_LOCOMOTION_LIBRARY=str(fixture))
+            test_envs = {sha(baseline): env, sha(fixture): fixture_env, sha(core): batch_env}
         def run_gate(index):
             name, module, count = plan[index]
             print(json.dumps(dict(stage=name, controls=count)), flush=True)
             artifacts = folder / (name + "-artifacts")
             artifacts.mkdir()
             target = folder / (name + "-gate")
+            test_env = env if index < 3 else batch_env
+            if fixture is not None:
+                test_env = test_envs[c["gate_images"][name]]
+                if name == "stride-images":
+                    test_env = dict(test_env, LOCO_STRIDE_FIXTURE_CORE=str(fixture))
             invoke([sys.executable, "-B", "-m", "unittest", "-v", module], target, 900,
-                   dict(env if index < 3 else batch_env, EXPLORER_TEST_OUTPUT=str(artifacts)))
+                   dict(test_env, EXPLORER_TEST_OUTPUT=str(artifacts)))
             verify_tests(target, count)
         if clock:
             clock.mark("source")
@@ -159,10 +179,15 @@ def main():
                 and receipt["safety_controls"] == {n:k for n, _, k in gates(c)}, "Creature incomplete safety gate")
         if clock:
             clock.mark("runtime")
+        if fixture is not None:
+            receipt["gate_images"] = stride.check_gate_images(folder, c, plan, baseline, fixture, core)
         def unchanged():
+            if fixture is not None:
+                require(receipt["gate_images"] == stride.check_gate_images(folder, c, plan, baseline, fixture, core),
+                        "Stride gate record changed")
             require(bindings() == receipt["bindings"] and source_identity(args.run) == source
                     and status() == original_status, "Creature source/runtime drift")
-            if args.run and c.get("study") == "support_sweep_v3" and comparison.requires_route(c):
+            if args.run and c.get("study") in ("support_sweep_v3", "stride_sweep_v1") and comparison.requires_route(c):
                 comparison.lane(c).same_pilot(receipt)
             if "comparison_route_prerequisite" in receipt:
                 require(comparison.route_receipt(args.comparison_route,c,source,receipt["bindings"],evidence)

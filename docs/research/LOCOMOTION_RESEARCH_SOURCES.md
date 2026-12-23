@@ -4327,6 +4327,108 @@ carries all four openings forward. Retain the earlier motor projection
 sources, licensing limits and distinction between Jolt images.
 These comparisons add no outside data, training authority or release claim.
 
+### 2026-12-22. Signed openings, contact geometry and continuing gait
+
+The [twenty-fourth comparison](../../sdk/discovery/creature_comparison_component_v24.json)
+reconstructs the [signed pilot and full starts](../../sdk/discovery/creature_signed_feedback_result_v2.json)
+at c8f9e0e6. The owner inventories contain 396919 files. Count 96
+Jolt shutdown witnesses and 192 empty intervals separately from motion.
+With amplitude held at 0.25, body 4 passed both signed cases on all
+three measured hosts and in all three prior Warp repeats. Every matched
+control missed that pair. The full panel failed the delivery rule.
+Across all programs, 33 of 128 main starts crossed a joint limit despite
+exact agreement on the checked motor targets.
+In each of the three Warp repeats, eligibility agreed with CPU MuJoCo on
+32 of 32 signed cases, Rapier on 26 and instrumented Jolt on 16. Of the
+same 32 cases, nine were eligible on all three measured hosts, four
+missed on all three and 19 were mixed. All 96 Jolt starts met the
+shutdown rule. The Jolt images differed on motion and command records in
+all 32 matched main cases. Motion first differed at tick 3 and commands
+at tick 21. The contact and motor parameter records agreed. The terminal
+results differed on 20 starts. Stock Jolt left 18 eligibility decisions
+unresolved. Its effort remained unobserved on all 32.
+
+The [first reported veto](../../sdk/discovery/creature_signed_veto_clock_result_v1.json)
+uses a zero-based command index and one-based completed samples.
+The [joint replay](../../sdk/discovery/creature_stride_opening_limits_result_v1.json)
+uses compiled and serialized bounds on the original Warp streams.
+The [placement check](../../sdk/discovery/creature_prepared_leverage_result_v1.json)
+measures geometry and potential energy before movement.
+The [receiver comparison](../../sdk/discovery/creature_receiver_dispatch_result_v1.json)
+measures attempted entry into a sentinel with the actual copy path.
+Across 48 schedules, the receiver prevented all eight extra visits
+through the adapter. Each body still admitted a direct visit to the
+recording stand-in after acknowledged cancellation. A late direct marker
+reached it too. Keep the integration veto.
+
+The [preflight records](../../sdk/discovery/creature_comparison_component_v24.json)
+retain two early stops on the placement route. A test reported front
+support with zero front impulse. Keep the refusal and test the wrong
+end with positive impulse as well. The next input check stopped before
+assigning a gate identity. The runtime fingerprint included discovery
+source files. Two comparisons against Git traced the difference to
+28 edits and 27 additions. The interpreter, installed runtime, GPU
+binding and both core images matched. The first correction changed
+only that fingerprint. Neither stop measured recovery.
+
+On the next tree the CPU gate passed all 907 controls. The first
+stride owner completed 35 controls before the graph fixture refused
+the discovery build. Verify the five cleanups, empty claim set and
+four unstarted partitions. The original CPU pass and all 53 source
+files remain bound to that earlier tree. The new revision changes
+three modules and adds one test module. Reconstruct all four changes
+and the five declarations before accepting the updated CPU bindings.
+
+Each stride gate keeps the 398 previous controls. Three suites use
+the scalar baseline and seven require the earlier batch build. The
+other suites use the discovery build. The 16 additional controls
+compare compiled inputs, all five motor conditions, two creature
+plans and swapped image refusals. Inspect the recorded commands
+before launch and during independent review. No physics ran in
+these checks.
+
+The first publication audit refused the draft after six successful
+synthetic gates. A summary step omitted the three measured hosts from
+the veto-clock declaration. The retained declaration was complete.
+Keep the rejected component, 55 files, audit, console and original
+gate receipts. Restore the full declaration and check all eight changed
+source references and the one changed runtime file. The populations,
+motor inputs, controls, ranking and stop rules remain fixed. Repeat
+all six gates on the corrected tree. All four archive rehearsals
+matched on 16 pairs, 16,640 commands and 83,200 samples after excluding
+only elapsed time per pair. Keep the 64 negative cases and 352 checks.
+The gate and this refusal establish only how the review proceeded.
+
+On the corrected tree the supplemental audit asked both records for
+the field named pilot. The independent reader uses route for that
+panel. Retain the rejected audit, its output and the corrected copy
+under durable evidence in
+`sdk2-signed-role-lookup-v1-a-verification-be0a0175c1334e869ef9e1538d5affaf/receipt.json`
+with SHA-256
+`a24f208b999e999b26e153079b9209ab78eba6c4e74c08b507533b6b93e17d8a`.
+Changing only the lookup reproduced the intended match on 64 pilot
+and 128 main starts. All 14 missing, altered or swapped cases failed.
+The repeated full read verified all 192 starts. The signed panel
+remains ineligible because of its delivery failures.
+
+The cost comparisons retain the first synthetic counting refusal,
+a nonpositive timing interval and a malformed fixture. Both the
+[isolated check](../../sdk/discovery/creature_gate_compare_cost_result_v3.json)
+and the subsequent suite comparison used all 3,840 original rows.
+All five suite runs retained the seven tests. The first checked every
+retained result with both comparators. In the two timed pairs the new
+comparison saved 10.09 seconds (18.64%) and 26.23 seconds (35.98%). CPU
+time fell by 17.74% and 20.83%. Use the exact replay path with the
+original failure diagnostics.
+A two-thread replay checked 18,624 payloads with independent decoders.
+With polling, separate files took 83.47 seconds and two append streams
+took 26.77. With notifications the times were 86.46 and 12.00 seconds.
+The append streams with notifications beat the original on all 16
+matched comparisons. Test process boundaries and interruption before use
+in a native run.
+These comparisons add no new external data, qualification evidence
+or permission to train.
+
 ### 2026-12-22. Jolt shutdown, leg travel and opposition to turn
 
 The [twenty-third comparison](../../sdk/discovery/creature_comparison_component_v23.json)

@@ -1,0 +1,461 @@
+{
+  "schema_version": "locolemotion_creature_receiver_dispatch_result_v1",
+  "source_commit": "c8f9e0e66b8839f3f101a91da6cc8fc198fccb91",
+  "date": "2026-12-22",
+  "component": {
+    "path": "sdk/discovery/creature_comparison_component_v23.json",
+    "sha256": "55b198e96ed4bfe3c672325af0ea7be0b593a133eb20cadabaf823ead3b9d32e",
+    "byte_length": 473317
+  },
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "mujoco_cpu",
+    "authority_mode": "isolated_receiver_replay",
+    "question_class": "development"
+  },
+  "retained_in": "SporeSpore_Evidence",
+  "step": "refine",
+  "question": "Does putting dispatch ownership at the receiver prevent unowned calls through the adapter and allow an earlier acknowledgment of cancellation without losing the intended call?",
+  "status": "guarded_path_improved_unmediated_entry_veto",
+  "interpretation": "Receiver ownership prevented all eight extra adapter entries seen with caller ownership and removed all six duplicate visits on the two exposed bodies. It acknowledged four of six cancellations per body, compared with three of six for the caller. Each receiver still recorded a late direct marker and a raw entry after cancellation. Preserve the real integration veto. The first fixture stopped before admission on a two-process assumption. Its five members exited. Two inert launches and an independent reader identified the exact launcher and interpreter chain plus the console helper before the replacement fixture.",
+  "next_gate": "Test one restricted entry point for dispatch and cancellation with the direct path unavailable. Keep direct access and late marker probes as negative controls. Require fresh containment and a complete zero-world check before testing a real adapter.",
+  "design": {
+    "schema_version": "locolemotion_receiver_dispatch_v1",
+    "step": "refine",
+    "ledger_scope": {
+      "subsystem": "discovery",
+      "engine_scope": "mujoco_cpu",
+      "authority_mode": "isolated_receiver_replay",
+      "question_class": "development"
+    },
+    "question": "Does putting dispatch ownership at the receiver prevent unowned calls through the adapter and allow an earlier acknowledgment of cancellation without losing the intended call?",
+    "why": "A one-use reservation prevented duplicates after retry. A direct late cancellation still reached the entry marker on both bodies. Separate acknowledgment from request timing before allowing a real integration test.",
+    "comparison": "Keep the same archived exchange, actual guarded copy, reservation, one observation interval, response, deadlines and first advance call. Compare caller ownership through that call with receiver ownership of the first integration entry. The receiver checks live thread, exact delivered buffer, reservation, time, cancellation and one use under one lock. Replace the first solver entry with the same recording sentinel on both paths.",
+    "unit": "Pair the same body, opening and event order across two modes. Each pairing starts in a fresh directory, with a new buffer, reservation, handoff and lock. Reuse only unchanged, already observed pilot bytes.",
+    "split": "The two exposed CPU MuJoCo prefixes of fixed 27 on 0 and 2 from the verified feedback pilot, tick 1 only. No signed main observations, ranking inputs, protected bodies, learning or physical steps.",
+    "budget": "One contained zero-world fixture stage and one contained zero-world measurement stage, each verified before progression. Two bodies, two modes, twelve schedules per body and mode, 48 visits. No concurrent visits. At most one worker thread engaged during an overlap. Two seconds per synchronization, thirty seconds from original local exchange to the entry guard and 300 seconds per stage. Always hold the operation mutex during each contained stage.",
+    "controls": "Validate existing and malformed handoffs, changed commands and receipts, late and expired deadlines, refused cancellation, absent or incomplete reservations, wrong ownership and duplicate entry. Require Windows job membership, proof of clean termination, complete traces and an independent check of raw signals. Reject malformed event sequences. The initial and final control words must match the recorded replies exactly.",
+    "cuts": [
+      "clean",
+      "cancel_before",
+      "cancel_checked",
+      "cancel_admitted",
+      "cancel_returned",
+      "marker_checked",
+      "marker_admitted",
+      "other_thread",
+      "other_buffer",
+      "second_call",
+      "cancel_direct",
+      "raw_after"
+    ],
+    "modes": [
+      "caller",
+      "receiver"
+    ],
+    "bodies": [
+      0,
+      2
+    ],
+    "tick": 1,
+    "arm": "joint_population_27",
+    "seed": "No random draw. Retain the pilot seed and fixed exchange bytes.",
+    "ordering": "Before means after copying but before the last caller check. Checked means immediately after that check. Admitted means after the receiver has agreed to call but before the sentinel. Returned means after the sentinel and lock release. Trigger an actual competing cancellation thread. A busy caller waits for release. A request is distinct from its terminal reply. Markers written directly have no acknowledgment.",
+    "bypass": "Make a second call through the same advance entry from another thread, with a different data object on the same thread, after completion, or after acknowledged cancellation. Use the unchanged command bytes. Separately reach the unmediated sentinel after cancellation as a scope control. Include that late event in overall counts.",
+    "rule": "Within each body require one ordinary entry. Require no unauthorized visit to reach the sentinel through the adapter on the receiver path, strictly fewer than under caller ownership. Require exactly one intended entry for each of the three competing or repeated calls without cancellation. Neither path may enter normally after successful cancellation. Demand that cancellation immediately after the caller check completes before any entry in the receiver mode and is still pending at entry in the caller mode. At admission or later require an explicit too-late outcome with exactly one entry. Require refusal of a direct marker already present at receiver entry. Require zero duplicate attempts through the guarded adapter. Refuse progression on any failure. Evaluate direct late markers and access to the unmediated sentinel independently. Any reached sentinel after an unacknowledged direct marker or by an unmediated path vetoes a real integration trial for a caller that allows that surface, even if adapter ownership improves.",
+    "stop": "Preserve every schedule including missing entries, partial progress and late markers. Stop on a technical exception, input drift, unverified cleanup, failed fixture, comparison error or incomplete accounting. A behavioral miss does not truncate the remaining panel. No actual MuJoCo construction or stepping. Automatic cold resume and automatic stale marker recovery remain disabled.",
+    "limits": "Synthetic contention and process-local ownership only. Not a measurement of cancellation frequency, receipt by a physical solver, process restart recovery, storage durability or security isolation. Never replace the installed caller.",
+    "images": {
+      "exe": "21bb438c0d4a6f1f164b9a646f6ee000340185e5871180aec06db8d3f07c0082",
+      "SPORESPORE_LOCOMOTION_LIBRARY": "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99",
+      "QUADRUPED_TEST_CORE": "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99",
+      "PORTABLE_BATCH_BASELINE_CORE": "5fafe9a27578e4fbd642d7dd83599ff221853b095ab628e54a9c4f1e09d5f977"
+    },
+    "parents": [
+      [
+        "sdk2-feedback-walk-route-v5",
+        "2f57178f7dbddc86a9dccc4ba3fad58004cad980326d20fe236fb87465909508"
+      ],
+      [
+        "sdk2-feedback-walk-route-v5-verification-9872ee34c3204409a9ad496e43a82146",
+        "38a99a9aef4e118cc318a17fac2e82c20158f2d3c1f17460fceaa7fe5a1da912"
+      ],
+      [
+        "sdk2-receiver-process-exit-v1-declaration-verification-6cc235566c094cfa94c6aacedc093bff",
+        "bdb532981576d5a646d6aa1e646ea383e83916ba652b14a1aacd649b16fd9ef0"
+      ],
+      [
+        "sdk2-receiver-process-exit-v1-controls-verification-4cfb86cbd0bb4fc1aa598b0ff3efedea",
+        "340f10a22e8d1b534e8d1820ebbe166de14c3b68f9ff58f45aa16db5c3d27927"
+      ],
+      [
+        "sdk2-receiver-process-exit-v1-control-recomputed-verification-ef43b43ea0af4a14b2d12fc38d7e73d7",
+        "c2611377a04392bd53ab705d642696944dd483eee32b2cd7b1f7e2847d4de815"
+      ],
+      [
+        "sdk2-receiver-process-exit-v1-visits-verification-a668615fafb3456ea32891cc3f5eda28",
+        "83f55dba203e510c318eb8732b9bac69aeaf4a91d308c2709e68aae0579a027d"
+      ],
+      [
+        "sdk2-receiver-process-exit-v1-recomputed-verification-a504b49656a04a4c805bd5237716b45c",
+        "0d2b9eee1bd9a900279ca07d071ce762c473e0ef550a616f803ae93d91063f17"
+      ]
+    ],
+    "automatic_cold_resume": false,
+    "world_build_count": 0,
+    "solver_steps": 0,
+    "training_data_authority": false,
+    "automatic_adoption": false,
+    "model_trained": false,
+    "release_authority": false,
+    "physical_acceptance_authority": false,
+    "equivalence_authority": false,
+    "challenge_execution_authority": false,
+    "roster": {
+      "images": {
+        "runtime": "5f7b89a612c9b8af1d6456cdfcd1dbe5ca630849e79aebced9bee9a6694952ec",
+        "launcher": "21bb438c0d4a6f1f164b9a646f6ee000340185e5871180aec06db8d3f07c0082",
+        "console": "c86146188b78e484f32cc29e2331689659943b47689a85570342044f499938ac"
+      },
+      "refs": [
+        [
+          "sdk2-contained-roster-v1-a-verification-9000b26853be43fd9183c348095fe40d",
+          "521e2349980e5732dd0ceb7a1a7b23cfe92a72d59a8ab64d16cbd6a08cc5b338"
+        ],
+        [
+          "sdk2-receiver-dispatch-fixture-execute-v1-a-verification-c96fd5b30e8846b9978fef2605be1513",
+          "e4312002f174ef2be3169efe7a5c38bd697b026127401f9f5dbade5f57463bb3"
+        ],
+        [
+          "sdk2-contained-roster-read-v1-a-verification-4c294487ed714184a0f59c0f9116c65c",
+          "e975ea50e01d59bf8c2734062d8bb2138f36ee8d9a8ed24fe351baf4626f4d85"
+        ]
+      ],
+      "rule": "Two inert calls established two application roles with an exact four-member Python lineage and one console child of the outer launcher. Require the two interpreter and two launcher file digests, console image, parent chain, creation order, job membership and stable handles. Refuse unknown children, stale identities or changes between live scans. Keep the same visitor, intervention, schedule and thresholds."
+    },
+    "prior_proposal_sha256": "cf9adf80793b42b22dce02cd41c4647a2721a951290405a773c61b85ec15b4fe",
+    "source": "c8f9e0e66b8839f3f101a91da6cc8fc198fccb91",
+    "component": "55b198e96ed4bfe3c672325af0ea7be0b593a133eb20cadabaf823ead3b9d32e",
+    "programs": {
+      "execute": "1e1dada0298aef9d352086c84deced30e1a11290c9d207071cf808b48af0fb99",
+      "verify": "2cd97504536d02ebecc2deeabad84d5034e05500d25839a6a26da4efdc3f3c3c",
+      "visit": "4c650d1382579780bebc9573b290e3354ccf5ec80fe7662e19f015d666dac833"
+    },
+    "visitor_sha256": "4c650d1382579780bebc9573b290e3354ccf5ec80fe7662e19f015d666dac833",
+    "sources": [
+      {
+        "path": "sdk/discovery/creature_feedback_cpu.py",
+        "sha256": "7076611593bfba44242b08d89c86f93ce3f5de40af44f7e2331fa4ecbfe27271",
+        "byte_length": 13189
+      },
+      {
+        "path": "sdk/discovery/creature_feedback_session.py",
+        "sha256": "cd1b6e9d65d70443870be51d4635cd74edc8dfcafc6e23ba48d4214fa196b2b6",
+        "byte_length": 19814
+      },
+      {
+        "path": "sdk/discovery/creature_command_packet.py",
+        "sha256": "e775dc1473c3e72ca57389fca4e53dbfa202f0a370ad784314c456166855567e",
+        "byte_length": 7363
+      },
+      {
+        "path": "sdk/discovery/creature_command_observation.py",
+        "sha256": "962bd954cd1fc394c3213f5150364bc620b991aa985ba5501a0c85b7f374e332",
+        "byte_length": 19332
+      },
+      {
+        "path": "sdk/discovery/test_creature_feedback_witness.py",
+        "sha256": "96fea028765bb5ca62001a4da6cbd7748eab96b53d816a8c8e6f9f2385837441",
+        "byte_length": 9724
+      },
+      {
+        "path": "sdk/discovery/creature_feedback_result_v5.json",
+        "sha256": "48568f3d5f267a2d6134b2bddf6bb9d7baaf18ab1de1d3573c7269ad8656eed6",
+        "byte_length": 75902
+      },
+      {
+        "path": "sdk/discovery/creature_caller_retirement_race_result_v1.json",
+        "sha256": "c324c55cfee46b99a36db0bcad09bda7b9682addf867c4c34803819104568af1",
+        "byte_length": 20992
+      },
+      {
+        "path": "sdk/discovery/creature_feedback_handoff_full_result_v1.json",
+        "sha256": "626cd7d27aefc37d0f5112d8db072712d7637e496cfa2269173c9e7c87689075",
+        "byte_length": 49674
+      },
+      {
+        "path": "sdk/discovery/creature_feedback_v5.json",
+        "sha256": "8ac80a86ba4c7b34857af88c6475d3138e95dcb5c194280680df03c1484ff879",
+        "byte_length": 440859
+      },
+      {
+        "path": "sdk/discovery/run_contact_sequence_native_v2.py",
+        "sha256": "d7ea038ebf5031cfbe107b78d856f9ff8903dde73be2c074f23625c0e1cd0ad6",
+        "byte_length": 12151
+      },
+      {
+        "path": "sdk/discovery/contained_stage_owner_v2.py",
+        "sha256": "3b5081db40a1f2187470eaa9893b153824e9dc41fc8a1189bb88ff815f773590",
+        "byte_length": 5013
+      },
+      {
+        "path": "sdk/discovery/creature_batch.py",
+        "sha256": "be2e002b67960beeadffcfeb28e43511df8a619094dc7ab496a24c88d53c9fc5",
+        "byte_length": 17795
+      },
+      {
+        "path": "sdk/discovery/creature_command_cpu.py",
+        "sha256": "269aab29d947e8b6bdcdff198dc0c51f0820ab4518fbd77d2ad27beb2f6481a1",
+        "byte_length": 7711
+      },
+      {
+        "path": "sdk/discovery/creature_native_model.py",
+        "sha256": "c76c5196bc085e260939067f8b5c887a5167f47e3aefef1314f0222889bfc2c2",
+        "byte_length": 12734
+      },
+      {
+        "path": "sdk/discovery/gpu_portable_search.py",
+        "sha256": "d2ee99bb18834bf589c1d5c363be342bdb1696211602e09566b10992ffef37f6",
+        "byte_length": 16199
+      },
+      {
+        "path": "sdk/discovery/actuation_measurement.py",
+        "sha256": "1ea8c7704760a27c7c13471432f234c7ef58ee6a2b8783b71f294c17be65b4b0",
+        "byte_length": 4925
+      },
+      {
+        "path": "sdk/discovery/run_residual_native.py",
+        "sha256": "dff4a72b0a7702d250f600dbd17419edf1c48673a5be6eba6ac66c523415c288",
+        "byte_length": 10059
+      },
+      {
+        "path": "sdk/discovery/creature_receiver_compensation_result_v1.json",
+        "sha256": "8df3da648049c0516cb5cab82a4c90016c2feb6e3b8cd2a472ad9198f218212f",
+        "byte_length": 38808
+      },
+      {
+        "path": "sdk/discovery/creature_receiver_ownership_result_v1.json",
+        "sha256": "c3aafe896a4be935791b49aa55f3da40f9abe664ff19cb37043f65ed492b9ccf",
+        "byte_length": 95868
+      },
+      {
+        "path": "sdk/discovery/creature_interval_retry_result_v1.json",
+        "sha256": "ef34de8c8b325374ea32c27b14ff97fb4764ac434970bef01047ab7a1be0b0fe",
+        "byte_length": 27423
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/numpy/__init__.py",
+        "sha256": "65d5e777b6d662ba19cb80800bef3eb999eda7aee51eea62c308feabf679dba4",
+        "byte_length": 27550
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/numpy/_core/_multiarray_umath.cp311-win_amd64.pyd",
+        "sha256": "4fb4c5d62a6bd766eea716350eaf5396580e33cf7dc159e305488d1b7d72dad2",
+        "byte_length": 3703296
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/__init__.py",
+        "sha256": "131342cd035fa2022b8ea46e1380aaa80641ee1d983d65c427a694517c3c6790",
+        "byte_length": 8067
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/_functions.cp311-win_amd64.pyd",
+        "sha256": "558529970ab8da0f96a85e80f7c396331ed80f04ed9592e77431202ab621d3a2",
+        "byte_length": 1129472
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/_specs.cp311-win_amd64.pyd",
+        "sha256": "75eced76d82f0f76c958c8208630b10d4a8ce9245bc66cffdcaed0b2930cf971",
+        "byte_length": 5107712
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/_structs.cp311-win_amd64.pyd",
+        "sha256": "bb5cf4133c28c887c587d53ac2a627251a22beab818a4e849784d221eee6da72",
+        "byte_length": 5912576
+      },
+      {
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/mujoco.dll",
+        "sha256": "5144ebd4c805290c8be5a25702ab83ebc137bea67cf4a767164b38fc8c69b2dc",
+        "byte_length": 5256704
+      },
+      {
+        "path": "sdk/discovery/creature_receiver_exit_result_v1.json",
+        "sha256": "fe8dd410af51e6026829ed27681685c4564784ec3590fbaf1eefe71a1cfe3bdf",
+        "byte_length": 27071
+      },
+      {
+        "path": "sdk/explorer/showcase_owner.py",
+        "sha256": "c1a9e16571f17039c0617248b0fa94b665a15f72bfd009e699e9b733aed08e2d",
+        "byte_length": 25868
+      },
+      {
+        "path": "sdk/conformance/r10v_windows_job.py",
+        "sha256": "f49015c867d860915c471f79d4d90fed0560d1d31283d0c9ace56d0f8a35ebef",
+        "byte_length": 3394
+      },
+      {
+        "path": "sdk/discovery/creature_compile_permit.py",
+        "sha256": "e1fd6c298d7de548dcaf964d0e68ea57e842ba4d59523ef5a1955ecdfd0dec40",
+        "byte_length": 6720
+      }
+    ],
+    "tree": "67389e6189940cb4b13f1a661e34f6d2fc464a21"
+  },
+  "plan_sha256": "e54579c1dfadafe5cbcc9fac3e678289925b30c1564945f4d9504fa7a3ee8738",
+  "earlier_attempts": [
+    {
+      "archive_relative_path": "sdk2-contained-roster-v1-a-verification-9000b26853be43fd9183c348095fe40d",
+      "receipt": {
+        "path": "receipt.json",
+        "byte_length": 1365,
+        "sha256": "521e2349980e5732dd0ceb7a1a7b23cfe92a72d59a8ab64d16cbd6a08cc5b338"
+      },
+      "ok": true
+    },
+    {
+      "archive_relative_path": "sdk2-receiver-dispatch-fixture-execute-v1-a-verification-c96fd5b30e8846b9978fef2605be1513",
+      "receipt": {
+        "path": "receipt.json",
+        "byte_length": 2269,
+        "sha256": "e4312002f174ef2be3169efe7a5c38bd697b026127401f9f5dbade5f57463bb3"
+      },
+      "ok": false
+    },
+    {
+      "archive_relative_path": "sdk2-contained-roster-read-v1-a-verification-4c294487ed714184a0f59c0f9116c65c",
+      "receipt": {
+        "path": "receipt.json",
+        "byte_length": 1507,
+        "sha256": "e975ea50e01d59bf8c2734062d8bb2138f36ee8d9a8ed24fe351baf4626f4d85"
+      },
+      "ok": true
+    }
+  ],
+  "retained": [
+    {
+      "archive_relative_path": "sdk2-receiver-dispatch-fixture-execute-v1-c-verification-8de4d4d2eff24b14899f29eb6f451475",
+      "receipt": {
+        "path": "receipt.json",
+        "byte_length": 2736,
+        "sha256": "4757bac50e0a110f9d38a355ee0d8531ef6f333a94c8a90eb748fb43801f3734"
+      },
+      "ok": true
+    },
+    {
+      "archive_relative_path": "sdk2-receiver-dispatch-fixture-verify-v1-c-verification-82c1cf71a8ad4be38e9cc528b0ff65a6",
+      "receipt": {
+        "path": "receipt.json",
+        "byte_length": 2898,
+        "sha256": "256ae3c6842ac040a63c3f291b2b641065def7bac32fed377f36d6fc38ec08fb"
+      },
+      "ok": true
+    },
+    {
+      "archive_relative_path": "sdk2-receiver-dispatch-measure-execute-v1-c-verification-2272bed7f38a49edb01181a5771b7f03",
+      "receipt": {
+        "path": "receipt.json",
+        "byte_length": 2902,
+        "sha256": "a08b5cb36951205b447842aaddc61c7e67d07aeba752b43453e1e6644f50af48"
+      },
+      "ok": true
+    },
+    {
+      "archive_relative_path": "sdk2-receiver-dispatch-measure-verify-v1-c-verification-186c8e3e6ed6450a9ab586b76ad979bb",
+      "receipt": {
+        "path": "receipt.json",
+        "byte_length": 3063,
+        "sha256": "ae2980d61abc4ca00a37100973f134f3a3e7969be161c631aca6e877f747f772"
+      },
+      "ok": true
+    }
+  ],
+  "independent_reader": 3,
+  "summary": {
+    "controls": {
+      "positive": 6,
+      "negative": 33,
+      "evaluator_rejections": 4
+    },
+    "agreement": true,
+    "result": {
+      "cases": 48,
+      "paired": 24,
+      "by_body": {
+        "0_caller": {
+          "main": 9,
+          "extra": 4,
+          "raw": 1,
+          "request": 6,
+          "ack": 3,
+          "late": 3,
+          "pending": 2,
+          "after_ack": 2,
+          "after_request": 2,
+          "after_marker": 2,
+          "duplicates": 3,
+          "denied": 0,
+          "stop": 3
+        },
+        "0_receiver": {
+          "main": 7,
+          "extra": 0,
+          "raw": 1,
+          "request": 6,
+          "ack": 4,
+          "late": 2,
+          "pending": 1,
+          "after_ack": 1,
+          "after_request": 1,
+          "after_marker": 1,
+          "duplicates": 0,
+          "denied": 6,
+          "stop": 3
+        },
+        "2_caller": {
+          "main": 9,
+          "extra": 4,
+          "raw": 1,
+          "request": 6,
+          "ack": 3,
+          "late": 3,
+          "pending": 2,
+          "after_ack": 2,
+          "after_request": 2,
+          "after_marker": 2,
+          "duplicates": 3,
+          "denied": 0,
+          "stop": 3
+        },
+        "2_receiver": {
+          "main": 7,
+          "extra": 0,
+          "raw": 1,
+          "request": 6,
+          "ack": 4,
+          "late": 2,
+          "pending": 1,
+          "after_ack": 1,
+          "after_request": 1,
+          "after_marker": 1,
+          "duplicates": 0,
+          "denied": 6,
+          "stop": 3
+        }
+      },
+      "mediated": true,
+      "unmediated_veto": true,
+      "real_integration_authority": false
+    }
+  },
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "all_attempts_retained": true,
+  "physical_acceptance_authority": false,
+  "release_authority": false,
+  "training_data_authority": false,
+  "automatic_adoption": false,
+  "model_trained": false,
+  "challenge_execution_authority": false,
+  "equivalence_authority": false,
+  "automatic_cold_resume": false
+}

@@ -161,7 +161,10 @@ def scan(folder, info, spec):
         and digest(folder / "solves.jsonl") == info["sha256"]
         and digest(folder / "control.jsonl") == info["control_sha256"]
     )
-    if spec["start"].startswith("braced_"):
+    if spec["start"].startswith("leverage_"):
+        from creature_leverage_readback import initial
+        initial(body, spec, q)
+    elif spec["start"].startswith("braced_"):
         from creature_braced_readback import initial
         initial(body, spec, q)
     else:

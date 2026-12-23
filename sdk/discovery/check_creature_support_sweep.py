@@ -50,7 +50,9 @@ def check(d,path,commit,control_count):
  assert a["controller_rows_replayed"]==(rows if full else 0) and a["native_rows_verified"]==(5*rows if full else 0)
  assert a["capture"]==native.capture.report(rows,full)
  assert a["readback"]["reference_observations_checked"]==(rows if full else 0)
- assert all(v["batch_id"]==f"batch_{k:03d}" and v["cell_indices"]==list(range(k*4,k*4+4)) for k,v in enumerate(a["batches"]))
+ width=2 if full and c.get("study")=="stride_sweep_v1" else 4
+ assert c["maximum_worlds_per_batch"]==width
+ assert all(v["batch_id"]==f"batch_{k:03d}" and v["cell_indices"]==list(range(k*width,k*width+width)) for k,v in enumerate(a["batches"]))
  assert [i for batch in a["batches"] for i in batch["cell_indices"]] and sorted(i for batch in a['batches'] for i in batch['cell_indices'])==list(range(n))
  assert all(x['cell_indices']==y['cell_indices'] and x['batch_id']==y['batch_id'] for x,y in zip(w["groups"],a["batches"],strict=True))
  return r,arc,dict(archive_relative_path=d.name,owner_receipt=pin(d/'receipt.json',d),

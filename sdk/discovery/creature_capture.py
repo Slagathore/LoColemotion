@@ -38,6 +38,8 @@ def options(c):
         # full support pilot. A reduced worker can never act as its own pilot.
         dual = (c.get("study") == "support_sweep_v3" and mode == "full"
                 and c.get("mode") == "route_ghost" and c.get("campaign_id") == "creature_support_sweep_route_v3")
+        dual |= (c.get("study") == "stride_sweep_v1" and mode == "full"
+                 and c.get("mode") == "route_ghost" and c.get("campaign_id") == "creature_stride_sweep_route_v1")
         require(policy == POLICY and c.get("mode") in ("route_ghost", "development_discovery")
                 and "confirmation_spec" not in c and (dual or not c.get("readback", {}).get("reference_check", False)),
                 "Compact discovery scope or policy")
@@ -60,7 +62,7 @@ def streams(c, shared):
             + (["reactions"] if enabled(c) else []))
 
 
-def project(controls, samples, *, support=False):
+def project(controls, samples, *, support=False, stride=False):
     """Serialize only after the unchanged full live validators accept the block."""
     n = len(controls)
     require(n > 0 and len(samples) == 5 and all(len(block) == n for block in samples),
@@ -76,6 +78,10 @@ def project(controls, samples, *, support=False):
         if support:
             import creature_support_delivery as delivery
             row["delivery"] = delivery.project(control)
+        if stride:
+            from creature_stride_delivery import project as project_stride
+            require(support, "Missing stride correction stream")
+            row["stride"] = project_stride(control)
         if "response_search" in control["resolution"]:
             row["response_control"]=dict(decision=control["resolution"]["response_search"],
                 sequence=control["resolution"].get("sequence"))
@@ -87,7 +93,7 @@ def project(controls, samples, *, support=False):
     return copy.deepcopy(rows)
 
 
-def verify_projection(rows, controls, samples, *, support=False):
+def verify_projection(rows, controls, samples, *, support=False, stride=False):
     """Check raw fields independently of the compact producer in every full canary."""
     require(len(rows) == len(controls) and len(samples) == 5, "Full/compact population")
     for i, (row, control) in enumerate(zip(rows, controls, strict=True)):
@@ -100,7 +106,10 @@ def verify_projection(rows, controls, samples, *, support=False):
             and same_bits(row["prepared_qvel"], native["qvel"])
             and row["safe_no_actuation"] is control["resolution"]["safe_no_actuation"]
             and len(row["samples"]) == 5, "Full/compact prepared observation or solver input")
-        require(("delivery" in row) is support, "Full/compact support projection scope")
+        require(("delivery" in row) is support and ("stride" in row) is stride, "Full/compact sweep scope")
+        if stride:
+            from creature_stride_delivery import project as project_stride
+            require(support and same_bits(row["stride"], project_stride(control)), "Full/compact stride request")
         if support:
             import creature_support_delivery as delivery
             require(same_bits(row["delivery"], delivery.project(control)), "Full/compact support delivery")
@@ -131,7 +140,8 @@ class Reader:
         self.n = len(creatures)
         self.positions, self.velocities = positions.tolist(), velocities.tolist()
         self.previous = [None]*self.n
-        self.support = c.get("study") == "support_sweep_v3"
+        self.stride = c.get("study") == "stride_sweep_v1"
+        self.support = self.stride or c.get("study") == "support_sweep_v3"
         if self.support:
             self.corrections = [[0.] * 8 for _ in creatures]
         self.response_states = [dict(action_index=0,next_replan_step=0) for _ in creatures]
@@ -162,6 +172,8 @@ class Reader:
             fields=ROOT_FIELDS|({"response_control"} if response_policy is not None else set())
             if self.support:
                 fields = fields | {"delivery"}
+            if self.stride:
+                fields = fields | {"stride"}
             require(type(row) is dict and set(row) == fields and row["schema_version"] == SCHEMA
                 and type(row["cell"]) is int and row["cell"] == i
                 and type(row["outer_step"]) is int and row["outer_step"] == self.outer
@@ -179,6 +191,9 @@ class Reader:
                         for v,m in zip(row["native_targets"],motors,strict=True)), "Compact bounded native input")
             if self.support:
                 import creature_support_delivery as delivery
+                if self.stride:
+                    from creature_stride_delivery import verify
+                    verify(row, self.corrections[i])
                 self.corrections[i] = delivery.replay(row, self.c["cells"][i], motors, self.corrections[i])
             if response_policy is not None:
                 from creature_response_search import measure_control, policy
@@ -277,6 +292,9 @@ def canary_receipt(path, c, source_commit, bindings, evidence_root):
         if c.get("study") == "support_sweep_v3":
             import creature_support_sweep as sweep
             sweep.check_projection(c, full, declared)
+        elif c.get("study") == "stride_sweep_v1":
+            import creature_stride_sweep as stride
+            stride.check_projection(c, full, declared)
         else:
             invariants=("core_sha256","baseline_core_sha256","runtime","device","timestep_s",
                 "internal_steps_per_outer","njmax","njmax_nnz","nvmax","naconmax_per_world",

@@ -1,0 +1,285 @@
+{
+  "date": "2026-12-22",
+  "source_commit": "c8f9e0e66b8839f3f101a91da6cc8fc198fccb91",
+  "component": {
+    "path": "sdk/discovery/creature_comparison_component_v23.json",
+    "sha256": "55b198e96ed4bfe3c672325af0ea7be0b593a133eb20cadabaf823ead3b9d32e",
+    "byte_length": 473317
+  },
+  "retained_in": "SporeSpore_Evidence",
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "all_attempts_retained": true,
+  "confirmed_gain": false,
+  "training_data_authority": false,
+  "model_trained": false,
+  "equivalence_authority": false,
+  "physical_acceptance_authority": false,
+  "challenge_execution_authority": false,
+  "automatic_adoption": false,
+  "release_authority": false,
+  "schema_version": "locolemotion_creature_signed_test_stage_cost_result_v1",
+  "step": "refine",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "3e",
+    "authority_mode": "archive_only",
+    "question_class": "development"
+  },
+  "question": "Do test runner timings, verified child shutdown, or the remaining wall time dominate the same module group on both rehearsals?",
+  "status": "measured_test_work_dominates_both_gates",
+  "interpretation": "Across 92 complete test module runs the test runner measured 133.109 of 183.950 seconds in the first rehearsal and 127.773 of 180.249 in the second. The remainder includes setup and publication costs with no separated cause. The observation is specific to these rehearsals.",
+  "next_gate": "Find the smallest common set accounting for most measured suite time before investigating a process change.",
+  "design": {
+    "step": "refine",
+    "ledger_scope": {
+      "subsystem": "discovery",
+      "engine_scope": "3e",
+      "authority_mode": "archive_only",
+      "question_class": "development"
+    },
+    "why": "The complete test module group contributed 183.95 and 180.25 seconds respectively in the two staged safety gates. Split that time before designing a change to the runner.",
+    "question": "Do test runner timings, verified child shutdown, or the remaining wall time dominate the same module group on both rehearsals?",
+    "comparison": "Compare the 46 original contained Python stages with their own test summaries and cleanup clocks for the 64-start and 128-start synthetic gates. Keep the original owner elapsed times, all 729 controls per rehearsal and original errors. No new native operation.",
+    "split": "Both prospective zero-world roles at one staged revision. Exclude identity probes, Rust compilation, host checks, verifier work and physical starts. Use no sealed, qualification or training inputs.",
+    "evaluator": "Verify original receipts and every stage file used. Parse each successful unittest summary and its cleanup report independently in forward and reverse order. Compute per-module test, cleanup and residual time in integer microseconds using round-to-nearest with ties to even. Keep signed residuals. Match names, counts and aggregate wall to the earlier timing to within one millisecond. Compare both readers exactly.",
+    "rule": "A category is dominant only if its sum is strictly over half of the test-stage clock separately on both roles, otherwise retain a mixed outcome. Residual time includes launch, imports, collection, process teardown and reporting. Do not attribute it to any one of those activities.",
+    "controls": "Require original gate success and exact module roster, unique summary, integer test count, finite duration, success footer, ten second cleanup limit, stable handles, exact job membership, no reopened PIDs or cleanup errors. Reject signed residuals below minus 20 milliseconds to allow clock resolution. Check ties and disjoint majorities.",
+    "budget": "Two sets of 46 module summaries with cleanup clocks, 4 archive operations, zero physical starts. Stop on any input drift or reader disagreement. No reuse, scheduling change or waiver of a gate.",
+    "stop": "A common dominant category prioritizes measurement only. No optimization or speedup claim from a descriptive partition.",
+    "parents": [
+      [
+        "sdk2-signed-feedback-v2-gate-2d59462ac80847e1a60d2f116bf78fe4",
+        "35dba2c355b0285d614c1f170a86c708384c357222dae7cd7771b417b2fbbd16"
+      ],
+      [
+        "sdk2-signed-feedback-v2-gate-2d59462ac80847e1a60d2f116bf78fe4-verification-7ebda591005c421a90b6bfb9cfb3a683",
+        "c9de571f5f6bf9487b39bd7b607d367abfc2bbf86eef42fb63268585711ea975"
+      ],
+      [
+        "sdk2-signed-feedback-v2-gate-02694389c6a546cd9becb1a8d5c6dbda",
+        "b1a31ca577a0e010198262e37d1c2a63ee1d064a8e8476fbaf45bb8296944113"
+      ],
+      [
+        "sdk2-signed-feedback-v2-gate-02694389c6a546cd9becb1a8d5c6dbda-verification-142303f5dac5492cad195a86e8aaf7e2",
+        "06e912f50afae9ab059d7ea5700bbd33c2becc0653cfdb797c0671b87361c037"
+      ]
+    ],
+    "schema_version": "locolemotion_signed_test_stage_cost_v1",
+    "component": "55b198e96ed4bfe3c672325af0ea7be0b593a133eb20cadabaf823ead3b9d32e",
+    "source": "c8f9e0e66b8839f3f101a91da6cc8fc198fccb91",
+    "world_build_count": 0,
+    "solver_steps": 0,
+    "physical_acceptance_authority": false,
+    "training_data_authority": false,
+    "model_trained": false,
+    "challenge_execution_authority": false,
+    "automatic_adoption": false,
+    "release_authority": false,
+    "equivalence_authority": false,
+    "programs": {
+      "controls": "05eac663d929c3008fa6ef3f8b17286ecb8cb07eeb69c9834f303c84e5e57b88",
+      "read": "b0d0f92276bc5f16731534428450ce4a57cc03358cb289d7ee9e6d36176d04eb",
+      "verify": "f9c05665232f196c283d1452396e5c36bc2456b6dbae4f931a06e546f1473ed1"
+    },
+    "modules_bytes": [
+      {
+        "path": "sdk/discovery/run_creature_feedback.py",
+        "sha256": "8f6dacea7ddcf5155b51e47712a9c21a803663768eb12dc47bf4b016319ad228",
+        "byte_length": 18738
+      },
+      {
+        "path": "sdk/discovery/run_contact_sequence_native_v2.py",
+        "sha256": "d7ea038ebf5031cfbe107b78d856f9ff8903dde73be2c074f23625c0e1cd0ad6",
+        "byte_length": 12151
+      },
+      {
+        "path": "sdk/discovery/run_residual_native.py",
+        "sha256": "dff4a72b0a7702d250f600dbd17419edf1c48673a5be6eba6ac66c523415c288",
+        "byte_length": 10059
+      },
+      {
+        "path": "sdk/discovery/contained_stage_owner_v2.py",
+        "sha256": "3b5081db40a1f2187470eaa9893b153824e9dc41fc8a1189bb88ff815f773590",
+        "byte_length": 5013
+      }
+    ],
+    "sources": [
+      {
+        "path": "sdk/discovery/creature_comparison_component_v23.json",
+        "sha256": "55b198e96ed4bfe3c672325af0ea7be0b593a133eb20cadabaf823ead3b9d32e",
+        "byte_length": 473317
+      },
+      {
+        "path": "sdk/discovery/creature_signed_feedback_v2.json",
+        "sha256": "ba09f178a988c8e0802355045693dfc12b06e70b4e9a4a40c3599ac903ce421d",
+        "byte_length": 476383
+      }
+    ]
+  },
+  "earlier_declarations": [],
+  "retained": [
+    {
+      "archive_relative_path": "sdk2-signed-test-stage-cost-v1-declaration-verification-cf4736864f3c41c4987e7dc2f50ceb9a",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "d5f94fe08c12c7d7293d4992be753f5f665a0d511c16325bbb847bd0445ab82d",
+        "byte_length": 1612
+      },
+      "input_count": 4,
+      "retained_files": 4,
+      "retained_bytes": 12579,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 0.5280866000102833,
+      "source_commit": "c8f9e0e66b8839f3f101a91da6cc8fc198fccb91",
+      "invocation": {
+        "byte_length": 6252,
+        "path": "invocation.json",
+        "sha256": "ec7c2753f2f3d28379cbacf521ebee8de6a9119ee079e12ae8f1e543c24e992c"
+      },
+      "stdout": {
+        "byte_length": 4715,
+        "path": "stdout.log",
+        "sha256": "f7985a353b4b182bedcf48801375d543fc7421ec8b37f711e9b86c7261dfd1e7"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "archive_relative_path": "sdk2-signed-test-stage-cost-controls-v1-verification-716b7ffaf31d4919b122f4f1a03a85ba",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "0b5eb4a034008f54f7f53bbc2b66b9a96711f10b5fa4f8cd9197a5cc7b5248e2",
+        "byte_length": 1775
+      },
+      "input_count": 5,
+      "retained_files": 4,
+      "retained_bytes": 9956,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 0.6469131000048947,
+      "source_commit": "c8f9e0e66b8839f3f101a91da6cc8fc198fccb91",
+      "invocation": {
+        "byte_length": 7723,
+        "path": "invocation.json",
+        "sha256": "2b1e892739a1748de773d49114fcc614bfa1c00457b4ac195d87d32ccd86e16b"
+      },
+      "stdout": {
+        "byte_length": 458,
+        "path": "stdout.log",
+        "sha256": "7e881e9a8a6983b8517f3f6debe3288f893c4574c2c7bb4998576a7511b78991"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "archive_relative_path": "sdk2-signed-test-stage-cost-read-v1-verification-90db2ab04fe4434e99c5ac9b86ea49ad",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "74aea364c41887d19f972f78ff11f24e0c5c07aceb154a5d7beb84698fae2771",
+        "byte_length": 1936
+      },
+      "input_count": 6,
+      "retained_files": 4,
+      "retained_bytes": 18752,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 0.815023699979065,
+      "source_commit": "c8f9e0e66b8839f3f101a91da6cc8fc198fccb91",
+      "invocation": {
+        "byte_length": 7705,
+        "path": "invocation.json",
+        "sha256": "eb8e945d21fb0008b8ddbfa59dd177ce229d2a33b9cae6e06e4d0f83850e4e69"
+      },
+      "stdout": {
+        "byte_length": 9111,
+        "path": "stdout.log",
+        "sha256": "2bbeb20cf050cab28148469fab2272527d6af6aca9ac74d852f121c01b23d771"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "archive_relative_path": "sdk2-signed-test-stage-cost-verify-v1-verification-971edeff808f402297b1d9efb65e550d",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "ee4c06ab77d62acc1b81d4dce6e233479bc25285d62d74fd6ad6408e7bcbe40a",
+        "byte_length": 2094
+      },
+      "input_count": 7,
+      "retained_files": 4,
+      "retained_bytes": 19662,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 0.7836487999884412,
+      "source_commit": "c8f9e0e66b8839f3f101a91da6cc8fc198fccb91",
+      "invocation": {
+        "byte_length": 8269,
+        "path": "invocation.json",
+        "sha256": "8ab70e3a506ff582546b5f1bbc21deede3e178ea3a517c704ece5b68f36d63c7"
+      },
+      "stdout": {
+        "byte_length": 9299,
+        "path": "stdout.log",
+        "sha256": "b501ab91ab66138b3e91c94684433c5893408716b06d694596a3828456dba3ee"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "summary": {
+    "controls": {
+      "positive": 14,
+      "negative": 44,
+      "valid": true,
+      "proposal": [
+        "sdk2-signed-test-stage-cost-v1-declaration-verification-cf4736864f3c41c4987e7dc2f50ceb9a",
+        "d5f94fe08c12c7d7293d4992be753f5f665a0d511c16325bbb847bd0445ab82d"
+      ],
+      "source_commit": "c8f9e0e66b8839f3f101a91da6cc8fc198fccb91",
+      "world_build_count": 0,
+      "solver_steps": 0
+    },
+    "result": {
+      "columns": [
+        "total",
+        "tests",
+        "close",
+        "residual"
+      ],
+      "microseconds": [
+        [
+          183950000,
+          133109000,
+          47000,
+          50794000
+        ],
+        [
+          180249000,
+          127773000,
+          0,
+          52476000
+        ]
+      ],
+      "modules": 92,
+      "priority": "tests",
+      "roles": 2,
+      "tests": 1458
+    },
+    "agreement": true
+  },
+  "independent_reader": 3
+}

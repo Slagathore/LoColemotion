@@ -52,7 +52,11 @@ def release_energy(body, sign, name, q):
         angles[:4] = [1.44, .9, 1.44, .9]
     if name in ("rear", "both"):
         angles[4:] = [-1.44, -.9, -1.44, -.9]
-    require(q[7:] == angles and q[:2] == [0., 0.])
+    return potential_energy(body, sign, q, angles)
+
+
+def potential_energy(body, sign, q, angles):
+    require(len(q) == 15 and len(angles) == 8 and q[7:] == angles and q[:2] == [0., 0.])
     roll = sign * (math.pi-.05)
     require(q[3:7] == [math.cos(roll/2), math.sin(roll/2), 0., 0.])
     r = body["morphology"]["morphology_spec"]
@@ -145,7 +149,9 @@ def reconstruct(path, body, reset, potential):
     return dict(cell=path.name, energy=measured, height=reset[2], windows=cuts)
 
 
-def verdict(rows, readings, specs):
+def verdict(rows, readings, specs, *, leverage=False):
+    order = ORDER + ("coupled_front", "coupled_rear") if leverage else ORDER
+    candidates = ("coupled_front", "coupled_rear") if leverage else ("front", "rear")
     grouped = {}
     failures = []
     for r, data, role in zip(rows, readings, specs, strict=True):
@@ -156,29 +162,30 @@ def verdict(rows, readings, specs):
         slot[role["timing"]] = r, data["windows"][0]
         if r["nonconvergence"] or r["crossings"]:
             failures.append(r["cell"])
-    require(len(rows) == 32 and set(grouped) == {(b, s) for b in SUBJECTS for s in (1, -1)})
+    require(len(rows) == (48 if leverage else 32) and set(grouped) == {(b, s) for b in SUBJECTS for s in (1, -1)})
     decisions = {}
-    for arm in ("front", "rear"):
+    for arm in candidates:
+        pair = "front" if arm in ("front", "coupled_front") else "rear"
         cases, missed, pairs, dropped = [], [], [], []
         for b in SUBJECTS:
             loss = gain = 0
             for s in (1, -1):
                 test = grouped[b, s]
-                require(set(test) == set(ORDER))
+                require(set(test) == set(order))
                 outcome, sample = test[arm]
                 neutral, control = test["neutral"]
                 if any(r["eligible"] for r, w in test.values()) and not outcome["eligible"]:
                     missed.append([b, s])
                 loss += int(neutral["peak"]-outcome["peak"] >= 5.-1e-8)
-                branch = sample["pitch"] if arm == "front" else -sample["pitch"]
-                gaps = {name: (branch-w["pitch"] if arm == "front" else branch+w["pitch"])
+                branch = sample["pitch"] if pair == "front" else -sample["pitch"]
+                gaps = {name: (branch-w["pitch"] if pair == "front" else branch+w["pitch"])
                         for name, (r, w) in test.items() if name != arm}
                 rotations = [*gaps.values(), branch]
                 turn = all(v > 5.00000001 for v in rotations)
                 tie = any(abs(5.-v) <= 1e-8 for v in rotations)
                 live = all(w["total"] > 0 for r, w in test.values())
-                first = sample["first"] is not None and sample["first"]["parts"] == [arm]
-                distal = sample["share"][arm]-control["share"][arm]
+                first = sample["first"] is not None and sample["first"]["parts"] == [pair]
+                distal = sample["share"][pair]-control["share"][pair]
                 unload = control["share"]["torso"]-sample["share"]["torso"]
                 pressure = live and first and unload > 1.e-9 and distal > 1.e-9
                 gain += int(pressure and turn)
@@ -196,7 +203,10 @@ def verdict(rows, readings, specs):
 
 
 def grade(root, route, report):
-    roles = source_roles(route)
+    return check_panel(root, route, report, source_roles(route), expected, ORDER, load_reading, leverage=False)
+
+
+def check_panel(root, route, report, roles, design_sha, modes, read_window, *, leverage):
     rows, clocks, repeats = [], [], []
     seen, feedback, models = {}, set(), {}
     counts = {"1": 0, "-1": 0, "feedback": 0, "withdrawal": 0, "upright": 0}
@@ -226,7 +236,7 @@ def grade(root, route, report):
         if "feedback" in events:
             counts["feedback"] += 1
             feedback.add(spec["timing"])
-        reading = load_reading(path, spec)
+        reading = read_window(path, spec)
         clocks.append(reading)
         k = spec["body"], spec["sign"], spec["timing"]
         require(spec["repeat"] is (k in seen))
@@ -242,18 +252,19 @@ def grade(root, route, report):
                 for field in ("resolution", "native_targets"):
                     require(encode(p["command"][field]) == encode(q["command"][field]))
         repeats.append(dict(reference=original, repeat=name, grade_equal=True, changed_eligibility=False, first={}))
-    worker = dict(reports=rows, design_sha256=expected, route=route)
+    worker = dict(reports=rows, design_sha256=design_sha, route=route)
     require(encode(worker) == encode(load(root / "worker.json")) == encode(report["decisions"]))
     require(sorted(report["details"]) == sorted(v["cell"] for v in rows))
     require(report["pairs"] == repeats and encode(clocks) == encode(report["timing"]))
     if route:
-        require(len(rows) == 18 and len(seen) == len(repeats) == 8 and len(clocks) == 16
-                and counts["1"] == counts["-1"] == 8 and counts["upright"] == counts["withdrawal"] == 1
-                and feedback == set(ORDER))
+        n = 12 if leverage else 8
+        require(len(rows) == 2*n+2 and len(seen) == len(repeats) == n and len(clocks) == 2*n
+                and counts["1"] == counts["-1"] == n and counts["upright"] == counts["withdrawal"] == 1
+                and feedback == set(modes))
         coverage, comparison = dict(complete=True, counts=counts), None
     else:
-        require(not repeats and len(seen) == 32)
-        coverage, comparison = None, verdict(rows, clocks, roles)
+        require(not repeats and len(seen) == (48 if leverage else 32))
+        coverage, comparison = None, verdict(rows, clocks, roles, leverage=leverage)
     require(coverage == report["coverage"] and encode(comparison) == encode(report["comparison"]))
     return dict(worlds=len(rows), controls=sum(r["decisions"] for r in rows), steps=sum(r["steps"] for r in rows),
                 timing=clocks, coverage=coverage, comparison=comparison, repeat_pairs=len(repeats),

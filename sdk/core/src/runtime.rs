@@ -51,6 +51,10 @@ pub const BALANCED_WAVE_MEMORY_VERSION: &str = "sporespore_balanced_wave_memory_
 pub const BALANCED_WAVE_PERSISTENT_GUARD_MEMORY_VERSION: &str =
     "sporespore_balanced_wave_persistent_predictive_guard_memory_v1";
 
+#[cfg(locolemotion_stride_discovery)]
+#[path = "stride_discovery.rs"]
+mod stride_discovery;
+
 const CYCLE_STEPS: u64 = 360;
 pub(crate) const SWING_STEPS: u64 = 72;
 const RELEASE_GATE_LOCAL_STEP: u64 = 54;
@@ -861,7 +865,14 @@ impl WaveControllerEngine {
         self.validate_memory(memory, state.semantic_step)?;
         state.validate(&self.compiled.morphology)?;
         command.validate_for_step(state.semantic_step)?;
-        if command.gait_family_id != "lateral_wave" {
+        let recognized = command.gait_family_id == "lateral_wave";
+        #[cfg(locolemotion_stride_discovery)]
+        let stride = stride_discovery::Stride::select(
+            self.policy_id, command, state.semantic_step, hold_phase,
+        );
+        #[cfg(locolemotion_stride_discovery)]
+        let recognized = recognized || stride.is_some();
+        if !recognized {
             return Err(CoreError::Capability(format!(
                 "{}_gait_family:{}",
                 self.error_prefix, command.gait_family_id
@@ -1106,11 +1117,27 @@ impl WaveControllerEngine {
                 .ok_or_else(|| CoreError::Order(format!("gait_limb:{limb_id}")))?;
             let local_phase_step =
                 (gait_step + CYCLE_STEPS - phase_index * (CYCLE_STEPS / 4)) % CYCLE_STEPS;
+            #[cfg(locolemotion_stride_discovery)]
+            let reference = if let Some(program) = stride {
+                if gait_step != state.semantic_step {
+                    return Err(CoreError::Time("discovery_stride_clock".to_owned()));
+                }
+                Some(program.reference(gait_step, phase_index))
+            } else {
+                None
+            };
+            #[cfg(locolemotion_stride_discovery)]
+            let local_phase_step = reference.as_ref().map_or(local_phase_step, |v| v.phase_bin);
             let foot_bears_support = *contact_by_limb
                 .get(limb_id)
                 .ok_or_else(|| CoreError::Contact(format!("limb:{limb_id}")))?;
             let (mut hip_target, mut knee_target) =
                 gait_joint_targets(local_phase_step, command.gait_amplitude, KNEE_FLEXION_SCALE);
+            #[cfg(locolemotion_stride_discovery)]
+            if let Some(wave) = reference {
+                hip_target = wave.hip;
+                knee_target = wave.knee;
+            }
             let release_gate_loaded = local_phase_step == RELEASE_GATE_LOCAL_STEP
                 && command.gait_amplitude > 0.0
                 && foot_bears_support;
@@ -2363,6 +2390,40 @@ mod tests {
         );
         assert_eq!(output.actuation.world_build_count, 0);
         assert!(!output.actuation.physical_acceptance_authority);
+    }
+
+    #[test]
+    fn stride_discovery_requires_an_explicit_build_and_a_matching_clock() {
+        let fixture = controller();
+        let controller = BalancedWaveController::new_for_policy(
+            compile_bounded_quadruped(BoundedQuadrupedDescriptor::reference("runtime")).unwrap(),
+            BALANCED_WAVE_BW15F_B_POLICY_ID,
+        ).unwrap();
+        let mut memory = BalancedWaveControllerMemory::initial();
+        for tick in 0..=180 {
+            let mut c = command(tick);
+            c.phase_progression_mode = PhaseProgressionMode::Clocked;
+            let s = state(&fixture, tick);
+            let regular = controller.step(&memory, &s, &c);
+            assert!(!regular.actuation.safe_no_actuation);
+            if tick == 180 {
+                c.gait_family_id = "discovery_stride_200_540_10".to_owned();
+                let refused = controller.step(&memory, &s, &c);
+                assert!(refused.actuation.safe_no_actuation);
+                assert_eq!(memory, refused.next_memory);
+            }
+            memory = regular.next_memory;
+        }
+        let mut c = command(181);
+        c.phase_progression_mode = PhaseProgressionMode::Clocked;
+        c.gait_family_id = "discovery_stride_200_540_10".to_owned();
+        let s = state(&fixture, 181);
+        let turn = controller.step(&memory, &s, &c);
+        assert_eq!(turn.actuation.safe_no_actuation, !cfg!(locolemotion_stride_discovery));
+        c.authority = CommandAuthority::User;
+        let refused = controller.step(&memory, &s, &c);
+        assert!(refused.actuation.safe_no_actuation);
+        assert_eq!(memory, refused.next_memory);
     }
 
     #[test]

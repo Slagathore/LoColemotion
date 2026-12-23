@@ -33,6 +33,39 @@ def assert_bits(test, expected, actual, path="root"):
         test.assertEqual(expected, actual, path)
 
 
+# This path is used only for the historical JSON replay. Preserve the original
+# diagnostics on any discrepancy or any value outside ordinary decoded JSON.
+_BINARY64 = struct.Struct("<d").pack
+
+
+def _same_replay_value(left, right):
+    kind = type(left)
+    if kind is not type(right):
+        return False
+    if kind is float:
+        return _BINARY64(left) == _BINARY64(right)
+    if kind is dict:
+        if left.keys() != right.keys():
+            return False
+        for key in left:
+            if type(key) is not str or not _same_replay_value(left[key], right[key]):
+                return False
+        return True
+    if kind is list:
+        if len(left) != len(right):
+            return False
+        for x, y in zip(left, right, strict=True):
+            if not _same_replay_value(x, y):
+                return False
+        return True
+    return (kind is int or kind is str or left is None or kind is bool) and left == right
+
+
+def _compare_replay(test, expected, actual, path):
+    if not _same_replay_value(expected, actual):
+        assert_bits(test, expected, actual, path)
+
+
 class PortableBatchControls(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -79,6 +112,28 @@ class PortableBatchControls(unittest.TestCase):
                     c.close()
 
     def test_complete_retained_population_replays_without_physics(self):
+        # Exercise the accelerated success path and its original failure
+        # diagnostics in the same gate that consumes all 3,840 observations.
+        left = {"a": [True, None, 0, 1.0], "b": "s"}
+        right = {"b": "s", "a": [True, None, 0, 1.0]}
+        self.assertTrue(_same_replay_value(left, right))
+        self.assertEqual(_BINARY64(0.0), bytes(8))
+        adjacent = struct.unpack("<d", struct.pack("<Q", 0x3FF0000000000001))[0]
+        nan_a = struct.unpack("<d", struct.pack("<Q", 0x7FF8000000000001))[0]
+        nan_b = struct.unpack("<d", struct.pack("<Q", 0x7FF8000000000002))[0]
+        self.assertTrue(_same_replay_value(nan_a, nan_a))
+        for a, b in ((True, 1), (None, False), (1, 1.0), (0.0, -0.0), (1.0, adjacent),
+                     (nan_a, nan_b), (float("inf"), float("-inf")), ("a", "b"),
+                     ([1], [1, 1]), ({"a": 0}, {"b": 0}), ({}, {"z": None})):
+            with self.subTest(expected=a, actual=b):
+                x, y = {"ordered": [a]}, {"ordered": [b]}
+                self.assertFalse(_same_replay_value(x, y))
+                with self.assertRaises(AssertionError) as before:
+                    assert_bits(self, x, y, "retained")
+                with self.assertRaises(AssertionError) as after:
+                    _compare_replay(self, x, y, "retained")
+                self.assertEqual(str(after.exception), str(before.exception))
+
         closure = json.loads((ROOT / "sdk/discovery/gpu_portable_search_closure_v2.json").read_text())
         folder = Path(closure["evidence_root"]) / closure["attempt_id"] / "physical"
         worker = json.loads((folder / "worker-result.json").read_text())
@@ -108,7 +163,8 @@ class PortableBatchControls(unittest.TestCase):
                         actual = batch.step(observed)
                         for original, result in zip(pending, actual, strict=True):
                             expected = {key: original[key] for key in result}
-                            assert_bits(self, expected, result, f"{original['backend']}/{original['cell']}/{original['outer_step']}")
+                            _compare_replay(self, expected, result,
+                                            f"{original['backend']}/{original['cell']}/{original['outer_step']}")
                             counts[original["backend"]] += 1
                         pending.clear()
             self.assertFalse(pending)
