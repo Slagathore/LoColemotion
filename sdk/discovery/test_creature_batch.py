@@ -23,6 +23,20 @@ from showcase_model import FIELDS, S169, generated
 CORE_SHA = "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99"
 
 
+def expected_test_core():
+    # The two real-interface suites share the same experiment-only build binding.
+    if "LOCO_STRIDE_TEST_DESIGN" not in os.environ:
+        return CORE_SHA
+    import creature_stride_sweep as stride
+    if os.environ["LOCO_STRIDE_TEST_DESIGN"] != stride.DESIGN_SHA:
+        raise ValueError("Unrecognized stride test design")
+    declared = stride.design()
+    if declared["prior_core_sha256"] != CORE_SHA or declared["core_sha256"] in (
+            CORE_SHA, declared["ordinary_core_sha256"]):
+        raise ValueError("Crossed stride test images")
+    return declared["core_sha256"]
+
+
 def declaration(index, descriptor, candidate, factors=None):
     row = dict(cell_id=f"cell_{index}", descriptor=descriptor, profile=candidate)
     if factors is not None:
@@ -67,7 +81,7 @@ class CreatureBatchControls(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.core_path = Path(os.environ["QUADRUPED_TEST_CORE"])
-        if sha(cls.core_path) != CORE_SHA:
+        if sha(cls.core_path) != expected_test_core():
             raise ValueError("Creature test core differs from the declared batch runtime")
         cls.core = subject.bridge.LocomotionCore(cls.core_path)
         cls.population = json.loads((ROOT / "sdk/discovery/population_discovery_v1.json").read_text())["population"]

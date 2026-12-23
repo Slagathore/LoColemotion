@@ -8,6 +8,7 @@ from creature_batch import require
 from creature_control_points import BODIES, SIGNS, STEPS, signed
 
 NAMES = ("neutral", "front", "rear", "both")
+COUPLED = ("coupled_front", "coupled_rear")
 GROUPS = ("torso", "front", "rear", "other")
 
 
@@ -119,8 +120,11 @@ def verify(row, cell):
         previous = w
 
 
-def coverage(rows, details, clocks, pairs, records):
-    require(len(records) == len(rows) == len(details) == 18 and len(pairs) == 8 and len(clocks) == 16,
+def coverage(rows, details, clocks, pairs, records, *, leverage=False):
+    modes = NAMES + COUPLED if leverage else NAMES
+    span = 2 * len(modes)
+    require(len(records) == len(rows) == len(details) == 2 + 2*span
+            and len(pairs) == span and len(clocks) == 2*span,
             "Incomplete placement pilot")
     seen = set()
     counts = collections.Counter()
@@ -144,25 +148,27 @@ def coverage(rows, details, clocks, pairs, records):
             counts["feedback"] += 1
             feedback.add(spec["timing"])
     require(set(details) == seen and counts["withdrawal"] == counts["upright"] == 1
-            and counts["1"] == counts["-1"] == 8 and feedback == set(NAMES), "Pilot exposure")
+            and counts["1"] == counts["-1"] == span and feedback == set(modes), "Pilot exposure")
     for row, reading in zip(rows[2:], clocks, strict=True):
         verify(reading, row["cell"])
     for n, pair in enumerate(pairs):
-        require(pair == dict(reference=rows[n+2]["cell"], repeat=rows[n+10]["cell"],
+        require(pair == dict(reference=rows[n+2]["cell"], repeat=rows[n+2+span]["cell"],
                              grade_equal=True, first={}, changed_eligibility=False), "Changed pilot repeat")
-        require(clocks[n+8] == dict(clocks[n], cell=rows[n+10]["cell"]), "Repeat load drift")
+        require(clocks[n+span] == dict(clocks[n], cell=rows[n+2+span]["cell"]), "Repeat load drift")
     return dict(complete=True, counts=dict(counts))
 
 
-def score(arm, table):
-    require(arm in ("front", "rear") and set(table) == set(NAMES), "Support arm")
+def score(arm, table, *, leverage=False):
+    candidates, modes = (COUPLED, NAMES + COUPLED) if leverage else (("front", "rear"), NAMES)
+    require(arm in candidates and set(table) == set(modes), "Support arm")
     w, neutral = table[arm], table["neutral"]
-    direction = 1 if arm == "front" else -1
+    end = arm.removeprefix("coupled_")
+    direction = 1 if end == "front" else -1
     turn = direction*w["pitch"]
     delta = {k: turn-direction*o["pitch"] for k, o in table.items() if k != arm}
     complete = all(v["total"] > 0 for v in table.values())
-    leading = bool(w["first"] and w["first"]["parts"] == [arm])
-    distal = w["share"][arm]-neutral["share"][arm]
+    leading = bool(w["first"] and w["first"]["parts"] == [end])
+    distal = w["share"][end]-neutral["share"][end]
     unload = neutral["share"]["torso"]-w["share"]["torso"]
     load = complete and leading and min(distal, unload) > 1e-9
     rotations = [turn, *delta.values()]
@@ -172,31 +178,34 @@ def score(arm, table):
                 both=load and moved)
 
 
-def decide(rows, clocks, records):
-    require(len(records) == len(rows) == len(clocks) == 32, "Main support coverage")
+def decide(rows, clocks, records, *, leverage=False):
+    candidates, modes = (COUPLED, NAMES + COUPLED) if leverage else (("front", "rear"), NAMES)
+    prefix = "leverage_" if leverage else "braced_"
+    require(len(records) == len(rows) == len(clocks) == len(BODIES)*len(SIGNS)*len(modes),
+            "Main support coverage")
     bank = {}
     unsafe = []
     for spec, row, reading in zip(records, rows, clocks, strict=True):
         name = spec["declaration"]["cell_id"]
         key = spec["body"], spec["sign"], spec["timing"]
         require(row["cell"] == name and key not in bank and not spec["repeat"]
-                and spec["start"] == "braced_" + key[2] and key[:2] == (row["body"], row["sign"]),
+                and spec["start"] == prefix + key[2] and key[:2] == (row["body"], row["sign"]),
                 "Mixed placement or duplicate start")
         verify(reading, name)
         if not signed(row):
             unsafe.append(name)
         bank[key] = row, reading["windows"][0]
-    require(set(bank) == {(b, s, a) for b in BODIES for s in SIGNS for a in NAMES}, "Changed support population")
+    require(set(bank) == {(b, s, a) for b in BODIES for s in SIGNS for a in modes}, "Changed support population")
     arms = {}
-    for a in ("front", "rear"):
+    for a in candidates:
         signed_cases, pairs, losses, lost_peaks = [], [], [], []
         for body in BODIES:
             joint = []
             peaks = []
             for sign in SIGNS:
-                g, w = zip(*(bank[body, sign, name] for name in NAMES), strict=True)
-                item = score(a, dict(zip(NAMES, w, strict=True)))
-                which = NAMES.index(a)
+                g, w = zip(*(bank[body, sign, name] for name in modes), strict=True)
+                item = score(a, dict(zip(modes, w, strict=True)), leverage=leverage)
+                which = modes.index(a)
                 target = g[which]
                 if not target["eligible"] and any(x["eligible"] for x in g):
                     losses.append([body, sign])

@@ -38,13 +38,13 @@ def data(spec):
                 windows=[window(spec["timing"], i) for i in (120, 600)])
 
 
-def example(route, specs):
+def example(route, specs, *, repeat_count=8):
     rows = [report(s) for s in specs]
     readings = [data(s) for s in specs if s["decisions"] == 480]
     if not route:
         return rows, readings, specs
-    pairs = [dict(reference=rows[i+2]["cell"], repeat=rows[i+10]["cell"], grade_equal=True,
-                  changed_eligibility=False, first={}) for i in range(8)]
+    pairs = [dict(reference=rows[i+2]["cell"], repeat=rows[i+2+repeat_count]["cell"], grade_equal=True,
+                  changed_eligibility=False, first={}) for i in range(repeat_count)]
     boundaries = [("active", 0, 1680), ("brake", 336, 120), ("stand", 360, 600)]
     details = {}
     for i, r in enumerate(rows):

@@ -1,0 +1,435 @@
+{
+  "date": "2026-12-22",
+  "source_commit": "c8f9e0e66b8839f3f101a91da6cc8fc198fccb91",
+  "component": {
+    "path": "sdk/discovery/creature_comparison_component_v23.json",
+    "sha256": "55b198e96ed4bfe3c672325af0ea7be0b593a133eb20cadabaf823ead3b9d32e",
+    "byte_length": 473317
+  },
+  "retained_in": "SporeSpore_Evidence",
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "all_attempts_retained": true,
+  "confirmed_gain": false,
+  "training_data_authority": false,
+  "model_trained": false,
+  "equivalence_authority": false,
+  "physical_acceptance_authority": false,
+  "challenge_execution_authority": false,
+  "automatic_adoption": false,
+  "release_authority": false,
+  "schema_version": "locolemotion_creature_signed_veto_clock_result_v1",
+  "step": "refine",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "3e",
+    "authority_mode": "archive_only",
+    "question_class": "development"
+  },
+  "question": "On the two openings proposed for the stride sweep, where had the signed host runs already incurred a timed veto before a new continuation could affect a motor command?",
+  "status": "at_least_one_pair_without_earlier_timed_veto",
+  "interpretation": "Before command 181 the two proposed returns had a timed veto in 0 of 8 CPU MuJoCo cases, 0 on Rapier, 0 on instrumented Jolt and 0 on stock Jolt. Both signs lacked an earlier timed veto on all measured hosts in 4 of four opening and body combinations. Missing effort and other untimed issues are unchanged. This timing partition cannot show that a new command would succeed.",
+  "next_gate": "Keep continuing gait open on the exposed combinations without early vetoes. Evaluate GPU walking separately. Preserve all prior grades, including every non-timed veto and unknown.",
+  "design": {
+    "ledger_scope": {
+      "subsystem": "discovery",
+      "engine_scope": "3e",
+      "authority_mode": "archive_only",
+      "question_class": "development"
+    },
+    "step": "refine",
+    "question": "On the two openings proposed for the stride sweep, where had the signed host runs already incurred a timed veto before a new continuation could affect a motor command?",
+    "why": "The earlier Warp returns did not cross a joint limit over this interval. A later stride cannot change a previously observed safety veto on the same history. Check the location of the first reported veto before using that distinction to plan host work.",
+    "comparison": "Count every recorded first-veto timestamp on all eight arms on both signs of each impaired body. Reconstruct independently from the owner and the signed reader. Use the four controls and both other surviving openings as context. Summarize the two proposed returns 5 and 7 on CPU MuJoCo, Rapier and instrumented Jolt separately and jointly. Report stock Jolt separately. No arm selection or change of grade.",
+    "controls": "Check exact phase boundaries at both solver rates and the command clock, tied events, no timed veto, missing effort, wrong denominators, invalid times, incomplete targets, duplicate assignments, and opposing decisions about availability. Compare all four images without pooling effort.",
+    "unit": "One ordered host, body, opening and sign. A pair needs both signs on the same body. Count all four body and opening combinations on each host and the intersection across three measured hosts.",
+    "split": "Only the full declared signed host panel on exposed bodies 2 and 4. Do not inspect any main trial output until the complete main and its independent reconstruction have closed. Keep every measured verdict, untimed reason and lack of effort evidence unchanged.",
+    "budget": "Two zero-world traversals of the fixed 128 cases. Allow 600 seconds per read. No new replay of physical actions, engine or candidate.",
+    "rule": "Use only the existing screen failure clock. A solved sample at or before 181/120 seconds occurred before any changed command. Count a safe-no-actuation report at command 181 in the ramp because control indices start at zero. The ramp ends after 240/120 seconds for state samples and before command 240. Retain simultaneous reasons and unresolved or untimed cases. If neither proposed opening on either body is free of earlier timed vetoes on both signs in all three measured hosts, prioritize a different opening for transfer. Otherwise keep the continuation question open and report each exposed combination separately. Lack of a timed veto cannot count as eligibility, transfer or recovery. Preserve the separate GPU comparison either way.",
+    "stop": "Stop on an incomplete or technically invalid signed panel, failed control, changed binding, bad clock, missing case, disagreement or overspend. Never infer the future behavior of a new program from the old histories. Measure no new hardware capability.",
+    "seed": "Retain the signed panel seed and case roster, no random draws.",
+    "hosts": [
+      "mujoco",
+      "rapier_parry",
+      "godot_jolt",
+      "godot_jolt_metered"
+    ],
+    "measured": [
+      "mujoco",
+      "rapier_parry",
+      "godot_jolt_metered"
+    ],
+    "openings": [
+      5,
+      7
+    ],
+    "bodies": [
+      2,
+      4
+    ],
+    "id": "sdk2-signed-feedback-v2",
+    "inputs": "Bind the exact owner and verifying receipt of this single-use main as mandatory additional inputs before both reads. Require the verified pilot as prior.",
+    "parents": [
+      [
+        "sdk2-signed-feedback-route-v2",
+        "fa59b87e54ba82a5ecb15a525fc0c5b9304eb3275b34a0d087d4eee73dcc68d0"
+      ],
+      [
+        "sdk2-signed-feedback-route-v2-verification-48ad26b5668a4b8c9d3d551e9601c11f",
+        "a1a67aa1a9a3aa09decf2be0ff6a5414e25e5232abf3d7d17a0631ab5832280b"
+      ],
+      [
+        "sdk2-stride-opening-limits-verify-v1-verification-e2c73066415244de9593c5bb0e5f30ab",
+        "de244b12d70c5852ac06a655eec6ccfa167ca3fa018241fd123e2f9e04368d86"
+      ]
+    ],
+    "schema_version": "locolemotion_signed_veto_clock_v1",
+    "component": "55b198e96ed4bfe3c672325af0ea7be0b593a133eb20cadabaf823ead3b9d32e",
+    "source": "c8f9e0e66b8839f3f101a91da6cc8fc198fccb91",
+    "world_build_count": 0,
+    "solver_steps": 0,
+    "physical_acceptance_authority": false,
+    "training_data_authority": false,
+    "model_trained": false,
+    "challenge_execution_authority": false,
+    "automatic_adoption": false,
+    "release_authority": false,
+    "equivalence_authority": false,
+    "programs": {
+      "controls": "ce60d0bab1c0b8af80fa8654f46c461999b623e2e255099fb7fe8debf80e2515",
+      "read": "87c9f62f55be9a0d168cf25fe9e826c34bc5cb0bdef32a4da6e2e6e4ef5c85b1",
+      "verify": "ba6a5886867e5c28816f6fac895f278fb6bb4f9aa634036052089366fb4bdd77"
+    },
+    "modules_bytes": [
+      {
+        "path": "sdk/discovery/creature_feedback_observation.py",
+        "sha256": "2eee9a3dfab09db4b6922d983fe3e6f34674501f51fd28b86e720977ee326574",
+        "byte_length": 16568
+      },
+      {
+        "path": "sdk/discovery/creature_signed_reconstruction.py",
+        "sha256": "9b5535b68737e18f936903b31262961f494ee9a7317400f5b43cb312a21e350c",
+        "byte_length": 17491
+      },
+      {
+        "path": "sdk/discovery/check_creature_feedback.py",
+        "sha256": "ed76db07a80e7b6dbe0d52c3eacfa41d3131437816729300dd1976c7362d9f57",
+        "byte_length": 28233
+      },
+      {
+        "path": "sdk/discovery/creature_signed_agreement.py",
+        "sha256": "91e22b5f7850d5e60fd6f101c32e47cea11d8b7ec1510c5d60e66ce2818078b7",
+        "byte_length": 8681
+      }
+    ],
+    "sources": [
+      {
+        "path": "sdk/discovery/creature_signed_feedback_v2.json",
+        "sha256": "ba09f178a988c8e0802355045693dfc12b06e70b4e9a4a40c3599ac903ce421d",
+        "byte_length": 476383
+      },
+      {
+        "path": "sdk/discovery/creature_signed_feedback_design_v2.json",
+        "sha256": "6dacf52fcb89ceb34b02e2755642271e5482a47106a761453e6fde8e01b497e6",
+        "byte_length": 17029
+      }
+    ]
+  },
+  "earlier_declarations": [],
+  "retained": [
+    {
+      "archive_relative_path": "sdk2-signed-veto-clock-v1-declaration-verification-ad6a2181b76a465b8a70856d1487f7b3",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "026b39743fa7235c927fb4ecff63a5b5a0a639f6093b9a5d1bbcfae06bdc7231",
+        "byte_length": 1387
+      },
+      "input_count": 3,
+      "retained_files": 4,
+      "retained_bytes": 13784,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 0.44520630000624806,
+      "source_commit": "c8f9e0e66b8839f3f101a91da6cc8fc198fccb91",
+      "invocation": {
+        "byte_length": 6869,
+        "path": "invocation.json",
+        "sha256": "b6998d54197d383e08b2e80c5203aae52cf2c590cfd059d250ed671570abe9cd"
+      },
+      "stdout": {
+        "byte_length": 5528,
+        "path": "stdout.log",
+        "sha256": "4e6fa350521c11560652c85875903a22580921d15858670dc1e35acbbb9802dc"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "archive_relative_path": "sdk2-signed-veto-clock-controls-v1-verification-defaae91f8ce4bac8dde27c79a25187d",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "125d95c24327d368c2686a768595e0be5bc5b0bd5dc424eff3c9ede2c69c3ccf",
+        "byte_length": 1544
+      },
+      "input_count": 4,
+      "retained_files": 4,
+      "retained_bytes": 10665,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 0.5652165999927092,
+      "source_commit": "c8f9e0e66b8839f3f101a91da6cc8fc198fccb91",
+      "invocation": {
+        "byte_length": 8666,
+        "path": "invocation.json",
+        "sha256": "17f806412d41d9b6a0e2a4aa0d910616be6444204e83040473ce3efcb08e8fd0"
+      },
+      "stdout": {
+        "byte_length": 455,
+        "path": "stdout.log",
+        "sha256": "a0272d24b3fa24417da393e963a2c26a7a678719a2acc6480769d1927842309a"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "archive_relative_path": "sdk2-signed-veto-clock-read-v1-verification-897a7d8f30a143a4864ef85bdccf8d0c",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "1cb21c94dbdfd6536e04bb3f2928c446a4f440ade1c4ce64aee8c837f29aa13f",
+        "byte_length": 1946
+      },
+      "input_count": 7,
+      "retained_files": 4,
+      "retained_bytes": 25530,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 0.9540086999768391,
+      "source_commit": "c8f9e0e66b8839f3f101a91da6cc8fc198fccb91",
+      "invocation": {
+        "byte_length": 7358,
+        "path": "invocation.json",
+        "sha256": "4e86b6d00f67aab2a00bddd507fc3e03bfec2d0df1863075a09c7ba6480aeba0"
+      },
+      "stdout": {
+        "byte_length": 16226,
+        "path": "stdout.log",
+        "sha256": "abe173289e944b40c0270e3203652b481ecd7da95d69d6df45e62d3a48042380"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "archive_relative_path": "sdk2-signed-veto-clock-verify-v1-verification-efaf34df0bdc4f73bc4a3189ab5b0661",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "70cbfdb0c1d2afd179b5cd8bd99faa3b65f5f9b08a211286f9c2bdf425771fdf",
+        "byte_length": 2097
+      },
+      "input_count": 8,
+      "retained_files": 4,
+      "retained_bytes": 26696,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 0.744558300008066,
+      "source_commit": "c8f9e0e66b8839f3f101a91da6cc8fc198fccb91",
+      "invocation": {
+        "byte_length": 8190,
+        "path": "invocation.json",
+        "sha256": "7486d36bab9603db678debcc5ed8b37e8c93c95b7c9b33feb15dcd79de486db9"
+      },
+      "stdout": {
+        "byte_length": 16409,
+        "path": "stdout.log",
+        "sha256": "8f76139a2887074f56b098dd25710511021306744f233a7ae144300496028fa4"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "summary": {
+    "controls": {
+      "positive": 118,
+      "negative": 166,
+      "valid": true,
+      "proposal": [
+        "sdk2-signed-veto-clock-v1-declaration-verification-ad6a2181b76a465b8a70856d1487f7b3",
+        "026b39743fa7235c927fb4ecff63a5b5a0a639f6093b9a5d1bbcfae06bdc7231"
+      ],
+      "source_commit": "c8f9e0e66b8839f3f101a91da6cc8fc198fccb91",
+      "world_build_count": 0,
+      "solver_steps": 0
+    },
+    "result": {
+      "common": [
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          7
+        ]
+      ],
+      "hosts": {
+        "godot_jolt": {
+          "all": [
+            0,
+            0,
+            12,
+            20
+          ],
+          "no_early": [
+            [
+              2,
+              5
+            ],
+            [
+              2,
+              7
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              4,
+              7
+            ]
+          ],
+          "selected": [
+            0,
+            0,
+            2,
+            6
+          ]
+        },
+        "godot_jolt_metered": {
+          "all": [
+            0,
+            0,
+            12,
+            20
+          ],
+          "no_early": [
+            [
+              2,
+              5
+            ],
+            [
+              2,
+              7
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              4,
+              7
+            ]
+          ],
+          "selected": [
+            0,
+            0,
+            2,
+            6
+          ]
+        },
+        "mujoco": {
+          "all": [
+            16,
+            0,
+            0,
+            16
+          ],
+          "no_early": [
+            [
+              2,
+              5
+            ],
+            [
+              2,
+              7
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              4,
+              7
+            ]
+          ],
+          "selected": [
+            0,
+            0,
+            0,
+            8
+          ]
+        },
+        "rapier_parry": {
+          "all": [
+            6,
+            0,
+            4,
+            22
+          ],
+          "no_early": [
+            [
+              2,
+              5
+            ],
+            [
+              2,
+              7
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              4,
+              7
+            ]
+          ],
+          "selected": [
+            0,
+            0,
+            0,
+            8
+          ]
+        }
+      },
+      "labels": [
+        "before",
+        "ramp",
+        "later",
+        "no_timed_veto"
+      ],
+      "ordered": 128,
+      "priority": "continuation_open"
+    },
+    "agreement": true
+  },
+  "independent_reader": 3
+}

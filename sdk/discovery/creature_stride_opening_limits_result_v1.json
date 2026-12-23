@@ -1,0 +1,400 @@
+{
+  "date": "2026-12-22",
+  "source_commit": "c8f9e0e66b8839f3f101a91da6cc8fc198fccb91",
+  "component": {
+    "path": "sdk/discovery/creature_comparison_component_v23.json",
+    "sha256": "55b198e96ed4bfe3c672325af0ea7be0b593a133eb20cadabaf823ead3b9d32e",
+    "byte_length": 473317
+  },
+  "retained_in": "SporeSpore_Evidence",
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "all_attempts_retained": true,
+  "confirmed_gain": false,
+  "training_data_authority": false,
+  "model_trained": false,
+  "equivalence_authority": false,
+  "physical_acceptance_authority": false,
+  "challenge_execution_authority": false,
+  "automatic_adoption": false,
+  "release_authority": false,
+  "schema_version": "locolemotion_creature_stride_opening_limits_result_v1",
+  "step": "sweep",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "mujoco_warp",
+    "authority_mode": "archive_only",
+    "question_class": "development"
+  },
+  "question": "Do the two return programs proposed as controls already violate a compiled joint interval before the continuing stride could change the command, or only later?",
+  "status": "both_openings_inside_joint_limits_through_520_commands",
+  "interpretation": "Both compiled and XML bounds gave zero violations across all 24 recorded starts over 62,400 solved states and 499,200 coordinates. The two smallest pre-change margins were 0.12460 and 0.09959 radians by opening. The smallest margin during the proposed ramp interval was 0.00844 radians. These histories measure only the unchanged returns.",
+  "next_gate": "Keep both openings. Inspect every new solve in the sweep and retain the single-sample veto. Measure any new breach against the matched control without regrading previous evidence.",
+  "design": {
+    "ledger_scope": {
+      "subsystem": "discovery",
+      "engine_scope": "mujoco_warp",
+      "authority_mode": "archive_only",
+      "question_class": "development"
+    },
+    "step": "sweep",
+    "question": "Do the two return programs proposed as controls already violate a compiled joint interval before the continuing stride could change the command, or only later?",
+    "why": "A new continuing command cannot repair a recorded earlier breach. Before investing in a grid, audit the common prefix and separate comparable full-horizon controls from those needing a different opening.",
+    "comparison": "Compare the same two unchanged returns, each on impaired bodies 2 and 4 at both lateral signs in all three full Warp repeats. Check solver indices 1 through 905 for commands 0 through 180 inclusive, 906 through 1200 for the proposed ramp, and 1201 through 2600 for the remainder of the proposed short interval. No current signed trial, estimate, pilot or reserved case.",
+    "controls": "Use compiled bounds against raw MuJoCo joint coordinates and an independent XML-range reconstruction. Require all eight coordinates, full ordered ticks, both signs and 24 distinct histories. Treat equality as in range. Record first offending joint and step, number of violating samples and coordinates, largest excess in radians and smallest signed remaining margin in each interval. Test lower, upper, equality, tie and boundary cases, malformed and incomplete inputs.",
+    "unit": "One exposure of an opening, body and start sign in one original repeat. Report all three per signed target. There are eight comparisons and no independent-population inference.",
+    "split": "Development data already exposed. No new learning, physical worlds, sealed family, evaluation exposure or change of grade.",
+    "budget": "Check 12 assigned two-slot groups. Two traversals of 62,400 solver states and 499,200 joint coordinates. Up to 600 seconds per read, serial with no model construction.",
+    "rule": "A program has a recurrent opening problem if any one required signed target has a pre-change violation on all three repeats. If both programs do, stop the proposed continuation-only comparison before a pilot and swing to a distinct start. If only one does, keep both in the declared comparison, label the risk and report separately. If neither does, allow the planned test without crediting the later interval to the new mechanism. A consistent later breach is a separate diagnostic, never a reason to relax the one-sample joint veto.",
+    "stop": "Fail closed on changed bytes, missing or duplicated roles or times, nonfinite or ambiguous measurements, any disagreement, a failed control or an overspend. Retain every disposition. No acceptance, release or robustness authority.",
+    "seed": 1062259,
+    "repetitions": 3,
+    "bodies": [
+      2,
+      4
+    ],
+    "openings": [
+      5,
+      7
+    ],
+    "signs": [
+      0,
+      1
+    ],
+    "condition": 1,
+    "ranges": [
+      [
+        1,
+        905
+      ],
+      [
+        906,
+        1200
+      ],
+      [
+        1201,
+        2600
+      ]
+    ],
+    "parents": [
+      [
+        "sdk2-creature-amplitude-repeat-1-v2-08f696c7d50940089b92253e8ef0c67f",
+        "0cdc5272fa752411b636aa7243380d027c552f07412c3ead48a98c30e14a6193"
+      ],
+      [
+        "sdk2-creature-amplitude-repeat-1-v2-08f696c7d50940089b92253e8ef0c67f-verification-2e915d4b62c04819b568ce7f79a179ba",
+        "9472f0aef8aa21abab475bc6d00fdf031dca6035246440ae797313947bc7dc59"
+      ],
+      [
+        "sdk2-creature-amplitude-repeat-2-v2-55810fcce0714f2a86967a3c3e19a9ed",
+        "1319e3db7ff50d80786c1b3c10a36337aaa157b49eb79962ccddb70f97adf32b"
+      ],
+      [
+        "sdk2-creature-amplitude-repeat-2-v2-55810fcce0714f2a86967a3c3e19a9ed-verification-112fea564cfb40e69a50ca5bc4f486a6",
+        "3fe898f8a337e391a1943a4bee746f81a2300eefec70b991d801cea232f7b72b"
+      ],
+      [
+        "sdk2-creature-amplitude-repeat-3-v2-c4092878b837455c8e378c1e7cb27942",
+        "008497a8c69e510fd0a32ec6f9c9aba6c9e976519fba1114f69b1e35402ed626"
+      ],
+      [
+        "sdk2-creature-amplitude-repeat-3-v2-c4092878b837455c8e378c1e7cb27942-verification-52aafb321c1e41ce8cedd1ba2c3ac718",
+        "cdc7d993f7f2f3f76a2058200942b57a23a545827498fc8f1510adaff08ab5f6"
+      ]
+    ],
+    "schema_version": "locolemotion_stride_opening_limits_v1",
+    "component": "55b198e96ed4bfe3c672325af0ea7be0b593a133eb20cadabaf823ead3b9d32e",
+    "source": "c8f9e0e66b8839f3f101a91da6cc8fc198fccb91",
+    "world_build_count": 0,
+    "solver_steps": 0,
+    "physical_acceptance_authority": false,
+    "training_data_authority": false,
+    "model_trained": false,
+    "challenge_execution_authority": false,
+    "automatic_adoption": false,
+    "release_authority": false,
+    "equivalence_authority": false,
+    "programs": {
+      "controls": "5a8d4effd4546cadef36423836b388da8794dbf8cc9fdb17874844c9ca499086",
+      "read": "b764290c3713de5c0b5fb98dcb5393f5f9a33758006b2ce9b1ac27c1c47abfdb",
+      "verify": "e45e45e8142b740bf3a79134d810f03b914d0e2d874f9f4abbd87d6191ec937f"
+    },
+    "modules_bytes": [
+      {
+        "path": "sdk/discovery/creature_native.py",
+        "sha256": "603882d0e3bc975cac737dedb798300cf6b82b72846d00c9891cd58143d1c6af",
+        "byte_length": 70283
+      },
+      {
+        "path": "sdk/discovery/creature_batch.py",
+        "sha256": "be2e002b67960beeadffcfeb28e43511df8a619094dc7ab496a24c88d53c9fc5",
+        "byte_length": 17795
+      },
+      {
+        "path": "sdk/discovery/check_creature_support_sweep.py",
+        "sha256": "d5896de9b0bd2eaa21770b845581eac00db8512f1933ba746039c3b0467dbd22",
+        "byte_length": 33440
+      }
+    ],
+    "sources": [
+      {
+        "path": "sdk/discovery/creature_amplitude_repeat_design_v2.json",
+        "sha256": "e75b272f62d898bd6641c81ada5beed1972eb15df75b613ac0ebbf36a507213f",
+        "byte_length": 12022
+      },
+      {
+        "path": "sdk/discovery/creature_amplitude_repeat_result_v2.json",
+        "sha256": "09c789143d0eb90b393cd4caa0f5dcc10467a091c94edcbb664b0bdc3d4bc494",
+        "byte_length": 658610
+      },
+      {
+        "path": "sdk/discovery/creature_amplitude_repeat_1_v2.json",
+        "sha256": "a73ff3751ed5cfcf7c2a697433e58bdd7e8814dc08bc0b9020fa525f7640307e",
+        "byte_length": 104528
+      },
+      {
+        "path": "sdk/discovery/creature_amplitude_repeat_2_v2.json",
+        "sha256": "274a646f702ff08649edc5762f388cd5c1b751620d2483cbfbdbd4098c2ca1b1",
+        "byte_length": 104528
+      },
+      {
+        "path": "sdk/discovery/creature_amplitude_repeat_3_v2.json",
+        "sha256": "7ff279d55b87523416945f6fbf197963df53b82b698e1c87b02966b4df43a920",
+        "byte_length": 104528
+      },
+      {
+        "path": "sdk/discovery/creature_stride_envelope_result_v1.json",
+        "sha256": "9e888a8106a3bfef1fb9c7ce8a012d4913a417a4e0c3faf7d1d1650fb396c22c",
+        "byte_length": 33393
+      }
+    ]
+  },
+  "earlier_declarations": [],
+  "retained": [
+    {
+      "archive_relative_path": "sdk2-stride-opening-limits-v1-declaration-verification-3ad9c5e022a24f4fa6c3a52ef2401c67",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "ae55e4ec56d5dbe04ee03b89666128e39fa9ec3a63cde81f23216dd994d34bf2",
+        "byte_length": 1983
+      },
+      "input_count": 6,
+      "retained_files": 4,
+      "retained_bytes": 16067,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 0.4985950000118464,
+      "source_commit": "c8f9e0e66b8839f3f101a91da6cc8fc198fccb91",
+      "invocation": {
+        "byte_length": 8022,
+        "path": "invocation.json",
+        "sha256": "caa645a3c6348104fcac9a60652cee7c8a318c5c0da19345447afe48b72bdb53"
+      },
+      "stdout": {
+        "byte_length": 6062,
+        "path": "stdout.log",
+        "sha256": "28c6384c6cd71e7b0cd90188abbd5fd22cedb7be2d30682828af94a8662c43ed"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "archive_relative_path": "sdk2-stride-opening-limits-controls-v1-verification-c6e23ae6aed6480b95b89f2b6dfbc4c2",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "2cf4079cde903892dba7b286df29cdf05836c5186b2768b2ff8dad56cafe238c",
+        "byte_length": 2145
+      },
+      "input_count": 7,
+      "retained_files": 4,
+      "retained_bytes": 12296,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 0.8112697000033222,
+      "source_commit": "c8f9e0e66b8839f3f101a91da6cc8fc198fccb91",
+      "invocation": {
+        "byte_length": 9694,
+        "path": "invocation.json",
+        "sha256": "af6a03729234d41d55c93352acbd459a2850cb9c44912bd94c02304f20943c71"
+      },
+      "stdout": {
+        "byte_length": 457,
+        "path": "stdout.log",
+        "sha256": "60f7f11892f83c9df9554bb8000937683f832012ee04070e19d6e68a4e9b5826"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "archive_relative_path": "sdk2-stride-opening-limits-read-v1-verification-1c4f10c20b9b43eb8bc28907fc5dc33d",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "6c4a3b360c8e6ec4af42f6194c928ce0f9d0c4a1b14b3778a899b24c012cb698",
+        "byte_length": 2307
+      },
+      "input_count": 8,
+      "retained_files": 4,
+      "retained_bytes": 23447,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 16.263811300013913,
+      "source_commit": "c8f9e0e66b8839f3f101a91da6cc8fc198fccb91",
+      "invocation": {
+        "byte_length": 8211,
+        "path": "invocation.json",
+        "sha256": "2f316b3db9a3daf45859585d3ce1febcdde2e336a80b4bd5b055bc8e4193ba6d"
+      },
+      "stdout": {
+        "byte_length": 12929,
+        "path": "stdout.log",
+        "sha256": "14def1319f891ce09960adf844f28d19eafb6fedd1603ab96eaef07f53a4073d"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "archive_relative_path": "sdk2-stride-opening-limits-verify-v1-verification-e2c73066415244de9593c5bb0e5f30ab",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "de244b12d70c5852ac06a655eec6ccfa167ca3fa018241fd123e2f9e04368d86",
+        "byte_length": 2463
+      },
+      "input_count": 9,
+      "retained_files": 4,
+      "retained_bytes": 24851,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 5.4043430000019725,
+      "source_commit": "c8f9e0e66b8839f3f101a91da6cc8fc198fccb91",
+      "invocation": {
+        "byte_length": 9272,
+        "path": "invocation.json",
+        "sha256": "86ee8adba21e8518c10851206e17f1c7f8e3da0ae35e3a68e973fd935db1fc29"
+      },
+      "stdout": {
+        "byte_length": 13116,
+        "path": "stdout.log",
+        "sha256": "8638b3e7d0d2dce591fdce4d9942bdaad034c552fc93d2011a6b1f00225550c8"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "summary": {
+    "controls": {
+      "positive": 22,
+      "negative": 44,
+      "valid": true,
+      "proposal": [
+        "sdk2-stride-opening-limits-v1-declaration-verification-3ad9c5e022a24f4fa6c3a52ef2401c67",
+        "ae55e4ec56d5dbe04ee03b89666128e39fa9ec3a63cde81f23216dd994d34bf2"
+      ],
+      "source_commit": "c8f9e0e66b8839f3f101a91da6cc8fc198fccb91",
+      "world_build_count": 0,
+      "solver_steps": 0
+    },
+    "result": {
+      "action": "proceed",
+      "cases": [
+        [
+          5,
+          2,
+          0,
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          5,
+          2,
+          1,
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          5,
+          4,
+          0,
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          5,
+          4,
+          1,
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          7,
+          2,
+          0,
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          7,
+          2,
+          1,
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          7,
+          4,
+          0,
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          7,
+          4,
+          1,
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "coordinates": 499200,
+      "recurrent": [],
+      "solves_read": 62400,
+      "starts": 24
+    },
+    "agreement": true
+  },
+  "independent_reader": 3
+}

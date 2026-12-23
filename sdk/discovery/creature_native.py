@@ -103,7 +103,7 @@ def gates(c):
             + ([("creature-righting-sequence", "test_creature_righting_sequence", 9)] if work_enabled(c) else [])
             + ([("creature-capture", "test_creature_capture", 10)] if "compact_capture" in c else [])
             + ([("creature-trajectory", "test_creature_trajectory_search", 6)]
-               if c.get("study") == "support_sweep_v3" or any(k in c for k in ("trajectory_screen", "capture_reference"))
+               if c.get("study") in ("support_sweep_v3", "stride_sweep_v1") or any(k in c for k in ("trajectory_screen", "capture_reference"))
                or c.get("righting_spec", {}).get("schema_version") == righting.ASSIGNED_SCHEMA else [])
             + ([("creature-retiming", "test_creature_trajectory_retiming", 7),
                 ("creature-motion-diagnosis", "test_creature_trajectory_diagnosis", 6)]
@@ -162,7 +162,7 @@ def declaration(path):
     require(path.resolve().is_relative_to(ROOT), "Creature declaration outside repository")
     c = json.loads(path.read_text(encoding="utf-8"))
     comparison.validate(c,path)
-    if c.get("study") == "support_sweep_v3":
+    if c.get("study") in ("support_sweep_v3", "stride_sweep_v1"):
         comparison.lane(c).expand(c)
     if restoring_search.enabled(c):restoring_search.expand(c)
     if "righting_spec" in c:
@@ -256,7 +256,7 @@ def initial_arrays(creatures, c):
 
 
 def controller_types(c):
-    if c.get("study") in ("pair_clock_v1","amplitude_repeat_v2","opening_amplitude_v1","support_sweep_v3","first_stance_v1","pulse_return_v1","grounded_action_v1","knee_phase_v1","knee_transfer_v1","rear_arrival_v1"):
+    if c.get("study") in ("pair_clock_v1","amplitude_repeat_v2","opening_amplitude_v1","support_sweep_v3","stride_sweep_v1","first_stance_v1","pulse_return_v1","grounded_action_v1","knee_phase_v1","knee_transfer_v1","rear_arrival_v1"):
         study=comparison.lane(c)
         return study.Batch,study.Cell
     if c.get("study") in ("gait_schedule_v1","gait_transfer_v1"):
@@ -311,6 +311,9 @@ def preflight(c, core_path):
             # The pilot also exercises the metric interface without scoring a world.
             from creature_support_rank import rehearse
             rehearse(c["campaign_id"] + ".json", bindings)
+        if c.get("study") == "stride_sweep_v1":
+            from creature_stride_rank import rehearse
+            rehearse(c["campaign_id"] + ".json", bindings)
         positions, velocities = initial_arrays(creatures, c)
         require(positions.shape == (len(creatures), 15) and velocities.shape == (len(creatures), 14),
                 "Creature initial population")
@@ -345,7 +348,7 @@ def validate_launch(folder, c, contract_path):
     if c["capture_mode"] == "compact_v1":
         prerequisite = owner.get("capture_prerequisite")
         require(type(prerequisite) is dict and "receipt_path" in prerequisite, "Compact worker requires full canary")
-        if c.get("study") == "support_sweep_v3":
+        if c.get("study") in ("support_sweep_v3", "stride_sweep_v1"):
             comparison.lane(c).same_pilot(owner)
         require(capture.canary_receipt(prerequisite["receipt_path"], c, owner["source_commit"],
                     owner["bindings"], folder.parent.parent) == prerequisite, "Compact worker canary binding")
@@ -664,7 +667,13 @@ def run_batch(folder, c, core_path, *, cache=None):
                                 append("reactions", extra)
                             result["native_rows"] += 1
                     if recording["active"]:
-                        for row in capture.project(rows, captured_blocks, support=c.get("study") == "support_sweep_v3"):
+                        stride = c.get("study") == "stride_sweep_v1"
+                        reduced = capture.project(rows, captured_blocks, support=stride or c.get("study") == "support_sweep_v3",
+                                                  stride=stride)
+                        if stride:
+                            # Check every projected word while the corresponding raw streams still exist.
+                            capture.verify_projection(reduced, rows, captured_blocks, support=True, stride=True)
+                        for row in reduced:
                             append("compact", row)
                     timing["capture_validation_write_s"] = time.perf_counter() - tick
                     timing["outer_total_s"] = time.perf_counter() - whole
@@ -902,6 +911,11 @@ def audit_batch(folder, c, core_path, *, synthetic=False):
                 require(json.loads((directory / "creature.json").read_text()) == creature
                         and (directory / "model.xml").read_bytes() == creature["model_xml"].encode(), "Creature compile reconstruction")
                 validate_model_evidence(creature, m, snapshot,actuator_dynamics=actuator_dynamics(c))
+            stride_probes = []
+            if c.get("study") == "stride_sweep_v1" and not synthetic:
+                from creature_stride_delivery import Delivery
+                stride_probes = [Delivery(core, cell, c["seed"], m, trap)
+                                 for cell, m in zip(c["cells"], metadata, strict=True)]
             validator = StreamValidator(c, creatures, metadata)
             cones = [s["$.opt.cone"]["value"]["value"] for s in transport["source_models"]] if reactions.enabled(c) else None
             reaction_reader = reactions.Reader(c, creatures, cones) if reactions.enabled(c) else None
@@ -956,8 +970,13 @@ def audit_batch(folder, c, core_path, *, synthetic=False):
                     if recording["active"]:
                         reduced = [json.loads(next(compact)) for _ in range(nworld)]
                         if recording["full"]:
-                            capture.verify_projection(reduced, controls, blocks, support=c.get("study") == "support_sweep_v3")
+                            stride = c.get("study") == "stride_sweep_v1"
+                            capture.verify_projection(reduced, controls, blocks,
+                                                      support=stride or c.get("study") == "support_sweep_v3", stride=stride)
                         compact_reader.consume(reduced)
+                        if stride_probes:
+                            for checker, snapshot in zip(stride_probes, reduced, strict=True):
+                                checker.check(snapshot)
                 if split:
                     require(next(control, None) is None, "Extra paired controller rows")
                 else:
@@ -990,6 +1009,8 @@ def audit_batch(folder, c, core_path, *, synthetic=False):
                 report["readback"] = read_totals
             if probes:
                 report["amplitude_delivery"] = [probe.finish(c["outer_steps"]) for probe in probes]
+            if stride_probes:
+                report["stride_delivery"] = [item.finish() for item in stride_probes]
             return report
         finally:
             for controller in controllers:

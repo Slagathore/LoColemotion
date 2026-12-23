@@ -350,6 +350,22 @@ def initial(creature, spec):
     start = spec["start"]
     angles = [0.0] * 8
     roll = 0.0 if start == "upright" else spec["sign"] * (math.pi - 0.05)
+    if start.startswith("leverage_"):
+        # Fresh reconstructions of the four historical controls keep their own identity.
+        mode = spec["timing"]
+        require(mode in ("neutral", "front", "rear", "both", "coupled_front", "coupled_rear")
+                and start == "leverage_" + mode and spec["declaration"]["cell_id"].startswith("lever_")
+                and spec["decisions"] == STEPS and type(spec["sign"]) is int and spec["sign"] in SIGNS,
+                "Unbound leverage placement")
+        if mode == "coupled_front":
+            angles = [1.54, .72] * 2 + [-1.2, 0.] * 2
+        elif mode == "coupled_rear":
+            angles = [1.2, 0.] * 2 + [-1.54, -.72] * 2
+        else:
+            if mode in ("front", "both"):
+                angles[:4] = [1.44, .90] * 2
+            if mode in ("rear", "both"):
+                angles[4:] = [-1.44, -.90] * 2
     if start.startswith("braced_"):
         # This branch sets the initial placement once. All active commands remain unchanged.
         mode = spec["timing"]

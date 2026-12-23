@@ -3,6 +3,8 @@
 use std::{collections::HashSet, env, fs, path::PathBuf};
 
 fn main() {
+    // Register the development-only name without enabling it in any profile.
+    println!("cargo::rustc-check-cfg=cfg(locolemotion_stride_discovery)");
     let source = PathBuf::from(env::var_os("CARGO_MANIFEST_DIR").unwrap())
         .join("contracts/recovery_interfaces_v1.json");
     println!("cargo:rerun-if-changed={}", source.display());

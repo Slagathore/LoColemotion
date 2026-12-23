@@ -301,6 +301,42 @@ stopped before scoring. Two hosts checked setup speed after it changed.
 The cause of one request read failure remains unknown. Do not count
 an unstarted or invalid case as a walking loss.
 
+The [twenty-fourth component](../sdk/discovery/creature_comparison_component_v24.json)
+closes the [signed comparison](../sdk/discovery/creature_signed_feedback_result_v2.json)
+at c8f9e0e6. Verify the four host images and 193,600 decisions against
+their paired independent receipts.
+With amplitude held at 0.25, body 4 passed both signed cases on all
+three measured hosts and in all three prior Warp repeats. Every matched
+control missed that pair. The full panel failed the delivery rule.
+Across all programs, 33 of 128 main starts crossed a joint limit despite
+exact agreement on the checked motor targets.
+In each of the three Warp repeats, eligibility agreed with CPU MuJoCo on
+32 of 32 signed cases, Rapier on 26 and instrumented Jolt on 16. Of the
+same 32 cases, nine were eligible on all three measured hosts, four
+missed on all three and 19 were mixed. All 96 Jolt starts met the
+shutdown rule. The Jolt images differed on motion and command records in
+all 32 matched main cases. Motion first differed at tick 3 and commands
+at tick 21. The contact and motor parameter records agreed. The terminal
+results differed on 20 starts. Stock Jolt left 18 eligibility decisions
+unresolved. Its effort remained unobserved on all 32.
+Keep the 0.25 program for diagnosis only. Its 12 measured starts covered
+0.202 to 0.445 m in twelve seconds against a 2.40 m request. Compare the
+last four velocity targets before each crossing with the matched
+opposite sign. Check whether the joint was still commanded outward
+before choosing a guard.
+
+Compare six [starting placements](../sdk/discovery/creature_leverage_pitch_design_v1.json)
+under the same counterstroke, with 26 pilot starts and 48 main starts.
+Require the exact pilot receipt and independent reader on the frozen
+revision. In the [stride sweep](../sdk/discovery/creature_stride_sweep_design_v1.json)
+keep two slots for the 32-start full capture and four slots for each
+of the four compact partitions. Each of the 216 programs has four
+signed starts. Keep all 144 fresh controls. Require changed motor
+targets, joint safety and positive travel against every matched control
+on each target before a fresh full-length trial. Review the
+[receiver comparison](../sdk/discovery/creature_receiver_dispatch_result_v1.json)
+separately. A reached entry marker cannot establish physical delivery.
+
 The [twenty-third component](../sdk/discovery/creature_comparison_component_v23.json)
 closes the [first pilot](../sdk/discovery/creature_signed_feedback_result_v1.json)
 at a369c331. The instrumented Jolt assertion invalidated start 61.
@@ -308,10 +344,7 @@ Retain all 60 reconstructed starts, the fault and 131 withheld starts.
 The [exchange audit](../sdk/discovery/creature_jolt_exit_sequence_result_v1.json)
 accounts for all 4,205 replies. The [second plan](../sdk/discovery/creature_signed_feedback_v2.json)
 changes only how both Jolt images finish after the final observation
-and how that finish is checked. Repeat the entire safety gate and all
-64 pilot starts. Require independent replay before the 128 full starts.
-Preserve the same four controls, four openings, signed launches, delivery
-and effort checks. A common addition requires fresh confirmation.
+and how that finish is checked. The second comparison above records the outcome.
 
 The [travel audit](../sdk/discovery/creature_continuing_travel_result_v1.json)
 and [ideal geometry](../sdk/discovery/creature_stride_envelope_result_v1.json)

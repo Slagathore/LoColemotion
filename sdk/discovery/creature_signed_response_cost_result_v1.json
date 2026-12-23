@@ -1,0 +1,347 @@
+{
+  "date": "2026-12-22",
+  "source_commit": "c8f9e0e66b8839f3f101a91da6cc8fc198fccb91",
+  "component": {
+    "path": "sdk/discovery/creature_comparison_component_v23.json",
+    "sha256": "55b198e96ed4bfe3c672325af0ea7be0b593a133eb20cadabaf823ead3b9d32e",
+    "byte_length": 473317
+  },
+  "retained_in": "SporeSpore_Evidence",
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "all_attempts_retained": true,
+  "confirmed_gain": false,
+  "training_data_authority": false,
+  "model_trained": false,
+  "equivalence_authority": false,
+  "physical_acceptance_authority": false,
+  "challenge_execution_authority": false,
+  "automatic_adoption": false,
+  "release_authority": false,
+  "schema_version": "locolemotion_creature_signed_response_cost_result_v1",
+  "step": "refine",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "3e",
+    "authority_mode": "archive_only",
+    "question_class": "development"
+  },
+  "question": "Inside the 64 completed 145-command pilot launches, does the timed controller response account for most of the contained physical-stage wall time on every host image?",
+  "status": "other_launch_work_dominates_all_four_host_totals",
+  "interpretation": "Timed response occupied 18.8 to 27.5 percent of the 145-decision motion stages by image. It never accounted for half a launch across 64 starts. These clocks exclude the enclosing gate and independent review. The remaining time includes setup, host execution, observation and exchange.",
+  "next_gate": "Separate time within the exchanges from time before and after them using the completed pilot only.",
+  "design": {
+    "step": "refine",
+    "ledger_scope": {
+      "subsystem": "discovery",
+      "engine_scope": "3e",
+      "authority_mode": "archive_only",
+      "question_class": "development"
+    },
+    "why": "The complete pilot now supports a verified transfer path. Its short host runs take several seconds each. Measure where that time is spent before proposing a faster implementation.",
+    "question": "Inside the 64 completed 145-command pilot launches, does the timed controller response account for most of the contained physical-stage wall time on every host image?",
+    "comparison": "For each launch compare the elapsed time inside policy.respond with the remainder of the matching motion stage. Subtract exactly once because those intervals occur inside the launch. Keep gate, validation-only probes, independent review and other owner costs out of this denominator.",
+    "controls": "Require the same sole pilot and reader, all 64 exact cell identities, 145 measured decisions per cell, unique stages, finite positive nested durations, no missing or extra keys, and valid stage order. Include boundary, split-image, duplicate, swapped, missing and nonfinite fixtures. No body performance or main-launch data.",
+    "split": "Separate CPU MuJoCo, Rapier, stock Jolt and instrumented Jolt. Each contributes 16 starts. Also retain the per-case values. No inference from one image to either another image or a different horizon.",
+    "evaluator": "Two readers aggregate by stage and by the frozen input identity list. Compare exact microseconds after nearest-even rounding each stored duration. Include total time, per-image controller time, residual time, decisions and count where the controller uses more than half. Require exact reader agreement.",
+    "rule": "If controller time exceeds the residual in all four image totals, prioritize controller profiling. If residual exceeds controller in all four, prioritize separating exchange time from setup and recorded engine work. Otherwise preserve each image decision and profile them separately. Exact ties withhold a shared priority.",
+    "stop": "Stop on any inconsistent clock, changed identity or reader disagreement. The remainder includes engine, observations, waits and other overhead. This cannot establish a bottleneck within it, a speedup, a behavioral improvement or a real-time capability.",
+    "budget": "One verified declaration, fixtures and two archive readers. 64 pairs of clocks, no new worlds, no recapture, no rerun and no change to physical authority.",
+    "parents": [
+      [
+        "sdk2-signed-feedback-route-v2",
+        "fa59b87e54ba82a5ecb15a525fc0c5b9304eb3275b34a0d087d4eee73dcc68d0"
+      ],
+      [
+        "sdk2-signed-feedback-route-v2-verification-48ad26b5668a4b8c9d3d551e9601c11f",
+        "a1a67aa1a9a3aa09decf2be0ff6a5414e25e5232abf3d7d17a0631ab5832280b"
+      ]
+    ],
+    "case_order": [
+      "mujoco_2_1_0_0",
+      "mujoco_2_1_0_1",
+      "mujoco_2_1_2_0",
+      "mujoco_2_1_2_1",
+      "mujoco_2_1_1_0",
+      "mujoco_2_1_1_1",
+      "mujoco_2_1_3_0",
+      "mujoco_2_1_3_1",
+      "mujoco_2_1_4_0",
+      "mujoco_2_1_4_1",
+      "mujoco_2_1_6_0",
+      "mujoco_2_1_6_1",
+      "mujoco_2_1_5_0",
+      "mujoco_2_1_5_1",
+      "mujoco_2_1_7_0",
+      "mujoco_2_1_7_1",
+      "rapier_parry_2_1_0_0",
+      "rapier_parry_2_1_0_1",
+      "rapier_parry_2_1_2_0",
+      "rapier_parry_2_1_2_1",
+      "rapier_parry_2_1_1_0",
+      "rapier_parry_2_1_1_1",
+      "rapier_parry_2_1_3_0",
+      "rapier_parry_2_1_3_1",
+      "rapier_parry_2_1_4_0",
+      "rapier_parry_2_1_4_1",
+      "rapier_parry_2_1_6_0",
+      "rapier_parry_2_1_6_1",
+      "rapier_parry_2_1_5_0",
+      "rapier_parry_2_1_5_1",
+      "rapier_parry_2_1_7_0",
+      "rapier_parry_2_1_7_1",
+      "godot_jolt_2_1_0_0",
+      "godot_jolt_2_1_0_1",
+      "godot_jolt_2_1_2_0",
+      "godot_jolt_2_1_2_1",
+      "godot_jolt_2_1_1_0",
+      "godot_jolt_2_1_1_1",
+      "godot_jolt_2_1_3_0",
+      "godot_jolt_2_1_3_1",
+      "godot_jolt_2_1_4_0",
+      "godot_jolt_2_1_4_1",
+      "godot_jolt_2_1_6_0",
+      "godot_jolt_2_1_6_1",
+      "godot_jolt_2_1_5_0",
+      "godot_jolt_2_1_5_1",
+      "godot_jolt_2_1_7_0",
+      "godot_jolt_2_1_7_1",
+      "godot_jolt_metered_2_1_0_0",
+      "godot_jolt_metered_2_1_0_1",
+      "godot_jolt_metered_2_1_2_0",
+      "godot_jolt_metered_2_1_2_1",
+      "godot_jolt_metered_2_1_1_0",
+      "godot_jolt_metered_2_1_1_1",
+      "godot_jolt_metered_2_1_3_0",
+      "godot_jolt_metered_2_1_3_1",
+      "godot_jolt_metered_2_1_4_0",
+      "godot_jolt_metered_2_1_4_1",
+      "godot_jolt_metered_2_1_6_0",
+      "godot_jolt_metered_2_1_6_1",
+      "godot_jolt_metered_2_1_5_0",
+      "godot_jolt_metered_2_1_5_1",
+      "godot_jolt_metered_2_1_7_0",
+      "godot_jolt_metered_2_1_7_1"
+    ],
+    "schema_version": "locolemotion_signed_response_cost_v1",
+    "component": "55b198e96ed4bfe3c672325af0ea7be0b593a133eb20cadabaf823ead3b9d32e",
+    "source": "c8f9e0e66b8839f3f101a91da6cc8fc198fccb91",
+    "world_build_count": 0,
+    "solver_steps": 0,
+    "physical_acceptance_authority": false,
+    "training_data_authority": false,
+    "model_trained": false,
+    "challenge_execution_authority": false,
+    "automatic_adoption": false,
+    "release_authority": false,
+    "equivalence_authority": false,
+    "programs": {
+      "controls": "1221a6374e9bd63a695ac0818284a4a054b2f5f7dd9db6a604ca1af38794588c",
+      "read": "04973c9437a16cdaab0e3d607eb5b9d84134124f0676e6d2e60e33699b46d6df",
+      "verify": "8a3830790cba7ac0ef18fd7f9b29df98e44b1967726e6d0a8b21e758dbcce3ee"
+    },
+    "modules_bytes": [
+      {
+        "path": "sdk/discovery/run_creature_feedback.py",
+        "sha256": "8f6dacea7ddcf5155b51e47712a9c21a803663768eb12dc47bf4b016319ad228",
+        "byte_length": 18738
+      },
+      {
+        "path": "sdk/discovery/creature_feedback_session.py",
+        "sha256": "cd1b6e9d65d70443870be51d4635cd74edc8dfcafc6e23ba48d4214fa196b2b6",
+        "byte_length": 19814
+      },
+      {
+        "path": "sdk/discovery/check_creature_signed_feedback.py",
+        "sha256": "711b0fa1850eeb22668886c9b056c1adf7cd2782181ce65ef56c4d0979f84804",
+        "byte_length": 362
+      }
+    ],
+    "sources": [
+      {
+        "path": "sdk/discovery/creature_signed_feedback_v2.json",
+        "sha256": "ba09f178a988c8e0802355045693dfc12b06e70b4e9a4a40c3599ac903ce421d",
+        "byte_length": 476383
+      }
+    ]
+  },
+  "earlier_declarations": [],
+  "retained": [
+    {
+      "archive_relative_path": "sdk2-signed-response-cost-v1-declaration-verification-892c709278714daab9b73542b47c685f",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "9069ce9becdc3f02edf518e39acad108e8729b387780ef592a07b83004255272",
+        "byte_length": 1229
+      },
+      "input_count": 2,
+      "retained_files": 4,
+      "retained_bytes": 13722,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 0.48969850002322346,
+      "source_commit": "c8f9e0e66b8839f3f101a91da6cc8fc198fccb91",
+      "invocation": {
+        "byte_length": 6874,
+        "path": "invocation.json",
+        "sha256": "d81726938087bf52a602fc0a3a8e57c10f21fe6e288d166a4f8fcf5a0081a96a"
+      },
+      "stdout": {
+        "byte_length": 5619,
+        "path": "stdout.log",
+        "sha256": "4ed20691a6ab5c1a920ceddead2a6345fcc8ebb979eb80f62446a612fe3dc53f"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "archive_relative_path": "sdk2-signed-response-cost-controls-v1-verification-372193ca705e4272b4ae7b90e0754e6c",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "297ba4ec0468d138bd4d79a41b4aa2e205a61dd149d3d1029c77e6daacea364d",
+        "byte_length": 1389
+      },
+      "input_count": 3,
+      "retained_files": 4,
+      "retained_bytes": 7877,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 0.6863371999934316,
+      "source_commit": "c8f9e0e66b8839f3f101a91da6cc8fc198fccb91",
+      "invocation": {
+        "byte_length": 6032,
+        "path": "invocation.json",
+        "sha256": "217b5e8792aa3bd3d6191cd131307c2b49d71566dcb947175a8d0079e71ec310"
+      },
+      "stdout": {
+        "byte_length": 456,
+        "path": "stdout.log",
+        "sha256": "14425f68cf6cf01da055767ddfdb19ed9121d7adb143f229ae3f25a7b839b987"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "archive_relative_path": "sdk2-signed-response-cost-read-v1-verification-f365fb682fde4c32914a469ecbf43a6f",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "480676e2639fb6024c8b520009a66f30a7111e38f7e8e2fc9e85cd37058a661b",
+        "byte_length": 1549
+      },
+      "input_count": 4,
+      "retained_files": 4,
+      "retained_bytes": 12761,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 0.6298253000131808,
+      "source_commit": "c8f9e0e66b8839f3f101a91da6cc8fc198fccb91",
+      "invocation": {
+        "byte_length": 6628,
+        "path": "invocation.json",
+        "sha256": "e0e438f547cb93119e05595c0643b48142b2d218b01b801dc37475d0d4530c54"
+      },
+      "stdout": {
+        "byte_length": 4584,
+        "path": "stdout.log",
+        "sha256": "bc0d2e8adc297efed65bc814559f2686679655680769f65db4e883601ba77da1"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "archive_relative_path": "sdk2-signed-response-cost-verify-v1-verification-02ac00f9391f4b018d5bd9e4b3d8ef15",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "32994652426062eb578ed8e81a9ad41e3b431bf0a07efa027ceccebd607273a5",
+        "byte_length": 1704
+      },
+      "input_count": 5,
+      "retained_files": 4,
+      "retained_bytes": 13848,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 0.6173674000019673,
+      "source_commit": "c8f9e0e66b8839f3f101a91da6cc8fc198fccb91",
+      "invocation": {
+        "byte_length": 7374,
+        "path": "invocation.json",
+        "sha256": "04db8fdeb0060ca6058e3255b3d5874b114c66b9738672bbf7c7381f189271fc"
+      },
+      "stdout": {
+        "byte_length": 4770,
+        "path": "stdout.log",
+        "sha256": "1b3450adc3af1dc22bf51bd3225acefde3d8e7b29a3e71cdf78f62faa2f89b03"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "summary": {
+    "controls": {
+      "positive": 10,
+      "negative": 42,
+      "valid": true,
+      "proposal": [
+        "sdk2-signed-response-cost-v1-declaration-verification-892c709278714daab9b73542b47c685f",
+        "9069ce9becdc3f02edf518e39acad108e8729b387780ef592a07b83004255272"
+      ],
+      "source_commit": "c8f9e0e66b8839f3f101a91da6cc8fc198fccb91",
+      "world_build_count": 0,
+      "solver_steps": 0
+    },
+    "result": {
+      "by_host": {
+        "godot_jolt": [
+          89203000,
+          24497000,
+          64706000,
+          0,
+          2320
+        ],
+        "godot_jolt_metered": [
+          100527000,
+          24437000,
+          76090000,
+          0,
+          2320
+        ],
+        "mujoco": [
+          103033000,
+          19370000,
+          83663000,
+          0,
+          2320
+        ],
+        "rapier_parry": [
+          80533000,
+          20508000,
+          60025000,
+          0,
+          2320
+        ]
+      },
+      "columns": [
+        "stage_us",
+        "controller_us",
+        "remaining_us",
+        "majority_cases",
+        "decisions"
+      ],
+      "priority": "residual"
+    },
+    "agreement": true
+  },
+  "independent_reader": 3
+}

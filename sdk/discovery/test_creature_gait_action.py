@@ -17,7 +17,7 @@ class GaitChecks(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.core_path = Path(os.environ["QUADRUPED_TEST_CORE"])
-        if fixtures.sha(cls.core_path) != fixtures.CORE_SHA:
+        if fixtures.sha(cls.core_path) != fixtures.expected_test_core():
             raise ValueError("Gait core binding")
         cls.core = base.bridge.LocomotionCore(cls.core_path)
         cls.template = fixtures.fixture_methods._fixture(cls.core)["provider_request"]["state"]
