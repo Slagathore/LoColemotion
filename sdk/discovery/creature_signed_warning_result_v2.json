@@ -1,0 +1,460 @@
+{
+  "date": "2026-12-23",
+  "source_commit": "7ae5d23e7c578f2303e75da1e9c36d4bb49a667e",
+  "component": {
+    "path": "sdk/discovery/creature_comparison_component_v24.json",
+    "sha256": "376d48aec9327219984b7c2720cca9b69d6382f3132fd4da4a111edee9204c61"
+  },
+  "retained_in": "SporeSpore_Evidence",
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "all_attempts_retained": true,
+  "confirmed_gain": false,
+  "training_data_authority": false,
+  "model_trained": false,
+  "equivalence_authority": false,
+  "physical_acceptance_authority": false,
+  "challenge_execution_authority": false,
+  "automatic_adoption": false,
+  "qualification_authority": false,
+  "release_authority": false,
+  "schema_version": "locolemotion_creature_signed_warning_result_v2",
+  "step": "refine",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "3e",
+    "authority_mode": "archive_only",
+    "question_class": "development"
+  },
+  "question": "Does a one-command forecast from the incoming joint velocity cover first crossings with fewer false warnings than the same forecast using the requested canonical velocity?",
+  "status": "coverage_false_alarm_tradeoff",
+  "interpretation": "Across 128 starts and 184,320 commands, measured rate warned on 4 of 4 first crossings on CPU MuJoCo, 5 of 7 on Rapier and 11 of 11 on each Jolt image. Requested rate warned on 0, 5, 7 and 7. The corresponding immediate false signal counts were 3, 2, 4 and 4 versus 0, 2, 0 and 0. No warning dominated. Both methods missed events on Rapier. The two Jolt images share cases. A forecast cannot show that a change prevents a violation.",
+  "next_gate": "Compare the two Rapier miss sets and earlier gap, speed and target changes against matched controls. Keep all images, censored intervals, eligibility, false warnings and failed reads separate. Require physical evidence for any proposed guard.",
+  "earlier_declarations": [],
+  "independent_reader": 3,
+  "design": {
+    "ledger_scope": {
+      "subsystem": "discovery",
+      "engine_scope": "3e",
+      "authority_mode": "archive_only",
+      "question_class": "development"
+    },
+    "run_source": "c8f9e0e66b8839f3f101a91da6cc8fc198fccb91",
+    "step": "refine",
+    "question": "Does a one-command forecast from the incoming joint velocity cover first crossings with fewer false warnings than the same forecast using the requested canonical velocity?",
+    "why": "A measured-rate forecast gave 31 warnings on the 33 first crossing commands in the exposed signed comparison. Requested velocity had already reversed or stopped on twelve. The case-only statistic does not measure irrelevant warnings. Test a single substitution in the forecast and retain every history.",
+    "comparison": "Use the last received state before every command and the same bounds as the owner. For each joint and side whose incoming position lies in bounds, require outward velocity strictly greater than 120 times remaining gap. A uses observed incoming rate. B substitutes the requested canonical joint target. Include every flag at full precision for both signs, paired by original host, body, arm and joint. No alteration of the native commands.",
+    "split": "All 128 exposed signed main histories including both Jolt images separately, two bodies, eight programs and both signs. Report host and program strata. A start stays at risk through its first violation command inclusive. Count all later commands and flags as post-event. They may not enter a false warning or coverage denominator. Keep the original delivery and veto decisions. No training, held-out or new starts.",
+    "controls": "Reconcile all owner and independent disposition keys, rejected and eligible starts, host command counts, request and consumed-reply hashes, joint identities, canonical sign, finite readings and full history. Require exact recovery of the earlier four-tick warning flags and signed crossing index. Test wall, equality, sign, ties, false alarms, after-event censoring, skip and corruption synthetically before any archive motion access. Both readers require every byte digest. Verify 2,881 messages on every start, 43 access files against their own original hashes, exact ancillary names and every folder against its receipt. Reject extra and missing files, mixed categories, wrong counts, substitutions, wrong target, invalid error or retry sequence. Validate the complete directory model against all 128 owner inventories before opening outcomes.",
+    "budget": "One registration, one fixture suite, two reconstruction jobs. Each has a 2400-second limit. Up to four bounded file-reading threads per job, one job at a time. 128 starts, 184320 commands, 1474560 joint decisions, 184448 motion snapshots and 184320 consumed responses. No additional motion, physics, writes to the original archive or intervention.",
+    "unit": "A paired start is the unit. Report first events and individual command, joint and side signals within a start. These are descriptive counts on exposed histories. Never pool stock and metered images for transfer.",
+    "rule": "A warning on the first crossing command counts only for the same joint and offending side, including ties. Report exact matched coverage, complete first-case coverage, missed events, other warnings in the at-risk portion, false-positive starts among never-breached histories, and same-side first warnings one to three commands early separately. This is a strict single-step forecast. Earlier flags are false for the immediate prediction. Rank neither when coverage and false alarms trade off. A diagnostic lead requires weakly better coverage and no more false alerts or false-positive starts in every host and strictly better on at least one of those counts. If both miss at least one event in the same host, prioritize earlier preparation regardless of descriptive dominance. No intervention or host transfer is accepted from an archive forecast.",
+    "stop": "Stop the decision on any missing, altered or ambiguous input, joint or early-warning mismatch, count, reconstruction, identity or clock failure. No reclassification or threshold search.",
+    "evaluator": "One reader evaluates joint gaps directly and walks events against the earlier boundary summary. The second uses signed distance inequalities, derives earliest slots from full solver and boundary lists, then independently reconstructs the warning table. Both compare to the four-command measurement and check every answer against its paired request and consumption. Retain per-case input commitments, events and all warnings with their tick, joint and side. Keep the first-crossing sample from CPU MuJoCo when it is between boundaries.",
+    "parents": [
+      [
+        "sdk2-signed-feedback-v2",
+        "0fee1c1cab790c30f33aa51f3cba6f565bd22bf8e46d8643d3961ff4758e6d16"
+      ],
+      [
+        "sdk2-signed-feedback-v2-verification-4f9b99a0f7bc414c8cb5b59150ea4baf",
+        "029eff8011b8c189cf5e49d13080587a32602c52d655cb7780b610a0b3f4a557"
+      ],
+      [
+        "sdk2-signed-warning-v1-declaration-verification-263b48998e9a41e482feb268e9ac9ef0",
+        "24922d66408a5ae175a1722ca560a6ee23f867298acb29deaf40ea5890afa3e1"
+      ],
+      [
+        "sdk2-signed-warning-controls-v1-verification-758af68012114258aff567774f741491",
+        "8f4801265881def07c1f24fd5ee05142e5073991c56ba5bb38fea7d25b89b708"
+      ],
+      [
+        "sdk2-signed-warning-read-v1-verification-0cc333974c574f59a42a51813991db0e",
+        "aebfc45e54e15eec60c507999036b8c4efb8e310225e090bc46e16d17bbe2ed0"
+      ],
+      [
+        "sdk2-signed-approach-v2-declaration-verification-1f8689bdfd46448dad8738f3d5fa85b2",
+        "40cb2f910bc9a4c44194452b9b2ab8ed579d4893125f8effedb178e37a5ab469"
+      ],
+      [
+        "sdk2-signed-approach-controls-v2-verification-a51abe2a828d46de9ba950005f760108",
+        "41c5f5a92547e9cf89de189b33f103dfc13821e6891973a3a1d5dbec144a74e0"
+      ],
+      [
+        "sdk2-signed-approach-read-v2-verification-2ca2efe196b94d179d557ef3c6759f4e",
+        "384fef9187edca945740815a64a1952762faf7cc3027db7e4e95d29091b75577"
+      ],
+      [
+        "sdk2-signed-approach-verify-v2-verification-e8839ec6bdcf4d25adff7159c9c6ba72",
+        "1d89a451cadeb1ec653c99935f7029a039d4b69d617c461889b0537f59f92667"
+      ]
+    ],
+    "fixed_hz": 120,
+    "steps": 1440,
+    "signs": [
+      -1,
+      1
+    ],
+    "cases": 128,
+    "workers": 4,
+    "access": {
+      "count": 43,
+      "denials": 43,
+      "hosts": {
+        "godot_jolt": 8,
+        "godot_jolt_metered": 8,
+        "mujoco": 25,
+        "rapier_parry": 2
+      },
+      "index": "d029e1b210b5aa39e266c9ebf98a72f49bfe8f1bf3ff484feeaa1dbc52bf853f",
+      "refusals": 10,
+      "win": 33,
+      "auxiliary": 928,
+      "asks": 21,
+      "replies": 12
+    },
+    "precursor": "The first full reader counted access logs as if they were protocol messages. The primary inventory failed. Preserve that refusal and all 43 observed logs. The new schema checks both channels separately. No scoring change. In the unregistered filename fixture, associating errno 13 exclusively with requests failed. It occurs on 21 request logs and 12 reply logs. All ten open_refused entries concern replies. Match all three groups.",
+    "schema_version": "locolemotion_signed_warning_v2",
+    "component": "376d48aec9327219984b7c2720cca9b69d6382f3132fd4da4a111edee9204c61",
+    "source": "7ae5d23e7c578f2303e75da1e9c36d4bb49a667e",
+    "world_build_count": 0,
+    "solver_steps": 0,
+    "physical_acceptance_authority": false,
+    "training_data_authority": false,
+    "model_trained": false,
+    "challenge_execution_authority": false,
+    "automatic_adoption": false,
+    "release_authority": false,
+    "equivalence_authority": false,
+    "programs": {
+      "controls": "1a16c4962c4dddc2158e19ea311848bf0335f75279c5e0f56bc138d8da050664",
+      "read": "fa7c7423917404f176f2c56333d5c673a0ee750e113d16babad6e93f586bda72",
+      "verify": "e003de5dfa2f99ed431f3de60eb039a7ce38fb927e8de08fb4e6153d37511da1"
+    },
+    "modules_bytes": [
+      {
+        "path": "sdk/discovery/creature_feedback_replay.py",
+        "sha256": "d5ea04914c88fd1f6dbc0102f924637bc456db1d0830c7e3285476db63ba1e93",
+        "byte_length": 41631
+      },
+      {
+        "path": "sdk/discovery/creature_command_observation.py",
+        "sha256": "962bd954cd1fc394c3213f5150364bc620b991aa985ba5501a0c85b7f374e332",
+        "byte_length": 19332
+      }
+    ],
+    "sources": [
+      {
+        "path": "sdk/discovery/creature_signed_feedback_result_v2.json",
+        "sha256": "b692423b05f26c21cf8140322d557b5f8cf3385b270d28d52206622dbbcb0594",
+        "byte_length": 250301
+      },
+      {
+        "path": "sdk/discovery/creature_signed_feedback_v2.json",
+        "sha256": "ba09f178a988c8e0802355045693dfc12b06e70b4e9a4a40c3599ac903ce421d",
+        "byte_length": 476383
+      }
+    ]
+  },
+  "retained": [
+    {
+      "archive_relative_path": "sdk2-signed-warning-v2-declaration-verification-45c560dcfb21401f927671c2acbdc762",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "2923716e841f02512846ccda46c4dbb0c408e0a25af6b3f0f9e127647c825f45",
+        "byte_length": 2288
+      },
+      "input_count": 9,
+      "retained_files": 4,
+      "retained_bytes": 20833,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 0.5752975000068545,
+      "source_commit": "7ae5d23e7c578f2303e75da1e9c36d4bb49a667e",
+      "invocation": {
+        "byte_length": 10405,
+        "path": "invocation.json",
+        "sha256": "8229e985eef01f698d4760c8a6f4724cdb402c17c1ff780d2e4394157efe1fd0"
+      },
+      "stdout": {
+        "byte_length": 8140,
+        "path": "stdout.log",
+        "sha256": "ad3c834fcd29c8bdd3aee1d84f5df137b0140776a520295c2f8235cb1326f2fc"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "archive_relative_path": "sdk2-signed-warning-controls-v2-verification-4bf5c089850446aeacef57d51a78c084",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "175f9da5c35ed21124a5462ec4f4471ea5c4630a091635b352f870862611b6b4",
+        "byte_length": 2443
+      },
+      "input_count": 10,
+      "retained_files": 4,
+      "retained_bytes": 28326,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 1.2435152000107337,
+      "source_commit": "7ae5d23e7c578f2303e75da1e9c36d4bb49a667e",
+      "invocation": {
+        "byte_length": 25432,
+        "path": "invocation.json",
+        "sha256": "51366eaa5a15c68635ac12cb6bd185480da3454326b09e2a1175462cb00e29bd"
+      },
+      "stdout": {
+        "byte_length": 451,
+        "path": "stdout.log",
+        "sha256": "25cdf5b4d00778fd370fe80332800ee04ef44598d77dcbbe011cede8138574f4"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "archive_relative_path": "sdk2-signed-warning-read-v2-verification-4c6976da17804b7b9f07023b4796e063",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "58653c6148a0899de57c2f24b48bf5d4d1cb541d5fb919f811278b52e15485a3",
+        "byte_length": 2597
+      },
+      "input_count": 11,
+      "retained_files": 4,
+      "retained_bytes": 90163,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 898.7584204000013,
+      "source_commit": "7ae5d23e7c578f2303e75da1e9c36d4bb49a667e",
+      "invocation": {
+        "byte_length": 19100,
+        "path": "invocation.json",
+        "sha256": "99804a6d239c52372597b2cfc2d5b326480f3c65d4e72654e2218080d3931157"
+      },
+      "stdout": {
+        "byte_length": 68466,
+        "path": "stdout.log",
+        "sha256": "86b714126d20b0a140e56ff1ff4bae4b6be0d2297e4db5dedff7f467f8d71de8"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "archive_relative_path": "sdk2-signed-warning-verify-v2-verification-cf7f59c45ff34b9fa4d0e78d8f60f04a",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "2317d09d06bf40b0683f4920fadbabcd5d6ec67f7a9596c6b4c1aada5bb88e3e",
+        "byte_length": 2746
+      },
+      "input_count": 12,
+      "retained_files": 4,
+      "retained_bytes": 91383,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 985.4293360000011,
+      "source_commit": "7ae5d23e7c578f2303e75da1e9c36d4bb49a667e",
+      "invocation": {
+        "byte_length": 19991,
+        "path": "invocation.json",
+        "sha256": "272e66f8797ddbfbca7e5c892784007c95efba8318debadfceed4381598cca87"
+      },
+      "stdout": {
+        "byte_length": 68646,
+        "path": "stdout.log",
+        "sha256": "b10d741267919e5c8f9a0f6b35feeabf712dfedba84ad6ea46648b9a53aacbc2"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "summary": {
+    "controls": {
+      "automatic_adoption": false,
+      "negative": 82,
+      "physical_acceptance_authority": false,
+      "positive": 283,
+      "proposal": [
+        "sdk2-signed-warning-v2-declaration-verification-45c560dcfb21401f927671c2acbdc762",
+        "2923716e841f02512846ccda46c4dbb0c408e0a25af6b3f0f9e127647c825f45"
+      ],
+      "release_authority": false,
+      "solver_steps": 0,
+      "source_commit": "7ae5d23e7c578f2303e75da1e9c36d4bb49a667e",
+      "training_data_authority": false,
+      "valid": true,
+      "world_build_count": 0
+    },
+    "agreement": true,
+    "result": {
+      "access": {
+        "asks": 21,
+        "auxiliary": 928,
+        "count": 43,
+        "denials": 43,
+        "hosts": {
+          "godot_jolt": 8,
+          "godot_jolt_metered": 8,
+          "mujoco": 25,
+          "rapier_parry": 2
+        },
+        "index": "d029e1b210b5aa39e266c9ebf98a72f49bfe8f1bf3ff484feeaa1dbc52bf853f",
+        "refusals": 10,
+        "replies": 12,
+        "win": 33
+      },
+      "axes": 1474560,
+      "commands": 184320,
+      "hosts": {
+        "godot_jolt": {
+          "actual": {
+            "complete": 11,
+            "early": 1,
+            "false": 4,
+            "fp": 1,
+            "hits": 11,
+            "lags": [
+              1,
+              0,
+              0
+            ],
+            "post": 33
+          },
+          "censored": 10352,
+          "clean": 21,
+          "events": 11,
+          "request": {
+            "complete": 7,
+            "early": 0,
+            "false": 0,
+            "fp": 0,
+            "hits": 7,
+            "lags": [
+              0,
+              0,
+              0
+            ],
+            "post": 33
+          },
+          "risk": 35728,
+          "starts": 32
+        },
+        "godot_jolt_metered": {
+          "actual": {
+            "complete": 11,
+            "early": 1,
+            "false": 4,
+            "fp": 1,
+            "hits": 11,
+            "lags": [
+              1,
+              0,
+              0
+            ],
+            "post": 33
+          },
+          "censored": 10352,
+          "clean": 21,
+          "events": 11,
+          "request": {
+            "complete": 7,
+            "early": 0,
+            "false": 0,
+            "fp": 0,
+            "hits": 7,
+            "lags": [
+              0,
+              0,
+              0
+            ],
+            "post": 33
+          },
+          "risk": 35728,
+          "starts": 32
+        },
+        "mujoco": {
+          "actual": {
+            "complete": 4,
+            "early": 2,
+            "false": 3,
+            "fp": 1,
+            "hits": 4,
+            "lags": [
+              2,
+              0,
+              0
+            ],
+            "post": 0
+          },
+          "censored": 5200,
+          "clean": 28,
+          "events": 4,
+          "request": {
+            "complete": 0,
+            "early": 0,
+            "false": 0,
+            "fp": 0,
+            "hits": 0,
+            "lags": [
+              0,
+              0,
+              0
+            ],
+            "post": 0
+          },
+          "risk": 40880,
+          "starts": 32
+        },
+        "rapier_parry": {
+          "actual": {
+            "complete": 5,
+            "early": 2,
+            "false": 2,
+            "fp": 0,
+            "hits": 5,
+            "lags": [
+              2,
+              0,
+              0
+            ],
+            "post": 36
+          },
+          "censored": 8033,
+          "clean": 25,
+          "events": 7,
+          "request": {
+            "complete": 5,
+            "early": 2,
+            "false": 2,
+            "fp": 0,
+            "hits": 5,
+            "lags": [
+              2,
+              0,
+              0
+            ],
+            "post": 99
+          },
+          "risk": 38047,
+          "starts": 32
+        }
+      },
+      "lead": null,
+      "predictions_only": true,
+      "preparation_first": [
+        "rapier_parry"
+      ],
+      "starts": 128
+    }
+  }
+}

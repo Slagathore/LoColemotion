@@ -259,7 +259,9 @@ def coverage(folder, c, audit):
     cells, speeds, names = panel(ROUTE)
     n = len(names)
     total = n * STEPS
-    require(same_bits(c, expanded(ROUTE)) and audit["ok"] and not audit["synthetic"]
+    from creature_comparison import lane
+    protocol = lane(c)
+    require(protocol is not None and same_bits(c, protocol.expanded(protocol.ROUTE)) and audit["ok"] and not audit["synthetic"]
             and audit["gpu_worlds"] == n and audit["controller_rows_replayed"] == total
             and audit["native_rows_verified"] == 5*total and audit["reader_world_build_count"] == 0
             and audit["readback"]["reference_observations_checked"] == total

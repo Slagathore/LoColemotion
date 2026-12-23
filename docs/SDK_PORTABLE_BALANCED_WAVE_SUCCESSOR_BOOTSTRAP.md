@@ -301,6 +301,28 @@ stopped before scoring. Two hosts checked setup speed after it changed.
 The cause of one request read failure remains unknown. Do not count
 an unstarted or invalid case as a walking loss.
 
+The [twenty-fifth component](../sdk/discovery/creature_comparison_component_v25.json)
+accounts for [74 CPU starts](../sdk/discovery/creature_leverage_pitch_result_v1.json) on 7ae5d23e.
+The combined placement moved load on all sixteen comparisons.
+Every turn fell short of five degrees. Neither end gave a consistent
+explanation for the [lost degree](../sdk/discovery/creature_lever_rotation_result_v1.json).
+In [all 32 directed starts](../sdk/discovery/creature_lever_event_order_result_v1.json) the opposing limb term
+was present from solve one through that loss. Distal support continued
+through the loss. Keep the order indeterminate. Test a different
+opening stroke from the same preparations.
+
+In the [first stride attempt](../sdk/discovery/creature_stride_sweep_result_v1.json) the 32-start pilot
+reproduced. The compact timeout left 236 invalid starts and 772
+withheld. The [accounting](../sdk/discovery/creature_stride_interruption_result_v1.json) gives no ranking.
+Use the [new schedule](../sdk/discovery/creature_stride_segments_design_v2.json) on one
+clean checked revision. Bind the new full pilot twice on each of
+twelve fresh 84-start owners. Keep two slots for full streams and four
+for compact capture. Require 430 controls per owner, independent
+reconstruction of each section and agreement on all four assembled
+panels. Keep all 216 programs and 144 fresh references. Require
+changed motor targets, joint safety and positive travel against
+every matched reference on each target before a full-length trial.
+
 The [twenty-fourth component](../sdk/discovery/creature_comparison_component_v24.json)
 closes the [signed comparison](../sdk/discovery/creature_signed_feedback_result_v2.json)
 at c8f9e0e6. Verify the four host images and 193,600 decisions against
@@ -320,22 +342,36 @@ at tick 21. The contact and motor parameter records agreed. The terminal
 results differed on 20 starts. Stock Jolt left 18 eligibility decisions
 unresolved. Its effort remained unobserved on all 32.
 Keep the 0.25 program for diagnosis only. Its 12 measured starts covered
-0.202 to 0.445 m in twelve seconds against a 2.40 m request. Compare the
-last four velocity targets before each crossing with the matched
-opposite sign. Check whether the joint was still commanded outward
-before choosing a guard.
+0.202 to 0.445 m in twelve seconds against a 2.40 m request.
 
-Compare six [starting placements](../sdk/discovery/creature_leverage_pitch_design_v1.json)
-under the same counterstroke, with 26 pilot starts and 48 main starts.
-Require the exact pilot receipt and independent reader on the frozen
-revision. In the [stride sweep](../sdk/discovery/creature_stride_sweep_design_v1.json)
-keep two slots for the 32-start full capture and four slots for each
-of the four compact partitions. Each of the 216 programs has four
-signed starts. Keep all 144 fresh controls. Require changed motor
-targets, joint safety and positive travel against every matched control
-on each target before a fresh full-length trial. Review the
-[receiver comparison](../sdk/discovery/creature_receiver_dispatch_result_v1.json)
-separately. A reached entry marker cannot establish physical delivery.
+The [first reader](../sdk/discovery/creature_signed_approach_result_v1.json)
+refused a Jolt count encoded as a floating-point word. A
+[second reader](../sdk/discovery/creature_signed_approach_result_v2.json)
+checked all headers and reconstructed the approach. Every first
+crossing had outward motion. The velocity command pointed outward
+in 0 of 4 CPU MuJoCo cases, 5 of 7 Rapier cases and 8 of 11 on
+each Jolt image. The two images share cases.
+The [first inventory](../sdk/discovery/creature_signed_warning_result_v1.json) counted 43 access logs
+as messages and stopped. Keep both refusals. Check the logs separately.
+The [full warning comparison](../sdk/discovery/creature_signed_warning_result_v2.json) includes both
+signs and the starts without a violation.
+In the order CPU MuJoCo, Rapier, instrumented Jolt and stock Jolt,
+measured rate warned on 4, 5, 11 and 11 first crossings. Requested rate
+warned on 0, 5, 7 and 7. The immediate false signal counts were 3, 2, 4
+and 4 versus 0, 2, 0 and 0. Neither forecast dominated.
+The [Rapier overlap](../sdk/discovery/creature_signed_paired_warnings_result_v1.json) includes every paired start.
+On Rapier, both warnings fired at three first crossings. Each warning
+alone caught two more. Inspect the delivered commands and measured
+motion through those four disagreements. Test any combined warning for
+false alarms on fresh starts.
+
+The [archived process comparison](../sdk/discovery/creature_exchange_process_result_v1.json)
+cut exchange time from 34.3462 to 2.5293 seconds over sixteen pairs.
+Keep the append and notification changes together for attribution.
+The [restricted clients](../sdk/discovery/creature_receiver_endpoint_result_v1.json)
+blocked direct calls through their own interface. Access to the
+receiver could still bypass cancellation. Keep native integration
+and resumption blocked pending an independently counted entry test.
 
 The [twenty-third component](../sdk/discovery/creature_comparison_component_v23.json)
 closes the [first pilot](../sdk/discovery/creature_signed_feedback_result_v1.json)

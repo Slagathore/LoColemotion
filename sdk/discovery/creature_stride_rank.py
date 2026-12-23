@@ -23,15 +23,24 @@ def validate_bindings(bindings, metadata):
                     and digest == expected[str(role["body"])][key], "Invalid body binding")
 
 
+def _protocol(file):
+    if file in sweep.FILES or file == sweep.ROUTE:
+        return sweep
+    import creature_stride_segments as segments
+    require(file in segments.FILES or file == segments.ROUTE, "Unknown stride rank input")
+    return segments
+
+
 def _assess(file, metrics, bindings):
-    c = sweep.expanded(file)
-    metadata = sweep.panel(file)[2]
+    protocol = _protocol(file)
+    c = protocol.expanded(file)
+    metadata = protocol.panel(file)[2]
     validate_bindings(bindings, metadata)
     return population.episode_results(c, metrics, bindings, metadata, c["selection"])
 
 
 def episodes(file, metrics, bindings):
-    require(file in sweep.FILES, "Expected a screening role")
+    require(file in _protocol(file).FILES, "Expected a screening role")
     return _assess(file, metrics, bindings)
 
 

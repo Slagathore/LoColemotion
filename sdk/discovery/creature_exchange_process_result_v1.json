@@ -1,0 +1,857 @@
+{
+  "schema_version": "locolemotion_creature_exchange_process_result_v1",
+  "date": "2026-12-23",
+  "ledger_scope": {
+    "authority_mode": "contained_process_replay",
+    "engine_scope": "core",
+    "question_class": "development",
+    "subsystem": "discovery"
+  },
+  "step": "refine",
+  "question": "Does the candidate still reduce full exchange time when the peer is a separately contained process? Does the reader refuse a partial or interrupted final frame on either channel?",
+  "source_commit": "7ae5d23e7c578f2303e75da1e9c36d4bb49a667e",
+  "component": {
+    "path": "sdk/discovery/creature_comparison_component_v24.json",
+    "sha256": "376d48aec9327219984b7c2720cca9b69d6382f3132fd4da4a111edee9204c61"
+  },
+  "status": "append_process_lead",
+  "interpretation": "In all sixteen fresh process pairs the append and notification combination was faster. The total timed interval fell from 34.3462 to 2.5293 seconds. Both readers verified 9,312 payloads and all six interrupted writes. The timed baseline retained 127 access receipts with 163 denied opens. Earlier fixture and inventory refusals stay separate. The result concerns archived exchange only. It cannot predict native wall time or isolate either change.",
+  "next_gate": "Before live use, compare the same framed exchange on one bounded host with immutable transcripts, full cancellation and cleanup checks and an unchanged file control. Keep the existing path until that diagnostic is independently verified.",
+  "retained_in": "SporeSpore_Evidence",
+  "all_attempts_retained": true,
+  "independent_readers": [
+    1,
+    3
+  ],
+  "confirmed_gain": false,
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "physical_acceptance_authority": false,
+  "qualification_authority": false,
+  "model_trained": false,
+  "training_data_authority": false,
+  "release_authority": false,
+  "challenge_execution_authority": false,
+  "equivalence_authority": false,
+  "automatic_adoption": false,
+  "design": {
+    "access_control": "Require exactly 146 ordered requests and 145 replies for file polling and exactly two append streams with the same counts for notifications. Classify only a canonical .access.json per existing file with one to six sequential prior denied opens of the recorded types from published_bytes. Check each name, body, digest and count independently of the inventory. Require both checks to agree. Test five valid records and sixteen malformed records in addition to the existing controls. Retain the delays inside exchange time. No retry of malformed bytes.",
+    "automatic_adoption": false,
+    "automatic_cold_resume": false,
+    "budget": "16 paired blocks, four per host. 32 timed exchanges, each with 146 requests and 145 replies. Retain 9,312 payloads and all timing records. One peer at a time under the operation lock. No competing work during timing. At most one MiB per payload, 75 seconds for first contact and 32 seconds per later exchange. Bound the whole measurement by 1,800 seconds. Exclude setup and teardown from the paired clock but retain both costs.",
+    "challenge_execution_authority": false,
+    "clock": "Use the same host monotonic nanosecond clock in two interpreters. Record process CPU separately. Start after each endpoint opens its handles, before releasing the client. End on receiving the terminal acknowledgment. Keep directory, launch, setup, teardown and writer inventory costs distinct.",
+    "clock_correction": "In the third fixture the monotonic deadline elapsed, but the measured interval was 142915200 ns in one of six rejections. Retain that technical refusal. Use perf_counter_ns for both start and expiry of the stopped-writer fixture alone. Keep 150000000 ns, require the terminal evidence and test immediately before and at the deadline. Retain production watchdogs and the original paired comparison.",
+    "comparison": "Two local interpreters per exchange. Keep one fresh, contained peer per paired block and reuse it across both conditions. Compare a fresh folder and separate-file polling against two append streams with process notifications. No solver or device. Counterbalance in each host as AB, BA, BA, AB.",
+    "component": "376d48aec9327219984b7c2720cca9b69d6382f3132fd4da4a111edee9204c61",
+    "controls": "Use the same request and reply bytes, order and terminal observation. Bind fresh session and process identities. No cached consumer result. Verify sender and reader in each condition. Reject wrong direction, sequence, size, digest, footer, partial header, body and trailer, second publication, stale completion, clock expiry and cancellation. Require an orphan-free shutdown and independent byte and sequence reconstruction.",
+    "correction": "Retain both earlier refusals. A loop variable hid a function during the first fixture. The next run finished its exchanges but the independent reader refused the file inventory. Preserve every retry log and that rejection. Measure only fresh blocks. Keep the same peer, payloads, clock boundaries and passage requirements. After timing, require separate complete inventories of payloads and any pinned open-attempt receipts. Require every other path to be absent.",
+    "equivalence_authority": false,
+    "hosts": [
+      "mujoco",
+      "rapier_parry",
+      "godot_jolt",
+      "godot_jolt_metered"
+    ],
+    "images": {
+      "PORTABLE_BATCH_BASELINE_CORE": "5fafe9a27578e4fbd642d7dd83599ff221853b095ab628e54a9c4f1e09d5f977",
+      "QUADRUPED_TEST_CORE": "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99",
+      "SPORESPORE_LOCOMOTION_LIBRARY": "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99",
+      "exe": "21bb438c0d4a6f1f164b9a646f6ee000340185e5871180aec06db8d3f07c0082"
+    },
+    "interruption": "On both channels send and authenticate one complete item. Interrupt the next write at half header, half payload and one byte before the complete trailer. Close the writer. Issue a stale notification. Require an expired attempt with no second delivery and an intact previous record. This simulates a stopped writer and cannot establish operating system crash safety. Do not kill any process.",
+    "ledger_scope": {
+      "authority_mode": "contained_process_replay",
+      "engine_scope": "core",
+      "question_class": "development",
+      "subsystem": "discovery"
+    },
+    "methods": [
+      "files_poll",
+      "append_notify"
+    ],
+    "model_trained": false,
+    "parents": [
+      [
+        "sdk2-signed-feedback-route-v2",
+        "fa59b87e54ba82a5ecb15a525fc0c5b9304eb3275b34a0d087d4eee73dcc68d0"
+      ],
+      [
+        "sdk2-signed-feedback-route-v2-verification-48ad26b5668a4b8c9d3d551e9601c11f",
+        "a1a67aa1a9a3aa09decf2be0ff6a5414e25e5232abf3d7d17a0631ab5832280b"
+      ],
+      [
+        "sdk2-packet-send-v1-a-verification-ec2ce01fc1634b9395b6d769d237bf08",
+        "2daa09f0d6a26d7cbac20a68a884d92e87256d9fbef5d5eac844bb22d41a72a1"
+      ],
+      [
+        "sdk2-packet-reread-v1-a-verification-1e318120626941498de73d1c8d10ad65",
+        "5ac9dd4296437ba28114210b04df062e17ce9cd4928bc657d9a5f705c918cfd5"
+      ],
+      [
+        "sdk2-process-exchange-fixture-execute-v1-b-verification-997a5461120141edbffc5854e2c3678c",
+        "70d5c5124c1a87a581bf2b6c090172c7c42f27261ee6082b743971dc95779d34"
+      ],
+      [
+        "sdk2-process-exchange-fixture-execute-v2-c-verification-eb14831d3fe34e58b47ba000b33f9ac8",
+        "126603918132f05a51c17d8e243d3ba447d09941c5e68b1c7eaeb8fc82103861"
+      ],
+      [
+        "sdk2-process-exchange-fixture-verify-v2-c-verification-14ef5f6638b34c6e9e5d444f845fe986",
+        "3029084054899e32b20c5980e1dfb4a3707b51ec43eec7d249edf6d23486e3b4"
+      ],
+      [
+        "sdk2-process-exchange-measure-execute-v2-c-verification-1ddb91094067449da0b3342acc8e2d35",
+        "daa49866cd18164b70106abc4f51dfbe0a4a785b3493df933b4ecdc04770642d"
+      ],
+      [
+        "sdk2-process-exchange-measure-verify-v2-c-verification-40a9fb02e0934f43aa0a52c73d9d0bbf",
+        "72e90ba5e17002e31f67eb7dd73d88d813b1dd236434a9a29292a58d3874850c"
+      ],
+      [
+        "sdk2-process-exchange-fixture-execute-v3-d-verification-cc294fd28baa498e8ad210fba8dd55ef",
+        "e530343b81ddfac1a93a29562db083399a223d267d5e8dceeaadec296fa129c6"
+      ]
+    ],
+    "physical_acceptance_authority": false,
+    "programs": {
+      "execute": "5b27dbcbc791ff958faf5eaacabff7068138a399a37f8967a9d91dee15c91db9",
+      "verify": "a3906bbce7b066b65280410ac4928f246c7565627bde3f63e5c608ccffb0d898",
+      "visit": "e9fd0ed54d9c0866feaae14d1c6ab4d44b50d161daa2562f3c02419e7c59019c"
+    },
+    "question": "Does the candidate still reduce full exchange time when the peer is a separately contained process? Does the reader refuse a partial or interrupted final frame on either channel?",
+    "release_authority": false,
+    "roster": {
+      "images": {
+        "console": "c86146188b78e484f32cc29e2331689659943b47689a85570342044f499938ac",
+        "launcher": "21bb438c0d4a6f1f164b9a646f6ee000340185e5871180aec06db8d3f07c0082",
+        "runtime": "5f7b89a612c9b8af1d6456cdfcd1dbe5ca630849e79aebced9bee9a6694952ec"
+      },
+      "refs": [
+        [
+          "sdk2-contained-roster-v1-a-verification-9000b26853be43fd9183c348095fe40d",
+          "521e2349980e5732dd0ceb7a1a7b23cfe92a72d59a8ab64d16cbd6a08cc5b338"
+        ],
+        [
+          "sdk2-receiver-dispatch-fixture-execute-v1-a-verification-c96fd5b30e8846b9978fef2605be1513",
+          "e4312002f174ef2be3169efe7a5c38bd697b026127401f9f5dbade5f57463bb3"
+        ],
+        [
+          "sdk2-contained-roster-read-v1-a-verification-4c294487ed714184a0f59c0f9116c65c",
+          "e975ea50e01d59bf8c2734062d8bb2138f36ee8d9a8ed24fe351baf4626f4d85"
+        ]
+      ],
+      "rule": "Two inert calls established two application roles with an exact four-member Python lineage and one console child of the outer launcher. Require the two interpreter and two launcher file digests, console image, parent chain, creation order, job membership and stable handles. Refuse unknown children, stale identities or changes between live scans. Keep the same visitor, intervention, schedule and thresholds."
+    },
+    "rule": "Require every exchange to finish with every byte independently verified. Report the total exchange clock from sender release through receipt of the terminal acknowledgment, CPU time on both sides, setup and cleanup separately, each paired ratio in floor parts per million and each host median. Continue to a native diagnostic design only if the candidate is faster on every pair with at least 15 percent lower summed elapsed time on every host and both interruption directions refuse partial handoffs. Keep the candidate cost and integrity decisions separate.",
+    "schema_version": "locolemotion_process_packet_trial_v4",
+    "seed": "Fixed signed pilot role index 0 and deterministic host and method order. Use new events solely for signaling. No sampling.",
+    "sequence": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "session_hash": "cd1b6e9d65d70443870be51d4635cd74edc8dfcafc6e23ba48d4214fa196b2b6",
+    "solver_steps": 0,
+    "source": "7ae5d23e7c578f2303e75da1e9c36d4bb49a667e",
+    "sources": [
+      {
+        "byte_length": 19814,
+        "path": "sdk/discovery/creature_feedback_session.py",
+        "sha256": "cd1b6e9d65d70443870be51d4635cd74edc8dfcafc6e23ba48d4214fa196b2b6"
+      },
+      {
+        "byte_length": 6720,
+        "path": "sdk/discovery/creature_compile_permit.py",
+        "sha256": "e1fd6c298d7de548dcaf964d0e68ea57e842ba4d59523ef5a1955ecdfd0dec40"
+      },
+      {
+        "byte_length": 250301,
+        "path": "sdk/discovery/creature_signed_feedback_result_v2.json",
+        "sha256": "b692423b05f26c21cf8140322d557b5f8cf3385b270d28d52206622dbbcb0594"
+      },
+      {
+        "byte_length": 22055,
+        "path": "sdk/discovery/creature_receiver_dispatch_result_v1.json",
+        "sha256": "e5206d56a551b81f14161d2257cae7d9e903030881c6f817848f4c7b196245aa"
+      },
+      {
+        "byte_length": 13189,
+        "path": "sdk/discovery/creature_feedback_cpu.py",
+        "sha256": "7076611593bfba44242b08d89c86f93ce3f5de40af44f7e2331fa4ecbfe27271"
+      },
+      {
+        "byte_length": 7363,
+        "path": "sdk/discovery/creature_command_packet.py",
+        "sha256": "e775dc1473c3e72ca57389fca4e53dbfa202f0a370ad784314c456166855567e"
+      },
+      {
+        "byte_length": 19332,
+        "path": "sdk/discovery/creature_command_observation.py",
+        "sha256": "962bd954cd1fc394c3213f5150364bc620b991aa985ba5501a0c85b7f374e332"
+      },
+      {
+        "byte_length": 9724,
+        "path": "sdk/discovery/test_creature_feedback_witness.py",
+        "sha256": "96fea028765bb5ca62001a4da6cbd7748eab96b53d816a8c8e6f9f2385837441"
+      },
+      {
+        "byte_length": 75902,
+        "path": "sdk/discovery/creature_feedback_result_v5.json",
+        "sha256": "48568f3d5f267a2d6134b2bddf6bb9d7baaf18ab1de1d3573c7269ad8656eed6"
+      },
+      {
+        "byte_length": 20992,
+        "path": "sdk/discovery/creature_caller_retirement_race_result_v1.json",
+        "sha256": "c324c55cfee46b99a36db0bcad09bda7b9682addf867c4c34803819104568af1"
+      },
+      {
+        "byte_length": 49674,
+        "path": "sdk/discovery/creature_feedback_handoff_full_result_v1.json",
+        "sha256": "626cd7d27aefc37d0f5112d8db072712d7637e496cfa2269173c9e7c87689075"
+      },
+      {
+        "byte_length": 440859,
+        "path": "sdk/discovery/creature_feedback_v5.json",
+        "sha256": "8ac80a86ba4c7b34857af88c6475d3138e95dcb5c194280680df03c1484ff879"
+      },
+      {
+        "byte_length": 12151,
+        "path": "sdk/discovery/run_contact_sequence_native_v2.py",
+        "sha256": "d7ea038ebf5031cfbe107b78d856f9ff8903dde73be2c074f23625c0e1cd0ad6"
+      },
+      {
+        "byte_length": 5013,
+        "path": "sdk/discovery/contained_stage_owner_v2.py",
+        "sha256": "3b5081db40a1f2187470eaa9893b153824e9dc41fc8a1189bb88ff815f773590"
+      },
+      {
+        "byte_length": 17795,
+        "path": "sdk/discovery/creature_batch.py",
+        "sha256": "be2e002b67960beeadffcfeb28e43511df8a619094dc7ab496a24c88d53c9fc5"
+      },
+      {
+        "byte_length": 7711,
+        "path": "sdk/discovery/creature_command_cpu.py",
+        "sha256": "269aab29d947e8b6bdcdff198dc0c51f0820ab4518fbd77d2ad27beb2f6481a1"
+      },
+      {
+        "byte_length": 12734,
+        "path": "sdk/discovery/creature_native_model.py",
+        "sha256": "c76c5196bc085e260939067f8b5c887a5167f47e3aefef1314f0222889bfc2c2"
+      },
+      {
+        "byte_length": 16199,
+        "path": "sdk/discovery/gpu_portable_search.py",
+        "sha256": "d2ee99bb18834bf589c1d5c363be342bdb1696211602e09566b10992ffef37f6"
+      },
+      {
+        "byte_length": 4925,
+        "path": "sdk/discovery/actuation_measurement.py",
+        "sha256": "1ea8c7704760a27c7c13471432f234c7ef58ee6a2b8783b71f294c17be65b4b0"
+      },
+      {
+        "byte_length": 10059,
+        "path": "sdk/discovery/run_residual_native.py",
+        "sha256": "dff4a72b0a7702d250f600dbd17419edf1c48673a5be6eba6ac66c523415c288"
+      },
+      {
+        "byte_length": 38808,
+        "path": "sdk/discovery/creature_receiver_compensation_result_v1.json",
+        "sha256": "8df3da648049c0516cb5cab82a4c90016c2feb6e3b8cd2a472ad9198f218212f"
+      },
+      {
+        "byte_length": 95868,
+        "path": "sdk/discovery/creature_receiver_ownership_result_v1.json",
+        "sha256": "c3aafe896a4be935791b49aa55f3da40f9abe664ff19cb37043f65ed492b9ccf"
+      },
+      {
+        "byte_length": 27423,
+        "path": "sdk/discovery/creature_interval_retry_result_v1.json",
+        "sha256": "ef34de8c8b325374ea32c27b14ff97fb4764ac434970bef01047ab7a1be0b0fe"
+      },
+      {
+        "byte_length": 27550,
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/numpy/__init__.py",
+        "sha256": "65d5e777b6d662ba19cb80800bef3eb999eda7aee51eea62c308feabf679dba4"
+      },
+      {
+        "byte_length": 3703296,
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/numpy/_core/_multiarray_umath.cp311-win_amd64.pyd",
+        "sha256": "4fb4c5d62a6bd766eea716350eaf5396580e33cf7dc159e305488d1b7d72dad2"
+      },
+      {
+        "byte_length": 8067,
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/__init__.py",
+        "sha256": "131342cd035fa2022b8ea46e1380aaa80641ee1d983d65c427a694517c3c6790"
+      },
+      {
+        "byte_length": 1129472,
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/_functions.cp311-win_amd64.pyd",
+        "sha256": "558529970ab8da0f96a85e80f7c396331ed80f04ed9592e77431202ab621d3a2"
+      },
+      {
+        "byte_length": 5107712,
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/_specs.cp311-win_amd64.pyd",
+        "sha256": "75eced76d82f0f76c958c8208630b10d4a8ce9245bc66cffdcaed0b2930cf971"
+      },
+      {
+        "byte_length": 5912576,
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/_structs.cp311-win_amd64.pyd",
+        "sha256": "bb5cf4133c28c887c587d53ac2a627251a22beab818a4e849784d221eee6da72"
+      },
+      {
+        "byte_length": 5256704,
+        "path": "sdk/adapters/mujoco/.venv/Lib/site-packages/mujoco/mujoco.dll",
+        "sha256": "5144ebd4c805290c8be5a25702ab83ebc137bea67cf4a767164b38fc8c69b2dc"
+      },
+      {
+        "byte_length": 27071,
+        "path": "sdk/discovery/creature_receiver_exit_result_v1.json",
+        "sha256": "fe8dd410af51e6026829ed27681685c4564784ec3590fbaf1eefe71a1cfe3bdf"
+      },
+      {
+        "byte_length": 25868,
+        "path": "sdk/explorer/showcase_owner.py",
+        "sha256": "c1a9e16571f17039c0617248b0fa94b665a15f72bfd009e699e9b733aed08e2d"
+      },
+      {
+        "byte_length": 3394,
+        "path": "sdk/conformance/r10v_windows_job.py",
+        "sha256": "f49015c867d860915c471f79d4d90fed0560d1d31283d0c9ace56d0f8a35ebef"
+      },
+      {
+        "byte_length": 590317,
+        "path": "sdk/discovery/creature_comparison_component_v24.json",
+        "sha256": "376d48aec9327219984b7c2720cca9b69d6382f3132fd4da4a111edee9204c61"
+      }
+    ],
+    "split": "The first fixed-27 start of the short signed pilot on reduced body 2, sign 0, on each of four hosts. Play all 146 requests and 145 replies in order. Use the same bytes in every condition. Do not pool across hosts. Four prospective order-balanced repetitions per host. No timing-based exclusion.",
+    "step": "refine",
+    "stop": "Withhold timing on failed fixtures. Stop the whole comparison on cancellation, altered bytes, a missed deadline, writer or source change, uncontained start or a bad exit. Retain partial work and all unstarted pairs. No automatic integration, qualification, training, live replacement, real-time promise or storage durability claim.",
+    "training_data_authority": false,
+    "visitor_sha256": "e9fd0ed54d9c0866feaae14d1c6ab4d44b50d161daa2562f3c02419e7c59019c",
+    "why": "On the recorded pilot bytes, the same two-channel design with notifications was faster in all sixteen thread pairs. Move that comparison across a process boundary. The two mechanisms travel together. Do not attribute any advantage to either alone.",
+    "world_build_count": 0
+  },
+  "design_sha256": "7c5855b142e2bdd61865f56e5601238b62d99afcfd150ac9ce88e39c30772396",
+  "retained": [
+    {
+      "archive_relative_path": "sdk2-process-exchange-fixture-execute-v4-e-verification-71abf0aa7e6343679bb2befc1849052f",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "69d01569f23e397c1667fa64805ebd221cc63140cad18fa611c209d100d39ec4",
+        "byte_length": 3124
+      },
+      "input_count": 13,
+      "file_inventory": {
+        "byte_length": 4736,
+        "path": "files.json",
+        "sha256": "3499251586891aee9a5f62c981684a6c6b0ffe9c7a2154aaf6d04509a0fca2ef"
+      },
+      "retained_files": 35,
+      "retained_bytes": 95768,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 8.486569600005168,
+      "source_commit": "7ae5d23e7c578f2303e75da1e9c36d4bb49a667e",
+      "invocation": {
+        "byte_length": 51621,
+        "path": "invocation.json",
+        "sha256": "df754e6735cab533b96fc50f1e31d1d966e4156ffcb90a526c15e04b6b6c0b5a"
+      },
+      "stdout": {
+        "byte_length": 824,
+        "path": "stdout.log",
+        "sha256": "f2d6d88f46a5307b2e500b1af6ff5b28b5633d6f87fd77e6774f15bbb1c7b443"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "archive_relative_path": "sdk2-process-exchange-fixture-verify-v4-e-verification-763fde10a427462280489bd1239644eb",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "15a2aec4d4ccf84d0e26178883e655a76458edffb7bd945274d2151b6199dc56",
+        "byte_length": 3286
+      },
+      "input_count": 14,
+      "file_inventory": {
+        "byte_length": 3,
+        "path": "files.json",
+        "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      },
+      "retained_files": 5,
+      "retained_bytes": 44103,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 1.6918822999869008,
+      "source_commit": "7ae5d23e7c578f2303e75da1e9c36d4bb49a667e",
+      "invocation": {
+        "byte_length": 40297,
+        "path": "invocation.json",
+        "sha256": "812ea985cf6e5a4a0f18782869d3ff50c693edd1bdc8d7cf02c86d480d652da1"
+      },
+      "stdout": {
+        "byte_length": 517,
+        "path": "stdout.log",
+        "sha256": "12df60c50bbf6686e8acce4ca4a8cf90270cdd31bfaa3bc376c30cff0b2b107d"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "archive_relative_path": "sdk2-process-exchange-measure-execute-v4-e-verification-2ee4809629b7455593ba1323ca2944a2",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "2dc5fefa52e45c1a399d88180fc33f00cc0d3a9b6c538fdee5c8ba482e70ae7b",
+        "byte_length": 3291
+      },
+      "input_count": 14,
+      "file_inventory": {
+        "byte_length": 836851,
+        "path": "files.json",
+        "sha256": "7c64a396674bdfdb677b78eeb3ad236844f4c5f5e11279e25f8f6f5444bbac08"
+      },
+      "retained_files": 5028,
+      "retained_bytes": 79595448,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 65.74529709998751,
+      "source_commit": "7ae5d23e7c578f2303e75da1e9c36d4bb49a667e",
+      "invocation": {
+        "byte_length": 52175,
+        "path": "invocation.json",
+        "sha256": "0b28b828a7157958bdcbcbc1fc92f27e5116a387f94f93789a10b6e0de317829"
+      },
+      "stdout": {
+        "byte_length": 24103,
+        "path": "stdout.log",
+        "sha256": "bd72fc3622f87358859f072477a7d7b67adf2b6a309c43a2642bcd0fdcd72f20"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "archive_relative_path": "sdk2-process-exchange-measure-verify-v4-e-verification-ad16b4bd5d3444c08a88bed5c24f8843",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "48ca9495c42626719df20c466f9b2b23f59e021e0a545558c6456a73534452fd",
+        "byte_length": 3450
+      },
+      "input_count": 15,
+      "file_inventory": {
+        "byte_length": 3,
+        "path": "files.json",
+        "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      },
+      "retained_files": 5,
+      "retained_bytes": 60736,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 7.160616600012872,
+      "source_commit": "7ae5d23e7c578f2303e75da1e9c36d4bb49a667e",
+      "invocation": {
+        "byte_length": 40851,
+        "path": "invocation.json",
+        "sha256": "941a3f342fb04014e8f30e7d11ae95b2b02ed2d111ab11feb6684a4216dcdc0e"
+      },
+      "stdout": {
+        "byte_length": 16432,
+        "path": "stdout.log",
+        "sha256": "a684d0bbed56c92d52a3b5d3bbd0479e37a0c22d9f99f6c9741a3daa7725de84"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "summary": {
+    "positive": 9,
+    "negative": 36,
+    "reader_refusals": 10,
+    "agreement": true,
+    "decision": {
+      "per_host": {
+        "mujoco": {
+          "reference_ns": 9318044000,
+          "process_ns": 667675100,
+          "wins": 4,
+          "same": 0,
+          "ppm": [
+            71449,
+            43699,
+            47039,
+            122891
+          ],
+          "median_ppm": 59244,
+          "advance": true
+        },
+        "rapier_parry": {
+          "reference_ns": 9090800600,
+          "process_ns": 704905700,
+          "wins": 4,
+          "same": 0,
+          "ppm": [
+            69279,
+            46971,
+            59359,
+            134075
+          ],
+          "median_ppm": 64319,
+          "advance": true
+        },
+        "godot_jolt": {
+          "reference_ns": 7825666000,
+          "process_ns": 654283100,
+          "wins": 4,
+          "same": 0,
+          "ppm": [
+            78990,
+            85487,
+            88331,
+            81868
+          ],
+          "median_ppm": 83677,
+          "advance": true
+        },
+        "godot_jolt_metered": {
+          "reference_ns": 8111713700,
+          "process_ns": 502440500,
+          "wins": 4,
+          "same": 0,
+          "ppm": [
+            54103,
+            53153,
+            50658,
+            88572
+          ],
+          "median_ppm": 53628,
+          "advance": true
+        }
+      },
+      "eligible": true,
+      "live": false
+    },
+    "access_tests": [
+      5,
+      16
+    ],
+    "retry_records": 127,
+    "denied_opens": 163,
+    "process_cpu_ns": {
+      "files_poll": [
+        6093750000,
+        3718750000
+      ],
+      "append_notify": [
+        1421875000,
+        718750000
+      ]
+    },
+    "pairs": 16,
+    "payloads": 9312
+  },
+  "earlier_attempts": [
+    {
+      "archive_relative_path": "sdk2-process-exchange-fixture-execute-v1-b-verification-997a5461120141edbffc5854e2c3678c",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "70d5c5124c1a87a581bf2b6c090172c7c42f27261ee6082b743971dc95779d34",
+        "byte_length": 2143
+      },
+      "input_count": 7,
+      "file_inventory": {
+        "byte_length": 631,
+        "path": "files.json",
+        "sha256": "7c972e03bea88bb8de6c36b0ca3e6d5d049f7fd87537fb4b991e6bcf1f91a3f7"
+      },
+      "retained_files": 9,
+      "retained_bytes": 46368,
+      "ok": false,
+      "exit_code": 1,
+      "wall_s": 1.8940832000225782,
+      "source_commit": "7ae5d23e7c578f2303e75da1e9c36d4bb49a667e",
+      "invocation": {
+        "byte_length": 43388,
+        "path": "invocation.json",
+        "sha256": "2796e6a44607e3adee0888c172898ac1baef2cd1a3a7cd4d3ef221132f7f883f"
+      },
+      "stdout": {
+        "byte_length": 0,
+        "path": "stdout.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "byte_length": 199,
+        "path": "stderr.log",
+        "sha256": "18cfcbd9a3ba3c0559f2f6e152abeaa37a5c8d118d03d9eb065c63c9b571ee76"
+      }
+    },
+    {
+      "archive_relative_path": "sdk2-process-exchange-fixture-execute-v2-c-verification-eb14831d3fe34e58b47ba000b33f9ac8",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "126603918132f05a51c17d8e243d3ba447d09941c5e68b1c7eaeb8fc82103861",
+        "byte_length": 2307
+      },
+      "input_count": 8,
+      "file_inventory": {
+        "byte_length": 4736,
+        "path": "files.json",
+        "sha256": "df537c738dfe89e1bed17a55e0d8e96c7bed8e88c59d7511bb099cdbee8c74b5"
+      },
+      "retained_files": 35,
+      "retained_bytes": 84884,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 3.4482079000154044,
+      "source_commit": "7ae5d23e7c578f2303e75da1e9c36d4bb49a667e",
+      "invocation": {
+        "byte_length": 44250,
+        "path": "invocation.json",
+        "sha256": "aff948ddc00047c168c649d91e9cb2a2e278338ceed560ec4e0c6da831651727"
+      },
+      "stdout": {
+        "byte_length": 800,
+        "path": "stdout.log",
+        "sha256": "f219f3ccd87d641a8e509f31a9556bf48465a5b8e6fd6f86ff8384d0a492c7ed"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "archive_relative_path": "sdk2-process-exchange-fixture-verify-v2-c-verification-14ef5f6638b34c6e9e5d444f845fe986",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "3029084054899e32b20c5980e1dfb4a3707b51ec43eec7d249edf6d23486e3b4",
+        "byte_length": 2467
+      },
+      "input_count": 9,
+      "file_inventory": {
+        "byte_length": 3,
+        "path": "files.json",
+        "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      },
+      "retained_files": 5,
+      "retained_bytes": 36474,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 1.570279000006849,
+      "source_commit": "7ae5d23e7c578f2303e75da1e9c36d4bb49a667e",
+      "invocation": {
+        "byte_length": 33509,
+        "path": "invocation.json",
+        "sha256": "168170ace10975478dbfcfe1231066a3162424088d1df1ad74abeda0d768cf58"
+      },
+      "stdout": {
+        "byte_length": 495,
+        "path": "stdout.log",
+        "sha256": "a57b5330246a6b61b59a4642e6bb2c4638ff91d993513e044fc1de59d2600202"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "archive_relative_path": "sdk2-process-exchange-measure-execute-v2-c-verification-1ddb91094067449da0b3342acc8e2d35",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "daa49866cd18164b70106abc4f51dfbe0a4a785b3493df933b4ecdc04770642d",
+        "byte_length": 2472
+      },
+      "input_count": 9,
+      "file_inventory": {
+        "byte_length": 838918,
+        "path": "files.json",
+        "sha256": "70ee2490e2283334e09718f943af7b5f07e693b035a5addda2d6006c954c3333"
+      },
+      "retained_files": 5040,
+      "retained_bytes": 79537942,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 67.29504910000833,
+      "source_commit": "7ae5d23e7c578f2303e75da1e9c36d4bb49a667e",
+      "invocation": {
+        "byte_length": 44804,
+        "path": "invocation.json",
+        "sha256": "2ef239c07d3bfedc329c1fede44830f2bf6434962c068b21f867e3ba18c612aa"
+      },
+      "stdout": {
+        "byte_length": 8977,
+        "path": "stdout.log",
+        "sha256": "62e1c789e7082bd1c4b1da709a699b15a228aa0c7b084f80497734d2b45e64e5"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "archive_relative_path": "sdk2-process-exchange-measure-verify-v2-c-verification-40a9fb02e0934f43aa0a52c73d9d0bbf",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "72e90ba5e17002e31f67eb7dd73d88d813b1dd236434a9a29292a58d3874850c",
+        "byte_length": 2632
+      },
+      "input_count": 10,
+      "file_inventory": {
+        "byte_length": 3,
+        "path": "files.json",
+        "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      },
+      "retained_files": 5,
+      "retained_bytes": 36834,
+      "ok": false,
+      "exit_code": 1,
+      "wall_s": 3.2998817000188865,
+      "source_commit": "7ae5d23e7c578f2303e75da1e9c36d4bb49a667e",
+      "invocation": {
+        "byte_length": 34063,
+        "path": "invocation.json",
+        "sha256": "07bedc81f506d2db4a45a677806ae0bfea8ac647a2601f942b6893f32cf892e1"
+      },
+      "stdout": {
+        "byte_length": 0,
+        "path": "stdout.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "byte_length": 136,
+        "path": "stderr.log",
+        "sha256": "d87483a62f9edb5038daf87fa809cd15fa7d1fea5e2d7cbf6564a1e7d2808416"
+      }
+    },
+    {
+      "archive_relative_path": "sdk2-process-exchange-fixture-execute-v3-d-verification-cc294fd28baa498e8ad210fba8dd55ef",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "e530343b81ddfac1a93a29562db083399a223d267d5e8dceeaadec296fa129c6",
+        "byte_length": 2961
+      },
+      "input_count": 12,
+      "file_inventory": {
+        "byte_length": 4736,
+        "path": "files.json",
+        "sha256": "ed70c5672e1661c016094b2b2c72c43e5eb7c2b46393eabff7099e1fe5b6af00"
+      },
+      "retained_files": 35,
+      "retained_bytes": 91917,
+      "ok": false,
+      "exit_code": 1,
+      "wall_s": 3.6623371000168845,
+      "source_commit": "7ae5d23e7c578f2303e75da1e9c36d4bb49a667e",
+      "invocation": {
+        "byte_length": 50132,
+        "path": "invocation.json",
+        "sha256": "79f9ee75a9c80003332265db59483b0f252dc59d97f5b6515b82aa9f925c9563"
+      },
+      "stdout": {
+        "byte_length": 0,
+        "path": "stdout.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "byte_length": 93,
+        "path": "stderr.log",
+        "sha256": "ac09755ab36fc4382b6cdf7527b7d1560e21d4f138fe87c112c8f493dc18227b"
+      }
+    }
+  ],
+  "earlier_dispositions": [
+    {
+      "version": 1,
+      "stage": "fixture",
+      "program": "execute",
+      "archive_relative_path": "sdk2-process-exchange-fixture-execute-v1-b-verification-997a5461120141edbffc5854e2c3678c",
+      "plan_sha256": "098ca5e4898cbf731ad3f09ac48673d234808e73483321e9240182de19b064c3",
+      "ok": false
+    },
+    {
+      "version": 2,
+      "stage": "fixture",
+      "program": "execute",
+      "archive_relative_path": "sdk2-process-exchange-fixture-execute-v2-c-verification-eb14831d3fe34e58b47ba000b33f9ac8",
+      "plan_sha256": "6e1e8791792e0e732bb276e8d7fe311f03fe9c685173c67e738400662fb6b7e9",
+      "ok": true
+    },
+    {
+      "version": 2,
+      "stage": "fixture",
+      "program": "verify",
+      "archive_relative_path": "sdk2-process-exchange-fixture-verify-v2-c-verification-14ef5f6638b34c6e9e5d444f845fe986",
+      "plan_sha256": "6e1e8791792e0e732bb276e8d7fe311f03fe9c685173c67e738400662fb6b7e9",
+      "ok": true
+    },
+    {
+      "version": 2,
+      "stage": "measure",
+      "program": "execute",
+      "archive_relative_path": "sdk2-process-exchange-measure-execute-v2-c-verification-1ddb91094067449da0b3342acc8e2d35",
+      "plan_sha256": "6e1e8791792e0e732bb276e8d7fe311f03fe9c685173c67e738400662fb6b7e9",
+      "ok": true
+    },
+    {
+      "version": 2,
+      "stage": "measure",
+      "program": "verify",
+      "archive_relative_path": "sdk2-process-exchange-measure-verify-v2-c-verification-40a9fb02e0934f43aa0a52c73d9d0bbf",
+      "plan_sha256": "6e1e8791792e0e732bb276e8d7fe311f03fe9c685173c67e738400662fb6b7e9",
+      "ok": false
+    },
+    {
+      "version": 3,
+      "stage": "fixture",
+      "program": "execute",
+      "archive_relative_path": "sdk2-process-exchange-fixture-execute-v3-d-verification-cc294fd28baa498e8ad210fba8dd55ef",
+      "plan_sha256": "f02ba1255d061c52fec4b4b4d290897aca9b8573b818fa450c92bb452389bde2",
+      "ok": false
+    }
+  ],
+  "technical_stops": {
+    "first": "channel_function_shadowed",
+    "second": "extra_retry_records_rejected",
+    "third": "wait_shorter_than_minimum",
+    "measured_exchanges_unaccepted": 32,
+    "retry_records": 139,
+    "denied_opens": 173,
+    "interruption_waits_ns": [
+      142915200,
+      154659800,
+      154869000,
+      154938500,
+      155406800,
+      155489800
+    ]
+  }
+}

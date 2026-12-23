@@ -1,0 +1,381 @@
+{
+  "date": "2026-12-23",
+  "source_commit": "7ae5d23e7c578f2303e75da1e9c36d4bb49a667e",
+  "component": {
+    "path": "sdk/discovery/creature_comparison_component_v24.json",
+    "sha256": "376d48aec9327219984b7c2720cca9b69d6382f3132fd4da4a111edee9204c61"
+  },
+  "retained_in": "SporeSpore_Evidence",
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "all_attempts_retained": true,
+  "confirmed_gain": false,
+  "training_data_authority": false,
+  "model_trained": false,
+  "equivalence_authority": false,
+  "physical_acceptance_authority": false,
+  "challenge_execution_authority": false,
+  "automatic_adoption": false,
+  "qualification_authority": false,
+  "release_authority": false,
+  "schema_version": "locolemotion_creature_lever_rotation_result_v1",
+  "step": "swing",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "mujoco_cpu",
+    "authority_mode": "archive_only",
+    "question_class": "development"
+  },
+  "question": "During the first lost degree, does the measured torso rotation mainly follow whole-body angular momentum or redistribution by moving limbs? Does the same mechanism dominate the first 120 solves and the next 480?",
+  "status": "mixed_first_loss",
+  "interpretation": "The whole-body term dominated the first 120 solves in all sixteen coupled placements. During the first lost degree the opposite end dominated six of eight coupled front starts and four of eight coupled rear starts. No end met the required unanimity. The decomposition describes motion, without identifying a causal actuator.",
+  "next_gate": "Keep both alternatives open. Before changing preparation again, compare the timing of stance loss and the limb reversal against the original single-end reference.",
+  "earlier_declarations": [],
+  "independent_reader": 3,
+  "design": {
+    "ledger_scope": {
+      "subsystem": "discovery",
+      "engine_scope": "mujoco_cpu",
+      "authority_mode": "archive_only",
+      "question_class": "development"
+    },
+    "step": "swing",
+    "why": "Greater reach lost upward support early. Net external turning impulse then increased against the single-end control while the torso still lost a degree. Joint work also reversed. Neither observation identifies the source of torso rotation. The strongest turn margin of 0.465 degrees was far short of five.",
+    "question": "During the first lost degree, does the measured torso rotation mainly follow whole-body angular momentum or redistribution by moving limbs? Does the same mechanism dominate the first 120 solves and the next 480?",
+    "alternatives": [
+      "Change contact timing or the direction of the planted stroke to change angular momentum.",
+      "Counter-rotate the free limbs or slow the loaded pair to change relative motion within the body."
+    ],
+    "comparison": "Decompose measured elevation increments into a velocity with all joints locked at the current shape and the same total rigid-body angular momentum, plus front and rear relative contributions. There is no counterfactual simulation. Use the original trajectories, their six placements and two signs. Grade the coupled front and rear separately, with the corresponding single-end placement as control.",
+    "split": "Reconstruct solves 1 to 600 for all 48 development main starts on 0, 1, 3, 6. No use of pilot mechanics, other bodies, training or sealed cases. For the four directed preparations use the existing elevation sign. Keep the others in positive forward-axis elevation. Preserve the prior full-history peak and first one-degree loss. If outside 600 solves record outside rather than moving endpoints.",
+    "evaluator": "At the pose before a solve, use the completed velocities which integrate to the stored position at 600 Hz. With rigid links about the system center, split torso angular velocity as inverse locked inertia times total angular momentum, minus inverse locked inertia times momentum due to each end's joint rates alone. Exclude actuator, armature and gear energy. Use each part's projection onto forward elevation over the recorded rotation increment. Integrate the rotated forward axis analytically or by quadrature and use the arcsine divided difference on the net change in height component. Check the complete joint, quaternion, forward and center histories. Check both signed windows and the prior first lost degree by independent implementations.",
+    "unit": "Degrees of torso forward elevation integrated along the recorded path. A kinematic identity for the sampled velocities. Do not label this a torque attribution, work transfer or causal improvement.",
+    "controls": "Pure rigid rotation, one moving pair, counter-moving joints, zero motion, both pitch signs, translation invariance and symmetric cancellation. Reject malformed counts, masses, nonunit frames, singular or nonfinite data, unbound joint axes and any difference from the archived increments, prior extrema or total change beyond tolerance.",
+    "rule": "For each interval classify the largest negative contribution at a loss, largest positive at a gain. Require that it exceed the other two in that direction by more than 1e-7 degrees. Report ties and intervals with absolute change at most 1e-7 separately. Require all eight first losses from the same coupled end to agree before nominating an intervention. Whole-body dominance motivates contact timing. A limb term motivates altering its motion. Otherwise preserve the split or unavailable attribution. Do not replace the five-degree or standing decision.",
+    "tolerance": "All vector cross-checks within 1e-8 absolute SI, time within 1e-10 s, summed degrees within 1e-7. Refuse a divided difference if the forward vertical component reaches 0.999999 in magnitude. Preserve unrounded component totals in each measurement receipt.",
+    "budget": "28,800 completed increments twice, once by direct link recursion and once by geometric Jacobians. Histories through solve 2400 only for prior extrema and denominators. One declaration, controls and two reads at up to 900 s each. No dynamics or new observations.",
+    "stop": "Block interpretation on invalid evidence, missed controls or reconstruction differences. Keep every technical refusal. Distinguish closed path geometry from unaided recovery.",
+    "parents": [
+      [
+        "sdk2-drive-leverage-route-v1",
+        "33f46f16d7a652d48414f016af21dce73240e0cb3f8ed73e35532fe0a4c836ae"
+      ],
+      [
+        "sdk2-drive-leverage-route-v1-verification-da925dbf581049e6b2afaac69eb16c97",
+        "bc8d1644a16b536ee326d3027234e52957235c54aa128809e6e645dfc48dca6c"
+      ],
+      [
+        "sdk2-drive-leverage-v1",
+        "03b52dc8ca87e243b4c2968de7d229121f78eaa0eb87b815588dddcd2dc677c7"
+      ],
+      [
+        "sdk2-drive-leverage-v1-verification-766982ca7cdf4edfa8e796acbd02e6a1",
+        "e94363f13b57dd09eb42927daba4adab11079a8b12b578645a7aa8c915254fd0"
+      ],
+      [
+        "sdk2-lever-moments-read-v1-verification-e001e80916df493cbcd45716819b018f",
+        "94ccc227f99561a3bfd94f0aba4ca77a95cddba2e8359cd7b5ea99bc24397760"
+      ],
+      [
+        "sdk2-lever-moments-verify-v1-verification-4e5d9167ae2548fd8e465f384d8c29c0",
+        "d78d52c473be10b0625e608cbfdec0b8a0915ec52d36a5f1d0e0b3aef0072148"
+      ]
+    ],
+    "schema_version": "locolemotion_lever_angular_transfer_v1",
+    "component": "376d48aec9327219984b7c2720cca9b69d6382f3132fd4da4a111edee9204c61",
+    "source": "7ae5d23e7c578f2303e75da1e9c36d4bb49a667e",
+    "world_build_count": 0,
+    "solver_steps": 0,
+    "physical_acceptance_authority": false,
+    "training_data_authority": false,
+    "model_trained": false,
+    "challenge_execution_authority": false,
+    "automatic_adoption": false,
+    "release_authority": false,
+    "equivalence_authority": false,
+    "programs": {
+      "controls": "c0a03b51831ed6ec55dbcdceb3151d7f01cd4c95e68d5277e0de86bab03b6587",
+      "read": "4ff6e8ee4ff4de399b0558a06328aa66f8e907e74acda0edd7530477d5cf50ae",
+      "verify": "b6b7e7352c24889e14d29f18b9c0c1eafd81dd18700fa4e74bc0f6465a488426"
+    },
+    "modules_bytes": [
+      {
+        "path": "sdk/discovery/check_creature_leverage_pitch.py",
+        "sha256": "f77d8421a25b1eea7d393be4d7fddfc54aaba6158c69f1ebc3fbd060dfc08a9c",
+        "byte_length": 388
+      },
+      {
+        "path": "sdk/discovery/creature_point_native.py",
+        "sha256": "a74e2edca3dfeafdaef1037a05d80d8cd2386273c2bdb835838ea7c3bf70d7f4",
+        "byte_length": 11295
+      },
+      {
+        "path": "sdk/discovery/creature_native_model.py",
+        "sha256": "c76c5196bc085e260939067f8b5c887a5167f47e3aefef1314f0222889bfc2c2",
+        "byte_length": 12734
+      },
+      {
+        "path": "sdk/discovery/creature_righting_sequence.py",
+        "sha256": "34866a12e3333f230f48a21d945942544360fa67cdd2fa661053384db76f4bc0",
+        "byte_length": 12311
+      },
+      {
+        "path": "sdk/discovery/actuation_recovery_mechanics.py",
+        "sha256": "1da330ed9e39fd249f8ee21fc9316e82b14fe7259d6c124099a76e6ece1b976e",
+        "byte_length": 10269
+      },
+      {
+        "path": "sdk/discovery/creature_braced_readback.py",
+        "sha256": "ce379440c6510244dcd04edf47cd943885339dbaa8f3056d4d0ecedeab924a87",
+        "byte_length": 14312
+      }
+    ],
+    "sources": [
+      {
+        "path": "sdk/discovery/creature_leverage_pitch_design_v1.json",
+        "sha256": "95aa9f8f714d7988e0bbd392144a075ef827166d43b63a7042ec67a8c4d51c8f",
+        "byte_length": 10469
+      },
+      {
+        "path": "sdk/discovery/creature_leverage_pitch_v1.json",
+        "sha256": "b31aee661cdb15a613457537c458259d1a1235b15bfa12d7c56a51eb5eca9da3",
+        "byte_length": 474206
+      }
+    ]
+  },
+  "retained": [
+    {
+      "archive_relative_path": "sdk2-lever-angular-transfer-v1-declaration-verification-efdb0293ec474b5a8655a329d2ff94b5",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "8e4d2bde26c3ed65b5c47238fedc29c233b2e2d47ab073175a8bfb334df4581d",
+        "byte_length": 1775
+      },
+      "input_count": 6,
+      "retained_files": 4,
+      "retained_bytes": 17836,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 0.44487979999394156,
+      "source_commit": "7ae5d23e7c578f2303e75da1e9c36d4bb49a667e",
+      "invocation": {
+        "byte_length": 8903,
+        "path": "invocation.json",
+        "sha256": "c3e7f280c978030c09f723a0a83269e1f229ce41019dce71b4a379e14e4dd2fd"
+      },
+      "stdout": {
+        "byte_length": 7158,
+        "path": "stdout.log",
+        "sha256": "0aef0c6c89480524391d606d30593791ce282871198531adcee975f4aff28eda"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "archive_relative_path": "sdk2-lever-angular-transfer-controls-v1-verification-b2d132a747a1475cacdd3c688f4e3636",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "ef3ad509b092244eb7bb449a19be5c9e9c28f819138ae63c7778a7140d642ab1",
+        "byte_length": 1939
+      },
+      "input_count": 7,
+      "retained_files": 4,
+      "retained_bytes": 27194,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 0.7489027999981772,
+      "source_commit": "7ae5d23e7c578f2303e75da1e9c36d4bb49a667e",
+      "invocation": {
+        "byte_length": 24002,
+        "path": "invocation.json",
+        "sha256": "56e30b431f52daf23bb8d500283812bfdfee8258923f9905b8c102b7ca10adfa"
+      },
+      "stdout": {
+        "byte_length": 1253,
+        "path": "stdout.log",
+        "sha256": "47653799f8bbf6f98efa38419d24f4952773e68e7fa8e14f114afdc3ec8875c1"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "archive_relative_path": "sdk2-lever-angular-transfer-read-v1-verification-60990b9c347e4e399abb4acaaf38d289",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "a776d72c8ae95a57e5780125d5938674942b36eca97149a6bda5e344148a6bdb",
+        "byte_length": 2101
+      },
+      "input_count": 8,
+      "retained_files": 4,
+      "retained_bytes": 50071,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 18.714564599998994,
+      "source_commit": "7ae5d23e7c578f2303e75da1e9c36d4bb49a667e",
+      "invocation": {
+        "byte_length": 18048,
+        "path": "invocation.json",
+        "sha256": "c6c80c92498bd7b6946b856915309ced4daa8d659c4815287fdde23bcad2a05c"
+      },
+      "stdout": {
+        "byte_length": 29922,
+        "path": "stdout.log",
+        "sha256": "cb1638057a21d3e92550601a955f771541e0730a0c2ebf93b2d419c7a4b9bb1e"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "archive_relative_path": "sdk2-lever-angular-transfer-verify-v1-verification-045f68d6e70a4e7791a8d7ffb19c1788",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "0ef3e11b42af3614ed4b227be9905d68c06fb015f8f41ab0bd1d679d5ef793b9",
+        "byte_length": 2258
+      },
+      "input_count": 9,
+      "retained_files": 4,
+      "retained_bytes": 51269,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 16.279388900002232,
+      "source_commit": "7ae5d23e7c578f2303e75da1e9c36d4bb49a667e",
+      "invocation": {
+        "byte_length": 18881,
+        "path": "invocation.json",
+        "sha256": "d6feb1ecb63efef32aca516b02658284903db69d59ac96638fc0528739c1457a"
+      },
+      "stdout": {
+        "byte_length": 30130,
+        "path": "stdout.log",
+        "sha256": "ea431579934f25ffb90eb9e2c36d1cec20251ae202ca279e18f97512dd252814"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "summary": {
+    "controls": {
+      "automatic_adoption": false,
+      "negative": 44,
+      "parents": [
+        [
+          "sdk2-drive-leverage-route-v1",
+          "33f46f16d7a652d48414f016af21dce73240e0cb3f8ed73e35532fe0a4c836ae"
+        ],
+        [
+          "sdk2-drive-leverage-route-v1-verification-da925dbf581049e6b2afaac69eb16c97",
+          "bc8d1644a16b536ee326d3027234e52957235c54aa128809e6e645dfc48dca6c"
+        ],
+        [
+          "sdk2-drive-leverage-v1",
+          "03b52dc8ca87e243b4c2968de7d229121f78eaa0eb87b815588dddcd2dc677c7"
+        ],
+        [
+          "sdk2-drive-leverage-v1-verification-766982ca7cdf4edfa8e796acbd02e6a1",
+          "e94363f13b57dd09eb42927daba4adab11079a8b12b578645a7aa8c915254fd0"
+        ],
+        [
+          "sdk2-lever-moments-read-v1-verification-e001e80916df493cbcd45716819b018f",
+          "94ccc227f99561a3bfd94f0aba4ca77a95cddba2e8359cd7b5ea99bc24397760"
+        ],
+        [
+          "sdk2-lever-moments-verify-v1-verification-4e5d9167ae2548fd8e465f384d8c29c0",
+          "d78d52c473be10b0625e608cbfdec0b8a0915ec52d36a5f1d0e0b3aef0072148"
+        ]
+      ],
+      "physical_acceptance_authority": false,
+      "positive": 68,
+      "proposal": [
+        "sdk2-lever-angular-transfer-v1-declaration-verification-efdb0293ec474b5a8655a329d2ff94b5",
+        "8e4d2bde26c3ed65b5c47238fedc29c233b2e2d47ab073175a8bfb334df4581d"
+      ],
+      "release_authority": false,
+      "solver_steps": 0,
+      "source_commit": "7ae5d23e7c578f2303e75da1e9c36d4bb49a667e",
+      "training_data_authority": false,
+      "valid": true,
+      "world_build_count": 0
+    },
+    "agreement": true,
+    "result": {
+      "causal_claim": false,
+      "cells": 48,
+      "counts": {
+        "both_drop": {
+          "outside": 8
+        },
+        "both_early": {
+          "rear": 8
+        },
+        "both_late": {
+          "front": 6,
+          "rear": 2
+        },
+        "coupled_front_drop": {
+          "rear": 6,
+          "whole": 2
+        },
+        "coupled_front_early": {
+          "whole": 8
+        },
+        "coupled_front_late": {
+          "rear": 4,
+          "whole": 4
+        },
+        "coupled_rear_drop": {
+          "front": 4,
+          "rear": 2,
+          "whole": 2
+        },
+        "coupled_rear_early": {
+          "whole": 8
+        },
+        "coupled_rear_late": {
+          "front": 4,
+          "whole": 4
+        },
+        "front_drop": {
+          "rear": 8
+        },
+        "front_early": {
+          "whole": 8
+        },
+        "front_late": {
+          "rear": 8
+        },
+        "neutral_drop": {
+          "outside": 8
+        },
+        "neutral_early": {
+          "front": 8
+        },
+        "neutral_late": {
+          "front": 8
+        },
+        "rear_drop": {
+          "front": 8
+        },
+        "rear_early": {
+          "whole": 8
+        },
+        "rear_late": {
+          "front": 8
+        }
+      },
+      "solves": 28800,
+      "unanimous": {}
+    }
+  }
+}

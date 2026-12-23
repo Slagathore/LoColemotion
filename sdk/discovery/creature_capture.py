@@ -39,7 +39,9 @@ def options(c):
         dual = (c.get("study") == "support_sweep_v3" and mode == "full"
                 and c.get("mode") == "route_ghost" and c.get("campaign_id") == "creature_support_sweep_route_v3")
         dual |= (c.get("study") == "stride_sweep_v1" and mode == "full"
-                 and c.get("mode") == "route_ghost" and c.get("campaign_id") == "creature_stride_sweep_route_v1")
+                 and c.get("mode") == "route_ghost" and (
+                     c.get("campaign_id") == "creature_stride_sweep_route_v1" or
+                     (c.get("campaign_id") == "creature_stride_sweep_route_v2" and "stride_segment" in c)))
         require(policy == POLICY and c.get("mode") in ("route_ghost", "development_discovery")
                 and "confirmation_spec" not in c and (dual or not c.get("readback", {}).get("reference_check", False)),
                 "Compact discovery scope or policy")
@@ -293,8 +295,8 @@ def canary_receipt(path, c, source_commit, bindings, evidence_root):
             import creature_support_sweep as sweep
             sweep.check_projection(c, full, declared)
         elif c.get("study") == "stride_sweep_v1":
-            import creature_stride_sweep as stride
-            stride.check_projection(c, full, declared)
+            from creature_comparison import lane
+            lane(c).check_projection(c, full, declared)
         else:
             invariants=("core_sha256","baseline_core_sha256","runtime","device","timestep_s",
                 "internal_steps_per_outer","njmax","njmax_nnz","nvmax","naconmax_per_world",

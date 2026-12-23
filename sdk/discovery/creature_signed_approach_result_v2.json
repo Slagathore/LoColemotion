@@ -1,0 +1,389 @@
+{
+  "date": "2026-12-23",
+  "source_commit": "7ae5d23e7c578f2303e75da1e9c36d4bb49a667e",
+  "component": {
+    "path": "sdk/discovery/creature_comparison_component_v24.json",
+    "sha256": "376d48aec9327219984b7c2720cca9b69d6382f3132fd4da4a111edee9204c61"
+  },
+  "retained_in": "SporeSpore_Evidence",
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "all_attempts_retained": true,
+  "confirmed_gain": false,
+  "training_data_authority": false,
+  "model_trained": false,
+  "equivalence_authority": false,
+  "physical_acceptance_authority": false,
+  "challenge_execution_authority": false,
+  "automatic_adoption": false,
+  "qualification_authority": false,
+  "release_authority": false,
+  "schema_version": "locolemotion_creature_signed_approach_result_v2",
+  "step": "swing",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "3e",
+    "authority_mode": "archive_only",
+    "question_class": "development"
+  },
+  "question": "On each host, did the first position breach follow an outward target? Was motion toward the limit already visible in the previous samples and would a simple constant-rate warning fire for the other sign at the same times?",
+  "status": "host_specific_mixed_approach",
+  "interpretation": "At the first position violation all 33 measured joints were moving toward the bound. The delivered velocity pointed outward in 0 of 4 CPU MuJoCo cases, 5 of 7 Rapier cases and 8 of 11 on each Jolt image. The one-step rate warning fired in 4, 5, 11 and 11 cases respectively. The two Jolt images are separate measurements of the same cases.",
+  "next_gate": "Separate earlier preparation from a last-command limit. Compare the warning on the complete matched histories, including nonviolations and both signs. Measure false warnings and available lead time before selecting an intervention.",
+  "earlier_declarations": [],
+  "independent_reader": 3,
+  "design": {
+    "ledger_scope": {
+      "subsystem": "discovery",
+      "engine_scope": "3e",
+      "authority_mode": "archive_only",
+      "question_class": "development"
+    },
+    "step": "swing",
+    "why": "The shared signed delivery rule failed on position limits. Distinguish late outward commands from a crossing despite a nonoutward velocity target. Do not assume that a velocity clamp at contact would retain a case.",
+    "alternatives": [
+      "Limit outward request before the crossing.",
+      "Change preparation or load transfer when a nonoutward request already precedes it."
+    ],
+    "question": "On each host, did the first position breach follow an outward target? Was motion toward the limit already visible in the previous samples and would a simple constant-rate warning fire for the other sign at the same times?",
+    "comparison": "Use the earliest recorded delivery violation of every affected start and all ties. Read the raw positions, rates, delivered host word and consumption evidence of that joint at the approach and the previous three commands. Compare the same arm, joint, threatened side and commands on the other sign. A partner may itself cross and is never assumed safe.",
+    "split": "All 128 archived signed starts on bodies 2 and 4 define the inventory. Thirty-three failures on the signed panel. No replacement. Treat CPU MuJoCo, Rapier, stock Jolt and instrumented Jolt separately. Never count a duplicate control, a partner or the two Jolt images as independent corroboration.",
+    "evaluator": "Cross-check the first solve clock against the recorded independent survey. On CPU use the actual native update and qpos, including between-boundary events. On the other hosts use the new boundary. Recover signed velocity requests from CPU solver inputs or recorded Rapier and Jolt words, undoing the Jolt convention. Require agreement with exact consumed replies and the projected canonical request. Recover rate and gap from the actual preceding state. Use the same side and clock on the paired sign. Report any prior partner event and whether that partner breaches on the same joint and side at the same sample.",
+    "rule": "Positive target toward the offending side means outward. Compare requested rate with observed approaching rate separately. No force inference. For a nonnegative remaining gap, predict imminent breach if the current rate projected toward the limit strictly exceeds 120 times the gap. Report forecast and matched-sign collisions on every lag without retuning. Count earlier partner breaches separately. Resolve a single approach only on unanimous first events in a measured host with no ties of opposite classification. Prioritize checking outward limits if all are outward. Otherwise if none are outward, prioritize a different preparation. A mixture requires distinct interventions. Keep exploratory rates separate from command and qualification results.",
+    "controls": "Exercise lower and upper violations, just touching, reversed direction, time boundaries, exact ties and between-boundary events, stationarity and projected warnings, float and signed word changes, consumed reply and case identity mismatches, bounds, order, incomplete arms, missing or stale proofs. Require both paths.",
+    "budget": "One registration, synthetic controls, one primary reconstruction and one independent reconstruction. Up to 900 seconds each. At most 33 times 8 joints times two signs times four commands. Replay no physics. No model fitting, sealed input, authority or adoption.",
+    "stop": "On a digest, attribution, time, shape or measurement discrepancy keep the failed attempt. Do not change rankings or fix observed events. The comparison cannot identify an independent actuator cause or estimate transfer probabilities.",
+    "parents": [
+      [
+        "sdk2-signed-feedback-v2",
+        "0fee1c1cab790c30f33aa51f3cba6f565bd22bf8e46d8643d3961ff4758e6d16"
+      ],
+      [
+        "sdk2-signed-feedback-v2-verification-4f9b99a0f7bc414c8cb5b59150ea4baf",
+        "029eff8011b8c189cf5e49d13080587a32602c52d655cb7780b610a0b3f4a557"
+      ],
+      [
+        "sdk2-signed-approach-v1-declaration-verification-ecc04a59c6c4471c9b24022a09cb7efe",
+        "470f218a53918a3769416336eb73fdac2fb319c4e5716da77529e345064a755d"
+      ],
+      [
+        "sdk2-signed-approach-controls-v1-verification-1e7a69b9fa39487dac4e8f4a99711baf",
+        "8adbe22fb417bd9b1123608a1fa60f7fba2f8b21120ab1d08dbb7c1b17295a04"
+      ],
+      [
+        "sdk2-signed-approach-read-v1-verification-57b0e245f48044528faace8b3bd8c7bf",
+        "d564939b2f2db91c1b4b4278f83a5ca16adb5ff24a857fbf22fb4815576cf3db"
+      ]
+    ],
+    "earlier": [
+      [
+        "sdk2-signed-approach-v1-declaration-verification-ecc04a59c6c4471c9b24022a09cb7efe",
+        "470f218a53918a3769416336eb73fdac2fb319c4e5716da77529e345064a755d"
+      ],
+      [
+        "sdk2-signed-approach-controls-v1-verification-1e7a69b9fa39487dac4e8f4a99711baf",
+        "8adbe22fb417bd9b1123608a1fa60f7fba2f8b21120ab1d08dbb7c1b17295a04"
+      ],
+      [
+        "sdk2-signed-approach-read-v1-verification-57b0e245f48044528faace8b3bd8c7bf",
+        "d564939b2f2db91c1b4b4278f83a5ca16adb5ff24a857fbf22fb4815576cf3db"
+      ]
+    ],
+    "correction": "The earlier primary reader compared every decision count directly to the integer 1440. Both Jolt images encode it as a little-endian binary64 word in the motion declaration. Require that exact encoding there, integer 1440 on CPU and Rapier, and all 128 bound headers in the controls. Retain the earlier refusal. No change to the cases, event or interpretation.",
+    "run_source": "c8f9e0e66b8839f3f101a91da6cc8fc198fccb91",
+    "schema_version": "locolemotion_signed_approach_v2",
+    "component": "376d48aec9327219984b7c2720cca9b69d6382f3132fd4da4a111edee9204c61",
+    "source": "7ae5d23e7c578f2303e75da1e9c36d4bb49a667e",
+    "world_build_count": 0,
+    "solver_steps": 0,
+    "physical_acceptance_authority": false,
+    "training_data_authority": false,
+    "model_trained": false,
+    "challenge_execution_authority": false,
+    "automatic_adoption": false,
+    "release_authority": false,
+    "equivalence_authority": false,
+    "programs": {
+      "controls": "6beed82061dde8996d65e41354eaafe6f6e0ed19e3e8430a6f4699bf0a486b6e",
+      "read": "3fda1a716c14ed9ae0bea76a2e3e7fc0f0ca6235419d6c5ebd18f979df2199c6",
+      "verify": "3f9ae72e3017101780f55c0403f363a84ebb059a4f1150ccd2f08b35e95f32d0"
+    },
+    "modules_bytes": [
+      {
+        "path": "sdk/discovery/creature_feedback_replay.py",
+        "sha256": "d5ea04914c88fd1f6dbc0102f924637bc456db1d0830c7e3285476db63ba1e93",
+        "byte_length": 41631
+      },
+      {
+        "path": "sdk/discovery/creature_command_observation.py",
+        "sha256": "962bd954cd1fc394c3213f5150364bc620b991aa985ba5501a0c85b7f374e332",
+        "byte_length": 19332
+      }
+    ],
+    "sources": [
+      {
+        "path": "sdk/discovery/creature_signed_feedback_result_v2.json",
+        "sha256": "b692423b05f26c21cf8140322d557b5f8cf3385b270d28d52206622dbbcb0594",
+        "byte_length": 250301
+      },
+      {
+        "path": "sdk/discovery/creature_signed_feedback_v2.json",
+        "sha256": "ba09f178a988c8e0802355045693dfc12b06e70b4e9a4a40c3599ac903ce421d",
+        "byte_length": 476383
+      }
+    ]
+  },
+  "retained": [
+    {
+      "archive_relative_path": "sdk2-signed-approach-v2-declaration-verification-1f8689bdfd46448dad8738f3d5fa85b2",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "40cb2f910bc9a4c44194452b9b2ab8ed579d4893125f8effedb178e37a5ab469",
+        "byte_length": 1677
+      },
+      "input_count": 5,
+      "retained_files": 4,
+      "retained_bytes": 16663,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 0.5128861999837682,
+      "source_commit": "7ae5d23e7c578f2303e75da1e9c36d4bb49a667e",
+      "invocation": {
+        "byte_length": 8300,
+        "path": "invocation.json",
+        "sha256": "54ffe92a840e737e266e91fddb97a729903a4bee21915caa27699fa5ce11d034"
+      },
+      "stdout": {
+        "byte_length": 6686,
+        "path": "stdout.log",
+        "sha256": "69a5e2f646aead6f861e18ca81e3ca11adc826c6a8811722c86cd9a95e98d1a5"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "archive_relative_path": "sdk2-signed-approach-controls-v2-verification-a51abe2a828d46de9ba950005f760108",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "41c5f5a92547e9cf89de189b33f103dfc13821e6891973a3a1d5dbec144a74e0",
+        "byte_length": 1834
+      },
+      "input_count": 6,
+      "retained_files": 4,
+      "retained_bytes": 22512,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 1.177186899993103,
+      "source_commit": "7ae5d23e7c578f2303e75da1e9c36d4bb49a667e",
+      "invocation": {
+        "byte_length": 19517,
+        "path": "invocation.json",
+        "sha256": "26e84c252b841e3820bcb9fb8aaed0f45cea116afb249fef29198f90fed25f72"
+      },
+      "stdout": {
+        "byte_length": 1161,
+        "path": "stdout.log",
+        "sha256": "f01b7ecd06296ff88bb1bc33843f240856cc015fd612f4ff52ee571ffb3fc0c3"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "archive_relative_path": "sdk2-signed-approach-read-v2-verification-2ca2efe196b94d179d557ef3c6759f4e",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "384fef9187edca945740815a64a1952762faf7cc3027db7e4e95d29091b75577",
+        "byte_length": 1990
+      },
+      "input_count": 7,
+      "retained_files": 4,
+      "retained_bytes": 53693,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 13.945247499999823,
+      "source_commit": "7ae5d23e7c578f2303e75da1e9c36d4bb49a667e",
+      "invocation": {
+        "byte_length": 12967,
+        "path": "invocation.json",
+        "sha256": "c1f7e102e36b70cca174b4425c99b9e83e053409c96b7eaa2194ec6ba451ac05"
+      },
+      "stdout": {
+        "byte_length": 38736,
+        "path": "stdout.log",
+        "sha256": "d33e22789602725d91e82e7c94e8269e072198e8e9a975161d93e72137a8f9f4"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "archive_relative_path": "sdk2-signed-approach-verify-v2-verification-e8839ec6bdcf4d25adff7159c9c6ba72",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "1d89a451cadeb1ec653c99935f7029a039d4b69d617c461889b0537f59f92667",
+        "byte_length": 2140
+      },
+      "input_count": 8,
+      "retained_files": 4,
+      "retained_bytes": 55059,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 1.6589697000163142,
+      "source_commit": "7ae5d23e7c578f2303e75da1e9c36d4bb49a667e",
+      "invocation": {
+        "byte_length": 14002,
+        "path": "invocation.json",
+        "sha256": "eff1492a5d3a3f8a72f4dcbb39ddfed8d71b8958a8368f20f2136787c0807291"
+      },
+      "stdout": {
+        "byte_length": 38917,
+        "path": "stdout.log",
+        "sha256": "68af037f39ef8b4a03bfc7110bd6a43f59c21d83e71fa610aee74550984330c0"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "summary": {
+    "controls": {
+      "automatic_adoption": false,
+      "negative": 109,
+      "parents": [
+        [
+          "sdk2-signed-feedback-v2",
+          "0fee1c1cab790c30f33aa51f3cba6f565bd22bf8e46d8643d3961ff4758e6d16"
+        ],
+        [
+          "sdk2-signed-feedback-v2-verification-4f9b99a0f7bc414c8cb5b59150ea4baf",
+          "029eff8011b8c189cf5e49d13080587a32602c52d655cb7780b610a0b3f4a557"
+        ],
+        [
+          "sdk2-signed-approach-v1-declaration-verification-ecc04a59c6c4471c9b24022a09cb7efe",
+          "470f218a53918a3769416336eb73fdac2fb319c4e5716da77529e345064a755d"
+        ],
+        [
+          "sdk2-signed-approach-controls-v1-verification-1e7a69b9fa39487dac4e8f4a99711baf",
+          "8adbe22fb417bd9b1123608a1fa60f7fba2f8b21120ab1d08dbb7c1b17295a04"
+        ],
+        [
+          "sdk2-signed-approach-read-v1-verification-57b0e245f48044528faace8b3bd8c7bf",
+          "d564939b2f2db91c1b4b4278f83a5ca16adb5ff24a857fbf22fb4815576cf3db"
+        ]
+      ],
+      "physical_acceptance_authority": false,
+      "positive": 312,
+      "proposal": [
+        "sdk2-signed-approach-v2-declaration-verification-1f8689bdfd46448dad8738f3d5fa85b2",
+        "40cb2f910bc9a4c44194452b9b2ab8ed579d4893125f8effedb178e37a5ab469"
+      ],
+      "release_authority": false,
+      "solver_steps": 0,
+      "source_commit": "7ae5d23e7c578f2303e75da1e9c36d4bb49a667e",
+      "training_data_authority": false,
+      "valid": true,
+      "world_build_count": 0
+    },
+    "agreement": true,
+    "result": {
+      "godot_jolt": {
+        "actor_alerts": [
+          11,
+          1,
+          0,
+          0
+        ],
+        "events": 11,
+        "exceeding_rate": 0,
+        "moving_out": 11,
+        "outward": 8,
+        "paired_crossing": 3,
+        "prior_sign_breach": 4,
+        "priority": "mixed",
+        "sign_alerts": [
+          0,
+          2,
+          1,
+          0
+        ],
+        "starts": 11
+      },
+      "godot_jolt_metered": {
+        "actor_alerts": [
+          11,
+          1,
+          0,
+          0
+        ],
+        "events": 11,
+        "exceeding_rate": 0,
+        "moving_out": 11,
+        "outward": 8,
+        "paired_crossing": 3,
+        "prior_sign_breach": 4,
+        "priority": "mixed",
+        "sign_alerts": [
+          0,
+          2,
+          1,
+          0
+        ],
+        "starts": 11
+      },
+      "mujoco": {
+        "actor_alerts": [
+          4,
+          2,
+          0,
+          0
+        ],
+        "events": 4,
+        "exceeding_rate": 0,
+        "moving_out": 4,
+        "outward": 0,
+        "paired_crossing": 0,
+        "prior_sign_breach": 2,
+        "priority": "preparation",
+        "sign_alerts": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "starts": 4
+      },
+      "rapier_parry": {
+        "actor_alerts": [
+          5,
+          2,
+          0,
+          0
+        ],
+        "events": 7,
+        "exceeding_rate": 4,
+        "moving_out": 7,
+        "outward": 5,
+        "paired_crossing": 0,
+        "prior_sign_breach": 1,
+        "priority": "mixed",
+        "sign_alerts": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "starts": 7
+      }
+    }
+  }
+}

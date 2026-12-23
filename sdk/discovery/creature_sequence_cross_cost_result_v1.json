@@ -1,0 +1,311 @@
+{
+  "date": "2026-12-23",
+  "source_commit": "7ae5d23e7c578f2303e75da1e9c36d4bb49a667e",
+  "component": {
+    "path": "sdk/discovery/creature_comparison_component_v24.json",
+    "sha256": "376d48aec9327219984b7c2720cca9b69d6382f3132fd4da4a111edee9204c61"
+  },
+  "retained_in": "SporeSpore_Evidence",
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "all_attempts_retained": true,
+  "confirmed_gain": false,
+  "training_data_authority": false,
+  "model_trained": false,
+  "equivalence_authority": false,
+  "physical_acceptance_authority": false,
+  "challenge_execution_authority": false,
+  "automatic_adoption": false,
+  "qualification_authority": false,
+  "release_authority": false,
+  "schema_version": "locolemotion_creature_sequence_cross_cost_result_v1",
+  "step": "refine",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "core",
+    "authority_mode": "archive_only",
+    "question_class": "development"
+  },
+  "question": "If planning dominates, could specializing only the two single-vector cross products in rigid velocity propagation save enough test time to justify a full sequence comparison?",
+  "status": "specialization_warrants_complete_test",
+  "interpretation": "For 548,864 synthetic operations per pass, all measured bytes agreed. The opposed comparisons saved 22.055 and 28.577 elapsed seconds. At that assumed call count these amount to 13.53 and 17.53 percent of the profiled suite. The estimate depends on the number of scalar vector operations. No suite, solver or native speedup has been measured by this screen.",
+  "next_gate": "Time complete unmodified modules in both orders with the single arithmetic substitution. Check all returned values before considering a production change.",
+  "earlier_declarations": [],
+  "independent_reader": 3,
+  "design": {
+    "ledger_scope": {
+      "subsystem": "discovery",
+      "engine_scope": "core",
+      "authority_mode": "archive_only",
+      "question_class": "development"
+    },
+    "step": "refine",
+    "question": "If planning dominates, could specializing only the two single-vector cross products in rigid velocity propagation save enough test time to justify a full sequence comparison?",
+    "why": "The 32-shape test calls the batch and scalar controller on 256 cells for 67 decisions. Each full sequence observation traverses eight joints. Two three-vector cross products per joint use a general array function. A faster arithmetic kernel can preserve the order of products and differences. Test the potential size of that one cost before altering the full implementation.",
+    "comparison": "Compare the current three-vector operation with six explicit float64 products and three differences, preserving array allocation. Keep batched products, rotation, velocity and momentum reductions out of this timing study. Compare the slow and fast methods in both orders. Conditional on both planning clocks being over half in the preceding measured profile.",
+    "controls": "Use the unchanged installed build, a single numerical thread and fresh arrays. Before timing check signed zero, canonical basis, opposite directions, equality, non-unit axis, extreme finite magnitudes, strided and read-only inputs and rejection of wrong shape or type. Require byte agreement with the original and the independent scalar calculation. Test both eligibility boundaries, reordered trials and mutated timing data. Distinguish a favorable estimate from a verified suite change.",
+    "unit": "A deterministic synthetic three-vector pair. Time a complete loop of 34304 times 16 operations. This upper-use scenario counts both controllers at all steps with every joint active. The nonfinite input refusal is outside the estimate.",
+    "split": "Only synthetic, previously specified arithmetic. No model, contacts, simulator, hidden geometry, physical outcome or stored world is read. Use the preceding sequence profile as the cost denominator. Four full loops in original, specialized, specialized, original order after two warm-up passes over the input set. Include fresh output storage and full byte comparison. No physics.",
+    "seed": 40217,
+    "budget": "4,288 bounded input pairs repeated 128 times per pass. Retain all input and output checksums, exact algorithm, times in nanoseconds, iteration counts, original native package path binding via its content digest and control counts. One bounded process per role, 600 seconds maximum. Keep CPU time separate from elapsed time.",
+    "rule": "Require exact bytes and both opposed comparisons saving at least five seconds and five percent of the measured nine-test suite elapsed time, with strictly positive CPU savings. Only then prioritize a full mechanical observation and complete module comparison. Otherwise retain the current operation. The estimate is conditional on the number of calls. No speedup claim for a gate, runtime or actual simulation.",
+    "stop": "Stop on altered source or environment, invalid baseline, unsupported finite comparison, different bits, invalid counts, output digest mismatch, nonpositive elapsed intervals or reader disagreement. Do not change any native path from projections.",
+    "evaluator": "One reader evaluates NumPy arrays. A second reconstructs each input with integer indexing and its expected result with paired scalar products, verifies each output checksum and computes the timing decision with integer inequalities. Preserve the baseline comparison if the specialization fails.",
+    "rounds": [
+      "original",
+      "specialized",
+      "specialized",
+      "original"
+    ],
+    "base_count": 4288,
+    "repeats": 128,
+    "operations": 548864,
+    "parents": [
+      [
+        "sdk2-sequence-cost-v2-declaration-verification-61103e2f950c43288b3d8e22d099c438",
+        "6d8f1d32f246d1c8744a0fadd0012724a08266c2baf6ddbcac7f7e0d2ad8c617"
+      ],
+      [
+        "sdk2-sequence-cost-controls-v2-verification-e66c90f55a8b4ec598a994087ed48502",
+        "60ad7dcc66d06a4b80a6e6ac427cb6e48c5360672ceed465d07701a3c5bf10e3"
+      ],
+      [
+        "sdk2-sequence-cost-read-v2-verification-f5d7d04f68494b9ba5afcf670b03cfe1",
+        "707328519fed120bb8f12cf31a1f2e1c8ae852aa4972aea6bf13e1d9d009ce24"
+      ],
+      [
+        "sdk2-sequence-cost-verify-v2-verification-9148b9f0de22402ba3c6b75ed9ff2248",
+        "45539b58e2043976b60ac69e5fb7bbbdc5d3a687e6022c5501c2c22e6974f236"
+      ]
+    ],
+    "library": {
+      "version": "2.4.6",
+      "numpy": "65d5e777b6d662ba19cb80800bef3eb999eda7aee51eea62c308feabf679dba4",
+      "entry": "65d5e777b6d662ba19cb80800bef3eb999eda7aee51eea62c308feabf679dba4",
+      "impl": "4fb4c5d62a6bd766eea716350eaf5396580e33cf7dc159e305488d1b7d72dad2"
+    },
+    "schema_version": "locolemotion_sequence_cross_cost_v1",
+    "component": "376d48aec9327219984b7c2720cca9b69d6382f3132fd4da4a111edee9204c61",
+    "source": "7ae5d23e7c578f2303e75da1e9c36d4bb49a667e",
+    "world_build_count": 0,
+    "solver_steps": 0,
+    "physical_acceptance_authority": false,
+    "training_data_authority": false,
+    "model_trained": false,
+    "challenge_execution_authority": false,
+    "automatic_adoption": false,
+    "release_authority": false,
+    "equivalence_authority": false,
+    "programs": {
+      "controls": "86d7c6b3048930804906a2c20793e4544ead0560bdd7aa68475c755938c42481",
+      "read": "83dc0cae3fc37d18908b1e95f411a0278fc9e9639854ecb7f75f7c7f36f0d61b",
+      "verify": "c6eba4d2a86c35caeccae4dbb623b2e2ae3913ddced9b8f6c59cc895de5602a3"
+    },
+    "modules_bytes": [
+      {
+        "path": "sdk/discovery/creature_righting_sequence.py",
+        "sha256": "34866a12e3333f230f48a21d945942544360fa67cdd2fa661053384db76f4bc0",
+        "byte_length": 12311
+      },
+      {
+        "path": "sdk/discovery/actuation_recovery_mechanics.py",
+        "sha256": "1da330ed9e39fd249f8ee21fc9316e82b14fe7259d6c124099a76e6ece1b976e",
+        "byte_length": 10269
+      },
+      {
+        "path": "sdk/discovery/test_creature_righting_sequence.py",
+        "sha256": "3efddb659db8e6693801bc26671ff939d8e7d51a314987f9b15c79b6e6317dba",
+        "byte_length": 14946
+      },
+      {
+        "path": "sdk/discovery/creature_righting.py",
+        "sha256": "cbf8b399eb34f763968ca44c36718d300907e9a4121fecb3c3cd30f5b6663467",
+        "byte_length": 34538
+      }
+    ],
+    "sources": []
+  },
+  "retained": [
+    {
+      "archive_relative_path": "sdk2-sequence-cross-cost-v1-declaration-verification-4db635e0041b4d7b9735d6a3cee0b464",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "fa9b6ddf66592e7105278e961d6d4c854b47cdb95c017ce0f612968abe839360",
+        "byte_length": 1580
+      },
+      "input_count": 4,
+      "retained_files": 4,
+      "retained_bytes": 15020,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 0.45598009999957867,
+      "source_commit": "7ae5d23e7c578f2303e75da1e9c36d4bb49a667e",
+      "invocation": {
+        "byte_length": 7482,
+        "path": "invocation.json",
+        "sha256": "e1d6a0f18d89342f12a7832f8d369f5e0a0ca4af3b11d7795ebc525581983bd0"
+      },
+      "stdout": {
+        "byte_length": 5958,
+        "path": "stdout.log",
+        "sha256": "57dac463c9760d26e92dd7da51fd419f57c57724bc49883e4a9e283c6c0d3d4f"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "archive_relative_path": "sdk2-sequence-cross-cost-controls-v1-verification-ce3a3345a0b64c3e93fd8892afbea4f5",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "12aff24bcef13dfb33ba0a39886e9add7a242230cfbb2e52dbe7369d7d533218",
+        "byte_length": 1740
+      },
+      "input_count": 5,
+      "retained_files": 4,
+      "retained_bytes": 12010,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 0.6457551999774296,
+      "source_commit": "7ae5d23e7c578f2303e75da1e9c36d4bb49a667e",
+      "invocation": {
+        "byte_length": 8942,
+        "path": "invocation.json",
+        "sha256": "9e871c433bc8bb0e38d8c5b0bcf8d3a8b05f983dc62d204c3a1bd4b651490afb"
+      },
+      "stdout": {
+        "byte_length": 1328,
+        "path": "stdout.log",
+        "sha256": "7988f54fd22cb97e94cfe7e968a280487d6659018bc72ad6ddfaed5f76565796"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "archive_relative_path": "sdk2-sequence-cross-cost-read-v1-verification-d4d0412dbc0145cfaf7cf11329426ce2",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "9fb6bcc09c5d4296f029135c02b06da8ced94d0027596051f2ca596b89ee6512",
+        "byte_length": 1897
+      },
+      "input_count": 6,
+      "retained_files": 4,
+      "retained_bytes": 12084,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 71.72432609999669,
+      "source_commit": "7ae5d23e7c578f2303e75da1e9c36d4bb49a667e",
+      "invocation": {
+        "byte_length": 7815,
+        "path": "invocation.json",
+        "sha256": "38cf81e7e976b2eeec9efc5bb6342425cc4859cfb6a83969f2339b141f3b2b7e"
+      },
+      "stdout": {
+        "byte_length": 2372,
+        "path": "stdout.log",
+        "sha256": "a7a659bf9fcd6419038fccf812dec22f04d0ddfee646e799b436f94aa7c3922e"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "archive_relative_path": "sdk2-sequence-cross-cost-verify-v1-verification-777bdcab1ce74c928b6411b3210f93e3",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "a40d870fc4ce32e57663e95a7d4a12e10b31ce678bfc2b55dc565a125303e56f",
+        "byte_length": 2052
+      },
+      "input_count": 7,
+      "retained_files": 4,
+      "retained_bytes": 11814,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 0.6958193000173196,
+      "source_commit": "7ae5d23e7c578f2303e75da1e9c36d4bb49a667e",
+      "invocation": {
+        "byte_length": 8088,
+        "path": "invocation.json",
+        "sha256": "b278ff94def09e93773eeb5bc53711bcdd065865ef22d81e5669e1ab29efd51c"
+      },
+      "stdout": {
+        "byte_length": 1674,
+        "path": "stdout.log",
+        "sha256": "e2ea266bcba7b8455c814f77ddd1fd37405eb0c3c4fd95c26e90f15e5adb2e08"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "summary": {
+    "controls": {
+      "automatic_adoption": false,
+      "negative": 32,
+      "package": {
+        "entry": "65d5e777b6d662ba19cb80800bef3eb999eda7aee51eea62c308feabf679dba4",
+        "impl": "4fb4c5d62a6bd766eea716350eaf5396580e33cf7dc159e305488d1b7d72dad2",
+        "numpy": "65d5e777b6d662ba19cb80800bef3eb999eda7aee51eea62c308feabf679dba4",
+        "version": "2.4.6"
+      },
+      "parents": [
+        [
+          "sdk2-sequence-cost-v2-declaration-verification-61103e2f950c43288b3d8e22d099c438",
+          "6d8f1d32f246d1c8744a0fadd0012724a08266c2baf6ddbcac7f7e0d2ad8c617"
+        ],
+        [
+          "sdk2-sequence-cost-controls-v2-verification-e66c90f55a8b4ec598a994087ed48502",
+          "60ad7dcc66d06a4b80a6e6ac427cb6e48c5360672ceed465d07701a3c5bf10e3"
+        ],
+        [
+          "sdk2-sequence-cost-read-v2-verification-f5d7d04f68494b9ba5afcf670b03cfe1",
+          "707328519fed120bb8f12cf31a1f2e1c8ae852aa4972aea6bf13e1d9d009ce24"
+        ],
+        [
+          "sdk2-sequence-cost-verify-v2-verification-9148b9f0de22402ba3c6b75ed9ff2248",
+          "45539b58e2043976b60ac69e5fb7bbbdc5d3a687e6022c5501c2c22e6974f236"
+        ]
+      ],
+      "physical_acceptance_authority": false,
+      "positive": 93,
+      "proposal": [
+        "sdk2-sequence-cross-cost-v1-declaration-verification-4db635e0041b4d7b9735d6a3cee0b464",
+        "fa9b6ddf66592e7105278e961d6d4c854b47cdb95c017ce0f612968abe839360"
+      ],
+      "release_authority": false,
+      "solver_steps": 0,
+      "source_commit": "7ae5d23e7c578f2303e75da1e9c36d4bb49a667e",
+      "training_data_authority": false,
+      "valid": true,
+      "world_build_count": 0
+    },
+    "agreement": true,
+    "result": {
+      "compare_complete": true,
+      "estimates": [
+        {
+          "cpu": 12156250000,
+          "keep": true,
+          "ppm": 135266,
+          "wall": 22054679100
+        },
+        {
+          "cpu": 16796875000,
+          "keep": true,
+          "ppm": 175272,
+          "wall": 28577444600
+        }
+      ],
+      "suite_ns": 163046000000
+    }
+  }
+}

@@ -23,6 +23,9 @@ def lane(c):
         import creature_support_sweep
         return creature_support_sweep
     if c.get("study") == "stride_sweep_v1":
+        if "stride_segment" in c or str(c.get("campaign_id", "")).endswith("_v2"):
+            import creature_stride_segments
+            return creature_stride_segments
         import creature_stride_sweep
         return creature_stride_sweep
     if c.get("study") == "selector_schedule_v1":

@@ -1,0 +1,232 @@
+{
+  "date": "2026-12-23",
+  "source_commit": "7ae5d23e7c578f2303e75da1e9c36d4bb49a667e",
+  "component": {
+    "path": "sdk/discovery/creature_comparison_component_v24.json",
+    "sha256": "376d48aec9327219984b7c2720cca9b69d6382f3132fd4da4a111edee9204c61"
+  },
+  "retained_in": "SporeSpore_Evidence",
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "all_attempts_retained": true,
+  "confirmed_gain": false,
+  "training_data_authority": false,
+  "model_trained": false,
+  "equivalence_authority": false,
+  "physical_acceptance_authority": false,
+  "challenge_execution_authority": false,
+  "automatic_adoption": false,
+  "qualification_authority": false,
+  "release_authority": false,
+  "schema_version": "locolemotion_creature_signed_approach_result_v1",
+  "step": "swing",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "3e",
+    "authority_mode": "archive_only",
+    "question_class": "development"
+  },
+  "question": "On each host, did the first position breach follow an outward target? Was motion toward the limit already visible in the previous samples and would a simple constant-rate warning fire for the other sign at the same times?",
+  "status": "technical_refusal",
+  "interpretation": "The first reader assumed an integer command count on every image. It stopped at a Jolt motion header that encodes 1440 as a little-endian binary64 word. The synthetic controls had omitted that representation. No comparison decision was issued.",
+  "next_gate": "Require exact host-specific encoding and exercise all 128 declared headers before the fresh review. Keep the host, cases, time window and outward test unchanged.",
+  "design": {
+    "ledger_scope": {
+      "subsystem": "discovery",
+      "engine_scope": "3e",
+      "authority_mode": "archive_only",
+      "question_class": "development"
+    },
+    "step": "swing",
+    "why": "The shared signed delivery rule failed on position limits. Distinguish late outward commands from a crossing despite a nonoutward velocity target. Do not assume that a velocity clamp at contact would retain a case.",
+    "alternatives": [
+      "Limit outward request before the crossing.",
+      "Change preparation or load transfer when a nonoutward request already precedes it."
+    ],
+    "question": "On each host, did the first position breach follow an outward target? Was motion toward the limit already visible in the previous samples and would a simple constant-rate warning fire for the other sign at the same times?",
+    "comparison": "Use the earliest recorded delivery violation of every affected start and all ties. Read the raw positions, rates, delivered host word and consumption evidence of that joint at the approach and the previous three commands. Compare the same arm, joint, threatened side and commands on the other sign. A partner may itself cross and is never assumed safe.",
+    "split": "All 128 archived signed starts on bodies 2 and 4 define the inventory. Thirty-three failures on the signed panel. No replacement. Treat CPU MuJoCo, Rapier, stock Jolt and instrumented Jolt separately. Never count a duplicate control, a partner or the two Jolt images as independent corroboration.",
+    "evaluator": "Cross-check the first solve clock against the recorded independent survey. On CPU use the actual native update and qpos, including between-boundary events. On the other hosts use the new boundary. Recover signed velocity requests from CPU solver inputs or recorded Rapier and Jolt words, undoing the Jolt convention. Require agreement with exact consumed replies and the projected canonical request. Recover rate and gap from the actual preceding state. Use the same side and clock on the paired sign. Report any prior partner event and whether that partner breaches on the same joint and side at the same sample.",
+    "rule": "Positive target toward the offending side means outward. Compare requested rate with observed approaching rate separately. No force inference. For a nonnegative remaining gap, predict imminent breach if the current rate projected toward the limit strictly exceeds 120 times the gap. Report forecast and matched-sign collisions on every lag without retuning. Count earlier partner breaches separately. Resolve a single approach only on unanimous first events in a measured host with no ties of opposite classification. Prioritize checking outward limits if all are outward. Otherwise if none are outward, prioritize a different preparation. A mixture requires distinct interventions. Keep exploratory rates separate from command and qualification results.",
+    "controls": "Exercise lower and upper violations, just touching, reversed direction, time boundaries, exact ties and between-boundary events, stationarity and projected warnings, float and signed word changes, consumed reply and case identity mismatches, bounds, order, incomplete arms, missing or stale proofs. Require both paths.",
+    "budget": "One registration, synthetic controls, one primary reconstruction and one independent reconstruction. Up to 900 seconds each. At most 33 times 8 joints times two signs times four commands. Replay no physics. No model fitting, sealed input, authority or adoption.",
+    "stop": "On a digest, attribution, time, shape or measurement discrepancy keep the failed attempt. Do not change rankings or fix observed events. The comparison cannot identify an independent actuator cause or estimate transfer probabilities.",
+    "parents": [
+      [
+        "sdk2-signed-feedback-v2",
+        "0fee1c1cab790c30f33aa51f3cba6f565bd22bf8e46d8643d3961ff4758e6d16"
+      ],
+      [
+        "sdk2-signed-feedback-v2-verification-4f9b99a0f7bc414c8cb5b59150ea4baf",
+        "029eff8011b8c189cf5e49d13080587a32602c52d655cb7780b610a0b3f4a557"
+      ]
+    ],
+    "run_source": "c8f9e0e66b8839f3f101a91da6cc8fc198fccb91",
+    "schema_version": "locolemotion_signed_approach_v1",
+    "component": "376d48aec9327219984b7c2720cca9b69d6382f3132fd4da4a111edee9204c61",
+    "source": "7ae5d23e7c578f2303e75da1e9c36d4bb49a667e",
+    "world_build_count": 0,
+    "solver_steps": 0,
+    "physical_acceptance_authority": false,
+    "training_data_authority": false,
+    "model_trained": false,
+    "challenge_execution_authority": false,
+    "automatic_adoption": false,
+    "release_authority": false,
+    "equivalence_authority": false,
+    "programs": {
+      "controls": "7a19d04b86018fa0f268dd6bb9015f53857a55d2c713c51b7304ba6895be5c21",
+      "read": "ff708f3f1d8371a4707c4cbf81b4a92f8254a4d4df8e2aba57254123c6715bf6",
+      "verify": "782e7c33bcad079d6a7010a5350ba50fba862475a629b6e5799ba8e8f76ec364"
+    },
+    "modules_bytes": [
+      {
+        "path": "sdk/discovery/creature_feedback_replay.py",
+        "sha256": "d5ea04914c88fd1f6dbc0102f924637bc456db1d0830c7e3285476db63ba1e93",
+        "byte_length": 41631
+      },
+      {
+        "path": "sdk/discovery/creature_command_observation.py",
+        "sha256": "962bd954cd1fc394c3213f5150364bc620b991aa985ba5501a0c85b7f374e332",
+        "byte_length": 19332
+      }
+    ],
+    "sources": [
+      {
+        "path": "sdk/discovery/creature_signed_feedback_result_v2.json",
+        "sha256": "b692423b05f26c21cf8140322d557b5f8cf3385b270d28d52206622dbbcb0594",
+        "byte_length": 250301
+      },
+      {
+        "path": "sdk/discovery/creature_signed_feedback_v2.json",
+        "sha256": "ba09f178a988c8e0802355045693dfc12b06e70b4e9a4a40c3599ac903ce421d",
+        "byte_length": 476383
+      }
+    ]
+  },
+  "retained": [
+    {
+      "archive_relative_path": "sdk2-signed-approach-v1-declaration-verification-ecc04a59c6c4471c9b24022a09cb7efe",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "470f218a53918a3769416336eb73fdac2fb319c4e5716da77529e345064a755d",
+        "byte_length": 1215
+      },
+      "input_count": 2,
+      "retained_files": 4,
+      "retained_bytes": 13108,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 0.480047499993816,
+      "source_commit": "7ae5d23e7c578f2303e75da1e9c36d4bb49a667e",
+      "invocation": {
+        "byte_length": 6508,
+        "path": "invocation.json",
+        "sha256": "cc5a7e8a9e63f08a5fdf385d18b253a14c43b95dfb2e9c2648364008533247b2"
+      },
+      "stdout": {
+        "byte_length": 5385,
+        "path": "stdout.log",
+        "sha256": "144138dd4d7d8b468f45f727a4231cf403501af419e9168143664a4e5b2c41ff"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "archive_relative_path": "sdk2-signed-approach-controls-v1-verification-1e7a69b9fa39487dac4e8f4a99711baf",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "8adbe22fb417bd9b1123608a1fa60f7fba2f8b21120ab1d08dbb7c1b17295a04",
+        "byte_length": 1373
+      },
+      "input_count": 3,
+      "retained_files": 4,
+      "retained_bytes": 20145,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 0.6733875000209082,
+      "source_commit": "7ae5d23e7c578f2303e75da1e9c36d4bb49a667e",
+      "invocation": {
+        "byte_length": 18067,
+        "path": "invocation.json",
+        "sha256": "f3f59a13b427341e91ecce97d0d2c39d49f5c029694d8cd8e1acc9945822cac3"
+      },
+      "stdout": {
+        "byte_length": 705,
+        "path": "stdout.log",
+        "sha256": "648213f91f1495ae702ec6563e02ff1cf5515bbb659b730d67fe9e71f43fbbcc"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "archive_relative_path": "sdk2-signed-approach-read-v1-verification-57b0e245f48044528faace8b3bd8c7bf",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "d564939b2f2db91c1b4b4278f83a5ca16adb5ff24a857fbf22fb4815576cf3db",
+        "byte_length": 1528
+      },
+      "input_count": 4,
+      "retained_files": 4,
+      "retained_bytes": 13932,
+      "ok": false,
+      "exit_code": 1,
+      "wall_s": 1.0893004999961704,
+      "source_commit": "7ae5d23e7c578f2303e75da1e9c36d4bb49a667e",
+      "invocation": {
+        "byte_length": 12193,
+        "path": "invocation.json",
+        "sha256": "cc041b1d96f959f5a59135a2c9355006cfb3fe4a66c8902a4ebe09de3fe3a797"
+      },
+      "stdout": {
+        "byte_length": 0,
+        "path": "stdout.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "byte_length": 211,
+        "path": "stderr.log",
+        "sha256": "aa07bb54165ea9e475a1904bcdb12d0d0d974a20d24e4b724f7bd191e64d3ff1"
+      }
+    }
+  ],
+  "summary": {
+    "controls": {
+      "automatic_adoption": false,
+      "negative": 73,
+      "parents": [
+        [
+          "sdk2-signed-feedback-v2",
+          "0fee1c1cab790c30f33aa51f3cba6f565bd22bf8e46d8643d3961ff4758e6d16"
+        ],
+        [
+          "sdk2-signed-feedback-v2-verification-4f9b99a0f7bc414c8cb5b59150ea4baf",
+          "029eff8011b8c189cf5e49d13080587a32602c52d655cb7780b610a0b3f4a557"
+        ]
+      ],
+      "physical_acceptance_authority": false,
+      "positive": 180,
+      "proposal": [
+        "sdk2-signed-approach-v1-declaration-verification-ecc04a59c6c4471c9b24022a09cb7efe",
+        "470f218a53918a3769416336eb73fdac2fb319c4e5716da77529e345064a755d"
+      ],
+      "release_authority": false,
+      "solver_steps": 0,
+      "source_commit": "7ae5d23e7c578f2303e75da1e9c36d4bb49a667e",
+      "training_data_authority": false,
+      "valid": true,
+      "world_build_count": 0
+    },
+    "failed_stage": "primary",
+    "exception": "AssertionError",
+    "exit_code": 1,
+    "agreement": false,
+    "behavioral_decision": null
+  }
+}

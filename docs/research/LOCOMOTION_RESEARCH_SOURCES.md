@@ -4327,6 +4327,49 @@ carries all four openings forward. Retain the earlier motor projection
 sources, licensing limits and distinction between Jolt images.
 These comparisons add no outside data, training authority or release claim.
 
+### 2026-12-23. Support impulse, signed warnings and a compact timeout
+
+[Component twenty-five](../../sdk/discovery/creature_comparison_component_v25.json)
+binds the measurements on 7ae5d23e and the new declarations.
+The [support screen](../../sdk/discovery/creature_leverage_pitch_result_v1.json) and four independent
+archive comparisons retain the miss. More reach coincided with less
+initial impulse and motion was mixed at the first lost degree.
+[All 32 directed cases](../../sdk/discovery/creature_lever_event_order_result_v1.json) retained load through
+the loss, with opposition from solve one. A later reversal cannot
+explain the onset of this contribution.
+The [signed review](../../sdk/discovery/creature_signed_approach_result_v2.json) and
+[one-command test](../../sdk/discovery/creature_signed_warning_result_v2.json) use the same 128 main starts.
+Measured rate warned on all four CPU MuJoCo crossings and all eleven on
+each Jolt image. It also raised more false alarms than requested
+velocity.
+On Rapier, both warnings fired at three first crossings. Each warning
+alone caught two more. Inspect the delivered commands and measured
+motion through those four disagreements. Test any combined warning for
+false alarms on fresh starts.
+
+The [timeout](../../sdk/discovery/creature_stride_sweep_result_v1.json) and
+[accounting](../../sdk/discovery/creature_stride_interruption_result_v1.json) retain all 1,040
+dispositions. Only the 32 full pilot starts have independent
+behavioral readback. The [new schedule](../../sdk/discovery/creature_stride_segments_design_v2.json)
+keeps all starts fresh and uses whole batches. Preserve the
+one-hour ceiling, original tie rule, vetoes and required repetitions.
+The earlier fixture failures, interrupted writes, timing refusals
+and unverified starts remain in their own records.
+Thirteen staged owners took 2,993.78 seconds for 5,590 controls, 416
+cleanup checks and thirteen runtime probes. The 33,215 retained files
+total 3,098,005,278 bytes. The 200 focused tests, independent readers
+and replay ran separately. The four-reader pass covered 16 pairs in
+173.51 seconds and used 241.08 CPU seconds. All thirteen rehearsals ran
+without physics.
+[Four complete suites](../../sdk/discovery/creature_mechanics_kernel_result_v1.json)
+each returned the same 17,641 observations. The first order saved only
+4.221 seconds (3.16 percent) and the other saved 21.714 seconds (15.07
+percent). Keep the original vector products.
+The [Rapier overlap](../../sdk/discovery/creature_signed_paired_warnings_result_v1.json)
+and both original forecasts retain their separate claim limits.
+These results apply to development only. They authorize no training,
+adoption, qualification or release.
+
 ### 2026-12-22. Signed openings, contact geometry and continuing gait
 
 The [twenty-fourth comparison](../../sdk/discovery/creature_comparison_component_v24.json)

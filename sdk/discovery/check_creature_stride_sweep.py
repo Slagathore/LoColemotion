@@ -71,7 +71,77 @@ def assignment(file, pos):
                 profile_id={2: "baseline", 3: "wave_0"}.get(opening, "joint_population_27"))
 
 
+SEGMENT_PILOT = "creature_stride_sweep_route_v2.json"
+SEGMENTS = 3
+
+
+def read_bounds(file):
+    # Derive the logical grid and offsets without the partition writer's table.
+    if file == SEGMENT_PILOT:
+        return PILOT, 0, 32
+    match = re.fullmatch(r"creature_stride_sweep_b([24])_p([01])_s([0-9])_v2\.json", file)
+    assert match is not None
+    body, phase, k = map(int, match.groups())
+    assert (body, phase) in EXECUTIONS and k < SEGMENTS
+    size = [4 * len(range(i, 63, SEGMENTS)) for i in range(SEGMENTS)]
+    return f"creature_stride_sweep_b{body}_p{phase}_v1.json", sum(size[:k]), sum(size[:k+1])
+
+
+def independent_groups(items):
+    assert len(items) == len(EXECUTIONS) * SEGMENTS
+    accepted = []
+    for i, (b, phase) in enumerate(EXECUTIONS):
+        logical = f"creature_stride_sweep_b{b}_p{phase}_v1.json"
+        entries = [None] * 252
+        for k in range(SEGMENTS):
+            item = items[i*SEGMENTS + k]
+            file = item["file"]
+            assert file == f"creature_stride_sweep_b{b}_p{phase}_s{k}_v2.json"
+            group, first, stop = read_bounds(file)
+            assert group == logical and len(item["episodes"]) == stop-first
+            for pos, row in zip(range(first, stop), item["episodes"], strict=True):
+                assert entries[pos] is None
+                assert row["cell_id"] == assignment(group, pos)["cell_id"]
+                entries[pos] = row
+        assert all(r is not None for r in entries)
+        accepted.append(dict(file=logical, episodes=entries))
+    return accepted
+
+
+def verified_segments(pilot, items, commit):
+    if not __debug__:
+        raise RuntimeError("Active assertions required")
+    import creature_stride_segments as protocol
+    assert pilot["file"] == SEGMENT_PILOT and pilot["worlds"] == 32 and pilot["coverage"]["complete"]
+    assert len(items) == SEGMENTS * 4
+    seen = set()
+    for item in [pilot, *items]:
+        name = item["archive_relative_path"]
+        assert item["source_commit"] == commit and item["validation_agreement"] is True
+        assert re.fullmatch("sdk2-" + re.escape(item["file"][:-5].replace("_", "-")) + "-[0-9a-f]{32}", name)
+        assert name not in seen and item["worlds"] == read_bounds(item["file"])[2] - read_bounds(item["file"])[1]
+        seen.add(name)
+        if item is not pilot:
+            ref = item["route_prerequisite"]
+            assert ref["archive_relative_path"] == pilot["archive_relative_path"]
+            assert ref["receipt_sha256"] == pilot["owner_receipt"]["sha256"]
+    ranked = primary.summarize(protocol.join(items))
+    independent = outcome(independent_groups(items))
+    assert exact(ranked, independent)
+    return independent
+
+
 def verify_grid(file, c):
+    if file.endswith("_v2.json"):
+        logical, first, stop = read_bounds(file)
+        assert c["stride_segment"] == dict(
+            parent_panel=logical, first_slot=first, past_slot=stop,
+            plan="creature_stride_segments_design_v2.json",
+            sha256=h(D/"creature_stride_segments_design_v2.json"),
+            segments=1 if file == SEGMENT_PILOT else SEGMENTS)
+    else:
+        assert "stride_segment" not in c
+        logical, first, stop = file, 0, 32 if file == PILOT else 252
     pool = j(D/"creature_breadth_v1.json")["population_spec"]
     coefficient, = [p for p in pool["profiles"] if p["id"] == "joint_population_27"]
     absent, = [p for p in pool["profiles"] if p["id"] == "baseline"]
@@ -79,13 +149,13 @@ def verify_grid(file, c):
                                                         front_lag_steps=90, knee_peak_mrad=1835))
     records = []
     for i, (cell, speed) in enumerate(zip(c["cells"], c["initial_lateral_velocities_m_s"], strict=True)):
-        role = assignment(file, i)
+        role = assignment(logical, first + i)
         expected = dict(cell_id=role["cell_id"], descriptor=pool["descriptors"][role["body"]],
                         profile={2: absent, 3: clock}.get(role["opening"], coefficient),
                         motor_effectiveness=pool["conditions"][1]["motor_effectiveness"])
         assert exact(expected, cell) and speed == (.0045 if role["start"] else -.0045)
         records.append(role)
-    assert len(records) == (32 if file == PILOT else 252)
+    assert len(records) == stop - first
     data = [c["cells"], c["initial_lateral_velocities_m_s"], records]
     raw = json.dumps(data, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
     assert c["stride_inputs"] == dict(cells=len(records), sha256=hashlib.sha256(raw).hexdigest())
@@ -317,7 +387,7 @@ def study(folder, file, commit):
     roles = verify_grid(file, c)
     pre = receipt["preflight"]["bindings"]
     verify_bindings(pre, roles)
-    full = file == PILOT
+    full = file in (PILOT, SEGMENT_PILOT)
     assert c["study"] == "stride_sweep_v1" and c["outer_steps"] == 520 and c["timestep_s"] == 1/600
     assert c["seed"] == 1062259 and not any(receipt[k] for k in native.FLAGS)
     assert c["maximum_worlds_per_batch"] == (2 if full else 4)
@@ -432,7 +502,10 @@ def outcome(items):
 def verified_role(name, contract, commit):
     if not __debug__:
         raise RuntimeError("Active assertions required")
-    assert contract in (trial.ROUTE, *trial.FILES)
+    if contract.endswith("_v2.json"):
+        read_bounds(contract)
+    else:
+        assert contract in (trial.ROUTE, *trial.FILES)
     assert re.fullmatch("sdk2-" + re.escape(contract[:-5].replace("_", "-")) + "-[0-9a-f]{32}", name)
     folder = E/name
     assert folder.resolve(strict=True) == E.resolve(strict=True)/name

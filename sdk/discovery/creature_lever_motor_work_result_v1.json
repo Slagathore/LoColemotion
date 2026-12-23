@@ -1,0 +1,610 @@
+{
+  "date": "2026-12-23",
+  "source_commit": "7ae5d23e7c578f2303e75da1e9c36d4bb49a667e",
+  "component": {
+    "path": "sdk/discovery/creature_comparison_component_v24.json",
+    "sha256": "376d48aec9327219984b7c2720cca9b69d6382f3132fd4da4a111edee9204c61"
+  },
+  "retained_in": "SporeSpore_Evidence",
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "all_attempts_retained": true,
+  "confirmed_gain": false,
+  "training_data_authority": false,
+  "model_trained": false,
+  "equivalence_authority": false,
+  "physical_acceptance_authority": false,
+  "challenge_execution_authority": false,
+  "automatic_adoption": false,
+  "qualification_authority": false,
+  "release_authority": false,
+  "schema_version": "locolemotion_creature_lever_motor_work_result_v1",
+  "step": "swing",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "mujoco_cpu",
+    "authority_mode": "archive_only",
+    "question_class": "development"
+  },
+  "question": "On the prepared end, did over half the positive sampled actuator work occur at a measured force limit in both the single and coupled placements? Did the amount of positive work rise while signed work fell?",
+  "status": "positive_work_mostly_below_cap",
+  "interpretation": "In both intervals and on both ends, most positive work occurred away from the measured limits. Over solves 121 through 600 all sixteen comparisons had more positive work and less signed work. This does not show where the torso rotation went.",
+  "next_gate": "Decompose the observed elevation history with the same shape, mass and joint clocks. Do not increase actuator limits.",
+  "earlier_declarations": [],
+  "independent_reader": 3,
+  "design": {
+    "step": "swing",
+    "ledger_scope": {
+      "subsystem": "discovery",
+      "engine_scope": "mujoco_cpu",
+      "authority_mode": "archive_only",
+      "question_class": "development"
+    },
+    "why": "A longer prepared lever can change contact moment while delivering little additional joint work. Contrast the measured force ceiling with altered loading before deciding between a faster request and changing posture or timing.",
+    "alternatives": [
+      "Change magnitude of requested joint rates.",
+      "Change support or the phase in which work is applied."
+    ],
+    "question": "On the prepared end, did over half the positive sampled actuator work occur at a measured force limit in both the single and coupled placements? Did the amount of positive work rise while signed work fell?",
+    "comparison": "Compare each of the two coupled placements with its same-end single placement on the unchanged counterstroke. Separate solves 1 through 120 and 121 through 600, inclusive. Keep 601 through 2400 solely for balance and complete history. Check the neutral, both and opposite-end controls identically.",
+    "split": "All 48 exposed main starts. Use both signs of bodies 0, 1, 3 and 6 on six placements. Verify the 26-start pilot and serial agreement only for provenance. No choice of interval or cohort follows a trajectory.",
+    "evaluator": "For each completed joint sample multiply its logged force by the observed joint displacement. Preserve the existing quadrature. Count a sample at the cap only on exact equality to either native force endpoint. Keep total positive work, negative work, signed work, positive work at a cap and cap counts by joint and end. Reconstruct independently using generalized forces, named sensors and the affine servo law with unit gear. Require every logged input to match its command and predecessor. Reconcile all three sums and 2400 intervals with each retained summary.",
+    "rule": "Resolve a majority only when twice the positive work at a cap differs from all positive work by more than 1e-9 times the larger of one joule and the total. Ties, zero work and smaller gaps remain unresolved. Mark consistent only on all eight signed pairs for the same end and window. If both placements are cap-dominated on every pair, first investigate timing or geometry. An interior majority cannot demonstrate that faster motion would succeed. Report work increases alongside losses without inferring transfer to body motion. No change to physical acceptance. For increases in positive and signed work use a difference larger than 1e-9 times the maximum of one joule and the magnitudes of both values. Report both directions and unresolved differences. Retain every per-joint value as [positive J, negative J, signed J, positive at a cap J, capped sample count, sample count].",
+    "controls": "Both readers must agree on positive, negative, idle, exactly saturated and interior samples. Reject altered channel order, gain, limit, gear, actuation law, sensor, state, targets, timing, metadata, force or work, repeated or missing pairs and nonfinite values. Require integer counts exactly and finite force and work within 1e-9 absolute and relative tolerance. Require all categorical results exactly.",
+    "budget": "Two independent reads of 115200 completed solves including 921600 joint samples. One declaration, a controls process and two readers, each limited to 600 seconds. Zero simulations or requests. No unobserved endpoint reconstruction.",
+    "stop": "Stop on missing or inconsistent evidence, unknown transmission, failed fixture, failed independent check or changed source. Preserve all prior vetoes, interruptions and outcomes. No adoption or training.",
+    "parents": [
+      [
+        "sdk2-drive-leverage-route-v1",
+        "33f46f16d7a652d48414f016af21dce73240e0cb3f8ed73e35532fe0a4c836ae"
+      ],
+      [
+        "sdk2-drive-leverage-route-v1-verification-da925dbf581049e6b2afaac69eb16c97",
+        "bc8d1644a16b536ee326d3027234e52957235c54aa128809e6e645dfc48dca6c"
+      ],
+      [
+        "sdk2-drive-leverage-v1",
+        "03b52dc8ca87e243b4c2968de7d229121f78eaa0eb87b815588dddcd2dc677c7"
+      ],
+      [
+        "sdk2-drive-leverage-v1-verification-766982ca7cdf4edfa8e796acbd02e6a1",
+        "e94363f13b57dd09eb42927daba4adab11079a8b12b578645a7aa8c915254fd0"
+      ]
+    ],
+    "schema_version": "locolemotion_lever_motor_work_v1",
+    "component": "376d48aec9327219984b7c2720cca9b69d6382f3132fd4da4a111edee9204c61",
+    "source": "7ae5d23e7c578f2303e75da1e9c36d4bb49a667e",
+    "world_build_count": 0,
+    "solver_steps": 0,
+    "physical_acceptance_authority": false,
+    "training_data_authority": false,
+    "model_trained": false,
+    "challenge_execution_authority": false,
+    "automatic_adoption": false,
+    "release_authority": false,
+    "equivalence_authority": false,
+    "programs": {
+      "controls": "bc0ceb3bbfc9126daa0d82e01afbe6b792581bf7516d40e2abcbfd1262ad5e37",
+      "read": "a3b4b0296479c9fa517fa1a2ab278f378ee228926ecb6ff2d0d711939c38a685",
+      "verify": "c99c94ea08709c228ff5c23d6834876c349a9ec2e3bb6e0ba7aec90aad167d36"
+    },
+    "modules_bytes": [
+      {
+        "path": "sdk/discovery/check_creature_leverage_pitch.py",
+        "sha256": "f77d8421a25b1eea7d393be4d7fddfc54aaba6158c69f1ebc3fbd060dfc08a9c",
+        "byte_length": 388
+      },
+      {
+        "path": "sdk/discovery/creature_point_native.py",
+        "sha256": "a74e2edca3dfeafdaef1037a05d80d8cd2386273c2bdb835838ea7c3bf70d7f4",
+        "byte_length": 11295
+      },
+      {
+        "path": "sdk/discovery/creature_native_model.py",
+        "sha256": "c76c5196bc085e260939067f8b5c887a5167f47e3aefef1314f0222889bfc2c2",
+        "byte_length": 12734
+      },
+      {
+        "path": "sdk/discovery/creature_righting_sequence.py",
+        "sha256": "34866a12e3333f230f48a21d945942544360fa67cdd2fa661053384db76f4bc0",
+        "byte_length": 12311
+      },
+      {
+        "path": "sdk/discovery/motor_effectiveness_task.py",
+        "sha256": "2c5bcdadf17556bc6fa06e481a0a36e1c083750a17b0775d742a23c32aaa278d",
+        "byte_length": 12025
+      }
+    ],
+    "sources": [
+      {
+        "path": "sdk/discovery/creature_leverage_pitch_design_v1.json",
+        "sha256": "95aa9f8f714d7988e0bbd392144a075ef827166d43b63a7042ec67a8c4d51c8f",
+        "byte_length": 10469
+      },
+      {
+        "path": "sdk/discovery/creature_leverage_pitch_v1.json",
+        "sha256": "b31aee661cdb15a613457537c458259d1a1235b15bfa12d7c56a51eb5eca9da3",
+        "byte_length": 474206
+      }
+    ]
+  },
+  "retained": [
+    {
+      "archive_relative_path": "sdk2-lever-motor-work-v1-declaration-verification-343a8d47262a4befba6fd765f480770d",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "9081efcb3e025ea0b2c6c4aabdd944cc3063273afdb2d7fd1d8571b067eb2c1c",
+        "byte_length": 1476
+      },
+      "input_count": 4,
+      "retained_files": 4,
+      "retained_bytes": 14825,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 0.4491272999730427,
+      "source_commit": "7ae5d23e7c578f2303e75da1e9c36d4bb49a667e",
+      "invocation": {
+        "byte_length": 7383,
+        "path": "invocation.json",
+        "sha256": "94e968bd24161bc58e0f8978e85ef110efb7961aa89702dd6758511bc2cb9741"
+      },
+      "stdout": {
+        "byte_length": 5966,
+        "path": "stdout.log",
+        "sha256": "0cff9056fc45273902d17670982b084604df01b3542c4f43cead971b5cc284fa"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "archive_relative_path": "sdk2-lever-motor-work-controls-v1-verification-2bfe04efa5e746f3ac94cf48af66a425",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "b9268bb70dfb7ac12b7863c7e6058afbf908cef1d60c22e159cd2d49a9b8ac7c",
+        "byte_length": 1633
+      },
+      "input_count": 5,
+      "retained_files": 4,
+      "retained_bytes": 22650,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 2.087236999999732,
+      "source_commit": "7ae5d23e7c578f2303e75da1e9c36d4bb49a667e",
+      "invocation": {
+        "byte_length": 20064,
+        "path": "invocation.json",
+        "sha256": "d3e57b21053dc3a0ae9746ffca3a263f9addd7380c8fc446b93f5344591ced1e"
+      },
+      "stdout": {
+        "byte_length": 953,
+        "path": "stdout.log",
+        "sha256": "de31f68c2459ea16bca77e4998513173ca2b255c0ba24835ef36adf7390fc2eb"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "archive_relative_path": "sdk2-lever-motor-work-read-v1-verification-db1e172ea1c9488aa55bfb6221887ce7",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "82056a40132882a2c0facfb1ec406372a5d8e801b65ac08a6f42c004dc877711",
+        "byte_length": 1792
+      },
+      "input_count": 6,
+      "retained_files": 4,
+      "retained_bytes": 163497,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 32.045190099976026,
+      "source_commit": "7ae5d23e7c578f2303e75da1e9c36d4bb49a667e",
+      "invocation": {
+        "byte_length": 13683,
+        "path": "invocation.json",
+        "sha256": "8bb0fc024839e5a7dfab5cbaddf6056028fa6ed4e2204bc1a8ad5b5ac29e6e79"
+      },
+      "stdout": {
+        "byte_length": 148022,
+        "path": "stdout.log",
+        "sha256": "e427e266dc0cd36a2737c84ba7a83ff23cc53b673a5992d17ef99e867f7c0651"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "archive_relative_path": "sdk2-lever-motor-work-verify-v1-verification-d60f8e0a462a4f19b7964cc17bf97809",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "a879dcdb459a62e827ad3cf9a07f93d1da2d036116928d16a501d43d96c26c2b",
+        "byte_length": 1942
+      },
+      "input_count": 7,
+      "retained_files": 4,
+      "retained_bytes": 165951,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 42.13112880001427,
+      "source_commit": "7ae5d23e7c578f2303e75da1e9c36d4bb49a667e",
+      "invocation": {
+        "byte_length": 15729,
+        "path": "invocation.json",
+        "sha256": "2919508c46c9c7986b4c158647102ef7b588f0f4889783309567399f4e84ec90"
+      },
+      "stdout": {
+        "byte_length": 148280,
+        "path": "stdout.log",
+        "sha256": "1b5e66a8f3c3afc0937aad64116c64c8fbbf467534964670af6e5721493374bf"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "summary": {
+    "controls": {
+      "automatic_adoption": false,
+      "negative": 74,
+      "parents": [
+        [
+          "sdk2-drive-leverage-route-v1",
+          "33f46f16d7a652d48414f016af21dce73240e0cb3f8ed73e35532fe0a4c836ae"
+        ],
+        [
+          "sdk2-drive-leverage-route-v1-verification-da925dbf581049e6b2afaac69eb16c97",
+          "bc8d1644a16b536ee326d3027234e52957235c54aa128809e6e645dfc48dca6c"
+        ],
+        [
+          "sdk2-drive-leverage-v1",
+          "03b52dc8ca87e243b4c2968de7d229121f78eaa0eb87b815588dddcd2dc677c7"
+        ],
+        [
+          "sdk2-drive-leverage-v1-verification-766982ca7cdf4edfa8e796acbd02e6a1",
+          "e94363f13b57dd09eb42927daba4adab11079a8b12b578645a7aa8c915254fd0"
+        ]
+      ],
+      "physical_acceptance_authority": false,
+      "positive": 25,
+      "proposal": [
+        "sdk2-lever-motor-work-v1-declaration-verification-343a8d47262a4befba6fd765f480770d",
+        "9081efcb3e025ea0b2c6c4aabdd944cc3063273afdb2d7fd1d8571b067eb2c1c"
+      ],
+      "release_authority": false,
+      "solver_steps": 0,
+      "source_commit": "7ae5d23e7c578f2303e75da1e9c36d4bb49a667e",
+      "training_data_authority": false,
+      "valid": true,
+      "world_build_count": 0
+    },
+    "agreement": true,
+    "result": {
+      "cap_majority": [],
+      "channels": 921600,
+      "contrasts": [
+        {
+          "capped": 0,
+          "end": "front",
+          "interior": 8,
+          "offset": 0,
+          "pairs": [
+            {
+              "body": 0,
+              "net": 1,
+              "new": -1,
+              "old": -1,
+              "positive": 1,
+              "sign": -1
+            },
+            {
+              "body": 0,
+              "net": 1,
+              "new": -1,
+              "old": -1,
+              "positive": 1,
+              "sign": 1
+            },
+            {
+              "body": 1,
+              "net": 1,
+              "new": -1,
+              "old": -1,
+              "positive": 1,
+              "sign": -1
+            },
+            {
+              "body": 1,
+              "net": 1,
+              "new": -1,
+              "old": -1,
+              "positive": 1,
+              "sign": 1
+            },
+            {
+              "body": 3,
+              "net": 1,
+              "new": -1,
+              "old": -1,
+              "positive": 1,
+              "sign": -1
+            },
+            {
+              "body": 3,
+              "net": 1,
+              "new": -1,
+              "old": -1,
+              "positive": 1,
+              "sign": 1
+            },
+            {
+              "body": 6,
+              "net": 1,
+              "new": -1,
+              "old": -1,
+              "positive": 1,
+              "sign": -1
+            },
+            {
+              "body": 6,
+              "net": 1,
+              "new": -1,
+              "old": -1,
+              "positive": 1,
+              "sign": 1
+            }
+          ],
+          "window": 0
+        },
+        {
+          "capped": 0,
+          "end": "front",
+          "interior": 8,
+          "offset": 8,
+          "pairs": [
+            {
+              "body": 0,
+              "net": -1,
+              "new": -1,
+              "old": -1,
+              "positive": 1,
+              "sign": -1
+            },
+            {
+              "body": 0,
+              "net": -1,
+              "new": -1,
+              "old": -1,
+              "positive": 1,
+              "sign": 1
+            },
+            {
+              "body": 1,
+              "net": -1,
+              "new": -1,
+              "old": -1,
+              "positive": 1,
+              "sign": -1
+            },
+            {
+              "body": 1,
+              "net": -1,
+              "new": -1,
+              "old": -1,
+              "positive": 1,
+              "sign": 1
+            },
+            {
+              "body": 3,
+              "net": -1,
+              "new": -1,
+              "old": -1,
+              "positive": 1,
+              "sign": -1
+            },
+            {
+              "body": 3,
+              "net": -1,
+              "new": -1,
+              "old": -1,
+              "positive": 1,
+              "sign": 1
+            },
+            {
+              "body": 6,
+              "net": -1,
+              "new": -1,
+              "old": -1,
+              "positive": 1,
+              "sign": -1
+            },
+            {
+              "body": 6,
+              "net": -1,
+              "new": -1,
+              "old": -1,
+              "positive": 1,
+              "sign": 1
+            }
+          ],
+          "window": 1
+        },
+        {
+          "capped": 0,
+          "end": "rear",
+          "interior": 8,
+          "offset": 2,
+          "pairs": [
+            {
+              "body": 0,
+              "net": 1,
+              "new": -1,
+              "old": -1,
+              "positive": 1,
+              "sign": -1
+            },
+            {
+              "body": 0,
+              "net": 1,
+              "new": -1,
+              "old": -1,
+              "positive": 1,
+              "sign": 1
+            },
+            {
+              "body": 1,
+              "net": 1,
+              "new": -1,
+              "old": -1,
+              "positive": 1,
+              "sign": -1
+            },
+            {
+              "body": 1,
+              "net": 1,
+              "new": -1,
+              "old": -1,
+              "positive": 1,
+              "sign": 1
+            },
+            {
+              "body": 3,
+              "net": 1,
+              "new": -1,
+              "old": -1,
+              "positive": 1,
+              "sign": -1
+            },
+            {
+              "body": 3,
+              "net": 1,
+              "new": -1,
+              "old": -1,
+              "positive": 1,
+              "sign": 1
+            },
+            {
+              "body": 6,
+              "net": -1,
+              "new": -1,
+              "old": -1,
+              "positive": 1,
+              "sign": -1
+            },
+            {
+              "body": 6,
+              "net": -1,
+              "new": -1,
+              "old": -1,
+              "positive": 1,
+              "sign": 1
+            }
+          ],
+          "window": 0
+        },
+        {
+          "capped": 0,
+          "end": "rear",
+          "interior": 8,
+          "offset": 8,
+          "pairs": [
+            {
+              "body": 0,
+              "net": -1,
+              "new": -1,
+              "old": -1,
+              "positive": 1,
+              "sign": -1
+            },
+            {
+              "body": 0,
+              "net": -1,
+              "new": -1,
+              "old": -1,
+              "positive": 1,
+              "sign": 1
+            },
+            {
+              "body": 1,
+              "net": -1,
+              "new": -1,
+              "old": -1,
+              "positive": 1,
+              "sign": -1
+            },
+            {
+              "body": 1,
+              "net": -1,
+              "new": -1,
+              "old": -1,
+              "positive": 1,
+              "sign": 1
+            },
+            {
+              "body": 3,
+              "net": -1,
+              "new": -1,
+              "old": -1,
+              "positive": 1,
+              "sign": -1
+            },
+            {
+              "body": 3,
+              "net": -1,
+              "new": -1,
+              "old": -1,
+              "positive": 1,
+              "sign": 1
+            },
+            {
+              "body": 6,
+              "net": -1,
+              "new": -1,
+              "old": -1,
+              "positive": 1,
+              "sign": -1
+            },
+            {
+              "body": 6,
+              "net": -1,
+              "new": -1,
+              "old": -1,
+              "positive": 1,
+              "sign": 1
+            }
+          ],
+          "window": 1
+        }
+      ],
+      "flag_events": 0,
+      "interior_majority": [
+        [
+          "front",
+          0
+        ],
+        [
+          "front",
+          1
+        ],
+        [
+          "rear",
+          0
+        ],
+        [
+          "rear",
+          1
+        ]
+      ],
+      "physical_success": false,
+      "solves": 115200,
+      "starts": 48
+    }
+  }
+}
