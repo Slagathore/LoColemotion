@@ -28,6 +28,7 @@ E = Path("../SporeSpore_Evidence")
 PILOT = "creature_stride_sweep_route_v1.json"
 EXECUTIONS = ((2, 0), (4, 1), (4, 0), (2, 1))
 READ = (180, 181, 193, 208, 224, 240, 271, 303, 351, 423, 519)
+LONG_READ = (*READ, 520, 600, 720, 840, 960, 1080, 1200, 1320, 1439)
 REFS = {0: "fixed27", 1: "repeat", 2: "baseline", 3: "scheduler", 5: "rise_low", 7: "rise_mid"}
 
 
@@ -162,8 +163,10 @@ def verify_grid(file, c):
     return records
 
 
-def request(role, tick):
-    assert type(tick) is int and 0 <= tick < 520
+def request(role, tick, *, repeat=False):
+    assert type(repeat) is bool and type(tick) is int and 0 <= tick < (1440 if repeat else 520)
+    if repeat:
+        assert role["index"] in (None, 187, 2, 109) and role["opening"] in REFS
     index = role["index"]
     opening = role["opening"]
     cmd = bridge._motion_command(tick, "clocked")
@@ -199,15 +202,16 @@ class Replay(GaitCell):
                               model_xml_sha256=self.binding["model_xml_sha256"]))
 
 
-def replay(cell, role, row, prior, inspect, metadata, maximum, public):
+def replay(cell, role, row, prior, inspect, metadata, maximum, public, *, repeat=False):
     tick = row["outer_step"]
-    cmd = request(role, tick)
+    probes = LONG_READ if repeat else READ
+    cmd = request(role, tick, repeat=repeat)
     stride = row["stride"]
     assert set(stride) == {"family", "amplitude", "inputs"}
     assert stride["family"] == cmd["gait_family_id"] and exact(stride["amplitude"], cmd["gait_amplitude"])
     if public is not None:
-        assert exact(cmd, public["request"]["command"]) and ("stride_prior" in public) == (tick in READ)
-    if tick not in READ:
+        assert exact(cmd, public["request"]["command"]) and ("stride_prior" in public) == (tick in probes)
+    if tick not in probes:
         assert stride["inputs"] is None
         return False
     data = stride["inputs"]
@@ -272,6 +276,10 @@ def observe(proof, row, bounds):
 
 
 def read_batch(core, c, audit, arc, roles, pre, full, stack):
+    repeat = c.get("study") == "stride_repeat_v1"
+    if repeat:
+        assert full and c["outer_steps"] == 1440
+    checks = LONG_READ if repeat else READ
     base = "native/" + audit["batch_id"] + "/"
     ids = audit["cell_indices"]
     size = len(ids)
@@ -303,7 +311,7 @@ def read_batch(core, c, audit, arc, roles, pre, full, stack):
         assert base+"controller.jsonl" not in arc.inventory and base+"trace.jsonl" not in arc.inventory
     values = [[0.] * 8 for _ in ids]
     applied, nonzero = [0]*size, [0]*size
-    for tick in range(520):
+    for tick in range(1440 if repeat else 520):
         rows = [next(stream) for _ in ids]
         public = [next(ctl) for _ in ids] if full else [None]*size
         if full:
@@ -315,14 +323,19 @@ def read_batch(core, c, audit, arc, roles, pre, full, stack):
             cell = c["cells"][i]
             proof = proofs[pos]
             speed = tracks[pos]["speed"]
-            if replay(cell, roles[i], row, values[pos], actors[pos], metas[pos], speed, public[pos]):
+            if replay(cell, roles[i], row, values[pos], actors[pos], metas[pos], speed, public[pos], repeat=repeat):
                 proof["changed"].append(tick)
-            if tick in READ:
+            if tick in checks:
                 proof["checked"].append(tick)
             values[pos], stats = verify_delivery(cell, row, values[pos], speed, public[pos])
             applied[pos] += stats[1]
             nonzero[pos] += stats[2]
             observe(proof, row, bounds[pos])
+            if repeat and tick == 519:
+                tracks[pos]["screen"] = tracks[pos]["metrics"].copy()
+                proof["screen_end"] = proof.pop("end")
+            if repeat and tick == 1439:
+                proof["end"] = row["samples"][-1]["qpos"][:2]
     for handle in (stream, ctl, trace):
         assert handle is None or next(handle, None) is None
     assert exact(proofs, audit["audit"]["stride_delivery"])

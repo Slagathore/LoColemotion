@@ -11,28 +11,37 @@ from gpu_quadruped_model import f32
 INPUTS = ("request", "native_observation", "stability", "kinematics", "stride_prior")
 
 
+def schedule(name):
+    if isinstance(name, str) and name.startswith("repeat_"):
+        import creature_stride_repeat_action
+        return creature_stride_repeat_action
+    return action
+
+
 def project(control):
+    program = schedule(control["binding"]["cell_id"])
     tick = control["outer_step"]
     request = control["request"]
     cmd = request["command"]
-    require(request["state"]["semantic_step"] == tick and ("stride_prior" in control) == (tick in action.PROBES),
+    require(request["state"]["semantic_step"] == tick and ("stride_prior" in control) == (tick in program.PROBES),
             "Missing or extra stride check")
     expected = bridge._motion_command(tick, "clocked")
-    expected["gait_family_id"], expected["gait_amplitude"] = action.command(
-        *action.parse(control["binding"]["cell_id"]), tick)
+    expected["gait_family_id"], expected["gait_amplitude"] = program.command(
+        *program.parse(control["binding"]["cell_id"]), tick)
     require(same_bits(cmd, expected), "Stride command changed")
     return dict(family=cmd["gait_family_id"], amplitude=cmd["gait_amplitude"],
-                inputs={k: control[k] for k in INPUTS} if tick in action.PROBES else None)
+                inputs={k: control[k] for k in INPUTS} if tick in program.PROBES else None)
 
 
 def verify(row, previous):
+    program = schedule(row["binding"]["cell_id"])
     value, tick = row["stride"], row["outer_step"]
-    opening, index = action.parse(row["binding"]["cell_id"])
-    family, level = action.command(opening, index, tick)
+    opening, index = program.parse(row["binding"]["cell_id"])
+    family, level = program.command(opening, index, tick)
     require(type(value) is dict and set(value) == {"family", "amplitude", "inputs"}
             and value["family"] == family and same_bits(value["amplitude"], level), "Wrong stride program")
     inputs = value["inputs"]
-    if tick not in action.PROBES:
+    if tick not in program.PROBES:
         require(inputs is None, "Unexpected stride snapshot")
         return
     require(type(inputs) is dict and set(inputs) == set(INPUTS), "Missing stride input")
@@ -48,8 +57,12 @@ def verify(row, previous):
 class Delivery:
     """Restore the same prior memory before each question. Never advance the live controller."""
 
+    program = action
+
     def __init__(self, core, cell, seed, metadata, stack):
-        self.controller = action.Cell(core, cell, seed=seed)
+        self.program = schedule(cell["cell_id"])
+        self.controller = self.program.Cell(core, cell, seed=seed)
+        self.steps = self.program.STEPS if self.program is not action else 520
         stack.callback(self.controller.close)
         self.metadata = metadata
         self.candidate = self.controller.variant
@@ -92,9 +105,11 @@ class Delivery:
                     self.first_crossing = self.n
             if self.n == 1200:
                 self.post_start = q[:2]
-            if self.n == 2600:
+            if self.n == 2600 and self.steps == 1440:
+                self.screen_end = q[:2]
+            if self.n == 5*self.steps:
                 self.post_end = q[:2]
-        if tick not in action.PROBES:
+        if tick not in self.program.PROBES:
             return
         require(same_bits(row["binding"], self.controller.binding), "Wrong stride episode")
         inputs = row["stride"]["inputs"]
@@ -113,8 +128,9 @@ class Delivery:
         self.read.append(tick)
 
     def finish(self):
-        require(tuple(self.read) == action.PROBES, "Incomplete stride delivery checks")
-        require(self.n == 2600 and self.post_start and self.post_end, "Stride checkpoint count")
-        return dict(cell_id=self.controller.cell_id, checked=self.read, changed=self.changed,
+        require(tuple(self.read) == self.program.PROBES, "Incomplete stride delivery checks")
+        require(self.n == 5*self.steps and self.post_start and self.post_end, "Stride checkpoint count")
+        extra = dict(screen_end=self.screen_end) if self.steps == 1440 else {}
+        return dict(**extra, cell_id=self.controller.cell_id, checked=self.read, changed=self.changed,
                     start=self.post_start, end=self.post_end, first_crossing=self.first_crossing,
                     crossed_samples=self.crossed, peak_excess=self.peak_excess)

@@ -1,0 +1,157 @@
+{
+  "schema_version": "locolemotion_reversal_pitch_design_v1",
+  "ledger_scope": {
+    "authority_mode": "development_discovery",
+    "engine_scope": "mujoco_cpu",
+    "question_class": "finite decision",
+    "subsystem": "discovery"
+  },
+  "step": "swing",
+  "why": "The six-placement screen improved support without meeting the fixed angular margin. Across 32 directed starts load continued from peak to loss. The relative contribution from the opposite limbs opposed the turn from the first solve. None of these observations shows that a later reversal caused the loss. The active opening is the most different intervention available within the existing pose sequence.",
+  "alternatives": [
+    "Change static placement again to trade reach for impulse, with single-end posture unchanged as a reference.",
+    "Drive the opposite limbs in the other direction from command zero while holding the prepared pair toward the loaded limit. Keep the rest of the program and all limits.",
+    "Change from an inverted sagittal turn to a lateral rocking sequence with a different contact policy. This would require a separate preparation and safety contract."
+  ],
+  "question": "Does reversing the far limbs at release add the required signed turn and margin while retaining load, standing, peak rotation and joint safety?",
+  "comparison": "Retain all six earlier control programs with fresh named starts and the original placement geometry. Test a front and rear directed sequence on the corresponding coupled start. Change the first gather only. For the front trial set all eight normalized targets to +0.9, for rear to -0.9. Use the original duration, feedback, restoring withdrawal, termination and phase changes. The control's opening is +0.825 on the front and -0.825 on the rear. Credit the combination only. Verify sign, actuation, target differences and actual delivered commands with independent source and command reconstruction. Angles in milliradians follow the prior declaration. Keep roll at the original signed pi minus 0.05 radians, zero initial speed and five millimetres of clearance. Same geometry across the active start and its exact coupled control. Reverse both limbs of the other end before the common unload pulse. An earlier trial changed the axial drive after the opening.",
+  "split": "Pilot only on exposed body 2. Main only on the two signed starts of each exposed body 0, 1, 3 and 6. Treat the body as the paired unit. Rotate the eight roles by body and use both signs before the next placement. Keep every scheduled main start even after a motion miss. Fresh controller, world and evidence for every case. No imported state or historical control.",
+  "pilot": "Include separate upright and upper-limit guards. Repeat both signs of each preparation exactly once on fresh resets. Require all sixteen repeats, the two guards, observed feedback in every placement, active through brake and stance boundaries, complete native streams and independent replay. Require serial and partitioned pilot agreement. Check delivery of the initial pose independent of the resulting contact, turn or standing. Compare both signed opening deliveries to their unchanged coupled controls. Require both opposite limbs to receive a change in the intended direction on the first solve. Stop on technical failure.",
+  "evaluator": "At solver step 120 compare the signed elevation of the torso forward axis above its original horizontal plane, in degrees. Positive is front rising, negative is rear rising. For each of the first 120 solves use the complete contact frames to integrate upward ground impulse by torso, front distal, rear distal and remaining bodies. Clip negative vertical contributions at zero before summation. Use the share over the whole window for each class. Check the set of all surfaces on the first positively loaded solve in that window. Index distal bodies by the unaltered four-leg order. Record the second window cumulatively from reset. Retain the second checkpoint at solve 600, full peak, work, crossings, unresolved corrections, longest and terminal dwell. A missing or zero upward impulse cannot pass.",
+  "rule": "For each of the two reversal arms require the first loaded elements to be confined to its own distal pair, increased distal share and decreased torso share relative to neutral, a turn of at least five degrees toward that arm's rise, and at least five degrees more in that direction than every one of the seven other roles including the original preparation at that end at solve 120. Use strict positive differences for the load shares, treating changes of 1e-9 or less as ties. Treat elevations within 1e-8 degree of the five-degree criterion as boundary cases with no lead. Require both signs on at least two bodies. Withhold priority for any crossing or unresolved model correction in the full panel, loss of any single comparator stand, or a body where neutral beats this arm by five degrees of peak rotation on both signs. Count the latter as a loss even within 1e-8 degree of the boundary. Report both reversal arms, every signed outcome and terminal losses. No threshold is changed after observing outcomes. For a signed gain also require a changed delivery at identical initial coordinates. On the first solved sample compare applied native targets on the opposite four joints against the unchanged coupled start of the same sign. For a front trial require rear velocities to be no lower and at least one to be higher on each rear limb. For a rear trial require front velocities to be no higher and at least one to be lower on each front limb. Record all differences. Treat unchanged delivery as a miss on that signed case. A mismatched stream is a technical refusal.",
+  "safety": "Retain the exact terminal test of at least 300 consecutive qualifying solves without a joint crossing. Use the original height, torso, angular motion, contact and upright rules. Report missed holds and diagnostic nonconvergence separately. Require the original complete safety suite and placement controls, including rejection of swapped ends, signs, pilot assignments, malformed ages and loads, missing contacts, shifted clocks, crossed trajectories, stale sources and incomplete readback.",
+  "evidence": "For the six control and two reversed starts record the initial clearance, gravitational energy, orientation, declared program, first positive vertical impulse, all turn and load comparisons, amount of positive sampled motor work, per-cell verdict, raw force and command streams and every disposition. Reconstruct eligibility, chronology and the comparison with an independent reader on that same freeze. Check the first native velocity against the resolution and the independent solver stream. Retain the signed difference for each opposite joint.",
+  "next": "A qualifying combination would require a fresh comparison of target magnitude against opposite-limb direction. If the opening still fails, measure the opposite-end rotation and impulse before and after peak under the actual delivered velocities before another intervention. Retain a turn through solve 600 separately. Do not count an inverted placement as natural entry. Keep all original recovery anchors and full twelve-second confirmation for recovery claims.",
+  "stop": "Stop on a broken delivery, missing file, failed cleanup, source or binding change, invalid gate or inconsistent replay. Keep the entire technical refusal. Withhold dependent roles and preserve all observed misses. No replacement or acceptance on incomplete coverage.",
+  "budget": "Use one contained CPU owner at a time, four bounded replay partitions and a serial pilot comparison. Keep 3600 seconds each for the worker and reader, a 30 GiB reserve and 268435456 bytes per episode. Pilot 34 starts, 15396 commands and 76980 solves. Main 64 starts, 30720 commands and 153600 solves. Keep all original data. Report end-to-end and stage costs separately.",
+  "limits": "Prepared initial conditions contain different potential energy. This comparison cannot establish an ability to reach them, transfer actual load at the former switch point, stand after a natural fall or outperform the complete control family. These finite exposed observations convey no physical acceptance, training, challenge, equivalence or release authority.",
+  "seed": 1061228,
+  "signs": [
+    1,
+    -1
+  ],
+  "bodies": [
+    0,
+    1,
+    3,
+    6
+  ],
+  "pilot_body": 2,
+  "arms": [
+    "neutral",
+    "front",
+    "rear",
+    "both",
+    "coupled_front",
+    "coupled_rear",
+    "reverse_front",
+    "reverse_rear"
+  ],
+  "angles": [
+    1.44,
+    0.9
+  ],
+  "clearance_m": 0.005,
+  "windows": [
+    120,
+    600
+  ],
+  "horizon": 480,
+  "route_worlds": 34,
+  "main_worlds": 64,
+  "solver_hz": 600,
+  "decision_hz": 120,
+  "reader_parts": 4,
+  "source": "8aeb76caad4cb7aaf98029ccca40afe826a7bf49",
+  "component": "9e0287c3b3a25f341fbdfd3f3a8c52b575e8b89cbb31092fad42b43b417a7b46",
+  "safety_gate_required": true,
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "automatic_adoption": false,
+  "physical_acceptance_authority": false,
+  "release_authority": false,
+  "training_data_authority": false,
+  "challenge_execution_authority": false,
+  "equivalence_authority": false,
+  "model_trained": false,
+  "anchors": [
+    "neutral",
+    "front",
+    "rear",
+    "both",
+    "coupled_front",
+    "coupled_rear"
+  ],
+  "score_floor_deg": 5,
+  "boundary_deg": 1e-08,
+  "boundary_share": 1e-09,
+  "controls": "Retain the exact terminal test of at least 300 consecutive qualifying solves without a joint crossing. Use the original height, torso, angular motion, contact and upright rules. Report missed holds and diagnostic nonconvergence separately. Require the original complete safety suite and placement controls, including rejection of swapped ends, signs, pilot assignments, malformed ages and loads, missing contacts, shifted clocks, crossed trajectories, stale sources and incomplete readback.",
+  "costs": "Record owner, worker, reader and separate verifier wall times, raw bytes and the cost of the pilot including serial and partitioned replay.",
+  "live_authorized": false,
+  "archive_test": "Reconstruct all 48 earlier main placement starts with the new readers. Check both constructions on the 96 proposed inverted starts, identical release geometry for both active and coupled starts, and opposite-limb delivery at the first decision on every proposed reversal using the actual controller on matched inputs. No cached physical baseline or data from a sealed body.",
+  "antecedents": [
+    {
+      "path": "sdk/discovery/creature_leverage_pitch_design_v1.json",
+      "sha256": "95aa9f8f714d7988e0bbd392144a075ef827166d43b63a7042ec67a8c4d51c8f",
+      "byte_length": 10469
+    },
+    {
+      "path": "sdk/discovery/creature_leverage_pitch_v1.json",
+      "sha256": "b31aee661cdb15a613457537c458259d1a1235b15bfa12d7c56a51eb5eca9da3",
+      "byte_length": 474206
+    },
+    {
+      "path": "sdk/discovery/creature_leverage_pitch_result_v1.json",
+      "sha256": "5b527c4851ad9d284272e1d136a07996dd405f85dce82ca596f5fd614011073b",
+      "byte_length": 23817
+    },
+    {
+      "path": "sdk/discovery/creature_lever_event_order_result_v1.json",
+      "sha256": "d4b2f6d19a4461e5205e013c7512e5708454db305b3ad79988bb15861d680be9",
+      "byte_length": 20219
+    },
+    {
+      "path": "sdk/discovery/creature_lever_rotation_result_v1.json",
+      "sha256": "23bbfdca51b7dc4ca70f88f89da0e76712e66506e09ae18e2abc35505cbda88a",
+      "byte_length": 16854
+    },
+    {
+      "path": "sdk/discovery/creature_comparison_component_v25.json",
+      "sha256": "9e0287c3b3a25f341fbdfd3f3a8c52b575e8b89cbb31092fad42b43b417a7b46",
+      "byte_length": 549790
+    }
+  ],
+  "input_digests": {
+    "route": "f53c4070306870943b93363695a00f683d373583ad3c1eda1462f5f2d0f55499",
+    "main": "d4a49eccbec3cf25a229e8db9fa1016c72c2bcde14d5439d55fac7dc43084838"
+  },
+  "coupled_mrad": [
+    1540,
+    720,
+    -1200,
+    0
+  ],
+  "gather_targets": {
+    "reverse_front": [
+      0.9,
+      0.9,
+      0.9,
+      0.9,
+      0.9,
+      0.9,
+      0.9,
+      0.9
+    ],
+    "reverse_rear": [
+      -0.9,
+      -0.9,
+      -0.9,
+      -0.9,
+      -0.9,
+      -0.9,
+      -0.9,
+      -0.9
+    ]
+  },
+  "qualification_authority": false
+}

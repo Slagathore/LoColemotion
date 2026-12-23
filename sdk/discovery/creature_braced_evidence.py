@@ -9,6 +9,7 @@ from creature_control_points import BODIES, SIGNS, STEPS, signed
 
 NAMES = ("neutral", "front", "rear", "both")
 COUPLED = ("coupled_front", "coupled_rear")
+REVERSALS = ("reverse_front", "reverse_rear")
 GROUPS = ("torso", "front", "rear", "other")
 
 
@@ -120,8 +121,29 @@ def verify(row, cell):
         previous = w
 
 
-def coverage(rows, details, clocks, pairs, records, *, leverage=False):
-    modes = NAMES + COUPLED if leverage else NAMES
+def arms_for(leverage, reversal):
+    require(type(leverage) is type(reversal) is bool and not (leverage and reversal), "Mixed support screens")
+    if reversal:
+        return REVERSALS, NAMES + COUPLED + REVERSALS
+    return (COUPLED, NAMES + COUPLED) if leverage else (("front", "rear"), NAMES)
+
+
+def delivery(arm, table):
+    """Only credit motion if changed velocities reached both opposite limbs."""
+    require(arm in REVERSALS, "Unknown active opening")
+    active, reference = table[arm], table[arm.replace("reverse_", "coupled_")]
+    for start in (active, reference):
+        require(len(start["initial"]) == 15 and len(start["velocity"]) == 8
+                and all(finite(x) for x in start["initial"] + start["velocity"]), "Malformed first solve")
+    require(active["initial"] == reference["initial"], "Changed preparation in delivery comparison")
+    sign, lo = (1, 4) if arm == "reverse_front" else (-1, 0)
+    shifts = [sign*(active["velocity"][i] - reference["velocity"][i]) for i in range(lo, lo+4)]
+    changed = min(shifts) >= 0 and max(shifts[:2]) > 0 and max(shifts[2:]) > 0
+    return dict(delta_rad_s=shifts, delivered=changed)
+
+
+def coverage(rows, details, clocks, pairs, records, *, leverage=False, reversal=False):
+    _, modes = arms_for(leverage, reversal)
     span = 2 * len(modes)
     require(len(records) == len(rows) == len(details) == 2 + 2*span
             and len(pairs) == span and len(clocks) == 2*span,
@@ -155,14 +177,20 @@ def coverage(rows, details, clocks, pairs, records, *, leverage=False):
         require(pair == dict(reference=rows[n+2]["cell"], repeat=rows[n+2+span]["cell"],
                              grade_equal=True, first={}, changed_eligibility=False), "Changed pilot repeat")
         require(clocks[n+span] == dict(clocks[n], cell=rows[n+2+span]["cell"]), "Repeat load drift")
+    if reversal:
+        first = {(r["sign"], r["timing"]): w["opening"]
+                 for r, w in zip(records[2:2+span], clocks[:span], strict=True)}
+        for side in SIGNS:
+            table = {name: first[side, name] for name in modes}
+            require(all(delivery(arm, table)["delivered"] for arm in REVERSALS), "Unexercised reversal")
     return dict(complete=True, counts=dict(counts))
 
 
-def score(arm, table, *, leverage=False):
-    candidates, modes = (COUPLED, NAMES + COUPLED) if leverage else (("front", "rear"), NAMES)
+def score(arm, table, *, leverage=False, reversal=False):
+    candidates, modes = arms_for(leverage, reversal)
     require(arm in candidates and set(table) == set(modes), "Support arm")
     w, neutral = table[arm], table["neutral"]
-    end = arm.removeprefix("coupled_")
+    end = arm.removeprefix("coupled_").removeprefix("reverse_")
     direction = 1 if end == "front" else -1
     turn = direction*w["pitch"]
     delta = {k: turn-direction*o["pitch"] for k, o in table.items() if k != arm}
@@ -178,12 +206,12 @@ def score(arm, table, *, leverage=False):
                 both=load and moved)
 
 
-def decide(rows, clocks, records, *, leverage=False):
-    candidates, modes = (COUPLED, NAMES + COUPLED) if leverage else (("front", "rear"), NAMES)
-    prefix = "leverage_" if leverage else "braced_"
+def decide(rows, clocks, records, *, leverage=False, reversal=False):
+    candidates, modes = arms_for(leverage, reversal)
+    prefix = "reversal_" if reversal else "leverage_" if leverage else "braced_"
     require(len(records) == len(rows) == len(clocks) == len(BODIES)*len(SIGNS)*len(modes),
             "Main support coverage")
-    bank = {}
+    bank, initial = {}, {}
     unsafe = []
     for spec, row, reading in zip(records, rows, clocks, strict=True):
         name = spec["declaration"]["cell_id"]
@@ -195,6 +223,8 @@ def decide(rows, clocks, records, *, leverage=False):
         if not signed(row):
             unsafe.append(name)
         bank[key] = row, reading["windows"][0]
+        if reversal:
+            initial[key] = reading["opening"]
     require(set(bank) == {(b, s, a) for b in BODIES for s in SIGNS for a in modes}, "Changed support population")
     arms = {}
     for a in candidates:
@@ -204,7 +234,10 @@ def decide(rows, clocks, records, *, leverage=False):
             peaks = []
             for sign in SIGNS:
                 g, w = zip(*(bank[body, sign, name] for name in modes), strict=True)
-                item = score(a, dict(zip(modes, w, strict=True)), leverage=leverage)
+                item = score(a, dict(zip(modes, w, strict=True)), leverage=leverage, reversal=reversal)
+                if reversal:
+                    item.update(delivery(a, {k: initial[body, sign, k] for k in modes}))
+                    item["both"] = item["both"] and item["delivered"]
                 which = modes.index(a)
                 target = g[which]
                 if not target["eligible"] and any(x["eligible"] for x in g):

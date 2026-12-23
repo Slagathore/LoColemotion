@@ -42,6 +42,9 @@ def options(c):
                  and c.get("mode") == "route_ghost" and (
                      c.get("campaign_id") == "creature_stride_sweep_route_v1" or
                      (c.get("campaign_id") == "creature_stride_sweep_route_v2" and "stride_segment" in c)))
+        dual |= (c.get("study") == "stride_repeat_v1" and mode == "full"
+                 and c.get("mode") == "route_ghost" and c.get("campaign_id") == "creature_stride_repeat_route_v1"
+                 and "stride_repeat" in c)
         require(policy == POLICY and c.get("mode") in ("route_ghost", "development_discovery")
                 and "confirmation_spec" not in c and (dual or not c.get("readback", {}).get("reference_check", False)),
                 "Compact discovery scope or policy")
@@ -142,7 +145,7 @@ class Reader:
         self.n = len(creatures)
         self.positions, self.velocities = positions.tolist(), velocities.tolist()
         self.previous = [None]*self.n
-        self.stride = c.get("study") == "stride_sweep_v1"
+        self.stride = c.get("study") in ("stride_sweep_v1", "stride_repeat_v1")
         self.support = self.stride or c.get("study") == "support_sweep_v3"
         if self.support:
             self.corrections = [[0.] * 8 for _ in creatures]

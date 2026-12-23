@@ -350,13 +350,19 @@ def initial(creature, spec):
     start = spec["start"]
     angles = [0.0] * 8
     roll = 0.0 if start == "upright" else spec["sign"] * (math.pi - 0.05)
-    if start.startswith("leverage_"):
-        # Fresh reconstructions of the four historical controls keep their own identity.
+    if start.startswith(("leverage_", "reversal_")):
+        # Active trials reuse the coupled geometry, never a stored simulator state.
         mode = spec["timing"]
-        require(mode in ("neutral", "front", "rear", "both", "coupled_front", "coupled_rear")
-                and start == "leverage_" + mode and spec["declaration"]["cell_id"].startswith("lever_")
+        active = start.startswith("reversal_")
+        prefix, owner = ("reversal_", "rev_") if active else ("leverage_", "lever_")
+        allowed = ("neutral", "front", "rear", "both", "coupled_front", "coupled_rear")
+        if active:
+            allowed += ("reverse_front", "reverse_rear")
+        require(mode in allowed and start == prefix + mode and spec["declaration"]["cell_id"].startswith(owner)
                 and spec["decisions"] == STEPS and type(spec["sign"]) is int and spec["sign"] in SIGNS,
                 "Unbound leverage placement")
+        if active:
+            mode = mode.replace("reverse_", "coupled_")
         if mode == "coupled_front":
             angles = [1.54, .72] * 2 + [-1.2, 0.] * 2
         elif mode == "coupled_rear":

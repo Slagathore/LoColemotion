@@ -301,6 +301,28 @@ stopped before scoring. Two hosts checked setup speed after it changed.
 The cause of one request read failure remains unknown. Do not count
 an unstarted or invalid case as a walking loss.
 
+The [twenty-sixth component](../sdk/discovery/creature_comparison_component_v26.json)
+closes the [freshly segmented sweep](../sdk/discovery/creature_stride_sweep_result_v2.json) on 8aeb76ca.
+Every one of the 1,040 starts has independent readback. Of 216
+programs, 57 advanced to the short ranking and 159 missed. Joint
+crossings affected 128 programs. Other vetoes overlap.
+The three strongest minimum gains were 20.99, 19.79 and 19.24 cm
+over the best of six matched controls.
+
+Keep the [twelve-second confirmation](../sdk/discovery/creature_stride_repeat_design_v1.json)
+on one checked revision with full captures, the prior fixture and
+separate discovery images and a fresh comparison route. Use the
+same independently verified pilot for the twelve sections. Run
+three rounds in full and apply the original and extended endpoints.
+Reserve matched cross-engine trials for complete survivors.
+
+For recovery the [opening reversal](../sdk/discovery/creature_reversal_pitch_design_v1.json)
+retains all six earlier references and adds two active openings.
+Keep the two guards and the fresh repeated pilot separate from the
+64 main comparisons. Require both opposite limbs to change on
+matched inputs. Use the [current work order](SDK_PRODUCT_AND_ADAPTATION_ROADMAP.md)
+for safety checks, the paired warning follow-up and all stop rules.
+
 The [twenty-fifth component](../sdk/discovery/creature_comparison_component_v25.json)
 accounts for [74 CPU starts](../sdk/discovery/creature_leverage_pitch_result_v1.json) on 7ae5d23e.
 The combined placement moved load on all sixteen comparisons.
@@ -314,14 +336,8 @@ opening stroke from the same preparations.
 In the [first stride attempt](../sdk/discovery/creature_stride_sweep_result_v1.json) the 32-start pilot
 reproduced. The compact timeout left 236 invalid starts and 772
 withheld. The [accounting](../sdk/discovery/creature_stride_interruption_result_v1.json) gives no ranking.
-Use the [new schedule](../sdk/discovery/creature_stride_segments_design_v2.json) on one
-clean checked revision. Bind the new full pilot twice on each of
-twelve fresh 84-start owners. Keep two slots for full streams and four
-for compact capture. Require 430 controls per owner, independent
-reconstruction of each section and agreement on all four assembled
-panels. Keep all 216 programs and 144 fresh references. Require
-changed motor targets, joint safety and positive travel against
-every matched reference on each target before a full-length trial.
+The [segmented successor](../sdk/discovery/creature_stride_segments_design_v2.json)
+ran on 8aeb76ca. Keep the first attempt and the fresh readbacks separate.
 
 The [twenty-fourth component](../sdk/discovery/creature_comparison_component_v24.json)
 closes the [signed comparison](../sdk/discovery/creature_signed_feedback_result_v2.json)

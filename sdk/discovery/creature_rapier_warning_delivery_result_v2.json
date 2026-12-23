@@ -1,0 +1,427 @@
+{
+  "date": "2026-12-23",
+  "source_commit": "8aeb76caad4cb7aaf98029ccca40afe826a7bf49",
+  "component": {
+    "path": "sdk/discovery/creature_comparison_component_v25.json",
+    "sha256": "9e0287c3b3a25f341fbdfd3f3a8c52b575e8b89cbb31092fad42b43b417a7b46"
+  },
+  "retained_in": "SporeSpore_Evidence",
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "all_attempts_retained": true,
+  "confirmed_gain": false,
+  "training_data_authority": false,
+  "model_trained": false,
+  "equivalence_authority": false,
+  "physical_acceptance_authority": false,
+  "challenge_execution_authority": false,
+  "automatic_adoption": false,
+  "qualification_authority": false,
+  "release_authority": false,
+  "schema_version": "locolemotion_creature_rapier_warning_delivery_result_v2",
+  "step": "swing",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "rapier",
+    "authority_mode": "archive_only",
+    "question_class": "development"
+  },
+  "question": "Does either velocity warning change class at actual Rapier delivery, and does measured rate change in the direction suggested by the four disagreements?",
+  "status": "All four disagreements survived conversion to a motor word. Checking either signal covered seven first events. The direction test failed.",
+  "interpretation": "Each single warning caught five of seven first crossings and raised two other alerts before censoring. Their union caught seven with those same two other alerts and none on the 25 never-crossing starts. No first-event warning changed at delivery. Both request-only events were repeated controls with the same values. Their outward rate was lower at the next boundary, and the two measured-only changes had opposite signs. Endpoints cannot resolve the within-step history. The earlier overlap record listed an unused seed of 1061119. All 32 Rapier packets used 1062259. The earlier programs did not read a seed. Preserve that discrepancy and the separate V1 refusal.",
+  "next_gate": "Measure both individual warnings and their union without intervention on fresh signed Rapier starts. Require independent coverage and false-alarm counts before any intervention. Do not generalize across engines or count the repeated controls as independent bodies.",
+  "design": {
+    "ledger_scope": {
+      "subsystem": "discovery",
+      "engine_scope": "rapier",
+      "authority_mode": "archive_only",
+      "question_class": "development"
+    },
+    "step": "swing",
+    "question": "Does either velocity warning change class at actual Rapier delivery, and does measured rate change in the direction suggested by the four disagreements?",
+    "why": "The two single-channel forecasts each detected five of seven first events but missed disjoint pairs. Instead of altering a threshold, distinguish representation at the motor from motion during the update. Compare a simultaneous union first because it uses only current inputs. The alternative is a temporal predictor from earlier commands, with additional tuning and an independent validation requirement.",
+    "comparison": "Check both the seven Rapier first events and their opposite signed partners on the same clock, side and joint for the current and three preceding commands. Require earlier channel reconstruction and source identity. Decode each requested velocity at its original float precision and as the delivered f32 word, confirm the reply and consumed hash, actual motor word, limits and eight applications. Check actual outward rate at issue, the next observed rate and the rate implied by the observed angle change. A last-substep impulse is not a within-step force history.",
+    "split": "All 32 Rapier signed main starts, across both impaired bodies, all eight arms and both signed lateral starts. Use only the archived material. Count all seven events, both reasons, censored ticks and earlier partner crossings. No holdout, challenge, pilot or other engine.",
+    "unit": "Signed starting case. Warnings are exact joint, signed side and command, at 120 Hz. Do not treat adjacent commands, partners or repeats as independent morphologies.",
+    "controls": "Keep the original strict one-step test for both rates. The delivered version uses the decoded motor word. Use unchanged next samples and all matched earlier commands. Synthetic replay must reject a flipped motor, unacknowledged or wrong command, invalid clock, missing partner, changed side, duplicate signal, altered event, early limit, nonfinite value and a dropped or altered episode. Include threshold equality, both directions and correct no-warning observations.",
+    "rule": "On the four disagreements count class changes between requested and delivered values. If any change, inspect the delivery path before altering the warning. If no change, require strictly lower outward endpoint rate in both measured-only cases and strictly higher endpoint rate in both request-only cases to call the direction consistent. Keep all actual rates, gaps, earlier commands, measured changes and partner readings. Separately count the union on all at-risk commands including exact-side misses, false alarms and starts with false alarms on never-crossing episodes. Consider it a diagnostic lead only if it catches strictly more first events than each channel, with no increase in either kind of false alarm over either channel. No attribution to force from endpoints. No automatic intervention or deployment. Every combined warning still needs independent fresh cases.",
+    "stop": "Withhold all conclusions on changed receipts, solver application, missing counterpart, target-bit mismatch, inconsistent chronology, accounting or disagreement. No replacement, fitting, relaxation or extrapolation to other engines.",
+    "budget": "Zero worlds. Two reads of 7 matched pairs times four commanded intervals. Check 56 commands, their ask and response hashes and traceable outcome, plus all archived first flags over 46080 Rapier commands including censored intervals. At most 600 seconds per process.",
+    "evaluator": "Producer follows the ask, response and next-snapshot chain in chronological order with directed rates. Reader starts at the consumed motor record in reverse order, reconstructs by joint ID and projected side, and checks the original event and complementary channels. Use exact recorded values and strict inequalities. Require identical structured output.",
+    "parents": [
+      [
+        "sdk2-signed-feedback-v2",
+        "0fee1c1cab790c30f33aa51f3cba6f565bd22bf8e46d8643d3961ff4758e6d16"
+      ],
+      [
+        "sdk2-signed-feedback-v2-verification-4f9b99a0f7bc414c8cb5b59150ea4baf",
+        "029eff8011b8c189cf5e49d13080587a32602c52d655cb7780b610a0b3f4a557"
+      ],
+      [
+        "sdk2-signed-approach-v2-declaration-verification-1f8689bdfd46448dad8738f3d5fa85b2",
+        "40cb2f910bc9a4c44194452b9b2ab8ed579d4893125f8effedb178e37a5ab469"
+      ],
+      [
+        "sdk2-signed-approach-controls-v2-verification-a51abe2a828d46de9ba950005f760108",
+        "41c5f5a92547e9cf89de189b33f103dfc13821e6891973a3a1d5dbec144a74e0"
+      ],
+      [
+        "sdk2-signed-approach-read-v2-verification-2ca2efe196b94d179d557ef3c6759f4e",
+        "384fef9187edca945740815a64a1952762faf7cc3027db7e4e95d29091b75577"
+      ],
+      [
+        "sdk2-signed-approach-verify-v2-verification-e8839ec6bdcf4d25adff7159c9c6ba72",
+        "1d89a451cadeb1ec653c99935f7029a039d4b69d617c461889b0537f59f92667"
+      ],
+      [
+        "sdk2-signed-warning-v2-declaration-verification-45c560dcfb21401f927671c2acbdc762",
+        "2923716e841f02512846ccda46c4dbb0c408e0a25af6b3f0f9e127647c825f45"
+      ],
+      [
+        "sdk2-signed-warning-controls-v2-verification-4bf5c089850446aeacef57d51a78c084",
+        "175f9da5c35ed21124a5462ec4f4471ea5c4630a091635b352f870862611b6b4"
+      ],
+      [
+        "sdk2-signed-warning-read-v2-verification-4c6976da17804b7b9f07023b4796e063",
+        "58653c6148a0899de57c2f24b48bf5d4d1cb541d5fb919f811278b52e15485a3"
+      ],
+      [
+        "sdk2-signed-warning-verify-v2-verification-cf7f59c45ff34b9fa4d0e78d8f60f04a",
+        "2317d09d06bf40b0683f4920fadbabcd5d6ec67f7a9596c6b4c1aada5bb88e3e"
+      ],
+      [
+        "sdk2-signed-paired-warnings-v1-declaration-verification-927c4164d7c44642a304fb6375f3d4ca",
+        "8c22e06aa937a64022ec845a2f19b4cfd6a3a651e092ee31e95aa4e1015ffc9d"
+      ],
+      [
+        "sdk2-signed-paired-warnings-controls-v1-verification-71ce7392ac914241aca19a9e8d2764e3",
+        "c43958674ced0f773bcb08364a2a38daad4580e117ffb71b85052ddc06d3a063"
+      ],
+      [
+        "sdk2-signed-paired-warnings-read-v1-verification-df692179aac24fca87b8587611578eaa",
+        "5f68fc599452027a64a767ae89609cb9289f709a8e706d129c31886f55a74923"
+      ],
+      [
+        "sdk2-signed-paired-warnings-verify-v1-verification-d940a0d044384ee08dc2f322d20c3c17",
+        "bce9f6681ea077770afd3b2137cf904a9e625f316197ae4322dbf7786eac61b4"
+      ],
+      [
+        "sdk2-creature-rapier-warning-delivery-v1-declaration-verification-c0e17b5084be4f53a5f79904941e1794",
+        "f6791fb415bb3b1230719bac2535abdc9fe14e57f0c014a366fd5daf8701e4af"
+      ],
+      [
+        "sdk2-creature-rapier-warning-delivery-controls-v1-verification-169ffbcbdea54a6e8a42e35742b61e04",
+        "c43dd7a1774d6e269e923575dac6f7c2d7fb2140f2ecba119982713c84b89cf0"
+      ],
+      [
+        "sdk2-creature-rapier-warning-delivery-read-v1-verification-1fe64f4920584e439689cd8e3abacba4",
+        "c1ba26ddad84fee1ed5de616257fe7a7231f8dfb96b1594985ef141fda1b1003"
+      ]
+    ],
+    "run_source": "c8f9e0e66b8839f3f101a91da6cc8fc198fccb91",
+    "seed": 1062259,
+    "previous_offline_seed": 1061119,
+    "seed_audit": "One Rapier launch packet reads 1062259, whereas the earlier offline overlap design listed 1061119. Require all 32 launch packets with the same execution source and 1062259. Check the retained overlap program texts for a seed dependency before using the old count and independently recount it from the underlying signed alarm rows. Do not repair the historical record or infer anything about other engines.",
+    "revision": "V1 refused exact equality of the original delivered target with the canonical reply. Preserve both representations. Require equality of the old approach field target to the applied f32 velocity, verify the original requested flag independently from the canonical value, and test an explicit rounding disagreement and reversal. No grade, exposure or threshold change.",
+    "schema_version": "locolemotion_creature_rapier_warning_delivery_v2",
+    "component": "9e0287c3b3a25f341fbdfd3f3a8c52b575e8b89cbb31092fad42b43b417a7b46",
+    "source": "8aeb76caad4cb7aaf98029ccca40afe826a7bf49",
+    "world_build_count": 0,
+    "solver_steps": 0,
+    "physical_acceptance_authority": false,
+    "training_data_authority": false,
+    "model_trained": false,
+    "challenge_execution_authority": false,
+    "automatic_adoption": false,
+    "release_authority": false,
+    "equivalence_authority": false,
+    "programs": {
+      "controls": "58e4f27dbe96a72e0687c44133c543a4f53377f571914be3af163e966c7fd615",
+      "read": "d1665fd71b44baece4553e0cb2037c894074fbb9c9facba9ac668b5d93e10439",
+      "verify": "440d80b94c52ae0fc4b6c6d76c8db8eb4910445f503d0f4a8e8c72a53b8e2f93"
+    },
+    "modules_bytes": [
+      {
+        "path": "sdk/discovery/creature_feedback_observation.py",
+        "sha256": "2eee9a3dfab09db4b6922d983fe3e6f34674501f51fd28b86e720977ee326574",
+        "byte_length": 16568
+      },
+      {
+        "path": "sdk/discovery/creature_feedback_replay.py",
+        "sha256": "d5ea04914c88fd1f6dbc0102f924637bc456db1d0830c7e3285476db63ba1e93",
+        "byte_length": 41631
+      }
+    ],
+    "sources": [
+      {
+        "path": "sdk/discovery/creature_signed_warning_result_v2.json",
+        "sha256": "b8e3347703527121d1539feaefdf9b432feedc2735a5db7ed8b2508cbd27775b",
+        "byte_length": 19043
+      },
+      {
+        "path": "sdk/discovery/creature_signed_paired_warnings_result_v1.json",
+        "sha256": "eac66d4a5cdc31c98e70b7a13af587aedc7178ba320617b35840908d5d692863",
+        "byte_length": 18105
+      },
+      {
+        "path": "sdk/discovery/creature_signed_feedback_result_v2.json",
+        "sha256": "b692423b05f26c21cf8140322d557b5f8cf3385b270d28d52206622dbbcb0594",
+        "byte_length": 250301
+      }
+    ]
+  },
+  "earlier_declarations": [],
+  "retained": [
+    {
+      "archive_relative_path": "sdk2-creature-rapier-warning-delivery-v2-declaration-verification-59a0c6e87fb9471dad9f9c66b2dbd670",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "7901583d4ddaf01e77af0dcf9b050c63e621fc9954a9b370ef26c19bc98c3c5e",
+        "byte_length": 3596
+      },
+      "input_count": 17,
+      "retained_files": 4,
+      "retained_bytes": 25456,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 0.5612653999705799,
+      "source_commit": "8aeb76caad4cb7aaf98029ccca40afe826a7bf49",
+      "invocation": {
+        "byte_length": 12721,
+        "path": "invocation.json",
+        "sha256": "70f615d26dc2e3eb5320e6c5fad0483c53bab46490a24bbed38ec1b265029284"
+      },
+      "stdout": {
+        "byte_length": 9139,
+        "path": "stdout.log",
+        "sha256": "e5287738e868ce5fcef94fdef6f1155ebb4a570bc7d2badd345282fbb4a69a91"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "archive_relative_path": "sdk2-creature-rapier-warning-delivery-controls-v2-verification-3466dd1d6d1744c9a4f6fa2a3dd6e7ef",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "6a4c8a1c86729113a17648adf05670ff9979253fcb71e9249bff74b660186333",
+        "byte_length": 3769
+      },
+      "input_count": 18,
+      "retained_files": 4,
+      "retained_bytes": 29574,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 0.9603781999903731,
+      "source_commit": "8aeb76caad4cb7aaf98029ccca40afe826a7bf49",
+      "invocation": {
+        "byte_length": 25337,
+        "path": "invocation.json",
+        "sha256": "2992665141028c2182a4aeaf1d3db47a7af8f32756da5956fca177b434c0b231"
+      },
+      "stdout": {
+        "byte_length": 468,
+        "path": "stdout.log",
+        "sha256": "d1d83aec18f2d16c13fd8c080b7eedc08586386d1ef09d34ea8cf8eaa80fb278"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "archive_relative_path": "sdk2-creature-rapier-warning-delivery-read-v2-verification-e6323bd71f1647e481b0459b1ccb277e",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "e3cfc8fceb3453ee44e7d6d7a273713145965e3dcf98777e0b84408dda861ccb",
+        "byte_length": 3942
+      },
+      "input_count": 19,
+      "retained_files": 4,
+      "retained_bytes": 52897,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 2.5300747000146657,
+      "source_commit": "8aeb76caad4cb7aaf98029ccca40afe826a7bf49",
+      "invocation": {
+        "byte_length": 19560,
+        "path": "invocation.json",
+        "sha256": "cbbd03a0fe9966c27c98364eef439b8df3273d62fdbcbed583dd8fe8ef8913e8"
+      },
+      "stdout": {
+        "byte_length": 29395,
+        "path": "stdout.log",
+        "sha256": "7d41956e7c578b47902dbcf969182ab4d379ceb7351957feccf91398ff64850e"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "archive_relative_path": "sdk2-creature-rapier-warning-delivery-verify-v2-verification-d3038c4a021645be9bf3351d5bb90e5f",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "01d0397dbbe7b5968f526f6129cd021252f1fba225487fda6e39f2b94bb7ddf0",
+        "byte_length": 4109
+      },
+      "input_count": 20,
+      "retained_files": 4,
+      "retained_bytes": 54880,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 1.4011290000053123,
+      "source_commit": "8aeb76caad4cb7aaf98029ccca40afe826a7bf49",
+      "invocation": {
+        "byte_length": 21178,
+        "path": "invocation.json",
+        "sha256": "64b17be734ec6f107d548489950ddc3c21895929295097cf8d9f9c3d6d91caa7"
+      },
+      "stdout": {
+        "byte_length": 29593,
+        "path": "stdout.log",
+        "sha256": "37a167457bce6129eebd0f99ceae9b8dee62bb1fea1eb4abd0be3d7fc5450523"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "summary": {
+    "controls": {
+      "automatic_adoption": false,
+      "negative": 93,
+      "physical_acceptance_authority": false,
+      "positive": 18,
+      "proposal": [
+        "sdk2-creature-rapier-warning-delivery-v2-declaration-verification-59a0c6e87fb9471dad9f9c66b2dbd670",
+        "7901583d4ddaf01e77af0dcf9b050c63e621fc9954a9b370ef26c19bc98c3c5e"
+      ],
+      "release_authority": false,
+      "solver_steps": 0,
+      "source_commit": "8aeb76caad4cb7aaf98029ccca40afe826a7bf49",
+      "training_data_authority": false,
+      "valid": true,
+      "world_build_count": 0
+    },
+    "agreement": true,
+    "result": {
+      "channels": {
+        "actual": {
+          "at_risk": 38047,
+          "false": 2,
+          "fp": 0,
+          "hits": 5,
+          "post": 36
+        },
+        "request": {
+          "at_risk": 38047,
+          "false": 2,
+          "fp": 0,
+          "hits": 5,
+          "post": 99
+        },
+        "union": {
+          "at_risk": 38047,
+          "false": 2,
+          "fp": 0,
+          "hits": 7,
+          "post": 102
+        }
+      },
+      "confirmed_gain": false,
+      "direction_consistent": false,
+      "discordant": [
+        {
+          "applied": 3.0,
+          "case": "rapier_parry_2_1_0_0",
+          "changed_warning": false,
+          "direction": 1,
+          "earlier_side_changes": 0,
+          "end": -0.266329824924469,
+          "gap_rad": 0.015228128433227628,
+          "index": 7,
+          "interval": 1.8734264373779297,
+          "kind": "request",
+          "measured": 0.31845396757125854,
+          "partner_interval": 0.7717609405517578,
+          "partner_prior": false,
+          "rate_change": -0.5847837924957275,
+          "target": 3.0,
+          "tick": 228
+        },
+        {
+          "applied": 3.0,
+          "case": "rapier_parry_2_1_1_0",
+          "changed_warning": false,
+          "direction": 1,
+          "earlier_side_changes": 0,
+          "end": -0.266329824924469,
+          "gap_rad": 0.015228128433227628,
+          "index": 7,
+          "interval": 1.8734264373779297,
+          "kind": "request",
+          "measured": 0.31845396757125854,
+          "partner_interval": 0.7717609405517578,
+          "partner_prior": false,
+          "rate_change": -0.5847837924957275,
+          "target": 3.0,
+          "tick": 228
+        },
+        {
+          "applied": -3.5,
+          "case": "rapier_parry_4_1_2_0",
+          "changed_warning": false,
+          "direction": 1,
+          "earlier_side_changes": 0,
+          "end": 0.00924987718462944,
+          "gap_rad": 0.0058242988586425515,
+          "index": 4,
+          "interval": 0.7238030433654785,
+          "kind": "actual",
+          "measured": 1.3264392614364624,
+          "partner_interval": 0.7685637474060059,
+          "partner_prior": false,
+          "rate_change": -1.317189384251833,
+          "target": -3.5,
+          "tick": 148
+        },
+        {
+          "applied": -3.5,
+          "case": "rapier_parry_4_1_2_1",
+          "changed_warning": false,
+          "direction": 1,
+          "earlier_side_changes": 0,
+          "end": 0.5488003492355347,
+          "gap_rad": 0.003785223960876438,
+          "index": 4,
+          "interval": 0.4688715934753418,
+          "kind": "actual",
+          "measured": 0.5361024141311646,
+          "partner_interval": -0.9343904256820679,
+          "partner_prior": true,
+          "rate_change": 0.012697935104370117,
+          "target": -3.5,
+          "tick": 220
+        }
+      ],
+      "events": 7,
+      "fresh_test_required": true,
+      "launch_packets": 32,
+      "matched_intervals": 56,
+      "native_seed": 1062259,
+      "previous_offline_seed": 1061119,
+      "seed_used_by_old_reader": false,
+      "starts": 32,
+      "union_lead": true,
+      "warning_changes": 0
+    }
+  },
+  "independent_reader": 3
+}

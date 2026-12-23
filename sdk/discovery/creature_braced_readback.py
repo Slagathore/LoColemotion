@@ -149,9 +149,26 @@ def reconstruct(path, body, reset, potential):
     return dict(cell=path.name, energy=measured, height=reset[2], windows=cuts)
 
 
-def verdict(rows, readings, specs, *, leverage=False):
-    order = ORDER + ("coupled_front", "coupled_rear") if leverage else ORDER
+def displacement(front, shifted, same):
+    for trial in (shifted, same):
+        require(len(trial["initial"]) == 15 and len(trial["velocity"]) == 8
+                and all(type(x) in (float, int) and math.isfinite(x)
+                        for v in ("initial", "velocity") for x in trial[v]))
+    require(shifted["initial"] == same["initial"])
+    old, new = same["velocity"], shifted["velocity"]
+    diff = [new[j]-old[j] for j in (4, 5, 6, 7)] if front else [old[j]-new[j] for j in (0, 1, 2, 3)]
+    ok = all(q >= 0 for q in diff) and all(any(q > 0 for q in leg) for leg in (diff[:2], diff[2:]))
+    return {"delta_rad_s": diff, "delivered": ok}
+
+
+def verdict(rows, readings, specs, *, leverage=False, reversal=False):
+    require(type(reversal) is type(leverage) is bool and not (leverage and reversal))
+    order = ORDER + ("coupled_front", "coupled_rear") if leverage or reversal else ORDER
     candidates = ("coupled_front", "coupled_rear") if leverage else ("front", "rear")
+    opening = {}
+    if reversal:
+        candidates = ("reverse_front", "reverse_rear")
+        order = order + candidates
     grouped = {}
     failures = []
     for r, data, role in zip(rows, readings, specs, strict=True):
@@ -160,12 +177,14 @@ def verdict(rows, readings, specs, *, leverage=False):
         slot = grouped.setdefault(k, {})
         require(role["timing"] not in slot)
         slot[role["timing"]] = r, data["windows"][0]
+        if reversal:
+            opening[k, role["timing"]] = data["opening"]
         if r["nonconvergence"] or r["crossings"]:
             failures.append(r["cell"])
-    require(len(rows) == (48 if leverage else 32) and set(grouped) == {(b, s) for b in SUBJECTS for s in (1, -1)})
+    require(len(rows) == (64 if reversal else 48 if leverage else 32) and set(grouped) == {(b, s) for b in SUBJECTS for s in (1, -1)})
     decisions = {}
     for arm in candidates:
-        pair = "front" if arm in ("front", "coupled_front") else "rear"
+        pair = "front" if arm in ("front", "coupled_front", "reverse_front") else "rear"
         cases, missed, pairs, dropped = [], [], [], []
         for b in SUBJECTS:
             loss = gain = 0
@@ -188,9 +207,13 @@ def verdict(rows, readings, specs, *, leverage=False):
                 distal = sample["share"][pair]-control["share"][pair]
                 unload = control["share"]["torso"]-sample["share"]["torso"]
                 pressure = live and first and unload > 1.e-9 and distal > 1.e-9
-                gain += int(pressure and turn)
+                delivery = {}
+                if reversal:
+                    delivery = displacement(pair == "front", opening[(b, s), arm], opening[(b, s), "coupled_" + pair])
+                passed = pressure and turn and (not reversal or delivery["delivered"])
+                gain += int(passed)
                 cases.append(dict(body=b, sign=s, complete=live, leading=first, distal=distal, unload=unload,
-                                  load=pressure, turn=branch, delta=gaps, moved=turn, boundary=tie, both=pressure and turn))
+                                  load=pressure, turn=branch, delta=gaps, moved=turn, boundary=tie, both=passed, **delivery))
             if gain == 2:
                 pairs.append(b)
             if loss == 2:
@@ -206,7 +229,8 @@ def grade(root, route, report):
     return check_panel(root, route, report, source_roles(route), expected, ORDER, load_reading, leverage=False)
 
 
-def check_panel(root, route, report, roles, design_sha, modes, read_window, *, leverage):
+def check_panel(root, route, report, roles, design_sha, modes, read_window, *, leverage, reversal=False):
+    require(type(reversal) is type(leverage) is bool and not (leverage and reversal))
     rows, clocks, repeats = [], [], []
     seen, feedback, models = {}, set(), {}
     counts = {"1": 0, "-1": 0, "feedback": 0, "withdrawal": 0, "upright": 0}
@@ -257,14 +281,20 @@ def check_panel(root, route, report, roles, design_sha, modes, read_window, *, l
     require(sorted(report["details"]) == sorted(v["cell"] for v in rows))
     require(report["pairs"] == repeats and encode(clocks) == encode(report["timing"]))
     if route:
-        n = 12 if leverage else 8
+        n = 16 if reversal else 12 if leverage else 8
         require(len(rows) == 2*n+2 and len(seen) == len(repeats) == n and len(clocks) == 2*n
                 and counts["1"] == counts["-1"] == n and counts["upright"] == counts["withdrawal"] == 1
                 and feedback == set(modes))
+        if reversal:
+            for direction in (-1, 1):
+                for side in ("front", "rear"):
+                    test = seen[2, direction, "reverse_"+side][2]["opening"]
+                    ref = seen[2, direction, "coupled_"+side][2]["opening"]
+                    require(displacement(side == "front", test, ref)["delivered"])
         coverage, comparison = dict(complete=True, counts=counts), None
     else:
-        require(not repeats and len(seen) == (48 if leverage else 32))
-        coverage, comparison = None, verdict(rows, clocks, roles, leverage=leverage)
+        require(not repeats and len(seen) == (64 if reversal else 48 if leverage else 32))
+        coverage, comparison = None, verdict(rows, clocks, roles, leverage=leverage, reversal=reversal)
     require(coverage == report["coverage"] and encode(comparison) == encode(report["comparison"]))
     return dict(worlds=len(rows), controls=sum(r["decisions"] for r in rows), steps=sum(r["steps"] for r in rows),
                 timing=clocks, coverage=coverage, comparison=comparison, repeat_pairs=len(repeats),

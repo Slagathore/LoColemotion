@@ -4327,6 +4327,46 @@ carries all four openings forward. Retain the earlier motor projection
 sources, licensing limits and distinction between Jolt images.
 These comparisons add no outside data, training authority or release claim.
 
+### 2026-12-23. Continuing travel and the duration of a gain
+
+[Component twenty-six](../../sdk/discovery/creature_comparison_component_v26.json)
+binds the readings on 8aeb76ca to two separate prospective comparisons.
+The [short sweep](../../sdk/discovery/creature_stride_sweep_result_v2.json)
+keeps all 216 settings, 864 signed candidate cases, 144 fresh controls
+and the separate 32-start pilot. The strongest minima belong to 187,
+2 and 109. All passed the four short cases. Joint crossings affected
+438 candidate starts. No short gain counts as sustained walking.
+The earlier interrupted attempt retains its own invalid and withheld
+starts. No observation from it contributes to this ranking.
+
+The [cost projection](../../sdk/discovery/creature_stride_confirmation_budget_result_v1.json)
+suggests six pairs and five pairs should fit the one-hour limit
+in separate jobs. The estimate for eleven pairs exceeds it. Check
+those estimates against the worker and verification clocks. Report
+the remaining owner time separately when it includes several stages. The [long comparison](../../sdk/discovery/creature_stride_repeat_design_v1.json)
+requires all repeats on both impaired development bodies and both signs.
+The [other intervention](../../sdk/discovery/creature_reversal_pitch_design_v1.json)
+changes the initial command on the two coupled inverted placements,
+with six unchanged controls. The two comparisons use separate runtimes.
+
+The [refused warning comparison](../../sdk/discovery/creature_rapier_warning_delivery_result_v1.json)
+confused the old target field with the original request. The
+[reconstructed delivery](../../sdk/discovery/creature_rapier_warning_delivery_result_v2.json)
+keeps the request, applied velocity and measured rate separate.
+No rounding change explained any of the four disagreements. The
+earlier unused offline seed differed from all 32 launch packets.
+The union of the two warnings covered all seven first events, with
+two false alerts on the same evidence. Freeze a fresh observational
+comparison before trying any response. This adds no training, sealed
+evaluation, qualification or release evidence.
+
+The full preflight verified 7,064 safety checks and 490 cleanup reports
+across fourteen owners. Their combined wall time was 4499.92 seconds.
+The 275 focused tests and 80 closure mutations are separate.
+The archive readers also checked the earlier short commands, 14,400
+full-length commands and 96 historical turn windows. All 4 preflight
+refusals remain in the review record. None of these checks ran a world.
+
 ### 2026-12-23. Support impulse, signed warnings and a compact timeout
 
 [Component twenty-five](../../sdk/discovery/creature_comparison_component_v25.json)

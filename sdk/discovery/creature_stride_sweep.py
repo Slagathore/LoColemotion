@@ -62,9 +62,18 @@ FIXTURE_TESTS = (
 )
 
 
+def stride_study(c):
+    if c.get("study") == "stride_repeat_v1":
+        import creature_stride_repeat as repeat
+        return (c.get("stride_repeat") == dict(plan=repeat.PLAN, sha256=repeat.PLAN_SHA)
+                and c["campaign_id"] + ".json" in (repeat.ROUTE, *repeat.FILES)
+                and c["outer_steps"] == 1440 and c["capture_mode"] == "full")
+    return c.get("study") == STUDY and "stride_repeat" not in c
+
+
 def gate_images(c, suites):
     spec = design()
-    require(c["study"] == STUDY and c["design_sha256"] == DESIGN_SHA
+    require(stride_study(c) and c["design_sha256"] == DESIGN_SHA
             and spec["core_sha256"] == c["core_sha256"]
             and len({spec["ordinary_core_sha256"], spec["prior_core_sha256"],
                      c["core_sha256"], c["baseline_core_sha256"]}) == 4,
@@ -79,7 +88,7 @@ def gate_images(c, suites):
 
 
 def fixture_path(c, path, archive):
-    require(c["study"] == STUDY and path is not None, "Missing stride fixture core")
+    require(stride_study(c) and path is not None, "Missing stride fixture core")
     file = Path(path).resolve(strict=True)
     require(file.is_file() and file.is_relative_to(archive.resolve(strict=True))
             and digest(file) == design()["prior_core_sha256"], "Stride fixture binding")
@@ -256,9 +265,13 @@ def check_projection(c, full, declared):
 
 
 def coverage(folder, c, audit):
-    cells, speeds, names = panel(ROUTE)
+    return verify_full(folder, c, audit, panel(ROUTE), policy, STEPS, [(i, i+4) for i in (0, 1, 16, 17)], 8)
+
+
+def verify_full(folder, c, audit, declared, engine, length, pairs, programs):
+    cells, speeds, names = declared
     n = len(names)
-    total = n * STEPS
+    total = n * length
     from creature_comparison import lane
     protocol = lane(c)
     require(protocol is not None and same_bits(c, protocol.expanded(protocol.ROUTE)) and audit["ok"] and not audit["synthetic"]
@@ -280,10 +293,13 @@ def coverage(folder, c, audit):
     for batch in audit["batches"]:
         path = folder/"native"/batch["batch_id"]
         for i, proof in zip(batch["cell_indices"], batch["audit"]["stride_delivery"], strict=True):
-            require(i not in probes and proof["cell_id"] == names[i]["cell_id"] and proof["checked"] == list(policy.PROBES)
+            require(i not in probes and proof["cell_id"] == names[i]["cell_id"] and proof["checked"] == list(engine.PROBES)
                     and sorted(set(proof["changed"])) == proof["changed"]
-                    and all(t in policy.PROBES[1:] for t in proof["changed"])
+                    and all(t in engine.PROBES[1:] for t in proof["changed"])
                     and bool(proof["changed"]) == (names[i]["arm"] == "candidate"), "Pilot stride delivery")
+            if length == 1440 and names[i]["arm"] == "candidate":
+                require(any(t < 520 for t in proof["changed"]) and any(t >= 520 for t in proof["changed"]),
+                        "Missing early or late pilot delivery")
             probes[i] = proof["changed"]
         with (path/"controller.jsonl").open("rb") as stream:
             for j, line in enumerate(stream):
@@ -292,7 +308,7 @@ def coverage(folder, c, audit):
                         "Unexpected pilot row order")
                 i = batch["cell_indices"][row["cell"]]
                 arm = names[i]["arm"]
-                require(row["outer_step"] == counts[i] < STEPS
+                require(row["outer_step"] == counts[i] < length
                         and row["binding"]["cell_id"] == cells[i]["cell_id"]
                         and row["binding"]["candidate_id"] == names[i]["profile_id"], "Pilot binding or clock")
                 if counts[i] == 0:
@@ -311,7 +327,7 @@ def coverage(folder, c, audit):
                             and reply["provenance"]["model_id"] == names[i]["profile_id"],
                             "Pilot response identity")
                 request = row["request"]
-                expected = policy.command(names[i]["opening"], names[i]["index"], row["outer_step"])
+                expected = engine.command(names[i]["opening"], names[i]["index"], row["outer_step"])
                 require((request["command"]["gait_family_id"], request["command"]["gait_amplitude"]) == expected,
                         "Unexpected stride pilot command")
                 if arm == "candidate":
@@ -340,15 +356,15 @@ def coverage(folder, c, audit):
     validate_bindings(first, names)
     baseline = {i for i, r in enumerate(names) if r["arm"] == "baseline"}
     candidates = {i for i, r in enumerate(names) if r["arm"] == "candidate"}
-    for i in (0, 1, 16, 17):
-        require(initial[i]["cell"] == initial[i+4]["cell"], "Pilot repeat slot mismatch")
-        source.same_inputs(initial[i], initial[i+4])
-    require(counts == [STEPS]*n and set(initial) == set(range(n)) and step_count == 5*total
+    for i, repeat in pairs:
+        require(initial[i]["cell"] == initial[repeat]["cell"], "Pilot repeat slot mismatch")
+        source.same_inputs(initial[i], initial[repeat])
+    require(counts == [length]*n and set(initial) == set(range(n)) and step_count == 5*total
             and absent == baseline and active == set(range(n))-baseline and candidates & limited
             and any(any(m) for m in masks) and any(not all(m) for m in masks), "Pilot coverage")
-    require(len(probes) == 32 and len(candidates) == 8, "Incomplete stride pilot")
+    require(len(probes) == n and len(candidates) == programs, "Incomplete stride pilot")
     return dict(complete=True, stride_delivery={str(i): probes[i] for i in range(n)},
-                worlds=n, controller_rows=total, matched_repeats=4, identities_checked=n,
+                worlds=n, controller_rows=total, matched_repeats=len(pairs), identities_checked=n,
                 active=sorted(active), limited=sorted(limited), absent=sorted(absent), contact_masks=len(masks),
                 compact_checked=total, reference_checked=total, physical_acceptance_authority=False,
                 training_data_authority=False, selection_benefit_established=False)
