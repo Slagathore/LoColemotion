@@ -153,7 +153,7 @@ def design(plan):
     return base
 
 
-def launch_evidence(plan, folder):
+def launch_evidence(plan, folder, *, lean=False):
     import os
     import sys
     import json
@@ -179,4 +179,5 @@ def launch_evidence(plan, folder):
         else:
             assert "LOCO_STRIDE_FIXTURE_CORE" not in env
         paths.append(role)
-    assert paths == [0]*3 + [1]*44 + [2]*8
+    assert lean == (plan.get("schema_version") == "locolemotion_lean_return_design_v1")
+    assert paths == [0]*3 + [1]*44 + [2]*(9 if lean else 8)

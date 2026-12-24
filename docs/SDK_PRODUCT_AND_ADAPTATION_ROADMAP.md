@@ -13,43 +13,48 @@ earlier decisions stay in the [dated history](SDK_PRODUCT_AND_ADAPTATION_ROADMAP
 <a id="current-execution-order---2026-12-20"></a>
 <a id="current-execution-order---2026-12-19"></a>
 
-**Resume from [comparison twenty-eight](../sdk/discovery/creature_comparison_component_v28.json).**
+**Resume from [comparison twenty-nine](../sdk/discovery/creature_comparison_component_v29.json).**
 [Verify source, ownership, identities and receipts](#resume-and-close-a-decision).
-The four native runs on 6685e8d2 are closed. The
-[reversal](../sdk/discovery/creature_reversal_pitch_result_v2.json) moved
-both ends but missed the five-degree advantage over the controls.
-The combined [Rapier warning](../sdk/discovery/creature_rapier_warning_result_v1.json)
-caught all seven first events. Neither tested target edit can reach all
-seven on the recorded inputs.
+The [receiving trial](../sdk/discovery/creature_stride_transfer_result_v1.json)
+on 973517a8 is closed. Program 187 kept a clean gain on all four
+signed CPU MuJoCo cases. All four Rapier cases gained early and then
+lost eligibility to tilt. Neither Jolt build cleared all four cases.
+No case established a gain across all three engines.
 
-1. **Refine the only confirmed Warp lead.** Compare program 187 with
-   opening 7 on two exposed impaired bodies and both signs. Use the
-   [matched design](../sdk/discovery/creature_stride_transfer_design_v1.json)
-   and [registered owner](../sdk/discovery/run_creature_stride_transfer.py).
-   Require the full 16-start pilot across CPU MuJoCo, Rapier, stock Jolt
-   and instrumented Jolt. Check delivery, contact and the switch at
-   decision 181. The [independent reader](../sdk/discovery/check_creature_stride_transfer.py)
-   must reproduce every pilot result and the complete serial replay
-   must match four isolated readers byte for byte. Only that exact
-   pilot and verification can unlock 64 fresh twelve-second starts.
-   Require one unchanged publication and preserve every veto.
-2. **Swing on recovery.** Changing the fore and hind drive did not
-   secure enough advantage. Contrast a different fore-aft impulse with
-   turning about the long axis using one side for support. Check the
-   actual contact geometry, prior unilateral preparations and available
-   joint range before choosing a fresh lateral maneuver. Keep prepared
-   turns separate from acquiring a pose after a fall.
-3. **Locate the first available braking action.** Two crossings happened
-   despite the maximum inward request. Compare the onset of saturation
-   and outward motion on the original signed histories. Consider earlier
-   anticipation and a changed motion program. The passive result gives
-   no evidence of prevention.
+1. **Refine the Rapier response.** Compare unchanged opening 7,
+   unchanged 187 and a return from 187 to opening 7 on the first
+   sustained lean warning. Keep the phase and controller memories.
+   Use the [corrected design](../sdk/discovery/creature_lean_return_design_v2.json),
+   [plan](../sdk/discovery/creature_lean_return_v2.json),
+   [owner](../sdk/discovery/run_creature_lean_return.py) and
+   [independent reader](../sdk/discovery/check_creature_lean_return.py).
+   Check two signed starts on body 2 for all three arms, each for
+   1,200 commands. Require measured delivery at the paired warning
+   and byte agreement between four isolated readers and serial
+   replay. Only the exact verified six-start pilot can unlock the
+   24 fresh twelve-second starts. Preserve a miss even if the
+   intervention prevents tilt. A gain also requires the early and
+   final distance advantages on every signed repetition.
+2. **Swing on recovery.** Switching between static poses demanded
+   too much time at the tested rate. Even favorable braking on the
+   recorded rocking paths left an energy deficit. Compare changing
+   the load carried by the supporting side with redirecting the
+   impulse about that support. Screen the available contact geometry
+   and force directions before spending a start. Keep acquiring a
+   pose after a fall separate from turning from a prepared pose.
+3. **Keep the other failure modes separate.** One Rapier joint was
+   already at maximum inward demand before outward motion restarted.
+   Inspect the preceding drive and configuration. Keep the early
+   Jolt tilt, the reference angle violation and missing stock effort
+   separate from late Rapier tilt. An unacknowledged cancellation
+   marker can still precede a receiver visit in the stand-in. Test
+   a final exclusive handoff before connecting it to a real owner.
 
-The start budget permits one native child at a time. Only completed
-panels can use four offline readers, after the physical owner exits.
-Keep the checkout fixed through all linked roles
-and independent readers. Account for invalid and withheld starts before
-changing lanes. Never reuse a consumed identity. Keep the
+Use one native child at a time. Four contained offline readers can
+reconstruct a complete panel only after native work exits. Keep the
+publication fixed across linked roles and both independent reads.
+Account for every invalid, missed and withheld start before changing
+lanes. Never reuse a consumed identity. Keep the
 [100-body challenge](#100-body-challenge) sealed. No training,
 automatic adoption, qualification or release follows from discovery.
 
@@ -194,6 +199,25 @@ registered 600-solve decomposition limit. The first reader dropped
 the opening record. Its refusal remains attached. The successor
 verified the opening and both windows independently. No new
 fore-aft timing adjustment follows from this result.
+
+**Static reach did not establish a usable roll.** The
+[folded-pose comparison](../sdk/discovery/creature_folded_roll_arc_result_v1.json)
+allowed 37 or 39 degrees of roll at a fixed pose when pitch could
+change. Holding pitch fixed blocked the first degree in every signed
+case. Changing pose at every step connected the sampled endpoints
+on all eight cases. The [handoff calculation](../sdk/discovery/creature_roll_handoff_cost_result_v1.json)
+then required at least 282.86 ms for a limiting transition in every
+case. A roll at 0.25 rad/s gives 69.81 ms per degree. Neither
+a feasible sequence of endpoints nor that ideal time bound proves
+a continuous loaded path.
+
+The [braking bound](../sdk/discovery/creature_rocking_brake_range_result_v3.json)
+keeps the two refused controls and the full 32-path comparison.
+Even choosing the favorable endpoint separately at each joint and
+solve left a 2.705 to 3.686 J shortfall on the eight counter cases
+at 40 degrees. All 24 other histories were short too. Stop adjusting
+braking magnitude alone on these fixed paths. A changed contact
+or impulse can change the path and requires new evidence.
 
 **The longer reach came with less support.** In the [geometry check](../sdk/discovery/creature_prepared_leverage_result_v1.json)
 the combined placement extended the minimum forward lever by 34.49
@@ -870,6 +894,35 @@ disjoint from the [challenge](#100-body-challenge).
 
 ### Measure cost before optimizing
 
+**Measure complete tasks on the same host.** The
+[transfer clock](../sdk/discovery/creature_stride_clock_result_v1.json)
+accounts for the main owner and reader in 4,239.207 seconds. Motion
+outside the measured policy response took 1,971.278 seconds (46.5%).
+Response took 778.959 seconds (18.4%). Motion outside response
+includes transport and other work. Do not assign it all to the solver.
+In the [controller replay](../sdk/discovery/creature_stride_response_cost_result_v1.json)
+all 6,688 responses matched and composition took 33.98% and 33.86%
+of the two timed passes. Initial read time fell from 14.331 seconds
+to below 0.375 on later passes. Separate storage effects before
+projecting any saving.
+
+**Use four readers on the measured replay workload.** The
+[width comparison](../sdk/discovery/creature_stride_replay_width_result_v1.json)
+reproduced 26,384 commands, another 11,520 original replays, 384 probes
+and all 304 refusals. The jobs took 24.938 and 240.632 seconds
+against 58.235 and 577.959 seconds in the prior serial runs.
+Preserve the additional CPU cost and every child shutdown. Require
+serial agreement on each newly declared pilot. Keep native work
+serialized.
+
+**Preserve cancellation before changing transport.** The
+[receiver trial](../sdk/discovery/creature_receiver_entry_result_v1.json)
+ran 24 restricted schedules and 48 matched controls. It kept all
+acknowledged cancellations and blocked direct calls. A late,
+unacknowledged marker still preceded a visit to the stand-in once
+on each body. Compare an exclusive final handoff with the same
+entry before integrating a new receiver. No live resumption follows.
+
 **Partition independent replay only.** In a
 [four-history test](../sdk/discovery/creature_signed_reader_width_result_v1.json)
 on the earlier signed archive, the serial and four-reader orders
@@ -879,8 +932,8 @@ traces matched. Wall time fell by 68.9% and 69.4% while accounted
 CPU time rose by 20.8% and 19.3%. These measurements include worker
 startup and shutdown. Keep the ten cleanup reports. This comparison
 says nothing about parallel native runs or GPU speed. Require full
-serial agreement again on the new transfer pilot before using the
-four-reader path for its main results.
+serial agreement again on the next pilot before using four readers
+for its full panel.
 
 **Budget the complete gate.** Thirteen staged owners took 2,993.78 seconds for 5,590 controls, 416
 cleanup checks and thirteen runtime probes. The 33,215 retained files
@@ -1687,41 +1740,64 @@ before testing delivery on CPU MuJoCo with the same vetoes.
 
 ## Transfer and adaptation
 
-**Carry only program 187 forward.** Its twelve Warp repetitions
-support a comparison against the unchanged opening on both signs
-of the same two bodies. The [copy review](../sdk/discovery/creature_signed_copy_budget_result_v3.json)
-checked 46,080 commands from 32 earlier fixed-policy starts. All
-sixteen within-image pairs agreed on recorded states, targets, motor
-words, delivery, terminal measures and eligibility category. Stock
-Jolt left effort unknown in all four pairs. The first reader refused
-a tagged Godot value. The second lost access to its receipt check
-when a loop reused the name of the hash function. Keep both failures.
+**One finite CPU gain, no shared gain.** The
+[matched comparison](../sdk/discovery/creature_stride_transfer_result_v1.json)
+kept all 16 pilot starts separate from 64 fresh main starts. Two
+repetitions on each sign of bodies 2 and 4 compared program 187 with
+opening 7. The observations agreed through decision 181 and the
+schedule first changed there. Every start and claim was accounted
+for. At 520 and 1,440 commands compare travel after decision 240
+against the larger of two eligible reference distances. Require
+positive total and post-ramp progress and preserve every veto.
 
-The [receiving plan](../sdk/discovery/creature_stride_transfer_v1.json)
-keeps both arms identical through the opening. Check observed inputs
-through decision 181 and commands before that decision. Require the
-first schedule difference at 181 and a changed candidate target at
-a registered probe. A prior disagreement withholds image and panel
-leads. Keep delivery, joint limits, effort, contact, progress and
-all other vetoes. Stock Jolt has no equivalent effort measurement.
+The earlier [copy review](../sdk/discovery/creature_signed_copy_budget_result_v3.json)
+found exact agreement within each image on all 16 pairs over 46,080
+commands. Its first two attempts remain refused. One could not read a
+tagged Godot value and the other masked the receipt hash function.
+That review supported repeating each arm. Stock Jolt effort stayed
+unknown throughout.
 
-The pilot uses 209 commands on each of 16 fresh starts. The full
-comparison has 64 new starts, with two repetitions of each arm
-on each signed case per image. Reverse arm order in the second
-repetition. At decisions 520 and 1,440 require positive total and
-post-ramp progress and a strictly positive distance advantage after
-decision 240 over the better of the two clean eligible controls.
-Require both controls for a comparison. Preserve a known veto even
-when effort is unknown. Report command and distance error against
-the requested speed separately.
+| Image | Four signed cases | What the repeated starts showed |
+| --- | --- | --- |
+| CPU MuJoCo | Four gains | Smallest clean advantages of 0.2075 m early and 0.7061 m at twelve seconds |
+| Rapier | Four misses | Early margins of 0.2170 to 0.2259 m. All eight candidates tilted at 1,163 to 1,175. They finished 0.1074 to 0.3252 m behind on raw distance |
+| Stock Jolt | One miss, three unknown | Both arms tilted early on body 2 start 0. Effort remains unobserved |
+| Instrumented Jolt | Two gains, one miss, one unknown | The same early loss and an angle veto on the reference for body 4 start 0 |
 
-An image lead requires all eight candidate starts to clear both
-endpoints. Report each engine and the four signed cases shared by
-CPU MuJoCo, Rapier and instrumented Jolt. Show the stock substitution
-separately. Keep unresolved readings visible. Never count the two
-Jolt builds as separate engines or use a pilot or archived start
-in the main score. A finite transfer lead cannot establish
-equivalence, new hardware performance or challenge readiness.
+On the matched CPU, Rapier and instrumented Jolt cases the joint
+verdicts were three mixed and one unknown. Substituting stock Jolt
+gave one mixed and three unknown. The two Jolt builds count as one
+engine. In the [motion decomposition](../sdk/discovery/creature_stride_motion_result_v2.json)
+only 32 of 64 comparisons reached the end before a veto. Motion of
+a foot marker alone cannot measure slip or establish propulsion.
+
+**Test the warning as an intervention.** The [lean analysis](../sdk/discovery/creature_stride_lean_result_v1.json)
+found three consecutive pre-command angles above 0.20 rad on all eight
+Rapier candidate starts, 20 to 29 decisions before tilt. None of
+the eight references fired. The rear was lower and the front left
+and rear right feet had contact. Requiring absent lower-side contact
+lost all eight warnings. Each Jolt build also produced two false
+warnings. Keep the prospective comparison on Rapier.
+
+Changing the [period](../sdk/discovery/creature_stride_cadence_result_v1.json)
+from 260 to 240 from the start failed the four-case screen. At the
+first sustained cue the [same-state comparison](../sdk/discovery/creature_stride_reversion_result_v1.json)
+changed target words 0, 2, 4, 5 and 6 on all eight histories. These
+observations justify one comparison. They do not establish a change
+in the next physical state.
+
+Follow the [return plan](../sdk/discovery/creature_lean_return_v2.json).
+Monitor every arm from decision 182. Only the return arm switches
+at the third consecutive sample strictly above 0.20 rad. Latch the
+original family for the remaining decisions. Require equal measured
+histories through the cue, equal commands before it, and an immediate
+difference in the applied motor words beyond signed zero. For a
+main comparison require a common cue at 520 or later and tilt as
+the sole first veto on unchanged 187 at least twelve decisions later.
+Require identical early gains. Check both endpoints against both
+clean opening controls. Report prevention and progress separately.
+Keep every first difference, unknown and negative. No claim extends
+to untested starts, hardware or engines.
 
 **Signed starts on four host images.** The [second comparison](../sdk/discovery/creature_signed_feedback_result_v2.json)
 retains every signed control, delivered command and first difference.
@@ -1806,6 +1882,16 @@ commands or edited a never-crossing start. Both analyses use unchanged
 recorded inputs. They cannot establish which events a physical
 intervention would prevent. Locate the start of saturation before
 choosing between anticipation and a different motion program.
+
+The [approach reconstruction](../sdk/discovery/creature_rapier_approach_result_v1.json)
+found a distinct inward word at some point in the last outward
+approach on six of the seven event histories. Only five still had
+one at the alert. Joint 4 on body 4, opening 2, start 1 had its last
+distinct word at decision 148. The command was saturated from 149,
+outward motion resumed at 181 and the crossing came at 220. Earlier
+warning during that approach cannot supply a stronger inward target.
+Investigate the earlier drive and preparation. Retain the other 25
+histories without an event as controls.
 
 The [onset check](../sdk/discovery/creature_signed_veto_clock_result_v1.json)
 partitions first reported safety events at the first changed command

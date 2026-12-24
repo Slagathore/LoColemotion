@@ -54562,6 +54562,113 @@
         "equivalence_authority": false,
         "challenge_execution_authority": false,
         "release_authority": false
+      },
+      "comparison_component_v29": {
+        "path": "sdk/discovery/creature_comparison_component_v29.json",
+        "sha256": "9696984029baaf70c52e4cc0a01d6294aff693f82088ea81b16fd69f3be790b0",
+        "byte_length": 550508,
+        "ledger_scope": {
+          "subsystem": "discovery",
+          "engine_scope": "3e",
+          "authority_mode": "development_discovery",
+          "question_class": "development"
+        },
+        "source_commit_of_closed_results": "973517a8c5ab6553bdbdc59497d8ce50df251c72",
+        "status": "prospective_development_only",
+        "closed_results": {
+          "arc": {
+            "path": "sdk/discovery/creature_folded_roll_arc_result_v1.json",
+            "sha256": "2a874c245b9db428825266bbeca1c69302e13a38543f7acf8929073f39c6cfc0",
+            "byte_length": 49507
+          },
+          "cadence": {
+            "path": "sdk/discovery/creature_stride_cadence_result_v1.json",
+            "sha256": "ee140cde1874ccb3d59ef26a2f39a215836271a69b3301728b37e4770096ea83",
+            "byte_length": 48291
+          },
+          "clock": {
+            "path": "sdk/discovery/creature_stride_clock_result_v1.json",
+            "sha256": "16b213c9f0624b124e03ec2012b6ba268fb8dc7b755ec9904540771a75f878c0",
+            "byte_length": 21875
+          },
+          "onset": {
+            "path": "sdk/discovery/creature_rapier_approach_result_v1.json",
+            "sha256": "ec55fee8cd4377924f4904cf5abb802ea42b7a4f57db330996abdf85543d2506",
+            "byte_length": 23058
+          },
+          "price": {
+            "path": "sdk/discovery/creature_stride_response_cost_result_v1.json",
+            "sha256": "1e676a2c390ed5eaab6f5eb2f3d23977b1ea31c12eb4873848fc43be429710d0",
+            "byte_length": 20397
+          },
+          "profile": {
+            "path": "sdk/discovery/creature_stride_replay_width_result_v1.json",
+            "sha256": "3e15f704391f6d93a4d9e5cb501f38f8c4d26b0b930f70c891ae433ee34db427",
+            "byte_length": 15317
+          },
+          "receiver": {
+            "path": "sdk/discovery/creature_receiver_entry_result_v1.json",
+            "sha256": "09b6b9930d7df2bfbd76b835894962ecddf2881b90e519d0ed914a59004be00d",
+            "byte_length": 28270
+          },
+          "relief": {
+            "path": "sdk/discovery/creature_rocking_brake_range_result_v3.json",
+            "sha256": "3b831f0feb807a22b9156a17e494d1bf11b3759c582bbd3d1cbbddb7e1bbafbc",
+            "byte_length": 67496
+          },
+          "revert": {
+            "path": "sdk/discovery/creature_stride_reversion_result_v1.json",
+            "sha256": "16225c70455d6b56d9dd8e6fd78b909b9a790b658ef19c4abb37fa7069a3da47",
+            "byte_length": 26243
+          },
+          "shift": {
+            "path": "sdk/discovery/creature_roll_handoff_cost_result_v1.json",
+            "sha256": "79e9ce2234bd7a6b6f1152f3112cc8cd47c064fe2b07c615acfe7dae92cc3f32",
+            "byte_length": 39766
+          },
+          "tilt": {
+            "path": "sdk/discovery/creature_stride_lean_result_v1.json",
+            "sha256": "8464b02813153756f3af69467fdcd8d92efd9fa41c5d0674f4e1eb61c16eb3d4",
+            "byte_length": 52278
+          },
+          "transfer": {
+            "path": "sdk/discovery/creature_stride_transfer_result_v1.json",
+            "sha256": "29d6678128fa7c95def226f74bfe8d6808912b04750a29f95b83d32e344f6de8",
+            "byte_length": 170525
+          },
+          "travel": {
+            "path": "sdk/discovery/creature_stride_motion_result_v2.json",
+            "sha256": "ee0408d80804d376005c3d790676af9b9dde8c87126f0572f21c30496243a65b",
+            "byte_length": 32386
+          }
+        },
+        "prospective_roles": {
+          "sdk2-lean-return-route-v2": {
+            "controller_rows": 7200,
+            "host_steps": 7200,
+            "mode": "full",
+            "projected": 48,
+            "worlds": 6
+          },
+          "sdk2-lean-return-v2": {
+            "controller_rows": 34560,
+            "host_steps": 34560,
+            "mode": "full",
+            "projected": 192,
+            "worlds": 24
+          }
+        },
+        "recovery": "A handoff in every signed graph needed at least 282857143 ns for parallel ideal motion under the target caps. The reference allowed 69813170 ns per degree. A uniform roll at that pace would exhaust the budget on all eight cases. The limiting ideal rate of about 0.0617 rad/s describes this discrete model only. Inertia, external loads, slew and contact changes can all alter actual motion. Neither same-sign saturation throughout a command nor the favorable endpoint per joint and solve covered the 40-degree energy gap. The optimistic calculation still left 2.705 to 3.686 J uncovered across eight counter cases. It was also short on every one of the 24 other paths. The calculation holds each measured trajectory fixed and cannot assign the result of a changed command.",
+        "walking": "Only CPU MuJoCo retained the distance gain on all four signed cases. A prospective response at the first sustained Rapier lean must beat both eligible references at both endpoints. A clean intervention alone cannot establish a gain.",
+        "transfer": "On CPU MuJoCo all four signed cases retained the distance gain at both endpoints. All four Rapier cases gained at 520 decisions and lost eligibility to tilt on decisions 1163 to 1175. The two Jolt builds both tilted on body 2 start 0 before 300 decisions. On body 4 start 0 an angle violation by the reference prevented a full comparison. Instrumented Jolt retained two gains. Stock Jolt left three cases unknown. All eight Rapier candidate starts show why a short lead cannot establish sustained transfer. The build differences and all reference failures remain part of the result. Keep both Jolt builds separate. No equivalence, release or hardware claim follows.",
+        "reservation": "No new identity evidence. Keep 150 name associations and 275 unresolved markers open. No challenge access.",
+        "throughput": "Two sequential groups of four isolated workers reproduced the serial records across 26,384 commands, 11,520 additional replays, 384 probes and all 304 refusals. The measured times were 24.938 and 240.632 s versus earlier serial 58.235 and 577.959 s. The same workloads cleared both timing criteria. Total worker CPU time was 818.75 s. The comparison uses historical serial measurements with uncontrolled cache state. Test an exclusive final handoff against the cooperative entry with the same immediate and late cancellation schedules. Preserve the uncooperative bypass as an independent veto. Leave solver integration and automatic resumption closed.",
+        "automatic_adoption": false,
+        "training_data_authority": false,
+        "physical_acceptance_authority": false,
+        "equivalence_authority": false,
+        "challenge_execution_authority": false,
+        "release_authority": false
       }
     },
     "general_self_righting": false

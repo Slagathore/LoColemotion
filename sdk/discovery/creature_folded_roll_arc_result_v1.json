@@ -1,0 +1,1593 @@
+{
+  "schema_version": "locolemotion_creature_folded_roll_arc_result_v1",
+  "source_commit": "973517a8c5ab6553bdbdc59497d8ce50df251c72",
+  "date": "2026-12-24",
+  "component": {
+    "path": "sdk/discovery/creature_comparison_component_v28.json",
+    "sha256": "2d8bd694fa63dac8cf16f7889e8c8bd0782c09eafc16ca1bff968c7a2de8528e"
+  },
+  "retained_in": "SporeSpore_Evidence",
+  "all_attempts_retained": true,
+  "confirmed_gain": false,
+  "physical_acceptance_authority": false,
+  "training_data_authority": false,
+  "automatic_adoption": false,
+  "release_authority": false,
+  "model_trained": false,
+  "equivalence_authority": false,
+  "qualification_authority": false,
+  "challenge_execution_authority": false,
+  "step": "swing",
+  "question": "Can coordinated folding and a changing pitch direction expose a favorable distal normal at both ends of every one-degree step across the roll band on the same four exposed bodies and both signs?",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "authority_mode": "archive_only",
+    "engine_scope": "mujoco_cpu",
+    "question_class": "development"
+  },
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "design": {
+    "step": "swing",
+    "ledger_scope": {
+      "subsystem": "discovery",
+      "authority_mode": "archive_only",
+      "engine_scope": "mujoco_cpu",
+      "question_class": "development"
+    },
+    "question": "Can coordinated folding and a changing pitch direction expose a favorable distal normal at both ends of every one-degree step across the roll band on the same four exposed bodies and both signs?",
+    "why": "The reversal turn improved by at most 2.462 degrees relative to the strongest comparison and missed the five-degree difference on every signed case. Its peaks came after the decomposition window. Pure roll has a geometric exclusion and the earlier fixed diagonal grid with one moving leg left gaps. Choose a different contact axis and simultaneous limb preparations before using more starts on a small timing change.",
+    "alternatives": "A new fore-aft impulse could seek momentum through the unsupported region. This comparison changes both the pose family and path of rotation to test whether normals can help in the first place. Attribute a result only to the tested combination. This is a discrete support calculation with no motion.",
+    "comparison": "Bind morphology to the earlier 104-start exposed panel. Reproduce the old pure-roll masks for the 321 single-leg poses. Use those poses and the union with all 3^8 joint fractions from minus 0.90, zero and plus 0.90. Drop duplicate poses by first encounter before geometry. For each pool compare pure roll, a constant pitch shift and paths that change pitch by at most one degree per degree of roll. Keep fixed joint pose paths apart from those that allow a separate pose on each arc.",
+    "bodies": [
+      0,
+      1,
+      3,
+      6
+    ],
+    "signs": [
+      1,
+      -1
+    ],
+    "rollers": [
+      24,
+      40
+    ],
+    "pitches": [
+      -10,
+      10
+    ],
+    "entry": 5,
+    "step_deg": 1,
+    "depth_m": 1e-09,
+    "margin_m": 1e-09,
+    "distal": 340,
+    "levels": [
+      -0.9,
+      0,
+      0.9
+    ],
+    "single": [
+      -0.9,
+      -0.825,
+      -0.675,
+      -0.5,
+      0,
+      0.5,
+      0.675,
+      0.825,
+      0.9
+    ],
+    "split": "All 8 exposed signed cases. Same joint limits, torso, link lengths, local geometry, measured model masses and contact ties as the previous grid. Keep every rejected clash. No sealed family or hidden case.",
+    "path": "For roll r, pitch p and sign s use body-frame up u=(sin(p)cos(r),-cos(p)cos(r),-s sin(r)). Start at roll 24 with absolute pitch at most five degrees, below the smallest registered reversal at solve 600. Bound pitch by ten degrees. At each adjacent roll pair connect the two up directions by the shorter great-circle arc. A normal force on a feature contributes positive moment along the directed axis if ((point minus center) cross u) dotted with normalized (u_next cross u_current) exceeds 1e-9 m. One leg may hand support to another. Count a step only if the same nonclashing pose offers a positive distal lever at a lowest tied feature on both endpoints. The chosen feature may differ. No guarantee between endpoints.",
+    "evaluator": "Reconstruct centers, capsule ends, torso corners and overlap in two ways. Compare integer contact masks on the historical control and exact packed eligibility bits for all 976 arcs per body and sign. Require the same single-pose path count, path-union coverage, furthest reachable roll, first obstruction and deterministic example from forward and reverse graph passes. Keep all eligibility bits compressed losslessly. First choose the lowest pose index that reaches the last layer, then lexicographically smallest pitch sequence, with signed pitches ascending. In the per-arc relaxation keep the lowest feasible pose per selected edge.",
+    "controls": "Refuse crossed body, role, pose, grid, angular direction, contact sign, tie, clash, denominator and compressed data. Test pure roll, opposite pitch, a changing path, exact tie, separate endpoint contacts, disconnected edges, a changing pose witness and an infeasible path. Use preceding pure-roll evidence as a complete byte control independently.",
+    "rule": "A lateral preparation lead requires a full path at one fixed legal pose per signed case in the coordinated pool, and at least one of those cases must lack a full path in the original pool with the same changing-axis allowance. Require pure roll controls to agree. A union-only path supports a separate transition feasibility check. If even the union leaves a case open, switch to measured momentum or contact work through the obstructed angles. Do not extend the grid or change entry limits from the result.",
+    "cost": "Each of two readers evaluates 6849 unique poses and 976 directed transitions on each of eight signed cases, 53476992 pose-arc decisions per reader plus the 321 by 91 pure-roll reference per case. One thread per reader, serial execution. Cap each archive stage at 1800 seconds, no solver calls.",
+    "stop": "Retain the first failure and withhold a nomination on any pin, raw geometry, clock, signed case, collision, eligibility or reconstruction disagreement.",
+    "limits": "Discrete static calculation only. Neither positive normal leverage nor a graph path proves achievable transitions, sufficient force, stand-up, initial pose acquisition, energy, sustained contact, dynamic simulation, robustness, qualification, transfer or release.",
+    "parents": [
+      [
+        "sdk2-drive-compression-v1-verification-e109259a5fee44cb96f334763d1ddaf4",
+        "3d71beccbfc8db98bb9d961988f2a02d028de6e0d02c83a243247bb6cacced12"
+      ],
+      [
+        "sdk2-drive-compression-v1",
+        "253b003fd0b077675c3a6fdaa2c712ac45762c1dc6c72477284f8ce97fd5c020"
+      ],
+      [
+        "sdk2-support-impulse-verified-verification-ac95024866854471842ade018374eb6c",
+        "5309d409afc48c815bda9d2d03c33169318d3540d83b2dc2c9fd7b4474f8e83b"
+      ],
+      [
+        "sdk2-roll-support-envelope-measurement-verification-2df409c68b094127a865622d7064069a",
+        "90c9e5e2ef7ff676862a8039e1565df5f0a6d914ecbd4fed0e864a2f9f1c2ae5"
+      ],
+      [
+        "sdk2-roll-support-envelope-verification-verification-065fab673f1e4a29a50aaaea0012ea5f",
+        "ad6275a4de72db44529f676ca91b027f7ea25c1c8de89e944642934bf93c8fb8"
+      ],
+      [
+        "sdk2-roll-axis-relaxation-measurement-verification-aadd4037d6a047708548329498520155",
+        "d0ddf5509dae33acec13679b252cf31834653b5126f3d2580b62904b9d762dec"
+      ],
+      [
+        "sdk2-roll-axis-relaxation-verification-verification-6a3f3ca95de94796bb413779a3f76f27",
+        "968db17e2114c07ef7761de92cfc83acc0299fc8170acfb9f43ef17e29547b24"
+      ],
+      [
+        "sdk2-roll-hinge-envelope-declaration-verification-6fa2b6222ea04c0fa637a2da420c8f5f",
+        "34dc6878270a61cc9d63a03d0511c5d27df792e6d0a3daa994dbd09e231e154d"
+      ],
+      [
+        "sdk2-roll-hinge-envelope-controls-verification-7e8842801c2c4161a58083d080778c47",
+        "832b95091330b0401c2fd999ffb3b9ee13d523a8a162e796a16bfd90df7ca17c"
+      ],
+      [
+        "sdk2-roll-hinge-envelope-measurement-verification-e2e1a7abc54749fb885b3fb22907519b",
+        "5654a52aa908570758fc8290d10ce5779af0bdc0dd3905beeef2ecd80facca5a"
+      ],
+      [
+        "sdk2-roll-hinge-envelope-verification-verification-936c0dd053ae43f9867e26a8288e8395",
+        "292b63d9cd3cfbc88f9d0d327c729922171796b10d49fc07d23db333cb45728e"
+      ],
+      [
+        "sdk2-tilted-support-grid-v1-declaration-verification-a79bdceed40d406b8fa23c73a4fcefc8",
+        "b4be11ab574a723f97ba3408718321b843ec75a6895551abe0df34776d0d8793"
+      ],
+      [
+        "sdk2-tilted-support-controls-v1-verification-89980de516bd43718d659213f84636bd",
+        "504e65c9e1c08f613969f80a32656b5591561b57cd0a2c6fc2eac500ad122904"
+      ],
+      [
+        "sdk2-tilted-support-read-v1-verification-4c5f7047a4144471bc1787c69ca7d296",
+        "c398f7f36447edf9638ff87fe24a394e2b0501bad14666423be900a3f1514660"
+      ],
+      [
+        "sdk2-tilted-support-verify-v1-verification-5c1ebaa2606f4d5fb5d517eda4f3da57",
+        "5b52a797cc277d38510b2b69ed76afcf82dad53e2f27c6d5f600b3c2e391f044"
+      ],
+      [
+        "sdk2-drive-reversal-route-v2",
+        "1905725d9346058d5688996b7460e6b3ab79715e756f4e216048fb0065b2da16"
+      ],
+      [
+        "sdk2-drive-reversal-route-v2-verification-7f982c2744d34d7e82397099bc3e42fa",
+        "4af962661db200fbb82d4dfd717657ae935ea047e1854b7beff6ecabb6089212"
+      ],
+      [
+        "sdk2-drive-reversal-v2",
+        "01d671682fdc967a6d714b49bfa0864e058bb9feda4deab8436dd98565498546"
+      ],
+      [
+        "sdk2-drive-reversal-v2-verification-19d8f4d1a2c94966bc05676af172f3b5",
+        "e3ee211051289d07611685aa23d9e6bab8e8748b55b6966fc93cdd2773087e03"
+      ]
+    ],
+    "previous": {
+      "path": "sdk/discovery/creature_tilted_support_grid_result_v1.json",
+      "sha256": "e0f02cc6291f945473e39ade353daf652353c40631c34d7f7f45d4a95fbfdb8c",
+      "byte_length": 26719
+    },
+    "paired": {
+      "path": "sdk/discovery/creature_reversal_pitch_result_v2.json",
+      "sha256": "c712e26224a15204c08cb32548ea1046e3414eb154ce8c24c98bb11ad805edc8",
+      "byte_length": 32772
+    },
+    "mechanics": {
+      "creature_contact_moment.py": "4ceccb99956670d3855bf0f5889aff2825f2d88e57ff273d3fbb87c37a161877",
+      "creature_righting_geometry.py": "42d575c4cfe6a3e0c58a74adb8b9828b2cd21a1793ae16fdef1ec074ba9f816d",
+      "actuation_recovery_mechanics.py": "1da330ed9e39fd249f8ee21fc9316e82b14fe7259d6c124099a76e6ece1b976e",
+      "creature_compressed_gather.py": "3d7a701c44f20e0cc52df875ba5ada46d7374d0592aba3ff5826571115225a63",
+      "creature_inverted_gather.py": "bb27bf66f2145ae98b177b576540f2248a7d1a55c49e790e77d9cb9d27c4a2a4",
+      "creature_compressed_support_geometry_result_v1.json": "82c0f19aa455f71f9a8d319692c938c384e68025e59aecb77a3d1c50116dbeca",
+      "creature_roll_hinge_envelope_result_v1.json": "82e98ab3600f36e451b27107c2a44519d46cb5699151eb98e2dd1327c0849aa2"
+    },
+    "unit": "One exposed body and intended roll sign. Poses, pitch paths and arcs are candidate choices within that case.",
+    "seed": "Deterministic enumeration in the registered pose order and ascending pitch order. Reuse the historical source seed only.",
+    "schema_version": "locolemotion_creature_folded_roll_arc_v1",
+    "component": "2d8bd694fa63dac8cf16f7889e8c8bd0782c09eafc16ca1bff968c7a2de8528e",
+    "source": "973517a8c5ab6553bdbdc59497d8ce50df251c72",
+    "world_build_count": 0,
+    "solver_steps": 0,
+    "physical_acceptance_authority": false,
+    "training_data_authority": false,
+    "model_trained": false,
+    "challenge_execution_authority": false,
+    "automatic_adoption": false,
+    "release_authority": false,
+    "equivalence_authority": false,
+    "programs": {
+      "controls": "cf9009af757a97cf9818d56c391f59e25f5b428499187bfac2cc14a635d74b74",
+      "read": "9aa5fa78e27158818eb1e6c68078838ebbdf766bd682e2f161eb6bd1b0e68174",
+      "verify": "fbb3a696c0b4246661f760f9374278f441ebee0790e0eb7b7cb53904a4bbfebe"
+    },
+    "modules_bytes": [
+      {
+        "path": "sdk/discovery/creature_contact_moment.py",
+        "sha256": "4ceccb99956670d3855bf0f5889aff2825f2d88e57ff273d3fbb87c37a161877",
+        "byte_length": 27635
+      },
+      {
+        "path": "sdk/discovery/creature_righting_geometry.py",
+        "sha256": "42d575c4cfe6a3e0c58a74adb8b9828b2cd21a1793ae16fdef1ec074ba9f816d",
+        "byte_length": 19057
+      },
+      {
+        "path": "sdk/discovery/actuation_recovery_mechanics.py",
+        "sha256": "1da330ed9e39fd249f8ee21fc9316e82b14fe7259d6c124099a76e6ece1b976e",
+        "byte_length": 10269
+      },
+      {
+        "path": "sdk/discovery/creature_compressed_gather.py",
+        "sha256": "3d7a701c44f20e0cc52df875ba5ada46d7374d0592aba3ff5826571115225a63",
+        "byte_length": 4923
+      },
+      {
+        "path": "sdk/discovery/creature_inverted_gather.py",
+        "sha256": "bb27bf66f2145ae98b177b576540f2248a7d1a55c49e790e77d9cb9d27c4a2a4",
+        "byte_length": 5561
+      }
+    ],
+    "sources": [
+      {
+        "path": "sdk/discovery/creature_compressed_support_geometry_result_v1.json",
+        "sha256": "82c0f19aa455f71f9a8d319692c938c384e68025e59aecb77a3d1c50116dbeca",
+        "byte_length": 51114
+      },
+      {
+        "path": "sdk/discovery/creature_roll_hinge_envelope_result_v1.json",
+        "sha256": "82e98ab3600f36e451b27107c2a44519d46cb5699151eb98e2dd1327c0849aa2",
+        "byte_length": 34737
+      },
+      {
+        "path": "sdk/discovery/creature_tilted_support_grid_result_v1.json",
+        "sha256": "e0f02cc6291f945473e39ade353daf652353c40631c34d7f7f45d4a95fbfdb8c",
+        "byte_length": 26719
+      },
+      {
+        "path": "sdk/discovery/creature_reversal_pitch_result_v2.json",
+        "sha256": "c712e26224a15204c08cb32548ea1046e3414eb154ce8c24c98bb11ad805edc8",
+        "byte_length": 32772
+      }
+    ]
+  },
+  "status": "no_fixed_pose_cover",
+  "interpretation": "The fixed-pose frontier reached roll 37 or 39 degrees when pitch could change. With pitch held constant, none of the eight cases cleared even the first step. Allowing separate poses for successive steps connected the graph on all eight signed cases in both pools. Coordinated folding added no fixed-pose cover to the original pool. These endpoint tests say nothing about continuity or force between sampled directions.",
+  "next_gate": "Measure the minimum constant time for switching between the eligible pose samples, including both the fixed-pose and free-switch controls.",
+  "earlier_declarations": [],
+  "independent_reader": 3,
+  "retained": [
+    {
+      "archive_relative_path": "sdk2-creature-folded-roll-arc-v1-declaration-verification-6027446b181348818cdd7b035f5bb2a8",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "71adc924242d7e74342215c85877de23090e3b22cc767724cffe947909fdf9fa",
+        "byte_length": 3761
+      },
+      "input_count": 19,
+      "retained_files": 4,
+      "retained_bytes": 30506,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 0.4755573999718763,
+      "source_commit": "973517a8c5ab6553bdbdc59497d8ce50df251c72",
+      "invocation": {
+        "byte_length": 15308,
+        "path": "invocation.json",
+        "sha256": "a39b4cacfd0f4bce9f95fceb770de08f00e5779d5d26981ab2c71a67c8dbe231"
+      },
+      "stdout": {
+        "byte_length": 11437,
+        "path": "stdout.log",
+        "sha256": "af2dacc9e1e2034b222cc92d8c5c0c1f1c70b4c61b13b7d811252425d8713ba3"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "archive_relative_path": "sdk2-creature-folded-roll-arc-controls-v1-verification-94211534860c4009b3a02b44ec0ed3bf",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "f49e6e784c584e802ba0208b3d3e37a51b5715ef586f5d9d54a1728b7daf0d73",
+        "byte_length": 3925
+      },
+      "input_count": 20,
+      "retained_files": 4,
+      "retained_bytes": 37413,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 0.7303897000383586,
+      "source_commit": "973517a8c5ab6553bdbdc59497d8ce50df251c72",
+      "invocation": {
+        "byte_length": 33037,
+        "path": "invocation.json",
+        "sha256": "a49ac3cd53230770b3c4c25c19b07e749575283b486455f9c1a62439fee5e715"
+      },
+      "stdout": {
+        "byte_length": 451,
+        "path": "stdout.log",
+        "sha256": "6cd2a153a027f43323eb6ee359288b36d00fc22adb15e42378abf34610b4bfb3"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "archive_relative_path": "sdk2-creature-folded-roll-arc-read-v1-verification-71765108552d44988a30f3bf33e12b1d",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "eaa5c9b7fde0c383ece065d3dc63baafbc175e2b8b25018700bb8ec272cf00b2",
+        "byte_length": 4090
+      },
+      "input_count": 21,
+      "retained_files": 4,
+      "retained_bytes": 151084,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 6.798139899969101,
+      "source_commit": "973517a8c5ab6553bdbdc59497d8ce50df251c72",
+      "invocation": {
+        "byte_length": 19694,
+        "path": "invocation.json",
+        "sha256": "3229294aa7bacc752770ee5fcad14ca110427887768b26a4781c4b61e776a85b"
+      },
+      "stdout": {
+        "byte_length": 127300,
+        "path": "stdout.log",
+        "sha256": "54b752124cabdebef5cac3c9880332dad414a362241d7c6d4c60ae93750deafe"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "archive_relative_path": "sdk2-creature-folded-roll-arc-verify-v1-verification-3ad94054791d46b69a708fdcceb0cc53",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "c9b55ef02fa64d3cdbb1cc05710142b152d16fbc1dc93d6da19e69e6481313e2",
+        "byte_length": 4249
+      },
+      "input_count": 22,
+      "retained_files": 4,
+      "retained_bytes": 42722,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 13.116010199999437,
+      "source_commit": "973517a8c5ab6553bdbdc59497d8ce50df251c72",
+      "invocation": {
+        "byte_length": 23493,
+        "path": "invocation.json",
+        "sha256": "160a409178e607ca3a23790619246f779e87d78f155d6a19f0a3cbae829650c6"
+      },
+      "stdout": {
+        "byte_length": 14980,
+        "path": "stdout.log",
+        "sha256": "f8347bf76ec60edbc91abb7f1d1deec837378267bcc3a673e8a0bc0d00f35d22"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "summary": {
+    "controls": {
+      "source_commit": "973517a8c5ab6553bdbdc59497d8ce50df251c72",
+      "world_build_count": 0,
+      "solver_steps": 0,
+      "training_data_authority": false,
+      "physical_acceptance_authority": false,
+      "release_authority": false,
+      "proposal": [
+        "sdk2-creature-folded-roll-arc-v1-declaration-verification-6027446b181348818cdd7b035f5bb2a8",
+        "71adc924242d7e74342215c85877de23090e3b22cc767724cffe947909fdf9fa"
+      ],
+      "valid": true,
+      "positive": 44,
+      "negative": 53,
+      "owners_opened": 0
+    },
+    "result": {
+      "points": 53476992,
+      "positions": 6849,
+      "transitions": 976,
+      "checks": 233688,
+      "original": [],
+      "coordinated": [],
+      "chain": [
+        "0/-1",
+        "0/1",
+        "1/-1",
+        "1/1",
+        "3/-1",
+        "3/1",
+        "6/-1",
+        "6/1"
+      ],
+      "blocked": [],
+      "nominate": false,
+      "physical_effect": false,
+      "cases": {
+        "6/-1": {
+          "reference": "c9a3da2f94276c085d6e9d999d08e39746dc48a543470fd1aa22c446d3d3c203",
+          "sha256": "6cf387dd4687c62204fcb18701c6f4bfe3901927d9e646a3b6ccf4fe980af84c",
+          "steps": 589247,
+          "clashes": 1377,
+          "combined": {
+            "bend": {
+              "fixed": 0,
+              "example": null,
+              "frontier": 39,
+              "cut": 40,
+              "relaxed": true,
+              "union_example": [
+                [
+                  -5,
+                  -6,
+                  -7,
+                  -8,
+                  -9,
+                  -8,
+                  -9,
+                  -8,
+                  -9,
+                  -8,
+                  -9,
+                  -10,
+                  -9,
+                  -10,
+                  -9,
+                  -10,
+                  -10
+                ],
+                [
+                  161,
+                  161,
+                  161,
+                  161,
+                  60,
+                  161,
+                  60,
+                  161,
+                  60,
+                  161,
+                  161,
+                  60,
+                  161,
+                  59,
+                  1,
+                  80
+                ]
+              ],
+              "union_frontier": 40,
+              "union_cut": null
+            },
+            "roll": {
+              "fixed": 0,
+              "example": null,
+              "frontier": 24,
+              "cut": 25,
+              "relaxed": false,
+              "union_example": null,
+              "union_frontier": 24,
+              "union_cut": 25
+            },
+            "shift": {
+              "fixed": 0,
+              "example": null,
+              "frontier": 24,
+              "cut": 25,
+              "relaxed": false,
+              "union_example": null,
+              "union_frontier": 24,
+              "union_cut": 25
+            }
+          },
+          "single": {
+            "bend": {
+              "fixed": 0,
+              "example": null,
+              "frontier": 39,
+              "cut": 40,
+              "relaxed": true,
+              "union_example": [
+                [
+                  -5,
+                  -6,
+                  -7,
+                  -8,
+                  -9,
+                  -8,
+                  -9,
+                  -8,
+                  -9,
+                  -8,
+                  -9,
+                  -10,
+                  -9,
+                  -10,
+                  -9,
+                  -10,
+                  -10
+                ],
+                [
+                  161,
+                  161,
+                  161,
+                  161,
+                  60,
+                  161,
+                  60,
+                  161,
+                  60,
+                  161,
+                  161,
+                  60,
+                  161,
+                  59,
+                  1,
+                  80
+                ]
+              ],
+              "union_frontier": 40,
+              "union_cut": null
+            },
+            "roll": {
+              "fixed": 0,
+              "example": null,
+              "frontier": 24,
+              "cut": 25,
+              "relaxed": false,
+              "union_example": null,
+              "union_frontier": 24,
+              "union_cut": 25
+            },
+            "shift": {
+              "fixed": 0,
+              "example": null,
+              "frontier": 24,
+              "cut": 25,
+              "relaxed": false,
+              "union_example": null,
+              "union_frontier": 24,
+              "union_cut": 25
+            }
+          }
+        },
+        "6/1": {
+          "reference": "f75c0bf18d7abc8a9c536520bf6aef354e31c32593d9a93f0fae8ad6e2a1e1b2",
+          "sha256": "320d95edcd5865aeed894a6ab7ec7b12e7cec7c562e90e219a826a555a8dc2e2",
+          "steps": 589247,
+          "clashes": 1377,
+          "combined": {
+            "bend": {
+              "fixed": 0,
+              "example": null,
+              "frontier": 39,
+              "cut": 40,
+              "relaxed": true,
+              "union_example": [
+                [
+                  -5,
+                  -6,
+                  -7,
+                  -8,
+                  -9,
+                  -8,
+                  -9,
+                  -8,
+                  -9,
+                  -8,
+                  -9,
+                  -10,
+                  -9,
+                  -10,
+                  -9,
+                  -10,
+                  -10
+                ],
+                [
+                  241,
+                  241,
+                  241,
+                  241,
+                  140,
+                  241,
+                  140,
+                  241,
+                  140,
+                  241,
+                  241,
+                  140,
+                  241,
+                  139,
+                  81,
+                  160
+                ]
+              ],
+              "union_frontier": 40,
+              "union_cut": null
+            },
+            "roll": {
+              "fixed": 0,
+              "example": null,
+              "frontier": 24,
+              "cut": 25,
+              "relaxed": false,
+              "union_example": null,
+              "union_frontier": 24,
+              "union_cut": 25
+            },
+            "shift": {
+              "fixed": 0,
+              "example": null,
+              "frontier": 24,
+              "cut": 25,
+              "relaxed": false,
+              "union_example": null,
+              "union_frontier": 24,
+              "union_cut": 25
+            }
+          },
+          "single": {
+            "bend": {
+              "fixed": 0,
+              "example": null,
+              "frontier": 39,
+              "cut": 40,
+              "relaxed": true,
+              "union_example": [
+                [
+                  -5,
+                  -6,
+                  -7,
+                  -8,
+                  -9,
+                  -8,
+                  -9,
+                  -8,
+                  -9,
+                  -8,
+                  -9,
+                  -10,
+                  -9,
+                  -10,
+                  -9,
+                  -10,
+                  -10
+                ],
+                [
+                  241,
+                  241,
+                  241,
+                  241,
+                  140,
+                  241,
+                  140,
+                  241,
+                  140,
+                  241,
+                  241,
+                  140,
+                  241,
+                  139,
+                  81,
+                  160
+                ]
+              ],
+              "union_frontier": 40,
+              "union_cut": null
+            },
+            "roll": {
+              "fixed": 0,
+              "example": null,
+              "frontier": 24,
+              "cut": 25,
+              "relaxed": false,
+              "union_example": null,
+              "union_frontier": 24,
+              "union_cut": 25
+            },
+            "shift": {
+              "fixed": 0,
+              "example": null,
+              "frontier": 24,
+              "cut": 25,
+              "relaxed": false,
+              "union_example": null,
+              "union_frontier": 24,
+              "union_cut": 25
+            }
+          }
+        },
+        "3/-1": {
+          "reference": "b1bdcafcf9f38e81dbbc71ffed95b829539f33e463d443e56459befc22c3eab8",
+          "sha256": "31040bc9f79f4d93eda080962186c6036258707c99194b265c2fd49bd793fa14",
+          "steps": 536702,
+          "clashes": 1377,
+          "combined": {
+            "bend": {
+              "fixed": 0,
+              "example": null,
+              "frontier": 37,
+              "cut": 38,
+              "relaxed": true,
+              "union_example": [
+                [
+                  -5,
+                  -6,
+                  -7,
+                  -6,
+                  -7,
+                  -8,
+                  -7,
+                  -8,
+                  -7,
+                  -8,
+                  -7,
+                  -8,
+                  -7,
+                  -8,
+                  -7,
+                  -8,
+                  -7
+                ],
+                [
+                  161,
+                  161,
+                  61,
+                  161,
+                  161,
+                  60,
+                  161,
+                  60,
+                  161,
+                  60,
+                  161,
+                  60,
+                  161,
+                  60,
+                  161,
+                  60
+                ]
+              ],
+              "union_frontier": 40,
+              "union_cut": null
+            },
+            "roll": {
+              "fixed": 0,
+              "example": null,
+              "frontier": 24,
+              "cut": 25,
+              "relaxed": false,
+              "union_example": null,
+              "union_frontier": 24,
+              "union_cut": 25
+            },
+            "shift": {
+              "fixed": 0,
+              "example": null,
+              "frontier": 24,
+              "cut": 25,
+              "relaxed": false,
+              "union_example": null,
+              "union_frontier": 24,
+              "union_cut": 25
+            }
+          },
+          "single": {
+            "bend": {
+              "fixed": 0,
+              "example": null,
+              "frontier": 37,
+              "cut": 38,
+              "relaxed": true,
+              "union_example": [
+                [
+                  -5,
+                  -6,
+                  -7,
+                  -6,
+                  -7,
+                  -8,
+                  -7,
+                  -8,
+                  -7,
+                  -8,
+                  -7,
+                  -8,
+                  -7,
+                  -8,
+                  -7,
+                  -8,
+                  -7
+                ],
+                [
+                  161,
+                  161,
+                  61,
+                  161,
+                  161,
+                  60,
+                  161,
+                  60,
+                  161,
+                  60,
+                  161,
+                  60,
+                  161,
+                  60,
+                  161,
+                  60
+                ]
+              ],
+              "union_frontier": 40,
+              "union_cut": null
+            },
+            "roll": {
+              "fixed": 0,
+              "example": null,
+              "frontier": 24,
+              "cut": 25,
+              "relaxed": false,
+              "union_example": null,
+              "union_frontier": 24,
+              "union_cut": 25
+            },
+            "shift": {
+              "fixed": 0,
+              "example": null,
+              "frontier": 24,
+              "cut": 25,
+              "relaxed": false,
+              "union_example": null,
+              "union_frontier": 24,
+              "union_cut": 25
+            }
+          }
+        },
+        "3/1": {
+          "reference": "bd3cc667bcb2a558bf676b57da273ac727c242b817585ffeb3302f1912099464",
+          "sha256": "1660eb95fe8d69dd5be646de399c881eb399844032979f34c48b65ca85da93dd",
+          "steps": 536702,
+          "clashes": 1377,
+          "combined": {
+            "bend": {
+              "fixed": 0,
+              "example": null,
+              "frontier": 37,
+              "cut": 38,
+              "relaxed": true,
+              "union_example": [
+                [
+                  -5,
+                  -6,
+                  -7,
+                  -6,
+                  -7,
+                  -8,
+                  -7,
+                  -8,
+                  -7,
+                  -8,
+                  -7,
+                  -8,
+                  -7,
+                  -8,
+                  -7,
+                  -8,
+                  -7
+                ],
+                [
+                  241,
+                  241,
+                  141,
+                  241,
+                  241,
+                  140,
+                  241,
+                  140,
+                  241,
+                  140,
+                  241,
+                  140,
+                  241,
+                  140,
+                  241,
+                  140
+                ]
+              ],
+              "union_frontier": 40,
+              "union_cut": null
+            },
+            "roll": {
+              "fixed": 0,
+              "example": null,
+              "frontier": 24,
+              "cut": 25,
+              "relaxed": false,
+              "union_example": null,
+              "union_frontier": 24,
+              "union_cut": 25
+            },
+            "shift": {
+              "fixed": 0,
+              "example": null,
+              "frontier": 24,
+              "cut": 25,
+              "relaxed": false,
+              "union_example": null,
+              "union_frontier": 24,
+              "union_cut": 25
+            }
+          },
+          "single": {
+            "bend": {
+              "fixed": 0,
+              "example": null,
+              "frontier": 37,
+              "cut": 38,
+              "relaxed": true,
+              "union_example": [
+                [
+                  -5,
+                  -6,
+                  -7,
+                  -6,
+                  -7,
+                  -8,
+                  -7,
+                  -8,
+                  -7,
+                  -8,
+                  -7,
+                  -8,
+                  -7,
+                  -8,
+                  -7,
+                  -8,
+                  -7
+                ],
+                [
+                  241,
+                  241,
+                  141,
+                  241,
+                  241,
+                  140,
+                  241,
+                  140,
+                  241,
+                  140,
+                  241,
+                  140,
+                  241,
+                  140,
+                  241,
+                  140
+                ]
+              ],
+              "union_frontier": 40,
+              "union_cut": null
+            },
+            "roll": {
+              "fixed": 0,
+              "example": null,
+              "frontier": 24,
+              "cut": 25,
+              "relaxed": false,
+              "union_example": null,
+              "union_frontier": 24,
+              "union_cut": 25
+            },
+            "shift": {
+              "fixed": 0,
+              "example": null,
+              "frontier": 24,
+              "cut": 25,
+              "relaxed": false,
+              "union_example": null,
+              "union_frontier": 24,
+              "union_cut": 25
+            }
+          }
+        },
+        "1/-1": {
+          "reference": "920f6992f5a6bc3a1273211da284143764c43955b40be83f68542f821ee7432c",
+          "sha256": "b636f034cb52184df1056e6b3af15986ecd2588b00f8ecf2f41e52ea105c7049",
+          "steps": 599458,
+          "clashes": 1085,
+          "combined": {
+            "bend": {
+              "fixed": 0,
+              "example": null,
+              "frontier": 39,
+              "cut": 40,
+              "relaxed": true,
+              "union_example": [
+                [
+                  -5,
+                  -6,
+                  -7,
+                  -8,
+                  -9,
+                  -8,
+                  -9,
+                  -10,
+                  -9,
+                  -10,
+                  -9,
+                  -10,
+                  -9,
+                  -10,
+                  -9,
+                  -10,
+                  -9
+                ],
+                [
+                  161,
+                  161,
+                  161,
+                  161,
+                  60,
+                  161,
+                  161,
+                  60,
+                  161,
+                  59,
+                  161,
+                  59,
+                  161,
+                  59,
+                  161,
+                  59
+                ]
+              ],
+              "union_frontier": 40,
+              "union_cut": null
+            },
+            "roll": {
+              "fixed": 0,
+              "example": null,
+              "frontier": 24,
+              "cut": 25,
+              "relaxed": false,
+              "union_example": null,
+              "union_frontier": 24,
+              "union_cut": 25
+            },
+            "shift": {
+              "fixed": 0,
+              "example": null,
+              "frontier": 24,
+              "cut": 25,
+              "relaxed": false,
+              "union_example": null,
+              "union_frontier": 24,
+              "union_cut": 25
+            }
+          },
+          "single": {
+            "bend": {
+              "fixed": 0,
+              "example": null,
+              "frontier": 39,
+              "cut": 40,
+              "relaxed": true,
+              "union_example": [
+                [
+                  -5,
+                  -6,
+                  -7,
+                  -8,
+                  -9,
+                  -8,
+                  -9,
+                  -10,
+                  -9,
+                  -10,
+                  -9,
+                  -10,
+                  -9,
+                  -10,
+                  -9,
+                  -10,
+                  -9
+                ],
+                [
+                  161,
+                  161,
+                  161,
+                  161,
+                  60,
+                  161,
+                  161,
+                  60,
+                  161,
+                  59,
+                  161,
+                  59,
+                  161,
+                  59,
+                  161,
+                  59
+                ]
+              ],
+              "union_frontier": 40,
+              "union_cut": null
+            },
+            "roll": {
+              "fixed": 0,
+              "example": null,
+              "frontier": 24,
+              "cut": 25,
+              "relaxed": false,
+              "union_example": null,
+              "union_frontier": 24,
+              "union_cut": 25
+            },
+            "shift": {
+              "fixed": 0,
+              "example": null,
+              "frontier": 24,
+              "cut": 25,
+              "relaxed": false,
+              "union_example": null,
+              "union_frontier": 24,
+              "union_cut": 25
+            }
+          }
+        },
+        "1/1": {
+          "reference": "58106a9809e65e11940624822a0c3867023fa00199d5f757dc5ac6796f088364",
+          "sha256": "3a9d46eb9636bff8ffe1bf007fd71a4cd1c5ce00cd3a14bf332473ecd6efd794",
+          "steps": 599458,
+          "clashes": 1085,
+          "combined": {
+            "bend": {
+              "fixed": 0,
+              "example": null,
+              "frontier": 39,
+              "cut": 40,
+              "relaxed": true,
+              "union_example": [
+                [
+                  -5,
+                  -6,
+                  -7,
+                  -8,
+                  -9,
+                  -8,
+                  -9,
+                  -10,
+                  -9,
+                  -10,
+                  -9,
+                  -10,
+                  -9,
+                  -10,
+                  -9,
+                  -10,
+                  -9
+                ],
+                [
+                  241,
+                  241,
+                  241,
+                  241,
+                  140,
+                  241,
+                  241,
+                  140,
+                  241,
+                  139,
+                  241,
+                  139,
+                  241,
+                  139,
+                  241,
+                  139
+                ]
+              ],
+              "union_frontier": 40,
+              "union_cut": null
+            },
+            "roll": {
+              "fixed": 0,
+              "example": null,
+              "frontier": 24,
+              "cut": 25,
+              "relaxed": false,
+              "union_example": null,
+              "union_frontier": 24,
+              "union_cut": 25
+            },
+            "shift": {
+              "fixed": 0,
+              "example": null,
+              "frontier": 24,
+              "cut": 25,
+              "relaxed": false,
+              "union_example": null,
+              "union_frontier": 24,
+              "union_cut": 25
+            }
+          },
+          "single": {
+            "bend": {
+              "fixed": 0,
+              "example": null,
+              "frontier": 39,
+              "cut": 40,
+              "relaxed": true,
+              "union_example": [
+                [
+                  -5,
+                  -6,
+                  -7,
+                  -8,
+                  -9,
+                  -8,
+                  -9,
+                  -10,
+                  -9,
+                  -10,
+                  -9,
+                  -10,
+                  -9,
+                  -10,
+                  -9,
+                  -10,
+                  -9
+                ],
+                [
+                  241,
+                  241,
+                  241,
+                  241,
+                  140,
+                  241,
+                  241,
+                  140,
+                  241,
+                  139,
+                  241,
+                  139,
+                  241,
+                  139,
+                  241,
+                  139
+                ]
+              ],
+              "union_frontier": 40,
+              "union_cut": null
+            },
+            "roll": {
+              "fixed": 0,
+              "example": null,
+              "frontier": 24,
+              "cut": 25,
+              "relaxed": false,
+              "union_example": null,
+              "union_frontier": 24,
+              "union_cut": 25
+            },
+            "shift": {
+              "fixed": 0,
+              "example": null,
+              "frontier": 24,
+              "cut": 25,
+              "relaxed": false,
+              "union_example": null,
+              "union_frontier": 24,
+              "union_cut": 25
+            }
+          }
+        },
+        "0/-1": {
+          "reference": "3e696047ba9a17fbfd65a97f1286ec513facc80fd3bf888190ebee2133788265",
+          "sha256": "9f9741bb7327cf32d123c78c7824023f2787a061f6fb429b84ac6c7c2e15cfc6",
+          "steps": 471122,
+          "clashes": 1377,
+          "combined": {
+            "bend": {
+              "fixed": 0,
+              "example": null,
+              "frontier": 37,
+              "cut": 38,
+              "relaxed": true,
+              "union_example": [
+                [
+                  -5,
+                  -6,
+                  -7,
+                  -6,
+                  -7,
+                  -6,
+                  -7,
+                  -6,
+                  -7,
+                  -8,
+                  -7,
+                  -8,
+                  -9,
+                  -10,
+                  -9,
+                  -10,
+                  -9
+                ],
+                [
+                  161,
+                  161,
+                  61,
+                  161,
+                  61,
+                  161,
+                  61,
+                  161,
+                  161,
+                  61,
+                  161,
+                  776,
+                  1,
+                  60,
+                  1,
+                  60
+                ]
+              ],
+              "union_frontier": 40,
+              "union_cut": null
+            },
+            "roll": {
+              "fixed": 0,
+              "example": null,
+              "frontier": 24,
+              "cut": 25,
+              "relaxed": false,
+              "union_example": null,
+              "union_frontier": 24,
+              "union_cut": 25
+            },
+            "shift": {
+              "fixed": 0,
+              "example": null,
+              "frontier": 24,
+              "cut": 25,
+              "relaxed": false,
+              "union_example": null,
+              "union_frontier": 24,
+              "union_cut": 25
+            }
+          },
+          "single": {
+            "bend": {
+              "fixed": 0,
+              "example": null,
+              "frontier": 37,
+              "cut": 38,
+              "relaxed": true,
+              "union_example": [
+                [
+                  -5,
+                  -6,
+                  -7,
+                  -6,
+                  -7,
+                  -6,
+                  -7,
+                  -6,
+                  -7,
+                  -8,
+                  -7,
+                  -8,
+                  -7,
+                  -8,
+                  -9,
+                  -10,
+                  -9
+                ],
+                [
+                  161,
+                  161,
+                  61,
+                  161,
+                  61,
+                  161,
+                  61,
+                  161,
+                  161,
+                  61,
+                  161,
+                  61,
+                  161,
+                  1,
+                  1,
+                  60
+                ]
+              ],
+              "union_frontier": 40,
+              "union_cut": null
+            },
+            "roll": {
+              "fixed": 0,
+              "example": null,
+              "frontier": 24,
+              "cut": 25,
+              "relaxed": false,
+              "union_example": null,
+              "union_frontier": 24,
+              "union_cut": 25
+            },
+            "shift": {
+              "fixed": 0,
+              "example": null,
+              "frontier": 24,
+              "cut": 25,
+              "relaxed": false,
+              "union_example": null,
+              "union_frontier": 24,
+              "union_cut": 25
+            }
+          }
+        },
+        "0/1": {
+          "reference": "9ff6615cea0188d14642ee47fb93ce3ead81963ffd53fa50b958776741f8b7c4",
+          "sha256": "779ad86e7227e706609d3c82a4582e7e7c36c46eca8f3a33e2f6d08f4162c09d",
+          "steps": 471122,
+          "clashes": 1377,
+          "combined": {
+            "bend": {
+              "fixed": 0,
+              "example": null,
+              "frontier": 37,
+              "cut": 38,
+              "relaxed": true,
+              "union_example": [
+                [
+                  -5,
+                  -6,
+                  -7,
+                  -6,
+                  -7,
+                  -6,
+                  -7,
+                  -6,
+                  -7,
+                  -8,
+                  -7,
+                  -8,
+                  -9,
+                  -10,
+                  -9,
+                  -10,
+                  -9
+                ],
+                [
+                  241,
+                  241,
+                  141,
+                  241,
+                  141,
+                  241,
+                  141,
+                  241,
+                  241,
+                  141,
+                  241,
+                  3996,
+                  81,
+                  140,
+                  81,
+                  140
+                ]
+              ],
+              "union_frontier": 40,
+              "union_cut": null
+            },
+            "roll": {
+              "fixed": 0,
+              "example": null,
+              "frontier": 24,
+              "cut": 25,
+              "relaxed": false,
+              "union_example": null,
+              "union_frontier": 24,
+              "union_cut": 25
+            },
+            "shift": {
+              "fixed": 0,
+              "example": null,
+              "frontier": 24,
+              "cut": 25,
+              "relaxed": false,
+              "union_example": null,
+              "union_frontier": 24,
+              "union_cut": 25
+            }
+          },
+          "single": {
+            "bend": {
+              "fixed": 0,
+              "example": null,
+              "frontier": 37,
+              "cut": 38,
+              "relaxed": true,
+              "union_example": [
+                [
+                  -5,
+                  -6,
+                  -7,
+                  -6,
+                  -7,
+                  -6,
+                  -7,
+                  -6,
+                  -7,
+                  -8,
+                  -7,
+                  -8,
+                  -7,
+                  -8,
+                  -9,
+                  -10,
+                  -9
+                ],
+                [
+                  241,
+                  241,
+                  141,
+                  241,
+                  141,
+                  241,
+                  141,
+                  241,
+                  241,
+                  141,
+                  241,
+                  141,
+                  241,
+                  81,
+                  81,
+                  140
+                ]
+              ],
+              "union_frontier": 40,
+              "union_cut": null
+            },
+            "roll": {
+              "fixed": 0,
+              "example": null,
+              "frontier": 24,
+              "cut": 25,
+              "relaxed": false,
+              "union_example": null,
+              "union_frontier": 24,
+              "union_cut": 25
+            },
+            "shift": {
+              "fixed": 0,
+              "example": null,
+              "frontier": 24,
+              "cut": 25,
+              "relaxed": false,
+              "union_example": null,
+              "union_frontier": 24,
+              "union_cut": 25
+            }
+          }
+        }
+      }
+    },
+    "agreement": true
+  },
+  "auxiliary": []
+}

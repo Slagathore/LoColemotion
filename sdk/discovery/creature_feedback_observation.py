@@ -30,12 +30,13 @@ def observe(m, views):
             yield torso["p"][1], i * i + k * k, v["ground"], effort
 
 
-def screen(m, views, controls, threshold, route, motor_steps=None, *, signed=False, stride=False, prefix=False):
+def screen(m, views, controls, threshold, route, motor_steps=None, *, signed=False, stride=False, prefix=False, lean=False):
     engine = m["engine"]
     n = len(controls)
     require(type(stride) is bool and type(prefix) is bool and (not stride or signed is True)
+            and type(lean) is bool and (not lean or (stride and engine == "rapier_parry"))
             and (not prefix or (stride and route is False)), "Undeclared stride endpoint")
-    horizon = (209 if stride else 145 if signed else 33) if route else (520 if prefix else 1440)
+    horizon = (1200 if lean else 209 if stride else 145 if signed else 33) if route else (520 if prefix else 1440)
     require(n == horizon and len(views) == n + 1, "Wrong feedback horizon")
     hz = 600 if engine == "mujoco" else 120
     if motor_steps is not None:
@@ -257,8 +258,10 @@ def case(folder, p, metadata, plan, route, *, stride_core=None):
     require(
         all(q["fallback_reason"] in (path, "safe_no_actuation") for q in responses), "Wrong provider route"
     )
-    stride = plan.get("schema_version") == "locolemotion_stride_transfer_design_v1"
-    require(stride == ("continuation" in p) == (p.get("schema_version") == "locolemotion_stride_transfer_input_v1")
+    lean = plan.get("schema_version") == "locolemotion_lean_return_design_v1"
+    require(lean == (p.get("schema_version") == "locolemotion_lean_return_input_v1"), "Crossed warning plan")
+    stride = lean or plan.get("schema_version") == "locolemotion_stride_transfer_design_v1"
+    require(stride == ("continuation" in p) == (lean or p.get("schema_version") == "locolemotion_stride_transfer_input_v1")
             == (stride_core is not None), "Stride image mismatch")
     signed = stride or plan.get("schema_version") in ("locolemotion_signed_feedback_design_v2",
                                               "locolemotion_rapier_warning_design_v1")
@@ -274,7 +277,7 @@ def case(folder, p, metadata, plan, route, *, stride_core=None):
                 peak_fraction=max(v["peak_fraction"] for v in ledger["motors"]), measured_impulse_available=True)
     require(ledger is not None or "jolt_meter" not in p, "Missing metered delivery")
     grade = screen(m, views, controls, plan["eligibility"], route,
-                   None if ledger is None else ledger["nonzero_steps"], signed=signed, stride=stride)
+                   None if ledger is None else ledger["nonzero_steps"], signed=signed, stride=stride, lean=lean)
     signals = project(views, controls)
     first = next((k for k, z in enumerate(signals["applied"]) if any(z)), None)
     witness = grade["first_witness"]
@@ -310,10 +313,14 @@ def case(folder, p, metadata, plan, route, *, stride_core=None):
     if compare:
         signals["timeline"] = meter.timeline(m["samples"], controls, report)
     if stride:
-        from creature_stride_transfer_measurement import endpoints, activation
-        report["stride"] = endpoints(p, m, views, controls, plan, report, route, ledger)
-        report["activation"] = activation(p, controls, stride_core)
-        from creature_stride_transfer_measurement import switch_signals
+        from creature_stride_transfer_measurement import endpoints, activation, switch_signals
+        report["stride"] = endpoints(p, m, views, controls, plan, report, route, ledger, lean=lean)
+        if lean:
+            from creature_lean_return_comparison import probes, snapshots
+            report["activation"] = probes(p, controls, stride_core, views[:-1])
+            signals["native_sample"] = snapshots(m["samples"])
+        else:
+            report["activation"] = activation(p, controls, stride_core)
         signals.update(switch_signals(views, controls))
     elif signed and not route:
         from creature_signed_agreement import signed_row, ALL

@@ -1,0 +1,1258 @@
+{
+  "schema_version": "locolemotion_creature_stride_cadence_result_v1",
+  "source_commit": "973517a8c5ab6553bdbdc59497d8ce50df251c72",
+  "date": "2026-12-24",
+  "component": {
+    "path": "sdk/discovery/creature_comparison_component_v28.json",
+    "sha256": "2d8bd694fa63dac8cf16f7889e8c8bd0782c09eafc16ca1bff968c7a2de8528e"
+  },
+  "retained_in": "SporeSpore_Evidence",
+  "all_attempts_retained": true,
+  "confirmed_gain": false,
+  "physical_acceptance_authority": false,
+  "training_data_authority": false,
+  "automatic_adoption": false,
+  "release_authority": false,
+  "model_trained": false,
+  "equivalence_authority": false,
+  "qualification_authority": false,
+  "challenge_execution_authority": false,
+  "step": "refine",
+  "question": "Along a single cadence change from the repeated lead, does the shorter cycle improve short tracking on all four original starts while preserving eligibility and the earlier lead rule? Does the corresponding direction hold on the neighboring grid?",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "mujoco_warp",
+    "authority_mode": "archive_only",
+    "question_class": "development"
+  },
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "design": {
+    "step": "refine",
+    "ledger_scope": {
+      "subsystem": "discovery",
+      "engine_scope": "mujoco_warp",
+      "authority_mode": "archive_only",
+      "question_class": "development"
+    },
+    "question": "Along a single cadence change from the repeated lead, does the shorter cycle improve short tracking on all four original starts while preserving eligibility and the earlier lead rule? Does the corresponding direction hold on the neighboring grid?",
+    "why": "Only program 187 survived its separate repeats. Its twelve extended observations averaged less than the requested forward speed after the ramp. Rank and repeat outcomes, including the first three original ranks, are known. Inspect componentwise sensitivity on the earlier grid before allocating another search. Keep the same opening, stroke and swing in the primary contrast.",
+    "comparison": "The original 260-decision period versus 240 at opening 7 with 420 mrad and swing 9 of 40, programs 187 and 169 respectively. Hold the control fixed. Compare the original 280-decision window from the end of the ramp to command 520. Measure the two-component error of signed displacement per elapsed second to (0.20, 0) m/s and forward speed separately. The primary question is a change in tracking. An advantage during the short window cannot establish improved 12-second tracking.",
+    "split": "Use only the historical 1008 full screening starts. Include 216 programs on the original four conditions (bodies 2 and 4, both signs) and 144 original references. The 32-start pilot verifies the route only. The later fresh confirmation supplies the anchor identity only. Never count the pilot, any replays, repeats or new receiving trials in a grid comparison. The original selection is known and all estimates are exploratory and dependent.",
+    "unit": "An ordered pair of programs differing at just one adjacent grid step within a signed body. The four signed cases are required for one direction. Edges share starts. Neither starts nor edges are treated as independent samples.",
+    "evaluator": "Bind all 13 verification receipts, exact segments, original decisions and earlier confirmation. Rebuild every original reason, joint crossing, margin, rank, reference agreement and signed displacement. For each oriented edge classify both endpoints with the complete original per-start rule including gain over all six matched clean references. Keep both excluded, lost, newly admitted and both clean separate. On two clean endpoints evaluate strict decrease in the original two-component tracking error and change in speed. Keep all individual veto lists. A complete direction requires four clean pairs and four improvements. Preserve ties. As descriptive controls only, enumerate every adjacent change in cycle (shorter), hip amplitude (larger), swing numerator (larger) and opening (5 to 7), and all seven direct neighbors with the anchor as the origin. Publish counts and the immediate comparisons. No rank or family replacement. Require independent enumeration by grid arithmetic and tuple distance on retained variants, exact discrete agreement and continuous agreement within 1e-10.",
+    "controls": "Check assignment order, body, opening, phase, joint and movement vetoes, eligibility, margin ties, missing controls, overshoot, reversed direction, wrong signed case, rank, missing and duplicate edges. Reproduce the original 57 accepted ranks and 159 excluded programs. Check single-axis contrast indexing and endpoint reversal on synthetic rows.",
+    "cost": "One set of controls and two serial reads of the 13 earlier verification streams and ranking. Exactly 612 oriented edges, 2448 signed comparisons. Seven outward anchor comparisons, one primary. Retain the original evidence and both ledgers. No replayed clocks or solver calls. Limit each stage to 600 seconds.",
+    "seed": "Use original seed 1062259 only. No new draws. Enumerate indices in ascending order and preserve the original tie order.",
+    "rule": "If and only if all four primary pairs are originally admitted with strictly lower tracking error, prioritize a new comparison of shortened cadence against unchanged 187 at both lengths. Otherwise use the failure split to distinguish tracking from lost eligibility and inspect sustained timing or another mechanism. No new ranking or automatic selection from any secondary edge. Never use a speed request as an eligibility cut.",
+    "stop": "Withhold interpretation and retain the technical refusal on any changed premise, unavailable input, count, chronology, axis, identity, classification, ranking, arithmetic or replay disagreement. Include every behavioral miss.",
+    "limits": "Single historical Warp observations at a fixed ramp and screen. The factorial grid was selected for a different question. Changed slots, repeats, signed variance and phase at the endpoint are possible confounds. No attribution, repeated gain, long tracking, new engine, population, real-time, adaptation, automatic training or release conclusion.",
+    "parents": [
+      [
+        "sdk2-creature-stride-sweep-route-v2-ba7f768895b848be9eb5f9d01fa57536",
+        "32c8789cf4682607511608caa88cf0baf1f273bc1280cab17dfb704e2f35fae9"
+      ],
+      [
+        "sdk2-creature-stride-sweep-route-v2-ba7f768895b848be9eb5f9d01fa57536-verification-9619dd3f31d440c792392a4d53dd470d",
+        "0d1d54911c5552d50af34a2b22da911d26fd9331690a24f322ee9c9df4344efa"
+      ],
+      [
+        "sdk2-creature-stride-sweep-b2-p0-s0-v2-9a82ee2a963f4ba58f8a2fee67a1d89b",
+        "ecc0894261d0756726f05e69b980931537063e6d21a29d8b9f010c0296a4943b"
+      ],
+      [
+        "sdk2-creature-stride-sweep-b2-p0-s0-v2-9a82ee2a963f4ba58f8a2fee67a1d89b-verification-39b9a9a116f642daa355bbd0b7a8cad5",
+        "2efff290f06d0c2a67a47551beb8a68206f6e2704d26ac69b5e3471a9ec3ed6a"
+      ],
+      [
+        "sdk2-creature-stride-sweep-b2-p0-s1-v2-85aa8989450e46328412829333e0a0d8",
+        "9d1e71adde510931984ad0b22fc73dc075b66465bf78515fba961c93b3de0834"
+      ],
+      [
+        "sdk2-creature-stride-sweep-b2-p0-s1-v2-85aa8989450e46328412829333e0a0d8-verification-a6a841642855441e8fbfacff139c83c7",
+        "2e5272679aada5260497d78b6912e59a5e30e5dde5272598b5725945b205d684"
+      ],
+      [
+        "sdk2-creature-stride-sweep-b2-p0-s2-v2-9f944767654144c189e6bbace26304b4",
+        "fac0c30951f10dee4898e16ef3de3d7a02029f8d25be30f867c61f1fe9acbad7"
+      ],
+      [
+        "sdk2-creature-stride-sweep-b2-p0-s2-v2-9f944767654144c189e6bbace26304b4-verification-b63b5542b03e4f3b926f946e1adaa785",
+        "ad44c2be382cfa008327ceb02a8a07d7bc1ad2b3214afc48e81753cda92deda3"
+      ],
+      [
+        "sdk2-creature-stride-sweep-b4-p1-s0-v2-f1fd7a57f9014c7c8dbb318e8e8f28f0",
+        "c10605fc552ac40dd6ee1c9e3de1c4a2700528529cc5b693f838222012794b51"
+      ],
+      [
+        "sdk2-creature-stride-sweep-b4-p1-s0-v2-f1fd7a57f9014c7c8dbb318e8e8f28f0-verification-7b17180be1f14aff82fad2c4ec2cfd7d",
+        "ddd157f5605c5aaefa5423c700a900f2b72a4fb3f28c6f2109a58bbe248d912d"
+      ],
+      [
+        "sdk2-creature-stride-sweep-b4-p1-s1-v2-16fd8c65bb3c4a6c9131740f2bafec15",
+        "7c31ce1ee423ac776e87b96f639abb0de88b9fefa76e8f2dfefb612b3e27ac1d"
+      ],
+      [
+        "sdk2-creature-stride-sweep-b4-p1-s1-v2-16fd8c65bb3c4a6c9131740f2bafec15-verification-5b50ac8ea8bf422b836f117bb228b2db",
+        "af056eeaa755b57f447c67ceaa14bf746484cbb9cbedee2dfada853f6e8141c7"
+      ],
+      [
+        "sdk2-creature-stride-sweep-b4-p1-s2-v2-e3ce5e301d97418d80ba893cacaf48fc",
+        "a5801f14ea9db4beb050440b99482615a439610a690431754ac8c85b2aa235c7"
+      ],
+      [
+        "sdk2-creature-stride-sweep-b4-p1-s2-v2-e3ce5e301d97418d80ba893cacaf48fc-verification-bf09a5ed43c4409fa300aa59d4f4b776",
+        "5591412ea687caa5198a363d31bd2ac35215f9b4b3b1e402685a901157c8ec9d"
+      ],
+      [
+        "sdk2-creature-stride-sweep-b4-p0-s0-v2-863b5aea9a374889a0c46a96c7a7bd83",
+        "242447908acbb84df9e38b872e22e4b15d5e7eb3c8aa653356dea2d989b3a9b1"
+      ],
+      [
+        "sdk2-creature-stride-sweep-b4-p0-s0-v2-863b5aea9a374889a0c46a96c7a7bd83-verification-cf08e85d16cb4a81afa47f9116434835",
+        "cc9309106d89a863dea052a54df89cb8069c8ee2d6e7d2f2e45a32e588fea0c4"
+      ],
+      [
+        "sdk2-creature-stride-sweep-b4-p0-s1-v2-f96b33c7d91f448793a84bdcb200837a",
+        "1f8c7ddea80a55de9ebe9676fae3d65f706069a203e9d468fbd677d85e23f998"
+      ],
+      [
+        "sdk2-creature-stride-sweep-b4-p0-s1-v2-f96b33c7d91f448793a84bdcb200837a-verification-653f84ccb6f44a149252a74d6f7d9f24",
+        "be7c5e7393066e060d092f0b153c6d5c9f01b09769bdda517c45bbf814e6e470"
+      ],
+      [
+        "sdk2-creature-stride-sweep-b4-p0-s2-v2-2b9e3d853eb6458a87577756c48ab944",
+        "20e912f89dfe87f6883454d083f0ee1f0cdf299f17c4a2759fecbe3175919e97"
+      ],
+      [
+        "sdk2-creature-stride-sweep-b4-p0-s2-v2-2b9e3d853eb6458a87577756c48ab944-verification-c93f9f03091644cf83a91c6b28f99ada",
+        "2a82fa3b44b659a387068d40842e22ee3cf1954e2ffdbd381f53d0e01bb0aaa7"
+      ],
+      [
+        "sdk2-creature-stride-sweep-b2-p1-s0-v2-43170daa86514940a39012133f72a4e5",
+        "8d6d4455ff891dee226d6ca8271624bb75832e5e995120eeca174e082fdb0406"
+      ],
+      [
+        "sdk2-creature-stride-sweep-b2-p1-s0-v2-43170daa86514940a39012133f72a4e5-verification-2651bebb482f4356bca33e74385e9cfd",
+        "9902ad78ba685af3266b4638c3cef38acaf1ef576b6c435ce8471b0a22962672"
+      ],
+      [
+        "sdk2-creature-stride-sweep-b2-p1-s1-v2-9b413eaa1d0d4ddeb05255e6bee25e57",
+        "e6b2656992328071dedf9de03b60380c10aff79a3ed3cee81decaa1a2af3e149"
+      ],
+      [
+        "sdk2-creature-stride-sweep-b2-p1-s1-v2-9b413eaa1d0d4ddeb05255e6bee25e57-verification-0f8baa3872f84e38804c59a17a5fcdd0",
+        "d0a66e4e5328db816c414ae932ff3335f1b6292f517421a03f8897bd81438fe4"
+      ],
+      [
+        "sdk2-creature-stride-sweep-b2-p1-s2-v2-ee1f7c59c1ad4b188004af0e01503771",
+        "f33e6051693b2e2d09b698e6f92300dcae9d026ca9598d5cd557a77d40be0c7e"
+      ],
+      [
+        "sdk2-creature-stride-sweep-b2-p1-s2-v2-ee1f7c59c1ad4b188004af0e01503771-verification-ba9e34dc7cca476598575be42f31c27a",
+        "e14aa46b0d1e61726d645ac2be4be9dae6310f4515c19da578ef8eb794434101"
+      ],
+      [
+        "sdk2-stride-selection-v2-a-verification-af765a01bf3f42fdadfe90ae441ba6fe",
+        "a2aef11443f56aba04936a55a962d6258bee526e3f3e9ff7bf26571cbe83e142"
+      ],
+      [
+        "sdk2-stride-repeat-decision-v1-a-verification-8dcc384be08a4f47994032ba6fb8dfd9",
+        "dbeeb0d299cf2cee6083dee828057afd01a2b05b05e28b2609aee67f6b1ca0f0"
+      ]
+    ],
+    "original": "8aeb76caad4cb7aaf98029ccca40afe826a7bf49",
+    "repeat": "9ecca5ade9be3477372dc19889b60b4ae4e0001e",
+    "order": [
+      [
+        2,
+        0
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "axes": [
+      "opening",
+      "period",
+      "amplitude",
+      "swing"
+    ],
+    "grid": [
+      [
+        5,
+        7
+      ],
+      [
+        180,
+        200,
+        220,
+        240,
+        260,
+        280
+      ],
+      [
+        300,
+        360,
+        420,
+        480,
+        540,
+        600
+      ],
+      [
+        8,
+        9,
+        10
+      ]
+    ],
+    "primary": [
+      187,
+      169
+    ],
+    "schema_version": "locolemotion_creature_stride_cadence_v1",
+    "component": "2d8bd694fa63dac8cf16f7889e8c8bd0782c09eafc16ca1bff968c7a2de8528e",
+    "source": "973517a8c5ab6553bdbdc59497d8ce50df251c72",
+    "world_build_count": 0,
+    "solver_steps": 0,
+    "physical_acceptance_authority": false,
+    "training_data_authority": false,
+    "model_trained": false,
+    "challenge_execution_authority": false,
+    "automatic_adoption": false,
+    "release_authority": false,
+    "equivalence_authority": false,
+    "programs": {
+      "controls": "9fb66c4462f73ecd897da91432072d25fcbb9f5bdf32d1dbb7214eb78aa7a209",
+      "read": "d54d3761ff31cffd59abc4361c04cacc75c2021010cf85c37940f9fdc348edc8",
+      "verify": "ee2b30437d5f61a9b34c597b5e54f046edb2cfdc074f2b953eba5af86848056d"
+    },
+    "modules_bytes": [
+      {
+        "path": "sdk/discovery/creature_stride_segments.py",
+        "sha256": "02bd93b88d0ecde149fcda3e9fe312bc87ceb3e4f5926257bbfbfb4275ad5699",
+        "byte_length": 6053
+      },
+      {
+        "path": "sdk/discovery/check_creature_stride_sweep.py",
+        "sha256": "8499c034bc0756884f8491e2b7c5aaf5a004023f2f88bc08f02d38b32b250c9f",
+        "byte_length": 27523
+      },
+      {
+        "path": "sdk/discovery/creature_stride_sweep.py",
+        "sha256": "572c477054798ca452164d34819b9733fbc7088898e02ff434a5e2bac3e798f7",
+        "byte_length": 19261
+      },
+      {
+        "path": "sdk/discovery/check_creature_support_sweep.py",
+        "sha256": "9ebffd8217cbe7a1615fde5c9b3d3c4adf7cfea7300b22b14a75dec9e5652c15",
+        "byte_length": 33792
+      },
+      {
+        "path": "sdk/discovery/creature_stride_rank.py",
+        "sha256": "ea45cf5f097cddb9b605b7481aa5208dbeb8472d127bc56903c1c72422dcc975",
+        "byte_length": 7516
+      }
+    ],
+    "sources": [
+      {
+        "path": "sdk/discovery/creature_stride_sweep_result_v2.json",
+        "sha256": "4ff374fc41f6d6d11fa400020059168f60d43ec98867eb4885480887a726bba8",
+        "byte_length": 45980
+      },
+      {
+        "path": "sdk/discovery/creature_stride_repeat_result_v1.json",
+        "sha256": "869554457fbc9be192b23a65ccf20b4077a93b5be49ef7f0e5c9e09fe6d454d2",
+        "byte_length": 55695
+      },
+      {
+        "path": "sdk/discovery/creature_stride_segments_design_v2.json",
+        "sha256": "ff7226b125a251f30f61bb32ba488ff132e1983df20d4cc3720858b790fe8382",
+        "byte_length": 20701
+      },
+      {
+        "path": "sdk/discovery/creature_stride_sweep_design_v1.json",
+        "sha256": "930cd1299a16c571885a9110866a2e7e4c62d8e2e02ac2741a528c85797e248e",
+        "byte_length": 20773
+      }
+    ]
+  },
+  "status": "no_shorter_period_priority",
+  "interpretation": "At a period of 240 decisions, one primary comparison lost admission to insufficient travel and one to tilt. On the other two starts the tracking error increased by 0.00744 and 0.00795 m/s. The complete 612 neighbor pairs on the exposed sweep grid are descriptive only. There is no priority for program 169 on this comparison.",
+  "next_gate": "Retain program 187 as the repeated reference. Distinguish an event-triggered change after the onset of lean from changing cadence from the start.",
+  "earlier_declarations": [],
+  "independent_reader": 3,
+  "retained": [
+    {
+      "archive_relative_path": "sdk2-creature-stride-cadence-v1-declaration-verification-7369f32c91394b57b4f13118b02eb555",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "9c2798669471e98201a213d6bfc78a614c96d4e6da9a425477ee6971186a35e9",
+        "byte_length": 5699
+      },
+      "input_count": 28,
+      "retained_files": 4,
+      "retained_bytes": 35739,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 0.5332540000090376,
+      "source_commit": "973517a8c5ab6553bdbdc59497d8ce50df251c72",
+      "invocation": {
+        "byte_length": 17912,
+        "path": "invocation.json",
+        "sha256": "c4a0f03b034e386cdfbd16e30e0e847a54a4ff9f58185f46efc02368755f8db1"
+      },
+      "stdout": {
+        "byte_length": 12128,
+        "path": "stdout.log",
+        "sha256": "8035ef264be73cb9c2b8b8189613ca2584e7c7935222b0847aa2ee1fb9c03480"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "archive_relative_path": "sdk2-creature-stride-cadence-controls-v1-verification-3e36656618224fb7813865fceefd8c1d",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "0837a672a0045d14bb7c9727da44d533652830960caf72c2a5dea7811d59dc70",
+        "byte_length": 5862
+      },
+      "input_count": 29,
+      "retained_files": 4,
+      "retained_bytes": 40070,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 0.9013519999571145,
+      "source_commit": "973517a8c5ab6553bdbdc59497d8ce50df251c72",
+      "invocation": {
+        "byte_length": 33778,
+        "path": "invocation.json",
+        "sha256": "552742527e7ce0bec975ad5e42e582a0512f5f2732787bd3da84958e575ca5f6"
+      },
+      "stdout": {
+        "byte_length": 430,
+        "path": "stdout.log",
+        "sha256": "3214937a12f88d8a04404789f45350e06d3c3b3e9b9d66f8e1830bdbb8042a15"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "archive_relative_path": "sdk2-creature-stride-cadence-read-v1-verification-46e09907e1bd4f56bfa436d2a3c8e537",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "12a98738850780095ee52c957216416d4a550c008cc292afb11a25448e4eb876",
+        "byte_length": 6028
+      },
+      "input_count": 30,
+      "retained_files": 4,
+      "retained_bytes": 1208800,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 1.9615761999739334,
+      "source_commit": "973517a8c5ab6553bdbdc59497d8ce50df251c72",
+      "invocation": {
+        "byte_length": 23421,
+        "path": "invocation.json",
+        "sha256": "aacec723be9701726fc5e5255e100d0b7c08988b24e09ab4975e7f8811a92716"
+      },
+      "stdout": {
+        "byte_length": 1179351,
+        "path": "stdout.log",
+        "sha256": "8056ab311845731fb3186e4472d75a10a5a80232cd535ccc17023bd81509f10d"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "archive_relative_path": "sdk2-creature-stride-cadence-verify-v1-verification-214588737d2d4f568294d406b05d6bee",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "967571e9fcbb0797c3c96aa33727f3c91f24e6066c12615d3f813a21a1edef4c",
+        "byte_length": 6184
+      },
+      "input_count": 31,
+      "retained_files": 4,
+      "retained_bytes": 41771,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 0.7470095999888144,
+      "source_commit": "973517a8c5ab6553bdbdc59497d8ce50df251c72",
+      "invocation": {
+        "byte_length": 18743,
+        "path": "invocation.json",
+        "sha256": "b8a2eea1924eb81ffd359c2167e5b869b83df2b50b72ecc4c7282ea95562e6bc"
+      },
+      "stdout": {
+        "byte_length": 16844,
+        "path": "stdout.log",
+        "sha256": "431dfe1625f2df1e3031b3b33e37bb0e30d0255f7c662db133c07440876e0902"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "summary": {
+    "controls": {
+      "source_commit": "973517a8c5ab6553bdbdc59497d8ce50df251c72",
+      "world_build_count": 0,
+      "solver_steps": 0,
+      "training_data_authority": false,
+      "physical_acceptance_authority": false,
+      "release_authority": false,
+      "proposal": [
+        "sdk2-creature-stride-cadence-v1-declaration-verification-7369f32c91394b57b4f13118b02eb555",
+        "9c2798669471e98201a213d6bfc78a614c96d4e6da9a425477ee6971186a35e9"
+      ],
+      "valid": true,
+      "positive": 21,
+      "negative": 58
+    },
+    "result": {
+      "anchor": 187,
+      "shorter": 169,
+      "arcs": 612,
+      "trials": 2448,
+      "screened": 1008,
+      "candidates": 864,
+      "references": 144,
+      "ranked": 57,
+      "excluded": 159,
+      "primary": [
+        {
+          "before": {
+            "cell": "stride_2_0_4_v187_197",
+            "reasons": [],
+            "speed": 0.19460437979016984,
+            "lateral": -0.004607083542006356,
+            "track": 0.007094923270321788,
+            "margin": 0.21905258297920227
+          },
+          "after": {
+            "cell": "stride_2_0_4_v169_176",
+            "reasons": [
+              "no_gain"
+            ],
+            "speed": 0.05704517023903983,
+            "lateral": -0.06303030491939612,
+            "track": 0.15623348773619938,
+            "margin": -0.10191890597343445
+          },
+          "status": "lost",
+          "delta_error": null,
+          "delta_speed": -0.13755920955113002
+        },
+        {
+          "before": {
+            "cell": "stride_4_1_4_v187_028",
+            "reasons": [],
+            "speed": 0.19638645223208834,
+            "lateral": -0.00755015095429761,
+            "track": 0.008370334933780163,
+            "margin": 0.21995064616203308
+          },
+          "after": {
+            "cell": "stride_4_1_4_v169_011",
+            "reasons": [],
+            "speed": 0.18453119695186615,
+            "lateral": -0.005195054092577525,
+            "track": 0.0163178569293508,
+            "margin": 0.1922883838415146
+          },
+          "status": "lost_tracking",
+          "delta_error": 0.007947521995570637,
+          "delta_speed": -0.011855255280222188
+        },
+        {
+          "before": {
+            "cell": "stride_4_0_4_v187_199",
+            "reasons": [],
+            "speed": 0.19679343913282665,
+            "lateral": -0.007558853764619146,
+            "track": 0.008210864925803163,
+            "margin": 0.2200619876384735
+          },
+          "after": {
+            "cell": "stride_4_0_4_v169_178",
+            "reasons": [],
+            "speed": 0.18523781853062765,
+            "lateral": -0.005199763923883438,
+            "track": 0.015651183552651868,
+            "margin": 0.19309887290000916
+          },
+          "status": "lost_tracking",
+          "delta_error": 0.0074403186268487045,
+          "delta_speed": -0.011555620602199002
+        },
+        {
+          "before": {
+            "cell": "stride_2_1_4_v187_030",
+            "reasons": [],
+            "speed": 0.19113388870443615,
+            "lateral": -0.009752666444650717,
+            "track": 0.01318038058198401,
+            "margin": 0.20985841751098633
+          },
+          "after": {
+            "cell": "stride_2_1_4_v169_009",
+            "reasons": [
+              "tilt"
+            ],
+            "speed": 0.04155458297048296,
+            "lateral": -0.07403881275760275,
+            "track": null,
+            "margin": null
+          },
+          "status": "lost",
+          "delta_error": null,
+          "delta_speed": -0.1495793057339532
+        }
+      ],
+      "immediate": [
+        {
+          "a": 187,
+          "b": 79,
+          "axis": "opening",
+          "conditions": [
+            {
+              "before": {
+                "cell": "stride_2_0_4_v187_197",
+                "reasons": [],
+                "speed": 0.19460437979016984,
+                "lateral": -0.004607083542006356,
+                "track": 0.007094923270321788,
+                "margin": 0.21905258297920227
+              },
+              "after": {
+                "cell": "stride_2_0_1_v079_236",
+                "reasons": [],
+                "speed": 0.11704225199563162,
+                "lateral": -0.036442238305296214,
+                "track": 0.09060918654670887,
+                "margin": 0.029385477304458618
+              },
+              "status": "lost_tracking",
+              "delta_error": 0.08351426327638709,
+              "delta_speed": -0.07756212779453822
+            },
+            {
+              "before": {
+                "cell": "stride_4_1_4_v187_028",
+                "reasons": [],
+                "speed": 0.19638645223208834,
+                "lateral": -0.00755015095429761,
+                "track": 0.008370334933780163,
+                "margin": 0.21995064616203308
+              },
+              "after": {
+                "cell": "stride_4_1_1_v079_069",
+                "reasons": [],
+                "speed": 0.2015953915459769,
+                "lateral": 0.0022522385365196635,
+                "track": 0.0027600457623667626,
+                "margin": 0.2288995385169983
+              },
+              "status": "improved",
+              "delta_error": -0.0056102891714134,
+              "delta_speed": 0.00520893931388855
+            },
+            {
+              "before": {
+                "cell": "stride_4_0_4_v187_199",
+                "reasons": [],
+                "speed": 0.19679343913282665,
+                "lateral": -0.007558853764619146,
+                "track": 0.008210864925803163,
+                "margin": 0.2200619876384735
+              },
+              "after": {
+                "cell": "stride_4_0_1_v079_238",
+                "reasons": [],
+                "speed": 0.12353477201291492,
+                "lateral": -0.035022141944084845,
+                "track": 0.08410399228020349,
+                "margin": 0.04392267018556595
+              },
+              "status": "lost_tracking",
+              "delta_error": 0.07589312735440032,
+              "delta_speed": -0.07325866711991173
+            },
+            {
+              "before": {
+                "cell": "stride_2_1_4_v187_030",
+                "reasons": [],
+                "speed": 0.19113388870443615,
+                "lateral": -0.009752666444650717,
+                "track": 0.01318038058198401,
+                "margin": 0.20985841751098633
+              },
+              "after": {
+                "cell": "stride_2_1_1_v079_071",
+                "reasons": [
+                  "no_gain"
+                ],
+                "speed": 0.1004263407417706,
+                "lateral": -0.042177530005574226,
+                "track": 0.10813814153870543,
+                "margin": -0.010894671082496643
+              },
+              "status": "lost",
+              "delta_error": null,
+              "delta_speed": -0.09070754796266554
+            }
+          ]
+        },
+        {
+          "a": 187,
+          "b": 169,
+          "axis": "period",
+          "conditions": [
+            {
+              "before": {
+                "cell": "stride_2_0_4_v187_197",
+                "reasons": [],
+                "speed": 0.19460437979016984,
+                "lateral": -0.004607083542006356,
+                "track": 0.007094923270321788,
+                "margin": 0.21905258297920227
+              },
+              "after": {
+                "cell": "stride_2_0_4_v169_176",
+                "reasons": [
+                  "no_gain"
+                ],
+                "speed": 0.05704517023903983,
+                "lateral": -0.06303030491939612,
+                "track": 0.15623348773619938,
+                "margin": -0.10191890597343445
+              },
+              "status": "lost",
+              "delta_error": null,
+              "delta_speed": -0.13755920955113002
+            },
+            {
+              "before": {
+                "cell": "stride_4_1_4_v187_028",
+                "reasons": [],
+                "speed": 0.19638645223208834,
+                "lateral": -0.00755015095429761,
+                "track": 0.008370334933780163,
+                "margin": 0.21995064616203308
+              },
+              "after": {
+                "cell": "stride_4_1_4_v169_011",
+                "reasons": [],
+                "speed": 0.18453119695186615,
+                "lateral": -0.005195054092577525,
+                "track": 0.0163178569293508,
+                "margin": 0.1922883838415146
+              },
+              "status": "lost_tracking",
+              "delta_error": 0.007947521995570637,
+              "delta_speed": -0.011855255280222188
+            },
+            {
+              "before": {
+                "cell": "stride_4_0_4_v187_199",
+                "reasons": [],
+                "speed": 0.19679343913282665,
+                "lateral": -0.007558853764619146,
+                "track": 0.008210864925803163,
+                "margin": 0.2200619876384735
+              },
+              "after": {
+                "cell": "stride_4_0_4_v169_178",
+                "reasons": [],
+                "speed": 0.18523781853062765,
+                "lateral": -0.005199763923883438,
+                "track": 0.015651183552651868,
+                "margin": 0.19309887290000916
+              },
+              "status": "lost_tracking",
+              "delta_error": 0.0074403186268487045,
+              "delta_speed": -0.011555620602199002
+            },
+            {
+              "before": {
+                "cell": "stride_2_1_4_v187_030",
+                "reasons": [],
+                "speed": 0.19113388870443615,
+                "lateral": -0.009752666444650717,
+                "track": 0.01318038058198401,
+                "margin": 0.20985841751098633
+              },
+              "after": {
+                "cell": "stride_2_1_4_v169_009",
+                "reasons": [
+                  "tilt"
+                ],
+                "speed": 0.04155458297048296,
+                "lateral": -0.07403881275760275,
+                "track": null,
+                "margin": null
+              },
+              "status": "lost",
+              "delta_error": null,
+              "delta_speed": -0.1495793057339532
+            }
+          ]
+        },
+        {
+          "a": 187,
+          "b": 184,
+          "axis": "amplitude",
+          "conditions": [
+            {
+              "before": {
+                "cell": "stride_2_0_4_v187_197",
+                "reasons": [],
+                "speed": 0.19460437979016984,
+                "lateral": -0.004607083542006356,
+                "track": 0.007094923270321788,
+                "margin": 0.21905258297920227
+              },
+              "after": {
+                "cell": "stride_2_0_4_v184_193",
+                "reasons": [],
+                "speed": 0.17759340150015693,
+                "lateral": -0.00448314073894705,
+                "track": 0.022850693801685258,
+                "margin": 0.1793603003025055
+              },
+              "status": "lost_tracking",
+              "delta_error": 0.01575577053136347,
+              "delta_speed": -0.017010978290012913
+            },
+            {
+              "before": {
+                "cell": "stride_4_1_4_v187_028",
+                "reasons": [],
+                "speed": 0.19638645223208834,
+                "lateral": -0.00755015095429761,
+                "track": 0.008370334933780163,
+                "margin": 0.21995064616203308
+              },
+              "after": {
+                "cell": "stride_4_1_4_v184_024",
+                "reasons": [],
+                "speed": 0.18092996733529226,
+                "lateral": -0.006077244611723082,
+                "track": 0.020014970594625855,
+                "margin": 0.18388551473617554
+              },
+              "status": "lost_tracking",
+              "delta_error": 0.011644635660845693,
+              "delta_speed": -0.015456484896796074
+            },
+            {
+              "before": {
+                "cell": "stride_4_0_4_v187_199",
+                "reasons": [],
+                "speed": 0.19679343913282665,
+                "lateral": -0.007558853764619146,
+                "track": 0.008210864925803163,
+                "margin": 0.2200619876384735
+              },
+              "after": {
+                "cell": "stride_4_0_4_v184_195",
+                "reasons": [],
+                "speed": 0.1809676395995276,
+                "lateral": -0.0065778861088412145,
+                "track": 0.020137013881764004,
+                "margin": 0.18313512206077576
+              },
+              "status": "lost_tracking",
+              "delta_error": 0.011926148955960841,
+              "delta_speed": -0.015825799533299045
+            },
+            {
+              "before": {
+                "cell": "stride_2_1_4_v187_030",
+                "reasons": [],
+                "speed": 0.19113388870443615,
+                "lateral": -0.009752666444650717,
+                "track": 0.01318038058198401,
+                "margin": 0.20985841751098633
+              },
+              "after": {
+                "cell": "stride_2_1_4_v184_026",
+                "reasons": [],
+                "speed": 0.17500335190977367,
+                "lateral": -0.005113947205245495,
+                "track": 0.025514405181478447,
+                "margin": 0.17222049832344055
+              },
+              "status": "lost_tracking",
+              "delta_error": 0.012334024599494437,
+              "delta_speed": -0.016130536794662476
+            }
+          ]
+        },
+        {
+          "a": 187,
+          "b": 186,
+          "axis": "swing",
+          "conditions": [
+            {
+              "before": {
+                "cell": "stride_2_0_4_v187_197",
+                "reasons": [],
+                "speed": 0.19460437979016984,
+                "lateral": -0.004607083542006356,
+                "track": 0.007094923270321788,
+                "margin": 0.21905258297920227
+              },
+              "after": {
+                "cell": "stride_2_0_0_v186_027",
+                "reasons": [],
+                "speed": 0.17954191139766146,
+                "lateral": -0.0021957457065582275,
+                "track": 0.020575584766149502,
+                "margin": 0.18390682339668274
+              },
+              "status": "lost_tracking",
+              "delta_error": 0.013480661495827714,
+              "delta_speed": -0.015062468392508382
+            },
+            {
+              "before": {
+                "cell": "stride_4_1_4_v187_028",
+                "reasons": [],
+                "speed": 0.19638645223208834,
+                "lateral": -0.00755015095429761,
+                "track": 0.008370334933780163,
+                "margin": 0.21995064616203308
+              },
+              "after": {
+                "cell": "stride_4_1_0_v186_194",
+                "reasons": [],
+                "speed": 0.1864323977913175,
+                "lateral": -0.007107770070433616,
+                "track": 0.015316664945973002,
+                "margin": 0.1967245191335678
+              },
+              "status": "lost_tracking",
+              "delta_error": 0.006946330012192839,
+              "delta_speed": -0.009954054440770826
+            },
+            {
+              "before": {
+                "cell": "stride_4_0_4_v187_199",
+                "reasons": [],
+                "speed": 0.19679343913282665,
+                "lateral": -0.007558853764619146,
+                "track": 0.008210864925803163,
+                "margin": 0.2200619876384735
+              },
+              "after": {
+                "cell": "stride_4_0_0_v186_025",
+                "reasons": [],
+                "speed": 0.18588536126273017,
+                "lateral": -0.009350360238126345,
+                "track": 0.016930808110257836,
+                "margin": 0.19460980594158173
+              },
+              "status": "lost_tracking",
+              "delta_error": 0.008719943184454673,
+              "delta_speed": -0.010908077870096483
+            },
+            {
+              "before": {
+                "cell": "stride_2_1_4_v187_030",
+                "reasons": [],
+                "speed": 0.19113388870443615,
+                "lateral": -0.009752666444650717,
+                "track": 0.01318038058198401,
+                "margin": 0.20985841751098633
+              },
+              "after": {
+                "cell": "stride_2_1_0_v186_192",
+                "reasons": [],
+                "speed": 0.10495644807815552,
+                "lateral": -0.03863245035920824,
+                "track": 0.10259504365551506,
+                "margin": 0.008777722716331482
+              },
+              "status": "lost_tracking",
+              "delta_error": 0.08941466307353105,
+              "delta_speed": -0.08617744062628063
+            }
+          ]
+        },
+        {
+          "a": 187,
+          "b": 188,
+          "axis": "swing",
+          "conditions": [
+            {
+              "before": {
+                "cell": "stride_2_0_4_v187_197",
+                "reasons": [],
+                "speed": 0.19460437979016984,
+                "lateral": -0.004607083542006356,
+                "track": 0.007094923270321788,
+                "margin": 0.21905258297920227
+              },
+              "after": {
+                "cell": "stride_2_0_2_v188_114",
+                "reasons": [],
+                "speed": 0.20040884613990784,
+                "lateral": -0.010986540466547012,
+                "track": 0.010994145104972581,
+                "margin": 0.23259633779525757
+              },
+              "status": "lost_tracking",
+              "delta_error": 0.0038992218346507934,
+              "delta_speed": 0.005804466349737997
+            },
+            {
+              "before": {
+                "cell": "stride_4_1_4_v187_028",
+                "reasons": [],
+                "speed": 0.19638645223208834,
+                "lateral": -0.00755015095429761,
+                "track": 0.008370334933780163,
+                "margin": 0.21995064616203308
+              },
+              "after": {
+                "cell": "stride_4_1_2_v188_113",
+                "reasons": [],
+                "speed": 0.20900980915342057,
+                "lateral": -0.006061571251068796,
+                "track": 0.010859065660214265,
+                "margin": 0.2494051456451416
+              },
+              "status": "lost_tracking",
+              "delta_error": 0.002488730726434102,
+              "delta_speed": 0.012623356921332235
+            },
+            {
+              "before": {
+                "cell": "stride_4_0_4_v187_199",
+                "reasons": [],
+                "speed": 0.19679343913282665,
+                "lateral": -0.007558853764619146,
+                "track": 0.008210864925803163,
+                "margin": 0.2200619876384735
+              },
+              "after": {
+                "cell": "stride_4_0_2_v188_112",
+                "reasons": [
+                  "joint"
+                ],
+                "speed": 0.207743193422045,
+                "lateral": -0.0059917986925159174,
+                "track": null,
+                "margin": null
+              },
+              "status": "lost",
+              "delta_error": null,
+              "delta_speed": 0.01094975428921835
+            },
+            {
+              "before": {
+                "cell": "stride_2_1_4_v187_030",
+                "reasons": [],
+                "speed": 0.19113388870443615,
+                "lateral": -0.009752666444650717,
+                "track": 0.01318038058198401,
+                "margin": 0.20985841751098633
+              },
+              "after": {
+                "cell": "stride_2_1_2_v188_115",
+                "reasons": [
+                  "joint"
+                ],
+                "speed": 0.06095404922962188,
+                "lateral": -0.06909307897357003,
+                "track": null,
+                "margin": null
+              },
+              "status": "lost",
+              "delta_error": null,
+              "delta_speed": -0.13017983947481426
+            }
+          ]
+        },
+        {
+          "a": 187,
+          "b": 190,
+          "axis": "amplitude",
+          "conditions": [
+            {
+              "before": {
+                "cell": "stride_2_0_4_v187_197",
+                "reasons": [],
+                "speed": 0.19460437979016984,
+                "lateral": -0.004607083542006356,
+                "track": 0.007094923270321788,
+                "margin": 0.21905258297920227
+              },
+              "after": {
+                "cell": "stride_2_0_4_v190_200",
+                "reasons": [
+                  "joint"
+                ],
+                "speed": 0.11003764399460383,
+                "lateral": -0.04820945087288107,
+                "track": null,
+                "margin": null
+              },
+              "status": "lost",
+              "delta_error": null,
+              "delta_speed": -0.084566735795566
+            },
+            {
+              "before": {
+                "cell": "stride_4_1_4_v187_028",
+                "reasons": [],
+                "speed": 0.19638645223208834,
+                "lateral": -0.00755015095429761,
+                "track": 0.008370334933780163,
+                "margin": 0.21995064616203308
+              },
+              "after": {
+                "cell": "stride_4_1_4_v190_035",
+                "reasons": [
+                  "tilt",
+                  "torso_contact",
+                  "joint",
+                  "no_progress"
+                ],
+                "speed": -0.14519352359431129,
+                "lateral": 0.14677016836191925,
+                "track": null,
+                "margin": null
+              },
+              "status": "lost",
+              "delta_error": null,
+              "delta_speed": -0.34157997582639965
+            },
+            {
+              "before": {
+                "cell": "stride_4_0_4_v187_199",
+                "reasons": [],
+                "speed": 0.19679343913282665,
+                "lateral": -0.007558853764619146,
+                "track": 0.008210864925803163,
+                "margin": 0.2200619876384735
+              },
+              "after": {
+                "cell": "stride_4_0_4_v190_202",
+                "reasons": [
+                  "tilt",
+                  "torso_contact",
+                  "joint",
+                  "no_progress"
+                ],
+                "speed": -0.1462359194244657,
+                "lateral": 0.15581595977502208,
+                "track": null,
+                "margin": null
+              },
+              "status": "lost",
+              "delta_error": null,
+              "delta_speed": -0.34302935855729233
+            },
+            {
+              "before": {
+                "cell": "stride_2_1_4_v187_030",
+                "reasons": [],
+                "speed": 0.19113388870443615,
+                "lateral": -0.009752666444650717,
+                "track": 0.01318038058198401,
+                "margin": 0.20985841751098633
+              },
+              "after": {
+                "cell": "stride_2_1_4_v190_033",
+                "reasons": [
+                  "height",
+                  "tilt",
+                  "torso_contact",
+                  "joint",
+                  "no_progress"
+                ],
+                "speed": -0.09200616440336619,
+                "lateral": 0.2889197515323758,
+                "track": null,
+                "margin": null
+              },
+              "status": "lost",
+              "delta_error": null,
+              "delta_speed": -0.2831400531078023
+            }
+          ]
+        },
+        {
+          "a": 187,
+          "b": 205,
+          "axis": "period",
+          "conditions": [
+            {
+              "before": {
+                "cell": "stride_2_0_4_v187_197",
+                "reasons": [],
+                "speed": 0.19460437979016984,
+                "lateral": -0.004607083542006356,
+                "track": 0.007094923270321788,
+                "margin": 0.21905258297920227
+              },
+              "after": {
+                "cell": "stride_2_0_5_v205_051",
+                "reasons": [],
+                "speed": 0.1823266702038901,
+                "lateral": -0.0012912657111883163,
+                "track": 0.017720438855145692,
+                "margin": 0.19040459394454956
+              },
+              "status": "lost_tracking",
+              "delta_error": 0.010625515584823903,
+              "delta_speed": -0.012277709586279745
+            },
+            {
+              "before": {
+                "cell": "stride_4_1_4_v187_028",
+                "reasons": [],
+                "speed": 0.19638645223208834,
+                "lateral": -0.00755015095429761,
+                "track": 0.008370334933780163,
+                "margin": 0.21995064616203308
+              },
+              "after": {
+                "cell": "stride_4_1_5_v205_216",
+                "reasons": [],
+                "speed": 0.1859261563846043,
+                "lateral": -0.004665168534432138,
+                "track": 0.014826896896022117,
+                "margin": 0.1955432891845703
+              },
+              "status": "lost_tracking",
+              "delta_error": 0.006456561962241954,
+              "delta_speed": -0.010460295847484036
+            },
+            {
+              "before": {
+                "cell": "stride_4_0_4_v187_199",
+                "reasons": [],
+                "speed": 0.19679343913282665,
+                "lateral": -0.007558853764619146,
+                "track": 0.008210864925803163,
+                "margin": 0.2200619876384735
+              },
+              "after": {
+                "cell": "stride_4_0_5_v205_049",
+                "reasons": [],
+                "speed": 0.1878636245216642,
+                "lateral": -0.00440808359001364,
+                "track": 0.01291211875284992,
+                "margin": 0.1992257535457611
+              },
+              "status": "lost_tracking",
+              "delta_error": 0.0047012538270467565,
+              "delta_speed": -0.008929814611162462
+            },
+            {
+              "before": {
+                "cell": "stride_2_1_4_v187_030",
+                "reasons": [],
+                "speed": 0.19113388870443615,
+                "lateral": -0.009752666444650717,
+                "track": 0.01318038058198401,
+                "margin": 0.20985841751098633
+              },
+              "after": {
+                "cell": "stride_2_1_5_v205_218",
+                "reasons": [],
+                "speed": 0.17331347720963614,
+                "lateral": -0.005721443997962134,
+                "track": 0.027292955502517997,
+                "margin": 0.16827745735645294
+              },
+              "status": "lost_tracking",
+              "delta_error": 0.014112574920533987,
+              "delta_speed": -0.017820411494800015
+            }
+          ]
+        }
+      ],
+      "groups": {
+        "opening": {
+          "edges": 108,
+          "paired": 25,
+          "matched": 432,
+          "complete": 2,
+          "count": {
+            "lost": 29,
+            "lost_tracking": 85,
+            "improved": 41,
+            "neither": 258,
+            "admitted": 19
+          }
+        },
+        "period": {
+          "edges": 180,
+          "paired": 40,
+          "matched": 720,
+          "complete": 23,
+          "count": {
+            "improved": 136,
+            "lost_tracking": 81,
+            "admitted": 29,
+            "neither": 428,
+            "lost": 46
+          }
+        },
+        "amplitude": {
+          "edges": 180,
+          "paired": 27,
+          "matched": 720,
+          "complete": 21,
+          "count": {
+            "lost_tracking": 49,
+            "lost": 135,
+            "admitted": 5,
+            "neither": 415,
+            "improved": 116
+          }
+        },
+        "swing": {
+          "edges": 144,
+          "paired": 32,
+          "matched": 576,
+          "complete": 25,
+          "count": {
+            "lost_tracking": 27,
+            "improved": 138,
+            "lost": 67,
+            "admitted": 12,
+            "neither": 332
+          }
+        }
+      },
+      "prioritize": false,
+      "adopted": false
+    },
+    "agreement": true
+  },
+  "auxiliary": []
+}

@@ -283,11 +283,18 @@ def inputs(plan, rev, role, attempt):
     return packets, {a["id"]: a for a in library if a["id"] in plan["profiles"]}, image
 
 
-def inspect_feedback(name, effort=False, *, signed=False, warning=False, stride=False):
+def inspect_feedback(name, effort=False, *, signed=False, warning=False, stride=False, lean=False):
+    assert type(lean) is bool and (not lean or stride)
     if stride:
         assert effort and signed and not warning
-        import check_creature_stride_transfer_inputs as continuation
-        import check_creature_stride_transfer_replay as experiment
+        if lean:
+            import check_creature_lean_return_inputs as continuation
+            import check_creature_lean_return_replay as experiment
+            import creature_lean_return_jobs as jobs
+        else:
+            import check_creature_stride_transfer_inputs as continuation
+            import check_creature_stride_transfer_replay as experiment
+            import creature_stride_transfer_jobs as jobs
     if warning:
         assert signed and effort
         import check_creature_rapier_alarms as review
@@ -303,7 +310,7 @@ def inspect_feedback(name, effort=False, *, signed=False, warning=False, stride=
     if signed:
         f = D / ("creature_rapier_warning_v1.json" if warning else "creature_signed_feedback_v2.json")
     if stride:
-        f = D / "creature_stride_transfer_v1.json"
+        f = D / ("creature_lean_return_v2.json" if lean else "creature_stride_transfer_v1.json")
     plan = j(f)
     prior = continuation.design(plan) if stride else review.design(plan) if warning else transfer.design(plan) if signed else meter.design(plan) if effort else plan
     r = j(d / "receipt.json")
@@ -318,8 +325,8 @@ def inspect_feedback(name, effort=False, *, signed=False, warning=False, stride=
             s = j(D/("creature_comparison_component_v27.json" if warning else "creature_comparison_component_v23.json"))
             field = "rapier_warning" if warning else "signed_feedback"
             if stride:
-                s = j(D / "creature_comparison_component_v28.json")
-                field = "stride_transfer"
+                s = j(D / ("creature_comparison_component_v29.json" if lean else "creature_comparison_component_v28.json"))
+                field = "lean_return" if lean else "stride_transfer"
             assert subprocess.check_output(["git","rev-parse","HEAD^"]).decode().strip() == plan["source_parent_commit"]
         assert verified(P("."), s[field]) == f and name == plan["route" if route else "id"]
     else:
@@ -363,7 +370,7 @@ def inspect_feedback(name, effort=False, *, signed=False, warning=False, stride=
         if warning:
             schema = "locolemotion_rapier_warning_attempt_v1"
         if stride:
-            schema = "locolemotion_stride_transfer_attempt_v1"
+            schema = "locolemotion_lean_return_attempt_v1" if lean else "locolemotion_stride_transfer_attempt_v1"
         assert r["schema_version"] == schema and r["ledger_scope"] == plan["ledger_scope"]
         if signed:
             assert r["world_limit"] == plan["route_worlds" if route else "main_worlds"]
@@ -426,10 +433,13 @@ def inspect_feedback(name, effort=False, *, signed=False, warning=False, stride=
         assert prev["success"] and prev["complete"] and prv["verification"] == r["review"]
         assert prev["archive_relative_path"] == prv["source"] == plan["route"]
         assert prev["worlds"] == plan["route_worlds" if signed else "worlds_per_role"]
-        assert prev["controls"] == (209 if stride else 145 if signed else 33) * prev["worlds"]
+        assert prev["controls"] == (1200 if lean else 209 if stride else 145 if signed else 33) * prev["worlds"]
         if stride:
-            assert prev["decision"]["all_switched"] and prev["decision"]["carryover"] is None
-            import creature_stride_transfer_jobs as jobs
+            assert prev["decision"]["all_switched"]
+            if lean:
+                assert prev["decision"]["route_ready"] and prev["decision"]["assessment"] is None
+            else:
+                assert prev["decision"]["carryover"] is None
             jobs.recheck(prev, prv["verification"])
         assert prev["route"] and prev["source_commit"] == check["source_commit"] == rev
         assert prev["receipt"]["sha256"] == prv["owner_sha256"] == h(source / "receipt.json")
@@ -450,7 +460,7 @@ def inspect_feedback(name, effort=False, *, signed=False, warning=False, stride=
     ids = list(packets)
     assert (
         r["safety_controls"] == {k: n for k, _, n in plan["gates"]}
-        and sum(r["safety_controls"].values()) == (939 if stride else 755 if warning else 729 if signed else 379 if effort else 325)
+        and sum(r["safety_controls"].values()) == (continuation.TOTAL if lean else 939 if stride else 755 if warning else 729 if signed else 379 if effort else 325)
         and r["safety_controls"]["feedback-witness"] == 32
     )
     if stride:
@@ -543,8 +553,6 @@ def inspect_feedback(name, effort=False, *, signed=False, warning=False, stride=
     stopped = set()
     partitioned = stride and r["ok"]
     if partitioned:
-        import creature_stride_transfer_jobs as jobs
-
         audit, panels = jobs.run(d, packets, library, image, r, plan, route)
         if not route:
             for k, row in panels.items():
@@ -614,6 +622,8 @@ def inspect_feedback(name, effort=False, *, signed=False, warning=False, stride=
         fields = STATE + COMMAND
         if stride:
             fields += ("position", "schedule", "observed_input")
+            if lean:
+                fields += ("native_sample",)
         logs[k] = [{field: x[field] for field in fields if field in x} for x in views]
         out["controls"] += len(codes)
         out["worlds"] += 1
@@ -648,6 +658,11 @@ def inspect_feedback(name, effort=False, *, signed=False, warning=False, stride=
             assert out["controls"] == decision["controls"] == plan["route_controls" if route else "main_controls"]
             assert out["worlds"] == decision["worlds"] == r["world_limit"]
             technical = decision["all_delivered"] and decision["all_switched"] and not decision["observed_before_response"]
+            if lean:
+                path_ok = decision["route_ready"] if route else technical and all(t["identified"] for t in decision["matched"])
+                scored = path_ok if route else decision["assessment"]["finite_lead"]
+                return dict(out, status="lean_route" if route else "lean_return", complete=True,
+                            success=scored, delivery_review=path_ok, decision=decision)
             scored = technical if route else (not decision["observed_before_response"]
                                                 and decision["carryover"]["measured_transfer_lead"])
             return dict(out, status="stride_route" if route else "stride_transfer", complete=True,

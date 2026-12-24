@@ -1,0 +1,1430 @@
+{
+  "schema_version": "locolemotion_creature_rocking_brake_range_result_v3",
+  "source_commit": "973517a8c5ab6553bdbdc59497d8ce50df251c72",
+  "date": "2026-12-24",
+  "component": {
+    "path": "sdk/discovery/creature_comparison_component_v28.json",
+    "sha256": "2d8bd694fa63dac8cf16f7889e8c8bd0782c09eafc16ca1bff968c7a2de8528e"
+  },
+  "retained_in": "SporeSpore_Evidence",
+  "all_attempts_retained": true,
+  "confirmed_gain": false,
+  "physical_acceptance_authority": false,
+  "training_data_authority": false,
+  "automatic_adoption": false,
+  "release_authority": false,
+  "model_trained": false,
+  "equivalence_authority": false,
+  "qualification_authority": false,
+  "challenge_execution_authority": false,
+  "step": "swing",
+  "question": "On the original exposed rocking paths, could increasing target magnitude along the existing commands even remove enough negative motor work to equal the registered energy gap at 40 degrees?",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "mujoco_cpu",
+    "authority_mode": "archive_only",
+    "question_class": "development"
+  },
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "design": {
+    "step": "swing",
+    "ledger_scope": {
+      "subsystem": "discovery",
+      "engine_scope": "mujoco_cpu",
+      "authority_mode": "archive_only",
+      "question_class": "development"
+    },
+    "question": "On the original exposed rocking paths, could increasing target magnitude along the existing commands even remove enough negative motor work to equal the registered energy gap at 40 degrees?",
+    "why": "None of the sampled pure roll coasting cases covered the checkpoint. The drive accounting closed after the implicit update. On all eight counter strokes most braking was outside both the zero target and opposite target classes. Distinguish a commanded slowdown from a speed cap before proposing more timing trials.",
+    "alternatives": [
+      "Change the direction of support through coordinated poses and pitch.",
+      "Use the remaining range of motor speed during the original drive, or require a different motion if it offers insufficient work."
+    ],
+    "comparison": "Fix the old model, observed speed, displacement and sign at each solve. As a diagnostic, replace each nonzero target by the same sign at that actuator's original maximum target speed throughout its five-solve command. Keep exact zero unchanged. Clip servo torque at the unchanged force bounds. Compare measured negative work with projected negative work including any new braking. Separately let each interval and joint take the smaller braking of observed and capped. For a monotone clipped servo that relaxation bounds all target magnitudes between those endpoints with the same sign and frozen movement. It relaxes the command hold. Do not credit any new positive work to braking relief.",
+    "split": "Use the unchanged 32 exposed, signed, fixed inverted histories of push, counter, fore and hind in the verified 128-start main. Counter is primary because it passed the original numerical closure on eight cases. Report every other history separately. No sealed case. No new trajectory, solver, rendering, motion replay or model compilation.",
+    "unit": "One assigned arm on one body and sign. Require all eight primary arms. The 92,160 actuator intervals are terms of a calculation.",
+    "seed": "Same recorded development seed 1061228. No random choices.",
+    "evaluator": "Freeze the original 120-solve checkpoint after the pulse. Convert the coasting shortfall at the 40 degree level from metres to joules using that case's mass and 9.8 m/s squared. Use the next 360 solves with original pulse, switch and bend times. Recompute the unmodified negative endpoint work per joint and per historical 60-solve band. Retain the net reduction, helpful reduction and extra braking, residual loss under the relaxed bound, original braking at the speed cap, and remaining braking with same-sign incoming speed above the cap. Keep all 72 commands and 6 band sums per episode and the first changed target. Compare the algebraic projection with an independent calculation using final hinge speed times step size and torque bounds reconstructed from impulse caps. Require exact categories, coverage and chronology and numerical agreement within 1e-8. Do not add the implicit correction to either hypothetical loss. The original drive had its own balance check.",
+    "controls": "Rebind the raw episodes and independently reviewed measured loss and coasting requirements. Verify held targets and steps across all 480 commands per start. Probe identical and zero targets, torque saturation, reverse velocity, above-cap motion, sign-dependent losses, equality, missing roles, reversed signs, denominator shifts, declared caps, missing and swapped ticks, changed hold, zero or nonfinite mass and classification boundaries. Test monotonicity of the relaxation at intermediate magnitudes on both target signs.",
+    "rule": "At each checkpoint compare the two reductions to the frozen coasting deficit. More than 1e-8 J above is coverage, more than 1e-8 below a shortfall and the boundary is unresolved. If the optimistic bound is short on even one primary case, stop pursuing braking relief alone on these fixed paths. Seek a new load or direction. If only the relaxed result clears all eight, investigate timing under held commands before any live trial. If the uniform projection itself clears all eight, audit rate, safety and contact consequences separately. Any unsettled boundary withholds a positive branch. Count no new energy, delivered improvement or standing.",
+    "cost": "Two independent arithmetic passes each verify 76800 solves, 15360 commands and 92160 actuator intervals in the drive, with at most 900 seconds per stage. Serial archive checks and no new physical work.",
+    "stop": "Withhold on any mismatch in source, role, projection, speed bound, force, step, declared limits, old measured work or reviewer result. Do not truncate on a measured miss.",
+    "limits": "This frozen-motion comparison says how much existing braking might be removed on fixed paths only. A real change alters the path immediately. It omits rate, preparation, contact change and positive work, and applies no solver update. The earlier coasting calculation fixes shape and pitch. Neither quantity is a prediction of a new trajectory. No mechanical impossibility, intervention, qualification or release follows.",
+    "parents": [
+      [
+        "sdk2-rocking-coast-question-v1-declaration-verification-ce873a18ea60438dac1d7c44213083c8",
+        "0cbda33746a11f5d6c6275a423926dd962afe8ce4abe1873eb36ded1b9e1dbe1"
+      ],
+      [
+        "sdk2-rocking-coast-v1-declaration-verification-b74f7c89bd0d431b87966eac436f6b50",
+        "818a845a71195a6832134cd2a14b262fd7c0cabd3b34886fb481ec8f5215924c"
+      ],
+      [
+        "sdk2-rocking-coast-controls-v1-verification-f1b13e23e50c47679f7b37845795fafa",
+        "26e0f934647edffa183c71059ea299001e107f9a3f44bf219d6682b4d4de6a49"
+      ],
+      [
+        "sdk2-rocking-coast-read-v1-verification-1f3d59f01a5749ccaff6659ba0916886",
+        "f477be16f64b39fdb61ba34affae5a91ea8a70dfb58b866501a13e2191728dc5"
+      ],
+      [
+        "sdk2-rocking-coast-verify-v1-verification-634dacb7fe4645f2ad2d60218f0b0ace",
+        "fcd5e2897d651932933b6a11d79053b67fad49f52a16c148228c39e9124ae563"
+      ],
+      [
+        "sdk2-rocking-work-v1-declaration-verification-8b1b33f164f94364878b6f4ffc15a0d6",
+        "210913330aaed23e56f842516483f687874fd8aef9fb6ac263d9829c3af1fab0"
+      ],
+      [
+        "sdk2-rocking-work-controls-v1-verification-40743cc70d44434eaffc4dbd4742b449",
+        "06e5c33f0fccbc43677339e669af199a8e99e4ba6dbc1fd329600ae949ead071"
+      ],
+      [
+        "sdk2-rocking-work-read-v1-verification-4cb45e41fc03423cb256637193b954d0",
+        "f064f9917dc2609ad1ed2ea811d050775457f88f3a395c27ac5c99c3dac1e31b"
+      ],
+      [
+        "sdk2-rocking-work-verify-v1-verification-5cfa2615f86e45d3b0b945a3f4416ece",
+        "9d286b08a7b5a03b744ed6d240d46999b9fc76da948ba7ccbc73adc9cde972db"
+      ],
+      [
+        "sdk2-rocking-power-v1-declaration-verification-1086010b7a3a40948a99c985f865a5b2",
+        "b3d56048c0b33150ad5c3064c625781ced644f919ba359e657db9946d0fe547c"
+      ],
+      [
+        "sdk2-rocking-power-controls-v1-verification-e4ebea15405d4f3bae84f7a78afb2434",
+        "32756f98615bafa4af6245d84159f9b26094a6ecc4509f20da7a73f6d4ce6242"
+      ],
+      [
+        "sdk2-rocking-power-read-v1-verification-750a47bd6c0e45718a35f0677ee5af98",
+        "2416f946333849cc144023baf1acec3541901d01472963b37f4ade40edb2a4c1"
+      ],
+      [
+        "sdk2-rocking-power-verify-v1-verification-4d88512ca95940e8be1efe3a8d89ab6c",
+        "e4d5dbce879355ad858e296b765b1a6091f037adadc6bc4fc15180fc7bb63cf2"
+      ],
+      [
+        "sdk2-drive-rocking-route-v1",
+        "9ecc628c75770dac9b9b3c28eb9e0ebe68dad16ad4f6f909f250f0051778ae6b"
+      ],
+      [
+        "sdk2-drive-rocking-route-v1-verification-fe044cf542c24a6bb2df6e94706eb3b5",
+        "e5a98eae10757c14e0d3cf8065eb7038a6fffa3bf66e4bf940ff1282804b4258"
+      ],
+      [
+        "sdk2-rocking-implicit-v1-declaration-verification-0577a083304248ca952b894267e74df9",
+        "65933a012d59db578ef38e7f89f0636bd2a79205e1394b207649f333dd0c2f36"
+      ],
+      [
+        "sdk2-rocking-implicit-controls-v1-verification-7ea2fbfd0eb34ec9b297cfae9a620281",
+        "0b03ced4b0a770c83c991a122eabc0d6e206f034e74ca24e22fb091b3e617f91"
+      ],
+      [
+        "sdk2-rocking-implicit-read-v1-verification-d015176d8497498180113ef1cca4cb19",
+        "6563e6d5f9f6cb2ad148ec5456a92c43cd7c1e4536dc03fe72ab7e9c7bd5fac5"
+      ],
+      [
+        "sdk2-rocking-implicit-verify-v1-verification-1878471f06ca458ab7fe1c0de53894a2",
+        "03cad9a83680118c16f83df44b5dfab7d0cf7f7c88bcb941d84083fd0df63b3e"
+      ],
+      [
+        "sdk2-drive-rocking-v1",
+        "e381d36482f56ef0a6d4ad24bf9b7f4a00743534e1870609ba3399c90bd4b137"
+      ],
+      [
+        "sdk2-drive-rocking-v1-verification-bd5f82e2ca4c4bb6ab7026d7b1babaee",
+        "284da76ccdba0eedcaf8d6a4cb4c6293d49e8d55d94c548dd8c70a0d678bb560"
+      ],
+      [
+        "sdk2-creature-folded-roll-arc-v1-declaration-verification-6027446b181348818cdd7b035f5bb2a8",
+        "71adc924242d7e74342215c85877de23090e3b22cc767724cffe947909fdf9fa"
+      ],
+      [
+        "sdk2-creature-folded-roll-arc-controls-v1-verification-94211534860c4009b3a02b44ec0ed3bf",
+        "f49e6e784c584e802ba0208b3d3e37a51b5715ef586f5d9d54a1728b7daf0d73"
+      ],
+      [
+        "sdk2-creature-folded-roll-arc-read-v1-verification-71765108552d44988a30f3bf33e12b1d",
+        "eaa5c9b7fde0c383ece065d3dc63baafbc175e2b8b25018700bb8ec272cf00b2"
+      ],
+      [
+        "sdk2-creature-folded-roll-arc-verify-v1-verification-3ad94054791d46b69a708fdcceb0cc53",
+        "c9b55ef02fa64d3cdbb1cc05710142b152d16fbc1dc93d6da19e69e6481313e2"
+      ],
+      [
+        "sdk2-creature-roll-handoff-cost-v1-declaration-verification-a899ef2cfcb1427c8c013e845b6b6dfc",
+        "a60a371d8a809f5b0de96f1ee0239de6e01928baab34356d4d4a525d70eb46fa"
+      ],
+      [
+        "sdk2-creature-roll-handoff-cost-controls-v1-verification-fde35f2e88664353b19d95428333c6e9",
+        "031e01aff8aea2744ec4463f8909d1f5b5f8805820a7a740a7ccb2fa0cb6daeb"
+      ],
+      [
+        "sdk2-creature-roll-handoff-cost-read-v1-verification-5df41f38b63543e0ac346324c48388b0",
+        "92ab96b2b6c97bbaec5a5d5649f11bab6524f0dda7b7e6dfdffcd4429e0d7cfc"
+      ],
+      [
+        "sdk2-creature-roll-handoff-cost-verify-v1-verification-81de52fa3ad0411a968c85c365258255",
+        "580dcc351e50dc1b5bb412debabea5151d33553f27501b6ea8fdd598f0557e21"
+      ]
+    ],
+    "historical": "a1a8929f04eb05448821a3259d015ad67c2b4494",
+    "images": {
+      "exe": "21bb438c0d4a6f1f164b9a646f6ee000340185e5871180aec06db8d3f07c0082",
+      "SPORESPORE_LOCOMOTION_LIBRARY": "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99",
+      "QUADRUPED_TEST_CORE": "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99",
+      "PORTABLE_BATCH_BASELINE_CORE": "5fafe9a27578e4fbd642d7dd83599ff221853b095ab628e54a9c4f1e09d5f977"
+    },
+    "designated_main": {
+      "owner": "sdk2-drive-rocking-v1",
+      "contract": "creature_rocking_drive_v1.json",
+      "sha256": "81844f7c6a47961c6c84f5d9c96eeba6e9c68e520522dc4f9a9f0f474e111e68",
+      "seed": 1061228,
+      "total": 128,
+      "route": 41,
+      "bodies": [
+        0,
+        1,
+        3,
+        6
+      ],
+      "arms": [
+        "push",
+        "counter",
+        "fore",
+        "hind"
+      ],
+      "signs": [
+        1,
+        -1
+      ],
+      "offsets": [
+        0,
+        120,
+        480
+      ],
+      "levels": [
+        24,
+        40,
+        55
+      ],
+      "prerequisite": "the first successful independent receipt attached to this exact completed main role"
+    },
+    "switch_exclusions": [
+      "0/-1",
+      "0/1",
+      "1/-1",
+      "1/1",
+      "3/-1",
+      "3/1",
+      "6/-1",
+      "6/1"
+    ],
+    "repair": [
+      "Bind both historical files to a1a8929f with their original lengths and hashes and check the current files separately at the study source. Preserve scoring, controls and population.",
+      "Keep both minima and every earlier fixture. Exercise type confusion, absent values and negative infinity on every motor input. Add hand-computed full-braking and cap-switch examples on each sign."
+    ],
+    "schema_version": "locolemotion_creature_rocking_brake_range_v3",
+    "component": "2d8bd694fa63dac8cf16f7889e8c8bd0782c09eafc16ca1bff968c7a2de8528e",
+    "source": "973517a8c5ab6553bdbdc59497d8ce50df251c72",
+    "world_build_count": 0,
+    "solver_steps": 0,
+    "physical_acceptance_authority": false,
+    "training_data_authority": false,
+    "model_trained": false,
+    "challenge_execution_authority": false,
+    "automatic_adoption": false,
+    "release_authority": false,
+    "equivalence_authority": false,
+    "programs": {
+      "controls": "40ae6ac47d6ececfc7f0145948df52c4f7dfb8298ef4bb63b1a8e9b3982d5332",
+      "read": "811fd18f5dd250e70e11c2c13bd2fa56f914b0248b4a13221e81292cd56f0963",
+      "verify": "52bfa6b4904b938c061819138f693c4c2225398f205e7f2797cb60fdf3e93a5d"
+    },
+    "modules_bytes": [
+      {
+        "path": "sdk/discovery/creature_rocking_readback.py",
+        "sha256": "7531ff4f7c83dc39bc117c152fee64f75a6bc0b39b710638a69ab96e387d81a1",
+        "byte_length": 6940
+      },
+      {
+        "path": "sdk/discovery/creature_rocking_evidence.py",
+        "sha256": "2cc8cbefacd32e45d9163834081a720380f1847a5617f442d8412ff28afc6074",
+        "byte_length": 7352
+      },
+      {
+        "path": "sdk/discovery/creature_gather_evidence.py",
+        "sha256": "75a07a2fe0380bbd6505569d4841e72ff2868319b1d0f30db92b24a1e51c9853",
+        "byte_length": 12163
+      },
+      {
+        "path": "sdk/discovery/creature_point_native.py",
+        "sha256": "5014810c6bdfee83979e30e9006f2f2947ca3a9d2c2812f3fd38caad4b7110cf",
+        "byte_length": 11372
+      },
+      {
+        "path": "sdk/discovery/actuation_recovery_mechanics.py",
+        "sha256": "1da330ed9e39fd249f8ee21fc9316e82b14fe7259d6c124099a76e6ece1b976e",
+        "byte_length": 10269
+      },
+      {
+        "path": "sdk/discovery/creature_contact_moment.py",
+        "sha256": "4ceccb99956670d3855bf0f5889aff2825f2d88e57ff273d3fbb87c37a161877",
+        "byte_length": 27635
+      },
+      {
+        "path": "sdk/discovery/check_creature_drive_delay.py",
+        "sha256": "0e23440ccc5a5a98886f1dfbcaee03319e123f1fe483aadb60dc0f2d1d05b0c7",
+        "byte_length": 16639
+      },
+      {
+        "path": "sdk/discovery/creature_righting_sequence.py",
+        "sha256": "34866a12e3333f230f48a21d945942544360fa67cdd2fa661053384db76f4bc0",
+        "byte_length": 12311
+      }
+    ],
+    "sources": [
+      {
+        "path": "sdk/discovery/creature_rocking_drive_v1.json",
+        "sha256": "81844f7c6a47961c6c84f5d9c96eeba6e9c68e520522dc4f9a9f0f474e111e68",
+        "byte_length": 453593
+      },
+      {
+        "path": "sdk/discovery/creature_rocking_drive_design_v1.json",
+        "sha256": "c0b55ae36311355d250d78db55190618aa5ef2448237e4194724f091646fe666",
+        "byte_length": 20649
+      },
+      {
+        "path": "sdk/discovery/creature_comparison_component_v17.json",
+        "sha256": "22ce066b9e16a0472787ebeb5545c2a01263715e21772b3a3a03aa1a93c50ab5",
+        "byte_length": 461222
+      },
+      {
+        "path": "sdk/discovery/creature_rocking_implicit_result_v1.json",
+        "sha256": "a98b31454d2ef910b7984afd8f4ae0bd34d398ca66416610b1807a623f1ffb0d",
+        "byte_length": 19398
+      },
+      {
+        "path": "sdk/discovery/creature_rocking_coast_result_v1.json",
+        "sha256": "547062c310f4b652fdf4f95cf00fd10787e451881cefb7f862ead614ea6ecebb",
+        "byte_length": 31804
+      }
+    ]
+  },
+  "status": "negative_work_relief_insufficient",
+  "interpretation": "Neither same-sign saturation throughout a command nor the favorable endpoint per joint and solve covered the 40-degree energy gap. The optimistic calculation still left 2.705 to 3.686 J uncovered across eight counter cases. It was also short on every one of the 24 other paths. The calculation holds each measured trajectory fixed and cannot assign the result of a changed command.",
+  "next_gate": "Stop tuning braking magnitude alone on these paths. Compare a change in contact loading or impulse direction under the same actuation and energy accounting. Keep acquiring the initial pose separate.",
+  "earlier_declarations": [
+    {
+      "design": {
+        "step": "swing",
+        "ledger_scope": {
+          "subsystem": "discovery",
+          "engine_scope": "mujoco_cpu",
+          "authority_mode": "archive_only",
+          "question_class": "development"
+        },
+        "question": "On the original exposed rocking paths, could increasing target magnitude along the existing commands even remove enough negative motor work to equal the registered energy gap at 40 degrees?",
+        "why": "None of the sampled pure roll coasting cases covered the checkpoint. The drive accounting closed after the implicit update. On all eight counter strokes most braking was outside both the zero target and opposite target classes. Distinguish a commanded slowdown from a speed cap before proposing more timing trials.",
+        "alternatives": [
+          "Change the direction of support through coordinated poses and pitch.",
+          "Use the remaining range of motor speed during the original drive, or require a different motion if it offers insufficient work."
+        ],
+        "comparison": "Fix the old model, observed speed, displacement and sign at each solve. As a diagnostic, replace each nonzero target by the same sign at that actuator's original maximum target speed throughout its five-solve command. Keep exact zero unchanged. Clip servo torque at the unchanged force bounds. Compare measured negative work with projected negative work including any new braking. Separately let each interval and joint take the smaller braking of observed and capped. For a monotone clipped servo that relaxation bounds all target magnitudes between those endpoints with the same sign and frozen movement. It relaxes the command hold. Do not credit any new positive work to braking relief.",
+        "split": "Use the unchanged 32 exposed, signed, fixed inverted histories of push, counter, fore and hind in the verified 128-start main. Counter is primary because it passed the original numerical closure on eight cases. Report every other history separately. No sealed case. No new trajectory, solver, rendering, motion replay or model compilation.",
+        "unit": "One assigned arm on one body and sign. Require all eight primary arms. The 92,160 actuator intervals are terms of a calculation.",
+        "seed": "Same recorded development seed 1061228. No random choices.",
+        "evaluator": "Freeze the original 120-solve checkpoint after the pulse. Convert the coasting shortfall at the 40 degree level from metres to joules using that case's mass and 9.8 m/s squared. Use the next 360 solves with original pulse, switch and bend times. Recompute the unmodified negative endpoint work per joint and per historical 60-solve band. Retain the net reduction, helpful reduction and extra braking, residual loss under the relaxed bound, original braking at the speed cap, and remaining braking with same-sign incoming speed above the cap. Keep all 72 commands and 6 band sums per episode and the first changed target. Compare the algebraic projection with an independent calculation using final hinge speed times step size and torque bounds reconstructed from impulse caps. Require exact categories, coverage and chronology and numerical agreement within 1e-8. Do not add the implicit correction to either hypothetical loss. The original drive had its own balance check.",
+        "controls": "Rebind the raw episodes and independently reviewed measured loss and coasting requirements. Verify held targets and steps across all 480 commands per start. Probe identical and zero targets, torque saturation, reverse velocity, above-cap motion, sign-dependent losses, equality, missing roles, reversed signs, denominator shifts, declared caps, missing and swapped ticks, changed hold, zero or nonfinite mass and classification boundaries. Test monotonicity of the relaxation at intermediate magnitudes on both target signs.",
+        "rule": "At each checkpoint compare the two reductions to the frozen coasting deficit. More than 1e-8 J above is coverage, more than 1e-8 below a shortfall and the boundary is unresolved. If the optimistic bound is short on even one primary case, stop pursuing braking relief alone on these fixed paths. Seek a new load or direction. If only the relaxed result clears all eight, investigate timing under held commands before any live trial. If the uniform projection itself clears all eight, audit rate, safety and contact consequences separately. Any unsettled boundary withholds a positive branch. Count no new energy, delivered improvement or standing.",
+        "cost": "Two independent arithmetic passes each verify 76800 solves, 15360 commands and 92160 actuator intervals in the drive, with at most 900 seconds per stage. Serial archive checks and no new physical work.",
+        "stop": "Withhold on any mismatch in source, role, projection, speed bound, force, step, declared limits, old measured work or reviewer result. Do not truncate on a measured miss.",
+        "limits": "This frozen-motion comparison says how much existing braking might be removed on fixed paths only. A real change alters the path immediately. It omits rate, preparation, contact change and positive work, and applies no solver update. The earlier coasting calculation fixes shape and pitch. Neither quantity is a prediction of a new trajectory. No mechanical impossibility, intervention, qualification or release follows.",
+        "parents": [
+          [
+            "sdk2-rocking-coast-question-v1-declaration-verification-ce873a18ea60438dac1d7c44213083c8",
+            "0cbda33746a11f5d6c6275a423926dd962afe8ce4abe1873eb36ded1b9e1dbe1"
+          ],
+          [
+            "sdk2-rocking-coast-v1-declaration-verification-b74f7c89bd0d431b87966eac436f6b50",
+            "818a845a71195a6832134cd2a14b262fd7c0cabd3b34886fb481ec8f5215924c"
+          ],
+          [
+            "sdk2-rocking-coast-controls-v1-verification-f1b13e23e50c47679f7b37845795fafa",
+            "26e0f934647edffa183c71059ea299001e107f9a3f44bf219d6682b4d4de6a49"
+          ],
+          [
+            "sdk2-rocking-coast-read-v1-verification-1f3d59f01a5749ccaff6659ba0916886",
+            "f477be16f64b39fdb61ba34affae5a91ea8a70dfb58b866501a13e2191728dc5"
+          ],
+          [
+            "sdk2-rocking-coast-verify-v1-verification-634dacb7fe4645f2ad2d60218f0b0ace",
+            "fcd5e2897d651932933b6a11d79053b67fad49f52a16c148228c39e9124ae563"
+          ],
+          [
+            "sdk2-rocking-work-v1-declaration-verification-8b1b33f164f94364878b6f4ffc15a0d6",
+            "210913330aaed23e56f842516483f687874fd8aef9fb6ac263d9829c3af1fab0"
+          ],
+          [
+            "sdk2-rocking-work-controls-v1-verification-40743cc70d44434eaffc4dbd4742b449",
+            "06e5c33f0fccbc43677339e669af199a8e99e4ba6dbc1fd329600ae949ead071"
+          ],
+          [
+            "sdk2-rocking-work-read-v1-verification-4cb45e41fc03423cb256637193b954d0",
+            "f064f9917dc2609ad1ed2ea811d050775457f88f3a395c27ac5c99c3dac1e31b"
+          ],
+          [
+            "sdk2-rocking-work-verify-v1-verification-5cfa2615f86e45d3b0b945a3f4416ece",
+            "9d286b08a7b5a03b744ed6d240d46999b9fc76da948ba7ccbc73adc9cde972db"
+          ],
+          [
+            "sdk2-rocking-power-v1-declaration-verification-1086010b7a3a40948a99c985f865a5b2",
+            "b3d56048c0b33150ad5c3064c625781ced644f919ba359e657db9946d0fe547c"
+          ],
+          [
+            "sdk2-rocking-power-controls-v1-verification-e4ebea15405d4f3bae84f7a78afb2434",
+            "32756f98615bafa4af6245d84159f9b26094a6ecc4509f20da7a73f6d4ce6242"
+          ],
+          [
+            "sdk2-rocking-power-read-v1-verification-750a47bd6c0e45718a35f0677ee5af98",
+            "2416f946333849cc144023baf1acec3541901d01472963b37f4ade40edb2a4c1"
+          ],
+          [
+            "sdk2-rocking-power-verify-v1-verification-4d88512ca95940e8be1efe3a8d89ab6c",
+            "e4d5dbce879355ad858e296b765b1a6091f037adadc6bc4fc15180fc7bb63cf2"
+          ],
+          [
+            "sdk2-drive-rocking-route-v1",
+            "9ecc628c75770dac9b9b3c28eb9e0ebe68dad16ad4f6f909f250f0051778ae6b"
+          ],
+          [
+            "sdk2-drive-rocking-route-v1-verification-fe044cf542c24a6bb2df6e94706eb3b5",
+            "e5a98eae10757c14e0d3cf8065eb7038a6fffa3bf66e4bf940ff1282804b4258"
+          ],
+          [
+            "sdk2-rocking-implicit-v1-declaration-verification-0577a083304248ca952b894267e74df9",
+            "65933a012d59db578ef38e7f89f0636bd2a79205e1394b207649f333dd0c2f36"
+          ],
+          [
+            "sdk2-rocking-implicit-controls-v1-verification-7ea2fbfd0eb34ec9b297cfae9a620281",
+            "0b03ced4b0a770c83c991a122eabc0d6e206f034e74ca24e22fb091b3e617f91"
+          ],
+          [
+            "sdk2-rocking-implicit-read-v1-verification-d015176d8497498180113ef1cca4cb19",
+            "6563e6d5f9f6cb2ad148ec5456a92c43cd7c1e4536dc03fe72ab7e9c7bd5fac5"
+          ],
+          [
+            "sdk2-rocking-implicit-verify-v1-verification-1878471f06ca458ab7fe1c0de53894a2",
+            "03cad9a83680118c16f83df44b5dfab7d0cf7f7c88bcb941d84083fd0df63b3e"
+          ],
+          [
+            "sdk2-drive-rocking-v1",
+            "e381d36482f56ef0a6d4ad24bf9b7f4a00743534e1870609ba3399c90bd4b137"
+          ],
+          [
+            "sdk2-drive-rocking-v1-verification-bd5f82e2ca4c4bb6ab7026d7b1babaee",
+            "284da76ccdba0eedcaf8d6a4cb4c6293d49e8d55d94c548dd8c70a0d678bb560"
+          ],
+          [
+            "sdk2-creature-folded-roll-arc-v1-declaration-verification-6027446b181348818cdd7b035f5bb2a8",
+            "71adc924242d7e74342215c85877de23090e3b22cc767724cffe947909fdf9fa"
+          ],
+          [
+            "sdk2-creature-folded-roll-arc-controls-v1-verification-94211534860c4009b3a02b44ec0ed3bf",
+            "f49e6e784c584e802ba0208b3d3e37a51b5715ef586f5d9d54a1728b7daf0d73"
+          ],
+          [
+            "sdk2-creature-folded-roll-arc-read-v1-verification-71765108552d44988a30f3bf33e12b1d",
+            "eaa5c9b7fde0c383ece065d3dc63baafbc175e2b8b25018700bb8ec272cf00b2"
+          ],
+          [
+            "sdk2-creature-folded-roll-arc-verify-v1-verification-3ad94054791d46b69a708fdcceb0cc53",
+            "c9b55ef02fa64d3cdbb1cc05710142b152d16fbc1dc93d6da19e69e6481313e2"
+          ],
+          [
+            "sdk2-creature-roll-handoff-cost-v1-declaration-verification-a899ef2cfcb1427c8c013e845b6b6dfc",
+            "a60a371d8a809f5b0de96f1ee0239de6e01928baab34356d4d4a525d70eb46fa"
+          ],
+          [
+            "sdk2-creature-roll-handoff-cost-controls-v1-verification-fde35f2e88664353b19d95428333c6e9",
+            "031e01aff8aea2744ec4463f8909d1f5b5f8805820a7a740a7ccb2fa0cb6daeb"
+          ],
+          [
+            "sdk2-creature-roll-handoff-cost-read-v1-verification-5df41f38b63543e0ac346324c48388b0",
+            "92ab96b2b6c97bbaec5a5d5649f11bab6524f0dda7b7e6dfdffcd4429e0d7cfc"
+          ],
+          [
+            "sdk2-creature-roll-handoff-cost-verify-v1-verification-81de52fa3ad0411a968c85c365258255",
+            "580dcc351e50dc1b5bb412debabea5151d33553f27501b6ea8fdd598f0557e21"
+          ]
+        ],
+        "historical": "a1a8929f04eb05448821a3259d015ad67c2b4494",
+        "images": {
+          "exe": "21bb438c0d4a6f1f164b9a646f6ee000340185e5871180aec06db8d3f07c0082",
+          "SPORESPORE_LOCOMOTION_LIBRARY": "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99",
+          "QUADRUPED_TEST_CORE": "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99",
+          "PORTABLE_BATCH_BASELINE_CORE": "5fafe9a27578e4fbd642d7dd83599ff221853b095ab628e54a9c4f1e09d5f977"
+        },
+        "designated_main": {
+          "owner": "sdk2-drive-rocking-v1",
+          "contract": "creature_rocking_drive_v1.json",
+          "sha256": "81844f7c6a47961c6c84f5d9c96eeba6e9c68e520522dc4f9a9f0f474e111e68",
+          "seed": 1061228,
+          "total": 128,
+          "route": 41,
+          "bodies": [
+            0,
+            1,
+            3,
+            6
+          ],
+          "arms": [
+            "push",
+            "counter",
+            "fore",
+            "hind"
+          ],
+          "signs": [
+            1,
+            -1
+          ],
+          "offsets": [
+            0,
+            120,
+            480
+          ],
+          "levels": [
+            24,
+            40,
+            55
+          ],
+          "prerequisite": "the first successful independent receipt attached to this exact completed main role"
+        },
+        "switch_exclusions": [
+          "0/-1",
+          "0/1",
+          "1/-1",
+          "1/1",
+          "3/-1",
+          "3/1",
+          "6/-1",
+          "6/1"
+        ],
+        "schema_version": "locolemotion_creature_rocking_brake_range_v1",
+        "component": "2d8bd694fa63dac8cf16f7889e8c8bd0782c09eafc16ca1bff968c7a2de8528e",
+        "source": "973517a8c5ab6553bdbdc59497d8ce50df251c72",
+        "world_build_count": 0,
+        "solver_steps": 0,
+        "physical_acceptance_authority": false,
+        "training_data_authority": false,
+        "model_trained": false,
+        "challenge_execution_authority": false,
+        "automatic_adoption": false,
+        "release_authority": false,
+        "equivalence_authority": false,
+        "programs": {
+          "controls": "a6848f96a0f53af579eb3102cc1d81d500af8a45fbbdd91a495cf916e1ef17d3",
+          "read": "067ad15acf032909d81a6570a77216553c0306cf4ba6cd5ed5a92383570f0784",
+          "verify": "860f7354efa607ff9e3dc7288e44bae812d842e0616ac826005d2be41b45cba0"
+        },
+        "modules_bytes": [
+          {
+            "path": "sdk/discovery/creature_rocking_readback.py",
+            "sha256": "7531ff4f7c83dc39bc117c152fee64f75a6bc0b39b710638a69ab96e387d81a1",
+            "byte_length": 6940
+          },
+          {
+            "path": "sdk/discovery/creature_rocking_evidence.py",
+            "sha256": "2cc8cbefacd32e45d9163834081a720380f1847a5617f442d8412ff28afc6074",
+            "byte_length": 7352
+          },
+          {
+            "path": "sdk/discovery/creature_gather_evidence.py",
+            "sha256": "75a07a2fe0380bbd6505569d4841e72ff2868319b1d0f30db92b24a1e51c9853",
+            "byte_length": 12163
+          },
+          {
+            "path": "sdk/discovery/creature_point_native.py",
+            "sha256": "5014810c6bdfee83979e30e9006f2f2947ca3a9d2c2812f3fd38caad4b7110cf",
+            "byte_length": 11372
+          },
+          {
+            "path": "sdk/discovery/actuation_recovery_mechanics.py",
+            "sha256": "1da330ed9e39fd249f8ee21fc9316e82b14fe7259d6c124099a76e6ece1b976e",
+            "byte_length": 10269
+          },
+          {
+            "path": "sdk/discovery/creature_contact_moment.py",
+            "sha256": "4ceccb99956670d3855bf0f5889aff2825f2d88e57ff273d3fbb87c37a161877",
+            "byte_length": 27635
+          },
+          {
+            "path": "sdk/discovery/check_creature_drive_delay.py",
+            "sha256": "0e23440ccc5a5a98886f1dfbcaee03319e123f1fe483aadb60dc0f2d1d05b0c7",
+            "byte_length": 16639
+          },
+          {
+            "path": "sdk/discovery/creature_righting_sequence.py",
+            "sha256": "34866a12e3333f230f48a21d945942544360fa67cdd2fa661053384db76f4bc0",
+            "byte_length": 12311
+          }
+        ],
+        "sources": [
+          {
+            "path": "sdk/discovery/creature_rocking_drive_v1.json",
+            "sha256": "81844f7c6a47961c6c84f5d9c96eeba6e9c68e520522dc4f9a9f0f474e111e68",
+            "byte_length": 453593
+          },
+          {
+            "path": "sdk/discovery/creature_rocking_drive_design_v1.json",
+            "sha256": "c0b55ae36311355d250d78db55190618aa5ef2448237e4194724f091646fe666",
+            "byte_length": 20649
+          },
+          {
+            "path": "sdk/discovery/creature_comparison_component_v17.json",
+            "sha256": "22ce066b9e16a0472787ebeb5545c2a01263715e21772b3a3a03aa1a93c50ab5",
+            "byte_length": 461222
+          },
+          {
+            "path": "sdk/discovery/creature_rocking_implicit_result_v1.json",
+            "sha256": "a98b31454d2ef910b7984afd8f4ae0bd34d398ca66416610b1807a623f1ffb0d",
+            "byte_length": 19398
+          },
+          {
+            "path": "sdk/discovery/creature_rocking_coast_result_v1.json",
+            "sha256": "547062c310f4b652fdf4f95cf00fd10787e451881cefb7f862ead614ea6ecebb",
+            "byte_length": 31804
+          }
+        ]
+      },
+      "retained": [
+        {
+          "archive_relative_path": "sdk2-creature-rocking-brake-range-v1-declaration-verification-a7203597418a4a1891bb7795955a72e4",
+          "receipt": {
+            "path": "receipt.json",
+            "sha256": "60e7cedacc92953d1208edd3710467121bae171c19ed51aee66a2bce1f9312a7",
+            "byte_length": 5370
+          },
+          "input_count": 29,
+          "retained_files": 4,
+          "retained_bytes": 37629,
+          "ok": true,
+          "exit_code": 0,
+          "wall_s": 0.48703179997392,
+          "source_commit": "973517a8c5ab6553bdbdc59497d8ce50df251c72",
+          "invocation": {
+            "byte_length": 18914,
+            "path": "invocation.json",
+            "sha256": "000dfd619e42aa6f8d38650d6fdfd38c09155f94bd81b195fa8e918316851fab"
+          },
+          "stdout": {
+            "byte_length": 13345,
+            "path": "stdout.log",
+            "sha256": "5e192d4298118111dd3f6a545b17a40d5aaa8c09388948373c4a75534705c03f"
+          },
+          "stderr": {
+            "byte_length": 0,
+            "path": "stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        {
+          "archive_relative_path": "sdk2-creature-rocking-brake-range-controls-v1-verification-925ebd7add794c9e978828429437d3c6",
+          "receipt": {
+            "path": "receipt.json",
+            "sha256": "1d4e4b73120802fed1665bb2ec54126454c745ba4a006666dcab6e943890f659",
+            "byte_length": 5541
+          },
+          "input_count": 30,
+          "retained_files": 4,
+          "retained_bytes": 36998,
+          "ok": false,
+          "exit_code": 1,
+          "wall_s": 0.6591310000512749,
+          "source_commit": "973517a8c5ab6553bdbdc59497d8ce50df251c72",
+          "invocation": {
+            "byte_length": 31328,
+            "path": "invocation.json",
+            "sha256": "d93eeba1aeae0b4535aa8aad850edce397587871636cd9e1cbcbaa368719bd30"
+          },
+          "stdout": {
+            "byte_length": 0,
+            "path": "stdout.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stderr": {
+            "byte_length": 129,
+            "path": "stderr.log",
+            "sha256": "ced06745680784f3b7441fdf85e1de3f5101621925243e5b02e3ff9d2386cb03"
+          }
+        }
+      ],
+      "status": "technical_stop",
+      "passed": false,
+      "reason": "The fixture required the old bytes of two historical source files in the newer checkout. The current files had valid later revisions. The input check refused before measurement.",
+      "repair": "Bind both historical files to a1a8929f with their original lengths and hashes and check the current files separately at the study source. Preserve scoring, controls and population.",
+      "failed_stage": 1,
+      "original_error": {
+        "byte_length": 129,
+        "path": "stderr.log",
+        "sha256": "ced06745680784f3b7441fdf85e1de3f5101621925243e5b02e3ff9d2386cb03"
+      },
+      "auxiliary": []
+    },
+    {
+      "design": {
+        "step": "swing",
+        "ledger_scope": {
+          "subsystem": "discovery",
+          "engine_scope": "mujoco_cpu",
+          "authority_mode": "archive_only",
+          "question_class": "development"
+        },
+        "question": "On the original exposed rocking paths, could increasing target magnitude along the existing commands even remove enough negative motor work to equal the registered energy gap at 40 degrees?",
+        "why": "None of the sampled pure roll coasting cases covered the checkpoint. The drive accounting closed after the implicit update. On all eight counter strokes most braking was outside both the zero target and opposite target classes. Distinguish a commanded slowdown from a speed cap before proposing more timing trials.",
+        "alternatives": [
+          "Change the direction of support through coordinated poses and pitch.",
+          "Use the remaining range of motor speed during the original drive, or require a different motion if it offers insufficient work."
+        ],
+        "comparison": "Fix the old model, observed speed, displacement and sign at each solve. As a diagnostic, replace each nonzero target by the same sign at that actuator's original maximum target speed throughout its five-solve command. Keep exact zero unchanged. Clip servo torque at the unchanged force bounds. Compare measured negative work with projected negative work including any new braking. Separately let each interval and joint take the smaller braking of observed and capped. For a monotone clipped servo that relaxation bounds all target magnitudes between those endpoints with the same sign and frozen movement. It relaxes the command hold. Do not credit any new positive work to braking relief.",
+        "split": "Use the unchanged 32 exposed, signed, fixed inverted histories of push, counter, fore and hind in the verified 128-start main. Counter is primary because it passed the original numerical closure on eight cases. Report every other history separately. No sealed case. No new trajectory, solver, rendering, motion replay or model compilation.",
+        "unit": "One assigned arm on one body and sign. Require all eight primary arms. The 92,160 actuator intervals are terms of a calculation.",
+        "seed": "Same recorded development seed 1061228. No random choices.",
+        "evaluator": "Freeze the original 120-solve checkpoint after the pulse. Convert the coasting shortfall at the 40 degree level from metres to joules using that case's mass and 9.8 m/s squared. Use the next 360 solves with original pulse, switch and bend times. Recompute the unmodified negative endpoint work per joint and per historical 60-solve band. Retain the net reduction, helpful reduction and extra braking, residual loss under the relaxed bound, original braking at the speed cap, and remaining braking with same-sign incoming speed above the cap. Keep all 72 commands and 6 band sums per episode and the first changed target. Compare the algebraic projection with an independent calculation using final hinge speed times step size and torque bounds reconstructed from impulse caps. Require exact categories, coverage and chronology and numerical agreement within 1e-8. Do not add the implicit correction to either hypothetical loss. The original drive had its own balance check.",
+        "controls": "Rebind the raw episodes and independently reviewed measured loss and coasting requirements. Verify held targets and steps across all 480 commands per start. Probe identical and zero targets, torque saturation, reverse velocity, above-cap motion, sign-dependent losses, equality, missing roles, reversed signs, denominator shifts, declared caps, missing and swapped ticks, changed hold, zero or nonfinite mass and classification boundaries. Test monotonicity of the relaxation at intermediate magnitudes on both target signs.",
+        "rule": "At each checkpoint compare the two reductions to the frozen coasting deficit. More than 1e-8 J above is coverage, more than 1e-8 below a shortfall and the boundary is unresolved. If the optimistic bound is short on even one primary case, stop pursuing braking relief alone on these fixed paths. Seek a new load or direction. If only the relaxed result clears all eight, investigate timing under held commands before any live trial. If the uniform projection itself clears all eight, audit rate, safety and contact consequences separately. Any unsettled boundary withholds a positive branch. Count no new energy, delivered improvement or standing.",
+        "cost": "Two independent arithmetic passes each verify 76800 solves, 15360 commands and 92160 actuator intervals in the drive, with at most 900 seconds per stage. Serial archive checks and no new physical work.",
+        "stop": "Withhold on any mismatch in source, role, projection, speed bound, force, step, declared limits, old measured work or reviewer result. Do not truncate on a measured miss.",
+        "limits": "This frozen-motion comparison says how much existing braking might be removed on fixed paths only. A real change alters the path immediately. It omits rate, preparation, contact change and positive work, and applies no solver update. The earlier coasting calculation fixes shape and pitch. Neither quantity is a prediction of a new trajectory. No mechanical impossibility, intervention, qualification or release follows.",
+        "parents": [
+          [
+            "sdk2-rocking-coast-question-v1-declaration-verification-ce873a18ea60438dac1d7c44213083c8",
+            "0cbda33746a11f5d6c6275a423926dd962afe8ce4abe1873eb36ded1b9e1dbe1"
+          ],
+          [
+            "sdk2-rocking-coast-v1-declaration-verification-b74f7c89bd0d431b87966eac436f6b50",
+            "818a845a71195a6832134cd2a14b262fd7c0cabd3b34886fb481ec8f5215924c"
+          ],
+          [
+            "sdk2-rocking-coast-controls-v1-verification-f1b13e23e50c47679f7b37845795fafa",
+            "26e0f934647edffa183c71059ea299001e107f9a3f44bf219d6682b4d4de6a49"
+          ],
+          [
+            "sdk2-rocking-coast-read-v1-verification-1f3d59f01a5749ccaff6659ba0916886",
+            "f477be16f64b39fdb61ba34affae5a91ea8a70dfb58b866501a13e2191728dc5"
+          ],
+          [
+            "sdk2-rocking-coast-verify-v1-verification-634dacb7fe4645f2ad2d60218f0b0ace",
+            "fcd5e2897d651932933b6a11d79053b67fad49f52a16c148228c39e9124ae563"
+          ],
+          [
+            "sdk2-rocking-work-v1-declaration-verification-8b1b33f164f94364878b6f4ffc15a0d6",
+            "210913330aaed23e56f842516483f687874fd8aef9fb6ac263d9829c3af1fab0"
+          ],
+          [
+            "sdk2-rocking-work-controls-v1-verification-40743cc70d44434eaffc4dbd4742b449",
+            "06e5c33f0fccbc43677339e669af199a8e99e4ba6dbc1fd329600ae949ead071"
+          ],
+          [
+            "sdk2-rocking-work-read-v1-verification-4cb45e41fc03423cb256637193b954d0",
+            "f064f9917dc2609ad1ed2ea811d050775457f88f3a395c27ac5c99c3dac1e31b"
+          ],
+          [
+            "sdk2-rocking-work-verify-v1-verification-5cfa2615f86e45d3b0b945a3f4416ece",
+            "9d286b08a7b5a03b744ed6d240d46999b9fc76da948ba7ccbc73adc9cde972db"
+          ],
+          [
+            "sdk2-rocking-power-v1-declaration-verification-1086010b7a3a40948a99c985f865a5b2",
+            "b3d56048c0b33150ad5c3064c625781ced644f919ba359e657db9946d0fe547c"
+          ],
+          [
+            "sdk2-rocking-power-controls-v1-verification-e4ebea15405d4f3bae84f7a78afb2434",
+            "32756f98615bafa4af6245d84159f9b26094a6ecc4509f20da7a73f6d4ce6242"
+          ],
+          [
+            "sdk2-rocking-power-read-v1-verification-750a47bd6c0e45718a35f0677ee5af98",
+            "2416f946333849cc144023baf1acec3541901d01472963b37f4ade40edb2a4c1"
+          ],
+          [
+            "sdk2-rocking-power-verify-v1-verification-4d88512ca95940e8be1efe3a8d89ab6c",
+            "e4d5dbce879355ad858e296b765b1a6091f037adadc6bc4fc15180fc7bb63cf2"
+          ],
+          [
+            "sdk2-drive-rocking-route-v1",
+            "9ecc628c75770dac9b9b3c28eb9e0ebe68dad16ad4f6f909f250f0051778ae6b"
+          ],
+          [
+            "sdk2-drive-rocking-route-v1-verification-fe044cf542c24a6bb2df6e94706eb3b5",
+            "e5a98eae10757c14e0d3cf8065eb7038a6fffa3bf66e4bf940ff1282804b4258"
+          ],
+          [
+            "sdk2-rocking-implicit-v1-declaration-verification-0577a083304248ca952b894267e74df9",
+            "65933a012d59db578ef38e7f89f0636bd2a79205e1394b207649f333dd0c2f36"
+          ],
+          [
+            "sdk2-rocking-implicit-controls-v1-verification-7ea2fbfd0eb34ec9b297cfae9a620281",
+            "0b03ced4b0a770c83c991a122eabc0d6e206f034e74ca24e22fb091b3e617f91"
+          ],
+          [
+            "sdk2-rocking-implicit-read-v1-verification-d015176d8497498180113ef1cca4cb19",
+            "6563e6d5f9f6cb2ad148ec5456a92c43cd7c1e4536dc03fe72ab7e9c7bd5fac5"
+          ],
+          [
+            "sdk2-rocking-implicit-verify-v1-verification-1878471f06ca458ab7fe1c0de53894a2",
+            "03cad9a83680118c16f83df44b5dfab7d0cf7f7c88bcb941d84083fd0df63b3e"
+          ],
+          [
+            "sdk2-drive-rocking-v1",
+            "e381d36482f56ef0a6d4ad24bf9b7f4a00743534e1870609ba3399c90bd4b137"
+          ],
+          [
+            "sdk2-drive-rocking-v1-verification-bd5f82e2ca4c4bb6ab7026d7b1babaee",
+            "284da76ccdba0eedcaf8d6a4cb4c6293d49e8d55d94c548dd8c70a0d678bb560"
+          ],
+          [
+            "sdk2-creature-folded-roll-arc-v1-declaration-verification-6027446b181348818cdd7b035f5bb2a8",
+            "71adc924242d7e74342215c85877de23090e3b22cc767724cffe947909fdf9fa"
+          ],
+          [
+            "sdk2-creature-folded-roll-arc-controls-v1-verification-94211534860c4009b3a02b44ec0ed3bf",
+            "f49e6e784c584e802ba0208b3d3e37a51b5715ef586f5d9d54a1728b7daf0d73"
+          ],
+          [
+            "sdk2-creature-folded-roll-arc-read-v1-verification-71765108552d44988a30f3bf33e12b1d",
+            "eaa5c9b7fde0c383ece065d3dc63baafbc175e2b8b25018700bb8ec272cf00b2"
+          ],
+          [
+            "sdk2-creature-folded-roll-arc-verify-v1-verification-3ad94054791d46b69a708fdcceb0cc53",
+            "c9b55ef02fa64d3cdbb1cc05710142b152d16fbc1dc93d6da19e69e6481313e2"
+          ],
+          [
+            "sdk2-creature-roll-handoff-cost-v1-declaration-verification-a899ef2cfcb1427c8c013e845b6b6dfc",
+            "a60a371d8a809f5b0de96f1ee0239de6e01928baab34356d4d4a525d70eb46fa"
+          ],
+          [
+            "sdk2-creature-roll-handoff-cost-controls-v1-verification-fde35f2e88664353b19d95428333c6e9",
+            "031e01aff8aea2744ec4463f8909d1f5b5f8805820a7a740a7ccb2fa0cb6daeb"
+          ],
+          [
+            "sdk2-creature-roll-handoff-cost-read-v1-verification-5df41f38b63543e0ac346324c48388b0",
+            "92ab96b2b6c97bbaec5a5d5649f11bab6524f0dda7b7e6dfdffcd4429e0d7cfc"
+          ],
+          [
+            "sdk2-creature-roll-handoff-cost-verify-v1-verification-81de52fa3ad0411a968c85c365258255",
+            "580dcc351e50dc1b5bb412debabea5151d33553f27501b6ea8fdd598f0557e21"
+          ]
+        ],
+        "historical": "a1a8929f04eb05448821a3259d015ad67c2b4494",
+        "images": {
+          "exe": "21bb438c0d4a6f1f164b9a646f6ee000340185e5871180aec06db8d3f07c0082",
+          "SPORESPORE_LOCOMOTION_LIBRARY": "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99",
+          "QUADRUPED_TEST_CORE": "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99",
+          "PORTABLE_BATCH_BASELINE_CORE": "5fafe9a27578e4fbd642d7dd83599ff221853b095ab628e54a9c4f1e09d5f977"
+        },
+        "designated_main": {
+          "owner": "sdk2-drive-rocking-v1",
+          "contract": "creature_rocking_drive_v1.json",
+          "sha256": "81844f7c6a47961c6c84f5d9c96eeba6e9c68e520522dc4f9a9f0f474e111e68",
+          "seed": 1061228,
+          "total": 128,
+          "route": 41,
+          "bodies": [
+            0,
+            1,
+            3,
+            6
+          ],
+          "arms": [
+            "push",
+            "counter",
+            "fore",
+            "hind"
+          ],
+          "signs": [
+            1,
+            -1
+          ],
+          "offsets": [
+            0,
+            120,
+            480
+          ],
+          "levels": [
+            24,
+            40,
+            55
+          ],
+          "prerequisite": "the first successful independent receipt attached to this exact completed main role"
+        },
+        "switch_exclusions": [
+          "0/-1",
+          "0/1",
+          "1/-1",
+          "1/1",
+          "3/-1",
+          "3/1",
+          "6/-1",
+          "6/1"
+        ],
+        "repair": "Bind both historical files to a1a8929f with their original lengths and hashes and check the current files separately at the study source. Preserve scoring, controls and population.",
+        "schema_version": "locolemotion_creature_rocking_brake_range_v2",
+        "component": "2d8bd694fa63dac8cf16f7889e8c8bd0782c09eafc16ca1bff968c7a2de8528e",
+        "source": "973517a8c5ab6553bdbdc59497d8ce50df251c72",
+        "world_build_count": 0,
+        "solver_steps": 0,
+        "physical_acceptance_authority": false,
+        "training_data_authority": false,
+        "model_trained": false,
+        "challenge_execution_authority": false,
+        "automatic_adoption": false,
+        "release_authority": false,
+        "equivalence_authority": false,
+        "programs": {
+          "controls": "849618beca98331e858e9a9a6d73f70a3e488de1bcdf17a963d002f1b3c28a8b",
+          "read": "811fd18f5dd250e70e11c2c13bd2fa56f914b0248b4a13221e81292cd56f0963",
+          "verify": "52bfa6b4904b938c061819138f693c4c2225398f205e7f2797cb60fdf3e93a5d"
+        },
+        "modules_bytes": [
+          {
+            "path": "sdk/discovery/creature_rocking_readback.py",
+            "sha256": "7531ff4f7c83dc39bc117c152fee64f75a6bc0b39b710638a69ab96e387d81a1",
+            "byte_length": 6940
+          },
+          {
+            "path": "sdk/discovery/creature_rocking_evidence.py",
+            "sha256": "2cc8cbefacd32e45d9163834081a720380f1847a5617f442d8412ff28afc6074",
+            "byte_length": 7352
+          },
+          {
+            "path": "sdk/discovery/creature_gather_evidence.py",
+            "sha256": "75a07a2fe0380bbd6505569d4841e72ff2868319b1d0f30db92b24a1e51c9853",
+            "byte_length": 12163
+          },
+          {
+            "path": "sdk/discovery/creature_point_native.py",
+            "sha256": "5014810c6bdfee83979e30e9006f2f2947ca3a9d2c2812f3fd38caad4b7110cf",
+            "byte_length": 11372
+          },
+          {
+            "path": "sdk/discovery/actuation_recovery_mechanics.py",
+            "sha256": "1da330ed9e39fd249f8ee21fc9316e82b14fe7259d6c124099a76e6ece1b976e",
+            "byte_length": 10269
+          },
+          {
+            "path": "sdk/discovery/creature_contact_moment.py",
+            "sha256": "4ceccb99956670d3855bf0f5889aff2825f2d88e57ff273d3fbb87c37a161877",
+            "byte_length": 27635
+          },
+          {
+            "path": "sdk/discovery/check_creature_drive_delay.py",
+            "sha256": "0e23440ccc5a5a98886f1dfbcaee03319e123f1fe483aadb60dc0f2d1d05b0c7",
+            "byte_length": 16639
+          },
+          {
+            "path": "sdk/discovery/creature_righting_sequence.py",
+            "sha256": "34866a12e3333f230f48a21d945942544360fa67cdd2fa661053384db76f4bc0",
+            "byte_length": 12311
+          }
+        ],
+        "sources": [
+          {
+            "path": "sdk/discovery/creature_rocking_drive_v1.json",
+            "sha256": "81844f7c6a47961c6c84f5d9c96eeba6e9c68e520522dc4f9a9f0f474e111e68",
+            "byte_length": 453593
+          },
+          {
+            "path": "sdk/discovery/creature_rocking_drive_design_v1.json",
+            "sha256": "c0b55ae36311355d250d78db55190618aa5ef2448237e4194724f091646fe666",
+            "byte_length": 20649
+          },
+          {
+            "path": "sdk/discovery/creature_comparison_component_v17.json",
+            "sha256": "22ce066b9e16a0472787ebeb5545c2a01263715e21772b3a3a03aa1a93c50ab5",
+            "byte_length": 461222
+          },
+          {
+            "path": "sdk/discovery/creature_rocking_implicit_result_v1.json",
+            "sha256": "a98b31454d2ef910b7984afd8f4ae0bd34d398ca66416610b1807a623f1ffb0d",
+            "byte_length": 19398
+          },
+          {
+            "path": "sdk/discovery/creature_rocking_coast_result_v1.json",
+            "sha256": "547062c310f4b652fdf4f95cf00fd10787e451881cefb7f862ead614ea6ecebb",
+            "byte_length": 31804
+          }
+        ]
+      },
+      "retained": [
+        {
+          "archive_relative_path": "sdk2-creature-rocking-brake-range-v2-declaration-verification-803db4e660a34695995517d389da8b17",
+          "receipt": {
+            "path": "receipt.json",
+            "sha256": "81c6075a6e520eaf9b8cb0a9f17c65a7cf3de475984f3acfb0a5d72707b7526a",
+            "byte_length": 5372
+          },
+          "input_count": 29,
+          "retained_files": 4,
+          "retained_bytes": 38023,
+          "ok": true,
+          "exit_code": 0,
+          "wall_s": 0.4999413000186905,
+          "source_commit": "973517a8c5ab6553bdbdc59497d8ce50df251c72",
+          "invocation": {
+            "byte_length": 19112,
+            "path": "invocation.json",
+            "sha256": "6abb5b6262dd9f99fe3c9687c48186e1f0f87ffa299d4475233adb5f46002685"
+          },
+          "stdout": {
+            "byte_length": 13539,
+            "path": "stdout.log",
+            "sha256": "7309e85184c064d4c5ac53c335df11303c2ed4c13086cd61d220edc748dbb6d9"
+          },
+          "stderr": {
+            "byte_length": 0,
+            "path": "stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        {
+          "archive_relative_path": "sdk2-creature-rocking-brake-range-controls-v2-verification-8f6d7fc473e240c8bd74ffeb308e8c18",
+          "receipt": {
+            "path": "receipt.json",
+            "sha256": "ec0662fbcf7cc811b00bb2d1875197e0517228b20d7e1b4d7991542c4dc5debf",
+            "byte_length": 5540
+          },
+          "input_count": 30,
+          "retained_files": 4,
+          "retained_bytes": 37427,
+          "ok": false,
+          "exit_code": 1,
+          "wall_s": 1.2452663999865763,
+          "source_commit": "973517a8c5ab6553bdbdc59497d8ce50df251c72",
+          "invocation": {
+            "byte_length": 31794,
+            "path": "invocation.json",
+            "sha256": "fd3db9612c3d35ba1d4ea2c1b84ea3f56d5f8bbc15043520a87ac95ee9c521ae"
+          },
+          "stdout": {
+            "byte_length": 0,
+            "path": "stdout.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stderr": {
+            "byte_length": 93,
+            "path": "stderr.log",
+            "sha256": "f8b69fe75f7a7297a68e592c0c400643bd62aa9bc7fd90d8faaa56739d2b1f72"
+          }
+        }
+      ],
+      "status": "technical_stop",
+      "passed": false,
+      "reason": "The individual fixtures ran, then the total missed the declared minimum of 70 refusal cases. There were only 69 explicit rejection calls. No measurements were admitted.",
+      "repair": "Keep both minima and every earlier fixture. Exercise type confusion, absent values and negative infinity on every motor input. Add hand-computed full-braking and cap-switch examples on each sign.",
+      "failed_stage": 1,
+      "original_error": {
+        "byte_length": 93,
+        "path": "stderr.log",
+        "sha256": "f8b69fe75f7a7297a68e592c0c400643bd62aa9bc7fd90d8faaa56739d2b1f72"
+      },
+      "auxiliary": []
+    }
+  ],
+  "independent_reader": 3,
+  "retained": [
+    {
+      "archive_relative_path": "sdk2-creature-rocking-brake-range-v3-declaration-verification-81a6366f7b474dc389afc7921e552ddb",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "1544557c8d8456b94793c23360cf54356c7cce669cddf9faec4218984111437c",
+        "byte_length": 5371
+      },
+      "input_count": 29,
+      "retained_files": 4,
+      "retained_bytes": 38426,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 0.437088499951642,
+      "source_commit": "973517a8c5ab6553bdbdc59497d8ce50df251c72",
+      "invocation": {
+        "byte_length": 19315,
+        "path": "invocation.json",
+        "sha256": "f1baadee07fd3959b9ba9c9130a5b7d661a556b884bc7b8aa4e5dd8e11402449"
+      },
+      "stdout": {
+        "byte_length": 13740,
+        "path": "stdout.log",
+        "sha256": "0e1bfb5d550f1ae088a970521621e7220159d3a67fd93e9fa17e2025b4189771"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "archive_relative_path": "sdk2-creature-rocking-brake-range-controls-v3-verification-4ef7bae4db0b49b6ab8c695fdc309a6e",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "a879574a6d1608ee799d854965da4542d78b7579535347ca126f04ed7e92444a",
+        "byte_length": 5540
+      },
+      "input_count": 30,
+      "retained_files": 4,
+      "retained_bytes": 38289,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 1.1070691000204533,
+      "source_commit": "973517a8c5ab6553bdbdc59497d8ce50df251c72",
+      "invocation": {
+        "byte_length": 32314,
+        "path": "invocation.json",
+        "sha256": "c93ad981119f843ec0bf1e27cd6eb63d2c170d1310a8da132ed3314c2cefbed8"
+      },
+      "stdout": {
+        "byte_length": 435,
+        "path": "stdout.log",
+        "sha256": "ebb69ab6aaa26c4128bb1b389f0e32a0bf09882a79ef391d1378d08cebdaa5e3"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "archive_relative_path": "sdk2-creature-rocking-brake-range-read-v3-verification-e186ad0a15974090ad126b65be4b4b17",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "09e78567092b60ede10e31ac21fcecf621a976ff8e692aefce6d07f138c30ec6",
+        "byte_length": 5710
+      },
+      "input_count": 31,
+      "retained_files": 4,
+      "retained_bytes": 643897,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 20.464313599979505,
+      "source_commit": "973517a8c5ab6553bdbdc59497d8ce50df251c72",
+      "invocation": {
+        "byte_length": 29174,
+        "path": "invocation.json",
+        "sha256": "a6e76ac58d9418dc5b20c43263964cedbe5d359d55ec34f6870bc100c41b162b"
+      },
+      "stdout": {
+        "byte_length": 609013,
+        "path": "stdout.log",
+        "sha256": "7ed2099e489cf0b77b6a9714b8b264a541911383317dc5c7fdbc5a06220bf2b2"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "archive_relative_path": "sdk2-creature-rocking-brake-range-verify-v3-verification-a6621fd016da4e9284bc7a40c130e9ea",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "7288b530bb4cead51c832611b42d79fdf14227691a83276aac6a53ea0f2dbe91",
+        "byte_length": 5871
+      },
+      "input_count": 32,
+      "retained_files": 4,
+      "retained_bytes": 39686,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 11.520766699977685,
+      "source_commit": "973517a8c5ab6553bdbdc59497d8ce50df251c72",
+      "invocation": {
+        "byte_length": 30074,
+        "path": "invocation.json",
+        "sha256": "15b2add0dacc511141e05800bb523034641dfaa509bc8cb1fbc3fdeaa25d2b02"
+      },
+      "stdout": {
+        "byte_length": 3741,
+        "path": "stdout.log",
+        "sha256": "640dbc13965c71e3a59c2e405db614a36ae4efbe5bfa0e71533a2f2a140169de"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "summary": {
+    "controls": {
+      "source_commit": "973517a8c5ab6553bdbdc59497d8ce50df251c72",
+      "proposal": [
+        "sdk2-creature-rocking-brake-range-v3-declaration-verification-81a6366f7b474dc389afc7921e552ddb",
+        "1544557c8d8456b94793c23360cf54356c7cce669cddf9faec4218984111437c"
+      ],
+      "world_build_count": 0,
+      "solver_steps": 0,
+      "physical_acceptance_authority": false,
+      "training_data_authority": false,
+      "release_authority": false,
+      "valid": true,
+      "positive": 77,
+      "negative": 90
+    },
+    "result": {
+      "starts": 32,
+      "observed": 76800,
+      "controls": 15360,
+      "bands": 192,
+      "joint_intervals": 92160,
+      "gains": 0,
+      "ranges": {
+        "push": {
+          "measured": [
+            0.6901325908641355,
+            0.699564665257869
+          ],
+          "capped": [
+            0.0,
+            0.0
+          ],
+          "uniform": [
+            0.6901325908641355,
+            0.699564665257869
+          ],
+          "relaxed": [
+            0.6901325908641355,
+            0.699564665257869
+          ],
+          "cost": [
+            0.0,
+            0.0
+          ],
+          "residual": [
+            0.0,
+            0.0
+          ],
+          "at_limit": [
+            0.0,
+            0.0
+          ],
+          "over_speed": [
+            0.0,
+            0.0
+          ],
+          "positive": [
+            0.6397102718660699,
+            0.6706904283404588
+          ]
+        },
+        "counter": {
+          "measured": [
+            2.557266167449901,
+            2.7352052084677423
+          ],
+          "capped": [
+            0.18491188017847915,
+            0.19029670812920824
+          ],
+          "uniform": [
+            2.368743261670894,
+            2.544908500338534
+          ],
+          "relaxed": [
+            2.371131775178456,
+            2.5457087429953904
+          ],
+          "cost": [
+            0.0007568961883925245,
+            0.0023885135075622822
+          ],
+          "residual": [
+            0.1839909689285298,
+            0.189496465472352
+          ],
+          "at_limit": [
+            0.173184917302803,
+            0.17801802123354057
+          ],
+          "over_speed": [
+            0.1837100055564647,
+            0.18915125091175394
+          ],
+          "positive": [
+            3.8461104640712502,
+            4.3093602988039486
+          ]
+        },
+        "fore": {
+          "measured": [
+            1.8236838710982246,
+            1.8907591168081321
+          ],
+          "capped": [
+            0.22706470440577098,
+            0.25191533888450396
+          ],
+          "uniform": [
+            1.5717685322137207,
+            1.652038200121918
+          ],
+          "relaxed": [
+            1.5838089697066016,
+            1.672462615296705
+          ],
+          "cost": [
+            0.01204043749285472,
+            0.022868040826378933
+          ],
+          "residual": [
+            0.20599136718315658,
+            0.2398749013916231
+          ],
+          "at_limit": [
+            0.09365210857794001,
+            0.10159761052989211
+          ],
+          "over_speed": [
+            0.1014330770919548,
+            0.10985246559535028
+          ],
+          "positive": [
+            2.1543880392743135,
+            2.3528588669583046
+          ]
+        },
+        "hind": {
+          "measured": [
+            1.7652045691241258,
+            1.8247165813889519
+          ],
+          "capped": [
+            0.21915723943913626,
+            0.2431270638146564
+          ],
+          "uniform": [
+            1.5353871447263912,
+            1.5962576025756166
+          ],
+          "relaxed": [
+            1.5765708851327438,
+            1.6384802191499046
+          ],
+          "cost": [
+            0.029709955275310302,
+            0.04440734626078465
+          ],
+          "residual": [
+            0.174749893380418,
+            0.21341710853934612
+          ],
+          "at_limit": [
+            0.08211876978641347,
+            0.08960651936298285
+          ],
+          "over_speed": [
+            0.0890247947729142,
+            0.09707039628708879
+          ],
+          "positive": [
+            2.1923643713275025,
+            2.324712235901775
+          ]
+        }
+      },
+      "projection_only": true,
+      "changes": 16492,
+      "branch": "change_direction",
+      "arms": {
+        "push": {
+          "uniform": {
+            "counts": {
+              "shortfall": 8
+            },
+            "bodies": [],
+            "excess_j": [
+              -1.8379285689039766,
+              -1.1991065128758214
+            ]
+          },
+          "relaxed": {
+            "counts": {
+              "shortfall": 8
+            },
+            "bodies": [],
+            "excess_j": [
+              -1.8379285689039766,
+              -1.1991065128758214
+            ]
+          }
+        },
+        "counter": {
+          "uniform": {
+            "counts": {
+              "shortfall": 8
+            },
+            "bodies": [],
+            "excess_j": [
+              -3.6868273305944044,
+              -2.7060165700397585
+            ]
+          },
+          "relaxed": {
+            "counts": {
+              "shortfall": 8
+            },
+            "bodies": [],
+            "excess_j": [
+              -3.685906419344455,
+              -2.705259673851366
+            ]
+          }
+        },
+        "fore": {
+          "uniform": {
+            "counts": {
+              "shortfall": 8
+            },
+            "bodies": [],
+            "excess_j": [
+              -2.6369996902806045,
+              -2.2111848516830683
+            ]
+          },
+          "relaxed": {
+            "counts": {
+              "shortfall": 8
+            },
+            "bodies": [],
+            "excess_j": [
+              -2.6159263530579904,
+              -2.1907604365075364
+            ]
+          }
+        },
+        "hind": {
+          "uniform": {
+            "counts": {
+              "shortfall": 8
+            },
+            "bodies": [],
+            "excess_j": [
+              -2.8051290754276295,
+              -2.357456346046355
+            ]
+          },
+          "relaxed": {
+            "counts": {
+              "shortfall": 8
+            },
+            "bodies": [],
+            "excess_j": [
+              -2.760721729166845,
+              -2.315233729472067
+            ]
+          }
+        }
+      }
+    },
+    "agreement": true
+  },
+  "auxiliary": []
+}

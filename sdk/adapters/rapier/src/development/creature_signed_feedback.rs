@@ -4,11 +4,29 @@ use super::*;
 
 const INPUT: &str = "locolemotion_signed_feedback_input_v1";
 const STRIDE: &str = "locolemotion_stride_transfer_input_v1";
+const LEAN: &str = "locolemotion_lean_return_input_v1";
 const SESSION: &str = "locolemotion_signed_feedback_session_v1";
 const LABELS: [&str; 8] = [
     "fixed27", "repeat", "baseline", "scheduler",
     "hold_low", "rise_low", "hold_mid", "rise_mid",
 ];
+
+#[derive(PartialEq, Eq, Clone, Copy)]
+enum Route {
+    Signed,
+    Stride,
+    Lean,
+}
+
+impl Route {
+    fn schema(self) -> &'static str {
+        match self {
+            Route::Signed => INPUT,
+            Route::Stride => STRIDE,
+            Route::Lean => LEAN,
+        }
+    }
+}
 
 struct Prepared {
     steps: u64,
@@ -16,7 +34,7 @@ struct Prepared {
     start_z: f32,
 }
 
-fn prepare(raw: &Value, compiled: &CompiledQuadruped, stride: bool) -> Option<Prepared> {
+fn prepare(raw: &Value, compiled: &CompiledQuadruped, route: Route) -> Option<Prepared> {
     let meta = &raw["envelope"];
     let assignment = &raw["assignment"];
     let shape = match compiled.descriptor_sha256.as_str() {
@@ -36,22 +54,38 @@ fn prepare(raw: &Value, compiled: &CompiledQuadruped, stride: bool) -> Option<Pr
         _ => "joint_population_27",
     };
     let mut expected = format!("rapier_parry_{shape}_1_{index}_{side}");
-    if stride {
+    if route != Route::Signed {
         let spec = raw["continuation"].as_object()?;
         let group = spec.get("repetition")?.as_u64()?;
         let role = spec.get("program")?.as_str()?;
         let family = match role {
             "r7" => "lateral_wave",
             "v187" => "discovery_stride_260_420_9",
+            "return" if route == Route::Lean => "discovery_stride_260_420_9",
             _ => return None,
         };
+        let (fields, pilot) = if route == Route::Lean {
+            let response = if role == "return" { "lateral_wave" } else { "observe" };
+            if spec.get("monitor_from")?.as_u64()? != 182
+                || spec.get("angle_rad")?.as_f64()?.to_bits() != 0.2_f64.to_bits()
+                || spec.get("run_length")?.as_u64()? != 3
+                || spec.get("response")?.as_str()? != response
+                || raw.get("jolt_meter").is_some()
+                || raw.get("engine_sha256").is_some()
+            {
+                return None;
+            }
+            (8, 1200)
+        } else {
+            (4, 209)
+        };
         if index != 7
-            || spec.len() != 4
+            || spec.len() != fields
             || group > 1
             || spec.get("first_tick")?.as_u64()? != 181
             || spec.get("family")?.as_str()? != family
             || raw["controller_sha256"] != "d304076a8f3219bea45508ff5728b959c5b8c1bf3c072e36252c601a2fa274bd"
-            || !(steps == 1440 || (steps == 209 && shape == 2 && group == 0))
+            || !(steps == 1440 || (steps == pilot && shape == 2 && group == 0))
         {
             return None;
         }
@@ -59,8 +93,7 @@ fn prepare(raw: &Value, compiled: &CompiledQuadruped, stride: bool) -> Option<Pr
     } else if raw.get("continuation").is_some() || !(steps == 1440 || (steps == 145 && shape == 2)) {
         return None;
     }
-    let schema = if stride { STRIDE } else { INPUT };
-    if raw["schema_version"] != schema
+    if raw["schema_version"] != route.schema()
         || raw["feedback_schema"] != SESSION
         || raw["host"] != "rapier_parry"
         || raw["seed"] != 1062259
@@ -130,19 +163,25 @@ pub(super) fn damping_words(robot: &HostRobot, compiled: &CompiledQuadruped) -> 
 #[test]
 #[ignore = "requires the signed feedback preparation"]
 fn checks() {
-    validate_signed(false);
+    validate_signed(Route::Signed);
 }
 
 #[test]
 #[ignore = "requires the reviewed stride continuation packet"]
 fn stride_checks() {
-    validate_signed(true);
+    validate_signed(Route::Stride);
 }
 
-fn validate_signed(stride: bool) {
-    let (raw, compiled, frames) = verified_packet(if stride { STRIDE } else { INPUT });
+#[test]
+#[ignore = "requires the signed Rapier lean-return packet"]
+fn lean_checks() {
+    validate_signed(Route::Lean);
+}
+
+fn validate_signed(route: Route) {
+    let (raw, compiled, frames) = verified_packet(route.schema());
     assert_eq!(raw["validate_only"], true);
-    assert!(prepare(&raw, &compiled, stride).is_some());
+    assert!(prepare(&raw, &compiled, route).is_some());
     for i in 0..20 {
         let mut bad = raw.clone();
         match i {
@@ -167,10 +206,10 @@ fn validate_signed(stride: bool) {
             18 => bad["envelope"]["motors"][0]["proposed_rapier_damping"] = json!(10.0_f32.to_bits()),
             _ => bad["seed"] = json!(0),
         }
-        assert!(prepare(&bad, &compiled, stride).is_none());
+        assert!(prepare(&bad, &compiled, route).is_none());
     }
-    if stride {
-        assert!(prepare(&raw, &compiled, false).is_none());
+    if route != Route::Signed {
+        assert!(prepare(&raw, &compiled, Route::Signed).is_none());
         for i in 0..7 {
             let mut bad = raw.clone();
             match i {
@@ -182,17 +221,44 @@ fn validate_signed(stride: bool) {
                 5 => bad["controller_sha256"] = json!("wrong"),
                 _ => bad["decisions"] = json!(145),
             }
-            assert!(prepare(&bad, &compiled, true).is_none());
+            assert!(prepare(&bad, &compiled, route).is_none());
         }
     }
-    check_delivery(raw, compiled, frames, if stride { 73 } else { 65 });
+    if route == Route::Lean {
+        assert!(prepare(&raw, &compiled, Route::Stride).is_none());
+        for i in 0..9 {
+            let mut bad = raw.clone();
+            match i {
+                0 => bad["schema_version"] = json!(STRIDE),
+                1 => bad["continuation"]["monitor_from"] = json!(181),
+                2 => bad["continuation"]["angle_rad"] = json!(0.2001),
+                3 => bad["continuation"]["run_length"] = json!(2),
+                4 => bad["continuation"]["response"] = if raw["continuation"]["program"] == "return" {
+                    json!("observe")
+                } else {
+                    json!("lateral_wave")
+                },
+                5 => bad["decisions"] = json!(209),
+                6 => bad["jolt_meter"] = json!(true),
+                7 => bad["engine_sha256"] = json!("extra"),
+                _ => bad["continuation"]["run_length"] = json!(3.0),
+            }
+            assert!(prepare(&bad, &compiled, Route::Lean).is_none());
+        }
+    }
+    let count = match route {
+        Route::Signed => 65,
+        Route::Stride => 73,
+        Route::Lean => 83,
+    };
+    check_delivery(raw, compiled, frames, count);
 }
 
 #[test]
 #[ignore = "requires a clean checked publication, complete gate and exclusive claim"]
 fn run() {
     let (raw, compiled, _) = verified_packet(INPUT);
-    let setup = prepare(&raw, &compiled, false).expect("invalid signed settings");
+    let setup = prepare(&raw, &compiled, Route::Signed).expect("invalid signed settings");
     walk(raw, compiled, setup.steps, setup.pairs, setup.start_z, true);
 }
 
@@ -200,6 +266,14 @@ fn run() {
 #[ignore = "requires a fresh stride transfer claim on a verified publication"]
 fn stride_run() {
     let (raw, compiled, _) = verified_packet(STRIDE);
-    let setup = prepare(&raw, &compiled, true).expect("invalid stride transfer");
+    let setup = prepare(&raw, &compiled, Route::Stride).expect("invalid stride transfer");
+    walk(raw, compiled, setup.steps, setup.pairs, setup.start_z, true);
+}
+
+#[test]
+#[ignore = "requires a fresh lean-return claim on a verified publication"]
+fn lean_run() {
+    let (raw, compiled, _) = verified_packet(LEAN);
+    let setup = prepare(&raw, &compiled, Route::Lean).expect("invalid warning program");
     walk(raw, compiled, setup.steps, setup.pairs, setup.start_z, true);
 }

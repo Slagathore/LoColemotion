@@ -15,6 +15,7 @@ from creature_feedback_replay import identity
 WIDTH = 4
 LIMIT = 900
 ENTRY = "from creature_stride_transfer_jobs import read_partition; read_partition()"
+LEAN_ENTRY = "from creature_lean_return_jobs import read_partition; read_partition()"
 ROOT = Path("../SporeSpore_Evidence")
 STAGES = ("leaf.json", "cleanup.json", "contained.permit", "stdout.log", "stderr.log")
 
@@ -29,23 +30,24 @@ def directory():
     return root
 
 
-def divide(names, route):
+def divide(names, route, *, lean=False):
     """Use the registered order for each image, then restore that order at merge."""
-    assert type(route) is bool and len(names) == (16 if route else 64)
+    assert type(route) is type(lean) is bool
+    assert len(names) == ((6 if route else 24) if lean else (16 if route else 64))
     assert len(set(names)) == len(names)
     assert all(type(n) is str and n and n not in (".", "..") and Path(n).name == n for n in names)
     return [names[j::WIDTH] for j in range(WIDTH)]
 
 
-def collect(ids, route, rows):
+def collect(ids, route, rows, *, lean=False):
     assert len(rows) == WIDTH
     result = {}
-    for group, entries in zip(divide(ids, route), rows, strict=True):
+    for group, entries in zip(divide(ids, route, lean=lean), rows, strict=True):
         assert sorted(entries) == sorted(group)
         for k in group:
             row = entries[k]
             assert set(row) == {"signals", "grade", "trace", "count"}
-            assert type(row["count"]) is int and row["count"] == (209 if route else 1440)
+            assert type(row["count"]) is int and row["count"] == ((1200 if lean else 209) if route else 1440)
             assert len(row["signals"]) == row["count"] + 1
             assert isinstance(row["grade"], dict) and k not in result
             result[k] = row
@@ -71,14 +73,17 @@ def last_sample(counts):
     return counts["user"] + counts["kernel"]
 
 
-def read_partition():
+def read_partition(*, lean=False):
     """Each job can replay controller inputs. It has no native world entry point."""
     from r10v_windows_job import current_in_job
     from check_creature_feedback import marker, reconstruct_shutdown
     from creature_batch import bridge
     from creature_feedback_replay import replay, recount, source_words, messages, survey, STATE, COMMAND
     import creature_jolt_reconstruction as meter
-    import check_creature_stride_transfer_replay as check
+    if lean:
+        import check_creature_lean_return_replay as check
+    else:
+        import check_creature_stride_transfer_replay as check
 
     assert not sys.flags.optimize and current_in_job()
     path, expected, part = sys.argv[1:]
@@ -99,14 +104,17 @@ def read_partition():
     core = bridge.LocomotionCore(image)
     route = payload["route"]
     results = {}
-    for k in divide(payload["order"], route)[part]:
+    for k in divide(payload["order"], route, lean=lean)[part]:
         cell = payload["cells"][k]
         packet, case = cell["request"], cell["report"]
         assert packet["controller_sha256"] == payload["image"] and packet["attempt_id"] == home.name
         assert packet["source_commit"] == payload["source"] and packet["cell_id"] == k
         assert packet["seed"] == 1062259 and packet["arm"] == "rise_mid" and not packet["validate_only"]
-        assert packet["decisions"] == (209 if route else 1440)
+        assert packet["decisions"] == ((1200 if lean else 209) if route else 1440)
         assert packet["assignment"]["profile"] == payload["profile"]
+        assert packet["schema_version"] == ("locolemotion_lean_return_input_v1" if lean
+                                             else "locolemotion_stride_transfer_input_v1")
+        assert not lean or packet["host"] == "rapier_parry"
         path = "motion-" + k
         where = home / path
         assert where.resolve(strict=True) == where and where.parent == home
@@ -133,6 +141,8 @@ def read_partition():
         grade["activation"] = check.switches(views, case)
         grade["tracking"] = case["screen"]["raw_tracking"]
         fields = STATE + COMMAND + ("position", "schedule", "observed_input")
+        if lean:
+            fields += ("native_sample",)
         signals = [{f: view[f] for f in fields if f in view} for view in views]
         results[k] = dict(grade=grade, signals=signals, count=len(codes), trace=trace)
         del raw, views
@@ -145,8 +155,8 @@ class _Accounting(ctypes.Structure):
     ]
 
 
-def command(binding, sha, instance):
-    return [sys.executable, "-B", "-c", ENTRY, str(binding), sha, str(instance)]
+def command(binding, sha, instance, *, lean=False):
+    return [sys.executable, "-B", "-c", LEAN_ENTRY if lean else ENTRY, str(binding), sha, str(instance)]
 
 
 def account(leaf, deadline):
@@ -161,7 +171,7 @@ def account(leaf, deadline):
         time.sleep(.01)
 
 
-def execute(area, binding, sha, deadline):
+def execute(area, binding, sha, deadline, *, lean=False):
     from contained_stage_owner_v2 import OwnedChild, jobs
     from run_contact_sequence_native_v2 import validate_cleanup
 
@@ -176,7 +186,7 @@ def execute(area, binding, sha, deadline):
     def one(slot):
         folder = area / f"part-{slot}"
         folder.mkdir()
-        request = command(binding, sha, slot)
+        request = command(binding, sha, slot, lean=lean)
         child = OwnedChild(request, Path.cwd(), env, folder)
         try:
             remaining = deadline - time.monotonic()
@@ -237,11 +247,12 @@ def ready(owner, ids):
     assert owner["dispositions"] == {k: "observed" for k in ids}
 
 
-def run(home, packets, profiles, library, record, plan, route):
+def run(home, packets, profiles, library, record, plan, route, *, lean=False):
     """Run exactly four replays of disjoint cases. Never construct a simulator."""
     home = home.resolve(strict=True)
     ids = list(packets)
-    divide(ids, route)
+    divide(ids, route, lean=lean)
+    assert lean == (plan.get("schema_version") == "locolemotion_lean_return_design_v1")
     ready(record, ids)
     assert home.name == plan["route" if route else "id"] and home.parent == directory()
     assert record["route"] is route and record["physical_launch_requested"]
@@ -268,8 +279,8 @@ def run(home, packets, profiles, library, record, plan, route):
         stream.write(encoded)
     started = time.perf_counter_ns()
     deadline = time.monotonic() + LIMIT
-    jobs = execute(area, binding, digest(encoded), deadline)
-    merged = collect(ids, route, [x[1] for x in jobs])
+    jobs = execute(area, binding, digest(encoded), deadline, lean=lean)
+    merged = collect(ids, route, [x[1] for x in jobs], lean=lean)
     signature = ordered_digest(merged)
     elapsed = time.perf_counter_ns() - started
     assert time.monotonic() <= deadline
@@ -293,7 +304,7 @@ def verify_audit(audit, route, reader):
         assert last_sample(entry["jobs"]) == entry["cpu_100ns"]
 
 
-def recheck(proof, reader):
+def recheck(proof, reader, *, lean=False):
     """Rehash all child files and the ordered join when linking a prior reader."""
     from run_contact_sequence_native_v2 import validate_cleanup
 
@@ -319,13 +330,13 @@ def recheck(proof, reader):
     for slot, entry in enumerate(audit["jobs"]):
         child = area / f"part-{slot}"
         request = json.loads((child / "leaf.json").read_bytes())
-        assert request["command"] == command(binding, audit["inputs"], slot)
+        assert request["command"] == command(binding, audit["inputs"], slot, lean=lean)
         assert (child / "contained.permit").read_text().strip() == str(entry["pid"])
         assert not (child / "stderr.log").read_bytes()
         validate_cleanup(json.loads((child / "cleanup.json").read_bytes()))
         assert paths[f"part-{slot}/stdout.log"]["sha256"] == entry["output"]
         children.append(json.loads((child / "stdout.log").read_bytes()))
-    rebuilt = collect(ids, route, children)
+    rebuilt = collect(ids, route, children, lean=lean)
     assert ordered_digest(rebuilt) == audit["outputs"]
     for k, row in rebuilt.items():
         assert identity(proof["verified"][k]) == identity(row["grade"])

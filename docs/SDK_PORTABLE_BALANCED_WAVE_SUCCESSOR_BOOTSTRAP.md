@@ -301,6 +301,24 @@ stopped before scoring. Two hosts checked setup speed after it changed.
 The cause of one request read failure remains unknown. Do not count
 an unstarted or invalid case as a walking loss.
 
+[Component twenty-nine](../sdk/discovery/creature_comparison_component_v29.json)
+closes the [four-image comparison](../sdk/discovery/creature_stride_transfer_result_v1.json)
+on 973517a8. Program 187 gained on all four signed CPU MuJoCo cases.
+All four Rapier cases gained at 520 commands and then missed on tilt.
+Instrumented Jolt had two gains, one miss and one unknown. Stock
+Jolt had one miss and three unknowns. No shared gain was established.
+Keep all timing and activation probes separate from qualification.
+
+The [Rapier return design](../sdk/discovery/creature_lean_return_design_v2.json)
+requires a fresh six-start pilot and verified replay before 24
+new comparison starts. Require the original histories to agree
+through the warning. First observe a change in applied target words.
+Then test tilt prevention and both distance comparisons. Retain
+every veto, keep the same publication throughout and do not use
+the earlier archived observations as controls. The superseded
+budget counted two native steps per command. One Rapier step per
+command gives 41,760 steps. No challenge or training access.
+
 [Component twenty-eight](../sdk/discovery/creature_comparison_component_v28.json)
 closes the four runs on 6685e8d2. The [two reversal strokes](../sdk/discovery/creature_reversal_pitch_result_v2.json)
 produced zero qualifying stands and zero five-degree gains over all
@@ -311,14 +329,6 @@ caught seven first crossings against five for either input alone.
 The [target check](../sdk/discovery/creature_rapier_mask_result_v1.json)
 and [braking comparison](../sdk/discovery/creature_rapier_braking_result_v1.json)
 leave two saturated histories unresolved. No intervention ran.
-
-Next compare the only repeated Warp lead, program 187, with opening 7.
-The [design](../sdk/discovery/creature_stride_transfer_design_v1.json)
-requires a fresh 16-start pilot, independent reconstruction and
-[reader agreement](../sdk/discovery/creature_signed_reader_width_result_v1.json)
-before 64 new starts. Keep the two Jolt builds separate. Follow
-the [current work order](SDK_PRODUCT_AND_ADAPTATION_ROADMAP.md)
-for acquisition, clock, force and evidence limits.
 
 The [twenty-seventh component](../sdk/discovery/creature_comparison_component_v27.json)
 closes the [full repetitions](../sdk/discovery/creature_stride_repeat_result_v1.json)

@@ -4327,6 +4327,55 @@ carries all four openings forward. Retain the earlier motor projection
 sources, licensing limits and distinction between Jolt images.
 These comparisons add no outside data, training authority or release claim.
 
+### 2026-12-24. A CPU gain, late Rapier tilt and the return comparison
+
+[Component twenty-nine](../../sdk/discovery/creature_comparison_component_v29.json)
+closes the [matched receiving trial](../../sdk/discovery/creature_stride_transfer_result_v1.json)
+on 973517a8. All 80 starts were observed, with 95,504 commands and
+191,008 native steps. No shared three-engine gain was established.
+The two [motion readings](../../sdk/discovery/creature_stride_motion_result_v2.json)
+kept the first refused input mapping. The [lean analysis](../../sdk/discovery/creature_stride_lean_result_v1.json),
+[period comparison](../../sdk/discovery/creature_stride_cadence_result_v1.json)
+and [restored targets](../../sdk/discovery/creature_stride_reversion_result_v1.json)
+motivate a fresh response trial only on exposed Rapier cases.
+
+The [approach study](../../sdk/discovery/creature_rapier_approach_result_v1.json)
+identified an event with no new inward target on the final approach.
+For recovery, [folded poses](../../sdk/discovery/creature_folded_roll_arc_result_v1.json)
+connected the discrete roll angles but the [transition time](../../sdk/discovery/creature_roll_handoff_cost_result_v1.json)
+exceeded the available interval. The [braking limit](../../sdk/discovery/creature_rocking_brake_range_result_v3.json)
+fell short even at the optimistic endpoints. Preserve the two refused
+controls and separate all three calculations from physical results.
+
+The [owner clock](../../sdk/discovery/creature_stride_clock_result_v1.json),
+[replay comparison](../../sdk/discovery/creature_stride_replay_width_result_v1.json)
+and [response costs](../../sdk/discovery/creature_stride_response_cost_result_v1.json)
+separate elapsed and CPU costs. The [receiver experiment](../../sdk/discovery/creature_receiver_entry_result_v1.json)
+kept the late marker failure visible. Neither native concurrency nor
+automatic resumption follows.
+
+The [first draft](../../sdk/discovery/creature_lean_return_design_v1.json)
+and [unlaunched plan](../../sdk/discovery/creature_lean_return_v1.json)
+carried the earlier aggregate average of two native steps per command.
+Both original Rapier roles gave exactly one. Retain all 38 staged files
+and the 548 focused checks. A separate draft setup report also used
+the old multiplier. Its replacement reconstructs the counts directly
+from the assigned packets. The [corrected design](../../sdk/discovery/creature_lean_return_design_v2.json)
+and [new plan](../../sdk/discovery/creature_lean_return_v2.json)
+bind 41,760 commands and the same number of native steps.
+
+A zero-world rehearsal reconstructed 15,840 commands and 230
+same-state probes. The two readers rejected 120 altered records and
+caught the four substituted returns at the next solver boundary.
+Those returns used the original measured motor readings on purpose.
+The recorded motions cannot answer how the new command affects
+the next state.
+
+Both prospective gates completed 1,972 safety cases and 2,490 adapter
+checks in total with 148 verified child shutdowns. The 549 focused tests,
+455 closure mutations and 26 role substitutions checked the source
+and reader boundaries. These gates used zero physical worlds.
+
 ### 2026-12-24. A prepared-turn miss, passive warnings and receiving trials
 
 [Component twenty-eight](../../sdk/discovery/creature_comparison_component_v28.json)

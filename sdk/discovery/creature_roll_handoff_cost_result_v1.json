@@ -1,0 +1,1472 @@
+{
+  "schema_version": "locolemotion_creature_roll_handoff_cost_result_v1",
+  "source_commit": "973517a8c5ab6553bdbdc59497d8ce50df251c72",
+  "date": "2026-12-24",
+  "component": {
+    "path": "sdk/discovery/creature_comparison_component_v28.json",
+    "sha256": "2d8bd694fa63dac8cf16f7889e8c8bd0782c09eafc16ca1bff968c7a2de8528e"
+  },
+  "retained_in": "SporeSpore_Evidence",
+  "all_attempts_retained": true,
+  "confirmed_gain": false,
+  "physical_acceptance_authority": false,
+  "training_data_authority": false,
+  "automatic_adoption": false,
+  "release_authority": false,
+  "model_trained": false,
+  "equivalence_authority": false,
+  "qualification_authority": false,
+  "challenge_execution_authority": false,
+  "step": "refine",
+  "question": "Does the changing-pose cover of the roll band need joint motion too fast for even an idealized constant-speed interpolation at the commanded speed caps?",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "authority_mode": "archive_only",
+    "engine_scope": "mujoco_cpu",
+    "question_class": "development"
+  },
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "design": {
+    "step": "refine",
+    "ledger_scope": {
+      "subsystem": "discovery",
+      "authority_mode": "archive_only",
+      "engine_scope": "mujoco_cpu",
+      "question_class": "development"
+    },
+    "question": "Does the changing-pose cover of the roll band need joint motion too fast for even an idealized constant-speed interpolation at the commanded speed caps?",
+    "why": "The previous graph admitted a connected sequence on every signed case but at least one case lacked a fixed pose. Isolate the cost of changing the joint angles between adjacent arc centers before considering a physical comparison.",
+    "alternatives": [
+      "Check the switch time under optimistic parallel motion at the existing actuator targets.",
+      "Inspect the measured rocking work deficit on earlier exposed motion."
+    ],
+    "comparison": "Keep the entire signed 24 to 40 degree bend graph, all 6849 poses, entry, pitches and distal masks fixed. Compare the fixed pose and free switch limits with the slowest required joint motion between successive arc midpoints. At each handoff require every joint to reach its next angle in one common interval. Start prepared, end without a return requirement. No change to the underlying arc masks.",
+    "rule": "For each signed graph determine the smallest uniform interval for all 15 handoffs. Compare it to one degree at 0.25 rad/s as a stated diagnostic pace. Report both bounds, the corresponding limiting roll rate for positive intervals and a full example path per case. A full cover at the diagnostic pace on all eight cases calls for an intermediate geometry check. Otherwise retain the rate shortfall and turn to the work evidence. Neither branch can establish any physical success.",
+    "timing": "For each joint take its signed fraction times its own legal excursion in that direction. Use the smaller of the actuator maximum target speed and 3.5 rad/s. Charge ceil(1e9 * absolute angular difference / capped speed) ns, using binary64 at the declared operation order. Cost of a handoff is the maximum across the eight joints. Binary search the distinct costs including zero with no tolerance. The reference interval is floor(1e9 * (pi / 180) / .25) ns. Record the search brackets. For witness reporting only, prefer the smallest terminal pitch, then pose index and incoming pitch, working backwards.",
+    "split": "Use the original eight exposed cases only. No selection by body, sign or duration and no added poses. Keep unlimited change as a control per case. A checked earlier complete graph is mandatory.",
+    "evaluator": "One reader propagates packed reachable states from entry to goal. A second reconstructs the signed angles and allowable changes, works backwards from all exits with array operations and checks both sides of the reported minimum. Require equality on every threshold used by the search and replay every witness. Neither reader uses live simulation.",
+    "controls": "Use manufactured two- and three-step graphs with forced motion, alternate exits, a disconnected path, identity motion, an excluded entry and blocked intermediate connections. Refuse damaged masks, malformed inputs, missing cases, changed timing and illegal witnesses.",
+    "stop": "Stop and keep the attempt on any missing path in the free-switch control, fixed limit disagreement, binding, clock, case, reconstruction or example failure. No second observation of native outcomes.",
+    "cost": "Two readers over 8 cases and 976 discrete arcs by 6849 poses. At most 289 distinct times, up to 12 reachability probes per case per reader excluding synthetic examples. Serial archive stages, 1800 seconds each, no solver work.",
+    "limits": "This is a kinematic lower bound for a discrete command-following model. Maximum target speed does not bound actual velocity under contact or inertia. The paths assume simultaneous interpolation without slew, acceleration, loading, clearance during the handoff, support continuity, forces or loss of control. This is neither a motion command nor a physical or fallback acceptance test.",
+    "unit": "One exposed body and intended roll sign. Poses, pitch paths and arcs are candidate choices within that case.",
+    "seed": "Deterministic enumeration in the registered pose order and ascending pitch order. Reuse the historical source seed only.",
+    "pace": 0.25,
+    "cap": 3.5,
+    "bodies": [
+      0,
+      1,
+      3,
+      6
+    ],
+    "signs": [
+      1,
+      -1
+    ],
+    "parents": [
+      [
+        "sdk2-drive-compression-v1-verification-e109259a5fee44cb96f334763d1ddaf4",
+        "3d71beccbfc8db98bb9d961988f2a02d028de6e0d02c83a243247bb6cacced12"
+      ],
+      [
+        "sdk2-drive-compression-v1",
+        "253b003fd0b077675c3a6fdaa2c712ac45762c1dc6c72477284f8ce97fd5c020"
+      ],
+      [
+        "sdk2-support-impulse-verified-verification-ac95024866854471842ade018374eb6c",
+        "5309d409afc48c815bda9d2d03c33169318d3540d83b2dc2c9fd7b4474f8e83b"
+      ],
+      [
+        "sdk2-roll-support-envelope-measurement-verification-2df409c68b094127a865622d7064069a",
+        "90c9e5e2ef7ff676862a8039e1565df5f0a6d914ecbd4fed0e864a2f9f1c2ae5"
+      ],
+      [
+        "sdk2-roll-support-envelope-verification-verification-065fab673f1e4a29a50aaaea0012ea5f",
+        "ad6275a4de72db44529f676ca91b027f7ea25c1c8de89e944642934bf93c8fb8"
+      ],
+      [
+        "sdk2-roll-axis-relaxation-measurement-verification-aadd4037d6a047708548329498520155",
+        "d0ddf5509dae33acec13679b252cf31834653b5126f3d2580b62904b9d762dec"
+      ],
+      [
+        "sdk2-roll-axis-relaxation-verification-verification-6a3f3ca95de94796bb413779a3f76f27",
+        "968db17e2114c07ef7761de92cfc83acc0299fc8170acfb9f43ef17e29547b24"
+      ],
+      [
+        "sdk2-roll-hinge-envelope-declaration-verification-6fa2b6222ea04c0fa637a2da420c8f5f",
+        "34dc6878270a61cc9d63a03d0511c5d27df792e6d0a3daa994dbd09e231e154d"
+      ],
+      [
+        "sdk2-roll-hinge-envelope-controls-verification-7e8842801c2c4161a58083d080778c47",
+        "832b95091330b0401c2fd999ffb3b9ee13d523a8a162e796a16bfd90df7ca17c"
+      ],
+      [
+        "sdk2-roll-hinge-envelope-measurement-verification-e2e1a7abc54749fb885b3fb22907519b",
+        "5654a52aa908570758fc8290d10ce5779af0bdc0dd3905beeef2ecd80facca5a"
+      ],
+      [
+        "sdk2-roll-hinge-envelope-verification-verification-936c0dd053ae43f9867e26a8288e8395",
+        "292b63d9cd3cfbc88f9d0d327c729922171796b10d49fc07d23db333cb45728e"
+      ],
+      [
+        "sdk2-tilted-support-grid-v1-declaration-verification-a79bdceed40d406b8fa23c73a4fcefc8",
+        "b4be11ab574a723f97ba3408718321b843ec75a6895551abe0df34776d0d8793"
+      ],
+      [
+        "sdk2-tilted-support-controls-v1-verification-89980de516bd43718d659213f84636bd",
+        "504e65c9e1c08f613969f80a32656b5591561b57cd0a2c6fc2eac500ad122904"
+      ],
+      [
+        "sdk2-tilted-support-read-v1-verification-4c5f7047a4144471bc1787c69ca7d296",
+        "c398f7f36447edf9638ff87fe24a394e2b0501bad14666423be900a3f1514660"
+      ],
+      [
+        "sdk2-tilted-support-verify-v1-verification-5c1ebaa2606f4d5fb5d517eda4f3da57",
+        "5b52a797cc277d38510b2b69ed76afcf82dad53e2f27c6d5f600b3c2e391f044"
+      ],
+      [
+        "sdk2-drive-reversal-route-v2",
+        "1905725d9346058d5688996b7460e6b3ab79715e756f4e216048fb0065b2da16"
+      ],
+      [
+        "sdk2-drive-reversal-route-v2-verification-7f982c2744d34d7e82397099bc3e42fa",
+        "4af962661db200fbb82d4dfd717657ae935ea047e1854b7beff6ecabb6089212"
+      ],
+      [
+        "sdk2-drive-reversal-v2",
+        "01d671682fdc967a6d714b49bfa0864e058bb9feda4deab8436dd98565498546"
+      ],
+      [
+        "sdk2-drive-reversal-v2-verification-19d8f4d1a2c94966bc05676af172f3b5",
+        "e3ee211051289d07611685aa23d9e6bab8e8748b55b6966fc93cdd2773087e03"
+      ],
+      [
+        "sdk2-creature-folded-roll-arc-v1-declaration-verification-6027446b181348818cdd7b035f5bb2a8",
+        "71adc924242d7e74342215c85877de23090e3b22cc767724cffe947909fdf9fa"
+      ],
+      [
+        "sdk2-creature-folded-roll-arc-controls-v1-verification-94211534860c4009b3a02b44ec0ed3bf",
+        "f49e6e784c584e802ba0208b3d3e37a51b5715ef586f5d9d54a1728b7daf0d73"
+      ],
+      [
+        "sdk2-creature-folded-roll-arc-read-v1-verification-71765108552d44988a30f3bf33e12b1d",
+        "eaa5c9b7fde0c383ece065d3dc63baafbc175e2b8b25018700bb8ec272cf00b2"
+      ],
+      [
+        "sdk2-creature-folded-roll-arc-verify-v1-verification-3ad94054791d46b69a708fdcceb0cc53",
+        "c9b55ef02fa64d3cdbb1cc05710142b152d16fbc1dc93d6da19e69e6481313e2"
+      ]
+    ],
+    "schema_version": "locolemotion_creature_roll_handoff_cost_v1",
+    "component": "2d8bd694fa63dac8cf16f7889e8c8bd0782c09eafc16ca1bff968c7a2de8528e",
+    "source": "973517a8c5ab6553bdbdc59497d8ce50df251c72",
+    "world_build_count": 0,
+    "solver_steps": 0,
+    "physical_acceptance_authority": false,
+    "training_data_authority": false,
+    "model_trained": false,
+    "challenge_execution_authority": false,
+    "automatic_adoption": false,
+    "release_authority": false,
+    "equivalence_authority": false,
+    "programs": {
+      "controls": "280909a8ab2bffdd119e2dd641ea06c4dda936d1017d390d714e3bbda0ccd4e2",
+      "read": "7f07874401a223c29a0669acd0a84b39090bb0a04582b920723d47b25d8d2ec8",
+      "verify": "57cc6e5393b04123a541158b50e225fd572d2b4708dd66b4dd368d0b3509d2e3"
+    },
+    "modules_bytes": [
+      {
+        "path": "sdk/discovery/creature_contact_moment.py",
+        "sha256": "4ceccb99956670d3855bf0f5889aff2825f2d88e57ff273d3fbb87c37a161877",
+        "byte_length": 27635
+      },
+      {
+        "path": "sdk/discovery/creature_righting_geometry.py",
+        "sha256": "42d575c4cfe6a3e0c58a74adb8b9828b2cd21a1793ae16fdef1ec074ba9f816d",
+        "byte_length": 19057
+      },
+      {
+        "path": "sdk/discovery/actuation_recovery_mechanics.py",
+        "sha256": "1da330ed9e39fd249f8ee21fc9316e82b14fe7259d6c124099a76e6ece1b976e",
+        "byte_length": 10269
+      },
+      {
+        "path": "sdk/discovery/creature_compressed_gather.py",
+        "sha256": "3d7a701c44f20e0cc52df875ba5ada46d7374d0592aba3ff5826571115225a63",
+        "byte_length": 4923
+      },
+      {
+        "path": "sdk/discovery/creature_inverted_gather.py",
+        "sha256": "bb27bf66f2145ae98b177b576540f2248a7d1a55c49e790e77d9cb9d27c4a2a4",
+        "byte_length": 5561
+      }
+    ],
+    "sources": [
+      {
+        "path": "sdk/discovery/creature_compressed_support_geometry_result_v1.json",
+        "sha256": "82c0f19aa455f71f9a8d319692c938c384e68025e59aecb77a3d1c50116dbeca",
+        "byte_length": 51114
+      },
+      {
+        "path": "sdk/discovery/creature_roll_hinge_envelope_result_v1.json",
+        "sha256": "82e98ab3600f36e451b27107c2a44519d46cb5699151eb98e2dd1327c0849aa2",
+        "byte_length": 34737
+      },
+      {
+        "path": "sdk/discovery/creature_tilted_support_grid_result_v1.json",
+        "sha256": "e0f02cc6291f945473e39ade353daf652353c40631c34d7f7f45d4a95fbfdb8c",
+        "byte_length": 26719
+      },
+      {
+        "path": "sdk/discovery/creature_reversal_pitch_result_v2.json",
+        "sha256": "c712e26224a15204c08cb32548ea1046e3414eb154ce8c24c98bb11ad805edc8",
+        "byte_length": 32772
+      }
+    ]
+  },
+  "status": "handoff_interval_exceeds_reference",
+  "interpretation": "A handoff in every signed graph needed at least 282857143 ns for parallel ideal motion under the target caps. The reference allowed 69813170 ns per degree. A uniform roll at that pace would exhaust the budget on all eight cases. The limiting ideal rate of about 0.0617 rad/s describes this discrete model only. Inertia, external loads, slew and contact changes can all alter actual motion.",
+  "next_gate": "Quantify how much negative work larger target magnitudes could remove on the recorded rocking histories. Keep fixed-path accounting separate from any future live motion.",
+  "earlier_declarations": [],
+  "independent_reader": 3,
+  "retained": [
+    {
+      "archive_relative_path": "sdk2-creature-roll-handoff-cost-v1-declaration-verification-a899ef2cfcb1427c8c013e845b6b6dfc",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "a60a371d8a809f5b0de96f1ee0239de6e01928baab34356d4d4a525d70eb46fa",
+        "byte_length": 4409
+      },
+      "input_count": 23,
+      "retained_files": 4,
+      "retained_bytes": 28683,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 0.4875045999651775,
+      "source_commit": "973517a8c5ab6553bdbdc59497d8ce50df251c72",
+      "invocation": {
+        "byte_length": 14372,
+        "path": "invocation.json",
+        "sha256": "733942033e1d90984fe19e9acf1ed1e0b287b8631ba9e929ee771cf1a75b25a0"
+      },
+      "stdout": {
+        "byte_length": 9902,
+        "path": "stdout.log",
+        "sha256": "dfd768735bc3d503383dfb3b8a324776088bb357c59c31b81dcd1ce7029173fd"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "archive_relative_path": "sdk2-creature-roll-handoff-cost-controls-v1-verification-fde35f2e88664353b19d95428333c6e9",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "031e01aff8aea2744ec4463f8909d1f5b5f8805820a7a740a7ccb2fa0cb6daeb",
+        "byte_length": 4577
+      },
+      "input_count": 24,
+      "retained_files": 4,
+      "retained_bytes": 36727,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 0.6467016999959014,
+      "source_commit": "973517a8c5ab6553bdbdc59497d8ce50df251c72",
+      "invocation": {
+        "byte_length": 28289,
+        "path": "invocation.json",
+        "sha256": "10b8ba0c9249d3c89644d2a31210eefc1c1c6bb9d65af00614299739883d8f80"
+      },
+      "stdout": {
+        "byte_length": 3861,
+        "path": "stdout.log",
+        "sha256": "a4d5108fe5bb2c5b1c259b6a7319d121950281b7bd41642b1ac6cca4ff6ff7f6"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "archive_relative_path": "sdk2-creature-roll-handoff-cost-read-v1-verification-5df41f38b63543e0ac346324c48388b0",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "92ab96b2b6c97bbaec5a5d5649f11bab6524f0dda7b7e6dfdffcd4429e0d7cfc",
+        "byte_length": 4741
+      },
+      "input_count": 25,
+      "retained_files": 4,
+      "retained_bytes": 35052,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 2.439873399969656,
+      "source_commit": "973517a8c5ab6553bdbdc59497d8ce50df251c72",
+      "invocation": {
+        "byte_length": 21987,
+        "path": "invocation.json",
+        "sha256": "9e8ddc99bb69eda150ff32f20e8c20ed2a00b24552f590479bf0c31d8e6f8d0c"
+      },
+      "stdout": {
+        "byte_length": 8324,
+        "path": "stdout.log",
+        "sha256": "8361b2d72e0b88fbb95c34b1af0a40341e1c63119605f3d8de01371a37d39dd3"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "archive_relative_path": "sdk2-creature-roll-handoff-cost-verify-v1-verification-81de52fa3ad0411a968c85c365258255",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "580dcc351e50dc1b5bb412debabea5151d33553f27501b6ea8fdd598f0557e21",
+        "byte_length": 4902
+      },
+      "input_count": 26,
+      "retained_files": 4,
+      "retained_bytes": 36367,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 7.225417199952062,
+      "source_commit": "973517a8c5ab6553bdbdc59497d8ce50df251c72",
+      "invocation": {
+        "byte_length": 22949,
+        "path": "invocation.json",
+        "sha256": "a304453dcad2db9506f019fbe340762e80eb526bb60464f60f0129f406a417e0"
+      },
+      "stdout": {
+        "byte_length": 8516,
+        "path": "stdout.log",
+        "sha256": "577c6e02922d8f214ed488d8ae527bfa54ce5afd108faf6ecff72e4fa86a1530"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "summary": {
+    "controls": {
+      "source_commit": "973517a8c5ab6553bdbdc59497d8ce50df251c72",
+      "world_build_count": 0,
+      "solver_steps": 0,
+      "training_data_authority": false,
+      "physical_acceptance_authority": false,
+      "release_authority": false,
+      "proposal": [
+        "sdk2-creature-roll-handoff-cost-v1-declaration-verification-a899ef2cfcb1427c8c013e845b6b6dfc",
+        "a60a371d8a809f5b0de96f1ee0239de6e01928baab34356d4d4a525d70eb46fa"
+      ],
+      "valid": true,
+      "positive": 18,
+      "negative": 34,
+      "worlds": 0,
+      "parents": [
+        [
+          "sdk2-drive-compression-v1-verification-e109259a5fee44cb96f334763d1ddaf4",
+          "3d71beccbfc8db98bb9d961988f2a02d028de6e0d02c83a243247bb6cacced12"
+        ],
+        [
+          "sdk2-drive-compression-v1",
+          "253b003fd0b077675c3a6fdaa2c712ac45762c1dc6c72477284f8ce97fd5c020"
+        ],
+        [
+          "sdk2-support-impulse-verified-verification-ac95024866854471842ade018374eb6c",
+          "5309d409afc48c815bda9d2d03c33169318d3540d83b2dc2c9fd7b4474f8e83b"
+        ],
+        [
+          "sdk2-roll-support-envelope-measurement-verification-2df409c68b094127a865622d7064069a",
+          "90c9e5e2ef7ff676862a8039e1565df5f0a6d914ecbd4fed0e864a2f9f1c2ae5"
+        ],
+        [
+          "sdk2-roll-support-envelope-verification-verification-065fab673f1e4a29a50aaaea0012ea5f",
+          "ad6275a4de72db44529f676ca91b027f7ea25c1c8de89e944642934bf93c8fb8"
+        ],
+        [
+          "sdk2-roll-axis-relaxation-measurement-verification-aadd4037d6a047708548329498520155",
+          "d0ddf5509dae33acec13679b252cf31834653b5126f3d2580b62904b9d762dec"
+        ],
+        [
+          "sdk2-roll-axis-relaxation-verification-verification-6a3f3ca95de94796bb413779a3f76f27",
+          "968db17e2114c07ef7761de92cfc83acc0299fc8170acfb9f43ef17e29547b24"
+        ],
+        [
+          "sdk2-roll-hinge-envelope-declaration-verification-6fa2b6222ea04c0fa637a2da420c8f5f",
+          "34dc6878270a61cc9d63a03d0511c5d27df792e6d0a3daa994dbd09e231e154d"
+        ],
+        [
+          "sdk2-roll-hinge-envelope-controls-verification-7e8842801c2c4161a58083d080778c47",
+          "832b95091330b0401c2fd999ffb3b9ee13d523a8a162e796a16bfd90df7ca17c"
+        ],
+        [
+          "sdk2-roll-hinge-envelope-measurement-verification-e2e1a7abc54749fb885b3fb22907519b",
+          "5654a52aa908570758fc8290d10ce5779af0bdc0dd3905beeef2ecd80facca5a"
+        ],
+        [
+          "sdk2-roll-hinge-envelope-verification-verification-936c0dd053ae43f9867e26a8288e8395",
+          "292b63d9cd3cfbc88f9d0d327c729922171796b10d49fc07d23db333cb45728e"
+        ],
+        [
+          "sdk2-tilted-support-grid-v1-declaration-verification-a79bdceed40d406b8fa23c73a4fcefc8",
+          "b4be11ab574a723f97ba3408718321b843ec75a6895551abe0df34776d0d8793"
+        ],
+        [
+          "sdk2-tilted-support-controls-v1-verification-89980de516bd43718d659213f84636bd",
+          "504e65c9e1c08f613969f80a32656b5591561b57cd0a2c6fc2eac500ad122904"
+        ],
+        [
+          "sdk2-tilted-support-read-v1-verification-4c5f7047a4144471bc1787c69ca7d296",
+          "c398f7f36447edf9638ff87fe24a394e2b0501bad14666423be900a3f1514660"
+        ],
+        [
+          "sdk2-tilted-support-verify-v1-verification-5c1ebaa2606f4d5fb5d517eda4f3da57",
+          "5b52a797cc277d38510b2b69ed76afcf82dad53e2f27c6d5f600b3c2e391f044"
+        ],
+        [
+          "sdk2-drive-reversal-route-v2",
+          "1905725d9346058d5688996b7460e6b3ab79715e756f4e216048fb0065b2da16"
+        ],
+        [
+          "sdk2-drive-reversal-route-v2-verification-7f982c2744d34d7e82397099bc3e42fa",
+          "4af962661db200fbb82d4dfd717657ae935ea047e1854b7beff6ecabb6089212"
+        ],
+        [
+          "sdk2-drive-reversal-v2",
+          "01d671682fdc967a6d714b49bfa0864e058bb9feda4deab8436dd98565498546"
+        ],
+        [
+          "sdk2-drive-reversal-v2-verification-19d8f4d1a2c94966bc05676af172f3b5",
+          "e3ee211051289d07611685aa23d9e6bab8e8748b55b6966fc93cdd2773087e03"
+        ],
+        [
+          "sdk2-creature-folded-roll-arc-v1-declaration-verification-6027446b181348818cdd7b035f5bb2a8",
+          "71adc924242d7e74342215c85877de23090e3b22cc767724cffe947909fdf9fa"
+        ],
+        [
+          "sdk2-creature-folded-roll-arc-controls-v1-verification-94211534860c4009b3a02b44ec0ed3bf",
+          "f49e6e784c584e802ba0208b3d3e37a51b5715ef586f5d9d54a1728b7daf0d73"
+        ],
+        [
+          "sdk2-creature-folded-roll-arc-read-v1-verification-71765108552d44988a30f3bf33e12b1d",
+          "eaa5c9b7fde0c383ece065d3dc63baafbc175e2b8b25018700bb8ec272cf00b2"
+        ],
+        [
+          "sdk2-creature-folded-roll-arc-verify-v1-verification-3ad94054791d46b69a708fdcceb0cc53",
+          "c9b55ef02fa64d3cdbb1cc05710142b152d16fbc1dc93d6da19e69e6481313e2"
+        ]
+      ],
+      "owners_opened": 0
+    },
+    "result": {
+      "interval_ns": 69813170,
+      "cases": {
+        "0/1": {
+          "tests": [
+            [
+              0,
+              false
+            ],
+            [
+              69813170,
+              false
+            ],
+            [
+              102857143,
+              false
+            ],
+            [
+              212142858,
+              false
+            ],
+            [
+              259285715,
+              false
+            ],
+            [
+              282857143,
+              true
+            ],
+            [
+              314285715,
+              true
+            ],
+            [
+              822857143,
+              true
+            ]
+          ],
+          "minimum_ns": 282857143,
+          "fixed": false,
+          "pace_ok": false,
+          "full": true,
+          "example": [
+            [
+              5,
+              969,
+              6
+            ],
+            [
+              6,
+              969,
+              7
+            ],
+            [
+              7,
+              887,
+              6
+            ],
+            [
+              6,
+              806,
+              5
+            ],
+            [
+              5,
+              806,
+              4
+            ],
+            [
+              4,
+              806,
+              3
+            ],
+            [
+              3,
+              806,
+              2
+            ],
+            [
+              2,
+              806,
+              1
+            ],
+            [
+              1,
+              806,
+              0
+            ],
+            [
+              0,
+              806,
+              -1
+            ],
+            [
+              -1,
+              806,
+              -2
+            ],
+            [
+              -2,
+              806,
+              -3
+            ],
+            [
+              -3,
+              806,
+              -4
+            ],
+            [
+              -4,
+              806,
+              -5
+            ],
+            [
+              -5,
+              806,
+              -6
+            ],
+            [
+              -6,
+              806,
+              -7
+            ]
+          ],
+          "ceiling_rad_s": 0.06170355938277754
+        },
+        "0/-1": {
+          "tests": [
+            [
+              0,
+              false
+            ],
+            [
+              69813170,
+              false
+            ],
+            [
+              102857143,
+              false
+            ],
+            [
+              212142858,
+              false
+            ],
+            [
+              259285715,
+              false
+            ],
+            [
+              282857143,
+              true
+            ],
+            [
+              314285715,
+              true
+            ],
+            [
+              822857143,
+              true
+            ]
+          ],
+          "minimum_ns": 282857143,
+          "fixed": false,
+          "pace_ok": false,
+          "full": true,
+          "example": [
+            [
+              5,
+              6130,
+              6
+            ],
+            [
+              6,
+              6130,
+              7
+            ],
+            [
+              7,
+              5393,
+              6
+            ],
+            [
+              6,
+              4665,
+              5
+            ],
+            [
+              5,
+              4665,
+              4
+            ],
+            [
+              4,
+              4665,
+              3
+            ],
+            [
+              3,
+              4665,
+              2
+            ],
+            [
+              2,
+              4665,
+              1
+            ],
+            [
+              1,
+              4665,
+              0
+            ],
+            [
+              0,
+              4665,
+              -1
+            ],
+            [
+              -1,
+              4665,
+              -2
+            ],
+            [
+              -2,
+              4665,
+              -3
+            ],
+            [
+              -3,
+              4665,
+              -4
+            ],
+            [
+              -4,
+              4665,
+              -5
+            ],
+            [
+              -5,
+              4665,
+              -6
+            ],
+            [
+              -6,
+              4665,
+              -7
+            ]
+          ],
+          "ceiling_rad_s": 0.06170355938277754
+        },
+        "1/1": {
+          "tests": [
+            [
+              0,
+              false
+            ],
+            [
+              69813170,
+              false
+            ],
+            [
+              102857143,
+              false
+            ],
+            [
+              212142858,
+              false
+            ],
+            [
+              259285715,
+              false
+            ],
+            [
+              282857143,
+              true
+            ],
+            [
+              314285715,
+              true
+            ],
+            [
+              822857143,
+              true
+            ]
+          ],
+          "minimum_ns": 282857143,
+          "fixed": false,
+          "pace_ok": false,
+          "full": true,
+          "example": [
+            [
+              4,
+              969,
+              5
+            ],
+            [
+              5,
+              969,
+              6
+            ],
+            [
+              6,
+              887,
+              5
+            ],
+            [
+              5,
+              806,
+              4
+            ],
+            [
+              4,
+              806,
+              3
+            ],
+            [
+              3,
+              806,
+              2
+            ],
+            [
+              2,
+              806,
+              1
+            ],
+            [
+              1,
+              806,
+              0
+            ],
+            [
+              0,
+              806,
+              -1
+            ],
+            [
+              -1,
+              806,
+              -2
+            ],
+            [
+              -2,
+              806,
+              -3
+            ],
+            [
+              -3,
+              806,
+              -4
+            ],
+            [
+              -4,
+              806,
+              -5
+            ],
+            [
+              -5,
+              806,
+              -6
+            ],
+            [
+              -6,
+              806,
+              -7
+            ],
+            [
+              -7,
+              806,
+              -8
+            ]
+          ],
+          "ceiling_rad_s": 0.06170355938277754
+        },
+        "1/-1": {
+          "tests": [
+            [
+              0,
+              false
+            ],
+            [
+              69813170,
+              false
+            ],
+            [
+              102857143,
+              false
+            ],
+            [
+              212142858,
+              false
+            ],
+            [
+              259285715,
+              false
+            ],
+            [
+              282857143,
+              true
+            ],
+            [
+              314285715,
+              true
+            ],
+            [
+              822857143,
+              true
+            ]
+          ],
+          "minimum_ns": 282857143,
+          "fixed": false,
+          "pace_ok": false,
+          "full": true,
+          "example": [
+            [
+              4,
+              6130,
+              5
+            ],
+            [
+              5,
+              6130,
+              6
+            ],
+            [
+              6,
+              5393,
+              5
+            ],
+            [
+              5,
+              4665,
+              4
+            ],
+            [
+              4,
+              4665,
+              3
+            ],
+            [
+              3,
+              4665,
+              2
+            ],
+            [
+              2,
+              4665,
+              1
+            ],
+            [
+              1,
+              4665,
+              0
+            ],
+            [
+              0,
+              4665,
+              -1
+            ],
+            [
+              -1,
+              4665,
+              -2
+            ],
+            [
+              -2,
+              4665,
+              -3
+            ],
+            [
+              -3,
+              4665,
+              -4
+            ],
+            [
+              -4,
+              4665,
+              -5
+            ],
+            [
+              -5,
+              4665,
+              -6
+            ],
+            [
+              -6,
+              4665,
+              -7
+            ],
+            [
+              -7,
+              4665,
+              -8
+            ]
+          ],
+          "ceiling_rad_s": 0.06170355938277754
+        },
+        "3/1": {
+          "tests": [
+            [
+              0,
+              false
+            ],
+            [
+              69813170,
+              false
+            ],
+            [
+              102857143,
+              false
+            ],
+            [
+              212142858,
+              false
+            ],
+            [
+              259285715,
+              false
+            ],
+            [
+              282857143,
+              true
+            ],
+            [
+              314285715,
+              true
+            ],
+            [
+              822857143,
+              true
+            ]
+          ],
+          "minimum_ns": 282857143,
+          "fixed": false,
+          "pace_ok": false,
+          "full": true,
+          "example": [
+            [
+              5,
+              969,
+              6
+            ],
+            [
+              6,
+              969,
+              7
+            ],
+            [
+              7,
+              887,
+              6
+            ],
+            [
+              6,
+              806,
+              5
+            ],
+            [
+              5,
+              806,
+              4
+            ],
+            [
+              4,
+              806,
+              3
+            ],
+            [
+              3,
+              806,
+              2
+            ],
+            [
+              2,
+              806,
+              1
+            ],
+            [
+              1,
+              806,
+              0
+            ],
+            [
+              0,
+              806,
+              -1
+            ],
+            [
+              -1,
+              806,
+              -2
+            ],
+            [
+              -2,
+              806,
+              -3
+            ],
+            [
+              -3,
+              806,
+              -4
+            ],
+            [
+              -4,
+              806,
+              -5
+            ],
+            [
+              -5,
+              806,
+              -6
+            ],
+            [
+              -6,
+              806,
+              -7
+            ]
+          ],
+          "ceiling_rad_s": 0.06170355938277754
+        },
+        "3/-1": {
+          "tests": [
+            [
+              0,
+              false
+            ],
+            [
+              69813170,
+              false
+            ],
+            [
+              102857143,
+              false
+            ],
+            [
+              212142858,
+              false
+            ],
+            [
+              259285715,
+              false
+            ],
+            [
+              282857143,
+              true
+            ],
+            [
+              314285715,
+              true
+            ],
+            [
+              822857143,
+              true
+            ]
+          ],
+          "minimum_ns": 282857143,
+          "fixed": false,
+          "pace_ok": false,
+          "full": true,
+          "example": [
+            [
+              5,
+              6130,
+              6
+            ],
+            [
+              6,
+              6130,
+              7
+            ],
+            [
+              7,
+              5393,
+              6
+            ],
+            [
+              6,
+              4665,
+              5
+            ],
+            [
+              5,
+              4665,
+              4
+            ],
+            [
+              4,
+              4665,
+              3
+            ],
+            [
+              3,
+              4665,
+              2
+            ],
+            [
+              2,
+              4665,
+              1
+            ],
+            [
+              1,
+              4665,
+              0
+            ],
+            [
+              0,
+              4665,
+              -1
+            ],
+            [
+              -1,
+              4665,
+              -2
+            ],
+            [
+              -2,
+              4665,
+              -3
+            ],
+            [
+              -3,
+              4665,
+              -4
+            ],
+            [
+              -4,
+              4665,
+              -5
+            ],
+            [
+              -5,
+              4665,
+              -6
+            ],
+            [
+              -6,
+              4665,
+              -7
+            ]
+          ],
+          "ceiling_rad_s": 0.06170355938277754
+        },
+        "6/1": {
+          "tests": [
+            [
+              0,
+              false
+            ],
+            [
+              69813170,
+              false
+            ],
+            [
+              102857143,
+              false
+            ],
+            [
+              212142858,
+              false
+            ],
+            [
+              259285715,
+              false
+            ],
+            [
+              282857143,
+              true
+            ],
+            [
+              314285715,
+              true
+            ],
+            [
+              822857143,
+              true
+            ]
+          ],
+          "minimum_ns": 282857143,
+          "fixed": false,
+          "pace_ok": false,
+          "full": true,
+          "example": [
+            [
+              4,
+              969,
+              5
+            ],
+            [
+              5,
+              969,
+              6
+            ],
+            [
+              6,
+              887,
+              5
+            ],
+            [
+              5,
+              806,
+              4
+            ],
+            [
+              4,
+              806,
+              3
+            ],
+            [
+              3,
+              806,
+              2
+            ],
+            [
+              2,
+              806,
+              1
+            ],
+            [
+              1,
+              806,
+              0
+            ],
+            [
+              0,
+              806,
+              -1
+            ],
+            [
+              -1,
+              806,
+              -2
+            ],
+            [
+              -2,
+              806,
+              -3
+            ],
+            [
+              -3,
+              806,
+              -4
+            ],
+            [
+              -4,
+              806,
+              -5
+            ],
+            [
+              -5,
+              806,
+              -6
+            ],
+            [
+              -6,
+              806,
+              -7
+            ],
+            [
+              -7,
+              806,
+              -8
+            ]
+          ],
+          "ceiling_rad_s": 0.06170355938277754
+        },
+        "6/-1": {
+          "tests": [
+            [
+              0,
+              false
+            ],
+            [
+              69813170,
+              false
+            ],
+            [
+              102857143,
+              false
+            ],
+            [
+              212142858,
+              false
+            ],
+            [
+              259285715,
+              false
+            ],
+            [
+              282857143,
+              true
+            ],
+            [
+              314285715,
+              true
+            ],
+            [
+              822857143,
+              true
+            ]
+          ],
+          "minimum_ns": 282857143,
+          "fixed": false,
+          "pace_ok": false,
+          "full": true,
+          "example": [
+            [
+              4,
+              6130,
+              5
+            ],
+            [
+              5,
+              6130,
+              6
+            ],
+            [
+              6,
+              5393,
+              5
+            ],
+            [
+              5,
+              4665,
+              4
+            ],
+            [
+              4,
+              4665,
+              3
+            ],
+            [
+              3,
+              4665,
+              2
+            ],
+            [
+              2,
+              4665,
+              1
+            ],
+            [
+              1,
+              4665,
+              0
+            ],
+            [
+              0,
+              4665,
+              -1
+            ],
+            [
+              -1,
+              4665,
+              -2
+            ],
+            [
+              -2,
+              4665,
+              -3
+            ],
+            [
+              -3,
+              4665,
+              -4
+            ],
+            [
+              -4,
+              4665,
+              -5
+            ],
+            [
+              -5,
+              4665,
+              -6
+            ],
+            [
+              -6,
+              4665,
+              -7
+            ],
+            [
+              -7,
+              4665,
+              -8
+            ]
+          ],
+          "ceiling_rad_s": 0.06170355938277754
+        }
+      },
+      "blocked": [
+        "0/-1",
+        "0/1",
+        "1/-1",
+        "1/1",
+        "3/-1",
+        "3/1",
+        "6/-1",
+        "6/1"
+      ],
+      "all_reached": false,
+      "worlds": 0,
+      "next_gate": "measured_work"
+    },
+    "agreement": true
+  },
+  "auxiliary": []
+}

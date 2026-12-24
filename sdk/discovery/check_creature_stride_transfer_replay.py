@@ -17,19 +17,19 @@ CHECK = (180, 181, 193, 208, 224, 240, 271, 303, 351, 423, 519, 520, 600, 720, 8
          1200, 1320, 1439)
 
 
-def reenact(p, ctrl, event, tick, state, support, kinematics, view, core):
+def reenact(p, ctrl, event, tick, state, support, kinematics, view, core, *, probes=CHECK, bind=binding):
     # The ordinary replay rebuilds the entire measured command. Use a different cell,
     # seeded from the reader's current memories, to compute only the shadow command.
     cmd = event["command"]
-    assert ("stride_prior" in cmd) == (tick in CHECK)
+    assert ("stride_prior" in cmd) == (tick in probes)
     request = cmd["request"]["command"]
     want = "discovery_stride_260_420_9" if ctrl.variant == 187 and tick > 180 else "lateral_wave"
     assert request["gait_family_id"] == want
     view["schedule"] = hashlib.sha256(identity([request])).hexdigest()
     view["observed_input"] = hashlib.sha256(identity([state, support, kinematics])).hexdigest()
-    if tick not in CHECK:
+    if tick not in probes:
         return
-    shadow = Cell(core, binding(p), seed=1062259)
+    shadow = Cell(core, bind(p), seed=1062259)
     try:
         shadow.variant = None if ctrl.variant is not None else 187
         for name in ("previous", "memory", "composition_memory", "provider_memory"):
@@ -63,8 +63,10 @@ def switches(views, record):
     return a
 
 
-def windows(p, views, raw, failures, codes, first, path, record, route, effort, grade):
-    assert len(codes) + 1 == len(views) == (210 if route else 1441)
+def windows(p, views, raw, failures, codes, first, path, record, route, effort, grade, *, lean=False):
+    assert lean == (p.get("schema_version") == "locolemotion_lean_return_input_v1")
+    horizon = 1200 if lean else 209
+    assert len(codes) + 1 == len(views) == (horizon + 1 if route else 1441)
     assert set(record["stride"]) == ({"route"} if route else {"screen", "full"})
     for v in views:
         v["position"] = v["poses"]["torso"][0]
@@ -72,7 +74,7 @@ def windows(p, views, raw, failures, codes, first, path, record, route, effort, 
     cpu = p["host"] == "mujoco"
     moved = next((k for k, x in enumerate(views) if x["angle"] != views[0]["angle"]), None)
     assert moved == record["delivery"]["first_motion_tick"]
-    for phase, limit in ([("route", 209)] if route else [("screen", 520), ("full", 1440)]):
+    for phase, limit in ([("route", horizon)] if route else [("screen", 520), ("full", 1440)]):
         original = record["stride"][phase]
         current = original["screen"]
         veto = {}

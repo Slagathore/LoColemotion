@@ -194,11 +194,11 @@ def linked_route(plan, rev, review):
     return proof
 
 
-def check_suite_binding(plan, label, command, env, expected):
+def check_suite_binding(plan, label, command, env, expected, *, gates=GATES):
     # Classify by membership in the registered manifest, never a caller-supplied role.
-    index = next((i for i, (k, _, _) in enumerate(GATES) if k == label), None)
+    index = next((i for i, (k, _, _) in enumerate(gates) if k == label), None)
     require(index is not None, "Unknown transfer suite")
-    module = GATES[index][1]
+    module = gates[index][1]
     baseline, previous, discovery = expected
     library = discovery if index >= 47 else baseline if index < 3 else previous
     frozen = plan["test_images"]["sweep"]["sha256"]
@@ -211,11 +211,11 @@ def check_suite_binding(plan, label, command, env, expected):
     return library
 
 
-def suite_images(folder, plan, tools):
+def suite_images(folder, plan, tools, *, gates=GATES):
     images = [str(tools[name]) for name in ("baseline", "core", "feedback")]
     hashes = [plan["runtime"]["baseline"], plan["runtime"]["core"], IMAGE]
     require(len(set(hashes)) == 3 and list(map(sha, (tools[k] for k in ("baseline","core","feedback")))) == hashes,
             "Controller image substitution")
-    for label, _, _ in GATES:
+    for label, _, _ in gates:
         launch = load(folder / (label+"-gate") / "leaf.json")
-        check_suite_binding(plan, label, launch["command"], launch["env"], images)
+        check_suite_binding(plan, label, launch["command"], launch["env"], images, gates=gates)

@@ -1,0 +1,632 @@
+{
+  "schema_version": "locolemotion_creature_rapier_approach_result_v1",
+  "source_commit": "973517a8c5ab6553bdbdc59497d8ce50df251c72",
+  "date": "2026-12-24",
+  "component": {
+    "path": "sdk/discovery/creature_comparison_component_v28.json",
+    "sha256": "2d8bd694fa63dac8cf16f7889e8c8bd0782c09eafc16ca1bff968c7a2de8528e"
+  },
+  "retained_in": "SporeSpore_Evidence",
+  "all_attempts_retained": true,
+  "confirmed_gain": false,
+  "physical_acceptance_authority": false,
+  "training_data_authority": false,
+  "automatic_adoption": false,
+  "release_authority": false,
+  "model_trained": false,
+  "equivalence_authority": false,
+  "qualification_authority": false,
+  "challenge_execution_authority": false,
+  "step": "swing",
+  "question": "Can an earlier reaction within the final observed outward approach still request more inward target speed before each first crossing?",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "rapier",
+    "authority_mode": "archive_only",
+    "question_class": "development"
+  },
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "design": {
+    "step": "swing",
+    "ledger_scope": {
+      "subsystem": "discovery",
+      "engine_scope": "rapier",
+      "authority_mode": "archive_only",
+      "question_class": "development"
+    },
+    "question": "Can an earlier reaction within the final observed outward approach still request more inward target speed before each first crossing?",
+    "why": "The union forecast located all seven first events but zero masking and the bounded one- and two-interval edits could not change two already saturated inward targets. A later warning cannot add inward speed after the command reaches the bound. Decide which class of change remains plausible before selecting a new controller.",
+    "comparison": "Use the unchanged registered one-interval union as the reference. For each first crossed joint and side find the last observed command up to and including the crossing command with a distinct legal inward binary32 word at full inward speed. Compare that command with the start of the final contiguous run of strictly outward observed pre-command rates, and with the start of the final full inward word run. If no current run, record no onset. Include zero rates as breaks. Classify a usable terminal opportunity only when the last distinct request is inside that terminal outward run. Inspect all earlier decisions for the nearest possible distinct input even when the terminal run is empty. Keep event-triggered and no-event cases separate.",
+    "split": "Same 32 exposed development starts. Inspect only the 38,047 at-risk commands through first crossing, including all eight joints and both sides. Preserve all seven simultaneous-or-first-event labels, the two identified saturation histories and 25 no-event controls. No future samples except the measured result of the final at-risk command to verify the crossing. No training, tuning, pilot scores or new worlds.",
+    "evaluator": "For each of the 16 joint sides in each history, index every change of strict outward rate sign and every change in exact inward saturation. Store signed episode start and stop inclusive, all observed and requested warning ticks, counts and exact raw words for the onset, last open command, predecessor when present, and crossing. Report per event the start of outward motion, start of saturation, lead to last change, and whether a warning coincided with any legal inward change in that outward run. For never-crossing starts count approaches and opportunities across all sides. Treat the last opportunity as retrospective. No prospective alarm precision follows from an event-aligned comparison.",
+    "controls": "Recreate the original mask and bounded projection and all first-event labels against warning records. Independently rebuild the opportunity windows from native asks, applied motor words and linked replies. Test target rounding, exact rate and limit ties, signed zero, absent prior command, disjoint windows, reversed side, invalid role, crossed tick, unaccounted history and changed eligibility.",
+    "rule": "If all seven events have a distinct inward word during the terminal outward run, compare earlier anticipation with changed drive in a separately declared design. If any lack it, stop extending the braking horizon and investigate the preceding drive or preparation. Report whether a change was available on any observed command and how much earlier it was required. No hypothetical edits or forecasts after a divergence can supply a behavioral result.",
+    "cost": "Two readers reconstruct the original 32 histories once apiece. One uses the controller logs. One uses up to four bounded offline file readers. Stop after the first failed provenance, sign, clock, target, binary32 word or classification check. No solver calls. Allow 900 seconds per stage.",
+    "source_scope": "readback",
+    "seed": 1062259,
+    "frequency": 120,
+    "steps": 1440,
+    "arms": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "bodies": [
+      2,
+      4
+    ],
+    "signs": [
+      0,
+      1
+    ],
+    "trial": {
+      "path": "sdk/discovery/creature_rapier_warning_v1.json",
+      "sha256": "63ea77e50f069540895f7a4a1f80ead4118f99270f3775329878a6c3fa5c58ed",
+      "byte_length": 493763
+    },
+    "parents": [
+      [
+        "sdk2-rapier-warning-route-v1",
+        "36a3765fcc7bb0289085baa873bc4218e2674eed4dc17f92544f0406d574550a"
+      ],
+      [
+        "sdk2-rapier-warning-route-v1-verification-3a57d3b897204f09a0a24a2cf3a7fb69",
+        "0587559a4863ee1200c53b88273bcd31ec6c26a1209997a352cf29505b9278ce"
+      ],
+      [
+        "sdk2-rapier-warning-v1",
+        "fe8ada71df01591db087fca937850ef03468f138856494aba5124787decd930f"
+      ],
+      [
+        "sdk2-rapier-warning-v1-verification-db56f380bf1d4b588ca885cda1d1bb7e",
+        "be82e30a8eaac446189c3cf38a4e6e6b3b951f816913820022b49317badff6ba"
+      ],
+      [
+        "sdk2-creature-rapier-mask-v1-declaration-verification-486edb2b0e484786b2ce811cf1bc63b4",
+        "223eb98829f65a12891439034de7b563210de694d36b805ab7a2626ce386c234"
+      ],
+      [
+        "sdk2-creature-rapier-mask-controls-v1-verification-8f686c1311de4b00874b40b87262385d",
+        "a07e80269e6c7c2ba7cba550f6f2737a0cdbbd5432c0330375d76326cf2f906b"
+      ],
+      [
+        "sdk2-creature-rapier-mask-read-v1-verification-ecc18d8d02cd424a889eeeea3e56f362",
+        "a3cdf64ee1d4864c00f7a25a951e3d0fd33174f05734f43d9ed427ce70044024"
+      ],
+      [
+        "sdk2-creature-rapier-mask-verify-v1-verification-a58fe6a7b4e247dd928167fecda17cdc",
+        "943bc04fac3a1c4bac4cb44c35166ebe42ef8b9189919b5329a5170d262d92d3"
+      ],
+      [
+        "sdk2-creature-rapier-braking-v1-declaration-verification-cbfde830897a4310b9896777eb94ac0a",
+        "b85b2ed9792694fb16718f116aea36301b58b8862df9fe07981b1df006fcbccc"
+      ],
+      [
+        "sdk2-creature-rapier-braking-controls-v1-verification-a0e37f46aa83405f85f89d3a934f0d25",
+        "a211e87ff8a3a10f0c3378d58c72f947473c14f430a3abbdc7e17f80489672ea"
+      ],
+      [
+        "sdk2-creature-rapier-braking-read-v1-verification-2e7a8141dfba4018b80d106d9c6024f9",
+        "df99f8bf6894809e3ef4431bce1e29992ca50cf2afa29c6bb1d4c75128d65a11"
+      ],
+      [
+        "sdk2-creature-rapier-braking-verify-v1-verification-07940bcfc2de42918c180fe8e78001dd",
+        "1cb4572dbd52314b8967b5e4d870780a31ed5200ee55f77192318512aaf6b0f3"
+      ]
+    ],
+    "alternatives": [
+      "Trigger a bounded brake earlier within the uninterrupted outward approach.",
+      "Change the preceding motion or its timing before that approach begins. This can change several channels together."
+    ],
+    "limits": "Exposed development only. A last open request indicates a possible input difference, never an achieved torque, sufficient impulse, avoidance, causal attribution, useful locomotion, transfer, qualification or release.",
+    "historical": "6685e8d2581c7d2fba08d1ec7bf95ea48c92fe75",
+    "saturated": [
+      "rapier_parry_4_1_2_0",
+      "rapier_parry_4_1_2_1"
+    ],
+    "pinned": {
+      "mask": "sdk/discovery/creature_rapier_mask_result_v1.json",
+      "warning": "sdk/discovery/creature_rapier_warning_result_v1.json",
+      "brake": "sdk/discovery/creature_rapier_braking_result_v1.json"
+    },
+    "stop": "Stop after the first failed provenance, sign, clock, denominator, target, binary32 word, role, fixture or reconstruction check. Preserve the failed read and withhold dependent claims. Do not shorten the panel on a measured miss.",
+    "unit": "Pair the last open command, full inward onset, outward onset and first crossing within the same recorded start, joint and direction. Keep all start and joint-side denominators.",
+    "schema_version": "locolemotion_creature_rapier_approach_v1",
+    "component": "2d8bd694fa63dac8cf16f7889e8c8bd0782c09eafc16ca1bff968c7a2de8528e",
+    "source": "973517a8c5ab6553bdbdc59497d8ce50df251c72",
+    "world_build_count": 0,
+    "solver_steps": 0,
+    "physical_acceptance_authority": false,
+    "training_data_authority": false,
+    "model_trained": false,
+    "challenge_execution_authority": false,
+    "automatic_adoption": false,
+    "release_authority": false,
+    "equivalence_authority": false,
+    "programs": {
+      "controls": "f7d50623e95f264cbd198f5ea9c83c13c14aea0aeac71b9e5093fd29b4966762",
+      "read": "8f06e93560652d47cf5610abf5ad510e19e7328d079fe4af72609c64c99c1e87",
+      "verify": "1fc04514e59922f19e9e900f1c014161731c4970d3bab7e918e2492b1bc4dd36"
+    },
+    "modules_bytes": [
+      {
+        "path": "sdk/discovery/creature_rapier_warning.py",
+        "sha256": "fcc4d62481bcffd80d9db2d2f80d40e0cea515948fbe988187af6d2cc56af32e",
+        "byte_length": 6460
+      },
+      {
+        "path": "sdk/discovery/check_creature_rapier_alarms.py",
+        "sha256": "69ba93fcf0c747f0b4c9d284ce6a1620bb0a3c12cb11b99f8ce0d2430f481c23",
+        "byte_length": 12985
+      }
+    ],
+    "sources": [
+      {
+        "path": "sdk/discovery/creature_comparison_component_v27.json",
+        "sha256": "9b79237b3eeb5a5e5c69a936e5b251b6ebf8c47add737466c33aa37c94e307a1",
+        "byte_length": 539208
+      },
+      {
+        "path": "sdk/discovery/creature_rapier_warning_v1.json",
+        "sha256": "63ea77e50f069540895f7a4a1f80ead4118f99270f3775329878a6c3fa5c58ed",
+        "byte_length": 493763
+      },
+      {
+        "path": "sdk/discovery/creature_rapier_warning_design_v1.json",
+        "sha256": "9786ad7e89ef6c4540b08d43f5cb879a45fc36854ee817251be2f83576c5493c",
+        "byte_length": 10012
+      },
+      {
+        "path": "sdk/discovery/creature_rapier_mask_result_v1.json",
+        "sha256": "3709d4b4f88a71a7b69993a917abd05b68dce34c162703b5e29bed082d1bbc73",
+        "byte_length": 25460
+      },
+      {
+        "path": "sdk/discovery/creature_rapier_warning_result_v1.json",
+        "sha256": "07db46e7e9ea541d8e392f767b732e6ac0248533e28d25c794711df80c45ca5f",
+        "byte_length": 35109
+      },
+      {
+        "path": "sdk/discovery/creature_rapier_braking_result_v1.json",
+        "sha256": "276355a2cf164e76823722d308c426c0b31115cfaf42160f4747cdc3e4963a81",
+        "byte_length": 14247
+      }
+    ]
+  },
+  "status": "one_terminal_approach_already_saturated",
+  "interpretation": "A distinct inward word was available on the final outward approach in six of seven first events. Only five allowed that edit at the alert. In the remaining blocked case, joint 4 on body 4, opening 2 and start 1 had its last distinct word at decision 148. It was already at full inward demand from 149 when outward motion restarted at 181 and it crossed at 220. This is an input opportunity check, with no intervened motion.",
+  "next_gate": "Stop extending the warning horizon as a sole means of prevention. Investigate the preceding drive or preparation. Preserve all seven events and the 25 histories without a crossing.",
+  "earlier_declarations": [],
+  "independent_reader": 3,
+  "retained": [
+    {
+      "archive_relative_path": "sdk2-creature-rapier-approach-v1-declaration-verification-b32b3e2fd13648c2a7c6f43c0af41417",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "460204b22ad861e488f53b46953b2836119d75beb671a6be2aafd318936dd1dd",
+        "byte_length": 2752
+      },
+      "input_count": 12,
+      "retained_files": 4,
+      "retained_bytes": 23609,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 0.46125589997973293,
+      "source_commit": "973517a8c5ab6553bdbdc59497d8ce50df251c72",
+      "invocation": {
+        "byte_length": 11825,
+        "path": "invocation.json",
+        "sha256": "b75117aabef0e3c2521432e50c5ed15256a6026184ec436a2c586583a69c5255"
+      },
+      "stdout": {
+        "byte_length": 9032,
+        "path": "stdout.log",
+        "sha256": "0841cc9993049ae2e57fcbdae42aefe86da35a5181d4d748911640bba31c18f6"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "archive_relative_path": "sdk2-creature-rapier-approach-controls-v1-verification-66e9d4cbbf3a42c9afb802b2e896b503",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "b2cb458e74aa3baec6772c922ebd28a8a4e15fc52f5cb071fb3cd747ca972166",
+        "byte_length": 2916
+      },
+      "input_count": 13,
+      "retained_files": 4,
+      "retained_bytes": 32789,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 0.9023295000079088,
+      "source_commit": "973517a8c5ab6553bdbdc59497d8ce50df251c72",
+      "invocation": {
+        "byte_length": 29440,
+        "path": "invocation.json",
+        "sha256": "e8c8fb4f8ca39eb4c0e2aae27bc1e631d914ee08468cf5bd00061cd5b8953840"
+      },
+      "stdout": {
+        "byte_length": 433,
+        "path": "stdout.log",
+        "sha256": "bcb4c49d7026fbccd95851f0e26ba2b13f3c243a9e34bbc731c6e10abfb9420b"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "archive_relative_path": "sdk2-creature-rapier-approach-read-v1-verification-8462630d6c494aa583298ba24040360c",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "3e46e3c9ad76a18cec2bc00a2e7741453cf97ba566a233c230d9da1a2cc539a0",
+        "byte_length": 3082
+      },
+      "input_count": 14,
+      "retained_files": 4,
+      "retained_bytes": 389849,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 48.690539700037334,
+      "source_commit": "973517a8c5ab6553bdbdc59497d8ce50df251c72",
+      "invocation": {
+        "byte_length": 19775,
+        "path": "invocation.json",
+        "sha256": "daed92be40de03ec4ca4b71672af02152f20ec8c3c165ed0fe81bf55e8160d13"
+      },
+      "stdout": {
+        "byte_length": 366992,
+        "path": "stdout.log",
+        "sha256": "d0abab5639791d73cd6a06aeb18bbaeeb5ba4dc0735c890e4d55237a7396f954"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "archive_relative_path": "sdk2-creature-rapier-approach-verify-v1-verification-a367746f8d6a44229a849e7a6f29d72c",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "2fd966feab45d38068d518f490bbe7ce494b72d22829bd94398286c21b2bff1f",
+        "byte_length": 3239
+      },
+      "input_count": 15,
+      "retained_files": 4,
+      "retained_bytes": 28590,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 176.44292300002417,
+      "source_commit": "973517a8c5ab6553bdbdc59497d8ce50df251c72",
+      "invocation": {
+        "byte_length": 21731,
+        "path": "invocation.json",
+        "sha256": "5db99df515ee5beb0c70d0b7d58d8afc7a8f260cbf5d04b6b53b5031133b1def"
+      },
+      "stdout": {
+        "byte_length": 3620,
+        "path": "stdout.log",
+        "sha256": "34f0484f04b6e1821437ec7c70ee26e0212367b0d4282b281c24d2803e2f9875"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "summary": {
+    "controls": {
+      "source_commit": "973517a8c5ab6553bdbdc59497d8ce50df251c72",
+      "world_build_count": 0,
+      "solver_steps": 0,
+      "training_data_authority": false,
+      "physical_acceptance_authority": false,
+      "release_authority": false,
+      "proposal": [
+        "sdk2-creature-rapier-approach-v1-declaration-verification-b32b3e2fd13648c2a7c6f43c0af41417",
+        "460204b22ad861e488f53b46953b2836119d75beb671a6be2aafd318936dd1dd"
+      ],
+      "valid": true,
+      "positive": 142,
+      "negative": 112
+    },
+    "result": {
+      "starts": 32,
+      "at_risk": 38047,
+      "quiet": 25,
+      "events": {
+        "rapier_parry_2_1_0_0/7/1": {
+          "tick": 228,
+          "lead": 0,
+          "outward_from": 91,
+          "full_from": null,
+          "alert_open": [
+            228
+          ],
+          "possible": true,
+          "latest": 228,
+          "witness": [
+            [
+              90,
+              -0.0260123610496521,
+              1050629811
+            ],
+            [
+              91,
+              0.23750829696655273,
+              1039418592
+            ],
+            [
+              227,
+              1.143163800239563,
+              1064752835
+            ],
+            [
+              228,
+              0.31845396757125854,
+              1077936128
+            ]
+          ]
+        },
+        "rapier_parry_2_1_1_0/7/1": {
+          "tick": 228,
+          "lead": 0,
+          "outward_from": 91,
+          "full_from": null,
+          "alert_open": [
+            228
+          ],
+          "possible": true,
+          "latest": 228,
+          "witness": [
+            [
+              90,
+              -0.0260123610496521,
+              1050629811
+            ],
+            [
+              91,
+              0.23750829696655273,
+              1039418592
+            ],
+            [
+              227,
+              1.143163800239563,
+              1064752835
+            ],
+            [
+              228,
+              0.31845396757125854,
+              1077936128
+            ]
+          ]
+        },
+        "rapier_parry_4_1_0_0/5/1": {
+          "tick": 406,
+          "lead": 0,
+          "outward_from": 351,
+          "full_from": null,
+          "alert_open": [
+            405,
+            406
+          ],
+          "possible": true,
+          "latest": 406,
+          "witness": [
+            [
+              350,
+              -0.016237277537584305,
+              1009579800
+            ],
+            [
+              351,
+              0.2437542974948883,
+              3190202397
+            ],
+            [
+              405,
+              2.616380214691162,
+              1077436806
+            ],
+            [
+              406,
+              0.05518948286771774,
+              1077436806
+            ]
+          ]
+        },
+        "rapier_parry_4_1_1_0/5/1": {
+          "tick": 406,
+          "lead": 0,
+          "outward_from": 351,
+          "full_from": null,
+          "alert_open": [
+            405,
+            406
+          ],
+          "possible": true,
+          "latest": 406,
+          "witness": [
+            [
+              350,
+              -0.016237277537584305,
+              1009579800
+            ],
+            [
+              351,
+              0.2437542974948883,
+              3190202397
+            ],
+            [
+              405,
+              2.616380214691162,
+              1077436806
+            ],
+            [
+              406,
+              0.05518948286771774,
+              1077436806
+            ]
+          ]
+        },
+        "rapier_parry_4_1_2_0/4/1": {
+          "tick": 148,
+          "lead": 7,
+          "outward_from": 25,
+          "full_from": 142,
+          "alert_open": [],
+          "possible": true,
+          "latest": 141,
+          "witness": [
+            [
+              24,
+              -0.005895377602428198,
+              1027674299
+            ],
+            [
+              25,
+              0.05144474655389786,
+              1036779692
+            ],
+            [
+              140,
+              1.093799352645874,
+              3226965226
+            ],
+            [
+              141,
+              1.1170393228530884,
+              3227389154
+            ],
+            [
+              142,
+              1.1456776857376099,
+              3227516928
+            ],
+            [
+              147,
+              1.2901796102523804,
+              3227516928
+            ],
+            [
+              148,
+              1.3264392614364624,
+              3227516928
+            ]
+          ]
+        },
+        "rapier_parry_4_1_2_1/4/1": {
+          "tick": 220,
+          "lead": 72,
+          "outward_from": 181,
+          "full_from": 149,
+          "alert_open": [],
+          "possible": false,
+          "latest": 148,
+          "witness": [
+            [
+              147,
+              0.8298155069351196,
+              3227043634
+            ],
+            [
+              148,
+              0.8414263129234314,
+              3227393382
+            ],
+            [
+              149,
+              0.8534325361251831,
+              3227516928
+            ],
+            [
+              180,
+              -0.03360005095601082,
+              3227516928
+            ],
+            [
+              181,
+              0.026555683463811874,
+              3227516928
+            ],
+            [
+              219,
+              0.5234926342964172,
+              3227516928
+            ],
+            [
+              220,
+              0.5361024141311646,
+              3227516928
+            ]
+          ]
+        },
+        "rapier_parry_4_1_3_0/5/1": {
+          "tick": 404,
+          "lead": 0,
+          "outward_from": 366,
+          "full_from": null,
+          "alert_open": [
+            404
+          ],
+          "possible": true,
+          "latest": 404,
+          "witness": [
+            [
+              365,
+              -0.15783312916755676,
+              1073381012
+            ],
+            [
+              366,
+              1.9376075267791748,
+              1064939856
+            ],
+            [
+              403,
+              2.72251296043396,
+              1077283442
+            ],
+            [
+              404,
+              2.8520402908325195,
+              1077199556
+            ]
+          ]
+        }
+      },
+      "first_events": 7,
+      "saturated": [
+        "rapier_parry_4_1_2_0",
+        "rapier_parry_4_1_2_1"
+      ],
+      "no_approach": [],
+      "no_change": [],
+      "blocked": [
+        "rapier_parry_4_1_2_1/4/1"
+      ],
+      "terminal_open": 6,
+      "aligned": 5,
+      "clean_episodes": 7090,
+      "clean_free": 7090,
+      "clean_alarms": 0,
+      "earlier_anticipation": false,
+      "next_gate": "preceding_motion",
+      "avoided": null
+    },
+    "agreement": true
+  },
+  "auxiliary": []
+}

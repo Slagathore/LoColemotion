@@ -11356,6 +11356,386 @@
       ],
       "external_artifact_ids": [],
       "dependency_closure_complete": false
+    },
+    {
+      "id": "creature-folded-roll-arc-result-v1",
+      "title": "Static roll coverage with fixed and changing poses",
+      "pillar": "locomotion",
+      "classification": "development_discovery",
+      "scope": "The fixed-pose frontier reached roll 37 or 39 degrees when pitch could change. With pitch held constant, none of the eight cases cleared even the first step. Allowing separate poses for successive steps connected the graph on all eight signed cases in both pools. Coordinated folding added no fixed-pose cover to the original pool. These endpoint tests say nothing about continuity or force between sampled directions. Measure the minimum constant time for switching between the eligible pose samples, including both the fixed-pose and free-switch controls.",
+      "record": {
+        "path": "sdk/discovery/creature_folded_roll_arc_result_v1.json",
+        "pointer": null
+      },
+      "related_documents": [
+        "docs/SDK_PRODUCT_AND_ADAPTATION_ROADMAP.md",
+        "sdk/discovery/creature_comparison_component_v29.json"
+      ],
+      "source_commits": [
+        "973517a8c5ab6553bdbdc59497d8ce50df251c72"
+      ],
+      "external_artifact_ids": [],
+      "dependency_closure_complete": false
+    },
+    {
+      "id": "creature-roll-handoff-cost-result-v1",
+      "title": "Minimum time for switching support poses during roll",
+      "pillar": "locomotion",
+      "classification": "development_discovery",
+      "scope": "A handoff in every signed graph needed at least 282857143 ns for parallel ideal motion under the target caps. The reference allowed 69813170 ns per degree. A uniform roll at that pace would exhaust the budget on all eight cases. The limiting ideal rate of about 0.0617 rad/s describes this discrete model only. Inertia, external loads, slew and contact changes can all alter actual motion. Quantify how much negative work larger target magnitudes could remove on the recorded rocking histories. Keep fixed-path accounting separate from any future live motion.",
+      "record": {
+        "path": "sdk/discovery/creature_roll_handoff_cost_result_v1.json",
+        "pointer": null
+      },
+      "related_documents": [
+        "docs/SDK_PRODUCT_AND_ADAPTATION_ROADMAP.md",
+        "sdk/discovery/creature_comparison_component_v29.json"
+      ],
+      "source_commits": [
+        "973517a8c5ab6553bdbdc59497d8ce50df251c72"
+      ],
+      "external_artifact_ids": [],
+      "dependency_closure_complete": false
+    },
+    {
+      "id": "creature-rocking-brake-range-result-v3",
+      "title": "Bounds on braking work along recorded rocking histories",
+      "pillar": "locomotion",
+      "classification": "development_discovery",
+      "scope": "Neither same-sign saturation throughout a command nor the favorable endpoint per joint and solve covered the 40-degree energy gap. The optimistic calculation still left 2.705 to 3.686 J uncovered across eight counter cases. It was also short on every one of the 24 other paths. The calculation holds each measured trajectory fixed and cannot assign the result of a changed command. Stop tuning braking magnitude alone on these paths. Compare a change in contact loading or impulse direction under the same actuation and energy accounting. Keep acquiring the initial pose separate.",
+      "record": {
+        "path": "sdk/discovery/creature_rocking_brake_range_result_v3.json",
+        "pointer": null
+      },
+      "related_documents": [
+        "docs/SDK_PRODUCT_AND_ADAPTATION_ROADMAP.md",
+        "sdk/discovery/creature_comparison_component_v29.json"
+      ],
+      "source_commits": [
+        "973517a8c5ab6553bdbdc59497d8ce50df251c72"
+      ],
+      "external_artifact_ids": [],
+      "dependency_closure_complete": false
+    },
+    {
+      "id": "creature-rapier-approach-result-v1",
+      "title": "Last available inward targets before seven joint crossings",
+      "pillar": "locomotion",
+      "classification": "development_discovery",
+      "scope": "A distinct inward word was available on the final outward approach in six of seven first events. Only five allowed that edit at the alert. In the remaining blocked case, joint 4 on body 4, opening 2 and start 1 had its last distinct word at decision 148. It was already at full inward demand from 149 when outward motion restarted at 181 and it crossed at 220. This is an input opportunity check, with no intervened motion. Stop extending the warning horizon as a sole means of prevention. Investigate the preceding drive or preparation. Preserve all seven events and the 25 histories without a crossing.",
+      "record": {
+        "path": "sdk/discovery/creature_rapier_approach_result_v1.json",
+        "pointer": null
+      },
+      "related_documents": [
+        "docs/SDK_PRODUCT_AND_ADAPTATION_ROADMAP.md",
+        "sdk/discovery/creature_comparison_component_v29.json"
+      ],
+      "source_commits": [
+        "973517a8c5ab6553bdbdc59497d8ce50df251c72"
+      ],
+      "external_artifact_ids": [],
+      "dependency_closure_complete": false
+    },
+    {
+      "id": "creature-stride-clock-result-v1",
+      "title": "Elapsed costs of the one-owner receiving trial",
+      "pillar": "locomotion",
+      "classification": "development_discovery",
+      "scope": "Main owner plus replay took 4239.207 s. The largest measured disjoint share was 1971.278 s of motion outside policy response, or 46.5 percent. Per decision this averaged 19.77 to 23.04 ms across the four builds. Response itself accounted for 778.959 s or 18.4 percent and replay for 451.441 s. Halving the first category would remove 23.25 percent only if other costs stayed fixed. Compare transport and validation at full packet fidelity and preserve the cancellation boundary. Check controller costs separately before changing code. Count a saving only on a measured comparison.",
+      "record": {
+        "path": "sdk/discovery/creature_stride_clock_result_v1.json",
+        "pointer": null
+      },
+      "related_documents": [
+        "docs/SDK_PRODUCT_AND_ADAPTATION_ROADMAP.md",
+        "sdk/discovery/creature_comparison_component_v29.json"
+      ],
+      "source_commits": [
+        "973517a8c5ab6553bdbdc59497d8ce50df251c72"
+      ],
+      "external_artifact_ids": [],
+      "dependency_closure_complete": false
+    },
+    {
+      "id": "creature-stride-motion-result-v2",
+      "title": "Torso and foot motion on the receiving histories",
+      "pillar": "locomotion",
+      "classification": "development_discovery",
+      "scope": "Across all 16 candidate versus reference comparisons on CPU MuJoCo the torso term relative to persistent foot markers dominated every two-second block. Rapier finished behind in all 16 comparisons. On each Jolt image marker movement dominated 12 full differences and relative movement four. Only 32 of the 64 comparisons across the four builds reached the entire interval before a veto. No shared explanation meets the rule. A marker is a body point and its motion does not establish material slip or propulsion. Keep the vetoes. Compare a sustained lean cue with the same cue restricted to observed absence of distal contact at the lower side. Keep the unchanged references and separate builds.",
+      "record": {
+        "path": "sdk/discovery/creature_stride_motion_result_v2.json",
+        "pointer": null
+      },
+      "related_documents": [
+        "docs/SDK_PRODUCT_AND_ADAPTATION_ROADMAP.md",
+        "sdk/discovery/creature_comparison_component_v29.json"
+      ],
+      "source_commits": [
+        "973517a8c5ab6553bdbdc59497d8ce50df251c72"
+      ],
+      "external_artifact_ids": [],
+      "dependency_closure_complete": false
+    },
+    {
+      "id": "creature-stride-lean-result-v1",
+      "title": "Timing of sustained lean and distal contact on three builds",
+      "pillar": "locomotion",
+      "classification": "development_discovery",
+      "scope": "The sustained 0.20 rad cue preceded the first tilt veto by 20 to 29 decisions on all eight Rapier candidate starts and stayed quiet on all eight references. The rear was lower with front left and rear right contact at every alert. Requiring no lower-side contact missed all eight. Each Jolt build gave four timely lean alerts, two correct sides, and two false indications through the earlier veto. The contact restriction missed those four losses as well. These are retrospective prefix counts, not intervention results. Test a changed response on fresh Rapier starts with both original programs and an unchanged pre-alert policy. Keep the earlier Jolt loss, reference angle veto and unknown stock effort separate.",
+      "record": {
+        "path": "sdk/discovery/creature_stride_lean_result_v1.json",
+        "pointer": null
+      },
+      "related_documents": [
+        "docs/SDK_PRODUCT_AND_ADAPTATION_ROADMAP.md",
+        "sdk/discovery/creature_comparison_component_v29.json"
+      ],
+      "source_commits": [
+        "973517a8c5ab6553bdbdc59497d8ce50df251c72"
+      ],
+      "external_artifact_ids": [],
+      "dependency_closure_complete": false
+    },
+    {
+      "id": "creature-stride-cadence-result-v1",
+      "title": "Earlier and shorter periods across the exposed sweep",
+      "pillar": "locomotion",
+      "classification": "development_discovery",
+      "scope": "At a period of 240 decisions, one primary comparison lost admission to insufficient travel and one to tilt. On the other two starts the tracking error increased by 0.00744 and 0.00795 m/s. The complete 612 neighbor pairs on the exposed sweep grid are descriptive only. There is no priority for program 169 on this comparison. Retain program 187 as the repeated reference. Distinguish an event-triggered change after the onset of lean from changing cadence from the start.",
+      "record": {
+        "path": "sdk/discovery/creature_stride_cadence_result_v1.json",
+        "pointer": null
+      },
+      "related_documents": [
+        "docs/SDK_PRODUCT_AND_ADAPTATION_ROADMAP.md",
+        "sdk/discovery/creature_comparison_component_v29.json"
+      ],
+      "source_commits": [
+        "973517a8c5ab6553bdbdc59497d8ce50df251c72"
+      ],
+      "external_artifact_ids": [],
+      "dependency_closure_complete": false
+    },
+    {
+      "id": "creature-receiver-entry-result-v1",
+      "title": "Cancellation and unacknowledged markers at receiver admission",
+      "pillar": "locomotion",
+      "classification": "development_discovery",
+      "scope": "The same 24 schedules on the restricted entry preserved the acknowledged cancellations. The direct method was unavailable at both probes. Every prior mode was reproduced on the 48 matched controls. No extra or duplicate attempts passed through the restricted entry. On each body one unacknowledged marker written after admission still preceded a visit to the stand-in. The initial wrapper exceeded transport capacity before any claim or worker, with unchanged program hashes in the dispatched trial. Test an exclusive final handoff against the cooperative entry with the same immediate and late cancellation schedules. Preserve the uncooperative bypass as an independent veto. Leave solver integration and automatic resumption closed.",
+      "record": {
+        "path": "sdk/discovery/creature_receiver_entry_result_v1.json",
+        "pointer": null
+      },
+      "related_documents": [
+        "docs/SDK_PRODUCT_AND_ADAPTATION_ROADMAP.md",
+        "sdk/discovery/creature_comparison_component_v29.json"
+      ],
+      "source_commits": [
+        "973517a8c5ab6553bdbdc59497d8ce50df251c72"
+      ],
+      "external_artifact_ids": [],
+      "dependency_closure_complete": false
+    },
+    {
+      "id": "creature-stride-replay-width-result-v1",
+      "title": "Wall and CPU cost of partitioned replay on the full archive rehearsal",
+      "pillar": "locomotion",
+      "classification": "development_discovery",
+      "scope": "Two sequential groups of four isolated workers reproduced the serial records across 26,384 commands, 11,520 additional replays, 384 probes and all 304 refusals. The measured times were 24.938 and 240.632 s versus earlier serial 58.235 and 577.959 s. The same workloads cleared both timing criteria. Total worker CPU time was 818.75 s. The comparison uses historical serial measurements with uncontrolled cache state. Use that partition for the same offline workload under containment with exact reassembly and all controls. Measure new workloads under their own source and clock. Keep native work serial.",
+      "record": {
+        "path": "sdk/discovery/creature_stride_replay_width_result_v1.json",
+        "pointer": null
+      },
+      "related_documents": [
+        "docs/SDK_PRODUCT_AND_ADAPTATION_ROADMAP.md",
+        "sdk/discovery/creature_comparison_component_v29.json"
+      ],
+      "source_commits": [
+        "973517a8c5ab6553bdbdc59497d8ce50df251c72"
+      ],
+      "external_artifact_ids": [],
+      "dependency_closure_complete": false
+    },
+    {
+      "id": "creature-stride-response-cost-result-v1",
+      "title": "Composition cost within full controller replay",
+      "pillar": "locomotion",
+      "classification": "development_discovery",
+      "scope": "The four isolated passes reproduced all 6,688 controller responses. The timed passes agreed with their plain response neighbors within the registered tolerance. Composition accounted for 33.98 and 33.86 percent of the measured response. Input read time went from 14.331 s in the first pass to under 0.375 s in each later pass. The uncontrolled change in storage state and offline nature of the trial prevent a native speed claim. Isolate composition and its input and output conversion at the same clock under exact replay. Check transport separately before any change to the native owner.",
+      "record": {
+        "path": "sdk/discovery/creature_stride_response_cost_result_v1.json",
+        "pointer": null
+      },
+      "related_documents": [
+        "docs/SDK_PRODUCT_AND_ADAPTATION_ROADMAP.md",
+        "sdk/discovery/creature_comparison_component_v29.json"
+      ],
+      "source_commits": [
+        "973517a8c5ab6553bdbdc59497d8ce50df251c72"
+      ],
+      "external_artifact_ids": [],
+      "dependency_closure_complete": false
+    },
+    {
+      "id": "creature-stride-transfer-result-v1",
+      "title": "Full-horizon transfer of the only sustained Warp lead",
+      "pillar": "locomotion",
+      "classification": "development_discovery",
+      "scope": "On CPU MuJoCo all four signed cases retained the distance gain at both endpoints. All four Rapier cases gained at 520 decisions and lost eligibility to tilt on decisions 1163 to 1175. The two Jolt builds both tilted on body 2 start 0 before 300 decisions. On body 4 start 0 an angle violation by the reference prevented a full comparison. Instrumented Jolt retained two gains. Stock Jolt left three cases unknown. All eight Rapier candidate starts show why a short lead cannot establish sustained transfer. The build differences and all reference failures remain part of the result. Isolate the loss of support before the Rapier tilt. Keep the early Jolt tilt, reference angle violation and missing stock effort separate. Check the distance decomposition only on its declared windows and keep the late misses.",
+      "record": {
+        "path": "sdk/discovery/creature_stride_transfer_result_v1.json",
+        "pointer": null
+      },
+      "related_documents": [
+        "docs/SDK_PRODUCT_AND_ADAPTATION_ROADMAP.md",
+        "sdk/discovery/creature_comparison_component_v29.json"
+      ],
+      "source_commits": [
+        "973517a8c5ab6553bdbdc59497d8ce50df251c72"
+      ],
+      "external_artifact_ids": [],
+      "dependency_closure_complete": false
+    },
+    {
+      "id": "creature-stride-reversion-result-v1",
+      "title": "Immediate command effect of restoring opening 7 on recorded alerts",
+      "pillar": "locomotion",
+      "classification": "development_discovery",
+      "scope": "Both reconstructions changed the same five delivered target words at each of the eight first lean alerts. The affected slots were 0, 2, 4, 5 and 6. The first tilt veto followed 20 to 29 decisions later on the original motion. Fresh replay covered 9,164 commands from reset and 524 commands from the saved pre-1080 state. This shows a command difference on a fixed input. There was no intervened motion. Run a new matched Rapier comparison of the return against unchanged 187 and opening 7. Keep the original observations through the decision that triggers the change and require the measured native application.",
+      "record": {
+        "path": "sdk/discovery/creature_stride_reversion_result_v1.json",
+        "pointer": null
+      },
+      "related_documents": [
+        "docs/SDK_PRODUCT_AND_ADAPTATION_ROADMAP.md",
+        "sdk/discovery/creature_comparison_component_v29.json"
+      ],
+      "source_commits": [
+        "973517a8c5ab6553bdbdc59497d8ce50df251c72"
+      ],
+      "external_artifact_ids": [],
+      "dependency_closure_complete": false
+    },
+    {
+      "id": "creature-lean-return-design-v1",
+      "title": "Superseded Rapier return budget",
+      "pillar": "locomotion",
+      "classification": "development_discovery",
+      "scope": "The draft used two native steps per command from a mixed engine average. Both receiving roles show one for Rapier. Preserve all prior checks and exclude this design from execution.",
+      "record": {
+        "path": "sdk/discovery/creature_lean_return_design_v1.json",
+        "pointer": null
+      },
+      "related_documents": [
+        "docs/SDK_PRODUCT_AND_ADAPTATION_ROADMAP.md",
+        "sdk/discovery/creature_comparison_component_v29.json"
+      ],
+      "source_commits": [
+        "973517a8c5ab6553bdbdc59497d8ce50df251c72"
+      ],
+      "external_artifact_ids": [],
+      "dependency_closure_complete": false
+    },
+    {
+      "id": "creature-lean-return-v1",
+      "title": "Unlaunched return plan with rejected cost",
+      "pillar": "locomotion",
+      "classification": "development_discovery",
+      "scope": "The first packet schedule had the right command count and double the Rapier solver budget. Both draft identities are superseded. No pilot or main start used this plan.",
+      "record": {
+        "path": "sdk/discovery/creature_lean_return_v1.json",
+        "pointer": null
+      },
+      "related_documents": [
+        "docs/SDK_PRODUCT_AND_ADAPTATION_ROADMAP.md",
+        "sdk/discovery/creature_comparison_component_v29.json"
+      ],
+      "source_commits": [
+        "973517a8c5ab6553bdbdc59497d8ce50df251c72"
+      ],
+      "external_artifact_ids": [],
+      "dependency_closure_complete": false
+    },
+    {
+      "id": "creature-lean-return-design-v2",
+      "title": "One-way return at the first sustained Rapier lean warning",
+      "pillar": "locomotion",
+      "classification": "development_discovery",
+      "scope": "Test whether a change in gait at the pre-command warning preserves both distance advantages and prevents the original tilt. Keep the 6 and 24 fresh starts distinct. One Rapier step per command gives a budget of 41,760 steps.",
+      "record": {
+        "path": "sdk/discovery/creature_lean_return_design_v2.json",
+        "pointer": null
+      },
+      "related_documents": [
+        "docs/SDK_PRODUCT_AND_ADAPTATION_ROADMAP.md",
+        "sdk/discovery/creature_comparison_component_v29.json"
+      ],
+      "source_commits": [
+        "973517a8c5ab6553bdbdc59497d8ce50df251c72"
+      ],
+      "external_artifact_ids": [],
+      "dependency_closure_complete": false
+    },
+    {
+      "id": "creature-lean-return-v2",
+      "title": "Bound Rapier response trial and two independent readers",
+      "pillar": "locomotion",
+      "classification": "development_discovery",
+      "scope": "Require six activated pilot starts, serial and partitioned agreement, signed actuation and exact prefix checks. Compare three fresh arms twice on each of four signed conditions on one unchanged source.",
+      "record": {
+        "path": "sdk/discovery/creature_lean_return_v2.json",
+        "pointer": null
+      },
+      "related_documents": [
+        "docs/SDK_PRODUCT_AND_ADAPTATION_ROADMAP.md",
+        "sdk/discovery/creature_comparison_component_v29.json"
+      ],
+      "source_commits": [
+        "973517a8c5ab6553bdbdc59497d8ce50df251c72"
+      ],
+      "external_artifact_ids": [],
+      "dependency_closure_complete": false
+    },
+    {
+      "id": "creature-native-comparison-component-v29",
+      "title": "Receiving results, recovery limits and a prospective return trial",
+      "pillar": "locomotion",
+      "classification": "development_discovery",
+      "scope": "Close thirteen comparisons, preserve each refusal, and restrict the return trial to exposed Rapier cases. No shared gain was established. Keep the challenge sealed.",
+      "record": {
+        "path": "sdk/discovery/creature_comparison_component_v29.json",
+        "pointer": null
+      },
+      "related_documents": [
+        "docs/SDK_PRODUCT_AND_ADAPTATION_ROADMAP.md",
+        "docs/ENGINE_NEUTRAL_LOCOMOTION_SDK_BOOTSTRAP.md",
+        "docs/SDK_PORTABLE_BALANCED_WAVE_SUCCESSOR_BOOTSTRAP.md",
+        "docs/research/LOCOMOTION_RESEARCH_SOURCES.md",
+        "sdk/release/quadruped_support_matrix.json",
+        "sdk/discovery/creature_folded_roll_arc_result_v1.json",
+        "sdk/discovery/creature_roll_handoff_cost_result_v1.json",
+        "sdk/discovery/creature_rocking_brake_range_result_v3.json",
+        "sdk/discovery/creature_rapier_approach_result_v1.json",
+        "sdk/discovery/creature_stride_clock_result_v1.json",
+        "sdk/discovery/creature_stride_motion_result_v2.json",
+        "sdk/discovery/creature_stride_lean_result_v1.json",
+        "sdk/discovery/creature_stride_cadence_result_v1.json",
+        "sdk/discovery/creature_receiver_entry_result_v1.json",
+        "sdk/discovery/creature_stride_replay_width_result_v1.json",
+        "sdk/discovery/creature_stride_response_cost_result_v1.json",
+        "sdk/discovery/creature_stride_transfer_result_v1.json",
+        "sdk/discovery/creature_stride_reversion_result_v1.json",
+        "sdk/discovery/creature_lean_return_design_v1.json",
+        "sdk/discovery/creature_lean_return_v1.json",
+        "sdk/discovery/creature_lean_return_design_v2.json",
+        "sdk/discovery/creature_lean_return_v2.json"
+      ],
+      "source_commits": [
+        "973517a8c5ab6553bdbdc59497d8ce50df251c72"
+      ],
+      "external_artifact_ids": [],
+      "dependency_closure_complete": false
     }
   ],
   "local_files": [
@@ -11493,8 +11873,8 @@
     },
     {
       "path": "sdk/release/quadruped_support_matrix.json",
-      "sha256": "646ccb8ff787f4b528bc992d14e2771e136df43c499054b9096df18aada7cfa9",
-      "byte_length": 3778193
+      "sha256": "df62383a5a4a757b5c927cdc0873b028243d5c69b438ab9a265682ce4296b57b",
+      "byte_length": 3785106
     },
     {
       "path": "sdk/discovery/creature_righting_component_v1.json",
@@ -12288,18 +12668,18 @@
     },
     {
       "path": "docs/SDK_PRODUCT_AND_ADAPTATION_ROADMAP.md",
-      "sha256": "992a84aecb256d88325d7d88818f1535c9397544d7ff721754bcdf5f032211fa",
-      "byte_length": 145856
+      "sha256": "a0294570186b3a0e0b385b67afa93b60bcaa9dfcb4b03562e50481ac0e9eacf3",
+      "byte_length": 151085
     },
     {
       "path": "docs/ENGINE_NEUTRAL_LOCOMOTION_SDK_BOOTSTRAP.md",
-      "sha256": "e71975e6420aa5f6a3a67d804e069083bb3a8ee81a85d1ac0ab29189726d07b0",
-      "byte_length": 51258
+      "sha256": "bbf1fb9a4149604f4b7c8f6bfb86512e1a109dbed6e4df42e07ccf8e5887ee1f",
+      "byte_length": 51227
     },
     {
       "path": "docs/SDK_PORTABLE_BALANCED_WAVE_SUCCESSOR_BOOTSTRAP.md",
-      "sha256": "2d8bd2362b2d46de80fc698f92dbfb2dabd5463603a7f58af0e4eb2eb2bdd5a9",
-      "byte_length": 73331
+      "sha256": "30152cc4b32701c043ddf3d91a71a0e28d6c7b5957156eeed6955a75ac0a60e5",
+      "byte_length": 73973
     },
     {
       "path": "sdk/explorer/studio/startup_native_validation_result_v1.json",
@@ -12668,8 +13048,8 @@
     },
     {
       "path": "docs/research/LOCOMOTION_RESEARCH_SOURCES.md",
-      "sha256": "b64dca5b880263b774da023e36e5a9cb31c24b146cb47c01fe2ebc24c167640c",
-      "byte_length": 309943
+      "sha256": "8d7e80d34f192cb734cb61dad89bb79996ae31291cfbec053f3f5d2519008fb3",
+      "byte_length": 313123
     },
     {
       "path": "sdk/discovery/creature_challenge.py",
@@ -13703,8 +14083,8 @@
     },
     {
       "path": "sdk/discovery/creature_command_observation.py",
-      "sha256": "ecf6efc979b422bc16ef7c4494ef74304ea50db86c97a1cfbc7300a0450c3686",
-      "byte_length": 19520
+      "sha256": "3ed2e42e236aefc04fb40ad3933f6b917ad6e1d5a33ec63b5177a3db86c0f63f",
+      "byte_length": 19692
     },
     {
       "path": "sdk/discovery/creature_command_route.gd",
@@ -13813,8 +14193,8 @@
     },
     {
       "path": "sdk/discovery/check_creature_feedback.py",
-      "sha256": "8fe7db6d4edf9a3896848f84182ffc7d023ef4c795120c0571861c72a863b156",
-      "byte_length": 32759
+      "sha256": "33481fd87778ff47c3a993945332f33b125457613e1df523aa75abc1123ecd5e",
+      "byte_length": 33871
     },
     {
       "path": "sdk/discovery/check_creature_point_history.py",
@@ -13853,8 +14233,8 @@
     },
     {
       "path": "sdk/discovery/creature_feedback_contract.py",
-      "sha256": "8837d300ae75313228482e894492b3e74880d13d7797c6f53b0697689912df8b",
-      "byte_length": 17778
+      "sha256": "5bc91b9ea3dab04bae2e7166eedf2337e853d531b2bf57ed05c257e1eeade75e",
+      "byte_length": 18205
     },
     {
       "path": "sdk/discovery/creature_feedback_cpu.py",
@@ -13868,18 +14248,18 @@
     },
     {
       "path": "sdk/discovery/creature_feedback_observation.py",
-      "sha256": "70de934e29d567f834467995617d9886b796bbec5e55bea428521e90965fecb4",
-      "byte_length": 17830
+      "sha256": "99a00171b04f3726e3e14a4e8d493ab61f13b1e8884ca2a84163a794ff3dd75f",
+      "byte_length": 18373
     },
     {
       "path": "sdk/discovery/creature_feedback_replay.py",
-      "sha256": "a557b518bc1cb485a11e0bc38d92d003cb4ebdea4e3f9e1ebe47c266f3633a7d",
-      "byte_length": 42473
+      "sha256": "8f9cb51c9e9ecfd1c293ea4877f2dd67cbca55ee76833b6b5a6efcf6bc87d23c",
+      "byte_length": 43304
     },
     {
       "path": "sdk/discovery/creature_feedback_session.py",
-      "sha256": "bc819daebf86061477c14fd3106c8c288a645f4a78079275c6e44992765bd3e2",
-      "byte_length": 20007
+      "sha256": "8abf2858ca68d460e60976d6ea7142c6e13af5988671b5df0fd5ccea8b640e5a",
+      "byte_length": 20193
     },
     {
       "path": "sdk/discovery/creature_feedback_v1.json",
@@ -13953,8 +14333,8 @@
     },
     {
       "path": "sdk/discovery/run_creature_feedback.py",
-      "sha256": "6551f15ef3baf497536f334e522a382a6d07ae621849f04d8b5279a12726a03a",
-      "byte_length": 20906
+      "sha256": "d696f683dd646df388d557fd9905068b7832f2b148b1804f42a423ede7bb9142",
+      "byte_length": 21390
     },
     {
       "path": "sdk/discovery/test_creature_control_points.py",
@@ -16303,8 +16683,8 @@
     },
     {
       "path": "sdk/adapters/rapier/src/development/creature_signed_feedback.rs",
-      "sha256": "ae7c0d0a167f5b72abab89e905bff5ebb6e0e498a380ff3a3189b37ec96f47e2",
-      "byte_length": 8975
+      "sha256": "eb82e00b21fb705d3bcf73e8dfe95f2a91fe0205e37c925933ae3ecf962058ba",
+      "byte_length": 11595
     },
     {
       "path": "sdk/discovery/check_creature_signed_agreement.py",
@@ -17120,13 +17500,13 @@
     },
     {
       "path": "sdk/discovery/check_creature_stride_transfer_inputs.py",
-      "sha256": "8bd22791d802c443ddacb1cd83c0d38b85f533a4aa94d4261f660d7a73de221d",
-      "byte_length": 10916
+      "sha256": "e9db38bc9d1c6b9d0dda3e0718c5aa173cc949e337fc486e6c0bffbc5fddccf6",
+      "byte_length": 11036
     },
     {
       "path": "sdk/discovery/check_creature_stride_transfer_replay.py",
-      "sha256": "502ca66db934e12f9d6a386b548e28c64bafdbd500445c6f34a6dd4d2232e3c9",
-      "byte_length": 16880
+      "sha256": "351d345c2e0914bd7a5ab13995a038f0c3530fbb657e335b54f4655e0a03da0c",
+      "byte_length": 17057
     },
     {
       "path": "sdk/discovery/creature_comparison_component_v28.json",
@@ -17170,8 +17550,8 @@
     },
     {
       "path": "sdk/discovery/creature_stride_transfer_contract.py",
-      "sha256": "6ea0b0d5065c1b4bed23b0a76680af295260aefe44ea39abe41405565ad373e6",
-      "byte_length": 13461
+      "sha256": "a170fedc6cd8513bf322d6ce3881c4bb157185ed6890f44fc4e304154acc837b",
+      "byte_length": 13506
     },
     {
       "path": "sdk/discovery/creature_stride_transfer_design_v1.json",
@@ -17185,13 +17565,13 @@
     },
     {
       "path": "sdk/discovery/creature_stride_transfer_jobs.py",
-      "sha256": "f95d5682de111ec24ba7e025036d12ea3deddf36e5dfd931decd3f406ac0b859",
-      "byte_length": 15818
+      "sha256": "aa9f549f640de7e595601d4662db3c15d0ed3a5a78c69ab65ae33c9c3e2df752",
+      "byte_length": 16686
     },
     {
       "path": "sdk/discovery/creature_stride_transfer_measurement.py",
-      "sha256": "f6fa9ea960a4f3c25d1bfc7982b0a1f77c2b9a1c26280a5d58b3a61f05feb44c",
-      "byte_length": 7583
+      "sha256": "53903da807eae91b0153642b1b03bf7fac0c6cd735995f6c4ca79f75e52fbd59",
+      "byte_length": 8195
     },
     {
       "path": "sdk/discovery/creature_stride_transfer_v1.json",
@@ -17207,6 +17587,146 @@
       "path": "sdk/discovery/test_creature_stride_transfer.py",
       "sha256": "bee782cd2f30a48e9a62984f465078fab04c7626c01ac44ce1bf707a216c5469",
       "byte_length": 27597
+    },
+    {
+      "path": "sdk/discovery/check_creature_lean_return.py",
+      "sha256": "a235dbbae84b1098b04d317bb0013d08edbd2a8071463bcb754208c1574b610a",
+      "byte_length": 375
+    },
+    {
+      "path": "sdk/discovery/check_creature_lean_return_inputs.py",
+      "sha256": "ed8058bfcec61726a33414c44143ab8b24cf1dd5a2508824f124dc966c4361f9",
+      "byte_length": 9520
+    },
+    {
+      "path": "sdk/discovery/check_creature_lean_return_replay.py",
+      "sha256": "21b9cbacb2b9702f91739e0426f1a4e714111535280c8ec0aef9f1d2d45a8d6d",
+      "byte_length": 10526
+    },
+    {
+      "path": "sdk/discovery/creature_comparison_component_v29.json",
+      "sha256": "9696984029baaf70c52e4cc0a01d6294aff693f82088ea81b16fd69f3be790b0",
+      "byte_length": 550508
+    },
+    {
+      "path": "sdk/discovery/creature_folded_roll_arc_result_v1.json",
+      "sha256": "2a874c245b9db428825266bbeca1c69302e13a38543f7acf8929073f39c6cfc0",
+      "byte_length": 49507
+    },
+    {
+      "path": "sdk/discovery/creature_lean_return_comparison.py",
+      "sha256": "4f5ddb27078b1ebd0386a2fb2300c8d89cde5e56f6700799aa3df4343bbd3019",
+      "byte_length": 7749
+    },
+    {
+      "path": "sdk/discovery/creature_lean_return_contract.py",
+      "sha256": "8fb72d48ef291eb77dcb67c0f7f5b06f6beee33c9b5567ee466d56ee5566613e",
+      "byte_length": 10775
+    },
+    {
+      "path": "sdk/discovery/creature_lean_return_design_v1.json",
+      "sha256": "bae98b66bc609e833b19f0b27e71d240c7399985c3b6b5db272466cb44975bd4",
+      "byte_length": 15796
+    },
+    {
+      "path": "sdk/discovery/creature_lean_return_design_v2.json",
+      "sha256": "a63021b00e61014cc8bbc367dff7356edc7bec50ee7c84d1cdfb7663dc272174",
+      "byte_length": 17019
+    },
+    {
+      "path": "sdk/discovery/creature_lean_return_inputs.py",
+      "sha256": "2e899022ce69475c2115a3fa11696e05c3ec5e49dc9f5e40f38d7452d30934c2",
+      "byte_length": 5900
+    },
+    {
+      "path": "sdk/discovery/creature_lean_return_jobs.py",
+      "sha256": "02b1bef6231d1c75aab027ae221406cec3673a2c0ad11fb4d9f7fb9a46c283b1",
+      "byte_length": 474
+    },
+    {
+      "path": "sdk/discovery/creature_lean_return_session.py",
+      "sha256": "39ef441f781ff4ce2e6c30cf76555277ee867f834261548273d54975f6d39bde",
+      "byte_length": 2837
+    },
+    {
+      "path": "sdk/discovery/creature_lean_return_v1.json",
+      "sha256": "003670ed4a559988975cc6d848385af66990706668a6b4a27fe054373c5d2b7f",
+      "byte_length": 508433
+    },
+    {
+      "path": "sdk/discovery/creature_lean_return_v2.json",
+      "sha256": "6838695a0c63ce0d4a558afc6d98f47c430144858b38cd7adfd4d737c0bcf1b4",
+      "byte_length": 510033
+    },
+    {
+      "path": "sdk/discovery/creature_rapier_approach_result_v1.json",
+      "sha256": "ec55fee8cd4377924f4904cf5abb802ea42b7a4f57db330996abdf85543d2506",
+      "byte_length": 23058
+    },
+    {
+      "path": "sdk/discovery/creature_receiver_entry_result_v1.json",
+      "sha256": "09b6b9930d7df2bfbd76b835894962ecddf2881b90e519d0ed914a59004be00d",
+      "byte_length": 28270
+    },
+    {
+      "path": "sdk/discovery/creature_rocking_brake_range_result_v3.json",
+      "sha256": "3b831f0feb807a22b9156a17e494d1bf11b3759c582bbd3d1cbbddb7e1bbafbc",
+      "byte_length": 67496
+    },
+    {
+      "path": "sdk/discovery/creature_roll_handoff_cost_result_v1.json",
+      "sha256": "79e9ce2234bd7a6b6f1152f3112cc8cd47c064fe2b07c615acfe7dae92cc3f32",
+      "byte_length": 39766
+    },
+    {
+      "path": "sdk/discovery/creature_stride_cadence_result_v1.json",
+      "sha256": "ee140cde1874ccb3d59ef26a2f39a215836271a69b3301728b37e4770096ea83",
+      "byte_length": 48291
+    },
+    {
+      "path": "sdk/discovery/creature_stride_clock_result_v1.json",
+      "sha256": "16b213c9f0624b124e03ec2012b6ba268fb8dc7b755ec9904540771a75f878c0",
+      "byte_length": 21875
+    },
+    {
+      "path": "sdk/discovery/creature_stride_lean_result_v1.json",
+      "sha256": "8464b02813153756f3af69467fdcd8d92efd9fa41c5d0674f4e1eb61c16eb3d4",
+      "byte_length": 52278
+    },
+    {
+      "path": "sdk/discovery/creature_stride_motion_result_v2.json",
+      "sha256": "ee0408d80804d376005c3d790676af9b9dde8c87126f0572f21c30496243a65b",
+      "byte_length": 32386
+    },
+    {
+      "path": "sdk/discovery/creature_stride_replay_width_result_v1.json",
+      "sha256": "3e15f704391f6d93a4d9e5cb501f38f8c4d26b0b930f70c891ae433ee34db427",
+      "byte_length": 15317
+    },
+    {
+      "path": "sdk/discovery/creature_stride_response_cost_result_v1.json",
+      "sha256": "1e676a2c390ed5eaab6f5eb2f3d23977b1ea31c12eb4873848fc43be429710d0",
+      "byte_length": 20397
+    },
+    {
+      "path": "sdk/discovery/creature_stride_reversion_result_v1.json",
+      "sha256": "16225c70455d6b56d9dd8e6fd78b909b9a790b658ef19c4abb37fa7069a3da47",
+      "byte_length": 26243
+    },
+    {
+      "path": "sdk/discovery/creature_stride_transfer_result_v1.json",
+      "sha256": "29d6678128fa7c95def226f74bfe8d6808912b04750a29f95b83d32e344f6de8",
+      "byte_length": 170525
+    },
+    {
+      "path": "sdk/discovery/run_creature_lean_return.py",
+      "sha256": "bbcafad5884ff298974ff828b06485060e2593a05108eb4402ea1b5d866c6018",
+      "byte_length": 555
+    },
+    {
+      "path": "sdk/discovery/test_creature_lean_return.py",
+      "sha256": "1560ba84575f0438cd5825c22a0510f19188f54272c6a0708ba40ae5c5fff6f4",
+      "byte_length": 24079
     }
   ],
   "external_artifacts": [

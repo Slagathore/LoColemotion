@@ -33,19 +33,25 @@ def _words(host, values):
 
 def activation(packet, controls, core):
     """Match the observed program and measure a switch on identical pre-command inputs."""
+    require(packet["decisions"] in (209, 1440), "Stride history length")
+    code = packet["continuation"]["program"]
+    return measure(packet, controls, core, policy(packet), 187 if code == "v187" else None)
+
+
+def measure(packet, controls, core, declaration, initial, *, cue=None, respond=False):
     n = packet["decisions"]
-    ticks = [t for t in PROBES if t < n]
-    require(n in (209, 1440) and len(controls) == n
+    ticks = sorted({t for t in PROBES if t < n} | ({cue} if cue is not None else set()))
+    require(len(controls) == n
             and [t for t, row in enumerate(controls) if "stride_prior" in row["command"]] == ticks,
             "Skipped command probes")
-    cell = Cell(core, policy(packet), seed=packet["seed"])
+    cell = Cell(core, declaration, seed=packet["seed"])
     try:
-        variant = cell.variant
-        require(variant == (187 if packet["continuation"]["program"] == "v187" else None),
-                "Wrong stride program")
+        cell.probes = tuple(ticks)
+        require(cell.variant == initial, "Wrong stride program")
         host = packet["host"]
         rows, changes = [], []
         for tick in ticks:
+            variant = None if respond and cue is not None and tick >= cue else initial
             recorded = controls[tick]
             actual = recorded["command"]
             require(actual["request"]["state"]["semantic_step"] == tick, "Reordered probe")
@@ -73,7 +79,7 @@ def activation(packet, controls, core):
         cell.close()
 
 
-def _window(packet, views, controls, delivery, grade, end):
+def _window(packet, views, controls, delivery, grade, end, *, pilot=False):
     cpu = packet["host"] == "mujoco"
     observed = {}
     # CPU force/control/angle are recorded on each solve. All other witnesses use outer ticks.
@@ -100,7 +106,7 @@ def _window(packet, views, controls, delivery, grade, end):
     state = "miss" if times else "unknown" if grade["unknown"] else "eligible"
     row = dict(decisions=end, verdict=state, first_at_600hz=earliest, ties=ties, delivery_failures=observed,
                screen=grade)
-    if end > 240:
+    if end > 240 and not pilot:
         origin, base, terminal = [views[t]["segments"]["torso"]["p"] for t in (0, 240, end)]
         dx = terminal[0] - base[0]
         side = base[2] - terminal[2]
@@ -112,11 +118,13 @@ def _window(packet, views, controls, delivery, grade, end):
     return row
 
 
-def endpoints(packet, raw, views, controls, plan, report, route, motor):
+def endpoints(packet, raw, views, controls, plan, report, route, motor, *, lean=False):
     size = packet["decisions"]
-    require(size == (209 if route else 1440) and len(views) == size + 1 and len(controls) == size,
+    require(lean == (packet["schema_version"] == "locolemotion_lean_return_input_v1")
+            and (not lean or packet["host"] == "rapier_parry"), "Changed endpoint mode")
+    require(size == ((1200 if lean else 209) if route else 1440) and len(views) == size + 1 and len(controls) == size,
             "Wrong endpoint population")
-    final = _window(packet, views, controls, report["delivery"], report["screen"], size)
+    final = _window(packet, views, controls, report["delivery"], report["screen"], size, pilot=route)
     if route:
         require(not report["eligible"], "Pilot is excluded")
         return dict(route=final)
@@ -127,7 +135,7 @@ def endpoints(packet, raw, views, controls, plan, report, route, motor):
         initial["updates"] = raw["updates"][:2600]
     impulses = None if motor is None else [t for t in motor["nonzero_steps"] if t <= 520]
     short = screen(initial, views[:521], controls[:520], plan["eligibility"], False, impulses,
-                   signed=True, stride=True, prefix=True)
+                   signed=True, stride=True, prefix=True, lean=lean)
     return dict(screen=_window(packet, views, controls, report["delivery"], short, 520), full=final)
 
 

@@ -1,0 +1,465 @@
+{
+  "schema_version": "locolemotion_creature_stride_response_cost_result_v1",
+  "source_commit": "973517a8c5ab6553bdbdc59497d8ce50df251c72",
+  "date": "2026-12-24",
+  "component": {
+    "path": "sdk/discovery/creature_comparison_component_v28.json",
+    "sha256": "2d8bd694fa63dac8cf16f7889e8c8bd0782c09eafc16ca1bff968c7a2de8528e"
+  },
+  "retained_in": "SporeSpore_Evidence",
+  "all_attempts_retained": true,
+  "confirmed_gain": false,
+  "physical_acceptance_authority": false,
+  "training_data_authority": false,
+  "automatic_adoption": false,
+  "release_authority": false,
+  "model_trained": false,
+  "equivalence_authority": false,
+  "qualification_authority": false,
+  "challenge_execution_authority": false,
+  "step": "refine",
+  "question": "On the identical archived inputs, how much of offline command processing is spent in the scalar controller, and can the expensive call be isolated without changing a single byte?",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "3e",
+    "authority_mode": "isolated_suite_profile",
+    "question_class": "development"
+  },
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "design": {
+    "step": "refine",
+    "ledger_scope": {
+      "subsystem": "discovery",
+      "engine_scope": "3e",
+      "authority_mode": "isolated_suite_profile",
+      "question_class": "development"
+    },
+    "question": "On the identical archived inputs, how much of offline command processing is spent in the scalar controller, and can the expensive call be isolated without changing a single byte?",
+    "why": "The four-reader method can reduce the cost after native execution. The real owner remains serialized. Price the actual response path separately from native motion, command transport and file waiting before considering a code change. Use the already timed pilot rather than accumulate more worlds.",
+    "comparison": "One plain offline response loop and the same loop with disjoint section clocks on the first signed case on each image under both programs. Run plain then instrumented, instrumented then plain in fresh contained processes. Each process handles the same eight histories in the same order. Use a new controller per history. Include read, decode, continuity, response and complete command and reply encoding. Exclude session setup and close from inner costs, count them in each whole process. Keep file validation and comparison outside inner timers. Compare with the original response byte stream, request and reply digests at every step.",
+    "split": "Eight pilot histories from the 16 exposed starts on body 2, sign 0, opening 7 and program 187 across CPU MuJoCo, Rapier and the two Jolt builds. The other sign and every main history are outside the profile. Every trial starts from the same source, setup, ordered packet and immutable input. No solver, controller host dispatch or training.",
+    "unit": "One whole process and its complete eight command histories in one order. Retain both orders. Starts and individual calls are descriptions of this workload.",
+    "seed": "Original 1062259, no sampling or random generation.",
+    "evaluator": "Time unmodified production routines in monotonic nanoseconds. In each timed response count the core scalar step, input check, composition, provider request, provider proposal, controller record and commit, controller remainder, feedback construction, delivery and outer response remainder exactly once. Keep request handling and message encoding separate. Require exactly one visit to each named function per decision. Compare exact full transaction and reply bytes for every call against the independently verified live pilot records. Reconstruct the totals independently from each retained line and all raw inputs and historical logs. Measure CPU for each whole job and keep orchestration separate.",
+    "controls": "Test each named counter, disjoint sum, empty and extra steps, timing ties and thresholds, byte and header mismatches, stale input, crossing of stages or registers, negative, overlapping or noninteger clocks, child identity and order. Refuse any missing cleanup, nested native launch, new world or unmatched response.",
+    "rule": "If response timings from both instrumented passes are within ten percent of the adjacent plain loop response and the same disjoint section takes at least 25 percent of total response on both instrumented passes, test that section separately next if its contribution could matter to the recorded round. Choose the largest fraction, ties in section order. Otherwise keep the breakdown descriptive and investigate the disagreement. Gate authority and process width stay unchanged. This does not measure saved native time or exclude other bottlenecks.",
+    "cost": "Four fresh isolated serial Python workers under the operation mutex. Exactly 8 histories, 1672 responses per worker plus terminal frames, 6688 comparisons overall, at most 450 seconds per worker and 2100 seconds per stage including validation. Retain worker accounts, per-call times, digests, output and shutdown. Independent readback runs separately. No native solver calls.",
+    "stop": "Retain the technical stop on any missing, nonmatching or late child, crossed identities, wrong clocks, binding, counter, safety, raw input or replay error. Do not continue on a partial job.",
+    "limits": "Pilot observations at 209 decisions. Read requests from already published files. No native wait, new exchange directory, physical timing, prediction of actual saving or claim on another processor. Both threads and workers stay serial within each role. Preserve production containment and original command bytes.",
+    "sections": [
+      "check",
+      "scalar",
+      "compose",
+      "provider",
+      "proposal",
+      "record",
+      "commit",
+      "controller_other",
+      "feedback",
+      "delivery",
+      "response_other"
+    ],
+    "order": [
+      "plain",
+      "timed",
+      "timed",
+      "plain"
+    ],
+    "python": "21bb438c0d4a6f1f164b9a646f6ee000340185e5871180aec06db8d3f07c0082",
+    "library": {
+      "archive_relative_path": "sdk2-stride-build-v1-a-verification-d65a42e4e93b41be8f4e223abceee679",
+      "library": {
+        "path": "discovery.dll",
+        "sha256": "d304076a8f3219bea45508ff5728b959c5b8c1bf3c072e36252c601a2fa274bd",
+        "byte_length": 6375424
+      }
+    },
+    "build_sha256": "e83d7a30abe20ac0814329bcaebbcf063a8ada9b721e8dd2b8be2e01c1782fda",
+    "grid": [
+      "mujoco_2_1_7_0_r7_0",
+      "mujoco_2_1_7_0_v187_0",
+      "rapier_parry_2_1_7_0_r7_0",
+      "rapier_parry_2_1_7_0_v187_0",
+      "godot_jolt_2_1_7_0_r7_0",
+      "godot_jolt_2_1_7_0_v187_0",
+      "godot_jolt_metered_2_1_7_0_r7_0",
+      "godot_jolt_metered_2_1_7_0_v187_0"
+    ],
+    "worker": "93f8d80914aa38c023cd09ab035c3753839405b7c00e821c8b46d5d94ae6cbb6",
+    "parents": [
+      [
+        "sdk2-stride-transfer-route-v1",
+        "a62bef9a2a8023f532ccafd1cb3ebbd9218073794a5dc5e17308588e1c9195a2"
+      ],
+      [
+        "sdk2-stride-transfer-route-v1-verification-c1d0ee604b244834858806f8992a3fb9",
+        "fb0fa95bb38055ea5f9323e6d38de6baab2138b3b8ae80993cc0c0d5066189f0"
+      ],
+      [
+        "sdk2-stride-transfer-v1",
+        "d92e3301c7fe0d923ea3e7573583057d59358d1bf772820f8ca8a2c916e2475f"
+      ],
+      [
+        "sdk2-stride-transfer-v1-verification-642fd8eb3ab94017a1aeeded992760ba",
+        "a290999c2d66e18e6d9802e6b109cb9003432f1129e3283006911f163af7a460"
+      ],
+      [
+        "sdk2-stride-build-v1-a-verification-d65a42e4e93b41be8f4e223abceee679",
+        "e83d7a30abe20ac0814329bcaebbcf063a8ada9b721e8dd2b8be2e01c1782fda"
+      ],
+      [
+        "sdk2-creature-stride-clock-v1-declaration-verification-c0e4faff1fff434db0fb95c3c0fbef07",
+        "982f93b9cbe055d1df561840cce46bb7dc7ffe409c8b9d56acf2822b0b472a25"
+      ],
+      [
+        "sdk2-creature-stride-clock-controls-v1-verification-9f4171e7dcc5486bbf5bc79f36bdac81",
+        "0499081c72829431def0eee3be0d5097d35333effa20cf9e75283e66e0651aa8"
+      ],
+      [
+        "sdk2-creature-stride-clock-read-v1-verification-92bd37ee6b6f4c0bbd40107740c0b833",
+        "0114ebd056916052a646559b49f6ea9018330ebd0dfee7fdd2cda43f5b712b74"
+      ],
+      [
+        "sdk2-creature-stride-clock-verify-v1-verification-00de06e2685c409a8c41b9b99825ca2f",
+        "69d560c8cf8a52614cf557daa9b4ed82066bd84f4455ba5ed2b90badfeef6629"
+      ]
+    ],
+    "schema_version": "locolemotion_creature_stride_response_cost_v1",
+    "component": "2d8bd694fa63dac8cf16f7889e8c8bd0782c09eafc16ca1bff968c7a2de8528e",
+    "source": "973517a8c5ab6553bdbdc59497d8ce50df251c72",
+    "world_build_count": 0,
+    "solver_steps": 0,
+    "physical_acceptance_authority": false,
+    "training_data_authority": false,
+    "model_trained": false,
+    "challenge_execution_authority": false,
+    "automatic_adoption": false,
+    "release_authority": false,
+    "equivalence_authority": false,
+    "programs": {
+      "controls": "c610e287c0d0ee0cb9364d5e0f8c5aae7aafdaa4e55fc34c217488f7c00f1fb1",
+      "read": "c6e4727fcf5cd7a474f751ac595ad4e532f0c4b63b618afbeea9635e8d622dbb",
+      "verify": "fa050e54890426c84201d7c1d8c887ec3b94a1de245da9a23c8c2620055503c1"
+    },
+    "modules_bytes": [
+      {
+        "path": "sdk/discovery/contained_stage_owner_v2.py",
+        "sha256": "3b5081db40a1f2187470eaa9893b153824e9dc41fc8a1189bb88ff815f773590",
+        "byte_length": 5013
+      },
+      {
+        "path": "sdk/discovery/run_contact_sequence_native_v2.py",
+        "sha256": "d7ea038ebf5031cfbe107b78d856f9ff8903dde73be2c074f23625c0e1cd0ad6",
+        "byte_length": 12151
+      },
+      {
+        "path": "sdk/conformance/r10v_windows_job.py",
+        "sha256": "f49015c867d860915c471f79d4d90fed0560d1d31283d0c9ace56d0f8a35ebef",
+        "byte_length": 3394
+      },
+      {
+        "path": "sdk/discovery/creature_gait_action.py",
+        "sha256": "971f6f60d54f646a5d79b208ef91c6d3af0cc0ebe4702d9366108627ed726f97",
+        "byte_length": 6666
+      },
+      {
+        "path": "sdk/discovery/creature_amplitude_action.py",
+        "sha256": "1266c0cdd6d0ada7624cc61422292b47658e179d015d276a9f952729b36ca46a",
+        "byte_length": 2172
+      },
+      {
+        "path": "sdk/discovery/creature_stride_action.py",
+        "sha256": "f610c34905f56597cf14d98bb4a7ccf083550a0d10a8a368ef75deec3ea52d39",
+        "byte_length": 3615
+      },
+      {
+        "path": "sdk/discovery/creature_batch.py",
+        "sha256": "be2e002b67960beeadffcfeb28e43511df8a619094dc7ab496a24c88d53c9fc5",
+        "byte_length": 17795
+      },
+      {
+        "path": "sdk/discovery/creature_host_targets.py",
+        "sha256": "4dc6e0cf4d36a803040a6a3ccf4ae9eed4432e5892ef3fc17170fcb07ee8f77c",
+        "byte_length": 7037
+      },
+      {
+        "path": "sdk/discovery/creature_command_packet.py",
+        "sha256": "e775dc1473c3e72ca57389fca4e53dbfa202f0a370ad784314c456166855567e",
+        "byte_length": 7363
+      },
+      {
+        "path": "sdk/discovery/creature_stride_transfer_inputs.py",
+        "sha256": "00526375b4240deb463d7feaabadeba884a7b7ed8771a77d940631cf9eb1898c",
+        "byte_length": 7637
+      },
+      {
+        "path": "sdk/discovery/creature_feedback_session.py",
+        "sha256": "bc819daebf86061477c14fd3106c8c288a645f4a78079275c6e44992765bd3e2",
+        "byte_length": 20007
+      },
+      {
+        "path": "sdk/discovery/creature_command_contract.py",
+        "sha256": "f6e4e5ee65f3afc23e5af709be35c7ba28b45a29485f5989e7c5188bfbf8fb60",
+        "byte_length": 6815
+      },
+      {
+        "path": "sdk/discovery/check_creature_stride_transfer.py",
+        "sha256": "a9e9394738433a32f08e2b0bb386286f18d120bb7330b2233e3f43e78598e0c9",
+        "byte_length": 365
+      }
+    ],
+    "sources": [
+      {
+        "path": "sdk/discovery/creature_comparison_component_v28.json",
+        "sha256": "2d8bd694fa63dac8cf16f7889e8c8bd0782c09eafc16ca1bff968c7a2de8528e",
+        "byte_length": 571606
+      },
+      {
+        "path": "sdk/discovery/creature_stride_transfer_v1.json",
+        "sha256": "17dbbb5cff3037228757242129950661eab9c4523655b676ae136f857637d754",
+        "byte_length": 506774
+      },
+      {
+        "path": "sdk/discovery/creature_stride_transfer_design_v1.json",
+        "sha256": "8a2139bb1d22ca990717ee73730ab0716c48ea81b32c0c2b1a54ad80f592bfd8",
+        "byte_length": 19385
+      },
+      {
+        "path": "sdk/discovery/creature_signed_reader_width_result_v1.json",
+        "sha256": "1accb723d439165a1ef781784e439159daf4014ee5aca4d7236831253b401e84",
+        "byte_length": 14976
+      }
+    ]
+  },
+  "status": "profile_composition_on_matched_inputs",
+  "interpretation": "The four isolated passes reproduced all 6,688 controller responses. The timed passes agreed with their plain response neighbors within the registered tolerance. Composition accounted for 33.98 and 33.86 percent of the measured response. Input read time went from 14.331 s in the first pass to under 0.375 s in each later pass. The uncontrolled change in storage state and offline nature of the trial prevent a native speed claim.",
+  "next_gate": "Isolate composition and its input and output conversion at the same clock under exact replay. Check transport separately before any change to the native owner.",
+  "earlier_declarations": [],
+  "independent_reader": 3,
+  "retained": [
+    {
+      "archive_relative_path": "sdk2-creature-stride-response-cost-v1-declaration-verification-8ff0f74a22424eee80958d9e8ff64ff3",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "850b363ed4afface005c30f050dd7a06cac454c87f2c1f985521aeb6467f3723",
+        "byte_length": 2265
+      },
+      "input_count": 9,
+      "retained_files": 4,
+      "retained_bytes": 24774,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 0.5013669999898411,
+      "source_commit": "973517a8c5ab6553bdbdc59497d8ce50df251c72",
+      "invocation": {
+        "byte_length": 12461,
+        "path": "invocation.json",
+        "sha256": "6ea4846612886b0f2520615d4c681178b6c2bf9a64f7410708f9df404e81cd33"
+      },
+      "stdout": {
+        "byte_length": 10048,
+        "path": "stdout.log",
+        "sha256": "e7a294bdde1b103b246acdea489fc42ad6bad1708000e27eb6a0c2dde0ba64ca"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "archive_relative_path": "sdk2-creature-stride-response-cost-controls-v1-verification-03fff2cb0ec14468a890d6958712be87",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "c51276e5eae134126846681199b569e7a3409674349f600a3b9400830bfd324a",
+        "byte_length": 2434
+      },
+      "input_count": 10,
+      "retained_files": 4,
+      "retained_bytes": 16793,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 0.6359638000139967,
+      "source_commit": "973517a8c5ab6553bdbdc59497d8ce50df251c72",
+      "invocation": {
+        "byte_length": 13923,
+        "path": "invocation.json",
+        "sha256": "8f55ab7c8aafd91180b1e13ddcfb20ae84d6523b6b912eba13367f6b8526cde5"
+      },
+      "stdout": {
+        "byte_length": 436,
+        "path": "stdout.log",
+        "sha256": "1b57a785cc5137d8b8b2a780a928df02e6c02172d12a6acc267aa8f7e8ebfa54"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "archive_relative_path": "sdk2-creature-stride-response-cost-read-v1-verification-fa02182141524933858c93bd4e685a61",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "05dc19f77e31278512905eef065636afb24182aa0de5d45c056902d2190d09bc",
+        "byte_length": 2603
+      },
+      "input_count": 11,
+      "retained_files": 4,
+      "retained_bytes": 27603,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 106.06710360001307,
+      "source_commit": "973517a8c5ab6553bdbdc59497d8ce50df251c72",
+      "invocation": {
+        "byte_length": 17918,
+        "path": "invocation.json",
+        "sha256": "1c96bdabddb0468b146f7b166211e860eb0ef3acdeb5cc822b9941f6de65e95b"
+      },
+      "stdout": {
+        "byte_length": 7082,
+        "path": "stdout.log",
+        "sha256": "2bea3148c9f74b9e443599ee6c13532c17cebf80dbb89a787013b2066f71c867"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "archive_relative_path": "sdk2-creature-stride-response-cost-verify-v1-verification-58371c9dc8e8485692a01019629cad4e",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "c75a7fc537fd5490fadab5ee9771d980285d712b37d423ebe7f6b71aada69bdc",
+        "byte_length": 2766
+      },
+      "input_count": 12,
+      "retained_files": 4,
+      "retained_bytes": 17707,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 3.788649099995382,
+      "source_commit": "973517a8c5ab6553bdbdc59497d8ce50df251c72",
+      "invocation": {
+        "byte_length": 12804,
+        "path": "invocation.json",
+        "sha256": "b9485255fe1bf736ccab97aaa6964e825f9ab78769d8e739e9a023758c5d1210"
+      },
+      "stdout": {
+        "byte_length": 2137,
+        "path": "stdout.log",
+        "sha256": "255668f086c73496c788fcee98e2cb1b9ba1d07268760bed9e2b871740671588"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "summary": {
+    "controls": {
+      "source_commit": "973517a8c5ab6553bdbdc59497d8ce50df251c72",
+      "world_build_count": 0,
+      "solver_steps": 0,
+      "training_data_authority": false,
+      "physical_acceptance_authority": false,
+      "release_authority": false,
+      "proposal": [
+        "sdk2-creature-stride-response-cost-v1-declaration-verification-8ff0f74a22424eee80958d9e8ff64ff3",
+        "850b363ed4afface005c30f050dd7a06cac454c87f2c1f985521aeb6467f3723"
+      ],
+      "valid": true,
+      "positive": 21,
+      "negative": 70
+    },
+    "result": {
+      "roles": 8,
+      "workers": 4,
+      "visits": 6688,
+      "sections": [
+        {
+          "read": 14330679700,
+          "parse": 814925800,
+          "response": 13728199600,
+          "wire": 1369587100
+        },
+        {
+          "read": 370561700,
+          "parse": 687274600,
+          "response": 13565427800,
+          "wire": 1373219000,
+          "check": 22656500,
+          "scalar": 693634800,
+          "compose": 4609315500,
+          "provider": 319776200,
+          "proposal": 1414416400,
+          "record": 221600300,
+          "commit": 101559400,
+          "controller_other": 2263935900,
+          "feedback": 525074100,
+          "delivery": 3085331500,
+          "response_other": 308127200
+        },
+        {
+          "read": 372684200,
+          "parse": 689882700,
+          "response": 13916399000,
+          "wire": 1392438900,
+          "check": 22665900,
+          "scalar": 706562900,
+          "compose": 4711404200,
+          "provider": 331014000,
+          "proposal": 1450766900,
+          "record": 229902800,
+          "commit": 100736000,
+          "controller_other": 2328853200,
+          "feedback": 545123300,
+          "delivery": 3172180600,
+          "response_other": 317189200
+        },
+        {
+          "read": 374739700,
+          "parse": 680485000,
+          "response": 13744697100,
+          "wire": 1371847300
+        }
+      ],
+      "streams": "e962ed22f8b5f1ed6aadba94430915d9291f86c93b145a30274b512aed491302",
+      "timing_agreement": true,
+      "top": [
+        "compose",
+        "compose"
+      ],
+      "prioritize": "compose",
+      "byte_exact": true,
+      "real_time": false,
+      "adopted": false,
+      "elapsed_ns": [
+        47928186600,
+        18671889700,
+        18892259300,
+        18760244700
+      ],
+      "job_cpu_ns": [
+        19203125000,
+        18484375000,
+        18687500000,
+        18453125000
+      ]
+    },
+    "agreement": true
+  },
+  "auxiliary": [
+    {
+      "name": "sdk2-creature-stride-response-cost-read-v1-verification-fa02182141524933858c93bd4e685a61-jobs",
+      "inventory_sha256": "896472564ca2d5a92ec90822043070cc8afe0e6d5f7b034fc2ca715cc98068ee",
+      "count": 21,
+      "bytes": 4012676,
+      "valid": true,
+      "incomplete_files": []
+    }
+  ]
+}
