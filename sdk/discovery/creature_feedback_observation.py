@@ -30,10 +30,13 @@ def observe(m, views):
             yield torso["p"][1], i * i + k * k, v["ground"], effort
 
 
-def screen(m, views, controls, threshold, route, motor_steps=None, *, signed=False):
+def screen(m, views, controls, threshold, route, motor_steps=None, *, signed=False, stride=False, prefix=False):
     engine = m["engine"]
     n = len(controls)
-    require(n == ((145 if signed else 33) if route else 1440) and len(views) == n + 1, "Wrong feedback horizon")
+    require(type(stride) is bool and type(prefix) is bool and (not stride or signed is True)
+            and (not prefix or (stride and route is False)), "Undeclared stride endpoint")
+    horizon = (209 if stride else 145 if signed else 33) if route else (520 if prefix else 1440)
+    require(n == horizon and len(views) == n + 1, "Wrong feedback horizon")
     hz = 600 if engine == "mujoco" else 120
     if motor_steps is not None:
         require(engine == "godot_jolt" and motor_steps == sorted(set(motor_steps))
@@ -237,7 +240,7 @@ def project(views, controls):
     return signals
 
 
-def case(folder, p, metadata, plan, route):
+def case(folder, p, metadata, plan, route, *, stride_core=None):
     m, controls = capture(folder, p, metadata)
     # The legacy eight commands check construction. Only these just-recorded
     # replies are used for readback and all timing, angle and load predicates.
@@ -254,7 +257,10 @@ def case(folder, p, metadata, plan, route):
     require(
         all(q["fallback_reason"] in (path, "safe_no_actuation") for q in responses), "Wrong provider route"
     )
-    signed = plan.get("schema_version") in ("locolemotion_signed_feedback_design_v2",
+    stride = plan.get("schema_version") == "locolemotion_stride_transfer_design_v1"
+    require(stride == ("continuation" in p) == (p.get("schema_version") == "locolemotion_stride_transfer_input_v1")
+            == (stride_core is not None), "Stride image mismatch")
+    signed = stride or plan.get("schema_version") in ("locolemotion_signed_feedback_design_v2",
                                               "locolemotion_rapier_warning_design_v1")
     require(signed == (p["feedback_schema"] == "locolemotion_signed_feedback_session_v1"), "Feedback design")
     compare = (signed or plan.get("schema_version") == "locolemotion_jolt_effort_v1") and p["host"] == "godot_jolt"
@@ -268,7 +274,7 @@ def case(folder, p, metadata, plan, route):
                 peak_fraction=max(v["peak_fraction"] for v in ledger["motors"]), measured_impulse_available=True)
     require(ledger is not None or "jolt_meter" not in p, "Missing metered delivery")
     grade = screen(m, views, controls, plan["eligibility"], route,
-                   None if ledger is None else ledger["nonzero_steps"], signed=signed)
+                   None if ledger is None else ledger["nonzero_steps"], signed=signed, stride=stride)
     signals = project(views, controls)
     first = next((k for k, z in enumerate(signals["applied"]) if any(z)), None)
     witness = grade["first_witness"]
@@ -303,7 +309,13 @@ def case(folder, p, metadata, plan, route):
         report["solved_motors"] = ledger
     if compare:
         signals["timeline"] = meter.timeline(m["samples"], controls, report)
-    if signed and not route:
+    if stride:
+        from creature_stride_transfer_measurement import endpoints, activation
+        report["stride"] = endpoints(p, m, views, controls, plan, report, route, ledger)
+        report["activation"] = activation(p, controls, stride_core)
+        from creature_stride_transfer_measurement import switch_signals
+        signals.update(switch_signals(views, controls))
+    elif signed and not route:
         from creature_signed_agreement import signed_row, ALL
         host = ALL[-1] if ledger is not None else p["host"]
         report["signed"] = signed_row(p, host, report, views)

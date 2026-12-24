@@ -102,8 +102,11 @@ def ground(row,bodies,geom_body):
 def signed_terms(packet):
     if packet.get("feedback_schema") != "locolemotion_signed_feedback_session_v1":
         return None
-    require(packet["schema_version"] == "locolemotion_signed_feedback_input_v1"
-            and packet["decisions"] in (145,1440) and packet["envelope"]["condition"] == 1,
+    stride = packet["schema_version"] == "locolemotion_stride_transfer_input_v1"
+    require((stride or packet["schema_version"] == "locolemotion_signed_feedback_input_v1")
+            and ("continuation" in packet) == stride
+            and packet["decisions"] in ((209, 1440) if stride else (145, 1440))
+            and packet["envelope"]["condition"] == 1,
             "Signed transfer observation")
     return packet["envelope"]["motors"]
 

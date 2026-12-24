@@ -1,0 +1,729 @@
+{
+  "schema_version": "locolemotion_creature_reversal_momentum_result_v2",
+  "source_commit": "6685e8d2581c7d2fba08d1ec7bf95ea48c92fe75",
+  "date": "2026-12-24",
+  "component": {
+    "path": "sdk/discovery/creature_comparison_component_v27.json",
+    "sha256": "9b79237b3eeb5a5e5c69a936e5b251b6ebf8c47add737466c33aa37c94e307a1"
+  },
+  "retained_in": "SporeSpore_Evidence",
+  "all_attempts_retained": true,
+  "confirmed_gain": false,
+  "physical_acceptance_authority": false,
+  "training_data_authority": false,
+  "automatic_adoption": false,
+  "release_authority": false,
+  "model_trained": false,
+  "equivalence_authority": false,
+  "qualification_authority": false,
+  "challenge_execution_authority": false,
+  "step": "swing",
+  "question": "Did the change in the opposite limb drive persist as actual motion through the turn, and did its relative elevation contribution and the moment from the floor both improve on the identical clock before and after the peak?",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "mujoco_cpu",
+    "authority_mode": "archive_only",
+    "question_class": "development"
+  },
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "design": {
+    "ledger_scope": {
+      "subsystem": "discovery",
+      "engine_scope": "mujoco_cpu",
+      "authority_mode": "archive_only",
+      "question_class": "development"
+    },
+    "step": "swing",
+    "why": "Conditional on no priority arm after the reversal. Either hold a different pitch impulse after the opening, or change the axis and contact set to a lateral rock. Before another intervention, test whether the measured far-end motion responded to the reversed drive, and how vertical support and the moment of contact changed around each peak. A gap of more than the measured effect calls for a different intervention.",
+    "question": "Did the change in the opposite limb drive persist as actual motion through the turn, and did its relative elevation contribution and the moment from the floor both improve on the identical clock before and after the peak?",
+    "comparison": "Use the same body, starting sign and coupled geometry. Match reverse_front against coupled_front and reverse_rear against coupled_rear. Verify identical release coordinates and verify all eight target, force and joint-rate channels. Use the other four roles for fixed-window and original coverage checks. Do not recompute the scientific verdict from this diagnostic.",
+    "split": "Exposed development starts only. Confirm the original 34-start pilot link and exclude all its histories. Reconcile all 64 main starts including misses, nonconvergence, crossings and stands. Compare 16 ordered reversal pairs across both signs on bodies 0, 1, 3 and 6. No holdouts, new worlds, altered thresholds or estimated starts.",
+    "unit": "Degrees of torso forward-axis elevation, relative joint rotation, seconds from the first solve, rad/s for joint channels, N s of upward impulse and N m s of contact moment impulse about the instantaneous whole-body center. A partition of the recorded velocities with rigid-link inertia is descriptive and excludes gear and armature energy. It cannot attribute torque causally.",
+    "seed": 1061228,
+    "controls": "Check each role, index, timestep, actuator, frame, contact wrench, negative zero, reference start and decision-to-solve mapping. Exercise pure rotation, paired joint motion, cancellation, contact on both normal orientations, vertical and non-vertical forces, a singular frame, an empty window, a peak tie, a missing drop, reversed operands and a mismatched role. Refuse missing data, nonfinite values, invalid history clocks and altered conclusions.",
+    "evaluator": "Use both fixed windows, solves 1 through 120 and 121 through 600, for every start. Find the first global maximum of directed elevation across solves 1 through 2,400 and its first subsequent loss of at least one degree for each paired role. Show each individual clock. On both roles use the reversal's peak and first loss for paired intervals. Integrate from the release through peak, and from the next solve through the first loss. Only report decomposed peaks or drops through solve 600. Mark absent or later endpoints unavailable, never truncate them into a success. Resolve rigid and relative front/rear terms by independent kinematics. Transform measured contact wrenches through the native frames. Compare the upward impulse of the prepared and opposite pairs, torso impulse, the signed external moment, the opposite-end rotation term, and total directed turn. Check initial targets against raw velocity commands from each controller and the actual actuator input at every solve. Compare commanded and achieved mean opposite-joint velocities with the intended sign, separately from the projected contribution to elevation.",
+    "rule": "Keep missing events, ties, improvements and reversals separate. Assess paired differences on the same solve interval. A change requires strictly more than 1e-7 degree, 1e-9 N s or N m s, or 1e-9 rad/s. Require agreement on magnitudes across reconstructions within 1e-8 absolute and 1e-9 relative, with exact clocks and classifications. If all eight starts of an end have a positive opposite contribution difference, increased signed contact moment and greater directed turn on each of the two peak windows, nominate a timing experiment. Otherwise a split, absence or loss rules out selecting another sagittal adjustment on this evidence alone. Keep both fixed windows and vetoes visible. No standing, natural entry or transfer inference.",
+    "stop": "Require a technically complete, independently checked main and no priority result. Reject the diagnostic on unreconciled bindings, changed raw histories, failed controls or disagreement between readers. Retain every identity. Preserve every measured miss as observed. Do not replace the original criteria.",
+    "budget": "Read the 153,600 retained solves and 30,720 controls twice. Decompose all 38,400 increments in the first 600 solves of each start. Use one declaration, controls and two independent readbacks of at most 1,800 seconds each. No simulated worlds.",
+    "supersedes": [
+      "sdk2-creature-reversal-momentum-read-v1-verification-ff2e2be74ac9440d8e1caa0930008dbc",
+      "4a01e03db6462c987ae7fa142b3a4dcb1312ddf0a661f128e849422bcc262569"
+    ],
+    "reason": "The first extraction kept only each pair of windows, then requested the opening from that list. The archive read stopped with a type error.",
+    "repair": "Keep the complete timing record with each opening and both clocked windows. Test a lost opening and a windows-only entry before re-reading. Preserve all comparisons, thresholds and periods.",
+    "trial": {
+      "path": "sdk/discovery/creature_reversal_pitch_v2.json",
+      "sha256": "95c9027189c7a360daf02e6f3e58abdef5b7d3141be1f55a0b6101b2bf597cec",
+      "byte_length": 495256
+    },
+    "parents": [
+      [
+        "sdk2-drive-reversal-route-v2",
+        "1905725d9346058d5688996b7460e6b3ab79715e756f4e216048fb0065b2da16"
+      ],
+      [
+        "sdk2-drive-reversal-route-v2-verification-7f982c2744d34d7e82397099bc3e42fa",
+        "4af962661db200fbb82d4dfd717657ae935ea047e1854b7beff6ecabb6089212"
+      ],
+      [
+        "sdk2-drive-reversal-v2",
+        "01d671682fdc967a6d714b49bfa0864e058bb9feda4deab8436dd98565498546"
+      ],
+      [
+        "sdk2-drive-reversal-v2-verification-19d8f4d1a2c94966bc05676af172f3b5",
+        "e3ee211051289d07611685aa23d9e6bab8e8748b55b6966fc93cdd2773087e03"
+      ]
+    ],
+    "schema_version": "locolemotion_creature_reversal_momentum_v2",
+    "component": "9b79237b3eeb5a5e5c69a936e5b251b6ebf8c47add737466c33aa37c94e307a1",
+    "source": "6685e8d2581c7d2fba08d1ec7bf95ea48c92fe75",
+    "world_build_count": 0,
+    "solver_steps": 0,
+    "physical_acceptance_authority": false,
+    "training_data_authority": false,
+    "model_trained": false,
+    "challenge_execution_authority": false,
+    "automatic_adoption": false,
+    "release_authority": false,
+    "equivalence_authority": false,
+    "programs": {
+      "controls": "ef3f4fcf48afed3a075a55799ea23c6da06325ad270dfd6dd45a9346eec4497a",
+      "read": "bf75f37eaf7118ee97b3269a9abaaab781bcae209617ae26a5c65985f70c417e",
+      "verify": "4e4de90ff9722e5e3057388dcd2fe0593d9f2745725d1d77c6f9e574316a6f40"
+    },
+    "modules_bytes": [
+      {
+        "path": "sdk/discovery/creature_reversal_pitch.py",
+        "sha256": "3ef2cbb745d32579ea639a9160579f5d3aae7cee1daa5d36f696f0ae3a0a2a80",
+        "byte_length": 5862
+      },
+      {
+        "path": "sdk/discovery/creature_reversal_readback.py",
+        "sha256": "541eb328b89565f7c94ec36ca86666fb1295c3cf5086e7a8f36725176a0fea35",
+        "byte_length": 3653
+      },
+      {
+        "path": "sdk/discovery/creature_braced_readback.py",
+        "sha256": "6acbfa980e62186aaf63cbfcc652ebde98c61247e0fc0c01cd0116c0f864bffa",
+        "byte_length": 16076
+      },
+      {
+        "path": "sdk/discovery/creature_braced_evidence.py",
+        "sha256": "a237989b68d8fcc71ad18fb439becf7e8e99c4898274465e90c500f8b18b4791",
+        "byte_length": 12788
+      }
+    ],
+    "sources": [
+      {
+        "path": "sdk/discovery/creature_comparison_component_v27.json",
+        "sha256": "9b79237b3eeb5a5e5c69a936e5b251b6ebf8c47add737466c33aa37c94e307a1",
+        "byte_length": 539208
+      },
+      {
+        "path": "sdk/discovery/creature_reversal_pitch_v2.json",
+        "sha256": "95c9027189c7a360daf02e6f3e58abdef5b7d3141be1f55a0b6101b2bf597cec",
+        "byte_length": 495256
+      },
+      {
+        "path": "sdk/discovery/creature_reversal_pitch_design_v2.json",
+        "sha256": "96e8fe70d7ea70d36079cc169c03a13b655e365abdba2917adb4739697dd0d5e",
+        "byte_length": 14097
+      },
+      {
+        "path": "sdk/discovery/creature_lever_event_order_result_v1.json",
+        "sha256": "d4b2f6d19a4461e5205e013c7512e5708454db305b3ad79988bb15861d680be9",
+        "byte_length": 20219
+      },
+      {
+        "path": "sdk/discovery/creature_lever_rotation_result_v1.json",
+        "sha256": "23bbfdca51b7dc4ca70f88f89da0e76712e66506e09ae18e2abc35505cbda88a",
+        "byte_length": 16854
+      },
+      {
+        "path": "sdk/discovery/creature_lever_moment_balance_result_v1.json",
+        "sha256": "fb630de9be74a941d53fd027a32b5b50b4708fef928b6ae7cefc05fe7839e179",
+        "byte_length": 16164
+      }
+    ]
+  },
+  "status": "no_peak_window_nomination",
+  "interpretation": "In all sixteen paired contrasts the reversed command increased actual opposite motion, its relative turn contribution and total turn. Directed external moment was lower in the early window and higher in the late window. The reversal peaks fell at solves 607 through 612 and the first one-degree losses at 632 through 638. All lie beyond the decomposition limit of 600. Neither dynamic window may nominate a lead.",
+  "next_gate": "Swing. Contrast a change of contact axis using unilateral limb preparation with a new fore-aft impulse. Prioritize lateral motion if the safety and observability checks support it. Keep both unavailable peak windows and the failed first extraction.",
+  "earlier_declarations": [
+    {
+      "design": {
+        "ledger_scope": {
+          "subsystem": "discovery",
+          "engine_scope": "mujoco_cpu",
+          "authority_mode": "archive_only",
+          "question_class": "development"
+        },
+        "step": "swing",
+        "why": "Conditional on no priority arm after the reversal. Either hold a different pitch impulse after the opening, or change the axis and contact set to a lateral rock. Before another intervention, test whether the measured far-end motion responded to the reversed drive, and how vertical support and the moment of contact changed around each peak. A gap of more than the measured effect calls for a different intervention.",
+        "question": "Did the change in the opposite limb drive persist as actual motion through the turn, and did its relative elevation contribution and the moment from the floor both improve on the identical clock before and after the peak?",
+        "comparison": "Use the same body, starting sign and coupled geometry. Match reverse_front against coupled_front and reverse_rear against coupled_rear. Verify identical release coordinates and verify all eight target, force and joint-rate channels. Use the other four roles for fixed-window and original coverage checks. Do not recompute the scientific verdict from this diagnostic.",
+        "split": "Exposed development starts only. Confirm the original 34-start pilot link and exclude all its histories. Reconcile all 64 main starts including misses, nonconvergence, crossings and stands. Compare 16 ordered reversal pairs across both signs on bodies 0, 1, 3 and 6. No holdouts, new worlds, altered thresholds or estimated starts.",
+        "unit": "Degrees of torso forward-axis elevation, relative joint rotation, seconds from the first solve, rad/s for joint channels, N s of upward impulse and N m s of contact moment impulse about the instantaneous whole-body center. A partition of the recorded velocities with rigid-link inertia is descriptive and excludes gear and armature energy. It cannot attribute torque causally.",
+        "seed": 1061228,
+        "controls": "Check each role, index, timestep, actuator, frame, contact wrench, negative zero, reference start and decision-to-solve mapping. Exercise pure rotation, paired joint motion, cancellation, contact on both normal orientations, vertical and non-vertical forces, a singular frame, an empty window, a peak tie, a missing drop, reversed operands and a mismatched role. Refuse missing data, nonfinite values, invalid history clocks and altered conclusions.",
+        "evaluator": "Use both fixed windows, solves 1 through 120 and 121 through 600, for every start. Find the first global maximum of directed elevation across solves 1 through 2,400 and its first subsequent loss of at least one degree for each paired role. Show each individual clock. On both roles use the reversal's peak and first loss for paired intervals. Integrate from the release through peak, and from the next solve through the first loss. Only report decomposed peaks or drops through solve 600. Mark absent or later endpoints unavailable, never truncate them into a success. Resolve rigid and relative front/rear terms by independent kinematics. Transform measured contact wrenches through the native frames. Compare the upward impulse of the prepared and opposite pairs, torso impulse, the signed external moment, the opposite-end rotation term, and total directed turn. Check initial targets against raw velocity commands from each controller and the actual actuator input at every solve. Compare commanded and achieved mean opposite-joint velocities with the intended sign, separately from the projected contribution to elevation.",
+        "rule": "Keep missing events, ties, improvements and reversals separate. Assess paired differences on the same solve interval. A change requires strictly more than 1e-7 degree, 1e-9 N s or N m s, or 1e-9 rad/s. Require agreement on magnitudes across reconstructions within 1e-8 absolute and 1e-9 relative, with exact clocks and classifications. If all eight starts of an end have a positive opposite contribution difference, increased signed contact moment and greater directed turn on each of the two peak windows, nominate a timing experiment. Otherwise a split, absence or loss rules out selecting another sagittal adjustment on this evidence alone. Keep both fixed windows and vetoes visible. No standing, natural entry or transfer inference.",
+        "stop": "Require a technically complete, independently checked main and no priority result. Reject the diagnostic on unreconciled bindings, changed raw histories, failed controls or disagreement between readers. Retain every identity. Preserve every measured miss as observed. Do not replace the original criteria.",
+        "budget": "Read the 153,600 retained solves and 30,720 controls twice. Decompose all 38,400 increments in the first 600 solves of each start. Use one declaration, controls and two independent readbacks of at most 1,800 seconds each. No simulated worlds.",
+        "trial": {
+          "path": "sdk/discovery/creature_reversal_pitch_v2.json",
+          "sha256": "95c9027189c7a360daf02e6f3e58abdef5b7d3141be1f55a0b6101b2bf597cec",
+          "byte_length": 495256
+        },
+        "parents": [
+          [
+            "sdk2-drive-reversal-route-v2",
+            "1905725d9346058d5688996b7460e6b3ab79715e756f4e216048fb0065b2da16"
+          ],
+          [
+            "sdk2-drive-reversal-route-v2-verification-7f982c2744d34d7e82397099bc3e42fa",
+            "4af962661db200fbb82d4dfd717657ae935ea047e1854b7beff6ecabb6089212"
+          ],
+          [
+            "sdk2-drive-reversal-v2",
+            "01d671682fdc967a6d714b49bfa0864e058bb9feda4deab8436dd98565498546"
+          ],
+          [
+            "sdk2-drive-reversal-v2-verification-19d8f4d1a2c94966bc05676af172f3b5",
+            "e3ee211051289d07611685aa23d9e6bab8e8748b55b6966fc93cdd2773087e03"
+          ]
+        ],
+        "schema_version": "locolemotion_creature_reversal_momentum_v1",
+        "component": "9b79237b3eeb5a5e5c69a936e5b251b6ebf8c47add737466c33aa37c94e307a1",
+        "source": "6685e8d2581c7d2fba08d1ec7bf95ea48c92fe75",
+        "world_build_count": 0,
+        "solver_steps": 0,
+        "physical_acceptance_authority": false,
+        "training_data_authority": false,
+        "model_trained": false,
+        "challenge_execution_authority": false,
+        "automatic_adoption": false,
+        "release_authority": false,
+        "equivalence_authority": false,
+        "programs": {
+          "controls": "4b207375cfd78ffb578b75f1c7f86ed1d695f818969fcd696312c174270a3586",
+          "read": "6f4078f09a8751489d1f3196243426836975fd5f6022851e6650126d79a16d93",
+          "verify": "594a99a8c98e490cbc0e4a4dee41a9f98e57581b8e7a65ea6a97598f9913dde1"
+        },
+        "modules_bytes": [
+          {
+            "path": "sdk/discovery/creature_reversal_pitch.py",
+            "sha256": "3ef2cbb745d32579ea639a9160579f5d3aae7cee1daa5d36f696f0ae3a0a2a80",
+            "byte_length": 5862
+          },
+          {
+            "path": "sdk/discovery/creature_reversal_readback.py",
+            "sha256": "541eb328b89565f7c94ec36ca86666fb1295c3cf5086e7a8f36725176a0fea35",
+            "byte_length": 3653
+          },
+          {
+            "path": "sdk/discovery/creature_braced_readback.py",
+            "sha256": "6acbfa980e62186aaf63cbfcc652ebde98c61247e0fc0c01cd0116c0f864bffa",
+            "byte_length": 16076
+          },
+          {
+            "path": "sdk/discovery/creature_braced_evidence.py",
+            "sha256": "a237989b68d8fcc71ad18fb439becf7e8e99c4898274465e90c500f8b18b4791",
+            "byte_length": 12788
+          }
+        ],
+        "sources": [
+          {
+            "path": "sdk/discovery/creature_comparison_component_v27.json",
+            "sha256": "9b79237b3eeb5a5e5c69a936e5b251b6ebf8c47add737466c33aa37c94e307a1",
+            "byte_length": 539208
+          },
+          {
+            "path": "sdk/discovery/creature_reversal_pitch_v2.json",
+            "sha256": "95c9027189c7a360daf02e6f3e58abdef5b7d3141be1f55a0b6101b2bf597cec",
+            "byte_length": 495256
+          },
+          {
+            "path": "sdk/discovery/creature_reversal_pitch_design_v2.json",
+            "sha256": "96e8fe70d7ea70d36079cc169c03a13b655e365abdba2917adb4739697dd0d5e",
+            "byte_length": 14097
+          },
+          {
+            "path": "sdk/discovery/creature_lever_event_order_result_v1.json",
+            "sha256": "d4b2f6d19a4461e5205e013c7512e5708454db305b3ad79988bb15861d680be9",
+            "byte_length": 20219
+          },
+          {
+            "path": "sdk/discovery/creature_lever_rotation_result_v1.json",
+            "sha256": "23bbfdca51b7dc4ca70f88f89da0e76712e66506e09ae18e2abc35505cbda88a",
+            "byte_length": 16854
+          },
+          {
+            "path": "sdk/discovery/creature_lever_moment_balance_result_v1.json",
+            "sha256": "fb630de9be74a941d53fd027a32b5b50b4708fef928b6ae7cefc05fe7839e179",
+            "byte_length": 16164
+          }
+        ]
+      },
+      "retained": [
+        {
+          "archive_relative_path": "sdk2-creature-reversal-momentum-v1-declaration-verification-8e562f73d3a047fb868c5ca40707e8a3",
+          "receipt": {
+            "path": "receipt.json",
+            "sha256": "d085f7035375e90347c0a4a4498dcefc80f59ff4fee03361506e680d822cb09b",
+            "byte_length": 1477
+          },
+          "input_count": 4,
+          "retained_files": 4,
+          "retained_bytes": 18791,
+          "ok": true,
+          "exit_code": 0,
+          "wall_s": 0.41668829997070134,
+          "source_commit": "6685e8d2581c7d2fba08d1ec7bf95ea48c92fe75",
+          "invocation": {
+            "byte_length": 9388,
+            "path": "invocation.json",
+            "sha256": "4ee3fdd4d4fa11c59cf073fa36f765f7600320f6baa8ad12ade4ee3731b72d9a"
+          },
+          "stdout": {
+            "byte_length": 7926,
+            "path": "stdout.log",
+            "sha256": "bbb5ec0e6a2711ac135e37264de128a17fcdeb6bef77a2b6581f515c9a584af0"
+          },
+          "stderr": {
+            "byte_length": 0,
+            "path": "stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        {
+          "archive_relative_path": "sdk2-creature-reversal-momentum-controls-v1-verification-b400e117fe78421c99841769e7152970",
+          "receipt": {
+            "path": "receipt.json",
+            "sha256": "64995884c1913f598791d88cb3e33508ff056307b77c758075f3a00081f9ecd6",
+            "byte_length": 1644
+          },
+          "input_count": 5,
+          "retained_files": 4,
+          "retained_bytes": 42285,
+          "ok": true,
+          "exit_code": 0,
+          "wall_s": 0.6783773000352085,
+          "source_commit": "6685e8d2581c7d2fba08d1ec7bf95ea48c92fe75",
+          "invocation": {
+            "byte_length": 40188,
+            "path": "invocation.json",
+            "sha256": "90cd6e5ccc2d2787ba66ff1669d5fc67c4c8160a4e9765f8bcc02822051349ac"
+          },
+          "stdout": {
+            "byte_length": 453,
+            "path": "stdout.log",
+            "sha256": "2eb649ce982813d3d4ee5c776355b4523b42a5f8f60aaa9242ee1a9a719341fb"
+          },
+          "stderr": {
+            "byte_length": 0,
+            "path": "stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        {
+          "archive_relative_path": "sdk2-creature-reversal-momentum-read-v1-verification-ff2e2be74ac9440d8e1caa0930008dbc",
+          "receipt": {
+            "path": "receipt.json",
+            "sha256": "4a01e03db6462c987ae7fa142b3a4dcb1312ddf0a661f128e849422bcc262569",
+            "byte_length": 1810
+          },
+          "input_count": 6,
+          "retained_files": 4,
+          "retained_bytes": 27164,
+          "ok": false,
+          "exit_code": 1,
+          "wall_s": 1.1124895999673754,
+          "source_commit": "6685e8d2581c7d2fba08d1ec7bf95ea48c92fe75",
+          "invocation": {
+            "byte_length": 25085,
+            "path": "invocation.json",
+            "sha256": "bc3b3f40586ad37b05327dd6a0c54f53039590ec22e279c846081c44d7111a9c"
+          },
+          "stdout": {
+            "byte_length": 0,
+            "path": "stdout.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stderr": {
+            "byte_length": 269,
+            "path": "stderr.log",
+            "sha256": "f475094bdc26d16691b85bf4910430729d4af50fa1c2a4eaa596fab96c6a026a"
+          }
+        }
+      ],
+      "status": "technical_stop",
+      "passed": false,
+      "reason": "The first extraction kept only each pair of windows, then requested the opening from that list. The archive read stopped with a type error.",
+      "repair": "Keep the complete timing record with each opening and both clocked windows. Test a lost opening and a windows-only entry before re-reading. Preserve all comparisons, thresholds and periods.",
+      "failed_stage": 2,
+      "original_error": {
+        "byte_length": 269,
+        "path": "stderr.log",
+        "sha256": "f475094bdc26d16691b85bf4910430729d4af50fa1c2a4eaa596fab96c6a026a"
+      },
+      "auxiliary": []
+    }
+  ],
+  "independent_reader": 3,
+  "retained": [
+    {
+      "archive_relative_path": "sdk2-creature-reversal-momentum-v2-declaration-verification-8dd8b352cd93490b8553cfe738859d10",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "3dea11cfd2a88c974861a5f5ddc96fe9ba8fd8e6c1ca6fbc75b0c75617ee5e9e",
+        "byte_length": 1476
+      },
+      "input_count": 4,
+      "retained_files": 4,
+      "retained_bytes": 19862,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 0.5263135000132024,
+      "source_commit": "6685e8d2581c7d2fba08d1ec7bf95ea48c92fe75",
+      "invocation": {
+        "byte_length": 9931,
+        "path": "invocation.json",
+        "sha256": "836ed96523be47e8f156976c0fed6456b24e381f50c2e88553a95e3582abd0df"
+      },
+      "stdout": {
+        "byte_length": 8455,
+        "path": "stdout.log",
+        "sha256": "086f72bdb68e288f8772bf673ac2047d01095f6289dd97aaeb3b094466b4ad70"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "archive_relative_path": "sdk2-creature-reversal-momentum-controls-v2-verification-e745b75ae1bc47c6b3b726005fc4e139",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "befba0c9fae9e5d77e10ff095539a382557ab230a18fcbe2bfe12611ff29feeb",
+        "byte_length": 1643
+      },
+      "input_count": 5,
+      "retained_files": 4,
+      "retained_bytes": 42832,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 0.741117800003849,
+      "source_commit": "6685e8d2581c7d2fba08d1ec7bf95ea48c92fe75",
+      "invocation": {
+        "byte_length": 40735,
+        "path": "invocation.json",
+        "sha256": "a08c5ef6cd8b608945ab3e3781e26142976ef905674dc62557859dba07487696"
+      },
+      "stdout": {
+        "byte_length": 454,
+        "path": "stdout.log",
+        "sha256": "3b2cdd8bc4d938d8cb52ca578da2bc64454d1eab56c75b3674fb60debbd1506b"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "archive_relative_path": "sdk2-creature-reversal-momentum-read-v2-verification-97055fc988894518a85e96788c0d0196",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "b09b0ac34b04cbcc75a57dd98ce87d4261d05f9e80c30432daa2ad1deff67e00",
+        "byte_length": 1812
+      },
+      "input_count": 6,
+      "retained_files": 4,
+      "retained_bytes": 163456,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 29.923003800038714,
+      "source_commit": "6685e8d2581c7d2fba08d1ec7bf95ea48c92fe75",
+      "invocation": {
+        "byte_length": 25326,
+        "path": "invocation.json",
+        "sha256": "15126c4e7fb6fd13a15d3f00f7c7752e843e0d21c909d5e3de9920c02c8be65b"
+      },
+      "stdout": {
+        "byte_length": 136318,
+        "path": "stdout.log",
+        "sha256": "71c329c58d326c13820b6f09f8dd353a65f7553f4072fbcf621969af1655225c"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "archive_relative_path": "sdk2-creature-reversal-momentum-verify-v2-verification-b93c40f4d28143669572ad202ab004ae",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "1bc61db83b5b742201743c51b33e01cc77c643671dfebc41f7100f6e0e7a3cf2",
+        "byte_length": 1972
+      },
+      "input_count": 7,
+      "retained_files": 4,
+      "retained_bytes": 165321,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 33.69709430000512,
+      "source_commit": "6685e8d2581c7d2fba08d1ec7bf95ea48c92fe75",
+      "invocation": {
+        "byte_length": 26805,
+        "path": "invocation.json",
+        "sha256": "97fa367ecdd15ba6e7df2f1c00306c142c1fb60f154b3da3ea9a8c50390a1865"
+      },
+      "stdout": {
+        "byte_length": 136544,
+        "path": "stdout.log",
+        "sha256": "5a1e0d15e411578e5c6070b950418cc3339b2f8648c08c74aaa6a82b322545e1"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "summary": {
+    "controls": {
+      "source_commit": "6685e8d2581c7d2fba08d1ec7bf95ea48c92fe75",
+      "world_build_count": 0,
+      "solver_steps": 0,
+      "training_data_authority": false,
+      "physical_acceptance_authority": false,
+      "release_authority": false,
+      "proposal": [
+        "sdk2-creature-reversal-momentum-v2-declaration-verification-8dd8b352cd93490b8553cfe738859d10",
+        "3dea11cfd2a88c974861a5f5ddc96fe9ba8fd8e6c1ca6fbc75b0c75617ee5e9e"
+      ],
+      "valid": true,
+      "positive": 100,
+      "negative": 89,
+      "owners_opened": 0
+    },
+    "result": {
+      "ends": {
+        "rear": {
+          "windows": {
+            "rise": {
+              "valid": 0,
+              "absent": 8,
+              "improved": 0,
+              "counts": {
+                "turn": {},
+                "opposite": {},
+                "torso_up": {},
+                "speed": {},
+                "command": {},
+                "moment": {},
+                "prepared_up": {},
+                "opposite_up": {}
+              }
+            },
+            "loss": {
+              "valid": 0,
+              "absent": 8,
+              "improved": 0,
+              "counts": {
+                "turn": {},
+                "opposite": {},
+                "torso_up": {},
+                "speed": {},
+                "command": {},
+                "moment": {},
+                "prepared_up": {},
+                "opposite_up": {}
+              }
+            },
+            "early": {
+              "valid": 8,
+              "absent": 0,
+              "improved": 0,
+              "counts": {
+                "turn": {
+                  "more": 8
+                },
+                "opposite": {
+                  "more": 8
+                },
+                "torso_up": {
+                  "more": 8
+                },
+                "speed": {
+                  "more": 8
+                },
+                "command": {
+                  "more": 8
+                },
+                "moment": {
+                  "less": 8
+                },
+                "prepared_up": {
+                  "less": 8
+                },
+                "opposite_up": {
+                  "tied": 8
+                }
+              }
+            },
+            "late": {
+              "valid": 8,
+              "absent": 0,
+              "improved": 8,
+              "counts": {
+                "turn": {
+                  "more": 8
+                },
+                "opposite": {
+                  "more": 8
+                },
+                "torso_up": {
+                  "more": 8
+                },
+                "speed": {
+                  "more": 8
+                },
+                "command": {
+                  "more": 8
+                },
+                "moment": {
+                  "more": 8
+                },
+                "prepared_up": {
+                  "less": 8
+                },
+                "opposite_up": {
+                  "less": 8
+                }
+              }
+            }
+          },
+          "delivered": 8,
+          "nominate": false
+        },
+        "front": {
+          "windows": {
+            "rise": {
+              "valid": 0,
+              "absent": 8,
+              "improved": 0,
+              "counts": {
+                "turn": {},
+                "opposite": {},
+                "torso_up": {},
+                "speed": {},
+                "command": {},
+                "moment": {},
+                "prepared_up": {},
+                "opposite_up": {}
+              }
+            },
+            "loss": {
+              "valid": 0,
+              "absent": 8,
+              "improved": 0,
+              "counts": {
+                "turn": {},
+                "opposite": {},
+                "torso_up": {},
+                "speed": {},
+                "command": {},
+                "moment": {},
+                "prepared_up": {},
+                "opposite_up": {}
+              }
+            },
+            "early": {
+              "valid": 8,
+              "absent": 0,
+              "improved": 0,
+              "counts": {
+                "turn": {
+                  "more": 8
+                },
+                "opposite": {
+                  "more": 8
+                },
+                "torso_up": {
+                  "more": 8
+                },
+                "speed": {
+                  "more": 8
+                },
+                "command": {
+                  "more": 8
+                },
+                "moment": {
+                  "less": 8
+                },
+                "prepared_up": {
+                  "less": 8
+                },
+                "opposite_up": {
+                  "tied": 8
+                }
+              }
+            },
+            "late": {
+              "valid": 8,
+              "absent": 0,
+              "improved": 8,
+              "counts": {
+                "turn": {
+                  "more": 8
+                },
+                "opposite": {
+                  "more": 8
+                },
+                "torso_up": {
+                  "more": 8
+                },
+                "speed": {
+                  "more": 8
+                },
+                "command": {
+                  "more": 8
+                },
+                "moment": {
+                  "more": 8
+                },
+                "prepared_up": {
+                  "less": 8
+                },
+                "opposite_up": {
+                  "less": 8
+                }
+              }
+            }
+          },
+          "delivered": 8,
+          "nominate": false
+        }
+      },
+      "starts": 64,
+      "pairs": 16,
+      "crossing": 0,
+      "unresolved": 0,
+      "stands": 0,
+      "solves": 153600,
+      "commands": 30720,
+      "terms": 38400,
+      "causal_claim": false,
+      "confirmed_gain": false,
+      "training_authority": false,
+      "adoption": false
+    },
+    "agreement": true
+  },
+  "auxiliary": []
+}

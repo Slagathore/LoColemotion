@@ -103,7 +103,7 @@ func _initialize() -> void:
 		if not _gated_input() or not _feedback_tests() or not _replay_checks() or not _point_checks() or not _meter_checks():
 			quit(4)
 			return
-		print("LOCO_ROUTE_CHECK ", Transport.stringify({"body":packet["name"],"controls":(93 if _signed_mode() else 63),"worlds":0}))
+		print("LOCO_ROUTE_CHECK ", Transport.stringify({"body":packet["name"],"controls":(101 if packet["schema_version"] == "locolemotion_stride_transfer_input_v1" else (93 if _signed_mode() else 63)),"worlds":0}))
 		quit(0)
 		return
 	var leaf := OS.get_environment("LOCO_ROUTE_LEAF")

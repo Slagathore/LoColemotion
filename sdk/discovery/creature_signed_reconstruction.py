@@ -98,7 +98,13 @@ def inputs(plan, rev, route, attempt):
     image = checked(folder, build["binary"])
     assert digest(image) == plan["controller_sha256"] == "dea0c355f417b4bb6186a448135e8be4a0f996828f19dc4dfbaafbf7e8a34b2e"
     assert read(folder,build["receipt"])["ok"] and read(folder,build["stdout"])["image"] == build["binary"]
+    return setup_inputs(plan, rev, route, attempt, image, plan["arms"])
+
+
+def setup_inputs(plan, rev, route, attempt, image, indices):
+    """Recompute setup mappings with the verified controller image of this trial."""
     core = bridge.LocomotionCore(image)
+    controller = digest(image)
     first = read(Path("."), plan["opening"])
     result = read(Path("."), plan["opening_result"])
     owner = result["all_owners"][1]
@@ -113,7 +119,7 @@ def inputs(plan, rev, route, attempt):
     groups, selected = {}, {}
     for i,cell in enumerate(first["cells"]):
         b,condition,idx,side = map(int,cell["cell_id"].split("_")[1:])
-        if condition != 1 or b not in ([2] if route else [2,4]) or idx not in plan["arms"]:
+        if condition != 1 or b not in ([2] if route else [2,4]) or idx not in indices:
             continue
         start = first["initial_lateral_velocities_m_s"][i]
         assert start == (-.0045,.0045)[side]
@@ -128,7 +134,7 @@ def inputs(plan, rev, route, attempt):
         assert model["descriptor"] == cell["descriptor"] and cell["motor_effectiveness"] == [.75,.75,1.,1.]*2
         assert (b,idx,side) not in selected
         selected[b,idx,side] = cell, model, rows, start
-    assert set(selected) == set(product(([2] if route else [2,4]),plan["arms"],(0,1)))
+    assert set(selected) == set(product(([2] if route else [2,4]),indices,(0,1)))
     tables = archive_tables(plan)
     all_inputs = {}
     for host in HOSTS:
@@ -161,7 +167,7 @@ def inputs(plan, rev, route, attempt):
                 xml=model["model_xml"], height=model["spec"]["initial_qpos"][2], assignment=assignment,
                 godot_caps=[v["jolt"]["selected"] for v in tables[0][assignment["cell_id"]]["motors"]],
                 attempt_id=attempt,source_commit=rev,seed=1062259,arm=ARMS[idx],lateral_velocity_m_s=speed,
-                validate_only=False,controller_sha256=plan["controller_sha256"],frequency=120,input_only_controls=8,
+                validate_only=False,controller_sha256=controller,frequency=120,input_only_controls=8,
                 decisions=145 if route else 1440,frames=frames,canonical=base,targets=values,target_bits=projected,**extras)
             p["envelope"] = reference_projection(tables,p)
             all_inputs[code] = p

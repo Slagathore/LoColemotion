@@ -301,6 +301,25 @@ stopped before scoring. Two hosts checked setup speed after it changed.
 The cause of one request read failure remains unknown. Do not count
 an unstarted or invalid case as a walking loss.
 
+[Component twenty-eight](../sdk/discovery/creature_comparison_component_v28.json)
+closes the four runs on 6685e8d2. The [two reversal strokes](../sdk/discovery/creature_reversal_pitch_result_v2.json)
+produced zero qualifying stands and zero five-degree gains over all
+controls. All [observed peaks](../sdk/discovery/creature_reversal_momentum_result_v2.json)
+fell beyond the decomposition window. Preserve the failed extraction
+and the earlier refused pilot. The [combined warning](../sdk/discovery/creature_rapier_warning_result_v1.json)
+caught seven first crossings against five for either input alone.
+The [target check](../sdk/discovery/creature_rapier_mask_result_v1.json)
+and [braking comparison](../sdk/discovery/creature_rapier_braking_result_v1.json)
+leave two saturated histories unresolved. No intervention ran.
+
+Next compare the only repeated Warp lead, program 187, with opening 7.
+The [design](../sdk/discovery/creature_stride_transfer_design_v1.json)
+requires a fresh 16-start pilot, independent reconstruction and
+[reader agreement](../sdk/discovery/creature_signed_reader_width_result_v1.json)
+before 64 new starts. Keep the two Jolt builds separate. Follow
+the [current work order](SDK_PRODUCT_AND_ADAPTATION_ROADMAP.md)
+for acquisition, clock, force and evidence limits.
+
 The [twenty-seventh component](../sdk/discovery/creature_comparison_component_v27.json)
 closes the [full repetitions](../sdk/discovery/creature_stride_repeat_result_v1.json)
 on 9ecca5ad. Program 187 cleared both distance comparisons and all
@@ -309,15 +328,6 @@ missed once in round two. Their exclusions stand. The [history review](../sdk/di
 found early differences in successful and failed repeats alike.
 Retain the gain on four exposed signed Warp cases only. Transfer and
 speed tracking remain open. Use fresh controls for each new trial.
-
-The [independent reset review](../sdk/discovery/creature_reversal_reset_review_result_v1.json)
-identified a zero-angle check on prepared starts. Leave the original
-34 invalid starts and 64 withheld starts closed. The [fresh pilot](../sdk/discovery/creature_reversal_pitch_design_v2.json)
-keeps the comparison fixed. The [Rapier experiment](../sdk/discovery/creature_rapier_warning_design_v1.json)
-tests the union of two warnings against each channel on the same
-unmodified commands. Neither question authorizes training or release.
-See the [current order](SDK_PRODUCT_AND_ADAPTATION_ROADMAP.md) for
-the pilot requirements and subsequent transfer plan.
 
 The [twenty-sixth component](../sdk/discovery/creature_comparison_component_v26.json)
 closes the [freshly segmented sweep](../sdk/discovery/creature_stride_sweep_result_v2.json) on 8aeb76ca.

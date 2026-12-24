@@ -1,0 +1,1054 @@
+{
+  "schema_version": "locolemotion_reversal_pitch_result_v2",
+  "source_commit": "6685e8d2581c7d2fba08d1ec7bf95ea48c92fe75",
+  "date": "2026-12-24",
+  "component": {
+    "path": "sdk/discovery/creature_comparison_component_v27.json",
+    "sha256": "9b79237b3eeb5a5e5c69a936e5b251b6ebf8c47add737466c33aa37c94e307a1"
+  },
+  "retained_in": "SporeSpore_Evidence",
+  "all_attempts_retained": true,
+  "confirmed_gain": false,
+  "physical_acceptance_authority": false,
+  "training_data_authority": false,
+  "automatic_adoption": false,
+  "release_authority": false,
+  "model_trained": false,
+  "equivalence_authority": false,
+  "qualification_authority": false,
+  "challenge_execution_authority": false,
+  "ledger_scope": {
+    "authority_mode": "development_discovery",
+    "engine_scope": "mujoco_cpu",
+    "question_class": "finite decision",
+    "subsystem": "discovery"
+  },
+  "step": "swing",
+  "question": "Does reversing the far limbs at release add the required signed turn and margin while retaining load, standing, peak rotation and joint safety?",
+  "design": {
+    "path": "sdk/discovery/creature_reversal_pitch_design_v2.json",
+    "sha256": "96e8fe70d7ea70d36079cc169c03a13b655e365abdba2917adb4739697dd0d5e",
+    "byte_length": 14097
+  },
+  "protocol": {
+    "path": "sdk/discovery/creature_reversal_pitch_v2.json",
+    "sha256": "95c9027189c7a360daf02e6f3e58abdef5b7d3141be1f55a0b6101b2bf597cec",
+    "byte_length": 495256
+  },
+  "rule": "For each of the two reversal arms require the first loaded elements to be confined to its own distal pair, increased distal share and decreased torso share relative to neutral, a turn of at least five degrees toward that arm's rise, and at least five degrees more in that direction than every one of the seven other roles including the original preparation at that end at solve 120. Use strict positive differences for the load shares, treating changes of 1e-9 or less as ties. Treat elevations within 1e-8 degree of the five-degree criterion as boundary cases with no lead. Require both signs on at least two bodies. Withhold priority for any crossing or unresolved model correction in the full panel, loss of any single comparator stand, or a body where neutral beats this arm by five degrees of peak rotation on both signs. Count the latter as a loss even within 1e-8 degree of the boundary. Report both reversal arms, every signed outcome and terminal losses. No threshold is changed after observing outcomes. For a signed gain also require a changed delivery at identical initial coordinates. On the first solved sample compare applied native targets on the opposite four joints against the unchanged coupled start of the same sign. For a front trial require rear velocities to be no lower and at least one to be higher on each rear limb. For a rear trial require front velocities to be no higher and at least one to be lower on each front limb. Record all differences. Treat unchanged delivery as a miss on that signed case. A mismatched stream is a technical refusal.",
+  "stop": "Stop on a broken delivery, missing file, failed cleanup, source or binding change, invalid gate or inconsistent replay. Keep the entire technical refusal. Withhold dependent roles and preserve all observed misses. No replacement or acceptance on incomplete coverage.",
+  "pilot_worlds": 34,
+  "main_worlds": 64,
+  "planned_worlds": 98,
+  "world_build_count": 98,
+  "solver_steps": 230580,
+  "verified_decisions": 46116,
+  "calendar_basis": "Owner clocks precede final archive indexing. Reader clocks and cleanup checks are accounted separately.",
+  "invalid_worlds": 0,
+  "withheld_worlds": 0,
+  "jobs": [
+    {
+      "owner": "sdk2-drive-reversal-route-v2",
+      "reader": "sdk2-drive-reversal-route-v2-verification-7f982c2744d34d7e82397099bc3e42fa",
+      "role": "pilot",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "1905725d9346058d5688996b7460e6b3ab79715e756f4e216048fb0065b2da16",
+        "byte_length": 1258890
+      },
+      "verification": {
+        "archive_relative_path": "sdk2-drive-reversal-route-v2-verification-7f982c2744d34d7e82397099bc3e42fa",
+        "receipt": {
+          "path": "receipt.json",
+          "sha256": "4af962661db200fbb82d4dfd717657ae935ea047e1854b7beff6ecabb6089212",
+          "byte_length": 1084
+        },
+        "stdout": {
+          "byte_length": 51518,
+          "path": "stdout.log",
+          "sha256": "c7b967fc00d1f2b5f357dbdc1741f4147199a118efff37572240cf19d4a38f10"
+        },
+        "stderr": {
+          "byte_length": 0,
+          "path": "stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "invocation": {
+          "byte_length": 1303,
+          "path": "invocation.json",
+          "sha256": "9bbc0f6103239b8dad51b60c728972edd3de4dbbfb7b800a50a579f5ced564d8"
+        },
+        "wall_s": 22.70170750003308,
+        "source_commit": "6685e8d2581c7d2fba08d1ec7bf95ea48c92fe75"
+      },
+      "gate": {
+        "path": "gate-receipt.json",
+        "sha256": "07f57c12c5b3c94b99ae88feef08be336018e67ddeeca3a004c3e9bfc2d2ba36",
+        "byte_length": 502854
+      },
+      "claim": {
+        "path": "consumed.json",
+        "sha256": "e5b98f7b817effa34a819413d93c779520a521e2117ec70dc04847e2008bef93",
+        "byte_length": 829
+      },
+      "plan": {
+        "path": "sdk/discovery/creature_reversal_pitch_v2.json",
+        "sha256": "95c9027189c7a360daf02e6f3e58abdef5b7d3141be1f55a0b6101b2bf597cec",
+        "byte_length": 495256
+      },
+      "source_commit": "6685e8d2581c7d2fba08d1ec7bf95ea48c92fe75",
+      "prior": null,
+      "inventory_sha256": "0ebb5274178ea5624906cec587588b9bc17b638c876bcad2344b3eff7c631595",
+      "cost": {
+        "worlds": 34,
+        "commands": 15396,
+        "steps": 76980,
+        "python": 947,
+        "cleanups": 54,
+        "files": 3130,
+        "bytes": 1100274502,
+        "adapter": 0,
+        "identity": 0,
+        "owner_s": 582.2970000000205,
+        "reader_s": 22.70170750003308
+      },
+      "eligible": 0,
+      "joint_crossings": 0,
+      "nonconvergence": 0,
+      "result": {
+        "path": "reader/result.json",
+        "sha256": "f44a4f109c2be55e4fa0016b89bc7084d1e65b59b4e4d44682b313a082ed94e8",
+        "byte_length": 141817
+      },
+      "replay": {
+        "serial_agreement": true,
+        "wall_s": {
+          "reader-part-0": 43.42200000002049,
+          "reader-part-1": 42.92200000002049,
+          "reader-part-2": 43.21899999998277,
+          "reader-part-3": 43.21899999998277,
+          "reader-serial": 148.85899999999674
+        },
+        "parts": [
+          [
+            0,
+            4,
+            8,
+            12,
+            16,
+            20,
+            24,
+            28,
+            32
+          ],
+          [
+            1,
+            5,
+            9,
+            13,
+            17,
+            21,
+            25,
+            29,
+            33
+          ],
+          [
+            2,
+            6,
+            10,
+            14,
+            18,
+            22,
+            26,
+            30
+          ],
+          [
+            3,
+            7,
+            11,
+            15,
+            19,
+            23,
+            27,
+            31
+          ]
+        ],
+        "parallel_s": 59.71899999998277
+      },
+      "timing_sha256": "de1b5acab34c2cf20fc57a5b5b26e946bcfd4ee30de4961bb4b0c27bb100bc32"
+    },
+    {
+      "owner": "sdk2-drive-reversal-v2",
+      "reader": "sdk2-drive-reversal-v2-verification-19d8f4d1a2c94966bc05676af172f3b5",
+      "role": "main",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "01d671682fdc967a6d714b49bfa0864e058bb9feda4deab8436dd98565498546",
+        "byte_length": 1304484
+      },
+      "verification": {
+        "archive_relative_path": "sdk2-drive-reversal-v2-verification-19d8f4d1a2c94966bc05676af172f3b5",
+        "receipt": {
+          "path": "receipt.json",
+          "sha256": "e3ee211051289d07611685aa23d9e6bab8e8748b55b6966fc93cdd2773087e03",
+          "byte_length": 1078
+        },
+        "stdout": {
+          "byte_length": 100530,
+          "path": "stdout.log",
+          "sha256": "d8cb4e2c367f142606c090bc670bea53be3296f6d31b779e4d5d6929d0a16045"
+        },
+        "stderr": {
+          "byte_length": 0,
+          "path": "stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "invocation": {
+          "byte_length": 1292,
+          "path": "invocation.json",
+          "sha256": "cb521f6d08af0b7125beaeba479a529f3375b3e4e9340c510f6d1d4df30dbd50"
+        },
+        "wall_s": 29.2245064000017,
+        "source_commit": "6685e8d2581c7d2fba08d1ec7bf95ea48c92fe75"
+      },
+      "gate": {
+        "path": "gate-receipt.json",
+        "sha256": "e2492305816bd58243809128d8ad75fb6b40f3b10012a19c40ee55bc25c4f2fa",
+        "byte_length": 503130
+      },
+      "claim": {
+        "path": "consumed.json",
+        "sha256": "b70f3ebe2916241e7421203dc9491cf6ac85cb2c1932e9da8598ac91deddca12",
+        "byte_length": 1151
+      },
+      "plan": {
+        "path": "sdk/discovery/creature_reversal_pitch_v2.json",
+        "sha256": "95c9027189c7a360daf02e6f3e58abdef5b7d3141be1f55a0b6101b2bf597cec",
+        "byte_length": 495256
+      },
+      "source_commit": "6685e8d2581c7d2fba08d1ec7bf95ea48c92fe75",
+      "prior": [
+        "sdk2-drive-reversal-route-v2",
+        "1905725d9346058d5688996b7460e6b3ab79715e756f4e216048fb0065b2da16",
+        "sdk2-drive-reversal-route-v2-verification-7f982c2744d34d7e82397099bc3e42fa",
+        "4af962661db200fbb82d4dfd717657ae935ea047e1854b7beff6ecabb6089212"
+      ],
+      "inventory_sha256": "3ba77d1623c2740343bcd0673d1470fe500f6f75f005dd1efa53aacc3f8c60b4",
+      "cost": {
+        "worlds": 64,
+        "commands": 30720,
+        "steps": 153600,
+        "python": 947,
+        "cleanups": 53,
+        "files": 3364,
+        "bytes": 1891106752,
+        "adapter": 0,
+        "identity": 0,
+        "owner_s": 575.1089999999967,
+        "reader_s": 29.2245064000017
+      },
+      "eligible": 0,
+      "joint_crossings": 0,
+      "nonconvergence": 0,
+      "result": {
+        "path": "reader/result.json",
+        "sha256": "bb93a0b3a0b9ac6e2290ab734996dbc7e014d762d0ca63d0dc1c27ea9a0dcc41",
+        "byte_length": 278368
+      },
+      "replay": {
+        "serial_agreement": null,
+        "wall_s": {
+          "reader-part-0": 86.21899999998277,
+          "reader-part-1": 85.89100000000326,
+          "reader-part-2": 86.42200000002049,
+          "reader-part-3": 86.39100000000326
+        },
+        "parts": [
+          [
+            0,
+            4,
+            8,
+            12,
+            16,
+            20,
+            24,
+            28,
+            32,
+            36,
+            40,
+            44,
+            48,
+            52,
+            56,
+            60
+          ],
+          [
+            1,
+            5,
+            9,
+            13,
+            17,
+            21,
+            25,
+            29,
+            33,
+            37,
+            41,
+            45,
+            49,
+            53,
+            57,
+            61
+          ],
+          [
+            2,
+            6,
+            10,
+            14,
+            18,
+            22,
+            26,
+            30,
+            34,
+            38,
+            42,
+            46,
+            50,
+            54,
+            58,
+            62
+          ],
+          [
+            3,
+            7,
+            11,
+            15,
+            19,
+            23,
+            27,
+            31,
+            35,
+            39,
+            43,
+            47,
+            51,
+            55,
+            59,
+            63
+          ]
+        ],
+        "parallel_s": 90.07799999997951
+      },
+      "timing_sha256": "2563194009e2240252ca2a060025234427e2c5ce0dda4501f540517ca9859511"
+    }
+  ],
+  "totals": {
+    "worlds": 98,
+    "commands": 46116,
+    "steps": 230580,
+    "python": 1894,
+    "cleanups": 107,
+    "files": 6494,
+    "bytes": 2991381254,
+    "adapter": 0,
+    "identity": 0,
+    "owner_s": 1157.4060000000172,
+    "reader_s": 51.92621390003478
+  },
+  "accounting_agreement": true,
+  "all_claims_accounted": true,
+  "outcome": {
+    "arms": {
+      "reverse_front": {
+        "cases": [
+          {
+            "body": 0,
+            "sign": 1,
+            "complete": true,
+            "leading": true,
+            "distal": 0.26387986955485676,
+            "unload": 0.26387986955485676,
+            "load": true,
+            "turn": 4.990180365907511,
+            "delta": {
+              "neutral": 4.988525838690206,
+              "front": 2.6656753107541817,
+              "rear": 7.335123778059248,
+              "both": 4.973830076356709,
+              "coupled_front": 2.2033262017627444,
+              "coupled_rear": 7.670479674704131,
+              "reverse_rear": 9.962074093823553
+            },
+            "moved": false,
+            "boundary": false,
+            "both": false,
+            "delta_rad_s": [
+              0.4,
+              0.4,
+              0.4,
+              0.4
+            ],
+            "delivered": true
+          },
+          {
+            "body": 0,
+            "sign": -1,
+            "complete": true,
+            "leading": true,
+            "distal": 0.26387986955321663,
+            "unload": 0.2638798695532165,
+            "load": true,
+            "turn": 4.990180365894202,
+            "delta": {
+              "neutral": 4.988525838676897,
+              "front": 2.6656753107408724,
+              "rear": 7.335123778045939,
+              "both": 4.9738300763434,
+              "coupled_front": 2.2033262017494346,
+              "coupled_rear": 7.670479674690822,
+              "reverse_rear": 9.96207409381024
+            },
+            "moved": false,
+            "boundary": false,
+            "both": false,
+            "delta_rad_s": [
+              0.4,
+              0.4,
+              0.4,
+              0.4
+            ],
+            "delivered": true
+          },
+          {
+            "body": 1,
+            "sign": 1,
+            "complete": true,
+            "leading": true,
+            "distal": 0.2391134669852327,
+            "unload": 0.23911346698523273,
+            "load": true,
+            "turn": 6.615941931811337,
+            "delta": {
+              "front": 2.709812031646188,
+              "rear": 10.523338314902073,
+              "both": 6.593517676278956,
+              "coupled_front": 2.461639901742445,
+              "coupled_rear": 10.755353192971299,
+              "reverse_rear": 13.162368496117171,
+              "neutral": 6.613889601333069
+            },
+            "moved": false,
+            "boundary": false,
+            "both": false,
+            "delta_rad_s": [
+              0.4,
+              0.4,
+              0.4,
+              0.4
+            ],
+            "delivered": true
+          },
+          {
+            "body": 1,
+            "sign": -1,
+            "complete": true,
+            "leading": true,
+            "distal": 0.23911346698523273,
+            "unload": 0.23911346698523273,
+            "load": true,
+            "turn": 6.615941931811336,
+            "delta": {
+              "front": 2.709812031646188,
+              "rear": 10.523338314902073,
+              "both": 6.593517676278955,
+              "coupled_front": 2.461639901742444,
+              "coupled_rear": 10.7553531929713,
+              "reverse_rear": 13.162368496117168,
+              "neutral": 6.613889601333068
+            },
+            "moved": false,
+            "boundary": false,
+            "both": false,
+            "delta_rad_s": [
+              0.4,
+              0.4,
+              0.4,
+              0.4
+            ],
+            "delivered": true
+          },
+          {
+            "body": 3,
+            "sign": 1,
+            "complete": true,
+            "leading": true,
+            "distal": 0.23716806881053695,
+            "unload": 0.23716806881053698,
+            "load": true,
+            "turn": 4.9455961419708006,
+            "delta": {
+              "rear": 7.156553402090949,
+              "both": 4.9384113918393995,
+              "coupled_front": 2.2615895666546737,
+              "coupled_rear": 7.513496707363908,
+              "reverse_rear": 9.798746659530359,
+              "neutral": 4.9435668413143805,
+              "front": 2.7265662069651864
+            },
+            "moved": false,
+            "boundary": false,
+            "both": false,
+            "delta_rad_s": [
+              0.4,
+              0.4,
+              0.4,
+              0.4
+            ],
+            "delivered": true
+          },
+          {
+            "body": 3,
+            "sign": -1,
+            "complete": true,
+            "leading": true,
+            "distal": 0.23716806881053695,
+            "unload": 0.2371680688105371,
+            "load": true,
+            "turn": 4.9455961419708006,
+            "delta": {
+              "rear": 7.156553402090949,
+              "both": 4.938411391839398,
+              "coupled_front": 2.2615895666546733,
+              "coupled_rear": 7.513496707363929,
+              "reverse_rear": 9.798746659530355,
+              "neutral": 4.9435668413143805,
+              "front": 2.7265662069651864
+            },
+            "moved": false,
+            "boundary": false,
+            "both": false,
+            "delta_rad_s": [
+              0.4,
+              0.4,
+              0.4,
+              0.4
+            ],
+            "delivered": true
+          },
+          {
+            "body": 6,
+            "sign": 1,
+            "complete": true,
+            "leading": true,
+            "distal": 0.275644472058969,
+            "unload": 0.27564447205896914,
+            "load": true,
+            "turn": 6.508259016244588,
+            "delta": {
+              "both": 6.502410148582579,
+              "coupled_front": 2.3963591770332675,
+              "coupled_rear": 10.631578033761272,
+              "reverse_rear": 13.005102392950745,
+              "neutral": 6.507804013398138,
+              "front": 2.6427105093084235,
+              "rear": 10.364504271439657
+            },
+            "moved": false,
+            "boundary": false,
+            "both": false,
+            "delta_rad_s": [
+              0.4,
+              0.4,
+              0.4,
+              0.4
+            ],
+            "delivered": true
+          },
+          {
+            "body": 6,
+            "sign": -1,
+            "complete": true,
+            "leading": true,
+            "distal": 0.27564447205896925,
+            "unload": 0.27564447205896925,
+            "load": true,
+            "turn": 6.5082590162445895,
+            "delta": {
+              "both": 6.502410148582581,
+              "coupled_front": 2.3963591770332693,
+              "coupled_rear": 10.631578033761272,
+              "reverse_rear": 13.005102392950745,
+              "neutral": 6.50780401339814,
+              "front": 2.6427105093084204,
+              "rear": 10.364504271439658
+            },
+            "moved": false,
+            "boundary": false,
+            "both": false,
+            "delta_rad_s": [
+              0.4,
+              0.4,
+              0.4,
+              0.4
+            ],
+            "delivered": true
+          }
+        ],
+        "pairs": [],
+        "stand_losses": [],
+        "lost_peaks": [],
+        "priority": false
+      },
+      "reverse_rear": {
+        "cases": [
+          {
+            "body": 0,
+            "sign": 1,
+            "complete": true,
+            "leading": true,
+            "distal": 0.29746553833341266,
+            "unload": 0.2974655383334126,
+            "load": true,
+            "turn": 4.971893727916043,
+            "delta": {
+              "neutral": 4.973548255133347,
+              "front": 7.296398783069372,
+              "rear": 2.6269503157643053,
+              "both": 4.988244017466845,
+              "coupled_front": 7.758747892060809,
+              "coupled_rear": 2.291594419119423,
+              "reverse_front": 9.962074093823553
+            },
+            "moved": false,
+            "boundary": false,
+            "both": false,
+            "delta_rad_s": [
+              0.4,
+              0.4,
+              0.4,
+              0.4
+            ],
+            "delivered": true
+          },
+          {
+            "body": 0,
+            "sign": -1,
+            "complete": true,
+            "leading": true,
+            "distal": 0.2974655383334127,
+            "unload": 0.2974655383334127,
+            "load": true,
+            "turn": 4.971893727916039,
+            "delta": {
+              "neutral": 4.973548255133344,
+              "front": 7.296398783069368,
+              "rear": 2.6269503157643017,
+              "both": 4.988244017466841,
+              "coupled_front": 7.758747892060806,
+              "coupled_rear": 2.291594419119419,
+              "reverse_front": 9.96207409381024
+            },
+            "moved": false,
+            "boundary": false,
+            "both": false,
+            "delta_rad_s": [
+              0.4,
+              0.4,
+              0.4,
+              0.4
+            ],
+            "delivered": true
+          },
+          {
+            "body": 1,
+            "sign": 1,
+            "complete": true,
+            "leading": true,
+            "distal": 0.28071890775205904,
+            "unload": 0.2807189077520591,
+            "load": true,
+            "turn": 6.546426564305834,
+            "delta": {
+              "front": 10.452556464470984,
+              "rear": 2.639030181215097,
+              "both": 6.568850819838215,
+              "coupled_front": 10.700728594374727,
+              "coupled_rear": 2.4070153031458723,
+              "reverse_front": 13.162368496117171,
+              "neutral": 6.548478894784102
+            },
+            "moved": false,
+            "boundary": false,
+            "both": false,
+            "delta_rad_s": [
+              0.4,
+              0.4,
+              0.4,
+              0.4
+            ],
+            "delivered": true
+          },
+          {
+            "body": 1,
+            "sign": -1,
+            "complete": true,
+            "leading": true,
+            "distal": 0.28071890775205904,
+            "unload": 0.2807189077520591,
+            "load": true,
+            "turn": 6.546426564305833,
+            "delta": {
+              "front": 10.45255646447098,
+              "rear": 2.6390301812150945,
+              "both": 6.568850819838214,
+              "coupled_front": 10.700728594374723,
+              "coupled_rear": 2.407015303145868,
+              "reverse_front": 13.162368496117168,
+              "neutral": 6.5484788947841
+            },
+            "moved": false,
+            "boundary": false,
+            "both": false,
+            "delta_rad_s": [
+              0.4,
+              0.4,
+              0.4,
+              0.4
+            ],
+            "delivered": true
+          },
+          {
+            "body": 3,
+            "sign": 1,
+            "complete": true,
+            "leading": true,
+            "distal": 0.27960384776778857,
+            "unload": 0.27960384776778857,
+            "load": true,
+            "turn": 4.853150517559558,
+            "delta": {
+              "rear": 2.64219325743941,
+              "both": 4.860335267690959,
+              "coupled_front": 7.537157092875685,
+              "coupled_rear": 2.2852499521664504,
+              "reverse_front": 9.798746659530359,
+              "neutral": 4.855179818215978,
+              "front": 7.072180452565172
+            },
+            "moved": false,
+            "boundary": false,
+            "both": false,
+            "delta_rad_s": [
+              0.4,
+              0.4,
+              0.4,
+              0.4
+            ],
+            "delivered": true
+          },
+          {
+            "body": 3,
+            "sign": -1,
+            "complete": true,
+            "leading": true,
+            "distal": 0.27960384776778857,
+            "unload": 0.27960384776778857,
+            "load": true,
+            "turn": 4.8531505175595555,
+            "delta": {
+              "rear": 2.6421932574394074,
+              "both": 4.860335267690958,
+              "coupled_front": 7.537157092875683,
+              "coupled_rear": 2.285249952166427,
+              "reverse_front": 9.798746659530355,
+              "neutral": 4.8551798182159756,
+              "front": 7.07218045256517
+            },
+            "moved": false,
+            "boundary": false,
+            "both": false,
+            "delta_rad_s": [
+              0.4,
+              0.4,
+              0.4,
+              0.4
+            ],
+            "delivered": true
+          },
+          {
+            "body": 6,
+            "sign": 1,
+            "complete": true,
+            "leading": true,
+            "distal": 0.2835728129743067,
+            "unload": 0.2835728129743068,
+            "load": true,
+            "turn": 6.496843376706157,
+            "delta": {
+              "both": 6.502692244368165,
+              "coupled_front": 10.608743215917478,
+              "coupled_rear": 2.3735243591894735,
+              "reverse_front": 13.005102392950745,
+              "neutral": 6.497298379552607,
+              "front": 10.36239188364232,
+              "rear": 2.6405981215110876
+            },
+            "moved": false,
+            "boundary": false,
+            "both": false,
+            "delta_rad_s": [
+              0.4,
+              0.4,
+              0.4,
+              0.4
+            ],
+            "delivered": true
+          },
+          {
+            "body": 6,
+            "sign": -1,
+            "complete": true,
+            "leading": true,
+            "distal": 0.28357281297430675,
+            "unload": 0.2835728129743067,
+            "load": true,
+            "turn": 6.496843376706155,
+            "delta": {
+              "both": 6.502692244368164,
+              "coupled_front": 10.608743215917475,
+              "coupled_rear": 2.3735243591894717,
+              "reverse_front": 13.005102392950745,
+              "neutral": 6.497298379552605,
+              "front": 10.362391883642324,
+              "rear": 2.6405981215110867
+            },
+            "moved": false,
+            "boundary": false,
+            "both": false,
+            "delta_rad_s": [
+              0.4,
+              0.4,
+              0.4,
+              0.4
+            ],
+            "delivered": true
+          }
+        ],
+        "pairs": [],
+        "stand_losses": [],
+        "lost_peaks": [],
+        "priority": false
+      }
+    },
+    "bodies": [
+      0,
+      1,
+      3,
+      6
+    ],
+    "over_five": 8,
+    "over_all_controls": 0,
+    "paired": 0,
+    "priority": [],
+    "loaded": 16,
+    "signed": 16,
+    "verified_stands": 0,
+    "crossings": 0,
+    "nonconvergence": 0,
+    "turn_at_120": [
+      4.8531505175595555,
+      6.615941931811337
+    ],
+    "margin_at_120": [
+      2.2033262017494346,
+      2.461639901742445
+    ],
+    "directed_at_600": [
+      6.417144367436833,
+      11.3665094861433
+    ],
+    "cases": [
+      {
+        "body": 0,
+        "sign": 1,
+        "arm": "reverse_front",
+        "nearest": "coupled_front",
+        "turn": 4.990180365907511,
+        "margin": 2.2033262017627444,
+        "range_cleared": false,
+        "margin_cleared": false,
+        "solves_600": 7.443085793933881
+      },
+      {
+        "body": 0,
+        "sign": -1,
+        "arm": "reverse_front",
+        "nearest": "coupled_front",
+        "turn": 4.990180365894202,
+        "margin": 2.2033262017494346,
+        "range_cleared": false,
+        "margin_cleared": false,
+        "solves_600": 7.443085793933929
+      },
+      {
+        "body": 1,
+        "sign": 1,
+        "arm": "reverse_front",
+        "nearest": "coupled_front",
+        "turn": 6.615941931811337,
+        "margin": 2.461639901742445,
+        "range_cleared": true,
+        "margin_cleared": false,
+        "solves_600": 11.366509486143295
+      },
+      {
+        "body": 1,
+        "sign": -1,
+        "arm": "reverse_front",
+        "nearest": "coupled_front",
+        "turn": 6.615941931811336,
+        "margin": 2.461639901742444,
+        "range_cleared": true,
+        "margin_cleared": false,
+        "solves_600": 11.3665094861433
+      },
+      {
+        "body": 3,
+        "sign": 1,
+        "arm": "reverse_front",
+        "nearest": "coupled_front",
+        "turn": 4.9455961419708006,
+        "margin": 2.2615895666546737,
+        "range_cleared": false,
+        "margin_cleared": false,
+        "solves_600": 7.6588276156901
+      },
+      {
+        "body": 3,
+        "sign": -1,
+        "arm": "reverse_front",
+        "nearest": "coupled_front",
+        "turn": 4.9455961419708006,
+        "margin": 2.2615895666546733,
+        "range_cleared": false,
+        "margin_cleared": false,
+        "solves_600": 7.6588276156901
+      },
+      {
+        "body": 6,
+        "sign": 1,
+        "arm": "reverse_front",
+        "nearest": "coupled_front",
+        "turn": 6.508259016244588,
+        "margin": 2.3963591770332675,
+        "range_cleared": true,
+        "margin_cleared": false,
+        "solves_600": 10.365673344898383
+      },
+      {
+        "body": 6,
+        "sign": -1,
+        "arm": "reverse_front",
+        "nearest": "coupled_front",
+        "turn": 6.5082590162445895,
+        "margin": 2.3963591770332693,
+        "range_cleared": true,
+        "margin_cleared": false,
+        "solves_600": 10.365673344898394
+      },
+      {
+        "body": 0,
+        "sign": 1,
+        "arm": "reverse_rear",
+        "nearest": "coupled_rear",
+        "turn": 4.971893727916043,
+        "margin": 2.291594419119423,
+        "range_cleared": false,
+        "margin_cleared": false,
+        "solves_600": 7.008097788356002
+      },
+      {
+        "body": 0,
+        "sign": -1,
+        "arm": "reverse_rear",
+        "nearest": "coupled_rear",
+        "turn": 4.971893727916039,
+        "margin": 2.291594419119419,
+        "range_cleared": false,
+        "margin_cleared": false,
+        "solves_600": 7.008097788356006
+      },
+      {
+        "body": 1,
+        "sign": 1,
+        "arm": "reverse_rear",
+        "nearest": "coupled_rear",
+        "turn": 6.546426564305834,
+        "margin": 2.4070153031458723,
+        "range_cleared": true,
+        "margin_cleared": false,
+        "solves_600": 9.049605064655953
+      },
+      {
+        "body": 1,
+        "sign": -1,
+        "arm": "reverse_rear",
+        "nearest": "coupled_rear",
+        "turn": 6.546426564305833,
+        "margin": 2.407015303145868,
+        "range_cleared": true,
+        "margin_cleared": false,
+        "solves_600": 9.049605064655948
+      },
+      {
+        "body": 3,
+        "sign": 1,
+        "arm": "reverse_rear",
+        "nearest": "coupled_rear",
+        "turn": 4.853150517559558,
+        "margin": 2.2852499521664504,
+        "range_cleared": false,
+        "margin_cleared": false,
+        "solves_600": 6.417144367436833
+      },
+      {
+        "body": 3,
+        "sign": -1,
+        "arm": "reverse_rear",
+        "nearest": "coupled_rear",
+        "turn": 4.8531505175595555,
+        "margin": 2.285249952166427,
+        "range_cleared": false,
+        "margin_cleared": false,
+        "solves_600": 6.417144367436834
+      },
+      {
+        "body": 6,
+        "sign": 1,
+        "arm": "reverse_rear",
+        "nearest": "coupled_rear",
+        "turn": 6.496843376706157,
+        "margin": 2.3735243591894735,
+        "range_cleared": true,
+        "margin_cleared": false,
+        "solves_600": 10.171493527170744
+      },
+      {
+        "body": 6,
+        "sign": -1,
+        "arm": "reverse_rear",
+        "nearest": "coupled_rear",
+        "turn": 6.496843376706155,
+        "margin": 2.3735243591894717,
+        "range_cleared": true,
+        "margin_cleared": false,
+        "solves_600": 10.171493527170751
+      }
+    ],
+    "closed_comparison_sha256": "262bcf8f67c9a99642502ee3e7f44b8150e45130c4571bd3b256b6940804ac6c"
+  },
+  "interpretation": "Both reversals shifted loading and increased directed motion on every active case. Eight of sixteen turned through five degrees at solve 120. None exceeded every matched control by five degrees. No prepared stand met the existing rule. The fresh reset gate repaired a technical failure. It provides no behavioral credit.",
+  "status": "neither_reversal_cleared_the_signed_margin",
+  "limits": "Prepared CPU releases only. The 34 pilot starts include the guards and do not enter the 64-start result. Reversals changed magnitude as well as direction. No evidence of attained entry, standing, retained walking or transfer.",
+  "next_gate": "Reconstruct delivered velocity, the relative motion of the opposite pair and the external moment at the registered fixed and peak clocks. Retain entry from a fall as a separate question."
+}

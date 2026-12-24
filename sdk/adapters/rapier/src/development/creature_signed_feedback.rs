@@ -3,6 +3,7 @@
 use super::*;
 
 const INPUT: &str = "locolemotion_signed_feedback_input_v1";
+const STRIDE: &str = "locolemotion_stride_transfer_input_v1";
 const SESSION: &str = "locolemotion_signed_feedback_session_v1";
 const LABELS: [&str; 8] = [
     "fixed27", "repeat", "baseline", "scheduler",
@@ -15,7 +16,7 @@ struct Prepared {
     start_z: f32,
 }
 
-fn prepare(raw: &Value, compiled: &CompiledQuadruped) -> Option<Prepared> {
+fn prepare(raw: &Value, compiled: &CompiledQuadruped, stride: bool) -> Option<Prepared> {
     let meta = &raw["envelope"];
     let assignment = &raw["assignment"];
     let shape = match compiled.descriptor_sha256.as_str() {
@@ -34,16 +35,40 @@ fn prepare(raw: &Value, compiled: &CompiledQuadruped) -> Option<Prepared> {
         3 => "wave_0",
         _ => "joint_population_27",
     };
-    if raw["schema_version"] != INPUT
+    let mut expected = format!("rapier_parry_{shape}_1_{index}_{side}");
+    if stride {
+        let spec = raw["continuation"].as_object()?;
+        let group = spec.get("repetition")?.as_u64()?;
+        let role = spec.get("program")?.as_str()?;
+        let family = match role {
+            "r7" => "lateral_wave",
+            "v187" => "discovery_stride_260_420_9",
+            _ => return None,
+        };
+        if index != 7
+            || spec.len() != 4
+            || group > 1
+            || spec.get("first_tick")?.as_u64()? != 181
+            || spec.get("family")?.as_str()? != family
+            || raw["controller_sha256"] != "d304076a8f3219bea45508ff5728b959c5b8c1bf3c072e36252c601a2fa274bd"
+            || !(steps == 1440 || (steps == 209 && shape == 2 && group == 0))
+        {
+            return None;
+        }
+        expected.push_str(&format!("_{role}_{group}"));
+    } else if raw.get("continuation").is_some() || !(steps == 1440 || (steps == 145 && shape == 2)) {
+        return None;
+    }
+    let schema = if stride { STRIDE } else { INPUT };
+    if raw["schema_version"] != schema
         || raw["feedback_schema"] != SESSION
         || raw["host"] != "rapier_parry"
         || raw["seed"] != 1062259
         || raw["frequency"] != 120
         || raw["input_only_controls"] != 8
-        || !(steps == 1440 || (steps == 145 && shape == 2))
         || raw["arm"] != *arm
         || raw["descriptor"] != assignment["descriptor"]
-        || raw["cell_id"] != format!("rapier_parry_{shape}_1_{index}_{side}")
+        || raw["cell_id"] != expected
         || assignment["profile"]["id"] != profile
         || assignment["cell_id"] != format!("amplitude_{shape}_1_{index}_{side}")
         || assignment["motor_effectiveness"].as_array()?.len() != 8
@@ -105,9 +130,19 @@ pub(super) fn damping_words(robot: &HostRobot, compiled: &CompiledQuadruped) -> 
 #[test]
 #[ignore = "requires the signed feedback preparation"]
 fn checks() {
-    let (raw, compiled, frames) = verified_packet(INPUT);
+    validate_signed(false);
+}
+
+#[test]
+#[ignore = "requires the reviewed stride continuation packet"]
+fn stride_checks() {
+    validate_signed(true);
+}
+
+fn validate_signed(stride: bool) {
+    let (raw, compiled, frames) = verified_packet(if stride { STRIDE } else { INPUT });
     assert_eq!(raw["validate_only"], true);
-    assert!(prepare(&raw, &compiled).is_some());
+    assert!(prepare(&raw, &compiled, stride).is_some());
     for i in 0..20 {
         let mut bad = raw.clone();
         match i {
@@ -132,15 +167,39 @@ fn checks() {
             18 => bad["envelope"]["motors"][0]["proposed_rapier_damping"] = json!(10.0_f32.to_bits()),
             _ => bad["seed"] = json!(0),
         }
-        assert!(prepare(&bad, &compiled).is_none());
+        assert!(prepare(&bad, &compiled, stride).is_none());
     }
-    check_delivery(raw, compiled, frames, 44 + 21);
+    if stride {
+        assert!(prepare(&raw, &compiled, false).is_none());
+        for i in 0..7 {
+            let mut bad = raw.clone();
+            match i {
+                0 => bad["continuation"]["program"] = json!("v109"),
+                1 => bad["continuation"]["first_tick"] = json!(180),
+                2 => bad["continuation"]["family"] = json!("other"),
+                3 => bad["continuation"]["repetition"] = json!(2),
+                4 => bad["continuation"]["extra"] = json!(false),
+                5 => bad["controller_sha256"] = json!("wrong"),
+                _ => bad["decisions"] = json!(145),
+            }
+            assert!(prepare(&bad, &compiled, true).is_none());
+        }
+    }
+    check_delivery(raw, compiled, frames, if stride { 73 } else { 65 });
 }
 
 #[test]
 #[ignore = "requires a clean checked publication, complete gate and exclusive claim"]
 fn run() {
     let (raw, compiled, _) = verified_packet(INPUT);
-    let setup = prepare(&raw, &compiled).expect("invalid signed settings");
+    let setup = prepare(&raw, &compiled, false).expect("invalid signed settings");
+    walk(raw, compiled, setup.steps, setup.pairs, setup.start_z, true);
+}
+
+#[test]
+#[ignore = "requires a fresh stride transfer claim on a verified publication"]
+fn stride_run() {
+    let (raw, compiled, _) = verified_packet(STRIDE);
+    let setup = prepare(&raw, &compiled, true).expect("invalid stride transfer");
     walk(raw, compiled, setup.steps, setup.pairs, setup.start_z, true);
 }

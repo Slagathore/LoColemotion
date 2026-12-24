@@ -4327,6 +4327,45 @@ carries all four openings forward. Retain the earlier motor projection
 sources, licensing limits and distinction between Jolt images.
 These comparisons add no outside data, training authority or release claim.
 
+### 2026-12-24. A prepared-turn miss, passive warnings and receiving trials
+
+[Component twenty-eight](../../sdk/discovery/creature_comparison_component_v28.json)
+records 146 starts, 94,516 decisions and 278,980 solver steps on
+6685e8d2. Four native owners retained 110,581 files and 8,347,603,825
+bytes. The [reversal](../../sdk/discovery/creature_reversal_pitch_result_v2.json)
+missed the signed advantage in every case. The
+[paired reconstruction](../../sdk/discovery/creature_reversal_momentum_result_v2.json)
+keeps the fixed clocks and excludes every later peak from the
+decomposition. It retains the first reader's extraction error.
+The [two-channel rule](../../sdk/discovery/creature_rapier_warning_result_v1.json)
+caught two more first events than either forecast alone. The
+[zero mask](../../sdk/discovery/creature_rapier_mask_result_v1.json) and
+[bounded braking](../../sdk/discovery/creature_rapier_braking_result_v1.json)
+found no complete intervention. All commands remained unchanged.
+
+The [reader experiment](../../sdk/discovery/creature_signed_reader_width_result_v1.json)
+reproduced 23,040 historical commands across four passes. Four readers
+saved 47.4 and 50.2 seconds against serial replay in opposite orders
+with higher CPU cost. These were repeated reads of four histories.
+Use the [transfer pilot](../../sdk/discovery/creature_stride_transfer_design_v1.json)
+to test the new reader on fresh observations. Keep physical work serial.
+
+The two prospective gates ran 1,878 safety cases, 6,420 adapter checks and
+196 verified shutdowns. The 502 focused tests, 210 result mutations and
+26 role substitutions checked the staged inputs. The early independent
+reader reversed the two slots for body 4 on its second repetition.
+The correction uses the original signed slots.
+
+The first pilot gate stopped before motion. Godot rejected the decoded
+repetition `0.0` because membership in an integer list distinguishes
+numeric types. The same packet with integer zero passed. The revised
+check admits the exact wire values `0.0` and `1.0` subject to the role.
+The original pilot packet passed and all twelve counterexamples
+failed in the isolated replay. The [component](../../sdk/discovery/creature_comparison_component_v28.json)
+keeps the three checks under `prepublication_notes.refused_gate` and
+retains the failed diagnostics. The transfer work through publication
+used zero new worlds.
+
 ### 2026-12-24. One sustained stride gain and a refused preparation
 
 [Component twenty-seven](../../sdk/discovery/creature_comparison_component_v27.json)

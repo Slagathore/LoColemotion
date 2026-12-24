@@ -289,7 +289,12 @@ def inputs(plan, run, successor=None):
     )
     runtime = inherited(tools["core"], tools["baseline"])
     require(sha_bindings(runtime) == plan["binding_digest"], "Inherited qualification changed")
-    tools["feedback"] = controller_image(plan)
+    if plan.get("schema_version") == "locolemotion_stride_transfer_design_v1":
+        import creature_stride_transfer_contract as transfer
+        require(successor is transfer, "Wrong stride transfer owner")
+        tools["feedback"] = transfer.controller_image(plan)
+    else:
+        tools["feedback"] = controller_image(plan)
     return head, tools, runtime
 
 
@@ -389,6 +394,10 @@ def linked_route(plan, rev, review, successor=None):
         and data["decision"] == owner["result"],
         "Unverified feedback route",
     )
+    if successor is not None and getattr(successor, "FIELD", None) == "stride_transfer":
+        import creature_stride_transfer_jobs as replay_jobs
+
+        replay_jobs.recheck(data, review)
     evidence_files(source, owner)
     return dict(
         source=source.name,

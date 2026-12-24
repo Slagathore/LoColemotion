@@ -449,7 +449,10 @@ def check_consumption(snapshot, expected):
 def conversation(folder, packet, core, child, limit, monitor=None):
     # Never advance from a partial message. The producer owns one file name at
     # each tick. Publish by exclusive create and a same-directory Windows rename.
-    if packet.get("feedback_schema") == "locolemotion_signed_feedback_session_v1":
+    if packet.get("schema_version") == "locolemotion_stride_transfer_input_v1":
+        from creature_stride_transfer_inputs import StrideSession
+        policy = StrideSession(core, packet)
+    elif packet.get("feedback_schema") == "locolemotion_signed_feedback_session_v1":
         from creature_signed_inputs import SignedSession
         policy = SignedSession(core, packet)
     else:

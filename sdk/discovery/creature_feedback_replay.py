@@ -84,7 +84,9 @@ def survey(key, p, body, record, version, motor=None, *, signed=None):
         assert p["feedback_schema"] == "locolemotion_feedback_session_v3"
     else:
         assert p["feedback_schema"] == "locolemotion_signed_feedback_session_v1"
-        assert identity(signed) == identity(p["envelope"]) and steps in (145,1440)
+        stride = p["schema_version"] == "locolemotion_stride_transfer_input_v1"
+        assert ("continuation" in p) == stride
+        assert identity(signed) == identity(p["envelope"]) and steps in ((209, 1440) if stride else (145, 1440))
         assert signed["condition"] == 1 and signed["speed"] in (-.0045, .0045)
     if p["host"] == "rapier_parry":
         projection = feedback_forces(p) if signed is None else [
@@ -651,7 +653,11 @@ def replay(p, where, core, profile, views, stamps, raw):
         if p["feedback_schema"] == "locolemotion_signed_feedback_session_v1":
             from creature_amplitude_repeat import Cell
             assert p["seed"] == 1062259 and identity(profile) == identity(p["assignment"]["profile"])
-            controller = Cell(core, p["assignment"], seed=1062259)
+            if p["schema_version"] == "locolemotion_stride_transfer_input_v1":
+                from check_creature_stride_transfer_inputs import binding, Cell as Continuing
+                controller = Continuing(core, binding(p), seed=1062259)
+            else:
+                controller = Cell(core, p["assignment"], seed=1062259)
         else:
             controller = CreatureController(
                 core, dict(cell_id=p["cell_id"], descriptor=p["descriptor"], profile=profile), seed=1061250
@@ -673,6 +679,9 @@ def replay(p, where, core, profile, views, stamps, raw):
                 line = next(file)
                 event = json.loads(line)
                 state, stability, kin = observed(p, r, s, event["command"], k)
+                if p.get("schema_version") == "locolemotion_stride_transfer_input_v1":
+                    from check_creature_stride_transfer_replay import reenact
+                    reenact(p, controller, event, k, state, stability, kin, r, core)
                 x = controller.step(
                     dict(
                         cell_id=controller.cell_id,
@@ -833,7 +842,11 @@ def recount(packet, views, raw, codes, first, path, case, route, motor=None):
         for k, t in (("full", 0), ("post_two_seconds", 240)):
             x, _, z = views[t]["poses"]["torso"][0]
             last = views[-1]["poses"]["torso"][0]
-            seconds = 12 - t / 120
+            if n == 520:
+                assert packet["schema_version"] == "locolemotion_stride_transfer_input_v1"
+            else:
+                assert n == 1440
+            seconds = (n - t) / 120
             v = [(last[0] - x) / seconds, (z - last[2]) / seconds]
             calculation[k] = dict(velocity_m_s=v, error_m_s=math.hypot(v[0] - 0.2, v[1]))
     report = case["screen"]

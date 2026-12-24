@@ -134,7 +134,8 @@ class Monitor:
         if not self.active:
             return None
         n = self.previous
-        allowed = ((145,1440) if self.p.get("feedback_schema") == "locolemotion_signed_feedback_session_v1"
+        horizon = 209 if self.p.get("schema_version") == "locolemotion_stride_transfer_input_v1" else 145
+        allowed = ((horizon,1440) if self.p.get("feedback_schema") == "locolemotion_signed_feedback_session_v1"
                    else (33,1440))
         require(n == len(self.solves) == len(self.digests) and n in allowed, "Incomplete motor history")
         seen = []

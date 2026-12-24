@@ -26,7 +26,11 @@ from run_creature_host_caps import ARCHIVE, sha
 def validate(packet, creature):
     require(packet["host"] == "mujoco" and (packet["decisions"] != 145 or packet["envelope"]["body"] == 2),
             "Only signed CPU starts")
-    check_packet(packet, creature)
+    if packet["schema_version"] == "locolemotion_stride_transfer_input_v1":
+        from creature_stride_transfer_inputs import check_packet as stride_packet
+        stride_packet(packet, creature)
+    else:
+        check_packet(packet, creature)
     envelope = packet["envelope"]
     native = deepcopy(creature)
     native["model_xml"] = envelope["cpu_xml"]
@@ -59,7 +63,16 @@ def checks(packet, creature):
         else:
             raise ValueError("Old CPU route accepted a signed packet")
         validate(packet, creature)
+        variants = ()
+        if "continuation" in packet:
+            variants = (
+                ("continuation.program", "v002"), ("continuation.repetition", 2),
+                ("continuation.family", "unknown"), ("continuation.first_tick", 180),
+                ("decisions", 145), ("controller_sha256", "wrong"),
+                ("schema_version", "locolemotion_signed_feedback_input_v1"), ("continuation", {}),
+            )
         for field, value in (
+            *variants,
             ("host", "rapier_parry"), ("lateral_velocity_m_s", .001), ("decisions", 33),
             ("cell_id", "other"), ("morphology_sha256", "wrong"), ("target_bits", []),
             ("envelope.cpu_xml", ""), ("envelope.cpu_xml_sha256", "wrong"),
@@ -95,7 +108,7 @@ def checks(packet, creature):
             except ValueError:
                 continue
             raise ValueError("Invalid response " + key)
-    return dict(body=packet["name"], controls=20+2+16+8, worlds=0)
+    return dict(body=packet["name"], controls=20+2+16+8+len(variants), worlds=0)
 
 
 def execute(packet, folder, core, native):

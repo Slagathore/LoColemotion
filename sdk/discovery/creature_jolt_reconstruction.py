@@ -51,7 +51,8 @@ def reference(limit):
 def reconstruct(p, frames, report):
     n = p["decisions"]
     signed = p.get("feedback_schema") == "locolemotion_signed_feedback_session_v1"
-    assert n in ((145, 1440) if signed else (33, 1440)) and n+1 == len(frames)
+    horizon = 209 if p.get("schema_version") == "locolemotion_stride_transfer_input_v1" else 145
+    assert n in ((horizon, 1440) if signed else (33, 1440)) and n+1 == len(frames)
     assert [x["tick"] for x in frames] == list(range(n+1)) and frames[0]["consumed_reply_sha256"] == ""
     assert "solved_motors" not in frames[0]
     if not p["cell_id"].startswith("godot_jolt_metered_"):

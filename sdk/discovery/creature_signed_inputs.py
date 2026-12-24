@@ -147,7 +147,7 @@ def check_packet(packet, model):
             and type(p["seed"]) is type(p["decisions"]) is type(p["frequency"]) is type(p["input_only_controls"]) is int
             and (p["decisions"] != 145 or b == 2)
             and type(p["lateral_velocity_m_s"]) is float, "Unregistered signed input")
-    require(p["schema_version"] == SCHEMA and p["feedback_schema"] == SESSION
+    require("continuation" not in p and p["schema_version"] == SCHEMA and p["feedback_schema"] == SESSION
             and p["host"] in ALL[:-1] and p["cell_id"] == identity(endpoint,cell["cell_id"])
             and p["descriptor"] == cell["descriptor"] == model["descriptor"]
             and p["name"] == p["descriptor"]["morphology_id"] and p["seed"] == SEED
@@ -155,6 +155,12 @@ def check_packet(packet, model):
             and p["input_only_controls"] == 8 and type(p["validate_only"]) is bool
             and p["lateral_velocity_m_s"] == [-.0045,.0045][side] and power == 1 and b in BODIES,
             "Crossed host or signed role")
+    check_projection(p, model)
+
+
+def check_projection(p, model):
+    """The initial eight frames exercise setup, without providing a live command."""
+    cell = p["assignment"]
     require(len(p["canonical"]) == len(p["targets"]) == 8, "Input-only mapping count")
     for t,(base,vector) in enumerate(zip(p["canonical"],p["targets"],strict=True)):
         require(base["semantic_step"] == t and base["world_build_count"] == 0

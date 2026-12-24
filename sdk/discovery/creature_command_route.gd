@@ -52,7 +52,10 @@ static func _budget(x: float) -> float:
 
 
 static func _signed_role(doc: Dictionary) -> bool:
-	if doc.get("schema_version") != "locolemotion_signed_feedback_input_v1" or doc.get("host") != "godot_jolt":
+	var stride: bool = doc.get("schema_version") == "locolemotion_stride_transfer_input_v1"
+	if not stride and (doc.get("schema_version") != "locolemotion_signed_feedback_input_v1" or doc.has("continuation")):
+		return false
+	if doc.get("host") != "godot_jolt":
 		return false
 	if doc.get("feedback_schema") != "locolemotion_signed_feedback_session_v1" or doc.get("seed") != 1062259:
 		return false
@@ -77,19 +80,36 @@ static func _signed_role(doc: Dictionary) -> bool:
 	var suffix := "%d_1_%d_%d" % [shape, role, side]
 	var velocity := 0.0045 if side == 1 else -0.0045
 	var prefix := "godot_jolt_metered_" if doc.has("jolt_meter") else "godot_jolt_"
+	var external := prefix + suffix
+	var pilot := 145
+	if stride:
+		if role != 7 or doc.get("controller_sha256") != "d304076a8f3219bea45508ff5728b959c5b8c1bf3c072e36252c601a2fa274bd":
+			return false
+		if not doc.get("continuation") is Dictionary:
+			return false
+		var spec: Dictionary = doc["continuation"]
+		if spec.size() != 4 or spec.get("first_tick") != 181 or spec.get("repetition") not in [0.0, 1.0]:
+			return false
+		if spec.get("program") not in ["r7", "v187"]:
+			return false
+		var expected := "lateral_wave" if spec["program"] == "r7" else "discovery_stride_260_420_9"
+		if spec.get("family") != expected or (doc["decisions"] == 209 and spec["repetition"] != 0):
+			return false
+		external += "_%s_%d" % [spec["program"], int(spec["repetition"])]
+		pilot = 209
 	var profile := "joint_population_27"
 	if role == 2:
 		profile = "baseline"
 	if role == 3:
 		profile = "wave_0"
 	return (env["schema_version"] == "locolemotion_signed_envelope_v1" and env["body"] == shape
-		and env["condition"] == 1 and env["cell_id"] == "amplitude_" + suffix and doc["cell_id"] == prefix + suffix
+		and env["condition"] == 1 and env["cell_id"] == "amplitude_" + suffix and doc["cell_id"] == external
 		and assignment["cell_id"] == env["cell_id"] and assignment["profile"]["id"] == profile
 		and assignment["descriptor"] == doc["descriptor"] and doc["name"] == doc["descriptor"]["morphology_id"]
 		and doc["morphology"]["morphology_spec_sha256"] == doc["morphology_sha256"]
 		and assignment["motor_effectiveness"].size() == 8 and doc["godot_caps"].size() == 8 and env["motors"].size() == 8
 		and doc["arm"] == labels[role] and doc["frequency"] == 120 and doc["input_only_controls"] == 8
-		and (doc["decisions"] == 1440 or (shape == 2 and doc["decisions"] == 145))
+		and (doc["decisions"] == 1440 or (shape == 2 and doc["decisions"] == pilot))
 		and doc["lateral_velocity_m_s"] == velocity and env["speed"] == velocity and env["initial_z_bits"] == _bits(-velocity)
 		and env["original_xml"] == doc["model_xml_sha256"] and not env["release_authority"]
 		and not env["training_data_authority"] and not env["physical_acceptance_authority"]
