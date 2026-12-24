@@ -8,7 +8,7 @@ from creature_batch import require
 from creature_command_observation import bits
 from creature_command_packet import encode
 from creature_feedback_observation import differences
-from creature_lean_return_inputs import label, policy, schedule
+from creature_lean_return_inputs import ADVANCE, label, policy, schedule
 from creature_lean_return_session import Watch, angle
 from creature_stride_transfer_comparison import evaluate, combined
 from creature_stride_transfer_measurement import measure
@@ -30,7 +30,7 @@ def probes(packet, controls, core, samples):
     for t, row in enumerate(samples):
         watch.observe(t, angle(row["segments"]["torso"]["q"]))
     report = measure(packet, controls, core, policy(packet), None if mode == "r7" else 187,
-                     cue=watch.alert, respond=mode == "return")
+                     cue=ADVANCE if mode == "advance" else watch.alert, respond=mode in ("advance", "return"))
     report["alert"] = watch.alert
     return report
 

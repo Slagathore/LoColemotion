@@ -51,13 +51,13 @@ def windows(p, views, raw, failures, codes, first, path, record, route, effort, 
     return prior.windows(p, views, raw, failures, codes, first, path, record, route, effort, grade, lean=True)
 
 
-def switches(views, record):
+def switches(views, record, *, fixed=False):
     assert "alert" not in views[-1] and len(views) in (1201, 1441)
     fire = next((i for i, v in enumerate(views[:-1]) if v["alert"] is not None), None)
     sample = []
     for t, v in enumerate(views[:-1]):
         assert v["alert"] == (None if fire is None or t < fire else fire)
-        if t == fire or t in prior.CHECK:
+        if t in prior.CHECK or (not fixed and t == fire):
             assert v["probe"]["tick"] == t
             sample.append(v["probe"])
         else:

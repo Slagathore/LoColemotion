@@ -4,7 +4,7 @@ import math
 
 from creature_batch import require
 from creature_feedback_session import Session
-from creature_lean_return_inputs import check_packet, policy
+from creature_lean_return_inputs import ADVANCE, check_packet, policy
 from creature_stride_repeat_action import Cell
 
 
@@ -48,11 +48,13 @@ def apply(controller, code, alert, tick):
 
 
 class ReturnSession(Session):
+    timed = False
+
     def __init__(self, core, packet):
         self.core, self.packet, self.index = core, packet, 0
         self.controller = Cell(core, policy(packet), seed=packet["seed"])
         try:
-            check_packet(packet, self.controller.creature)
+            check_packet(packet, self.controller.creature, timed=self.timed)
             self.watch = Watch()
             self.code = packet["continuation"]["program"]
         except BaseException:
@@ -63,5 +65,13 @@ class ReturnSession(Session):
         require(type(s["tick"]) is int and s["tick"] == self.index < self.packet["decisions"], "Stale alert frame")
         torso, = [b for b in s["snapshot"]["ordered_bodies"] if b["body_id"] == "torso"]
         fired = self.watch.observe(self.index, angle(torso["orientation_xyzw"]))
-        apply(self.controller, self.code, fired, self.index)
+        if self.code == "advance":
+            # Keep measuring lean but return on the registered clock even if the warning never fires.
+            apply(self.controller, "return", ADVANCE if self.index >= ADVANCE else None, self.index)
+        else:
+            apply(self.controller, self.code, fired, self.index)
         return super().respond(s, ticket)
+
+
+class TimedSession(ReturnSession):
+    timed = True

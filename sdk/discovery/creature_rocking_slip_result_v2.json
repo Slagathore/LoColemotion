@@ -1,0 +1,4912 @@
+{
+  "schema_version": "locolemotion_creature_rocking_slip_result_v2",
+  "source_commit": "6deb7c9eeff92402235637d4eaef4aa2f8d44a2c",
+  "date": "2026-12-24",
+  "component": {
+    "path": "sdk/discovery/creature_comparison_component_v30.json",
+    "sha256": "b099e6325878a713ee2b128e5443c4fd35f17e610e567ed8674b203d84574130"
+  },
+  "retained_in": "SporeSpore_Evidence",
+  "all_attempts_retained": true,
+  "confirmed_gain": false,
+  "physical_acceptance_authority": false,
+  "training_data_authority": false,
+  "automatic_adoption": false,
+  "release_authority": false,
+  "model_trained": false,
+  "equivalence_authority": false,
+  "qualification_authority": false,
+  "challenge_execution_authority": false,
+  "step": "swing",
+  "question": "At which commands does net work first exclude the original steering line, and do either of two locally dissipative alternatives keep the roll impulse gain and instantaneous motor feasibility on all eight counterstrokes?",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "mujoco_cpu",
+    "authority_mode": "archive_only",
+    "question_class": "development"
+  },
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "design": {
+    "step": "swing",
+    "ledger_scope": {
+      "subsystem": "discovery",
+      "engine_scope": "mujoco_cpu",
+      "authority_mode": "archive_only",
+      "question_class": "development"
+    },
+    "why": "The roll-favorable endpoint and measured forces could not meet the command work condition on 58 counterstroke intervals even though motor bounds alone allowed full steering. Instead of moving load to another site, retain every site and change the direction law. Compare maximum braking with a tangential force chosen to maximize roll under local nonpositive work.",
+    "question": "At which commands does net work first exclude the original steering line, and do either of two locally dissipative alternatives keep the roll impulse gain and instantaneous motor feasibility on all eight counterstrokes?",
+    "control": "Rebuild all recorded controls and the frozen steering endpoints on the same contacts and centers. Keep the actual torque limits, rates, motor saturation, timing, load and free moments. The original combined constraint failures remain. Compare two specified endpoints at full application only. Never mix the new endpoints by path or command.",
+    "unit": "One development command, five native solves. Each of 32 exposed histories yields 72 commands. Preserve all 2304 block records and 11520 solve constraints, including infeasible intersections. Keep the last 12 blocks and all 72 separately.",
+    "split": "Use all 32 original inverted histories on four exposed bodies with both signs and the four fixed arms. The eight counterstrokes are primary. Push, fore and hind stay separate. Keep withheld assignments, first acquisitions, upright starts, pilot and challenge excluded. No tuning by performance.",
+    "seed": "Same recorded development seed 1061228. No random choices.",
+    "historical": "a1a8929f04eb05448821a3259d015ad67c2b4494",
+    "images": {
+      "exe": "21bb438c0d4a6f1f164b9a646f6ee000340185e5871180aec06db8d3f07c0082",
+      "SPORESPORE_LOCOMOTION_LIBRARY": "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99",
+      "QUADRUPED_TEST_CORE": "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99",
+      "PORTABLE_BATCH_BASELINE_CORE": "5fafe9a27578e4fbd642d7dd83599ff221853b095ab628e54a9c4f1e09d5f977"
+    },
+    "designated_main": {
+      "owner": "sdk2-drive-rocking-v1",
+      "contract": "creature_rocking_drive_v1.json",
+      "sha256": "81844f7c6a47961c6c84f5d9c96eeba6e9c68e520522dc4f9a9f0f474e111e68",
+      "seed": 1061228,
+      "total": 128,
+      "route": 41,
+      "bodies": [
+        0,
+        1,
+        3,
+        6
+      ],
+      "arms": [
+        "push",
+        "counter",
+        "fore",
+        "hind"
+      ],
+      "signs": [
+        1,
+        -1
+      ],
+      "offsets": [
+        0,
+        120,
+        480
+      ],
+      "levels": [
+        24,
+        40,
+        55
+      ],
+      "prerequisite": "the first successful independent receipt attached to this exact completed main role"
+    },
+    "switch_exclusions": [
+      "0/-1",
+      "0/1",
+      "1/-1",
+      "1/1",
+      "3/-1",
+      "3/1",
+      "6/-1",
+      "6/1"
+    ],
+    "evaluator": "On each loaded contact preserve the available horizontal magnitude as an upper bound. For the brake arm oppose the measured point slip at full magnitude, or request zero if slip is zero. For the roll arm take the maximizing pure lateral direction when its dot product with slip is nonpositive. Otherwise use the tangent to the zero-power line with the larger directed moment. If no nonzero tangent can add moment, request zero. For a zero vertical lever choose zero. Use only pre-solve measured velocities and the original geometry. Check local power and the sum over each five-solve command. Measure both endpoint roll integrals and recompute compensation for every hinge at every solve. Compare original empty intervals against the measured and directed work there. Identify each path's first empty command, its native solve range and the first definitely positive local work under each prior endpoint.",
+    "rule": "Count an endpoint only on paths with full application satisfying every instant's torque range, local horizontal power and net tangential work per command plus the same gain above zero and control by more than 1e-8 N m s on both windows. Require all eight counterstrokes under a single fixed endpoint. Keep the other arms separate. If roll survives, test whether one constant target per command can compensate across its five measured solves. If braking alone survives, test that arm. If neither survives, separate the source of the first loss before testing load movement or a different motor plan. Never treat these endpoints as a trajectory.",
+    "tolerance": "Preserve the 1e-8 continuous comparison and roll thresholds and 1e-10 torque and work tolerances. Require local horizontal power at or below 1e-10 W and total tangential work per five solves at or below 1e-10 J. Treat an exactly zero slip separately. Do not normalize roundoff into a claimed gain.",
+    "limits": "Favorable endpoints are geometric possibilities using recorded velocities. Nonpositive local power is a stronger screen here. Tangent force may be perpendicular to slip and may not be realizable under the actual friction law. Instantaneous torque compensation permits a different target at each solver step. No counterfactual dynamics, pressure distribution, sustainable action, recovery, hardware, training or qualification claim.",
+    "controls": "Keep all original kinematic, torque, work, timing and ordering controls. Add both endpoint formulae for zero slip, zero load capacity, zero lever, signed parallel or opposing slip, pure fore-aft and oblique slip in both directions. Reject nonfinite values, invalid direction and magnitude, excess power, missing event and nonconsecutive blocks.",
+    "stop": "Stop on missing, altered, mismatched, unsupported, nonfinite, misaligned or duplicate rows or disagreement. Keep every fixture and attempt. No native work or learning.",
+    "cost": "Two reconstructions of the 32 retained drives. Each reads 76800 solves and 15360 commands with independent geometry, three force assignments at each of 11520 drive solves and 2304 five-solve intervals. Bound each stage at 1200 seconds with zero new solver steps.",
+    "parents": [
+      [
+        "sdk2-rocking-coast-question-v1-declaration-verification-ce873a18ea60438dac1d7c44213083c8",
+        "0cbda33746a11f5d6c6275a423926dd962afe8ce4abe1873eb36ded1b9e1dbe1"
+      ],
+      [
+        "sdk2-rocking-coast-v1-declaration-verification-b74f7c89bd0d431b87966eac436f6b50",
+        "818a845a71195a6832134cd2a14b262fd7c0cabd3b34886fb481ec8f5215924c"
+      ],
+      [
+        "sdk2-rocking-coast-controls-v1-verification-f1b13e23e50c47679f7b37845795fafa",
+        "26e0f934647edffa183c71059ea299001e107f9a3f44bf219d6682b4d4de6a49"
+      ],
+      [
+        "sdk2-rocking-coast-read-v1-verification-1f3d59f01a5749ccaff6659ba0916886",
+        "f477be16f64b39fdb61ba34affae5a91ea8a70dfb58b866501a13e2191728dc5"
+      ],
+      [
+        "sdk2-rocking-coast-verify-v1-verification-634dacb7fe4645f2ad2d60218f0b0ace",
+        "fcd5e2897d651932933b6a11d79053b67fad49f52a16c148228c39e9124ae563"
+      ],
+      [
+        "sdk2-rocking-work-v1-declaration-verification-8b1b33f164f94364878b6f4ffc15a0d6",
+        "210913330aaed23e56f842516483f687874fd8aef9fb6ac263d9829c3af1fab0"
+      ],
+      [
+        "sdk2-rocking-work-controls-v1-verification-40743cc70d44434eaffc4dbd4742b449",
+        "06e5c33f0fccbc43677339e669af199a8e99e4ba6dbc1fd329600ae949ead071"
+      ],
+      [
+        "sdk2-rocking-work-read-v1-verification-4cb45e41fc03423cb256637193b954d0",
+        "f064f9917dc2609ad1ed2ea811d050775457f88f3a395c27ac5c99c3dac1e31b"
+      ],
+      [
+        "sdk2-rocking-work-verify-v1-verification-5cfa2615f86e45d3b0b945a3f4416ece",
+        "9d286b08a7b5a03b744ed6d240d46999b9fc76da948ba7ccbc73adc9cde972db"
+      ],
+      [
+        "sdk2-rocking-power-v1-declaration-verification-1086010b7a3a40948a99c985f865a5b2",
+        "b3d56048c0b33150ad5c3064c625781ced644f919ba359e657db9946d0fe547c"
+      ],
+      [
+        "sdk2-rocking-power-controls-v1-verification-e4ebea15405d4f3bae84f7a78afb2434",
+        "32756f98615bafa4af6245d84159f9b26094a6ecc4509f20da7a73f6d4ce6242"
+      ],
+      [
+        "sdk2-rocking-power-read-v1-verification-750a47bd6c0e45718a35f0677ee5af98",
+        "2416f946333849cc144023baf1acec3541901d01472963b37f4ade40edb2a4c1"
+      ],
+      [
+        "sdk2-rocking-power-verify-v1-verification-4d88512ca95940e8be1efe3a8d89ab6c",
+        "e4d5dbce879355ad858e296b765b1a6091f037adadc6bc4fc15180fc7bb63cf2"
+      ],
+      [
+        "sdk2-drive-rocking-route-v1",
+        "9ecc628c75770dac9b9b3c28eb9e0ebe68dad16ad4f6f909f250f0051778ae6b"
+      ],
+      [
+        "sdk2-drive-rocking-route-v1-verification-fe044cf542c24a6bb2df6e94706eb3b5",
+        "e5a98eae10757c14e0d3cf8065eb7038a6fffa3bf66e4bf940ff1282804b4258"
+      ],
+      [
+        "sdk2-rocking-implicit-v1-declaration-verification-0577a083304248ca952b894267e74df9",
+        "65933a012d59db578ef38e7f89f0636bd2a79205e1394b207649f333dd0c2f36"
+      ],
+      [
+        "sdk2-rocking-implicit-controls-v1-verification-7ea2fbfd0eb34ec9b297cfae9a620281",
+        "0b03ced4b0a770c83c991a122eabc0d6e206f034e74ca24e22fb091b3e617f91"
+      ],
+      [
+        "sdk2-rocking-implicit-read-v1-verification-d015176d8497498180113ef1cca4cb19",
+        "6563e6d5f9f6cb2ad148ec5456a92c43cd7c1e4536dc03fe72ab7e9c7bd5fac5"
+      ],
+      [
+        "sdk2-rocking-implicit-verify-v1-verification-1878471f06ca458ab7fe1c0de53894a2",
+        "03cad9a83680118c16f83df44b5dfab7d0cf7f7c88bcb941d84083fd0df63b3e"
+      ],
+      [
+        "sdk2-drive-rocking-v1",
+        "e381d36482f56ef0a6d4ad24bf9b7f4a00743534e1870609ba3399c90bd4b137"
+      ],
+      [
+        "sdk2-drive-rocking-v1-verification-bd5f82e2ca4c4bb6ab7026d7b1babaee",
+        "284da76ccdba0eedcaf8d6a4cb4c6293d49e8d55d94c548dd8c70a0d678bb560"
+      ],
+      [
+        "sdk2-creature-folded-roll-arc-v1-declaration-verification-6027446b181348818cdd7b035f5bb2a8",
+        "71adc924242d7e74342215c85877de23090e3b22cc767724cffe947909fdf9fa"
+      ],
+      [
+        "sdk2-creature-folded-roll-arc-controls-v1-verification-94211534860c4009b3a02b44ec0ed3bf",
+        "f49e6e784c584e802ba0208b3d3e37a51b5715ef586f5d9d54a1728b7daf0d73"
+      ],
+      [
+        "sdk2-creature-folded-roll-arc-read-v1-verification-71765108552d44988a30f3bf33e12b1d",
+        "eaa5c9b7fde0c383ece065d3dc63baafbc175e2b8b25018700bb8ec272cf00b2"
+      ],
+      [
+        "sdk2-creature-folded-roll-arc-verify-v1-verification-3ad94054791d46b69a708fdcceb0cc53",
+        "c9b55ef02fa64d3cdbb1cc05710142b152d16fbc1dc93d6da19e69e6481313e2"
+      ],
+      [
+        "sdk2-creature-roll-handoff-cost-v1-declaration-verification-a899ef2cfcb1427c8c013e845b6b6dfc",
+        "a60a371d8a809f5b0de96f1ee0239de6e01928baab34356d4d4a525d70eb46fa"
+      ],
+      [
+        "sdk2-creature-roll-handoff-cost-controls-v1-verification-fde35f2e88664353b19d95428333c6e9",
+        "031e01aff8aea2744ec4463f8909d1f5b5f8805820a7a740a7ccb2fa0cb6daeb"
+      ],
+      [
+        "sdk2-creature-roll-handoff-cost-read-v1-verification-5df41f38b63543e0ac346324c48388b0",
+        "92ab96b2b6c97bbaec5a5d5649f11bab6524f0dda7b7e6dfdffcd4429e0d7cfc"
+      ],
+      [
+        "sdk2-creature-roll-handoff-cost-verify-v1-verification-81de52fa3ad0411a968c85c365258255",
+        "580dcc351e50dc1b5bb412debabea5151d33553f27501b6ea8fdd598f0557e21"
+      ],
+      [
+        "sdk2-creature-rocking-brake-range-v3-declaration-verification-81a6366f7b474dc389afc7921e552ddb",
+        "1544557c8d8456b94793c23360cf54356c7cce669cddf9faec4218984111437c"
+      ],
+      [
+        "sdk2-creature-rocking-brake-range-controls-v3-verification-4ef7bae4db0b49b6ab8c695fdc309a6e",
+        "a879574a6d1608ee799d854965da4542d78b7579535347ca126f04ed7e92444a"
+      ],
+      [
+        "sdk2-creature-rocking-brake-range-read-v3-verification-e186ad0a15974090ad126b65be4b4b17",
+        "09e78567092b60ede10e31ac21fcecf621a976ff8e692aefce6d07f138c30ec6"
+      ],
+      [
+        "sdk2-creature-rocking-brake-range-verify-v3-verification-a6621fd016da4e9284bc7a40c130e9ea",
+        "7288b530bb4cead51c832611b42d79fdf14227691a83276aac6a53ea0f2dbe91"
+      ],
+      [
+        "sdk2-creature-rocking-direction-v1-declaration-verification-058a7cbf0e134125814a5c7a27075831",
+        "e12197684588e98b0361451c7027acb240846928f7f030c1bbabb0bad769e555"
+      ],
+      [
+        "sdk2-creature-rocking-direction-controls-v1-verification-dea4bdbafc824733a2edcb5c4013d52a",
+        "2c57c252a8d4745d4d30bccf6ec05d54591130725399ae04995f56ea704b4439"
+      ],
+      [
+        "sdk2-creature-rocking-direction-read-v1-verification-1a382042c89c4263beb58dc4bc93d695",
+        "871c90ef54ef11d50bf27a45809dc1f0332500917851c33424dc691c915e12b2"
+      ],
+      [
+        "sdk2-creature-rocking-direction-verify-v1-verification-5372980d833a49be8b3114af80cb72f8",
+        "2bdcaa5e2b3345bf304c8f7e3dbb96dbc8ef2177b4aebde2660ec09dfc3ac3db"
+      ],
+      [
+        "sdk2-creature-rocking-steer-v1-declaration-verification-d2265d98bbbf412ea951d66d01ad1a1c",
+        "21df44c01132d7b3e9b8a7e6c9ab9cbddcf4f7f7a0c3edbdf1d21a9dd7c172aa"
+      ],
+      [
+        "sdk2-creature-rocking-steer-controls-v1-verification-3a5d1edc96fd49f68f319a68525409d2",
+        "0e65af8f25e822da405ea26550b90e942bd8da1587612916bc0318f1687f5d9f"
+      ],
+      [
+        "sdk2-creature-rocking-steer-read-v1-verification-1d5b947a7d2a4684824949ff6f866445",
+        "f8eb897fd8fdfda2493672b189dd2e0a7cfb961cc8be4f4a8612c81ce6815b7a"
+      ],
+      [
+        "sdk2-creature-rocking-steer-verify-v1-verification-62c592c21ded4850b59a150ada84a365",
+        "9e05c2f41d9a1c97fbdf011a8d90587fcb76ab7e4a957d5e0e3c6a8c650fbd95"
+      ]
+    ],
+    "repair": "Keep the independent matrix reader's contact power journal separate from its measured wrench vector. Assert both input fixtures remain identical after each direction. No frame, projection, threshold or scoring change.",
+    "schema_version": "locolemotion_creature_rocking_slip_v2",
+    "component": "b099e6325878a713ee2b128e5443c4fd35f17e610e567ed8674b203d84574130",
+    "source": "6deb7c9eeff92402235637d4eaef4aa2f8d44a2c",
+    "world_build_count": 0,
+    "solver_steps": 0,
+    "physical_acceptance_authority": false,
+    "training_data_authority": false,
+    "model_trained": false,
+    "challenge_execution_authority": false,
+    "automatic_adoption": false,
+    "release_authority": false,
+    "equivalence_authority": false,
+    "programs": {
+      "controls": "f45b8dbe7e6e739f79fee400453df2e1ac8f0421bedd091bea6b9f32c369610c",
+      "read": "4af6028a30dd072243c1eb709691dbf30e718b0279b92989122df7c712915664",
+      "verify": "35086cb6c8e3bc381c3793300704ab659f551ad683a7b717eecd0fb358869435"
+    },
+    "modules_bytes": [
+      {
+        "path": "sdk/discovery/creature_rocking_readback.py",
+        "sha256": "7531ff4f7c83dc39bc117c152fee64f75a6bc0b39b710638a69ab96e387d81a1",
+        "byte_length": 6940
+      },
+      {
+        "path": "sdk/discovery/creature_rocking_evidence.py",
+        "sha256": "2cc8cbefacd32e45d9163834081a720380f1847a5617f442d8412ff28afc6074",
+        "byte_length": 7352
+      },
+      {
+        "path": "sdk/discovery/creature_gather_evidence.py",
+        "sha256": "75a07a2fe0380bbd6505569d4841e72ff2868319b1d0f30db92b24a1e51c9853",
+        "byte_length": 12163
+      },
+      {
+        "path": "sdk/discovery/creature_point_native.py",
+        "sha256": "5014810c6bdfee83979e30e9006f2f2947ca3a9d2c2812f3fd38caad4b7110cf",
+        "byte_length": 11372
+      },
+      {
+        "path": "sdk/discovery/actuation_recovery_mechanics.py",
+        "sha256": "1da330ed9e39fd249f8ee21fc9316e82b14fe7259d6c124099a76e6ece1b976e",
+        "byte_length": 10269
+      },
+      {
+        "path": "sdk/discovery/creature_contact_moment.py",
+        "sha256": "4ceccb99956670d3855bf0f5889aff2825f2d88e57ff273d3fbb87c37a161877",
+        "byte_length": 27635
+      },
+      {
+        "path": "sdk/discovery/check_creature_drive_delay.py",
+        "sha256": "0e23440ccc5a5a98886f1dfbcaee03319e123f1fe483aadb60dc0f2d1d05b0c7",
+        "byte_length": 16639
+      },
+      {
+        "path": "sdk/discovery/creature_righting_sequence.py",
+        "sha256": "34866a12e3333f230f48a21d945942544360fa67cdd2fa661053384db76f4bc0",
+        "byte_length": 12311
+      },
+      {
+        "path": "sdk/discovery/creature_drive_support.py",
+        "sha256": "4c6b6428e35b241044047ae114ff50c7f6c89a4d19bcef4975d70c522c9e94af",
+        "byte_length": 25312
+      },
+      {
+        "path": "sdk/adapters/mujoco/sporespore_mujoco_adapter/selected_policy_development.py",
+        "sha256": "306669481601cc91c8146e84a202a57228672e23c3f9daa0c531d2eb9d077e46",
+        "byte_length": 49444
+      }
+    ],
+    "sources": [
+      {
+        "path": "sdk/discovery/creature_rocking_drive_v1.json",
+        "sha256": "81844f7c6a47961c6c84f5d9c96eeba6e9c68e520522dc4f9a9f0f474e111e68",
+        "byte_length": 453593
+      },
+      {
+        "path": "sdk/discovery/creature_rocking_drive_design_v1.json",
+        "sha256": "c0b55ae36311355d250d78db55190618aa5ef2448237e4194724f091646fe666",
+        "byte_length": 20649
+      },
+      {
+        "path": "sdk/discovery/creature_comparison_component_v17.json",
+        "sha256": "22ce066b9e16a0472787ebeb5545c2a01263715e21772b3a3a03aa1a93c50ab5",
+        "byte_length": 461222
+      },
+      {
+        "path": "sdk/discovery/creature_rocking_implicit_result_v1.json",
+        "sha256": "a98b31454d2ef910b7984afd8f4ae0bd34d398ca66416610b1807a623f1ffb0d",
+        "byte_length": 19398
+      },
+      {
+        "path": "sdk/discovery/creature_rocking_coast_result_v1.json",
+        "sha256": "547062c310f4b652fdf4f95cf00fd10787e451881cefb7f862ead614ea6ecebb",
+        "byte_length": 31804
+      },
+      {
+        "path": "sdk/discovery/creature_rocking_brake_range_result_v3.json",
+        "sha256": "3b831f0feb807a22b9156a17e494d1bf11b3759c582bbd3d1cbbddb7e1bbafbc",
+        "byte_length": 67496
+      },
+      {
+        "path": "sdk/discovery/creature_rocking_direction_result_v1.json",
+        "sha256": "3731e176e7a03069e59c2348635c71ea4b2f58ab112d6c603f8fbc9b481d5b80",
+        "byte_length": 34721
+      }
+    ]
+  },
+  "status": "locally_dissipative_roll_bound",
+  "interpretation": "The first empty interval for both earlier endpoints was solves 911 through 915 on all eight counterstrokes. A direction chosen for roll while allowing no positive tangential power at each measured contact preserved the gain in all eight. Their full directed impulses were 0.6893 to 0.8580 N m s. The same choice also passed all eight pushes and neither split arm. Applying maximum braking opposite slip failed the impulse and motor checks on all eight counterstrokes. The successful endpoint allows a force perpendicular to slip, which the physical friction model may not produce.",
+  "next_gate": "Require the same motor target across all five solves of each command. Separate the required correction at hinges from a roll change on free torso contacts, and keep actual friction response open.",
+  "earlier_declarations": [
+    {
+      "design": {
+        "step": "swing",
+        "ledger_scope": {
+          "subsystem": "discovery",
+          "engine_scope": "mujoco_cpu",
+          "authority_mode": "archive_only",
+          "question_class": "development"
+        },
+        "why": "The roll-favorable endpoint and measured forces could not meet the command work condition on 58 counterstroke intervals even though motor bounds alone allowed full steering. Instead of moving load to another site, retain every site and change the direction law. Compare maximum braking with a tangential force chosen to maximize roll under local nonpositive work.",
+        "question": "At which commands does net work first exclude the original steering line, and do either of two locally dissipative alternatives keep the roll impulse gain and instantaneous motor feasibility on all eight counterstrokes?",
+        "control": "Rebuild all recorded controls and the frozen steering endpoints on the same contacts and centers. Keep the actual torque limits, rates, motor saturation, timing, load and free moments. The original combined constraint failures remain. Compare two specified endpoints at full application only. Never mix the new endpoints by path or command.",
+        "unit": "One development command, five native solves. Each of 32 exposed histories yields 72 commands. Preserve all 2304 block records and 11520 solve constraints, including infeasible intersections. Keep the last 12 blocks and all 72 separately.",
+        "split": "Use all 32 original inverted histories on four exposed bodies with both signs and the four fixed arms. The eight counterstrokes are primary. Push, fore and hind stay separate. Keep withheld assignments, first acquisitions, upright starts, pilot and challenge excluded. No tuning by performance.",
+        "seed": "Same recorded development seed 1061228. No random choices.",
+        "historical": "a1a8929f04eb05448821a3259d015ad67c2b4494",
+        "images": {
+          "exe": "21bb438c0d4a6f1f164b9a646f6ee000340185e5871180aec06db8d3f07c0082",
+          "SPORESPORE_LOCOMOTION_LIBRARY": "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99",
+          "QUADRUPED_TEST_CORE": "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99",
+          "PORTABLE_BATCH_BASELINE_CORE": "5fafe9a27578e4fbd642d7dd83599ff221853b095ab628e54a9c4f1e09d5f977"
+        },
+        "designated_main": {
+          "owner": "sdk2-drive-rocking-v1",
+          "contract": "creature_rocking_drive_v1.json",
+          "sha256": "81844f7c6a47961c6c84f5d9c96eeba6e9c68e520522dc4f9a9f0f474e111e68",
+          "seed": 1061228,
+          "total": 128,
+          "route": 41,
+          "bodies": [
+            0,
+            1,
+            3,
+            6
+          ],
+          "arms": [
+            "push",
+            "counter",
+            "fore",
+            "hind"
+          ],
+          "signs": [
+            1,
+            -1
+          ],
+          "offsets": [
+            0,
+            120,
+            480
+          ],
+          "levels": [
+            24,
+            40,
+            55
+          ],
+          "prerequisite": "the first successful independent receipt attached to this exact completed main role"
+        },
+        "switch_exclusions": [
+          "0/-1",
+          "0/1",
+          "1/-1",
+          "1/1",
+          "3/-1",
+          "3/1",
+          "6/-1",
+          "6/1"
+        ],
+        "evaluator": "On each loaded contact preserve the available horizontal magnitude as an upper bound. For the brake arm oppose the measured point slip at full magnitude, or request zero if slip is zero. For the roll arm take the maximizing pure lateral direction when its dot product with slip is nonpositive. Otherwise use the tangent to the zero-power line with the larger directed moment. If no nonzero tangent can add moment, request zero. For a zero vertical lever choose zero. Use only pre-solve measured velocities and the original geometry. Check local power and the sum over each five-solve command. Measure both endpoint roll integrals and recompute compensation for every hinge at every solve. Compare original empty intervals against the measured and directed work there. Identify each path's first empty command, its native solve range and the first definitely positive local work under each prior endpoint.",
+        "rule": "Count an endpoint only on paths with full application satisfying every instant's torque range, local horizontal power and net tangential work per command plus the same gain above zero and control by more than 1e-8 N m s on both windows. Require all eight counterstrokes under a single fixed endpoint. Keep the other arms separate. If roll survives, test whether one constant target per command can compensate across its five measured solves. If braking alone survives, test that arm. If neither survives, separate the source of the first loss before testing load movement or a different motor plan. Never treat these endpoints as a trajectory.",
+        "tolerance": "Preserve the 1e-8 continuous comparison and roll thresholds and 1e-10 torque and work tolerances. Require local horizontal power at or below 1e-10 W and total tangential work per five solves at or below 1e-10 J. Treat an exactly zero slip separately. Do not normalize roundoff into a claimed gain.",
+        "limits": "Favorable endpoints are geometric possibilities using recorded velocities. Nonpositive local power is a stronger screen here. Tangent force may be perpendicular to slip and may not be realizable under the actual friction law. Instantaneous torque compensation permits a different target at each solver step. No counterfactual dynamics, pressure distribution, sustainable action, recovery, hardware, training or qualification claim.",
+        "controls": "Keep all original kinematic, torque, work, timing and ordering controls. Add both endpoint formulae for zero slip, zero load capacity, zero lever, signed parallel or opposing slip, pure fore-aft and oblique slip in both directions. Reject nonfinite values, invalid direction and magnitude, excess power, missing event and nonconsecutive blocks.",
+        "stop": "Stop on missing, altered, mismatched, unsupported, nonfinite, misaligned or duplicate rows or disagreement. Keep every fixture and attempt. No native work or learning.",
+        "cost": "Two reconstructions of the 32 retained drives. Each reads 76800 solves and 15360 commands with independent geometry, three force assignments at each of 11520 drive solves and 2304 five-solve intervals. Bound each stage at 1200 seconds with zero new solver steps.",
+        "parents": [
+          [
+            "sdk2-rocking-coast-question-v1-declaration-verification-ce873a18ea60438dac1d7c44213083c8",
+            "0cbda33746a11f5d6c6275a423926dd962afe8ce4abe1873eb36ded1b9e1dbe1"
+          ],
+          [
+            "sdk2-rocking-coast-v1-declaration-verification-b74f7c89bd0d431b87966eac436f6b50",
+            "818a845a71195a6832134cd2a14b262fd7c0cabd3b34886fb481ec8f5215924c"
+          ],
+          [
+            "sdk2-rocking-coast-controls-v1-verification-f1b13e23e50c47679f7b37845795fafa",
+            "26e0f934647edffa183c71059ea299001e107f9a3f44bf219d6682b4d4de6a49"
+          ],
+          [
+            "sdk2-rocking-coast-read-v1-verification-1f3d59f01a5749ccaff6659ba0916886",
+            "f477be16f64b39fdb61ba34affae5a91ea8a70dfb58b866501a13e2191728dc5"
+          ],
+          [
+            "sdk2-rocking-coast-verify-v1-verification-634dacb7fe4645f2ad2d60218f0b0ace",
+            "fcd5e2897d651932933b6a11d79053b67fad49f52a16c148228c39e9124ae563"
+          ],
+          [
+            "sdk2-rocking-work-v1-declaration-verification-8b1b33f164f94364878b6f4ffc15a0d6",
+            "210913330aaed23e56f842516483f687874fd8aef9fb6ac263d9829c3af1fab0"
+          ],
+          [
+            "sdk2-rocking-work-controls-v1-verification-40743cc70d44434eaffc4dbd4742b449",
+            "06e5c33f0fccbc43677339e669af199a8e99e4ba6dbc1fd329600ae949ead071"
+          ],
+          [
+            "sdk2-rocking-work-read-v1-verification-4cb45e41fc03423cb256637193b954d0",
+            "f064f9917dc2609ad1ed2ea811d050775457f88f3a395c27ac5c99c3dac1e31b"
+          ],
+          [
+            "sdk2-rocking-work-verify-v1-verification-5cfa2615f86e45d3b0b945a3f4416ece",
+            "9d286b08a7b5a03b744ed6d240d46999b9fc76da948ba7ccbc73adc9cde972db"
+          ],
+          [
+            "sdk2-rocking-power-v1-declaration-verification-1086010b7a3a40948a99c985f865a5b2",
+            "b3d56048c0b33150ad5c3064c625781ced644f919ba359e657db9946d0fe547c"
+          ],
+          [
+            "sdk2-rocking-power-controls-v1-verification-e4ebea15405d4f3bae84f7a78afb2434",
+            "32756f98615bafa4af6245d84159f9b26094a6ecc4509f20da7a73f6d4ce6242"
+          ],
+          [
+            "sdk2-rocking-power-read-v1-verification-750a47bd6c0e45718a35f0677ee5af98",
+            "2416f946333849cc144023baf1acec3541901d01472963b37f4ade40edb2a4c1"
+          ],
+          [
+            "sdk2-rocking-power-verify-v1-verification-4d88512ca95940e8be1efe3a8d89ab6c",
+            "e4d5dbce879355ad858e296b765b1a6091f037adadc6bc4fc15180fc7bb63cf2"
+          ],
+          [
+            "sdk2-drive-rocking-route-v1",
+            "9ecc628c75770dac9b9b3c28eb9e0ebe68dad16ad4f6f909f250f0051778ae6b"
+          ],
+          [
+            "sdk2-drive-rocking-route-v1-verification-fe044cf542c24a6bb2df6e94706eb3b5",
+            "e5a98eae10757c14e0d3cf8065eb7038a6fffa3bf66e4bf940ff1282804b4258"
+          ],
+          [
+            "sdk2-rocking-implicit-v1-declaration-verification-0577a083304248ca952b894267e74df9",
+            "65933a012d59db578ef38e7f89f0636bd2a79205e1394b207649f333dd0c2f36"
+          ],
+          [
+            "sdk2-rocking-implicit-controls-v1-verification-7ea2fbfd0eb34ec9b297cfae9a620281",
+            "0b03ced4b0a770c83c991a122eabc0d6e206f034e74ca24e22fb091b3e617f91"
+          ],
+          [
+            "sdk2-rocking-implicit-read-v1-verification-d015176d8497498180113ef1cca4cb19",
+            "6563e6d5f9f6cb2ad148ec5456a92c43cd7c1e4536dc03fe72ab7e9c7bd5fac5"
+          ],
+          [
+            "sdk2-rocking-implicit-verify-v1-verification-1878471f06ca458ab7fe1c0de53894a2",
+            "03cad9a83680118c16f83df44b5dfab7d0cf7f7c88bcb941d84083fd0df63b3e"
+          ],
+          [
+            "sdk2-drive-rocking-v1",
+            "e381d36482f56ef0a6d4ad24bf9b7f4a00743534e1870609ba3399c90bd4b137"
+          ],
+          [
+            "sdk2-drive-rocking-v1-verification-bd5f82e2ca4c4bb6ab7026d7b1babaee",
+            "284da76ccdba0eedcaf8d6a4cb4c6293d49e8d55d94c548dd8c70a0d678bb560"
+          ],
+          [
+            "sdk2-creature-folded-roll-arc-v1-declaration-verification-6027446b181348818cdd7b035f5bb2a8",
+            "71adc924242d7e74342215c85877de23090e3b22cc767724cffe947909fdf9fa"
+          ],
+          [
+            "sdk2-creature-folded-roll-arc-controls-v1-verification-94211534860c4009b3a02b44ec0ed3bf",
+            "f49e6e784c584e802ba0208b3d3e37a51b5715ef586f5d9d54a1728b7daf0d73"
+          ],
+          [
+            "sdk2-creature-folded-roll-arc-read-v1-verification-71765108552d44988a30f3bf33e12b1d",
+            "eaa5c9b7fde0c383ece065d3dc63baafbc175e2b8b25018700bb8ec272cf00b2"
+          ],
+          [
+            "sdk2-creature-folded-roll-arc-verify-v1-verification-3ad94054791d46b69a708fdcceb0cc53",
+            "c9b55ef02fa64d3cdbb1cc05710142b152d16fbc1dc93d6da19e69e6481313e2"
+          ],
+          [
+            "sdk2-creature-roll-handoff-cost-v1-declaration-verification-a899ef2cfcb1427c8c013e845b6b6dfc",
+            "a60a371d8a809f5b0de96f1ee0239de6e01928baab34356d4d4a525d70eb46fa"
+          ],
+          [
+            "sdk2-creature-roll-handoff-cost-controls-v1-verification-fde35f2e88664353b19d95428333c6e9",
+            "031e01aff8aea2744ec4463f8909d1f5b5f8805820a7a740a7ccb2fa0cb6daeb"
+          ],
+          [
+            "sdk2-creature-roll-handoff-cost-read-v1-verification-5df41f38b63543e0ac346324c48388b0",
+            "92ab96b2b6c97bbaec5a5d5649f11bab6524f0dda7b7e6dfdffcd4429e0d7cfc"
+          ],
+          [
+            "sdk2-creature-roll-handoff-cost-verify-v1-verification-81de52fa3ad0411a968c85c365258255",
+            "580dcc351e50dc1b5bb412debabea5151d33553f27501b6ea8fdd598f0557e21"
+          ],
+          [
+            "sdk2-creature-rocking-brake-range-v3-declaration-verification-81a6366f7b474dc389afc7921e552ddb",
+            "1544557c8d8456b94793c23360cf54356c7cce669cddf9faec4218984111437c"
+          ],
+          [
+            "sdk2-creature-rocking-brake-range-controls-v3-verification-4ef7bae4db0b49b6ab8c695fdc309a6e",
+            "a879574a6d1608ee799d854965da4542d78b7579535347ca126f04ed7e92444a"
+          ],
+          [
+            "sdk2-creature-rocking-brake-range-read-v3-verification-e186ad0a15974090ad126b65be4b4b17",
+            "09e78567092b60ede10e31ac21fcecf621a976ff8e692aefce6d07f138c30ec6"
+          ],
+          [
+            "sdk2-creature-rocking-brake-range-verify-v3-verification-a6621fd016da4e9284bc7a40c130e9ea",
+            "7288b530bb4cead51c832611b42d79fdf14227691a83276aac6a53ea0f2dbe91"
+          ],
+          [
+            "sdk2-creature-rocking-direction-v1-declaration-verification-058a7cbf0e134125814a5c7a27075831",
+            "e12197684588e98b0361451c7027acb240846928f7f030c1bbabb0bad769e555"
+          ],
+          [
+            "sdk2-creature-rocking-direction-controls-v1-verification-dea4bdbafc824733a2edcb5c4013d52a",
+            "2c57c252a8d4745d4d30bccf6ec05d54591130725399ae04995f56ea704b4439"
+          ],
+          [
+            "sdk2-creature-rocking-direction-read-v1-verification-1a382042c89c4263beb58dc4bc93d695",
+            "871c90ef54ef11d50bf27a45809dc1f0332500917851c33424dc691c915e12b2"
+          ],
+          [
+            "sdk2-creature-rocking-direction-verify-v1-verification-5372980d833a49be8b3114af80cb72f8",
+            "2bdcaa5e2b3345bf304c8f7e3dbb96dbc8ef2177b4aebde2660ec09dfc3ac3db"
+          ],
+          [
+            "sdk2-creature-rocking-steer-v1-declaration-verification-d2265d98bbbf412ea951d66d01ad1a1c",
+            "21df44c01132d7b3e9b8a7e6c9ab9cbddcf4f7f7a0c3edbdf1d21a9dd7c172aa"
+          ],
+          [
+            "sdk2-creature-rocking-steer-controls-v1-verification-3a5d1edc96fd49f68f319a68525409d2",
+            "0e65af8f25e822da405ea26550b90e942bd8da1587612916bc0318f1687f5d9f"
+          ],
+          [
+            "sdk2-creature-rocking-steer-read-v1-verification-1d5b947a7d2a4684824949ff6f866445",
+            "f8eb897fd8fdfda2493672b189dd2e0a7cfb961cc8be4f4a8612c81ce6815b7a"
+          ],
+          [
+            "sdk2-creature-rocking-steer-verify-v1-verification-62c592c21ded4850b59a150ada84a365",
+            "9e05c2f41d9a1c97fbdf011a8d90587fcb76ab7e4a957d5e0e3c6a8c650fbd95"
+          ]
+        ],
+        "schema_version": "locolemotion_creature_rocking_slip_v1",
+        "component": "b099e6325878a713ee2b128e5443c4fd35f17e610e567ed8674b203d84574130",
+        "source": "6deb7c9eeff92402235637d4eaef4aa2f8d44a2c",
+        "world_build_count": 0,
+        "solver_steps": 0,
+        "physical_acceptance_authority": false,
+        "training_data_authority": false,
+        "model_trained": false,
+        "challenge_execution_authority": false,
+        "automatic_adoption": false,
+        "release_authority": false,
+        "equivalence_authority": false,
+        "programs": {
+          "controls": "7c1d8dba11849109e880735039c9b68f97b7a695f5eca916919f0d51a042e993",
+          "read": "4af6028a30dd072243c1eb709691dbf30e718b0279b92989122df7c712915664",
+          "verify": "6391582ca61830d414dd498f2c18c2b00c602b4c2af82037f6d5e2d29e076694"
+        },
+        "modules_bytes": [
+          {
+            "path": "sdk/discovery/creature_rocking_readback.py",
+            "sha256": "7531ff4f7c83dc39bc117c152fee64f75a6bc0b39b710638a69ab96e387d81a1",
+            "byte_length": 6940
+          },
+          {
+            "path": "sdk/discovery/creature_rocking_evidence.py",
+            "sha256": "2cc8cbefacd32e45d9163834081a720380f1847a5617f442d8412ff28afc6074",
+            "byte_length": 7352
+          },
+          {
+            "path": "sdk/discovery/creature_gather_evidence.py",
+            "sha256": "75a07a2fe0380bbd6505569d4841e72ff2868319b1d0f30db92b24a1e51c9853",
+            "byte_length": 12163
+          },
+          {
+            "path": "sdk/discovery/creature_point_native.py",
+            "sha256": "5014810c6bdfee83979e30e9006f2f2947ca3a9d2c2812f3fd38caad4b7110cf",
+            "byte_length": 11372
+          },
+          {
+            "path": "sdk/discovery/actuation_recovery_mechanics.py",
+            "sha256": "1da330ed9e39fd249f8ee21fc9316e82b14fe7259d6c124099a76e6ece1b976e",
+            "byte_length": 10269
+          },
+          {
+            "path": "sdk/discovery/creature_contact_moment.py",
+            "sha256": "4ceccb99956670d3855bf0f5889aff2825f2d88e57ff273d3fbb87c37a161877",
+            "byte_length": 27635
+          },
+          {
+            "path": "sdk/discovery/check_creature_drive_delay.py",
+            "sha256": "0e23440ccc5a5a98886f1dfbcaee03319e123f1fe483aadb60dc0f2d1d05b0c7",
+            "byte_length": 16639
+          },
+          {
+            "path": "sdk/discovery/creature_righting_sequence.py",
+            "sha256": "34866a12e3333f230f48a21d945942544360fa67cdd2fa661053384db76f4bc0",
+            "byte_length": 12311
+          },
+          {
+            "path": "sdk/discovery/creature_drive_support.py",
+            "sha256": "4c6b6428e35b241044047ae114ff50c7f6c89a4d19bcef4975d70c522c9e94af",
+            "byte_length": 25312
+          },
+          {
+            "path": "sdk/adapters/mujoco/sporespore_mujoco_adapter/selected_policy_development.py",
+            "sha256": "306669481601cc91c8146e84a202a57228672e23c3f9daa0c531d2eb9d077e46",
+            "byte_length": 49444
+          }
+        ],
+        "sources": [
+          {
+            "path": "sdk/discovery/creature_rocking_drive_v1.json",
+            "sha256": "81844f7c6a47961c6c84f5d9c96eeba6e9c68e520522dc4f9a9f0f474e111e68",
+            "byte_length": 453593
+          },
+          {
+            "path": "sdk/discovery/creature_rocking_drive_design_v1.json",
+            "sha256": "c0b55ae36311355d250d78db55190618aa5ef2448237e4194724f091646fe666",
+            "byte_length": 20649
+          },
+          {
+            "path": "sdk/discovery/creature_comparison_component_v17.json",
+            "sha256": "22ce066b9e16a0472787ebeb5545c2a01263715e21772b3a3a03aa1a93c50ab5",
+            "byte_length": 461222
+          },
+          {
+            "path": "sdk/discovery/creature_rocking_implicit_result_v1.json",
+            "sha256": "a98b31454d2ef910b7984afd8f4ae0bd34d398ca66416610b1807a623f1ffb0d",
+            "byte_length": 19398
+          },
+          {
+            "path": "sdk/discovery/creature_rocking_coast_result_v1.json",
+            "sha256": "547062c310f4b652fdf4f95cf00fd10787e451881cefb7f862ead614ea6ecebb",
+            "byte_length": 31804
+          },
+          {
+            "path": "sdk/discovery/creature_rocking_brake_range_result_v3.json",
+            "sha256": "3b831f0feb807a22b9156a17e494d1bf11b3759c582bbd3d1cbbddb7e1bbafbc",
+            "byte_length": 67496
+          },
+          {
+            "path": "sdk/discovery/creature_rocking_direction_result_v1.json",
+            "sha256": "3731e176e7a03069e59c2348635c71ea4b2f58ab112d6c603f8fbc9b481d5b80",
+            "byte_length": 34721
+          }
+        ]
+      },
+      "retained": [
+        {
+          "archive_relative_path": "sdk2-creature-rocking-slip-v1-declaration-verification-a741e692cdd04502a2bcdf1b013b7be1",
+          "receipt": {
+            "path": "receipt.json",
+            "sha256": "91315a4a564355af74ff727b562006bfaf961686c5bc1055b4776ae36e7aef78",
+            "byte_length": 7336
+          },
+          "input_count": 41,
+          "retained_files": 4,
+          "retained_bytes": 46275,
+          "ok": true,
+          "exit_code": 0,
+          "wall_s": 0.47056790004717186,
+          "source_commit": "6deb7c9eeff92402235637d4eaef4aa2f8d44a2c",
+          "invocation": {
+            "byte_length": 23279,
+            "path": "invocation.json",
+            "sha256": "5d45ea13f0761fd73241d482f23d4e3d911c9c1a9cb12f5d2ac3043b54defc21"
+          },
+          "stdout": {
+            "byte_length": 15660,
+            "path": "stdout.log",
+            "sha256": "cf230df86c60e2241bae9cde494f94bb28fef10a65bb9a7e78b41a495172ea93"
+          },
+          "stderr": {
+            "byte_length": 0,
+            "path": "stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        {
+          "archive_relative_path": "sdk2-creature-rocking-slip-controls-v1-verification-e046e1b6824540a7b29cb712c3893036",
+          "receipt": {
+            "path": "receipt.json",
+            "sha256": "aaa371a1745815110183e210c322921f8dad732240aaa26beec624d20fb538da",
+            "byte_length": 7497
+          },
+          "input_count": 42,
+          "retained_files": 4,
+          "retained_bytes": 63303,
+          "ok": false,
+          "exit_code": 1,
+          "wall_s": 1.1252604000037536,
+          "source_commit": "6deb7c9eeff92402235637d4eaef4aa2f8d44a2c",
+          "invocation": {
+            "byte_length": 55572,
+            "path": "invocation.json",
+            "sha256": "d2a27c503279ce2a35e1475f45e78c167760e85bc8d615733cdf9e2d6e4242c8"
+          },
+          "stdout": {
+            "byte_length": 0,
+            "path": "stdout.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stderr": {
+            "byte_length": 234,
+            "path": "stderr.log",
+            "sha256": "941dba4f9b3b3f9cc86ff00869d9f3b3b7d92c83c7af890d426f3feb379a157a"
+          }
+        }
+      ],
+      "status": "technical_stop",
+      "passed": false,
+      "reason": "A synthetic loaded contact caught the independent journal writing to the same in-memory list as the local wrench. The force comparison refused the changed fixture before any departure from the controls.",
+      "repair": "Keep the independent matrix reader's contact power journal separate from its measured wrench vector. Assert both input fixtures remain identical after each direction. No frame, projection, threshold or scoring change.",
+      "failed_stage": 1,
+      "original_error": {
+        "byte_length": 234,
+        "path": "stderr.log",
+        "sha256": "941dba4f9b3b3f9cc86ff00869d9f3b3b7d92c83c7af890d426f3feb379a157a"
+      },
+      "auxiliary": []
+    }
+  ],
+  "independent_reader": 3,
+  "retained": [
+    {
+      "archive_relative_path": "sdk2-creature-rocking-slip-v2-declaration-verification-0ddf818fa85644cab445b0bb45a731d9",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "f172d5ef7a8e897d621d5511775c2c0ff974af458919e46197245728a08626bd",
+        "byte_length": 7335
+      },
+      "input_count": 41,
+      "retained_files": 4,
+      "retained_bytes": 46742,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 0.5003128999960609,
+      "source_commit": "6deb7c9eeff92402235637d4eaef4aa2f8d44a2c",
+      "invocation": {
+        "byte_length": 23516,
+        "path": "invocation.json",
+        "sha256": "ceaf5c86c710f1ee1817016fded6325bd1f180ef67bd8dde9d3a915b347d0993"
+      },
+      "stdout": {
+        "byte_length": 15891,
+        "path": "stdout.log",
+        "sha256": "3f29185b77146d72cb6a58416eaf77719fe0b1ef104843b717aa441c557b7d89"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "archive_relative_path": "sdk2-creature-rocking-slip-controls-v2-verification-ad98ac22da8a4f31936ca9d9819a319d",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "bc246ca2395fe8c218965142219a48f6c341b2939e77816997cfb310b6172110",
+        "byte_length": 7496
+      },
+      "input_count": 42,
+      "retained_files": 4,
+      "retained_bytes": 63584,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 1.2286276000086218,
+      "source_commit": "6deb7c9eeff92402235637d4eaef4aa2f8d44a2c",
+      "invocation": {
+        "byte_length": 55658,
+        "path": "invocation.json",
+        "sha256": "10283cd98c72e119cb56aaa5e23bd342dc186d7f744f46390107289da2f5f31c"
+      },
+      "stdout": {
+        "byte_length": 430,
+        "path": "stdout.log",
+        "sha256": "050d50d6c92dd2af71efe5c02acc2031f5dec1ebab6f67c24827c27f3f4eb13f"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "archive_relative_path": "sdk2-creature-rocking-slip-read-v2-verification-2bba9d56cebf4a2999fcc57b3e450f69",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "f67c3cced1702f69b9f18153e17a0f1933c8148c4ddb5bdf98c98dd11ab7837b",
+        "byte_length": 7661
+      },
+      "input_count": 43,
+      "retained_files": 4,
+      "retained_bytes": 40996447,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 21.489791699976195,
+      "source_commit": "6deb7c9eeff92402235637d4eaef4aa2f8d44a2c",
+      "invocation": {
+        "byte_length": 42735,
+        "path": "invocation.json",
+        "sha256": "3697fe12f392178d36ff697588fead11b0f0f21620f6f60edd29f739a7b6021c"
+      },
+      "stdout": {
+        "byte_length": 40946051,
+        "path": "stdout.log",
+        "sha256": "5f8a01aa87e4ff3b782e26aee0efe074023b0c70bb886514782c46374281aa97"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "archive_relative_path": "sdk2-creature-rocking-slip-verify-v2-verification-b46203691aca4e448dc050f2255cf986",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "6cc943c991ac7e2a6b4f718fbdb44f2ae6722934885d0711fa385e73ef1ad100",
+        "byte_length": 7814
+      },
+      "input_count": 44,
+      "retained_files": 4,
+      "retained_bytes": 99081,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 28.386293899966404,
+      "source_commit": "6deb7c9eeff92402235637d4eaef4aa2f8d44a2c",
+      "invocation": {
+        "byte_length": 43895,
+        "path": "invocation.json",
+        "sha256": "bdea7d2689c925cac79bab497ad46a67d318045212a5fbaadff1a43b26605e2a"
+      },
+      "stdout": {
+        "byte_length": 47372,
+        "path": "stdout.log",
+        "sha256": "a9fa1fd840dff98048c918b39522a3223e639474416467788789b9e08c38da6d"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "summary": {
+    "controls": {
+      "source_commit": "6deb7c9eeff92402235637d4eaef4aa2f8d44a2c",
+      "proposal": [
+        "sdk2-creature-rocking-slip-v2-declaration-verification-0ddf818fa85644cab445b0bb45a731d9",
+        "f172d5ef7a8e897d621d5511775c2c0ff974af458919e46197245728a08626bd"
+      ],
+      "world_build_count": 0,
+      "solver_steps": 0,
+      "physical_acceptance_authority": false,
+      "training_data_authority": false,
+      "release_authority": false,
+      "valid": true,
+      "positive": 274,
+      "negative": 198
+    },
+    "result": {
+      "arms": {
+        "push": {
+          "endpoints": {
+            "brake": {
+              "rise": 0,
+              "motors": 8,
+              "complete": 0,
+              "no_work": 8
+            },
+            "roll": {
+              "rise": 8,
+              "motors": 8,
+              "complete": 8,
+              "no_work": 8
+            }
+          },
+          "old_empty": 0
+        },
+        "counter": {
+          "endpoints": {
+            "brake": {
+              "rise": 0,
+              "motors": 0,
+              "complete": 0,
+              "no_work": 8
+            },
+            "roll": {
+              "rise": 8,
+              "motors": 8,
+              "complete": 8,
+              "no_work": 8
+            }
+          },
+          "old_empty": 58
+        },
+        "fore": {
+          "endpoints": {
+            "brake": {
+              "rise": 0,
+              "motors": 0,
+              "complete": 0,
+              "no_work": 8
+            },
+            "roll": {
+              "rise": 0,
+              "motors": 8,
+              "complete": 0,
+              "no_work": 8
+            }
+          },
+          "old_empty": 30
+        },
+        "hind": {
+          "endpoints": {
+            "brake": {
+              "rise": 0,
+              "motors": 0,
+              "complete": 0,
+              "no_work": 8
+            },
+            "roll": {
+              "rise": 0,
+              "motors": 8,
+              "complete": 0,
+              "no_work": 8
+            }
+          },
+          "old_empty": 32
+        }
+      },
+      "lead": "roll",
+      "paths": 32,
+      "solves": 11520,
+      "commands": 2304,
+      "details": {
+        "compressed_0_push_n_inverted": {
+          "check": {
+            "roll": {
+              "drive": [
+                0.07983080049690316,
+                1.160690565303104,
+                1.0808597648062008
+              ],
+              "tail": [
+                -0.00033069767864668423,
+                0.11488663553960449,
+                0.11521733321825117
+              ]
+            },
+            "positive": true,
+            "first_local": [
+              [
+                721,
+                0,
+                0.0008440699373355528
+              ],
+              [
+                721,
+                0,
+                0.0009001471826588894
+              ]
+            ],
+            "first_compensation": null,
+            "empty": [],
+            "first_empty": null,
+            "peak": 0.001737265988980179,
+            "available": false
+          },
+          "brake": {
+            "roll": {
+              "drive": [
+                0.07983080049690316,
+                -0.16788069735162314,
+                -0.2477114978485263
+              ],
+              "tail": [
+                -0.00033069767864668423,
+                -0.0006909703790320098,
+                -0.0003602727003853256
+              ]
+            },
+            "positive": false,
+            "first_local": [
+              [
+                721,
+                0,
+                0.0008440699373355528
+              ],
+              null
+            ],
+            "first_compensation": null,
+            "empty": [],
+            "first_empty": null,
+            "peak": -0.00030050612848207597,
+            "available": false
+          },
+          "roll": {
+            "roll": {
+              "drive": [
+                0.07983080049690316,
+                1.053193554573623,
+                0.9733627540767199
+              ],
+              "tail": [
+                -0.00033069767864668423,
+                0.11254014713324594,
+                0.11287084481189262
+              ]
+            },
+            "positive": true,
+            "first_local": [
+              [
+                721,
+                0,
+                0.0008440699373355528
+              ],
+              null
+            ],
+            "first_compensation": null,
+            "empty": [],
+            "first_empty": null,
+            "peak": 8.673617379884035e-19,
+            "available": true
+          }
+        },
+        "compressed_0_push_p_inverted": {
+          "check": {
+            "roll": {
+              "drive": [
+                0.07983080049690312,
+                1.160690565303104,
+                1.080859764806201
+              ],
+              "tail": [
+                -0.0003306976786468093,
+                0.11488663553960488,
+                0.11521733321825169
+              ]
+            },
+            "positive": true,
+            "first_local": [
+              [
+                721,
+                0,
+                0.000844069937335529
+              ],
+              [
+                721,
+                0,
+                0.0009001471826588639
+              ]
+            ],
+            "first_compensation": null,
+            "empty": [],
+            "first_empty": null,
+            "peak": 0.0017372659889801781,
+            "available": false
+          },
+          "brake": {
+            "roll": {
+              "drive": [
+                0.07983080049690312,
+                -0.16788069735162492,
+                -0.24771149784852803
+              ],
+              "tail": [
+                -0.0003306976786468093,
+                -0.0006909703790319906,
+                -0.00036027270038518135
+              ]
+            },
+            "positive": false,
+            "first_local": [
+              [
+                721,
+                0,
+                0.000844069937335529
+              ],
+              null
+            ],
+            "first_compensation": null,
+            "empty": [],
+            "first_empty": null,
+            "peak": -0.00030050612848208134,
+            "available": false
+          },
+          "roll": {
+            "roll": {
+              "drive": [
+                0.07983080049690312,
+                1.0531935545736235,
+                0.9733627540767203
+              ],
+              "tail": [
+                -0.0003306976786468093,
+                0.11254014713324635,
+                0.11287084481189316
+              ]
+            },
+            "positive": true,
+            "first_local": [
+              [
+                721,
+                0,
+                0.000844069937335529
+              ],
+              null
+            ],
+            "first_compensation": null,
+            "empty": [],
+            "first_empty": null,
+            "peak": 8.673617379884035e-19,
+            "available": true
+          }
+        },
+        "compressed_1_push_n_inverted": {
+          "check": {
+            "roll": {
+              "drive": [
+                0.07941951269771855,
+                1.2032592475681099,
+                1.1238397348703912
+              ],
+              "tail": [
+                -0.00027355007541761454,
+                0.13188844634043262,
+                0.13216199641585025
+              ]
+            },
+            "positive": true,
+            "first_local": [
+              [
+                721,
+                0,
+                0.00014364090411780436
+              ],
+              [
+                721,
+                0,
+                0.00016434462006904773
+              ]
+            ],
+            "first_compensation": null,
+            "empty": [],
+            "first_empty": null,
+            "peak": 0.0021505253960021906,
+            "available": false
+          },
+          "brake": {
+            "roll": {
+              "drive": [
+                0.07941951269771855,
+                -0.17465249904195307,
+                -0.25407201173967164
+              ],
+              "tail": [
+                -0.00027355007541761454,
+                -0.0006641161129403769,
+                -0.0003905660375227623
+              ]
+            },
+            "positive": false,
+            "first_local": [
+              [
+                721,
+                0,
+                0.00014364090411780436
+              ],
+              null
+            ],
+            "first_compensation": null,
+            "empty": [],
+            "first_empty": null,
+            "peak": -0.00037857635787828423,
+            "available": false
+          },
+          "roll": {
+            "roll": {
+              "drive": [
+                0.07941951269771855,
+                1.0846792218025798,
+                1.0052597091048612
+              ],
+              "tail": [
+                -0.00027355007541761454,
+                0.12836929460243587,
+                0.1286428446778535
+              ]
+            },
+            "positive": true,
+            "first_local": [
+              [
+                721,
+                0,
+                0.00014364090411780436
+              ],
+              null
+            ],
+            "first_compensation": null,
+            "empty": [],
+            "first_empty": null,
+            "peak": 4.336808689942018e-19,
+            "available": true
+          }
+        },
+        "compressed_1_push_p_inverted": {
+          "check": {
+            "roll": {
+              "drive": [
+                0.07941951269771802,
+                1.2032592475681048,
+                1.1238397348703868
+              ],
+              "tail": [
+                -0.0002735500754177097,
+                0.13188844634043076,
+                0.13216199641584847
+              ]
+            },
+            "positive": true,
+            "first_local": [
+              [
+                721,
+                0,
+                0.00014364090411775882
+              ],
+              [
+                721,
+                0,
+                0.00016434462006901254
+              ]
+            ],
+            "first_compensation": null,
+            "empty": [],
+            "first_empty": null,
+            "peak": 0.002150525396002187,
+            "available": false
+          },
+          "brake": {
+            "roll": {
+              "drive": [
+                0.07941951269771802,
+                -0.17465249904195843,
+                -0.2540720117396764
+              ],
+              "tail": [
+                -0.0002735500754177097,
+                -0.0006641161129406411,
+                -0.0003905660375229314
+              ]
+            },
+            "positive": false,
+            "first_local": [
+              [
+                721,
+                0,
+                0.00014364090411775882
+              ],
+              null
+            ],
+            "first_compensation": null,
+            "empty": [],
+            "first_empty": null,
+            "peak": -0.0003785763578782646,
+            "available": false
+          },
+          "roll": {
+            "roll": {
+              "drive": [
+                0.07941951269771802,
+                1.084679221802573,
+                1.005259709104855
+              ],
+              "tail": [
+                -0.0002735500754177097,
+                0.12836929460243415,
+                0.12864284467785186
+              ]
+            },
+            "positive": true,
+            "first_local": [
+              [
+                721,
+                0,
+                0.00014364090411775882
+              ],
+              null
+            ],
+            "first_compensation": null,
+            "empty": [],
+            "first_empty": null,
+            "peak": 2.168404344971009e-19,
+            "available": true
+          }
+        },
+        "compressed_3_push_n_inverted": {
+          "check": {
+            "roll": {
+              "drive": [
+                0.07925194366163972,
+                1.0836333987060232,
+                1.0043814550443835
+              ],
+              "tail": [
+                -0.0003414344444444972,
+                0.10538493267837068,
+                0.10572636712281518
+              ]
+            },
+            "positive": true,
+            "first_local": [
+              [
+                721,
+                1,
+                0.00027222461624303214
+              ],
+              [
+                721,
+                2,
+                0.09019184487047646
+              ]
+            ],
+            "first_compensation": null,
+            "empty": [],
+            "first_empty": null,
+            "peak": 0.0015817138094025955,
+            "available": false
+          },
+          "brake": {
+            "roll": {
+              "drive": [
+                0.07925194366163972,
+                -0.12166116530358,
+                -0.20091310896521972
+              ],
+              "tail": [
+                -0.0003414344444444972,
+                -0.000754597886442719,
+                -0.0004131634419982218
+              ]
+            },
+            "positive": false,
+            "first_local": [
+              [
+                721,
+                1,
+                0.00027222461624303214
+              ],
+              null
+            ],
+            "first_compensation": null,
+            "empty": [],
+            "first_empty": null,
+            "peak": -0.0002674658845468887,
+            "available": false
+          },
+          "roll": {
+            "roll": {
+              "drive": [
+                0.07925194366163972,
+                0.9936093526851226,
+                0.914357409023483
+              ],
+              "tail": [
+                -0.0003414344444444972,
+                0.10344374697805854,
+                0.10378518142250304
+              ]
+            },
+            "positive": true,
+            "first_local": [
+              [
+                721,
+                1,
+                0.00027222461624303214
+              ],
+              null
+            ],
+            "first_compensation": null,
+            "empty": [],
+            "first_empty": null,
+            "peak": 8.673617379884035e-19,
+            "available": true
+          }
+        },
+        "compressed_3_push_p_inverted": {
+          "check": {
+            "roll": {
+              "drive": [
+                0.07925194366163994,
+                1.083633398706025,
+                1.004381455044385
+              ],
+              "tail": [
+                -0.0003414344444442267,
+                0.1053849326783707,
+                0.10572636712281493
+              ]
+            },
+            "positive": true,
+            "first_local": [
+              [
+                721,
+                1,
+                0.00027222461624303317
+              ],
+              [
+                721,
+                2,
+                0.0901918448704766
+              ]
+            ],
+            "first_compensation": null,
+            "empty": [],
+            "first_empty": null,
+            "peak": 0.0015817138094025972,
+            "available": false
+          },
+          "brake": {
+            "roll": {
+              "drive": [
+                0.07925194366163994,
+                -0.12166116530358215,
+                -0.20091310896522208
+              ],
+              "tail": [
+                -0.0003414344444442267,
+                -0.0007545978864425247,
+                -0.000413163441998298
+              ]
+            },
+            "positive": false,
+            "first_local": [
+              [
+                721,
+                1,
+                0.00027222461624303317
+              ],
+              null
+            ],
+            "first_compensation": null,
+            "empty": [],
+            "first_empty": null,
+            "peak": -0.0002674658845468827,
+            "available": false
+          },
+          "roll": {
+            "roll": {
+              "drive": [
+                0.07925194366163994,
+                0.9936093526851228,
+                0.914357409023483
+              ],
+              "tail": [
+                -0.0003414344444442267,
+                0.10344374697805854,
+                0.10378518142250277
+              ]
+            },
+            "positive": true,
+            "first_local": [
+              [
+                721,
+                1,
+                0.00027222461624303317
+              ],
+              null
+            ],
+            "first_compensation": null,
+            "empty": [],
+            "first_empty": null,
+            "peak": 2.168404344971009e-19,
+            "available": true
+          }
+        },
+        "compressed_6_push_n_inverted": {
+          "check": {
+            "roll": {
+              "drive": [
+                0.08095325133914667,
+                1.2693674575280927,
+                1.188414206188946
+              ],
+              "tail": [
+                -0.000268166105430702,
+                0.1396598753256773,
+                0.139928041431108
+              ]
+            },
+            "positive": true,
+            "first_local": [
+              [
+                721,
+                1,
+                0.0007876651804112367
+              ],
+              [
+                721,
+                1,
+                0.0010110311607079143
+              ]
+            ],
+            "first_compensation": null,
+            "empty": [],
+            "first_empty": null,
+            "peak": 0.0023869367425093796,
+            "available": false
+          },
+          "brake": {
+            "roll": {
+              "drive": [
+                0.08095325133914667,
+                -0.18933324060435708,
+                -0.27028649194350374
+              ],
+              "tail": [
+                -0.000268166105430702,
+                -0.0005321196331809903,
+                -0.00026395352775028833
+              ]
+            },
+            "positive": false,
+            "first_local": [
+              [
+                721,
+                1,
+                0.0007876651804112367
+              ],
+              null
+            ],
+            "first_compensation": null,
+            "empty": [],
+            "first_empty": null,
+            "peak": -0.0004035465244304493,
+            "available": false
+          },
+          "roll": {
+            "roll": {
+              "drive": [
+                0.08095325133914667,
+                1.1275283486557088,
+                1.0465750973165622
+              ],
+              "tail": [
+                -0.000268166105430702,
+                0.13590371460696415,
+                0.13617188071239486
+              ]
+            },
+            "positive": true,
+            "first_local": [
+              [
+                721,
+                1,
+                0.0007876651804112367
+              ],
+              null
+            ],
+            "first_compensation": null,
+            "empty": [],
+            "first_empty": null,
+            "peak": 2.168404344971009e-19,
+            "available": true
+          }
+        },
+        "compressed_6_push_p_inverted": {
+          "check": {
+            "roll": {
+              "drive": [
+                0.08095325133914501,
+                1.2693674575280973,
+                1.1884142061889522
+              ],
+              "tail": [
+                -0.0002681661054305214,
+                0.13965987532567792,
+                0.13992804143110843
+              ]
+            },
+            "positive": true,
+            "first_local": [
+              [
+                721,
+                1,
+                0.0007876651804113506
+              ],
+              [
+                721,
+                1,
+                0.0010110311607081205
+              ]
+            ],
+            "first_compensation": null,
+            "empty": [],
+            "first_empty": null,
+            "peak": 0.0023869367425095166,
+            "available": false
+          },
+          "brake": {
+            "roll": {
+              "drive": [
+                0.08095325133914501,
+                -0.18933324060436446,
+                -0.27028649194350945
+              ],
+              "tail": [
+                -0.0002681661054305214,
+                -0.0005321196331806669,
+                -0.00026395352775014554
+              ]
+            },
+            "positive": false,
+            "first_local": [
+              [
+                721,
+                1,
+                0.0007876651804113506
+              ],
+              null
+            ],
+            "first_compensation": null,
+            "empty": [],
+            "first_empty": null,
+            "peak": -0.00040354652443044684,
+            "available": false
+          },
+          "roll": {
+            "roll": {
+              "drive": [
+                0.08095325133914501,
+                1.1275283486557044,
+                1.0465750973165593
+              ],
+              "tail": [
+                -0.0002681661054305214,
+                0.13590371460696488,
+                0.1361718807123954
+              ]
+            },
+            "positive": true,
+            "first_local": [
+              [
+                721,
+                1,
+                0.0007876651804113506
+              ],
+              null
+            ],
+            "first_compensation": null,
+            "empty": [],
+            "first_empty": null,
+            "peak": 8.673617379884035e-19,
+            "available": true
+          }
+        },
+        "rocking_0_counter_n_inverted": {
+          "check": {
+            "roll": {
+              "drive": [
+                -0.0413752607944635,
+                0.8394413812913686,
+                0.8808166420858321
+              ],
+              "tail": [
+                -0.07526491170603106,
+                0.09340357210609146,
+                0.16866848381212252
+              ]
+            },
+            "positive": true,
+            "first_local": [
+              [
+                721,
+                0,
+                0.0017408245681876948
+              ],
+              [
+                734,
+                2,
+                0.004761976550346647
+              ]
+            ],
+            "first_compensation": null,
+            "empty": [
+              [
+                911,
+                915,
+                6.074530567860649e-07,
+                1.0465113572208366e-06
+              ],
+              [
+                916,
+                920,
+                5.646216357913752e-06,
+                1.0124243704891615e-05
+              ],
+              [
+                921,
+                925,
+                1.3293377846243307e-05,
+                1.7437833409011324e-05
+              ],
+              [
+                926,
+                930,
+                1.746693259727635e-05,
+                2.1158096130997544e-05
+              ],
+              [
+                931,
+                935,
+                0.0001233199741785658,
+                0.00024394546651294397
+              ],
+              [
+                941,
+                945,
+                9.893113903694953e-05,
+                0.00012923026580404374
+              ],
+              [
+                956,
+                960,
+                8.607548104390201e-05,
+                0.00027194048891011256
+              ]
+            ],
+            "first_empty": [
+              911,
+              915,
+              6.074530567860649e-07,
+              1.0465113572208366e-06
+            ],
+            "peak": 0.004069805719629928,
+            "available": false
+          },
+          "brake": {
+            "roll": {
+              "drive": [
+                -0.0413752607944635,
+                0.16875890299976773,
+                0.21013416379423122
+              ],
+              "tail": [
+                -0.07526491170603106,
+                -0.18939723915633527,
+                -0.11413232745030422
+              ]
+            },
+            "positive": false,
+            "first_local": [
+              [
+                721,
+                0,
+                0.0017408245681876948
+              ],
+              null
+            ],
+            "first_compensation": [
+              985,
+              2,
+              6.04324944356984,
+              -6.035337818473424,
+              6.035337818473424
+            ],
+            "empty": [],
+            "first_empty": null,
+            "peak": -4.525888829297513e-07,
+            "available": false
+          },
+          "roll": {
+            "roll": {
+              "drive": [
+                -0.0413752607944635,
+                0.7294097420738722,
+                0.7707850028683357
+              ],
+              "tail": [
+                -0.07526491170603106,
+                0.05195281026697948,
+                0.12721772197301054
+              ]
+            },
+            "positive": true,
+            "first_local": [
+              [
+                721,
+                0,
+                0.0017408245681876948
+              ],
+              null
+            ],
+            "first_compensation": null,
+            "empty": [],
+            "first_empty": null,
+            "peak": 3.469446951953614e-18,
+            "available": true
+          }
+        },
+        "rocking_0_counter_p_inverted": {
+          "check": {
+            "roll": {
+              "drive": [
+                -0.04137526079446344,
+                0.8394413812913688,
+                0.8808166420858322
+              ],
+              "tail": [
+                -0.07526491170603081,
+                0.09340357210609197,
+                0.1686684838121228
+              ]
+            },
+            "positive": true,
+            "first_local": [
+              [
+                721,
+                0,
+                0.0017408245681876777
+              ],
+              [
+                734,
+                2,
+                0.0047619765503468855
+              ]
+            ],
+            "first_compensation": null,
+            "empty": [
+              [
+                911,
+                915,
+                6.074530567860737e-07,
+                1.046511357220841e-06
+              ],
+              [
+                916,
+                920,
+                5.646216357913771e-06,
+                1.0124243704891516e-05
+              ],
+              [
+                921,
+                925,
+                1.3293377846243275e-05,
+                1.743783340901127e-05
+              ],
+              [
+                926,
+                930,
+                1.746693259727639e-05,
+                2.1158096130997588e-05
+              ],
+              [
+                931,
+                935,
+                0.00012331997417856653,
+                0.00024394546651294448
+              ],
+              [
+                941,
+                945,
+                9.893113903694899e-05,
+                0.00012923026580404347
+              ],
+              [
+                956,
+                960,
+                8.607548104390044e-05,
+                0.00027194048891011327
+              ]
+            ],
+            "first_empty": [
+              911,
+              915,
+              6.074530567860737e-07,
+              1.046511357220841e-06
+            ],
+            "peak": 0.004069805719629907,
+            "available": false
+          },
+          "brake": {
+            "roll": {
+              "drive": [
+                -0.04137526079446344,
+                0.1687589029997679,
+                0.21013416379423133
+              ],
+              "tail": [
+                -0.07526491170603081,
+                -0.189397239156335,
+                -0.11413232745030419
+              ]
+            },
+            "positive": false,
+            "first_local": [
+              [
+                721,
+                0,
+                0.0017408245681876777
+              ],
+              null
+            ],
+            "first_compensation": [
+              985,
+              0,
+              6.04324944356984,
+              -6.035337818473424,
+              6.035337818473424
+            ],
+            "empty": [],
+            "first_empty": null,
+            "peak": -4.525888829297595e-07,
+            "available": false
+          },
+          "roll": {
+            "roll": {
+              "drive": [
+                -0.04137526079446344,
+                0.7294097420738725,
+                0.770785002868336
+              ],
+              "tail": [
+                -0.07526491170603081,
+                0.05195281026697995,
+                0.12721772197301076
+              ]
+            },
+            "positive": true,
+            "first_local": [
+              [
+                721,
+                0,
+                0.0017408245681876777
+              ],
+              null
+            ],
+            "first_compensation": null,
+            "empty": [],
+            "first_empty": null,
+            "peak": 3.469446951953614e-18,
+            "available": true
+          }
+        },
+        "rocking_0_fore_n_inverted": {
+          "check": {
+            "roll": {
+              "drive": [
+                -0.027590614685087916,
+                0.6671127182871737,
+                0.6947033329722616
+              ],
+              "tail": [
+                -0.1589252349051009,
+                -0.07512669436520147,
+                0.08379854053989944
+              ]
+            },
+            "positive": false,
+            "first_local": [
+              [
+                721,
+                1,
+                0.003781384342512833
+              ],
+              [
+                721,
+                0,
+                1.6563306176644826e-08
+              ]
+            ],
+            "first_compensation": null,
+            "empty": [
+              [
+                931,
+                935,
+                5.9857289478331964e-05,
+                0.00016666795569633577
+              ],
+              [
+                1001,
+                1005,
+                0.0003527670802996694,
+                2.753322653842018e-05
+              ],
+              [
+                1071,
+                1075,
+                0.0004661786073429507,
+                0.0002254152514167883
+              ],
+              [
+                1076,
+                1080,
+                0.00039333256394777984,
+                0.00017248788853657535
+              ]
+            ],
+            "first_empty": [
+              931,
+              935,
+              5.9857289478331964e-05,
+              0.00016666795569633577
+            ],
+            "peak": 0.006518603229173553,
+            "available": false
+          },
+          "brake": {
+            "roll": {
+              "drive": [
+                -0.027590614685087916,
+                -0.034418488260965836,
+                -0.00682787357587792
+              ],
+              "tail": [
+                -0.1589252349051009,
+                -0.20370743064039776,
+                -0.04478219573529685
+              ]
+            },
+            "positive": false,
+            "first_local": [
+              [
+                721,
+                1,
+                0.003781384342512833
+              ],
+              null
+            ],
+            "first_compensation": [
+              969,
+              6,
+              -7.229856664076467,
+              -7.164662181526577,
+              7.164662181526577
+            ],
+            "empty": [],
+            "first_empty": null,
+            "peak": -6.443347006995876e-05,
+            "available": false
+          },
+          "roll": {
+            "roll": {
+              "drive": [
+                -0.027590614685087916,
+                0.6045449889320529,
+                0.6321356036171408
+              ],
+              "tail": [
+                -0.1589252349051009,
+                -0.0782985323340444,
+                0.08062670257105652
+              ]
+            },
+            "positive": false,
+            "first_local": [
+              [
+                721,
+                1,
+                0.003781384342512833
+              ],
+              null
+            ],
+            "first_compensation": null,
+            "empty": [],
+            "first_empty": null,
+            "peak": 3.469446951953614e-18,
+            "available": false
+          }
+        },
+        "rocking_0_fore_p_inverted": {
+          "check": {
+            "roll": {
+              "drive": [
+                -0.027590614689869616,
+                0.6671127182853815,
+                0.6947033329752511
+              ],
+              "tail": [
+                -0.15892523490554028,
+                -0.0751266943654607,
+                0.08379854054007958
+              ]
+            },
+            "positive": false,
+            "first_local": [
+              [
+                721,
+                0,
+                0.003781384342238613
+              ],
+              [
+                721,
+                0,
+                2.1343151383226584e-08
+              ]
+            ],
+            "first_compensation": null,
+            "empty": [
+              [
+                931,
+                935,
+                5.985728947479702e-05,
+                0.00016666795569793985
+              ],
+              [
+                1001,
+                1005,
+                0.00035276708029342147,
+                2.753322653928494e-05
+              ],
+              [
+                1071,
+                1075,
+                0.00046617860733954913,
+                0.00022541525141812004
+              ],
+              [
+                1076,
+                1080,
+                0.00039333256394693503,
+                0.00017248788853659733
+              ]
+            ],
+            "first_empty": [
+              931,
+              935,
+              5.985728947479702e-05,
+              0.00016666795569793985
+            ],
+            "peak": 0.006518603229197194,
+            "available": false
+          },
+          "brake": {
+            "roll": {
+              "drive": [
+                -0.027590614689869616,
+                -0.03441848826607328,
+                -0.006827873576203663
+              ],
+              "tail": [
+                -0.15892523490554028,
+                -0.20370743064102992,
+                -0.04478219573548964
+              ]
+            },
+            "positive": false,
+            "first_local": [
+              [
+                721,
+                0,
+                0.003781384342238613
+              ],
+              null
+            ],
+            "first_compensation": [
+              969,
+              4,
+              -7.229856664073824,
+              -7.164662181526577,
+              7.164662181526577
+            ],
+            "empty": [],
+            "first_empty": null,
+            "peak": -6.443347007528913e-05,
+            "available": false
+          },
+          "roll": {
+            "roll": {
+              "drive": [
+                -0.027590614689869616,
+                0.6045449889294787,
+                0.6321356036193483
+              ],
+              "tail": [
+                -0.15892523490554028,
+                -0.07829853233430889,
+                0.08062670257123139
+              ]
+            },
+            "positive": false,
+            "first_local": [
+              [
+                721,
+                0,
+                0.003781384342238613
+              ],
+              null
+            ],
+            "first_compensation": null,
+            "empty": [],
+            "first_empty": null,
+            "peak": 3.469446951953614e-18,
+            "available": false
+          }
+        },
+        "rocking_0_hind_n_inverted": {
+          "check": {
+            "roll": {
+              "drive": [
+                -0.024975469544964046,
+                0.7016166580025867,
+                0.7265921275475506
+              ],
+              "tail": [
+                -0.15967723462029204,
+                -0.06840308232007064,
+                0.0912741523002214
+              ]
+            },
+            "positive": false,
+            "first_local": [
+              [
+                721,
+                1,
+                0.0011447184147605647
+              ],
+              [
+                721,
+                2,
+                1.2474422448820218e-06
+              ]
+            ],
+            "first_compensation": null,
+            "empty": [
+              [
+                931,
+                935,
+                7.482309937918585e-05,
+                0.0001447993274571653
+              ],
+              [
+                1001,
+                1005,
+                0.00045449571348899664,
+                0.00010338439167367736
+              ],
+              [
+                1071,
+                1075,
+                0.0008640111087979899,
+                0.00042515836425896546
+              ],
+              [
+                1076,
+                1080,
+                0.0009855658485846302,
+                0.0003944616098254548
+              ]
+            ],
+            "first_empty": [
+              931,
+              935,
+              7.482309937918585e-05,
+              0.0001447993274571653
+            ],
+            "peak": 0.00563407215728947,
+            "available": false
+          },
+          "brake": {
+            "roll": {
+              "drive": [
+                -0.024975469544964046,
+                -0.012702771658067297,
+                0.01227269788689675
+              ],
+              "tail": [
+                -0.15967723462029204,
+                -0.19567765566920134,
+                -0.0360004210489093
+              ]
+            },
+            "positive": false,
+            "first_local": [
+              [
+                721,
+                1,
+                0.0011447184147605647
+              ],
+              null
+            ],
+            "first_compensation": [
+              969,
+              2,
+              6.160376430084186,
+              -6.035337818473424,
+              6.035337818473424
+            ],
+            "empty": [],
+            "first_empty": null,
+            "peak": -6.259713841777919e-05,
+            "available": false
+          },
+          "roll": {
+            "roll": {
+              "drive": [
+                -0.024975469544964046,
+                0.6359269324246465,
+                0.6609024019696106
+              ],
+              "tail": [
+                -0.15967723462029204,
+                -0.07189009110545208,
+                0.08778714351483996
+              ]
+            },
+            "positive": false,
+            "first_local": [
+              [
+                721,
+                1,
+                0.0011447184147605647
+              ],
+              null
+            ],
+            "first_compensation": null,
+            "empty": [],
+            "first_empty": null,
+            "peak": 1.734723475976807e-18,
+            "available": false
+          }
+        },
+        "rocking_0_hind_p_inverted": {
+          "check": {
+            "roll": {
+              "drive": [
+                -0.024975469533922243,
+                0.7016166573233107,
+                0.726592126857233
+              ],
+              "tail": [
+                -0.15967723460626107,
+                -0.06840308236432861,
+                0.09127415224193246
+              ]
+            },
+            "positive": false,
+            "first_local": [
+              [
+                721,
+                0,
+                0.0011447223068256965
+              ],
+              [
+                721,
+                2,
+                3.913713310009844e-06
+              ]
+            ],
+            "first_compensation": null,
+            "empty": [
+              [
+                931,
+                935,
+                7.482309997807936e-05,
+                0.00014479932723472186
+              ],
+              [
+                1001,
+                1005,
+                0.0004544957142869107,
+                0.00010338439155155755
+              ],
+              [
+                1071,
+                1075,
+                0.0008640111104290212,
+                0.0004251583645439185
+              ],
+              [
+                1076,
+                1080,
+                0.0009855658489877565,
+                0.0003944616099978963
+              ]
+            ],
+            "first_empty": [
+              931,
+              935,
+              7.482309997807936e-05,
+              0.00014479932723472186
+            ],
+            "peak": 0.005634072156977116,
+            "available": false
+          },
+          "brake": {
+            "roll": {
+              "drive": [
+                -0.024975469533922243,
+                -0.012702773260773745,
+                0.012272696273148498
+              ],
+              "tail": [
+                -0.15967723460626107,
+                -0.19567765560955416,
+                -0.03600042100329309
+              ]
+            },
+            "positive": false,
+            "first_local": [
+              [
+                721,
+                0,
+                0.0011447223068256965
+              ],
+              null
+            ],
+            "first_compensation": [
+              969,
+              0,
+              6.160376430161172,
+              -6.035337818473424,
+              6.035337818473424
+            ],
+            "empty": [],
+            "first_empty": null,
+            "peak": -6.259713757282992e-05,
+            "available": false
+          },
+          "roll": {
+            "roll": {
+              "drive": [
+                -0.024975469533922243,
+                0.6359269318217426,
+                0.6609024013556649
+              ],
+              "tail": [
+                -0.15967723460626107,
+                -0.07189009114793986,
+                0.08778714345832121
+              ]
+            },
+            "positive": false,
+            "first_local": [
+              [
+                721,
+                0,
+                0.0011447223068256965
+              ],
+              null
+            ],
+            "first_compensation": null,
+            "empty": [],
+            "first_empty": null,
+            "peak": 3.469446951953614e-18,
+            "available": false
+          }
+        },
+        "rocking_1_counter_n_inverted": {
+          "check": {
+            "roll": {
+              "drive": [
+                -0.03692710080992699,
+                0.9600412896571959,
+                0.9969683904671229
+              ],
+              "tail": [
+                -0.07439637426813163,
+                0.09991072378317593,
+                0.17430709805130756
+              ]
+            },
+            "positive": true,
+            "first_local": [
+              [
+                721,
+                0,
+                0.00048213171139925576
+              ],
+              [
+                734,
+                2,
+                0.01153146641035364
+              ]
+            ],
+            "first_compensation": null,
+            "empty": [
+              [
+                911,
+                915,
+                8.275837160547525e-07,
+                1.544395413728208e-06
+              ],
+              [
+                916,
+                920,
+                5.909136999614718e-06,
+                1.1373653763332562e-05
+              ],
+              [
+                921,
+                925,
+                1.3357682547084893e-05,
+                1.844507205949497e-05
+              ],
+              [
+                926,
+                930,
+                1.7276917823213615e-05,
+                2.1842216643256535e-05
+              ],
+              [
+                931,
+                935,
+                5.662092284908464e-05,
+                0.00021102617861781927
+              ],
+              [
+                941,
+                945,
+                9.972513136530372e-05,
+                0.00021294646443729287
+              ],
+              [
+                956,
+                960,
+                0.00010332148611576759,
+                0.00022097010073825988
+              ]
+            ],
+            "first_empty": [
+              911,
+              915,
+              8.275837160547525e-07,
+              1.544395413728208e-06
+            ],
+            "peak": 0.005862149324728803,
+            "available": false
+          },
+          "brake": {
+            "roll": {
+              "drive": [
+                -0.03692710080992699,
+                0.19670560447257016,
+                0.23363270528249713
+              ],
+              "tail": [
+                -0.07439637426813163,
+                -0.20582470796832592,
+                -0.1314283337001943
+              ]
+            },
+            "positive": false,
+            "first_local": [
+              [
+                721,
+                0,
+                0.00048213171139925576
+              ],
+              null
+            ],
+            "first_compensation": [
+              971,
+              2,
+              5.968763613177884,
+              -5.94,
+              5.94
+            ],
+            "empty": [],
+            "first_empty": null,
+            "peak": -4.844415677885696e-07,
+            "available": false
+          },
+          "roll": {
+            "roll": {
+              "drive": [
+                -0.03692710080992699,
+                0.8265013176614674,
+                0.8634284184713944
+              ],
+              "tail": [
+                -0.07439637426813163,
+                0.051618388975538776,
+                0.1260147632436704
+              ]
+            },
+            "positive": true,
+            "first_local": [
+              [
+                721,
+                0,
+                0.00048213171139925576
+              ],
+              null
+            ],
+            "first_compensation": null,
+            "empty": [],
+            "first_empty": null,
+            "peak": 3.469446951953614e-18,
+            "available": true
+          }
+        },
+        "rocking_1_counter_p_inverted": {
+          "check": {
+            "roll": {
+              "drive": [
+                -0.03692710080992749,
+                0.9600412896571949,
+                0.9969683904671224
+              ],
+              "tail": [
+                -0.0743963742681315,
+                0.09991072378317563,
+                0.17430709805130712
+              ]
+            },
+            "positive": true,
+            "first_local": [
+              [
+                721,
+                0,
+                0.0004821317113991788
+              ],
+              [
+                734,
+                2,
+                0.011531466410340356
+              ]
+            ],
+            "first_compensation": null,
+            "empty": [
+              [
+                911,
+                915,
+                8.275837160547333e-07,
+                1.5443954137282037e-06
+              ],
+              [
+                916,
+                920,
+                5.909136999614717e-06,
+                1.1373653763332632e-05
+              ],
+              [
+                921,
+                925,
+                1.335768254708501e-05,
+                1.8445072059494856e-05
+              ],
+              [
+                926,
+                930,
+                1.727691782321345e-05,
+                2.1842216643256284e-05
+              ],
+              [
+                931,
+                935,
+                5.6620922849085314e-05,
+                0.00021102617861781705
+              ],
+              [
+                941,
+                945,
+                9.972513136530227e-05,
+                0.00021294646443729216
+              ],
+              [
+                956,
+                960,
+                0.00010332148611576777,
+                0.00022097010073826107
+              ]
+            ],
+            "first_empty": [
+              911,
+              915,
+              8.275837160547333e-07,
+              1.5443954137282037e-06
+            ],
+            "peak": 0.005862149324728692,
+            "available": false
+          },
+          "brake": {
+            "roll": {
+              "drive": [
+                -0.03692710080992749,
+                0.19670560447256957,
+                0.23363270528249708
+              ],
+              "tail": [
+                -0.0743963742681315,
+                -0.20582470796832605,
+                -0.13142833370019455
+              ]
+            },
+            "positive": false,
+            "first_local": [
+              [
+                721,
+                0,
+                0.0004821317113991788
+              ],
+              null
+            ],
+            "first_compensation": [
+              971,
+              0,
+              5.968763613177882,
+              -5.94,
+              5.94
+            ],
+            "empty": [],
+            "first_empty": null,
+            "peak": -4.844415677885615e-07,
+            "available": false
+          },
+          "roll": {
+            "roll": {
+              "drive": [
+                -0.03692710080992749,
+                0.8265013176614613,
+                0.8634284184713887
+              ],
+              "tail": [
+                -0.0743963742681315,
+                0.051618388975538436,
+                0.12601476324366995
+              ]
+            },
+            "positive": true,
+            "first_local": [
+              [
+                721,
+                0,
+                0.0004821317113991788
+              ],
+              null
+            ],
+            "first_compensation": null,
+            "empty": [],
+            "first_empty": null,
+            "peak": 3.469446951953614e-18,
+            "available": true
+          }
+        },
+        "rocking_1_fore_n_inverted": {
+          "check": {
+            "roll": {
+              "drive": [
+                -0.04127670897152474,
+                0.7320827939381097,
+                0.7733595029096344
+              ],
+              "tail": [
+                -0.18400697710083416,
+                -0.07485292661602425,
+                0.10915405048480992
+              ]
+            },
+            "positive": false,
+            "first_local": [
+              [
+                721,
+                2,
+                0.059462371960924854
+              ],
+              [
+                721,
+                0,
+                0.0009676234200246522
+              ]
+            ],
+            "first_compensation": null,
+            "empty": [
+              [
+                931,
+                935,
+                1.8303195161431016e-05,
+                0.00016988092522757337
+              ],
+              [
+                1066,
+                1070,
+                0.0012617442739239941,
+                0.0005039364199375124
+              ],
+              [
+                1071,
+                1075,
+                0.0029137179114479836,
+                0.0013197839582521876
+              ],
+              [
+                1076,
+                1080,
+                0.0015807118106442007,
+                0.001108553468991471
+              ]
+            ],
+            "first_empty": [
+              931,
+              935,
+              1.8303195161431016e-05,
+              0.00016988092522757337
+            ],
+            "peak": 0.01241946663293475,
+            "available": false
+          },
+          "brake": {
+            "roll": {
+              "drive": [
+                -0.04127670897152474,
+                -0.1018986800823572,
+                -0.06062197111083246
+              ],
+              "tail": [
+                -0.18400697710083416,
+                -0.2590980062697543,
+                -0.07509102916892016
+              ]
+            },
+            "positive": false,
+            "first_local": [
+              [
+                721,
+                2,
+                0.059462371960924854
+              ],
+              null
+            ],
+            "first_compensation": [
+              951,
+              6,
+              -7.294134858256281,
+              -7.260000000000001,
+              7.260000000000001
+            ],
+            "empty": [],
+            "first_empty": null,
+            "peak": -6.597568393687329e-05,
+            "available": false
+          },
+          "roll": {
+            "roll": {
+              "drive": [
+                -0.04127670897152474,
+                0.6637922640196715,
+                0.7050689729911962
+              ],
+              "tail": [
+                -0.18400697710083416,
+                -0.08997471988344286,
+                0.09403225721739131
+              ]
+            },
+            "positive": false,
+            "first_local": [
+              [
+                721,
+                2,
+                0.059462371960924854
+              ],
+              null
+            ],
+            "first_compensation": null,
+            "empty": [],
+            "first_empty": null,
+            "peak": 3.469446951953614e-18,
+            "available": false
+          }
+        },
+        "rocking_1_fore_p_inverted": {
+          "check": {
+            "roll": {
+              "drive": [
+                -0.04127670897212762,
+                0.7320827939377248,
+                0.7733595029098524
+              ],
+              "tail": [
+                -0.1840069771006495,
+                -0.07485292661556937,
+                0.10915405048508013
+              ]
+            },
+            "positive": false,
+            "first_local": [
+              [
+                721,
+                3,
+                0.05946237196384912
+              ],
+              [
+                721,
+                0,
+                0.005410209540261009
+              ]
+            ],
+            "first_compensation": null,
+            "empty": [
+              [
+                931,
+                935,
+                1.8303195161507608e-05,
+                0.0001698809252273199
+              ],
+              [
+                1066,
+                1070,
+                0.0012617442739403086,
+                0.0005039364199437892
+              ],
+              [
+                1071,
+                1075,
+                0.002913717911472939,
+                0.0013197839582689862
+              ],
+              [
+                1076,
+                1080,
+                0.0015807118106476335,
+                0.0011085534689971824
+              ]
+            ],
+            "first_empty": [
+              931,
+              935,
+              1.8303195161507608e-05,
+              0.0001698809252273199
+            ],
+            "peak": 0.01241946663293244,
+            "available": false
+          },
+          "brake": {
+            "roll": {
+              "drive": [
+                -0.04127670897212762,
+                -0.10189868008350875,
+                -0.06062197111138113
+              ],
+              "tail": [
+                -0.1840069771006495,
+                -0.25909800626896723,
+                -0.07509102916831772
+              ]
+            },
+            "positive": false,
+            "first_local": [
+              [
+                721,
+                3,
+                0.05946237196384912
+              ],
+              null
+            ],
+            "first_compensation": [
+              951,
+              4,
+              -7.29413485824317,
+              -7.260000000000001,
+              7.260000000000001
+            ],
+            "empty": [],
+            "first_empty": null,
+            "peak": -6.597568393663475e-05,
+            "available": false
+          },
+          "roll": {
+            "roll": {
+              "drive": [
+                -0.04127670897212762,
+                0.6637922640200483,
+                0.705068972992176
+              ],
+              "tail": [
+                -0.1840069771006495,
+                -0.08997471988297914,
+                0.09403225721767036
+              ]
+            },
+            "positive": false,
+            "first_local": [
+              [
+                721,
+                3,
+                0.05946237196384912
+              ],
+              null
+            ],
+            "first_compensation": null,
+            "empty": [],
+            "first_empty": null,
+            "peak": 6.938893903907228e-18,
+            "available": false
+          }
+        },
+        "rocking_1_hind_n_inverted": {
+          "check": {
+            "roll": {
+              "drive": [
+                -0.034737605049948356,
+                0.7570273856685868,
+                0.7917649907185352
+              ],
+              "tail": [
+                -0.18514563997431113,
+                -0.08010209851806267,
+                0.10504354145624846
+              ]
+            },
+            "positive": false,
+            "first_local": [
+              [
+                721,
+                1,
+                0.0012126007407157343
+              ],
+              [
+                721,
+                0,
+                7.363749199640253e-08
+              ]
+            ],
+            "first_compensation": null,
+            "empty": [
+              [
+                931,
+                935,
+                5.062447708752062e-05,
+                0.0001534350348439372
+              ],
+              [
+                991,
+                995,
+                0.0001905372311819323,
+                0.00012057883317328951
+              ],
+              [
+                1071,
+                1075,
+                0.0006752807562924748,
+                0.00027704018037401265
+              ],
+              [
+                1076,
+                1080,
+                0.0032655597235246936,
+                0.0013597386912933627
+              ]
+            ],
+            "first_empty": [
+              931,
+              935,
+              5.062447708752062e-05,
+              0.0001534350348439372
+            ],
+            "peak": 0.008497353278839555,
+            "available": false
+          },
+          "brake": {
+            "roll": {
+              "drive": [
+                -0.034737605049948356,
+                -0.06001240017123065,
+                -0.025274795121282292
+              ],
+              "tail": [
+                -0.18514563997431113,
+                -0.24254685204613538,
+                -0.05740121207182425
+              ]
+            },
+            "positive": false,
+            "first_local": [
+              [
+                721,
+                1,
+                0.0012126007407157343
+              ],
+              null
+            ],
+            "first_compensation": [
+              952,
+              2,
+              6.087495000753803,
+              -5.94,
+              5.94
+            ],
+            "empty": [],
+            "first_empty": null,
+            "peak": -6.185768043966275e-05,
+            "available": false
+          },
+          "roll": {
+            "roll": {
+              "drive": [
+                -0.034737605049948356,
+                0.676607285864701,
+                0.7113448909146494
+              ],
+              "tail": [
+                -0.18514563997431113,
+                -0.08886341617622726,
+                0.09628222379808388
+              ]
+            },
+            "positive": false,
+            "first_local": [
+              [
+                721,
+                1,
+                0.0012126007407157343
+              ],
+              null
+            ],
+            "first_compensation": null,
+            "empty": [],
+            "first_empty": null,
+            "peak": 3.469446951953614e-18,
+            "available": false
+          }
+        },
+        "rocking_1_hind_p_inverted": {
+          "check": {
+            "roll": {
+              "drive": [
+                -0.034737605031018026,
+                0.7570273857521437,
+                0.7917649907831616
+              ],
+              "tail": [
+                -0.18514563992852925,
+                -0.08010209844252777,
+                0.10504354148600148
+              ]
+            },
+            "positive": false,
+            "first_local": [
+              [
+                721,
+                0,
+                0.001212600740937483
+              ],
+              [
+                721,
+                0,
+                3.955030981382969e-08
+              ]
+            ],
+            "first_compensation": null,
+            "empty": [
+              [
+                931,
+                935,
+                5.062447702983884e-05,
+                0.00015343503481128265
+              ],
+              [
+                991,
+                995,
+                0.0001905372310931573,
+                0.00012057883312868671
+              ],
+              [
+                1071,
+                1075,
+                0.000675280757016263,
+                0.0002770401804964271
+              ],
+              [
+                1076,
+                1080,
+                0.0032655597261666116,
+                0.0013597386919794734
+              ]
+            ],
+            "first_empty": [
+              931,
+              935,
+              5.062447702983884e-05,
+              0.00015343503481128265
+            ],
+            "peak": 0.008497353280210219,
+            "available": false
+          },
+          "brake": {
+            "roll": {
+              "drive": [
+                -0.034737605031018026,
+                -0.0600124000889464,
+                -0.025274795057928373
+              ],
+              "tail": [
+                -0.18514563992852925,
+                -0.24254685195578324,
+                -0.057401212027253984
+              ]
+            },
+            "positive": false,
+            "first_local": [
+              [
+                721,
+                0,
+                0.001212600740937483
+              ],
+              null
+            ],
+            "first_compensation": [
+              952,
+              0,
+              6.087495000695995,
+              -5.94,
+              5.94
+            ],
+            "empty": [],
+            "first_empty": null,
+            "peak": -6.18576804589619e-05,
+            "available": false
+          },
+          "roll": {
+            "roll": {
+              "drive": [
+                -0.034737605031018026,
+                0.6766072859663576,
+                0.7113448909973756
+              ],
+              "tail": [
+                -0.18514563992852925,
+                -0.08886341610550914,
+                0.09628222382302011
+              ]
+            },
+            "positive": false,
+            "first_local": [
+              [
+                721,
+                0,
+                0.001212600740937483
+              ],
+              null
+            ],
+            "first_compensation": null,
+            "empty": [],
+            "first_empty": null,
+            "peak": 3.469446951953614e-18,
+            "available": false
+          }
+        },
+        "rocking_3_counter_n_inverted": {
+          "check": {
+            "roll": {
+              "drive": [
+                -0.042218738238929035,
+                0.799787845154636,
+                0.842006583393565
+              ],
+              "tail": [
+                -0.08758322871656307,
+                0.06291782971525813,
+                0.1505010584318212
+              ]
+            },
+            "positive": true,
+            "first_local": [
+              [
+                722,
+                0,
+                0.0024660190968140774
+              ],
+              [
+                721,
+                0,
+                0.0020438416900050516
+              ]
+            ],
+            "first_compensation": null,
+            "empty": [
+              [
+                911,
+                915,
+                5.607569179843058e-07,
+                1.1270501025274447e-06
+              ],
+              [
+                916,
+                920,
+                5.560639082744129e-06,
+                1.1410534440103635e-05
+              ],
+              [
+                921,
+                925,
+                1.3236169681398445e-05,
+                1.880053248534998e-05
+              ],
+              [
+                926,
+                930,
+                1.74192215908364e-05,
+                2.2448460317612806e-05
+              ],
+              [
+                931,
+                935,
+                0.0001982485235324819,
+                0.000347130849502624
+              ],
+              [
+                951,
+                955,
+                0.00010855314992810367,
+                0.0002840627621895222
+              ],
+              [
+                966,
+                970,
+                2.334058347878097e-05,
+                4.5532842846393655e-05
+              ],
+              [
+                971,
+                975,
+                1.4645290856243805e-05,
+                5.220491203784332e-05
+              ]
+            ],
+            "first_empty": [
+              911,
+              915,
+              5.607569179843058e-07,
+              1.1270501025274447e-06
+            ],
+            "peak": 0.004226868312525535,
+            "available": false
+          },
+          "brake": {
+            "roll": {
+              "drive": [
+                -0.042218738238929035,
+                0.17917663153800437,
+                0.22139536977693342
+              ],
+              "tail": [
+                -0.08758322871656307,
+                -0.18365412438530715,
+                -0.09607089566874408
+              ]
+            },
+            "positive": false,
+            "first_local": [
+              [
+                722,
+                0,
+                0.0024660190968140774
+              ],
+              null
+            ],
+            "first_compensation": [
+              988,
+              2,
+              5.946717659850722,
+              -5.94,
+              5.94
+            ],
+            "empty": [],
+            "first_empty": null,
+            "peak": -5.354118300188955e-07,
+            "available": false
+          },
+          "roll": {
+            "roll": {
+              "drive": [
+                -0.042218738238929035,
+                0.6893233958484933,
+                0.7315421340874224
+              ],
+              "tail": [
+                -0.08758322871656307,
+                0.023215623268506028,
+                0.1107988519850691
+              ]
+            },
+            "positive": true,
+            "first_local": [
+              [
+                722,
+                0,
+                0.0024660190968140774
+              ],
+              null
+            ],
+            "first_compensation": null,
+            "empty": [],
+            "first_empty": null,
+            "peak": 3.3881317890172014e-21,
+            "available": true
+          }
+        },
+        "rocking_3_counter_p_inverted": {
+          "check": {
+            "roll": {
+              "drive": [
+                -0.04221873823892856,
+                0.7997878451546365,
+                0.842006583393565
+              ],
+              "tail": [
+                -0.08758322871656288,
+                0.06291782971525844,
+                0.15050105843182132
+              ]
+            },
+            "positive": true,
+            "first_local": [
+              [
+                722,
+                0,
+                0.0024660190968139742
+              ],
+              [
+                721,
+                0,
+                0.0020438416900050377
+              ]
+            ],
+            "first_compensation": null,
+            "empty": [
+              [
+                911,
+                915,
+                5.607569179843008e-07,
+                1.127050102527435e-06
+              ],
+              [
+                916,
+                920,
+                5.560639082744113e-06,
+                1.1410534440103586e-05
+              ],
+              [
+                921,
+                925,
+                1.3236169681398432e-05,
+                1.880053248534999e-05
+              ],
+              [
+                926,
+                930,
+                1.741922159083632e-05,
+                2.244846031761272e-05
+              ],
+              [
+                931,
+                935,
+                0.00019824852353248236,
+                0.00034713084950262354
+              ],
+              [
+                951,
+                955,
+                0.00010855314992810384,
+                0.00028406276218952164
+              ],
+              [
+                966,
+                970,
+                2.334058347878082e-05,
+                4.553284284639371e-05
+              ],
+              [
+                971,
+                975,
+                1.4645290856243702e-05,
+                5.220491203784361e-05
+              ]
+            ],
+            "first_empty": [
+              911,
+              915,
+              5.607569179843008e-07,
+              1.127050102527435e-06
+            ],
+            "peak": 0.004226868312525542,
+            "available": false
+          },
+          "brake": {
+            "roll": {
+              "drive": [
+                -0.04221873823892856,
+                0.17917663153800473,
+                0.2213953697769333
+              ],
+              "tail": [
+                -0.08758322871656288,
+                -0.1836541243853067,
+                -0.09607089566874383
+              ]
+            },
+            "positive": false,
+            "first_local": [
+              [
+                722,
+                0,
+                0.0024660190968139742
+              ],
+              null
+            ],
+            "first_compensation": [
+              988,
+              0,
+              5.946717659850721,
+              -5.94,
+              5.94
+            ],
+            "empty": [],
+            "first_empty": null,
+            "peak": -5.354118300189061e-07,
+            "available": false
+          },
+          "roll": {
+            "roll": {
+              "drive": [
+                -0.04221873823892856,
+                0.6893233958484938,
+                0.7315421340874223
+              ],
+              "tail": [
+                -0.08758322871656288,
+                0.023215623268506336,
+                0.11079885198506921
+              ]
+            },
+            "positive": true,
+            "first_local": [
+              [
+                722,
+                0,
+                0.0024660190968139742
+              ],
+              null
+            ],
+            "first_compensation": null,
+            "empty": [],
+            "first_empty": null,
+            "peak": 5.082197683525802e-21,
+            "available": true
+          }
+        },
+        "rocking_3_fore_n_inverted": {
+          "check": {
+            "roll": {
+              "drive": [
+                -0.029624532900726832,
+                0.6432291220950878,
+                0.6728536549958146
+              ],
+              "tail": [
+                -0.15476954206110438,
+                -0.07445619331354403,
+                0.08031334874756035
+              ]
+            },
+            "positive": false,
+            "first_local": [
+              [
+                721,
+                2,
+                0.09626176855005736
+              ],
+              [
+                721,
+                2,
+                9.153564504945474e-07
+              ]
+            ],
+            "first_compensation": null,
+            "empty": [
+              [
+                931,
+                935,
+                9.494160727862238e-05,
+                0.0001640033609376525
+              ],
+              [
+                1071,
+                1075,
+                0.0002204589879407016,
+                0.00012926214109572147
+              ],
+              [
+                1076,
+                1080,
+                0.0002294066924512497,
+                8.795750140238575e-05
+              ]
+            ],
+            "first_empty": [
+              931,
+              935,
+              9.494160727862238e-05,
+              0.0001640033609376525
+            ],
+            "peak": 0.006935437320621504,
+            "available": false
+          },
+          "brake": {
+            "roll": {
+              "drive": [
+                -0.029624532900726832,
+                -0.017380875441597228,
+                0.012243657459129604
+              ],
+              "tail": [
+                -0.15476954206110438,
+                -0.189795961205061,
+                -0.03502641914395663
+              ]
+            },
+            "positive": false,
+            "first_local": [
+              [
+                721,
+                2,
+                0.09626176855005736
+              ],
+              null
+            ],
+            "first_compensation": [
+              972,
+              6,
+              -7.349154021322574,
+              -7.260000000000001,
+              7.260000000000001
+            ],
+            "empty": [],
+            "first_empty": null,
+            "peak": -5.8163936924247304e-05,
+            "available": false
+          },
+          "roll": {
+            "roll": {
+              "drive": [
+                -0.029624532900726832,
+                0.5899580814092263,
+                0.6195826143099532
+              ],
+              "tail": [
+                -0.15476954206110438,
+                -0.07649609047539278,
+                0.0782734515857116
+              ]
+            },
+            "positive": false,
+            "first_local": [
+              [
+                721,
+                2,
+                0.09626176855005736
+              ],
+              null
+            ],
+            "first_compensation": null,
+            "empty": [],
+            "first_empty": null,
+            "peak": 3.469446951953614e-18,
+            "available": false
+          }
+        },
+        "rocking_3_fore_p_inverted": {
+          "check": {
+            "roll": {
+              "drive": [
+                -0.029624532903539117,
+                0.6432291220933578,
+                0.672853654996897
+              ],
+              "tail": [
+                -0.1547695420615237,
+                -0.0744561933138931,
+                0.08031334874763062
+              ]
+            },
+            "positive": false,
+            "first_local": [
+              [
+                721,
+                3,
+                0.09626176855874795
+              ],
+              [
+                721,
+                2,
+                5.728129208249594e-07
+              ]
+            ],
+            "first_compensation": null,
+            "empty": [
+              [
+                931,
+                935,
+                9.494160727650186e-05,
+                0.00016400336093886196
+              ],
+              [
+                1071,
+                1075,
+                0.00022045898793904506,
+                0.00012926214109667124
+              ],
+              [
+                1076,
+                1080,
+                0.0002294066924506482,
+                8.79575014026146e-05
+              ]
+            ],
+            "first_empty": [
+              931,
+              935,
+              9.494160727650186e-05,
+              0.00016400336093886196
+            ],
+            "peak": 0.00693543732063219,
+            "available": false
+          },
+          "brake": {
+            "roll": {
+              "drive": [
+                -0.029624532903539117,
+                -0.017380875444793914,
+                0.012243657458745203
+              ],
+              "tail": [
+                -0.1547695420615237,
+                -0.18979596120554923,
+                -0.03502641914402552
+              ]
+            },
+            "positive": false,
+            "first_local": [
+              [
+                721,
+                3,
+                0.09626176855874795
+              ],
+              null
+            ],
+            "first_compensation": [
+              972,
+              4,
+              -7.349154021322275,
+              -7.260000000000001,
+              7.260000000000001
+            ],
+            "empty": [],
+            "first_empty": null,
+            "peak": -5.816393692691381e-05,
+            "available": false
+          },
+          "roll": {
+            "roll": {
+              "drive": [
+                -0.029624532903539117,
+                0.5899580814069695,
+                0.6195826143105087
+              ],
+              "tail": [
+                -0.1547695420615237,
+                -0.07649609047574511,
+                0.0782734515857786
+              ]
+            },
+            "positive": false,
+            "first_local": [
+              [
+                721,
+                3,
+                0.09626176855874795
+              ],
+              null
+            ],
+            "first_compensation": null,
+            "empty": [],
+            "first_empty": null,
+            "peak": 3.469446951953614e-18,
+            "available": false
+          }
+        },
+        "rocking_3_hind_n_inverted": {
+          "check": {
+            "roll": {
+              "drive": [
+                -0.026419358954859307,
+                0.6786088094484731,
+                0.7050281684033324
+              ],
+              "tail": [
+                -0.16024309723297975,
+                -0.07450102305181598,
+                0.08574207418116377
+              ]
+            },
+            "positive": false,
+            "first_local": [
+              [
+                721,
+                1,
+                0.002810655476787028
+              ],
+              [
+                903,
+                0,
+                6.461456073715922e-05
+              ]
+            ],
+            "first_compensation": null,
+            "empty": [
+              [
+                931,
+                935,
+                3.3171462900552435e-05,
+                0.00014035012773821182
+              ],
+              [
+                1001,
+                1005,
+                0.00034996687504430346,
+                1.4565584405720289e-05
+              ],
+              [
+                1071,
+                1075,
+                0.0003615615815502881,
+                0.00027183519856543916
+              ],
+              [
+                1076,
+                1080,
+                0.0005231032574029549,
+                0.00020902044452706368
+              ]
+            ],
+            "first_empty": [
+              931,
+              935,
+              3.3171462900552435e-05,
+              0.00014035012773821182
+            ],
+            "peak": 0.006222553365748035,
+            "available": false
+          },
+          "brake": {
+            "roll": {
+              "drive": [
+                -0.026419358954859307,
+                -0.009087577202430922,
+                0.017331781752428384
+              ],
+              "tail": [
+                -0.16024309723297975,
+                -0.1950212486825315,
+                -0.034778151449551764
+              ]
+            },
+            "positive": false,
+            "first_local": [
+              [
+                721,
+                1,
+                0.002810655476787028
+              ],
+              null
+            ],
+            "first_compensation": [
+              969,
+              2,
+              5.9444540167990185,
+              -5.94,
+              5.94
+            ],
+            "empty": [],
+            "first_empty": null,
+            "peak": -7.348011558544205e-05,
+            "available": false
+          },
+          "roll": {
+            "roll": {
+              "drive": [
+                -0.026419358954859307,
+                0.6169538249819511,
+                0.6433731839368104
+              ],
+              "tail": [
+                -0.16024309723297975,
+                -0.07743132058055621,
+                0.08281177665242354
+              ]
+            },
+            "positive": false,
+            "first_local": [
+              [
+                721,
+                1,
+                0.002810655476787028
+              ],
+              null
+            ],
+            "first_compensation": null,
+            "empty": [],
+            "first_empty": null,
+            "peak": 3.469446951953614e-18,
+            "available": false
+          }
+        },
+        "rocking_3_hind_p_inverted": {
+          "check": {
+            "roll": {
+              "drive": [
+                -0.02641935899758198,
+                0.6786088084453912,
+                0.7050281674429731
+              ],
+              "tail": [
+                -0.16024309723349467,
+                -0.07450102313714735,
+                0.08574207409634732
+              ]
+            },
+            "positive": false,
+            "first_local": [
+              [
+                721,
+                0,
+                0.0028106574627297493
+              ],
+              [
+                903,
+                0,
+                5.733540709928668e-05
+              ]
+            ],
+            "first_compensation": null,
+            "empty": [
+              [
+                931,
+                935,
+                3.3171463783454645e-05,
+                0.00014035012744165426
+              ],
+              [
+                1001,
+                1005,
+                0.00034996687617213414,
+                1.4565584393525833e-05
+              ],
+              [
+                1071,
+                1075,
+                0.00036156158279473195,
+                0.00027183519861536076
+              ],
+              [
+                1076,
+                1080,
+                0.0005231032577323236,
+                0.0002090204447716786
+              ]
+            ],
+            "first_empty": [
+              931,
+              935,
+              3.3171463783454645e-05,
+              0.00014035012744165426
+            ],
+            "peak": 0.006222553364323841,
+            "available": false
+          },
+          "brake": {
+            "roll": {
+              "drive": [
+                -0.02641935899758198,
+                -0.009087577727848373,
+                0.017331781269733608
+              ],
+              "tail": [
+                -0.16024309723349467,
+                -0.19502124865202133,
+                -0.034778151418526665
+              ]
+            },
+            "positive": false,
+            "first_local": [
+              [
+                721,
+                0,
+                0.0028106574627297493
+              ],
+              null
+            ],
+            "first_compensation": [
+              969,
+              0,
+              5.944454016811546,
+              -5.94,
+              5.94
+            ],
+            "empty": [],
+            "first_empty": null,
+            "peak": -7.348011426316954e-05,
+            "available": false
+          },
+          "roll": {
+            "roll": {
+              "drive": [
+                -0.02641935899758198,
+                0.616953824122771,
+                0.643373183120353
+              ],
+              "tail": [
+                -0.16024309723349467,
+                -0.07743132066174496,
+                0.0828117765717497
+              ]
+            },
+            "positive": false,
+            "first_local": [
+              [
+                721,
+                0,
+                0.0028106574627297493
+              ],
+              null
+            ],
+            "first_compensation": null,
+            "empty": [],
+            "first_empty": null,
+            "peak": 3.469446951953614e-18,
+            "available": false
+          }
+        },
+        "rocking_6_counter_n_inverted": {
+          "check": {
+            "roll": {
+              "drive": [
+                -0.03608506770426023,
+                0.9991054432616568,
+                1.0351905109659172
+              ],
+              "tail": [
+                -0.07633656470748518,
+                0.10293487368458806,
+                0.17927143839207324
+              ]
+            },
+            "positive": true,
+            "first_local": [
+              [
+                721,
+                2,
+                0.2650493367926646
+              ],
+              [
+                721,
+                0,
+                0.01767043930525556
+              ]
+            ],
+            "first_compensation": null,
+            "empty": [
+              [
+                911,
+                915,
+                8.168408390721346e-07,
+                8.593984087296546e-07
+              ],
+              [
+                916,
+                920,
+                5.821370124763834e-06,
+                6.1656877076973255e-06
+              ],
+              [
+                921,
+                925,
+                1.3066233814992688e-05,
+                1.3378749509206508e-05
+              ],
+              [
+                926,
+                930,
+                1.6944912718757543e-05,
+                1.7214358777757688e-05
+              ],
+              [
+                931,
+                935,
+                5.664115472063419e-05,
+                0.00021110725313552793
+              ],
+              [
+                941,
+                945,
+                9.676439202359506e-05,
+                0.00020687581669512003
+              ],
+              [
+                956,
+                960,
+                0.00010846649542918516,
+                0.00023457279417468842
+              ]
+            ],
+            "first_empty": [
+              911,
+              915,
+              8.168408390721346e-07,
+              8.593984087296546e-07
+            ],
+            "peak": 0.005773381444175902,
+            "available": false
+          },
+          "brake": {
+            "roll": {
+              "drive": [
+                -0.03608506770426023,
+                0.19157121454764456,
+                0.2276562822519048
+              ],
+              "tail": [
+                -0.07633656470748518,
+                -0.2208513440877748,
+                -0.14451477938028962
+              ]
+            },
+            "positive": false,
+            "first_local": [
+              [
+                721,
+                2,
+                0.2650493367926646
+              ],
+              null
+            ],
+            "first_compensation": [
+              969,
+              2,
+              6.465280599152911,
+              -6.45370613423961,
+              6.45370613423961
+            ],
+            "empty": [],
+            "first_empty": null,
+            "peak": -2.0906587417175916e-07,
+            "available": false
+          },
+          "roll": {
+            "roll": {
+              "drive": [
+                -0.03608506770426023,
+                0.8580324576303135,
+                0.8941175253345738
+              ],
+              "tail": [
+                -0.07633656470748518,
+                0.05066311459578002,
+                0.1269996793032652
+              ]
+            },
+            "positive": true,
+            "first_local": [
+              [
+                721,
+                2,
+                0.2650493367926646
+              ],
+              null
+            ],
+            "first_compensation": null,
+            "empty": [],
+            "first_empty": null,
+            "peak": 1.734723475976807e-18,
+            "available": true
+          }
+        },
+        "rocking_6_counter_p_inverted": {
+          "check": {
+            "roll": {
+              "drive": [
+                -0.03608506770426219,
+                0.9991054432616544,
+                1.0351905109659165
+              ],
+              "tail": [
+                -0.07633656470748482,
+                0.10293487368458834,
+                0.17927143839207316
+              ]
+            },
+            "positive": true,
+            "first_local": [
+              [
+                721,
+                2,
+                0.26504933679268333
+              ],
+              [
+                721,
+                0,
+                0.01767043930525562
+              ]
+            ],
+            "first_compensation": null,
+            "empty": [
+              [
+                911,
+                915,
+                8.16840839072147e-07,
+                8.59398408729659e-07
+              ],
+              [
+                916,
+                920,
+                5.821370124763838e-06,
+                6.165687707697334e-06
+              ],
+              [
+                921,
+                925,
+                1.3066233814992912e-05,
+                1.3378749509206752e-05
+              ],
+              [
+                926,
+                930,
+                1.6944912718757797e-05,
+                1.7214358777757976e-05
+              ],
+              [
+                931,
+                935,
+                5.664115472063287e-05,
+                0.00021110725313552907
+              ],
+              [
+                941,
+                945,
+                9.676439202359566e-05,
+                0.00020687581669512144
+              ],
+              [
+                956,
+                960,
+                0.00010846649542918552,
+                0.00023457279417468842
+              ]
+            ],
+            "first_empty": [
+              911,
+              915,
+              8.16840839072147e-07,
+              8.59398408729659e-07
+            ],
+            "peak": 0.00577338144417619,
+            "available": false
+          },
+          "brake": {
+            "roll": {
+              "drive": [
+                -0.03608506770426219,
+                0.1915712145476416,
+                0.22765628225190376
+              ],
+              "tail": [
+                -0.07633656470748482,
+                -0.22085134408777468,
+                -0.14451477938028987
+              ]
+            },
+            "positive": false,
+            "first_local": [
+              [
+                721,
+                2,
+                0.26504933679268333
+              ],
+              null
+            ],
+            "first_compensation": [
+              969,
+              0,
+              6.46528059915291,
+              -6.45370613423961,
+              6.45370613423961
+            ],
+            "empty": [],
+            "first_empty": null,
+            "peak": -2.0906587417176877e-07,
+            "available": false
+          },
+          "roll": {
+            "roll": {
+              "drive": [
+                -0.03608506770426219,
+                0.8580324576302989,
+                0.8941175253345611
+              ],
+              "tail": [
+                -0.07633656470748482,
+                0.050663114595778394,
+                0.12699967930326322
+              ]
+            },
+            "positive": true,
+            "first_local": [
+              [
+                721,
+                2,
+                0.26504933679268333
+              ],
+              null
+            ],
+            "first_compensation": null,
+            "empty": [],
+            "first_empty": null,
+            "peak": 3.469446951953614e-18,
+            "available": true
+          }
+        },
+        "rocking_6_fore_n_inverted": {
+          "check": {
+            "roll": {
+              "drive": [
+                -0.03798503843234604,
+                0.7672318574510292,
+                0.8052168958833752
+              ],
+              "tail": [
+                -0.1905588597035791,
+                -0.08468778922286509,
+                0.10587107048071402
+              ]
+            },
+            "positive": false,
+            "first_local": [
+              [
+                721,
+                1,
+                0.0020596194351373558
+              ],
+              [
+                903,
+                0,
+                7.383456470327043e-06
+              ]
+            ],
+            "first_compensation": null,
+            "empty": [
+              [
+                931,
+                935,
+                6.841543309629631e-05,
+                0.000167767806168921
+              ],
+              [
+                991,
+                995,
+                0.00012971951476096116,
+                0.0001771445644640797
+              ],
+              [
+                1071,
+                1075,
+                0.0023122414549830834,
+                0.0009387878807498771
+              ],
+              [
+                1076,
+                1080,
+                0.0030937990580796977,
+                0.001688286767654835
+              ]
+            ],
+            "first_empty": [
+              931,
+              935,
+              6.841543309629631e-05,
+              0.000167767806168921
+            ],
+            "peak": 0.010956201822235355,
+            "available": false
+          },
+          "brake": {
+            "roll": {
+              "drive": [
+                -0.03798503843234604,
+                -0.09119636468607681,
+                -0.05321132625373077
+              ],
+              "tail": [
+                -0.1905588597035791,
+                -0.2802253729747063,
+                -0.08966651327112718
+              ]
+            },
+            "positive": false,
+            "first_local": [
+              [
+                721,
+                1,
+                0.0020596194351373558
+              ],
+              null
+            ],
+            "first_compensation": [
+              952,
+              6,
+              -6.883494770662974,
+              -6.74629386576039,
+              6.74629386576039
+            ],
+            "empty": [],
+            "first_empty": null,
+            "peak": -5.8847974754237485e-05,
+            "available": false
+          },
+          "roll": {
+            "roll": {
+              "drive": [
+                -0.03798503843234604,
+                0.6939912278758457,
+                0.7319762663081917
+              ],
+              "tail": [
+                -0.1905588597035791,
+                -0.10019501117423762,
+                0.09036384852934148
+              ]
+            },
+            "positive": false,
+            "first_local": [
+              [
+                721,
+                1,
+                0.0020596194351373558
+              ],
+              null
+            ],
+            "first_compensation": null,
+            "empty": [],
+            "first_empty": null,
+            "peak": 1.734723475976807e-18,
+            "available": false
+          }
+        },
+        "rocking_6_fore_p_inverted": {
+          "check": {
+            "roll": {
+              "drive": [
+                -0.03798503842780944,
+                0.7672318574520514,
+                0.8052168958798608
+              ],
+              "tail": [
+                -0.19055885970374378,
+                -0.0846877892237,
+                0.10587107048004378
+              ]
+            },
+            "positive": false,
+            "first_local": [
+              [
+                721,
+                0,
+                0.0020596194361391347
+              ],
+              [
+                903,
+                0,
+                7.377852414024937e-06
+              ]
+            ],
+            "first_compensation": null,
+            "empty": [
+              [
+                931,
+                935,
+                6.841543310065528e-05,
+                0.00016776780616736418
+              ],
+              [
+                991,
+                995,
+                0.00012971951477121536,
+                0.00017714456446033655
+              ],
+              [
+                1071,
+                1075,
+                0.0023122414549435577,
+                0.0009387878807336296
+              ],
+              [
+                1076,
+                1080,
+                0.003093799058041073,
+                0.0016882867676155028
+              ]
+            ],
+            "first_empty": [
+              931,
+              935,
+              6.841543310065528e-05,
+              0.00016776780616736418
+            ],
+            "peak": 0.010956201822214684,
+            "available": false
+          },
+          "brake": {
+            "roll": {
+              "drive": [
+                -0.03798503842780944,
+                -0.09119636468230015,
+                -0.05321132625449071
+              ],
+              "tail": [
+                -0.19055885970374378,
+                -0.28022537297589467,
+                -0.08966651327215089
+              ]
+            },
+            "positive": false,
+            "first_local": [
+              [
+                721,
+                0,
+                0.0020596194361391347
+              ],
+              null
+            ],
+            "first_compensation": [
+              952,
+              4,
+              -6.883494770698113,
+              -6.74629386576039,
+              6.74629386576039
+            ],
+            "empty": [],
+            "first_empty": null,
+            "peak": -5.884797474755746e-05,
+            "available": false
+          },
+          "roll": {
+            "roll": {
+              "drive": [
+                -0.03798503842780944,
+                0.6939912278773782,
+                0.7319762663051876
+              ],
+              "tail": [
+                -0.19055885970374378,
+                -0.1001950111750414,
+                0.09036384852870238
+              ]
+            },
+            "positive": false,
+            "first_local": [
+              [
+                721,
+                0,
+                0.0020596194361391347
+              ],
+              null
+            ],
+            "first_compensation": null,
+            "empty": [],
+            "first_empty": null,
+            "peak": 5.082197683525802e-21,
+            "available": false
+          }
+        },
+        "rocking_6_hind_n_inverted": {
+          "check": {
+            "roll": {
+              "drive": [
+                -0.030966135004528245,
+                0.7763277905862342,
+                0.8072939255907625
+              ],
+              "tail": [
+                -0.17915003152352169,
+                -0.07313763289200971,
+                0.10601239863151198
+              ]
+            },
+            "positive": false,
+            "first_local": [
+              [
+                721,
+                1,
+                0.0004966636350940248
+              ],
+              [
+                721,
+                2,
+                6.061751133953594e-08
+              ]
+            ],
+            "first_compensation": null,
+            "empty": [
+              [
+                931,
+                935,
+                6.275959134773436e-05,
+                0.00016121731189843596
+              ],
+              [
+                991,
+                995,
+                0.000229200553815571,
+                0.00016563187373697016
+              ],
+              [
+                1071,
+                1075,
+                0.0016391741000974813,
+                0.0007084584036171809
+              ],
+              [
+                1076,
+                1080,
+                0.002502617172048869,
+                0.0010688433794486813
+              ]
+            ],
+            "first_empty": [
+              931,
+              935,
+              6.275959134773436e-05,
+              0.00016121731189843596
+            ],
+            "peak": 0.009720737120764076,
+            "available": false
+          },
+          "brake": {
+            "roll": {
+              "drive": [
+                -0.030966135004528245,
+                -0.06278705501616891,
+                -0.03182092001164066
+              ],
+              "tail": [
+                -0.17915003152352169,
+                -0.24918769854795925,
+                -0.07003766702443756
+              ]
+            },
+            "positive": false,
+            "first_local": [
+              [
+                721,
+                1,
+                0.0004966636350940248
+              ],
+              null
+            ],
+            "first_compensation": [
+              952,
+              2,
+              6.7329857222918665,
+              -6.45370613423961,
+              6.45370613423961
+            ],
+            "empty": [],
+            "first_empty": null,
+            "peak": -5.983585831989069e-05,
+            "available": false
+          },
+          "roll": {
+            "roll": {
+              "drive": [
+                -0.030966135004528245,
+                0.7050620259087208,
+                0.7360281609132491
+              ],
+              "tail": [
+                -0.17915003152352169,
+                -0.08212630987703426,
+                0.09702372164648743
+              ]
+            },
+            "positive": false,
+            "first_local": [
+              [
+                721,
+                1,
+                0.0004966636350940248
+              ],
+              null
+            ],
+            "first_compensation": null,
+            "empty": [],
+            "first_empty": null,
+            "peak": 1.734723475976807e-18,
+            "available": false
+          }
+        },
+        "rocking_6_hind_p_inverted": {
+          "check": {
+            "roll": {
+              "drive": [
+                -0.030966135001546453,
+                0.7763277905836182,
+                0.8072939255851647
+              ],
+              "tail": [
+                -0.1791500315231281,
+                -0.07313763289450759,
+                0.10601239862862052
+              ]
+            },
+            "positive": false,
+            "first_local": [
+              [
+                721,
+                0,
+                0.0004966636351953196
+              ],
+              [
+                721,
+                2,
+                3.148047777961485e-07
+              ]
+            ],
+            "first_compensation": null,
+            "empty": [
+              [
+                931,
+                935,
+                6.275959134904596e-05,
+                0.00016121731189525548
+              ],
+              [
+                991,
+                995,
+                0.00022920055382704912,
+                0.0001656318737193805
+              ],
+              [
+                1071,
+                1075,
+                0.001639174099751379,
+                0.0007084584034329788
+              ],
+              [
+                1076,
+                1080,
+                0.002502617171719665,
+                0.0010688433791947627
+              ]
+            ],
+            "first_empty": [
+              931,
+              935,
+              6.275959134904596e-05,
+              0.00016121731189525548
+            ],
+            "peak": 0.009720737120721686,
+            "available": false
+          },
+          "brake": {
+            "roll": {
+              "drive": [
+                -0.030966135001546453,
+                -0.06278705501908395,
+                -0.0318209200175375
+              ],
+              "tail": [
+                -0.1791500315231281,
+                -0.24918769855705677,
+                -0.07003766703392866
+              ]
+            },
+            "positive": false,
+            "first_local": [
+              [
+                721,
+                0,
+                0.0004966636351953196
+              ],
+              null
+            ],
+            "first_compensation": [
+              952,
+              0,
+              6.73298572231969,
+              -6.45370613423961,
+              6.45370613423961
+            ],
+            "empty": [],
+            "first_empty": null,
+            "peak": -5.983585831909033e-05,
+            "available": false
+          },
+          "roll": {
+            "roll": {
+              "drive": [
+                -0.030966135001546453,
+                0.7050620259076561,
+                0.7360281609092025
+              ],
+              "tail": [
+                -0.1791500315231281,
+                -0.08212630987944723,
+                0.09702372164368088
+              ]
+            },
+            "positive": false,
+            "first_local": [
+              [
+                721,
+                0,
+                0.0004966636351953196
+              ],
+              null
+            ],
+            "first_compensation": null,
+            "empty": [],
+            "first_empty": null,
+            "peak": 1.734723475976807e-18,
+            "available": false
+          }
+        }
+      },
+      "recovery": false
+    },
+    "agreement": true
+  },
+  "auxiliary": []
+}

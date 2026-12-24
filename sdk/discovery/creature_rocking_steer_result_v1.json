@@ -1,0 +1,1024 @@
+{
+  "schema_version": "locolemotion_creature_rocking_steer_result_v1",
+  "source_commit": "6deb7c9eeff92402235637d4eaef4aa2f8d44a2c",
+  "date": "2026-12-24",
+  "component": {
+    "path": "sdk/discovery/creature_comparison_component_v30.json",
+    "sha256": "b099e6325878a713ee2b128e5443c4fd35f17e610e567ed8674b203d84574130"
+  },
+  "retained_in": "SporeSpore_Evidence",
+  "all_attempts_retained": true,
+  "confirmed_gain": false,
+  "physical_acceptance_authority": false,
+  "training_data_authority": false,
+  "automatic_adoption": false,
+  "release_authority": false,
+  "model_trained": false,
+  "equivalence_authority": false,
+  "qualification_authority": false,
+  "challenge_execution_authority": false,
+  "step": "refine",
+  "question": "Can a common fraction of the registered steering direction still clear the two impulse comparisons on the recorded drive while meeting the per-solve torque bounds and a net dissipative tangential-work check in every five-solve command?",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "mujoco_cpu",
+    "authority_mode": "archive_only",
+    "question_class": "development"
+  },
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "design": {
+    "step": "refine",
+    "ledger_scope": {
+      "subsystem": "discovery",
+      "engine_scope": "mujoco_cpu",
+      "authority_mode": "archive_only",
+      "question_class": "development"
+    },
+    "why": "Full horizontal redirection gave positive roll impulse on all eight counterstrokes and their final windows. Determine whether measured slip and motor headroom leave room for that same direction. Do not revisit the braking magnitude or infer a changed trajectory.",
+    "question": "Can a common fraction of the registered steering direction still clear the two impulse comparisons on the recorded drive while meeting the per-solve torque bounds and a net dissipative tangential-work check in every five-solve command?",
+    "control": "Reproduce the measured wrench and the favorable full-steering bound from the prior 11520 solve rows. Keep all normal loads, centers of mass, contact points and intrinsic couples. On each loaded contact interpolate linearly from measured horizontal force to the prior purely lateral roll-maximizing vector of the same norm. Use a single fraction in [0,1] across the whole command and its contacts. Include unchanged, unrestricted, torque-limited and combined cases at the same clocks.",
+    "unit": "One development command, five native solves. Each of 32 exposed histories yields 72 commands. Preserve all 2304 block records and 11520 solve constraints, including infeasible intersections. Keep the last 12 blocks and all 72 separately.",
+    "split": "Use all 32 original inverted histories on four exposed bodies with both signs and the four fixed arms. The eight counterstrokes are primary. Push, fore and hind stay separate. Keep withheld assignments, first acquisitions, upright starts, pilot and challenge excluded. No tuning by performance.",
+    "seed": "Same recorded development seed 1061228. No random choices.",
+    "historical": "a1a8929f04eb05448821a3259d015ad67c2b4494",
+    "images": {
+      "exe": "21bb438c0d4a6f1f164b9a646f6ee000340185e5871180aec06db8d3f07c0082",
+      "SPORESPORE_LOCOMOTION_LIBRARY": "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99",
+      "QUADRUPED_TEST_CORE": "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99",
+      "PORTABLE_BATCH_BASELINE_CORE": "5fafe9a27578e4fbd642d7dd83599ff221853b095ab628e54a9c4f1e09d5f977"
+    },
+    "designated_main": {
+      "owner": "sdk2-drive-rocking-v1",
+      "contract": "creature_rocking_drive_v1.json",
+      "sha256": "81844f7c6a47961c6c84f5d9c96eeba6e9c68e520522dc4f9a9f0f474e111e68",
+      "seed": 1061228,
+      "total": 128,
+      "route": 41,
+      "bodies": [
+        0,
+        1,
+        3,
+        6
+      ],
+      "arms": [
+        "push",
+        "counter",
+        "fore",
+        "hind"
+      ],
+      "signs": [
+        1,
+        -1
+      ],
+      "offsets": [
+        0,
+        120,
+        480
+      ],
+      "levels": [
+        24,
+        40,
+        55
+      ],
+      "prerequisite": "the first successful independent receipt attached to this exact completed main role"
+    },
+    "switch_exclusions": [
+      "0/-1",
+      "0/1",
+      "1/-1",
+      "1/1",
+      "3/-1",
+      "3/1",
+      "6/-1",
+      "6/1"
+    ],
+    "evaluator": "Use the before-step joint and floating configuration with a hinge point Jacobian from the exact stored model. Check the derived center and constraint force and free moment. Verify hinge constraint torques separately when there are no additional constraint rows. At recorded rates require each measured drive torque minus the generalized torque change due to steering to lie in the saturated velocity motor range at the two declared speed endpoints. In the combined case also require the sum of horizontal force dot recorded tangential velocity, divided by 600, to be nonpositive over each command. Use the largest admissible fraction. Do not substitute zero for an empty interval.",
+    "rule": "A geometry lead survives this screen only if every command in all eight counter paths admits the combined fraction and the maximum roll impulse exceeds zero and its measured control by more than 1e-8 N m s on the whole drive and last 60 solves of every path. Contrast the torque-only and combined cases. Report all arms separately. If the torque-only screen fails, test moving the normal load next. If only dissipation fails, localize unfavorable slip and the effect of the allowed direction. If both clear, test constancy of the compensating motor command before any physical proposal.",
+    "tolerance": "Require continuous agreement to 1e-8 and exact rosters, timings, structural counts and decisions. For each inequality in native units treat absolute intercepts and slopes at or below 1e-10 as zero. Permit at most 1e-10 fraction tolerance at an interval boundary with a direct substitution check to 1e-8. No power or energy target becomes a gate.",
+    "limits": "Compensation is an instantaneous diagnostic at measured joint velocities. This deliberately allows a different compensating target at each solve despite the common fraction. It ignores changed base accelerations, path feasibility, future contact, power distribution within a command and the solver response. The net tangential test is neither pointwise dissipation nor a complete power balance. No motion, work recovery, solver, held-out, hardware or release claim.",
+    "controls": "Require positive and refusal fixtures for coordinate rotation, translating and turning point velocities, sign changes, both actuator directions, saturated and zero headroom, closed and empty intervals, independent work limits, alignment, force and metadata corruption. A second evaluator uses matrix kinematics and independent interval construction in reverse history order.",
+    "stop": "Stop on missing, altered, mismatched, unsupported, nonfinite, misaligned or duplicate rows or disagreement. Keep every fixture and attempt. No native work or learning.",
+    "cost": "Two offline reads of 76800 solve rows and 15360 command records from the same 32 trajectories. Recompute geometry and feasibility for 11520 loaded or unloaded solves per reader. Maximum 1200 seconds per stage. No solver construction or stepping.",
+    "parents": [
+      [
+        "sdk2-rocking-coast-question-v1-declaration-verification-ce873a18ea60438dac1d7c44213083c8",
+        "0cbda33746a11f5d6c6275a423926dd962afe8ce4abe1873eb36ded1b9e1dbe1"
+      ],
+      [
+        "sdk2-rocking-coast-v1-declaration-verification-b74f7c89bd0d431b87966eac436f6b50",
+        "818a845a71195a6832134cd2a14b262fd7c0cabd3b34886fb481ec8f5215924c"
+      ],
+      [
+        "sdk2-rocking-coast-controls-v1-verification-f1b13e23e50c47679f7b37845795fafa",
+        "26e0f934647edffa183c71059ea299001e107f9a3f44bf219d6682b4d4de6a49"
+      ],
+      [
+        "sdk2-rocking-coast-read-v1-verification-1f3d59f01a5749ccaff6659ba0916886",
+        "f477be16f64b39fdb61ba34affae5a91ea8a70dfb58b866501a13e2191728dc5"
+      ],
+      [
+        "sdk2-rocking-coast-verify-v1-verification-634dacb7fe4645f2ad2d60218f0b0ace",
+        "fcd5e2897d651932933b6a11d79053b67fad49f52a16c148228c39e9124ae563"
+      ],
+      [
+        "sdk2-rocking-work-v1-declaration-verification-8b1b33f164f94364878b6f4ffc15a0d6",
+        "210913330aaed23e56f842516483f687874fd8aef9fb6ac263d9829c3af1fab0"
+      ],
+      [
+        "sdk2-rocking-work-controls-v1-verification-40743cc70d44434eaffc4dbd4742b449",
+        "06e5c33f0fccbc43677339e669af199a8e99e4ba6dbc1fd329600ae949ead071"
+      ],
+      [
+        "sdk2-rocking-work-read-v1-verification-4cb45e41fc03423cb256637193b954d0",
+        "f064f9917dc2609ad1ed2ea811d050775457f88f3a395c27ac5c99c3dac1e31b"
+      ],
+      [
+        "sdk2-rocking-work-verify-v1-verification-5cfa2615f86e45d3b0b945a3f4416ece",
+        "9d286b08a7b5a03b744ed6d240d46999b9fc76da948ba7ccbc73adc9cde972db"
+      ],
+      [
+        "sdk2-rocking-power-v1-declaration-verification-1086010b7a3a40948a99c985f865a5b2",
+        "b3d56048c0b33150ad5c3064c625781ced644f919ba359e657db9946d0fe547c"
+      ],
+      [
+        "sdk2-rocking-power-controls-v1-verification-e4ebea15405d4f3bae84f7a78afb2434",
+        "32756f98615bafa4af6245d84159f9b26094a6ecc4509f20da7a73f6d4ce6242"
+      ],
+      [
+        "sdk2-rocking-power-read-v1-verification-750a47bd6c0e45718a35f0677ee5af98",
+        "2416f946333849cc144023baf1acec3541901d01472963b37f4ade40edb2a4c1"
+      ],
+      [
+        "sdk2-rocking-power-verify-v1-verification-4d88512ca95940e8be1efe3a8d89ab6c",
+        "e4d5dbce879355ad858e296b765b1a6091f037adadc6bc4fc15180fc7bb63cf2"
+      ],
+      [
+        "sdk2-drive-rocking-route-v1",
+        "9ecc628c75770dac9b9b3c28eb9e0ebe68dad16ad4f6f909f250f0051778ae6b"
+      ],
+      [
+        "sdk2-drive-rocking-route-v1-verification-fe044cf542c24a6bb2df6e94706eb3b5",
+        "e5a98eae10757c14e0d3cf8065eb7038a6fffa3bf66e4bf940ff1282804b4258"
+      ],
+      [
+        "sdk2-rocking-implicit-v1-declaration-verification-0577a083304248ca952b894267e74df9",
+        "65933a012d59db578ef38e7f89f0636bd2a79205e1394b207649f333dd0c2f36"
+      ],
+      [
+        "sdk2-rocking-implicit-controls-v1-verification-7ea2fbfd0eb34ec9b297cfae9a620281",
+        "0b03ced4b0a770c83c991a122eabc0d6e206f034e74ca24e22fb091b3e617f91"
+      ],
+      [
+        "sdk2-rocking-implicit-read-v1-verification-d015176d8497498180113ef1cca4cb19",
+        "6563e6d5f9f6cb2ad148ec5456a92c43cd7c1e4536dc03fe72ab7e9c7bd5fac5"
+      ],
+      [
+        "sdk2-rocking-implicit-verify-v1-verification-1878471f06ca458ab7fe1c0de53894a2",
+        "03cad9a83680118c16f83df44b5dfab7d0cf7f7c88bcb941d84083fd0df63b3e"
+      ],
+      [
+        "sdk2-drive-rocking-v1",
+        "e381d36482f56ef0a6d4ad24bf9b7f4a00743534e1870609ba3399c90bd4b137"
+      ],
+      [
+        "sdk2-drive-rocking-v1-verification-bd5f82e2ca4c4bb6ab7026d7b1babaee",
+        "284da76ccdba0eedcaf8d6a4cb4c6293d49e8d55d94c548dd8c70a0d678bb560"
+      ],
+      [
+        "sdk2-creature-folded-roll-arc-v1-declaration-verification-6027446b181348818cdd7b035f5bb2a8",
+        "71adc924242d7e74342215c85877de23090e3b22cc767724cffe947909fdf9fa"
+      ],
+      [
+        "sdk2-creature-folded-roll-arc-controls-v1-verification-94211534860c4009b3a02b44ec0ed3bf",
+        "f49e6e784c584e802ba0208b3d3e37a51b5715ef586f5d9d54a1728b7daf0d73"
+      ],
+      [
+        "sdk2-creature-folded-roll-arc-read-v1-verification-71765108552d44988a30f3bf33e12b1d",
+        "eaa5c9b7fde0c383ece065d3dc63baafbc175e2b8b25018700bb8ec272cf00b2"
+      ],
+      [
+        "sdk2-creature-folded-roll-arc-verify-v1-verification-3ad94054791d46b69a708fdcceb0cc53",
+        "c9b55ef02fa64d3cdbb1cc05710142b152d16fbc1dc93d6da19e69e6481313e2"
+      ],
+      [
+        "sdk2-creature-roll-handoff-cost-v1-declaration-verification-a899ef2cfcb1427c8c013e845b6b6dfc",
+        "a60a371d8a809f5b0de96f1ee0239de6e01928baab34356d4d4a525d70eb46fa"
+      ],
+      [
+        "sdk2-creature-roll-handoff-cost-controls-v1-verification-fde35f2e88664353b19d95428333c6e9",
+        "031e01aff8aea2744ec4463f8909d1f5b5f8805820a7a740a7ccb2fa0cb6daeb"
+      ],
+      [
+        "sdk2-creature-roll-handoff-cost-read-v1-verification-5df41f38b63543e0ac346324c48388b0",
+        "92ab96b2b6c97bbaec5a5d5649f11bab6524f0dda7b7e6dfdffcd4429e0d7cfc"
+      ],
+      [
+        "sdk2-creature-roll-handoff-cost-verify-v1-verification-81de52fa3ad0411a968c85c365258255",
+        "580dcc351e50dc1b5bb412debabea5151d33553f27501b6ea8fdd598f0557e21"
+      ],
+      [
+        "sdk2-creature-rocking-brake-range-v3-declaration-verification-81a6366f7b474dc389afc7921e552ddb",
+        "1544557c8d8456b94793c23360cf54356c7cce669cddf9faec4218984111437c"
+      ],
+      [
+        "sdk2-creature-rocking-brake-range-controls-v3-verification-4ef7bae4db0b49b6ab8c695fdc309a6e",
+        "a879574a6d1608ee799d854965da4542d78b7579535347ca126f04ed7e92444a"
+      ],
+      [
+        "sdk2-creature-rocking-brake-range-read-v3-verification-e186ad0a15974090ad126b65be4b4b17",
+        "09e78567092b60ede10e31ac21fcecf621a976ff8e692aefce6d07f138c30ec6"
+      ],
+      [
+        "sdk2-creature-rocking-brake-range-verify-v3-verification-a6621fd016da4e9284bc7a40c130e9ea",
+        "7288b530bb4cead51c832611b42d79fdf14227691a83276aac6a53ea0f2dbe91"
+      ],
+      [
+        "sdk2-creature-rocking-direction-v1-declaration-verification-058a7cbf0e134125814a5c7a27075831",
+        "e12197684588e98b0361451c7027acb240846928f7f030c1bbabb0bad769e555"
+      ],
+      [
+        "sdk2-creature-rocking-direction-controls-v1-verification-dea4bdbafc824733a2edcb5c4013d52a",
+        "2c57c252a8d4745d4d30bccf6ec05d54591130725399ae04995f56ea704b4439"
+      ],
+      [
+        "sdk2-creature-rocking-direction-read-v1-verification-1a382042c89c4263beb58dc4bc93d695",
+        "871c90ef54ef11d50bf27a45809dc1f0332500917851c33424dc691c915e12b2"
+      ],
+      [
+        "sdk2-creature-rocking-direction-verify-v1-verification-5372980d833a49be8b3114af80cb72f8",
+        "2bdcaa5e2b3345bf304c8f7e3dbb96dbc8ef2177b4aebde2660ec09dfc3ac3db"
+      ]
+    ],
+    "schema_version": "locolemotion_creature_rocking_steer_v1",
+    "component": "b099e6325878a713ee2b128e5443c4fd35f17e610e567ed8674b203d84574130",
+    "source": "6deb7c9eeff92402235637d4eaef4aa2f8d44a2c",
+    "world_build_count": 0,
+    "solver_steps": 0,
+    "physical_acceptance_authority": false,
+    "training_data_authority": false,
+    "model_trained": false,
+    "challenge_execution_authority": false,
+    "automatic_adoption": false,
+    "release_authority": false,
+    "equivalence_authority": false,
+    "programs": {
+      "controls": "74ebb65060fbabc0dccada3e77d58c2217d91ded4ac63d6953216e0efdf92f05",
+      "read": "2c223ec7bac0a0a717746b108eaffac13de3c72b42fc8b64ec81404b66bff6d9",
+      "verify": "b2db0e8270980fa54e4d1cae9feabbe70841004c6115a1b20557ae0c465c4420"
+    },
+    "modules_bytes": [
+      {
+        "path": "sdk/discovery/creature_rocking_readback.py",
+        "sha256": "7531ff4f7c83dc39bc117c152fee64f75a6bc0b39b710638a69ab96e387d81a1",
+        "byte_length": 6940
+      },
+      {
+        "path": "sdk/discovery/creature_rocking_evidence.py",
+        "sha256": "2cc8cbefacd32e45d9163834081a720380f1847a5617f442d8412ff28afc6074",
+        "byte_length": 7352
+      },
+      {
+        "path": "sdk/discovery/creature_gather_evidence.py",
+        "sha256": "75a07a2fe0380bbd6505569d4841e72ff2868319b1d0f30db92b24a1e51c9853",
+        "byte_length": 12163
+      },
+      {
+        "path": "sdk/discovery/creature_point_native.py",
+        "sha256": "5014810c6bdfee83979e30e9006f2f2947ca3a9d2c2812f3fd38caad4b7110cf",
+        "byte_length": 11372
+      },
+      {
+        "path": "sdk/discovery/actuation_recovery_mechanics.py",
+        "sha256": "1da330ed9e39fd249f8ee21fc9316e82b14fe7259d6c124099a76e6ece1b976e",
+        "byte_length": 10269
+      },
+      {
+        "path": "sdk/discovery/creature_contact_moment.py",
+        "sha256": "4ceccb99956670d3855bf0f5889aff2825f2d88e57ff273d3fbb87c37a161877",
+        "byte_length": 27635
+      },
+      {
+        "path": "sdk/discovery/check_creature_drive_delay.py",
+        "sha256": "0e23440ccc5a5a98886f1dfbcaee03319e123f1fe483aadb60dc0f2d1d05b0c7",
+        "byte_length": 16639
+      },
+      {
+        "path": "sdk/discovery/creature_righting_sequence.py",
+        "sha256": "34866a12e3333f230f48a21d945942544360fa67cdd2fa661053384db76f4bc0",
+        "byte_length": 12311
+      },
+      {
+        "path": "sdk/discovery/creature_drive_support.py",
+        "sha256": "4c6b6428e35b241044047ae114ff50c7f6c89a4d19bcef4975d70c522c9e94af",
+        "byte_length": 25312
+      },
+      {
+        "path": "sdk/adapters/mujoco/sporespore_mujoco_adapter/selected_policy_development.py",
+        "sha256": "306669481601cc91c8146e84a202a57228672e23c3f9daa0c531d2eb9d077e46",
+        "byte_length": 49444
+      }
+    ],
+    "sources": [
+      {
+        "path": "sdk/discovery/creature_rocking_drive_v1.json",
+        "sha256": "81844f7c6a47961c6c84f5d9c96eeba6e9c68e520522dc4f9a9f0f474e111e68",
+        "byte_length": 453593
+      },
+      {
+        "path": "sdk/discovery/creature_rocking_drive_design_v1.json",
+        "sha256": "c0b55ae36311355d250d78db55190618aa5ef2448237e4194724f091646fe666",
+        "byte_length": 20649
+      },
+      {
+        "path": "sdk/discovery/creature_comparison_component_v17.json",
+        "sha256": "22ce066b9e16a0472787ebeb5545c2a01263715e21772b3a3a03aa1a93c50ab5",
+        "byte_length": 461222
+      },
+      {
+        "path": "sdk/discovery/creature_rocking_implicit_result_v1.json",
+        "sha256": "a98b31454d2ef910b7984afd8f4ae0bd34d398ca66416610b1807a623f1ffb0d",
+        "byte_length": 19398
+      },
+      {
+        "path": "sdk/discovery/creature_rocking_coast_result_v1.json",
+        "sha256": "547062c310f4b652fdf4f95cf00fd10787e451881cefb7f862ead614ea6ecebb",
+        "byte_length": 31804
+      },
+      {
+        "path": "sdk/discovery/creature_rocking_brake_range_result_v3.json",
+        "sha256": "3b831f0feb807a22b9156a17e494d1bf11b3759c582bbd3d1cbbddb7e1bbafbc",
+        "byte_length": 67496
+      },
+      {
+        "path": "sdk/discovery/creature_rocking_direction_result_v1.json",
+        "sha256": "3731e176e7a03069e59c2348635c71ea4b2f58ab112d6c603f8fbc9b481d5b80",
+        "byte_length": 34721
+      }
+    ]
+  },
+  "status": "counter_work_constraint_fails",
+  "interpretation": "All eight counterstrokes retained a positive roll impulse gain in both windows under instantaneous motor limits. Adding the work constraint left 58 of their 576 command intervals empty and reduced the usable fraction on 208 others. No counterstroke cleared both checks. All eight push controls did, with the allowed fraction reduced on every command. Neither split arm cleared even the unconstrained impulse screen. Both readers checked all 11,520 joint projections.",
+  "next_gate": "Locate the first incompatible slip and separate the measured and proposed tangential work. Compare braking along the measured velocity with a direction giving the greatest permitted roll moment under nonpositive local work. Preserve the original endpoint, timing, observed control and motor limits.",
+  "earlier_declarations": [],
+  "independent_reader": 3,
+  "retained": [
+    {
+      "archive_relative_path": "sdk2-creature-rocking-steer-v1-declaration-verification-d2265d98bbbf412ea951d66d01ad1a1c",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "21df44c01132d7b3e9b8a7e6c9ab9cbddcf4f7f7a0c3edbdf1d21a9dd7c172aa",
+        "byte_length": 6695
+      },
+      "input_count": 37,
+      "retained_files": 4,
+      "retained_bytes": 43455,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 0.43411239999113604,
+      "source_commit": "6deb7c9eeff92402235637d4eaef4aa2f8d44a2c",
+      "invocation": {
+        "byte_length": 21859,
+        "path": "invocation.json",
+        "sha256": "7689144cba88d78044e6499664bc1ce0845f3c64fccbbcaf6fd76e01dfbffea2"
+      },
+      "stdout": {
+        "byte_length": 14901,
+        "path": "stdout.log",
+        "sha256": "1d8316b4c7ee5bbac886de4842c7a1c2e7f57fe8c268f49a352653dbdcd8cc87"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "archive_relative_path": "sdk2-creature-rocking-steer-controls-v1-verification-3a5d1edc96fd49f68f319a68525409d2",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "0e65af8f25e822da405ea26550b90e942bd8da1587612916bc0318f1687f5d9f",
+        "byte_length": 6855
+      },
+      "input_count": 38,
+      "retained_files": 4,
+      "retained_bytes": 52984,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 1.291140199988149,
+      "source_commit": "6deb7c9eeff92402235637d4eaef4aa2f8d44a2c",
+      "invocation": {
+        "byte_length": 45699,
+        "path": "invocation.json",
+        "sha256": "3b5b230c2f5c8c73de46e48211cbfe181b3855be17acbf43e056bbf96aae0850"
+      },
+      "stdout": {
+        "byte_length": 430,
+        "path": "stdout.log",
+        "sha256": "ce4176b45648c7e6f225c1326d903bfcb920798b0fad0313123d7261cc049073"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "archive_relative_path": "sdk2-creature-rocking-steer-read-v1-verification-1d5b947a7d2a4684824949ff6f866445",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "f8eb897fd8fdfda2493672b189dd2e0a7cfb961cc8be4f4a8612c81ce6815b7a",
+        "byte_length": 7020
+      },
+      "input_count": 39,
+      "retained_files": 4,
+      "retained_bytes": 7405312,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 22.52828299999237,
+      "source_commit": "6deb7c9eeff92402235637d4eaef4aa2f8d44a2c",
+      "invocation": {
+        "byte_length": 37649,
+        "path": "invocation.json",
+        "sha256": "fd7745f59c49e57cee2e82c91c642f0ad0c306593ee8363530361a3fecf5b106"
+      },
+      "stdout": {
+        "byte_length": 7360643,
+        "path": "stdout.log",
+        "sha256": "6670b5d801b0ced355efff92bf0cb998fa7c13e73c5202b5aada7e3102176ef4"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "archive_relative_path": "sdk2-creature-rocking-steer-verify-v1-verification-62c592c21ded4850b59a150ada84a365",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "9e05c2f41d9a1c97fbdf011a8d90587fcb76ab7e4a957d5e0e3c6a8c650fbd95",
+        "byte_length": 7175
+      },
+      "input_count": 40,
+      "retained_files": 4,
+      "retained_bytes": 55499,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 15.761422500014305,
+      "source_commit": "6deb7c9eeff92402235637d4eaef4aa2f8d44a2c",
+      "invocation": {
+        "byte_length": 38588,
+        "path": "invocation.json",
+        "sha256": "7a471d11ceda9eec4db1b532c6c2300ad9ea418b595f8b1b219e9486bd1fc55c"
+      },
+      "stdout": {
+        "byte_length": 9736,
+        "path": "stdout.log",
+        "sha256": "2e940e39ee4b19aedbc38a46ac22ae30f42da1af17a08967c01b2390447d3fa0"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "summary": {
+    "controls": {
+      "source_commit": "6deb7c9eeff92402235637d4eaef4aa2f8d44a2c",
+      "proposal": [
+        "sdk2-creature-rocking-steer-v1-declaration-verification-d2265d98bbbf412ea951d66d01ad1a1c",
+        "21df44c01132d7b3e9b8a7e6c9ab9cbddcf4f7f7a0c3edbdf1d21a9dd7c172aa"
+      ],
+      "world_build_count": 0,
+      "solver_steps": 0,
+      "physical_acceptance_authority": false,
+      "training_data_authority": false,
+      "release_authority": false,
+      "valid": true,
+      "positive": 81,
+      "negative": 124
+    },
+    "result": {
+      "arms": {
+        "push": {
+          "hits": {
+            "steer": 8,
+            "torque": 8,
+            "combined": 8
+          },
+          "blocks": {
+            "empty": 0,
+            "limited": 0,
+            "blocked": 0,
+            "work_cut": 576
+          },
+          "windows": [
+            {
+              "drive": {
+                "observed": 0.07983080049690316,
+                "steer": 1.160690565303104,
+                "torque": 1.160690565303104,
+                "combined": 0.9289630931328717
+              },
+              "tail": {
+                "observed": -0.00033069767864668423,
+                "steer": 0.11488663553960449,
+                "torque": 0.11488663553960449,
+                "combined": 0.09488700694184282
+              }
+            },
+            {
+              "drive": {
+                "observed": 0.07983080049690312,
+                "steer": 1.160690565303104,
+                "torque": 1.160690565303104,
+                "combined": 0.9289630931328718
+              },
+              "tail": {
+                "observed": -0.0003306976786468093,
+                "steer": 0.11488663553960488,
+                "torque": 0.11488663553960488,
+                "combined": 0.09488700694184324
+              }
+            },
+            {
+              "drive": {
+                "observed": 0.07941951269771855,
+                "steer": 1.2032592475681099,
+                "torque": 1.2032592475681099,
+                "combined": 0.9377551368829734
+              },
+              "tail": {
+                "observed": -0.00027355007541761454,
+                "steer": 0.13188844634043262,
+                "torque": 0.13188844634043262,
+                "combined": 0.10620508164297932
+              }
+            },
+            {
+              "drive": {
+                "observed": 0.07941951269771802,
+                "steer": 1.2032592475681048,
+                "torque": 1.2032592475681048,
+                "combined": 0.9377551368829695
+              },
+              "tail": {
+                "observed": -0.0002735500754177097,
+                "steer": 0.13188844634043073,
+                "torque": 0.13188844634043073,
+                "combined": 0.10620508164297816
+              }
+            },
+            {
+              "drive": {
+                "observed": 0.07925194366163972,
+                "steer": 1.0836333987060232,
+                "torque": 1.0836333987060232,
+                "combined": 0.8748338404457047
+              },
+              "tail": {
+                "observed": -0.0003414344444444972,
+                "steer": 0.10538493267837068,
+                "torque": 0.10538493267837068,
+                "combined": 0.08780934720369518
+              }
+            },
+            {
+              "drive": {
+                "observed": 0.07925194366163994,
+                "steer": 1.083633398706025,
+                "torque": 1.083633398706025,
+                "combined": 0.8748338404457058
+              },
+              "tail": {
+                "observed": -0.0003414344444442267,
+                "steer": 0.1053849326783707,
+                "torque": 0.1053849326783707,
+                "combined": 0.08780934720369522
+              }
+            },
+            {
+              "drive": {
+                "observed": 0.08095325133914667,
+                "steer": 1.2693674575280927,
+                "torque": 1.2693674575280927,
+                "combined": 0.9896718462795835
+              },
+              "tail": {
+                "observed": -0.000268166105430702,
+                "steer": 0.1396598753256773,
+                "torque": 0.1396598753256773,
+                "combined": 0.11238982393090098
+              }
+            },
+            {
+              "drive": {
+                "observed": 0.08095325133914501,
+                "steer": 1.2693674575280973,
+                "torque": 1.2693674575280973,
+                "combined": 0.9896718462795872
+              },
+              "tail": {
+                "observed": -0.00026816610543052143,
+                "steer": 0.13965987532567792,
+                "torque": 0.13965987532567792,
+                "combined": 0.11238982393090183
+              }
+            }
+          ]
+        },
+        "counter": {
+          "hits": {
+            "steer": 8,
+            "torque": 8,
+            "combined": 0
+          },
+          "blocks": {
+            "empty": 58,
+            "limited": 0,
+            "blocked": 0,
+            "work_cut": 208
+          },
+          "windows": [
+            {
+              "drive": {
+                "observed": -0.04137526079446349,
+                "steer": 0.8394413812913686,
+                "torque": 0.8394413812913686,
+                "combined": null
+              },
+              "tail": {
+                "observed": -0.07526491170603106,
+                "steer": 0.09340357210609146,
+                "torque": 0.09340357210609146,
+                "combined": 0.06299340717708957
+              }
+            },
+            {
+              "drive": {
+                "observed": -0.04137526079446345,
+                "steer": 0.8394413812913688,
+                "torque": 0.8394413812913688,
+                "combined": null
+              },
+              "tail": {
+                "observed": -0.07526491170603081,
+                "steer": 0.09340357210609196,
+                "torque": 0.09340357210609196,
+                "combined": 0.06299340717709002
+              }
+            },
+            {
+              "drive": {
+                "observed": -0.036927100809927005,
+                "steer": 0.9600412896571959,
+                "torque": 0.9600412896571959,
+                "combined": null
+              },
+              "tail": {
+                "observed": -0.07439637426813163,
+                "steer": 0.09991072378317593,
+                "torque": 0.09991072378317593,
+                "combined": 0.06275713078086272
+              }
+            },
+            {
+              "drive": {
+                "observed": -0.0369271008099275,
+                "steer": 0.9600412896571949,
+                "torque": 0.9600412896571949,
+                "combined": null
+              },
+              "tail": {
+                "observed": -0.0743963742681315,
+                "steer": 0.09991072378317561,
+                "torque": 0.09991072378317563,
+                "combined": 0.0627571307808625
+              }
+            },
+            {
+              "drive": {
+                "observed": -0.04221873823892902,
+                "steer": 0.799787845154636,
+                "torque": 0.799787845154636,
+                "combined": null
+              },
+              "tail": {
+                "observed": -0.08758322871656307,
+                "steer": 0.06291782971525813,
+                "torque": 0.06291782971525813,
+                "combined": 0.0369908356175786
+              }
+            },
+            {
+              "drive": {
+                "observed": -0.042218738238928556,
+                "steer": 0.7997878451546365,
+                "torque": 0.7997878451546365,
+                "combined": null
+              },
+              "tail": {
+                "observed": -0.08758322871656288,
+                "steer": 0.06291782971525846,
+                "torque": 0.06291782971525844,
+                "combined": 0.03699083561757892
+              }
+            },
+            {
+              "drive": {
+                "observed": -0.03608506770426023,
+                "steer": 0.9991054432616568,
+                "torque": 0.9991054432616568,
+                "combined": null
+              },
+              "tail": {
+                "observed": -0.07633656470748518,
+                "steer": 0.10293487368458806,
+                "torque": 0.10293487368458806,
+                "combined": 0.06468958508300204
+              }
+            },
+            {
+              "drive": {
+                "observed": -0.0360850677042622,
+                "steer": 0.9991054432616544,
+                "torque": 0.9991054432616544,
+                "combined": null
+              },
+              "tail": {
+                "observed": -0.07633656470748482,
+                "steer": 0.10293487368458834,
+                "torque": 0.10293487368458834,
+                "combined": 0.06468958508300232
+              }
+            }
+          ]
+        },
+        "fore": {
+          "hits": {
+            "steer": 0,
+            "torque": 0,
+            "combined": 0
+          },
+          "blocks": {
+            "empty": 30,
+            "limited": 0,
+            "blocked": 0,
+            "work_cut": 168
+          },
+          "windows": [
+            {
+              "drive": {
+                "observed": -0.02759061468508792,
+                "steer": 0.6671127182871737,
+                "torque": 0.6671127182871737,
+                "combined": null
+              },
+              "tail": {
+                "observed": -0.1589252349051009,
+                "steer": -0.07512669436520147,
+                "torque": -0.07512669436520147,
+                "combined": null
+              }
+            },
+            {
+              "drive": {
+                "observed": -0.02759061468986962,
+                "steer": 0.6671127182853815,
+                "torque": 0.6671127182853815,
+                "combined": null
+              },
+              "tail": {
+                "observed": -0.15892523490554028,
+                "steer": -0.0751266943654607,
+                "torque": -0.0751266943654607,
+                "combined": null
+              }
+            },
+            {
+              "drive": {
+                "observed": -0.04127670897152473,
+                "steer": 0.7320827939381097,
+                "torque": 0.7320827939381097,
+                "combined": null
+              },
+              "tail": {
+                "observed": -0.18400697710083416,
+                "steer": -0.07485292661602425,
+                "torque": -0.07485292661602425,
+                "combined": null
+              }
+            },
+            {
+              "drive": {
+                "observed": -0.04127670897212761,
+                "steer": 0.7320827939377249,
+                "torque": 0.7320827939377249,
+                "combined": null
+              },
+              "tail": {
+                "observed": -0.1840069771006495,
+                "steer": -0.07485292661556937,
+                "torque": -0.07485292661556937,
+                "combined": null
+              }
+            },
+            {
+              "drive": {
+                "observed": -0.029624532900726835,
+                "steer": 0.6432291220950878,
+                "torque": 0.6432291220950878,
+                "combined": null
+              },
+              "tail": {
+                "observed": -0.15476954206110438,
+                "steer": -0.07445619331354403,
+                "torque": -0.07445619331354403,
+                "combined": null
+              }
+            },
+            {
+              "drive": {
+                "observed": -0.029624532903539124,
+                "steer": 0.6432291220933578,
+                "torque": 0.6432291220933578,
+                "combined": null
+              },
+              "tail": {
+                "observed": -0.1547695420615237,
+                "steer": -0.0744561933138931,
+                "torque": -0.0744561933138931,
+                "combined": null
+              }
+            },
+            {
+              "drive": {
+                "observed": -0.03798503843234605,
+                "steer": 0.7672318574510292,
+                "torque": 0.7672318574510292,
+                "combined": null
+              },
+              "tail": {
+                "observed": -0.19055885970357908,
+                "steer": -0.08468778922286509,
+                "torque": -0.08468778922286509,
+                "combined": null
+              }
+            },
+            {
+              "drive": {
+                "observed": -0.037985038427809446,
+                "steer": 0.7672318574520514,
+                "torque": 0.7672318574520514,
+                "combined": null
+              },
+              "tail": {
+                "observed": -0.1905588597037438,
+                "steer": -0.0846877892237,
+                "torque": -0.0846877892237,
+                "combined": null
+              }
+            }
+          ]
+        },
+        "hind": {
+          "hits": {
+            "steer": 0,
+            "torque": 0,
+            "combined": 0
+          },
+          "blocks": {
+            "empty": 32,
+            "limited": 0,
+            "blocked": 0,
+            "work_cut": 168
+          },
+          "windows": [
+            {
+              "drive": {
+                "observed": -0.02497546954496405,
+                "steer": 0.7016166580025867,
+                "torque": 0.7016166580025867,
+                "combined": null
+              },
+              "tail": {
+                "observed": -0.15967723462029204,
+                "steer": -0.06840308232007064,
+                "torque": -0.06840308232007064,
+                "combined": null
+              }
+            },
+            {
+              "drive": {
+                "observed": -0.02497546953392224,
+                "steer": 0.7016166573233107,
+                "torque": 0.7016166573233107,
+                "combined": null
+              },
+              "tail": {
+                "observed": -0.15967723460626107,
+                "steer": -0.06840308236432861,
+                "torque": -0.06840308236432861,
+                "combined": null
+              }
+            },
+            {
+              "drive": {
+                "observed": -0.034737605049948356,
+                "steer": 0.757027385668587,
+                "torque": 0.757027385668587,
+                "combined": null
+              },
+              "tail": {
+                "observed": -0.18514563997431113,
+                "steer": -0.08010209851806267,
+                "torque": -0.08010209851806267,
+                "combined": null
+              }
+            },
+            {
+              "drive": {
+                "observed": -0.03473760503101803,
+                "steer": 0.7570273857521437,
+                "torque": 0.7570273857521437,
+                "combined": null
+              },
+              "tail": {
+                "observed": -0.18514563992852925,
+                "steer": -0.08010209844252777,
+                "torque": -0.08010209844252776,
+                "combined": null
+              }
+            },
+            {
+              "drive": {
+                "observed": -0.026419358954859307,
+                "steer": 0.6786088094484731,
+                "torque": 0.6786088094484731,
+                "combined": null
+              },
+              "tail": {
+                "observed": -0.16024309723297975,
+                "steer": -0.07450102305181598,
+                "torque": -0.07450102305181598,
+                "combined": null
+              }
+            },
+            {
+              "drive": {
+                "observed": -0.02641935899758198,
+                "steer": 0.6786088084453912,
+                "torque": 0.6786088084453912,
+                "combined": null
+              },
+              "tail": {
+                "observed": -0.16024309723349467,
+                "steer": -0.07450102313714735,
+                "torque": -0.07450102313714735,
+                "combined": null
+              }
+            },
+            {
+              "drive": {
+                "observed": -0.030966135004528245,
+                "steer": 0.7763277905862342,
+                "torque": 0.7763277905862342,
+                "combined": null
+              },
+              "tail": {
+                "observed": -0.17915003152352169,
+                "steer": -0.07313763289200971,
+                "torque": -0.07313763289200971,
+                "combined": null
+              }
+            },
+            {
+              "drive": {
+                "observed": -0.03096613500154645,
+                "steer": 0.7763277905836182,
+                "torque": 0.7763277905836182,
+                "combined": null
+              },
+              "tail": {
+                "observed": -0.1791500315231281,
+                "steer": -0.0731376328945076,
+                "torque": -0.0731376328945076,
+                "combined": null
+              }
+            }
+          ]
+        }
+      },
+      "branch": "slip",
+      "combined_lead": false,
+      "solves": 11520,
+      "commands": 2304,
+      "paths": 32,
+      "hinge_checks": 11520
+    },
+    "agreement": true
+  },
+  "auxiliary": []
+}

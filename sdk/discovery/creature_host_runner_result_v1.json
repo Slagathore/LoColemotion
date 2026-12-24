@@ -1,0 +1,398 @@
+{
+  "schema_version": "locolemotion_creature_host_runner_result_v1",
+  "source_commit": "6deb7c9eeff92402235637d4eaef4aa2f8d44a2c",
+  "date": "2026-12-24",
+  "component": {
+    "path": "sdk/discovery/creature_comparison_component_v30.json",
+    "sha256": "b099e6325878a713ee2b128e5443c4fd35f17e610e567ed8674b203d84574130"
+  },
+  "retained_in": "SporeSpore_Evidence",
+  "all_attempts_retained": true,
+  "confirmed_gain": false,
+  "physical_acceptance_authority": false,
+  "training_data_authority": false,
+  "automatic_adoption": false,
+  "release_authority": false,
+  "model_trained": false,
+  "equivalence_authority": false,
+  "qualification_authority": false,
+  "challenge_execution_authority": false,
+  "step": "refine",
+  "question": "Inside the host batch suite, is most of its test-runner interval spent in the same individual test on both fresh measurements?",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "core",
+    "authority_mode": "isolated_suite_profile",
+    "question_class": "development"
+  },
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "design": {
+    "step": "refine",
+    "ledger_scope": {
+      "subsystem": "discovery",
+      "engine_scope": "core",
+      "authority_mode": "isolated_suite_profile",
+      "question_class": "development"
+    },
+    "question": "Inside the host batch suite, is most of its test-runner interval spent in the same individual test on both fresh measurements?",
+    "why": "The reconstructed runner time exceeded unassigned suite time in all four roles and the host batch suite had the largest total runner time. Measure one intact suite without changing a production gate or scientific result.",
+    "comparison": "Two original unittest invocations flank two invocations of the whole suite with startTest and stopTest markers. Use the same seven cases in the recorded order and the same interpreter, core and baseline images. Keep class setup, assertions and replay intact. Run each in its own contained process.",
+    "unit": "One complete fresh invocation. Record individual elapsed nanoseconds between result callbacks, the measured runner interval, its remainder including class setup, module load and the outer wall and job clocks separately.",
+    "split": "Use only the complete registered host batch test module with the same disposable output directory convention. No prior profile, physical frame or stored case is selected by timing. No shortened, merged or cached gate.",
+    "seed": "No draws. Retain original synthetic fixtures, historical replay, and inherited DLL pins.",
+    "evaluator": "Validate successful status, every ordered test name, terminal success line, count, no skip and verified cleanup. Parse the unmodified verbose report and the measured ones. Require all seven names to match between them. Independently read each worker permit, arguments, artifacts, stderr and output. Reconstruct positive nonoverlapping test intervals bounded by their own runner and outer call, exact total and remainder. Retain both orders and total elapsed including interpreter launch. Do not treat clocks across processes as a throughput guarantee.",
+    "controls": "Reject reordered or missing tests, duplicate identity, skip, wrong count, truncated output, mismatched profile slot, overlap, nonpositive duration, interval outside the runner, unexpected world, early exit, missing proof and invalid cleanup. Include ties and minority cases.",
+    "rule": "Choose a test to inspect only if the same test takes strictly more than half the instrumented runner wall time on each measured pass and is the largest on both. Require all four invocations to pass with identical test rosters. Report unassigned time and the original suite totals separately. Otherwise inspect the largest remaining section. No safety step is removed or cached.",
+    "stop": "Stop on any failed test or refusal, invalid clock, byte change, unrecognized process, cleanup or identity drift, preserving every output. No live gate changes.",
+    "cost": "Four isolated serial jobs under the operation mutex, 28 tests in total. Bound each at 240 seconds and the stage at 1200 seconds. No physics. Retain stdout, stderr, job accounting, permits and shutdowns.",
+    "limits": "The two instrumented intervals include scheduling and test lifecycle and exclude module import and class setup. The unmodified controls do not isolate all interpreter differences. This cannot authorize sharing state, skipping a test, training or physical acceptance.",
+    "order": [
+      "control",
+      "timed",
+      "timed",
+      "control"
+    ],
+    "cases": [
+      "test_portable_batch.PortableBatchControls.test_buffer_growth_then_single_call_and_legacy_runtime_refusal",
+      "test_portable_batch.PortableBatchControls.test_closed_session_and_crossed_receipts_refuse",
+      "test_portable_batch.PortableBatchControls.test_complete_retained_population_replays_without_physics",
+      "test_portable_batch.PortableBatchControls.test_complete_synthetic_path_and_unavailable_support_are_bit_exact",
+      "test_portable_batch.PortableBatchControls.test_failed_cell_is_retained_and_does_not_poison_other_cells",
+      "test_portable_batch.PortableBatchControls.test_pure_batches_match_scalar_and_retain_malformed_provider_cell",
+      "test_portable_batch.PortableBatchControls.test_refused_batch_leaves_all_host_memory_unchanged"
+    ],
+    "python": "21bb438c0d4a6f1f164b9a646f6ee000340185e5871180aec06db8d3f07c0082",
+    "core": "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99",
+    "baseline": "5fafe9a27578e4fbd642d7dd83599ff221853b095ab628e54a9c4f1e09d5f977",
+    "parents": [
+      [
+        "sdk2-creature-lean-role-clock-v2-declaration-verification-166bb29643674135afa044d80f04038e",
+        "313ef0682771fc727a23e394ebd5b8dd22a19b75a00426fca7a8d87564e61c44"
+      ],
+      [
+        "sdk2-creature-lean-role-clock-controls-v2-verification-d4fd12e5185a4a0e9cbc172d3f17fb18",
+        "731e2200d3eb4940bf21399ca891d917c2cefa973d84f70190c031f7f6d4067b"
+      ],
+      [
+        "sdk2-creature-lean-role-clock-read-v2-verification-b3dd5bee3aae494180537d4cee14780b",
+        "145e947d7bef8301099d74afab74d0a0c8eee375a477a7a77c7d2dc98a7cef1d"
+      ],
+      [
+        "sdk2-creature-lean-role-clock-verify-v2-verification-ac88a31aaee943ecad02172314cad757",
+        "fddfaf0be1ca0a47e31b5100344b7583269ffc1642b5952927da2ceb31ce0baf"
+      ]
+    ],
+    "worker": "18769615fb72853b532c1b8012357a368e9da6d0cd9b639d632dd7d7b0d8a292",
+    "schema_version": "locolemotion_creature_host_runner_v1",
+    "component": "b099e6325878a713ee2b128e5443c4fd35f17e610e567ed8674b203d84574130",
+    "source": "6deb7c9eeff92402235637d4eaef4aa2f8d44a2c",
+    "world_build_count": 0,
+    "solver_steps": 0,
+    "physical_acceptance_authority": false,
+    "training_data_authority": false,
+    "model_trained": false,
+    "challenge_execution_authority": false,
+    "automatic_adoption": false,
+    "release_authority": false,
+    "equivalence_authority": false,
+    "programs": {
+      "controls": "da9bfe53c325576e83bbb14fc8f92fea578f715b5f2b86f06d400cfab1deeb15",
+      "read": "798f8257e03b15fa2e2b6dfa790a129c493080ab3b14ee0ecb55443cb680cb49",
+      "verify": "aa885acbe03a970ac0a28060cdc2ed3eb4c7ff41a402030855e88b9297758872"
+    },
+    "modules_bytes": [
+      {
+        "path": "sdk/discovery/run_creature_feedback.py",
+        "sha256": "d696f683dd646df388d557fd9905068b7832f2b148b1804f42a423ede7bb9142",
+        "byte_length": 21390
+      },
+      {
+        "path": "sdk/discovery/test_portable_batch.py",
+        "sha256": "5ed87b3617cf4f00284f407319d85e26c3faf00559869e25715df979f5b5c966",
+        "byte_length": 13110
+      },
+      {
+        "path": "sdk/discovery/portable_batch_control.py",
+        "sha256": "31d741a54e9db41ed030bfa70730d1408fcb22876beaf36e4edac885fe9c42e1",
+        "byte_length": 6799
+      },
+      {
+        "path": "sdk/discovery/portable_search_control.py",
+        "sha256": "b6d7fcdc7fe12c979848305c41733b6df4c02a69325738d553632160d63d9449",
+        "byte_length": 11043
+      },
+      {
+        "path": "sdk/discovery/test_portable_search.py",
+        "sha256": "f8a8bd4ca897f4bb6e569f2100433328a38f0a3da4ccd847dd202f61af5411fa",
+        "byte_length": 15743
+      },
+      {
+        "path": "sdk/discovery/run_residual_native.py",
+        "sha256": "dff4a72b0a7702d250f600dbd17419edf1c48673a5be6eba6ac66c523415c288",
+        "byte_length": 10059
+      },
+      {
+        "path": "sdk/discovery/contained_stage_owner_v2.py",
+        "sha256": "3b5081db40a1f2187470eaa9893b153824e9dc41fc8a1189bb88ff815f773590",
+        "byte_length": 5013
+      },
+      {
+        "path": "sdk/discovery/run_contact_sequence_native_v2.py",
+        "sha256": "d7ea038ebf5031cfbe107b78d856f9ff8903dde73be2c074f23625c0e1cd0ad6",
+        "byte_length": 12151
+      },
+      {
+        "path": "sdk/conformance/r10v_windows_job.py",
+        "sha256": "f49015c867d860915c471f79d4d90fed0560d1d31283d0c9ace56d0f8a35ebef",
+        "byte_length": 3394
+      },
+      {
+        "path": "sdk/python/sporespore_locomotion.py",
+        "sha256": "f2e170f5cbfeb0c1ea3c93a80837abb1b968f08cdbdf5f3008c5c4e820f4719c",
+        "byte_length": 52436
+      }
+    ],
+    "sources": [
+      {
+        "path": "sdk/discovery/creature_comparison_component_v30.json",
+        "sha256": "b099e6325878a713ee2b128e5443c4fd35f17e610e567ed8674b203d84574130",
+        "byte_length": 545443
+      },
+      {
+        "path": "sdk/discovery/creature_lean_return_v3.json",
+        "sha256": "225aa33ecd1cafbfd45ee6dbead2bfdf350d79471bc2ba8010262923d34bfc74",
+        "byte_length": 515121
+      }
+    ]
+  },
+  "status": "full_replay_dominates_suite",
+  "interpretation": "All four fresh invocations retained the same seven tests and passed. In the two timed passes the complete retained population replay took 17.093 and 17.496 s, or 96.54 and 96.84 percent of the measured test runner interval. The unmodified outer invocations took 18.804 and 18.115 s, including launch and shutdown. Keep the complete replay and its failure diagnostics.",
+  "next_gate": "Measure where the full 3840-observation replay spends time. Check setup, state reconstruction, controller responses and exact comparison without caching or sampling a safety result. This suite alone cannot explain overall native cost.",
+  "earlier_declarations": [],
+  "independent_reader": 3,
+  "retained": [
+    {
+      "archive_relative_path": "sdk2-creature-host-runner-v1-declaration-verification-1faf20e0e9af46308644e11d1de52b68",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "f4a3d042537757c6c5dd5a00a76a7c7ab2a08e33dda7243354d8cf348c8fa876",
+        "byte_length": 1633
+      },
+      "input_count": 4,
+      "retained_files": 4,
+      "retained_bytes": 18650,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 0.4609655999811366,
+      "source_commit": "6deb7c9eeff92402235637d4eaef4aa2f8d44a2c",
+      "invocation": {
+        "byte_length": 9345,
+        "path": "invocation.json",
+        "sha256": "a907a718224c3b6dad2af3be9e1a286a6a2953e8934aa45b4fe813b66a1f24d8"
+      },
+      "stdout": {
+        "byte_length": 7672,
+        "path": "stdout.log",
+        "sha256": "94622fbe55c312c6e1e2fe01feb56dd2eb03c301d3140d06c33d6531f06e5e57"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "archive_relative_path": "sdk2-creature-host-runner-controls-v1-verification-aa70a9411cf34ed68c591f2afb9d7e25",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "f8db3ea4c9bf9502091a33dbb633a58c4b65274234a49d0fb7ab8fa3424ce62e",
+        "byte_length": 1795
+      },
+      "input_count": 5,
+      "retained_files": 4,
+      "retained_bytes": 13238,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 0.6382019000011496,
+      "source_commit": "6deb7c9eeff92402235637d4eaef4aa2f8d44a2c",
+      "invocation": {
+        "byte_length": 11016,
+        "path": "invocation.json",
+        "sha256": "9b05f251bcdaf34bcc7c3aad8e3424358f47f7d6a42455e7097af6fcb39e5c14"
+      },
+      "stdout": {
+        "byte_length": 427,
+        "path": "stdout.log",
+        "sha256": "d378f63e275019aaf79e143dd1bd7726412ab7f4b3a4956d8472434bdfbefb4c"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "archive_relative_path": "sdk2-creature-host-runner-read-v1-verification-6344f9141b584854a3a793d416b32a09",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "d02b1d774f33509f3a5ec2edb388a8b5169210c7042c9714fb142a082822dbaa",
+        "byte_length": 1954
+      },
+      "input_count": 6,
+      "retained_files": 4,
+      "retained_bytes": 23735,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 75.63311300001806,
+      "source_commit": "6deb7c9eeff92402235637d4eaef4aa2f8d44a2c",
+      "invocation": {
+        "byte_length": 12553,
+        "path": "invocation.json",
+        "sha256": "c5ef0b6a76bdc8d285d8e8b7cfb75e35ad9de496df01d4e07cfca205c71b9b47"
+      },
+      "stdout": {
+        "byte_length": 9228,
+        "path": "stdout.log",
+        "sha256": "eeaa853f59622613e870b34e7c43d50037915b602164045e00a8f63af450f771"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "archive_relative_path": "sdk2-creature-host-runner-verify-v1-verification-00dfe308f5bc43e495b7c400f60594e3",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "4a901c77615eb2a1d2889624a65bb6973f1619022853f8109790bc82b54e0a1b",
+        "byte_length": 2110
+      },
+      "input_count": 7,
+      "retained_files": 4,
+      "retained_bytes": 15828,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 1.5281854000058956,
+      "source_commit": "6deb7c9eeff92402235637d4eaef4aa2f8d44a2c",
+      "invocation": {
+        "byte_length": 10231,
+        "path": "invocation.json",
+        "sha256": "f44fe8f9fb67ad51ee63ccea9a9b8be8615ce4221a31fbec790f20739d433863"
+      },
+      "stdout": {
+        "byte_length": 3487,
+        "path": "stdout.log",
+        "sha256": "ee93026d09ebf0f9846acf1096cefd0f77e455f7c404dcc095b97c6a9edc9c13"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "summary": {
+    "controls": {
+      "source_commit": "6deb7c9eeff92402235637d4eaef4aa2f8d44a2c",
+      "world_build_count": 0,
+      "solver_steps": 0,
+      "training_data_authority": false,
+      "physical_acceptance_authority": false,
+      "release_authority": false,
+      "proposal": [
+        "sdk2-creature-host-runner-v1-declaration-verification-1faf20e0e9af46308644e11d1de52b68",
+        "f4a3d042537757c6c5dd5a00a76a7c7ab2a08e33dda7243354d8cf348c8fa876"
+      ],
+      "valid": true,
+      "positive": 12,
+      "negative": 80
+    },
+    "result": {
+      "roles": 4,
+      "workers": 4,
+      "suite_tests": 28,
+      "visits_by_test": 2,
+      "timings": [
+        {
+          "slot": 0,
+          "kind": "control",
+          "reported_ms": 18243,
+          "wall_ns": 18804350100
+        },
+        {
+          "slot": 1,
+          "kind": "timed",
+          "reported_ms": 17706,
+          "wall_ns": 18349154900,
+          "load_ns": 273585300,
+          "runner_ns": 17705900700,
+          "tests": {
+            "test_portable_batch.PortableBatchControls.test_refused_batch_leaves_all_host_memory_unchanged": 18295800,
+            "test_portable_batch.PortableBatchControls.test_pure_batches_match_scalar_and_retain_malformed_provider_cell": 3772500,
+            "test_portable_batch.PortableBatchControls.test_failed_cell_is_retained_and_does_not_poison_other_cells": 57769800,
+            "test_portable_batch.PortableBatchControls.test_complete_synthetic_path_and_unavailable_support_are_bit_exact": 369522800,
+            "test_portable_batch.PortableBatchControls.test_complete_retained_population_replays_without_physics": 17093230000,
+            "test_portable_batch.PortableBatchControls.test_closed_session_and_crossed_receipts_refuse": 3316400,
+            "test_portable_batch.PortableBatchControls.test_buffer_growth_then_single_call_and_legacy_runtime_refusal": 10180300
+          },
+          "unassigned_ns": 149813100
+        },
+        {
+          "slot": 2,
+          "kind": "timed",
+          "reported_ms": 18067,
+          "wall_ns": 18677297600,
+          "load_ns": 245291900,
+          "runner_ns": 18067534200,
+          "tests": {
+            "test_portable_batch.PortableBatchControls.test_refused_batch_leaves_all_host_memory_unchanged": 17319200,
+            "test_portable_batch.PortableBatchControls.test_pure_batches_match_scalar_and_retain_malformed_provider_cell": 3354100,
+            "test_portable_batch.PortableBatchControls.test_failed_cell_is_retained_and_does_not_poison_other_cells": 52150300,
+            "test_portable_batch.PortableBatchControls.test_complete_synthetic_path_and_unavailable_support_are_bit_exact": 344919800,
+            "test_portable_batch.PortableBatchControls.test_complete_retained_population_replays_without_physics": 17495807600,
+            "test_portable_batch.PortableBatchControls.test_closed_session_and_crossed_receipts_refuse": 3373000,
+            "test_portable_batch.PortableBatchControls.test_buffer_growth_then_single_call_and_legacy_runtime_refusal": 9789900
+          },
+          "unassigned_ns": 140820300
+        },
+        {
+          "slot": 3,
+          "kind": "control",
+          "reported_ms": 17484,
+          "wall_ns": 18115156700
+        }
+      ],
+      "majorities": [
+        "test_portable_batch.PortableBatchControls.test_complete_retained_population_replays_without_physics",
+        "test_portable_batch.PortableBatchControls.test_complete_retained_population_replays_without_physics"
+      ],
+      "inspect": "test_portable_batch.PortableBatchControls.test_complete_retained_population_replays_without_physics",
+      "applied": false,
+      "elapsed_ns": [
+        18804350100,
+        18349154900,
+        18677297600,
+        18115156700
+      ],
+      "job_cpu_ns": [
+        17421875000,
+        18156250000,
+        18375000000,
+        17843750000
+      ]
+    },
+    "agreement": true
+  },
+  "auxiliary": [
+    {
+      "name": "sdk2-creature-host-runner-read-v1-verification-6344f9141b584854a3a793d416b32a09-jobs",
+      "inventory_sha256": "51998f483aeb3c1148243482c73fbb2eb3e71226a7061040614db70e1b3cbeea",
+      "count": 21,
+      "bytes": 27469,
+      "valid": true,
+      "incomplete_files": []
+    }
+  ]
+}

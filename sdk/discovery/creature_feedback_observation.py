@@ -260,6 +260,9 @@ def case(folder, p, metadata, plan, route, *, stride_core=None):
     )
     lean = plan.get("schema_version") == "locolemotion_lean_return_design_v1"
     require(lean == (p.get("schema_version") == "locolemotion_lean_return_input_v1"), "Crossed warning plan")
+    timed = plan.get("schema_version") == "locolemotion_timed_return_design_v1"
+    require(timed == (p.get("schema_version") == "locolemotion_timed_return_input_v1"), "Crossed timing plan")
+    lean = lean or timed
     stride = lean or plan.get("schema_version") == "locolemotion_stride_transfer_design_v1"
     require(stride == ("continuation" in p) == (lean or p.get("schema_version") == "locolemotion_stride_transfer_input_v1")
             == (stride_core is not None), "Stride image mismatch")

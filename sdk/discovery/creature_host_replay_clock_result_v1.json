@@ -1,0 +1,484 @@
+{
+  "schema_version": "locolemotion_creature_host_replay_clock_result_v1",
+  "source_commit": "6deb7c9eeff92402235637d4eaef4aa2f8d44a2c",
+  "date": "2026-12-24",
+  "component": {
+    "path": "sdk/discovery/creature_comparison_component_v30.json",
+    "sha256": "b099e6325878a713ee2b128e5443c4fd35f17e610e567ed8674b203d84574130"
+  },
+  "retained_in": "SporeSpore_Evidence",
+  "all_attempts_retained": true,
+  "confirmed_gain": false,
+  "physical_acceptance_authority": false,
+  "training_data_authority": false,
+  "automatic_adoption": false,
+  "release_authority": false,
+  "model_trained": false,
+  "equivalence_authority": false,
+  "qualification_authority": false,
+  "challenge_execution_authority": false,
+  "step": "refine",
+  "question": "In the complete retained host-batch safety replay, what portion of each invocation is spent applying the controller, converting historical input rows, comparing results, starting and closing batches or checking the fixture file?",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "core",
+    "authority_mode": "isolated_suite_profile",
+    "question_class": "development"
+  },
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "design": {
+    "step": "refine",
+    "ledger_scope": {
+      "subsystem": "discovery",
+      "engine_scope": "core",
+      "authority_mode": "isolated_suite_profile",
+      "question_class": "development"
+    },
+    "question": "In the complete retained host-batch safety replay, what portion of each invocation is spent applying the controller, converting historical input rows, comparing results, starting and closing batches or checking the fixture file?",
+    "why": "The full historical replay took over 96 percent of the test runner interval in both diagnostic passes. Keep every original observation and assertion while measuring the work inside that single test.",
+    "comparison": "Two original unittest invocations flank two invocations of the whole suite with startTest and stopTest markers. Use the same seven cases in the recorded order and the same interpreter, core and baseline images. Keep class setup, assertions and replay intact. Run each in its own contained process. On each instrumented invocation run the full seven tests in normal order. Time the selected test internally without reusing a controller or result.",
+    "unit": "One complete fresh invocation. Record individual elapsed nanoseconds between result callbacks, the measured runner interval, its remainder including class setup, module load and the outer wall and job clocks separately.",
+    "split": "Use only the complete registered host batch test module with the same disposable output directory convention. No prior profile, physical frame or stored case is selected by timing. No shortened, merged or cached gate.",
+    "seed": "No draws. Retain original synthetic fixtures, historical replay, and inherited DLL pins.",
+    "evaluator": "Use the same four-command pattern, collecting disjoint perf_counter_ns intervals on the two marked complete test invocations. Interpose only for the selected case on the original JSON entry, fixture hash call, batch construction, batch step, exact comparison and closure. Include the full ordered CPU and GPU roster of 1920 each, test-specific refusal checks, per-call step widths, successful and rejected comparisons, and every interval. Verify that the fixture and expected digests are unchanged. Distinguish the enclosing test, its remaining time and its runner. Recompute totals from the retained individual spans, job clocks and actual test output separately.",
+    "controls": "Reject reordered or missing tests, duplicate identity, skip, wrong count, truncated output, mismatched profile slot, overlap, nonpositive duration, interval outside the runner, unexpected world, early exit, missing proof and invalid cleanup. Include ties and minority cases. Reject missing fixture checks, mixed-method spans, an extra or missing replay row, a missing failure diagnostic, wrong step width, nonpositive clock, lost CPU or GPU row, callback outside the selected test and nested spans.",
+    "rule": "Prioritize a single part only if it accounts for strictly over half of the enclosing replay test time on both fresh profiles, with complete rosters and all tests passing. Otherwise report a mixed profile. No instrumentation in the normal test path, sharing test results or dropping refusal controls.",
+    "stop": "Stop on any failed test or refusal, invalid clock, byte change, unrecognized process, cleanup or identity drift, preserving every output. No live gate changes.",
+    "cost": "Four isolated serial jobs under the operation mutex, 28 tests in total. Bound each at 240 seconds and the stage at 1200 seconds. No physics. Retain stdout, stderr, job accounting, permits and shutdowns. Record the two internal profiles separately.",
+    "limits": "Per-section measurement includes the dispatch wrapper. Unassigned time includes file iteration and interpreter overhead. Work inside batch.step remains an aggregate. In-memory test observations and engine labels do not count as new physical starts.",
+    "order": [
+      "control",
+      "timed",
+      "timed",
+      "control"
+    ],
+    "cases": [
+      "test_portable_batch.PortableBatchControls.test_buffer_growth_then_single_call_and_legacy_runtime_refusal",
+      "test_portable_batch.PortableBatchControls.test_closed_session_and_crossed_receipts_refuse",
+      "test_portable_batch.PortableBatchControls.test_complete_retained_population_replays_without_physics",
+      "test_portable_batch.PortableBatchControls.test_complete_synthetic_path_and_unavailable_support_are_bit_exact",
+      "test_portable_batch.PortableBatchControls.test_failed_cell_is_retained_and_does_not_poison_other_cells",
+      "test_portable_batch.PortableBatchControls.test_pure_batches_match_scalar_and_retain_malformed_provider_cell",
+      "test_portable_batch.PortableBatchControls.test_refused_batch_leaves_all_host_memory_unchanged"
+    ],
+    "python": "21bb438c0d4a6f1f164b9a646f6ee000340185e5871180aec06db8d3f07c0082",
+    "core": "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99",
+    "baseline": "5fafe9a27578e4fbd642d7dd83599ff221853b095ab628e54a9c4f1e09d5f977",
+    "parents": [
+      [
+        "sdk2-creature-host-runner-v1-declaration-verification-1faf20e0e9af46308644e11d1de52b68",
+        "f4a3d042537757c6c5dd5a00a76a7c7ab2a08e33dda7243354d8cf348c8fa876"
+      ],
+      [
+        "sdk2-creature-host-runner-controls-v1-verification-aa70a9411cf34ed68c591f2afb9d7e25",
+        "f8db3ea4c9bf9502091a33dbb633a58c4b65274234a49d0fb7ab8fa3424ce62e"
+      ],
+      [
+        "sdk2-creature-host-runner-read-v1-verification-6344f9141b584854a3a793d416b32a09",
+        "d02b1d774f33509f3a5ec2edb388a8b5169210c7042c9714fb142a082822dbaa"
+      ],
+      [
+        "sdk2-creature-host-runner-verify-v1-verification-00dfe308f5bc43e495b7c400f60594e3",
+        "4a901c77615eb2a1d2889624a65bb6973f1619022853f8109790bc82b54e0a1b"
+      ]
+    ],
+    "focus": "test_portable_batch.PortableBatchControls.test_complete_retained_population_replays_without_physics",
+    "archive": {
+      "parent": "sdk2-gpu-portable-search-v2-54f8e263fbbc428fa4d6adee036e2b85",
+      "sha": "f981a9b62fe34e44a1d3e06786e010a41ddc5167b9fa3624d60fe5ec7780f92b",
+      "worker": "39b4c4481912259af6dd594c118d5ea45c9b582f806d097a5a53654c9c2c4f3d",
+      "size": 271081564
+    },
+    "worker": "e21d92d68f19bc5ddd531e295d09fd7773229b3b7976c19d180dc49d10aa11da",
+    "schema_version": "locolemotion_creature_host_replay_clock_v1",
+    "component": "b099e6325878a713ee2b128e5443c4fd35f17e610e567ed8674b203d84574130",
+    "source": "6deb7c9eeff92402235637d4eaef4aa2f8d44a2c",
+    "world_build_count": 0,
+    "solver_steps": 0,
+    "physical_acceptance_authority": false,
+    "training_data_authority": false,
+    "model_trained": false,
+    "challenge_execution_authority": false,
+    "automatic_adoption": false,
+    "release_authority": false,
+    "equivalence_authority": false,
+    "programs": {
+      "controls": "00b155cbb7016c5a3fbfc11674935e37362f8c6cdc6558e3fe45af9e7a16ee76",
+      "read": "d0a92421a4fba1180ea53497d65a225d6cc1b7836b97e21b49bf1149c3e95ff4",
+      "verify": "61e7a48ef1c0f6b3a06e08f4e5af63c37481659ab031556a6fc46222f61e0838"
+    },
+    "modules_bytes": [
+      {
+        "path": "sdk/discovery/run_creature_feedback.py",
+        "sha256": "d696f683dd646df388d557fd9905068b7832f2b148b1804f42a423ede7bb9142",
+        "byte_length": 21390
+      },
+      {
+        "path": "sdk/discovery/test_portable_batch.py",
+        "sha256": "5ed87b3617cf4f00284f407319d85e26c3faf00559869e25715df979f5b5c966",
+        "byte_length": 13110
+      },
+      {
+        "path": "sdk/discovery/portable_batch_control.py",
+        "sha256": "31d741a54e9db41ed030bfa70730d1408fcb22876beaf36e4edac885fe9c42e1",
+        "byte_length": 6799
+      },
+      {
+        "path": "sdk/discovery/portable_search_control.py",
+        "sha256": "b6d7fcdc7fe12c979848305c41733b6df4c02a69325738d553632160d63d9449",
+        "byte_length": 11043
+      },
+      {
+        "path": "sdk/discovery/test_portable_search.py",
+        "sha256": "f8a8bd4ca897f4bb6e569f2100433328a38f0a3da4ccd847dd202f61af5411fa",
+        "byte_length": 15743
+      },
+      {
+        "path": "sdk/discovery/run_residual_native.py",
+        "sha256": "dff4a72b0a7702d250f600dbd17419edf1c48673a5be6eba6ac66c523415c288",
+        "byte_length": 10059
+      },
+      {
+        "path": "sdk/discovery/contained_stage_owner_v2.py",
+        "sha256": "3b5081db40a1f2187470eaa9893b153824e9dc41fc8a1189bb88ff815f773590",
+        "byte_length": 5013
+      },
+      {
+        "path": "sdk/discovery/run_contact_sequence_native_v2.py",
+        "sha256": "d7ea038ebf5031cfbe107b78d856f9ff8903dde73be2c074f23625c0e1cd0ad6",
+        "byte_length": 12151
+      },
+      {
+        "path": "sdk/conformance/r10v_windows_job.py",
+        "sha256": "f49015c867d860915c471f79d4d90fed0560d1d31283d0c9ace56d0f8a35ebef",
+        "byte_length": 3394
+      },
+      {
+        "path": "sdk/python/sporespore_locomotion.py",
+        "sha256": "f2e170f5cbfeb0c1ea3c93a80837abb1b968f08cdbdf5f3008c5c4e820f4719c",
+        "byte_length": 52436
+      }
+    ],
+    "sources": [
+      {
+        "path": "sdk/discovery/creature_comparison_component_v30.json",
+        "sha256": "b099e6325878a713ee2b128e5443c4fd35f17e610e567ed8674b203d84574130",
+        "byte_length": 545443
+      },
+      {
+        "path": "sdk/discovery/creature_lean_return_v3.json",
+        "sha256": "225aa33ecd1cafbfd45ee6dbead2bfdf350d79471bc2ba8010262923d34bfc74",
+        "byte_length": 515121
+      },
+      {
+        "path": "sdk/discovery/gpu_portable_search_closure_v2.json",
+        "sha256": "bc959d5b43fbb007ce8512475501444eae1df8a257dfac78fde5fdb1fa120093",
+        "byte_length": 146775
+      }
+    ]
+  },
+  "status": "measure_host_batch_step",
+  "interpretation": "The two instrumented replays spent 73.14 and 72.98 percent of replay time inside the 2400 batch steps. The steps took 12.38 and 12.47 seconds. Both recorded 3840 rows and eleven refusal checks. The label covers the entire step call, including its instrumentation.",
+  "next_gate": "Locate costs inside batch.step. Retain all replay checks and keep instrumented host costs separate from simulation.",
+  "earlier_declarations": [],
+  "independent_reader": 3,
+  "retained": [
+    {
+      "archive_relative_path": "sdk2-creature-host-replay-clock-v1-declaration-verification-7d3aeac5ed2743978b3ccd1e97c0c478",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "603fee7651c0cf785482a43a161ad4cfd044453c5ec7969408fdbe250286be32",
+        "byte_length": 1619
+      },
+      "input_count": 4,
+      "retained_files": 4,
+      "retained_bytes": 20728,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 0.47479990002466366,
+      "source_commit": "6deb7c9eeff92402235637d4eaef4aa2f8d44a2c",
+      "invocation": {
+        "byte_length": 10398,
+        "path": "invocation.json",
+        "sha256": "7c3da63aa8e7b55421bdd7efbc7fbe06a12fb8d33731f6a1a2e9acec493ce499"
+      },
+      "stdout": {
+        "byte_length": 8711,
+        "path": "stdout.log",
+        "sha256": "bfcdc61a83cec4284de55db0ecc76d88fc26f0990c3dc2414d33ef547ec912e6"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "archive_relative_path": "sdk2-creature-host-replay-clock-controls-v1-verification-c12881aeb6904aa4a9a1386d8bdcfd55",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "92761b0491b446d416f1b56498d74983742bd4d97bce2ad14e6cb393eb063b54",
+        "byte_length": 1785
+      },
+      "input_count": 5,
+      "retained_files": 4,
+      "retained_bytes": 19277,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 0.6923980999854393,
+      "source_commit": "6deb7c9eeff92402235637d4eaef4aa2f8d44a2c",
+      "invocation": {
+        "byte_length": 17058,
+        "path": "invocation.json",
+        "sha256": "55e3151e9674591e7c11709d35ae53acb11363862a446eaf433fbf60e95757e2"
+      },
+      "stdout": {
+        "byte_length": 434,
+        "path": "stdout.log",
+        "sha256": "71dac88654a5b5c7c0316bafbee4c566fa991d218991198788cb8471fe2d7bf5"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "archive_relative_path": "sdk2-creature-host-replay-clock-read-v1-verification-674303813abe4110a00ea72674b20d4e",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "9cdb14f812c300031f94f1b8790ea907e549b19229eb9a63f42d68867c211ec0",
+        "byte_length": 1951
+      },
+      "input_count": 6,
+      "retained_files": 4,
+      "retained_bytes": 29116,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 74.23176100000273,
+      "source_commit": "6deb7c9eeff92402235637d4eaef4aa2f8d44a2c",
+      "invocation": {
+        "byte_length": 16494,
+        "path": "invocation.json",
+        "sha256": "6add49904b5bc8bcee1a0fe9567ad0b691a7c5df10b3948fd0ebbdf54c557c81"
+      },
+      "stdout": {
+        "byte_length": 10671,
+        "path": "stdout.log",
+        "sha256": "6fa45908cde8d49d0fb94edacdf0623d9f693f8edf3c93328c8dfdd4c9854a0b"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "archive_relative_path": "sdk2-creature-host-replay-clock-verify-v1-verification-28d15e8ef23f477fb459b1910855d284",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "d70a5682752913fac7ec2d75958bc9831ef6e642c9a8028b1a39aa3bd4b7a616",
+        "byte_length": 2112
+      },
+      "input_count": 7,
+      "retained_files": 4,
+      "retained_bytes": 19139,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 1.7319605000084266,
+      "source_commit": "6deb7c9eeff92402235637d4eaef4aa2f8d44a2c",
+      "invocation": {
+        "byte_length": 12790,
+        "path": "invocation.json",
+        "sha256": "f449d1e7e19a304f04ce1ad2884a65ab9ba18136cbba0f54012cf7251214d860"
+      },
+      "stdout": {
+        "byte_length": 4237,
+        "path": "stdout.log",
+        "sha256": "155441361eb2ba001cecc3edc26ddde9e77a82d3cba31e39e2f8e21abe766c34"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "summary": {
+    "controls": {
+      "source_commit": "6deb7c9eeff92402235637d4eaef4aa2f8d44a2c",
+      "world_build_count": 0,
+      "solver_steps": 0,
+      "training_data_authority": false,
+      "physical_acceptance_authority": false,
+      "release_authority": false,
+      "proposal": [
+        "sdk2-creature-host-replay-clock-v1-declaration-verification-7d3aeac5ed2743978b3ccd1e97c0c478",
+        "603fee7651c0cf785482a43a161ad4cfd044453c5ec7969408fdbe250286be32"
+      ],
+      "valid": true,
+      "positive": 40,
+      "negative": 124
+    },
+    "result": {
+      "roles": 4,
+      "workers": 4,
+      "suite_tests": 28,
+      "visits_by_test": 2,
+      "timings": [
+        {
+          "slot": 0,
+          "kind": "control",
+          "reported_ms": 17223,
+          "wall_ns": 17800613000
+        },
+        {
+          "slot": 1,
+          "kind": "timed",
+          "reported_ms": 17569,
+          "wall_ns": 18217584000,
+          "load_ns": 175693500,
+          "runner_ns": 17568853700,
+          "tests": {
+            "test_portable_batch.PortableBatchControls.test_refused_batch_leaves_all_host_memory_unchanged": 24723900,
+            "test_portable_batch.PortableBatchControls.test_pure_batches_match_scalar_and_retain_malformed_provider_cell": 5010200,
+            "test_portable_batch.PortableBatchControls.test_failed_cell_is_retained_and_does_not_poison_other_cells": 62337400,
+            "test_portable_batch.PortableBatchControls.test_complete_synthetic_path_and_unavailable_support_are_bit_exact": 394663400,
+            "test_portable_batch.PortableBatchControls.test_complete_retained_population_replays_without_physics": 16922501800,
+            "test_portable_batch.PortableBatchControls.test_closed_session_and_crossed_receipts_refuse": 3206000,
+            "test_portable_batch.PortableBatchControls.test_buffer_growth_then_single_call_and_legacy_runtime_refusal": 10343700
+          },
+          "unassigned_ns": 146067300,
+          "detail": {
+            "parts": {
+              "load": [
+                3842,
+                1806780200
+              ],
+              "hash": [
+                1,
+                152594100
+              ],
+              "construct": [
+                5,
+                3342800
+              ],
+              "step": [
+                2400,
+                12377155000
+              ],
+              "compare": [
+                3851,
+                1657966700
+              ],
+              "close": [
+                5,
+                97100
+              ]
+            },
+            "remaining_ns": 924565900,
+            "leader": "step",
+            "widths": [
+              1920,
+              480
+            ],
+            "refusals": 11,
+            "trace": "b7a9d94ea6facaa0771afcf87c4fa2cd6642db94109031e8ac05ce40145eaf1d"
+          }
+        },
+        {
+          "slot": 2,
+          "kind": "timed",
+          "reported_ms": 17670,
+          "wall_ns": 18307273200,
+          "load_ns": 234674800,
+          "runner_ns": 17670012100,
+          "tests": {
+            "test_portable_batch.PortableBatchControls.test_refused_batch_leaves_all_host_memory_unchanged": 18319500,
+            "test_portable_batch.PortableBatchControls.test_pure_batches_match_scalar_and_retain_malformed_provider_cell": 3637000,
+            "test_portable_batch.PortableBatchControls.test_failed_cell_is_retained_and_does_not_poison_other_cells": 52596700,
+            "test_portable_batch.PortableBatchControls.test_complete_synthetic_path_and_unavailable_support_are_bit_exact": 348208800,
+            "test_portable_batch.PortableBatchControls.test_complete_retained_population_replays_without_physics": 17086176200,
+            "test_portable_batch.PortableBatchControls.test_closed_session_and_crossed_receipts_refuse": 3297100,
+            "test_portable_batch.PortableBatchControls.test_buffer_growth_then_single_call_and_legacy_runtime_refusal": 11004100
+          },
+          "unassigned_ns": 146772700,
+          "detail": {
+            "parts": {
+              "load": [
+                3842,
+                1837493100
+              ],
+              "hash": [
+                1,
+                158299200
+              ],
+              "construct": [
+                5,
+                3310900
+              ],
+              "step": [
+                2400,
+                12469887900
+              ],
+              "compare": [
+                3851,
+                1656987100
+              ],
+              "close": [
+                5,
+                93700
+              ]
+            },
+            "remaining_ns": 960104300,
+            "leader": "step",
+            "widths": [
+              1920,
+              480
+            ],
+            "refusals": 11,
+            "trace": "8377caa64383a2cf2f68ff3222641f1d546a9b36a1ec1eebe4e7acb32e8beb86"
+          }
+        },
+        {
+          "slot": 3,
+          "kind": "control",
+          "reported_ms": 17274,
+          "wall_ns": 17868390200
+        }
+      ],
+      "majorities": [
+        "test_portable_batch.PortableBatchControls.test_complete_retained_population_replays_without_physics",
+        "test_portable_batch.PortableBatchControls.test_complete_retained_population_replays_without_physics"
+      ],
+      "inspect": "test_portable_batch.PortableBatchControls.test_complete_retained_population_replays_without_physics",
+      "applied": false,
+      "prioritize": "step",
+      "replay_rows": 7680,
+      "elapsed_ns": [
+        17800613000,
+        18217584000,
+        18307273200,
+        17868390200
+      ],
+      "job_cpu_ns": [
+        17406250000,
+        17906250000,
+        17984375000,
+        17546875000
+      ]
+    },
+    "agreement": true
+  },
+  "auxiliary": [
+    {
+      "name": "sdk2-creature-host-replay-clock-read-v1-verification-674303813abe4110a00ea72674b20d4e-jobs",
+      "inventory_sha256": "b320dac104bc5da29c06926d3512609a4482afbb4d6b405012f04074890b6b23",
+      "count": 21,
+      "bytes": 1275901,
+      "valid": true,
+      "incomplete_files": []
+    }
+  ]
+}

@@ -289,7 +289,11 @@ def inputs(plan, run, successor=None):
     )
     runtime = inherited(tools["core"], tools["baseline"])
     require(sha_bindings(runtime) == plan["binding_digest"], "Inherited qualification changed")
-    if plan.get("schema_version") == "locolemotion_lean_return_design_v1":
+    if plan.get("schema_version") == "locolemotion_timed_return_design_v1":
+        import creature_timed_return_contract as timed
+        require(successor is timed, "Wrong timing owner")
+        tools["feedback"] = timed.controller_image(plan)
+    elif plan.get("schema_version") == "locolemotion_lean_return_design_v1":
         import creature_lean_return_contract as lean
         require(successor is lean, "Wrong return owner")
         tools["feedback"] = lean.controller_image(plan)
@@ -398,7 +402,10 @@ def linked_route(plan, rev, review, successor=None):
         and data["decision"] == owner["result"],
         "Unverified feedback route",
     )
-    if successor is not None and getattr(successor, "FIELD", None) == "lean_return":
+    if successor is not None and getattr(successor, "ATTEMPT", None) == "locolemotion_timed_return_attempt_v1":
+        import creature_timed_return_jobs
+        creature_timed_return_jobs.recheck(data, review)
+    elif successor is not None and getattr(successor, "FIELD", None) == "lean_return":
         import creature_lean_return_jobs
         creature_lean_return_jobs.recheck(data, review)
     elif successor is not None and getattr(successor, "FIELD", None) == "stride_transfer":

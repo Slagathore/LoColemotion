@@ -5,6 +5,7 @@ use super::*;
 const INPUT: &str = "locolemotion_signed_feedback_input_v1";
 const STRIDE: &str = "locolemotion_stride_transfer_input_v1";
 const LEAN: &str = "locolemotion_lean_return_input_v1";
+const TIMED: &str = "locolemotion_timed_return_input_v1";
 const SESSION: &str = "locolemotion_signed_feedback_session_v1";
 const LABELS: [&str; 8] = [
     "fixed27", "repeat", "baseline", "scheduler",
@@ -16,6 +17,7 @@ enum Route {
     Signed,
     Stride,
     Lean,
+    Timed,
 }
 
 impl Route {
@@ -24,6 +26,7 @@ impl Route {
             Route::Signed => INPUT,
             Route::Stride => STRIDE,
             Route::Lean => LEAN,
+            Route::Timed => TIMED,
         }
     }
 }
@@ -61,11 +64,12 @@ fn prepare(raw: &Value, compiled: &CompiledQuadruped, route: Route) -> Option<Pr
         let family = match role {
             "r7" => "lateral_wave",
             "v187" => "discovery_stride_260_420_9",
-            "return" if route == Route::Lean => "discovery_stride_260_420_9",
+            "return" if matches!(route, Route::Lean | Route::Timed) => "discovery_stride_260_420_9",
+            "advance" if route == Route::Timed => "discovery_stride_260_420_9",
             _ => return None,
         };
-        let (fields, pilot) = if route == Route::Lean {
-            let response = if role == "return" { "lateral_wave" } else { "observe" };
+        let (fields, pilot) = if matches!(route, Route::Lean | Route::Timed) {
+            let response = if matches!(role, "return" | "advance") { "lateral_wave" } else { "observe" };
             if spec.get("monitor_from")?.as_u64()? != 182
                 || spec.get("angle_rad")?.as_f64()?.to_bits() != 0.2_f64.to_bits()
                 || spec.get("run_length")?.as_u64()? != 3
@@ -75,7 +79,19 @@ fn prepare(raw: &Value, compiled: &CompiledQuadruped, route: Route) -> Option<Pr
             {
                 return None;
             }
-            (8, 1200)
+            if route == Route::Timed {
+                let fixed = spec.get("fixed_tick")?;
+                if role == "advance" {
+                    if fixed.as_u64()? != 1080 {
+                        return None;
+                    }
+                } else if !fixed.is_null() {
+                    return None;
+                }
+                (9, 1200)
+            } else {
+                (8, 1200)
+            }
         } else {
             (4, 209)
         };
@@ -178,6 +194,12 @@ fn lean_checks() {
     validate_signed(Route::Lean);
 }
 
+#[test]
+#[ignore = "requires a signed return timing packet"]
+fn timed_checks() {
+    validate_signed(Route::Timed);
+}
+
 fn validate_signed(route: Route) {
     let (raw, compiled, frames) = verified_packet(route.schema());
     assert_eq!(raw["validate_only"], true);
@@ -224,7 +246,7 @@ fn validate_signed(route: Route) {
             assert!(prepare(&bad, &compiled, route).is_none());
         }
     }
-    if route == Route::Lean {
+    if matches!(route, Route::Lean | Route::Timed) {
         assert!(prepare(&raw, &compiled, Route::Stride).is_none());
         for i in 0..9 {
             let mut bad = raw.clone();
@@ -233,7 +255,7 @@ fn validate_signed(route: Route) {
                 1 => bad["continuation"]["monitor_from"] = json!(181),
                 2 => bad["continuation"]["angle_rad"] = json!(0.2001),
                 3 => bad["continuation"]["run_length"] = json!(2),
-                4 => bad["continuation"]["response"] = if raw["continuation"]["program"] == "return" {
+                4 => bad["continuation"]["response"] = if raw["continuation"]["response"] == "lateral_wave" {
                     json!("observe")
                 } else {
                     json!("lateral_wave")
@@ -243,13 +265,35 @@ fn validate_signed(route: Route) {
                 7 => bad["engine_sha256"] = json!("extra"),
                 _ => bad["continuation"]["run_length"] = json!(3.0),
             }
-            assert!(prepare(&bad, &compiled, Route::Lean).is_none());
+            assert!(prepare(&bad, &compiled, route).is_none());
+        }
+    }
+    if route == Route::Timed {
+        assert!(prepare(&raw, &compiled, Route::Lean).is_none());
+        for i in 0..6 {
+            let mut bad = raw.clone();
+            match i {
+                0 => bad["schema_version"] = json!(LEAN),
+                1 => bad["continuation"]["fixed_tick"] = json!(1079),
+                2 => bad["continuation"]["fixed_tick"] = json!(1081),
+                3 => bad["continuation"]["fixed_tick"] = json!(1080.0),
+                4 => {
+                    bad["continuation"].as_object_mut().unwrap().remove("fixed_tick");
+                }
+                _ => bad["continuation"]["fixed_tick"] = if raw["continuation"]["program"] == "advance" {
+                    json!(null)
+                } else {
+                    json!(1080)
+                },
+            }
+            assert!(prepare(&bad, &compiled, route).is_none());
         }
     }
     let count = match route {
         Route::Signed => 65,
         Route::Stride => 73,
         Route::Lean => 83,
+        Route::Timed => 90,
     };
     check_delivery(raw, compiled, frames, count);
 }
@@ -275,5 +319,14 @@ fn stride_run() {
 fn lean_run() {
     let (raw, compiled, _) = verified_packet(LEAN);
     let setup = prepare(&raw, &compiled, Route::Lean).expect("invalid warning program");
+    walk(raw, compiled, setup.steps, setup.pairs, setup.start_z, true);
+}
+
+
+#[test]
+#[ignore = "requires a fresh timed-return claim on a verified publication"]
+fn timed_run() {
+    let (raw, compiled, _) = verified_packet(TIMED);
+    let setup = prepare(&raw, &compiled, Route::Timed).expect("invalid return timing");
     walk(raw, compiled, setup.steps, setup.pairs, setup.start_z, true);
 }

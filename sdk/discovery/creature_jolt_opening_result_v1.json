@@ -1,0 +1,1261 @@
+{
+  "schema_version": "locolemotion_creature_jolt_opening_result_v1",
+  "source_commit": "6deb7c9eeff92402235637d4eaef4aa2f8d44a2c",
+  "date": "2026-12-24",
+  "component": {
+    "path": "sdk/discovery/creature_comparison_component_v30.json",
+    "sha256": "b099e6325878a713ee2b128e5443c4fd35f17e610e567ed8674b203d84574130"
+  },
+  "retained_in": "SporeSpore_Evidence",
+  "all_attempts_retained": true,
+  "confirmed_gain": false,
+  "physical_acceptance_authority": false,
+  "training_data_authority": false,
+  "automatic_adoption": false,
+  "release_authority": false,
+  "model_trained": false,
+  "equivalence_authority": false,
+  "qualification_authority": false,
+  "challenge_execution_authority": false,
+  "step": "refine",
+  "question": "Does the early Jolt tilt already have a sustained rising lean before the first different command, and is it distinguishable from the alternate signed start?",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "godot",
+    "authority_mode": "archive_only",
+    "question_class": "development"
+  },
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "design": {
+    "step": "refine",
+    "ledger_scope": {
+      "subsystem": "discovery",
+      "engine_scope": "godot",
+      "authority_mode": "archive_only",
+      "question_class": "development"
+    },
+    "question": "Does the early Jolt tilt already have a sustained rising lean before the first different command, and is it distinguishable from the alternate signed start?",
+    "why": "On both Jolt images, both stride arms lost body 2 at signed start 0 before decision 300. The previous detector deliberately began after the first program change. Compare earlier evidence on still identical motion before planning a different opening or a later intervention.",
+    "comparison": "Keep body, sign, program and repetition paired within each image. Read the entire common approach through the observation at decision 181 before the first family change. Find the first three consecutive samples over 0.20 rad starting at tick 1, then check whether the same episode remains active at the split and up to the first tilt veto. Compare the last twelve decisions of the opening against the other sign on the same body. Record the first difference in angle and contact between signs. Compare the two arms through the earlier of their vetoes or tick 300 to locate their first angle and support disagreement.",
+    "split": "Use all 32 Jolt trajectories from the V28 main, 16 on each pinned image. Body 2 start 0 is the known early loss. Body 2 start 1 and both starts on body 4 remain separate comparisons. Preserve program 187 and opening 7, both repetitions, unknown effort and reference joint events. Exclude all pilots, Rapier, CPU MuJoCo and sealed cases. Treat the two Jolt images as one engine with distinct data.",
+    "unit": "One body, sign and assigned repetition on each build. Identical opening arms contribute one common opening per pair. Comparisons between signs match the repetition and build. Descriptive on exposed histories only.",
+    "seed": "No draws. Two assigned repeats at the original signed offsets and original development seed.",
+    "hosts": [
+      "mujoco",
+      "rapier_parry",
+      "godot_jolt",
+      "godot_jolt_metered"
+    ],
+    "windows": [
+      [
+        180,
+        181
+      ],
+      [
+        181,
+        182
+      ],
+      [
+        181,
+        240
+      ],
+      [
+        240,
+        520
+      ],
+      [
+        240,
+        1440
+      ],
+      [
+        240,
+        480
+      ],
+      [
+        480,
+        720
+      ],
+      [
+        720,
+        960
+      ],
+      [
+        960,
+        1200
+      ],
+      [
+        1200,
+        1440
+      ]
+    ],
+    "probe": 0.2,
+    "first": 182,
+    "limit": 0.6,
+    "duration": 3,
+    "lookback": 12,
+    "evaluator": "Read pre-command frames 0 through 300 with their original receipt digests and consumed reply links. Recompute orientation and distal support by distinct formulae and compare with the archived lean reconstruction. Require complete agreement before the first family change within 1e-8 rad and exact masks. Do not use any sample after a veto for inference. Define a rising opening as all of 179 through 181 strictly above 0.20 rad with angle at 181 larger than 169 by more than 1e-8. Define persistence as remaining strictly above 0.20 until and including the first tilt veto before 300. Mark censoring separately. Keep original vetoes and stock effort visibility.",
+    "rule": "Prioritize a changed opening only if every assigned body 2 start 0 pair in both images is rising at 181, remains over the threshold on both arms through both early tilt events and exceeds the body 2 start 1 angle and last twelve-decision rise by more than 1e-8 rad. The alternate start must be free of a rising opening and early tilt. A missing prefix match or censoring of a necessary control is unresolved. Otherwise locate the post-split onset against the opening control before selecting timing. Never infer that a change prevents tilt.",
+    "controls": "Strict threshold, equality band, onset and reset, rise and constant angle, first and final allowed samples, missing or reordered data, malformed poses, wrong masks, disagreement before split, tilt after 300, censored controls, absent repetition, mismatched case and sign. Verify known cases by a forward run counter and independent consecutive-window read with backward search.",
+    "stop": "Withhold a lead on a missing role, source change, altered file, failed fixture, frame disagreement or invalid cutoff. Keep incomplete and failed studies. Do not project missing effort or score another trajectory.",
+    "cost": "Two passes over 9632 pre-command observations, 32 packets and the prior signed transfer and lean receipts. At most four read threads and 900 seconds per stage. No world, controller, solver, new engine, training or replay launch.",
+    "limits": "A contact bit at a foot does not measure load. Sign contrasts may mix state and contact effects. Common motion precedes a changed family but cannot identify its cause. The historical outcomes prompted this question. No independent confirmation or qualification.",
+    "parents": [
+      [
+        "sdk2-stride-transfer-route-v1",
+        "a62bef9a2a8023f532ccafd1cb3ebbd9218073794a5dc5e17308588e1c9195a2"
+      ],
+      [
+        "sdk2-stride-transfer-route-v1-verification-c1d0ee604b244834858806f8992a3fb9",
+        "fb0fa95bb38055ea5f9323e6d38de6baab2138b3b8ae80993cc0c0d5066189f0"
+      ],
+      [
+        "sdk2-stride-transfer-v1",
+        "d92e3301c7fe0d923ea3e7573583057d59358d1bf772820f8ca8a2c916e2475f"
+      ],
+      [
+        "sdk2-stride-transfer-v1-verification-642fd8eb3ab94017a1aeeded992760ba",
+        "a290999c2d66e18e6d9802e6b109cb9003432f1129e3283006911f163af7a460"
+      ],
+      [
+        "sdk2-creature-stride-motion-v2-declaration-verification-283b182ef12b4cfe865ae84fbc499f10",
+        "c9cef23a65e1f248835d8d9386b32477adccc97f805ee15a0dd11015877a0adf"
+      ],
+      [
+        "sdk2-creature-stride-motion-controls-v2-verification-84cbcedd0f00497caf9acf97562b4524",
+        "e0536ab5832a4bff93d08c6f4443fc601700fb3de83a1d130ee53564bbfb8176"
+      ],
+      [
+        "sdk2-creature-stride-motion-read-v2-verification-d88ee3e671974b2c889faa6309e5e3aa",
+        "8bbef8caf0d332ed449f0051aabf9345a10e86f0f2ea064a596fbad579f354f1"
+      ],
+      [
+        "sdk2-creature-stride-motion-verify-v2-verification-00b51c99b9414a01abd3334405effc68",
+        "6cf6766c5dae4a0d8e2ede247a1a8010cf520137f715bbb16aef9438b1e934b4"
+      ],
+      [
+        "sdk2-creature-stride-lean-v1-declaration-verification-ecdf4e92cadc4b4d8cdf60e45240d8c4",
+        "cc7bee4c13470c57a9fc9610d3f503086784a557b9dddaa8db08751d095bed8c"
+      ],
+      [
+        "sdk2-creature-stride-lean-controls-v1-verification-bb97e6e4bd564922a0b40d3cab7eef03",
+        "c54ed2c41dcdcd00a1b8e4d13d9c8fd212f62a7a2de6885e6c0aec754e37da1f"
+      ],
+      [
+        "sdk2-creature-stride-lean-read-v1-verification-e953acb0eb3848fa9b106e44ee7d8379",
+        "3e8e23f665e4fac143d6da4fa33f63c9f7902720b432be290cf5468251e8632c"
+      ],
+      [
+        "sdk2-creature-stride-lean-verify-v1-verification-06af1b3859ca4e598fb9bdf52f114870",
+        "efa85095754016e9ef12f0057c8a8ca2e032e03a14274f0c1b46324af595ce48"
+      ]
+    ],
+    "schema_version": "locolemotion_creature_jolt_opening_v1",
+    "component": "b099e6325878a713ee2b128e5443c4fd35f17e610e567ed8674b203d84574130",
+    "source": "6deb7c9eeff92402235637d4eaef4aa2f8d44a2c",
+    "world_build_count": 0,
+    "solver_steps": 0,
+    "physical_acceptance_authority": false,
+    "training_data_authority": false,
+    "model_trained": false,
+    "challenge_execution_authority": false,
+    "automatic_adoption": false,
+    "release_authority": false,
+    "equivalence_authority": false,
+    "programs": {
+      "controls": "9848169df4a515ccb121a3def5ec2a44b695dec17cab609662cdac0833ba96d3",
+      "read": "2998cdd6e84a012a9ecd3a1d4c5f4798d5b18471cf0719b82c001e9d097f81d8",
+      "verify": "6a986d9f57b9d00189aace2c588828412ce60481cf44ee1b9bb64e407c5e9e0e"
+    },
+    "modules_bytes": [
+      {
+        "path": "sdk/discovery/creature_stride_action.py",
+        "sha256": "f610c34905f56597cf14d98bb4a7ccf083550a0d10a8a368ef75deec3ea52d39",
+        "byte_length": 3615
+      }
+    ],
+    "sources": [
+      {
+        "path": "sdk/discovery/creature_comparison_component_v30.json",
+        "sha256": "b099e6325878a713ee2b128e5443c4fd35f17e610e567ed8674b203d84574130",
+        "byte_length": 545443
+      },
+      {
+        "path": "sdk/discovery/creature_stride_lean_result_v1.json",
+        "sha256": "8464b02813153756f3af69467fdcd8d92efd9fa41c5d0674f4e1eb61c16eb3d4",
+        "byte_length": 52278
+      },
+      {
+        "path": "sdk/discovery/creature_continuing_travel_result_v1.json",
+        "sha256": "27bd9168b375b85c22e28bce2beb36560432d0fe22914569d2b0354e01b47e63",
+        "byte_length": 120763
+      },
+      {
+        "path": "sdk/discovery/creature_stride_transfer_v1.json",
+        "sha256": "17dbbb5cff3037228757242129950661eab9c4523655b676ae136f857637d754",
+        "byte_length": 506774
+      },
+      {
+        "path": "sdk/discovery/creature_stride_transfer_design_v1.json",
+        "sha256": "8a2139bb1d22ca990717ee73730ab0716c48ea81b32c0c2b1a54ad80f592bfd8",
+        "byte_length": 19385
+      }
+    ]
+  },
+  "status": "jolt_prioritize_after_split",
+  "interpretation": "None of 16 matched openings showed rising lean at decision 181. The eight body 2 start 0 histories on the two images were at 0.09942 rad and falling. The first sustained excursion began at 238 on program 187 and 242 on opening 7, followed by tilt at 277 and 284. Stock effort remains unknown for all 16 stock histories.",
+  "next_gate": "Locate the first post-split support and lean divergence against both programs and the matched alternate signed start before selecting a response. An early loss on the shared opening remains unconfirmed.",
+  "earlier_declarations": [],
+  "independent_reader": 3,
+  "retained": [
+    {
+      "archive_relative_path": "sdk2-creature-jolt-opening-v1-declaration-verification-de5db2a867524cff981b52e2672c3853",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "15adfaa12ecd5354b44b6d0defe344b0001aecc911e849a8e89e4b1b4aaf3b9a",
+        "byte_length": 2750
+      },
+      "input_count": 12,
+      "retained_files": 4,
+      "retained_bytes": 21722,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 0.4862116000149399,
+      "source_commit": "6deb7c9eeff92402235637d4eaef4aa2f8d44a2c",
+      "invocation": {
+        "byte_length": 10856,
+        "path": "invocation.json",
+        "sha256": "71dd7550e823aef8800194aadd4799339ae3eda25fcf7113f9d36c4c5de95952"
+      },
+      "stdout": {
+        "byte_length": 8116,
+        "path": "stdout.log",
+        "sha256": "3208adc13747f9bcf79afedc813886eb23490c68fa85561825c1fb9e5a09d08a"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "archive_relative_path": "sdk2-creature-jolt-opening-controls-v1-verification-076903562a5248ef9f9213e5a74c8e1c",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "f8d97cc978fa7dfc7fed44d7afd5b0c5003b69f9626a3546e52329da6aca9ccf",
+        "byte_length": 2911
+      },
+      "input_count": 13,
+      "retained_files": 4,
+      "retained_bytes": 25103,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 0.674237200000789,
+      "source_commit": "6deb7c9eeff92402235637d4eaef4aa2f8d44a2c",
+      "invocation": {
+        "byte_length": 21764,
+        "path": "invocation.json",
+        "sha256": "560a38bd28ab07ff363f1dad42e1b61892f7f5cb4bbfb6eb6ba5058bdf43e4ad"
+      },
+      "stdout": {
+        "byte_length": 428,
+        "path": "stdout.log",
+        "sha256": "9c5f52973a53e869f1d76e5222b9586801d125865b3110579e9f7a33f58bfd70"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "archive_relative_path": "sdk2-creature-jolt-opening-read-v1-verification-53651509a2604fad82091c791bd6a7b9",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "dcd3e28314c9763ab584a4cce1a8087e91e99f35416111fc1b74e2bd31ec4d30",
+        "byte_length": 3072
+      },
+      "input_count": 14,
+      "retained_files": 4,
+      "retained_bytes": 37818,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 53.4782692999579,
+      "source_commit": "6deb7c9eeff92402235637d4eaef4aa2f8d44a2c",
+      "invocation": {
+        "byte_length": 19143,
+        "path": "invocation.json",
+        "sha256": "7a07af29fba551717771d3a25dc69183853c1d031d889ca993c96cff186656f5"
+      },
+      "stdout": {
+        "byte_length": 15603,
+        "path": "stdout.log",
+        "sha256": "ef7de0e62c41d48073f12c40cfdb494bec5f1b3fae37e74d0457f9c949a09d21"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "archive_relative_path": "sdk2-creature-jolt-opening-verify-v1-verification-077cc8f8cf3c4b5b8e3f1cbcb780955f",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "2b14cf0638cf1d3de6b804fcfe0056c9493d9115d3d1e3ea5f11b09db1f46fa9",
+        "byte_length": 3230
+      },
+      "input_count": 15,
+      "retained_files": 4,
+      "retained_bytes": 39165,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 3.4641884000157006,
+      "source_commit": "6deb7c9eeff92402235637d4eaef4aa2f8d44a2c",
+      "invocation": {
+        "byte_length": 20145,
+        "path": "invocation.json",
+        "sha256": "13efdc2a8f298a4dd034bb28493992d121fed01b9cfe16f9d0bda750d0cd9845"
+      },
+      "stdout": {
+        "byte_length": 15790,
+        "path": "stdout.log",
+        "sha256": "c2b44dccd5771e1f9747053c751ea4df6deeee653857b3fe1713ead922404f7a"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "summary": {
+    "controls": {
+      "source_commit": "6deb7c9eeff92402235637d4eaef4aa2f8d44a2c",
+      "world_build_count": 0,
+      "solver_steps": 0,
+      "training_data_authority": false,
+      "physical_acceptance_authority": false,
+      "release_authority": false,
+      "proposal": [
+        "sdk2-creature-jolt-opening-v1-declaration-verification-de5db2a867524cff981b52e2672c3853",
+        "15adfaa12ecd5354b44b6d0defe344b0001aecc911e849a8e89e4b1b4aaf3b9a"
+      ],
+      "positive": 68,
+      "negative": 51,
+      "valid": true
+    },
+    "result": {
+      "groups": {
+        "godot_jolt_2_1_7_0_r7_0": {
+          "base": "godot_jolt_2_1_7_0_r7_0",
+          "variant": "godot_jolt_2_1_7_0_v187_0",
+          "reference": {
+            "horizon": 284,
+            "early": true,
+            "censored": false,
+            "unknown": true,
+            "veto": [
+              [
+                "tilt",
+                null
+              ]
+            ],
+            "recorded_stop": 284,
+            "first": 242,
+            "active": false,
+            "onset": null,
+            "rising": false,
+            "rise": -0.01851086315732603,
+            "opening_angle": 0.0994239953917472,
+            "opening_mask": 7,
+            "continuous": false,
+            "first_reset": null
+          },
+          "changed": {
+            "horizon": 277,
+            "early": true,
+            "censored": false,
+            "unknown": true,
+            "veto": [
+              [
+                "tilt",
+                null
+              ]
+            ],
+            "recorded_stop": 277,
+            "first": 238,
+            "active": false,
+            "onset": null,
+            "rising": false,
+            "rise": -0.01851086315732603,
+            "opening_angle": 0.0994239953917472,
+            "opening_mask": 7,
+            "continuous": false,
+            "first_reset": null
+          },
+          "common": true,
+          "first_angle": 182,
+          "first_mask": 201,
+          "across_signs": {
+            "r7": {
+              "first_angle": 1,
+              "first_mask": 35
+            },
+            "v187": {
+              "first_angle": 1,
+              "first_mask": 35
+            }
+          }
+        },
+        "godot_jolt_2_1_7_0_r7_1": {
+          "base": "godot_jolt_2_1_7_0_r7_1",
+          "variant": "godot_jolt_2_1_7_0_v187_1",
+          "reference": {
+            "horizon": 284,
+            "early": true,
+            "censored": false,
+            "unknown": true,
+            "veto": [
+              [
+                "tilt",
+                null
+              ]
+            ],
+            "recorded_stop": 284,
+            "first": 242,
+            "active": false,
+            "onset": null,
+            "rising": false,
+            "rise": -0.01851086315732603,
+            "opening_angle": 0.0994239953917472,
+            "opening_mask": 7,
+            "continuous": false,
+            "first_reset": null
+          },
+          "changed": {
+            "horizon": 277,
+            "early": true,
+            "censored": false,
+            "unknown": true,
+            "veto": [
+              [
+                "tilt",
+                null
+              ]
+            ],
+            "recorded_stop": 277,
+            "first": 238,
+            "active": false,
+            "onset": null,
+            "rising": false,
+            "rise": -0.01851086315732603,
+            "opening_angle": 0.0994239953917472,
+            "opening_mask": 7,
+            "continuous": false,
+            "first_reset": null
+          },
+          "common": true,
+          "first_angle": 182,
+          "first_mask": 201,
+          "across_signs": {
+            "r7": {
+              "first_angle": 1,
+              "first_mask": 35
+            },
+            "v187": {
+              "first_angle": 1,
+              "first_mask": 35
+            }
+          }
+        },
+        "godot_jolt_2_1_7_1_r7_0": {
+          "base": "godot_jolt_2_1_7_1_r7_0",
+          "variant": "godot_jolt_2_1_7_1_v187_0",
+          "reference": {
+            "horizon": 300,
+            "early": false,
+            "censored": false,
+            "unknown": true,
+            "veto": [],
+            "recorded_stop": 1440,
+            "first": null,
+            "active": false,
+            "onset": null,
+            "rising": false,
+            "rise": 0.015815054415485405,
+            "opening_angle": 0.03014227678678175,
+            "opening_mask": 14,
+            "continuous": false,
+            "first_reset": null
+          },
+          "changed": {
+            "horizon": 300,
+            "early": false,
+            "censored": false,
+            "unknown": true,
+            "veto": [],
+            "recorded_stop": 1440,
+            "first": null,
+            "active": false,
+            "onset": null,
+            "rising": false,
+            "rise": 0.015815054415485405,
+            "opening_angle": 0.03014227678678175,
+            "opening_mask": 14,
+            "continuous": false,
+            "first_reset": null
+          },
+          "common": true,
+          "first_angle": 182,
+          "first_mask": 205,
+          "across_signs": {
+            "r7": {
+              "first_angle": 1,
+              "first_mask": 35
+            },
+            "v187": {
+              "first_angle": 1,
+              "first_mask": 35
+            }
+          }
+        },
+        "godot_jolt_2_1_7_1_r7_1": {
+          "base": "godot_jolt_2_1_7_1_r7_1",
+          "variant": "godot_jolt_2_1_7_1_v187_1",
+          "reference": {
+            "horizon": 300,
+            "early": false,
+            "censored": false,
+            "unknown": true,
+            "veto": [],
+            "recorded_stop": 1440,
+            "first": null,
+            "active": false,
+            "onset": null,
+            "rising": false,
+            "rise": 0.015815054415485405,
+            "opening_angle": 0.03014227678678175,
+            "opening_mask": 14,
+            "continuous": false,
+            "first_reset": null
+          },
+          "changed": {
+            "horizon": 300,
+            "early": false,
+            "censored": false,
+            "unknown": true,
+            "veto": [],
+            "recorded_stop": 1440,
+            "first": null,
+            "active": false,
+            "onset": null,
+            "rising": false,
+            "rise": 0.015815054415485405,
+            "opening_angle": 0.03014227678678175,
+            "opening_mask": 14,
+            "continuous": false,
+            "first_reset": null
+          },
+          "common": true,
+          "first_angle": 182,
+          "first_mask": 205,
+          "across_signs": {
+            "r7": {
+              "first_angle": 1,
+              "first_mask": 35
+            },
+            "v187": {
+              "first_angle": 1,
+              "first_mask": 35
+            }
+          }
+        },
+        "godot_jolt_4_1_7_0_r7_0": {
+          "base": "godot_jolt_4_1_7_0_r7_0",
+          "variant": "godot_jolt_4_1_7_0_v187_0",
+          "reference": {
+            "horizon": 300,
+            "early": false,
+            "censored": false,
+            "unknown": true,
+            "veto": [
+              [
+                "delivery.boundary_angle",
+                4
+              ]
+            ],
+            "recorded_stop": 876,
+            "first": null,
+            "active": false,
+            "onset": null,
+            "rising": false,
+            "rise": 0.007648873733418772,
+            "opening_angle": 0.023243580166205435,
+            "opening_mask": 14,
+            "continuous": false,
+            "first_reset": null
+          },
+          "changed": {
+            "horizon": 300,
+            "early": false,
+            "censored": false,
+            "unknown": true,
+            "veto": [],
+            "recorded_stop": 1440,
+            "first": null,
+            "active": false,
+            "onset": null,
+            "rising": false,
+            "rise": 0.007648873733418772,
+            "opening_angle": 0.023243580166205435,
+            "opening_mask": 14,
+            "continuous": false,
+            "first_reset": null
+          },
+          "common": true,
+          "first_angle": 182,
+          "first_mask": 209,
+          "across_signs": {
+            "r7": {
+              "first_angle": 1,
+              "first_mask": 59
+            },
+            "v187": {
+              "first_angle": 1,
+              "first_mask": 59
+            }
+          }
+        },
+        "godot_jolt_4_1_7_0_r7_1": {
+          "base": "godot_jolt_4_1_7_0_r7_1",
+          "variant": "godot_jolt_4_1_7_0_v187_1",
+          "reference": {
+            "horizon": 300,
+            "early": false,
+            "censored": false,
+            "unknown": true,
+            "veto": [
+              [
+                "delivery.boundary_angle",
+                4
+              ]
+            ],
+            "recorded_stop": 876,
+            "first": null,
+            "active": false,
+            "onset": null,
+            "rising": false,
+            "rise": 0.007648873733418772,
+            "opening_angle": 0.023243580166205435,
+            "opening_mask": 14,
+            "continuous": false,
+            "first_reset": null
+          },
+          "changed": {
+            "horizon": 300,
+            "early": false,
+            "censored": false,
+            "unknown": true,
+            "veto": [],
+            "recorded_stop": 1440,
+            "first": null,
+            "active": false,
+            "onset": null,
+            "rising": false,
+            "rise": 0.007648873733418772,
+            "opening_angle": 0.023243580166205435,
+            "opening_mask": 14,
+            "continuous": false,
+            "first_reset": null
+          },
+          "common": true,
+          "first_angle": 182,
+          "first_mask": 209,
+          "across_signs": {
+            "r7": {
+              "first_angle": 1,
+              "first_mask": 59
+            },
+            "v187": {
+              "first_angle": 1,
+              "first_mask": 59
+            }
+          }
+        },
+        "godot_jolt_4_1_7_1_r7_0": {
+          "base": "godot_jolt_4_1_7_1_r7_0",
+          "variant": "godot_jolt_4_1_7_1_v187_0",
+          "reference": {
+            "horizon": 300,
+            "early": false,
+            "censored": false,
+            "unknown": true,
+            "veto": [],
+            "recorded_stop": 1440,
+            "first": null,
+            "active": false,
+            "onset": null,
+            "rising": false,
+            "rise": 0.008908189194776272,
+            "opening_angle": 0.025448242795414862,
+            "opening_mask": 14,
+            "continuous": false,
+            "first_reset": null
+          },
+          "changed": {
+            "horizon": 300,
+            "early": false,
+            "censored": false,
+            "unknown": true,
+            "veto": [],
+            "recorded_stop": 1440,
+            "first": null,
+            "active": false,
+            "onset": null,
+            "rising": false,
+            "rise": 0.008908189194776272,
+            "opening_angle": 0.025448242795414862,
+            "opening_mask": 14,
+            "continuous": false,
+            "first_reset": null
+          },
+          "common": true,
+          "first_angle": 182,
+          "first_mask": 204,
+          "across_signs": {
+            "r7": {
+              "first_angle": 1,
+              "first_mask": 59
+            },
+            "v187": {
+              "first_angle": 1,
+              "first_mask": 59
+            }
+          }
+        },
+        "godot_jolt_4_1_7_1_r7_1": {
+          "base": "godot_jolt_4_1_7_1_r7_1",
+          "variant": "godot_jolt_4_1_7_1_v187_1",
+          "reference": {
+            "horizon": 300,
+            "early": false,
+            "censored": false,
+            "unknown": true,
+            "veto": [],
+            "recorded_stop": 1440,
+            "first": null,
+            "active": false,
+            "onset": null,
+            "rising": false,
+            "rise": 0.008908189194776272,
+            "opening_angle": 0.025448242795414862,
+            "opening_mask": 14,
+            "continuous": false,
+            "first_reset": null
+          },
+          "changed": {
+            "horizon": 300,
+            "early": false,
+            "censored": false,
+            "unknown": true,
+            "veto": [],
+            "recorded_stop": 1440,
+            "first": null,
+            "active": false,
+            "onset": null,
+            "rising": false,
+            "rise": 0.008908189194776272,
+            "opening_angle": 0.025448242795414862,
+            "opening_mask": 14,
+            "continuous": false,
+            "first_reset": null
+          },
+          "common": true,
+          "first_angle": 182,
+          "first_mask": 204,
+          "across_signs": {
+            "r7": {
+              "first_angle": 1,
+              "first_mask": 59
+            },
+            "v187": {
+              "first_angle": 1,
+              "first_mask": 59
+            }
+          }
+        },
+        "godot_jolt_metered_2_1_7_0_r7_0": {
+          "base": "godot_jolt_metered_2_1_7_0_r7_0",
+          "variant": "godot_jolt_metered_2_1_7_0_v187_0",
+          "reference": {
+            "horizon": 284,
+            "early": true,
+            "censored": false,
+            "unknown": false,
+            "veto": [
+              [
+                "tilt",
+                null
+              ]
+            ],
+            "recorded_stop": 284,
+            "first": 242,
+            "active": false,
+            "onset": null,
+            "rising": false,
+            "rise": -0.01851086315732603,
+            "opening_angle": 0.0994239953917472,
+            "opening_mask": 7,
+            "continuous": false,
+            "first_reset": null
+          },
+          "changed": {
+            "horizon": 277,
+            "early": true,
+            "censored": false,
+            "unknown": false,
+            "veto": [
+              [
+                "tilt",
+                null
+              ]
+            ],
+            "recorded_stop": 277,
+            "first": 238,
+            "active": false,
+            "onset": null,
+            "rising": false,
+            "rise": -0.01851086315732603,
+            "opening_angle": 0.0994239953917472,
+            "opening_mask": 7,
+            "continuous": false,
+            "first_reset": null
+          },
+          "common": true,
+          "first_angle": 182,
+          "first_mask": 201,
+          "across_signs": {
+            "r7": {
+              "first_angle": 1,
+              "first_mask": 35
+            },
+            "v187": {
+              "first_angle": 1,
+              "first_mask": 35
+            }
+          }
+        },
+        "godot_jolt_metered_2_1_7_0_r7_1": {
+          "base": "godot_jolt_metered_2_1_7_0_r7_1",
+          "variant": "godot_jolt_metered_2_1_7_0_v187_1",
+          "reference": {
+            "horizon": 284,
+            "early": true,
+            "censored": false,
+            "unknown": false,
+            "veto": [
+              [
+                "tilt",
+                null
+              ]
+            ],
+            "recorded_stop": 284,
+            "first": 242,
+            "active": false,
+            "onset": null,
+            "rising": false,
+            "rise": -0.01851086315732603,
+            "opening_angle": 0.0994239953917472,
+            "opening_mask": 7,
+            "continuous": false,
+            "first_reset": null
+          },
+          "changed": {
+            "horizon": 277,
+            "early": true,
+            "censored": false,
+            "unknown": false,
+            "veto": [
+              [
+                "tilt",
+                null
+              ]
+            ],
+            "recorded_stop": 277,
+            "first": 238,
+            "active": false,
+            "onset": null,
+            "rising": false,
+            "rise": -0.01851086315732603,
+            "opening_angle": 0.0994239953917472,
+            "opening_mask": 7,
+            "continuous": false,
+            "first_reset": null
+          },
+          "common": true,
+          "first_angle": 182,
+          "first_mask": 201,
+          "across_signs": {
+            "r7": {
+              "first_angle": 1,
+              "first_mask": 35
+            },
+            "v187": {
+              "first_angle": 1,
+              "first_mask": 35
+            }
+          }
+        },
+        "godot_jolt_metered_2_1_7_1_r7_0": {
+          "base": "godot_jolt_metered_2_1_7_1_r7_0",
+          "variant": "godot_jolt_metered_2_1_7_1_v187_0",
+          "reference": {
+            "horizon": 300,
+            "early": false,
+            "censored": false,
+            "unknown": false,
+            "veto": [],
+            "recorded_stop": 1440,
+            "first": null,
+            "active": false,
+            "onset": null,
+            "rising": false,
+            "rise": 0.015815054415485405,
+            "opening_angle": 0.03014227678678175,
+            "opening_mask": 14,
+            "continuous": false,
+            "first_reset": null
+          },
+          "changed": {
+            "horizon": 300,
+            "early": false,
+            "censored": false,
+            "unknown": false,
+            "veto": [],
+            "recorded_stop": 1440,
+            "first": null,
+            "active": false,
+            "onset": null,
+            "rising": false,
+            "rise": 0.015815054415485405,
+            "opening_angle": 0.03014227678678175,
+            "opening_mask": 14,
+            "continuous": false,
+            "first_reset": null
+          },
+          "common": true,
+          "first_angle": 182,
+          "first_mask": 205,
+          "across_signs": {
+            "r7": {
+              "first_angle": 1,
+              "first_mask": 35
+            },
+            "v187": {
+              "first_angle": 1,
+              "first_mask": 35
+            }
+          }
+        },
+        "godot_jolt_metered_2_1_7_1_r7_1": {
+          "base": "godot_jolt_metered_2_1_7_1_r7_1",
+          "variant": "godot_jolt_metered_2_1_7_1_v187_1",
+          "reference": {
+            "horizon": 300,
+            "early": false,
+            "censored": false,
+            "unknown": false,
+            "veto": [],
+            "recorded_stop": 1440,
+            "first": null,
+            "active": false,
+            "onset": null,
+            "rising": false,
+            "rise": 0.015815054415485405,
+            "opening_angle": 0.03014227678678175,
+            "opening_mask": 14,
+            "continuous": false,
+            "first_reset": null
+          },
+          "changed": {
+            "horizon": 300,
+            "early": false,
+            "censored": false,
+            "unknown": false,
+            "veto": [],
+            "recorded_stop": 1440,
+            "first": null,
+            "active": false,
+            "onset": null,
+            "rising": false,
+            "rise": 0.015815054415485405,
+            "opening_angle": 0.03014227678678175,
+            "opening_mask": 14,
+            "continuous": false,
+            "first_reset": null
+          },
+          "common": true,
+          "first_angle": 182,
+          "first_mask": 205,
+          "across_signs": {
+            "r7": {
+              "first_angle": 1,
+              "first_mask": 35
+            },
+            "v187": {
+              "first_angle": 1,
+              "first_mask": 35
+            }
+          }
+        },
+        "godot_jolt_metered_4_1_7_0_r7_0": {
+          "base": "godot_jolt_metered_4_1_7_0_r7_0",
+          "variant": "godot_jolt_metered_4_1_7_0_v187_0",
+          "reference": {
+            "horizon": 300,
+            "early": false,
+            "censored": false,
+            "unknown": false,
+            "veto": [
+              [
+                "delivery.boundary_angle",
+                4
+              ]
+            ],
+            "recorded_stop": 876,
+            "first": null,
+            "active": false,
+            "onset": null,
+            "rising": false,
+            "rise": 0.007648873733418772,
+            "opening_angle": 0.023243580166205435,
+            "opening_mask": 14,
+            "continuous": false,
+            "first_reset": null
+          },
+          "changed": {
+            "horizon": 300,
+            "early": false,
+            "censored": false,
+            "unknown": false,
+            "veto": [],
+            "recorded_stop": 1440,
+            "first": null,
+            "active": false,
+            "onset": null,
+            "rising": false,
+            "rise": 0.007648873733418772,
+            "opening_angle": 0.023243580166205435,
+            "opening_mask": 14,
+            "continuous": false,
+            "first_reset": null
+          },
+          "common": true,
+          "first_angle": 182,
+          "first_mask": 209,
+          "across_signs": {
+            "r7": {
+              "first_angle": 1,
+              "first_mask": 59
+            },
+            "v187": {
+              "first_angle": 1,
+              "first_mask": 59
+            }
+          }
+        },
+        "godot_jolt_metered_4_1_7_0_r7_1": {
+          "base": "godot_jolt_metered_4_1_7_0_r7_1",
+          "variant": "godot_jolt_metered_4_1_7_0_v187_1",
+          "reference": {
+            "horizon": 300,
+            "early": false,
+            "censored": false,
+            "unknown": false,
+            "veto": [
+              [
+                "delivery.boundary_angle",
+                4
+              ]
+            ],
+            "recorded_stop": 876,
+            "first": null,
+            "active": false,
+            "onset": null,
+            "rising": false,
+            "rise": 0.007648873733418772,
+            "opening_angle": 0.023243580166205435,
+            "opening_mask": 14,
+            "continuous": false,
+            "first_reset": null
+          },
+          "changed": {
+            "horizon": 300,
+            "early": false,
+            "censored": false,
+            "unknown": false,
+            "veto": [],
+            "recorded_stop": 1440,
+            "first": null,
+            "active": false,
+            "onset": null,
+            "rising": false,
+            "rise": 0.007648873733418772,
+            "opening_angle": 0.023243580166205435,
+            "opening_mask": 14,
+            "continuous": false,
+            "first_reset": null
+          },
+          "common": true,
+          "first_angle": 182,
+          "first_mask": 209,
+          "across_signs": {
+            "r7": {
+              "first_angle": 1,
+              "first_mask": 59
+            },
+            "v187": {
+              "first_angle": 1,
+              "first_mask": 59
+            }
+          }
+        },
+        "godot_jolt_metered_4_1_7_1_r7_0": {
+          "base": "godot_jolt_metered_4_1_7_1_r7_0",
+          "variant": "godot_jolt_metered_4_1_7_1_v187_0",
+          "reference": {
+            "horizon": 300,
+            "early": false,
+            "censored": false,
+            "unknown": false,
+            "veto": [],
+            "recorded_stop": 1440,
+            "first": null,
+            "active": false,
+            "onset": null,
+            "rising": false,
+            "rise": 0.008908189194776272,
+            "opening_angle": 0.025448242795414862,
+            "opening_mask": 14,
+            "continuous": false,
+            "first_reset": null
+          },
+          "changed": {
+            "horizon": 300,
+            "early": false,
+            "censored": false,
+            "unknown": false,
+            "veto": [],
+            "recorded_stop": 1440,
+            "first": null,
+            "active": false,
+            "onset": null,
+            "rising": false,
+            "rise": 0.008908189194776272,
+            "opening_angle": 0.025448242795414862,
+            "opening_mask": 14,
+            "continuous": false,
+            "first_reset": null
+          },
+          "common": true,
+          "first_angle": 182,
+          "first_mask": 204,
+          "across_signs": {
+            "r7": {
+              "first_angle": 1,
+              "first_mask": 59
+            },
+            "v187": {
+              "first_angle": 1,
+              "first_mask": 59
+            }
+          }
+        },
+        "godot_jolt_metered_4_1_7_1_r7_1": {
+          "base": "godot_jolt_metered_4_1_7_1_r7_1",
+          "variant": "godot_jolt_metered_4_1_7_1_v187_1",
+          "reference": {
+            "horizon": 300,
+            "early": false,
+            "censored": false,
+            "unknown": false,
+            "veto": [],
+            "recorded_stop": 1440,
+            "first": null,
+            "active": false,
+            "onset": null,
+            "rising": false,
+            "rise": 0.008908189194776272,
+            "opening_angle": 0.025448242795414862,
+            "opening_mask": 14,
+            "continuous": false,
+            "first_reset": null
+          },
+          "changed": {
+            "horizon": 300,
+            "early": false,
+            "censored": false,
+            "unknown": false,
+            "veto": [],
+            "recorded_stop": 1440,
+            "first": null,
+            "active": false,
+            "onset": null,
+            "rising": false,
+            "rise": 0.008908189194776272,
+            "opening_angle": 0.025448242795414862,
+            "opening_mask": 14,
+            "continuous": false,
+            "first_reset": null
+          },
+          "common": true,
+          "first_angle": 182,
+          "first_mask": 204,
+          "across_signs": {
+            "r7": {
+              "first_angle": 1,
+              "first_mask": 59
+            },
+            "v187": {
+              "first_angle": 1,
+              "first_mask": 59
+            }
+          }
+        }
+      },
+      "images": {
+        "godot_jolt": {
+          "pairs": 8,
+          "rising": 0,
+          "unknown": 16,
+          "early": 4,
+          "censored": 0,
+          "priorities": [
+            "after_split",
+            "after_split"
+          ]
+        },
+        "godot_jolt_metered": {
+          "pairs": 8,
+          "rising": 0,
+          "unknown": 0,
+          "early": 4,
+          "censored": 0,
+          "priorities": [
+            "after_split",
+            "after_split"
+          ]
+        }
+      },
+      "pairs": 16,
+      "histories": 32,
+      "frames": 9632,
+      "branch": "after_split",
+      "opening_lead": false,
+      "adoption": false
+    },
+    "agreement": true
+  },
+  "auxiliary": []
+}

@@ -449,7 +449,10 @@ def check_consumption(snapshot, expected):
 def conversation(folder, packet, core, child, limit, monitor=None):
     # Never advance from a partial message. The producer owns one file name at
     # each tick. Publish by exclusive create and a same-directory Windows rename.
-    if packet.get("schema_version") == "locolemotion_lean_return_input_v1":
+    if packet.get("schema_version") == "locolemotion_timed_return_input_v1":
+        from creature_lean_return_session import TimedSession
+        policy = TimedSession(core, packet)
+    elif packet.get("schema_version") == "locolemotion_lean_return_input_v1":
         from creature_lean_return_session import ReturnSession
         policy = ReturnSession(core, packet)
     elif packet.get("schema_version") == "locolemotion_stride_transfer_input_v1":

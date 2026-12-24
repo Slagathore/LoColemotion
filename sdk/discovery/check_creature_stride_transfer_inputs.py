@@ -153,7 +153,7 @@ def design(plan):
     return base
 
 
-def launch_evidence(plan, folder, *, lean=False):
+def launch_evidence(plan, folder, *, lean=False, timed=False):
     import os
     import sys
     import json
@@ -179,5 +179,7 @@ def launch_evidence(plan, folder, *, lean=False):
         else:
             assert "LOCO_STRIDE_FIXTURE_CORE" not in env
         paths.append(role)
-    assert lean == (plan.get("schema_version") == "locolemotion_lean_return_design_v1")
-    assert paths == [0]*3 + [1]*44 + [2]*(9 if lean else 8)
+    assert type(timed) is type(lean) is bool and (not timed or lean)
+    assert timed == (plan.get("schema_version") == "locolemotion_timed_return_design_v1")
+    assert (lean and not timed) == (plan.get("schema_version") == "locolemotion_lean_return_design_v1")
+    assert paths == [0]*3 + [1]*44 + [2]*(10 if timed else 9 if lean else 8)

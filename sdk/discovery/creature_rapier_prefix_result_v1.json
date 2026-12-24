@@ -1,0 +1,704 @@
+{
+  "schema_version": "locolemotion_creature_rapier_prefix_result_v1",
+  "source_commit": "6deb7c9eeff92402235637d4eaef4aa2f8d44a2c",
+  "date": "2026-12-24",
+  "component": {
+    "path": "sdk/discovery/creature_comparison_component_v30.json",
+    "sha256": "b099e6325878a713ee2b128e5443c4fd35f17e610e567ed8674b203d84574130"
+  },
+  "retained_in": "SporeSpore_Evidence",
+  "all_attempts_retained": true,
+  "confirmed_gain": false,
+  "physical_acceptance_authority": false,
+  "training_data_authority": false,
+  "automatic_adoption": false,
+  "release_authority": false,
+  "model_trained": false,
+  "equivalence_authority": false,
+  "qualification_authority": false,
+  "challenge_execution_authority": false,
+  "step": "refine",
+  "question": "Do any of openings 4 through 7 already apply exactly the opening-2 motor words after the preparation boundary through both first crossing commands? If a suffix differs, can each alternative prefix be paired with the original exact suffix without sampling past a crossing?",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "rapier",
+    "authority_mode": "archive_only",
+    "question_class": "development"
+  },
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "design": {
+    "ledger_scope": {
+      "subsystem": "discovery",
+      "engine_scope": "rapier",
+      "authority_mode": "archive_only",
+      "question_class": "development"
+    },
+    "source_scope": "readback",
+    "seed": 1062259,
+    "frequency": 120,
+    "steps": 1440,
+    "arms": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "bodies": [
+      2,
+      4
+    ],
+    "signs": [
+      0,
+      1
+    ],
+    "trial": {
+      "path": "sdk/discovery/creature_rapier_warning_v1.json",
+      "sha256": "63ea77e50f069540895f7a4a1f80ead4118f99270f3775329878a6c3fa5c58ed",
+      "byte_length": 493763
+    },
+    "historical": "6685e8d2581c7d2fba08d1ec7bf95ea48c92fe75",
+    "saturated": [
+      "rapier_parry_4_1_2_0",
+      "rapier_parry_4_1_2_1"
+    ],
+    "pinned": {
+      "mask": "sdk/discovery/creature_rapier_mask_result_v1.json",
+      "warning": "sdk/discovery/creature_rapier_warning_result_v1.json",
+      "brake": "sdk/discovery/creature_rapier_braking_result_v1.json"
+    },
+    "step": "refine",
+    "question": "Do any of openings 4 through 7 already apply exactly the opening-2 motor words after the preparation boundary through both first crossing commands? If a suffix differs, can each alternative prefix be paired with the original exact suffix without sampling past a crossing?",
+    "why": "Four full alternate openings put joint 4 farther inside its range at the start of uninterrupted inward drive without increasing outward rate and had no first joint event. Before introducing any open-loop replay, test whether the archived commands already isolate preparation. Fix opening 7 as the primary because it is the existing walking reference, independent of the measured margins.",
+    "comparison": "Keep opening 2 as the original control. On body 4 use opening 7 first, then report 4, 5 and 6 separately in index order. At each signed cut compare all eight binary32 words on every command from the cut through the final command that produces the first joint-4 crossing. Include that command and no later observation or command. Compare signed-zero-normalized equality separately. Rebuild identical-control, alternate-control and prefix-only word sequences. Require exact reuse of the original suffix and hash the concatenation in little-endian motor order.",
+    "split": "Use only the earlier exposed Rapier warning comparison. The first two phases are prefix and suffix of the same assigned start. Preserve the earlier 38047 commands at risk on all 32 histories, seven first events and 25 non-events without expanding their windows. No new response after a crossing. The other three alternate openings are descriptive controls, never replacements for 7.",
+    "unit": "One opening paired across both signs. The earlier 32 appointed histories supply the fixed context. Eight signed alternatives, two controls. Use command indices 0 through 148 on sign 0 and 0 through 220 on sign 1. For sign 0 use the first 142 commands for preparation and seven for the suffix. For sign 1 use 149 then 72. No causal attribution or independent sampling claim.",
+    "evaluator": "Reconstruct earlier records once via the original serialized commands and once via actual motor bytes and acknowledged requests. Verify the entire accepted preparation ledger, event clocks and limits. Compute exact prefix, suffix, mixed and full word digests independently. Count changes per motor and their first and last ticks, both bitwise and after signed zero normalization. Record the largest step at the join. Require byte agreement and exact slot, sign and schedule coverage.",
+    "controls": "Retain all earlier preparation controls and two independently implemented joins. Test a pure prefix difference, single word late change, signed zero, all changed, maximum speed and negative sign. Reject nonfinite or excessive targets, bad word shape or type, wrong index, changed initial observation, missing suffix, off-by-one cuts, reordered boundaries, shortened traces and duplicate identities.",
+    "rule": "A naturally matched suffix requires every binary32 word equal across both suffixes on both signs and an earlier applied difference on each sign. Keep signed zero differences visible. An exact mixed tape needs only a valid prepared prefix, complete original suffix, in-range words and agreement on all bytes. If opening 7 is naturally matched, test it in fresh paired runs. Otherwise take only the exact prefix and suffix into a narrowly labeled replay feasibility comparison with an unchanged control. If reconstruction fails, stop before physics.",
+    "cost": "Two offline reads of the previous 32 at-risk streams, at most four file readers, eight short joins and two exact controls per evaluator. At most 900 seconds per stage. No new simulator, controller optimization or native replay.",
+    "stop": "Stop after the first failed provenance, sign, clock, denominator, target, binary32 word, role, fixture or reconstruction check. Preserve the failed read and withhold dependent claims. Do not shorten the panel on a measured miss.",
+    "limits": "Only a word-level check on the registered histories. Replaying a different suffix here would lack a corresponding body trajectory. No evidence for preventing a crossing, preserving balance, live eligibility or engine portability.",
+    "parents": [
+      [
+        "sdk2-rapier-warning-route-v1",
+        "36a3765fcc7bb0289085baa873bc4218e2674eed4dc17f92544f0406d574550a"
+      ],
+      [
+        "sdk2-rapier-warning-route-v1-verification-3a57d3b897204f09a0a24a2cf3a7fb69",
+        "0587559a4863ee1200c53b88273bcd31ec6c26a1209997a352cf29505b9278ce"
+      ],
+      [
+        "sdk2-rapier-warning-v1",
+        "fe8ada71df01591db087fca937850ef03468f138856494aba5124787decd930f"
+      ],
+      [
+        "sdk2-rapier-warning-v1-verification-db56f380bf1d4b588ca885cda1d1bb7e",
+        "be82e30a8eaac446189c3cf38a4e6e6b3b951f816913820022b49317badff6ba"
+      ],
+      [
+        "sdk2-creature-rapier-mask-v1-declaration-verification-486edb2b0e484786b2ce811cf1bc63b4",
+        "223eb98829f65a12891439034de7b563210de694d36b805ab7a2626ce386c234"
+      ],
+      [
+        "sdk2-creature-rapier-mask-controls-v1-verification-8f686c1311de4b00874b40b87262385d",
+        "a07e80269e6c7c2ba7cba550f6f2737a0cdbbd5432c0330375d76326cf2f906b"
+      ],
+      [
+        "sdk2-creature-rapier-mask-read-v1-verification-ecc18d8d02cd424a889eeeea3e56f362",
+        "a3cdf64ee1d4864c00f7a25a951e3d0fd33174f05734f43d9ed427ce70044024"
+      ],
+      [
+        "sdk2-creature-rapier-mask-verify-v1-verification-a58fe6a7b4e247dd928167fecda17cdc",
+        "943bc04fac3a1c4bac4cb44c35166ebe42ef8b9189919b5329a5170d262d92d3"
+      ],
+      [
+        "sdk2-creature-rapier-braking-v1-declaration-verification-cbfde830897a4310b9896777eb94ac0a",
+        "b85b2ed9792694fb16718f116aea36301b58b8862df9fe07981b1df006fcbccc"
+      ],
+      [
+        "sdk2-creature-rapier-braking-controls-v1-verification-a0e37f46aa83405f85f89d3a934f0d25",
+        "a211e87ff8a3a10f0c3378d58c72f947473c14f430a3abbdc7e17f80489672ea"
+      ],
+      [
+        "sdk2-creature-rapier-braking-read-v1-verification-2e7a8141dfba4018b80d106d9c6024f9",
+        "df99f8bf6894809e3ef4431bce1e29992ca50cf2afa29c6bb1d4c75128d65a11"
+      ],
+      [
+        "sdk2-creature-rapier-braking-verify-v1-verification-07940bcfc2de42918c180fe8e78001dd",
+        "1cb4572dbd52314b8967b5e4d870780a31ed5200ee55f77192318512aaf6b0f3"
+      ],
+      [
+        "sdk2-creature-rapier-approach-v1-declaration-verification-b32b3e2fd13648c2a7c6f43c0af41417",
+        "460204b22ad861e488f53b46953b2836119d75beb671a6be2aafd318936dd1dd"
+      ],
+      [
+        "sdk2-creature-rapier-approach-controls-v1-verification-66e9d4cbbf3a42c9afb802b2e896b503",
+        "b2cb458e74aa3baec6772c922ebd28a8a4e15fc52f5cb071fb3cd747ca972166"
+      ],
+      [
+        "sdk2-creature-rapier-approach-read-v1-verification-8462630d6c494aa583298ba24040360c",
+        "3e46e3c9ad76a18cec2bc00a2e7741453cf97ba566a233c230d9da1a2cc539a0"
+      ],
+      [
+        "sdk2-creature-rapier-approach-verify-v1-verification-a367746f8d6a44229a849e7a6f29d72c",
+        "2fd966feab45d38068d518f490bbe7ce494b72d22829bd94398286c21b2bff1f"
+      ],
+      [
+        "sdk2-creature-rapier-preparation-v1-declaration-verification-fb5b765019bd4d4bb0c8bd189207d94c",
+        "86657474eb81d9deb155205b549e9cd217da571456b4f4e1e2e85b8dbcbafb4d"
+      ],
+      [
+        "sdk2-creature-rapier-preparation-controls-v1-verification-2d786a725f0045fb8f2d911635e8bd0c",
+        "105acfc3ffe5fbde57291acaa3e74b99684758986d3973c6823c3eb3a8132bb1"
+      ],
+      [
+        "sdk2-creature-rapier-preparation-read-v1-verification-b84b9e5a8d15400f81f6ace858ebb8e2",
+        "6a24dc64fe576eeb02a76b7a57654512c9da00931f3aee9ba0421d8e593830ee"
+      ],
+      [
+        "sdk2-creature-rapier-preparation-verify-v1-verification-9aa9fabc9af6415f8ed6b4472b4e88a9",
+        "a58309a8320328786603754245c5417cf1ea7792a7771d5695829edbeebcf12b"
+      ]
+    ],
+    "predecessor": "973517a8c5ab6553bdbdc59497d8ce50df251c72",
+    "preparation_source": "3395f7ceedc3ababd58e0b8037db686d20a0ae6c",
+    "schema_version": "locolemotion_creature_rapier_prefix_v1",
+    "component": "b099e6325878a713ee2b128e5443c4fd35f17e610e567ed8674b203d84574130",
+    "source": "6deb7c9eeff92402235637d4eaef4aa2f8d44a2c",
+    "world_build_count": 0,
+    "solver_steps": 0,
+    "physical_acceptance_authority": false,
+    "training_data_authority": false,
+    "model_trained": false,
+    "challenge_execution_authority": false,
+    "automatic_adoption": false,
+    "release_authority": false,
+    "equivalence_authority": false,
+    "programs": {
+      "controls": "397e72363b4033a962f94ac5b396001a9d0bbeb91451fdbf106d9933437de1df",
+      "read": "8eb3d05519299cf4e09037dcce4e5fe0df8c3bb03148a43e558d9538d341300b",
+      "verify": "d7e692896b14cd9258cc56592bea428d97c9bb1be202c0c48ce6a36aac64a0f4"
+    },
+    "modules_bytes": [
+      {
+        "path": "sdk/discovery/creature_rapier_warning.py",
+        "sha256": "fcc4d62481bcffd80d9db2d2f80d40e0cea515948fbe988187af6d2cc56af32e",
+        "byte_length": 6460
+      },
+      {
+        "path": "sdk/discovery/check_creature_rapier_alarms.py",
+        "sha256": "69ba93fcf0c747f0b4c9d284ce6a1620bb0a3c12cb11b99f8ce0d2430f481c23",
+        "byte_length": 12985
+      }
+    ],
+    "sources": [
+      {
+        "path": "sdk/discovery/creature_comparison_component_v27.json",
+        "sha256": "9b79237b3eeb5a5e5c69a936e5b251b6ebf8c47add737466c33aa37c94e307a1",
+        "byte_length": 539208
+      },
+      {
+        "path": "sdk/discovery/creature_rapier_warning_v1.json",
+        "sha256": "63ea77e50f069540895f7a4a1f80ead4118f99270f3775329878a6c3fa5c58ed",
+        "byte_length": 493763
+      },
+      {
+        "path": "sdk/discovery/creature_rapier_warning_design_v1.json",
+        "sha256": "9786ad7e89ef6c4540b08d43f5cb879a45fc36854ee817251be2f83576c5493c",
+        "byte_length": 10012
+      },
+      {
+        "path": "sdk/discovery/creature_rapier_mask_result_v1.json",
+        "sha256": "3709d4b4f88a71a7b69993a917abd05b68dce34c162703b5e29bed082d1bbc73",
+        "byte_length": 25460
+      },
+      {
+        "path": "sdk/discovery/creature_rapier_warning_result_v1.json",
+        "sha256": "07db46e7e9ea541d8e392f767b732e6ac0248533e28d25c794711df80c45ca5f",
+        "byte_length": 35109
+      },
+      {
+        "path": "sdk/discovery/creature_rapier_braking_result_v1.json",
+        "sha256": "276355a2cf164e76823722d308c426c0b31115cfaf42160f4747cdc3e4963a81",
+        "byte_length": 14247
+      },
+      {
+        "path": "sdk/discovery/creature_rapier_approach_result_v1.json",
+        "sha256": "ec55fee8cd4377924f4904cf5abb802ea42b7a4f57db330996abdf85543d2506",
+        "byte_length": 23058
+      },
+      {
+        "path": "sdk/discovery/creature_rapier_preparation_result_v1.json",
+        "sha256": "c7059b1b75efd24dfe333ed986fe6f4a5210701c2a61c763dcf2489c957b32af",
+        "byte_length": 30613
+      }
+    ]
+  },
+  "status": "no_naturally_matched_suffix",
+  "interpretation": "None of openings 4 through 7 preserved the opening 2 targets on both signs after the preparation boundary. In all eight contrasts the first difference occurred immediately at decision 142 or 149. Across 79 distinct suffix commands, 2518 of 2528 compared words differed. Both readers agreed on all eight exact prefix joins, the unchanged controls, seven first crossings and 25 histories free of a crossing. These are reconstructed target sequences only.",
+  "next_gate": "Before a fresh start, test the exact opening 7 prefix and opening 2 suffix against unchanged opening 2 through the earlier recorded crossing command. Verify application, limits and first-divergence reporting without interpreting the assembled sequence as observed motion.",
+  "earlier_declarations": [],
+  "independent_reader": 3,
+  "retained": [
+    {
+      "archive_relative_path": "sdk2-creature-rapier-prefix-v1-declaration-verification-c0d5016f03894aeeb506c99d7d484f9c",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "fbb268fcf4d6032e44ef910d0d776249fd031a31f6becb294344c5625a34e636",
+        "byte_length": 4062
+      },
+      "input_count": 20,
+      "retained_files": 4,
+      "retained_bytes": 29415,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 0.4760316999745555,
+      "source_commit": "6deb7c9eeff92402235637d4eaef4aa2f8d44a2c",
+      "invocation": {
+        "byte_length": 14755,
+        "path": "invocation.json",
+        "sha256": "e4ce692b7ead08122079e867ad3824c7cdfd4364211f74dee78492cbd62b2a64"
+      },
+      "stdout": {
+        "byte_length": 10598,
+        "path": "stdout.log",
+        "sha256": "a6ef8c8d54c479de703a82d1934cb27cf1b893bed2407b75814e3c03910cfc18"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "archive_relative_path": "sdk2-creature-rapier-prefix-controls-v1-verification-589438e492814372ad438468fd0fd4c8",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "2f7aebd79db2e61dc002f4d20d4bf38f5602cfeb7434de135a8c7167258735f4",
+        "byte_length": 4224
+      },
+      "input_count": 21,
+      "retained_files": 4,
+      "retained_bytes": 51445,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 0.9643660999718122,
+      "source_commit": "6deb7c9eeff92402235637d4eaef4aa2f8d44a2c",
+      "invocation": {
+        "byte_length": 46790,
+        "path": "invocation.json",
+        "sha256": "131204b9c5aecf990cc5363ce3926bb691c7d6b3024b86fe74c4e7fd32fc38c0"
+      },
+      "stdout": {
+        "byte_length": 431,
+        "path": "stdout.log",
+        "sha256": "7c6e946aecb81681c7f87d9faf0cd0b3db35c825b043656e3489bcca1dad8262"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "archive_relative_path": "sdk2-creature-rapier-prefix-read-v1-verification-307d48c0f2874fe89048c51a0bbafd50",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "a981cefeb73d5b39c77d84f5c65e7b0fcb8d194dec971e586d09ddf967d35576",
+        "byte_length": 4387
+      },
+      "input_count": 22,
+      "retained_files": 4,
+      "retained_bytes": 589048,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 46.71074119996047,
+      "source_commit": "6deb7c9eeff92402235637d4eaef4aa2f8d44a2c",
+      "invocation": {
+        "byte_length": 30427,
+        "path": "invocation.json",
+        "sha256": "1029d2f833521cf70ef8763040c70afbc4bfb4137951bc70feeb88846492c52c"
+      },
+      "stdout": {
+        "byte_length": 554234,
+        "path": "stdout.log",
+        "sha256": "da0b442317f6667e59aebd21b6c1c42933012f0a2b623f0d080e2d14a16dd938"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "archive_relative_path": "sdk2-creature-rapier-prefix-verify-v1-verification-e2213bee3d80450792faec01bf1f495f",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "c3f5f9a8db72a15ebd9d0b54548e8e5734fd7d30322e0c961914a1def292a0b1",
+        "byte_length": 4542
+      },
+      "input_count": 23,
+      "retained_files": 4,
+      "retained_bytes": 45341,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 151.5232776000048,
+      "source_commit": "6deb7c9eeff92402235637d4eaef4aa2f8d44a2c",
+      "invocation": {
+        "byte_length": 33334,
+        "path": "invocation.json",
+        "sha256": "acab5ce3dd5a31d444188653bf0abbe7df22c29935100722e30779e6a0afaf79"
+      },
+      "stdout": {
+        "byte_length": 7465,
+        "path": "stdout.log",
+        "sha256": "4e351373092b0528f7f159bf914f729c9424446d513ea819a0aff47809a79e2d"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "summary": {
+    "controls": {
+      "source_commit": "6deb7c9eeff92402235637d4eaef4aa2f8d44a2c",
+      "world_build_count": 0,
+      "solver_steps": 0,
+      "training_data_authority": false,
+      "physical_acceptance_authority": false,
+      "release_authority": false,
+      "proposal": [
+        "sdk2-creature-rapier-prefix-v1-declaration-verification-c0d5016f03894aeeb506c99d7d484f9c",
+        "fbb268fcf4d6032e44ef910d0d776249fd031a31f6becb294344c5625a34e636"
+      ],
+      "valid": true,
+      "positive": 166,
+      "negative": 196
+    },
+    "result": {
+      "records": {
+        "rapier_parry_4_1_6_1": {
+          "cut": 149,
+          "end": 221,
+          "before": 1188,
+          "changed": 576,
+          "numeric": 576,
+          "first": 149,
+          "last": 220,
+          "joint4": 149,
+          "by_joint": [
+            72,
+            72,
+            72,
+            72,
+            72,
+            72,
+            72,
+            72
+          ],
+          "reference": "2b18510e021a1416f1d2b36c3c0f981a07f9b37332a75b10071a0a5db2c77e95",
+          "natural": "7f9eecc6a20722514cbd8bea7317cc670cc9b15854652a35bfc0397338f2c8a2",
+          "mixed": "92d89eb0e559927cf8d1eba67e0311bd38385c9b96b572cc5dc62f76d97a400f",
+          "prefix": "77f88c5527917ad44762b99414176061612bb3471b2d03b0e90448977ca718f3",
+          "tail": "29dbea62d76aec70bd56ec572581e3fb0ecf8d123a622ac4c293e1732da40576",
+          "join": [
+            0.20195019245147705,
+            0.11276370286941528,
+            3.2110305428504944
+          ]
+        },
+        "rapier_parry_4_1_6_0": {
+          "cut": 142,
+          "end": 149,
+          "before": 1132,
+          "changed": 56,
+          "numeric": 56,
+          "first": 142,
+          "last": 148,
+          "joint4": 142,
+          "by_joint": [
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7
+          ],
+          "reference": "88b33b91345e4a07a7ae87e7163b8edb5eb4be589fcf2017a051bb8048dc050f",
+          "natural": "ff8dc6072e06482721f2acbc39437b8a0cd9b657c7b22393b567badd73e1aa93",
+          "mixed": "dbc3b35a5159f4a1b2549979bccdb0294eac5593b40a3b3519926d8ab902ab3c",
+          "prefix": "bab60bc57049c800c4ba0959a7a136a7c78510b275325a9a2a88c5cb7cbf8f97",
+          "tail": "30ddbe75f44199b1780f3a66da8c9e3aec76dac0aa313e3a7a2d0db33dec54c7",
+          "join": [
+            0.19745175540447235,
+            0.10519799217581749,
+            3.2091284692287445
+          ]
+        },
+        "rapier_parry_4_1_5_1": {
+          "cut": 149,
+          "end": 221,
+          "before": 1188,
+          "changed": 571,
+          "numeric": 571,
+          "first": 149,
+          "last": 220,
+          "joint4": 149,
+          "by_joint": [
+            72,
+            72,
+            72,
+            72,
+            72,
+            72,
+            72,
+            67
+          ],
+          "reference": "2b18510e021a1416f1d2b36c3c0f981a07f9b37332a75b10071a0a5db2c77e95",
+          "natural": "783e1c4bf2d1b2fdc106582f8f43469867cb11ffc0640715f426813dff1dc9b2",
+          "mixed": "17252fb2d35a95b206a6fa3ed1ae2dd94f4e6a91b98d8b3f75356149cb6812ea",
+          "prefix": "b8424c0075d08da3dcaf17370fa1517a885ba951dc20841fb432033db899c5ab",
+          "tail": "29dbea62d76aec70bd56ec572581e3fb0ecf8d123a622ac4c293e1732da40576",
+          "join": [
+            0.20195019245147705,
+            0.20486140251159668,
+            3.809471011161804
+          ]
+        },
+        "rapier_parry_4_1_5_0": {
+          "cut": 142,
+          "end": 149,
+          "before": 1132,
+          "changed": 56,
+          "numeric": 56,
+          "first": 142,
+          "last": 148,
+          "joint4": 142,
+          "by_joint": [
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7
+          ],
+          "reference": "88b33b91345e4a07a7ae87e7163b8edb5eb4be589fcf2017a051bb8048dc050f",
+          "natural": "2451d207fbacfc25fcd59ea515af0f5ceab9196a6c8f7f89802d132f05e63651",
+          "mixed": "aebd7f6ac4b10b944af4a7fdb9fbec9be10972cc42b60b3c035df840d3d2baaa",
+          "prefix": "26e0b21773be10780ada17be10e14ed872216cbce1486840036525466958f763",
+          "tail": "30ddbe75f44199b1780f3a66da8c9e3aec76dac0aa313e3a7a2d0db33dec54c7",
+          "join": [
+            0.19745175540447235,
+            0.20909500122070312,
+            3.9052547812461853
+          ]
+        },
+        "rapier_parry_4_1_4_1": {
+          "cut": 149,
+          "end": 221,
+          "before": 1188,
+          "changed": 576,
+          "numeric": 576,
+          "first": 149,
+          "last": 220,
+          "joint4": 149,
+          "by_joint": [
+            72,
+            72,
+            72,
+            72,
+            72,
+            72,
+            72,
+            72
+          ],
+          "reference": "2b18510e021a1416f1d2b36c3c0f981a07f9b37332a75b10071a0a5db2c77e95",
+          "natural": "1c675f9250c8cab23c2c45fd94eb13098ec562a5a9b9b9b973002c3b333b6799",
+          "mixed": "b6150e39f5d3649388b15f604c3538e7c065f899a25cb12536481b596dfbb840",
+          "prefix": "6ec43a5869b7282346e5ea0a36aee30c08ee6f8615cadcd36dffc697e5a5f2ae",
+          "tail": "29dbea62d76aec70bd56ec572581e3fb0ecf8d123a622ac4c293e1732da40576",
+          "join": [
+            0.20195019245147705,
+            0.4028067886829376,
+            3.213746190071106
+          ]
+        },
+        "rapier_parry_4_1_4_0": {
+          "cut": 142,
+          "end": 149,
+          "before": 1132,
+          "changed": 56,
+          "numeric": 56,
+          "first": 142,
+          "last": 148,
+          "joint4": 142,
+          "by_joint": [
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7
+          ],
+          "reference": "88b33b91345e4a07a7ae87e7163b8edb5eb4be589fcf2017a051bb8048dc050f",
+          "natural": "4162e18e0e2759efe76667daaa9684560d1d9d5b8b0dc92bb0640a60091628d5",
+          "mixed": "14231ae3a32e36e3467a10ad676e98485a218a55a53803c9b2faebb8a56078f0",
+          "prefix": "f12a337f3ecd1e44d2533f49e6e255b649c5715c10aaee0f10d3c3f9c516ffe3",
+          "tail": "30ddbe75f44199b1780f3a66da8c9e3aec76dac0aa313e3a7a2d0db33dec54c7",
+          "join": [
+            0.19745175540447235,
+            0.1151354257017374,
+            3.2213498055934906
+          ]
+        },
+        "rapier_parry_4_1_7_1": {
+          "cut": 149,
+          "end": 221,
+          "before": 1188,
+          "changed": 571,
+          "numeric": 571,
+          "first": 149,
+          "last": 220,
+          "joint4": 149,
+          "by_joint": [
+            72,
+            72,
+            72,
+            72,
+            72,
+            72,
+            72,
+            67
+          ],
+          "reference": "2b18510e021a1416f1d2b36c3c0f981a07f9b37332a75b10071a0a5db2c77e95",
+          "natural": "ce6df92b33f89cbccb9a3031e6cb014a1fce7cbca6ca5fb85712a2467b65c046",
+          "mixed": "b763a5b164ffaf68d395eb2a49792dd0d46ef113637166136a745cc59f6d2e14",
+          "prefix": "6eecd5118a6214ebf87cb878c9c1f529e8eb8db9d2c5f4dd3dbf2626430a798b",
+          "tail": "29dbea62d76aec70bd56ec572581e3fb0ecf8d123a622ac4c293e1732da40576",
+          "join": [
+            0.20195019245147705,
+            0.1994466781616211,
+            3.4694207087159157
+          ]
+        },
+        "rapier_parry_4_1_7_0": {
+          "cut": 142,
+          "end": 149,
+          "before": 1132,
+          "changed": 56,
+          "numeric": 56,
+          "first": 142,
+          "last": 148,
+          "joint4": 142,
+          "by_joint": [
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7
+          ],
+          "reference": "88b33b91345e4a07a7ae87e7163b8edb5eb4be589fcf2017a051bb8048dc050f",
+          "natural": "dd8d2fd95bae6a142f2a110b362e71349d19b7fee2d2e0711c34e78ce9d709e8",
+          "mixed": "2993e89167c58a1414e4bdc1c045311bcb095cf178a91e3214217e590c473a3d",
+          "prefix": "0814bea9bef5b84c4e59795225a3eff80e99d107805b1ced6e2a9d2c45b965c0",
+          "tail": "30ddbe75f44199b1780f3a66da8c9e3aec76dac0aa313e3a7a2d0db33dec54c7",
+          "join": [
+            0.19745175540447235,
+            0.19301223754882812,
+            3.5134890964254737
+          ]
+        },
+        "rapier_parry_4_1_2_1": {
+          "cut": 149,
+          "end": 221,
+          "before": 0,
+          "changed": 0,
+          "numeric": 0,
+          "first": null,
+          "last": null,
+          "joint4": null,
+          "by_joint": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "reference": "2b18510e021a1416f1d2b36c3c0f981a07f9b37332a75b10071a0a5db2c77e95",
+          "natural": "2b18510e021a1416f1d2b36c3c0f981a07f9b37332a75b10071a0a5db2c77e95",
+          "mixed": "2b18510e021a1416f1d2b36c3c0f981a07f9b37332a75b10071a0a5db2c77e95",
+          "prefix": "c242c5686a4018894d502d0ce104b4ab0a5751f62185a3bd553d9ed298156130",
+          "tail": "29dbea62d76aec70bd56ec572581e3fb0ecf8d123a622ac4c293e1732da40576",
+          "join": [
+            0.20195019245147705,
+            0.20195019245147705,
+            0.20195019245147705
+          ]
+        },
+        "rapier_parry_4_1_2_0": {
+          "cut": 142,
+          "end": 149,
+          "before": 0,
+          "changed": 0,
+          "numeric": 0,
+          "first": null,
+          "last": null,
+          "joint4": null,
+          "by_joint": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "reference": "88b33b91345e4a07a7ae87e7163b8edb5eb4be589fcf2017a051bb8048dc050f",
+          "natural": "88b33b91345e4a07a7ae87e7163b8edb5eb4be589fcf2017a051bb8048dc050f",
+          "mixed": "88b33b91345e4a07a7ae87e7163b8edb5eb4be589fcf2017a051bb8048dc050f",
+          "prefix": "89402fda72a354d7e831895a98c99dec74181ae5ce06e556220445faf2e18add",
+          "tail": "30ddbe75f44199b1780f3a66da8c9e3aec76dac0aa313e3a7a2d0db33dec54c7",
+          "join": [
+            0.19745175540447235,
+            0.19745175540447235,
+            0.19745175540447235
+          ]
+        }
+      },
+      "matched": [],
+      "matched_primary": false,
+      "branch": "verify_mixed",
+      "source_histories": 32,
+      "events": 7,
+      "quiet": 25,
+      "at_risk": 38047,
+      "distinct_suffix_commands": 79,
+      "signed_comparisons": 8,
+      "suffix_words_compared": 2528,
+      "full_prefix_joins": 8,
+      "trajectory_known": false
+    },
+    "agreement": true
+  },
+  "auxiliary": []
+}

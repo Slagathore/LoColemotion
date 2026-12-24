@@ -97,15 +97,17 @@ def command(folder, tools, image, site, packet, prefix, record, study=stock):
         )
     signed = packet.get("feedback_schema") == "locolemotion_signed_feedback_session_v1"
     if signed:
+        timed = packet["schema_version"] == "locolemotion_timed_return_input_v1"
         lean = packet["schema_version"] == "locolemotion_lean_return_input_v1"
         stride = packet["schema_version"] == "locolemotion_stride_transfer_input_v1"
         owner = getattr(study, "ATTEMPT", None)
-        require(lean == (owner == "locolemotion_lean_return_attempt_v1")
+        require(timed == (owner == "locolemotion_timed_return_attempt_v1")
+                and lean == (owner == "locolemotion_lean_return_attempt_v1")
                 and stride == (owner == "locolemotion_stride_transfer_attempt_v1")
-                and ("continuation" in packet) == (stride or lean), "Crossed stride owner")
+                and ("continuation" in packet) == (stride or lean or timed), "Crossed stride owner")
         require(study is not stock and (study.ATTEMPT == "locolemotion_signed_feedback_attempt_v2"
                 or (study.ATTEMPT == "locolemotion_rapier_warning_attempt_v1" and host == "rapier_parry")
-                or stride or (lean and host == "rapier_parry")),
+                or stride or ((lean or timed) and host == "rapier_parry")),
                 "Wrong owner for signed transfer")
     if host == "mujoco":
         if signed:
@@ -115,7 +117,9 @@ def command(folder, tools, image, site, packet, prefix, record, study=stock):
         require(sha(image) == record["image_sha256"], "Changed Rapier binary")
         name = "feedback_checks" if validate else "feedback_walk"
         if signed:
-            if lean:
+            if timed:
+                name = "signed::timed_checks" if validate else "signed::timed_run"
+            elif lean:
                 name = "signed::lean_checks" if validate else "signed::lean_run"
             elif stride:
                 name = "signed::stride_checks" if validate else "signed::stride_run"
@@ -198,7 +202,8 @@ def signed_role(record):
     return record.get("schema_version") in ("locolemotion_signed_feedback_attempt_v2",
                                            "locolemotion_rapier_warning_attempt_v1",
                                            "locolemotion_stride_transfer_attempt_v1",
-                                           "locolemotion_lean_return_attempt_v1")
+                                           "locolemotion_lean_return_attempt_v1",
+                                           "locolemotion_timed_return_attempt_v1")
 
 
 def child(run, folder, tools, image, site, packet, record, core, plan, study=stock):
@@ -236,7 +241,8 @@ def child(run, folder, tools, image, site, packet, record, core, plan, study=sto
         require(ticket.read_text(encoding="utf8") == packet["name"], "Missing host claim")
         if signed_role(record) and packet["host"] == "godot_jolt":
             check_shutdown(raw, packet)
-        if packet.get("schema_version") in ("locolemotion_stride_transfer_input_v1", "locolemotion_lean_return_input_v1"):
+        if packet.get("schema_version") in ("locolemotion_stride_transfer_input_v1", "locolemotion_lean_return_input_v1",
+                                               "locolemotion_timed_return_input_v1"):
             return case(where, packet, m, plan, record["route"], stride_core=core)
         return case(where, packet, m, plan, record["route"])
 
@@ -277,7 +283,8 @@ def execute(folder, plan, record, bindings, study=stock):
     }
     if study is not stock:
         study.identify(run, folder, tools, site, record, plan)
-    if plan.get("schema_version") in ("locolemotion_stride_transfer_design_v1", "locolemotion_lean_return_design_v1"):
+    if plan.get("schema_version") in ("locolemotion_stride_transfer_design_v1", "locolemotion_lean_return_design_v1",
+                                       "locolemotion_timed_return_design_v1"):
         python_controls(folder, record, run, study.GATES, stride=(tools["feedback"], plan))
         study.suite_images(folder, plan, tools)
     else:
@@ -285,7 +292,8 @@ def execute(folder, plan, record, bindings, study=stock):
     signed = plan.get("schema_version") in ("locolemotion_signed_feedback_design_v2",
                                               "locolemotion_rapier_warning_design_v1",
                                               "locolemotion_stride_transfer_design_v1",
-                                              "locolemotion_lean_return_design_v1")
+                                              "locolemotion_lean_return_design_v1",
+                                              "locolemotion_timed_return_design_v1")
     builder = study.rapier_image if signed else rust_image
     image = builder(folder, tools, record, run)
     for p in packets:
@@ -359,7 +367,8 @@ def run_once(physical, route, review, study=stock):
     signed = plan.get("schema_version") in ("locolemotion_signed_feedback_design_v2",
                                               "locolemotion_rapier_warning_design_v1",
                                               "locolemotion_stride_transfer_design_v1",
-                                              "locolemotion_lean_return_design_v1")
+                                              "locolemotion_lean_return_design_v1",
+                                              "locolemotion_timed_return_design_v1")
     initial = study.inputs(plan, physical)
     commit, tools, bindings = initial
     require((route and review is None) or (not route and physical and review)
@@ -434,7 +443,11 @@ def run_once(physical, route, review, study=stock):
             )
             record["world_limit"] = (plan["route_worlds" if route else "main_worlds"] if signed else plan["worlds_per_role"])
             record["wall_s"] = time.monotonic() - tick
+            # Keep the historical owner clock. Cost the complete inventory separately.
+            scan = time.monotonic_ns()
             record["artifacts"] = inventory(folder)
+            if record["schema_version"] == "locolemotion_timed_return_attempt_v1":
+                record["inventory_ns"] = time.monotonic_ns() - scan
             write_new(folder / "receipt.json", record)
         print(
             json.dumps(

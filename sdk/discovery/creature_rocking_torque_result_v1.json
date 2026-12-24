@@ -1,0 +1,1328 @@
+{
+  "schema_version": "locolemotion_creature_rocking_torque_result_v1",
+  "source_commit": "6deb7c9eeff92402235637d4eaef4aa2f8d44a2c",
+  "date": "2026-12-24",
+  "component": {
+    "path": "sdk/discovery/creature_comparison_component_v30.json",
+    "sha256": "b099e6325878a713ee2b128e5443c4fd35f17e610e567ed8674b203d84574130"
+  },
+  "retained_in": "SporeSpore_Evidence",
+  "all_attempts_retained": true,
+  "confirmed_gain": false,
+  "physical_acceptance_authority": false,
+  "training_data_authority": false,
+  "automatic_adoption": false,
+  "release_authority": false,
+  "model_trained": false,
+  "equivalence_authority": false,
+  "qualification_authority": false,
+  "challenge_execution_authority": false,
+  "step": "refine",
+  "question": "Which binary32 exclusions would occur on the original unmodified five-solve motor targets? What incompatible torques first rule out a real-valued held target on the roll endpoint?",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "mujoco_cpu",
+    "authority_mode": "archive_only",
+    "question_class": "development"
+  },
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "design": {
+    "step": "refine",
+    "ledger_scope": {
+      "subsystem": "discovery",
+      "engine_scope": "mujoco_cpu",
+      "authority_mode": "archive_only",
+      "question_class": "development"
+    },
+    "why": "The prior endpoint failed 568 of 576 counterstroke commands under the additional discrete restriction and 202 even with a continuous target. A discrete failure can be a property of the recorded control itself. Isolate it before changing any contact direction.",
+    "question": "Which binary32 exclusions would occur on the original unmodified five-solve motor targets? What incompatible torques first rule out a real-valued held target on the roll endpoint?",
+    "control": "Compare each exact recorded command with its original force against the full pinned roll endpoint on the same five solves. Keep the speed limits, gain, cap and raw rates. The control perturbation is zero. Require it to pass with a continuous held target. Count stored velocities that are not exactly representable in binary32 separately from those for which no such control can satisfy the torque law.",
+    "unit": "Count commands with any joint excluded by each restriction, including both, neither and each alone. Inspect every motor on all 72 commands in each history. Examine the first continuous refusal in solve order with lowest joint index breaking ties. Record its earliest incompatible pair and all five constraints.",
+    "split": "Use all 32 original inverted histories on four exposed bodies with both signs and the four fixed arms. The eight counterstrokes are primary. Push, fore and hind stay separate. Keep withheld assignments, first acquisitions, upright starts, pilot and challenge excluded. No tuning by performance.",
+    "seed": "Same recorded development seed 1061228. No random choices.",
+    "historical": "a1a8929f04eb05448821a3259d015ad67c2b4494",
+    "images": {
+      "exe": "21bb438c0d4a6f1f164b9a646f6ee000340185e5871180aec06db8d3f07c0082",
+      "SPORESPORE_LOCOMOTION_LIBRARY": "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99",
+      "QUADRUPED_TEST_CORE": "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99",
+      "PORTABLE_BATCH_BASELINE_CORE": "5fafe9a27578e4fbd642d7dd83599ff221853b095ab628e54a9c4f1e09d5f977"
+    },
+    "designated_main": {
+      "owner": "sdk2-drive-rocking-v1",
+      "contract": "creature_rocking_drive_v1.json",
+      "sha256": "81844f7c6a47961c6c84f5d9c96eeba6e9c68e520522dc4f9a9f0f474e111e68",
+      "seed": 1061228,
+      "total": 128,
+      "route": 41,
+      "bodies": [
+        0,
+        1,
+        3,
+        6
+      ],
+      "arms": [
+        "push",
+        "counter",
+        "fore",
+        "hind"
+      ],
+      "signs": [
+        1,
+        -1
+      ],
+      "offsets": [
+        0,
+        120,
+        480
+      ],
+      "levels": [
+        24,
+        40,
+        55
+      ],
+      "prerequisite": "the first successful independent receipt attached to this exact completed main role"
+    },
+    "switch_exclusions": [
+      "0/-1",
+      "0/1",
+      "1/-1",
+      "1/1",
+      "3/-1",
+      "3/1",
+      "6/-1",
+      "6/1"
+    ],
+    "evaluator": "Independently reconstruct the control intersections with the saturated gain ten law using rational intervals and a separate integer binary32 search. Use all interval endpoints with equality permitted. For the first real refusal in each history retain all rates, original controls, torques, compensations, residuals, saturation, target intervals and the incompatible prefix. Verify one-sided plateaus and the gap between intervals by a second implementation using scaled integers. Mark an individually impossible solve first. Otherwise separate two disjoint unsaturated demands from saturation or actuator limits. Compare exact original command representation, continuous feasibility and both binary32 exclusions.",
+    "rule": "A precision-only interpretation requires every real-valued command compatible. A discrete restriction shared with the control cannot uniquely identify an endpoint defect. Prioritize changing the time pattern of compensation only if each first counterstroke conflict comes from two individually reachable solves with disjoint intervals in one block. Otherwise isolate the first single-solve limit first. Report the least and greatest disjoint gap. A matched cause here is a necessary-law diagnosis only.",
+    "tolerance": "Use 1e-8 N m exactly for the torque residual and 1e-8 N m s for consistency of recorded roll impulses. Do not relax a velocity cap, a motion veto, a published impulse rule or the command grouping. Use the original binary64 numbers as exact inputs. Report zero of either sign as the same velocity.",
+    "limits": "Binary32 is an added compatibility question. Archived target precision is measured directly. No change to the prior result or its tolerance. Neither the inverse motor law nor the contact projection predicts how rates or impulses would respond.",
+    "controls": "Repeat all held-target controls. Include control rejection despite zero compensation, original non-binary32 values with a valid binary32 answer, disjoint unsaturated or plateau intervals, individual impossibility and intersection at an edge. Preserve missing and nonfinite input checks.",
+    "stop": "Stop on missing, altered, mismatched, unsupported, nonfinite, misaligned or duplicate rows or disagreement. Keep every fixture and attempt. No native work or learning.",
+    "cost": "Two independent archive reads and at most 36864 motor intersections per reader. Retain both command-level ledgers and each first cause. At most 1200 seconds per stage. No solver, optimizer, program search or training.",
+    "parents": [
+      [
+        "sdk2-rocking-coast-question-v1-declaration-verification-ce873a18ea60438dac1d7c44213083c8",
+        "0cbda33746a11f5d6c6275a423926dd962afe8ce4abe1873eb36ded1b9e1dbe1"
+      ],
+      [
+        "sdk2-rocking-coast-v1-declaration-verification-b74f7c89bd0d431b87966eac436f6b50",
+        "818a845a71195a6832134cd2a14b262fd7c0cabd3b34886fb481ec8f5215924c"
+      ],
+      [
+        "sdk2-rocking-coast-controls-v1-verification-f1b13e23e50c47679f7b37845795fafa",
+        "26e0f934647edffa183c71059ea299001e107f9a3f44bf219d6682b4d4de6a49"
+      ],
+      [
+        "sdk2-rocking-coast-read-v1-verification-1f3d59f01a5749ccaff6659ba0916886",
+        "f477be16f64b39fdb61ba34affae5a91ea8a70dfb58b866501a13e2191728dc5"
+      ],
+      [
+        "sdk2-rocking-coast-verify-v1-verification-634dacb7fe4645f2ad2d60218f0b0ace",
+        "fcd5e2897d651932933b6a11d79053b67fad49f52a16c148228c39e9124ae563"
+      ],
+      [
+        "sdk2-rocking-work-v1-declaration-verification-8b1b33f164f94364878b6f4ffc15a0d6",
+        "210913330aaed23e56f842516483f687874fd8aef9fb6ac263d9829c3af1fab0"
+      ],
+      [
+        "sdk2-rocking-work-controls-v1-verification-40743cc70d44434eaffc4dbd4742b449",
+        "06e5c33f0fccbc43677339e669af199a8e99e4ba6dbc1fd329600ae949ead071"
+      ],
+      [
+        "sdk2-rocking-work-read-v1-verification-4cb45e41fc03423cb256637193b954d0",
+        "f064f9917dc2609ad1ed2ea811d050775457f88f3a395c27ac5c99c3dac1e31b"
+      ],
+      [
+        "sdk2-rocking-work-verify-v1-verification-5cfa2615f86e45d3b0b945a3f4416ece",
+        "9d286b08a7b5a03b744ed6d240d46999b9fc76da948ba7ccbc73adc9cde972db"
+      ],
+      [
+        "sdk2-rocking-power-v1-declaration-verification-1086010b7a3a40948a99c985f865a5b2",
+        "b3d56048c0b33150ad5c3064c625781ced644f919ba359e657db9946d0fe547c"
+      ],
+      [
+        "sdk2-rocking-power-controls-v1-verification-e4ebea15405d4f3bae84f7a78afb2434",
+        "32756f98615bafa4af6245d84159f9b26094a6ecc4509f20da7a73f6d4ce6242"
+      ],
+      [
+        "sdk2-rocking-power-read-v1-verification-750a47bd6c0e45718a35f0677ee5af98",
+        "2416f946333849cc144023baf1acec3541901d01472963b37f4ade40edb2a4c1"
+      ],
+      [
+        "sdk2-rocking-power-verify-v1-verification-4d88512ca95940e8be1efe3a8d89ab6c",
+        "e4d5dbce879355ad858e296b765b1a6091f037adadc6bc4fc15180fc7bb63cf2"
+      ],
+      [
+        "sdk2-drive-rocking-route-v1",
+        "9ecc628c75770dac9b9b3c28eb9e0ebe68dad16ad4f6f909f250f0051778ae6b"
+      ],
+      [
+        "sdk2-drive-rocking-route-v1-verification-fe044cf542c24a6bb2df6e94706eb3b5",
+        "e5a98eae10757c14e0d3cf8065eb7038a6fffa3bf66e4bf940ff1282804b4258"
+      ],
+      [
+        "sdk2-rocking-implicit-v1-declaration-verification-0577a083304248ca952b894267e74df9",
+        "65933a012d59db578ef38e7f89f0636bd2a79205e1394b207649f333dd0c2f36"
+      ],
+      [
+        "sdk2-rocking-implicit-controls-v1-verification-7ea2fbfd0eb34ec9b297cfae9a620281",
+        "0b03ced4b0a770c83c991a122eabc0d6e206f034e74ca24e22fb091b3e617f91"
+      ],
+      [
+        "sdk2-rocking-implicit-read-v1-verification-d015176d8497498180113ef1cca4cb19",
+        "6563e6d5f9f6cb2ad148ec5456a92c43cd7c1e4536dc03fe72ab7e9c7bd5fac5"
+      ],
+      [
+        "sdk2-rocking-implicit-verify-v1-verification-1878471f06ca458ab7fe1c0de53894a2",
+        "03cad9a83680118c16f83df44b5dfab7d0cf7f7c88bcb941d84083fd0df63b3e"
+      ],
+      [
+        "sdk2-drive-rocking-v1",
+        "e381d36482f56ef0a6d4ad24bf9b7f4a00743534e1870609ba3399c90bd4b137"
+      ],
+      [
+        "sdk2-drive-rocking-v1-verification-bd5f82e2ca4c4bb6ab7026d7b1babaee",
+        "284da76ccdba0eedcaf8d6a4cb4c6293d49e8d55d94c548dd8c70a0d678bb560"
+      ],
+      [
+        "sdk2-creature-folded-roll-arc-v1-declaration-verification-6027446b181348818cdd7b035f5bb2a8",
+        "71adc924242d7e74342215c85877de23090e3b22cc767724cffe947909fdf9fa"
+      ],
+      [
+        "sdk2-creature-folded-roll-arc-controls-v1-verification-94211534860c4009b3a02b44ec0ed3bf",
+        "f49e6e784c584e802ba0208b3d3e37a51b5715ef586f5d9d54a1728b7daf0d73"
+      ],
+      [
+        "sdk2-creature-folded-roll-arc-read-v1-verification-71765108552d44988a30f3bf33e12b1d",
+        "eaa5c9b7fde0c383ece065d3dc63baafbc175e2b8b25018700bb8ec272cf00b2"
+      ],
+      [
+        "sdk2-creature-folded-roll-arc-verify-v1-verification-3ad94054791d46b69a708fdcceb0cc53",
+        "c9b55ef02fa64d3cdbb1cc05710142b152d16fbc1dc93d6da19e69e6481313e2"
+      ],
+      [
+        "sdk2-creature-roll-handoff-cost-v1-declaration-verification-a899ef2cfcb1427c8c013e845b6b6dfc",
+        "a60a371d8a809f5b0de96f1ee0239de6e01928baab34356d4d4a525d70eb46fa"
+      ],
+      [
+        "sdk2-creature-roll-handoff-cost-controls-v1-verification-fde35f2e88664353b19d95428333c6e9",
+        "031e01aff8aea2744ec4463f8909d1f5b5f8805820a7a740a7ccb2fa0cb6daeb"
+      ],
+      [
+        "sdk2-creature-roll-handoff-cost-read-v1-verification-5df41f38b63543e0ac346324c48388b0",
+        "92ab96b2b6c97bbaec5a5d5649f11bab6524f0dda7b7e6dfdffcd4429e0d7cfc"
+      ],
+      [
+        "sdk2-creature-roll-handoff-cost-verify-v1-verification-81de52fa3ad0411a968c85c365258255",
+        "580dcc351e50dc1b5bb412debabea5151d33553f27501b6ea8fdd598f0557e21"
+      ],
+      [
+        "sdk2-creature-rocking-brake-range-v3-declaration-verification-81a6366f7b474dc389afc7921e552ddb",
+        "1544557c8d8456b94793c23360cf54356c7cce669cddf9faec4218984111437c"
+      ],
+      [
+        "sdk2-creature-rocking-brake-range-controls-v3-verification-4ef7bae4db0b49b6ab8c695fdc309a6e",
+        "a879574a6d1608ee799d854965da4542d78b7579535347ca126f04ed7e92444a"
+      ],
+      [
+        "sdk2-creature-rocking-brake-range-read-v3-verification-e186ad0a15974090ad126b65be4b4b17",
+        "09e78567092b60ede10e31ac21fcecf621a976ff8e692aefce6d07f138c30ec6"
+      ],
+      [
+        "sdk2-creature-rocking-brake-range-verify-v3-verification-a6621fd016da4e9284bc7a40c130e9ea",
+        "7288b530bb4cead51c832611b42d79fdf14227691a83276aac6a53ea0f2dbe91"
+      ],
+      [
+        "sdk2-creature-rocking-direction-v1-declaration-verification-058a7cbf0e134125814a5c7a27075831",
+        "e12197684588e98b0361451c7027acb240846928f7f030c1bbabb0bad769e555"
+      ],
+      [
+        "sdk2-creature-rocking-direction-controls-v1-verification-dea4bdbafc824733a2edcb5c4013d52a",
+        "2c57c252a8d4745d4d30bccf6ec05d54591130725399ae04995f56ea704b4439"
+      ],
+      [
+        "sdk2-creature-rocking-direction-read-v1-verification-1a382042c89c4263beb58dc4bc93d695",
+        "871c90ef54ef11d50bf27a45809dc1f0332500917851c33424dc691c915e12b2"
+      ],
+      [
+        "sdk2-creature-rocking-direction-verify-v1-verification-5372980d833a49be8b3114af80cb72f8",
+        "2bdcaa5e2b3345bf304c8f7e3dbb96dbc8ef2177b4aebde2660ec09dfc3ac3db"
+      ],
+      [
+        "sdk2-creature-rocking-steer-v1-declaration-verification-d2265d98bbbf412ea951d66d01ad1a1c",
+        "21df44c01132d7b3e9b8a7e6c9ab9cbddcf4f7f7a0c3edbdf1d21a9dd7c172aa"
+      ],
+      [
+        "sdk2-creature-rocking-steer-controls-v1-verification-3a5d1edc96fd49f68f319a68525409d2",
+        "0e65af8f25e822da405ea26550b90e942bd8da1587612916bc0318f1687f5d9f"
+      ],
+      [
+        "sdk2-creature-rocking-steer-read-v1-verification-1d5b947a7d2a4684824949ff6f866445",
+        "f8eb897fd8fdfda2493672b189dd2e0a7cfb961cc8be4f4a8612c81ce6815b7a"
+      ],
+      [
+        "sdk2-creature-rocking-steer-verify-v1-verification-62c592c21ded4850b59a150ada84a365",
+        "9e05c2f41d9a1c97fbdf011a8d90587fcb76ab7e4a957d5e0e3c6a8c650fbd95"
+      ],
+      [
+        "sdk2-creature-rocking-slip-v2-declaration-verification-0ddf818fa85644cab445b0bb45a731d9",
+        "f172d5ef7a8e897d621d5511775c2c0ff974af458919e46197245728a08626bd"
+      ],
+      [
+        "sdk2-creature-rocking-slip-controls-v2-verification-ad98ac22da8a4f31936ca9d9819a319d",
+        "bc246ca2395fe8c218965142219a48f6c341b2939e77816997cfb310b6172110"
+      ],
+      [
+        "sdk2-creature-rocking-slip-read-v2-verification-2bba9d56cebf4a2999fcc57b3e450f69",
+        "f67c3cced1702f69b9f18153e17a0f1933c8148c4ddb5bdf98c98dd11ab7837b"
+      ],
+      [
+        "sdk2-creature-rocking-slip-verify-v2-verification-b46203691aca4e448dc050f2255cf986",
+        "6cc943c991ac7e2a6b4f718fbdb44f2ae6722934885d0711fa385e73ef1ad100"
+      ],
+      [
+        "sdk2-creature-rocking-constant-v2-declaration-verification-bafc4ca016584d748b52b4e69e0ea733",
+        "a8defc2b7427d3c005171f93a47ffcd1c4624ac26e2d0cb984e4c6a58bdf1396"
+      ],
+      [
+        "sdk2-creature-rocking-constant-controls-v2-verification-817c090126db4d02a46f0de4ba5edf77",
+        "fe9f73efbfdfcc3db0bc8b40c409ce8c87beb307d4b9f8d8adaac458d0e02496"
+      ],
+      [
+        "sdk2-creature-rocking-constant-read-v2-verification-71e92da6003f466da7644a5b1c592fda",
+        "30e1bd20729bb26f8fa9c607d6c7c0ffe738766eff00339ffb1596bfce2d901f"
+      ],
+      [
+        "sdk2-creature-rocking-constant-verify-v2-verification-bf9f262c6960432cb76326eab8747130",
+        "3c8fb7ed96ec526d0465cb8099d2e355bcdf58ac3a88790bb40adde4cfd4cf8d"
+      ]
+    ],
+    "schema_version": "locolemotion_creature_rocking_torque_v1",
+    "component": "b099e6325878a713ee2b128e5443c4fd35f17e610e567ed8674b203d84574130",
+    "source": "6deb7c9eeff92402235637d4eaef4aa2f8d44a2c",
+    "world_build_count": 0,
+    "solver_steps": 0,
+    "physical_acceptance_authority": false,
+    "training_data_authority": false,
+    "model_trained": false,
+    "challenge_execution_authority": false,
+    "automatic_adoption": false,
+    "release_authority": false,
+    "equivalence_authority": false,
+    "programs": {
+      "controls": "f128eef302381b2ffbc89a73269c75a61f164d9df4e4982f89fb8b95fee490bd",
+      "read": "d10aab38b734917ae61af62106ec31461b20f006323026082b52b40f0337ddf9",
+      "verify": "ae00319e50f5a43275bcfd6249c2358e95bba827e7b54b14247cae03c3f70d9a"
+    },
+    "modules_bytes": [
+      {
+        "path": "sdk/discovery/creature_rocking_readback.py",
+        "sha256": "7531ff4f7c83dc39bc117c152fee64f75a6bc0b39b710638a69ab96e387d81a1",
+        "byte_length": 6940
+      },
+      {
+        "path": "sdk/discovery/creature_rocking_evidence.py",
+        "sha256": "2cc8cbefacd32e45d9163834081a720380f1847a5617f442d8412ff28afc6074",
+        "byte_length": 7352
+      },
+      {
+        "path": "sdk/discovery/creature_gather_evidence.py",
+        "sha256": "75a07a2fe0380bbd6505569d4841e72ff2868319b1d0f30db92b24a1e51c9853",
+        "byte_length": 12163
+      },
+      {
+        "path": "sdk/discovery/creature_point_native.py",
+        "sha256": "5014810c6bdfee83979e30e9006f2f2947ca3a9d2c2812f3fd38caad4b7110cf",
+        "byte_length": 11372
+      },
+      {
+        "path": "sdk/discovery/actuation_recovery_mechanics.py",
+        "sha256": "1da330ed9e39fd249f8ee21fc9316e82b14fe7259d6c124099a76e6ece1b976e",
+        "byte_length": 10269
+      },
+      {
+        "path": "sdk/discovery/creature_contact_moment.py",
+        "sha256": "4ceccb99956670d3855bf0f5889aff2825f2d88e57ff273d3fbb87c37a161877",
+        "byte_length": 27635
+      },
+      {
+        "path": "sdk/discovery/check_creature_drive_delay.py",
+        "sha256": "0e23440ccc5a5a98886f1dfbcaee03319e123f1fe483aadb60dc0f2d1d05b0c7",
+        "byte_length": 16639
+      },
+      {
+        "path": "sdk/discovery/creature_righting_sequence.py",
+        "sha256": "34866a12e3333f230f48a21d945942544360fa67cdd2fa661053384db76f4bc0",
+        "byte_length": 12311
+      },
+      {
+        "path": "sdk/discovery/creature_drive_support.py",
+        "sha256": "4c6b6428e35b241044047ae114ff50c7f6c89a4d19bcef4975d70c522c9e94af",
+        "byte_length": 25312
+      },
+      {
+        "path": "sdk/adapters/mujoco/sporespore_mujoco_adapter/selected_policy_development.py",
+        "sha256": "306669481601cc91c8146e84a202a57228672e23c3f9daa0c531d2eb9d077e46",
+        "byte_length": 49444
+      }
+    ],
+    "sources": [
+      {
+        "path": "sdk/discovery/creature_rocking_drive_v1.json",
+        "sha256": "81844f7c6a47961c6c84f5d9c96eeba6e9c68e520522dc4f9a9f0f474e111e68",
+        "byte_length": 453593
+      },
+      {
+        "path": "sdk/discovery/creature_rocking_drive_design_v1.json",
+        "sha256": "c0b55ae36311355d250d78db55190618aa5ef2448237e4194724f091646fe666",
+        "byte_length": 20649
+      },
+      {
+        "path": "sdk/discovery/creature_comparison_component_v17.json",
+        "sha256": "22ce066b9e16a0472787ebeb5545c2a01263715e21772b3a3a03aa1a93c50ab5",
+        "byte_length": 461222
+      },
+      {
+        "path": "sdk/discovery/creature_rocking_implicit_result_v1.json",
+        "sha256": "a98b31454d2ef910b7984afd8f4ae0bd34d398ca66416610b1807a623f1ffb0d",
+        "byte_length": 19398
+      },
+      {
+        "path": "sdk/discovery/creature_rocking_coast_result_v1.json",
+        "sha256": "547062c310f4b652fdf4f95cf00fd10787e451881cefb7f862ead614ea6ecebb",
+        "byte_length": 31804
+      },
+      {
+        "path": "sdk/discovery/creature_rocking_brake_range_result_v3.json",
+        "sha256": "3b831f0feb807a22b9156a17e494d1bf11b3759c582bbd3d1cbbddb7e1bbafbc",
+        "byte_length": 67496
+      },
+      {
+        "path": "sdk/discovery/creature_rocking_direction_result_v1.json",
+        "sha256": "3731e176e7a03069e59c2348635c71ea4b2f58ab112d6c603f8fbc9b481d5b80",
+        "byte_length": 34721
+      }
+    ]
+  },
+  "status": "shared_precision_and_disjoint_targets",
+  "interpretation": "The same 568 of 576 counterstroke commands failed the binary32 test even without compensation. No command failed it on the change alone. All 576 contained an original target outside binary32. Continuous compensation separately failed on 202 commands. Every first real conflict was a pair of individually reachable interior demands, separated by 0.001681 to 0.017721 rad/s.",
+  "next_gate": "Study a time-consistent contact change at the original target precision. The unmodified control already rules out using this extra binary32 restriction to attribute those failures to steering.",
+  "earlier_declarations": [],
+  "independent_reader": 3,
+  "retained": [
+    {
+      "archive_relative_path": "sdk2-creature-rocking-torque-v1-declaration-verification-6be59b5da680440d977ae5a5bd0cf297",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "b23e883cd6ae40469ad65614bb7eb1e2a86afdb336a393a4c9cb70e86941fb78",
+        "byte_length": 8625
+      },
+      "input_count": 49,
+      "retained_files": 4,
+      "retained_bytes": 50166,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 0.4446640000096522,
+      "source_commit": "6deb7c9eeff92402235637d4eaef4aa2f8d44a2c",
+      "invocation": {
+        "byte_length": 25239,
+        "path": "invocation.json",
+        "sha256": "642dbc17b18c60addb43124d25cc1d9eb916d277ca3396ffc64fbc1b4ebc6acd"
+      },
+      "stdout": {
+        "byte_length": 16302,
+        "path": "stdout.log",
+        "sha256": "b2780a0f3c7c996734d87393f8c4bfcac46895ba669a8c9034648ce4791a6a70"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "archive_relative_path": "sdk2-creature-rocking-torque-controls-v1-verification-123adb6b781b4bf38b19d1396a40f6b1",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "d09d150adf3e2fc062d448cf1803d733ae86d3e4ee07abb5db5cefbabfe7ca30",
+        "byte_length": 8788
+      },
+      "input_count": 50,
+      "retained_files": 4,
+      "retained_bytes": 56689,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 1.9517715999973007,
+      "source_commit": "6deb7c9eeff92402235637d4eaef4aa2f8d44a2c",
+      "invocation": {
+        "byte_length": 47470,
+        "path": "invocation.json",
+        "sha256": "e66415a2bacb29d174a5f4686d1863359af174a3322dc3c8ff336e3f81861e1a"
+      },
+      "stdout": {
+        "byte_length": 431,
+        "path": "stdout.log",
+        "sha256": "16f70829f3be8831d86becad37cd4ae126fc94c1373cbcadb5f177dce44a1e43"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "archive_relative_path": "sdk2-creature-rocking-torque-read-v1-verification-5dc28425e6f34236b4a24a3e27e73f32",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "f8a1957ba869ac71c0b544f5e8f134b3713a016ee43b89030816c59e6b58b115",
+        "byte_length": 8954
+      },
+      "input_count": 51,
+      "retained_files": 4,
+      "retained_bytes": 1516878,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 19.112628300033975,
+      "source_commit": "6deb7c9eeff92402235637d4eaef4aa2f8d44a2c",
+      "invocation": {
+        "byte_length": 43243,
+        "path": "invocation.json",
+        "sha256": "4cf931a81ce93328e01684773ccfbd146a46e67df4e862da4550cb66f740a523"
+      },
+      "stdout": {
+        "byte_length": 1464681,
+        "path": "stdout.log",
+        "sha256": "63336b13b0f28c792b04907c9a441751d37b11495338206f390ef35de94beb01"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "archive_relative_path": "sdk2-creature-rocking-torque-verify-v1-verification-b06c3cb7e92b493c95ea5dba03d42602",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "2e3343e814eca788e704fe50d510ca3ce8f52c2004288d71047f7a47ec806375",
+        "byte_length": 9108
+      },
+      "input_count": 52,
+      "retained_files": 4,
+      "retained_bytes": 62521,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 16.40102879999904,
+      "source_commit": "6deb7c9eeff92402235637d4eaef4aa2f8d44a2c",
+      "invocation": {
+        "byte_length": 44837,
+        "path": "invocation.json",
+        "sha256": "2bad024fb41e621dcc4942c3cb0e2ff7b34ee87c2d72b70e99bc8f6c245a86c7"
+      },
+      "stdout": {
+        "byte_length": 8576,
+        "path": "stdout.log",
+        "sha256": "04bf16241e6c3798eb97a4f6252ddb850e6eff7b2d52b35e68752ac34358e9f9"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "summary": {
+    "controls": {
+      "source_commit": "6deb7c9eeff92402235637d4eaef4aa2f8d44a2c",
+      "proposal": [
+        "sdk2-creature-rocking-torque-v1-declaration-verification-6be59b5da680440d977ae5a5bd0cf297",
+        "b23e883cd6ae40469ad65614bb7eb1e2a86afdb336a393a4c9cb70e86941fb78"
+      ],
+      "world_build_count": 0,
+      "solver_steps": 0,
+      "physical_acceptance_authority": false,
+      "training_data_authority": false,
+      "release_authority": false,
+      "valid": true,
+      "positive": 129,
+      "negative": 58
+    },
+    "result": {
+      "arms": {
+        "push": {
+          "both": 576,
+          "control": 0,
+          "endpoint": 0,
+          "neither": 0,
+          "not_stored": 576,
+          "not_words": 4336,
+          "continuous": 576,
+          "causes": {
+            "single": 0,
+            "limited": 0,
+            "interior": 8
+          }
+        },
+        "counter": {
+          "both": 568,
+          "control": 0,
+          "endpoint": 0,
+          "neither": 8,
+          "not_stored": 576,
+          "not_words": 3922,
+          "continuous": 202,
+          "causes": {
+            "single": 0,
+            "limited": 0,
+            "interior": 8
+          }
+        },
+        "fore": {
+          "both": 576,
+          "control": 0,
+          "endpoint": 0,
+          "neither": 0,
+          "not_stored": 576,
+          "not_words": 4116,
+          "continuous": 556,
+          "causes": {
+            "single": 0,
+            "limited": 0,
+            "interior": 8
+          }
+        },
+        "hind": {
+          "both": 576,
+          "control": 0,
+          "endpoint": 0,
+          "neither": 0,
+          "not_stored": 576,
+          "not_words": 4118,
+          "continuous": 554,
+          "causes": {
+            "single": 0,
+            "limited": 0,
+            "interior": 8
+          }
+        }
+      },
+      "first": {
+        "compressed_0_push_n_inverted": {
+          "both": 72,
+          "control": 0,
+          "endpoint": 0,
+          "neither": 0,
+          "not_stored": 72,
+          "not_words": 542,
+          "continuous": 72,
+          "cause": [
+            "interior",
+            [
+              0,
+              1
+            ],
+            0.0025541411153166093
+          ],
+          "first": [
+            722,
+            2,
+            2
+          ]
+        },
+        "compressed_0_push_p_inverted": {
+          "both": 72,
+          "control": 0,
+          "endpoint": 0,
+          "neither": 0,
+          "not_stored": 72,
+          "not_words": 542,
+          "continuous": 72,
+          "cause": [
+            "interior",
+            [
+              0,
+              1
+            ],
+            0.002554141115316526
+          ],
+          "first": [
+            722,
+            0,
+            2
+          ]
+        },
+        "compressed_1_push_n_inverted": {
+          "both": 72,
+          "control": 0,
+          "endpoint": 0,
+          "neither": 0,
+          "not_stored": 72,
+          "not_words": 542,
+          "continuous": 72,
+          "cause": [
+            "interior",
+            [
+              0,
+              1
+            ],
+            0.0009634363267073499
+          ],
+          "first": [
+            722,
+            2,
+            2
+          ]
+        },
+        "compressed_1_push_p_inverted": {
+          "both": 72,
+          "control": 0,
+          "endpoint": 0,
+          "neither": 0,
+          "not_stored": 72,
+          "not_words": 542,
+          "continuous": 72,
+          "cause": [
+            "interior",
+            [
+              0,
+              1
+            ],
+            0.0009634363267071111
+          ],
+          "first": [
+            722,
+            0,
+            2
+          ]
+        },
+        "compressed_3_push_n_inverted": {
+          "both": 72,
+          "control": 0,
+          "endpoint": 0,
+          "neither": 0,
+          "not_stored": 72,
+          "not_words": 542,
+          "continuous": 72,
+          "cause": [
+            "interior",
+            [
+              0,
+              1
+            ],
+            0.07042955075486018
+          ],
+          "first": [
+            722,
+            2,
+            2
+          ]
+        },
+        "compressed_3_push_p_inverted": {
+          "both": 72,
+          "control": 0,
+          "endpoint": 0,
+          "neither": 0,
+          "not_stored": 72,
+          "not_words": 542,
+          "continuous": 72,
+          "cause": [
+            "interior",
+            [
+              0,
+              1
+            ],
+            0.07042955075486018
+          ],
+          "first": [
+            722,
+            0,
+            2
+          ]
+        },
+        "compressed_6_push_n_inverted": {
+          "both": 72,
+          "control": 0,
+          "endpoint": 0,
+          "neither": 0,
+          "not_stored": 72,
+          "not_words": 542,
+          "continuous": 72,
+          "cause": [
+            "interior",
+            [
+              0,
+              1
+            ],
+            0.004141495710524078
+          ],
+          "first": [
+            722,
+            2,
+            2
+          ]
+        },
+        "compressed_6_push_p_inverted": {
+          "both": 72,
+          "control": 0,
+          "endpoint": 0,
+          "neither": 0,
+          "not_stored": 72,
+          "not_words": 542,
+          "continuous": 72,
+          "cause": [
+            "interior",
+            [
+              0,
+              1
+            ],
+            0.004141495710524011
+          ],
+          "first": [
+            722,
+            0,
+            2
+          ]
+        },
+        "rocking_0_counter_n_inverted": {
+          "both": 71,
+          "control": 0,
+          "endpoint": 0,
+          "neither": 1,
+          "not_stored": 72,
+          "not_words": 490,
+          "continuous": 24,
+          "cause": [
+            "interior",
+            [
+              0,
+              1
+            ],
+            0.008568219111706334
+          ],
+          "first": [
+            722,
+            0,
+            2
+          ]
+        },
+        "rocking_0_counter_p_inverted": {
+          "both": 71,
+          "control": 0,
+          "endpoint": 0,
+          "neither": 1,
+          "not_stored": 72,
+          "not_words": 490,
+          "continuous": 24,
+          "cause": [
+            "interior",
+            [
+              0,
+              1
+            ],
+            0.008568219111706427
+          ],
+          "first": [
+            722,
+            2,
+            2
+          ]
+        },
+        "rocking_0_fore_n_inverted": {
+          "both": 72,
+          "control": 0,
+          "endpoint": 0,
+          "neither": 0,
+          "not_stored": 72,
+          "not_words": 514,
+          "continuous": 71,
+          "cause": [
+            "interior",
+            [
+              0,
+              1
+            ],
+            0.0074942732000051766
+          ],
+          "first": [
+            722,
+            0,
+            2
+          ]
+        },
+        "rocking_0_fore_p_inverted": {
+          "both": 72,
+          "control": 0,
+          "endpoint": 0,
+          "neither": 0,
+          "not_stored": 72,
+          "not_words": 514,
+          "continuous": 71,
+          "cause": [
+            "interior",
+            [
+              0,
+              1
+            ],
+            0.002728509447769083
+          ],
+          "first": [
+            722,
+            0,
+            2
+          ]
+        },
+        "rocking_0_hind_n_inverted": {
+          "both": 72,
+          "control": 0,
+          "endpoint": 0,
+          "neither": 0,
+          "not_stored": 72,
+          "not_words": 515,
+          "continuous": 70,
+          "cause": [
+            "interior",
+            [
+              0,
+              1
+            ],
+            0.007885762276079077
+          ],
+          "first": [
+            722,
+            4,
+            2
+          ]
+        },
+        "rocking_0_hind_p_inverted": {
+          "both": 72,
+          "control": 0,
+          "endpoint": 0,
+          "neither": 0,
+          "not_stored": 72,
+          "not_words": 515,
+          "continuous": 70,
+          "cause": [
+            "interior",
+            [
+              0,
+              1
+            ],
+            0.002270189192427873
+          ],
+          "first": [
+            722,
+            4,
+            2
+          ]
+        },
+        "rocking_1_counter_n_inverted": {
+          "both": 71,
+          "control": 0,
+          "endpoint": 0,
+          "neither": 1,
+          "not_stored": 72,
+          "not_words": 491,
+          "continuous": 26,
+          "cause": [
+            "interior",
+            [
+              0,
+              1
+            ],
+            0.009081376012571418
+          ],
+          "first": [
+            722,
+            0,
+            2
+          ]
+        },
+        "rocking_1_counter_p_inverted": {
+          "both": 71,
+          "control": 0,
+          "endpoint": 0,
+          "neither": 1,
+          "not_stored": 72,
+          "not_words": 491,
+          "continuous": 26,
+          "cause": [
+            "interior",
+            [
+              0,
+              1
+            ],
+            0.009081376012570998
+          ],
+          "first": [
+            722,
+            2,
+            2
+          ]
+        },
+        "rocking_1_fore_n_inverted": {
+          "both": 72,
+          "control": 0,
+          "endpoint": 0,
+          "neither": 0,
+          "not_stored": 72,
+          "not_words": 515,
+          "continuous": 68,
+          "cause": [
+            "interior",
+            [
+              0,
+              1
+            ],
+            0.0026008819418241696
+          ],
+          "first": [
+            722,
+            0,
+            2
+          ]
+        },
+        "rocking_1_fore_p_inverted": {
+          "both": 72,
+          "control": 0,
+          "endpoint": 0,
+          "neither": 0,
+          "not_stored": 72,
+          "not_words": 515,
+          "continuous": 68,
+          "cause": [
+            "interior",
+            [
+              0,
+              1
+            ],
+            0.0016276529098406035
+          ],
+          "first": [
+            722,
+            0,
+            2
+          ]
+        },
+        "rocking_1_hind_n_inverted": {
+          "both": 72,
+          "control": 0,
+          "endpoint": 0,
+          "neither": 0,
+          "not_stored": 72,
+          "not_words": 515,
+          "continuous": 68,
+          "cause": [
+            "interior",
+            [
+              0,
+              1
+            ],
+            0.010175211180865795
+          ],
+          "first": [
+            722,
+            4,
+            2
+          ]
+        },
+        "rocking_1_hind_p_inverted": {
+          "both": 72,
+          "control": 0,
+          "endpoint": 0,
+          "neither": 0,
+          "not_stored": 72,
+          "not_words": 515,
+          "continuous": 68,
+          "cause": [
+            "interior",
+            [
+              0,
+              1
+            ],
+            0.00228111194157981
+          ],
+          "first": [
+            722,
+            4,
+            2
+          ]
+        },
+        "rocking_3_counter_n_inverted": {
+          "both": 71,
+          "control": 0,
+          "endpoint": 0,
+          "neither": 1,
+          "not_stored": 72,
+          "not_words": 490,
+          "continuous": 23,
+          "cause": [
+            "interior",
+            [
+              0,
+              1
+            ],
+            0.0016809178430346769
+          ],
+          "first": [
+            722,
+            0,
+            2
+          ]
+        },
+        "rocking_3_counter_p_inverted": {
+          "both": 71,
+          "control": 0,
+          "endpoint": 0,
+          "neither": 1,
+          "not_stored": 72,
+          "not_words": 490,
+          "continuous": 23,
+          "cause": [
+            "interior",
+            [
+              0,
+              1
+            ],
+            0.0016809178430343796
+          ],
+          "first": [
+            722,
+            2,
+            2
+          ]
+        },
+        "rocking_3_fore_n_inverted": {
+          "both": 72,
+          "control": 0,
+          "endpoint": 0,
+          "neither": 0,
+          "not_stored": 72,
+          "not_words": 514,
+          "continuous": 72,
+          "cause": [
+            "interior",
+            [
+              0,
+              1
+            ],
+            0.0019135052233812556
+          ],
+          "first": [
+            722,
+            0,
+            2
+          ]
+        },
+        "rocking_3_fore_p_inverted": {
+          "both": 72,
+          "control": 0,
+          "endpoint": 0,
+          "neither": 0,
+          "not_stored": 72,
+          "not_words": 514,
+          "continuous": 72,
+          "cause": [
+            "interior",
+            [
+              0,
+              1
+            ],
+            0.004045258298803988
+          ],
+          "first": [
+            722,
+            0,
+            2
+          ]
+        },
+        "rocking_3_hind_n_inverted": {
+          "both": 72,
+          "control": 0,
+          "endpoint": 0,
+          "neither": 0,
+          "not_stored": 72,
+          "not_words": 514,
+          "continuous": 71,
+          "cause": [
+            "interior",
+            [
+              0,
+              1
+            ],
+            0.00888055105440066
+          ],
+          "first": [
+            722,
+            4,
+            2
+          ]
+        },
+        "rocking_3_hind_p_inverted": {
+          "both": 72,
+          "control": 0,
+          "endpoint": 0,
+          "neither": 0,
+          "not_stored": 72,
+          "not_words": 514,
+          "continuous": 71,
+          "cause": [
+            "interior",
+            [
+              0,
+              1
+            ],
+            0.002438382770442631
+          ],
+          "first": [
+            722,
+            4,
+            2
+          ]
+        },
+        "rocking_6_counter_n_inverted": {
+          "both": 71,
+          "control": 0,
+          "endpoint": 0,
+          "neither": 1,
+          "not_stored": 72,
+          "not_words": 490,
+          "continuous": 28,
+          "cause": [
+            "interior",
+            [
+              0,
+              1
+            ],
+            0.017721078407803913
+          ],
+          "first": [
+            722,
+            0,
+            2
+          ]
+        },
+        "rocking_6_counter_p_inverted": {
+          "both": 71,
+          "control": 0,
+          "endpoint": 0,
+          "neither": 1,
+          "not_stored": 72,
+          "not_words": 490,
+          "continuous": 28,
+          "cause": [
+            "interior",
+            [
+              0,
+              1
+            ],
+            0.017721078407808715
+          ],
+          "first": [
+            722,
+            2,
+            2
+          ]
+        },
+        "rocking_6_fore_n_inverted": {
+          "both": 72,
+          "control": 0,
+          "endpoint": 0,
+          "neither": 0,
+          "not_stored": 72,
+          "not_words": 515,
+          "continuous": 67,
+          "cause": [
+            "interior",
+            [
+              0,
+              1
+            ],
+            0.009156052243269193
+          ],
+          "first": [
+            722,
+            0,
+            2
+          ]
+        },
+        "rocking_6_fore_p_inverted": {
+          "both": 72,
+          "control": 0,
+          "endpoint": 0,
+          "neither": 0,
+          "not_stored": 72,
+          "not_words": 515,
+          "continuous": 67,
+          "cause": [
+            "interior",
+            [
+              0,
+              1
+            ],
+            0.0025565811734953527
+          ],
+          "first": [
+            722,
+            0,
+            2
+          ]
+        },
+        "rocking_6_hind_n_inverted": {
+          "both": 72,
+          "control": 0,
+          "endpoint": 0,
+          "neither": 0,
+          "not_stored": 72,
+          "not_words": 515,
+          "continuous": 68,
+          "cause": [
+            "interior",
+            [
+              0,
+              1
+            ],
+            0.009674183386184195
+          ],
+          "first": [
+            722,
+            4,
+            2
+          ]
+        },
+        "rocking_6_hind_p_inverted": {
+          "both": 72,
+          "control": 0,
+          "endpoint": 0,
+          "neither": 0,
+          "not_stored": 72,
+          "not_words": 515,
+          "continuous": 68,
+          "cause": [
+            "interior",
+            [
+              0,
+              1
+            ],
+            0.0020357585717664375
+          ],
+          "first": [
+            722,
+            4,
+            2
+          ]
+        }
+      },
+      "branch": "time",
+      "precision_only": false,
+      "gaps": [
+        0.0016809178430343796,
+        0.017721078407808715
+      ],
+      "controls": 2304,
+      "recovery": false
+    },
+    "agreement": true
+  },
+  "auxiliary": []
+}

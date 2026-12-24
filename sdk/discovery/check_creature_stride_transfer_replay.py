@@ -64,7 +64,7 @@ def switches(views, record):
 
 
 def windows(p, views, raw, failures, codes, first, path, record, route, effort, grade, *, lean=False):
-    assert lean == (p.get("schema_version") == "locolemotion_lean_return_input_v1")
+    assert lean == (p.get("schema_version") in ("locolemotion_lean_return_input_v1", "locolemotion_timed_return_input_v1"))
     horizon = 1200 if lean else 209
     assert len(codes) + 1 == len(views) == (horizon + 1 if route else 1441)
     assert set(record["stride"]) == ({"route"} if route else {"screen", "full"})

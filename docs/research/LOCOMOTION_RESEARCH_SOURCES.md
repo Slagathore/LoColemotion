@@ -4327,6 +4327,61 @@ carries all four openings forward. Retain the earlier motor projection
 sources, licensing limits and distinction between Jolt images.
 These comparisons add no outside data, training authority or release claim.
 
+### 2026-12-24. Rapier response, timing and feasibility
+
+[Component 31](../../sdk/discovery/creature_comparison_component_v31.json)
+binds 17 comparisons on 6deb7c9e to 85 receipts. Independent
+reconstruction retained the earlier declarations for the six
+studies that needed a new attempt. Only the [Rapier comparison](../../sdk/discovery/creature_lean_return_result_v3.json)
+stepped physical worlds. Its six pilot and 24 main starts delivered
+41,760 commands. All eight returns still tilted, ten to fourteen
+decisions later than 187. Both repetitions on body 4 sign 1 later
+crossed the joint 7 angle limit. No signed case passed both endpoints.
+
+Twelve commands after the [first difference](../../sdk/discovery/creature_lean_return_response_result_v1.json)
+all eight were leaning less than controls but more than at the
+warning. At decision 1,080 the [paired controller calls](../../sdk/discovery/creature_lean_command_contrast_result_v1.json)
+changed five motor targets. The [next test](../../sdk/discovery/creature_timed_return_design_v1.json)
+keeps all three controls, adds that clock and requires eight
+fresh pilot starts and 32 separate main starts on the same
+freeze. The original invalid pilot stays invalid.
+
+The [Jolt comparison](../../sdk/discovery/creature_jolt_following_result_v2.json)
+covers only the first 300 commands on 32 exposed histories. The
+warning caught eight early tilts 39 to 42 decisions before the
+veto and stayed quiet on the other 24 histories. Both programs
+tilted on the affected sign. Stock effort remains unknown.
+The [preparation comparison](../../sdk/discovery/creature_rapier_prefix_result_v1.json)
+found that all eight alternatives changed the drive as well.
+An assembled prefix does not establish causal isolation in motion.
+
+For roll, [steering with zero positive slip work](../../sdk/discovery/creature_rocking_slip_result_v2.json)
+allowed a favorable impulse at each measured solve. A constant
+motor target could not supply the [required compensation](../../sdk/discovery/creature_rocking_torque_result_v1.json)
+on 202 of 576 commands. The control failed the extra precision
+test on the same 568 commands as the alternative. Keep these
+failures distinct from the continuous conflicts.
+
+A [direct allocation test](../../sdk/discovery/creature_composition_direct_result_v1.json)
+preserved 46,080 responses with measured reductions of 11.20% and
+11.90% in offline response time. File ordering had mixed results.
+No owner uses the allocation change in this comparison. The
+[receiver trial](../../sdk/discovery/creature_receiver_answer_result_v1.json)
+retained 150 isolated transactions including explicit cancellation
+and late answers. Test client interruption before live integration.
+
+The unchanged arms reproduced all 7,200 earlier pilot commands
+and replies. On the two archive panels the reader rejected 192
+altered inputs. Deliberately withholding the changed motor targets
+raised the delivery veto on the next sample in eight of eight
+cases. The earlier path and argument errors in the tests
+remain in the component. Neither exercised a physical world.
+
+Both prospective gates completed 2,066 safety cases and 3,600 adapter
+checks in total with 160 verified child shutdowns. The 596 focused tests,
+595 closure mutations and 26 role substitutions checked the source
+and reader boundaries. These gates used zero physical worlds.
+
 ### 2026-12-24. Stopped pilot and an exact rehearsal of the reader
 
 [Component thirty](../../sdk/discovery/creature_comparison_component_v30.json)

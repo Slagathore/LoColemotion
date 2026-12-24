@@ -1,0 +1,1236 @@
+{
+  "schema_version": "locolemotion_creature_archive_order_result_v2",
+  "source_commit": "6deb7c9eeff92402235637d4eaef4aa2f8d44a2c",
+  "date": "2026-12-24",
+  "component": {
+    "path": "sdk/discovery/creature_comparison_component_v30.json",
+    "sha256": "b099e6325878a713ee2b128e5443c4fd35f17e610e567ed8674b203d84574130"
+  },
+  "retained_in": "SporeSpore_Evidence",
+  "all_attempts_retained": true,
+  "confirmed_gain": false,
+  "physical_acceptance_authority": false,
+  "training_data_authority": false,
+  "automatic_adoption": false,
+  "release_authority": false,
+  "model_trained": false,
+  "equivalence_authority": false,
+  "qualification_authority": false,
+  "challenge_execution_authority": false,
+  "step": "refine",
+  "question": "On a complete V3 motion directory, how much of the verification read cost belongs to request and reply files? Does interleaving these messages by tick or checking metadata on the open file save time?",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "core",
+    "authority_mode": "archive_only",
+    "question_class": "development"
+  },
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "design": {
+    "step": "refine",
+    "ledger_scope": {
+      "subsystem": "discovery",
+      "engine_scope": "core",
+      "authority_mode": "archive_only",
+      "question_class": "development"
+    },
+    "question": "On a complete V3 motion directory, how much of the verification read cost belongs to request and reply files? Does interleaving these messages by tick or checking metadata on the open file save time?",
+    "why": "The owner builds an inventory after its internal clock stops. The earlier smaller archive comparisons prioritized serial reads by handle over resolving each path. The actual inventory uses an ordinary stat and file digest with sorted names. Compare that control and isolate order against a handle check before changing a production path.",
+    "comparison": "A uses the recorded inventory inner loop with is_file, stat and file_digest in sorted path order. B uses a single open handle, verified final target, regular file, stable file identity, length and modification time around file_digest, in the same order. C repeats B with only request and reply files interleaved in decision order and the terminal observation last. Keep the same non-message positions. Use A B C then C B A on the pilot and the reverse starting order C B A then A B C on main. Require the exact observed inventory in every pass.",
+    "split": "Use all original artifacts in one motion directory on the pilot and main. Select body 2 sign 0, opening 7 then 187 then the return arm, first repetition. The two roles have separate fresh starts and horizons. Retain every other file and the original verification unchanged. Do not evict caches or claim a cold benchmark.",
+    "unit": "One complete motion directory within one role. Each method receives two matched passes per role, without parallel reads. Retain individual timings and the exact order, length and digest of each file.",
+    "seed": "No generation or draws. Use both archived arm starts from seed 1062259.",
+    "evaluator": "Measure each file with perf_counter_ns and each pass with both wall and process clocks. Include identity, size, hash and comparison to the pinned raw inventory. Exclude enumeration, order generation, postpass aggregation and the independent verification. Separate ask and reply files, control.jsonl and remaining files. Compare measured time shares with byte shares. Independently enumerate, check all bytes in reverse order by resolved paths, recreate both orders, verify every clock, reconstruct scores and compare original pilot and main inventory totals.",
+    "controls": "Detect wrong role or horizon, redirected target, changed size, file identity, timestamp, bad type, missing or duplicate file, changed hash, wrong order, swapped trial, changed clock and overlap. Exercise strict improvements, ties, losses, timing fractions and zero-claim behavior.",
+    "rule": "Require all bytes, all expected files and identical clocks under independent accounting. A leads B or B leads A only with strict advantage in all four adjacent total-wall comparisons. Test C against B under the same rule to isolate ordering. Report C against A separately. Report message files as the largest measured cost only if their combined per-file time exceeds both other groups on every observed pass of the original method. Use a lead for a wider trial only. No production integration or estimated overall speedup.",
+    "stop": "Fail closed on changed raw inventory, filesystem redirection, chronology mismatch, unexpected trace membership, test failure or independent disagreement. Preserve refusals and unknowns. Do not infer native or reader speed from the inventory loop.",
+    "cost": "Twelve serial timed passes, six per selected complete motion directory. Two independent content passes. Retain all 31692 timed protocol-message visits plus the remaining files in those two directories. Maximum 1200 seconds per stage, no physics or controller. Also validate the earlier retained timing logs against the same original file pins. Do not replay the elapsed clocks or count them as additional starts.",
+    "limits": "A separate read after the owner, verifier and archive checks cannot reproduce their initial cache state or other system load. One directory per role does not estimate the whole machine or archive. File-clock costs exclude the rest of the owner and reader.",
+    "arm": "rapier_parry_2_1_7_0_return_0",
+    "order": [
+      "ABCCBA",
+      "CBAABC"
+    ],
+    "horizons": [
+      1200,
+      1440
+    ],
+    "width_sha": "940393fbacd25fccb77347a495ec812717ba00c7c3765d90adbcdece3f1fb8a3",
+    "previous": [
+      [
+        "sdk2-creature-archive-order-v1-declaration-verification-fc13b399085047379708ef3a58f3d8de",
+        "a33f4accbc46963c0e61defccf585b483014940f85f8d293ed56aefb2a302247"
+      ],
+      [
+        "sdk2-creature-archive-order-controls-v1-verification-10e38b70ebbd43ab886d49b2422920c8",
+        "43e19bd8d07925b9d9d8dba1c5bd6428b43aa390edd141bf8bf0879231ad910b"
+      ],
+      [
+        "sdk2-creature-archive-order-read-v1-verification-4daef2c2ff524dd7b5a6ec6c37d2e006",
+        "0b07e675e4eac4250506b95506891c7c79174576cdd0273d92a383633dc9d900"
+      ],
+      [
+        "sdk2-creature-archive-order-verify-v1-verification-b64a404e4ed64889a6773d62ac58331d",
+        "67ac895b9d5e2026aa6196002562ab83282fea9668b429a3f34684e61257608a"
+      ]
+    ],
+    "recovery": "Preserve the first ungraded run. Reconstruct all twelve of its timing records under the repaired independent reader and report them separately as technical history. Use only a fresh complete pass set for the frozen decision. Declare disagreement between pass sets as instability, with no change to a production method.",
+    "parents": [
+      [
+        "sdk2-lean-return-route-v3",
+        "57608485098183a87c44950e1bd06a720d5d3722feb13fd1860f6de67885dfeb"
+      ],
+      [
+        "sdk2-lean-return-route-v3-verification-4be043fd7585423a9ff19658fef28217",
+        "bde518d69f191ed810cb70f12ad62564ab241e18a12154ca45786c805e4e72c7"
+      ],
+      [
+        "sdk2-lean-return-v3",
+        "22780cc0fd29e742b5fdf264c63f6212f36b24557a02f180f20c26469d625fa4"
+      ],
+      [
+        "sdk2-lean-return-v3-verification-0463dd4eb74c41a4b2e68a20ccb1e2d9",
+        "db9a9c8935049d0d6578f374657b1ca55de16e61698a7f73a2e87f22373d98a8"
+      ],
+      [
+        "sdk2-creature-archive-order-v1-declaration-verification-fc13b399085047379708ef3a58f3d8de",
+        "a33f4accbc46963c0e61defccf585b483014940f85f8d293ed56aefb2a302247"
+      ],
+      [
+        "sdk2-creature-archive-order-controls-v1-verification-10e38b70ebbd43ab886d49b2422920c8",
+        "43e19bd8d07925b9d9d8dba1c5bd6428b43aa390edd141bf8bf0879231ad910b"
+      ],
+      [
+        "sdk2-creature-archive-order-read-v1-verification-4daef2c2ff524dd7b5a6ec6c37d2e006",
+        "0b07e675e4eac4250506b95506891c7c79174576cdd0273d92a383633dc9d900"
+      ],
+      [
+        "sdk2-creature-archive-order-verify-v1-verification-b64a404e4ed64889a6773d62ac58331d",
+        "67ac895b9d5e2026aa6196002562ab83282fea9668b429a3f34684e61257608a"
+      ]
+    ],
+    "repair": "Rename the top-level trial index that shadowed the JSON loader. Preserve the initial stage as ungraded and check its entire read log separately under the corrected reader. Retain the full two-role comparison, file identities, order, timing rule and refusal tests on a fresh attempt.",
+    "schema_version": "locolemotion_creature_archive_order_v2",
+    "component": "b099e6325878a713ee2b128e5443c4fd35f17e610e567ed8674b203d84574130",
+    "source": "6deb7c9eeff92402235637d4eaef4aa2f8d44a2c",
+    "world_build_count": 0,
+    "solver_steps": 0,
+    "physical_acceptance_authority": false,
+    "training_data_authority": false,
+    "model_trained": false,
+    "challenge_execution_authority": false,
+    "automatic_adoption": false,
+    "release_authority": false,
+    "equivalence_authority": false,
+    "programs": {
+      "controls": "3014e82d9c7b80539a7b250de1ee6cce83dec70eed86a4f1cc3c677857d2d30d",
+      "read": "bcfd03b9b37de90901d267f3ee86df825f54fa16f5519ebce78ee26420473816",
+      "verify": "4d6a3e9d32cffe79cd8d3eb138e0ab1ac9ef8a286d7b75b6ffa8ac4704096378"
+    },
+    "modules_bytes": [
+      {
+        "path": "sdk/discovery/run_creature_native.py",
+        "sha256": "690122157207ae5fd0197ac2b4fb661b3408988c354ab1845af4cfbdb80a20e4",
+        "byte_length": 18767
+      },
+      {
+        "path": "sdk/discovery/run_creature_feedback.py",
+        "sha256": "d696f683dd646df388d557fd9905068b7832f2b148b1804f42a423ede7bb9142",
+        "byte_length": 21390
+      },
+      {
+        "path": "sdk/discovery/creature_native.py",
+        "sha256": "fbe42cfb92cbb8d3e63c2ca0a41713c2c879210c9a19cfe4d2b49111b44ecb0f",
+        "byte_length": 72538
+      },
+      {
+        "path": "sdk/discovery/gpu_quadruped_model.py",
+        "sha256": "49ce9a6f9d22aa8e7ed655c53362e84144a249492131a5a74196b118375629d9",
+        "byte_length": 6323
+      }
+    ],
+    "sources": [
+      {
+        "path": "sdk/discovery/creature_comparison_component_v30.json",
+        "sha256": "b099e6325878a713ee2b128e5443c4fd35f17e610e567ed8674b203d84574130",
+        "byte_length": 545443
+      },
+      {
+        "path": "sdk/discovery/creature_lean_return_v3.json",
+        "sha256": "225aa33ecd1cafbfd45ee6dbead2bfdf350d79471bc2ba8010262923d34bfc74",
+        "byte_length": 515121
+      },
+      {
+        "path": "sdk/discovery/creature_archive_file_width_result_v1.json",
+        "sha256": "940393fbacd25fccb77347a495ec812717ba00c7c3765d90adbcdece3f1fb8a3",
+        "byte_length": 16108
+      }
+    ]
+  },
+  "status": "no_order_advantage",
+  "interpretation": "The fresh twelve passes matched all 31,776 files read, including 31,692 protocol messages. On the four passes of the original method the messages took 232 to 265 ms per motion folder versus 57 to 66 ms for its larger control log. The handle and tick-order alternatives produced mixed timings against each other and the original loop. The repaired reader also reproduced the ungraded first logs, where the original method was consistently faster than either alternative. The internal-clock gap cannot be assigned to this later warmed read.",
+  "next_gate": "Keep the inventory method unchanged. To attribute the longer delay, instrument the final inventory and receipt stages in the next fresh development role. Keep the independent read and compare like intervals only.",
+  "earlier_declarations": [
+    {
+      "design": {
+        "step": "refine",
+        "ledger_scope": {
+          "subsystem": "discovery",
+          "engine_scope": "core",
+          "authority_mode": "archive_only",
+          "question_class": "development"
+        },
+        "question": "On a complete V3 motion directory, how much of the verification read cost belongs to request and reply files? Does interleaving these messages by tick or checking metadata on the open file save time?",
+        "why": "The owner builds an inventory after its internal clock stops. The earlier smaller archive comparisons prioritized serial reads by handle over resolving each path. The actual inventory uses an ordinary stat and file digest with sorted names. Compare that control and isolate order against a handle check before changing a production path.",
+        "comparison": "A uses the recorded inventory inner loop with is_file, stat and file_digest in sorted path order. B uses a single open handle, verified final target, regular file, stable file identity, length and modification time around file_digest, in the same order. C repeats B with only request and reply files interleaved in decision order and the terminal observation last. Keep the same non-message positions. Use A B C then C B A on the pilot and the reverse starting order C B A then A B C on main. Require the exact observed inventory in every pass.",
+        "split": "Use all original artifacts in one motion directory on the pilot and main. Select body 2 sign 0, opening 7 then 187 then the return arm, first repetition. The two roles have separate fresh starts and horizons. Retain every other file and the original verification unchanged. Do not evict caches or claim a cold benchmark.",
+        "unit": "One complete motion directory within one role. Each method receives two matched passes per role, without parallel reads. Retain individual timings and the exact order, length and digest of each file.",
+        "seed": "No generation or draws. Use both archived arm starts from seed 1062259.",
+        "evaluator": "Measure each file with perf_counter_ns and each pass with both wall and process clocks. Include identity, size, hash and comparison to the pinned raw inventory. Exclude enumeration, order generation, postpass aggregation and the independent verification. Separate ask and reply files, control.jsonl and remaining files. Compare measured time shares with byte shares. Independently enumerate, check all bytes in reverse order by resolved paths, recreate both orders, verify every clock, reconstruct scores and compare original pilot and main inventory totals.",
+        "controls": "Detect wrong role or horizon, redirected target, changed size, file identity, timestamp, bad type, missing or duplicate file, changed hash, wrong order, swapped trial, changed clock and overlap. Exercise strict improvements, ties, losses, timing fractions and zero-claim behavior.",
+        "rule": "Require all bytes, all expected files and identical clocks under independent accounting. A leads B or B leads A only with strict advantage in all four adjacent total-wall comparisons. Test C against B under the same rule to isolate ordering. Report C against A separately. Report message files as the largest measured cost only if their combined per-file time exceeds both other groups on every observed pass of the original method. Use a lead for a wider trial only. No production integration or estimated overall speedup.",
+        "stop": "Fail closed on changed raw inventory, filesystem redirection, chronology mismatch, unexpected trace membership, test failure or independent disagreement. Preserve refusals and unknowns. Do not infer native or reader speed from the inventory loop.",
+        "cost": "Twelve serial timed passes, six per selected complete motion directory. Two independent content passes. Retain all 31692 timed protocol-message visits plus the remaining files in those two directories. Maximum 1200 seconds per stage, no physics or controller.",
+        "limits": "A separate read after the owner, verifier and archive checks cannot reproduce their initial cache state or other system load. One directory per role does not estimate the whole machine or archive. File-clock costs exclude the rest of the owner and reader.",
+        "arm": "rapier_parry_2_1_7_0_return_0",
+        "order": [
+          "ABCCBA",
+          "CBAABC"
+        ],
+        "horizons": [
+          1200,
+          1440
+        ],
+        "width_sha": "940393fbacd25fccb77347a495ec812717ba00c7c3765d90adbcdece3f1fb8a3",
+        "parents": [
+          [
+            "sdk2-lean-return-route-v3",
+            "57608485098183a87c44950e1bd06a720d5d3722feb13fd1860f6de67885dfeb"
+          ],
+          [
+            "sdk2-lean-return-route-v3-verification-4be043fd7585423a9ff19658fef28217",
+            "bde518d69f191ed810cb70f12ad62564ab241e18a12154ca45786c805e4e72c7"
+          ],
+          [
+            "sdk2-lean-return-v3",
+            "22780cc0fd29e742b5fdf264c63f6212f36b24557a02f180f20c26469d625fa4"
+          ],
+          [
+            "sdk2-lean-return-v3-verification-0463dd4eb74c41a4b2e68a20ccb1e2d9",
+            "db9a9c8935049d0d6578f374657b1ca55de16e61698a7f73a2e87f22373d98a8"
+          ]
+        ],
+        "schema_version": "locolemotion_creature_archive_order_v1",
+        "component": "b099e6325878a713ee2b128e5443c4fd35f17e610e567ed8674b203d84574130",
+        "source": "6deb7c9eeff92402235637d4eaef4aa2f8d44a2c",
+        "world_build_count": 0,
+        "solver_steps": 0,
+        "physical_acceptance_authority": false,
+        "training_data_authority": false,
+        "model_trained": false,
+        "challenge_execution_authority": false,
+        "automatic_adoption": false,
+        "release_authority": false,
+        "equivalence_authority": false,
+        "programs": {
+          "controls": "f7da0df4624a985a5b909d940020464873554f2f5714aa8248097707da6a828d",
+          "read": "24b520ef85fb837b538cc36e6e4b4113f82216edb76c289fe4a97331455f21cf",
+          "verify": "588175a593bbe9dd4d67679d8dd50a9fc8a0d99c383f454a09a4fbf4012abe92"
+        },
+        "modules_bytes": [
+          {
+            "path": "sdk/discovery/run_creature_native.py",
+            "sha256": "690122157207ae5fd0197ac2b4fb661b3408988c354ab1845af4cfbdb80a20e4",
+            "byte_length": 18767
+          },
+          {
+            "path": "sdk/discovery/run_creature_feedback.py",
+            "sha256": "d696f683dd646df388d557fd9905068b7832f2b148b1804f42a423ede7bb9142",
+            "byte_length": 21390
+          },
+          {
+            "path": "sdk/discovery/creature_native.py",
+            "sha256": "fbe42cfb92cbb8d3e63c2ca0a41713c2c879210c9a19cfe4d2b49111b44ecb0f",
+            "byte_length": 72538
+          },
+          {
+            "path": "sdk/discovery/gpu_quadruped_model.py",
+            "sha256": "49ce9a6f9d22aa8e7ed655c53362e84144a249492131a5a74196b118375629d9",
+            "byte_length": 6323
+          }
+        ],
+        "sources": [
+          {
+            "path": "sdk/discovery/creature_comparison_component_v30.json",
+            "sha256": "b099e6325878a713ee2b128e5443c4fd35f17e610e567ed8674b203d84574130",
+            "byte_length": 545443
+          },
+          {
+            "path": "sdk/discovery/creature_lean_return_v3.json",
+            "sha256": "225aa33ecd1cafbfd45ee6dbead2bfdf350d79471bc2ba8010262923d34bfc74",
+            "byte_length": 515121
+          },
+          {
+            "path": "sdk/discovery/creature_archive_file_width_result_v1.json",
+            "sha256": "940393fbacd25fccb77347a495ec812717ba00c7c3765d90adbcdece3f1fb8a3",
+            "byte_length": 16108
+          }
+        ]
+      },
+      "retained": [
+        {
+          "archive_relative_path": "sdk2-creature-archive-order-v1-declaration-verification-fc13b399085047379708ef3a58f3d8de",
+          "receipt": {
+            "path": "receipt.json",
+            "sha256": "a33f4accbc46963c0e61defccf585b483014940f85f8d293ed56aefb2a302247",
+            "byte_length": 1457
+          },
+          "input_count": 4,
+          "retained_files": 4,
+          "retained_bytes": 16107,
+          "ok": true,
+          "exit_code": 0,
+          "wall_s": 0.540212000021711,
+          "source_commit": "6deb7c9eeff92402235637d4eaef4aa2f8d44a2c",
+          "invocation": {
+            "byte_length": 8036,
+            "path": "invocation.json",
+            "sha256": "aa0a28043717285ab94470fbef0839ab4389d663b9a4d59a8ab52abeaa3ab424"
+          },
+          "stdout": {
+            "byte_length": 6614,
+            "path": "stdout.log",
+            "sha256": "efad021ffe9a0db295ae15f97d076bd92be53a6dc6e81be007c8f5feba807ddf"
+          },
+          "stderr": {
+            "byte_length": 0,
+            "path": "stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        {
+          "archive_relative_path": "sdk2-creature-archive-order-controls-v1-verification-10e38b70ebbd43ab886d49b2422920c8",
+          "receipt": {
+            "path": "receipt.json",
+            "sha256": "43e19bd8d07925b9d9d8dba1c5bd6428b43aa390edd141bf8bf0879231ad910b",
+            "byte_length": 1622
+          },
+          "input_count": 5,
+          "retained_files": 4,
+          "retained_bytes": 16484,
+          "ok": true,
+          "exit_code": 0,
+          "wall_s": 0.9113348000100814,
+          "source_commit": "6deb7c9eeff92402235637d4eaef4aa2f8d44a2c",
+          "invocation": {
+            "byte_length": 14432,
+            "path": "invocation.json",
+            "sha256": "d85de4d60d9cdedd5326b0887c5e97a8d1f65e784feb6bbab97bd8c009877617"
+          },
+          "stdout": {
+            "byte_length": 430,
+            "path": "stdout.log",
+            "sha256": "a74d70784257e8462216db0295a7266cbeebd9b96cb2c1c1d54be7efc35a4df3"
+          },
+          "stderr": {
+            "byte_length": 0,
+            "path": "stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        {
+          "archive_relative_path": "sdk2-creature-archive-order-read-v1-verification-4daef2c2ff524dd7b5a6ec6c37d2e006",
+          "receipt": {
+            "path": "receipt.json",
+            "sha256": "0b07e675e4eac4250506b95506891c7c79174576cdd0273d92a383633dc9d900",
+            "byte_length": 1786
+          },
+          "input_count": 6,
+          "retained_files": 4,
+          "retained_bytes": 4085834,
+          "ok": true,
+          "exit_code": 0,
+          "wall_s": 5.587574200006202,
+          "source_commit": "6deb7c9eeff92402235637d4eaef4aa2f8d44a2c",
+          "invocation": {
+            "byte_length": 10252,
+            "path": "invocation.json",
+            "sha256": "065a0dd9dc1648ef2fdd5b697481a4aa45e0332b753f4a81030b83b675611cc9"
+          },
+          "stdout": {
+            "byte_length": 4073796,
+            "path": "stdout.log",
+            "sha256": "08b47ee668c724580f855ed96de48ebb4211faeeff8f931dbe203b39044a9e69"
+          },
+          "stderr": {
+            "byte_length": 0,
+            "path": "stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        {
+          "archive_relative_path": "sdk2-creature-archive-order-verify-v1-verification-b64a404e4ed64889a6773d62ac58331d",
+          "receipt": {
+            "path": "receipt.json",
+            "sha256": "67ac895b9d5e2026aa6196002562ab83282fea9668b429a3f34684e61257608a",
+            "byte_length": 1941
+          },
+          "input_count": 7,
+          "retained_files": 4,
+          "retained_bytes": 13182,
+          "ok": false,
+          "exit_code": 1,
+          "wall_s": 1.3479750999831595,
+          "source_commit": "6deb7c9eeff92402235637d4eaef4aa2f8d44a2c",
+          "invocation": {
+            "byte_length": 11052,
+            "path": "invocation.json",
+            "sha256": "bf70790062bd849f95bc3d9e320e5d81f189f06845dd8301591c100485b672ac"
+          },
+          "stdout": {
+            "byte_length": 0,
+            "path": "stdout.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stderr": {
+            "byte_length": 189,
+            "path": "stderr.log",
+            "sha256": "8d5dd5b96259f4dcc3124b283e75fcf572c8aa59d49d993629527502e8b9f430"
+          }
+        }
+      ],
+      "status": "technical_stop",
+      "passed": false,
+      "reason": "On the second role, the independent reader tried to call its trial index as the JSON reader. All timing logs had been captured but the check had not completed.",
+      "repair": "Rename the top-level trial index that shadowed the JSON loader. Preserve the initial stage as ungraded and check its entire read log separately under the corrected reader. Retain the full two-role comparison, file identities, order, timing rule and refusal tests on a fresh attempt.",
+      "failed_stage": 3,
+      "original_error": {
+        "byte_length": 189,
+        "path": "stderr.log",
+        "sha256": "8d5dd5b96259f4dcc3124b283e75fcf572c8aa59d49d993629527502e8b9f430"
+      },
+      "auxiliary": []
+    }
+  ],
+  "independent_reader": 3,
+  "retained": [
+    {
+      "archive_relative_path": "sdk2-creature-archive-order-v2-declaration-verification-7f8611ed723043d6bbd0d4ca056972c2",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "d58b0b2d56f052b5b90c55254460f54dccec0be6af069747781a4207ad54d5e5",
+        "byte_length": 2100
+      },
+      "input_count": 8,
+      "retained_files": 4,
+      "retained_bytes": 21559,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 0.5141666000126861,
+      "source_commit": "6deb7c9eeff92402235637d4eaef4aa2f8d44a2c",
+      "invocation": {
+        "byte_length": 10782,
+        "path": "invocation.json",
+        "sha256": "028923162093545e3d267bf865019209ddee801d3f377e7c80cd43c9a93cf584"
+      },
+      "stdout": {
+        "byte_length": 8677,
+        "path": "stdout.log",
+        "sha256": "9efca7b245a1ad2ad337910ed9319a9e5e16e2224f847fccce0e620755db0a9f"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "archive_relative_path": "sdk2-creature-archive-order-controls-v2-verification-91fe453922b9419b8ef8a5a231450653",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "b765ad53e3c8a80fa3a24c6c88f24de6a95008e24c127ac509b12b2f0aba6fba",
+        "byte_length": 2263
+      },
+      "input_count": 9,
+      "retained_files": 4,
+      "retained_bytes": 17812,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 0.7221277999924496,
+      "source_commit": "6deb7c9eeff92402235637d4eaef4aa2f8d44a2c",
+      "invocation": {
+        "byte_length": 15119,
+        "path": "invocation.json",
+        "sha256": "ba44b6c7c1104c3279bcd9cf0530c8db8b6d903d14ea66c6f49b19b26376c3db"
+      },
+      "stdout": {
+        "byte_length": 430,
+        "path": "stdout.log",
+        "sha256": "ae0d290edbc1d2e326cc5a8521d12da7c19504279c17c06b355fb53c3ae915e3"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "archive_relative_path": "sdk2-creature-archive-order-read-v2-verification-6f07358d7c784997acab579ac3bbf236",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "891665e0cf2844750b3e81e8164d81886416bafe150a59a504e4b334ccab2ebd",
+        "byte_length": 2426
+      },
+      "input_count": 10,
+      "retained_files": 4,
+      "retained_bytes": 4091965,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 5.38497280003503,
+      "source_commit": "6deb7c9eeff92402235637d4eaef4aa2f8d44a2c",
+      "invocation": {
+        "byte_length": 11567,
+        "path": "invocation.json",
+        "sha256": "949e5b54ab2817643e8c2c5b2c8147d4bdce6e0cda63e631cd58fdb6cb412fd8"
+      },
+      "stdout": {
+        "byte_length": 4077972,
+        "path": "stdout.log",
+        "sha256": "7fb0e4709f0e8b10f15d7063dd7b95d48e3d2a734a14abbbe0f7e4290cdc4855"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "archive_relative_path": "sdk2-creature-archive-order-verify-v2-verification-b1d9e47f97ec41c98aea6e70aafc3253",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "50cc1374140874eeb81252542379df6783662cdaa7ee984058da4acdb2e9005a",
+        "byte_length": 2581
+      },
+      "input_count": 11,
+      "retained_files": 4,
+      "retained_bytes": 24317,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 2.116408500005491,
+      "source_commit": "6deb7c9eeff92402235637d4eaef4aa2f8d44a2c",
+      "invocation": {
+        "byte_length": 12649,
+        "path": "invocation.json",
+        "sha256": "6665441ba05c8514b27e93aa79d8e15529bf3311a5777933bbaacfff35ef63cb"
+      },
+      "stdout": {
+        "byte_length": 9087,
+        "path": "stdout.log",
+        "sha256": "c444834b0f473d0012c147440f9cd6ac9e40d00ca517c5970c1ebd9ee8b80af5"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "summary": {
+    "controls": {
+      "source_commit": "6deb7c9eeff92402235637d4eaef4aa2f8d44a2c",
+      "world_build_count": 0,
+      "solver_steps": 0,
+      "training_data_authority": false,
+      "physical_acceptance_authority": false,
+      "release_authority": false,
+      "proposal": [
+        "sdk2-creature-archive-order-v2-declaration-verification-7f8611ed723043d6bbd0d4ca056972c2",
+        "d58b0b2d56f052b5b90c55254460f54dccec0be6af069747781a4207ad54d5e5"
+      ],
+      "valid": true,
+      "positive": 22,
+      "negative": 112
+    },
+    "result": {
+      "timings": [
+        {
+          "groups": {
+            "control": [
+              1,
+              91308849,
+              56760700
+            ],
+            "messages": [
+              2401,
+              23822659,
+              235315000
+            ],
+            "others": [
+              6,
+              2725,
+              671400
+            ]
+          },
+          "cpu_ns": 281250000,
+          "wall_ns": 293349400,
+          "method": "A",
+          "role": "sdk2-lean-return-route-v3",
+          "log_sha256": "acaa52703d305973d627e8cf691fa492d28fb861c16bf0917024ee3136708bfe",
+          "untimed_ns": 602300
+        },
+        {
+          "groups": {
+            "control": [
+              1,
+              91308849,
+              56546400
+            ],
+            "messages": [
+              2401,
+              23822659,
+              259689400
+            ],
+            "others": [
+              6,
+              2725,
+              784300
+            ]
+          },
+          "cpu_ns": 312500000,
+          "wall_ns": 317518800,
+          "method": "B",
+          "role": "sdk2-lean-return-route-v3",
+          "log_sha256": "3b4adc59a093c7144f6ddac7a356db6b9167c9a9e1f1ca0d719bca7c61c42410",
+          "untimed_ns": 498700
+        },
+        {
+          "groups": {
+            "control": [
+              1,
+              91308849,
+              53667400
+            ],
+            "messages": [
+              2401,
+              23822659,
+              234486300
+            ],
+            "others": [
+              6,
+              2725,
+              750500
+            ]
+          },
+          "cpu_ns": 281250000,
+          "wall_ns": 289379300,
+          "method": "C",
+          "role": "sdk2-lean-return-route-v3",
+          "log_sha256": "497d3f6c7158e579013d17c530cdd321c1f43a299bf6f4e907b883614902060b",
+          "untimed_ns": 475100
+        },
+        {
+          "groups": {
+            "control": [
+              1,
+              91308849,
+              53954700
+            ],
+            "messages": [
+              2401,
+              23822659,
+              238854800
+            ],
+            "others": [
+              6,
+              2725,
+              698500
+            ]
+          },
+          "cpu_ns": 296875000,
+          "wall_ns": 294005800,
+          "method": "C",
+          "role": "sdk2-lean-return-route-v3",
+          "log_sha256": "5cc5006d0cfae6434931dabe93071fd4f99134c3b96ba8306a8c9534a3c7cc9f",
+          "untimed_ns": 497800
+        },
+        {
+          "groups": {
+            "control": [
+              1,
+              91308849,
+              53059200
+            ],
+            "messages": [
+              2401,
+              23822659,
+              229623900
+            ],
+            "others": [
+              6,
+              2725,
+              785000
+            ]
+          },
+          "cpu_ns": 281250000,
+          "wall_ns": 284016200,
+          "method": "B",
+          "role": "sdk2-lean-return-route-v3",
+          "log_sha256": "494cb8ad1dcf7758579eccaafd303e02ed4ed54b3429a8456e94fd9ccf9d4c41",
+          "untimed_ns": 548100
+        },
+        {
+          "groups": {
+            "control": [
+              1,
+              91308849,
+              58698700
+            ],
+            "messages": [
+              2401,
+              23822659,
+              231865900
+            ],
+            "others": [
+              6,
+              2725,
+              655000
+            ]
+          },
+          "cpu_ns": 281250000,
+          "wall_ns": 291786400,
+          "method": "A",
+          "role": "sdk2-lean-return-route-v3",
+          "log_sha256": "5f9899e47fc776317784e8bca9fe4ac11db38f4661caa21a2c996eca61615615",
+          "untimed_ns": 566800
+        },
+        {
+          "groups": {
+            "control": [
+              1,
+              108064473,
+              67205000
+            ],
+            "messages": [
+              2881,
+              28416618,
+              310624300
+            ],
+            "others": [
+              6,
+              2702,
+              707700
+            ]
+          },
+          "cpu_ns": 375000000,
+          "wall_ns": 379180400,
+          "method": "C",
+          "role": "sdk2-lean-return-v3",
+          "log_sha256": "b5d93b92e8cde871b12810e9fa7eca7f4a9f397461af746adaedfd1909dc0d80",
+          "untimed_ns": 643400
+        },
+        {
+          "groups": {
+            "control": [
+              1,
+              108064473,
+              62868500
+            ],
+            "messages": [
+              2881,
+              28416618,
+              269705700
+            ],
+            "others": [
+              6,
+              2702,
+              701200
+            ]
+          },
+          "cpu_ns": 328125000,
+          "wall_ns": 333850400,
+          "method": "B",
+          "role": "sdk2-lean-return-v3",
+          "log_sha256": "fc3670a64bf7680c825d90d17a20dd2aa5e1ad50b097d25fe98d4396030bdd6b",
+          "untimed_ns": 575000
+        },
+        {
+          "groups": {
+            "control": [
+              1,
+              108064473,
+              66177500
+            ],
+            "messages": [
+              2881,
+              28416618,
+              259052700
+            ],
+            "others": [
+              6,
+              2702,
+              619600
+            ]
+          },
+          "cpu_ns": 328125000,
+          "wall_ns": 326460300,
+          "method": "A",
+          "role": "sdk2-lean-return-v3",
+          "log_sha256": "9beada3c167a3ce260fe688b236f4aeaf2d26bc070b49fc328571d8022def1dd",
+          "untimed_ns": 610500
+        },
+        {
+          "groups": {
+            "control": [
+              1,
+              108064473,
+              63661300
+            ],
+            "messages": [
+              2881,
+              28416618,
+              264885400
+            ],
+            "others": [
+              6,
+              2702,
+              628200
+            ]
+          },
+          "cpu_ns": 328125000,
+          "wall_ns": 329819700,
+          "method": "A",
+          "role": "sdk2-lean-return-v3",
+          "log_sha256": "354e92579b79a1114dc6a8cefadf5e1b7858688db9cc1ee49cabd9948fcf9bdc",
+          "untimed_ns": 644800
+        },
+        {
+          "groups": {
+            "control": [
+              1,
+              108064473,
+              67925600
+            ],
+            "messages": [
+              2881,
+              28416618,
+              304600800
+            ],
+            "others": [
+              6,
+              2702,
+              698000
+            ]
+          },
+          "cpu_ns": 375000000,
+          "wall_ns": 373876500,
+          "method": "B",
+          "role": "sdk2-lean-return-v3",
+          "log_sha256": "781c19c7497c18e55ef983631edec0a6ff07734e1bd84a039a78db0d8d9b781e",
+          "untimed_ns": 652100
+        },
+        {
+          "groups": {
+            "control": [
+              1,
+              108064473,
+              67017800
+            ],
+            "messages": [
+              2881,
+              28416618,
+              335714000
+            ],
+            "others": [
+              6,
+              2702,
+              729700
+            ]
+          },
+          "cpu_ns": 406250000,
+          "wall_ns": 404120200,
+          "method": "C",
+          "role": "sdk2-lean-return-v3",
+          "log_sha256": "0942691212b85d10fbc84f9ae11f85fe8b231819b81df7fa4cdab3f6e199aec5",
+          "untimed_ns": 658700
+        }
+      ],
+      "cost": {
+        "reads": 31776,
+        "bytes": 1509708156,
+        "protocol": 31692
+      },
+      "contrasts": [
+        [
+          -24169400,
+          28139500,
+          3970100
+        ],
+        [
+          7770200,
+          -9989600,
+          -2219400
+        ],
+        [
+          -7390100,
+          -45330000,
+          -52720100
+        ],
+        [
+          -44056800,
+          -30243700,
+          -74300500
+        ]
+      ],
+      "verdicts": {
+        "A_B": "mixed",
+        "B_C": "mixed",
+        "A_C": "mixed"
+      },
+      "messages_largest": true,
+      "applied": false,
+      "solver_effect": false,
+      "earlier_ungraded": {
+        "timings": [
+          {
+            "groups": {
+              "control": [
+                1,
+                91308849,
+                58177700
+              ],
+              "messages": [
+                2401,
+                23822659,
+                258759100
+              ],
+              "others": [
+                6,
+                2725,
+                682800
+              ]
+            },
+            "cpu_ns": 328125000,
+            "wall_ns": 318339500,
+            "method": "A",
+            "role": "sdk2-lean-return-route-v3",
+            "log_sha256": "bf716981c102cffffd7b1d520bcd9fa1834354fd6165f93822c05635279898e4",
+            "untimed_ns": 719900
+          },
+          {
+            "groups": {
+              "control": [
+                1,
+                91308849,
+                59725300
+              ],
+              "messages": [
+                2401,
+                23822659,
+                268538000
+              ],
+              "others": [
+                6,
+                2725,
+                890400
+              ]
+            },
+            "cpu_ns": 328125000,
+            "wall_ns": 329694700,
+            "method": "B",
+            "role": "sdk2-lean-return-route-v3",
+            "log_sha256": "a58387b51724ffd46b9b52ea26e2bc50769c86be8afb8ec373910053c506c823",
+            "untimed_ns": 541000
+          },
+          {
+            "groups": {
+              "control": [
+                1,
+                91308849,
+                57286000
+              ],
+              "messages": [
+                2401,
+                23822659,
+                261390800
+              ],
+              "others": [
+                6,
+                2725,
+                772300
+              ]
+            },
+            "cpu_ns": 328125000,
+            "wall_ns": 320011800,
+            "method": "C",
+            "role": "sdk2-lean-return-route-v3",
+            "log_sha256": "70e78295f8982bda73726b49a301e13f16a40dc893fbb773a883a965667338e5",
+            "untimed_ns": 562700
+          },
+          {
+            "groups": {
+              "control": [
+                1,
+                91308849,
+                55853900
+              ],
+              "messages": [
+                2401,
+                23822659,
+                256681900
+              ],
+              "others": [
+                6,
+                2725,
+                775000
+              ]
+            },
+            "cpu_ns": 312500000,
+            "wall_ns": 313833900,
+            "method": "C",
+            "role": "sdk2-lean-return-route-v3",
+            "log_sha256": "1d5a4aae4b0c14b088bb2a6426a13720fa15905e528b2b1ddf9bf65b3b0eab24",
+            "untimed_ns": 523100
+          },
+          {
+            "groups": {
+              "control": [
+                1,
+                91308849,
+                57446300
+              ],
+              "messages": [
+                2401,
+                23822659,
+                260370200
+              ],
+              "others": [
+                6,
+                2725,
+                826200
+              ]
+            },
+            "cpu_ns": 312500000,
+            "wall_ns": 319174100,
+            "method": "B",
+            "role": "sdk2-lean-return-route-v3",
+            "log_sha256": "2c4a6d3076c2d96128890896bac7505b2ed917a12bcc16fd3519f9f9dd107752",
+            "untimed_ns": 531400
+          },
+          {
+            "groups": {
+              "control": [
+                1,
+                91308849,
+                56585200
+              ],
+              "messages": [
+                2401,
+                23822659,
+                214718900
+              ],
+              "others": [
+                6,
+                2725,
+                685000
+              ]
+            },
+            "cpu_ns": 265625000,
+            "wall_ns": 272553300,
+            "method": "A",
+            "role": "sdk2-lean-return-route-v3",
+            "log_sha256": "35431af115ab5f5a2a862cf86653f6f3d3ba2ebf977cf4d61d1d540d8fee62cb",
+            "untimed_ns": 564200
+          },
+          {
+            "groups": {
+              "control": [
+                1,
+                108064473,
+                69935300
+              ],
+              "messages": [
+                2881,
+                28416618,
+                337331600
+              ],
+              "others": [
+                6,
+                2702,
+                783200
+              ]
+            },
+            "cpu_ns": 390625000,
+            "wall_ns": 408753700,
+            "method": "C",
+            "role": "sdk2-lean-return-v3",
+            "log_sha256": "51467b3c3bd686c292ad887e957c1b855e2067b8f526eed11655713230be2d17",
+            "untimed_ns": 703600
+          },
+          {
+            "groups": {
+              "control": [
+                1,
+                108064473,
+                66349400
+              ],
+              "messages": [
+                2881,
+                28416618,
+                311210000
+              ],
+              "others": [
+                6,
+                2702,
+                741400
+              ]
+            },
+            "cpu_ns": 375000000,
+            "wall_ns": 378984600,
+            "method": "B",
+            "role": "sdk2-lean-return-v3",
+            "log_sha256": "02e21609712f6a8f1fc24c824c72322c4c4045ad230065a6cf24a89550562d57",
+            "untimed_ns": 683800
+          },
+          {
+            "groups": {
+              "control": [
+                1,
+                108064473,
+                65832300
+              ],
+              "messages": [
+                2881,
+                28416618,
+                250393600
+              ],
+              "others": [
+                6,
+                2702,
+                660300
+              ]
+            },
+            "cpu_ns": 328125000,
+            "wall_ns": 317571600,
+            "method": "A",
+            "role": "sdk2-lean-return-v3",
+            "log_sha256": "a35d0fec39c456027044b1640e4ac17c595edb5ee9c360c72759ebafa8866238",
+            "untimed_ns": 685400
+          },
+          {
+            "groups": {
+              "control": [
+                1,
+                108064473,
+                67099700
+              ],
+              "messages": [
+                2881,
+                28416618,
+                259542400
+              ],
+              "others": [
+                6,
+                2702,
+                665700
+              ]
+            },
+            "cpu_ns": 328125000,
+            "wall_ns": 328060200,
+            "method": "A",
+            "role": "sdk2-lean-return-v3",
+            "log_sha256": "36d782ef35f83ce802923275f14f3cd3c0dfa25896ff0b2ddebef40c6a46d784",
+            "untimed_ns": 752400
+          },
+          {
+            "groups": {
+              "control": [
+                1,
+                108064473,
+                72008600
+              ],
+              "messages": [
+                2881,
+                28416618,
+                340953200
+              ],
+              "others": [
+                6,
+                2702,
+                751200
+              ]
+            },
+            "cpu_ns": 421875000,
+            "wall_ns": 414419900,
+            "method": "B",
+            "role": "sdk2-lean-return-v3",
+            "log_sha256": "85c8eb77ea83770183c63b4ff49b2a20c92726dd4c3a5d56bed01bd9d69519e0",
+            "untimed_ns": 706900
+          },
+          {
+            "groups": {
+              "control": [
+                1,
+                108064473,
+                68086000
+              ],
+              "messages": [
+                2881,
+                28416618,
+                359216300
+              ],
+              "others": [
+                6,
+                2702,
+                741600
+              ]
+            },
+            "cpu_ns": 421875000,
+            "wall_ns": 428798400,
+            "method": "C",
+            "role": "sdk2-lean-return-v3",
+            "log_sha256": "7595b732fae8b8e1b55846035d107f39e2ca9a682f11db97b84d59851d1980c3",
+            "untimed_ns": 754500
+          }
+        ],
+        "cost": {
+          "reads": 31776,
+          "bytes": 1509708156,
+          "protocol": 31692
+        },
+        "contrasts": [
+          [
+            -11355200,
+            9682900,
+            -1672300
+          ],
+          [
+            -46620800,
+            5340200,
+            -41280600
+          ],
+          [
+            -61413000,
+            -29769100,
+            -91182100
+          ],
+          [
+            -86359700,
+            -14378500,
+            -100738200
+          ]
+        ],
+        "verdicts": {
+          "A_B": "left",
+          "B_C": "mixed",
+          "A_C": "left"
+        },
+        "messages_largest": true,
+        "applied": false,
+        "solver_effect": false
+      }
+    },
+    "agreement": true
+  },
+  "auxiliary": []
+}

@@ -84,7 +84,7 @@ def survey(key, p, body, record, version, motor=None, *, signed=None):
         assert p["feedback_schema"] == "locolemotion_feedback_session_v3"
     else:
         assert p["feedback_schema"] == "locolemotion_signed_feedback_session_v1"
-        lean = p["schema_version"] == "locolemotion_lean_return_input_v1"
+        lean = p["schema_version"] in ("locolemotion_lean_return_input_v1", "locolemotion_timed_return_input_v1")
         assert not lean or p["host"] == "rapier_parry"
         stride = lean or p["schema_version"] == "locolemotion_stride_transfer_input_v1"
         assert ("continuation" in p) == stride
@@ -655,9 +655,13 @@ def replay(p, where, core, profile, views, stamps, raw):
         if p["feedback_schema"] == "locolemotion_signed_feedback_session_v1":
             from creature_amplitude_repeat import Cell
             assert p["seed"] == 1062259 and identity(profile) == identity(p["assignment"]["profile"])
-            if p["schema_version"] == "locolemotion_lean_return_input_v1":
-                from check_creature_lean_return_inputs import binding, Cell as Continuing
-                from check_creature_lean_return_replay import annotate, reenact as replay_return
+            if p["schema_version"] in ("locolemotion_lean_return_input_v1", "locolemotion_timed_return_input_v1"):
+                if p["schema_version"] == "locolemotion_timed_return_input_v1":
+                    from check_creature_timed_return_inputs import binding, Cell as Continuing
+                    from check_creature_timed_return_replay import annotate, reenact as replay_return
+                else:
+                    from check_creature_lean_return_inputs import binding, Cell as Continuing
+                    from check_creature_lean_return_replay import annotate, reenact as replay_return
                 annotate(views, raw["samples"], controls)
                 controller = Continuing(core, binding(p), seed=1062259)
             elif p["schema_version"] == "locolemotion_stride_transfer_input_v1":
@@ -686,7 +690,7 @@ def replay(p, where, core, profile, views, stamps, raw):
                 line = next(file)
                 event = json.loads(line)
                 state, stability, kin = observed(p, r, s, event["command"], k)
-                if p.get("schema_version") == "locolemotion_lean_return_input_v1":
+                if p.get("schema_version") in ("locolemotion_lean_return_input_v1", "locolemotion_timed_return_input_v1"):
                     replay_return(p, controller, event, k, state, stability, kin, r, core)
                 elif p.get("schema_version") == "locolemotion_stride_transfer_input_v1":
                     from check_creature_stride_transfer_replay import reenact
@@ -853,7 +857,7 @@ def recount(packet, views, raw, codes, first, path, case, route, motor=None):
             last = views[-1]["poses"]["torso"][0]
             if n == 520:
                 assert packet["schema_version"] == "locolemotion_stride_transfer_input_v1" or (
-                    packet["schema_version"] == "locolemotion_lean_return_input_v1" and rap)
+                    packet["schema_version"] in ("locolemotion_lean_return_input_v1", "locolemotion_timed_return_input_v1") and rap)
             else:
                 assert n == 1440
             seconds = (n - t) / 120

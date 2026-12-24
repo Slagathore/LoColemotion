@@ -120,7 +120,7 @@ def _window(packet, views, controls, delivery, grade, end, *, pilot=False):
 
 def endpoints(packet, raw, views, controls, plan, report, route, motor, *, lean=False):
     size = packet["decisions"]
-    require(lean == (packet["schema_version"] == "locolemotion_lean_return_input_v1")
+    require(lean == (packet["schema_version"] in ("locolemotion_lean_return_input_v1", "locolemotion_timed_return_input_v1"))
             and (not lean or packet["host"] == "rapier_parry"), "Changed endpoint mode")
     require(size == ((1200 if lean else 209) if route else 1440) and len(views) == size + 1 and len(controls) == size,
             "Wrong endpoint population")

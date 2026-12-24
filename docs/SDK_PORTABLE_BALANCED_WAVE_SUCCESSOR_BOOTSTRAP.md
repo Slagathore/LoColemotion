@@ -301,6 +301,24 @@ stopped before scoring. Two hosts checked setup speed after it changed.
 The cause of one request read failure remains unknown. Do not count
 an unstarted or invalid case as a walking loss.
 
+[Component 31](../sdk/discovery/creature_comparison_component_v31.json)
+keeps the [warning response](../sdk/discovery/creature_lean_return_result_v3.json)
+on 6deb7c9e. Both signs on bodies 2 and 4 missed. On all eight
+returns the first tilt came 10 to 14 commands later. Lean was
+lower at twelve commands relative to 187 and still rising. Both
+body 4 sign 1 returns later crossed the joint 7 angle boundary.
+Neither the delay nor the early distance gain establishes safe
+walking for twelve seconds.
+
+Refine the time of return in the [four-arm comparison](../sdk/discovery/creature_timed_return_v1.json).
+Keep opening 7, 187 and the warning return. Switch the fourth
+arm at 1,080. Require measured command differences, serial and
+four-worker pilot agreement, eight pilot starts and 32 separate
+main starts on one publication. Score both endpoints against both
+clean references. Preserve every missed and unknown case. Early
+Jolt warnings need a separate response test. The challenge stays
+sealed and no training or release follows.
+
 [Component thirty](../sdk/discovery/creature_comparison_component_v30.json)
 retains the [stopped Rapier pilot](../sdk/discovery/creature_lean_return_result_v2.json)
 on 3395f7ce. The old motor check refused 1,200 commands on all four
@@ -309,15 +327,6 @@ withheld starts. The [offline correction](../sdk/discovery/creature_lean_reader_
 reproduced the original refusal and matched a separate decoder.
 The staged serial replay then matched all four contained workers.
 None of these checks grants the previous owner another attempt.
-
-The [fresh Rapier return design](../sdk/discovery/creature_lean_return_design_v3.json)
-retains the same frequency, controller, signed starts and vetoes.
-Require six fresh starts, identical history up to the warning and
-an immediate change in the applied motor words. Only successful
-independent replay on this publication can unlock the 24 fresh
-comparisons. Test the early and twelve-second distances against
-both clean references. Keep all results separate from qualification,
-training, hardware and release.
 
 [Component twenty-nine](../sdk/discovery/creature_comparison_component_v29.json)
 closes the [four-image comparison](../sdk/discovery/creature_stride_transfer_result_v1.json)

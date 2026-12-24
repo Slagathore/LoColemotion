@@ -283,11 +283,15 @@ def inputs(plan, rev, role, attempt):
     return packets, {a["id"]: a for a in library if a["id"] in plan["profiles"]}, image
 
 
-def inspect_feedback(name, effort=False, *, signed=False, warning=False, stride=False, lean=False):
-    assert type(lean) is bool and (not lean or stride)
+def inspect_feedback(name, effort=False, *, signed=False, warning=False, stride=False, lean=False, timed=False):
+    assert type(lean) is type(timed) is bool and (not lean or stride) and (not timed or lean)
     if stride:
         assert effort and signed and not warning
-        if lean:
+        if timed:
+            import check_creature_timed_return_inputs as continuation
+            import check_creature_timed_return_replay as experiment
+            import creature_timed_return_jobs as jobs
+        elif lean:
             import check_creature_lean_return_inputs as continuation
             import check_creature_lean_return_replay as experiment
             import creature_lean_return_jobs as jobs
@@ -310,7 +314,8 @@ def inspect_feedback(name, effort=False, *, signed=False, warning=False, stride=
     if signed:
         f = D / ("creature_rapier_warning_v1.json" if warning else "creature_signed_feedback_v2.json")
     if stride:
-        f = D / ("creature_lean_return_v3.json" if lean else "creature_stride_transfer_v1.json")
+        f = D / ("creature_timed_return_v1.json" if timed else
+                 "creature_lean_return_v3.json" if lean else "creature_stride_transfer_v1.json")
     plan = j(f)
     prior = continuation.design(plan) if stride else review.design(plan) if warning else transfer.design(plan) if signed else meter.design(plan) if effort else plan
     r = j(d / "receipt.json")
@@ -325,7 +330,8 @@ def inspect_feedback(name, effort=False, *, signed=False, warning=False, stride=
             s = j(D/("creature_comparison_component_v27.json" if warning else "creature_comparison_component_v23.json"))
             field = "rapier_warning" if warning else "signed_feedback"
             if stride:
-                s = j(D / ("creature_comparison_component_v30.json" if lean else "creature_comparison_component_v28.json"))
+                s = j(D / ("creature_comparison_component_v31.json" if timed else
+                           "creature_comparison_component_v30.json" if lean else "creature_comparison_component_v28.json"))
                 field = "lean_return" if lean else "stride_transfer"
             assert subprocess.check_output(["git","rev-parse","HEAD^"]).decode().strip() == plan["source_parent_commit"]
         assert verified(P("."), s[field]) == f and name == plan["route" if route else "id"]
@@ -370,7 +376,8 @@ def inspect_feedback(name, effort=False, *, signed=False, warning=False, stride=
         if warning:
             schema = "locolemotion_rapier_warning_attempt_v1"
         if stride:
-            schema = "locolemotion_lean_return_attempt_v1" if lean else "locolemotion_stride_transfer_attempt_v1"
+            schema = ("locolemotion_timed_return_attempt_v1" if timed else "locolemotion_lean_return_attempt_v1"
+                      if lean else "locolemotion_stride_transfer_attempt_v1")
         assert r["schema_version"] == schema and r["ledger_scope"] == plan["ledger_scope"]
         if signed:
             assert r["world_limit"] == plan["route_worlds" if route else "main_worlds"]
@@ -411,6 +418,9 @@ def inspect_feedback(name, effort=False, *, signed=False, warning=False, stride=
         physical_acceptance_authority=False,
         release_authority=False,
     )
+    if timed:
+        assert type(r["inventory_ns"]) is int and r["inventory_ns"] > 0
+        out["inventory_ns"] = r["inventory_ns"]
     stages = list(r["wall_by_stage_s"])
     for phase in stages:
         validate_cleanup(j(d / phase / "cleanup.json"))
@@ -598,7 +608,7 @@ def inspect_feedback(name, effort=False, *, signed=False, warning=False, stride=
         if signed and p["host"] == "godot_jolt":
             reconstruct_shutdown((where / "stdout.log").read_text(encoding="utf8"), p)
         raw, full, stamps = messages(where, p, metadata)
-        solved = meter.reconstruct(full, raw["samples"], case) if effort else None
+        solved = (experiment.reconstruct if timed else meter.reconstruct)(full, raw["samples"], case) if effort else None
         version = plan["instrumented_version"] if solved is not None else plan["godot_version"]
         if signed:
             views, failed = survey(k, full, raw, case["delivery"], version, solved, signed=p["envelope"])
@@ -612,7 +622,7 @@ def inspect_feedback(name, effort=False, *, signed=False, warning=False, stride=
         if stride:
             grade["stride"] = experiment.windows(full, views, raw, failed, codes, first, condition,
                                                   case, route, solved, grade)
-            grade["activation"] = experiment.switches(views, case)
+            grade["activation"] = experiment.switches(views, case, p) if timed else experiment.switches(views, case)
         elif signed:
             grade["signed"] = transfer.row(p,grade,views,case,route)
         if warning:
@@ -661,7 +671,8 @@ def inspect_feedback(name, effort=False, *, signed=False, warning=False, stride=
             if lean:
                 path_ok = decision["route_ready"] if route else technical and all(t["identified"] for t in decision["matched"])
                 scored = path_ok if route else decision["assessment"]["finite_lead"]
-                return dict(out, status="lean_route" if route else "lean_return", complete=True,
+                return dict(out, status=("timed_route" if route else "timed_return") if timed else (
+                            "lean_route" if route else "lean_return"), complete=True,
                             success=scored, delivery_review=path_ok, decision=decision)
             scored = technical if route else (not decision["observed_before_response"]
                                                 and decision["carryover"]["measured_transfer_lead"])
