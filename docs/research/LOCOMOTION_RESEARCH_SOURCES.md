@@ -4327,6 +4327,30 @@ carries all four openings forward. Retain the earlier motor projection
 sources, licensing limits and distinction between Jolt images.
 These comparisons add no outside data, training authority or release claim.
 
+### 2026-12-24. Earlier return and the limits of one stride
+
+[Component 32](../../sdk/discovery/creature_comparison_component_v32.json)
+binds the [timing result](../../sdk/discovery/creature_timed_return_result_v1.json)
+and [ten archive studies](../../sdk/discovery/creature_return_diagnostics_result_v1.json)
+on 3f71e75e to 55 receipts, including earlier refusals. All 40
+Rapier starts replayed. Switching at 1,080 preserved the early
+gain, then brought tilt forward on all eight returns. The lean
+reduction reversed and the transverse component dominated at both
+checkpoints. A change of support is a separate question.
+
+On the recovery paths, a redistribution across contacts survived
+the counterstroke power screen. Torso-only redistribution failed.
+Joint demands remain open. Both Jolt alternatives changed commands
+on all eight warning inputs. No resulting motion was measured.
+The isolated response timing cleared the five percent threshold
+in both comparisons with matching bytes. Integration remains open.
+
+The [breadth design](../../sdk/discovery/creature_stride_breadth_design_v1.json)
+tests unchanged 187 on six further exposed development bodies.
+It separates the two signed starts, clean walking, post-ramp gain
+and tracking error. The source is the existing development corpus.
+No reserved families, outside data, training or release are involved.
+
 ### 2026-12-24. Rapier response, timing and feasibility
 
 [Component 31](../../sdk/discovery/creature_comparison_component_v31.json)

@@ -66,7 +66,7 @@ def main():
     evidence = archive_location(logical)
     require(shutil.disk_usage(evidence).free >= c["minimum_free_storage_bytes"], "Creature evidence storage")
     fixture = None
-    if c.get("study") in ("stride_sweep_v1", "stride_repeat_v1"):
+    if c.get("study") in ("stride_sweep_v1", "stride_repeat_v1", "stride_breadth_v1"):
         import creature_stride_sweep as stride
         fixture = stride.fixture_path(c, args.fixture_core, evidence)
         require(c["gate_images"] == stride.gate_images(c, gates(c)), "Stride gate roles")

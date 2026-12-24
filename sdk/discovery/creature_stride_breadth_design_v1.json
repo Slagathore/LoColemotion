@@ -1,0 +1,186 @@
+{
+  "schema_version": "locolemotion_creature_stride_breadth_design_v1",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "mujoco_warp",
+    "authority_mode": "development_discovery",
+    "question_class": "finite decision"
+  },
+  "step": "refine",
+  "question": "On which of six additional exposed body designs does unchanged program 187 beat the matching opening at both distances on every weakened start while preserving nominal walking?",
+  "why": "The same stride gained on two impaired designs in Warp and CPU MuJoCo but failed late in Rapier. Before developing a selector, separate effects of body, impairment and command on one backend. Changing the response to measured lean and changing the support pattern are separate alternatives for the Rapier miss.",
+  "unit": "One development body. Both signed lateral starts, both motor conditions and three candidate repetitions are dependent observations. Report all six bodies individually.",
+  "split": "Use exposed indices 0, 1, 12, 19, 21 and 23 of the original 24 only. Include the reference geometry, the opposite route extreme, the earlier protection case on 19 and three long narrow designs differing in hip span, foot size and mass. Omit the two original selection bodies. No tuning, training, held-out access or random population claim.",
+  "seed": 1062259,
+  "bodies": [
+    0,
+    1,
+    12,
+    19,
+    21,
+    23
+  ],
+  "body_identity": {
+    "0": {
+      "descriptor_sha256": "sha256:ae7a0872b8b15dfb294c388931899cf82822293417d125dd72ee2a5a847e09e0",
+      "body_shape_sha256": "sha256:cbf7a85fbff845130693234c194d1322acda59270310ec249f451332775c526e"
+    },
+    "1": {
+      "descriptor_sha256": "sha256:bdc8a1e1da33a33cb978598ae4423895b0faa5cace5dc55bd6b397c02e631854",
+      "body_shape_sha256": "sha256:ef7a728812e453d60da481f39523a1cd9ed9a90a9659a69436541946c6054ba7"
+    },
+    "12": {
+      "descriptor_sha256": "sha256:ccade820ea530c15e32e4b98825f428f5d48671d5cb26796449d8fdb30ed1ac3",
+      "body_shape_sha256": "sha256:bbc4654a7cc24e8345cb2a4aeabcbf115a15b10d70460823d5b544ba9a04fb78"
+    },
+    "19": {
+      "descriptor_sha256": "sha256:7873e4f9cbc513b4b9dd45739f9bec730b86f587c45f8c548800ea8a43e62c45",
+      "body_shape_sha256": "sha256:f84760c9495c4c88064429e7b9c9144f0d1635dee6697075625690e54dbb3f50"
+    },
+    "21": {
+      "descriptor_sha256": "sha256:239914a4db3b5b9ef7e970a06f2bd5377de2391222360c18dc63a4d05698d2e8",
+      "body_shape_sha256": "sha256:b6cf495af6494d590b8a757eb09bafa1bb274d18038e222bc5e007f629e95637"
+    },
+    "23": {
+      "descriptor_sha256": "sha256:193858fccc2ff1b4069cd46a1d817f74f258592857ae9f2cae0092d4903bd2b2",
+      "body_shape_sha256": "sha256:a7eab6c4d66290fef369cd9d37e29a14084a66d60cb0025cda573eedef83f0f9"
+    }
+  },
+  "files": [
+    "creature_stride_breadth_route_v1.json",
+    "creature_stride_breadth_b0_c1_v1.json",
+    "creature_stride_breadth_b1_c1_v1.json",
+    "creature_stride_breadth_b12_c1_v1.json",
+    "creature_stride_breadth_b19_c1_v1.json",
+    "creature_stride_breadth_b21_c1_v1.json",
+    "creature_stride_breadth_b23_c1_v1.json",
+    "creature_stride_breadth_b23_c0_v1.json",
+    "creature_stride_breadth_b21_c0_v1.json",
+    "creature_stride_breadth_b19_c0_v1.json",
+    "creature_stride_breadth_b12_c0_v1.json",
+    "creature_stride_breadth_b1_c0_v1.json",
+    "creature_stride_breadth_b0_c0_v1.json"
+  ],
+  "pilot": "Ten ungraded full starts. Body 0 impaired repeats the unchanged opening in identical slots and exercises the candidate on both signs. Body 1 nominal exercises fixed 27 and the candidate. Check the last probe, two shapes, two motor conditions, slew, contact masks, all shared versus reference observations, every full and projected solve and both changed-target windows.",
+  "discovery": "First weakened in listed order then nominal in reverse. One owner per body and condition. Eleven pairs per owner in two slots with the sign order alternating. Fixed 27 before and after three groups of opening 7, candidate, opening 7. No observations shared. Keep both fixed controls per sign for the coverage comparison only.",
+  "comparison": "Use the exact signed velocities, unchanged profile 27, seed, 120 Hz commands and 600 Hz solves. Nominal or both left limbs at 75 percent. Request 0.20 m/s. Change only the continuation of opening 7 at decision 181. Grade each repetition against the strongest of six fresh matched returns at each endpoint.",
+  "selection": "Only program 187 from the completed full comparison, with no replacement. No search, ties or grading the pilot.",
+  "steps": 1440,
+  "starts": [
+    -0.0045,
+    0.0045
+  ],
+  "program": 187,
+  "factors": [
+    7,
+    260,
+    420,
+    9
+  ],
+  "roles": [
+    "fixed27",
+    "rise_mid",
+    "candidate"
+  ],
+  "probes": [
+    180,
+    181,
+    193,
+    208,
+    224,
+    240,
+    271,
+    303,
+    351,
+    423,
+    519,
+    520,
+    600,
+    720,
+    840,
+    960,
+    1080,
+    1200,
+    1320,
+    1439
+  ],
+  "window_bounds": [
+    1200,
+    2600,
+    7200
+  ],
+  "worlds": [
+    10,
+    264
+  ],
+  "rounds": 3,
+  "repeat_controls": 6,
+  "budget": "One serial owner under the operation mutex. Full recording in pairs. 274 new starts, 394560 decisions and 1972800 native solves including the pilot. Keep 384 GiB free before each owner, 256 MiB per stream, 3600 s each for the native worker, in-owner reader and separate review. No cache or resumption of a physical baseline.",
+  "evaluator": "At solve 1200 record post-ramp origin. Compare endpoints after solves 2600 and 7200. At both endpoints reproduce all six eligibility flags, strict compiled joint limits, all forces and native action delivery. Reconstruct the frozen grid, actuator requests, intervals, original selection and all decisions in a second reader from the actual streams. A technical discrepancy withholds the decision. No statistical independence assumption or time target is a gate.",
+  "rule": "At both endpoints require all six walking predicates, no joint crossing, positive total and post-ramp travel and a changed native target within the corresponding probes for the candidate. Distance gains must be strictly positive from solve 1200 against the best of all six eligible joint-clean returns for that body, condition and sign. Retain every veto, including a missing valid reference. Report signed and both-sign coverage separately for all arms. A protected lead needs every weakened comparison to pass and all six nominal candidates to walk cleanly. Report any candidate loss against a clean same-sign reference, any added coverage and speed error independently. No automatic adoption or new-body inference.",
+  "stop": "Stop dependent work on a changed source, role, image, cap, safety gate, missing launch, first-stage controller mismatch, cleanup or review error. Withhold the decision on any unresolved start. Keep failed, interrupted and withheld identities. Run all signed repeats before the fixed comparison. No reuse of a consumed identity or substitution of a previously observed baseline. Require an independently verified full pilot and same-source owner proof before main and verify each role before the next. Do not combine across controllers, commits or devices.",
+  "next_gate": "Require separate fresh checks before attributing a benefit to a selector or transferring to a different engine. If nominal or weakened coverage is lost, identify the first failure before changing the gait.",
+  "risks": [
+    "Signed pairing, alternating slot order, nonselection bodies and both motor profiles through 1440 commands",
+    "Scalar and full-stream replay with projected checkpoints at solves 1200, 2600 and 7200, joint crossings and delayed regressions"
+  ],
+  "excluded": [
+    "Unseen families, speed qualification, selector benefit, cross-engine transfer, contact perturbations, learning, challenge and release"
+  ],
+  "sources": [
+    {
+      "path": "sdk/discovery/creature_stride_repeat_result_v1.json",
+      "sha256": "869554457fbc9be192b23a65ccf20b4077a93b5be49ef7f0e5c9e09fe6d454d2",
+      "byte_length": 55695
+    },
+    {
+      "path": "sdk/discovery/creature_stride_transfer_result_v1.json",
+      "sha256": "29d6678128fa7c95def226f74bfe8d6808912b04750a29f95b83d32e344f6de8",
+      "byte_length": 170525
+    },
+    {
+      "path": "sdk/discovery/creature_timed_return_result_v1.json",
+      "sha256": "0d880d4b045afc3233d21a2de5a867664fccebcefef125fe3f2418ba7dfa079b",
+      "byte_length": 42287
+    },
+    {
+      "path": "sdk/discovery/creature_confirmation_native_result_v1.json",
+      "sha256": "df18053fb4a3b8300dbc07203527c9679fb161e96bb6e1a8637b2886f8b23e86",
+      "byte_length": 475342
+    },
+    {
+      "path": "sdk/discovery/creature_breadth_v1.json",
+      "sha256": "a96c2e851b8d39de2a17b0b405e7d73536b821fc98c5a4d894bbf48e8f192544",
+      "byte_length": 19023
+    },
+    {
+      "path": "sdk/discovery/creature_stride_repeat_layout_result_v1.json",
+      "sha256": "3f3f114583172a4966f620cd661633ef876ce0250715fd149aa8d581fca52ec8",
+      "byte_length": 21541
+    },
+    {
+      "path": "sdk/discovery/creature_stride_repeat_design_v1.json",
+      "sha256": "cacc68b9212e5c524ac76daa29a7a380b11a596a847fd77ed1c4c4e663a7684f",
+      "byte_length": 11217
+    }
+  ],
+  "predecessor": {
+    "path": "sdk/discovery/creature_stride_repeat_result_v1.json",
+    "sha256": "869554457fbc9be192b23a65ccf20b4077a93b5be49ef7f0e5c9e09fe6d454d2",
+    "byte_length": 55695
+  },
+  "core_sha256": "d304076a8f3219bea45508ff5728b959c5b8c1bf3c072e36252c601a2fa274bd",
+  "prior_core_sha256": "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99",
+  "ordinary_core_sha256": "e2fbdfb7641f392ce9f63d04c2809112fd17ccc670c1308cc8dd861e897ffc93",
+  "joint_rule": "Preserve the six original eligibility tests. Veto progression separately for any solved joint coordinate outside its compiled position interval, including a single sample. Check every actuator force, native input, capacity and warning under the inherited limits. Keep the original eligibility label for comparison. Require joint-clean matched controls for all six references for that return, on each target.",
+  "physical_acceptance_authority": false,
+  "automatic_adoption": false,
+  "release_authority": false,
+  "challenge_execution_authority": false,
+  "model_trained": false,
+  "training_data_authority": false,
+  "equivalence_authority": false,
+  "qualification_authority": false,
+  "world_build_count": 0,
+  "solver_steps": 0
+}

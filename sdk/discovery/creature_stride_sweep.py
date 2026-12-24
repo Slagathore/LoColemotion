@@ -63,6 +63,11 @@ FIXTURE_TESTS = (
 
 
 def stride_study(c):
+    if c.get("study") == "stride_breadth_v1":
+        import creature_stride_breadth as breadth
+        return (c.get("stride_breadth") == dict(plan=breadth.PLAN, sha256=breadth.PLAN_SHA)
+                and "stride_repeat" not in c and c["campaign_id"] + ".json" in (breadth.ROUTE, *breadth.FILES)
+                and c["outer_steps"] == 1440 and c["capture_mode"] == "full")
     if c.get("study") == "stride_repeat_v1":
         import creature_stride_repeat as repeat
         return (c.get("stride_repeat") == dict(plan=repeat.PLAN, sha256=repeat.PLAN_SHA)
@@ -353,7 +358,10 @@ def verify_full(folder, c, audit, declared, engine, length, pairs, programs):
                     require(i not in initial, "Repeated first solve")
                     initial[i] = sample
                 step_count += 1
-    validate_bindings(first, names)
+    if c.get("study") == "stride_breadth_v1":
+        protocol.validate_bindings(first, names)
+    else:
+        validate_bindings(first, names)
     baseline = {i for i, r in enumerate(names) if r["arm"] == "baseline"}
     candidates = {i for i, r in enumerate(names) if r["arm"] == "candidate"}
     for i, repeat in pairs:

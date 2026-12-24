@@ -276,7 +276,7 @@ def observe(proof, row, bounds):
 
 
 def read_batch(core, c, audit, arc, roles, pre, full, stack):
-    repeat = c.get("study") == "stride_repeat_v1"
+    repeat = c.get("study") in ("stride_repeat_v1", "stride_breadth_v1")
     if repeat:
         assert full and c["outer_steps"] == 1440
     checks = LONG_READ if repeat else READ

@@ -310,14 +310,20 @@ body 4 sign 1 returns later crossed the joint 7 angle boundary.
 Neither the delay nor the early distance gain establishes safe
 walking for twelve seconds.
 
-Refine the time of return in the [four-arm comparison](../sdk/discovery/creature_timed_return_v1.json).
-Keep opening 7, 187 and the warning return. Switch the fourth
-arm at 1,080. Require measured command differences, serial and
-four-worker pilot agreement, eight pilot starts and 32 separate
-main starts on one publication. Score both endpoints against both
-clean references. Preserve every missed and unknown case. Early
-Jolt warnings need a separate response test. The challenge stays
-sealed and no training or release follows.
+[Component 32](../sdk/discovery/creature_comparison_component_v32.json)
+closes the [four-arm timing comparison](../sdk/discovery/creature_timed_return_result_v1.json)
+on 3f71e75e. The eight pilot and 32 main starts account for 55,680
+decisions. Advancing the return made tilt earlier on all eight
+starts. Four earlier returns and two warning returns later crossed
+the joint 7 limit. The [separate replay studies](../sdk/discovery/creature_return_diagnostics_result_v1.json)
+point to motion across the initial lean and to load redistribution
+beyond the torso. Neither observation establishes a recovery.
+
+Keep program 187 unchanged for the [breadth test](../sdk/discovery/creature_stride_breadth_design_v1.json).
+Check ten full ungraded pilot starts, then 264 distinct starts in
+twelve roles on the same publication. Replay all commands and solved
+samples. Keep weakened gains and nominal losses visible for each
+exposed body. No challenge access, training or adoption follows.
 
 [Component thirty](../sdk/discovery/creature_comparison_component_v30.json)
 retains the [stopped Rapier pilot](../sdk/discovery/creature_lean_return_result_v2.json)

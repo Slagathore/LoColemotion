@@ -12,6 +12,9 @@ INPUTS = ("request", "native_observation", "stability", "kinematics", "stride_pr
 
 
 def schedule(name):
+    if isinstance(name, str) and name.startswith("breadth_"):
+        import creature_stride_breadth
+        return creature_stride_breadth
     if isinstance(name, str) and name.startswith("repeat_"):
         import creature_stride_repeat_action
         return creature_stride_repeat_action

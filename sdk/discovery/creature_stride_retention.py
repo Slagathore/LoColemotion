@@ -12,9 +12,11 @@ PROBES = plan.policy.PROBES
 
 
 def score(file, metrics, bindings, short):
-    c = plan.expanded(file)
-    roles = plan.panel(file)[2]
-    validate_bindings(bindings, roles)
+    import creature_stride_breadth as breadth
+    protocol = breadth if file in (breadth.ROUTE, *breadth.FILES) else plan
+    c = protocol.expanded(file)
+    roles = protocol.panel(file)[2]
+    (breadth.validate_bindings if protocol is breadth else validate_bindings)(bindings, roles)
     if short:
         c["outer_steps"] = 520
     return population.episode_results(c, metrics, bindings, roles, c["selection"])
@@ -69,7 +71,8 @@ def window(row, proof, early):
 
 
 def measure(file, metrics, prefix, bindings, proofs):
-    require(file in plan.FILES, "Pilot has no grade")
+    import creature_stride_breadth as breadth
+    require(file in plan.FILES or file in breadth.FILES, "Pilot has no grade")
     long, short = (score(file, values, bindings, early) for values, early in ((metrics, False), (prefix, True)))
     episodes = []
     for r, s, p in zip(long, short, proofs, strict=True):

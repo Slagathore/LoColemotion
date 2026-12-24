@@ -103,7 +103,7 @@ def gates(c):
             + ([("creature-righting-sequence", "test_creature_righting_sequence", 9)] if work_enabled(c) else [])
             + ([("creature-capture", "test_creature_capture", 10)] if "compact_capture" in c else [])
             + ([("creature-trajectory", "test_creature_trajectory_search", 6)]
-               if c.get("study") in ("support_sweep_v3", "stride_sweep_v1", "stride_repeat_v1") or any(k in c for k in ("trajectory_screen", "capture_reference"))
+               if c.get("study") in ("support_sweep_v3", "stride_sweep_v1", "stride_repeat_v1", "stride_breadth_v1") or any(k in c for k in ("trajectory_screen", "capture_reference"))
                or c.get("righting_spec", {}).get("schema_version") == righting.ASSIGNED_SCHEMA else [])
             + ([("creature-retiming", "test_creature_trajectory_retiming", 7),
                 ("creature-motion-diagnosis", "test_creature_trajectory_diagnosis", 6)]
@@ -162,7 +162,7 @@ def declaration(path):
     require(path.resolve().is_relative_to(ROOT), "Creature declaration outside repository")
     c = json.loads(path.read_text(encoding="utf-8"))
     comparison.validate(c,path)
-    if c.get("study") in ("support_sweep_v3", "stride_sweep_v1", "stride_repeat_v1"):
+    if c.get("study") in ("support_sweep_v3", "stride_sweep_v1", "stride_repeat_v1", "stride_breadth_v1"):
         comparison.lane(c).expand(c)
     if restoring_search.enabled(c):restoring_search.expand(c)
     if "righting_spec" in c:
@@ -220,7 +220,7 @@ def declaration(path):
     require(c["runtime"] == {"mujoco": "3.11.0", "mujoco-warp": "3.11.0", "warp-lang": "1.16.0", "numpy": "2.4.6"}
             and c["ledger_scope"] == dict(subsystem="discovery", engine_scope="mujoco_warp",
                 authority_mode="development_route_ghost" if c["mode"] == "route_ghost" else c["mode"],
-                question_class="finite decision" if confirming or ((response_confirmation.enabled(c) or selector.confirming(c) or c.get("study") in ("pair_clock_v1","amplitude_repeat_v2","opening_amplitude_v1","stride_repeat_v1","stand_entry_v1","prepared_repeat_v1","wider_repeat_v1","loaded_repeat_v1","loaded_hold_v1","reaction_timing_v1","loaded_reach_v1","seek_window_v1","prepared_turn_v1","grounded_action_v1","knee_phase_v1","knee_transfer_v1","rear_arrival_v1"))
+                question_class="finite decision" if confirming or ((response_confirmation.enabled(c) or selector.confirming(c) or c.get("study") in ("pair_clock_v1","amplitude_repeat_v2","opening_amplitude_v1","stride_repeat_v1","stride_breadth_v1","stand_entry_v1","prepared_repeat_v1","wider_repeat_v1","loaded_repeat_v1","loaded_hold_v1","reaction_timing_v1","loaded_reach_v1","seek_window_v1","prepared_turn_v1","grounded_action_v1","knee_phase_v1","knee_transfer_v1","rear_arrival_v1"))
                     and c["mode"] != "route_ghost") else "development"), "Creature runtime or ledger scope")
     require(len(c["initial_lateral_velocities_m_s"]) == len(c["cells"])
             and all(type(v) in (int, float) and math.isfinite(v) and abs(v) <= .005
@@ -256,7 +256,7 @@ def initial_arrays(creatures, c):
 
 
 def controller_types(c):
-    if c.get("study") in ("pair_clock_v1","amplitude_repeat_v2","opening_amplitude_v1","support_sweep_v3","stride_sweep_v1","stride_repeat_v1","first_stance_v1","pulse_return_v1","grounded_action_v1","knee_phase_v1","knee_transfer_v1","rear_arrival_v1"):
+    if c.get("study") in ("pair_clock_v1","amplitude_repeat_v2","opening_amplitude_v1","support_sweep_v3","stride_sweep_v1","stride_repeat_v1","stride_breadth_v1","first_stance_v1","pulse_return_v1","grounded_action_v1","knee_phase_v1","knee_transfer_v1","rear_arrival_v1"):
         study=comparison.lane(c)
         return study.Batch,study.Cell
     if c.get("study") in ("gait_schedule_v1","gait_transfer_v1"):
@@ -311,7 +311,7 @@ def preflight(c, core_path):
             # The pilot also exercises the metric interface without scoring a world.
             from creature_support_rank import rehearse
             rehearse(c["campaign_id"] + ".json", bindings)
-        if c.get("study") == "stride_repeat_v1":
+        if c.get("study") in ("stride_repeat_v1", "stride_breadth_v1"):
             from creature_stride_retention import rehearse
             rehearse(c["campaign_id"] + ".json", bindings)
         if c.get("study") == "stride_sweep_v1":
@@ -670,7 +670,7 @@ def run_batch(folder, c, core_path, *, cache=None):
                                 append("reactions", extra)
                             result["native_rows"] += 1
                     if recording["active"]:
-                        stride = c.get("study") in ("stride_sweep_v1", "stride_repeat_v1")
+                        stride = c.get("study") in ("stride_sweep_v1", "stride_repeat_v1", "stride_breadth_v1")
                         reduced = capture.project(rows, captured_blocks, support=stride or c.get("study") == "support_sweep_v3",
                                                   stride=stride)
                         if stride:
@@ -915,7 +915,7 @@ def audit_batch(folder, c, core_path, *, synthetic=False):
                         and (directory / "model.xml").read_bytes() == creature["model_xml"].encode(), "Creature compile reconstruction")
                 validate_model_evidence(creature, m, snapshot,actuator_dynamics=actuator_dynamics(c))
             stride_probes = []
-            if c.get("study") in ("stride_sweep_v1", "stride_repeat_v1") and not synthetic:
+            if c.get("study") in ("stride_sweep_v1", "stride_repeat_v1", "stride_breadth_v1") and not synthetic:
                 from creature_stride_delivery import Delivery
                 stride_probes = [Delivery(core, cell, c["seed"], m, trap)
                                  for cell, m in zip(c["cells"], metadata, strict=True)]
@@ -973,14 +973,14 @@ def audit_batch(folder, c, core_path, *, synthetic=False):
                     if recording["active"]:
                         reduced = [json.loads(next(compact)) for _ in range(nworld)]
                         if recording["full"]:
-                            stride = c.get("study") in ("stride_sweep_v1", "stride_repeat_v1")
+                            stride = c.get("study") in ("stride_sweep_v1", "stride_repeat_v1", "stride_breadth_v1")
                             capture.verify_projection(reduced, controls, blocks,
                                                       support=stride or c.get("study") == "support_sweep_v3", stride=stride)
                         compact_reader.consume(reduced)
                         if stride_probes:
                             for checker, snapshot in zip(stride_probes, reduced, strict=True):
                                 checker.check(snapshot)
-                        if c.get("study") == "stride_repeat_v1" and outer == 519:
+                        if c.get("study") in ("stride_repeat_v1", "stride_breadth_v1") and outer == 519:
                             require(recording["full"] and same_bits(validator.metrics, compact_reader.metrics),
                                     "Full/compact screen checkpoint differs")
                             screen_metrics = copy.deepcopy(validator.metrics)
@@ -1018,7 +1018,7 @@ def audit_batch(folder, c, core_path, *, synthetic=False):
                 report["amplitude_delivery"] = [probe.finish(c["outer_steps"]) for probe in probes]
             if stride_probes:
                 report["stride_delivery"] = [item.finish() for item in stride_probes]
-                if c.get("study") == "stride_repeat_v1":
+                if c.get("study") in ("stride_repeat_v1", "stride_breadth_v1"):
                     report["stride_screen_metrics"] = screen_metrics
             return report
         finally:

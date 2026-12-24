@@ -109,12 +109,18 @@ def checked_window(proof, values, early):
 
 
 def study(folder, file, commit):
+    assert file in (ROUTE, *FILES)
+    return full_study(folder, file, commit, verify_grid, verify_bindings, ROUTE, 12)
+
+
+def full_study(folder, file, commit, grid, check_bindings, pilot, pilot_size):
+    """Read every pair from the native streams before applying the panel-specific score."""
     receipt, arc, out = study_base(folder, file, commit)
     verify_images(folder, receipt)
     c = receipt["contract"]
-    roles = verify_grid(file, c)
+    roles = grid(file, c)
     pre = receipt["preflight"]["bindings"]
-    verify_bindings(pre, roles)
+    check_bindings(pre, roles)
     assert not any(receipt[k] for k in native.FLAGS)
     path, = [Path(k) for k, digest in receipt["bindings"]["runtime"].items()
              if digest == c["core_sha256"] and k.lower().endswith(".dll")]
@@ -140,10 +146,10 @@ def study(folder, file, commit):
     complete(arc)
     assert len(metrics) == len(pre) == len(roles) == len(probes) == len(events) == len(prefix)
     assert exact(metrics, a["metrics"]) and h(path) == c["core_sha256"]
-    if file == ROUTE:
+    if file == pilot:
         coverage = out["coverage"]
-        assert coverage["complete"] and coverage["worlds"] == coverage["identities_checked"] == 12
-        assert coverage["reference_checked"] == coverage["compact_checked"] == 17280
+        assert coverage["complete"] and coverage["worlds"] == coverage["identities_checked"] == pilot_size
+        assert coverage["reference_checked"] == coverage["compact_checked"] == pilot_size * 1440
         assert coverage["matched_repeats"] == 2
         assert coverage["stride_delivery"] == {str(i): p["changed"] for i, p in enumerate(probes)}
         for p, role in zip(probes, roles, strict=True):
