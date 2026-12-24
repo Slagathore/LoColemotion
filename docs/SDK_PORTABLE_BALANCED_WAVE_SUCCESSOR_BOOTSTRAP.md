@@ -301,6 +301,24 @@ stopped before scoring. Two hosts checked setup speed after it changed.
 The cause of one request read failure remains unknown. Do not count
 an unstarted or invalid case as a walking loss.
 
+[Component thirty](../sdk/discovery/creature_comparison_component_v30.json)
+retains the [stopped Rapier pilot](../sdk/discovery/creature_lean_return_result_v2.json)
+on 3395f7ce. The old motor check refused 1,200 commands on all four
+reader jobs. Count six invalid starts, no graded comparison and 24
+withheld starts. The [offline correction](../sdk/discovery/creature_lean_reader_check_result_v1.json)
+reproduced the original refusal and matched a separate decoder.
+The staged serial replay then matched all four contained workers.
+None of these checks grants the previous owner another attempt.
+
+The [fresh Rapier return design](../sdk/discovery/creature_lean_return_design_v3.json)
+retains the same frequency, controller, signed starts and vetoes.
+Require six fresh starts, identical history up to the warning and
+an immediate change in the applied motor words. Only successful
+independent replay on this publication can unlock the 24 fresh
+comparisons. Test the early and twelve-second distances against
+both clean references. Keep all results separate from qualification,
+training, hardware and release.
+
 [Component twenty-nine](../sdk/discovery/creature_comparison_component_v29.json)
 closes the [four-image comparison](../sdk/discovery/creature_stride_transfer_result_v1.json)
 on 973517a8. Program 187 gained on all four signed CPU MuJoCo cases.
@@ -308,16 +326,6 @@ All four Rapier cases gained at 520 commands and then missed on tilt.
 Instrumented Jolt had two gains, one miss and one unknown. Stock
 Jolt had one miss and three unknowns. No shared gain was established.
 Keep all timing and activation probes separate from qualification.
-
-The [Rapier return design](../sdk/discovery/creature_lean_return_design_v2.json)
-requires a fresh six-start pilot and verified replay before 24
-new comparison starts. Require the original histories to agree
-through the warning. First observe a change in applied target words.
-Then test tilt prevention and both distance comparisons. Retain
-every veto, keep the same publication throughout and do not use
-the earlier archived observations as controls. The superseded
-budget counted two native steps per command. One Rapier step per
-command gives 41,760 steps. No challenge or training access.
 
 [Component twenty-eight](../sdk/discovery/creature_comparison_component_v28.json)
 closes the four runs on 6685e8d2. The [two reversal strokes](../sdk/discovery/creature_reversal_pitch_result_v2.json)

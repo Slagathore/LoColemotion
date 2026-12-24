@@ -1,0 +1,362 @@
+{
+  "schema_version": "locolemotion_creature_lean_reader_check_result_v1",
+  "source_commit": "3395f7ceedc3ababd58e0b8037db686d20a0ae6c",
+  "date": "2026-12-24",
+  "component": {
+    "path": "sdk/discovery/creature_comparison_component_v29.json",
+    "sha256": "9696984029baaf70c52e4cc0a01d6294aff693f82088ea81b16fd69f3be790b0"
+  },
+  "retained_in": "SporeSpore_Evidence",
+  "all_attempts_retained": true,
+  "confirmed_gain": false,
+  "physical_acceptance_authority": false,
+  "training_data_authority": false,
+  "automatic_adoption": false,
+  "release_authority": false,
+  "model_trained": false,
+  "equivalence_authority": false,
+  "qualification_authority": false,
+  "challenge_execution_authority": false,
+  "step": "refine",
+  "question": "On the six original unscored Rapier pilot streams, does a strictly bound 1200-decision signed lean branch remove the observed horizon refusal and allow all downstream checks to run?",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "rapier",
+    "authority_mode": "archive_only",
+    "question_class": "development"
+  },
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "design": {
+    "ledger_scope": {
+      "subsystem": "discovery",
+      "engine_scope": "rapier",
+      "authority_mode": "archive_only",
+      "question_class": "development"
+    },
+    "mode": "refine the failed reader only",
+    "question": "On the six original unscored Rapier pilot streams, does a strictly bound 1200-decision signed lean branch remove the observed horizon refusal and allow all downstream checks to run?",
+    "motivation": "All four workers stopped at the shared motor reader before Rapier could take the non-Jolt branch. Compare against the unchanged published refusal. No physical mechanism is being changed.",
+    "parents": [
+      [
+        "sdk2-lean-return-route-v2",
+        "6943433f14a1ff6ce6289a298724b87e34195c0fef81d9cc0e0a3238d61e149d"
+      ],
+      [
+        "sdk2-lean-return-route-v2-verification-09c5c1fac82844199dfcb1a9b154502b",
+        "fd05cae951624b8857e0e873c5258b7ca2db0196bb62b491b21f5094c59f8420"
+      ]
+    ],
+    "python": "21bb438c0d4a6f1f164b9a646f6ee000340185e5871180aec06db8d3f07c0082",
+    "worker": "workers-sdk2-lean-return-route-v2-verification-09c5c1fac82844199dfcb1a9b154502b",
+    "binding": {
+      "path": "bindings.json",
+      "sha256": "54bd1e54ab42ef6a889fd5d2e9ec92812d408ccd0fd883d61e81a76526d96fa9",
+      "byte_length": 784477
+    },
+    "before": "    horizon = 209 if p.get(\"schema_version\") == \"locolemotion_stride_transfer_input_v1\" else 145",
+    "after": "    schema = p.get(\"schema_version\")\n    if schema == \"locolemotion_lean_return_input_v1\":\n        from check_creature_lean_return_inputs import binding\n\n        assert signed and p[\"host\"] == \"rapier_parry\" and type(n) is int\n        binding(p)\n        horizon = 1200\n    else:\n        horizon = 209 if schema == \"locolemotion_stride_transfer_input_v1\" else 145",
+    "split": "Only exposed route body 2, both starts, three arms. No new starts or selected subset. Full-length and other schemas use synthetic checks only.",
+    "controls": "Require the unchanged refusal at the exact assertion on each stream and both pilot and main packets in fixtures. Exercise 6 pilot and 24 main identities, the earlier signed, stride and unsigned horizons, substitutions of schema, identity, mode, length, sampling rate, seed, fixture and motor fields, and a corrupted comparison.",
+    "costs": "Two separate offline reconstructions of 7200 decisions, 7206 observations and all six grades. One controller replay per stream per reader. At most 900 seconds each. Zero builds of worlds, native dynamics, live attempts, training or challenge access.",
+    "evaluator": "Primary uses the proposed in-memory branch and full source reader on independently assigned inputs. Second reader uses pinned job bindings, a separate raw packet and target decoder and an explicit non-Jolt predicate. Require exact target words, hashes of all observations, downstream replay, grades, signals and full technical decisions. Shared controller and downstream acceptance routines stay fixed. No interpretation of pilot motion as a gain.",
+    "stop": "Any missing, extraneous, altered, wrong-source or rejected input, downstream error, disagreement or failed fixture withholds the repair. A match permits only a separate contained rehearsal and a fresh prospective correction. Neither the original route nor its main may ever be authorized by this comparison.",
+    "step": "refine",
+    "rule": "Require the original line 55 rejection on all six, one identical complete unscored pilot decision with all stream digests matching and no missing observations or grade. Scope is limited to technical reader reachability. Withhold a prospective declaration until a separate contained rehearsal.",
+    "schema_version": "locolemotion_creature_lean_reader_check_v1",
+    "component": "9696984029baaf70c52e4cc0a01d6294aff693f82088ea81b16fd69f3be790b0",
+    "source": "3395f7ceedc3ababd58e0b8037db686d20a0ae6c",
+    "world_build_count": 0,
+    "solver_steps": 0,
+    "physical_acceptance_authority": false,
+    "training_data_authority": false,
+    "model_trained": false,
+    "challenge_execution_authority": false,
+    "automatic_adoption": false,
+    "release_authority": false,
+    "equivalence_authority": false,
+    "programs": {
+      "controls": "60618995d0f4550676d5a0c6c1cfd3daace684127d333b68180d4a1c127c843b",
+      "read": "11e71bc8ff86b90c5c2d7d357435b923466aa732839fd7e5c92c551285cb0a1c",
+      "verify": "184ccaba1e10193ede82c3a30690dc8ac52d45cd4269ab6a060df808ffe91444"
+    },
+    "modules_bytes": [
+      {
+        "path": "sdk/discovery/creature_jolt_reconstruction.py",
+        "sha256": "427ebc1e327df124cd918ff2d8a050350482255759bdec5fa5073b8404d22e4b",
+        "byte_length": 15695
+      },
+      {
+        "path": "sdk/discovery/check_creature_feedback.py",
+        "sha256": "33481fd87778ff47c3a993945332f33b125457613e1df523aa75abc1123ecd5e",
+        "byte_length": 33871
+      },
+      {
+        "path": "sdk/discovery/creature_lean_return_contract.py",
+        "sha256": "8fb72d48ef291eb77dcb67c0f7f5b06f6beee33c9b5567ee466d56ee5566613e",
+        "byte_length": 10775
+      },
+      {
+        "path": "sdk/discovery/creature_stride_transfer_jobs.py",
+        "sha256": "aa9f549f640de7e595601d4662db3c15d0ed3a5a78c69ab65ae33c9c3e2df752",
+        "byte_length": 16686
+      },
+      {
+        "path": "sdk/discovery/creature_lean_return_jobs.py",
+        "sha256": "02b1bef6231d1c75aab027ae221406cec3673a2c0ad11fb4d9f7fb9a46c283b1",
+        "byte_length": 474
+      },
+      {
+        "path": "sdk/discovery/check_creature_lean_return_inputs.py",
+        "sha256": "ed8058bfcec61726a33414c44143ab8b24cf1dd5a2508824f124dc966c4361f9",
+        "byte_length": 9520
+      },
+      {
+        "path": "sdk/discovery/creature_feedback_replay.py",
+        "sha256": "8f9cb51c9e9ecfd1c293ea4877f2dd67cbca55ee76833b6b5a6efcf6bc87d23c",
+        "byte_length": 43304
+      },
+      {
+        "path": "sdk/discovery/check_creature_lean_return_replay.py",
+        "sha256": "21b9cbacb2b9702f91739e0426f1a4e714111535280c8ec0aef9f1d2d45a8d6d",
+        "byte_length": 10526
+      },
+      {
+        "path": "sdk/discovery/check_creature_stride_transfer_inputs.py",
+        "sha256": "e9db38bc9d1c6b9d0dda3e0718c5aa173cc949e337fc486e6c0bffbc5fddccf6",
+        "byte_length": 11036
+      },
+      {
+        "path": "sdk/discovery/creature_signed_reconstruction.py",
+        "sha256": "8657f20e49673bf15a70eef1ef93b70c1059845ea3322240f80c260f9a9bbacc",
+        "byte_length": 17717
+      },
+      {
+        "path": "sdk/discovery/creature_batch.py",
+        "sha256": "be2e002b67960beeadffcfeb28e43511df8a619094dc7ab496a24c88d53c9fc5",
+        "byte_length": 17795
+      }
+    ],
+    "sources": [
+      {
+        "path": "sdk/discovery/creature_lean_return_v2.json",
+        "sha256": "6838695a0c63ce0d4a558afc6d98f47c430144858b38cd7adfd4d737c0bcf1b4",
+        "byte_length": 510033
+      }
+    ]
+  },
+  "status": "offline_reconstruction_agreed",
+  "interpretation": "The published reader rejected every archived pilot at the original assertion. A constrained signed Rapier branch admitted each assigned packet. A separate decoder reproduced all 7206 observations and 7200 commands with identical grade and signal digests and the complete technical decision. No pilot grade transfers from this repair.",
+  "next_gate": "Bind the tested branch exactly, exercise the real worker entry and compare byte-for-byte with serial replay before any fresh pilot. Keep all other horizons and the original decision fixed.",
+  "earlier_declarations": [],
+  "independent_reader": 3,
+  "retained": [
+    {
+      "archive_relative_path": "sdk2-creature-lean-reader-check-v1-declaration-verification-0459530b35584678bf27bc7edb18d297",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "eaee4dba8165db2ac6b8eec33accae54e819d7a547fd192a035c9170110806a7",
+        "byte_length": 1225
+      },
+      "input_count": 2,
+      "retained_files": 4,
+      "retained_bytes": 14872,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 0.49489119998179376,
+      "source_commit": "3395f7ceedc3ababd58e0b8037db686d20a0ae6c",
+      "invocation": {
+        "byte_length": 7478,
+        "path": "invocation.json",
+        "sha256": "1e8cb5e81a0e29a3a3d3b2aceb3d237eb9f655fe38a2a4d4cbde8bdd8146cda6"
+      },
+      "stdout": {
+        "byte_length": 6169,
+        "path": "stdout.log",
+        "sha256": "d9a40019f4d20e70c69fa7e59853c928f81682f57c3343bb3172a3306f894f71"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "archive_relative_path": "sdk2-creature-lean-reader-check-controls-v1-verification-fcf7b76a0659471aab9b5b643c2ad807",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "3bc6b1bedd31888e99b6bc7efddd7e7a1b79f5e5a72f9e667e15974a28d367a4",
+        "byte_length": 1391
+      },
+      "input_count": 3,
+      "retained_files": 4,
+      "retained_bytes": 10402,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 10.869523099972866,
+      "source_commit": "3395f7ceedc3ababd58e0b8037db686d20a0ae6c",
+      "invocation": {
+        "byte_length": 8499,
+        "path": "invocation.json",
+        "sha256": "e0707eb2f3ede19b266d8b5a2c52fbc3febed755cc83540ae447ff2e93986c36"
+      },
+      "stdout": {
+        "byte_length": 512,
+        "path": "stdout.log",
+        "sha256": "f427832e90d32632993a01de8a45bcd5d84f91eacc409f53bb3d36d7c7c76f49"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "archive_relative_path": "sdk2-creature-lean-reader-check-read-v1-verification-f23254ab407f498f95be8d0dbe93b344",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "9351d08a7966f4e6d2f120008a64e51d9b066fbcbb6ffb08a6dd38d00b32175b",
+        "byte_length": 1557
+      },
+      "input_count": 4,
+      "retained_files": 4,
+      "retained_bytes": 17126,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 104.21579290000955,
+      "source_commit": "3395f7ceedc3ababd58e0b8037db686d20a0ae6c",
+      "invocation": {
+        "byte_length": 9030,
+        "path": "invocation.json",
+        "sha256": "031725c29be48aeb72ef817ea9fe809439100655e81d4fa132c2393b395edd18"
+      },
+      "stdout": {
+        "byte_length": 6539,
+        "path": "stdout.log",
+        "sha256": "d2158eff297a4b768e0a9f952746ffcefaeb29bf34aee91c23f6c037494d277e"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "archive_relative_path": "sdk2-creature-lean-reader-check-verify-v1-verification-9da3997d9bf44ca9b1fff48f9456faf9",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "d0ed5d975fdba6f494bda23477232ab99e49ead84508d8d5a8cd262103547bf3",
+        "byte_length": 1718
+      },
+      "input_count": 5,
+      "retained_files": 4,
+      "retained_bytes": 16979,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 95.06765310000628,
+      "source_commit": "3395f7ceedc3ababd58e0b8037db686d20a0ae6c",
+      "invocation": {
+        "byte_length": 11385,
+        "path": "invocation.json",
+        "sha256": "d687f27c846fdc624fc1b9331b10261add82b5b79a8d750e4983bf0c4d23b623"
+      },
+      "stdout": {
+        "byte_length": 3876,
+        "path": "stdout.log",
+        "sha256": "2587c17d0d01bbebdbe2e2bab2cc89d59b3fc0d4a30602180fd70df434e4755d"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "summary": {
+    "controls": {
+      "source_commit": "3395f7ceedc3ababd58e0b8037db686d20a0ae6c",
+      "world_build_count": 0,
+      "solver_steps": 0,
+      "training_data_authority": false,
+      "physical_acceptance_authority": false,
+      "release_authority": false,
+      "proposal": [
+        "sdk2-creature-lean-reader-check-v1-declaration-verification-0459530b35584678bf27bc7edb18d297",
+        "eaee4dba8165db2ac6b8eec33accae54e819d7a547fd192a035c9170110806a7"
+      ],
+      "valid": true,
+      "positive": 36,
+      "negative": 739,
+      "script": "3bb7aa282512645f7187fa32a98055cfb46b283188a7305801386e73feb9e0c2"
+    },
+    "result": {
+      "streams": 6,
+      "observations": 7206,
+      "commands": 7200,
+      "original_refusals": 6,
+      "decision_digest": "73f1ef938d4da4bfc2fd302fb9dc53efddc8927b22c882506deb46c28e150ef3",
+      "signal_digests": {
+        "rapier_parry_2_1_7_1_v187_0": {
+          "count": 1200,
+          "original_assertion": 55,
+          "observations": "951b04512829cdb2679d651dc3107fe2029f8826422391ef0d19c7449076e59b",
+          "requests": "665cf6cb411feeffebf09d826ad539f1532a49653a91f91edd1eeba8988c3b3a",
+          "commands": "0e804e1b06bc8713bc4efa21e70b088e92773a30d1482e5bbc94c79b60f3b316",
+          "replay": "f96c2a0c63f956bc178a7be0ce2598533e9e6c9427a4c70ca8ad2e81d8226e4c",
+          "grade": "9346e8b72850edf837b287a93f591317f3bcb50c99343ff1cd68367360a105a3"
+        },
+        "rapier_parry_2_1_7_1_return_0": {
+          "count": 1200,
+          "original_assertion": 55,
+          "observations": "dd226a5bde70f0bf8828a763152aa1cd34ae61df6d6bf94c79fc972a09c69f68",
+          "requests": "a39fc6663a9651aa6ad4440a44bda222e3fc1ca4af757421ebc9ee5af36a3900",
+          "commands": "7efe8a763fbbefebe0679d5840027bb6901ef69d748769cddacb167c6b38a39c",
+          "replay": "abb9316e90c97a7c9dee14cf5519a6bbb2a5b609a8a9a281bf5336b8de5fcabc",
+          "grade": "827f10091e7b7c6a2efe0b48389da7bd567a9720a8fb5e611de53ff3d29cb77a"
+        },
+        "rapier_parry_2_1_7_1_r7_0": {
+          "count": 1200,
+          "original_assertion": 55,
+          "observations": "3f4f352cf3398233fabbad9581d338b4e887afd6ea873cb45892d38a55f8307d",
+          "requests": "d1175c34534ff7878c71264ea2d31edca9d55ba2e684c441881a229e07d08fa2",
+          "commands": "4af6ba6329ec68d8b53aa2133332ba7ea9990c00f7fb57affcf411fb7b3d32ba",
+          "replay": "e102ed069db12e86bfc688af634b5051652940e2e893b6bd8b8d6af8a7223d71",
+          "grade": "94aa24ac3cc41cffa601b211a442493b7afd637470418fc2a25fb4cbe929ab65"
+        },
+        "rapier_parry_2_1_7_0_v187_0": {
+          "count": 1200,
+          "original_assertion": 55,
+          "observations": "4dd86a6a5f28ba7801d18741cd4f869c08d0cc7bf8082684b6279f688103bf3e",
+          "requests": "7acde9ee54b1d8283ea9263b23b438562f5aa0454cb3b3d7011c3f3f0d5c7141",
+          "commands": "f09571646635e1ff0363df137f818ef806dd589b01217db72f50dbe048093750",
+          "replay": "dbcab9c11ca05caa3f00276375b53f11b6d26faf22298245fe77c31ead32413e",
+          "grade": "95369346bc70e8f5951360413ade379b600f7ff977e1cd4b82bb8688d29eeef4"
+        },
+        "rapier_parry_2_1_7_0_return_0": {
+          "count": 1200,
+          "original_assertion": 55,
+          "observations": "328d3877b3221f17174b33441c46563104aa52796669c54536bfc8ed25379699",
+          "requests": "dbd7fe3134ae7c682b7cf6c8892c0cadb9db3b7cf84026da85b9fecbab3dc480",
+          "commands": "d4d13a9fc05e6b568562d8803e8fa67a968277e465d89262bbdf7cc4004a7867",
+          "replay": "eb55d0c5ef980a340e5da2e1b918bfba6714572bba13d42467d32ab9046899dc",
+          "grade": "8ecd4e52f090e4f7a1af80c00f9b97ff683262d03f4e92ed52a73cc31f79c6c0"
+        },
+        "rapier_parry_2_1_7_0_r7_0": {
+          "count": 1200,
+          "original_assertion": 55,
+          "observations": "ef3a121d8383747f92bbc32e3f0566a34882b54cec8d74d801efb1736191085c",
+          "requests": "cec1a41bde6b286bb61bef61d5a3844bb8dd59477bb3115894af0852288cd885",
+          "commands": "f04bd4ad2e35e7476bc07dd611c2f41fd7f5edc8776709a7e2d3bcd0eda70673",
+          "replay": "0fc74f55d1bfbf8ca6c70692d0b637895b28b29d62194e537c96b29fd957b823",
+          "grade": "fd10448800931b4449efc12b0c81f62a1ba28148dcca7da091c881cf7a035d54"
+        }
+      },
+      "downstream_exact": true,
+      "unscored": true,
+      "main_withheld": 24,
+      "can_authorize": false
+    },
+    "agreement": true
+  },
+  "auxiliary": []
+}

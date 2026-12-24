@@ -62,25 +62,65 @@ def binding(p):
                                      continuation=dict(clock, program=eligible)))
 
 
-TOTAL = 939 + 47
+TOTAL = 939 + 56
 
 
 def launch_evidence(plan, folder):
     prior_inputs.launch_evidence(plan, folder, lean=True)
 
 
+
+def correction(root, design):
+    old = previous.read(root, design["previous_design"])
+    book = previous.read(root, design["component"])
+    trial = previous.read(root, design["previous_plan"])
+    assert book["previous_component"] == old["component"]
+    assert book["source_parent_commit"] == old["source_parent_commit"]
+    assert book["return_design"] == design["previous_design"] and book["lean_return"] == design["previous_plan"]
+    assert [trial["route"], trial["id"]] == ["sdk2-lean-return-route-v2", "sdk2-lean-return-v2"]
+    for key, value in old.items():
+        assert identity(trial[key]) == identity(value)
+        if key not in ("source_parent_commit", "component"):
+            assert identity(design[key]) == identity(value)
+    failed = previous.read(root, design["stopped_pilot"])
+    offline = previous.read(root, design["reader_check"])
+    for record in (failed, offline):
+        assert record["all_attempts_retained"] and record["component"] == {k:design["component"][k] for k in ("path","sha256")}
+        assert record["source_commit"] == design["source_parent_commit"]
+        assert not any(record[k] for k in ("release_authority", "confirmed_gain", "physical_acceptance_authority"))
+    assert failed["protocol"] == design["previous_plan"] and failed["design"] == design["previous_design"]
+    assert failed["status"] == "invalid_pilot_reader_horizon_refusal" and failed["outcome"] is None
+    assert [failed[k] for k in ("invalid_worlds", "withheld_worlds", "verified_decisions", "scored_worlds")] == [6,24,0,0]
+    job, = failed["jobs"]
+    reader = job["failed_verification"]
+    assert job["owner"] == trial["route"] and job["hold"] == trial["id"]
+    assert job["main_untouched"] and not job["route_authority"] and not reader["ok"]
+    assert offline["design"]["parents"] == [[trial["route"], job["receipt"]["sha256"]],
+                                           [reader["archive_relative_path"], reader["receipt"]["sha256"]]]
+    proof = offline["summary"]
+    data = proof["result"]
+    assert proof["agreement"] and data["downstream_exact"] and data["unscored"] and not data["can_authorize"]
+    assert [data[k] for k in ("original_refusals","streams","commands","observations","main_withheld")] == [6,6,7200,7206,24]
+    assert proof["controls"]["script"] == previous.digest(D / "creature_jolt_reconstruction.py")
+    spec = design["reader_repair"]
+    assert spec["worker_count"] == 4 and spec["serial_required"]
+    assert not any(spec[k] for k in ("old_pilot_authority", "old_main_permission", "transfer_of_grade"))
+    return old
+
+
 def design(plan):
     root = Path(".")
-    path = D / "creature_lean_return_design_v2.json"
-    assert previous.digest(path) == "a63021b00e61014cc8bbc367dff7356edc7bec50ee7c84d1cdfb7663dc272174"
+    path = D / "creature_lean_return_design_v3.json"
+    assert previous.digest(path) == "c0303794952fd07a13984a5240cc2775f9d33b213429d81683e0273e9d6bbc52"
     original = json.loads(path.read_bytes())
     assert identity(original) == identity({k:plan[k] for k in original})
     assert plan["schema_version"] == "locolemotion_lean_return_design_v1"
     inherited = previous.read(root, original["inherited_gate"])
     base = prior_inputs.design(inherited)
     component = previous.read(root, original["component"])
-    assert component["stride_transfer"] == original["inherited_gate"]
-    assert (plan["id"], plan["route"]) == ("sdk2-lean-return-v2","sdk2-lean-return-route-v2")
+    predecessor = correction(root, original)
+    assert previous.read(root, predecessor["component"])["stride_transfer"] == original["inherited_gate"]
+    assert (plan["id"], plan["route"]) == ("sdk2-lean-return-v3","sdk2-lean-return-route-v3")
     assert plan["independent_reader"] == (D / "check_creature_lean_return.py").as_posix()
     assert dict(plan["reader_schedule"], question=inherited["reader_schedule"]["question"]) == inherited["reader_schedule"]
     audit = original["preflight_refusal"]
@@ -101,7 +141,7 @@ def design(plan):
                                 "route_worlds","main_worlds")] == [1200,1440,7200,34560,6,24]
     assert plan["hosts"] == plan["measured_hosts"] == ["rapier_parry"]
     assert plan["arms"] == ["r7","v187","return"] and plan["gate_only_controls"] == {"rapier_parry":83}
-    assert plan["gates"] == inherited["gates"] + [["stride-lean-return","test_creature_lean_return",47]]
+    assert plan["gates"] == inherited["gates"] + [["stride-lean-return","test_creature_lean_return",56]]
     assert len(plan["gates"]) == 56 and sum(v[-1] for v in plan["gates"]) == TOTAL
     assert plan["trigger"] == dict(first=182, threshold_rad=.2, relation="strictly_greater",
                                   observations=3, family="lateral_wave", minimum_lead=12)
@@ -118,8 +158,10 @@ def design(plan):
     assert all(v["path"] in sources for v in component["source_pins"])
     assert all(t.as_posix() in sources for t in D.glob("*creature_lean_return*.py"))
     assert all(v["path"] in sources for v in original["reviewed"].values())
+    for name in ("component", "previous_plan", "previous_design", "stopped_pilot", "reader_check"):
+        assert original[name]["path"] in sources
     bundles = {k:previous.read(root,v) for k,v in original["reviewed"].items()}
-    assert all(v["source_commit"] == plan["source_parent_commit"] and v["all_attempts_retained"]
+    assert all(v["source_commit"] == predecessor["source_parent_commit"] and v["all_attempts_retained"]
                for v in bundles.values())
     runs = bundles.pop("transfer")
     assert runs["pilot_worlds"] == 16 and runs["main_worlds"] == 64 and runs["accounting_agreement"]

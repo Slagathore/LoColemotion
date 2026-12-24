@@ -51,7 +51,15 @@ def reference(limit):
 def reconstruct(p, frames, report):
     n = p["decisions"]
     signed = p.get("feedback_schema") == "locolemotion_signed_feedback_session_v1"
-    horizon = 209 if p.get("schema_version") == "locolemotion_stride_transfer_input_v1" else 145
+    schema = p.get("schema_version")
+    if schema == "locolemotion_lean_return_input_v1":
+        from check_creature_lean_return_inputs import binding
+
+        assert signed and p["host"] == "rapier_parry" and type(n) is int
+        binding(p)
+        horizon = 1200
+    else:
+        horizon = 209 if schema == "locolemotion_stride_transfer_input_v1" else 145
     assert n in ((horizon, 1440) if signed else (33, 1440)) and n+1 == len(frames)
     assert [x["tick"] for x in frames] == list(range(n+1)) and frames[0]["consumed_reply_sha256"] == ""
     assert "solved_motors" not in frames[0]

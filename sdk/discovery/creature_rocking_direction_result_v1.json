@@ -1,0 +1,1009 @@
+{
+  "schema_version": "locolemotion_creature_rocking_direction_result_v1",
+  "source_commit": "3395f7ceedc3ababd58e0b8037db686d20a0ae6c",
+  "date": "2026-12-24",
+  "component": {
+    "path": "sdk/discovery/creature_comparison_component_v29.json",
+    "sha256": "9696984029baaf70c52e4cc0a01d6294aff693f82088ea81b16fd69f3be790b0"
+  },
+  "retained_in": "SporeSpore_Evidence",
+  "all_attempts_retained": true,
+  "confirmed_gain": false,
+  "physical_acceptance_authority": false,
+  "training_data_authority": false,
+  "automatic_adoption": false,
+  "release_authority": false,
+  "model_trained": false,
+  "equivalence_authority": false,
+  "qualification_authority": false,
+  "challenge_execution_authority": false,
+  "step": "swing",
+  "question": "For which change, if either, do the loaded contacts already present on the exposed counterstroke paths allow positive directed roll impulse over the drive and its last 60 solves?",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "mujoco_cpu",
+    "authority_mode": "archive_only",
+    "question_class": "development"
+  },
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "design": {
+    "step": "swing",
+    "ledger_scope": {
+      "subsystem": "discovery",
+      "engine_scope": "mujoco_cpu",
+      "authority_mode": "archive_only",
+      "question_class": "development"
+    },
+    "question": "For which change, if either, do the loaded contacts already present on the exposed counterstroke paths allow positive directed roll impulse over the drive and its last 60 solves?",
+    "why": "Even maximal relief of the registered motor braking left 2.705 to 3.686 J short on every counterstroke. A different moment can alter the motion. Stop changing target size on those paths. Contrast moving the load with steering it. Examine the larger change to the direction of the net force first.",
+    "alternatives": [
+      "Keep measured contact points and change the horizontal direction at each point, giving up preservation of net horizontal force.",
+      "Keep each measured force and couple, including total linear impulse, but allow its point of application to move among the loaded points."
+    ],
+    "comparison": "Compare each approach separately with the original measured ground wrench. No new contacts or changes to the measured center of mass. In the steering bound, preserve every vertical force and horizontal magnitude and orient each horizontal force for greatest directed roll, including conversion of fore-aft force to lateral force. In the load bound, maximize each entire force contribution separately over positive normal contact positions in that solve. Permit several forces to move to the same point. Hold each intrinsic couple fixed in both. A fourth, labeled joint bound may do both. Keep original, directed vertical, directed lateral and intrinsic contributions and signed horizontal impulse changes.",
+    "split": "Use all 32 original inverted histories on four exposed bodies with both signs and the four fixed arms. The eight counterstrokes are primary. Push, fore and hind stay separate. Keep withheld assignments, first acquisitions, upright starts, pilot and challenge excluded. No tuning by performance.",
+    "unit": "One signed history at 600 Hz from solves pulse+120 through pulse+479 inclusive. Retain each of the 360 contributions, six consecutive 60-solve bands and the complete drive separately.",
+    "seed": "Same recorded development seed 1061228. No random choices.",
+    "evaluator": "In the recorded world coordinates about the contemporaneous logged center, compute -sign times ((cy-y) Fz - (cz-z) Fy + Tx) / 600 in N m s. Reconstruct in reverse order with independent force transformation, cross products and support maxima. Agreement to 1e-8 in continuous values and exact signs and membership. Require that each relaxation contains the observed moment to numerical precision. Track the earlier measured energy shortfall separately.",
+    "rule": "A geometry lead needs strictly positive integrated impulse and a strictly positive advantage over the recorded control across the entire drive and again in its final 60 solves, on each of the eight signed counterstrokes. Differences at or below 1e-8 never count. Report all class counts and all qualifying relaxations, including combined. Prioritize steering for a follow-up with actual actuator and contact constraints when both separate approaches cover the panel. In the absence of any lead localize which windows lack loaded points or sufficient moment. This directs another analysis only.",
+    "controls": "Fixture exact signed positive and negative moments, load movement, steering, no contacts, flipped orientation, duplicate or missing reactions, geometry, force and clock refusals. Require every receipt and the full roster. Do not exchange arms, signs, times or owners.",
+    "stop": "Retain and withhold on source, timing, identity, negative normal beyond numerical tolerance, unexpected frame, missing data, mismatched budget, arithmetic or evaluator disagreement. No world on a favorable bound.",
+    "cost": "Two independent reads of 76800 archived solves and 15360 command rows. Reconstruct contact impulses on 11520 solves each. Up to 900 seconds per stage. No native solver or training.",
+    "limits": "Relaxed contact arithmetic on recorded paths only. No friction, power, solver feasibility or trajectory claim. A free change of support point or horizontal direction may be impossible. Do not assume a change in work or a new energy margin. Do not equate angular impulse with energy or infer recovery from the bound.",
+    "historical": "a1a8929f04eb05448821a3259d015ad67c2b4494",
+    "images": {
+      "exe": "21bb438c0d4a6f1f164b9a646f6ee000340185e5871180aec06db8d3f07c0082",
+      "SPORESPORE_LOCOMOTION_LIBRARY": "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99",
+      "QUADRUPED_TEST_CORE": "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99",
+      "PORTABLE_BATCH_BASELINE_CORE": "5fafe9a27578e4fbd642d7dd83599ff221853b095ab628e54a9c4f1e09d5f977"
+    },
+    "designated_main": {
+      "owner": "sdk2-drive-rocking-v1",
+      "contract": "creature_rocking_drive_v1.json",
+      "sha256": "81844f7c6a47961c6c84f5d9c96eeba6e9c68e520522dc4f9a9f0f474e111e68",
+      "seed": 1061228,
+      "total": 128,
+      "route": 41,
+      "bodies": [
+        0,
+        1,
+        3,
+        6
+      ],
+      "arms": [
+        "push",
+        "counter",
+        "fore",
+        "hind"
+      ],
+      "signs": [
+        1,
+        -1
+      ],
+      "offsets": [
+        0,
+        120,
+        480
+      ],
+      "levels": [
+        24,
+        40,
+        55
+      ],
+      "prerequisite": "the first successful independent receipt attached to this exact completed main role"
+    },
+    "switch_exclusions": [
+      "0/-1",
+      "0/1",
+      "1/-1",
+      "1/1",
+      "3/-1",
+      "3/1",
+      "6/-1",
+      "6/1"
+    ],
+    "parents": [
+      [
+        "sdk2-rocking-coast-question-v1-declaration-verification-ce873a18ea60438dac1d7c44213083c8",
+        "0cbda33746a11f5d6c6275a423926dd962afe8ce4abe1873eb36ded1b9e1dbe1"
+      ],
+      [
+        "sdk2-rocking-coast-v1-declaration-verification-b74f7c89bd0d431b87966eac436f6b50",
+        "818a845a71195a6832134cd2a14b262fd7c0cabd3b34886fb481ec8f5215924c"
+      ],
+      [
+        "sdk2-rocking-coast-controls-v1-verification-f1b13e23e50c47679f7b37845795fafa",
+        "26e0f934647edffa183c71059ea299001e107f9a3f44bf219d6682b4d4de6a49"
+      ],
+      [
+        "sdk2-rocking-coast-read-v1-verification-1f3d59f01a5749ccaff6659ba0916886",
+        "f477be16f64b39fdb61ba34affae5a91ea8a70dfb58b866501a13e2191728dc5"
+      ],
+      [
+        "sdk2-rocking-coast-verify-v1-verification-634dacb7fe4645f2ad2d60218f0b0ace",
+        "fcd5e2897d651932933b6a11d79053b67fad49f52a16c148228c39e9124ae563"
+      ],
+      [
+        "sdk2-rocking-work-v1-declaration-verification-8b1b33f164f94364878b6f4ffc15a0d6",
+        "210913330aaed23e56f842516483f687874fd8aef9fb6ac263d9829c3af1fab0"
+      ],
+      [
+        "sdk2-rocking-work-controls-v1-verification-40743cc70d44434eaffc4dbd4742b449",
+        "06e5c33f0fccbc43677339e669af199a8e99e4ba6dbc1fd329600ae949ead071"
+      ],
+      [
+        "sdk2-rocking-work-read-v1-verification-4cb45e41fc03423cb256637193b954d0",
+        "f064f9917dc2609ad1ed2ea811d050775457f88f3a395c27ac5c99c3dac1e31b"
+      ],
+      [
+        "sdk2-rocking-work-verify-v1-verification-5cfa2615f86e45d3b0b945a3f4416ece",
+        "9d286b08a7b5a03b744ed6d240d46999b9fc76da948ba7ccbc73adc9cde972db"
+      ],
+      [
+        "sdk2-rocking-power-v1-declaration-verification-1086010b7a3a40948a99c985f865a5b2",
+        "b3d56048c0b33150ad5c3064c625781ced644f919ba359e657db9946d0fe547c"
+      ],
+      [
+        "sdk2-rocking-power-controls-v1-verification-e4ebea15405d4f3bae84f7a78afb2434",
+        "32756f98615bafa4af6245d84159f9b26094a6ecc4509f20da7a73f6d4ce6242"
+      ],
+      [
+        "sdk2-rocking-power-read-v1-verification-750a47bd6c0e45718a35f0677ee5af98",
+        "2416f946333849cc144023baf1acec3541901d01472963b37f4ade40edb2a4c1"
+      ],
+      [
+        "sdk2-rocking-power-verify-v1-verification-4d88512ca95940e8be1efe3a8d89ab6c",
+        "e4d5dbce879355ad858e296b765b1a6091f037adadc6bc4fc15180fc7bb63cf2"
+      ],
+      [
+        "sdk2-drive-rocking-route-v1",
+        "9ecc628c75770dac9b9b3c28eb9e0ebe68dad16ad4f6f909f250f0051778ae6b"
+      ],
+      [
+        "sdk2-drive-rocking-route-v1-verification-fe044cf542c24a6bb2df6e94706eb3b5",
+        "e5a98eae10757c14e0d3cf8065eb7038a6fffa3bf66e4bf940ff1282804b4258"
+      ],
+      [
+        "sdk2-rocking-implicit-v1-declaration-verification-0577a083304248ca952b894267e74df9",
+        "65933a012d59db578ef38e7f89f0636bd2a79205e1394b207649f333dd0c2f36"
+      ],
+      [
+        "sdk2-rocking-implicit-controls-v1-verification-7ea2fbfd0eb34ec9b297cfae9a620281",
+        "0b03ced4b0a770c83c991a122eabc0d6e206f034e74ca24e22fb091b3e617f91"
+      ],
+      [
+        "sdk2-rocking-implicit-read-v1-verification-d015176d8497498180113ef1cca4cb19",
+        "6563e6d5f9f6cb2ad148ec5456a92c43cd7c1e4536dc03fe72ab7e9c7bd5fac5"
+      ],
+      [
+        "sdk2-rocking-implicit-verify-v1-verification-1878471f06ca458ab7fe1c0de53894a2",
+        "03cad9a83680118c16f83df44b5dfab7d0cf7f7c88bcb941d84083fd0df63b3e"
+      ],
+      [
+        "sdk2-drive-rocking-v1",
+        "e381d36482f56ef0a6d4ad24bf9b7f4a00743534e1870609ba3399c90bd4b137"
+      ],
+      [
+        "sdk2-drive-rocking-v1-verification-bd5f82e2ca4c4bb6ab7026d7b1babaee",
+        "284da76ccdba0eedcaf8d6a4cb4c6293d49e8d55d94c548dd8c70a0d678bb560"
+      ],
+      [
+        "sdk2-creature-folded-roll-arc-v1-declaration-verification-6027446b181348818cdd7b035f5bb2a8",
+        "71adc924242d7e74342215c85877de23090e3b22cc767724cffe947909fdf9fa"
+      ],
+      [
+        "sdk2-creature-folded-roll-arc-controls-v1-verification-94211534860c4009b3a02b44ec0ed3bf",
+        "f49e6e784c584e802ba0208b3d3e37a51b5715ef586f5d9d54a1728b7daf0d73"
+      ],
+      [
+        "sdk2-creature-folded-roll-arc-read-v1-verification-71765108552d44988a30f3bf33e12b1d",
+        "eaa5c9b7fde0c383ece065d3dc63baafbc175e2b8b25018700bb8ec272cf00b2"
+      ],
+      [
+        "sdk2-creature-folded-roll-arc-verify-v1-verification-3ad94054791d46b69a708fdcceb0cc53",
+        "c9b55ef02fa64d3cdbb1cc05710142b152d16fbc1dc93d6da19e69e6481313e2"
+      ],
+      [
+        "sdk2-creature-roll-handoff-cost-v1-declaration-verification-a899ef2cfcb1427c8c013e845b6b6dfc",
+        "a60a371d8a809f5b0de96f1ee0239de6e01928baab34356d4d4a525d70eb46fa"
+      ],
+      [
+        "sdk2-creature-roll-handoff-cost-controls-v1-verification-fde35f2e88664353b19d95428333c6e9",
+        "031e01aff8aea2744ec4463f8909d1f5b5f8805820a7a740a7ccb2fa0cb6daeb"
+      ],
+      [
+        "sdk2-creature-roll-handoff-cost-read-v1-verification-5df41f38b63543e0ac346324c48388b0",
+        "92ab96b2b6c97bbaec5a5d5649f11bab6524f0dda7b7e6dfdffcd4429e0d7cfc"
+      ],
+      [
+        "sdk2-creature-roll-handoff-cost-verify-v1-verification-81de52fa3ad0411a968c85c365258255",
+        "580dcc351e50dc1b5bb412debabea5151d33553f27501b6ea8fdd598f0557e21"
+      ],
+      [
+        "sdk2-creature-rocking-brake-range-v3-declaration-verification-81a6366f7b474dc389afc7921e552ddb",
+        "1544557c8d8456b94793c23360cf54356c7cce669cddf9faec4218984111437c"
+      ],
+      [
+        "sdk2-creature-rocking-brake-range-controls-v3-verification-4ef7bae4db0b49b6ab8c695fdc309a6e",
+        "a879574a6d1608ee799d854965da4542d78b7579535347ca126f04ed7e92444a"
+      ],
+      [
+        "sdk2-creature-rocking-brake-range-read-v3-verification-e186ad0a15974090ad126b65be4b4b17",
+        "09e78567092b60ede10e31ac21fcecf621a976ff8e692aefce6d07f138c30ec6"
+      ],
+      [
+        "sdk2-creature-rocking-brake-range-verify-v3-verification-a6621fd016da4e9284bc7a40c130e9ea",
+        "7288b530bb4cead51c832611b42d79fdf14227691a83276aac6a53ea0f2dbe91"
+      ]
+    ],
+    "schema_version": "locolemotion_creature_rocking_direction_v1",
+    "component": "9696984029baaf70c52e4cc0a01d6294aff693f82088ea81b16fd69f3be790b0",
+    "source": "3395f7ceedc3ababd58e0b8037db686d20a0ae6c",
+    "world_build_count": 0,
+    "solver_steps": 0,
+    "physical_acceptance_authority": false,
+    "training_data_authority": false,
+    "model_trained": false,
+    "challenge_execution_authority": false,
+    "automatic_adoption": false,
+    "release_authority": false,
+    "equivalence_authority": false,
+    "programs": {
+      "controls": "cfbc42b3cf1294174c058042213715e1e419493b27e1388ea35b217d581a4c5f",
+      "read": "858d9cbd205328eb529414568cb5dcaf626870f05829fec795216e72fe188da8",
+      "verify": "557cea1dccfc30e16b79ab26df4ff370c3482cd2dc1053b6963c9e19495b286e"
+    },
+    "modules_bytes": [
+      {
+        "path": "sdk/discovery/creature_rocking_readback.py",
+        "sha256": "7531ff4f7c83dc39bc117c152fee64f75a6bc0b39b710638a69ab96e387d81a1",
+        "byte_length": 6940
+      },
+      {
+        "path": "sdk/discovery/creature_rocking_evidence.py",
+        "sha256": "2cc8cbefacd32e45d9163834081a720380f1847a5617f442d8412ff28afc6074",
+        "byte_length": 7352
+      },
+      {
+        "path": "sdk/discovery/creature_gather_evidence.py",
+        "sha256": "75a07a2fe0380bbd6505569d4841e72ff2868319b1d0f30db92b24a1e51c9853",
+        "byte_length": 12163
+      },
+      {
+        "path": "sdk/discovery/creature_point_native.py",
+        "sha256": "5014810c6bdfee83979e30e9006f2f2947ca3a9d2c2812f3fd38caad4b7110cf",
+        "byte_length": 11372
+      },
+      {
+        "path": "sdk/discovery/actuation_recovery_mechanics.py",
+        "sha256": "1da330ed9e39fd249f8ee21fc9316e82b14fe7259d6c124099a76e6ece1b976e",
+        "byte_length": 10269
+      },
+      {
+        "path": "sdk/discovery/creature_contact_moment.py",
+        "sha256": "4ceccb99956670d3855bf0f5889aff2825f2d88e57ff273d3fbb87c37a161877",
+        "byte_length": 27635
+      },
+      {
+        "path": "sdk/discovery/check_creature_drive_delay.py",
+        "sha256": "0e23440ccc5a5a98886f1dfbcaee03319e123f1fe483aadb60dc0f2d1d05b0c7",
+        "byte_length": 16639
+      },
+      {
+        "path": "sdk/discovery/creature_righting_sequence.py",
+        "sha256": "34866a12e3333f230f48a21d945942544360fa67cdd2fa661053384db76f4bc0",
+        "byte_length": 12311
+      },
+      {
+        "path": "sdk/discovery/creature_drive_support.py",
+        "sha256": "4c6b6428e35b241044047ae114ff50c7f6c89a4d19bcef4975d70c522c9e94af",
+        "byte_length": 25312
+      }
+    ],
+    "sources": [
+      {
+        "path": "sdk/discovery/creature_rocking_drive_v1.json",
+        "sha256": "81844f7c6a47961c6c84f5d9c96eeba6e9c68e520522dc4f9a9f0f474e111e68",
+        "byte_length": 453593
+      },
+      {
+        "path": "sdk/discovery/creature_rocking_drive_design_v1.json",
+        "sha256": "c0b55ae36311355d250d78db55190618aa5ef2448237e4194724f091646fe666",
+        "byte_length": 20649
+      },
+      {
+        "path": "sdk/discovery/creature_comparison_component_v17.json",
+        "sha256": "22ce066b9e16a0472787ebeb5545c2a01263715e21772b3a3a03aa1a93c50ab5",
+        "byte_length": 461222
+      },
+      {
+        "path": "sdk/discovery/creature_rocking_implicit_result_v1.json",
+        "sha256": "a98b31454d2ef910b7984afd8f4ae0bd34d398ca66416610b1807a623f1ffb0d",
+        "byte_length": 19398
+      },
+      {
+        "path": "sdk/discovery/creature_rocking_coast_result_v1.json",
+        "sha256": "547062c310f4b652fdf4f95cf00fd10787e451881cefb7f862ead614ea6ecebb",
+        "byte_length": 31804
+      },
+      {
+        "path": "sdk/discovery/creature_rocking_brake_range_result_v3.json",
+        "sha256": "3b831f0feb807a22b9156a17e494d1bf11b3759c582bbd3d1cbbddb7e1bbafbc",
+        "byte_length": 67496
+      }
+    ]
+  },
+  "status": "two_relaxed_directions",
+  "interpretation": "All eight counterstrokes cleared the directed impulse condition under either relaxation. Steering alone also covered all eight push paths and none of either split pair. Moving a force to an independently chosen loaded point covered all 32. The relaxed choices do not establish feasible joint effort, a trajectory or enough work to recover.",
+  "next_gate": "Constrain horizontal redirection with measured support, dissipative contact and drive limits. Keep the load shift as a separate alternative and require measured progress on fresh starts before any recovery claim.",
+  "earlier_declarations": [],
+  "independent_reader": 3,
+  "retained": [
+    {
+      "archive_relative_path": "sdk2-creature-rocking-direction-v1-declaration-verification-058a7cbf0e134125814a5c7a27075831",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "e12197684588e98b0361451c7027acb240846928f7f030c1bbabb0bad769e555",
+        "byte_length": 6038
+      },
+      "input_count": 33,
+      "retained_files": 4,
+      "retained_bytes": 39248,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 0.48902560002170503,
+      "source_commit": "3395f7ceedc3ababd58e0b8037db686d20a0ae6c",
+      "invocation": {
+        "byte_length": 19738,
+        "path": "invocation.json",
+        "sha256": "6d579cf1ab93ef1937d5c2ce5d49d607d8d3f2c042501750f09fbaa597da9923"
+      },
+      "stdout": {
+        "byte_length": 13472,
+        "path": "stdout.log",
+        "sha256": "b996912fc338d54d966a7c45699821ac62acb41d0e1500ba6cea7ae3d92ebcec"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "archive_relative_path": "sdk2-creature-rocking-direction-controls-v1-verification-dea4bdbafc824733a2edcb5c4013d52a",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "2c57c252a8d4745d4d30bccf6ec05d54591130725399ae04995f56ea704b4439",
+        "byte_length": 6202
+      },
+      "input_count": 34,
+      "retained_files": 4,
+      "retained_bytes": 40429,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 1.219958100002259,
+      "source_commit": "3395f7ceedc3ababd58e0b8037db686d20a0ae6c",
+      "invocation": {
+        "byte_length": 33794,
+        "path": "invocation.json",
+        "sha256": "3db3ced798b882c7bff8cb9194877c19dbad1ccd80bb9af56a0c4405fda6ccbd"
+      },
+      "stdout": {
+        "byte_length": 433,
+        "path": "stdout.log",
+        "sha256": "362c82baa6662fdbfe4fe4c806fd7dc414df320809321d86349511c9a5d29b7a"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "archive_relative_path": "sdk2-creature-rocking-direction-read-v1-verification-1a382042c89c4263beb58dc4bc93d695",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "871c90ef54ef11d50bf27a45809dc1f0332500917851c33424dc691c915e12b2",
+        "byte_length": 6372
+      },
+      "input_count": 35,
+      "retained_files": 4,
+      "retained_bytes": 2340508,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 29.712386100029107,
+      "source_commit": "3395f7ceedc3ababd58e0b8037db686d20a0ae6c",
+      "invocation": {
+        "byte_length": 30318,
+        "path": "invocation.json",
+        "sha256": "995533a644021025dd72531bf3ca0a24e3169c87592c6ce5278a92e33429db22"
+      },
+      "stdout": {
+        "byte_length": 2303818,
+        "path": "stdout.log",
+        "sha256": "3325a9f6302d83c961ce4a7778efdb1108ccdfdcc0abc00dfc7aa1f1baa5226e"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "archive_relative_path": "sdk2-creature-rocking-direction-verify-v1-verification-5372980d833a49be8b3114af80cb72f8",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "2bdcaa5e2b3345bf304c8f7e3dbb96dbc8ef2177b4aebde2660ec09dfc3ac3db",
+        "byte_length": 6528
+      },
+      "input_count": 36,
+      "retained_files": 4,
+      "retained_bytes": 43839,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 19.8967043000157,
+      "source_commit": "3395f7ceedc3ababd58e0b8037db686d20a0ae6c",
+      "invocation": {
+        "byte_length": 31636,
+        "path": "invocation.json",
+        "sha256": "bf9465a5b998988d1a57ef9b98dcdb1e0a279b843824c46aea7aa9301bea9c87"
+      },
+      "stdout": {
+        "byte_length": 5675,
+        "path": "stdout.log",
+        "sha256": "760cd99a3afb501fe3867c86abb53efc9c0d58c47e5b691cc77f52bc3fe265f7"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "summary": {
+    "controls": {
+      "source_commit": "3395f7ceedc3ababd58e0b8037db686d20a0ae6c",
+      "proposal": [
+        "sdk2-creature-rocking-direction-v1-declaration-verification-058a7cbf0e134125814a5c7a27075831",
+        "e12197684588e98b0361451c7027acb240846928f7f030c1bbabb0bad769e555"
+      ],
+      "world_build_count": 0,
+      "solver_steps": 0,
+      "physical_acceptance_authority": false,
+      "training_data_authority": false,
+      "release_authority": false,
+      "valid": true,
+      "positive": 36,
+      "negative": 70
+    },
+    "result": {
+      "starts": 32,
+      "integrated": 11520,
+      "arms": {
+        "push": {
+          "clearing": {
+            "steer": 8,
+            "shift": 8,
+            "joint": 8
+          },
+          "span": {
+            "full": {
+              "observed": [
+                0.07925194366163964,
+                0.08095325133914671
+              ],
+              "vertical": [
+                0.056833106097525316,
+                0.0627068283566114
+              ],
+              "lateral": [
+                0.017123972140291755,
+                0.022586406600192614
+              ],
+              "couple": [
+                0.0,
+                0.0
+              ],
+              "steer": [
+                1.0836333987060234,
+                1.269367457528097
+              ],
+              "shift": [
+                5.451718437652169,
+                6.024175036740612
+              ],
+              "joint": [
+                6.532636309939579,
+                7.147961214710016
+              ],
+              "dx": [
+                0.005098350516962089,
+                0.027074744024611543
+              ],
+              "dy": [
+                -10.215258728896885,
+                10.215258728896831
+              ],
+              "loaded": [
+                1437.0,
+                1439.0
+              ]
+            },
+            "last": {
+              "observed": [
+                -0.000341434444444512,
+                -0.00026816610543052143
+              ],
+              "vertical": [
+                -0.0006082502520008493,
+                -0.0005102033375969092
+              ],
+              "lateral": [
+                0.00023665326217926728,
+                0.00027755257335405594
+              ],
+              "couple": [
+                0.0,
+                0.0
+              ],
+              "steer": [
+                0.1053849326783707,
+                0.13965987532567792
+              ],
+              "shift": [
+                0.9325504602952608,
+                1.0312327782319828
+              ],
+              "joint": [
+                1.0477726553140017,
+                1.1634010823728194
+              ],
+              "dx": [
+                0.000311799725475486,
+                0.0014722402191409416
+              ],
+              "dy": [
+                -1.1670003794942982,
+                1.1670003794942947
+              ],
+              "loaded": [
+                240.0,
+                240.0
+              ]
+            }
+          },
+          "positive": {
+            "observed": [
+              8,
+              8,
+              8,
+              8,
+              4,
+              0
+            ],
+            "steer": [
+              8,
+              8,
+              8,
+              8,
+              8,
+              8
+            ],
+            "shift": [
+              8,
+              8,
+              8,
+              8,
+              8,
+              8
+            ],
+            "joint": [
+              8,
+              8,
+              8,
+              8,
+              8,
+              8
+            ]
+          },
+          "unloaded": 0
+        },
+        "counter": {
+          "clearing": {
+            "steer": 8,
+            "shift": 8,
+            "joint": 8
+          },
+          "span": {
+            "full": {
+              "observed": [
+                -0.042218738238929056,
+                -0.0360850677042603
+              ],
+              "vertical": [
+                0.0029337828907239592,
+                0.02617550783362991
+              ],
+              "lateral": [
+                -0.062260575537890175,
+                -0.045152521129653025
+              ],
+              "couple": [
+                0.0,
+                0.0
+              ],
+              "steer": [
+                0.7997878451546355,
+                0.9991054432616564
+              ],
+              "shift": [
+                2.8759046137800537,
+                2.9685129773797763
+              ],
+              "joint": [
+                3.720252856696581,
+                3.9914239170302337
+              ],
+              "dx": [
+                0.0030544661061463843,
+                0.019356786291961817
+              ],
+              "dy": [
+                -10.258482104004083,
+                10.258482104004093
+              ],
+              "loaded": [
+                1199.0,
+                1249.0
+              ]
+            },
+            "last": {
+              "observed": [
+                -0.08758322871656313,
+                -0.07439637426813152
+              ],
+              "vertical": [
+                -0.13442607974843088,
+                -0.11407756727414234
+              ],
+              "lateral": [
+                0.03968119300601076,
+                0.04684285103186775
+              ],
+              "couple": [
+                0.0,
+                0.0
+              ],
+              "steer": [
+                0.06291782971525792,
+                0.10293487368458824
+              ],
+              "shift": [
+                0.7369796384070051,
+                0.9178332079149906
+              ],
+              "joint": [
+                0.8875069929412229,
+                1.0921475263575047
+              ],
+              "dx": [
+                0.003203072901556504,
+                0.010235028929576544
+              ],
+              "dy": [
+                -1.6144161683176146,
+                1.6144161683176153
+              ],
+              "loaded": [
+                217.0,
+                227.0
+              ]
+            }
+          },
+          "positive": {
+            "observed": [
+              8,
+              0,
+              2,
+              8,
+              8,
+              0
+            ],
+            "steer": [
+              8,
+              0,
+              4,
+              8,
+              8,
+              8
+            ],
+            "shift": [
+              8,
+              0,
+              8,
+              8,
+              8,
+              8
+            ],
+            "joint": [
+              8,
+              0,
+              8,
+              8,
+              8,
+              8
+            ]
+          },
+          "unloaded": 0
+        },
+        "fore": {
+          "clearing": {
+            "steer": 0,
+            "shift": 8,
+            "joint": 8
+          },
+          "span": {
+            "full": {
+              "observed": [
+                -0.04127670897212763,
+                -0.027590614685087972
+              ],
+              "vertical": [
+                -0.06398148087971145,
+                -0.04220585519572795
+              ],
+              "lateral": [
+                0.013941029852195919,
+                0.024207740909565612
+              ],
+              "couple": [
+                0.0,
+                0.0
+              ],
+              "steer": [
+                0.6432291220933576,
+                0.7672318574520515
+              ],
+              "shift": [
+                4.679916811198653,
+                5.356740261031298
+              ],
+              "joint": [
+                5.4857135222322615,
+                6.029220626706002
+              ],
+              "dx": [
+                0.26372758432489374,
+                0.3012172334887277
+              ],
+              "dy": [
+                -6.992047883193334,
+                6.9920478832241715
+              ],
+              "loaded": [
+                926.0,
+                963.0
+              ]
+            },
+            "last": {
+              "observed": [
+                -0.19055885970374373,
+                -0.1547695420611044
+              ],
+              "vertical": [
+                -0.30856291664129404,
+                -0.23568343862277416
+              ],
+              "lateral": [
+                0.08091389656166975,
+                0.11800405693755031
+              ],
+              "couple": [
+                0.0,
+                0.0
+              ],
+              "steer": [
+                -0.0846877892236999,
+                -0.0744561933135441
+              ],
+              "shift": [
+                0.4634025239504987,
+                0.9243353667652151
+              ],
+              "joint": [
+                0.5693257002207033,
+                1.0047073938959985
+              ],
+              "dx": [
+                0.288768976983859,
+                0.3783669216148775
+              ],
+              "dy": [
+                -0.9344671264498204,
+                0.934467126447509
+              ],
+              "loaded": [
+                131.0,
+                146.0
+              ]
+            }
+          },
+          "positive": {
+            "observed": [
+              0,
+              0,
+              0,
+              8,
+              8,
+              0
+            ],
+            "steer": [
+              2,
+              8,
+              8,
+              8,
+              8,
+              0
+            ],
+            "shift": [
+              8,
+              8,
+              8,
+              8,
+              8,
+              8
+            ],
+            "joint": [
+              8,
+              8,
+              8,
+              8,
+              8,
+              8
+            ]
+          },
+          "unloaded": 0
+        },
+        "hind": {
+          "clearing": {
+            "steer": 0,
+            "shift": 8,
+            "joint": 8
+          },
+          "span": {
+            "full": {
+              "observed": [
+                -0.03473760504994837,
+                -0.024975469533922236
+              ],
+              "vertical": [
+                -0.05454340020535659,
+                -0.038706665254979046
+              ],
+              "lateral": [
+                0.013112824915158552,
+                0.019805795174338694
+              ],
+              "couple": [
+                0.0,
+                0.0
+              ],
+              "steer": [
+                0.6786088084453911,
+                0.7763277905862344
+              ],
+              "shift": [
+                4.751564630348889,
+                5.240926437188349
+              ],
+              "joint": [
+                5.526879780315553,
+                5.946341201005816
+              ],
+              "dx": [
+                -0.2726564196005221,
+                -0.22287239152982294
+              ],
+              "dy": [
+                -7.01884649544161,
+                7.018846495492158
+              ],
+              "loaded": [
+                904.0,
+                919.0
+              ]
+            },
+            "last": {
+              "observed": [
+                -0.18514563997431113,
+                -0.15967723460626107
+              ],
+              "vertical": [
+                -0.2919022556818219,
+                -0.2449364600913549
+              ],
+              "lateral": [
+                0.08469336285837513,
+                0.11031384855498588
+              ],
+              "couple": [
+                0.0,
+                0.0
+              ],
+              "steer": [
+                -0.08010209851806266,
+                -0.06840308232007059
+              ],
+              "shift": [
+                0.5180487226837589,
+                0.8075095873523529
+              ],
+              "joint": [
+                0.623132875090372,
+                0.8933062229257223
+              ],
+              "dx": [
+                -0.3571252583628672,
+                -0.2905810262734141
+              ],
+              "dy": [
+                -0.9022338331744273,
+                0.9022338329172465
+              ],
+              "loaded": [
+                131.0,
+                142.0
+              ]
+            }
+          },
+          "positive": {
+            "observed": [
+              0,
+              0,
+              0,
+              8,
+              8,
+              0
+            ],
+            "steer": [
+              8,
+              8,
+              8,
+              8,
+              8,
+              0
+            ],
+            "shift": [
+              8,
+              8,
+              8,
+              8,
+              8,
+              8
+            ],
+            "joint": [
+              8,
+              8,
+              8,
+              8,
+              8,
+              8
+            ]
+          },
+          "unloaded": 0
+        }
+      },
+      "available": [
+        "steer",
+        "shift",
+        "joint"
+      ],
+      "priority": "steer",
+      "lead_only": true,
+      "energy_gain": null
+    },
+    "agreement": true
+  },
+  "auxiliary": []
+}

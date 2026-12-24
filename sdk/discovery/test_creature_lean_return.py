@@ -1,6 +1,7 @@
 """Zero-world controls for a prospective Rapier warning and one-way return."""
 
 from copy import deepcopy
+from pathlib import Path
 import math
 from types import SimpleNamespace
 import unittest
@@ -9,6 +10,7 @@ from unittest.mock import patch
 import check_creature_lean_return_inputs as reader
 import check_creature_lean_return_replay as verify
 import creature_lean_return_comparison as compare
+import creature_jolt_reconstruction as meter
 import creature_lean_return_contract as contract
 import creature_lean_return_inputs as packets
 import creature_stride_transfer_jobs as jobs
@@ -106,6 +108,108 @@ class Warning(unittest.TestCase):
         a = dict(consumed_reply_sha256="a", motors=[.1])
         self.assertEqual(compare.snapshots([a]), compare.snapshots([dict(a,consumed_reply_sha256="b")]))
         self.assertNotEqual(compare.snapshots([a]), compare.snapshots([dict(a,motors=[.100001])]))
+
+
+class ReaderHorizons(unittest.TestCase):
+    """Exercise the shared frame check before either serial or worker replay."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.cfg = load(contract.PLAN)
+        cls.revision = cls.cfg["source_parent_commit"]
+        cls.route = reader.inputs(cls.cfg, cls.revision, True, cls.cfg["route"])[0]
+        cls.main = reader.inputs(cls.cfg, cls.revision, False, cls.cfg["id"])[0]
+        cls.packet = next(iter(cls.route.values()))
+
+    @staticmethod
+    def frames(n):
+        return [dict(tick=i, consumed_reply_sha256=("f"*64 if i else "")) for i in range(n+1)]
+
+    def refuse(self, packet, frames=None, **report):
+        if frames is None:
+            frames = self.frames(int(packet["decisions"]))
+        with self.assertRaises(AssertionError):
+            meter.reconstruct(packet, frames, report)
+
+    def test_both_lengths_reach_rapier(self):
+        for n, count, panel in ((1200, 6, self.route), (1440, 24, self.main)):
+            frames = self.frames(n)
+            self.assertEqual(len(panel), count)
+            for cell, p in panel.items():
+                with self.subTest(cell=cell, decisions=n):
+                    self.assertEqual(p["decisions"], n)
+                    self.assertIsNone(meter.reconstruct(p, frames, {}))
+
+    def test_other_lengths_unchanged(self):
+        for signed, kind, route in ((False, "unsigned", 33), (True, "signed", 145),
+                                     (True, "locolemotion_stride_transfer_input_v1", 209)):
+            p = dict(host="rapier_parry", schema_version=kind, cell_id="rapier_parry")
+            if signed:
+                p.update(feedback_schema="locolemotion_signed_feedback_session_v1")
+            for n in (route, 1440):
+                self.assertIsNone(meter.reconstruct(dict(p, decisions=n), self.frames(n), {}))
+            self.refuse(dict(p, decisions=1200))
+            self.refuse(dict(p, decisions=route-1))
+
+    def test_pilot_length_requires_lean_identity(self):
+        for key, value in (("host", "godot_jolt"), ("host", "mujoco"), ("schema_version", ""),
+                           ("feedback_schema", "unsigned"), ("seed", 0), ("arm", "rise"),
+                           ("frequency", 600), ("controller_sha256", "0"*64),
+                           ("cell_id", self.packet["cell_id"]+"_0")):
+            with self.subTest(field=key, value=value):
+                self.refuse(dict(self.packet, **{key:value}))
+
+    def test_main_only_starts_cannot_use_short_streams(self):
+        for k, p in self.main.items():
+            if k not in self.route:
+                with self.subTest(cell=k):
+                    self.refuse(dict(p, decisions=1200))
+        for n in (33, 145, 209, 1199, 1200.0, 1201, 1439, 1441):
+            self.refuse(dict(self.packet, decisions=n))
+
+    def test_no_program_swap(self):
+        for p in self.route.values():
+            for k, v in (("monitor_from", 181), ("run_length", 2), ("response", "none"),
+                         ("angle_rad", 0.19), ("program", "changed"), ("repetition", 1)):
+                self.refuse(dict(p, continuation=dict(p["continuation"], **{k:v})))
+
+    def test_exact_tick_sequence(self):
+        frames = self.frames(1200)
+        self.refuse(self.packet, frames[:-1])
+        self.refuse(self.packet, frames + [frames[-1]])
+        for tick, change in ((0, {"consumed_reply_sha256":"x"}), (704, {"tick":705}), (1200, {"tick":1199})):
+            invalid = frames.copy()
+            invalid[tick] = dict(frames[tick], **change)
+            self.refuse(self.packet, invalid)
+
+    def test_no_jolt_telemetry_substitution(self):
+        for field in ("jolt_meter", "engine_sha256"):
+            self.refuse(dict(self.packet, **{field:None}))
+        self.refuse(self.packet, solved_motors=[])
+        for i in (0, 537, 1200):
+            frames = self.frames(1200)
+            frames[i]["solved_motors"] = None
+            self.refuse(self.packet, frames)
+
+    def test_rehearsal_never_authorizes(self):
+        for field, value in (("worker_count", 3), ("serial_required", False),
+                              ("old_pilot_authority", True), ("old_main_permission", True),
+                              ("transfer_of_grade", True)):
+            change = dict(self.cfg, reader_repair=dict(self.cfg["reader_repair"], **{field:value}))
+            with self.assertRaises(ValueError):
+                contract.original_design(change)
+            with self.assertRaises(AssertionError):
+                reader.correction(Path("."), change)
+
+    def test_no_substitutions_for_sealed_controls(self):
+        for field, value in (("route_worlds", 5), ("arms", ["r7","return"]),
+                              ("trigger", dict(self.cfg["trigger"], minimum_lead=11)),
+                              ("eligibility", {})):
+            change = dict(self.cfg, **{field:value})
+            with self.assertRaises(ValueError):
+                contract.original_design(change)
+            with self.assertRaises(AssertionError):
+                reader.correction(Path("."), change)
 
 
 class Inputs(unittest.TestCase):

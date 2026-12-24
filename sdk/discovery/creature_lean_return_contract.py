@@ -14,15 +14,15 @@ from creature_lean_return_comparison import decision
 from run_creature_host_caps import ROOT, D, ARCHIVE, sha, load
 
 
-PLAN = D / "creature_lean_return_v2.json"
-DESIGN = D / "creature_lean_return_design_v2.json"
-COMPONENT = D / "creature_comparison_component_v29.json"
+PLAN = D / "creature_lean_return_v3.json"
+DESIGN = D / "creature_lean_return_design_v3.json"
+COMPONENT = D / "creature_comparison_component_v30.json"
 FIELD = "lean_return"
 READER = D / "check_creature_lean_return.py"
 ATTEMPT = "locolemotion_lean_return_attempt_v1"
-DESIGN_SHA = "a63021b00e61014cc8bbc367dff7356edc7bec50ee7c84d1cdfb7663dc272174"
+DESIGN_SHA = "c0303794952fd07a13984a5240cc2775f9d33b213429d81683e0273e9d6bbc52"
 CHECKS = {HOST:83}
-GATES = prior.GATES + [("stride-lean-return", "test_creature_lean_return", 47)]
+GATES = prior.GATES + [("stride-lean-return", "test_creature_lean_return", 56)]
 
 
 def keys(route=True):
@@ -91,11 +91,55 @@ def reconcile(d, earlier):
             and dict(old["costs"],native_steps=pilot+main) == d["costs"], "Invalid Rapier step accounting")
 
 
+
+def original_design(d):
+    # A technical failure consumes the old pilot, while its behavioral question stays open.
+    previous = load(checked(ROOT, d["previous_design"]))
+    published = load(checked(ROOT, d["component"]))
+    rejected = load(checked(ROOT, d["stopped_pilot"]))
+    check = load(checked(ROOT, d["reader_check"]))
+    plan = load(checked(ROOT, d["previous_plan"]))
+    require(published["return_design"] == d["previous_design"]
+            and published["lean_return"] == d["previous_plan"]
+            and published["source_parent_commit"] == previous["source_parent_commit"]
+            and previous["component"] == published["previous_component"]
+            and plan["route"] == "sdk2-lean-return-route-v2" and plan["id"] == "sdk2-lean-return-v2",
+            "Unbound predecessor")
+    require(all(encode(plan[k]) == encode(v) for k, v in previous.items())
+            and all(encode(d[k]) == encode(v) for k, v in previous.items()
+                    if k not in ("component", "source_parent_commit")), "Changed pilot protocol")
+    require(all(x["component"] == {k:d["component"][k] for k in ("path", "sha256")} and x["source_commit"] == d["source_parent_commit"]
+                and x["all_attempts_retained"] and not x["confirmed_gain"] and not x["release_authority"]
+                for x in (rejected, check)), "Changed correction records")
+    stop, = rejected["jobs"]
+    require(rejected["protocol"] == d["previous_plan"] and rejected["design"] == d["previous_design"]
+            and rejected["status"] == "invalid_pilot_reader_horizon_refusal" and rejected["outcome"] is None
+            and rejected["invalid_worlds"] == 6 and rejected["withheld_worlds"] == 24
+            and rejected["verified_decisions"] == rejected["scored_worlds"] == 0
+            and stop["main_untouched"] and not stop["route_authority"]
+            and stop["owner"] == plan["route"] and stop["hold"] == plan["id"], "Invalid prior disposition")
+    failed = stop["failed_verification"]
+    proof = check["summary"]["result"]
+    require(check["summary"]["agreement"] and check["design"]["parents"] == [
+                [stop["owner"], stop["receipt"]["sha256"]],
+                [failed["archive_relative_path"], failed["receipt"]["sha256"]]]
+            and proof["streams"] == proof["original_refusals"] == 6 and proof["downstream_exact"]
+            and proof["unscored"] and proof["main_withheld"] == 24 and not proof["can_authorize"]
+            and proof["commands"] == 7200 and proof["observations"] == 7206
+            and sha(D / "creature_jolt_reconstruction.py") == check["summary"]["controls"]["script"],
+            "Reader repair did not match the offline comparison")
+    fix = d["reader_repair"]
+    require(fix["worker_count"] == 4 and fix["serial_required"] and not fix["old_pilot_authority"]
+            and not fix["old_main_permission"] and not fix["transfer_of_grade"], "Rehearsal cannot grant a start")
+    return previous
+
+
 def template():
     require(sha(DESIGN) == DESIGN_SHA, "Unreviewed warning rule")
     d = load(DESIGN)
-    earlier = history(d)
-    reconcile(d, earlier)
+    previous = original_design(d)
+    earlier = history(previous)
+    reconcile(previous, earlier)
     require(all(encode(d[k]) == encode(earlier[k]) for k in (
             "seed","starts","condition","pilot_bodies","bodies","pilot_repetitions","repetitions","steps",
             "frequency","eligibility","storage_min_gib","reconstruction_limit_s","worker_limit_s","exit_sequence",
@@ -118,7 +162,7 @@ def template():
     inherited = {k:earlier[k] for k in ("godot_version","instrumented_version","executables","runtime",
                  "reply_policy","witness_policy","opening","opening_result","experiment","godot_dependencies",
                  "signed_transfer")}
-    return dict(d, **inherited, id="sdk2-lean-return-v2", route="sdk2-lean-return-route-v2",
+    return dict(d, **inherited, id="sdk2-lean-return-v3", route="sdk2-lean-return-route-v3",
                 gates=[list(g) for g in GATES], independent_reader=READER.relative_to(ROOT).as_posix(),
                 route_controls=7200, main_controls=34560)
 

@@ -4327,6 +4327,49 @@ carries all four openings forward. Retain the earlier motor projection
 sources, licensing limits and distinction between Jolt images.
 These comparisons add no outside data, training authority or release claim.
 
+### 2026-12-24. Stopped pilot and an exact rehearsal of the reader
+
+[Component thirty](../../sdk/discovery/creature_comparison_component_v30.json)
+closes eight records on 3395f7ce. The [published pilot](../../sdk/discovery/creature_lean_return_result_v2.json)
+recorded 7,200 commands. All four workers stopped at the same
+horizon assertion before reaching the Rapier path. The six starts
+are invalid. There is no grade for the gait and the 24 remaining
+starts are withheld. This failure consumes the identities and
+does not count against the mechanism.
+
+The [offline check](../../sdk/discovery/creature_lean_reader_check_result_v1.json)
+reproduced the failure on all six streams. With the new horizon
+restricted to the signed assignment, a second decoder confirmed
+the complete technical decision and matching signal digests. A
+contained rehearsal then replayed the actual packets and all 7,206
+observations. Its partitioned output matched the serial bytes.
+The [fresh plan](../../sdk/discovery/creature_lean_return_v3.json)
+keeps the same 41,760-command budget and scientific criteria.
+
+The [contact bound](../../sdk/discovery/creature_rocking_direction_result_v1.json)
+found two ways to obtain favorable angular impulse if contacts
+could be changed freely on the recorded paths. Test what steering
+can achieve with measured effort and dissipation before a fresh
+start. The [preparation comparison](../../sdk/discovery/creature_rapier_preparation_result_v1.json)
+found four complete openings with more inward room before
+saturation and no crossings on either body. Their later commands
+also differed. Isolate the early part in a separate comparison.
+
+The [response test](../../sdk/discovery/creature_composition_buffer_result_v2.json)
+cut composition calls in half in offline replay. The
+[message sample](../../sdk/discovery/creature_archive_file_cost_result_v2.json)
+and [width check](../../sdk/discovery/creature_archive_file_width_result_v1.json)
+favored serial checks of open files on the larger sample. Both
+original fixture failures remain in the record. No native speed
+claim follows. The [receiver stand-in](../../sdk/discovery/creature_receiver_reservation_result_v1.json)
+excluded visits after completed markers while still permitting a
+blocked marker. Clients need explicit acknowledgment.
+
+Both prospective gates completed 1,990 safety cases and 2,490 adapter
+checks in total with 148 verified child shutdowns. The 558 focused tests,
+280 closure mutations and 26 role substitutions checked the source
+and reader boundaries. These gates used zero physical worlds.
+
 ### 2026-12-24. A CPU gain, late Rapier tilt and the return comparison
 
 [Component twenty-nine](../../sdk/discovery/creature_comparison_component_v29.json)

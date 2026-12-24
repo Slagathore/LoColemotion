@@ -310,7 +310,7 @@ def inspect_feedback(name, effort=False, *, signed=False, warning=False, stride=
     if signed:
         f = D / ("creature_rapier_warning_v1.json" if warning else "creature_signed_feedback_v2.json")
     if stride:
-        f = D / ("creature_lean_return_v2.json" if lean else "creature_stride_transfer_v1.json")
+        f = D / ("creature_lean_return_v3.json" if lean else "creature_stride_transfer_v1.json")
     plan = j(f)
     prior = continuation.design(plan) if stride else review.design(plan) if warning else transfer.design(plan) if signed else meter.design(plan) if effort else plan
     r = j(d / "receipt.json")
@@ -325,7 +325,7 @@ def inspect_feedback(name, effort=False, *, signed=False, warning=False, stride=
             s = j(D/("creature_comparison_component_v27.json" if warning else "creature_comparison_component_v23.json"))
             field = "rapier_warning" if warning else "signed_feedback"
             if stride:
-                s = j(D / ("creature_comparison_component_v29.json" if lean else "creature_comparison_component_v28.json"))
+                s = j(D / ("creature_comparison_component_v30.json" if lean else "creature_comparison_component_v28.json"))
                 field = "lean_return" if lean else "stride_transfer"
             assert subprocess.check_output(["git","rev-parse","HEAD^"]).decode().strip() == plan["source_parent_commit"]
         assert verified(P("."), s[field]) == f and name == plan["route" if route else "id"]
