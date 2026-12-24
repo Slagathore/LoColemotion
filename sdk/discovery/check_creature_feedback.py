@@ -283,7 +283,10 @@ def inputs(plan, rev, role, attempt):
     return packets, {a["id"]: a for a in library if a["id"] in plan["profiles"]}, image
 
 
-def inspect_feedback(name, effort=False, *, signed=False):
+def inspect_feedback(name, effort=False, *, signed=False, warning=False):
+    if warning:
+        assert signed and effort
+        import check_creature_rapier_alarms as review
     if signed:
         import creature_signed_reconstruction as transfer
         assert effort
@@ -294,9 +297,9 @@ def inspect_feedback(name, effort=False, *, signed=False):
     assert d.resolve().parent == E.resolve()
     f = D / ("creature_jolt_effort_v1.json" if effort else "creature_feedback_v5.json")
     if signed:
-        f = D / "creature_signed_feedback_v2.json"
+        f = D / ("creature_rapier_warning_v1.json" if warning else "creature_signed_feedback_v2.json")
     plan = j(f)
-    prior = transfer.design(plan) if signed else meter.design(plan) if effort else plan
+    prior = review.design(plan) if warning else transfer.design(plan) if signed else meter.design(plan) if effort else plan
     r = j(d / "receipt.json")
     start = j(d / "declaration.json")
     live = r["physical_launch_requested"]
@@ -306,8 +309,8 @@ def inspect_feedback(name, effort=False, *, signed=False):
         s = j(D / ("creature_comparison_component_v13.json" if effort else "creature_comparison_component_v12.json"))
         field = "jolt_effort" if effort else "feedback"
         if signed:
-            s = j(D/"creature_comparison_component_v23.json")
-            field = "signed_feedback"
+            s = j(D/("creature_comparison_component_v27.json" if warning else "creature_comparison_component_v23.json"))
+            field = "rapier_warning" if warning else "signed_feedback"
             assert subprocess.check_output(["git","rev-parse","HEAD^"]).decode().strip() == plan["source_parent_commit"]
         assert verified(P("."), s[field]) == f and name == plan["route" if route else "id"]
     else:
@@ -348,6 +351,8 @@ def inspect_feedback(name, effort=False, *, signed=False):
     tools = dict(plan["executables"], **plan["runtime"], feedback=plan["controller_sha256"])
     if effort:
         schema = "locolemotion_signed_feedback_attempt_v2" if signed else "locolemotion_jolt_effort_attempt_v1"
+        if warning:
+            schema = "locolemotion_rapier_warning_attempt_v1"
         assert r["schema_version"] == schema and r["ledger_scope"] == plan["ledger_scope"]
         if signed:
             assert r["world_limit"] == plan["route_worlds" if route else "main_worlds"]
@@ -416,7 +421,10 @@ def inspect_feedback(name, effort=False, *, signed=False):
         assert prev["decision"] == j(source / "receipt.json")["result"]
         assert not prev["decision"]["observed_before_response"] and prev["decision"]["all_delivered"]
     if signed:
-        packets, library, image = transfer.inputs(plan, rev, route, name)
+        if warning:
+            packets, library, image = review.inputs(prior,rev,route,name)
+        else:
+            packets, library, image = transfer.inputs(plan, rev, route, name)
         assert len(packets) == r["world_limit"]
     else:
         packets, library, image = inputs(prior, rev, route, name)
@@ -425,7 +433,7 @@ def inspect_feedback(name, effort=False, *, signed=False):
     ids = list(packets)
     assert (
         r["safety_controls"] == {k: n for k, _, n in plan["gates"]}
-        and sum(r["safety_controls"].values()) == (729 if signed else 379 if effort else 325)
+        and sum(r["safety_controls"].values()) == (755 if warning else 729 if signed else 379 if effort else 325)
         and r["safety_controls"]["feedback-witness"] == 32
     )
     for k, _, count in plan["gates"]:
@@ -512,7 +520,7 @@ def inspect_feedback(name, effort=False, *, signed=False):
     assert set(r["dispositions"]) == set(ids) and len(set(r["started_cells"])) == len(r["started_cells"])
     out["claim"] = pin(d / "consumed.json", d)
     core = bridge.LocomotionCore(image)
-    logs, traces = {}, {}
+    logs, traces, histories = {}, {}, {}
     stopped = set()
     for k, p in packets.items():
         path = "motion-" + k
@@ -559,6 +567,8 @@ def inspect_feedback(name, effort=False, *, signed=False):
             grade["solved_motors"] = solved
         if signed:
             grade["signed"] = transfer.row(p,grade,views,case,route)
+        if warning:
+            histories[k] = review.recover(full,raw,case)
         grade["tracking"] = case["screen"]["raw_tracking"]
         out["verified"][k] = grade
         logs[k] = [{field: x[field] for field in STATE + COMMAND if field in x} for x in views]
@@ -579,6 +589,13 @@ def inspect_feedback(name, effort=False, *, signed=False):
     )
     assert sorted(r["claimed_worlds"]) == sorted("motion-" + k for k in ids)
     if signed:
+        if warning:
+            decision = review.certify(packets, logs, out["verified"], r, route, plan, histories)
+            assert out["controls"] == decision["controls"] == plan["route_controls" if route else "main_controls"]
+            assert out["worlds"] == decision["worlds"] == r["world_limit"]
+            return dict(out, status="warning_route" if route else "warning_diagnostic", complete=True,
+                        success=decision["all_delivered"] if route else decision["warnings"]["diagnostic_lead"],
+                        delivery_review=decision["all_delivered"], decision=decision)
         decision = transfer.certify(d, packets, logs, out["verified"], r, route, traces, prior, plan)
         assert out["controls"] == decision["controls"] == plan["route_controls" if route else "main_controls"]
         assert out["worlds"] == r["world_limit"]

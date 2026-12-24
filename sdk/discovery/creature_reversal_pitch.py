@@ -12,9 +12,9 @@ import creature_braced_evidence as evidence
 from run_creature_host_caps import ROOT, sha
 
 HERE = Path(__file__).resolve().parent
-DESIGN = HERE / "creature_reversal_pitch_design_v1.json"
-DESIGN_SHA = "fbada04ee3d998887359d1ff09ad5bf68488a843a3528b31d8f940bb3324512e"
-PLAN = HERE / "creature_reversal_pitch_v1.json"
+DESIGN = HERE / "creature_reversal_pitch_design_v2.json"
+DESIGN_SHA = "96e8fe70d7ea70d36079cc169c03a13b655e365abdba2917adb4739697dd0d5e"
+PLAN = HERE / "creature_reversal_pitch_v2.json"
 ANCHORS = prior.PLACEMENTS
 PLACEMENTS = ANCHORS + evidence.REVERSALS
 validate_report = prior.validate_report

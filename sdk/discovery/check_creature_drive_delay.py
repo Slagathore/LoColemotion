@@ -141,7 +141,7 @@ def verify(owner, readback=delay):
     if readback is leverage:
         selector, version = "leverage_pitch", "v24"
     if readback is reversal:
-        selector, version = "reversal_pitch", "v26"
+        selector, version = "reversal_pitch", "v27"
     if readback is stagger:
         selector, version = "drive_stagger", "v12"
     bundle = D / f"creature_comparison_component_{version}.json"

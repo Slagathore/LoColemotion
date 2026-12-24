@@ -1,0 +1,1291 @@
+{
+  "date": "2026-12-24",
+  "source_commit": "9ecca5ade9be3477372dc19889b60b4ae4e0001e",
+  "component": {
+    "path": "sdk/discovery/creature_comparison_component_v26.json",
+    "sha256": "e7ac98ed1445b37f362933812345dd6247bab8f715f471beea45651c13dbbaad"
+  },
+  "retained_in": "SporeSpore_Evidence",
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "all_attempts_retained": true,
+  "confirmed_gain": false,
+  "training_data_authority": false,
+  "model_trained": false,
+  "equivalence_authority": false,
+  "physical_acceptance_authority": false,
+  "challenge_execution_authority": false,
+  "automatic_adoption": false,
+  "qualification_authority": false,
+  "release_authority": false,
+  "schema_version": "locolemotion_creature_stride_repeat_miss_result_v1",
+  "step": "refine",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "mujoco_warp",
+    "authority_mode": "archive_only",
+    "question_class": "development"
+  },
+  "question": "Where did the two missed Warp repetitions separate from the two successful repetitions of the same program, body, sign and opening? Does the one surviving program track the requested velocity or only improve travel?",
+  "status": "early_solver_variation_also_present_in_passing_repeats",
+  "interpretation": "The two independent reads reproduced all 36 selected starts against 96 controls. The requested command program was identical within each triple. In 17 of 18 pairs positions and velocities first differed at solve two, with target changes at decision one. In the remaining pair velocity first differed at solve 106, position at 107 and targets at decision 22. Variation preceded the switch at decision 181 on every pair, including all 14 comparisons between successful starts. It cannot by itself explain either veto. Program 109 had already lost its short advantage before the first joint violation at solve 2964, then tilt at 2984 and torso contact at 3021. Program 2 first tilted at 7089 and contacted the torso at 7198. Program 187 averaged 0.1808 to 0.1902 m/s after the ramp over the long interval, below 0.20 on every start. Instantaneous terminal velocity is a separate reading.",
+  "next_gate": "Keep both exclusions without retuning. Check the unchanged opening and 187 in matched transfer trials with the original joint and eligibility rules, explicit host agreement counts and measured speed. Keep exact-repeat, live carryover and command following separate.",
+  "design": {
+    "ledger_scope": {
+      "subsystem": "discovery",
+      "engine_scope": "mujoco_warp",
+      "authority_mode": "archive_only",
+      "question_class": "development"
+    },
+    "step": "refine",
+    "question": "Where did the two missed Warp repetitions separate from the two successful repetitions of the same program, body, sign and opening? Does the one surviving program track the requested velocity or only improve travel?",
+    "why": "Two shortlisted strides lost a single full-length start each in round two on exposed body 2, on opposite signs. The only complete survivor had positive forward margins on every signed start. Use already observed development histories to locate the differences without trading an earlier veto for later distance or selecting a replacement.",
+    "comparison": "For programs 2 and 109 compare the one missed member to both successful members on the identical signed input. Include the two successes against one another as a variation control. Compare the three rounds of program 187 within each signed condition as a second control. For all 36 selected starts reconstruct each endpoint against every same-opening control. Include every main role and all 96 original controls. Retain the pilot separately as a technical input, never as a score.",
+    "split": "The closed twelve-job development panel and its pilot only. No new starts, no relabeling, no refit, no challenge body or hidden population. Comparisons within a triple share a start. No prevalence or causal claim.",
+    "seed": 1062259,
+    "unit": "Within-role comparison on three fresh starts per body, sign, program, identical assigned command, seed, setup, horizon and batch width. Record any slot or partner differences. One-based solve, zero-based controller input. Keep native event clocks and projected clocks separate.",
+    "controls": "Use equality, first and late difference, contact permutation and extra contact tests. Refuse reordered, shortened, duplicated and incompatible histories, nonfinite values, a wrong condition, missing baseline, zero advantage and a joint excursion. Verify each consumed decision input, history and controller source digest. Record all six walking checks, vetoes and velocities on the exposed cases.",
+    "rule": "Report the first differing controller input, reference request and resolved actuator words, first differing solved position, velocity, contact count and aligned contact state, first joint, tilt or torso veto, and both original endpoint dispositions. Strip file names, cell labels and timing from numeric comparisons. Record the first difference on physically comparable fields and do not infer the cause from ordering alone. For each endpoint reconstruct forward distance after the ramp, mean forward speed after the ramp, endpoint forward velocity and error against the requested velocity. Compare all survivor cases to the entire matched control set. Never convert a speed or timing measurement into a new gate. Compare every requested clocked command, direct native position and velocity at entry, eight resolved velocities, original target velocities and their binary32 copies. Compare canonical contacts sorted by geometry and complete point fields, excluding slot and storage index, separately from batch count. Record the row of the earliest mismatch and hashes of the compared values. Keep all reported moments tied to the original clock.",
+    "evaluator": "Two independent walks over signed controller and measured histories, different matching and ordering implementations, strict hashes and exact decision reconciliation. A difference shared by winning repetitions cannot by itself identify a failing mechanism. The scalar reports are diagnostics. Only the original selector controls what travels to another engine.",
+    "budget": "One predeclaration, controls and two offline reads of the main histories. No solver steps. At most 2400 seconds per visit. Retain every refusal and the exact comparisons at the first divergent rows. Read the 132 full histories and control selection, replaying the mechanical measurements from compact and full streams independently, and all 18 selected pairs of controller and solve streams for the six triples. Use the earlier signed same-input delivery results at all twenty probes per cell.",
+    "stop": "Stop on incomplete coverage, any origin or input mismatch, reordered histories, missing controls or disagreement between readers. Do not launch, select again, repair a score or reuse a role.",
+    "parents": [
+      [
+        "sdk2-stride-repeat-decision-v1-a-verification-8dcc384be08a4f47994032ba6fb8dfd9",
+        "dbeeb0d299cf2cee6083dee828057afd01a2b05b05e28b2609aee67f6b1ca0f0"
+      ],
+      [
+        "sdk2-creature-stride-repeat-route-v1-2784df8d95164db6a1692e2c894b7c6d",
+        "40040398004ef945dcd3596d948e692e5a747f1da4ae8373dc26d755b25e470f"
+      ],
+      [
+        "sdk2-creature-stride-repeat-route-v1-2784df8d95164db6a1692e2c894b7c6d-verification-047db0cf188541ffb6cf512fa5396b4a",
+        "5c80b880a123687399a0f3754457620b1a24de7dc5ddc03e46abc33a0ac7742d"
+      ],
+      [
+        "sdk2-creature-stride-repeat-b2-r0-s0-v1-8358a2638ac04d47992c7edf27b6a835",
+        "8fe603fe5e8e9fc0e3a47676645ba52535a9dffce47170e8c659e10f0456c3de"
+      ],
+      [
+        "sdk2-creature-stride-repeat-b2-r0-s0-v1-8358a2638ac04d47992c7edf27b6a835-verification-de9ec341e95142c5b5e3b1ffc67be69d",
+        "422ae31521117e2ee652a25a29dc89f9ce812a6437fc19e3849e74e1f938324b"
+      ],
+      [
+        "sdk2-creature-stride-repeat-b2-r0-s1-v1-092ce22b4b2b418da6db2ae3082916e2",
+        "526ee6df4ed3389f7f345c34e9d5a4e9fde50b4f15e477d0b6adfb61152f5292"
+      ],
+      [
+        "sdk2-creature-stride-repeat-b2-r0-s1-v1-092ce22b4b2b418da6db2ae3082916e2-verification-d6c07b4aef5a45b8b25a9d06b7c5a5d5",
+        "c5f1f4cc7fc55a6b7615632c576c4cebb71b997f9266a74fb1e0d3c0ed93fd89"
+      ],
+      [
+        "sdk2-creature-stride-repeat-b4-r0-s0-v1-ec82176b48cb4c798e8a28360e258aa2",
+        "f3a404bf795a35ad13fab1ee2e3528d71851dad4db4d17cdd69b0eaa66776be9"
+      ],
+      [
+        "sdk2-creature-stride-repeat-b4-r0-s0-v1-ec82176b48cb4c798e8a28360e258aa2-verification-382649388b2145e3add27d1518b182e0",
+        "abf152bf29dc6c5b1b92835c4d461569c596599d5672705acffbbf43a7fd6654"
+      ],
+      [
+        "sdk2-creature-stride-repeat-b4-r0-s1-v1-925e2d1f907d426c9055079114babe9a",
+        "129ce9db3e5b27fd7061169cce3e11df15d84cae8247e3cf1b6a3dababef34d5"
+      ],
+      [
+        "sdk2-creature-stride-repeat-b4-r0-s1-v1-925e2d1f907d426c9055079114babe9a-verification-f216d4c15dc94dbb8e9911337b3942a3",
+        "be589a1980e9a1792f2184a5ee5a3b050db1a536a3af59c1cc2dee17635f117f"
+      ],
+      [
+        "sdk2-creature-stride-repeat-b4-r1-s0-v1-325e3228a325423b922047238d4110c6",
+        "b98acd1d3564122601f9b7f258f408b4159feabae69e87542b7801fb713d3cb6"
+      ],
+      [
+        "sdk2-creature-stride-repeat-b4-r1-s0-v1-325e3228a325423b922047238d4110c6-verification-75f93f57ca5045258f7a0a25e4e69a66",
+        "801d8b40ad34c47e0fa1b4d1652245e7a833dc9a00652195b9d9fe1da80c8cf1"
+      ],
+      [
+        "sdk2-creature-stride-repeat-b4-r1-s1-v1-e04fa28538444eef8987db6616d9d0f4",
+        "3a6df715dd82b0b69fb5b973e54b20f3d33842acf99fdcdadbaaa461ed94c71a"
+      ],
+      [
+        "sdk2-creature-stride-repeat-b4-r1-s1-v1-e04fa28538444eef8987db6616d9d0f4-verification-335dbe7f00154d44b6550f0a7dabd0de",
+        "8dd12162f51010f968c195e649ed049ca11e0f0edc9137976cd363ffde87685f"
+      ],
+      [
+        "sdk2-creature-stride-repeat-b2-r1-s0-v1-42d2f1593beb44f3b23266c343d79cc7",
+        "645b557112a014ea59d9249e4a5fe7b7e357e1144bf075de61bd7857669d2af8"
+      ],
+      [
+        "sdk2-creature-stride-repeat-b2-r1-s0-v1-42d2f1593beb44f3b23266c343d79cc7-verification-bae5ad6f327f4811b53e6894ae3b04ae",
+        "eb0dff01ddd8b9517bab91d7f11da2c02db44fc77be6de637555572dcb1232f4"
+      ],
+      [
+        "sdk2-creature-stride-repeat-b2-r1-s1-v1-92975fc645fc4911a6c8b75c15959d2c",
+        "485200c422591f01ff462530c945398d22abda30f1ea48ae3d012b0597a7300b"
+      ],
+      [
+        "sdk2-creature-stride-repeat-b2-r1-s1-v1-92975fc645fc4911a6c8b75c15959d2c-verification-1c1df09a12b94caea707c2d7699257b7",
+        "19fe67241044100dd7b9c87dba2b451a4afaaf69e56687db4df2852691eddf8c"
+      ],
+      [
+        "sdk2-creature-stride-repeat-b2-r2-s0-v1-a6f47a57f2394685934c2602f323a565",
+        "2d173d2859ab271be9095d86bc2525622dc43225f71b5a30db8fdb3a771bf8eb"
+      ],
+      [
+        "sdk2-creature-stride-repeat-b2-r2-s0-v1-a6f47a57f2394685934c2602f323a565-verification-ec2b53d2da634e7397cd749c4ab43a9c",
+        "ea27d35a4cc1ae70299c28ef5c087347ba3eb7b79571b4b7b6d5c61991d717f3"
+      ],
+      [
+        "sdk2-creature-stride-repeat-b2-r2-s1-v1-9f4384c1b65f434faea34fbaa479dbdf",
+        "5b70e8cf9fdfc3481efd122e2c623f381fba1b3f1ace6cff4474713daa4bb080"
+      ],
+      [
+        "sdk2-creature-stride-repeat-b2-r2-s1-v1-9f4384c1b65f434faea34fbaa479dbdf-verification-6cc405d9b21a4feaab71fe9ad7e14466",
+        "4e7b126bd4c474d35237150bdb3b2844b16f0ceba0b6cb0ab4dd8ad2528d5f90"
+      ],
+      [
+        "sdk2-creature-stride-repeat-b4-r2-s0-v1-f547501752f04c8b9ffb42ebb57baac5",
+        "506629c829a20de92bbcbbc6405cb649f639f3f4e9795080e7f2592805b1ec04"
+      ],
+      [
+        "sdk2-creature-stride-repeat-b4-r2-s0-v1-f547501752f04c8b9ffb42ebb57baac5-verification-3634affc03164351875cc430c2f46c70",
+        "5b1011e5a5c012c90f27c7c993f68fac52fcc46d063735945cf2856f3bf18c34"
+      ],
+      [
+        "sdk2-creature-stride-repeat-b4-r2-s1-v1-1bc846c01e8b409bba04d47b69dfd883",
+        "5aa10d18954742454a18946fe33c668059d5eac3cd57118b04e0f475aeeb7924"
+      ],
+      [
+        "sdk2-creature-stride-repeat-b4-r2-s1-v1-1bc846c01e8b409bba04d47b69dfd883-verification-280bbfc14ba14425bd8408124945c4b2",
+        "8b0d8f5dd31058da9875ff803d983dbe3439cccce923572ba7eba4d7580004c0"
+      ]
+    ],
+    "order": [
+      "creature_stride_repeat_route_v1.json",
+      "creature_stride_repeat_b2_r0_s0_v1.json",
+      "creature_stride_repeat_b2_r0_s1_v1.json",
+      "creature_stride_repeat_b4_r0_s0_v1.json",
+      "creature_stride_repeat_b4_r0_s1_v1.json",
+      "creature_stride_repeat_b4_r1_s0_v1.json",
+      "creature_stride_repeat_b4_r1_s1_v1.json",
+      "creature_stride_repeat_b2_r1_s0_v1.json",
+      "creature_stride_repeat_b2_r1_s1_v1.json",
+      "creature_stride_repeat_b2_r2_s0_v1.json",
+      "creature_stride_repeat_b2_r2_s1_v1.json",
+      "creature_stride_repeat_b4_r2_s0_v1.json",
+      "creature_stride_repeat_b4_r2_s1_v1.json"
+    ],
+    "schema_version": "locolemotion_creature_stride_repeat_miss_v1",
+    "component": "e7ac98ed1445b37f362933812345dd6247bab8f715f471beea45651c13dbbaad",
+    "source": "9ecca5ade9be3477372dc19889b60b4ae4e0001e",
+    "world_build_count": 0,
+    "solver_steps": 0,
+    "physical_acceptance_authority": false,
+    "training_data_authority": false,
+    "model_trained": false,
+    "challenge_execution_authority": false,
+    "automatic_adoption": false,
+    "release_authority": false,
+    "equivalence_authority": false,
+    "programs": {
+      "controls": "4bf23d1687f25073a3ad5bed0a84123d3c6db5dc0862527fd4284c966fc73f7f",
+      "read": "9a248d730370b7bf31be6b52dd058a43702b04c347ff2ebbe75ff4af0a211195",
+      "verify": "e94ffc73455c75b918b18f6dd7ecc62ddc92dd1a0fad7b521e69e1359aa89aa8"
+    },
+    "modules_bytes": [
+      {
+        "path": "sdk/discovery/run_creature_native.py",
+        "sha256": "690122157207ae5fd0197ac2b4fb661b3408988c354ab1845af4cfbdb80a20e4",
+        "byte_length": 18767
+      },
+      {
+        "path": "sdk/discovery/creature_stride_repeat.py",
+        "sha256": "30b310a77f462bcb13fe02355fc488a0b3606b8a20b4305ec1380a8115fccce6",
+        "byte_length": 7583
+      },
+      {
+        "path": "sdk/discovery/check_creature_stride_repeat.py",
+        "sha256": "4145c6107cc9a4c0e96d06727dcc5b87284197e8eec80c43a8303845af5a20b0",
+        "byte_length": 15502
+      },
+      {
+        "path": "sdk/discovery/check_creature_stride_sweep.py",
+        "sha256": "8499c034bc0756884f8491e2b7c5aaf5a004023f2f88bc08f02d38b32b250c9f",
+        "byte_length": 27523
+      },
+      {
+        "path": "sdk/discovery/creature_stride_retention.py",
+        "sha256": "a38d4a693b2d07be77634a384b66bd1bc19de0b0abdedb3dd26cd37402c5b192",
+        "byte_length": 7622
+      },
+      {
+        "path": "sdk/discovery/creature_stride_repeat_action.py",
+        "sha256": "c2f88f39e040b735375ae3111c9fc80168da0514e0a951adda99a5f8b6248047",
+        "byte_length": 1256
+      },
+      {
+        "path": "sdk/discovery/check_creature_support_sweep.py",
+        "sha256": "9ebffd8217cbe7a1615fde5c9b3d3c4adf7cfea7300b22b14a75dec9e5652c15",
+        "byte_length": 33792
+      },
+      {
+        "path": "sdk/discovery/creature_stride_delivery.py",
+        "sha256": "bf2c8226b850393dc5273e315141e143c827b9274d199b58ec58e756b79758a0",
+        "byte_length": 7055
+      }
+    ],
+    "sources": [
+      {
+        "path": "sdk/discovery/creature_stride_repeat_design_v1.json",
+        "sha256": "cacc68b9212e5c524ac76daa29a7a380b11a596a847fd77ed1c4c4e663a7684f",
+        "byte_length": 11217
+      }
+    ]
+  },
+  "earlier_declarations": [],
+  "retained": [
+    {
+      "archive_relative_path": "sdk2-creature-stride-repeat-miss-v1-declaration-verification-1d7d6f2829224b288f083d73a13e2231",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "5595b89312c4b2259376c644374d2c85a43d539df3a2c8c3addce99305bd3388",
+        "byte_length": 5577
+      },
+      "input_count": 27,
+      "retained_files": 4,
+      "retained_bytes": 34654,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 0.4578951000003144,
+      "source_commit": "9ecca5ade9be3477372dc19889b60b4ae4e0001e",
+      "invocation": {
+        "byte_length": 17367,
+        "path": "invocation.json",
+        "sha256": "869a97e79b0553ff4a2c0914ba34db04d43035d62892e6c1b8f6b5f74df7af4d"
+      },
+      "stdout": {
+        "byte_length": 11710,
+        "path": "stdout.log",
+        "sha256": "6a967e3bf931a5e029cc781d3a0a17330823cbd4e7e03bbb902a824c89377e0c"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "archive_relative_path": "sdk2-creature-stride-repeat-miss-controls-v1-verification-3db33dd95a724860adfafc045f8c237a",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "18261542ec761604b10208ccc8e46e58b536e11be1091f107e6e37355d373733",
+        "byte_length": 5744
+      },
+      "input_count": 28,
+      "retained_files": 4,
+      "retained_bytes": 36745,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 1.8010305999778211,
+      "source_commit": "9ecca5ade9be3477372dc19889b60b4ae4e0001e",
+      "invocation": {
+        "byte_length": 30568,
+        "path": "invocation.json",
+        "sha256": "68c491d53515ff5cf34b190634885a044bf00e707fc2cd0ad0b7c23d8ed28bd4"
+      },
+      "stdout": {
+        "byte_length": 433,
+        "path": "stdout.log",
+        "sha256": "663104a97bea2804d2ce760d92a31e8dea1f1455c83cdba857ea11317e442e99"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "archive_relative_path": "sdk2-creature-stride-repeat-miss-read-v1-verification-9d58f43e6e1a459cb15a839738ba4613",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "4d0dbf438685e817e8278106435ccf860b3bcba2080a9253a9fa177e528fc234",
+        "byte_length": 5912
+      },
+      "input_count": 29,
+      "retained_files": 4,
+      "retained_bytes": 213618,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 64.46579789998941,
+      "source_commit": "9ecca5ade9be3477372dc19889b60b4ae4e0001e",
+      "invocation": {
+        "byte_length": 21649,
+        "path": "invocation.json",
+        "sha256": "a29632aa3eca373e76cf1d1bd884785d5faac810b37d63caa3bbca5094479c84"
+      },
+      "stdout": {
+        "byte_length": 186057,
+        "path": "stdout.log",
+        "sha256": "35352c117e6210579c29bec87530a5ae31164ed7f870b1f49cbf4c9520fb423d"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "archive_relative_path": "sdk2-creature-stride-repeat-miss-verify-v1-verification-cb090a6ba39044bba180556d2b2de576",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "1fd1252b78c752d41ea0b00d25e2a37a91b26afff95cefea2ec9e2a8c0216d02",
+        "byte_length": 6074
+      },
+      "input_count": 30,
+      "retained_files": 4,
+      "retained_bytes": 42459,
+      "ok": true,
+      "exit_code": 0,
+      "wall_s": 173.38965309999185,
+      "source_commit": "9ecca5ade9be3477372dc19889b60b4ae4e0001e",
+      "invocation": {
+        "byte_length": 23515,
+        "path": "invocation.json",
+        "sha256": "c1506732ac85c4d57e68f65c0238d295133ae0f394332f29a1bf48f5f4606543"
+      },
+      "stdout": {
+        "byte_length": 12870,
+        "path": "stdout.log",
+        "sha256": "92c0e41e71cf183609fd24bb390c95d971d9bcb6d5d6d612f5a41fad76563950"
+      },
+      "stderr": {
+        "byte_length": 0,
+        "path": "stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "summary": {
+    "controls": {
+      "source_commit": "9ecca5ade9be3477372dc19889b60b4ae4e0001e",
+      "world_build_count": 0,
+      "solver_steps": 0,
+      "training_data_authority": false,
+      "physical_acceptance_authority": false,
+      "release_authority": false,
+      "proposal": [
+        "sdk2-creature-stride-repeat-miss-v1-declaration-verification-1d7d6f2829224b288f083d73a13e2231",
+        "5595b89312c4b2259376c644374d2c85a43d539df3a2c8c3addce99305bd3388"
+      ],
+      "valid": true,
+      "positive": 8,
+      "negative": 64
+    },
+    "agreement": true,
+    "result": {
+      "worlds": 132,
+      "pilot_excluded": 12,
+      "controls": 96,
+      "targets": 36,
+      "commands": 190080,
+      "solves": 950400,
+      "recorded_commands_per_triple": 4320,
+      "summaries": [
+        {
+          "program": 187,
+          "screen": {
+            "post_ramp": [
+              0.44310881197452545,
+              0.4591855853796005
+            ],
+            "vx": [
+              0.18990377656051088,
+              0.19679382230554307
+            ],
+            "end_vx": [
+              0.04237523302435875,
+              0.11535894125699997
+            ],
+            "error": [
+              0.007471283957819952,
+              0.013954054497011798
+            ],
+            "end_error": [
+              0.14645022403947866,
+              0.19094749567963828
+            ],
+            "x": [
+              0.6347874402999878,
+              0.6472238302230835
+            ],
+            "mean_forward_at_or_above_command": 0,
+            "positive_end_velocity": 12
+          },
+          "full": {
+            "post_ramp": [
+              1.808206707239151,
+              1.901628315448761
+            ],
+            "vx": [
+              0.1808206707239151,
+              0.1901628315448761
+            ],
+            "end_vx": [
+              0.15027476847171783,
+              0.19098219275474548
+            ],
+            "error": [
+              0.009837416864129499,
+              0.01921178534992988
+            ],
+            "end_error": [
+              0.021111023848247132,
+              0.09532864843648998
+            ],
+            "x": [
+              1.9916573762893677,
+              2.0897700786590576
+            ],
+            "mean_forward_at_or_above_command": 0,
+            "positive_end_velocity": 12
+          }
+        },
+        {
+          "program": 2,
+          "screen": {
+            "post_ramp": [
+              0.4431154131889343,
+              0.46041155606508255
+            ],
+            "vx": [
+              0.18990660565240042,
+              0.1973192383136068
+            ],
+            "end_vx": [
+              0.1909209042787552,
+              0.2210620939731598
+            ],
+            "error": [
+              0.020559337844454666,
+              0.027185840686890072
+            ],
+            "end_error": [
+              0.05759726712545558,
+              0.09885323759334962
+            ],
+            "x": [
+              0.5494183301925659,
+              0.5689157247543335
+            ],
+            "mean_forward_at_or_above_command": 0,
+            "positive_end_velocity": 12
+          },
+          "full": {
+            "post_ramp": [
+              1.3153483271598816,
+              2.000742085278034
+            ],
+            "vx": [
+              0.13153483271598815,
+              0.20007420852780342
+            ],
+            "end_vx": [
+              -0.769585371017456,
+              0.15833768248558044
+            ],
+            "error": [
+              0.0001471313635854562,
+              0.06937786245367694
+            ],
+            "end_error": [
+              0.16455662855411732,
+              1.0098905670225478
+            ],
+            "x": [
+              1.4216512441635132,
+              2.109246253967285
+            ],
+            "mean_forward_at_or_above_command": 1,
+            "positive_end_velocity": 8
+          }
+        },
+        {
+          "program": 109,
+          "screen": {
+            "post_ramp": [
+              0.1287935972213745,
+              0.44033101201057434
+            ],
+            "vx": [
+              0.055197255952017646,
+              0.1887132908616747
+            ],
+            "end_vx": [
+              -0.16359421610832214,
+              0.23099178075790405
+            ],
+            "error": [
+              0.017132383290997644,
+              0.15175196559055498
+            ],
+            "end_error": [
+              0.058499375639623305,
+              0.3728683061716995
+            ],
+            "x": [
+              0.3122345805168152,
+              0.6226664185523987
+            ],
+            "mean_forward_at_or_above_command": 0,
+            "positive_end_velocity": 11
+          },
+          "full": {
+            "post_ramp": [
+              -0.3408713936805725,
+              1.9286091774702072
+            ],
+            "vx": [
+              -0.034087139368057254,
+              0.19286091774702072
+            ],
+            "end_vx": [
+              -0.232986718416214,
+              0.35076677799224854
+            ],
+            "error": [
+              0.009418630136513848,
+              0.23450268832863505
+            ],
+            "end_error": [
+              0.07883718693181396,
+              0.43531958982463514
+            ],
+            "x": [
+              -0.15743041038513184,
+              2.110945224761963
+            ],
+            "mean_forward_at_or_above_command": 0,
+            "positive_end_velocity": 11
+          }
+        }
+      ],
+      "missed": [
+        {
+          "cell": "repeat_2_0_1_v109_05",
+          "index": 109,
+          "body": 2,
+          "start": 0,
+          "group": 1,
+          "opening": 7,
+          "first": {
+            "tilt": 2984,
+            "torso_contact": 3021,
+            "joint": 2964
+          },
+          "crossings": 37,
+          "screen": {
+            "x": 0.3122345805168152,
+            "y": 0.10035611689090729,
+            "post_ramp": 0.1287935972213745,
+            "side": 0.10592470830306411,
+            "vx": 0.055197255952017646,
+            "end_vx": -0.16359421610832214,
+            "end_vy": 0.08264393359422684,
+            "error": 0.15175196559055498,
+            "end_error": 0.3728683061716995,
+            "codes": [],
+            "joint": false,
+            "delivered": true,
+            "safe": true,
+            "moving": true
+          },
+          "full": {
+            "x": -0.15743041038513184,
+            "y": 0.13397423923015594,
+            "post_ramp": -0.3408713936805725,
+            "side": 0.13954283064231277,
+            "vx": -0.034087139368057254,
+            "end_vx": -0.232986718416214,
+            "end_vy": 0.045007187873125076,
+            "error": 0.23450268832863505,
+            "end_error": 0.43531958982463514,
+            "codes": [
+              "tilt",
+              "torso_contact"
+            ],
+            "joint": true,
+            "delivered": true,
+            "safe": false,
+            "moving": false
+          }
+        },
+        {
+          "cell": "repeat_2_1_1_v002_11",
+          "index": 2,
+          "body": 2,
+          "start": 1,
+          "group": 1,
+          "opening": 5,
+          "first": {
+            "tilt": 7089,
+            "torso_contact": 7198
+          },
+          "crossings": 0,
+          "screen": {
+            "x": 0.5494183301925659,
+            "y": 0.04631336033344269,
+            "post_ramp": 0.4431154131889343,
+            "side": 0.058899606578052044,
+            "vx": 0.18990660565240042,
+            "end_vx": 0.19412043690681458,
+            "end_vy": 0.09867823123931885,
+            "error": 0.027185840686890072,
+            "end_error": 0.09885323759334962,
+            "codes": [],
+            "joint": false,
+            "delivered": true,
+            "safe": true,
+            "moving": true
+          },
+          "full": {
+            "x": 1.4216512441635132,
+            "y": 0.09957821667194366,
+            "post_ramp": 1.3153483271598816,
+            "side": 0.11216446291655302,
+            "vx": 0.13153483271598815,
+            "end_vx": -0.769585371017456,
+            "end_vy": 0.2824591398239136,
+            "error": 0.06937786245367694,
+            "end_error": 1.0098905670225478,
+            "codes": [
+              "tilt",
+              "torso_contact"
+            ],
+            "joint": false,
+            "delivered": true,
+            "safe": false,
+            "moving": true
+          }
+        }
+      ],
+      "pairs": [
+        {
+          "pair": [
+            "repeat_2_0_0_v109_11",
+            "repeat_2_0_1_v109_05"
+          ],
+          "kind": "controller",
+          "failed": true,
+          "clocks": {
+            "target": 1,
+            "applied": 1,
+            "baseline": 1,
+            "resolved": 1,
+            "command": null,
+            "observed_velocity": 1,
+            "observed_position": 1
+          }
+        },
+        {
+          "pair": [
+            "repeat_2_0_0_v109_11",
+            "repeat_2_0_1_v109_05"
+          ],
+          "kind": "trace",
+          "failed": true,
+          "clocks": {
+            "position": 2,
+            "velocity": 2,
+            "batch": 1131,
+            "count": 1203,
+            "contacts": 6,
+            "force": 3,
+            "applied": 6
+          }
+        },
+        {
+          "pair": [
+            "repeat_2_0_0_v109_11",
+            "repeat_2_0_2_v109_20"
+          ],
+          "kind": "controller",
+          "failed": false,
+          "clocks": {
+            "target": 1,
+            "applied": 1,
+            "baseline": 1,
+            "resolved": 1,
+            "command": null,
+            "observed_velocity": 1,
+            "observed_position": 1
+          }
+        },
+        {
+          "pair": [
+            "repeat_2_0_0_v109_11",
+            "repeat_2_0_2_v109_20"
+          ],
+          "kind": "trace",
+          "failed": false,
+          "clocks": {
+            "position": 2,
+            "velocity": 2,
+            "batch": 1131,
+            "count": 1222,
+            "contacts": 4,
+            "force": 3,
+            "applied": 6
+          }
+        },
+        {
+          "pair": [
+            "repeat_2_0_0_v187_04",
+            "repeat_2_0_1_v187_21"
+          ],
+          "kind": "controller",
+          "failed": false,
+          "clocks": {
+            "target": 1,
+            "applied": 1,
+            "baseline": 1,
+            "resolved": 1,
+            "command": null,
+            "observed_velocity": 1,
+            "observed_position": 1
+          }
+        },
+        {
+          "pair": [
+            "repeat_2_0_0_v187_04",
+            "repeat_2_0_1_v187_21"
+          ],
+          "kind": "trace",
+          "failed": false,
+          "clocks": {
+            "position": 2,
+            "velocity": 2,
+            "batch": 1378,
+            "count": 1378,
+            "contacts": 14,
+            "force": 3,
+            "applied": 6
+          }
+        },
+        {
+          "pair": [
+            "repeat_2_0_0_v187_04",
+            "repeat_2_0_2_v187_15"
+          ],
+          "kind": "controller",
+          "failed": false,
+          "clocks": {
+            "target": 1,
+            "applied": 1,
+            "baseline": 1,
+            "resolved": 1,
+            "command": null,
+            "observed_velocity": 1,
+            "observed_position": 1
+          }
+        },
+        {
+          "pair": [
+            "repeat_2_0_0_v187_04",
+            "repeat_2_0_2_v187_15"
+          ],
+          "kind": "trace",
+          "failed": false,
+          "clocks": {
+            "position": 2,
+            "velocity": 2,
+            "batch": 1300,
+            "count": 1300,
+            "contacts": 7,
+            "force": 3,
+            "applied": 6
+          }
+        },
+        {
+          "pair": [
+            "repeat_2_0_1_v109_05",
+            "repeat_2_0_2_v109_20"
+          ],
+          "kind": "controller",
+          "failed": true,
+          "clocks": {
+            "target": 1,
+            "applied": 1,
+            "baseline": 1,
+            "resolved": 1,
+            "command": null,
+            "observed_velocity": 1,
+            "observed_position": 1
+          }
+        },
+        {
+          "pair": [
+            "repeat_2_0_1_v109_05",
+            "repeat_2_0_2_v109_20"
+          ],
+          "kind": "trace",
+          "failed": true,
+          "clocks": {
+            "position": 2,
+            "velocity": 2,
+            "batch": 1203,
+            "count": 1203,
+            "contacts": 4,
+            "force": 3,
+            "applied": 6
+          }
+        },
+        {
+          "pair": [
+            "repeat_2_0_1_v187_21",
+            "repeat_2_0_2_v187_15"
+          ],
+          "kind": "controller",
+          "failed": false,
+          "clocks": {
+            "target": 1,
+            "applied": 1,
+            "baseline": 1,
+            "resolved": 1,
+            "command": null,
+            "observed_velocity": 1,
+            "observed_position": 1
+          }
+        },
+        {
+          "pair": [
+            "repeat_2_0_1_v187_21",
+            "repeat_2_0_2_v187_15"
+          ],
+          "kind": "trace",
+          "failed": false,
+          "clocks": {
+            "position": 2,
+            "velocity": 2,
+            "batch": 1300,
+            "count": 1300,
+            "contacts": 7,
+            "force": 3,
+            "applied": 6
+          }
+        },
+        {
+          "pair": [
+            "repeat_2_1_0_v002_17",
+            "repeat_2_1_1_v002_11"
+          ],
+          "kind": "controller",
+          "failed": true,
+          "clocks": {
+            "target": 1,
+            "applied": 1,
+            "baseline": 1,
+            "resolved": 1,
+            "command": null,
+            "observed_velocity": 1,
+            "observed_position": 1
+          }
+        },
+        {
+          "pair": [
+            "repeat_2_1_0_v002_17",
+            "repeat_2_1_1_v002_11"
+          ],
+          "kind": "trace",
+          "failed": true,
+          "clocks": {
+            "position": 2,
+            "velocity": 2,
+            "batch": 1898,
+            "count": 1898,
+            "contacts": 9,
+            "force": 3,
+            "applied": 6
+          }
+        },
+        {
+          "pair": [
+            "repeat_2_1_0_v002_17",
+            "repeat_2_1_2_v002_05"
+          ],
+          "kind": "controller",
+          "failed": false,
+          "clocks": {
+            "target": 1,
+            "applied": 1,
+            "baseline": 1,
+            "resolved": 1,
+            "command": null,
+            "observed_velocity": 1,
+            "observed_position": 1
+          }
+        },
+        {
+          "pair": [
+            "repeat_2_1_0_v002_17",
+            "repeat_2_1_2_v002_05"
+          ],
+          "kind": "trace",
+          "failed": false,
+          "clocks": {
+            "position": 2,
+            "velocity": 2,
+            "batch": 1931,
+            "count": 1931,
+            "contacts": 9,
+            "force": 3,
+            "applied": 6
+          }
+        },
+        {
+          "pair": [
+            "repeat_2_1_0_v187_05",
+            "repeat_2_1_1_v187_20"
+          ],
+          "kind": "controller",
+          "failed": false,
+          "clocks": {
+            "target": 1,
+            "applied": 1,
+            "baseline": 1,
+            "resolved": 1,
+            "command": null,
+            "observed_velocity": 1,
+            "observed_position": 1
+          }
+        },
+        {
+          "pair": [
+            "repeat_2_1_0_v187_05",
+            "repeat_2_1_1_v187_20"
+          ],
+          "kind": "trace",
+          "failed": false,
+          "clocks": {
+            "position": 2,
+            "velocity": 2,
+            "batch": 1378,
+            "count": 2074,
+            "contacts": 8,
+            "force": 3,
+            "applied": 6
+          }
+        },
+        {
+          "pair": [
+            "repeat_2_1_0_v187_05",
+            "repeat_2_1_2_v187_14"
+          ],
+          "kind": "controller",
+          "failed": false,
+          "clocks": {
+            "target": 1,
+            "applied": 1,
+            "baseline": 1,
+            "resolved": 1,
+            "command": null,
+            "observed_velocity": 1,
+            "observed_position": 1
+          }
+        },
+        {
+          "pair": [
+            "repeat_2_1_0_v187_05",
+            "repeat_2_1_2_v187_14"
+          ],
+          "kind": "trace",
+          "failed": false,
+          "clocks": {
+            "position": 2,
+            "velocity": 2,
+            "batch": 1300,
+            "count": 2074,
+            "contacts": 3,
+            "force": 3,
+            "applied": 6
+          }
+        },
+        {
+          "pair": [
+            "repeat_2_1_1_v002_11",
+            "repeat_2_1_2_v002_05"
+          ],
+          "kind": "controller",
+          "failed": true,
+          "clocks": {
+            "target": 22,
+            "applied": 22,
+            "baseline": 22,
+            "resolved": 22,
+            "command": null,
+            "observed_velocity": 22,
+            "observed_position": 22
+          }
+        },
+        {
+          "pair": [
+            "repeat_2_1_1_v002_11",
+            "repeat_2_1_2_v002_05"
+          ],
+          "kind": "trace",
+          "failed": true,
+          "clocks": {
+            "position": 107,
+            "velocity": 106,
+            "batch": 1898,
+            "count": 1898,
+            "contacts": 110,
+            "force": 108,
+            "applied": 111
+          }
+        },
+        {
+          "pair": [
+            "repeat_2_1_1_v187_20",
+            "repeat_2_1_2_v187_14"
+          ],
+          "kind": "controller",
+          "failed": false,
+          "clocks": {
+            "target": 1,
+            "applied": 1,
+            "baseline": 1,
+            "resolved": 1,
+            "command": null,
+            "observed_velocity": 1,
+            "observed_position": 1
+          }
+        },
+        {
+          "pair": [
+            "repeat_2_1_1_v187_20",
+            "repeat_2_1_2_v187_14"
+          ],
+          "kind": "trace",
+          "failed": false,
+          "clocks": {
+            "position": 2,
+            "velocity": 2,
+            "batch": 1300,
+            "count": 2143,
+            "contacts": 3,
+            "force": 3,
+            "applied": 6
+          }
+        },
+        {
+          "pair": [
+            "repeat_4_0_0_v187_02",
+            "repeat_4_0_1_v187_16"
+          ],
+          "kind": "controller",
+          "failed": false,
+          "clocks": {
+            "target": 1,
+            "applied": 1,
+            "baseline": 1,
+            "resolved": 1,
+            "command": null,
+            "observed_velocity": 1,
+            "observed_position": 1
+          }
+        },
+        {
+          "pair": [
+            "repeat_4_0_0_v187_02",
+            "repeat_4_0_1_v187_16"
+          ],
+          "kind": "trace",
+          "failed": false,
+          "clocks": {
+            "position": 2,
+            "velocity": 2,
+            "batch": 2740,
+            "count": 4893,
+            "contacts": 5,
+            "force": 3,
+            "applied": 6
+          }
+        },
+        {
+          "pair": [
+            "repeat_4_0_0_v187_02",
+            "repeat_4_0_2_v187_10"
+          ],
+          "kind": "controller",
+          "failed": false,
+          "clocks": {
+            "target": 1,
+            "applied": 1,
+            "baseline": 1,
+            "resolved": 1,
+            "command": null,
+            "observed_velocity": 1,
+            "observed_position": 1
+          }
+        },
+        {
+          "pair": [
+            "repeat_4_0_0_v187_02",
+            "repeat_4_0_2_v187_10"
+          ],
+          "kind": "trace",
+          "failed": false,
+          "clocks": {
+            "position": 2,
+            "velocity": 2,
+            "batch": 5833,
+            "count": 5833,
+            "contacts": 7,
+            "force": 3,
+            "applied": 6
+          }
+        },
+        {
+          "pair": [
+            "repeat_4_0_1_v187_16",
+            "repeat_4_0_2_v187_10"
+          ],
+          "kind": "controller",
+          "failed": false,
+          "clocks": {
+            "target": 1,
+            "applied": 1,
+            "baseline": 1,
+            "resolved": 1,
+            "command": null,
+            "observed_velocity": 1,
+            "observed_position": 1
+          }
+        },
+        {
+          "pair": [
+            "repeat_4_0_1_v187_16",
+            "repeat_4_0_2_v187_10"
+          ],
+          "kind": "trace",
+          "failed": false,
+          "clocks": {
+            "position": 2,
+            "velocity": 2,
+            "batch": 2740,
+            "count": 4893,
+            "contacts": 5,
+            "force": 3,
+            "applied": 6
+          }
+        },
+        {
+          "pair": [
+            "repeat_4_1_0_v187_03",
+            "repeat_4_1_1_v187_17"
+          ],
+          "kind": "controller",
+          "failed": false,
+          "clocks": {
+            "target": 1,
+            "applied": 1,
+            "baseline": 1,
+            "resolved": 1,
+            "command": null,
+            "observed_velocity": 1,
+            "observed_position": 1
+          }
+        },
+        {
+          "pair": [
+            "repeat_4_1_0_v187_03",
+            "repeat_4_1_1_v187_17"
+          ],
+          "kind": "trace",
+          "failed": false,
+          "clocks": {
+            "position": 2,
+            "velocity": 2,
+            "batch": 2740,
+            "count": 2740,
+            "contacts": 5,
+            "force": 3,
+            "applied": 6
+          }
+        },
+        {
+          "pair": [
+            "repeat_4_1_0_v187_03",
+            "repeat_4_1_2_v187_11"
+          ],
+          "kind": "controller",
+          "failed": false,
+          "clocks": {
+            "target": 1,
+            "applied": 1,
+            "baseline": 1,
+            "resolved": 1,
+            "command": null,
+            "observed_velocity": 1,
+            "observed_position": 1
+          }
+        },
+        {
+          "pair": [
+            "repeat_4_1_0_v187_03",
+            "repeat_4_1_2_v187_11"
+          ],
+          "kind": "trace",
+          "failed": false,
+          "clocks": {
+            "position": 2,
+            "velocity": 2,
+            "batch": 5833,
+            "count": 6196,
+            "contacts": 5,
+            "force": 3,
+            "applied": 6
+          }
+        },
+        {
+          "pair": [
+            "repeat_4_1_1_v187_17",
+            "repeat_4_1_2_v187_11"
+          ],
+          "kind": "controller",
+          "failed": false,
+          "clocks": {
+            "target": 1,
+            "applied": 1,
+            "baseline": 1,
+            "resolved": 1,
+            "command": null,
+            "observed_velocity": 1,
+            "observed_position": 1
+          }
+        },
+        {
+          "pair": [
+            "repeat_4_1_1_v187_17",
+            "repeat_4_1_2_v187_11"
+          ],
+          "kind": "trace",
+          "failed": false,
+          "clocks": {
+            "position": 2,
+            "velocity": 2,
+            "batch": 2740,
+            "count": 2740,
+            "contacts": 7,
+            "force": 3,
+            "applied": 6
+          }
+        }
+      ],
+      "same_program_comparisons": 18,
+      "reselected": false,
+      "replacements": 0,
+      "transfer_established": false
+    }
+  },
+  "independent_reader": 3
+}

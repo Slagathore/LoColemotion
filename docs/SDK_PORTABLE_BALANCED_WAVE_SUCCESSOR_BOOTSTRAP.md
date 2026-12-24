@@ -301,6 +301,24 @@ stopped before scoring. Two hosts checked setup speed after it changed.
 The cause of one request read failure remains unknown. Do not count
 an unstarted or invalid case as a walking loss.
 
+The [twenty-seventh component](../sdk/discovery/creature_comparison_component_v27.json)
+closes the [full repetitions](../sdk/discovery/creature_stride_repeat_result_v1.json)
+on 9ecca5ad. Program 187 cleared both distance comparisons and all
+vetoes in every one of its twelve starts. Programs 2 and 109 each
+missed once in round two. Their exclusions stand. The [history review](../sdk/discovery/creature_stride_repeat_miss_result_v1.json)
+found early differences in successful and failed repeats alike.
+Retain the gain on four exposed signed Warp cases only. Transfer and
+speed tracking remain open. Use fresh controls for each new trial.
+
+The [independent reset review](../sdk/discovery/creature_reversal_reset_review_result_v1.json)
+identified a zero-angle check on prepared starts. Leave the original
+34 invalid starts and 64 withheld starts closed. The [fresh pilot](../sdk/discovery/creature_reversal_pitch_design_v2.json)
+keeps the comparison fixed. The [Rapier experiment](../sdk/discovery/creature_rapier_warning_design_v1.json)
+tests the union of two warnings against each channel on the same
+unmodified commands. Neither question authorizes training or release.
+See the [current order](SDK_PRODUCT_AND_ADAPTATION_ROADMAP.md) for
+the pilot requirements and subsequent transfer plan.
+
 The [twenty-sixth component](../sdk/discovery/creature_comparison_component_v26.json)
 closes the [freshly segmented sweep](../sdk/discovery/creature_stride_sweep_result_v2.json) on 8aeb76ca.
 Every one of the 1,040 starts has independent readback. Of 216
@@ -309,19 +327,9 @@ crossings affected 128 programs. Other vetoes overlap.
 The three strongest minimum gains were 20.99, 19.79 and 19.24 cm
 over the best of six matched controls.
 
-Keep the [twelve-second confirmation](../sdk/discovery/creature_stride_repeat_design_v1.json)
-on one checked revision with full captures, the prior fixture and
-separate discovery images and a fresh comparison route. Use the
-same independently verified pilot for the twelve sections. Run
-three rounds in full and apply the original and extended endpoints.
-Reserve matched cross-engine trials for complete survivors.
-
-For recovery the [opening reversal](../sdk/discovery/creature_reversal_pitch_design_v1.json)
-retains all six earlier references and adds two active openings.
-Keep the two guards and the fresh repeated pilot separate from the
-64 main comparisons. Require both opposite limbs to change on
-matched inputs. Use the [current work order](SDK_PRODUCT_AND_ADAPTATION_ROADMAP.md)
-for safety checks, the paired warning follow-up and all stop rules.
+The [original active opening](../sdk/discovery/creature_reversal_pitch_design_v1.json)
+added two strokes to six earlier references. Keep the consumed pilot
+and the new reset comparison separate.
 
 The [twenty-fifth component](../sdk/discovery/creature_comparison_component_v25.json)
 accounts for [74 CPU starts](../sdk/discovery/creature_leverage_pitch_result_v1.json) on 7ae5d23e.

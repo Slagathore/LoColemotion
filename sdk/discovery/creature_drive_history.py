@@ -42,8 +42,8 @@ SPLIT_ROLES = {
     "sdk2-drive-braced-v1": (False, 32),
     "sdk2-drive-leverage-route-v1": (True, 26),
     "sdk2-drive-leverage-v1": (False, 48),
-    "sdk2-drive-reversal-route-v1": (True, 34),
-    "sdk2-drive-reversal-v1": (False, 64),
+    "sdk2-drive-reversal-route-v2": (True, 34),
+    "sdk2-drive-reversal-v2": (False, 64),
     "sdk2-cpu-arrival-route-v2": (True, 14),
     "sdk2-cpu-arrival-v2": (False, 84),
     "sdk2-cpu-seek-duration-route-v2": (True, 12),
@@ -65,7 +65,7 @@ def reader_count(attempt):
         "sdk2-drive-axial-route-v1", "sdk2-drive-axial-v1",
         "sdk2-drive-braced-route-v1", "sdk2-drive-braced-v1",
         "sdk2-drive-leverage-route-v1", "sdk2-drive-leverage-v1",
-        "sdk2-drive-reversal-route-v1", "sdk2-drive-reversal-v1",
+        "sdk2-drive-reversal-route-v2", "sdk2-drive-reversal-v2",
     ) else 2
 
 

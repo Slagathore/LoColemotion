@@ -7,9 +7,9 @@ from check_creature_point_history import D, body_hash, load, require
 from creature_braced_readback import check_panel, potential_energy, reconstruct
 import creature_rocking_readback as former
 
-PLAN = D / "creature_reversal_pitch_v1.json"
-DESIGN = D / "creature_reversal_pitch_design_v1.json"
-expected = "fbada04ee3d998887359d1ff09ad5bf68488a843a3528b31d8f940bb3324512e"
+PLAN = D / "creature_reversal_pitch_v2.json"
+DESIGN = D / "creature_reversal_pitch_design_v2.json"
+expected = "96e8fe70d7ea70d36079cc169c03a13b655e365abdba2917adb4739697dd0d5e"
 ORDER = ("neutral", "front", "rear", "both", "coupled_front", "coupled_rear", "reverse_front", "reverse_rear")
 SUBJECTS = (0, 1, 3, 6)
 

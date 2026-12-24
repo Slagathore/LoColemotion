@@ -44,7 +44,7 @@ def select(attempt):
         return braced
     if attempt in ("sdk2-drive-leverage-route-v1", "sdk2-drive-leverage-v1"):
         return leverage
-    if attempt in ("sdk2-drive-reversal-route-v1", "sdk2-drive-reversal-v1"):
+    if attempt in ("sdk2-drive-reversal-route-v2", "sdk2-drive-reversal-v2"):
         return reversal
     if attempt in cpu.ATTEMPTS:
         return cpu.ATTEMPTS[attempt]
@@ -74,7 +74,7 @@ def gates(study):
     if study is leverage:
         return gates(braced) + [("leverage-pitch", "test_creature_leverage_pitch", 30)]
     if study is reversal:
-        return gates(leverage) + [("reversal-pitch", "test_creature_reversal_pitch", 34)]
+        return gates(leverage) + [("reversal-pitch", "test_creature_reversal_pitch", 40)]
     if study in cpu.TRIALS:
         return cpu.controls(study, gates(easing))
     require(study in (delay, support, release, stagger, easing), "Unknown drive program")
@@ -149,13 +149,14 @@ def validate_design(p):
     if study is leverage:
         name, schema = "leverage", "locolemotion_leverage_pitch_v1"
     if study is reversal:
-        name, schema = "reversal", "locolemotion_reversal_pitch_v1"
+        name, schema = "reversal", "locolemotion_reversal_pitch_v2"
+    version = "v2" if study is reversal else "v1"
     tests = gates(study)
     require(
         type(p) is dict
         and p["schema_version"] == schema
-        and p["id"] == f"sdk2-drive-{name}-v1"
-        and p["route"] == f"sdk2-drive-{name}-route-v1"
+        and p["id"] == f"sdk2-drive-{name}-{version}"
+        and p["route"] == f"sdk2-drive-{name}-route-{version}"
         and p["bodies"] == list(study.BODIES)
         and p["route_body"] == 2
         and p["signs"] == list(study.SIGNS)
@@ -221,7 +222,7 @@ def verify_inputs(plan, live):
                         axial: ("v18", "axial_drive"),
                         braced: ("v21", "braced_pitch"),
                         leverage: ("v24", "leverage_pitch"),
-                        reversal: ("v26", "reversal_pitch"),
+                        reversal: ("v27", "reversal_pitch"),
                         cpu.TURN: ("v14", "cpu_prepared_release"),
                         cpu.STOP: ("v16", "cpu_stopping"),
                         cpu.FOLD: ("v17", "cpu_fold"),
@@ -361,7 +362,10 @@ def verify_inputs(plan, live):
     if study is reversal:
         needed = ("creature_reversal_pitch.py", "creature_reversal_readback.py",
                   "run_creature_reversal_pitch.py", "check_creature_reversal_pitch.py",
-                  "test_creature_reversal_pitch.py", leverage.DESIGN.name, leverage.PLAN.name)
+                  "test_creature_reversal_pitch.py", "check_creature_point_history.py",
+                  "creature_reversal_pitch_v1.json", "creature_reversal_pitch_design_v1.json",
+                  "creature_reversal_pitch_result_v1.json", "creature_reversal_reset_review_result_v1.json",
+                  leverage.DESIGN.name, leverage.PLAN.name)
         require(all("sdk/discovery/" + f in paths for f in needed), "Missing reversal sources")
     if study in cpu.TRIALS:
         require(cpu.bound_sources(study) <= paths, "Missing CPU comparison sources")

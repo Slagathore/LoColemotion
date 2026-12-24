@@ -5,58 +5,52 @@ self-correcting locomotion in the SDK and live Studio. Detailed experiments
 stay in their result records and the [portable lineage](SDK_PORTABLE_BALANCED_WAVE_SUCCESSOR_BOOTSTRAP.md);
 earlier decisions stay in the [dated history](SDK_PRODUCT_AND_ADAPTATION_ROADMAP_HISTORY_2026-11-01.md).
 
-## Current execution order - 2026-12-23
+## Current execution order - 2026-12-24
 
+<a id="current-execution-order---2026-12-23"></a>
 <a id="current-execution-order---2026-12-22"></a>
 <a id="current-execution-order---2026-12-21"></a>
 <a id="current-execution-order---2026-12-20"></a>
 <a id="current-execution-order---2026-12-19"></a>
 
-**Resume from [comparison twenty-six](../sdk/discovery/creature_comparison_component_v26.json).**
-[Verify the source, receipts and ownership](#resume-and-close-a-decision).
-At 8aeb76ca the [short stride comparison](../sdk/discovery/creature_stride_sweep_result_v2.json)
-ranked 57 of 216 programs. On the weakest of four signed conditions,
-programs 187, 2 and 109 gained 20.99, 19.79 and 19.24 cm respectively
-over their best matched return after the ramp. A short gain can
-disappear or cross a joint limit later. Keep these as three leads.
+**Resume from [comparison twenty-seven](../sdk/discovery/creature_comparison_component_v27.json).**
+[Verify source, ownership, identities and receipts](#resume-and-close-a-decision).
+On 9ecca5ad only [program 187](../sdk/discovery/creature_stride_repeat_result_v1.json)
+cleared both distance comparisons and every veto in all twelve
+full Warp starts. Its mean speed after the ramp stayed below the
+requested 0.20 m/s in every case. Retain both other programs as misses.
+The [opening reversal pilot](../sdk/discovery/creature_reversal_pitch_result_v1.json)
+stopped at a reset check. All 34 consumed starts are invalid and its 64
+main starts remain withheld.
 
-1. **Finish the sweep with fresh full-length comparisons.** Freeze the
-   [three programs and their controls](../sdk/discovery/creature_stride_repeat_design_v1.json).
-   Use the [native owner](../sdk/discovery/run_creature_native.py) and
-   the separate discovery image as `--core`, the original scalar baseline
-   as `--baseline-core` and the earlier batch image as `--fixture-core`.
-   Require all 471 controls for each owner. Run the
-   [twelve-start pilot](../sdk/discovery/creature_stride_repeat_route_v1.json)
-   with both impaired bodies and both signs. Check the full streams,
-   both projections, same-input delivery through decision 1,440 and
-   [independent replay](../sdk/discovery/check_creature_stride_repeat.py).
-2. **Complete all three rounds before deciding.** Bind that single verified
-   pilot as `--comparison-route` on all twelve subsequent jobs. Each uses
-   full capture and two slots. Run bodies 2,4 then 4,2 then 2,4. Complete
-   the six-pair and five-pair sections in order for each body. Require
-   independent readback before the next job. Keep the one-hour ceilings.
-   Include all 36 selected starts and 96 controls. Check both endpoints
-   against all six same-opening returns for each condition. Any veto or
-   missing advantage in any of the twelve cases blocks that program.
-3. **Swing to a different opening stroke.** The opposite limbs opposed
-   the turn [from solve one](../sdk/discovery/creature_lever_event_order_result_v1.json).
-   The last change to placement improved support but missed the required
-   turn on every comparison. Try an [active reversal](../sdk/discovery/creature_reversal_pitch_design_v1.json)
-   before another geometry change. Use the [CPU owner](../sdk/discovery/run_creature_reversal_pitch.py)
-   with all 941 controls and a fresh 34-start pilot. Require agreement
-   between serial and partitioned readers and an independent pilot
-   review before 64 main starts. Keep all six controls and the existing
-   load, turn, standing, retention and joint rules.
-4. **Measure carryover on matched cases.** Take only full-length walking
-   survivors into separately declared trials on CPU MuJoCo, Rapier and
-   Jolt. Report each engine and the intersection on identical cases.
-   Preserve image differences and unknown effort. If a lead fails,
-   isolate its first miss before choosing a different comparison.
-5. **Test the paired warnings on fresh Rapier starts.** On the archived
-   cases the [combined warning](../sdk/discovery/creature_rapier_warning_delivery_result_v2.json)
-   caught all seven first crossings. Compare it with both individual
-   warnings under unchanged commands. Count missed events, false alarms
-   and exposure time before trying any intervention.
+1. **Repeat the recovery question under a fresh identity.** The
+   [reset review](../sdk/discovery/creature_reversal_reset_review_result_v1.json)
+   isolated a reader that required zero angles on prepared starts.
+   Keep the [registered placements, drives and thresholds](../sdk/discovery/creature_reversal_pitch_design_v2.json).
+   Run the [CPU owner](../sdk/discovery/run_creature_reversal_pitch.py)
+   with 947 checks and a fresh 34-start pilot. Require agreement between
+   serial and partitioned readers and an [independent audit](../sdk/discovery/check_creature_reversal_pitch.py).
+   Only then bind that same verified pilot to the 64 main starts.
+   Check both signs, all six references and the other reversal. Keep
+   preparation separate from entry after a fall.
+2. **Test the two warning channels together.** A tuned history window
+   would introduce another choice after observing the misses. Instead
+   test the [frozen one-step rule](../sdk/discovery/creature_rapier_warning_design_v1.json)
+   on the existing signed program roster with the original controller.
+   Run the [Rapier owner](../sdk/discovery/run_creature_rapier_warning.py)
+   on 16 fresh pilot starts. Require all 755 tests, both engine identity
+   checks, 65 adapter checks per start and [independent replay](../sdk/discovery/check_creature_rapier_warning.py).
+   Bind that pilot to 32 full starts. Keep commands unchanged. Count
+   each first event, missed joint or side and false alert. A diagnostic
+   advantage would justify testing an intervention separately.
+3. **Refine the walking survivor on matched cases.** In a separate
+   publication compare 187 to its unchanged opening on the same two
+   impaired bodies and both starting signs. Use the [repeat budget](../sdk/discovery/creature_signed_copy_budget_result_v3.json)
+   of two fresh starts per arm and condition on CPU MuJoCo, Rapier,
+   stock Jolt and instrumented Jolt. Require a new route pilot and
+   64 full starts. Record agreement by engine and on the intersection.
+   Keep the two Jolt images separate within one engine and preserve
+   unknown effort. No archived start enters the score.
 
 Serialize owners. Keep the checkout unchanged through linked work and
 independent readbacks. Stop dependent work on a technical fault.
@@ -159,10 +153,27 @@ freeze. Never substitute that work for the blocked gate.
 
 ## Paired withdrawal and recovery
 
-**Swing to a different opening.** A change in the starting angles
+**The first reversal pilot stopped at a reset check.** The
+[34 starts](../sdk/discovery/creature_reversal_pitch_result_v1.json)
+have complete native summaries with serial and partitioned agreement.
+The independent reader sent the prepared poses through a test for
+zero joint angles. It accepted two guards and four neutral starts and
+rejected all 28 nonzero preparations. Keep the original pilot invalid
+and the 64 main starts closed. This gives no evidence for or against
+the opening stroke.
+
+The [archived comparison](../sdk/discovery/creature_reversal_reset_review_result_v1.json)
+reconstructed 15,396 commands and 76,980 solves across all 34 starts
+using the registered geometry. A separate calculation checked every
+initial angle. The [successor](../sdk/discovery/creature_reversal_pitch_v2.json)
+routes the reversal through its own reset check and repeats the
+original comparison on fresh starts. Keep the signs, pairings, dose,
+load and terminal tests fixed.
+
+**Why change the opening stroke.** A change in the starting angles
 could trade reach for impulse again. A change in the opposite limbs'
 first targets tests the motion that opposed the turn from the outset.
-The [reversal design](../sdk/discovery/creature_reversal_pitch_design_v1.json)
+The [original design](../sdk/discovery/creature_reversal_pitch_design_v1.json)
 takes that second approach. Compare with the exact coupled start,
 all other earlier placements and the opposite reversal. The target
 magnitude also changes, so attribute any gain to the combination.
@@ -1307,21 +1318,39 @@ against the best of six matched returns in each condition. A longer
 stride can still overshoot the requested speed. Retain the tracking,
 lateral travel and excess distance measurements.
 
-The [full-length comparison](../sdk/discovery/creature_stride_repeat_design_v1.json)
-repeats the four conditions in three fresh rounds. No observation from
-the prior sweep or pilot enters the new reference set. Check strict
-joint limits on every solved sample, the original eligibility rules,
-forward progress and positive margins at solves 2,600 and 7,200.
-Reconstruct changed motor commands on identical inputs before and
-after the old endpoint. Require every case. Never replace a missed
-case or promote a lower-ranked program.
+The [fresh twelve-second comparison](../sdk/discovery/creature_stride_repeat_result_v1.json)
+used a twelve-start pilot and three full rounds. The pilot stayed
+outside the estimates. For each of the 36 selected starts the two
+readers checked the margin against the best of six eligible fresh
+returns on that opening and sign. All 96 returns count in the record.
 
-The [capacity estimate](../sdk/discovery/creature_stride_confirmation_budget_result_v1.json)
-put eleven full pairs at 3,732 seconds and the largest projected
-controller stream at 253,761,962 bytes including the planning allowance.
-Split each block into six pairs and five pairs. Preserve all streams,
-the 256 MiB ceiling and both one-hour limits. These figures guide
-scheduling only.
+| Program | Cleared both endpoints | Weakest gain at decision 520 | Full-length outcome |
+| --- | --- | --- | --- |
+| 187 | 12/12 | 20.70 cm | Minimum gain 68.75 cm at decision 1,440 |
+| 2 | 11/12 | 19.79 cm | Tilt at solve 7,089 and torso contact at 7,198 |
+| 109 | 11/12 | −10.62 cm | Joint at solve 2,964, tilt at 2,984 and torso contact at 3,021 |
+
+Both misses were on body 2 in the second round, with opposite signs.
+Program 109 lost its short advantage before crossing a joint limit.
+Program 2 passed the short endpoint. The [paired histories](../sdk/discovery/creature_stride_repeat_miss_result_v1.json)
+show identical command programs within each triple. Positions and
+velocities differed by solve two on 17 of 18 pairs. All 14 pairs of
+successful starts also varied before the program changed. This early
+variation alone cannot explain the vetoes. Do not replace either miss.
+
+On program 187 the mean forward speed after the ramp ranged from
+0.1808 to 0.1902 m/s across the twelve cases. All fell short of the
+requested 0.20 m/s. The measured advantage concerns added travel on
+these four exposed conditions. Test tracking and carryover separately.
+
+The [original budget](../sdk/discovery/creature_stride_confirmation_budget_result_v1.json)
+split each block into six pairs and five pairs. The [measured costs](../sdk/discovery/creature_stride_repeat_layout_result_v1.json)
+now support testing eleven pairs under one admission. Eleven times
+the slowest main pair plus setup gives 1,639.133 seconds. With a 20%
+allowance, the largest projected controller file is 254,762,644 bytes.
+Keep two slots, the complete gate and readback, the 256 MiB limit and
+the existing time ceilings. Measure savings on a future comparable job
+before changing the schedule.
 
 **Where the travel went.** Across seconds two through twelve the two
 returns fell short by 0.862 and 0.874 m on average on impaired 2 and 4.
@@ -1640,6 +1669,27 @@ before testing delivery on CPU MuJoCo with the same vetoes.
 
 ## Transfer and adaptation
 
+**Carry only program 187 forward.** Its twelve Warp repetitions
+support a comparison against the unchanged opening on both signs
+of the same two bodies. The [copy review](../sdk/discovery/creature_signed_copy_budget_result_v3.json)
+checked 46,080 commands from 32 earlier fixed-policy starts. All
+sixteen within-image pairs agreed on recorded states, targets, motor
+words, delivery, terminal measures and eligibility category. Stock
+Jolt left effort unknown in all four pairs. The first reader refused
+a tagged Godot value. The second lost access to its receipt check
+when a loop reused the name of the hash function. Keep both failures.
+
+That agreement selects two fresh repetitions per arm and case under
+the declared budget. It cannot establish determinism. Declare a
+separate pilot and 64 full starts across CPU MuJoCo, Rapier and the
+two Jolt images. Keep the same opening, signs, body parameters and
+time horizon. Require evidence of the actual switch in the pilot.
+Retain exact delivery and eligibility, first joint or motion failure,
+both distance margins and speed. Count agreement on the same cases
+by engine and across all three. Preserve unknown effort and keep the
+instrumented Jolt result separate. Neither archived copy contributes
+to a fresh score.
+
 **Signed starts on four host images.** The [second comparison](../sdk/discovery/creature_signed_feedback_result_v2.json)
 retains every signed control, delivered command and first difference.
 With amplitude held at 0.25, body 4 passed both signed cases on all
@@ -1691,10 +1741,23 @@ recorded 1062259. Preserve both records.
 Across 38,047 at-risk intervals the union of the two warnings caught
 seven of seven first crossings. Each warning alone caught five.
 All three rules gave two other alerts before censoring and none on
-the 25 starts without a crossing. The union was examined on cases
-already used to identify the disagreement. Test it against both inputs
-on fresh starts without changing the commands or the limits. Keep
-post-crossing intervals out of first-event rates.
+the 25 starts without a crossing. The
+[rehearsal](../sdk/discovery/creature_rapier_warning_rehearsal_result_v2.json)
+recovered all 48,400 archived commands including the pilot and 28
+distinct commanded histories among the 32 main starts. The first
+reader confused a list of claimed worlds with a count. Preserve its
+refusal. Both later readers agreed. These starts helped identify
+the combined rule and cannot test its prospective value.
+
+**Test the union without changing a command.** Compare the current
+rate and requested velocity on the same joint and side, one command
+before the next sample. Require a strict increase in fully covered
+first events against both channels. Require at least as much exact
+event coverage and no increase in unmatched warnings or in starts
+with false alarms and no crossing. Zero events cannot support an
+advantage. Count early alerts as false for the immediate prediction.
+Report censored exposure separately. A positive result would justify
+a separate intervention experiment.
 
 The [onset check](../sdk/discovery/creature_signed_veto_clock_result_v1.json)
 partitions first reported safety events at the first changed command

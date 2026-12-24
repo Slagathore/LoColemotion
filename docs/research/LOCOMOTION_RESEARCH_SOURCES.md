@@ -4327,6 +4327,45 @@ carries all four openings forward. Retain the earlier motor projection
 sources, licensing limits and distinction between Jolt images.
 These comparisons add no outside data, training authority or release claim.
 
+### 2026-12-24. One sustained stride gain and a refused preparation
+
+[Component twenty-seven](../../sdk/discovery/creature_comparison_component_v27.json)
+records the fresh [full Warp repetitions](../../sdk/discovery/creature_stride_repeat_result_v1.json)
+and [first differences](../../sdk/discovery/creature_stride_repeat_miss_result_v1.json)
+on 9ecca5ad. Three selected programs each ran on four exposed
+conditions in three rounds. Each comparison used the best of six
+eligible returns from the same opening. The 12 pilot starts were
+separate. Program 187 cleared every veto. Its smallest short and
+long margins were 0.206992 and 0.687472 m. The earlier short summary
+truncated the value to 20.69 cm. The cases retain the exact values.
+The two other programs each missed once. Preserve both failures.
+Mean forward speed after the ramp remained below 0.20 m/s on all
+twelve survivor starts.
+
+The 13 owners retained 35,181 files and 23,289,992,869 bytes across
+207,360 commands and 1,036,800 solves. Owner time totalled 13,312.501
+seconds, including 5,188.643 worker seconds. External verification
+added 1,402.636 seconds. The [scheduling estimate](../../sdk/discovery/creature_stride_repeat_layout_result_v1.json)
+supports testing one admission per eleven pairs at the original
+width. It does not measure a speedup.
+
+The [invalid pilot](../../sdk/discovery/creature_reversal_pitch_result_v1.json)
+stopped despite agreement of the native readers. The [history check](../../sdk/discovery/creature_reversal_reset_review_result_v1.json)
+isolated the reset dispatch. Keep the same physical question with
+fresh identities. The [Rapier rehearsal](../../sdk/discovery/creature_rapier_warning_rehearsal_result_v2.json)
+checked a retrospective warning rule without changing the controller.
+The [copy comparison](../../sdk/discovery/creature_signed_copy_budget_result_v3.json)
+determines the repeat budget for a later targeted trial, with
+separate stock and instrumented Jolt accounting. These results use
+local development evidence. No external asset or model was added.
+
+The three prospective gates completed 2,457 safety tests and
+3,120 Rapier adapter checks. Their 196 cleanup reports cover the two
+Rapier roles and the reversal gate. Owner time totalled 814.49 seconds.
+The 376 focused tests, 140 closure mutations and archived replay
+ran separately. The earlier entry-point check stopped before calling
+the CPU owner. No prepublication check started a world.
+
 ### 2026-12-23. Continuing travel and the duration of a gain
 
 [Component twenty-six](../../sdk/discovery/creature_comparison_component_v26.json)

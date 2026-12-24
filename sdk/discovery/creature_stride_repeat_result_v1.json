@@ -1,0 +1,1607 @@
+{
+  "schema_version": "locolemotion_creature_stride_repeat_result_v1",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "mujoco_warp",
+    "authority_mode": "development_discovery",
+    "question_class": "finite decision"
+  },
+  "step": "sweep",
+  "date": "2026-12-24",
+  "question": "Does any of the three stride leads retain its post-ramp travel advantage on every signed start of both impaired bodies through twelve seconds, with six fresh matched returns per condition and no lost eligibility or joint validity?",
+  "source_commit": "9ecca5ade9be3477372dc19889b60b4ae4e0001e",
+  "component": {
+    "path": "sdk/discovery/creature_comparison_component_v26.json",
+    "sha256": "e7ac98ed1445b37f362933812345dd6247bab8f715f471beea45651c13dbbaad"
+  },
+  "retained_in": "SporeSpore_Evidence",
+  "rule": "Count all six eligibility vetoes and every joint crossing on every episode at 520 and 1440. Require positive total forward travel and positive post-ramp forward travel at each endpoint. Both margins must be strictly positive against the best of all six eligible, joint-clean matched returns in that condition. Require a verified changed actuator target on the same inputs before the original horizon and again afterward. Every condition must pass in every round. No averaging across misses, retries, replacements, fallback picks or refitting. Keep failed control, missing delivery, zero gain, invalid interval, loss of progress and joint veto separate. Keep new failures, terminal velocity error, post-ramp planar velocity error, excess travel, whole horizon and late travel distinct.",
+  "stop": "Stop dependent work on a changed source, role, image, cap, safety gate, missing launch, first-stage controller mismatch, cleanup or review error. Withhold the decision on any unresolved start. Keep failed, interrupted and withheld identities. Run all signed repeats before the fixed comparison. No reuse of a consumed identity or substitution of a previously observed baseline.",
+  "all_attempts_retained": true,
+  "design": {
+    "path": "sdk/discovery/creature_stride_repeat_design_v1.json",
+    "sha256": "cacc68b9212e5c524ac76daa29a7a380b11a596a847fd77ed1c4c4e663a7684f"
+  },
+  "protocol": {
+    "path": "sdk/discovery/creature_stride_sweep_result_v2.json",
+    "sha256": "4ff374fc41f6d6d11fa400020059168f60d43ec98867eb4885480887a726bba8"
+  },
+  "status": "one_full_length_gain_on_exposed_warp_cases",
+  "interpretation": "Program 187 cleared both endpoints on all twelve starts. Its weakest advantages over the best of six eligible same-opening returns were 20.69 cm at decision 520 and 68.75 cm at 1440. Programs 2 and 109 each missed one start in the second round on body 2, on opposite signs. Program 2 lost eligibility after the short endpoint. Program 109 already lost the short comparison. Both exclusions stand. A travel gain does not establish speed tracking, unexposed performance, transfer, recovery or real time.",
+  "next_gate": "Isolate the two misses on their captured histories. Test program 187 only against fresh unchanged matched returns on CPU MuJoCo, Rapier and Jolt. Report each host, both Jolt images and the common intersection separately.",
+  "planned_worlds": 144,
+  "pilot_worlds": 12,
+  "main_worlds": 132,
+  "verified_main_worlds": 132,
+  "invalid_worlds": 0,
+  "withheld_worlds": 0,
+  "world_build_count": 144,
+  "solver_steps": 1036800,
+  "verified_decisions": 207360,
+  "verified_solver_steps": 1036800,
+  "jobs": [
+    {
+      "verified": true,
+      "head": "9ecca5ade9be3477372dc19889b60b4ae4e0001e",
+      "file": "creature_stride_repeat_route_v1.json",
+      "worlds": 12,
+      "owner": "sdk2-creature-stride-repeat-route-v1-2784df8d95164db6a1692e2c894b7c6d",
+      "digest": "40040398004ef945dcd3596d948e692e5a747f1da4ae8373dc26d755b25e470f",
+      "owner_receipt": {
+        "path": "receipt.json",
+        "sha256": "40040398004ef945dcd3596d948e692e5a747f1da4ae8373dc26d755b25e470f",
+        "byte_length": 1256048
+      },
+      "reader": "sdk2-creature-stride-repeat-route-v1-2784df8d95164db6a1692e2c894b7c6d-verification-047db0cf188541ffb6cf512fa5396b4a",
+      "sha256": "5c80b880a123687399a0f3754457620b1a24de7dc5ddc03e46abc33a0ac7742d",
+      "reader_record": {
+        "archive_relative_path": "sdk2-creature-stride-repeat-route-v1-2784df8d95164db6a1692e2c894b7c6d-verification-047db0cf188541ffb6cf512fa5396b4a",
+        "receipt": {
+          "path": "receipt.json",
+          "sha256": "5c80b880a123687399a0f3754457620b1a24de7dc5ddc03e46abc33a0ac7742d",
+          "byte_length": 1126
+        },
+        "stdout": {
+          "byte_length": 7869,
+          "path": "stdout.log",
+          "sha256": "a295c8e66299bfea70183a8cec4357c9a00abf00907438aa607dc3f7cb3000c2"
+        },
+        "stderr": {
+          "byte_length": 0,
+          "path": "stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "invocation": {
+          "byte_length": 17406,
+          "path": "invocation.json",
+          "sha256": "3539718ed91f152ff07c0de59920c5a7e694edd340e0c5617a1264bcd945d9dd"
+        },
+        "wall_s": 53.49737820000155,
+        "source_commit": "9ecca5ade9be3477372dc19889b60b4ae4e0001e"
+      },
+      "plan": {
+        "path": "sdk/discovery/creature_stride_repeat_route_v1.json",
+        "sha256": "714eb22753cc924ffd9d4b053c57b6846b06d863b9e7a8f8d570ef9ad8e2e2f8",
+        "byte_length": 12305
+      },
+      "gate": {
+        "path": "gate-receipt.json",
+        "sha256": "54ed585184a8188edebba5c9ba478bf14ba57a8befcd88f1163a4370c7f8cd2e",
+        "byte_length": 12369
+      },
+      "claim": {
+        "path": "consumed.json",
+        "sha256": "bc3f8723bcf3e8d6acba2c3ada9922c38165ee3df59d3777a7fd4405489fe688",
+        "byte_length": 337
+      },
+      "runtime": "d304076a8f3219bea45508ff5728b959c5b8c1bf3c072e36252c601a2fa274bd",
+      "deep": true,
+      "tests": 471,
+      "cleanup": 36,
+      "commands": 17280,
+      "steps": 86400,
+      "probes": 240,
+      "full_controls": 17280,
+      "full_solves": 86400,
+      "checks": 215,
+      "files": 2715,
+      "bytes": 2232391913,
+      "owner_s": 1986.3279999999795,
+      "worker_s": 1354.0176683000172,
+      "verifier_s": 53.49737820000155
+    },
+    {
+      "verified": true,
+      "head": "9ecca5ade9be3477372dc19889b60b4ae4e0001e",
+      "file": "creature_stride_repeat_b2_r0_s0_v1.json",
+      "worlds": 12,
+      "owner": "sdk2-creature-stride-repeat-b2-r0-s0-v1-8358a2638ac04d47992c7edf27b6a835",
+      "digest": "8fe603fe5e8e9fc0e3a47676645ba52535a9dffce47170e8c659e10f0456c3de",
+      "owner_receipt": {
+        "path": "receipt.json",
+        "sha256": "8fe603fe5e8e9fc0e3a47676645ba52535a9dffce47170e8c659e10f0456c3de",
+        "byte_length": 1253992
+      },
+      "reader": "sdk2-creature-stride-repeat-b2-r0-s0-v1-8358a2638ac04d47992c7edf27b6a835-verification-de9ec341e95142c5b5e3b1ffc67be69d",
+      "sha256": "422ae31521117e2ee652a25a29dc89f9ce812a6437fc19e3849e74e1f938324b",
+      "reader_record": {
+        "archive_relative_path": "sdk2-creature-stride-repeat-b2-r0-s0-v1-8358a2638ac04d47992c7edf27b6a835-verification-de9ec341e95142c5b5e3b1ffc67be69d",
+        "receipt": {
+          "path": "receipt.json",
+          "sha256": "422ae31521117e2ee652a25a29dc89f9ce812a6437fc19e3849e74e1f938324b",
+          "byte_length": 1130
+        },
+        "stdout": {
+          "byte_length": 25627,
+          "path": "stdout.log",
+          "sha256": "aa4e355db834c828706c2cd9056309bb4019d057fe90178e990675cf2b1a908a"
+        },
+        "stderr": {
+          "byte_length": 0,
+          "path": "stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "invocation": {
+          "byte_length": 17795,
+          "path": "invocation.json",
+          "sha256": "7fcb26ea7bd64ab108d9d924dea0e80931097ed40f5b1a2f3bdd43107ba40985"
+        },
+        "wall_s": 54.89881260000402,
+        "source_commit": "9ecca5ade9be3477372dc19889b60b4ae4e0001e"
+      },
+      "plan": {
+        "path": "sdk/discovery/creature_stride_repeat_b2_r0_s0_v1.json",
+        "sha256": "c9d433d738ce7e103bc4d77b6bcde94345690f7d4f001d0a0ecd0792e9921466",
+        "byte_length": 12308
+      },
+      "gate": {
+        "path": "gate-receipt.json",
+        "sha256": "e09e44cbef64c22cb7f8812a8f1c62174ee5780508182d92e2d00861f88a8c2d",
+        "byte_length": 12375
+      },
+      "claim": {
+        "path": "consumed.json",
+        "sha256": "dd9d72c0a634bd9c62d932fd8cf5e0f92301e86bcfff97dd582625c162934c5a",
+        "byte_length": 340
+      },
+      "runtime": "d304076a8f3219bea45508ff5728b959c5b8c1bf3c072e36252c601a2fa274bd",
+      "deep": true,
+      "tests": 471,
+      "cleanup": 36,
+      "commands": 17280,
+      "steps": 86400,
+      "probes": 240,
+      "full_controls": 17280,
+      "full_solves": 86400,
+      "checks": 215,
+      "files": 2715,
+      "bytes": 1886013193,
+      "owner_s": 794.625,
+      "worker_s": 298.557286700001,
+      "verifier_s": 54.89881260000402
+    },
+    {
+      "verified": true,
+      "head": "9ecca5ade9be3477372dc19889b60b4ae4e0001e",
+      "file": "creature_stride_repeat_b2_r0_s1_v1.json",
+      "worlds": 10,
+      "owner": "sdk2-creature-stride-repeat-b2-r0-s1-v1-092ce22b4b2b418da6db2ae3082916e2",
+      "digest": "526ee6df4ed3389f7f345c34e9d5a4e9fde50b4f15e477d0b6adfb61152f5292",
+      "owner_receipt": {
+        "path": "receipt.json",
+        "sha256": "526ee6df4ed3389f7f345c34e9d5a4e9fde50b4f15e477d0b6adfb61152f5292",
+        "byte_length": 1237508
+      },
+      "reader": "sdk2-creature-stride-repeat-b2-r0-s1-v1-092ce22b4b2b418da6db2ae3082916e2-verification-d6c07b4aef5a45b8b25a9d06b7c5a5d5",
+      "sha256": "c5f1f4cc7fc55a6b7615632c576c4cebb71b997f9266a74fb1e0d3c0ed93fd89",
+      "reader_record": {
+        "archive_relative_path": "sdk2-creature-stride-repeat-b2-r0-s1-v1-092ce22b4b2b418da6db2ae3082916e2-verification-d6c07b4aef5a45b8b25a9d06b7c5a5d5",
+        "receipt": {
+          "path": "receipt.json",
+          "sha256": "c5f1f4cc7fc55a6b7615632c576c4cebb71b997f9266a74fb1e0d3c0ed93fd89",
+          "byte_length": 1130
+        },
+        "stdout": {
+          "byte_length": 21671,
+          "path": "stdout.log",
+          "sha256": "c12df7d5766529867ddf958dd69a2e451bbf6d1889cf07b0abe4208c590137e8"
+        },
+        "stderr": {
+          "byte_length": 0,
+          "path": "stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "invocation": {
+          "byte_length": 18177,
+          "path": "invocation.json",
+          "sha256": "9e84273adb31b6474fde7cb0e2ee56bdd77b3aeebc066dadb6a8e1c28392cb74"
+        },
+        "wall_s": 55.64276770001743,
+        "source_commit": "9ecca5ade9be3477372dc19889b60b4ae4e0001e"
+      },
+      "plan": {
+        "path": "sdk/discovery/creature_stride_repeat_b2_r0_s1_v1.json",
+        "sha256": "54339a27bd7a01f415a0eb8d90b5f661f5366acb6eb9c45c2741d330406ef572",
+        "byte_length": 12308
+      },
+      "gate": {
+        "path": "gate-receipt.json",
+        "sha256": "fb15f420be2a3379e48a175012f6f558e00c97ed087ea5280e852881208d3541",
+        "byte_length": 10532
+      },
+      "claim": {
+        "path": "consumed.json",
+        "sha256": "d61221b44b6bf4175e78a7a3a46ba939bd3db7496cf50c2f38af5d49351bfd41",
+        "byte_length": 340
+      },
+      "runtime": "d304076a8f3219bea45508ff5728b959c5b8c1bf3c072e36252c601a2fa274bd",
+      "deep": true,
+      "tests": 471,
+      "cleanup": 36,
+      "commands": 14400,
+      "steps": 72000,
+      "probes": 200,
+      "full_controls": 14400,
+      "full_solves": 72000,
+      "checks": 215,
+      "files": 2696,
+      "bytes": 1620674886,
+      "owner_s": 664.204000000027,
+      "worker_s": 256.14069939998444,
+      "verifier_s": 55.64276770001743
+    },
+    {
+      "verified": true,
+      "head": "9ecca5ade9be3477372dc19889b60b4ae4e0001e",
+      "file": "creature_stride_repeat_b4_r0_s0_v1.json",
+      "worlds": 12,
+      "owner": "sdk2-creature-stride-repeat-b4-r0-s0-v1-ec82176b48cb4c798e8a28360e258aa2",
+      "digest": "f3a404bf795a35ad13fab1ee2e3528d71851dad4db4d17cdd69b0eaa66776be9",
+      "owner_receipt": {
+        "path": "receipt.json",
+        "sha256": "f3a404bf795a35ad13fab1ee2e3528d71851dad4db4d17cdd69b0eaa66776be9",
+        "byte_length": 1255400
+      },
+      "reader": "sdk2-creature-stride-repeat-b4-r0-s0-v1-ec82176b48cb4c798e8a28360e258aa2-verification-382649388b2145e3add27d1518b182e0",
+      "sha256": "abf152bf29dc6c5b1b92835c4d461569c596599d5672705acffbbf43a7fd6654",
+      "reader_record": {
+        "archive_relative_path": "sdk2-creature-stride-repeat-b4-r0-s0-v1-ec82176b48cb4c798e8a28360e258aa2-verification-382649388b2145e3add27d1518b182e0",
+        "receipt": {
+          "path": "receipt.json",
+          "sha256": "abf152bf29dc6c5b1b92835c4d461569c596599d5672705acffbbf43a7fd6654",
+          "byte_length": 1131
+        },
+        "stdout": {
+          "byte_length": 25578,
+          "path": "stdout.log",
+          "sha256": "42113270e2da2188b47f8be8992e9909eb93c7eb70ddb53f9882c528361ffad8"
+        },
+        "stderr": {
+          "byte_length": 0,
+          "path": "stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "invocation": {
+          "byte_length": 18559,
+          "path": "invocation.json",
+          "sha256": "5379e04493c6575805ca3422dd00b8015d998cc460dd9e30036b16b49b923c98"
+        },
+        "wall_s": 58.096475299971644,
+        "source_commit": "9ecca5ade9be3477372dc19889b60b4ae4e0001e"
+      },
+      "plan": {
+        "path": "sdk/discovery/creature_stride_repeat_b4_r0_s0_v1.json",
+        "sha256": "0652904b4bb1f8a546b8b850131e62727c1ee84e80d1df348ea8102dc0042dcf",
+        "byte_length": 12308
+      },
+      "gate": {
+        "path": "gate-receipt.json",
+        "sha256": "e3bccf51a962221432ebb7407d60161ab1771749395c2f9473e0acd01a3ec4bb",
+        "byte_length": 12349
+      },
+      "claim": {
+        "path": "consumed.json",
+        "sha256": "43e44febd9ad12889477798a75dbf51a4479534f7cb17a999d3437f64b6d48d3",
+        "byte_length": 340
+      },
+      "runtime": "d304076a8f3219bea45508ff5728b959c5b8c1bf3c072e36252c601a2fa274bd",
+      "deep": true,
+      "tests": 471,
+      "cleanup": 36,
+      "commands": 17280,
+      "steps": 86400,
+      "probes": 240,
+      "full_controls": 17280,
+      "full_solves": 86400,
+      "checks": 215,
+      "files": 2715,
+      "bytes": 1891265550,
+      "owner_s": 724.125,
+      "worker_s": 305.5709681000444,
+      "verifier_s": 58.096475299971644
+    },
+    {
+      "verified": true,
+      "head": "9ecca5ade9be3477372dc19889b60b4ae4e0001e",
+      "file": "creature_stride_repeat_b4_r0_s1_v1.json",
+      "worlds": 10,
+      "owner": "sdk2-creature-stride-repeat-b4-r0-s1-v1-925e2d1f907d426c9055079114babe9a",
+      "digest": "129ce9db3e5b27fd7061169cce3e11df15d84cae8247e3cf1b6a3dababef34d5",
+      "owner_receipt": {
+        "path": "receipt.json",
+        "sha256": "129ce9db3e5b27fd7061169cce3e11df15d84cae8247e3cf1b6a3dababef34d5",
+        "byte_length": 1238208
+      },
+      "reader": "sdk2-creature-stride-repeat-b4-r0-s1-v1-925e2d1f907d426c9055079114babe9a-verification-f216d4c15dc94dbb8e9911337b3942a3",
+      "sha256": "be589a1980e9a1792f2184a5ee5a3b050db1a536a3af59c1cc2dee17635f117f",
+      "reader_record": {
+        "archive_relative_path": "sdk2-creature-stride-repeat-b4-r0-s1-v1-925e2d1f907d426c9055079114babe9a-verification-f216d4c15dc94dbb8e9911337b3942a3",
+        "receipt": {
+          "path": "receipt.json",
+          "sha256": "be589a1980e9a1792f2184a5ee5a3b050db1a536a3af59c1cc2dee17635f117f",
+          "byte_length": 1130
+        },
+        "stdout": {
+          "byte_length": 21808,
+          "path": "stdout.log",
+          "sha256": "18109958dedaa1bc61427f4d3189c8cbcbd9b7e0baa09ec35a8cf9c5848f09c1"
+        },
+        "stderr": {
+          "byte_length": 0,
+          "path": "stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "invocation": {
+          "byte_length": 18941,
+          "path": "invocation.json",
+          "sha256": "91fb427e36af7e9563e048c33664e9da63ed0e1846e7bdf7cdf619cc1293a666"
+        },
+        "wall_s": 67.87992589996429,
+        "source_commit": "9ecca5ade9be3477372dc19889b60b4ae4e0001e"
+      },
+      "plan": {
+        "path": "sdk/discovery/creature_stride_repeat_b4_r0_s1_v1.json",
+        "sha256": "758fe04b40a4f787ba08e5b7960bb294615958b71cb8f16ecc570f1216c5982d",
+        "byte_length": 12308
+      },
+      "gate": {
+        "path": "gate-receipt.json",
+        "sha256": "187e184841a2432e1b6b8ba35b30f8e62cfe4650bfbd121dae2cc54e24e95596",
+        "byte_length": 10558
+      },
+      "claim": {
+        "path": "consumed.json",
+        "sha256": "a5a8ba813b3ed66d284d8ba47c97a163c9c9f096848a1c6f3f9570733bfae030",
+        "byte_length": 340
+      },
+      "runtime": "d304076a8f3219bea45508ff5728b959c5b8c1bf3c072e36252c601a2fa274bd",
+      "deep": true,
+      "tests": 471,
+      "cleanup": 36,
+      "commands": 14400,
+      "steps": 72000,
+      "probes": 200,
+      "full_controls": 14400,
+      "full_solves": 72000,
+      "checks": 215,
+      "files": 2696,
+      "bytes": 1622885633,
+      "owner_s": 672.234999999986,
+      "worker_s": 253.26536520000082,
+      "verifier_s": 67.87992589996429
+    },
+    {
+      "verified": true,
+      "head": "9ecca5ade9be3477372dc19889b60b4ae4e0001e",
+      "file": "creature_stride_repeat_b4_r1_s0_v1.json",
+      "worlds": 12,
+      "owner": "sdk2-creature-stride-repeat-b4-r1-s0-v1-325e3228a325423b922047238d4110c6",
+      "digest": "b98acd1d3564122601f9b7f258f408b4159feabae69e87542b7801fb713d3cb6",
+      "owner_receipt": {
+        "path": "receipt.json",
+        "sha256": "b98acd1d3564122601f9b7f258f408b4159feabae69e87542b7801fb713d3cb6",
+        "byte_length": 1255755
+      },
+      "reader": "sdk2-creature-stride-repeat-b4-r1-s0-v1-325e3228a325423b922047238d4110c6-verification-75f93f57ca5045258f7a0a25e4e69a66",
+      "sha256": "801d8b40ad34c47e0fa1b4d1652245e7a833dc9a00652195b9d9fe1da80c8cf1",
+      "reader_record": {
+        "archive_relative_path": "sdk2-creature-stride-repeat-b4-r1-s0-v1-325e3228a325423b922047238d4110c6-verification-75f93f57ca5045258f7a0a25e4e69a66",
+        "receipt": {
+          "path": "receipt.json",
+          "sha256": "801d8b40ad34c47e0fa1b4d1652245e7a833dc9a00652195b9d9fe1da80c8cf1",
+          "byte_length": 1130
+        },
+        "stdout": {
+          "byte_length": 25669,
+          "path": "stdout.log",
+          "sha256": "94d771047bb7149fe0ca3edb965b25b7b57332eccc2e67855926670fbe370b48"
+        },
+        "stderr": {
+          "byte_length": 0,
+          "path": "stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "invocation": {
+          "byte_length": 19323,
+          "path": "invocation.json",
+          "sha256": "c1735d880abdc63e0019d46a0fab4931fc5a9affde5addb39f61ca7c7bc2adf2"
+        },
+        "wall_s": 56.48198619997129,
+        "source_commit": "9ecca5ade9be3477372dc19889b60b4ae4e0001e"
+      },
+      "plan": {
+        "path": "sdk/discovery/creature_stride_repeat_b4_r1_s0_v1.json",
+        "sha256": "782030dfc71ba7834476cc9bef195a2a3400753ff67301d8f5956b3b810cf578",
+        "byte_length": 12308
+      },
+      "gate": {
+        "path": "gate-receipt.json",
+        "sha256": "26cb8f91115610264a999f0b9b318e2876d7817137bc774dc6a109ed65d8ff30",
+        "byte_length": 12371
+      },
+      "claim": {
+        "path": "consumed.json",
+        "sha256": "ef6316bce36410c6626b4eb11a43013dbc7829bfa0fe5816e971078c3e9a03f7",
+        "byte_length": 340
+      },
+      "runtime": "d304076a8f3219bea45508ff5728b959c5b8c1bf3c072e36252c601a2fa274bd",
+      "deep": true,
+      "tests": 471,
+      "cleanup": 36,
+      "commands": 17280,
+      "steps": 86400,
+      "probes": 240,
+      "full_controls": 17280,
+      "full_solves": 86400,
+      "checks": 215,
+      "files": 2715,
+      "bytes": 1896533463,
+      "owner_s": 1051.1570000000065,
+      "worker_s": 550.6162702000001,
+      "verifier_s": 56.48198619997129
+    },
+    {
+      "verified": true,
+      "head": "9ecca5ade9be3477372dc19889b60b4ae4e0001e",
+      "file": "creature_stride_repeat_b4_r1_s1_v1.json",
+      "worlds": 10,
+      "owner": "sdk2-creature-stride-repeat-b4-r1-s1-v1-e04fa28538444eef8987db6616d9d0f4",
+      "digest": "3a6df715dd82b0b69fb5b973e54b20f3d33842acf99fdcdadbaaa461ed94c71a",
+      "owner_receipt": {
+        "path": "receipt.json",
+        "sha256": "3a6df715dd82b0b69fb5b973e54b20f3d33842acf99fdcdadbaaa461ed94c71a",
+        "byte_length": 1237886
+      },
+      "reader": "sdk2-creature-stride-repeat-b4-r1-s1-v1-e04fa28538444eef8987db6616d9d0f4-verification-335dbe7f00154d44b6550f0a7dabd0de",
+      "sha256": "8dd12162f51010f968c195e649ed049ca11e0f0edc9137976cd363ffde87685f",
+      "reader_record": {
+        "archive_relative_path": "sdk2-creature-stride-repeat-b4-r1-s1-v1-e04fa28538444eef8987db6616d9d0f4-verification-335dbe7f00154d44b6550f0a7dabd0de",
+        "receipt": {
+          "path": "receipt.json",
+          "sha256": "8dd12162f51010f968c195e649ed049ca11e0f0edc9137976cd363ffde87685f",
+          "byte_length": 1130
+        },
+        "stdout": {
+          "byte_length": 21702,
+          "path": "stdout.log",
+          "sha256": "144b617bcda878898410d49bc3d400224f27dc9b1947c52ceb30ab8e4364d71d"
+        },
+        "stderr": {
+          "byte_length": 0,
+          "path": "stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "invocation": {
+          "byte_length": 19705,
+          "path": "invocation.json",
+          "sha256": "5242ea99b8eb901b3bff63b11cbb89c4036c916af93e19c1027b2dafc7ed6cff"
+        },
+        "wall_s": 745.2667133000214,
+        "source_commit": "9ecca5ade9be3477372dc19889b60b4ae4e0001e"
+      },
+      "plan": {
+        "path": "sdk/discovery/creature_stride_repeat_b4_r1_s1_v1.json",
+        "sha256": "b6aa47e2352f6c0f6ff74e56a7ef8f57dfbd4a35c6db22dfdcebb9553fad8b3f",
+        "byte_length": 12308
+      },
+      "gate": {
+        "path": "gate-receipt.json",
+        "sha256": "7f18d4a8b603cd875c183cd8751b8df5c3a4824c4a00d751cbc5d4f8af35e243",
+        "byte_length": 10536
+      },
+      "claim": {
+        "path": "consumed.json",
+        "sha256": "053073abf9971ff4fc668561c3e03497dd3b24dd33543db290d7109abf39a83f",
+        "byte_length": 340
+      },
+      "runtime": "d304076a8f3219bea45508ff5728b959c5b8c1bf3c072e36252c601a2fa274bd",
+      "deep": true,
+      "tests": 471,
+      "cleanup": 36,
+      "commands": 14400,
+      "steps": 72000,
+      "probes": 200,
+      "full_controls": 14400,
+      "full_solves": 72000,
+      "checks": 215,
+      "files": 2696,
+      "bytes": 1617051822,
+      "owner_s": 1610.765000000014,
+      "worker_s": 268.54071490000933,
+      "verifier_s": 745.2667133000214
+    },
+    {
+      "verified": true,
+      "head": "9ecca5ade9be3477372dc19889b60b4ae4e0001e",
+      "file": "creature_stride_repeat_b2_r1_s0_v1.json",
+      "worlds": 12,
+      "owner": "sdk2-creature-stride-repeat-b2-r1-s0-v1-42d2f1593beb44f3b23266c343d79cc7",
+      "digest": "645b557112a014ea59d9249e4a5fe7b7e357e1144bf075de61bd7857669d2af8",
+      "owner_receipt": {
+        "path": "receipt.json",
+        "sha256": "645b557112a014ea59d9249e4a5fe7b7e357e1144bf075de61bd7857669d2af8",
+        "byte_length": 1254321
+      },
+      "reader": "sdk2-creature-stride-repeat-b2-r1-s0-v1-42d2f1593beb44f3b23266c343d79cc7-verification-bae5ad6f327f4811b53e6894ae3b04ae",
+      "sha256": "eb0dff01ddd8b9517bab91d7f11da2c02db44fc77be6de637555572dcb1232f4",
+      "reader_record": {
+        "archive_relative_path": "sdk2-creature-stride-repeat-b2-r1-s0-v1-42d2f1593beb44f3b23266c343d79cc7-verification-bae5ad6f327f4811b53e6894ae3b04ae",
+        "receipt": {
+          "path": "receipt.json",
+          "sha256": "eb0dff01ddd8b9517bab91d7f11da2c02db44fc77be6de637555572dcb1232f4",
+          "byte_length": 1130
+        },
+        "stdout": {
+          "byte_length": 25679,
+          "path": "stdout.log",
+          "sha256": "2ae035182a9f679b465b2f85be3c3f8fd4415b407f504cf6ee31963aaee80ef5"
+        },
+        "stderr": {
+          "byte_length": 0,
+          "path": "stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "invocation": {
+          "byte_length": 20087,
+          "path": "invocation.json",
+          "sha256": "1c07f6d1904b2ee71e2d45e8279af46a05aa1c72318b326baaed1ebd6a8367c6"
+        },
+        "wall_s": 53.09481889999006,
+        "source_commit": "9ecca5ade9be3477372dc19889b60b4ae4e0001e"
+      },
+      "plan": {
+        "path": "sdk/discovery/creature_stride_repeat_b2_r1_s0_v1.json",
+        "sha256": "10c7740a523221905a3d857b16b0a18c9c4e835c0ecfa72524d56d90ea263f12",
+        "byte_length": 12308
+      },
+      "gate": {
+        "path": "gate-receipt.json",
+        "sha256": "2abe5d727b75eb7da5a2454348d414d40c79e71239a9ec39a37afb81bbc0aeb7",
+        "byte_length": 12349
+      },
+      "claim": {
+        "path": "consumed.json",
+        "sha256": "eca61eafd9b326bb010a0862cd8260aa3fe3eabe7b2d5cc80176db67d06adfbe",
+        "byte_length": 340
+      },
+      "runtime": "d304076a8f3219bea45508ff5728b959c5b8c1bf3c072e36252c601a2fa274bd",
+      "deep": true,
+      "tests": 471,
+      "cleanup": 36,
+      "commands": 17280,
+      "steps": 86400,
+      "probes": 240,
+      "full_controls": 17280,
+      "full_solves": 86400,
+      "checks": 215,
+      "files": 2715,
+      "bytes": 1881200133,
+      "owner_s": 1805.5470000000205,
+      "worker_s": 374.64004119997844,
+      "verifier_s": 53.09481889999006
+    },
+    {
+      "verified": true,
+      "head": "9ecca5ade9be3477372dc19889b60b4ae4e0001e",
+      "file": "creature_stride_repeat_b2_r1_s1_v1.json",
+      "worlds": 10,
+      "owner": "sdk2-creature-stride-repeat-b2-r1-s1-v1-92975fc645fc4911a6c8b75c15959d2c",
+      "digest": "485200c422591f01ff462530c945398d22abda30f1ea48ae3d012b0597a7300b",
+      "owner_receipt": {
+        "path": "receipt.json",
+        "sha256": "485200c422591f01ff462530c945398d22abda30f1ea48ae3d012b0597a7300b",
+        "byte_length": 1237252
+      },
+      "reader": "sdk2-creature-stride-repeat-b2-r1-s1-v1-92975fc645fc4911a6c8b75c15959d2c-verification-1c1df09a12b94caea707c2d7699257b7",
+      "sha256": "19fe67241044100dd7b9c87dba2b451a4afaaf69e56687db4df2852691eddf8c",
+      "reader_record": {
+        "archive_relative_path": "sdk2-creature-stride-repeat-b2-r1-s1-v1-92975fc645fc4911a6c8b75c15959d2c-verification-1c1df09a12b94caea707c2d7699257b7",
+        "receipt": {
+          "path": "receipt.json",
+          "sha256": "19fe67241044100dd7b9c87dba2b451a4afaaf69e56687db4df2852691eddf8c",
+          "byte_length": 1130
+        },
+        "stdout": {
+          "byte_length": 21730,
+          "path": "stdout.log",
+          "sha256": "296b340318bb41538dd0623493b93e80749343e12b223ba45dec351000eb4eee"
+        },
+        "stderr": {
+          "byte_length": 0,
+          "path": "stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "invocation": {
+          "byte_length": 20469,
+          "path": "invocation.json",
+          "sha256": "176db82629d937c3ddd263de2868ac29bea6b9cc781bb53c08280b6a9b425bc7"
+        },
+        "wall_s": 49.19029479997698,
+        "source_commit": "9ecca5ade9be3477372dc19889b60b4ae4e0001e"
+      },
+      "plan": {
+        "path": "sdk/discovery/creature_stride_repeat_b2_r1_s1_v1.json",
+        "sha256": "c17175719357fbbe274d7bfa1ed50821ad00858e5f28916be1464d044636acd1",
+        "byte_length": 12308
+      },
+      "gate": {
+        "path": "gate-receipt.json",
+        "sha256": "8c2cda4b48125663e8e68d07f15b6bb47a2691ee5f234be4bc56eb60a72663da",
+        "byte_length": 10558
+      },
+      "claim": {
+        "path": "consumed.json",
+        "sha256": "e0d343a5a69e7c8a7af81675a4269d8b705820526e0c4bfcc199bd8677c88e4a",
+        "byte_length": 340
+      },
+      "runtime": "d304076a8f3219bea45508ff5728b959c5b8c1bf3c072e36252c601a2fa274bd",
+      "deep": true,
+      "tests": 471,
+      "cleanup": 36,
+      "commands": 14400,
+      "steps": 72000,
+      "probes": 200,
+      "full_controls": 14400,
+      "full_solves": 72000,
+      "checks": 215,
+      "files": 2696,
+      "bytes": 1621857974,
+      "owner_s": 953.5470000000205,
+      "worker_s": 342.127695400035,
+      "verifier_s": 49.19029479997698
+    },
+    {
+      "verified": true,
+      "head": "9ecca5ade9be3477372dc19889b60b4ae4e0001e",
+      "file": "creature_stride_repeat_b2_r2_s0_v1.json",
+      "worlds": 12,
+      "owner": "sdk2-creature-stride-repeat-b2-r2-s0-v1-a6f47a57f2394685934c2602f323a565",
+      "digest": "2d173d2859ab271be9095d86bc2525622dc43225f71b5a30db8fdb3a771bf8eb",
+      "owner_receipt": {
+        "path": "receipt.json",
+        "sha256": "2d173d2859ab271be9095d86bc2525622dc43225f71b5a30db8fdb3a771bf8eb",
+        "byte_length": 1253769
+      },
+      "reader": "sdk2-creature-stride-repeat-b2-r2-s0-v1-a6f47a57f2394685934c2602f323a565-verification-ec2b53d2da634e7397cd749c4ab43a9c",
+      "sha256": "ea27d35a4cc1ae70299c28ef5c087347ba3eb7b79571b4b7b6d5c61991d717f3",
+      "reader_record": {
+        "archive_relative_path": "sdk2-creature-stride-repeat-b2-r2-s0-v1-a6f47a57f2394685934c2602f323a565-verification-ec2b53d2da634e7397cd749c4ab43a9c",
+        "receipt": {
+          "path": "receipt.json",
+          "sha256": "ea27d35a4cc1ae70299c28ef5c087347ba3eb7b79571b4b7b6d5c61991d717f3",
+          "byte_length": 1131
+        },
+        "stdout": {
+          "byte_length": 25595,
+          "path": "stdout.log",
+          "sha256": "ff4f4368f6c1cd4876ac95e08fb3e6c61f6fe296d62828be1b310cda8b42f464"
+        },
+        "stderr": {
+          "byte_length": 0,
+          "path": "stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "invocation": {
+          "byte_length": 20851,
+          "path": "invocation.json",
+          "sha256": "f35a5037269304818ab5164a1a9d6c45316ae96e352b017f45b6756051fea2b3"
+        },
+        "wall_s": 62.963944599963725,
+        "source_commit": "9ecca5ade9be3477372dc19889b60b4ae4e0001e"
+      },
+      "plan": {
+        "path": "sdk/discovery/creature_stride_repeat_b2_r2_s0_v1.json",
+        "sha256": "abeb849abe863debad834dfc0f836473a8e700594e2b603dd3eb231f4cf2e55e",
+        "byte_length": 12308
+      },
+      "gate": {
+        "path": "gate-receipt.json",
+        "sha256": "32137e4b9d89a0441da7fcf2b1858eab64f8c3041bc65525e92df01c66690dae",
+        "byte_length": 12367
+      },
+      "claim": {
+        "path": "consumed.json",
+        "sha256": "9b48f301c39d11e405dd5ea7d0ae60388fec42e969855de677cc5ec2b390b375",
+        "byte_length": 340
+      },
+      "runtime": "d304076a8f3219bea45508ff5728b959c5b8c1bf3c072e36252c601a2fa274bd",
+      "deep": true,
+      "tests": 471,
+      "cleanup": 36,
+      "commands": 17280,
+      "steps": 86400,
+      "probes": 240,
+      "full_controls": 17280,
+      "full_solves": 86400,
+      "checks": 215,
+      "files": 2715,
+      "bytes": 1892846290,
+      "owner_s": 954.8429999999935,
+      "worker_s": 323.79989369999385,
+      "verifier_s": 62.963944599963725
+    },
+    {
+      "verified": true,
+      "head": "9ecca5ade9be3477372dc19889b60b4ae4e0001e",
+      "file": "creature_stride_repeat_b2_r2_s1_v1.json",
+      "worlds": 10,
+      "owner": "sdk2-creature-stride-repeat-b2-r2-s1-v1-9f4384c1b65f434faea34fbaa479dbdf",
+      "digest": "5b70e8cf9fdfc3481efd122e2c623f381fba1b3f1ace6cff4474713daa4bb080",
+      "owner_receipt": {
+        "path": "receipt.json",
+        "sha256": "5b70e8cf9fdfc3481efd122e2c623f381fba1b3f1ace6cff4474713daa4bb080",
+        "byte_length": 1237748
+      },
+      "reader": "sdk2-creature-stride-repeat-b2-r2-s1-v1-9f4384c1b65f434faea34fbaa479dbdf-verification-6cc405d9b21a4feaab71fe9ad7e14466",
+      "sha256": "4e7b126bd4c474d35237150bdb3b2844b16f0ceba0b6cb0ab4dd8ad2528d5f90",
+      "reader_record": {
+        "archive_relative_path": "sdk2-creature-stride-repeat-b2-r2-s1-v1-9f4384c1b65f434faea34fbaa479dbdf-verification-6cc405d9b21a4feaab71fe9ad7e14466",
+        "receipt": {
+          "path": "receipt.json",
+          "sha256": "4e7b126bd4c474d35237150bdb3b2844b16f0ceba0b6cb0ab4dd8ad2528d5f90",
+          "byte_length": 1130
+        },
+        "stdout": {
+          "byte_length": 21707,
+          "path": "stdout.log",
+          "sha256": "284fc58d1915c97e11cb91c9758427a23dbf800247e1a61c1cafb2536b121426"
+        },
+        "stderr": {
+          "byte_length": 0,
+          "path": "stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "invocation": {
+          "byte_length": 21233,
+          "path": "invocation.json",
+          "sha256": "edfadd81852452e97620f8d1a01e54665446048c8f66c504626735a3ad344d7d"
+        },
+        "wall_s": 50.30208999995375,
+        "source_commit": "9ecca5ade9be3477372dc19889b60b4ae4e0001e"
+      },
+      "plan": {
+        "path": "sdk/discovery/creature_stride_repeat_b2_r2_s1_v1.json",
+        "sha256": "492f5667a424b04dd6e1c7598dfeeb5cabeffd5127d662e274af312074fedfba",
+        "byte_length": 12308
+      },
+      "gate": {
+        "path": "gate-receipt.json",
+        "sha256": "2e00810ab8c0c27fcb57e9ae5c65d41686eb945a2e970d9e46f599fd3f2d6482",
+        "byte_length": 10540
+      },
+      "claim": {
+        "path": "consumed.json",
+        "sha256": "8a9b1223e39d54ce9f78a88845ed9cc58217b6e236920a0982884719d576bd23",
+        "byte_length": 340
+      },
+      "runtime": "d304076a8f3219bea45508ff5728b959c5b8c1bf3c072e36252c601a2fa274bd",
+      "deep": true,
+      "tests": 471,
+      "cleanup": 36,
+      "commands": 14400,
+      "steps": 72000,
+      "probes": 200,
+      "full_controls": 14400,
+      "full_solves": 72000,
+      "checks": 215,
+      "files": 2696,
+      "bytes": 1613535061,
+      "owner_s": 667.3589999999967,
+      "worker_s": 266.0158962000278,
+      "verifier_s": 50.30208999995375
+    },
+    {
+      "verified": true,
+      "head": "9ecca5ade9be3477372dc19889b60b4ae4e0001e",
+      "file": "creature_stride_repeat_b4_r2_s0_v1.json",
+      "worlds": 12,
+      "owner": "sdk2-creature-stride-repeat-b4-r2-s0-v1-f547501752f04c8b9ffb42ebb57baac5",
+      "digest": "506629c829a20de92bbcbbc6405cb649f639f3f4e9795080e7f2592805b1ec04",
+      "owner_receipt": {
+        "path": "receipt.json",
+        "sha256": "506629c829a20de92bbcbbc6405cb649f639f3f4e9795080e7f2592805b1ec04",
+        "byte_length": 1255468
+      },
+      "reader": "sdk2-creature-stride-repeat-b4-r2-s0-v1-f547501752f04c8b9ffb42ebb57baac5-verification-3634affc03164351875cc430c2f46c70",
+      "sha256": "5b1011e5a5c012c90f27c7c993f68fac52fcc46d063735945cf2856f3bf18c34",
+      "reader_record": {
+        "archive_relative_path": "sdk2-creature-stride-repeat-b4-r2-s0-v1-f547501752f04c8b9ffb42ebb57baac5-verification-3634affc03164351875cc430c2f46c70",
+        "receipt": {
+          "path": "receipt.json",
+          "sha256": "5b1011e5a5c012c90f27c7c993f68fac52fcc46d063735945cf2856f3bf18c34",
+          "byte_length": 1130
+        },
+        "stdout": {
+          "byte_length": 25717,
+          "path": "stdout.log",
+          "sha256": "ae11539fc880c9bd358208c7daf87af7acf0c30ed985995732ed975c6c10bf0e"
+        },
+        "stderr": {
+          "byte_length": 0,
+          "path": "stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "invocation": {
+          "byte_length": 21615,
+          "path": "invocation.json",
+          "sha256": "db03a0fae6e3abbeb5f1c0be74cc2e36b8158da07da972a30bf2749ddeb86b12"
+        },
+        "wall_s": 50.30184690002352,
+        "source_commit": "9ecca5ade9be3477372dc19889b60b4ae4e0001e"
+      },
+      "plan": {
+        "path": "sdk/discovery/creature_stride_repeat_b4_r2_s0_v1.json",
+        "sha256": "2d0f8b2af629424b5919496a69405c742e90baf466bbadf683753bcdd392da36",
+        "byte_length": 12308
+      },
+      "gate": {
+        "path": "gate-receipt.json",
+        "sha256": "fca6afc5edf1e74793233cf4dc813f95f06e63be3c6af99eac1357fa59eadc0e",
+        "byte_length": 12397
+      },
+      "claim": {
+        "path": "consumed.json",
+        "sha256": "d7dd6c48d98174579ee041c439427dacd6ed4ae654181f0017cc0d4b4e4bdb7e",
+        "byte_length": 340
+      },
+      "runtime": "d304076a8f3219bea45508ff5728b959c5b8c1bf3c072e36252c601a2fa274bd",
+      "deep": true,
+      "tests": 471,
+      "cleanup": 36,
+      "commands": 17280,
+      "steps": 86400,
+      "probes": 240,
+      "full_controls": 17280,
+      "full_solves": 86400,
+      "checks": 215,
+      "files": 2715,
+      "bytes": 1898768737,
+      "owner_s": 767.3910000000033,
+      "worker_s": 324.00857720000204,
+      "verifier_s": 50.30184690002352
+    },
+    {
+      "verified": true,
+      "head": "9ecca5ade9be3477372dc19889b60b4ae4e0001e",
+      "file": "creature_stride_repeat_b4_r2_s1_v1.json",
+      "worlds": 10,
+      "owner": "sdk2-creature-stride-repeat-b4-r2-s1-v1-1bc846c01e8b409bba04d47b69dfd883",
+      "digest": "5aa10d18954742454a18946fe33c668059d5eac3cd57118b04e0f475aeeb7924",
+      "owner_receipt": {
+        "path": "receipt.json",
+        "sha256": "5aa10d18954742454a18946fe33c668059d5eac3cd57118b04e0f475aeeb7924",
+        "byte_length": 1238107
+      },
+      "reader": "sdk2-creature-stride-repeat-b4-r2-s1-v1-1bc846c01e8b409bba04d47b69dfd883-verification-280bbfc14ba14425bd8408124945c4b2",
+      "sha256": "8b0d8f5dd31058da9875ff803d983dbe3439cccce923572ba7eba4d7580004c0",
+      "reader_record": {
+        "archive_relative_path": "sdk2-creature-stride-repeat-b4-r2-s1-v1-1bc846c01e8b409bba04d47b69dfd883-verification-280bbfc14ba14425bd8408124945c4b2",
+        "receipt": {
+          "path": "receipt.json",
+          "sha256": "8b0d8f5dd31058da9875ff803d983dbe3439cccce923572ba7eba4d7580004c0",
+          "byte_length": 1130
+        },
+        "stdout": {
+          "byte_length": 21615,
+          "path": "stdout.log",
+          "sha256": "138395cac92506dad7d8d0807d80d688cc17d0963487bcd61224b4641c68d5f6"
+        },
+        "stderr": {
+          "byte_length": 0,
+          "path": "stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "invocation": {
+          "byte_length": 21997,
+          "path": "invocation.json",
+          "sha256": "8fb95c716bd1b4e6486fd26347f8d94172c553acc8446867e43c1449874e3608"
+        },
+        "wall_s": 45.01887840003474,
+        "source_commit": "9ecca5ade9be3477372dc19889b60b4ae4e0001e"
+      },
+      "plan": {
+        "path": "sdk/discovery/creature_stride_repeat_b4_r2_s1_v1.json",
+        "sha256": "1fc4f24e29118086a01cb9b41cdc2bac44452d967256b9905d3717cb570573cf",
+        "byte_length": 12308
+      },
+      "gate": {
+        "path": "gate-receipt.json",
+        "sha256": "85ad6c854bc7e2d89d631b0683cf4f4079cc49f806ce2fb4d6f2d4ee02053f97",
+        "byte_length": 10510
+      },
+      "claim": {
+        "path": "consumed.json",
+        "sha256": "2509d5c63ef706523b8be80f213ea3d4c71f959ba49fd3a606841cb14294bb40",
+        "byte_length": 340
+      },
+      "runtime": "d304076a8f3219bea45508ff5728b959c5b8c1bf3c072e36252c601a2fa274bd",
+      "deep": true,
+      "tests": 471,
+      "cleanup": 36,
+      "commands": 14400,
+      "steps": 72000,
+      "probes": 200,
+      "full_controls": 14400,
+      "full_solves": 72000,
+      "checks": 215,
+      "files": 2696,
+      "bytes": 1614968214,
+      "owner_s": 660.375,
+      "worker_s": 271.3419767000014,
+      "verifier_s": 45.01887840003474
+    }
+  ],
+  "selection": {
+    "archive_relative_path": "sdk2-stride-repeat-decision-v1-a-verification-8dcc384be08a4f47994032ba6fb8dfd9",
+    "receipt": {
+      "path": "receipt.json",
+      "sha256": "dbeeb0d299cf2cee6083dee828057afd01a2b05b05e28b2609aee67f6b1ca0f0",
+      "byte_length": 5421
+    },
+    "stdout": {
+      "byte_length": 8124,
+      "path": "stdout.log",
+      "sha256": "54862d2bab22c211df68c7e99b98980b2394d9bdd3d27be3f811ba26427e9cfb"
+    },
+    "stderr": {
+      "byte_length": 0,
+      "path": "stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "invocation": {
+      "byte_length": 54855,
+      "path": "invocation.json",
+      "sha256": "9a18830019786d1f9239ac6c5215347249449344238142dfcd0d7d89975448c1"
+    },
+    "wall_s": 29.94304149999516,
+    "source_commit": "9ecca5ade9be3477372dc19889b60b4ae4e0001e"
+  },
+  "totals": {
+    "worlds": 144,
+    "commands": 207360,
+    "steps": 1036800,
+    "probes": 2880,
+    "full_controls": 207360,
+    "full_solves": 1036800,
+    "cleanup": 468,
+    "tests": 6123,
+    "files": 35181,
+    "bytes": 23289992869,
+    "owner_s": 13312.501000000047,
+    "worker_s": 5188.643053200096,
+    "verifier_s": 1402.6359327998944
+  },
+  "targets": 36,
+  "controls": 96,
+  "programs": [
+    {
+      "index": 187,
+      "cases": [
+        {
+          "cell": "repeat_2_0_0_v187_04",
+          "body": 2,
+          "start": 0,
+          "group": 0,
+          "screen": {
+            "margin": 0.21622392535209656,
+            "reasons": []
+          },
+          "full": {
+            "margin": 0.7144802957773209,
+            "reasons": []
+          },
+          "passed": true
+        },
+        {
+          "cell": "repeat_2_1_0_v187_05",
+          "body": 2,
+          "start": 1,
+          "group": 0,
+          "screen": {
+            "margin": 0.2091221660375595,
+            "reasons": []
+          },
+          "full": {
+            "margin": 0.7059550434350967,
+            "reasons": []
+          },
+          "passed": true
+        },
+        {
+          "cell": "repeat_4_0_0_v187_02",
+          "body": 4,
+          "start": 0,
+          "group": 0,
+          "screen": {
+            "margin": 0.220062717795372,
+            "reasons": []
+          },
+          "full": {
+            "margin": 0.7599175870418549,
+            "reasons": []
+          },
+          "passed": true
+        },
+        {
+          "cell": "repeat_4_1_0_v187_03",
+          "body": 4,
+          "start": 1,
+          "group": 0,
+          "screen": {
+            "margin": 0.21994952857494354,
+            "reasons": []
+          },
+          "full": {
+            "margin": 0.7613774687051773,
+            "reasons": []
+          },
+          "passed": true
+        },
+        {
+          "cell": "repeat_4_0_1_v187_16",
+          "body": 4,
+          "start": 0,
+          "group": 1,
+          "screen": {
+            "margin": 0.220062255859375,
+            "reasons": []
+          },
+          "full": {
+            "margin": 0.7597064226865768,
+            "reasons": []
+          },
+          "passed": true
+        },
+        {
+          "cell": "repeat_4_1_1_v187_17",
+          "body": 4,
+          "start": 1,
+          "group": 1,
+          "screen": {
+            "margin": 0.21995046734809875,
+            "reasons": []
+          },
+          "full": {
+            "margin": 0.7703312039375305,
+            "reasons": []
+          },
+          "passed": true
+        },
+        {
+          "cell": "repeat_2_1_1_v187_20",
+          "body": 2,
+          "start": 1,
+          "group": 1,
+          "screen": {
+            "margin": 0.20699246227741241,
+            "reasons": []
+          },
+          "full": {
+            "margin": 0.6924542635679245,
+            "reasons": []
+          },
+          "passed": true
+        },
+        {
+          "cell": "repeat_2_0_1_v187_21",
+          "body": 2,
+          "start": 0,
+          "group": 1,
+          "screen": {
+            "margin": 0.21767044067382812,
+            "reasons": []
+          },
+          "full": {
+            "margin": 0.7102992981672287,
+            "reasons": []
+          },
+          "passed": true
+        },
+        {
+          "cell": "repeat_2_1_2_v187_14",
+          "body": 2,
+          "start": 1,
+          "group": 2,
+          "screen": {
+            "margin": 0.20748291909694672,
+            "reasons": []
+          },
+          "full": {
+            "margin": 0.6941769272089005,
+            "reasons": []
+          },
+          "passed": true
+        },
+        {
+          "cell": "repeat_2_0_2_v187_15",
+          "body": 2,
+          "start": 0,
+          "group": 2,
+          "screen": {
+            "margin": 0.21719607710838318,
+            "reasons": []
+          },
+          "full": {
+            "margin": 0.6874716430902481,
+            "reasons": []
+          },
+          "passed": true
+        },
+        {
+          "cell": "repeat_4_0_2_v187_10",
+          "body": 4,
+          "start": 0,
+          "group": 2,
+          "screen": {
+            "margin": 0.22006279230117798,
+            "reasons": []
+          },
+          "full": {
+            "margin": 0.7604178637266159,
+            "reasons": []
+          },
+          "passed": true
+        },
+        {
+          "cell": "repeat_4_1_2_v187_11",
+          "body": 4,
+          "start": 1,
+          "group": 2,
+          "screen": {
+            "margin": 0.21995043754577637,
+            "reasons": []
+          },
+          "full": {
+            "margin": 0.7608053386211395,
+            "reasons": []
+          },
+          "passed": true
+        }
+      ],
+      "passes": 12
+    },
+    {
+      "index": 2,
+      "cases": [
+        {
+          "cell": "repeat_2_0_0_v002_16",
+          "body": 2,
+          "start": 0,
+          "group": 0,
+          "screen": {
+            "margin": 0.2060849666595459,
+            "reasons": []
+          },
+          "full": {
+            "margin": 0.7627909481525421,
+            "reasons": []
+          },
+          "passed": true
+        },
+        {
+          "cell": "repeat_2_1_0_v002_17",
+          "body": 2,
+          "start": 1,
+          "group": 0,
+          "screen": {
+            "margin": 0.19913939386606216,
+            "reasons": []
+          },
+          "full": {
+            "margin": 0.7267056852579117,
+            "reasons": []
+          },
+          "passed": true
+        },
+        {
+          "cell": "repeat_4_0_0_v002_14",
+          "body": 4,
+          "start": 0,
+          "group": 0,
+          "screen": {
+            "margin": 0.2160867229104042,
+            "reasons": []
+          },
+          "full": {
+            "margin": 0.8598092645406723,
+            "reasons": []
+          },
+          "passed": true
+        },
+        {
+          "cell": "repeat_4_1_0_v002_15",
+          "body": 4,
+          "start": 1,
+          "group": 0,
+          "screen": {
+            "margin": 0.21558663249015808,
+            "reasons": []
+          },
+          "full": {
+            "margin": 0.841030053794384,
+            "reasons": []
+          },
+          "passed": true
+        },
+        {
+          "cell": "repeat_4_0_1_v002_08",
+          "body": 4,
+          "start": 0,
+          "group": 1,
+          "screen": {
+            "margin": 0.20702588558197021,
+            "reasons": []
+          },
+          "full": {
+            "margin": 0.8420018032193184,
+            "reasons": []
+          },
+          "passed": true
+        },
+        {
+          "cell": "repeat_4_1_1_v002_09",
+          "body": 4,
+          "start": 1,
+          "group": 1,
+          "screen": {
+            "margin": 0.21558570861816406,
+            "reasons": []
+          },
+          "full": {
+            "margin": 0.841030441224575,
+            "reasons": []
+          },
+          "passed": true
+        },
+        {
+          "cell": "repeat_2_0_1_v002_10",
+          "body": 2,
+          "start": 0,
+          "group": 1,
+          "screen": {
+            "margin": 0.20305925607681274,
+            "reasons": []
+          },
+          "full": {
+            "margin": 0.7666582763195038,
+            "reasons": []
+          },
+          "passed": true
+        },
+        {
+          "cell": "repeat_2_1_1_v002_11",
+          "body": 2,
+          "start": 1,
+          "group": 1,
+          "screen": {
+            "margin": 0.19789263606071472,
+            "reasons": []
+          },
+          "full": {
+            "margin": null,
+            "reasons": [
+              "tilt",
+              "torso_contact"
+            ]
+          },
+          "passed": false
+        },
+        {
+          "cell": "repeat_2_0_2_v002_04",
+          "body": 2,
+          "start": 0,
+          "group": 2,
+          "screen": {
+            "margin": 0.20307016372680664,
+            "reasons": []
+          },
+          "full": {
+            "margin": 0.5849737226963043,
+            "reasons": []
+          },
+          "passed": true
+        },
+        {
+          "cell": "repeat_2_1_2_v002_05",
+          "body": 2,
+          "start": 1,
+          "group": 2,
+          "screen": {
+            "margin": 0.20174939930438995,
+            "reasons": []
+          },
+          "full": {
+            "margin": 0.7579259797930717,
+            "reasons": []
+          },
+          "passed": true
+        },
+        {
+          "cell": "repeat_4_0_2_v002_02",
+          "body": 4,
+          "start": 0,
+          "group": 2,
+          "screen": {
+            "margin": 0.20994705706834793,
+            "reasons": []
+          },
+          "full": {
+            "margin": 0.840238407254219,
+            "reasons": []
+          },
+          "passed": true
+        },
+        {
+          "cell": "repeat_4_1_2_v002_03",
+          "body": 4,
+          "start": 1,
+          "group": 2,
+          "screen": {
+            "margin": 0.21558575332164764,
+            "reasons": []
+          },
+          "full": {
+            "margin": 0.8410297110676765,
+            "reasons": []
+          },
+          "passed": true
+        }
+      ],
+      "passes": 11
+    },
+    {
+      "index": 109,
+      "cases": [
+        {
+          "cell": "repeat_2_1_0_v109_10",
+          "body": 2,
+          "start": 1,
+          "group": 0,
+          "screen": {
+            "margin": 0.19243241846561432,
+            "reasons": []
+          },
+          "full": {
+            "margin": 0.7438934892416,
+            "reasons": []
+          },
+          "passed": true
+        },
+        {
+          "cell": "repeat_2_0_0_v109_11",
+          "body": 2,
+          "start": 0,
+          "group": 0,
+          "screen": {
+            "margin": 0.1981605738401413,
+            "reasons": []
+          },
+          "full": {
+            "margin": 0.7710512578487396,
+            "reasons": []
+          },
+          "passed": true
+        },
+        {
+          "cell": "repeat_4_1_0_v109_08",
+          "body": 4,
+          "start": 1,
+          "group": 0,
+          "screen": {
+            "margin": 0.2005302608013153,
+            "reasons": []
+          },
+          "full": {
+            "margin": 0.7967550754547119,
+            "reasons": []
+          },
+          "passed": true
+        },
+        {
+          "cell": "repeat_4_0_0_v109_09",
+          "body": 4,
+          "start": 0,
+          "group": 0,
+          "screen": {
+            "margin": 0.2012082189321518,
+            "reasons": []
+          },
+          "full": {
+            "margin": 0.7022538483142853,
+            "reasons": []
+          },
+          "passed": true
+        },
+        {
+          "cell": "repeat_4_1_1_v109_02",
+          "body": 4,
+          "start": 1,
+          "group": 1,
+          "screen": {
+            "margin": 0.20052963495254517,
+            "reasons": []
+          },
+          "full": {
+            "margin": 0.7967548668384552,
+            "reasons": []
+          },
+          "passed": true
+        },
+        {
+          "cell": "repeat_4_0_1_v109_03",
+          "body": 4,
+          "start": 0,
+          "group": 1,
+          "screen": {
+            "margin": 0.10421411693096161,
+            "reasons": []
+          },
+          "full": {
+            "margin": 0.6956847012042999,
+            "reasons": []
+          },
+          "passed": true
+        },
+        {
+          "cell": "repeat_2_1_1_v109_04",
+          "body": 2,
+          "start": 1,
+          "group": 1,
+          "screen": {
+            "margin": 0.19273249804973602,
+            "reasons": []
+          },
+          "full": {
+            "margin": 0.7593399435281754,
+            "reasons": []
+          },
+          "passed": true
+        },
+        {
+          "cell": "repeat_2_0_1_v109_05",
+          "body": 2,
+          "start": 0,
+          "group": 1,
+          "screen": {
+            "margin": -0.10622936487197876,
+            "reasons": [
+              "no_gain"
+            ]
+          },
+          "full": {
+            "margin": null,
+            "reasons": [
+              "tilt",
+              "torso_contact",
+              "joint",
+              "no_progress"
+            ]
+          },
+          "passed": false
+        },
+        {
+          "cell": "repeat_2_0_2_v109_20",
+          "body": 2,
+          "start": 0,
+          "group": 2,
+          "screen": {
+            "margin": 0.19421012699604034,
+            "reasons": []
+          },
+          "full": {
+            "margin": 0.7656140327453613,
+            "reasons": []
+          },
+          "passed": true
+        },
+        {
+          "cell": "repeat_2_1_2_v109_21",
+          "body": 2,
+          "start": 1,
+          "group": 2,
+          "screen": {
+            "margin": 0.19273777306079865,
+            "reasons": []
+          },
+          "full": {
+            "margin": 0.751568004488945,
+            "reasons": []
+          },
+          "passed": true
+        },
+        {
+          "cell": "repeat_4_1_2_v109_16",
+          "body": 4,
+          "start": 1,
+          "group": 2,
+          "screen": {
+            "margin": 0.20052988827228546,
+            "reasons": []
+          },
+          "full": {
+            "margin": 0.7973120659589767,
+            "reasons": []
+          },
+          "passed": true
+        },
+        {
+          "cell": "repeat_4_0_2_v109_17",
+          "body": 4,
+          "start": 0,
+          "group": 2,
+          "screen": {
+            "margin": 0.10421249270439148,
+            "reasons": []
+          },
+          "full": {
+            "margin": 0.6956845670938492,
+            "reasons": []
+          },
+          "passed": true
+        }
+      ],
+      "passes": 11
+    }
+  ],
+  "rounds": 3,
+  "survivors": [
+    187
+  ],
+  "all_claims_accounted": true,
+  "accounting_agreement": true,
+  "confirmed_gain": true,
+  "transfer_established": false,
+  "challenge_execution_authority": false,
+  "physical_acceptance_authority": false,
+  "training_data_authority": false,
+  "equivalence_authority": false,
+  "model_trained": false,
+  "qualification_authority": false,
+  "release_authority": false,
+  "automatic_adoption": false,
+  "sweep_selection": {
+    "archive_relative_path": "sdk2-stride-selection-v2-a-verification-af765a01bf3f42fdadfe90ae441ba6fe",
+    "receipt": {
+      "path": "receipt.json",
+      "sha256": "a2aef11443f56aba04936a55a962d6258bee526e3f3e9ff7bf26571cbe83e142",
+      "byte_length": 5397
+    },
+    "stdout": {
+      "byte_length": 129675,
+      "path": "stdout.log",
+      "sha256": "fc699dccb1a725d8775a9a9c4e08863fd403d5d1f4eef89bb38c5a408e61446e"
+    },
+    "stderr": {
+      "byte_length": 0,
+      "path": "stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "invocation": {
+      "byte_length": 54933,
+      "path": "invocation.json",
+      "sha256": "89329ddc134ecab4fc32239fb82d04c38826264af436ba8ccb2a4bb0678f57bc"
+    },
+    "wall_s": 32.26821969996672,
+    "source_commit": "8aeb76caad4cb7aaf98029ccca40afe826a7bf49"
+  }
+}

@@ -1,0 +1,158 @@
+{
+  "schema_version": "locolemotion_creature_reversal_pitch_result_v1",
+  "ledger_scope": {
+    "authority_mode": "development_discovery",
+    "engine_scope": "mujoco_cpu",
+    "question_class": "finite decision",
+    "subsystem": "discovery"
+  },
+  "step": "swing",
+  "date": "2026-12-24",
+  "question": "Does reversing the far limbs at release add the required signed turn and margin while retaining load, standing, peak rotation and joint safety?",
+  "source_commit": "9ecca5ade9be3477372dc19889b60b4ae4e0001e",
+  "component": {
+    "path": "sdk/discovery/creature_comparison_component_v26.json",
+    "sha256": "e7ac98ed1445b37f362933812345dd6247bab8f715f471beea45651c13dbbaad"
+  },
+  "retained_in": "SporeSpore_Evidence",
+  "rule": "For each of the two reversal arms require the first loaded elements to be confined to its own distal pair, increased distal share and decreased torso share relative to neutral, a turn of at least five degrees toward that arm's rise, and at least five degrees more in that direction than every one of the seven other roles including the original preparation at that end at solve 120. Use strict positive differences for the load shares, treating changes of 1e-9 or less as ties. Treat elevations within 1e-8 degree of the five-degree criterion as boundary cases with no lead. Require both signs on at least two bodies. Withhold priority for any crossing or unresolved model correction in the full panel, loss of any single comparator stand, or a body where neutral beats this arm by five degrees of peak rotation on both signs. Count the latter as a loss even within 1e-8 degree of the boundary. Report both reversal arms, every signed outcome and terminal losses. No threshold is changed after observing outcomes. For a signed gain also require a changed delivery at identical initial coordinates. On the first solved sample compare applied native targets on the opposite four joints against the unchanged coupled start of the same sign. For a front trial require rear velocities to be no lower and at least one to be higher on each rear limb. For a rear trial require front velocities to be no higher and at least one to be lower on each front limb. Record all differences. Treat unchanged delivery as a miss on that signed case. A mismatched stream is a technical refusal.",
+  "stop": "Stop on a broken delivery, missing file, failed cleanup, source or binding change, invalid gate or inconsistent replay. Keep the entire technical refusal. Withhold dependent roles and preserve all observed misses. No replacement or acceptance on incomplete coverage.",
+  "all_attempts_retained": true,
+  "design": {
+    "path": "sdk/discovery/creature_reversal_pitch_design_v1.json",
+    "sha256": "fbada04ee3d998887359d1ff09ad5bf68488a843a3528b31d8f940bb3324512e"
+  },
+  "protocol": {
+    "path": "sdk/discovery/creature_reversal_pitch_v1.json",
+    "sha256": "49b6ff9ba1acdc22bd0de501b944cce8a0f46f0e35b3ff37976568a8f16165ca"
+  },
+  "status": "pilot_independent_reset_refusal_main_withheld",
+  "interpretation": "Both native readings agreed on 34 pilot summaries. The independent reader reached the generic point history predicate at line 171 and stopped. The 34 consumed pilot starts remain invalid for admission. All 64 main starts were withheld. This technical stop supplies no recovery estimate and does not count as a scientific miss.",
+  "next_gate": "Keep both consumed receipts and the unstarted main closed. Compare reversal reset dispatch on saved histories and require a new pilot with independent reconstruction before any new main.",
+  "planned_worlds": 98,
+  "pilot_worlds": 34,
+  "main_worlds": 0,
+  "invalid_worlds": 34,
+  "withheld_worlds": 64,
+  "world_build_count": 34,
+  "solver_steps": 76980,
+  "observed_decisions": 15396,
+  "verified_main_worlds": 0,
+  "verified_decisions": 0,
+  "verified_solver_steps": 0,
+  "pilot": {
+    "verified": true,
+    "source": "9ecca5ade9be3477372dc19889b60b4ae4e0001e",
+    "owner": "sdk2-drive-reversal-route-v1",
+    "digest": "52a034e854d792459010e2f79a3b94e56dc81b319384116e815033d323c92a50",
+    "reader": "sdk2-drive-reversal-route-v1-verification-bafa4889515b45f2aa07b91b676daa86",
+    "sha256": "c87812b87ff3ad1de7cdea01edbaecf8ec27eba491b23211c8ad8d24591b403b",
+    "provenance": {
+      "path": "receipt.json",
+      "sha256": "52a034e854d792459010e2f79a3b94e56dc81b319384116e815033d323c92a50",
+      "byte_length": 1258032
+    },
+    "review": {
+      "path": "receipt.json",
+      "sha256": "c87812b87ff3ad1de7cdea01edbaecf8ec27eba491b23211c8ad8d24591b403b",
+      "byte_length": 1085
+    },
+    "gate": {
+      "path": "gate-receipt.json",
+      "sha256": "81ccbdcee32814402d230c9c87b07d9f0ed7adb87d40cc110536d9c465e11e88",
+      "byte_length": 502020
+    },
+    "claim": {
+      "path": "consumed.json",
+      "sha256": "714d62560892b61bae809f352f91f35e0424a901673f22bc30c7681040064956",
+      "byte_length": 829
+    },
+    "native_result": {
+      "path": "reader/result.json",
+      "sha256": "d3cb518d46248ffd0cc065b7a9b735643b9802042102c5af8f7b7f990af8776e",
+      "byte_length": 141803
+    },
+    "failure": {
+      "byte_length": 1226,
+      "path": "stderr.log",
+      "sha256": "a936f7df61e9532e99a19f9fef7b2318e501078a622e3189d6b34847ab6edf5f"
+    },
+    "invocation": {
+      "byte_length": 1303,
+      "path": "invocation.json",
+      "sha256": "71b933819a8a12103eab835f493b85dcf449390ed05e0bc6d33c99d2de668e32"
+    },
+    "stdout": {
+      "byte_length": 0,
+      "path": "stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "commands": 15396,
+    "steps": 76980,
+    "planned": 98,
+    "invalid": 34,
+    "withheld": 64,
+    "main": "sdk2-drive-reversal-v1",
+    "pilot_cells": [
+      "rev_2_neutral_p_upright",
+      "rev_2_neutral_n_upper",
+      "rev_2_neutral_p_reversal_neutral",
+      "rev_2_neutral_n_reversal_neutral",
+      "rev_2_front_p_reversal_front",
+      "rev_2_front_n_reversal_front",
+      "rev_2_rear_p_reversal_rear",
+      "rev_2_rear_n_reversal_rear",
+      "rev_2_both_p_reversal_both",
+      "rev_2_both_n_reversal_both",
+      "rev_2_coupled_front_p_reversal_coupled_front",
+      "rev_2_coupled_front_n_reversal_coupled_front",
+      "rev_2_coupled_rear_p_reversal_coupled_rear",
+      "rev_2_coupled_rear_n_reversal_coupled_rear",
+      "rev_2_reverse_front_p_reversal_reverse_front",
+      "rev_2_reverse_front_n_reversal_reverse_front",
+      "rev_2_reverse_rear_p_reversal_reverse_rear",
+      "rev_2_reverse_rear_n_reversal_reverse_rear",
+      "rev_2_neutral_again_p_reversal_neutral",
+      "rev_2_neutral_again_n_reversal_neutral",
+      "rev_2_front_again_p_reversal_front",
+      "rev_2_front_again_n_reversal_front",
+      "rev_2_rear_again_p_reversal_rear",
+      "rev_2_rear_again_n_reversal_rear",
+      "rev_2_both_again_p_reversal_both",
+      "rev_2_both_again_n_reversal_both",
+      "rev_2_coupled_front_again_p_reversal_coupled_front",
+      "rev_2_coupled_front_again_n_reversal_coupled_front",
+      "rev_2_coupled_rear_again_p_reversal_coupled_rear",
+      "rev_2_coupled_rear_again_n_reversal_coupled_rear",
+      "rev_2_reverse_front_again_p_reversal_reverse_front",
+      "rev_2_reverse_front_again_n_reversal_reverse_front",
+      "rev_2_reverse_rear_again_p_reversal_reverse_rear",
+      "rev_2_reverse_rear_again_n_reversal_reverse_rear"
+    ],
+    "controls": 941,
+    "cleanup": 54,
+    "exit_code": 1,
+    "owner_s": 699.0,
+    "verifier_s": 3.4569361999747343,
+    "files": 3130,
+    "bytes": 1100265714,
+    "all_claims_accounted": true,
+    "serial_agreement": true,
+    "reader_agreement": false,
+    "technical_stop": true,
+    "eligible_for_main": false,
+    "confirmed_gain": false,
+    "main_started": false
+  },
+  "confirmed_gain": false,
+  "scientific_miss": false,
+  "all_claims_accounted": true,
+  "challenge_execution_authority": false,
+  "physical_acceptance_authority": false,
+  "training_data_authority": false,
+  "equivalence_authority": false,
+  "model_trained": false,
+  "qualification_authority": false,
+  "release_authority": false,
+  "automatic_adoption": false
+}

@@ -124,7 +124,7 @@ class Reversal(unittest.TestCase):
 
     def test_ownership(self):
         for route, n in ((True, 34), (False, 64)):
-            name = "sdk2-drive-reversal-" + ("route-" if route else "") + "v1"
+            name = "sdk2-drive-reversal-" + ("route-" if route else "") + "v2"
             self.assertIs(permit.select(name), study)
             claim = dict(attempt_id=name, route=route, world_limit=n)
             slots = [history.assigned(i, n, claim) for i in range(4)]
@@ -288,3 +288,86 @@ class Reversal(unittest.TestCase):
         for fn in (signals.decide, read.verdict):
             with self.assertRaises(ValueError):
                 fn(self.rows, self.samples, self.cases, reversal=True)
+
+
+class ReversalHistory(unittest.TestCase):
+    """Exercise the history entry point that the original pilot missed."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.starts = study.schedule(True)[2:] + study.schedule(False)
+
+    def reset(self, spec, pose):
+        # Only stop at the first stream read. A missing reset dispatch must fail here.
+        import check_creature_point_history as history_reader
+        from pathlib import Path
+
+        names = [f"part_{k}_geom" for k in range(10)]
+        feet = [dict(body_id=f"part_{k}") for k in (3, 5, 7, 9)]
+        skeleton = dict(contact_sites=feet, joints=[dict(upper_limit_rad=1.5) for _ in range(8)])
+        creature = dict(compiled=dict(morphology=dict(morphology_spec=skeleton)), spec=dict(geom_names=names))
+        details = dict(initial=history_reader.body_hash(pose), model="m", sha256="s", control_sha256="c")
+        with patch.object(history_reader, "load", side_effect=[creature, dict(initial=pose)]), \
+                patch.object(history_reader, "digest", side_effect=["m", "s", "c"]), \
+                patch.object(Path, "open", side_effect=EOFError):
+            history_reader.scan(Path("fixture"), details, spec)
+
+    def pose(self, spec):
+        with patch.object(study.original.righting, "ground_clearance", return_value=-.06):
+            return initial({}, spec)
+
+    def test_dispatch_every_preparation(self):
+        self.assertEqual(len(self.starts), 96)
+        for spec in self.starts:
+            pose = self.pose(spec)
+            with patch.object(other, "potential_energy") as check, self.assertRaises(EOFError):
+                self.reset(spec, pose)
+            check.assert_called_once()
+            self.assertEqual(check.call_args.args[1:], (spec["sign"], pose, pose[7:]))
+
+    def test_refuse_wrong_angle_before_reading_history(self):
+        def validate(body, sign, q, prescribed):
+            if q[7:] != prescribed:
+                raise ValueError("Incorrect opening")
+
+        for spec in self.starts:
+            for joint in range(8):
+                pose = self.pose(spec)
+                pose[joint+7] += .0001
+                with patch.object(other, "potential_energy", side_effect=validate), \
+                        self.assertRaisesRegex(ValueError, "Incorrect opening"):
+                    self.reset(spec, pose)
+
+    def test_refuse_bad_label_even_at_zero_angles(self):
+        spec = self.starts[0]
+        pose = self.pose(spec)
+        self.assertEqual(pose[7:], [0.]*8)
+        for patch_fields in (dict(timing="both"), dict(start="reversal_other"), dict(sign=True),
+                             dict(decisions=18), dict(declaration=dict(cell_id="not_a_reversal"))):
+            with self.assertRaises(ValueError):
+                self.reset(dict(spec, **patch_fields), pose)
+
+    def test_guards_keep_their_own_predicates(self):
+        for spec in study.schedule(True)[:2]:
+            import math
+            angle = 0. if spec["start"] == "upright" else spec["sign"]*(math.pi-.05)
+            joint = 0. if spec["start"] == "upright" else 1.5*.98
+            q = [0., 0., .35, math.cos(angle/2), math.sin(angle/2), 0., 0., joint] + [0.]*7
+            with patch.object(other, "initial", side_effect=AssertionError), self.assertRaises(EOFError):
+                self.reset(spec, q)
+            q[9] = .001
+            with self.assertRaises(ValueError):
+                self.reset(spec, q)
+
+    def test_reject_predecessor_ids(self):
+        for role in ("sdk2-drive-reversal-route-v1", "sdk2-drive-reversal-v1"):
+            with self.assertRaises(ValueError):
+                permit.select(role)
+            self.assertNotIn(role, history.SPLIT_ROLES)
+
+    def test_refuse_mixed_declarations(self):
+        plan = json.loads(study.PLAN.read_bytes())
+        for fault in (dict(id="sdk2-drive-reversal-v1"), dict(route="sdk2-drive-reversal-route-v1"),
+                      dict(schema_version="locolemotion_reversal_pitch_v1")):
+            with self.assertRaises(ValueError):
+                permit.validate_design(dict(plan, **fault))

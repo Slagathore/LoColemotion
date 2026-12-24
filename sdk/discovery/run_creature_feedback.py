@@ -89,7 +89,8 @@ def command(folder, tools, image, site, packet, prefix, record, study=stock):
         )
     signed = packet.get("feedback_schema") == "locolemotion_signed_feedback_session_v1"
     if signed:
-        require(study is not stock and study.ATTEMPT == "locolemotion_signed_feedback_attempt_v2",
+        require(study is not stock and (study.ATTEMPT == "locolemotion_signed_feedback_attempt_v2"
+                or (study.ATTEMPT == "locolemotion_rapier_warning_attempt_v1" and host == "rapier_parry")),
                 "Wrong owner for signed transfer")
     if host == "mujoco":
         if signed:
@@ -174,7 +175,8 @@ def check_shutdown(raw, packet):
 
 
 def signed_role(record):
-    return record.get("schema_version") == "locolemotion_signed_feedback_attempt_v2"
+    return record.get("schema_version") in ("locolemotion_signed_feedback_attempt_v2",
+                                           "locolemotion_rapier_warning_attempt_v1")
 
 
 def child(run, folder, tools, image, site, packet, record, core, plan, study=stock):
@@ -252,7 +254,8 @@ def execute(folder, plan, record, bindings, study=stock):
     if study is not stock:
         study.identify(run, folder, tools, site, record, plan)
     python_controls(folder, record, run, study.GATES)
-    signed = plan.get("schema_version") == "locolemotion_signed_feedback_design_v2"
+    signed = plan.get("schema_version") in ("locolemotion_signed_feedback_design_v2",
+                                              "locolemotion_rapier_warning_design_v1")
     builder = study.rapier_image if signed else rust_image
     image = builder(folder, tools, record, run)
     for p in packets:
@@ -323,7 +326,8 @@ def execute(folder, plan, record, bindings, study=stock):
 
 def run_once(physical, route, review, study=stock):
     plan = load(study.PLAN)
-    signed = plan.get("schema_version") == "locolemotion_signed_feedback_design_v2"
+    signed = plan.get("schema_version") in ("locolemotion_signed_feedback_design_v2",
+                                              "locolemotion_rapier_warning_design_v1")
     initial = study.inputs(plan, physical)
     commit, tools, bindings = initial
     require((route and review is None) or (not route and physical and review)

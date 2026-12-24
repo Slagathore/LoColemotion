@@ -1,0 +1,112 @@
+{
+  "schema_version": "locolemotion_rapier_warning_design_v1",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "rapier",
+    "authority_mode": "development_discovery",
+    "question_class": "finite decision"
+  },
+  "step": "swing",
+  "phase": "fresh_diagnostic_confirmation",
+  "question": "On fresh signed Rapier starts does taking either one-command warning catch strictly more first joint violations than either input alone, without increasing either false-alert count?",
+  "why": "The two individual warnings missed different pairs in an earlier panel. Their union covered seven events when inspected after the fact. A temporal predictor would need a new lookback and new tuning. Keep the unmodified one-step union because the input channels distinguish a requested action from motion already in progress. Require fresh evidence before trying any change to motion.",
+  "comparison": "For every fresh measurement evaluate the same two channels and their union on the same command, joint and side. No warning enters the control loop. Preserve the previous eight arm labels, both signed starts, controller image and exactly the same power condition. Use a new owner and controller state for every start. Never reuse an archived baseline, run a held-out case or replace a missed event.",
+  "split": "Rapier Parry with the original binary32 actuator limits and original CPU controller. Pilot on body 2 with all eight arms and both starts for 145 decisions. Main on exposed bodies 2 and 4 for 1440 decisions with the same eight arms and both starts. Replay the admission pilot only as a delivery, capture, scope and cleanup check. The pilot provides no event estimate. Keep fixed program repeats dependent. Count distinct commanded histories separately. This same-input rerun checks repeatability and cannot establish prediction beyond these cases.",
+  "unit": "A signed start has at most one first event. Report all simultaneous offending joints and sides. Count exact paired warnings at each at-risk interval, with starts clustered by body and repeated controls identified. No independence or generalization claim.",
+  "controls": "Keep the original 120 Hz command clock and the original morphology joint bounds. Use the last verified incoming position and rate, the current requested velocity and the observed next position. Do not fit or round a threshold. Archive the actual delivered binary32 words and report any changed warning as a separate diagnostic. Opposite-side and wrong-joint alerts always count as false for that interval. Check every unmodified gate and the full Rapier envelope first. Require synthetic fixtures for strict equality, signed limits, crossed joints, future-state leakage, ties, false starts, submission and response order, motor rounding, missing terminals, duplicate controls and post-event censoring.",
+  "evaluator": "While a start remains at risk and the observed joint is in bounds, flag an outward motion strictly greater than 120 times the gap to that side. Compare incoming measured rate and canonical requested rate without rounding. Flag the union if either fires on that joint and side. A true first event requires the next sample to be outside the declared interval. Match the exact joint, side and command. Retain the whole set of first offenders and all raw streams. Censor later commands from the immediate rate and report them separately. Retain warnings one, two and three ticks early as false for the immediate test. Compare a chronological reader with a separately coded reconstruction from signed frames and the original audit.",
+  "rule": "Require at least one first event and strictly more fully covered first events than each input on the same starts. Require weakly greater exact-event coverage, no more unmatched at-risk warnings, and no more never-crossing starts with false alarms than either input. Report every denominator, tie, miss, discrepancy and per-arm contribution. Zero events cannot establish an advantage. A shortfall is a measured miss. A specific coverage gain supports a future prospective intervention comparison only. No threshold adjustment, intervention or release.",
+  "stop": "A failed safety check, reader mismatch, controller or runtime drift, missing delivery, overlap, failed cleanup or incomplete claim stops this linked comparison. Retain every disposition. Withhold behavioral conclusions from invalid runs. Never stop on a behavioral label. Require independent pilot acceptance on the identical published revision before main.",
+  "budgets": "Serialize the 16 fresh pilot starts and 32 main starts with the original 145 and 1440 decision clocks. Keep all native logs and process receipts. Count 2320 plus 46080 decisions. Require the inherited worker, replay and storage rules, record all stage and verification times and report timing separately from warning coverage.",
+  "hosts": [
+    "rapier_parry"
+  ],
+  "seed": 1062259,
+  "starts": [
+    -0.0045,
+    0.0045
+  ],
+  "condition": 1,
+  "arms": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "pilot_bodies": [
+    2
+  ],
+  "bodies": [
+    2,
+    4
+  ],
+  "route_worlds": 16,
+  "main_worlds": 32,
+  "route_steps": 145,
+  "steps": 1440,
+  "frequency": 120,
+  "physical_acceptance_authority": false,
+  "automatic_adoption": false,
+  "release_authority": false,
+  "training_data_authority": false,
+  "qualification_authority": false,
+  "challenge_execution_authority": false,
+  "model_trained": false,
+  "equivalence_authority": false,
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "measurement": "Use each morphology joint's declared lower and upper position bounds, exactly as in the original boundary_angle audit. Retain delivered binary32 motor words separately. Match the strict outward test at 120 Hz to boundary observations only. Do not claim substep coverage. For each full start retain all crossed boundaries, joint and side at first breach, all immediate and censored alarms, every change from canonical request to binary32 delivery and ordered command history digests. Reconcile all breached boundaries with the original audit. An observed crossing remains a failed physical eligibility check. Any other missing channel, delivery discrepancy or chronology error invalidates this comparison.",
+  "denominators": "Count first breaches by start, and all simultaneous offenders by joint and side. A start with more than one simultaneous offender counts as fully covered only when all first offenders were flagged on the matching command. Record false alarms per command, joint and direction, plus starts with at least one false alarm among starts without any crossing. The immediate window includes the command producing the first breach. Censor later alerts. Keep a list of equivalent commanded histories based on SHA-256 of all eight ordered requested double words on every command, separate from the measured event counts. Never pool histories as independent. Record arms separately without selecting among them.",
+  "alternatives": [
+    "Temporal prediction using a longer lookback would need new hypotheses about timing and additional calibration.",
+    "Combine the incoming velocity and requested motion at the same moment without fitting a threshold. Test this alternative first because their misses were disjoint and it leaves commands unchanged."
+  ],
+  "protect": "The physical pilot checks original delivery, chronology, outputs and clean shutdown. A full role keeps the original eligibility label for every cell. Preserve eligibility failures even when the separate diagnostic rule succeeds.",
+  "measured_hosts": [
+    "rapier_parry"
+  ],
+  "costs": {
+    "starts": 48,
+    "transactions": 48400,
+    "native_steps": 48400,
+    "gate_modules": 47,
+    "gate_cases": 755,
+    "route_validate": 1040,
+    "main_validate": 2080,
+    "probe_engines": 2
+  },
+  "resources": "Serialize every probe, host and reader under the existing operation discipline. Keep both inherited Godot identity probes as zero-world dependencies. Require 65 Rapier validation controls per packet and all inherited Python checks plus 26 warning checks before any live start. Keep at least 48 GiB free. The per-child time cap is 900 seconds and the independent reader cap is 14400 seconds for each role. Retain all validation stages, signed control journals, native frames and cleanup evidence on the evidence volume. Do not restart a failed identity.",
+  "risks": [
+    "Signed front power and both initial speeds, opening schedule, stock, copy, provider absence and each previously selected program in physical pilot",
+    "Validate-only packets on the complete ordered panel, authoritative replay, motor words, exact joint clocks, censoring and cleanup"
+  ],
+  "excluded": [
+    "Other engines, normalized effort across all substeps, statistical generalization, unseen bodies, closed-loop prevention, qualification and release"
+  ],
+  "scope": "Exposed signed development cells only. A fresh solution of a previously observed case can confirm only that the contrast repeats in this panel. No powered intervention, no held-out or unseen population.",
+  "source_parent_commit": "9ecca5ade9be3477372dc19889b60b4ae4e0001e",
+  "signed_transfer": {
+    "path": "sdk/discovery/creature_signed_feedback_v2.json",
+    "sha256": "ba09f178a988c8e0802355045693dfc12b06e70b4e9a4a40c3599ac903ce421d",
+    "byte_length": 476383
+  },
+  "delivery_review": {
+    "path": "sdk/discovery/creature_rapier_warning_delivery_result_v2.json",
+    "sha256": "592e78c81a8e6abbf11194093e4d5f42c33fc3361a3e4cdacb0c5bec8735b95e",
+    "byte_length": 20439
+  },
+  "rehearsal": {
+    "path": "sdk/discovery/creature_rapier_warning_rehearsal_result_v2.json",
+    "sha256": "0bb3d185d9e10d69a448f24943e8d13c395f542d33509de8d76c274698e1c667",
+    "byte_length": 36320
+  },
+  "component": {
+    "path": "sdk/discovery/creature_comparison_component_v26.json",
+    "sha256": "e7ac98ed1445b37f362933812345dd6247bab8f715f471beea45651c13dbbaad",
+    "byte_length": 568453
+  }
+}

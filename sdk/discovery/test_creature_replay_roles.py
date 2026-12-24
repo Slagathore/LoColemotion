@@ -40,8 +40,8 @@ ROLES = (
     ("sdk2-drive-braced-v1", False, 32),
     ("sdk2-drive-leverage-route-v1", True, 26),
     ("sdk2-drive-leverage-v1", False, 48),
-    ("sdk2-drive-reversal-route-v1", True, 34),
-    ("sdk2-drive-reversal-v1", False, 64),
+    ("sdk2-drive-reversal-route-v2", True, 34),
+    ("sdk2-drive-reversal-v2", False, 64),
 )
 
 
