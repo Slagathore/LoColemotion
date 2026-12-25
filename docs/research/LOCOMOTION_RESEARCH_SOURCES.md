@@ -4327,6 +4327,36 @@ carries all four openings forward. Retain the earlier motor projection
 sources, licensing limits and distinction between Jolt images.
 These comparisons add no outside data, training authority or release claim.
 
+### 2026-12-25. Long contact and the direction of the first tilt
+
+[Comparison 40](../../sdk/discovery/creature_comparison_component_v40.json)
+separates the recorded [contact duration](../../sdk/discovery/creature_reach_return_result_v1.json)
+from balance. On eight reaches the rear right contact lasted
+43 to 61 commands longer. Tilt arrived one command earlier on
+four starts, at the same command on two and two commands later
+on two. All missed the walking rule. Preserve the four later
+rear right knee violations.
+
+Two independent reconstructions of each diagnostic used the
+same 39,798 boundaries on the 32 scored starts. Each stops at
+the first veto or the last observed boundary. The moving point
+adds horizontal center of mass velocity times the square root
+of height divided by gravity to the horizontal mass center.
+This constant height approximation ignores angular momentum,
+changes of height and later changes of support.
+
+The [lateral interval](../../sdk/discovery/creature_lateral_bound_result_v1.json)
+contained that point at acquisition. The vertical component
+of the local forward axis was larger in magnitude than the
+right axis component at all 24 first tilt vetoes. The
+[ground contact triangle](../../sdk/discovery/creature_support_hull_result_v1.json)
+missed the point by 37 to 80 mm at acquisition. Allowing
+instantaneous legal joint placement at that torso pose
+closed the geometric gap only on body 4. The relaxation can
+combine incompatible leg positions and ignores speed limits.
+Neither this calculation nor reported contact gives the force
+on a foot. No common early alarm met the declared rule.
+
 ### 2026-12-25. Matching a new command to a measured motor response
 
 [Comparison 39](../../sdk/discovery/creature_comparison_component_v39.json)

@@ -15,31 +15,29 @@ earlier decisions stay in the [dated history](SDK_PRODUCT_AND_ADAPTATION_ROADMAP
 <a id="current-execution-order---2026-12-20"></a>
 <a id="current-execution-order---2026-12-19"></a>
 
-**Resume from [comparison 39](../sdk/discovery/creature_comparison_component_v39.json).**
+**Resume from [comparison 40](../sdk/discovery/creature_comparison_component_v40.json).**
 [Verify source, ownership, identities and receipts](#resume-and-close-a-decision).
-The [reach comparison](../sdk/discovery/creature_reach_return_design_v1.json)
-passed both synthetic gates. Both readers rejected every stale
-motor response in the archived walk rehearsals. Neither check
-measures a new footfall.
+Both [Rapier roles](../sdk/discovery/creature_reach_return_result_v1.json)
+are consumed. The reach kept the rear right foot down for
+48 to 65 commands. All eight reaches tipped and missed the
+full distance comparison. Preserve all four later joint vetoes.
 
-1. **Test the twelve-command reach on Rapier.** From the clean
-   published [freeze](../sdk/discovery/creature_reach_return_v1.json),
-   use `sdk/discovery/run_creature_reach_return.py --run --route`.
-   Require eight complete ungraded starts, both rear right
-   readbacks and the original pilot vetoes. Require serial and
-   partitioned agreement on the exact receipt. Only then pass
-   its independent verification directory name to the same
-   owner with `--run --verified-route` for 32 fresh starts.
-   Keep the freeze through the second independent read.
-   Report continuous contact, first veto and travel separately.
-   Retain any vetoed pilot and withhold the entire main panel.
-2. **Change the motion through the second load.** The
-   [knee end took load](../sdk/discovery/creature_distal_transfer_result_v1.json)
-   just before the inward rate reversed. Changing the knee angle
-   alone cannot move that point. Compare a coordinated body
-   motion against the unchanged brake. Keep the first contact,
-   later joint safety and sustained turn separate. Preserve
-   the [four open push cases](../sdk/discovery/creature_rocking_hinges_result_v1.json).
+1. **Move through the second load.** On the
+   [prepared drops](../sdk/discovery/creature_distal_transfer_result_v1.json)
+   the knee end took weight shortly before the turn reversed.
+   Sweep coordinated leg movements against unchanged braking
+   on exposed development bodies in Warp. Declare the cases,
+   ranking, gates and fresh repeats before measuring motion.
+   Keep first contact, later joint limits and sustained turn
+   separate. Preserve the [four open push cases](../sdk/discovery/creature_rocking_hinges_result_v1.json).
+2. **Change the approach before touchdown.** Neither the
+   [sideways test](../sdk/discovery/creature_lateral_bound_result_v1.json)
+   nor the [rear edge test](../sdk/discovery/creature_support_hull_result_v1.json)
+   warned early on every case. On body 2 even an immediate
+   change of foot placement at the observed torso pose left
+   a gap. Measure which earlier changes to the path and rear
+   left placement remain possible. Preserve the original
+   matched cases, full distance rule and delivery vetoes.
 3. **Keep transfer separate.** The [distance gains](../sdk/discovery/creature_stride_duration_result_v2.json)
    on weakened bodies 0, 12 and 23 remain specific to Warp.
    Preserve the two Jolt builds and their separate measurements.

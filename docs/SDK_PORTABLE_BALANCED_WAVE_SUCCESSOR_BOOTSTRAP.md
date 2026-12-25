@@ -310,6 +310,36 @@ body 4 sign 1 returns later crossed the joint 7 angle boundary.
 Neither the delay nor the early distance gain establishes safe
 walking for twelve seconds.
 
+[Component 40](../sdk/discovery/creature_comparison_component_v40.json)
+closes [eight ungraded and 32 scored starts](../sdk/discovery/creature_reach_return_result_v1.json)
+on the same Rapier publication. The serial pilot check and four
+partitions agreed. The first changed rear right motor commands
+and readbacks occur at the third footfall. The first changed
+native state follows one command later.
+
+| Body and side index | Return contact | Reach contact | Three feet with reach | Return tilt | Reach tilt |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 2, 0 | 6 | 49 | 25 | 1174 | 1173 |
+| 2, 1 | 5 | 48 | 24 | 1175 | 1174 |
+| 4, 0 | 5 | 62 | 24 | 1186 | 1186 |
+| 4, 1 | 4 | 65 | 25 | 1189 | 1191 |
+
+Both starts in each row agree. Contact columns count continuous
+intervals from acquisition. Tilt columns give the first veto at
+120 Hz. Both copies on body 4 with reach at side index 0 and
+with return at side index 1 later crossed the rear right knee
+limit at command 1307. The global delivery check failed. All
+eight reach starts led both fresh opening controls at command
+520. They trailed by 0.256 to 0.480 m at 1440 on raw distance.
+
+The [lateral estimate](../sdk/discovery/creature_lateral_bound_result_v1.json)
+kept the projected point inside the side limits at acquisition.
+The [two dimensional estimate](../sdk/discovery/creature_support_hull_result_v1.json)
+placed it outside the triangle of reported contacts on all
+eight reaches. Moving the legs instantly at the same torso pose
+still left a gap on body 2. Neither estimate measures pressure.
+The next walking comparison needs to change the approach.
+
 [Component 39](../sdk/discovery/creature_comparison_component_v39.json)
 binds the [new reference](../sdk/discovery/creature_reach_return_v1.json)
 on Rapier. After the measured warning both return arms restore
