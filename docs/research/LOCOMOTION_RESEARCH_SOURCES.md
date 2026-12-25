@@ -4327,6 +4327,40 @@ carries all four openings forward. Retain the earlier motor projection
 sources, licensing limits and distinction between Jolt images.
 These comparisons add no outside data, training authority or release claim.
 
+### 2026-12-25. Repeated loss, changed support and a cycle warning
+
+[Component 44](../../sdk/discovery/creature_comparison_component_v44.json)
+closes [four repeats per pose and arm](../../sdk/discovery/creature_tuck_repeat_result_v1.json).
+All 48 active starts cleared the joint checks and lost less
+vertical alignment than every corresponding fresh brake. The
+worst margins for 141, 135 and 222 were 0.01289, 0.01843 and
+0.04323. The largest spread of minima for a fixed program and
+pose was below 0.00000054. All 64 minima occurred at the final
+solve. No observed gain persisted through the late interval.
+
+The [end support calculation](../../sdk/discovery/creature_end_support_result_v1.json)
+examined all 15,424 reset and solved states. A signed pitch
+increase of 60 degrees on the recorded paths extended the common
+run of favorable normal leverage from 43 to 233 samples. Forty
+of 48 active histories remained favorable throughout. Eight
+rear right histories at 1.45 rad lost the sign. The new angle
+would put the torso lowest on body 19. A separate calculation
+holding pitch fixed gave 194 common samples at every tested
+angle. Neither case measures a new trajectory or allows a root
+constraint in a trial.
+
+On [39,798 Rapier observations](../../sdk/discovery/creature_cycle_loss_result_v1.json),
+a forward speed drop above 0.20 m/s for three consecutive
+commands relative to 260 commands earlier alerted on all eight
+fast starts at 1096 or 1098. All eight stable openings alerted
+at 643. Measuring [one cycle for each gait](../../sdk/discovery/creature_own_period_result_v1.json)
+changed only the opening lag to 360. No opening alerted. The
+fast gait retained 49 to 55 commands of warning before the rear
+left contact. Nose rise alone or with speed loss gave seven to
+nine. The sixteen shared prefixes confirm timing only. Keep
+the four body and side cases distinct from their repetitions
+and test the warning and any response prospectively.
+
 ### 2026-12-25. Repeated motion and batch position
 
 [Comparison 43](../../sdk/discovery/creature_comparison_component_v43.json)

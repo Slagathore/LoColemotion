@@ -1,0 +1,7431 @@
+{
+  "schema_version": "locolemotion_creature_tuck_repeat_result_v1",
+  "date": "2026-12-25",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "mujoco_warp",
+    "authority_mode": "development_discovery",
+    "question_class": "development"
+  },
+  "source_commit": "edd59cf3357929d9395f080f3d3ba12f83284f0d",
+  "retained_in": "SporeSpore_Evidence",
+  "step": "refine",
+  "question": "Do the three highest ranked admissible strokes keep their joint safety and smaller loss of vertical alignment on fresh starts? Does any meet the original positive gain rule on all repeats?",
+  "design": {
+    "path": "sdk/discovery/creature_tuck_repeat_design_v1.json",
+    "sha256": "1ff9ae01734f2a1ebe0567caf9e21df45de4034870ecb104ca3f55e39147f5fa",
+    "byte_length": 7439
+  },
+  "prospective_component": {
+    "path": "sdk/discovery/creature_comparison_component_v43.json",
+    "sha256": "718d6c1b36a420a92e1b50513e09841f5eb4a4e6947c54a8c01608d68da5ef0c",
+    "byte_length": 530776
+  },
+  "prospective_tree": "5f4211a8cd833a87d20f1469382e658f777f65e9",
+  "runtime": {
+    "core_sha256": "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99",
+    "baseline_core_sha256": "5fafe9a27578e4fbd642d7dd83599ff221853b095ab628e54a9c4f1e09d5f977",
+    "files": 1359
+  },
+  "independent_unit": "Four exposed poses. Measure each program and the brake four times on each pose. Repeated starts test variation and retain the same four case denominator.",
+  "cases": [
+    [
+      19,
+      0,
+      0
+    ],
+    [
+      19,
+      1,
+      0
+    ],
+    [
+      1,
+      0,
+      3
+    ],
+    [
+      1,
+      1,
+      3
+    ]
+  ],
+  "seed": 1062543,
+  "assignment": "In the ungraded route use one batch per pose in the order brake, 141, 135, 222. For the main comparison take the four poses in the same order. For each pose rotate the four entries to the left by zero, one, two and three places on four successive batches. Each arm occupies each position exactly once per pose. The slot within a pose is four times the repetition plus the position. Count the pose as the unit. Repeated starts at one pose are never four independent cases.",
+  "schedule": "Regenerate the original signed profiles by code and selected limb. Preserve the reset, nominal ranges, position gain, guard, speed limit, slew cap, neutral override, solver clock and complete reaction capture. Every start is a fresh physical world. Reuse no measured state, load or motor command.",
+  "score": "Use the original raw up component and the same minimum change over solves 120 through 240 inclusive. On each pose set the reference to the largest raw minimum across its four new brakes including all vetoes. Compare each active minimum to that reference. Record the minimum gain, minimum margin, final gain, safety, all joint crossings and the four raw gains and margins per pose. Compare strictly to 0.00001 for both positive gain and margin. No tolerance on joint intervals.",
+  "selection": "Use exactly the first three programs admissible on every pose in the complete prior ranking, in that order. The prior result and the selected joint trajectories stay fixed. Use all four exposed starts and the same unchanged brake. No new selection on these outcomes.",
+  "sequence": [
+    "route",
+    "main"
+  ],
+  "budget": {
+    "route_worlds": 16,
+    "main_worlds": 64,
+    "route_commands": 768,
+    "main_commands": 3072,
+    "route_solves": 3840,
+    "main_solves": 15360,
+    "frequency_hz": 120,
+    "solver_hz": 600,
+    "per_world_commands": 48,
+    "per_worker_seconds": 3600,
+    "per_reader_seconds": 3600,
+    "minimum_free_gib": 64,
+    "offline_per_stage_seconds": 7200
+  },
+  "safety": "Use the ground reaction on the creature, positive vertical force summed per geometry. The first loaded solve must bear solely on the selected upper link, within 0.00005 m in the horizontal plane of its hip anchor and with signed normal moment arm above 1e-8 m. Preserve the prepared impact criterion. Record first selected distal load separately. At all 240 solves require exact control delivery at native precision. Count every strict excursion beyond the nominal joint interval and every safe no-actuation. Any such event or missing target contact is a veto. Require an applied change on each active start. No tolerance on the angle limit. An invalid stream blocks ranking.",
+  "stopping": "Keep all original errors, partial records, safety and motion misses. A technical refusal, repeated role, invalid stream, failed pilot, budget overrun or reader disagreement blocks further physical work or grading of an incomplete comparison. No replacement starts. Keep safety misses in the full diagnostic record. Preserve the publication through the last reader.",
+  "decision_rule": "For each fixed code require sixteen admissible active starts. The repeated relative result additionally requires all sixteen margins above epsilon. The sustained result requires the repeated relative result and all sixteen raw gains above epsilon. A brake veto never awards a pass. Separately reproduce the joint pattern only if no active start crosses a limit, all eight brakes at 1.45 rad first cross on the selected hip alone, and all eight exact-side brakes stay joint clean. Do not require a particular crossing clock. Retain every veto, range of raw minima within each pose and code, and early and late scores. There is no reordering or replacement.",
+  "owners": {
+    "route": {
+      "archive_relative_path": "sdk2-creature-tuck-repeat-route-v1-28c5005d98c04fdf86651f948133264c",
+      "receipt_sha256": "bf11c94cff99e9123698743ba5a211c95eebcfa445a12a007c1751a07b5633f8",
+      "source_commit": "edd59cf3357929d9395f080f3d3ba12f83284f0d",
+      "role": "route",
+      "synthetic": false,
+      "gate": {
+        "path": "gate-receipt.json",
+        "bytes": 15552,
+        "sha256": "507981e9cc983c8584c6a13866509f0479bc741a791f4aac9ee759efd880d6e1"
+      },
+      "declaration": {
+        "path": "declaration.json",
+        "bytes": 775687,
+        "sha256": "6c898ce180b42f1bf40fdabc69cbfe16a3484050c4a7cd9c0a109e57e32e644f"
+      },
+      "suites": 30,
+      "tests": 586,
+      "controls": {
+        "measurement": 7,
+        "quadruped": 10,
+        "portable": 11,
+        "host-batch": 7,
+        "graph-execution": 7,
+        "motor-task": 7,
+        "motor-route": 5,
+        "stage-lifecycle": 17,
+        "containment": 1,
+        "provider": 2,
+        "creature-controller": 14,
+        "creature-native": 22,
+        "creature-readback": 12,
+        "creature-righting": 12,
+        "creature-contact-reactions": 8,
+        "comparison": 11,
+        "stand-map": 10,
+        "spread": 17,
+        "synthetic-schedule": 11,
+        "paired-replay": 18,
+        "distal-loading": 20,
+        "capture-projection": 20,
+        "loaded-repeat": 25,
+        "loaded-hold": 22,
+        "loaded-reach": 34,
+        "prepared-turn": 64,
+        "cpu-impact": 36,
+        "tuck-motion": 56,
+        "tuck-outcomes": 32,
+        "tuck-repeat": 68
+      },
+      "source_files": 3541,
+      "wall_s": 217.21899999998277,
+      "planned_worlds": 16,
+      "files": 4326,
+      "bytes": 347449230,
+      "claim": {
+        "path": "consumed.json",
+        "bytes": 335,
+        "sha256": "7d65175412128555bd6a960fa90faf4abacbe999d72f6c02cc2c1f337ce51eab"
+      },
+      "audit": {
+        "path": "independent-audit.json",
+        "bytes": 102262,
+        "sha256": "25ed8ff715501b759a0ca6278c27651888172dd07c51801788bfdb7248cc9218"
+      },
+      "worker": {
+        "path": "native/worker-result.json",
+        "bytes": 60016,
+        "sha256": "28bc4a1decd1a4a0eb0aa8b8d0cb1a0edf8ae2b5f7f44aa987e89808a2f8d264"
+      },
+      "coverage": {
+        "complete": true,
+        "route": true,
+        "worlds": 16,
+        "commands": 768,
+        "steps": 3840,
+        "brakes": 4,
+        "active": 12,
+        "brakes_at_hip": 4,
+        "changed_active": 12,
+        "physical_acceptance_authority": false,
+        "release_authority": false
+      }
+    },
+    "main": {
+      "archive_relative_path": "sdk2-creature-tuck-repeat-main-v1-8fcfd5c0d4f74ec495fcaddb54665905",
+      "receipt_sha256": "01d9adbf4a6d472632e053ce34eb3b291a40820a690ceb1f8153f4329015ce00",
+      "source_commit": "edd59cf3357929d9395f080f3d3ba12f83284f0d",
+      "role": "main",
+      "synthetic": false,
+      "gate": {
+        "path": "gate-receipt.json",
+        "bytes": 58254,
+        "sha256": "2823d2476db66ee96fffe3a7df999c3f2a7f9d13bf9df3428ac95e57d2dfb0c8"
+      },
+      "declaration": {
+        "path": "declaration.json",
+        "bytes": 839581,
+        "sha256": "f2f2219f6993b1bfe82fa059e9b4f56f04ea16a224ca8daee5768f41aee8ffee"
+      },
+      "suites": 30,
+      "tests": 586,
+      "controls": {
+        "measurement": 7,
+        "quadruped": 10,
+        "portable": 11,
+        "host-batch": 7,
+        "graph-execution": 7,
+        "motor-task": 7,
+        "motor-route": 5,
+        "stage-lifecycle": 17,
+        "containment": 1,
+        "provider": 2,
+        "creature-controller": 14,
+        "creature-native": 22,
+        "creature-readback": 12,
+        "creature-righting": 12,
+        "creature-contact-reactions": 8,
+        "comparison": 11,
+        "stand-map": 10,
+        "spread": 17,
+        "synthetic-schedule": 11,
+        "paired-replay": 18,
+        "distal-loading": 20,
+        "capture-projection": 20,
+        "loaded-repeat": 25,
+        "loaded-hold": 22,
+        "loaded-reach": 34,
+        "prepared-turn": 64,
+        "cpu-impact": 36,
+        "tuck-motion": 56,
+        "tuck-outcomes": 32,
+        "tuck-repeat": 68
+      },
+      "source_files": 3541,
+      "wall_s": 258.21899999998277,
+      "planned_worlds": 64,
+      "files": 4650,
+      "bytes": 471156070,
+      "route": {
+        "archive_relative_path": "sdk2-creature-tuck-repeat-route-v1-28c5005d98c04fdf86651f948133264c",
+        "receipt_sha256": "bf11c94cff99e9123698743ba5a211c95eebcfa445a12a007c1751a07b5633f8",
+        "source_commit": "edd59cf3357929d9395f080f3d3ba12f83284f0d",
+        "artifacts_verified": 4326,
+        "route_worlds": 16,
+        "coverage_complete": true,
+        "physical_acceptance_authority": false
+      },
+      "claim": {
+        "path": "consumed.json",
+        "bytes": 334,
+        "sha256": "5fe77c7e8d1092fb7185bfde7046c9aac920aa802f75d9b9b2f0a6a98c396f79"
+      },
+      "audit": {
+        "path": "independent-audit.json",
+        "bytes": 403962,
+        "sha256": "24c0ded257d4cd34de684826745e69a6bc08d15af394db574978a6ce39b8430b"
+      },
+      "worker": {
+        "path": "native/worker-result.json",
+        "bytes": 238138,
+        "sha256": "aa2e18087fe6e5be8951837627cc17debc7551801d69710dcbc93eaf6c96b4ea"
+      },
+      "coverage": {
+        "complete": true,
+        "route": false,
+        "worlds": 64,
+        "commands": 3072,
+        "steps": 15360,
+        "brakes": 16,
+        "active": 48,
+        "brakes_at_hip": 16,
+        "changed_active": 48,
+        "physical_acceptance_authority": false,
+        "release_authority": false
+      }
+    }
+  },
+  "pilot_reconstruction": {
+    "archive_relative_path": "sdk2-tuck-repeat-review-route-v1-verification-d064981cae484734a520b06cf1f420f1",
+    "receipt": {
+      "path": "receipt.json",
+      "sha256": "7c76d7ffe8f95c09fdb38be9271ffe0e5e83dc9370ef7cac28ad1f9d831bec34",
+      "byte_length": 1621
+    },
+    "wall_s": 9.39000000001397,
+    "invocation": {
+      "path": "invocation.json",
+      "sha256": "456a0ef6e3a7ca0b25ce7c8a246f6f43a124b46ac963c00f68760c90117ff00d",
+      "byte_length": 2166
+    },
+    "stdout": {
+      "path": "replay/stdout.log",
+      "sha256": "2d7e9ea9d007a5adde7b81c47c4109a8db51c906139b14c6920958ed565c5e35",
+      "byte_length": 13325
+    },
+    "stderr": {
+      "path": "replay/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "byte_length": 0
+    },
+    "leaf": {
+      "path": "replay/leaf.json",
+      "sha256": "f5a3d61c0ee8b07b1f00df742c2892308e51c5d2a2fb12bb62bbbd643885ba69",
+      "byte_length": 1073
+    },
+    "cleanup": {
+      "path": "replay/cleanup.json",
+      "sha256": "8a10905db0aee1360a4c7b80c65f60cd3c0af6b8d03c1515892aee948d5970c4",
+      "byte_length": 506
+    }
+  },
+  "main_reconstruction": {
+    "archive_relative_path": "sdk2-tuck-repeat-review-main-v1-verification-1c755865ce5d44fe99ae358fd994acff",
+    "receipt": {
+      "path": "receipt.json",
+      "sha256": "e977ce4b8bcc68a24c884dffdfc426d0aabddc7d92145b969552c6180e2390c9",
+      "byte_length": 1918
+    },
+    "wall_s": 21.68699999997625,
+    "invocation": {
+      "path": "invocation.json",
+      "sha256": "b06861fd2e7b9ab1dae2e52fe33d6008bfd27f18a2e4d8cd5c12a7a47735d011",
+      "byte_length": 2640
+    },
+    "stdout": {
+      "path": "replay/stdout.log",
+      "sha256": "d22b1209df97e4ddfa995c2132c8808c1518ef1366fc82145e43090ba59a1d02",
+      "byte_length": 64090
+    },
+    "stderr": {
+      "path": "replay/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "byte_length": 0
+    },
+    "leaf": {
+      "path": "replay/leaf.json",
+      "sha256": "57969db759e886cbcbf9abcc4a4b8e775bacfcbdcc8007cad17dc114a05abb47",
+      "byte_length": 1071
+    },
+    "cleanup": {
+      "path": "replay/cleanup.json",
+      "sha256": "8a10905db0aee1360a4c7b80c65f60cd3c0af6b8d03c1515892aee948d5970c4",
+      "byte_length": 506
+    }
+  },
+  "receipt_digests": {
+    "sdk2-creature-tuck-repeat-route-v1-28c5005d98c04fdf86651f948133264c": "bf11c94cff99e9123698743ba5a211c95eebcfa445a12a007c1751a07b5633f8",
+    "sdk2-creature-tuck-repeat-main-v1-8fcfd5c0d4f74ec495fcaddb54665905": "01d9adbf4a6d472632e053ce34eb3b291a40820a690ceb1f8153f4329015ce00",
+    "sdk2-tuck-repeat-review-main-v1-verification-1c755865ce5d44fe99ae358fd994acff": "e977ce4b8bcc68a24c884dffdfc426d0aabddc7d92145b969552c6180e2390c9",
+    "sdk2-tuck-repeat-review-route-v1-verification-d064981cae484734a520b06cf1f420f1": "7c76d7ffe8f95c09fdb38be9271ffe0e5e83dc9370ef7cac28ad1f9d831bec34"
+  },
+  "independent_agreement": true,
+  "technical_refusals": 0,
+  "withheld": 0,
+  "control_coverage": "The two native owners passed 586 checks in 30 suites each. Separate pilot and main reconstructions agree on the full ungraded route. Both main readers agree on all commands, samples, contact events, scores and dispositions.",
+  "evidence": "Keep all original streams and prior search scores. The ungraded route cannot enter the comparison. Compare the repeated starts to the fresh baseline. For context only, the previous raw reference is the same code on the original pose or the largest of the thirteen corresponding brake minima.",
+  "route": {
+    "worlds": 16,
+    "commands": 768,
+    "solves": 3840,
+    "brakes": 4,
+    "active": 12,
+    "brakes_at_hip": 4,
+    "changed_active": 12,
+    "archived_files": 4326,
+    "archived_bytes": 347449230,
+    "elapsed_s": 217.21899999998277
+  },
+  "main": {
+    "worlds": 64,
+    "commands": 3072,
+    "solves": 15360,
+    "brakes": 16,
+    "active": 48,
+    "brakes_at_hip": 16,
+    "changed_active": 48,
+    "archived_files": 4650,
+    "archived_bytes": 471156070,
+    "elapsed_s": 258.21899999998277
+  },
+  "total": {
+    "worlds": 80,
+    "commands": 3840,
+    "solves": 19200,
+    "brakes": 20,
+    "active": 60,
+    "brakes_at_hip": 20,
+    "changed_active": 60,
+    "archived_files": 8976,
+    "archived_bytes": 818605300,
+    "elapsed_s": 475.43799999996554
+  },
+  "world_build_count": 80,
+  "controller_rows": 3840,
+  "solver_steps": 19200,
+  "pilot_checks": [
+    {
+      "cell_id": "repeat_route_0_000",
+      "pose": 0,
+      "slot": 0,
+      "code": null,
+      "seed": 1062543,
+      "first": {
+        "step": 20,
+        "bodies": [
+          2
+        ],
+        "vertical_n": 129.83203125,
+        "error_m": 3.45e-08,
+        "signed_arm_m": 0.0428036727
+      },
+      "hip_contact": true,
+      "first_distal": 25,
+      "first_command_change": null,
+      "first_joint_veto": {
+        "step": 163,
+        "slots": [
+          0
+        ],
+        "radians": [
+          -0.7201312184333801
+        ]
+      },
+      "joint_limit_steps": 78,
+      "safe_commands": [],
+      "vetoes": [
+        "joint"
+      ]
+    },
+    {
+      "cell_id": "repeat_route_0_001",
+      "pose": 0,
+      "slot": 1,
+      "code": 141,
+      "seed": 1062543,
+      "first": {
+        "step": 20,
+        "bodies": [
+          2
+        ],
+        "vertical_n": 140.82064819335938,
+        "error_m": 2.13e-08,
+        "signed_arm_m": 0.04318595
+      },
+      "hip_contact": true,
+      "first_distal": 23,
+      "first_command_change": 0,
+      "first_joint_veto": null,
+      "joint_limit_steps": 0,
+      "safe_commands": [],
+      "vetoes": []
+    },
+    {
+      "cell_id": "repeat_route_0_002",
+      "pose": 0,
+      "slot": 2,
+      "code": 135,
+      "seed": 1062543,
+      "first": {
+        "step": 20,
+        "bodies": [
+          2
+        ],
+        "vertical_n": 143.4747314453125,
+        "error_m": 1.92e-08,
+        "signed_arm_m": 0.0433774011
+      },
+      "hip_contact": true,
+      "first_distal": 23,
+      "first_command_change": 0,
+      "first_joint_veto": null,
+      "joint_limit_steps": 0,
+      "safe_commands": [],
+      "vetoes": []
+    },
+    {
+      "cell_id": "repeat_route_0_003",
+      "pose": 0,
+      "slot": 3,
+      "code": 222,
+      "seed": 1062543,
+      "first": {
+        "step": 20,
+        "bodies": [
+          2
+        ],
+        "vertical_n": 142.58291625976562,
+        "error_m": 2.94e-08,
+        "signed_arm_m": 0.0430028496
+      },
+      "hip_contact": true,
+      "first_distal": 23,
+      "first_command_change": 0,
+      "first_joint_veto": null,
+      "joint_limit_steps": 0,
+      "safe_commands": [],
+      "vetoes": []
+    },
+    {
+      "cell_id": "repeat_route_1_000",
+      "pose": 1,
+      "slot": 0,
+      "code": null,
+      "seed": 1062543,
+      "first": {
+        "step": 20,
+        "bodies": [
+          2
+        ],
+        "vertical_n": 131.07093811035156,
+        "error_m": 1.29e-08,
+        "signed_arm_m": 0.0233351744
+      },
+      "hip_contact": true,
+      "first_distal": 96,
+      "first_command_change": null,
+      "first_joint_veto": null,
+      "joint_limit_steps": 0,
+      "safe_commands": [],
+      "vetoes": []
+    },
+    {
+      "cell_id": "repeat_route_1_001",
+      "pose": 1,
+      "slot": 1,
+      "code": 141,
+      "seed": 1062543,
+      "first": {
+        "step": 20,
+        "bodies": [
+          2
+        ],
+        "vertical_n": 144.00927734375,
+        "error_m": 3.8e-08,
+        "signed_arm_m": 0.0236782185
+      },
+      "hip_contact": true,
+      "first_distal": 100,
+      "first_command_change": 0,
+      "first_joint_veto": null,
+      "joint_limit_steps": 0,
+      "safe_commands": [],
+      "vetoes": []
+    },
+    {
+      "cell_id": "repeat_route_1_002",
+      "pose": 1,
+      "slot": 2,
+      "code": 135,
+      "seed": 1062543,
+      "first": {
+        "step": 20,
+        "bodies": [
+          2
+        ],
+        "vertical_n": 147.94483947753906,
+        "error_m": 4.14e-08,
+        "signed_arm_m": 0.0238671333
+      },
+      "hip_contact": true,
+      "first_distal": 103,
+      "first_command_change": 0,
+      "first_joint_veto": null,
+      "joint_limit_steps": 0,
+      "safe_commands": [],
+      "vetoes": []
+    },
+    {
+      "cell_id": "repeat_route_1_003",
+      "pose": 1,
+      "slot": 3,
+      "code": 222,
+      "seed": 1062543,
+      "first": {
+        "step": 20,
+        "bodies": [
+          2
+        ],
+        "vertical_n": 144.82180786132812,
+        "error_m": 1.72e-08,
+        "signed_arm_m": 0.0234752836
+      },
+      "hip_contact": true,
+      "first_distal": 98,
+      "first_command_change": 0,
+      "first_joint_veto": null,
+      "joint_limit_steps": 0,
+      "safe_commands": [],
+      "vetoes": []
+    },
+    {
+      "cell_id": "repeat_route_2_000",
+      "pose": 2,
+      "slot": 0,
+      "code": null,
+      "seed": 1062543,
+      "first": {
+        "step": 20,
+        "bodies": [
+          8
+        ],
+        "vertical_n": 123.94923400878906,
+        "error_m": 2.92e-08,
+        "signed_arm_m": 0.0436317742
+      },
+      "hip_contact": true,
+      "first_distal": 60,
+      "first_command_change": null,
+      "first_joint_veto": {
+        "step": 152,
+        "slots": [
+          6
+        ],
+        "radians": [
+          0.7205126285552979
+        ]
+      },
+      "joint_limit_steps": 89,
+      "safe_commands": [],
+      "vetoes": [
+        "joint"
+      ]
+    },
+    {
+      "cell_id": "repeat_route_2_001",
+      "pose": 2,
+      "slot": 1,
+      "code": 141,
+      "seed": 1062543,
+      "first": {
+        "step": 20,
+        "bodies": [
+          8
+        ],
+        "vertical_n": 142.2449493408203,
+        "error_m": 1.35e-08,
+        "signed_arm_m": 0.0444862582
+      },
+      "hip_contact": true,
+      "first_distal": 61,
+      "first_command_change": 0,
+      "first_joint_veto": null,
+      "joint_limit_steps": 0,
+      "safe_commands": [],
+      "vetoes": []
+    },
+    {
+      "cell_id": "repeat_route_2_002",
+      "pose": 2,
+      "slot": 2,
+      "code": 135,
+      "seed": 1062543,
+      "first": {
+        "step": 20,
+        "bodies": [
+          8
+        ],
+        "vertical_n": 138.9920654296875,
+        "error_m": 1.68e-08,
+        "signed_arm_m": 0.0442471215
+      },
+      "hip_contact": true,
+      "first_distal": 60,
+      "first_command_change": 0,
+      "first_joint_veto": null,
+      "joint_limit_steps": 0,
+      "safe_commands": [],
+      "vetoes": []
+    },
+    {
+      "cell_id": "repeat_route_2_003",
+      "pose": 2,
+      "slot": 3,
+      "code": 222,
+      "seed": 1062543,
+      "first": {
+        "step": 19,
+        "bodies": [
+          8
+        ],
+        "vertical_n": 124.53853607177734,
+        "error_m": 5.8e-09,
+        "signed_arm_m": 0.0442154829
+      },
+      "hip_contact": true,
+      "first_distal": 61,
+      "first_command_change": 0,
+      "first_joint_veto": null,
+      "joint_limit_steps": 0,
+      "safe_commands": [],
+      "vetoes": []
+    },
+    {
+      "cell_id": "repeat_route_3_000",
+      "pose": 3,
+      "slot": 0,
+      "code": null,
+      "seed": 1062543,
+      "first": {
+        "step": 20,
+        "bodies": [
+          8
+        ],
+        "vertical_n": 124.89419555664062,
+        "error_m": 8.5e-09,
+        "signed_arm_m": 0.0213668064
+      },
+      "hip_contact": true,
+      "first_distal": 116,
+      "first_command_change": null,
+      "first_joint_veto": null,
+      "joint_limit_steps": 0,
+      "safe_commands": [],
+      "vetoes": []
+    },
+    {
+      "cell_id": "repeat_route_3_001",
+      "pose": 3,
+      "slot": 1,
+      "code": 141,
+      "seed": 1062543,
+      "first": {
+        "step": 19,
+        "bodies": [
+          8
+        ],
+        "vertical_n": 127.02629089355469,
+        "error_m": 5.81e-08,
+        "signed_arm_m": 0.0220992883
+      },
+      "hip_contact": true,
+      "first_distal": 125,
+      "first_command_change": 0,
+      "first_joint_veto": null,
+      "joint_limit_steps": 0,
+      "safe_commands": [],
+      "vetoes": []
+    },
+    {
+      "cell_id": "repeat_route_3_002",
+      "pose": 3,
+      "slot": 2,
+      "code": 135,
+      "seed": 1062543,
+      "first": {
+        "step": 19,
+        "bodies": [
+          8
+        ],
+        "vertical_n": 124.55782318115234,
+        "error_m": 1.13e-08,
+        "signed_arm_m": 0.0218854419
+      },
+      "hip_contact": true,
+      "first_distal": 123,
+      "first_command_change": 0,
+      "first_joint_veto": null,
+      "joint_limit_steps": 0,
+      "safe_commands": [],
+      "vetoes": []
+    },
+    {
+      "cell_id": "repeat_route_3_003",
+      "pose": 3,
+      "slot": 3,
+      "code": 222,
+      "seed": 1062543,
+      "first": {
+        "step": 19,
+        "bodies": [
+          8
+        ],
+        "vertical_n": 126.7745361328125,
+        "error_m": 4.8e-09,
+        "signed_arm_m": 0.0218823089
+      },
+      "hip_contact": true,
+      "first_distal": 121,
+      "first_command_change": 0,
+      "first_joint_veto": null,
+      "joint_limit_steps": 0,
+      "safe_commands": [],
+      "vetoes": []
+    }
+  ],
+  "scored_rows": [
+    {
+      "cell_id": "repeat_main_0_000",
+      "pose": 0,
+      "slot": 0,
+      "code": null,
+      "seed": 1062543,
+      "initial_up": 0.11323559659365401,
+      "first": {
+        "step": 20,
+        "bodies": [
+          2
+        ],
+        "vertical_n": 129.83203125,
+        "error_m": 3.45e-08,
+        "signed_arm_m": 0.0428036727
+      },
+      "hip_contact": true,
+      "first_distal": 25,
+      "load_changes": [
+        [
+          1,
+          []
+        ],
+        [
+          20,
+          [
+            2
+          ]
+        ],
+        [
+          25,
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          163,
+          [
+            3
+          ]
+        ],
+        [
+          165,
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          167,
+          [
+            3
+          ]
+        ],
+        [
+          168,
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          172,
+          [
+            3
+          ]
+        ],
+        [
+          174,
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          179,
+          [
+            3
+          ]
+        ],
+        [
+          182,
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          187,
+          [
+            3
+          ]
+        ],
+        [
+          189,
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          191,
+          [
+            3
+          ]
+        ],
+        [
+          192,
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          194,
+          [
+            3
+          ]
+        ],
+        [
+          195,
+          [
+            6
+          ]
+        ],
+        [
+          198,
+          [
+            1
+          ]
+        ]
+      ],
+      "safe_commands": [],
+      "first_command_change": null,
+      "joint_guard_applications": 0,
+      "joint_limit_steps": 78,
+      "first_joint_veto": {
+        "step": 163,
+        "slots": [
+          0
+        ],
+        "radians": [
+          -0.7201312184333801
+        ]
+      },
+      "gain_79": -0.02067543562561991,
+      "gain_120": -0.0752313637580927,
+      "final_gain": -0.3437637949997381,
+      "minimum": -0.3437637949997381,
+      "minimum_step": 240,
+      "admissible": false,
+      "vetoes": [
+        "joint"
+      ]
+    },
+    {
+      "cell_id": "repeat_main_0_001",
+      "pose": 0,
+      "slot": 1,
+      "code": 141,
+      "seed": 1062543,
+      "initial_up": 0.11323559659365401,
+      "first": {
+        "step": 20,
+        "bodies": [
+          2
+        ],
+        "vertical_n": 140.82064819335938,
+        "error_m": 2.13e-08,
+        "signed_arm_m": 0.04318595
+      },
+      "hip_contact": true,
+      "first_distal": 23,
+      "load_changes": [
+        [
+          1,
+          []
+        ],
+        [
+          20,
+          [
+            2
+          ]
+        ],
+        [
+          23,
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          103,
+          [
+            3
+          ]
+        ],
+        [
+          169,
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          179,
+          [
+            2
+          ]
+        ],
+        [
+          220,
+          [
+            6
+          ]
+        ],
+        [
+          223,
+          [
+            1,
+            6
+          ]
+        ],
+        [
+          225,
+          [
+            1
+          ]
+        ]
+      ],
+      "safe_commands": [],
+      "first_command_change": 0,
+      "joint_guard_applications": 0,
+      "joint_limit_steps": 0,
+      "first_joint_veto": null,
+      "gain_79": -0.013789520984017867,
+      "gain_120": -0.05151316315136434,
+      "final_gain": -0.30341743861767867,
+      "minimum": -0.30341743861767867,
+      "minimum_step": 240,
+      "admissible": true,
+      "vetoes": []
+    },
+    {
+      "cell_id": "repeat_main_0_002",
+      "pose": 0,
+      "slot": 2,
+      "code": 135,
+      "seed": 1062543,
+      "initial_up": 0.11323559659365401,
+      "first": {
+        "step": 20,
+        "bodies": [
+          2
+        ],
+        "vertical_n": 143.4747314453125,
+        "error_m": 1.92e-08,
+        "signed_arm_m": 0.0433774011
+      },
+      "hip_contact": true,
+      "first_distal": 23,
+      "load_changes": [
+        [
+          1,
+          []
+        ],
+        [
+          20,
+          [
+            2
+          ]
+        ],
+        [
+          23,
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          101,
+          [
+            3
+          ]
+        ],
+        [
+          178,
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          181,
+          [
+            2
+          ]
+        ],
+        [
+          184,
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          186,
+          [
+            2
+          ]
+        ],
+        [
+          223,
+          [
+            6
+          ]
+        ],
+        [
+          225,
+          [
+            1,
+            6
+          ]
+        ],
+        [
+          227,
+          [
+            1
+          ]
+        ]
+      ],
+      "safe_commands": [],
+      "first_command_change": 0,
+      "joint_guard_applications": 0,
+      "joint_limit_steps": 0,
+      "first_joint_veto": null,
+      "gain_79": -0.011083474643907576,
+      "gain_120": -0.04489157488255924,
+      "final_gain": -0.30146965404561854,
+      "minimum": -0.30146965404561854,
+      "minimum_step": 240,
+      "admissible": true,
+      "vetoes": []
+    },
+    {
+      "cell_id": "repeat_main_0_003",
+      "pose": 0,
+      "slot": 3,
+      "code": 222,
+      "seed": 1062543,
+      "initial_up": 0.11323559659365401,
+      "first": {
+        "step": 20,
+        "bodies": [
+          2
+        ],
+        "vertical_n": 142.58291625976562,
+        "error_m": 2.94e-08,
+        "signed_arm_m": 0.0430028496
+      },
+      "hip_contact": true,
+      "first_distal": 23,
+      "load_changes": [
+        [
+          1,
+          []
+        ],
+        [
+          20,
+          [
+            2
+          ]
+        ],
+        [
+          23,
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          105,
+          [
+            3
+          ]
+        ],
+        [
+          164,
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          175,
+          [
+            2
+          ]
+        ],
+        [
+          221,
+          [
+            6
+          ]
+        ],
+        [
+          223,
+          [
+            1,
+            6
+          ]
+        ],
+        [
+          229,
+          [
+            1
+          ]
+        ]
+      ],
+      "safe_commands": [],
+      "first_command_change": 0,
+      "joint_guard_applications": 0,
+      "joint_limit_steps": 0,
+      "first_joint_veto": null,
+      "gain_79": -0.013700306722198907,
+      "gain_120": -0.05218771805190425,
+      "final_gain": -0.295909323660263,
+      "minimum": -0.295909323660263,
+      "minimum_step": 240,
+      "admissible": true,
+      "vetoes": []
+    },
+    {
+      "cell_id": "repeat_main_0_004",
+      "pose": 0,
+      "slot": 4,
+      "code": 141,
+      "seed": 1062543,
+      "initial_up": 0.11323559659365401,
+      "first": {
+        "step": 20,
+        "bodies": [
+          2
+        ],
+        "vertical_n": 140.82064819335938,
+        "error_m": 2.13e-08,
+        "signed_arm_m": 0.04318595
+      },
+      "hip_contact": true,
+      "first_distal": 23,
+      "load_changes": [
+        [
+          1,
+          []
+        ],
+        [
+          20,
+          [
+            2
+          ]
+        ],
+        [
+          23,
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          103,
+          [
+            3
+          ]
+        ],
+        [
+          169,
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          179,
+          [
+            2
+          ]
+        ],
+        [
+          220,
+          [
+            6
+          ]
+        ],
+        [
+          223,
+          [
+            1,
+            6
+          ]
+        ],
+        [
+          225,
+          [
+            1
+          ]
+        ]
+      ],
+      "safe_commands": [],
+      "first_command_change": 0,
+      "joint_guard_applications": 0,
+      "joint_limit_steps": 0,
+      "first_joint_veto": null,
+      "gain_79": -0.013789520984017867,
+      "gain_120": -0.05151316315136434,
+      "final_gain": -0.30341744546275295,
+      "minimum": -0.30341744546275295,
+      "minimum_step": 240,
+      "admissible": true,
+      "vetoes": []
+    },
+    {
+      "cell_id": "repeat_main_0_005",
+      "pose": 0,
+      "slot": 5,
+      "code": 135,
+      "seed": 1062543,
+      "initial_up": 0.11323559659365401,
+      "first": {
+        "step": 20,
+        "bodies": [
+          2
+        ],
+        "vertical_n": 143.4747314453125,
+        "error_m": 1.92e-08,
+        "signed_arm_m": 0.0433774011
+      },
+      "hip_contact": true,
+      "first_distal": 23,
+      "load_changes": [
+        [
+          1,
+          []
+        ],
+        [
+          20,
+          [
+            2
+          ]
+        ],
+        [
+          23,
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          101,
+          [
+            3
+          ]
+        ],
+        [
+          178,
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          181,
+          [
+            2
+          ]
+        ],
+        [
+          184,
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          186,
+          [
+            2
+          ]
+        ],
+        [
+          223,
+          [
+            6
+          ]
+        ],
+        [
+          225,
+          [
+            1,
+            6
+          ]
+        ],
+        [
+          227,
+          [
+            1
+          ]
+        ]
+      ],
+      "safe_commands": [],
+      "first_command_change": 0,
+      "joint_guard_applications": 0,
+      "joint_limit_steps": 0,
+      "first_joint_veto": null,
+      "gain_79": -0.011083474643907576,
+      "gain_120": -0.04489157488255924,
+      "final_gain": -0.30147002976432624,
+      "minimum": -0.30147002976432624,
+      "minimum_step": 240,
+      "admissible": true,
+      "vetoes": []
+    },
+    {
+      "cell_id": "repeat_main_0_006",
+      "pose": 0,
+      "slot": 6,
+      "code": 222,
+      "seed": 1062543,
+      "initial_up": 0.11323559659365401,
+      "first": {
+        "step": 20,
+        "bodies": [
+          2
+        ],
+        "vertical_n": 142.58291625976562,
+        "error_m": 2.94e-08,
+        "signed_arm_m": 0.0430028496
+      },
+      "hip_contact": true,
+      "first_distal": 23,
+      "load_changes": [
+        [
+          1,
+          []
+        ],
+        [
+          20,
+          [
+            2
+          ]
+        ],
+        [
+          23,
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          105,
+          [
+            3
+          ]
+        ],
+        [
+          164,
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          175,
+          [
+            2
+          ]
+        ],
+        [
+          221,
+          [
+            6
+          ]
+        ],
+        [
+          223,
+          [
+            1,
+            6
+          ]
+        ],
+        [
+          229,
+          [
+            1
+          ]
+        ]
+      ],
+      "safe_commands": [],
+      "first_command_change": 0,
+      "joint_guard_applications": 0,
+      "joint_limit_steps": 0,
+      "first_joint_veto": null,
+      "gain_79": -0.013700306722198907,
+      "gain_120": -0.05218771805190425,
+      "final_gain": -0.2959093265232551,
+      "minimum": -0.2959093265232551,
+      "minimum_step": 240,
+      "admissible": true,
+      "vetoes": []
+    },
+    {
+      "cell_id": "repeat_main_0_007",
+      "pose": 0,
+      "slot": 7,
+      "code": null,
+      "seed": 1062543,
+      "initial_up": 0.11323559659365401,
+      "first": {
+        "step": 20,
+        "bodies": [
+          2
+        ],
+        "vertical_n": 129.83203125,
+        "error_m": 3.45e-08,
+        "signed_arm_m": 0.0428036727
+      },
+      "hip_contact": true,
+      "first_distal": 25,
+      "load_changes": [
+        [
+          1,
+          []
+        ],
+        [
+          20,
+          [
+            2
+          ]
+        ],
+        [
+          25,
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          163,
+          [
+            3
+          ]
+        ],
+        [
+          165,
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          167,
+          [
+            3
+          ]
+        ],
+        [
+          168,
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          172,
+          [
+            3
+          ]
+        ],
+        [
+          174,
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          179,
+          [
+            3
+          ]
+        ],
+        [
+          182,
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          187,
+          [
+            3
+          ]
+        ],
+        [
+          189,
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          191,
+          [
+            3
+          ]
+        ],
+        [
+          192,
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          194,
+          [
+            3
+          ]
+        ],
+        [
+          195,
+          [
+            6
+          ]
+        ],
+        [
+          198,
+          [
+            1
+          ]
+        ]
+      ],
+      "safe_commands": [],
+      "first_command_change": null,
+      "joint_guard_applications": 0,
+      "joint_limit_steps": 78,
+      "first_joint_veto": {
+        "step": 163,
+        "slots": [
+          0
+        ],
+        "radians": [
+          -0.7201312184333801
+        ]
+      },
+      "gain_79": -0.02067543562561991,
+      "gain_120": -0.0752313637580927,
+      "final_gain": -0.34376379520337097,
+      "minimum": -0.34376379520337097,
+      "minimum_step": 240,
+      "admissible": false,
+      "vetoes": [
+        "joint"
+      ]
+    },
+    {
+      "cell_id": "repeat_main_0_008",
+      "pose": 0,
+      "slot": 8,
+      "code": 135,
+      "seed": 1062543,
+      "initial_up": 0.11323559659365401,
+      "first": {
+        "step": 20,
+        "bodies": [
+          2
+        ],
+        "vertical_n": 143.4747314453125,
+        "error_m": 1.92e-08,
+        "signed_arm_m": 0.0433774011
+      },
+      "hip_contact": true,
+      "first_distal": 23,
+      "load_changes": [
+        [
+          1,
+          []
+        ],
+        [
+          20,
+          [
+            2
+          ]
+        ],
+        [
+          23,
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          101,
+          [
+            3
+          ]
+        ],
+        [
+          178,
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          181,
+          [
+            2
+          ]
+        ],
+        [
+          184,
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          186,
+          [
+            2
+          ]
+        ],
+        [
+          223,
+          [
+            6
+          ]
+        ],
+        [
+          225,
+          [
+            1,
+            6
+          ]
+        ],
+        [
+          227,
+          [
+            1
+          ]
+        ]
+      ],
+      "safe_commands": [],
+      "first_command_change": 0,
+      "joint_guard_applications": 0,
+      "joint_limit_steps": 0,
+      "first_joint_veto": null,
+      "gain_79": -0.011083471390393118,
+      "gain_120": -0.04489157197887339,
+      "final_gain": -0.30147003322028243,
+      "minimum": -0.30147003322028243,
+      "minimum_step": 240,
+      "admissible": true,
+      "vetoes": []
+    },
+    {
+      "cell_id": "repeat_main_0_009",
+      "pose": 0,
+      "slot": 9,
+      "code": 222,
+      "seed": 1062543,
+      "initial_up": 0.11323559659365401,
+      "first": {
+        "step": 20,
+        "bodies": [
+          2
+        ],
+        "vertical_n": 142.58291625976562,
+        "error_m": 2.94e-08,
+        "signed_arm_m": 0.0430028496
+      },
+      "hip_contact": true,
+      "first_distal": 23,
+      "load_changes": [
+        [
+          1,
+          []
+        ],
+        [
+          20,
+          [
+            2
+          ]
+        ],
+        [
+          23,
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          105,
+          [
+            3
+          ]
+        ],
+        [
+          164,
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          175,
+          [
+            2
+          ]
+        ],
+        [
+          221,
+          [
+            6
+          ]
+        ],
+        [
+          223,
+          [
+            1,
+            6
+          ]
+        ],
+        [
+          229,
+          [
+            1
+          ]
+        ]
+      ],
+      "safe_commands": [],
+      "first_command_change": 0,
+      "joint_guard_applications": 0,
+      "joint_limit_steps": 0,
+      "first_joint_veto": null,
+      "gain_79": -0.013700306722198907,
+      "gain_120": -0.05218771805190425,
+      "final_gain": -0.2959093229445151,
+      "minimum": -0.2959093229445151,
+      "minimum_step": 240,
+      "admissible": true,
+      "vetoes": []
+    },
+    {
+      "cell_id": "repeat_main_0_010",
+      "pose": 0,
+      "slot": 10,
+      "code": null,
+      "seed": 1062543,
+      "initial_up": 0.11323559659365401,
+      "first": {
+        "step": 20,
+        "bodies": [
+          2
+        ],
+        "vertical_n": 129.83203125,
+        "error_m": 3.45e-08,
+        "signed_arm_m": 0.0428036727
+      },
+      "hip_contact": true,
+      "first_distal": 25,
+      "load_changes": [
+        [
+          1,
+          []
+        ],
+        [
+          20,
+          [
+            2
+          ]
+        ],
+        [
+          25,
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          163,
+          [
+            3
+          ]
+        ],
+        [
+          165,
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          167,
+          [
+            3
+          ]
+        ],
+        [
+          168,
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          172,
+          [
+            3
+          ]
+        ],
+        [
+          174,
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          179,
+          [
+            3
+          ]
+        ],
+        [
+          182,
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          187,
+          [
+            3
+          ]
+        ],
+        [
+          189,
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          191,
+          [
+            3
+          ]
+        ],
+        [
+          192,
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          194,
+          [
+            3
+          ]
+        ],
+        [
+          195,
+          [
+            6
+          ]
+        ],
+        [
+          198,
+          [
+            1
+          ]
+        ]
+      ],
+      "safe_commands": [],
+      "first_command_change": null,
+      "joint_guard_applications": 0,
+      "joint_limit_steps": 78,
+      "first_joint_veto": {
+        "step": 163,
+        "slots": [
+          0
+        ],
+        "radians": [
+          -0.7201312184333801
+        ]
+      },
+      "gain_79": -0.02067543562561991,
+      "gain_120": -0.0752313637580927,
+      "final_gain": -0.3437637949997381,
+      "minimum": -0.3437637949997381,
+      "minimum_step": 240,
+      "admissible": false,
+      "vetoes": [
+        "joint"
+      ]
+    },
+    {
+      "cell_id": "repeat_main_0_011",
+      "pose": 0,
+      "slot": 11,
+      "code": 141,
+      "seed": 1062543,
+      "initial_up": 0.11323559659365401,
+      "first": {
+        "step": 20,
+        "bodies": [
+          2
+        ],
+        "vertical_n": 140.82064819335938,
+        "error_m": 2.13e-08,
+        "signed_arm_m": 0.04318595
+      },
+      "hip_contact": true,
+      "first_distal": 23,
+      "load_changes": [
+        [
+          1,
+          []
+        ],
+        [
+          20,
+          [
+            2
+          ]
+        ],
+        [
+          23,
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          103,
+          [
+            3
+          ]
+        ],
+        [
+          169,
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          179,
+          [
+            2
+          ]
+        ],
+        [
+          220,
+          [
+            6
+          ]
+        ],
+        [
+          223,
+          [
+            1,
+            6
+          ]
+        ],
+        [
+          225,
+          [
+            1
+          ]
+        ]
+      ],
+      "safe_commands": [],
+      "first_command_change": 0,
+      "joint_guard_applications": 0,
+      "joint_limit_steps": 0,
+      "first_joint_veto": null,
+      "gain_79": -0.013789520984017867,
+      "gain_120": -0.05151316315136434,
+      "final_gain": -0.30341743861767867,
+      "minimum": -0.30341743861767867,
+      "minimum_step": 240,
+      "admissible": true,
+      "vetoes": []
+    },
+    {
+      "cell_id": "repeat_main_0_012",
+      "pose": 0,
+      "slot": 12,
+      "code": 222,
+      "seed": 1062543,
+      "initial_up": 0.11323559659365401,
+      "first": {
+        "step": 20,
+        "bodies": [
+          2
+        ],
+        "vertical_n": 142.58291625976562,
+        "error_m": 2.94e-08,
+        "signed_arm_m": 0.0430028496
+      },
+      "hip_contact": true,
+      "first_distal": 23,
+      "load_changes": [
+        [
+          1,
+          []
+        ],
+        [
+          20,
+          [
+            2
+          ]
+        ],
+        [
+          23,
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          105,
+          [
+            3
+          ]
+        ],
+        [
+          164,
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          175,
+          [
+            2
+          ]
+        ],
+        [
+          221,
+          [
+            6
+          ]
+        ],
+        [
+          223,
+          [
+            1,
+            6
+          ]
+        ],
+        [
+          229,
+          [
+            1
+          ]
+        ]
+      ],
+      "safe_commands": [],
+      "first_command_change": 0,
+      "joint_guard_applications": 0,
+      "joint_limit_steps": 0,
+      "first_joint_veto": null,
+      "gain_79": -0.013700306722198907,
+      "gain_120": -0.05218771805190425,
+      "final_gain": -0.2959093229445151,
+      "minimum": -0.2959093229445151,
+      "minimum_step": 240,
+      "admissible": true,
+      "vetoes": []
+    },
+    {
+      "cell_id": "repeat_main_0_013",
+      "pose": 0,
+      "slot": 13,
+      "code": null,
+      "seed": 1062543,
+      "initial_up": 0.11323559659365401,
+      "first": {
+        "step": 20,
+        "bodies": [
+          2
+        ],
+        "vertical_n": 129.83203125,
+        "error_m": 3.45e-08,
+        "signed_arm_m": 0.0428036727
+      },
+      "hip_contact": true,
+      "first_distal": 25,
+      "load_changes": [
+        [
+          1,
+          []
+        ],
+        [
+          20,
+          [
+            2
+          ]
+        ],
+        [
+          25,
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          163,
+          [
+            3
+          ]
+        ],
+        [
+          165,
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          167,
+          [
+            3
+          ]
+        ],
+        [
+          168,
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          172,
+          [
+            3
+          ]
+        ],
+        [
+          174,
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          179,
+          [
+            3
+          ]
+        ],
+        [
+          182,
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          187,
+          [
+            3
+          ]
+        ],
+        [
+          189,
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          191,
+          [
+            3
+          ]
+        ],
+        [
+          192,
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          194,
+          [
+            3
+          ]
+        ],
+        [
+          195,
+          [
+            6
+          ]
+        ],
+        [
+          198,
+          [
+            1
+          ]
+        ]
+      ],
+      "safe_commands": [],
+      "first_command_change": null,
+      "joint_guard_applications": 0,
+      "joint_limit_steps": 78,
+      "first_joint_veto": {
+        "step": 163,
+        "slots": [
+          0
+        ],
+        "radians": [
+          -0.7201312184333801
+        ]
+      },
+      "gain_79": -0.02067543562561991,
+      "gain_120": -0.0752313637580927,
+      "final_gain": -0.3437637949997381,
+      "minimum": -0.3437637949997381,
+      "minimum_step": 240,
+      "admissible": false,
+      "vetoes": [
+        "joint"
+      ]
+    },
+    {
+      "cell_id": "repeat_main_0_014",
+      "pose": 0,
+      "slot": 14,
+      "code": 141,
+      "seed": 1062543,
+      "initial_up": 0.11323559659365401,
+      "first": {
+        "step": 20,
+        "bodies": [
+          2
+        ],
+        "vertical_n": 140.82064819335938,
+        "error_m": 2.13e-08,
+        "signed_arm_m": 0.04318595
+      },
+      "hip_contact": true,
+      "first_distal": 23,
+      "load_changes": [
+        [
+          1,
+          []
+        ],
+        [
+          20,
+          [
+            2
+          ]
+        ],
+        [
+          23,
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          103,
+          [
+            3
+          ]
+        ],
+        [
+          169,
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          179,
+          [
+            2
+          ]
+        ],
+        [
+          220,
+          [
+            6
+          ]
+        ],
+        [
+          223,
+          [
+            1,
+            6
+          ]
+        ],
+        [
+          225,
+          [
+            1
+          ]
+        ]
+      ],
+      "safe_commands": [],
+      "first_command_change": 0,
+      "joint_guard_applications": 0,
+      "joint_limit_steps": 0,
+      "first_joint_veto": null,
+      "gain_79": -0.013789520984017867,
+      "gain_120": -0.05151316315136434,
+      "final_gain": -0.30341744484047317,
+      "minimum": -0.30341744484047317,
+      "minimum_step": 240,
+      "admissible": true,
+      "vetoes": []
+    },
+    {
+      "cell_id": "repeat_main_0_015",
+      "pose": 0,
+      "slot": 15,
+      "code": 135,
+      "seed": 1062543,
+      "initial_up": 0.11323559659365401,
+      "first": {
+        "step": 20,
+        "bodies": [
+          2
+        ],
+        "vertical_n": 143.4747314453125,
+        "error_m": 1.92e-08,
+        "signed_arm_m": 0.0433774011
+      },
+      "hip_contact": true,
+      "first_distal": 23,
+      "load_changes": [
+        [
+          1,
+          []
+        ],
+        [
+          20,
+          [
+            2
+          ]
+        ],
+        [
+          23,
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          101,
+          [
+            3
+          ]
+        ],
+        [
+          178,
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          181,
+          [
+            2
+          ]
+        ],
+        [
+          184,
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          186,
+          [
+            2
+          ]
+        ],
+        [
+          223,
+          [
+            6
+          ]
+        ],
+        [
+          225,
+          [
+            1,
+            6
+          ]
+        ],
+        [
+          227,
+          [
+            1
+          ]
+        ]
+      ],
+      "safe_commands": [],
+      "first_command_change": 0,
+      "joint_guard_applications": 0,
+      "joint_limit_steps": 0,
+      "first_joint_veto": null,
+      "gain_79": -0.011083474643907576,
+      "gain_120": -0.04489157488255924,
+      "final_gain": -0.30147003034031883,
+      "minimum": -0.30147003034031883,
+      "minimum_step": 240,
+      "admissible": true,
+      "vetoes": []
+    },
+    {
+      "cell_id": "repeat_main_1_000",
+      "pose": 1,
+      "slot": 0,
+      "code": null,
+      "seed": 1062543,
+      "initial_up": 4.5852123875533835e-08,
+      "first": {
+        "step": 20,
+        "bodies": [
+          2
+        ],
+        "vertical_n": 131.07093811035156,
+        "error_m": 1.29e-08,
+        "signed_arm_m": 0.0233351744
+      },
+      "hip_contact": true,
+      "first_distal": 96,
+      "load_changes": [
+        [
+          1,
+          []
+        ],
+        [
+          20,
+          [
+            2
+          ]
+        ],
+        [
+          96,
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          99,
+          [
+            3
+          ]
+        ],
+        [
+          156,
+          [
+            3,
+            7
+          ]
+        ],
+        [
+          160,
+          [
+            7
+          ]
+        ],
+        [
+          175,
+          [
+            6,
+            7
+          ]
+        ],
+        [
+          177,
+          [
+            6
+          ]
+        ],
+        [
+          190,
+          [
+            1
+          ]
+        ]
+      ],
+      "safe_commands": [],
+      "first_command_change": null,
+      "joint_guard_applications": 0,
+      "joint_limit_steps": 0,
+      "first_joint_veto": null,
+      "gain_79": 0.017346838012380683,
+      "gain_120": 0.015967179404813292,
+      "final_gain": -0.28125532880073933,
+      "minimum": -0.28125532880073933,
+      "minimum_step": 240,
+      "admissible": true,
+      "vetoes": []
+    },
+    {
+      "cell_id": "repeat_main_1_001",
+      "pose": 1,
+      "slot": 1,
+      "code": 141,
+      "seed": 1062543,
+      "initial_up": 4.5852123875533835e-08,
+      "first": {
+        "step": 20,
+        "bodies": [
+          2
+        ],
+        "vertical_n": 144.00927734375,
+        "error_m": 3.8e-08,
+        "signed_arm_m": 0.0236782185
+      },
+      "hip_contact": true,
+      "first_distal": 100,
+      "load_changes": [
+        [
+          1,
+          []
+        ],
+        [
+          20,
+          [
+            2
+          ]
+        ],
+        [
+          100,
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          101,
+          [
+            3
+          ]
+        ],
+        [
+          174,
+          [
+            3,
+            7
+          ]
+        ],
+        [
+          176,
+          [
+            7
+          ]
+        ],
+        [
+          198,
+          [
+            6,
+            7
+          ]
+        ],
+        [
+          200,
+          [
+            6
+          ]
+        ],
+        [
+          210,
+          [
+            1
+          ]
+        ]
+      ],
+      "safe_commands": [],
+      "first_command_change": 0,
+      "joint_guard_applications": 0,
+      "joint_limit_steps": 0,
+      "first_joint_veto": null,
+      "gain_79": 0.017949521720635242,
+      "gain_120": 0.02796464696488088,
+      "final_gain": -0.24047072696174032,
+      "minimum": -0.24047072696174032,
+      "minimum_step": 240,
+      "admissible": true,
+      "vetoes": []
+    },
+    {
+      "cell_id": "repeat_main_1_002",
+      "pose": 1,
+      "slot": 2,
+      "code": 135,
+      "seed": 1062543,
+      "initial_up": 4.5852123875533835e-08,
+      "first": {
+        "step": 20,
+        "bodies": [
+          2
+        ],
+        "vertical_n": 147.94483947753906,
+        "error_m": 4.14e-08,
+        "signed_arm_m": 0.0238671333
+      },
+      "hip_contact": true,
+      "first_distal": 103,
+      "load_changes": [
+        [
+          1,
+          []
+        ],
+        [
+          20,
+          [
+            2
+          ]
+        ],
+        [
+          103,
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          104,
+          [
+            3
+          ]
+        ],
+        [
+          176,
+          [
+            3,
+            7
+          ]
+        ],
+        [
+          177,
+          [
+            7
+          ]
+        ],
+        [
+          197,
+          [
+            6,
+            7
+          ]
+        ],
+        [
+          199,
+          [
+            6
+          ]
+        ],
+        [
+          210,
+          [
+            1
+          ]
+        ]
+      ],
+      "safe_commands": [],
+      "first_command_change": 0,
+      "joint_guard_applications": 0,
+      "joint_limit_steps": 0,
+      "first_joint_veto": null,
+      "gain_79": 0.01633375661945058,
+      "gain_120": 0.02607554144072788,
+      "final_gain": -0.23740301760847426,
+      "minimum": -0.23740301760847426,
+      "minimum_step": 240,
+      "admissible": true,
+      "vetoes": []
+    },
+    {
+      "cell_id": "repeat_main_1_003",
+      "pose": 1,
+      "slot": 3,
+      "code": 222,
+      "seed": 1062543,
+      "initial_up": 4.5852123875533835e-08,
+      "first": {
+        "step": 20,
+        "bodies": [
+          2
+        ],
+        "vertical_n": 144.82180786132812,
+        "error_m": 1.72e-08,
+        "signed_arm_m": 0.0234752836
+      },
+      "hip_contact": true,
+      "first_distal": 98,
+      "load_changes": [
+        [
+          1,
+          []
+        ],
+        [
+          20,
+          [
+            2
+          ]
+        ],
+        [
+          98,
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          100,
+          [
+            3
+          ]
+        ],
+        [
+          175,
+          [
+            7
+          ]
+        ],
+        [
+          195,
+          [
+            6
+          ]
+        ],
+        [
+          208,
+          [
+            1
+          ]
+        ]
+      ],
+      "safe_commands": [],
+      "first_command_change": 0,
+      "joint_guard_applications": 0,
+      "joint_limit_steps": 0,
+      "first_joint_veto": null,
+      "gain_79": 0.02051853127920955,
+      "gain_120": 0.03165269131797188,
+      "final_gain": -0.22331281401598657,
+      "minimum": -0.22331281401598657,
+      "minimum_step": 240,
+      "admissible": true,
+      "vetoes": []
+    },
+    {
+      "cell_id": "repeat_main_1_004",
+      "pose": 1,
+      "slot": 4,
+      "code": 141,
+      "seed": 1062543,
+      "initial_up": 4.5852123875533835e-08,
+      "first": {
+        "step": 20,
+        "bodies": [
+          2
+        ],
+        "vertical_n": 144.00927734375,
+        "error_m": 3.8e-08,
+        "signed_arm_m": 0.0236782185
+      },
+      "hip_contact": true,
+      "first_distal": 100,
+      "load_changes": [
+        [
+          1,
+          []
+        ],
+        [
+          20,
+          [
+            2
+          ]
+        ],
+        [
+          100,
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          101,
+          [
+            3
+          ]
+        ],
+        [
+          174,
+          [
+            3,
+            7
+          ]
+        ],
+        [
+          176,
+          [
+            7
+          ]
+        ],
+        [
+          198,
+          [
+            6,
+            7
+          ]
+        ],
+        [
+          200,
+          [
+            6
+          ]
+        ],
+        [
+          210,
+          [
+            1
+          ]
+        ]
+      ],
+      "safe_commands": [],
+      "first_command_change": 0,
+      "joint_guard_applications": 0,
+      "joint_limit_steps": 0,
+      "first_joint_veto": null,
+      "gain_79": 0.017949521720635242,
+      "gain_120": 0.02796464696488088,
+      "final_gain": -0.24047072696174032,
+      "minimum": -0.24047072696174032,
+      "minimum_step": 240,
+      "admissible": true,
+      "vetoes": []
+    },
+    {
+      "cell_id": "repeat_main_1_005",
+      "pose": 1,
+      "slot": 5,
+      "code": 135,
+      "seed": 1062543,
+      "initial_up": 4.5852123875533835e-08,
+      "first": {
+        "step": 20,
+        "bodies": [
+          2
+        ],
+        "vertical_n": 147.94483947753906,
+        "error_m": 4.14e-08,
+        "signed_arm_m": 0.0238671333
+      },
+      "hip_contact": true,
+      "first_distal": 103,
+      "load_changes": [
+        [
+          1,
+          []
+        ],
+        [
+          20,
+          [
+            2
+          ]
+        ],
+        [
+          103,
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          104,
+          [
+            3
+          ]
+        ],
+        [
+          176,
+          [
+            3,
+            7
+          ]
+        ],
+        [
+          177,
+          [
+            7
+          ]
+        ],
+        [
+          197,
+          [
+            6,
+            7
+          ]
+        ],
+        [
+          199,
+          [
+            6
+          ]
+        ],
+        [
+          210,
+          [
+            1
+          ]
+        ]
+      ],
+      "safe_commands": [],
+      "first_command_change": 0,
+      "joint_guard_applications": 0,
+      "joint_limit_steps": 0,
+      "first_joint_veto": null,
+      "gain_79": 0.01633375661945058,
+      "gain_120": 0.02607554144072788,
+      "final_gain": -0.23740339175830893,
+      "minimum": -0.23740339175830893,
+      "minimum_step": 240,
+      "admissible": true,
+      "vetoes": []
+    },
+    {
+      "cell_id": "repeat_main_1_006",
+      "pose": 1,
+      "slot": 6,
+      "code": 222,
+      "seed": 1062543,
+      "initial_up": 4.5852123875533835e-08,
+      "first": {
+        "step": 20,
+        "bodies": [
+          2
+        ],
+        "vertical_n": 144.82180786132812,
+        "error_m": 1.72e-08,
+        "signed_arm_m": 0.0234752836
+      },
+      "hip_contact": true,
+      "first_distal": 98,
+      "load_changes": [
+        [
+          1,
+          []
+        ],
+        [
+          20,
+          [
+            2
+          ]
+        ],
+        [
+          98,
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          100,
+          [
+            3
+          ]
+        ],
+        [
+          175,
+          [
+            7
+          ]
+        ],
+        [
+          195,
+          [
+            6
+          ]
+        ],
+        [
+          208,
+          [
+            1
+          ]
+        ]
+      ],
+      "safe_commands": [],
+      "first_command_change": 0,
+      "joint_guard_applications": 0,
+      "joint_limit_steps": 0,
+      "first_joint_veto": null,
+      "gain_79": 0.02051853127920955,
+      "gain_120": 0.03165269131797188,
+      "final_gain": -0.2233130014195166,
+      "minimum": -0.2233130014195166,
+      "minimum_step": 240,
+      "admissible": true,
+      "vetoes": []
+    },
+    {
+      "cell_id": "repeat_main_1_007",
+      "pose": 1,
+      "slot": 7,
+      "code": null,
+      "seed": 1062543,
+      "initial_up": 4.5852123875533835e-08,
+      "first": {
+        "step": 20,
+        "bodies": [
+          2
+        ],
+        "vertical_n": 131.07093811035156,
+        "error_m": 1.29e-08,
+        "signed_arm_m": 0.0233351744
+      },
+      "hip_contact": true,
+      "first_distal": 96,
+      "load_changes": [
+        [
+          1,
+          []
+        ],
+        [
+          20,
+          [
+            2
+          ]
+        ],
+        [
+          96,
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          99,
+          [
+            3
+          ]
+        ],
+        [
+          156,
+          [
+            3,
+            7
+          ]
+        ],
+        [
+          160,
+          [
+            7
+          ]
+        ],
+        [
+          175,
+          [
+            6,
+            7
+          ]
+        ],
+        [
+          177,
+          [
+            6
+          ]
+        ],
+        [
+          190,
+          [
+            1
+          ]
+        ]
+      ],
+      "safe_commands": [],
+      "first_command_change": null,
+      "joint_guard_applications": 0,
+      "joint_limit_steps": 0,
+      "first_joint_veto": null,
+      "gain_79": 0.017346838012380683,
+      "gain_120": 0.015967179404813292,
+      "final_gain": -0.2812551374985093,
+      "minimum": -0.2812551374985093,
+      "minimum_step": 240,
+      "admissible": true,
+      "vetoes": []
+    },
+    {
+      "cell_id": "repeat_main_1_008",
+      "pose": 1,
+      "slot": 8,
+      "code": 135,
+      "seed": 1062543,
+      "initial_up": 4.5852123875533835e-08,
+      "first": {
+        "step": 20,
+        "bodies": [
+          2
+        ],
+        "vertical_n": 147.94483947753906,
+        "error_m": 4.14e-08,
+        "signed_arm_m": 0.0238671333
+      },
+      "hip_contact": true,
+      "first_distal": 103,
+      "load_changes": [
+        [
+          1,
+          []
+        ],
+        [
+          20,
+          [
+            2
+          ]
+        ],
+        [
+          103,
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          104,
+          [
+            3
+          ]
+        ],
+        [
+          176,
+          [
+            3,
+            7
+          ]
+        ],
+        [
+          177,
+          [
+            7
+          ]
+        ],
+        [
+          197,
+          [
+            6,
+            7
+          ]
+        ],
+        [
+          199,
+          [
+            6
+          ]
+        ],
+        [
+          210,
+          [
+            1
+          ]
+        ]
+      ],
+      "safe_commands": [],
+      "first_command_change": 0,
+      "joint_guard_applications": 0,
+      "joint_limit_steps": 0,
+      "first_joint_veto": null,
+      "gain_79": 0.01633375661945058,
+      "gain_120": 0.02607554144072788,
+      "final_gain": -0.23740301760847426,
+      "minimum": -0.23740301760847426,
+      "minimum_step": 240,
+      "admissible": true,
+      "vetoes": []
+    },
+    {
+      "cell_id": "repeat_main_1_009",
+      "pose": 1,
+      "slot": 9,
+      "code": 222,
+      "seed": 1062543,
+      "initial_up": 4.5852123875533835e-08,
+      "first": {
+        "step": 20,
+        "bodies": [
+          2
+        ],
+        "vertical_n": 144.82180786132812,
+        "error_m": 1.72e-08,
+        "signed_arm_m": 0.0234752836
+      },
+      "hip_contact": true,
+      "first_distal": 98,
+      "load_changes": [
+        [
+          1,
+          []
+        ],
+        [
+          20,
+          [
+            2
+          ]
+        ],
+        [
+          98,
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          100,
+          [
+            3
+          ]
+        ],
+        [
+          175,
+          [
+            7
+          ]
+        ],
+        [
+          195,
+          [
+            6
+          ]
+        ],
+        [
+          208,
+          [
+            1
+          ]
+        ]
+      ],
+      "safe_commands": [],
+      "first_command_change": 0,
+      "joint_guard_applications": 0,
+      "joint_limit_steps": 0,
+      "first_joint_veto": null,
+      "gain_79": 0.02051853127920955,
+      "gain_120": 0.03165269131797188,
+      "final_gain": -0.2233130014195166,
+      "minimum": -0.2233130014195166,
+      "minimum_step": 240,
+      "admissible": true,
+      "vetoes": []
+    },
+    {
+      "cell_id": "repeat_main_1_010",
+      "pose": 1,
+      "slot": 10,
+      "code": null,
+      "seed": 1062543,
+      "initial_up": 4.5852123875533835e-08,
+      "first": {
+        "step": 20,
+        "bodies": [
+          2
+        ],
+        "vertical_n": 131.07093811035156,
+        "error_m": 1.29e-08,
+        "signed_arm_m": 0.0233351744
+      },
+      "hip_contact": true,
+      "first_distal": 96,
+      "load_changes": [
+        [
+          1,
+          []
+        ],
+        [
+          20,
+          [
+            2
+          ]
+        ],
+        [
+          96,
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          99,
+          [
+            3
+          ]
+        ],
+        [
+          156,
+          [
+            3,
+            7
+          ]
+        ],
+        [
+          160,
+          [
+            7
+          ]
+        ],
+        [
+          175,
+          [
+            6,
+            7
+          ]
+        ],
+        [
+          177,
+          [
+            6
+          ]
+        ],
+        [
+          190,
+          [
+            1
+          ]
+        ]
+      ],
+      "safe_commands": [],
+      "first_command_change": null,
+      "joint_guard_applications": 0,
+      "joint_limit_steps": 0,
+      "first_joint_veto": null,
+      "gain_79": 0.017346838012380683,
+      "gain_120": 0.015967179404813292,
+      "final_gain": -0.28125513862501683,
+      "minimum": -0.28125513862501683,
+      "minimum_step": 240,
+      "admissible": true,
+      "vetoes": []
+    },
+    {
+      "cell_id": "repeat_main_1_011",
+      "pose": 1,
+      "slot": 11,
+      "code": 141,
+      "seed": 1062543,
+      "initial_up": 4.5852123875533835e-08,
+      "first": {
+        "step": 20,
+        "bodies": [
+          2
+        ],
+        "vertical_n": 144.00927734375,
+        "error_m": 3.8e-08,
+        "signed_arm_m": 0.0236782185
+      },
+      "hip_contact": true,
+      "first_distal": 100,
+      "load_changes": [
+        [
+          1,
+          []
+        ],
+        [
+          20,
+          [
+            2
+          ]
+        ],
+        [
+          100,
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          101,
+          [
+            3
+          ]
+        ],
+        [
+          174,
+          [
+            3,
+            7
+          ]
+        ],
+        [
+          176,
+          [
+            7
+          ]
+        ],
+        [
+          198,
+          [
+            6,
+            7
+          ]
+        ],
+        [
+          200,
+          [
+            6
+          ]
+        ],
+        [
+          210,
+          [
+            1
+          ]
+        ]
+      ],
+      "safe_commands": [],
+      "first_command_change": 0,
+      "joint_guard_applications": 0,
+      "joint_limit_steps": 0,
+      "first_joint_veto": null,
+      "gain_79": 0.017949521720635242,
+      "gain_120": 0.02796464696488088,
+      "final_gain": -0.2404712601416219,
+      "minimum": -0.2404712601416219,
+      "minimum_step": 240,
+      "admissible": true,
+      "vetoes": []
+    },
+    {
+      "cell_id": "repeat_main_1_012",
+      "pose": 1,
+      "slot": 12,
+      "code": 222,
+      "seed": 1062543,
+      "initial_up": 4.5852123875533835e-08,
+      "first": {
+        "step": 20,
+        "bodies": [
+          2
+        ],
+        "vertical_n": 144.82180786132812,
+        "error_m": 1.72e-08,
+        "signed_arm_m": 0.0234752836
+      },
+      "hip_contact": true,
+      "first_distal": 98,
+      "load_changes": [
+        [
+          1,
+          []
+        ],
+        [
+          20,
+          [
+            2
+          ]
+        ],
+        [
+          98,
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          100,
+          [
+            3
+          ]
+        ],
+        [
+          175,
+          [
+            7
+          ]
+        ],
+        [
+          195,
+          [
+            6
+          ]
+        ],
+        [
+          208,
+          [
+            1
+          ]
+        ]
+      ],
+      "safe_commands": [],
+      "first_command_change": 0,
+      "joint_guard_applications": 0,
+      "joint_limit_steps": 0,
+      "first_joint_veto": null,
+      "gain_79": 0.02051853127920955,
+      "gain_120": 0.03165269131797188,
+      "final_gain": -0.2233130014195166,
+      "minimum": -0.2233130014195166,
+      "minimum_step": 240,
+      "admissible": true,
+      "vetoes": []
+    },
+    {
+      "cell_id": "repeat_main_1_013",
+      "pose": 1,
+      "slot": 13,
+      "code": null,
+      "seed": 1062543,
+      "initial_up": 4.5852123875533835e-08,
+      "first": {
+        "step": 20,
+        "bodies": [
+          2
+        ],
+        "vertical_n": 131.07093811035156,
+        "error_m": 1.29e-08,
+        "signed_arm_m": 0.0233351744
+      },
+      "hip_contact": true,
+      "first_distal": 96,
+      "load_changes": [
+        [
+          1,
+          []
+        ],
+        [
+          20,
+          [
+            2
+          ]
+        ],
+        [
+          96,
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          99,
+          [
+            3
+          ]
+        ],
+        [
+          156,
+          [
+            3,
+            7
+          ]
+        ],
+        [
+          160,
+          [
+            7
+          ]
+        ],
+        [
+          175,
+          [
+            6,
+            7
+          ]
+        ],
+        [
+          177,
+          [
+            6
+          ]
+        ],
+        [
+          190,
+          [
+            1
+          ]
+        ]
+      ],
+      "safe_commands": [],
+      "first_command_change": null,
+      "joint_guard_applications": 0,
+      "joint_limit_steps": 0,
+      "first_joint_veto": null,
+      "gain_79": 0.017346838012380683,
+      "gain_120": 0.015967179404813292,
+      "final_gain": -0.28125513957128456,
+      "minimum": -0.28125513957128456,
+      "minimum_step": 240,
+      "admissible": true,
+      "vetoes": []
+    },
+    {
+      "cell_id": "repeat_main_1_014",
+      "pose": 1,
+      "slot": 14,
+      "code": 141,
+      "seed": 1062543,
+      "initial_up": 4.5852123875533835e-08,
+      "first": {
+        "step": 20,
+        "bodies": [
+          2
+        ],
+        "vertical_n": 144.00927734375,
+        "error_m": 3.8e-08,
+        "signed_arm_m": 0.0236782185
+      },
+      "hip_contact": true,
+      "first_distal": 100,
+      "load_changes": [
+        [
+          1,
+          []
+        ],
+        [
+          20,
+          [
+            2
+          ]
+        ],
+        [
+          100,
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          101,
+          [
+            3
+          ]
+        ],
+        [
+          174,
+          [
+            3,
+            7
+          ]
+        ],
+        [
+          176,
+          [
+            7
+          ]
+        ],
+        [
+          198,
+          [
+            6,
+            7
+          ]
+        ],
+        [
+          200,
+          [
+            6
+          ]
+        ],
+        [
+          210,
+          [
+            1
+          ]
+        ]
+      ],
+      "safe_commands": [],
+      "first_command_change": 0,
+      "joint_guard_applications": 0,
+      "joint_limit_steps": 0,
+      "first_joint_veto": null,
+      "gain_79": 0.017949521720635242,
+      "gain_120": 0.02796464696488088,
+      "final_gain": -0.24047072696174032,
+      "minimum": -0.24047072696174032,
+      "minimum_step": 240,
+      "admissible": true,
+      "vetoes": []
+    },
+    {
+      "cell_id": "repeat_main_1_015",
+      "pose": 1,
+      "slot": 15,
+      "code": 135,
+      "seed": 1062543,
+      "initial_up": 4.5852123875533835e-08,
+      "first": {
+        "step": 20,
+        "bodies": [
+          2
+        ],
+        "vertical_n": 147.94483947753906,
+        "error_m": 4.14e-08,
+        "signed_arm_m": 0.0238671333
+      },
+      "hip_contact": true,
+      "first_distal": 103,
+      "load_changes": [
+        [
+          1,
+          []
+        ],
+        [
+          20,
+          [
+            2
+          ]
+        ],
+        [
+          103,
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          104,
+          [
+            3
+          ]
+        ],
+        [
+          176,
+          [
+            3,
+            7
+          ]
+        ],
+        [
+          177,
+          [
+            7
+          ]
+        ],
+        [
+          197,
+          [
+            6,
+            7
+          ]
+        ],
+        [
+          199,
+          [
+            6
+          ]
+        ],
+        [
+          210,
+          [
+            1
+          ]
+        ]
+      ],
+      "safe_commands": [],
+      "first_command_change": 0,
+      "joint_guard_applications": 0,
+      "joint_limit_steps": 0,
+      "first_joint_veto": null,
+      "gain_79": 0.01633375661945058,
+      "gain_120": 0.02607554144072788,
+      "final_gain": -0.23740301596869395,
+      "minimum": -0.23740301596869395,
+      "minimum_step": 240,
+      "admissible": true,
+      "vetoes": []
+    },
+    {
+      "cell_id": "repeat_main_2_000",
+      "pose": 2,
+      "slot": 0,
+      "code": null,
+      "seed": 1062543,
+      "initial_up": 0.11323559659365401,
+      "first": {
+        "step": 20,
+        "bodies": [
+          8
+        ],
+        "vertical_n": 123.94923400878906,
+        "error_m": 2.92e-08,
+        "signed_arm_m": 0.0436317742
+      },
+      "hip_contact": true,
+      "first_distal": 60,
+      "load_changes": [
+        [
+          1,
+          []
+        ],
+        [
+          20,
+          [
+            8
+          ]
+        ],
+        [
+          60,
+          [
+            8,
+            9
+          ]
+        ],
+        [
+          68,
+          [
+            9
+          ]
+        ],
+        [
+          165,
+          [
+            5,
+            9
+          ]
+        ],
+        [
+          172,
+          [
+            5
+          ]
+        ],
+        [
+          189,
+          [
+            4,
+            5
+          ]
+        ],
+        [
+          190,
+          [
+            4
+          ]
+        ]
+      ],
+      "safe_commands": [],
+      "first_command_change": null,
+      "joint_guard_applications": 0,
+      "joint_limit_steps": 89,
+      "first_joint_veto": {
+        "step": 152,
+        "slots": [
+          6
+        ],
+        "radians": [
+          0.7205126285552979
+        ]
+      },
+      "gain_79": 0.018640442200846152,
+      "gain_120": 0.0003959966418947136,
+      "final_gain": -0.40428832446060503,
+      "minimum": -0.40428832446060503,
+      "minimum_step": 240,
+      "admissible": false,
+      "vetoes": [
+        "joint"
+      ]
+    },
+    {
+      "cell_id": "repeat_main_2_001",
+      "pose": 2,
+      "slot": 1,
+      "code": 141,
+      "seed": 1062543,
+      "initial_up": 0.11323559659365401,
+      "first": {
+        "step": 20,
+        "bodies": [
+          8
+        ],
+        "vertical_n": 142.2449493408203,
+        "error_m": 1.35e-08,
+        "signed_arm_m": 0.0444862582
+      },
+      "hip_contact": true,
+      "first_distal": 61,
+      "load_changes": [
+        [
+          1,
+          []
+        ],
+        [
+          20,
+          [
+            8
+          ]
+        ],
+        [
+          61,
+          [
+            8,
+            9
+          ]
+        ],
+        [
+          67,
+          [
+            9
+          ]
+        ],
+        [
+          203,
+          [
+            5,
+            9
+          ]
+        ],
+        [
+          207,
+          [
+            5
+          ]
+        ],
+        [
+          214,
+          [
+            4,
+            5
+          ]
+        ],
+        [
+          215,
+          [
+            4
+          ]
+        ]
+      ],
+      "safe_commands": [],
+      "first_command_change": 0,
+      "joint_guard_applications": 0,
+      "joint_limit_steps": 0,
+      "first_joint_veto": null,
+      "gain_79": 0.019328201866309125,
+      "gain_120": 0.016016299198262418,
+      "final_gain": -0.30112960887605933,
+      "minimum": -0.30112960887605933,
+      "minimum_step": 240,
+      "admissible": true,
+      "vetoes": []
+    },
+    {
+      "cell_id": "repeat_main_2_002",
+      "pose": 2,
+      "slot": 2,
+      "code": 135,
+      "seed": 1062543,
+      "initial_up": 0.11323559659365401,
+      "first": {
+        "step": 20,
+        "bodies": [
+          8
+        ],
+        "vertical_n": 138.9920654296875,
+        "error_m": 1.68e-08,
+        "signed_arm_m": 0.0442471215
+      },
+      "hip_contact": true,
+      "first_distal": 60,
+      "load_changes": [
+        [
+          1,
+          []
+        ],
+        [
+          20,
+          [
+            8
+          ]
+        ],
+        [
+          60,
+          [
+            8,
+            9
+          ]
+        ],
+        [
+          67,
+          [
+            9
+          ]
+        ],
+        [
+          202,
+          [
+            5,
+            9
+          ]
+        ],
+        [
+          205,
+          [
+            5
+          ]
+        ],
+        [
+          206,
+          [
+            5,
+            9
+          ]
+        ],
+        [
+          207,
+          [
+            5
+          ]
+        ],
+        [
+          212,
+          [
+            4,
+            5
+          ]
+        ],
+        [
+          214,
+          [
+            4
+          ]
+        ]
+      ],
+      "safe_commands": [],
+      "first_command_change": 0,
+      "joint_guard_applications": 0,
+      "joint_limit_steps": 0,
+      "first_joint_veto": null,
+      "gain_79": 0.018988775700268246,
+      "gain_120": 0.01220635662038827,
+      "final_gain": -0.30401114570379995,
+      "minimum": -0.30401114570379995,
+      "minimum_step": 240,
+      "admissible": true,
+      "vetoes": []
+    },
+    {
+      "cell_id": "repeat_main_2_003",
+      "pose": 2,
+      "slot": 3,
+      "code": 222,
+      "seed": 1062543,
+      "initial_up": 0.11323559659365401,
+      "first": {
+        "step": 19,
+        "bodies": [
+          8
+        ],
+        "vertical_n": 124.53853607177734,
+        "error_m": 5.8e-09,
+        "signed_arm_m": 0.0442154829
+      },
+      "hip_contact": true,
+      "first_distal": 61,
+      "load_changes": [
+        [
+          1,
+          []
+        ],
+        [
+          19,
+          [
+            8
+          ]
+        ],
+        [
+          61,
+          [
+            8,
+            9
+          ]
+        ],
+        [
+          67,
+          [
+            9
+          ]
+        ],
+        [
+          204,
+          [
+            5,
+            9
+          ]
+        ],
+        [
+          205,
+          [
+            5
+          ]
+        ],
+        [
+          206,
+          [
+            5,
+            9
+          ]
+        ],
+        [
+          207,
+          [
+            5
+          ]
+        ],
+        [
+          213,
+          [
+            4
+          ]
+        ]
+      ],
+      "safe_commands": [],
+      "first_command_change": 0,
+      "joint_guard_applications": 0,
+      "joint_limit_steps": 0,
+      "first_joint_veto": null,
+      "gain_79": 0.021649681311301516,
+      "gain_120": 0.019617346653486467,
+      "final_gain": -0.30488162798215557,
+      "minimum": -0.30488162798215557,
+      "minimum_step": 240,
+      "admissible": true,
+      "vetoes": []
+    },
+    {
+      "cell_id": "repeat_main_2_004",
+      "pose": 2,
+      "slot": 4,
+      "code": 141,
+      "seed": 1062543,
+      "initial_up": 0.11323559659365401,
+      "first": {
+        "step": 20,
+        "bodies": [
+          8
+        ],
+        "vertical_n": 142.2449493408203,
+        "error_m": 1.35e-08,
+        "signed_arm_m": 0.0444862582
+      },
+      "hip_contact": true,
+      "first_distal": 61,
+      "load_changes": [
+        [
+          1,
+          []
+        ],
+        [
+          20,
+          [
+            8
+          ]
+        ],
+        [
+          61,
+          [
+            8,
+            9
+          ]
+        ],
+        [
+          67,
+          [
+            9
+          ]
+        ],
+        [
+          203,
+          [
+            5,
+            9
+          ]
+        ],
+        [
+          207,
+          [
+            5
+          ]
+        ],
+        [
+          214,
+          [
+            4,
+            5
+          ]
+        ],
+        [
+          215,
+          [
+            4
+          ]
+        ]
+      ],
+      "safe_commands": [],
+      "first_command_change": 0,
+      "joint_guard_applications": 0,
+      "joint_limit_steps": 0,
+      "first_joint_veto": null,
+      "gain_79": 0.019328201866309125,
+      "gain_120": 0.016016299198262418,
+      "final_gain": -0.3011297853777637,
+      "minimum": -0.3011297853777637,
+      "minimum_step": 240,
+      "admissible": true,
+      "vetoes": []
+    },
+    {
+      "cell_id": "repeat_main_2_005",
+      "pose": 2,
+      "slot": 5,
+      "code": 135,
+      "seed": 1062543,
+      "initial_up": 0.11323559659365401,
+      "first": {
+        "step": 20,
+        "bodies": [
+          8
+        ],
+        "vertical_n": 138.9920654296875,
+        "error_m": 1.68e-08,
+        "signed_arm_m": 0.0442471215
+      },
+      "hip_contact": true,
+      "first_distal": 60,
+      "load_changes": [
+        [
+          1,
+          []
+        ],
+        [
+          20,
+          [
+            8
+          ]
+        ],
+        [
+          60,
+          [
+            8,
+            9
+          ]
+        ],
+        [
+          67,
+          [
+            9
+          ]
+        ],
+        [
+          202,
+          [
+            5,
+            9
+          ]
+        ],
+        [
+          205,
+          [
+            5
+          ]
+        ],
+        [
+          206,
+          [
+            5,
+            9
+          ]
+        ],
+        [
+          207,
+          [
+            5
+          ]
+        ],
+        [
+          212,
+          [
+            4,
+            5
+          ]
+        ],
+        [
+          214,
+          [
+            4
+          ]
+        ]
+      ],
+      "safe_commands": [],
+      "first_command_change": 0,
+      "joint_guard_applications": 0,
+      "joint_limit_steps": 0,
+      "first_joint_veto": null,
+      "gain_79": 0.018988775700268246,
+      "gain_120": 0.01220635662038827,
+      "final_gain": -0.30401114465133117,
+      "minimum": -0.30401114465133117,
+      "minimum_step": 240,
+      "admissible": true,
+      "vetoes": []
+    },
+    {
+      "cell_id": "repeat_main_2_006",
+      "pose": 2,
+      "slot": 6,
+      "code": 222,
+      "seed": 1062543,
+      "initial_up": 0.11323559659365401,
+      "first": {
+        "step": 19,
+        "bodies": [
+          8
+        ],
+        "vertical_n": 124.53853607177734,
+        "error_m": 5.8e-09,
+        "signed_arm_m": 0.0442154829
+      },
+      "hip_contact": true,
+      "first_distal": 61,
+      "load_changes": [
+        [
+          1,
+          []
+        ],
+        [
+          19,
+          [
+            8
+          ]
+        ],
+        [
+          61,
+          [
+            8,
+            9
+          ]
+        ],
+        [
+          67,
+          [
+            9
+          ]
+        ],
+        [
+          204,
+          [
+            5,
+            9
+          ]
+        ],
+        [
+          205,
+          [
+            5
+          ]
+        ],
+        [
+          206,
+          [
+            5,
+            9
+          ]
+        ],
+        [
+          207,
+          [
+            5
+          ]
+        ],
+        [
+          213,
+          [
+            4
+          ]
+        ]
+      ],
+      "safe_commands": [],
+      "first_command_change": 0,
+      "joint_guard_applications": 0,
+      "joint_limit_steps": 0,
+      "first_joint_veto": null,
+      "gain_79": 0.021649681311301516,
+      "gain_120": 0.019617346653486467,
+      "final_gain": -0.3048816329088293,
+      "minimum": -0.3048816329088293,
+      "minimum_step": 240,
+      "admissible": true,
+      "vetoes": []
+    },
+    {
+      "cell_id": "repeat_main_2_007",
+      "pose": 2,
+      "slot": 7,
+      "code": null,
+      "seed": 1062543,
+      "initial_up": 0.11323559659365401,
+      "first": {
+        "step": 20,
+        "bodies": [
+          8
+        ],
+        "vertical_n": 123.94923400878906,
+        "error_m": 2.92e-08,
+        "signed_arm_m": 0.0436317742
+      },
+      "hip_contact": true,
+      "first_distal": 60,
+      "load_changes": [
+        [
+          1,
+          []
+        ],
+        [
+          20,
+          [
+            8
+          ]
+        ],
+        [
+          60,
+          [
+            8,
+            9
+          ]
+        ],
+        [
+          68,
+          [
+            9
+          ]
+        ],
+        [
+          165,
+          [
+            5,
+            9
+          ]
+        ],
+        [
+          172,
+          [
+            5
+          ]
+        ],
+        [
+          189,
+          [
+            4,
+            5
+          ]
+        ],
+        [
+          190,
+          [
+            4
+          ]
+        ]
+      ],
+      "safe_commands": [],
+      "first_command_change": null,
+      "joint_guard_applications": 0,
+      "joint_limit_steps": 89,
+      "first_joint_veto": {
+        "step": 152,
+        "slots": [
+          6
+        ],
+        "radians": [
+          0.7205126285552979
+        ]
+      },
+      "gain_79": 0.018640442200846152,
+      "gain_120": 0.0003959966418947136,
+      "final_gain": -0.4042885200596176,
+      "minimum": -0.4042885200596176,
+      "minimum_step": 240,
+      "admissible": false,
+      "vetoes": [
+        "joint"
+      ]
+    },
+    {
+      "cell_id": "repeat_main_2_008",
+      "pose": 2,
+      "slot": 8,
+      "code": 135,
+      "seed": 1062543,
+      "initial_up": 0.11323559659365401,
+      "first": {
+        "step": 20,
+        "bodies": [
+          8
+        ],
+        "vertical_n": 138.9920654296875,
+        "error_m": 1.68e-08,
+        "signed_arm_m": 0.0442471215
+      },
+      "hip_contact": true,
+      "first_distal": 60,
+      "load_changes": [
+        [
+          1,
+          []
+        ],
+        [
+          20,
+          [
+            8
+          ]
+        ],
+        [
+          60,
+          [
+            8,
+            9
+          ]
+        ],
+        [
+          67,
+          [
+            9
+          ]
+        ],
+        [
+          202,
+          [
+            5,
+            9
+          ]
+        ],
+        [
+          205,
+          [
+            5
+          ]
+        ],
+        [
+          206,
+          [
+            5,
+            9
+          ]
+        ],
+        [
+          207,
+          [
+            5
+          ]
+        ],
+        [
+          212,
+          [
+            4,
+            5
+          ]
+        ],
+        [
+          214,
+          [
+            4
+          ]
+        ]
+      ],
+      "safe_commands": [],
+      "first_command_change": 0,
+      "joint_guard_applications": 0,
+      "joint_limit_steps": 0,
+      "first_joint_veto": null,
+      "gain_79": 0.018988775700268246,
+      "gain_120": 0.01220635662038827,
+      "final_gain": -0.30401114465133117,
+      "minimum": -0.30401114465133117,
+      "minimum_step": 240,
+      "admissible": true,
+      "vetoes": []
+    },
+    {
+      "cell_id": "repeat_main_2_009",
+      "pose": 2,
+      "slot": 9,
+      "code": 222,
+      "seed": 1062543,
+      "initial_up": 0.11323559659365401,
+      "first": {
+        "step": 19,
+        "bodies": [
+          8
+        ],
+        "vertical_n": 124.53853607177734,
+        "error_m": 5.8e-09,
+        "signed_arm_m": 0.0442154829
+      },
+      "hip_contact": true,
+      "first_distal": 61,
+      "load_changes": [
+        [
+          1,
+          []
+        ],
+        [
+          19,
+          [
+            8
+          ]
+        ],
+        [
+          61,
+          [
+            8,
+            9
+          ]
+        ],
+        [
+          67,
+          [
+            9
+          ]
+        ],
+        [
+          204,
+          [
+            5,
+            9
+          ]
+        ],
+        [
+          205,
+          [
+            5
+          ]
+        ],
+        [
+          206,
+          [
+            5,
+            9
+          ]
+        ],
+        [
+          207,
+          [
+            5
+          ]
+        ],
+        [
+          213,
+          [
+            4
+          ]
+        ]
+      ],
+      "safe_commands": [],
+      "first_command_change": 0,
+      "joint_guard_applications": 0,
+      "joint_limit_steps": 0,
+      "first_joint_veto": null,
+      "gain_79": 0.021649681311301516,
+      "gain_120": 0.019617346653486467,
+      "final_gain": -0.3048816312666043,
+      "minimum": -0.3048816312666043,
+      "minimum_step": 240,
+      "admissible": true,
+      "vetoes": []
+    },
+    {
+      "cell_id": "repeat_main_2_010",
+      "pose": 2,
+      "slot": 10,
+      "code": null,
+      "seed": 1062543,
+      "initial_up": 0.11323559659365401,
+      "first": {
+        "step": 20,
+        "bodies": [
+          8
+        ],
+        "vertical_n": 123.94923400878906,
+        "error_m": 2.92e-08,
+        "signed_arm_m": 0.0436317742
+      },
+      "hip_contact": true,
+      "first_distal": 60,
+      "load_changes": [
+        [
+          1,
+          []
+        ],
+        [
+          20,
+          [
+            8
+          ]
+        ],
+        [
+          60,
+          [
+            8,
+            9
+          ]
+        ],
+        [
+          68,
+          [
+            9
+          ]
+        ],
+        [
+          165,
+          [
+            5,
+            9
+          ]
+        ],
+        [
+          172,
+          [
+            5
+          ]
+        ],
+        [
+          189,
+          [
+            4,
+            5
+          ]
+        ],
+        [
+          190,
+          [
+            4
+          ]
+        ]
+      ],
+      "safe_commands": [],
+      "first_command_change": null,
+      "joint_guard_applications": 0,
+      "joint_limit_steps": 89,
+      "first_joint_veto": {
+        "step": 152,
+        "slots": [
+          6
+        ],
+        "radians": [
+          0.7205126285552979
+        ]
+      },
+      "gain_79": 0.018640442200846152,
+      "gain_120": 0.0003959966418947136,
+      "final_gain": -0.4042885161362584,
+      "minimum": -0.4042885161362584,
+      "minimum_step": 240,
+      "admissible": false,
+      "vetoes": [
+        "joint"
+      ]
+    },
+    {
+      "cell_id": "repeat_main_2_011",
+      "pose": 2,
+      "slot": 11,
+      "code": 141,
+      "seed": 1062543,
+      "initial_up": 0.11323559659365401,
+      "first": {
+        "step": 20,
+        "bodies": [
+          8
+        ],
+        "vertical_n": 142.2449493408203,
+        "error_m": 1.35e-08,
+        "signed_arm_m": 0.0444862582
+      },
+      "hip_contact": true,
+      "first_distal": 61,
+      "load_changes": [
+        [
+          1,
+          []
+        ],
+        [
+          20,
+          [
+            8
+          ]
+        ],
+        [
+          61,
+          [
+            8,
+            9
+          ]
+        ],
+        [
+          67,
+          [
+            9
+          ]
+        ],
+        [
+          203,
+          [
+            5,
+            9
+          ]
+        ],
+        [
+          207,
+          [
+            5
+          ]
+        ],
+        [
+          214,
+          [
+            4,
+            5
+          ]
+        ],
+        [
+          215,
+          [
+            4
+          ]
+        ]
+      ],
+      "safe_commands": [],
+      "first_command_change": 0,
+      "joint_guard_applications": 0,
+      "joint_limit_steps": 0,
+      "first_joint_veto": null,
+      "gain_79": 0.019328201866309125,
+      "gain_120": 0.016016299198262418,
+      "final_gain": -0.30112960887605933,
+      "minimum": -0.30112960887605933,
+      "minimum_step": 240,
+      "admissible": true,
+      "vetoes": []
+    },
+    {
+      "cell_id": "repeat_main_2_012",
+      "pose": 2,
+      "slot": 12,
+      "code": 222,
+      "seed": 1062543,
+      "initial_up": 0.11323559659365401,
+      "first": {
+        "step": 19,
+        "bodies": [
+          8
+        ],
+        "vertical_n": 124.53853607177734,
+        "error_m": 5.8e-09,
+        "signed_arm_m": 0.0442154829
+      },
+      "hip_contact": true,
+      "first_distal": 61,
+      "load_changes": [
+        [
+          1,
+          []
+        ],
+        [
+          19,
+          [
+            8
+          ]
+        ],
+        [
+          61,
+          [
+            8,
+            9
+          ]
+        ],
+        [
+          67,
+          [
+            9
+          ]
+        ],
+        [
+          204,
+          [
+            5,
+            9
+          ]
+        ],
+        [
+          205,
+          [
+            5
+          ]
+        ],
+        [
+          206,
+          [
+            5,
+            9
+          ]
+        ],
+        [
+          207,
+          [
+            5
+          ]
+        ],
+        [
+          213,
+          [
+            4
+          ]
+        ]
+      ],
+      "safe_commands": [],
+      "first_command_change": 0,
+      "joint_guard_applications": 0,
+      "joint_limit_steps": 0,
+      "first_joint_veto": null,
+      "gain_79": 0.021649681311301516,
+      "gain_120": 0.019617346653486467,
+      "final_gain": -0.3048816268873398,
+      "minimum": -0.3048816268873398,
+      "minimum_step": 240,
+      "admissible": true,
+      "vetoes": []
+    },
+    {
+      "cell_id": "repeat_main_2_013",
+      "pose": 2,
+      "slot": 13,
+      "code": null,
+      "seed": 1062543,
+      "initial_up": 0.11323559659365401,
+      "first": {
+        "step": 20,
+        "bodies": [
+          8
+        ],
+        "vertical_n": 123.94923400878906,
+        "error_m": 2.92e-08,
+        "signed_arm_m": 0.0436317742
+      },
+      "hip_contact": true,
+      "first_distal": 60,
+      "load_changes": [
+        [
+          1,
+          []
+        ],
+        [
+          20,
+          [
+            8
+          ]
+        ],
+        [
+          60,
+          [
+            8,
+            9
+          ]
+        ],
+        [
+          68,
+          [
+            9
+          ]
+        ],
+        [
+          165,
+          [
+            5,
+            9
+          ]
+        ],
+        [
+          172,
+          [
+            5
+          ]
+        ],
+        [
+          189,
+          [
+            4,
+            5
+          ]
+        ],
+        [
+          190,
+          [
+            4
+          ]
+        ]
+      ],
+      "safe_commands": [],
+      "first_command_change": null,
+      "joint_guard_applications": 0,
+      "joint_limit_steps": 89,
+      "first_joint_veto": {
+        "step": 152,
+        "slots": [
+          6
+        ],
+        "radians": [
+          0.7205126285552979
+        ]
+      },
+      "gain_79": 0.018640442200846152,
+      "gain_120": 0.0003959966418947136,
+      "final_gain": -0.4042885163276413,
+      "minimum": -0.4042885163276413,
+      "minimum_step": 240,
+      "admissible": false,
+      "vetoes": [
+        "joint"
+      ]
+    },
+    {
+      "cell_id": "repeat_main_2_014",
+      "pose": 2,
+      "slot": 14,
+      "code": 141,
+      "seed": 1062543,
+      "initial_up": 0.11323559659365401,
+      "first": {
+        "step": 20,
+        "bodies": [
+          8
+        ],
+        "vertical_n": 142.2449493408203,
+        "error_m": 1.35e-08,
+        "signed_arm_m": 0.0444862582
+      },
+      "hip_contact": true,
+      "first_distal": 61,
+      "load_changes": [
+        [
+          1,
+          []
+        ],
+        [
+          20,
+          [
+            8
+          ]
+        ],
+        [
+          61,
+          [
+            8,
+            9
+          ]
+        ],
+        [
+          67,
+          [
+            9
+          ]
+        ],
+        [
+          203,
+          [
+            5,
+            9
+          ]
+        ],
+        [
+          207,
+          [
+            5
+          ]
+        ],
+        [
+          214,
+          [
+            4,
+            5
+          ]
+        ],
+        [
+          215,
+          [
+            4
+          ]
+        ]
+      ],
+      "safe_commands": [],
+      "first_command_change": 0,
+      "joint_guard_applications": 0,
+      "joint_limit_steps": 0,
+      "first_joint_veto": null,
+      "gain_79": 0.019328201866309125,
+      "gain_120": 0.016016299198262418,
+      "final_gain": -0.301129790214576,
+      "minimum": -0.301129790214576,
+      "minimum_step": 240,
+      "admissible": true,
+      "vetoes": []
+    },
+    {
+      "cell_id": "repeat_main_2_015",
+      "pose": 2,
+      "slot": 15,
+      "code": 135,
+      "seed": 1062543,
+      "initial_up": 0.11323559659365401,
+      "first": {
+        "step": 20,
+        "bodies": [
+          8
+        ],
+        "vertical_n": 138.9920654296875,
+        "error_m": 1.68e-08,
+        "signed_arm_m": 0.0442471215
+      },
+      "hip_contact": true,
+      "first_distal": 60,
+      "load_changes": [
+        [
+          1,
+          []
+        ],
+        [
+          20,
+          [
+            8
+          ]
+        ],
+        [
+          60,
+          [
+            8,
+            9
+          ]
+        ],
+        [
+          67,
+          [
+            9
+          ]
+        ],
+        [
+          202,
+          [
+            5,
+            9
+          ]
+        ],
+        [
+          205,
+          [
+            5
+          ]
+        ],
+        [
+          206,
+          [
+            5,
+            9
+          ]
+        ],
+        [
+          207,
+          [
+            5
+          ]
+        ],
+        [
+          212,
+          [
+            4,
+            5
+          ]
+        ],
+        [
+          214,
+          [
+            4
+          ]
+        ]
+      ],
+      "safe_commands": [],
+      "first_command_change": 0,
+      "joint_guard_applications": 0,
+      "joint_limit_steps": 0,
+      "first_joint_veto": null,
+      "gain_79": 0.018988775700268246,
+      "gain_120": 0.01220635662038827,
+      "final_gain": -0.3040111441250968,
+      "minimum": -0.3040111441250968,
+      "minimum_step": 240,
+      "admissible": true,
+      "vetoes": []
+    },
+    {
+      "cell_id": "repeat_main_3_000",
+      "pose": 3,
+      "slot": 0,
+      "code": null,
+      "seed": 1062543,
+      "initial_up": 4.5852123875533835e-08,
+      "first": {
+        "step": 20,
+        "bodies": [
+          8
+        ],
+        "vertical_n": 124.89419555664062,
+        "error_m": 8.5e-09,
+        "signed_arm_m": 0.0213668064
+      },
+      "hip_contact": true,
+      "first_distal": 116,
+      "load_changes": [
+        [
+          1,
+          []
+        ],
+        [
+          20,
+          [
+            8
+          ]
+        ],
+        [
+          116,
+          [
+            8,
+            9
+          ]
+        ],
+        [
+          118,
+          [
+            9
+          ]
+        ],
+        [
+          153,
+          [
+            5,
+            9
+          ]
+        ],
+        [
+          157,
+          [
+            5
+          ]
+        ],
+        [
+          171,
+          [
+            4,
+            5
+          ]
+        ],
+        [
+          175,
+          [
+            4
+          ]
+        ]
+      ],
+      "safe_commands": [],
+      "first_command_change": null,
+      "joint_guard_applications": 0,
+      "joint_limit_steps": 0,
+      "first_joint_veto": null,
+      "gain_79": 0.010675604868725652,
+      "gain_120": 0.023585626912028257,
+      "final_gain": -0.2508629526532662,
+      "minimum": -0.2508629526532662,
+      "minimum_step": 240,
+      "admissible": true,
+      "vetoes": []
+    },
+    {
+      "cell_id": "repeat_main_3_001",
+      "pose": 3,
+      "slot": 1,
+      "code": 141,
+      "seed": 1062543,
+      "initial_up": 4.5852123875533835e-08,
+      "first": {
+        "step": 19,
+        "bodies": [
+          8
+        ],
+        "vertical_n": 127.02629089355469,
+        "error_m": 5.81e-08,
+        "signed_arm_m": 0.0220992883
+      },
+      "hip_contact": true,
+      "first_distal": 125,
+      "load_changes": [
+        [
+          1,
+          []
+        ],
+        [
+          19,
+          [
+            8
+          ]
+        ],
+        [
+          125,
+          [
+            8,
+            9
+          ]
+        ],
+        [
+          126,
+          [
+            9
+          ]
+        ],
+        [
+          168,
+          [
+            5,
+            9
+          ]
+        ],
+        [
+          170,
+          [
+            5
+          ]
+        ],
+        [
+          183,
+          [
+            4,
+            5
+          ]
+        ],
+        [
+          188,
+          [
+            4
+          ]
+        ]
+      ],
+      "safe_commands": [],
+      "first_command_change": 0,
+      "joint_guard_applications": 0,
+      "joint_limit_steps": 0,
+      "first_joint_veto": null,
+      "gain_79": 0.008014963128635255,
+      "gain_120": 0.018141032257478318,
+      "final_gain": -0.2379763651385769,
+      "minimum": -0.2379763651385769,
+      "minimum_step": 240,
+      "admissible": true,
+      "vetoes": []
+    },
+    {
+      "cell_id": "repeat_main_3_002",
+      "pose": 3,
+      "slot": 2,
+      "code": 135,
+      "seed": 1062543,
+      "initial_up": 4.5852123875533835e-08,
+      "first": {
+        "step": 19,
+        "bodies": [
+          8
+        ],
+        "vertical_n": 124.55782318115234,
+        "error_m": 1.13e-08,
+        "signed_arm_m": 0.0218854419
+      },
+      "hip_contact": true,
+      "first_distal": 123,
+      "load_changes": [
+        [
+          1,
+          []
+        ],
+        [
+          19,
+          [
+            8
+          ]
+        ],
+        [
+          123,
+          [
+            9
+          ]
+        ],
+        [
+          165,
+          [
+            5,
+            9
+          ]
+        ],
+        [
+          169,
+          [
+            5
+          ]
+        ],
+        [
+          184,
+          [
+            4,
+            5
+          ]
+        ],
+        [
+          189,
+          [
+            4
+          ]
+        ]
+      ],
+      "safe_commands": [],
+      "first_command_change": 0,
+      "joint_guard_applications": 0,
+      "joint_limit_steps": 0,
+      "first_joint_veto": null,
+      "gain_79": 0.008974597962174147,
+      "gain_120": 0.019988896634676845,
+      "final_gain": -0.23243248401813865,
+      "minimum": -0.23243248401813865,
+      "minimum_step": 240,
+      "admissible": true,
+      "vetoes": []
+    },
+    {
+      "cell_id": "repeat_main_3_003",
+      "pose": 3,
+      "slot": 3,
+      "code": 222,
+      "seed": 1062543,
+      "initial_up": 4.5852123875533835e-08,
+      "first": {
+        "step": 19,
+        "bodies": [
+          8
+        ],
+        "vertical_n": 126.7745361328125,
+        "error_m": 4.8e-09,
+        "signed_arm_m": 0.0218823089
+      },
+      "hip_contact": true,
+      "first_distal": 121,
+      "load_changes": [
+        [
+          1,
+          []
+        ],
+        [
+          19,
+          [
+            8
+          ]
+        ],
+        [
+          121,
+          [
+            9
+          ]
+        ],
+        [
+          166,
+          [
+            5,
+            9
+          ]
+        ],
+        [
+          172,
+          [
+            5
+          ]
+        ],
+        [
+          182,
+          [
+            4,
+            5
+          ]
+        ],
+        [
+          184,
+          [
+            4
+          ]
+        ]
+      ],
+      "safe_commands": [],
+      "first_command_change": 0,
+      "joint_guard_applications": 0,
+      "joint_limit_steps": 0,
+      "first_joint_veto": null,
+      "gain_79": 0.011527135013648215,
+      "gain_120": 0.02771301374119861,
+      "final_gain": -0.20763613923758095,
+      "minimum": -0.20763613923758095,
+      "minimum_step": 240,
+      "admissible": true,
+      "vetoes": []
+    },
+    {
+      "cell_id": "repeat_main_3_004",
+      "pose": 3,
+      "slot": 4,
+      "code": 141,
+      "seed": 1062543,
+      "initial_up": 4.5852123875533835e-08,
+      "first": {
+        "step": 19,
+        "bodies": [
+          8
+        ],
+        "vertical_n": 127.02629089355469,
+        "error_m": 5.81e-08,
+        "signed_arm_m": 0.0220992883
+      },
+      "hip_contact": true,
+      "first_distal": 125,
+      "load_changes": [
+        [
+          1,
+          []
+        ],
+        [
+          19,
+          [
+            8
+          ]
+        ],
+        [
+          125,
+          [
+            8,
+            9
+          ]
+        ],
+        [
+          126,
+          [
+            9
+          ]
+        ],
+        [
+          168,
+          [
+            5,
+            9
+          ]
+        ],
+        [
+          170,
+          [
+            5
+          ]
+        ],
+        [
+          183,
+          [
+            4,
+            5
+          ]
+        ],
+        [
+          188,
+          [
+            4
+          ]
+        ]
+      ],
+      "safe_commands": [],
+      "first_command_change": 0,
+      "joint_guard_applications": 0,
+      "joint_limit_steps": 0,
+      "first_joint_veto": null,
+      "gain_79": 0.008014963128635255,
+      "gain_120": 0.018141032257478318,
+      "final_gain": -0.2379761863930936,
+      "minimum": -0.2379761863930936,
+      "minimum_step": 240,
+      "admissible": true,
+      "vetoes": []
+    },
+    {
+      "cell_id": "repeat_main_3_005",
+      "pose": 3,
+      "slot": 5,
+      "code": 135,
+      "seed": 1062543,
+      "initial_up": 4.5852123875533835e-08,
+      "first": {
+        "step": 19,
+        "bodies": [
+          8
+        ],
+        "vertical_n": 124.55782318115234,
+        "error_m": 1.13e-08,
+        "signed_arm_m": 0.0218854419
+      },
+      "hip_contact": true,
+      "first_distal": 123,
+      "load_changes": [
+        [
+          1,
+          []
+        ],
+        [
+          19,
+          [
+            8
+          ]
+        ],
+        [
+          123,
+          [
+            9
+          ]
+        ],
+        [
+          165,
+          [
+            5,
+            9
+          ]
+        ],
+        [
+          169,
+          [
+            5
+          ]
+        ],
+        [
+          184,
+          [
+            4,
+            5
+          ]
+        ],
+        [
+          189,
+          [
+            4
+          ]
+        ]
+      ],
+      "safe_commands": [],
+      "first_command_change": 0,
+      "joint_guard_applications": 0,
+      "joint_limit_steps": 0,
+      "first_joint_veto": null,
+      "gain_79": 0.008974597962174147,
+      "gain_120": 0.019988896634676845,
+      "final_gain": -0.2324326678019073,
+      "minimum": -0.2324326678019073,
+      "minimum_step": 240,
+      "admissible": true,
+      "vetoes": []
+    },
+    {
+      "cell_id": "repeat_main_3_006",
+      "pose": 3,
+      "slot": 6,
+      "code": 222,
+      "seed": 1062543,
+      "initial_up": 4.5852123875533835e-08,
+      "first": {
+        "step": 19,
+        "bodies": [
+          8
+        ],
+        "vertical_n": 126.7745361328125,
+        "error_m": 4.8e-09,
+        "signed_arm_m": 0.0218823089
+      },
+      "hip_contact": true,
+      "first_distal": 121,
+      "load_changes": [
+        [
+          1,
+          []
+        ],
+        [
+          19,
+          [
+            8
+          ]
+        ],
+        [
+          121,
+          [
+            9
+          ]
+        ],
+        [
+          166,
+          [
+            5,
+            9
+          ]
+        ],
+        [
+          172,
+          [
+            5
+          ]
+        ],
+        [
+          182,
+          [
+            4,
+            5
+          ]
+        ],
+        [
+          184,
+          [
+            4
+          ]
+        ]
+      ],
+      "safe_commands": [],
+      "first_command_change": 0,
+      "joint_guard_applications": 0,
+      "joint_limit_steps": 0,
+      "first_joint_veto": null,
+      "gain_79": 0.011527135013648215,
+      "gain_120": 0.02771301374119861,
+      "final_gain": -0.207636518328441,
+      "minimum": -0.207636518328441,
+      "minimum_step": 240,
+      "admissible": true,
+      "vetoes": []
+    },
+    {
+      "cell_id": "repeat_main_3_007",
+      "pose": 3,
+      "slot": 7,
+      "code": null,
+      "seed": 1062543,
+      "initial_up": 4.5852123875533835e-08,
+      "first": {
+        "step": 20,
+        "bodies": [
+          8
+        ],
+        "vertical_n": 124.89419555664062,
+        "error_m": 8.5e-09,
+        "signed_arm_m": 0.0213668064
+      },
+      "hip_contact": true,
+      "first_distal": 116,
+      "load_changes": [
+        [
+          1,
+          []
+        ],
+        [
+          20,
+          [
+            8
+          ]
+        ],
+        [
+          116,
+          [
+            8,
+            9
+          ]
+        ],
+        [
+          118,
+          [
+            9
+          ]
+        ],
+        [
+          153,
+          [
+            5,
+            9
+          ]
+        ],
+        [
+          157,
+          [
+            5
+          ]
+        ],
+        [
+          171,
+          [
+            4,
+            5
+          ]
+        ],
+        [
+          175,
+          [
+            4
+          ]
+        ]
+      ],
+      "safe_commands": [],
+      "first_command_change": null,
+      "joint_guard_applications": 0,
+      "joint_limit_steps": 0,
+      "first_joint_veto": null,
+      "gain_79": 0.010675604868725652,
+      "gain_120": 0.023585626912028257,
+      "final_gain": -0.2508629521991923,
+      "minimum": -0.2508629521991923,
+      "minimum_step": 240,
+      "admissible": true,
+      "vetoes": []
+    },
+    {
+      "cell_id": "repeat_main_3_008",
+      "pose": 3,
+      "slot": 8,
+      "code": 135,
+      "seed": 1062543,
+      "initial_up": 4.5852123875533835e-08,
+      "first": {
+        "step": 19,
+        "bodies": [
+          8
+        ],
+        "vertical_n": 124.55782318115234,
+        "error_m": 1.13e-08,
+        "signed_arm_m": 0.0218854419
+      },
+      "hip_contact": true,
+      "first_distal": 123,
+      "load_changes": [
+        [
+          1,
+          []
+        ],
+        [
+          19,
+          [
+            8
+          ]
+        ],
+        [
+          123,
+          [
+            9
+          ]
+        ],
+        [
+          165,
+          [
+            5,
+            9
+          ]
+        ],
+        [
+          169,
+          [
+            5
+          ]
+        ],
+        [
+          184,
+          [
+            4,
+            5
+          ]
+        ],
+        [
+          189,
+          [
+            4
+          ]
+        ]
+      ],
+      "safe_commands": [],
+      "first_command_change": 0,
+      "joint_guard_applications": 0,
+      "joint_limit_steps": 0,
+      "first_joint_veto": null,
+      "gain_79": 0.008974597962174147,
+      "gain_120": 0.019988896634676845,
+      "final_gain": -0.23243267497895115,
+      "minimum": -0.23243267497895115,
+      "minimum_step": 240,
+      "admissible": true,
+      "vetoes": []
+    },
+    {
+      "cell_id": "repeat_main_3_009",
+      "pose": 3,
+      "slot": 9,
+      "code": 222,
+      "seed": 1062543,
+      "initial_up": 4.5852123875533835e-08,
+      "first": {
+        "step": 19,
+        "bodies": [
+          8
+        ],
+        "vertical_n": 126.7745361328125,
+        "error_m": 4.8e-09,
+        "signed_arm_m": 0.0218823089
+      },
+      "hip_contact": true,
+      "first_distal": 121,
+      "load_changes": [
+        [
+          1,
+          []
+        ],
+        [
+          19,
+          [
+            8
+          ]
+        ],
+        [
+          121,
+          [
+            9
+          ]
+        ],
+        [
+          166,
+          [
+            5,
+            9
+          ]
+        ],
+        [
+          172,
+          [
+            5
+          ]
+        ],
+        [
+          182,
+          [
+            4,
+            5
+          ]
+        ],
+        [
+          184,
+          [
+            4
+          ]
+        ]
+      ],
+      "safe_commands": [],
+      "first_command_change": 0,
+      "joint_guard_applications": 0,
+      "joint_limit_steps": 0,
+      "first_joint_veto": null,
+      "gain_79": 0.011527135013648215,
+      "gain_120": 0.02771301374119861,
+      "final_gain": -0.2076361449154689,
+      "minimum": -0.2076361449154689,
+      "minimum_step": 240,
+      "admissible": true,
+      "vetoes": []
+    },
+    {
+      "cell_id": "repeat_main_3_010",
+      "pose": 3,
+      "slot": 10,
+      "code": null,
+      "seed": 1062543,
+      "initial_up": 4.5852123875533835e-08,
+      "first": {
+        "step": 20,
+        "bodies": [
+          8
+        ],
+        "vertical_n": 124.89419555664062,
+        "error_m": 8.5e-09,
+        "signed_arm_m": 0.0213668064
+      },
+      "hip_contact": true,
+      "first_distal": 116,
+      "load_changes": [
+        [
+          1,
+          []
+        ],
+        [
+          20,
+          [
+            8
+          ]
+        ],
+        [
+          116,
+          [
+            8,
+            9
+          ]
+        ],
+        [
+          118,
+          [
+            9
+          ]
+        ],
+        [
+          153,
+          [
+            5,
+            9
+          ]
+        ],
+        [
+          157,
+          [
+            5
+          ]
+        ],
+        [
+          171,
+          [
+            4,
+            5
+          ]
+        ],
+        [
+          175,
+          [
+            4
+          ]
+        ]
+      ],
+      "safe_commands": [],
+      "first_command_change": null,
+      "joint_guard_applications": 0,
+      "joint_limit_steps": 0,
+      "first_joint_veto": null,
+      "gain_79": 0.010675604868725652,
+      "gain_120": 0.023585626912028257,
+      "final_gain": -0.2508629526532662,
+      "minimum": -0.2508629526532662,
+      "minimum_step": 240,
+      "admissible": true,
+      "vetoes": []
+    },
+    {
+      "cell_id": "repeat_main_3_011",
+      "pose": 3,
+      "slot": 11,
+      "code": 141,
+      "seed": 1062543,
+      "initial_up": 4.5852123875533835e-08,
+      "first": {
+        "step": 19,
+        "bodies": [
+          8
+        ],
+        "vertical_n": 127.02629089355469,
+        "error_m": 5.81e-08,
+        "signed_arm_m": 0.0220992883
+      },
+      "hip_contact": true,
+      "first_distal": 125,
+      "load_changes": [
+        [
+          1,
+          []
+        ],
+        [
+          19,
+          [
+            8
+          ]
+        ],
+        [
+          125,
+          [
+            8,
+            9
+          ]
+        ],
+        [
+          126,
+          [
+            9
+          ]
+        ],
+        [
+          168,
+          [
+            5,
+            9
+          ]
+        ],
+        [
+          170,
+          [
+            5
+          ]
+        ],
+        [
+          183,
+          [
+            4,
+            5
+          ]
+        ],
+        [
+          188,
+          [
+            4
+          ]
+        ]
+      ],
+      "safe_commands": [],
+      "first_command_change": 0,
+      "joint_guard_applications": 0,
+      "joint_limit_steps": 0,
+      "first_joint_veto": null,
+      "gain_79": 0.008014963128635255,
+      "gain_120": 0.018141032257478318,
+      "final_gain": -0.23797654388407619,
+      "minimum": -0.23797654388407619,
+      "minimum_step": 240,
+      "admissible": true,
+      "vetoes": []
+    },
+    {
+      "cell_id": "repeat_main_3_012",
+      "pose": 3,
+      "slot": 12,
+      "code": 222,
+      "seed": 1062543,
+      "initial_up": 4.5852123875533835e-08,
+      "first": {
+        "step": 19,
+        "bodies": [
+          8
+        ],
+        "vertical_n": 126.7745361328125,
+        "error_m": 4.8e-09,
+        "signed_arm_m": 0.0218823089
+      },
+      "hip_contact": true,
+      "first_distal": 121,
+      "load_changes": [
+        [
+          1,
+          []
+        ],
+        [
+          19,
+          [
+            8
+          ]
+        ],
+        [
+          121,
+          [
+            9
+          ]
+        ],
+        [
+          166,
+          [
+            5,
+            9
+          ]
+        ],
+        [
+          172,
+          [
+            5
+          ]
+        ],
+        [
+          182,
+          [
+            4,
+            5
+          ]
+        ],
+        [
+          184,
+          [
+            4
+          ]
+        ]
+      ],
+      "safe_commands": [],
+      "first_command_change": 0,
+      "joint_guard_applications": 0,
+      "joint_limit_steps": 0,
+      "first_joint_veto": null,
+      "gain_79": 0.011527135013648215,
+      "gain_120": 0.02771301374119861,
+      "final_gain": -0.20763614775441308,
+      "minimum": -0.20763614775441308,
+      "minimum_step": 240,
+      "admissible": true,
+      "vetoes": []
+    },
+    {
+      "cell_id": "repeat_main_3_013",
+      "pose": 3,
+      "slot": 13,
+      "code": null,
+      "seed": 1062543,
+      "initial_up": 4.5852123875533835e-08,
+      "first": {
+        "step": 20,
+        "bodies": [
+          8
+        ],
+        "vertical_n": 124.89419555664062,
+        "error_m": 8.5e-09,
+        "signed_arm_m": 0.0213668064
+      },
+      "hip_contact": true,
+      "first_distal": 116,
+      "load_changes": [
+        [
+          1,
+          []
+        ],
+        [
+          20,
+          [
+            8
+          ]
+        ],
+        [
+          116,
+          [
+            8,
+            9
+          ]
+        ],
+        [
+          118,
+          [
+            9
+          ]
+        ],
+        [
+          153,
+          [
+            5,
+            9
+          ]
+        ],
+        [
+          157,
+          [
+            5
+          ]
+        ],
+        [
+          171,
+          [
+            4,
+            5
+          ]
+        ],
+        [
+          175,
+          [
+            4
+          ]
+        ]
+      ],
+      "safe_commands": [],
+      "first_command_change": null,
+      "joint_guard_applications": 0,
+      "joint_limit_steps": 0,
+      "first_joint_veto": null,
+      "gain_79": 0.010675604868725652,
+      "gain_120": 0.023585626912028257,
+      "final_gain": -0.2508629526532662,
+      "minimum": -0.2508629526532662,
+      "minimum_step": 240,
+      "admissible": true,
+      "vetoes": []
+    },
+    {
+      "cell_id": "repeat_main_3_014",
+      "pose": 3,
+      "slot": 14,
+      "code": 141,
+      "seed": 1062543,
+      "initial_up": 4.5852123875533835e-08,
+      "first": {
+        "step": 19,
+        "bodies": [
+          8
+        ],
+        "vertical_n": 127.02629089355469,
+        "error_m": 5.81e-08,
+        "signed_arm_m": 0.0220992883
+      },
+      "hip_contact": true,
+      "first_distal": 125,
+      "load_changes": [
+        [
+          1,
+          []
+        ],
+        [
+          19,
+          [
+            8
+          ]
+        ],
+        [
+          125,
+          [
+            8,
+            9
+          ]
+        ],
+        [
+          126,
+          [
+            9
+          ]
+        ],
+        [
+          168,
+          [
+            5,
+            9
+          ]
+        ],
+        [
+          170,
+          [
+            5
+          ]
+        ],
+        [
+          183,
+          [
+            4,
+            5
+          ]
+        ],
+        [
+          188,
+          [
+            4
+          ]
+        ]
+      ],
+      "safe_commands": [],
+      "first_command_change": 0,
+      "joint_guard_applications": 0,
+      "joint_limit_steps": 0,
+      "first_joint_veto": null,
+      "gain_79": 0.008014963128635255,
+      "gain_120": 0.018141032257478318,
+      "final_gain": -0.23797602562332454,
+      "minimum": -0.23797602562332454,
+      "minimum_step": 240,
+      "admissible": true,
+      "vetoes": []
+    },
+    {
+      "cell_id": "repeat_main_3_015",
+      "pose": 3,
+      "slot": 15,
+      "code": 135,
+      "seed": 1062543,
+      "initial_up": 4.5852123875533835e-08,
+      "first": {
+        "step": 19,
+        "bodies": [
+          8
+        ],
+        "vertical_n": 124.55782318115234,
+        "error_m": 1.13e-08,
+        "signed_arm_m": 0.0218854419
+      },
+      "hip_contact": true,
+      "first_distal": 123,
+      "load_changes": [
+        [
+          1,
+          []
+        ],
+        [
+          19,
+          [
+            8
+          ]
+        ],
+        [
+          123,
+          [
+            9
+          ]
+        ],
+        [
+          165,
+          [
+            5,
+            9
+          ]
+        ],
+        [
+          169,
+          [
+            5
+          ]
+        ],
+        [
+          184,
+          [
+            4,
+            5
+          ]
+        ],
+        [
+          189,
+          [
+            4
+          ]
+        ]
+      ],
+      "safe_commands": [],
+      "first_command_change": 0,
+      "joint_guard_applications": 0,
+      "joint_limit_steps": 0,
+      "first_joint_veto": null,
+      "gain_79": 0.008974597962174147,
+      "gain_120": 0.019988896634676845,
+      "final_gain": -0.23243248401813865,
+      "minimum": -0.23243248401813865,
+      "minimum_step": 240,
+      "admissible": true,
+      "vetoes": []
+    }
+  ],
+  "decision": {
+    "strongest_raw_brake": [
+      -0.3437637949997381,
+      -0.2812551374985093,
+      -0.40428832446060503,
+      -0.2508629521991923
+    ],
+    "ranges": [
+      {
+        "pose": 0,
+        "code": null,
+        "low": -0.34376379520337097,
+        "high": -0.3437637949997381,
+        "spread": 2.0363288832925264e-10
+      },
+      {
+        "pose": 0,
+        "code": 141,
+        "low": -0.30341744546275295,
+        "high": -0.30341743861767867,
+        "spread": 6.845074285166675e-09
+      },
+      {
+        "pose": 0,
+        "code": 135,
+        "low": -0.30147003322028243,
+        "high": -0.30146965404561854,
+        "spread": 3.79174663889259e-07
+      },
+      {
+        "pose": 0,
+        "code": 222,
+        "low": -0.2959093265232551,
+        "high": -0.2959093229445151,
+        "spread": 3.5787399710329737e-09
+      },
+      {
+        "pose": 1,
+        "code": null,
+        "low": -0.28125532880073933,
+        "high": -0.2812551374985093,
+        "spread": 1.9130223005703328e-07
+      },
+      {
+        "pose": 1,
+        "code": 141,
+        "low": -0.2404712601416219,
+        "high": -0.24047072696174032,
+        "spread": 5.331798815788602e-07
+      },
+      {
+        "pose": 1,
+        "code": 135,
+        "low": -0.23740339175830893,
+        "high": -0.23740301596869395,
+        "spread": 3.757896149814144e-07
+      },
+      {
+        "pose": 1,
+        "code": 222,
+        "low": -0.2233130014195166,
+        "high": -0.22331281401598657,
+        "spread": 1.8740353002755228e-07
+      },
+      {
+        "pose": 2,
+        "code": null,
+        "low": -0.4042885200596176,
+        "high": -0.40428832446060503,
+        "spread": 1.955990125424023e-07
+      },
+      {
+        "pose": 2,
+        "code": 141,
+        "low": -0.301129790214576,
+        "high": -0.30112960887605933,
+        "spread": 1.8133851664714484e-07
+      },
+      {
+        "pose": 2,
+        "code": 135,
+        "low": -0.30401114570379995,
+        "high": -0.3040111441250968,
+        "spread": 1.578703168192419e-09
+      },
+      {
+        "pose": 2,
+        "code": 222,
+        "low": -0.3048816329088293,
+        "high": -0.3048816268873398,
+        "spread": 6.021489529217661e-09
+      },
+      {
+        "pose": 3,
+        "code": null,
+        "low": -0.2508629526532662,
+        "high": -0.2508629521991923,
+        "spread": 4.540738895997265e-10
+      },
+      {
+        "pose": 3,
+        "code": 141,
+        "low": -0.23797654388407619,
+        "high": -0.23797602562332454,
+        "spread": 5.182607516474036e-07
+      },
+      {
+        "pose": 3,
+        "code": 135,
+        "low": -0.23243267497895115,
+        "high": -0.23243248401813865,
+        "spread": 1.9096081249614372e-07
+      },
+      {
+        "pose": 3,
+        "code": 222,
+        "low": -0.207636518328441,
+        "high": -0.20763613923758095,
+        "spread": 3.790908600365128e-07
+      }
+    ],
+    "strokes": [
+      {
+        "code": 141,
+        "cells": [
+          "repeat_main_0_001",
+          "repeat_main_0_004",
+          "repeat_main_0_011",
+          "repeat_main_0_014",
+          "repeat_main_1_001",
+          "repeat_main_1_004",
+          "repeat_main_1_011",
+          "repeat_main_1_014",
+          "repeat_main_2_001",
+          "repeat_main_2_004",
+          "repeat_main_2_011",
+          "repeat_main_2_014",
+          "repeat_main_3_001",
+          "repeat_main_3_004",
+          "repeat_main_3_011",
+          "repeat_main_3_014"
+        ],
+        "admissible": 16,
+        "gains": [
+          -0.30341743861767867,
+          -0.30341744546275295,
+          -0.30341743861767867,
+          -0.30341744484047317,
+          -0.24047072696174032,
+          -0.24047072696174032,
+          -0.2404712601416219,
+          -0.24047072696174032,
+          -0.30112960887605933,
+          -0.3011297853777637,
+          -0.30112960887605933,
+          -0.301129790214576,
+          -0.2379763651385769,
+          -0.2379761863930936,
+          -0.23797654388407619,
+          -0.23797602562332454
+        ],
+        "margins": [
+          0.04034635638205941,
+          0.04034634953698513,
+          0.04034635638205941,
+          0.04034635015926491,
+          0.040784410536768956,
+          0.040784410536768956,
+          0.04078387735688738,
+          0.040784410536768956,
+          0.1031587155845457,
+          0.10315853908284134,
+          0.1031587155845457,
+          0.10315853424602905,
+          0.012886587060615406,
+          0.01288676580609871,
+          0.012886408315116116,
+          0.012886926575867763
+        ],
+        "worst_gain": -0.30341744546275295,
+        "worst_margin": 0.012886408315116116,
+        "worst_terminal": -0.30341744546275295,
+        "repeated_margin": true,
+        "sustained": false
+      },
+      {
+        "code": 135,
+        "cells": [
+          "repeat_main_0_002",
+          "repeat_main_0_005",
+          "repeat_main_0_008",
+          "repeat_main_0_015",
+          "repeat_main_1_002",
+          "repeat_main_1_005",
+          "repeat_main_1_008",
+          "repeat_main_1_015",
+          "repeat_main_2_002",
+          "repeat_main_2_005",
+          "repeat_main_2_008",
+          "repeat_main_2_015",
+          "repeat_main_3_002",
+          "repeat_main_3_005",
+          "repeat_main_3_008",
+          "repeat_main_3_015"
+        ],
+        "admissible": 16,
+        "gains": [
+          -0.30146965404561854,
+          -0.30147002976432624,
+          -0.30147003322028243,
+          -0.30147003034031883,
+          -0.23740301760847426,
+          -0.23740339175830893,
+          -0.23740301760847426,
+          -0.23740301596869395,
+          -0.30401114570379995,
+          -0.30401114465133117,
+          -0.30401114465133117,
+          -0.3040111441250968,
+          -0.23243248401813865,
+          -0.2324326678019073,
+          -0.23243267497895115,
+          -0.23243248401813865
+        ],
+        "margins": [
+          0.04229414095411954,
+          0.04229376523541184,
+          0.04229376177945565,
+          0.04229376465941925,
+          0.04385211989003501,
+          0.04385174574020034,
+          0.04385211989003501,
+          0.043852121529815324,
+          0.10027717875680509,
+          0.10027717980927386,
+          0.10027717980927386,
+          0.10027718033550825,
+          0.01843046818105365,
+          0.018430284397285,
+          0.018430277220241154,
+          0.01843046818105365
+        ],
+        "worst_gain": -0.30401114570379995,
+        "worst_margin": 0.018430277220241154,
+        "worst_terminal": -0.30401114570379995,
+        "repeated_margin": true,
+        "sustained": false
+      },
+      {
+        "code": 222,
+        "cells": [
+          "repeat_main_0_003",
+          "repeat_main_0_006",
+          "repeat_main_0_009",
+          "repeat_main_0_012",
+          "repeat_main_1_003",
+          "repeat_main_1_006",
+          "repeat_main_1_009",
+          "repeat_main_1_012",
+          "repeat_main_2_003",
+          "repeat_main_2_006",
+          "repeat_main_2_009",
+          "repeat_main_2_012",
+          "repeat_main_3_003",
+          "repeat_main_3_006",
+          "repeat_main_3_009",
+          "repeat_main_3_012"
+        ],
+        "admissible": 16,
+        "gains": [
+          -0.295909323660263,
+          -0.2959093265232551,
+          -0.2959093229445151,
+          -0.2959093229445151,
+          -0.22331281401598657,
+          -0.2233130014195166,
+          -0.2233130014195166,
+          -0.2233130014195166,
+          -0.30488162798215557,
+          -0.3048816329088293,
+          -0.3048816312666043,
+          -0.3048816268873398,
+          -0.20763613923758095,
+          -0.207636518328441,
+          -0.2076361449154689,
+          -0.20763614775441308
+        ],
+        "margins": [
+          0.04785447133947507,
+          0.047854468476483,
+          0.047854472055222974,
+          0.047854472055222974,
+          0.057942323482522706,
+          0.05794213607899268,
+          0.05794213607899268,
+          0.05794213607899268,
+          0.09940669647844946,
+          0.09940669155177573,
+          0.09940669319400075,
+          0.09940669757326526,
+          0.04322681296161135,
+          0.04322643387075131,
+          0.04322680728372341,
+          0.04322680444477922
+        ],
+        "worst_gain": -0.3048816329088293,
+        "worst_margin": 0.04322643387075131,
+        "worst_terminal": -0.3048816329088293,
+        "repeated_margin": true,
+        "sustained": false
+      }
+    ],
+    "joint_pattern": true,
+    "sustained_codes": [],
+    "search_lead": false,
+    "automatic_adoption": false,
+    "training_data_authority": false,
+    "physical_acceptance_authority": false,
+    "release_authority": false
+  },
+  "original_comparison": {
+    "path": "sdk/discovery/creature_tuck_motion_result_v1.json",
+    "sha256": "5fc36eb330c726155bf2db2488ccd70a45fb21d29a50132b4a686149ec9a47c1",
+    "byte_length": 1088570
+  },
+  "context_by_arm": [
+    {
+      "code": null,
+      "poses": [
+        {
+          "pose": 0,
+          "previous_raw_reference": -0.3437637949997381,
+          "minimum_change_from_previous": [
+            0.0,
+            -2.0363288832925264e-10,
+            0.0,
+            0.0
+          ],
+          "first_crossings": [
+            {
+              "step": 163,
+              "slots": [
+                0
+              ],
+              "radians": [
+                -0.7201312184333801
+              ]
+            },
+            {
+              "step": 163,
+              "slots": [
+                0
+              ],
+              "radians": [
+                -0.7201312184333801
+              ]
+            },
+            {
+              "step": 163,
+              "slots": [
+                0
+              ],
+              "radians": [
+                -0.7201312184333801
+              ]
+            },
+            {
+              "step": 163,
+              "slots": [
+                0
+              ],
+              "radians": [
+                -0.7201312184333801
+              ]
+            }
+          ],
+          "admissible": 0,
+          "first_distal": [
+            25,
+            25,
+            25,
+            25
+          ],
+          "minimum_steps": [
+            240,
+            240,
+            240,
+            240
+          ]
+        },
+        {
+          "pose": 1,
+          "previous_raw_reference": -0.2812551383095945,
+          "minimum_change_from_previous": [
+            -1.9049114485802932e-07,
+            8.110851990039691e-10,
+            -3.154223549017843e-10,
+            -1.2616900857409519e-09
+          ],
+          "first_crossings": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "admissible": 4,
+          "first_distal": [
+            96,
+            96,
+            96,
+            96
+          ],
+          "minimum_steps": [
+            240,
+            240,
+            240,
+            240
+          ]
+        },
+        {
+          "pose": 2,
+          "previous_raw_reference": -0.40428832374292,
+          "minimum_change_from_previous": [
+            -7.176850225221187e-10,
+            -1.9631669756492443e-07,
+            -1.9239333837184347e-07,
+            -1.9258472128136361e-07
+          ],
+          "first_crossings": [
+            {
+              "step": 152,
+              "slots": [
+                6
+              ],
+              "radians": [
+                0.7205126285552979
+              ]
+            },
+            {
+              "step": 152,
+              "slots": [
+                6
+              ],
+              "radians": [
+                0.7205126285552979
+              ]
+            },
+            {
+              "step": 152,
+              "slots": [
+                6
+              ],
+              "radians": [
+                0.7205126285552979
+              ]
+            },
+            {
+              "step": 152,
+              "slots": [
+                6
+              ],
+              "radians": [
+                0.7205126285552979
+              ]
+            }
+          ],
+          "admissible": 0,
+          "first_distal": [
+            60,
+            60,
+            60,
+            60
+          ],
+          "minimum_steps": [
+            240,
+            240,
+            240,
+            240
+          ]
+        },
+        {
+          "pose": 3,
+          "previous_raw_reference": -0.2508629515180816,
+          "minimum_change_from_previous": [
+            -1.1351846129770138e-09,
+            -6.811107233772873e-10,
+            -1.1351846129770138e-09,
+            -1.1351846129770138e-09
+          ],
+          "first_crossings": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "admissible": 4,
+          "first_distal": [
+            116,
+            116,
+            116,
+            116
+          ],
+          "minimum_steps": [
+            240,
+            240,
+            240,
+            240
+          ]
+        }
+      ]
+    },
+    {
+      "code": 141,
+      "poses": [
+        {
+          "pose": 0,
+          "previous_raw_reference": -0.30341743861767867,
+          "minimum_change_from_previous": [
+            0.0,
+            -6.845074285166675e-09,
+            0.0,
+            -6.222794501908879e-09
+          ],
+          "first_crossings": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "admissible": 4,
+          "first_distal": [
+            23,
+            23,
+            23,
+            23
+          ],
+          "minimum_steps": [
+            240,
+            240,
+            240,
+            240
+          ]
+        },
+        {
+          "pose": 1,
+          "previous_raw_reference": -0.2404712601416219,
+          "minimum_change_from_previous": [
+            5.331798815788602e-07,
+            5.331798815788602e-07,
+            0.0,
+            5.331798815788602e-07
+          ],
+          "first_crossings": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "admissible": 4,
+          "first_distal": [
+            100,
+            100,
+            100,
+            100
+          ],
+          "minimum_steps": [
+            240,
+            240,
+            240,
+            240
+          ]
+        },
+        {
+          "pose": 2,
+          "previous_raw_reference": -0.3011297895236027,
+          "minimum_change_from_previous": [
+            1.806475433685506e-07,
+            4.14583900543164e-09,
+            1.806475433685506e-07,
+            -6.909732785942424e-10
+          ],
+          "first_crossings": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "admissible": 4,
+          "first_distal": [
+            61,
+            61,
+            61,
+            61
+          ],
+          "minimum_steps": [
+            240,
+            240,
+            240,
+            240
+          ]
+        },
+        {
+          "pose": 3,
+          "previous_raw_reference": -0.2379761863930936,
+          "minimum_change_from_previous": [
+            -1.78745483303544e-07,
+            0.0,
+            -3.5749098259429957e-07,
+            1.6076976905310403e-07
+          ],
+          "first_crossings": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "admissible": 4,
+          "first_distal": [
+            125,
+            125,
+            125,
+            125
+          ],
+          "minimum_steps": [
+            240,
+            240,
+            240,
+            240
+          ]
+        }
+      ]
+    },
+    {
+      "code": 135,
+      "poses": [
+        {
+          "pose": 0,
+          "previous_raw_reference": -0.30147002976432624,
+          "minimum_change_from_previous": [
+            3.7571870770136684e-07,
+            0.0,
+            -3.455956187892184e-09,
+            -5.759925869597282e-10
+          ],
+          "first_crossings": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "admissible": 4,
+          "first_distal": [
+            23,
+            23,
+            23,
+            23
+          ],
+          "minimum_steps": [
+            240,
+            240,
+            240,
+            240
+          ]
+        },
+        {
+          "pose": 1,
+          "previous_raw_reference": -0.23740301760847426,
+          "minimum_change_from_previous": [
+            0.0,
+            -3.7414983466987906e-07,
+            0.0,
+            1.6397803115353327e-09
+          ],
+          "first_crossings": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "admissible": 4,
+          "first_distal": [
+            103,
+            103,
+            103,
+            103
+          ],
+          "minimum_steps": [
+            240,
+            240,
+            240,
+            240
+          ]
+        },
+        {
+          "pose": 2,
+          "previous_raw_reference": -0.3040111435988626,
+          "minimum_change_from_previous": [
+            -2.104937335545287e-09,
+            -1.0524685567503411e-09,
+            -1.0524685567503411e-09,
+            -5.262341673528681e-10
+          ],
+          "first_crossings": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "admissible": 4,
+          "first_distal": [
+            60,
+            60,
+            60,
+            60
+          ],
+          "minimum_steps": [
+            240,
+            240,
+            240,
+            240
+          ]
+        },
+        {
+          "pose": 3,
+          "previous_raw_reference": -0.2324326773712997,
+          "minimum_change_from_previous": [
+            1.933531610376349e-07,
+            9.569392389607856e-09,
+            2.392348541491174e-09,
+            1.933531610376349e-07
+          ],
+          "first_crossings": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "admissible": 4,
+          "first_distal": [
+            123,
+            123,
+            123,
+            123
+          ],
+          "minimum_steps": [
+            240,
+            240,
+            240,
+            240
+          ]
+        }
+      ]
+    },
+    {
+      "code": 222,
+      "poses": [
+        {
+          "pose": 0,
+          "previous_raw_reference": -0.2959093265232551,
+          "minimum_change_from_previous": [
+            2.862992065644221e-09,
+            0.0,
+            3.5787399710329737e-09,
+            3.5787399710329737e-09
+          ],
+          "first_crossings": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "admissible": 4,
+          "first_distal": [
+            23,
+            23,
+            23,
+            23
+          ],
+          "minimum_steps": [
+            240,
+            240,
+            240,
+            240
+          ]
+        },
+        {
+          "pose": 1,
+          "previous_raw_reference": -0.2233130014195166,
+          "minimum_change_from_previous": [
+            1.8740353002755228e-07,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "first_crossings": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "admissible": 4,
+          "first_distal": [
+            98,
+            98,
+            98,
+            98
+          ],
+          "minimum_steps": [
+            240,
+            240,
+            240,
+            240
+          ]
+        },
+        {
+          "pose": 2,
+          "previous_raw_reference": -0.3048816301717878,
+          "minimum_change_from_previous": [
+            2.1896322532910517e-09,
+            -2.7370414823479905e-09,
+            -1.0948164597124332e-09,
+            3.28444804686967e-09
+          ],
+          "first_crossings": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "admissible": 4,
+          "first_distal": [
+            61,
+            61,
+            61,
+            61
+          ],
+          "minimum_steps": [
+            240,
+            240,
+            240,
+            240
+          ]
+        },
+        {
+          "pose": 3,
+          "previous_raw_reference": -0.2076361420765247,
+          "minimum_change_from_previous": [
+            2.8389437467524203e-09,
+            -3.762519162897604e-07,
+            -2.83894419084163e-09,
+            -5.67788838168326e-09
+          ],
+          "first_crossings": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "admissible": 4,
+          "first_distal": [
+            121,
+            121,
+            121,
+            121
+          ],
+          "minimum_steps": [
+            240,
+            240,
+            240,
+            240
+          ]
+        }
+      ]
+    }
+  ],
+  "active_above_initial": {
+    "solve_79": 36,
+    "solve_120": 36,
+    "solve_240": 0
+  },
+  "largest_within_group_spread": 5.331798815788602e-07,
+  "limits": "These starts repeat four prepared poses on two exposed bodies. They do not demonstrate posture acquisition, standing, robustness, push recovery, real time or engine transfer. No new selection on the repeat scores.",
+  "model_trained": false,
+  "physical_acceptance_authority": false,
+  "automatic_adoption": false,
+  "training_data_authority": false,
+  "qualification_authority": false,
+  "release_authority": false,
+  "challenge_execution_authority": false,
+  "equivalence_authority": false,
+  "status": "joint_pattern_and_smaller_loss_repeated_no_upward_gain",
+  "finding": "All 48 active starts stayed inside the joint limits and lost less vertical alignment than every corresponding fresh brake. At 1.45 rad all eight brakes crossed the same hip limits again at solves 163 and 152. No exact side brake crossed. No program sustained an upward gain.",
+  "interpretation": "The joint pattern and relative results repeated across the four batch positions. All 64 late minima occurred at solve 240. The minimum margins for programs 141, 135 and 222 were 0.01289, 0.01843 and 0.04323. The largest spread of minima within one arm and pose was below 0.00000054. No original search miss changes grade.",
+  "next_action": "Stop varying the free limb stroke on this reset. Change the support geometry. Keep the three programs and the unchanged brake as preselected references."
+}

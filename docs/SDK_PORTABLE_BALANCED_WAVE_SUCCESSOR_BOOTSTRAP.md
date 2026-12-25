@@ -310,6 +310,24 @@ body 4 sign 1 returns later crossed the joint 7 angle boundary.
 Neither the delay nor the early distance gain establishes safe
 walking for twelve seconds.
 
+[Component 44](../sdk/discovery/creature_comparison_component_v44.json)
+closes the [repeated comparison](../sdk/discovery/creature_tuck_repeat_result_v1.json)
+on two Warp bodies. The complete replay covers 3,840 commands
+and 19,200 solver samples across the ungraded pilot and scored
+starts. All three programs stayed joint clean and lost less
+vertical alignment than the best matching brake. At 1.45 rad
+all eight brakes crossed the selected hip limit again. All 64
+late minima occurred at the last solve. No program sustained
+an upward gain.
+
+The [geometric study](../sdk/discovery/creature_end_support_result_v1.json)
+suggests testing 80 degrees of pitch against 20. The [fixed
+lag speed rule](../sdk/discovery/creature_cycle_loss_result_v1.json)
+flagged every stable opening on Rapier. The [matched lag](../sdk/discovery/creature_own_period_result_v1.json)
+removed those alerts and kept all eight early warnings on
+unchanged stride 187. These studies revisit recorded paths.
+Require new motion and preserve the separate engine claims.
+
 [Component 43](../sdk/discovery/creature_comparison_component_v43.json)
 freezes [fresh starts for the selected programs](../sdk/discovery/creature_tuck_repeat_design_v1.json).
 Both roles passed 586 controls and the independent schedule

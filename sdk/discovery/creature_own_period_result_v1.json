@@ -1,0 +1,2190 @@
+{
+  "schema_version": "locolemotion_creature_own_period_result_v1",
+  "date": "2026-12-25",
+  "step": "refine",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "rapier",
+    "authority_mode": "archive_only",
+    "question_class": "finite decision"
+  },
+  "source_commit": "edd59cf3357929d9395f080f3d3ba12f83284f0d",
+  "retained_in": "SporeSpore_Evidence",
+  "question": "If each arm uses the length of its own gait cycle, does the original speed loss rule retain all eight early alerts without false alerts on opening 7?",
+  "protocol": {
+    "label": "sdk2-creature-own-period-v1",
+    "ledger_scope": {
+      "subsystem": "discovery",
+      "engine_scope": "rapier",
+      "authority_mode": "archive_only",
+      "question_class": "finite decision"
+    },
+    "step": "refine",
+    "source_commit": "3b73f68b2c2fe9961e6b89e7ac1e266192959395",
+    "component_commit": "3794178c940297493751516e142d99bae552b546",
+    "question": "If each arm uses the length of its own gait cycle, does the original speed loss rule retain all eight early alerts without false alerts on opening 7?",
+    "basis": "The fixed 260 tick lag warned on all eight 187 starts and all eight opening controls. The original gait uses a 360 tick period and the selected continuation has a 260 tick period after its blend. Change just the lag on the opening histories. Preserve the earlier miss, including the false alerts at 643.",
+    "population": "All 32 full comparison histories from the Rapier reach experiment. Four body and side cases with two copies. Use the unchanged 187 as the eight primary histories and the eight opening 7 controls as negative histories. The sixteen return and reach copies share the 187 prefix. Check those prefixes explicitly and count no additional evidence for repeated data. Use the original measured acquisition on the corresponding reach only as a retrospective deadline.",
+    "clock": "Use each command and deadline of the complete preceding cycle study unaltered. On opening 7 only compare t to t minus 360 from 520 through 1439 inclusive. The earliest comparison is to 160, after the opening ramp ends at 136. Use t minus 260 after 520 inclusive through the measured common warning for each 187 prefix. Retain all previous alert, strict crossing and negative control rules.",
+    "measurements": "Use horizontal forward mass center speed in the recorded torso axes at each time. Define loss as earlier minus current. Use the vertical component of the torso forward axis to measure the nose up angle by the principal arcsine. Define rise as current nose up angle minus earlier. Retain contact identities for context only. First alert on the third successive strict crossing. Test loss greater than 0.20 m/s as primary and rise greater than 0.10 rad separately. The simultaneous condition requires both on the same three consecutive commands. No changes to the thresholds by outcome.",
+    "decision": "To count for a rule the first alert on every primary history must lie between 260 and 24 commands before the corresponding acquisition inclusive and all negative histories must be free of alerts. Report each rule separately, including earlier, later and absent alerts. Record the observed differences and support sets at 260, 120, 60, 24 and 12 commands before acquisition and at the original warning. Keep all previous motion grades and safety vetoes.",
+    "verification": "Use the 39798 sensor rows from the previous trace only after opening its controls, survey and independent raw-frame review, checking their digests and decision. Independently rederive the original and the matched comparisons. Require the first to reproduce every existing classification. Compare the new frame differences and run locations exactly for discrete results and within 1e-7 for continuous values. Stop on incomplete input or any mismatch. No new physical trial.",
+    "limits": "This is a diagnostic on the same exposed histories. The fast arm uses its original timing and the two returning arms provide only matching prefixes. The retrospective acquisition deadline is unavailable to the controller. Sensitivity to cadence does not establish a transferable warning or the effect of an earlier action.",
+    "budget": "Three zero-world jobs with 1800 seconds per stage and the operation mutex held. Retain the invocation, controls, measurements, comparison records, source bindings and logs. Grant no physical, training, acceptance or release authority."
+  },
+  "source_files": [
+    {
+      "path": "sdk/core/src/runtime.rs",
+      "sha256": "5eaffdc0c1877473a7fb41014c032d3fd6d04fa59afd3b683cdc1139afbc051a",
+      "byte_length": 189087
+    },
+    {
+      "path": "sdk/core/src/stride_discovery.rs",
+      "sha256": "c537edade90e86516b6afef3f0939f5fe35ee3e987b34dce951fca58026d4e2c",
+      "byte_length": 12767
+    },
+    {
+      "path": "sdk/discovery/creature_stride_action.py",
+      "sha256": "f610c34905f56597cf14d98bb4a7ccf083550a0d10a8a368ef75deec3ea52d39",
+      "byte_length": 3615
+    },
+    {
+      "path": "sdk/discovery/creature_stride_segments_design_v2.json",
+      "sha256": "ff7226b125a251f30f61bb32ba488ff132e1983df20d4cc3720858b790fe8382",
+      "byte_length": 20701
+    },
+    {
+      "path": "sdk/discovery/creature_reach_return_result_v1.json",
+      "sha256": "4dd3f138de2de2f7d456cf25f4a6cc89e84717b2609fc761e31487f198ef8767",
+      "byte_length": 299918
+    },
+    {
+      "path": "sdk/discovery/creature_comparison_component_v40.json",
+      "sha256": "06bc38f7cfb207e32acf76d8dce649eff37b9c7911c73db5e699357b0a38bedc",
+      "byte_length": 526483
+    }
+  ],
+  "programs": {
+    "controls": "6ffc35b1ebdd75b3be41e2d014ef931eaa866c5a3e062b77c2df341fafae571a",
+    "read": "45e5a5ad786ca6fbcfd13f0e53a941108c00c0cf815cf91b068cd44624fc7eb7",
+    "verify": "f6e475b0eb2988dbd5b6e93fb6c102f28a085faae9da73af6785a3ce7364b9cc"
+  },
+  "input_receipts": {
+    "sdk2-creature-cycle-loss-v1-controls-verification-42468a7c919143f58b8ecea5f6f53879": "5c4a3f6b01fcd52ec5a736e31e087f25e344b2bda98be990e2d26aa31c11f27f",
+    "sdk2-creature-cycle-loss-v1-read-verification-a42e72bc9e0940fa83cabc8f2638eb23": "f43db31524d420bedb0929b96dc6dace85706164f1ae248a0f37b626ad64e459",
+    "sdk2-creature-cycle-loss-v1-verify-verification-5890e5c55c3e4d25af313fee75818aa6": "346b3d5bad4f9beafa6b5e9f29827e6d3fd5731b6dad504a53a3a30df3746fc7"
+  },
+  "attempts": {
+    "controls": {
+      "archive_relative_path": "sdk2-creature-own-period-v1-controls-verification-d23dc26628494ca38961606cccf8d027",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "610eb2c74d5b07be2dd5dc501aa21ebf59add62efed1bf75b8a388d2d54308d6",
+        "byte_length": 1946
+      },
+      "wall_s": 4.203000000037719,
+      "invocation": {
+        "path": "invocation.json",
+        "sha256": "6bdcb7801c842feb3ea66c588f2c446f6018fa8474f2d303fd267995796bd69a",
+        "byte_length": 16160
+      },
+      "stdout": {
+        "path": "replay/stdout.log",
+        "sha256": "0f6680ba14c53359dd3aabc4adc1f9c1a71bc18c8759c2a8cf2530e31c34866f",
+        "byte_length": 556
+      },
+      "stderr": {
+        "path": "replay/stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "byte_length": 0
+      },
+      "leaf": {
+        "path": "replay/leaf.json",
+        "sha256": "d48482921f2714f0ec02beb72107691f820f66b06f61f8542b8e36a9c7f39e06",
+        "byte_length": 10351
+      },
+      "cleanup": {
+        "path": "replay/cleanup.json",
+        "sha256": "8a10905db0aee1360a4c7b80c65f60cd3c0af6b8d03c1515892aee948d5970c4",
+        "byte_length": 506
+      }
+    },
+    "read": {
+      "archive_relative_path": "sdk2-creature-own-period-v1-read-verification-aaea5c3cce5b42cf9c6b2ce914a8794e",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "c6b4ad94db032af23feff2ae9603670bab2df7280a3efbbebd4360b185e53687",
+        "byte_length": 2093
+      },
+      "wall_s": 4.25,
+      "invocation": {
+        "path": "invocation.json",
+        "sha256": "4d181978d03b078dede4b46243319086691b0d5f5f576a890a07d013f47f8dfc",
+        "byte_length": 19043
+      },
+      "stdout": {
+        "path": "replay/stdout.log",
+        "sha256": "3d167eb086961dd38914ff409d93395cde388c31c9842f8c17dffcc7403b14e0",
+        "byte_length": 19445
+      },
+      "stderr": {
+        "path": "replay/stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "byte_length": 0
+      },
+      "leaf": {
+        "path": "replay/leaf.json",
+        "sha256": "5af7f23ef3b1264f814989e6e8ad2877af45d6f8fdd1965ab1419cdc2841e045",
+        "byte_length": 12938
+      },
+      "cleanup": {
+        "path": "replay/cleanup.json",
+        "sha256": "8a10905db0aee1360a4c7b80c65f60cd3c0af6b8d03c1515892aee948d5970c4",
+        "byte_length": 506
+      }
+    },
+    "verify": {
+      "archive_relative_path": "sdk2-creature-own-period-v1-verify-verification-0023080024f8442a81ba8c67f8a9c818",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "7244104dcfe15db4c6f11c84e1c6b2f481bdd815f7288b9e8ed784ea4961e775",
+        "byte_length": 2261
+      },
+      "wall_s": 4.0310000000172295,
+      "invocation": {
+        "path": "invocation.json",
+        "sha256": "8f6f0c46c1e2e1c2b1639e002fc5fc7d8a0ec9f4cefab1142b54473cbf878b86",
+        "byte_length": 19427
+      },
+      "stdout": {
+        "path": "replay/stdout.log",
+        "sha256": "d38f086a302ba21f6e93c401b9b45486cfe244eef8f4b4ac91b25d3624cdb3e2",
+        "byte_length": 20282
+      },
+      "stderr": {
+        "path": "replay/stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "byte_length": 0
+      },
+      "leaf": {
+        "path": "replay/leaf.json",
+        "sha256": "847164be5a8e5bac301bf6a59ddf0bff31589fa8162c7c1b5d5112e96e9a4c36",
+        "byte_length": 13048
+      },
+      "cleanup": {
+        "path": "replay/cleanup.json",
+        "sha256": "8a10905db0aee1360a4c7b80c65f60cd3c0af6b8d03c1515892aee948d5970c4",
+        "byte_length": 506
+      }
+    }
+  },
+  "controls": 239,
+  "control_counts": {
+    "runs": 192,
+    "lag": 34,
+    "deadline": 7,
+    "refuse": 6
+  },
+  "decision": {
+    "starts": 32,
+    "source_frames": 39798,
+    "eligible_commands": 22372,
+    "primary": true,
+    "scores": {
+      "speed": {
+        "primary": {
+          "usable": 8
+        },
+        "control": {
+          "silent": 8
+        },
+        "lead": true
+      },
+      "angle": {
+        "primary": {
+          "late": 8
+        },
+        "control": {
+          "silent": 8
+        },
+        "lead": false
+      },
+      "simultaneous": {
+        "primary": {
+          "late": 8
+        },
+        "control": {
+          "silent": 8
+        },
+        "lead": false
+      }
+    },
+    "unchanged": 8,
+    "negative": 8,
+    "shared_prefixes": 16,
+    "prior_decision": {
+      "starts": 32,
+      "source_frames": 39798,
+      "eligible_commands": 22372,
+      "primary": false,
+      "scores": {
+        "speed": {
+          "primary": {
+            "usable": 8
+          },
+          "control": {
+            "nuisance": 8
+          },
+          "lead": false
+        },
+        "angle": {
+          "primary": {
+            "late": 8
+          },
+          "control": {
+            "silent": 8
+          },
+          "lead": false
+        },
+        "simultaneous": {
+          "primary": {
+            "late": 8
+          },
+          "control": {
+            "silent": 8
+          },
+          "lead": false
+        }
+      },
+      "unchanged": 8,
+      "negative": 8,
+      "shared_prefixes": 16
+    }
+  },
+  "observations": {
+    "rapier_parry_2_1_7_0_r7_0": {
+      "arm": "r7",
+      "acquired": null,
+      "last": 1439,
+      "period": 360,
+      "events": {
+        "speed": {
+          "runs": [],
+          "first": null,
+          "lead": null,
+          "status": "silent",
+          "sample": null
+        },
+        "angle": {
+          "runs": [],
+          "first": null,
+          "lead": null,
+          "status": "silent",
+          "sample": null
+        },
+        "simultaneous": {
+          "runs": [],
+          "first": null,
+          "lead": null,
+          "status": "silent",
+          "sample": null
+        }
+      },
+      "prior_speed": 643,
+      "maximum_loss": 0.11901563510889818,
+      "max_three_minimum": 0.10920047449752025
+    },
+    "rapier_parry_2_1_7_0_r7_1": {
+      "arm": "r7",
+      "acquired": null,
+      "last": 1439,
+      "period": 360,
+      "events": {
+        "speed": {
+          "runs": [],
+          "first": null,
+          "lead": null,
+          "status": "silent",
+          "sample": null
+        },
+        "angle": {
+          "runs": [],
+          "first": null,
+          "lead": null,
+          "status": "silent",
+          "sample": null
+        },
+        "simultaneous": {
+          "runs": [],
+          "first": null,
+          "lead": null,
+          "status": "silent",
+          "sample": null
+        }
+      },
+      "prior_speed": 643,
+      "maximum_loss": 0.11901563510889818,
+      "max_three_minimum": 0.10920047449752025
+    },
+    "rapier_parry_2_1_7_0_reach_0": {
+      "arm": "reach",
+      "acquired": 1147,
+      "last": 1143,
+      "period": 260,
+      "events": {
+        "speed": {
+          "runs": [
+            [
+              1096,
+              1143
+            ]
+          ],
+          "first": 1098,
+          "lead": 49,
+          "status": "usable",
+          "sample": [
+            1098,
+            "023",
+            "123",
+            0.235931361140725,
+            -0.0005274773240264846
+          ]
+        },
+        "angle": {
+          "runs": [
+            [
+              1138,
+              1143
+            ]
+          ],
+          "first": 1140,
+          "lead": 7,
+          "status": "late",
+          "sample": [
+            1140,
+            "03",
+            "03",
+            0.42786172130543476,
+            0.12588981210223832
+          ]
+        },
+        "simultaneous": {
+          "runs": [
+            [
+              1138,
+              1143
+            ]
+          ],
+          "first": 1140,
+          "lead": 7,
+          "status": "late",
+          "sample": [
+            1140,
+            "03",
+            "03",
+            0.42786172130543476,
+            0.12588981210223832
+          ]
+        }
+      },
+      "prior_speed": 1098,
+      "maximum_loss": 0.8134113561493969,
+      "max_three_minimum": 0.7877988703265929
+    },
+    "rapier_parry_2_1_7_0_reach_1": {
+      "arm": "reach",
+      "acquired": 1147,
+      "last": 1143,
+      "period": 260,
+      "events": {
+        "speed": {
+          "runs": [
+            [
+              1096,
+              1143
+            ]
+          ],
+          "first": 1098,
+          "lead": 49,
+          "status": "usable",
+          "sample": [
+            1098,
+            "023",
+            "123",
+            0.235931361140725,
+            -0.0005274773240264846
+          ]
+        },
+        "angle": {
+          "runs": [
+            [
+              1138,
+              1143
+            ]
+          ],
+          "first": 1140,
+          "lead": 7,
+          "status": "late",
+          "sample": [
+            1140,
+            "03",
+            "03",
+            0.42786172130543476,
+            0.12588981210223832
+          ]
+        },
+        "simultaneous": {
+          "runs": [
+            [
+              1138,
+              1143
+            ]
+          ],
+          "first": 1140,
+          "lead": 7,
+          "status": "late",
+          "sample": [
+            1140,
+            "03",
+            "03",
+            0.42786172130543476,
+            0.12588981210223832
+          ]
+        }
+      },
+      "prior_speed": 1098,
+      "maximum_loss": 0.8134113561493969,
+      "max_three_minimum": 0.7877988703265929
+    },
+    "rapier_parry_2_1_7_0_return_0": {
+      "arm": "return",
+      "acquired": 1147,
+      "last": 1143,
+      "period": 260,
+      "events": {
+        "speed": {
+          "runs": [
+            [
+              1096,
+              1143
+            ]
+          ],
+          "first": 1098,
+          "lead": 49,
+          "status": "usable",
+          "sample": [
+            1098,
+            "023",
+            "123",
+            0.235931361140725,
+            -0.0005274773240264846
+          ]
+        },
+        "angle": {
+          "runs": [
+            [
+              1138,
+              1143
+            ]
+          ],
+          "first": 1140,
+          "lead": 7,
+          "status": "late",
+          "sample": [
+            1140,
+            "03",
+            "03",
+            0.42786172130543476,
+            0.12588981210223832
+          ]
+        },
+        "simultaneous": {
+          "runs": [
+            [
+              1138,
+              1143
+            ]
+          ],
+          "first": 1140,
+          "lead": 7,
+          "status": "late",
+          "sample": [
+            1140,
+            "03",
+            "03",
+            0.42786172130543476,
+            0.12588981210223832
+          ]
+        }
+      },
+      "prior_speed": 1098,
+      "maximum_loss": 0.8134113561493969,
+      "max_three_minimum": 0.7877988703265929
+    },
+    "rapier_parry_2_1_7_0_return_1": {
+      "arm": "return",
+      "acquired": 1147,
+      "last": 1143,
+      "period": 260,
+      "events": {
+        "speed": {
+          "runs": [
+            [
+              1096,
+              1143
+            ]
+          ],
+          "first": 1098,
+          "lead": 49,
+          "status": "usable",
+          "sample": [
+            1098,
+            "023",
+            "123",
+            0.235931361140725,
+            -0.0005274773240264846
+          ]
+        },
+        "angle": {
+          "runs": [
+            [
+              1138,
+              1143
+            ]
+          ],
+          "first": 1140,
+          "lead": 7,
+          "status": "late",
+          "sample": [
+            1140,
+            "03",
+            "03",
+            0.42786172130543476,
+            0.12588981210223832
+          ]
+        },
+        "simultaneous": {
+          "runs": [
+            [
+              1138,
+              1143
+            ]
+          ],
+          "first": 1140,
+          "lead": 7,
+          "status": "late",
+          "sample": [
+            1140,
+            "03",
+            "03",
+            0.42786172130543476,
+            0.12588981210223832
+          ]
+        }
+      },
+      "prior_speed": 1098,
+      "maximum_loss": 0.8134113561493969,
+      "max_three_minimum": 0.7877988703265929
+    },
+    "rapier_parry_2_1_7_0_v187_0": {
+      "arm": "v187",
+      "acquired": 1147,
+      "last": 1143,
+      "period": 260,
+      "events": {
+        "speed": {
+          "runs": [
+            [
+              1096,
+              1143
+            ]
+          ],
+          "first": 1098,
+          "lead": 49,
+          "status": "usable",
+          "sample": [
+            1098,
+            "023",
+            "123",
+            0.235931361140725,
+            -0.0005274773240264846
+          ]
+        },
+        "angle": {
+          "runs": [
+            [
+              1138,
+              1143
+            ]
+          ],
+          "first": 1140,
+          "lead": 7,
+          "status": "late",
+          "sample": [
+            1140,
+            "03",
+            "03",
+            0.42786172130543476,
+            0.12588981210223832
+          ]
+        },
+        "simultaneous": {
+          "runs": [
+            [
+              1138,
+              1143
+            ]
+          ],
+          "first": 1140,
+          "lead": 7,
+          "status": "late",
+          "sample": [
+            1140,
+            "03",
+            "03",
+            0.42786172130543476,
+            0.12588981210223832
+          ]
+        }
+      },
+      "prior_speed": 1098,
+      "maximum_loss": 0.8134113561493969,
+      "max_three_minimum": 0.7877988703265929
+    },
+    "rapier_parry_2_1_7_0_v187_1": {
+      "arm": "v187",
+      "acquired": 1147,
+      "last": 1143,
+      "period": 260,
+      "events": {
+        "speed": {
+          "runs": [
+            [
+              1096,
+              1143
+            ]
+          ],
+          "first": 1098,
+          "lead": 49,
+          "status": "usable",
+          "sample": [
+            1098,
+            "023",
+            "123",
+            0.235931361140725,
+            -0.0005274773240264846
+          ]
+        },
+        "angle": {
+          "runs": [
+            [
+              1138,
+              1143
+            ]
+          ],
+          "first": 1140,
+          "lead": 7,
+          "status": "late",
+          "sample": [
+            1140,
+            "03",
+            "03",
+            0.42786172130543476,
+            0.12588981210223832
+          ]
+        },
+        "simultaneous": {
+          "runs": [
+            [
+              1138,
+              1143
+            ]
+          ],
+          "first": 1140,
+          "lead": 7,
+          "status": "late",
+          "sample": [
+            1140,
+            "03",
+            "03",
+            0.42786172130543476,
+            0.12588981210223832
+          ]
+        }
+      },
+      "prior_speed": 1098,
+      "maximum_loss": 0.8134113561493969,
+      "max_three_minimum": 0.7877988703265929
+    },
+    "rapier_parry_2_1_7_1_r7_0": {
+      "arm": "r7",
+      "acquired": null,
+      "last": 1439,
+      "period": 360,
+      "events": {
+        "speed": {
+          "runs": [],
+          "first": null,
+          "lead": null,
+          "status": "silent",
+          "sample": null
+        },
+        "angle": {
+          "runs": [],
+          "first": null,
+          "lead": null,
+          "status": "silent",
+          "sample": null
+        },
+        "simultaneous": {
+          "runs": [],
+          "first": null,
+          "lead": null,
+          "status": "silent",
+          "sample": null
+        }
+      },
+      "prior_speed": 643,
+      "maximum_loss": 0.12287036885414214,
+      "max_three_minimum": 0.1061737982890176
+    },
+    "rapier_parry_2_1_7_1_r7_1": {
+      "arm": "r7",
+      "acquired": null,
+      "last": 1439,
+      "period": 360,
+      "events": {
+        "speed": {
+          "runs": [],
+          "first": null,
+          "lead": null,
+          "status": "silent",
+          "sample": null
+        },
+        "angle": {
+          "runs": [],
+          "first": null,
+          "lead": null,
+          "status": "silent",
+          "sample": null
+        },
+        "simultaneous": {
+          "runs": [],
+          "first": null,
+          "lead": null,
+          "status": "silent",
+          "sample": null
+        }
+      },
+      "prior_speed": 643,
+      "maximum_loss": 0.12287036885414214,
+      "max_three_minimum": 0.1061737982890176
+    },
+    "rapier_parry_2_1_7_1_reach_0": {
+      "arm": "reach",
+      "acquired": 1149,
+      "last": 1144,
+      "period": 260,
+      "events": {
+        "speed": {
+          "runs": [
+            [
+              1096,
+              1144
+            ]
+          ],
+          "first": 1098,
+          "lead": 51,
+          "status": "usable",
+          "sample": [
+            1098,
+            "023",
+            "123",
+            0.24040342331836254,
+            -0.00019998754208495895
+          ]
+        },
+        "angle": {
+          "runs": [
+            [
+              1138,
+              1144
+            ]
+          ],
+          "first": 1140,
+          "lead": 9,
+          "status": "late",
+          "sample": [
+            1140,
+            "03",
+            "03",
+            0.3840166150600607,
+            0.1213077992493554
+          ]
+        },
+        "simultaneous": {
+          "runs": [
+            [
+              1138,
+              1144
+            ]
+          ],
+          "first": 1140,
+          "lead": 9,
+          "status": "late",
+          "sample": [
+            1140,
+            "03",
+            "03",
+            0.3840166150600607,
+            0.1213077992493554
+          ]
+        }
+      },
+      "prior_speed": 1098,
+      "maximum_loss": 0.7763569567597233,
+      "max_three_minimum": 0.7409760781856107
+    },
+    "rapier_parry_2_1_7_1_reach_1": {
+      "arm": "reach",
+      "acquired": 1149,
+      "last": 1144,
+      "period": 260,
+      "events": {
+        "speed": {
+          "runs": [
+            [
+              1096,
+              1144
+            ]
+          ],
+          "first": 1098,
+          "lead": 51,
+          "status": "usable",
+          "sample": [
+            1098,
+            "023",
+            "123",
+            0.24040342331836254,
+            -0.00019998754208495895
+          ]
+        },
+        "angle": {
+          "runs": [
+            [
+              1138,
+              1144
+            ]
+          ],
+          "first": 1140,
+          "lead": 9,
+          "status": "late",
+          "sample": [
+            1140,
+            "03",
+            "03",
+            0.3840166150600607,
+            0.1213077992493554
+          ]
+        },
+        "simultaneous": {
+          "runs": [
+            [
+              1138,
+              1144
+            ]
+          ],
+          "first": 1140,
+          "lead": 9,
+          "status": "late",
+          "sample": [
+            1140,
+            "03",
+            "03",
+            0.3840166150600607,
+            0.1213077992493554
+          ]
+        }
+      },
+      "prior_speed": 1098,
+      "maximum_loss": 0.7763569567597233,
+      "max_three_minimum": 0.7409760781856107
+    },
+    "rapier_parry_2_1_7_1_return_0": {
+      "arm": "return",
+      "acquired": 1149,
+      "last": 1144,
+      "period": 260,
+      "events": {
+        "speed": {
+          "runs": [
+            [
+              1096,
+              1144
+            ]
+          ],
+          "first": 1098,
+          "lead": 51,
+          "status": "usable",
+          "sample": [
+            1098,
+            "023",
+            "123",
+            0.24040342331836254,
+            -0.00019998754208495895
+          ]
+        },
+        "angle": {
+          "runs": [
+            [
+              1138,
+              1144
+            ]
+          ],
+          "first": 1140,
+          "lead": 9,
+          "status": "late",
+          "sample": [
+            1140,
+            "03",
+            "03",
+            0.3840166150600607,
+            0.1213077992493554
+          ]
+        },
+        "simultaneous": {
+          "runs": [
+            [
+              1138,
+              1144
+            ]
+          ],
+          "first": 1140,
+          "lead": 9,
+          "status": "late",
+          "sample": [
+            1140,
+            "03",
+            "03",
+            0.3840166150600607,
+            0.1213077992493554
+          ]
+        }
+      },
+      "prior_speed": 1098,
+      "maximum_loss": 0.7763569567597233,
+      "max_three_minimum": 0.7409760781856107
+    },
+    "rapier_parry_2_1_7_1_return_1": {
+      "arm": "return",
+      "acquired": 1149,
+      "last": 1144,
+      "period": 260,
+      "events": {
+        "speed": {
+          "runs": [
+            [
+              1096,
+              1144
+            ]
+          ],
+          "first": 1098,
+          "lead": 51,
+          "status": "usable",
+          "sample": [
+            1098,
+            "023",
+            "123",
+            0.24040342331836254,
+            -0.00019998754208495895
+          ]
+        },
+        "angle": {
+          "runs": [
+            [
+              1138,
+              1144
+            ]
+          ],
+          "first": 1140,
+          "lead": 9,
+          "status": "late",
+          "sample": [
+            1140,
+            "03",
+            "03",
+            0.3840166150600607,
+            0.1213077992493554
+          ]
+        },
+        "simultaneous": {
+          "runs": [
+            [
+              1138,
+              1144
+            ]
+          ],
+          "first": 1140,
+          "lead": 9,
+          "status": "late",
+          "sample": [
+            1140,
+            "03",
+            "03",
+            0.3840166150600607,
+            0.1213077992493554
+          ]
+        }
+      },
+      "prior_speed": 1098,
+      "maximum_loss": 0.7763569567597233,
+      "max_three_minimum": 0.7409760781856107
+    },
+    "rapier_parry_2_1_7_1_v187_0": {
+      "arm": "v187",
+      "acquired": 1149,
+      "last": 1144,
+      "period": 260,
+      "events": {
+        "speed": {
+          "runs": [
+            [
+              1096,
+              1144
+            ]
+          ],
+          "first": 1098,
+          "lead": 51,
+          "status": "usable",
+          "sample": [
+            1098,
+            "023",
+            "123",
+            0.24040342331836254,
+            -0.00019998754208495895
+          ]
+        },
+        "angle": {
+          "runs": [
+            [
+              1138,
+              1144
+            ]
+          ],
+          "first": 1140,
+          "lead": 9,
+          "status": "late",
+          "sample": [
+            1140,
+            "03",
+            "03",
+            0.3840166150600607,
+            0.1213077992493554
+          ]
+        },
+        "simultaneous": {
+          "runs": [
+            [
+              1138,
+              1144
+            ]
+          ],
+          "first": 1140,
+          "lead": 9,
+          "status": "late",
+          "sample": [
+            1140,
+            "03",
+            "03",
+            0.3840166150600607,
+            0.1213077992493554
+          ]
+        }
+      },
+      "prior_speed": 1098,
+      "maximum_loss": 0.7763569567597233,
+      "max_three_minimum": 0.7409760781856107
+    },
+    "rapier_parry_2_1_7_1_v187_1": {
+      "arm": "v187",
+      "acquired": 1149,
+      "last": 1144,
+      "period": 260,
+      "events": {
+        "speed": {
+          "runs": [
+            [
+              1096,
+              1144
+            ]
+          ],
+          "first": 1098,
+          "lead": 51,
+          "status": "usable",
+          "sample": [
+            1098,
+            "023",
+            "123",
+            0.24040342331836254,
+            -0.00019998754208495895
+          ]
+        },
+        "angle": {
+          "runs": [
+            [
+              1138,
+              1144
+            ]
+          ],
+          "first": 1140,
+          "lead": 9,
+          "status": "late",
+          "sample": [
+            1140,
+            "03",
+            "03",
+            0.3840166150600607,
+            0.1213077992493554
+          ]
+        },
+        "simultaneous": {
+          "runs": [
+            [
+              1138,
+              1144
+            ]
+          ],
+          "first": 1140,
+          "lead": 9,
+          "status": "late",
+          "sample": [
+            1140,
+            "03",
+            "03",
+            0.3840166150600607,
+            0.1213077992493554
+          ]
+        }
+      },
+      "prior_speed": 1098,
+      "maximum_loss": 0.7763569567597233,
+      "max_three_minimum": 0.7409760781856107
+    },
+    "rapier_parry_4_1_7_0_r7_0": {
+      "arm": "r7",
+      "acquired": null,
+      "last": 1439,
+      "period": 360,
+      "events": {
+        "speed": {
+          "runs": [],
+          "first": null,
+          "lead": null,
+          "status": "silent",
+          "sample": null
+        },
+        "angle": {
+          "runs": [],
+          "first": null,
+          "lead": null,
+          "status": "silent",
+          "sample": null
+        },
+        "simultaneous": {
+          "runs": [],
+          "first": null,
+          "lead": null,
+          "status": "silent",
+          "sample": null
+        }
+      },
+      "prior_speed": 643,
+      "maximum_loss": 0.11596420889714686,
+      "max_three_minimum": 0.11004967394361187
+    },
+    "rapier_parry_4_1_7_0_r7_1": {
+      "arm": "r7",
+      "acquired": null,
+      "last": 1439,
+      "period": 360,
+      "events": {
+        "speed": {
+          "runs": [],
+          "first": null,
+          "lead": null,
+          "status": "silent",
+          "sample": null
+        },
+        "angle": {
+          "runs": [],
+          "first": null,
+          "lead": null,
+          "status": "silent",
+          "sample": null
+        },
+        "simultaneous": {
+          "runs": [],
+          "first": null,
+          "lead": null,
+          "status": "silent",
+          "sample": null
+        }
+      },
+      "prior_speed": 643,
+      "maximum_loss": 0.11596420889714686,
+      "max_three_minimum": 0.11004967394361187
+    },
+    "rapier_parry_4_1_7_0_reach_0": {
+      "arm": "reach",
+      "acquired": 1149,
+      "last": 1145,
+      "period": 260,
+      "events": {
+        "speed": {
+          "runs": [
+            [
+              1094,
+              1145
+            ]
+          ],
+          "first": 1096,
+          "lead": 53,
+          "status": "usable",
+          "sample": [
+            1096,
+            "023",
+            "0123",
+            0.23810244369954725,
+            -7.378062579273259e-05
+          ]
+        },
+        "angle": {
+          "runs": [
+            [
+              1139,
+              1145
+            ]
+          ],
+          "first": 1141,
+          "lead": 8,
+          "status": "late",
+          "sample": [
+            1141,
+            "03",
+            "03",
+            0.30061464176531716,
+            0.12165280807797928
+          ]
+        },
+        "simultaneous": {
+          "runs": [
+            [
+              1139,
+              1145
+            ]
+          ],
+          "first": 1141,
+          "lead": 8,
+          "status": "late",
+          "sample": [
+            1141,
+            "03",
+            "03",
+            0.30061464176531716,
+            0.12165280807797928
+          ]
+        }
+      },
+      "prior_speed": 1096,
+      "maximum_loss": 0.7200147736285805,
+      "max_three_minimum": 0.6966668392324766
+    },
+    "rapier_parry_4_1_7_0_reach_1": {
+      "arm": "reach",
+      "acquired": 1149,
+      "last": 1145,
+      "period": 260,
+      "events": {
+        "speed": {
+          "runs": [
+            [
+              1094,
+              1145
+            ]
+          ],
+          "first": 1096,
+          "lead": 53,
+          "status": "usable",
+          "sample": [
+            1096,
+            "023",
+            "0123",
+            0.23810244369954725,
+            -7.378062579273259e-05
+          ]
+        },
+        "angle": {
+          "runs": [
+            [
+              1139,
+              1145
+            ]
+          ],
+          "first": 1141,
+          "lead": 8,
+          "status": "late",
+          "sample": [
+            1141,
+            "03",
+            "03",
+            0.30061464176531716,
+            0.12165280807797928
+          ]
+        },
+        "simultaneous": {
+          "runs": [
+            [
+              1139,
+              1145
+            ]
+          ],
+          "first": 1141,
+          "lead": 8,
+          "status": "late",
+          "sample": [
+            1141,
+            "03",
+            "03",
+            0.30061464176531716,
+            0.12165280807797928
+          ]
+        }
+      },
+      "prior_speed": 1096,
+      "maximum_loss": 0.7200147736285805,
+      "max_three_minimum": 0.6966668392324766
+    },
+    "rapier_parry_4_1_7_0_return_0": {
+      "arm": "return",
+      "acquired": 1149,
+      "last": 1145,
+      "period": 260,
+      "events": {
+        "speed": {
+          "runs": [
+            [
+              1094,
+              1145
+            ]
+          ],
+          "first": 1096,
+          "lead": 53,
+          "status": "usable",
+          "sample": [
+            1096,
+            "023",
+            "0123",
+            0.23810244369954725,
+            -7.378062579273259e-05
+          ]
+        },
+        "angle": {
+          "runs": [
+            [
+              1139,
+              1145
+            ]
+          ],
+          "first": 1141,
+          "lead": 8,
+          "status": "late",
+          "sample": [
+            1141,
+            "03",
+            "03",
+            0.30061464176531716,
+            0.12165280807797928
+          ]
+        },
+        "simultaneous": {
+          "runs": [
+            [
+              1139,
+              1145
+            ]
+          ],
+          "first": 1141,
+          "lead": 8,
+          "status": "late",
+          "sample": [
+            1141,
+            "03",
+            "03",
+            0.30061464176531716,
+            0.12165280807797928
+          ]
+        }
+      },
+      "prior_speed": 1096,
+      "maximum_loss": 0.7200147736285805,
+      "max_three_minimum": 0.6966668392324766
+    },
+    "rapier_parry_4_1_7_0_return_1": {
+      "arm": "return",
+      "acquired": 1149,
+      "last": 1145,
+      "period": 260,
+      "events": {
+        "speed": {
+          "runs": [
+            [
+              1094,
+              1145
+            ]
+          ],
+          "first": 1096,
+          "lead": 53,
+          "status": "usable",
+          "sample": [
+            1096,
+            "023",
+            "0123",
+            0.23810244369954725,
+            -7.378062579273259e-05
+          ]
+        },
+        "angle": {
+          "runs": [
+            [
+              1139,
+              1145
+            ]
+          ],
+          "first": 1141,
+          "lead": 8,
+          "status": "late",
+          "sample": [
+            1141,
+            "03",
+            "03",
+            0.30061464176531716,
+            0.12165280807797928
+          ]
+        },
+        "simultaneous": {
+          "runs": [
+            [
+              1139,
+              1145
+            ]
+          ],
+          "first": 1141,
+          "lead": 8,
+          "status": "late",
+          "sample": [
+            1141,
+            "03",
+            "03",
+            0.30061464176531716,
+            0.12165280807797928
+          ]
+        }
+      },
+      "prior_speed": 1096,
+      "maximum_loss": 0.7200147736285805,
+      "max_three_minimum": 0.6966668392324766
+    },
+    "rapier_parry_4_1_7_0_v187_0": {
+      "arm": "v187",
+      "acquired": 1149,
+      "last": 1145,
+      "period": 260,
+      "events": {
+        "speed": {
+          "runs": [
+            [
+              1094,
+              1145
+            ]
+          ],
+          "first": 1096,
+          "lead": 53,
+          "status": "usable",
+          "sample": [
+            1096,
+            "023",
+            "0123",
+            0.23810244369954725,
+            -7.378062579273259e-05
+          ]
+        },
+        "angle": {
+          "runs": [
+            [
+              1139,
+              1145
+            ]
+          ],
+          "first": 1141,
+          "lead": 8,
+          "status": "late",
+          "sample": [
+            1141,
+            "03",
+            "03",
+            0.30061464176531716,
+            0.12165280807797928
+          ]
+        },
+        "simultaneous": {
+          "runs": [
+            [
+              1139,
+              1145
+            ]
+          ],
+          "first": 1141,
+          "lead": 8,
+          "status": "late",
+          "sample": [
+            1141,
+            "03",
+            "03",
+            0.30061464176531716,
+            0.12165280807797928
+          ]
+        }
+      },
+      "prior_speed": 1096,
+      "maximum_loss": 0.7200147736285805,
+      "max_three_minimum": 0.6966668392324766
+    },
+    "rapier_parry_4_1_7_0_v187_1": {
+      "arm": "v187",
+      "acquired": 1149,
+      "last": 1145,
+      "period": 260,
+      "events": {
+        "speed": {
+          "runs": [
+            [
+              1094,
+              1145
+            ]
+          ],
+          "first": 1096,
+          "lead": 53,
+          "status": "usable",
+          "sample": [
+            1096,
+            "023",
+            "0123",
+            0.23810244369954725,
+            -7.378062579273259e-05
+          ]
+        },
+        "angle": {
+          "runs": [
+            [
+              1139,
+              1145
+            ]
+          ],
+          "first": 1141,
+          "lead": 8,
+          "status": "late",
+          "sample": [
+            1141,
+            "03",
+            "03",
+            0.30061464176531716,
+            0.12165280807797928
+          ]
+        },
+        "simultaneous": {
+          "runs": [
+            [
+              1139,
+              1145
+            ]
+          ],
+          "first": 1141,
+          "lead": 8,
+          "status": "late",
+          "sample": [
+            1141,
+            "03",
+            "03",
+            0.30061464176531716,
+            0.12165280807797928
+          ]
+        }
+      },
+      "prior_speed": 1096,
+      "maximum_loss": 0.7200147736285805,
+      "max_three_minimum": 0.6966668392324766
+    },
+    "rapier_parry_4_1_7_1_r7_0": {
+      "arm": "r7",
+      "acquired": null,
+      "last": 1439,
+      "period": 360,
+      "events": {
+        "speed": {
+          "runs": [],
+          "first": null,
+          "lead": null,
+          "status": "silent",
+          "sample": null
+        },
+        "angle": {
+          "runs": [],
+          "first": null,
+          "lead": null,
+          "status": "silent",
+          "sample": null
+        },
+        "simultaneous": {
+          "runs": [],
+          "first": null,
+          "lead": null,
+          "status": "silent",
+          "sample": null
+        }
+      },
+      "prior_speed": 643,
+      "maximum_loss": 0.1156916723898773,
+      "max_three_minimum": 0.1098370344471014
+    },
+    "rapier_parry_4_1_7_1_r7_1": {
+      "arm": "r7",
+      "acquired": null,
+      "last": 1439,
+      "period": 360,
+      "events": {
+        "speed": {
+          "runs": [],
+          "first": null,
+          "lead": null,
+          "status": "silent",
+          "sample": null
+        },
+        "angle": {
+          "runs": [],
+          "first": null,
+          "lead": null,
+          "status": "silent",
+          "sample": null
+        },
+        "simultaneous": {
+          "runs": [],
+          "first": null,
+          "lead": null,
+          "status": "silent",
+          "sample": null
+        }
+      },
+      "prior_speed": 643,
+      "maximum_loss": 0.1156916723898773,
+      "max_three_minimum": 0.1098370344471014
+    },
+    "rapier_parry_4_1_7_1_reach_0": {
+      "arm": "reach",
+      "acquired": 1151,
+      "last": 1146,
+      "period": 260,
+      "events": {
+        "speed": {
+          "runs": [
+            [
+              1094,
+              1146
+            ]
+          ],
+          "first": 1096,
+          "lead": 55,
+          "status": "usable",
+          "sample": [
+            1096,
+            "023",
+            "0123",
+            0.25795626785783754,
+            0.0008941828140158654
+          ]
+        },
+        "angle": {
+          "runs": [
+            [
+              1140,
+              1146
+            ]
+          ],
+          "first": 1142,
+          "lead": 9,
+          "status": "late",
+          "sample": [
+            1142,
+            "03",
+            "03",
+            0.2606247128571233,
+            0.12432793332331352
+          ]
+        },
+        "simultaneous": {
+          "runs": [
+            [
+              1140,
+              1146
+            ]
+          ],
+          "first": 1142,
+          "lead": 9,
+          "status": "late",
+          "sample": [
+            1142,
+            "03",
+            "03",
+            0.2606247128571233,
+            0.12432793332331352
+          ]
+        }
+      },
+      "prior_speed": 1096,
+      "maximum_loss": 0.6141539623828358,
+      "max_three_minimum": 0.60229115736668
+    },
+    "rapier_parry_4_1_7_1_reach_1": {
+      "arm": "reach",
+      "acquired": 1151,
+      "last": 1146,
+      "period": 260,
+      "events": {
+        "speed": {
+          "runs": [
+            [
+              1094,
+              1146
+            ]
+          ],
+          "first": 1096,
+          "lead": 55,
+          "status": "usable",
+          "sample": [
+            1096,
+            "023",
+            "0123",
+            0.25795626785783754,
+            0.0008941828140158654
+          ]
+        },
+        "angle": {
+          "runs": [
+            [
+              1140,
+              1146
+            ]
+          ],
+          "first": 1142,
+          "lead": 9,
+          "status": "late",
+          "sample": [
+            1142,
+            "03",
+            "03",
+            0.2606247128571233,
+            0.12432793332331352
+          ]
+        },
+        "simultaneous": {
+          "runs": [
+            [
+              1140,
+              1146
+            ]
+          ],
+          "first": 1142,
+          "lead": 9,
+          "status": "late",
+          "sample": [
+            1142,
+            "03",
+            "03",
+            0.2606247128571233,
+            0.12432793332331352
+          ]
+        }
+      },
+      "prior_speed": 1096,
+      "maximum_loss": 0.6141539623828358,
+      "max_three_minimum": 0.60229115736668
+    },
+    "rapier_parry_4_1_7_1_return_0": {
+      "arm": "return",
+      "acquired": 1151,
+      "last": 1146,
+      "period": 260,
+      "events": {
+        "speed": {
+          "runs": [
+            [
+              1094,
+              1146
+            ]
+          ],
+          "first": 1096,
+          "lead": 55,
+          "status": "usable",
+          "sample": [
+            1096,
+            "023",
+            "0123",
+            0.25795626785783754,
+            0.0008941828140158654
+          ]
+        },
+        "angle": {
+          "runs": [
+            [
+              1140,
+              1146
+            ]
+          ],
+          "first": 1142,
+          "lead": 9,
+          "status": "late",
+          "sample": [
+            1142,
+            "03",
+            "03",
+            0.2606247128571233,
+            0.12432793332331352
+          ]
+        },
+        "simultaneous": {
+          "runs": [
+            [
+              1140,
+              1146
+            ]
+          ],
+          "first": 1142,
+          "lead": 9,
+          "status": "late",
+          "sample": [
+            1142,
+            "03",
+            "03",
+            0.2606247128571233,
+            0.12432793332331352
+          ]
+        }
+      },
+      "prior_speed": 1096,
+      "maximum_loss": 0.6141539623828358,
+      "max_three_minimum": 0.60229115736668
+    },
+    "rapier_parry_4_1_7_1_return_1": {
+      "arm": "return",
+      "acquired": 1151,
+      "last": 1146,
+      "period": 260,
+      "events": {
+        "speed": {
+          "runs": [
+            [
+              1094,
+              1146
+            ]
+          ],
+          "first": 1096,
+          "lead": 55,
+          "status": "usable",
+          "sample": [
+            1096,
+            "023",
+            "0123",
+            0.25795626785783754,
+            0.0008941828140158654
+          ]
+        },
+        "angle": {
+          "runs": [
+            [
+              1140,
+              1146
+            ]
+          ],
+          "first": 1142,
+          "lead": 9,
+          "status": "late",
+          "sample": [
+            1142,
+            "03",
+            "03",
+            0.2606247128571233,
+            0.12432793332331352
+          ]
+        },
+        "simultaneous": {
+          "runs": [
+            [
+              1140,
+              1146
+            ]
+          ],
+          "first": 1142,
+          "lead": 9,
+          "status": "late",
+          "sample": [
+            1142,
+            "03",
+            "03",
+            0.2606247128571233,
+            0.12432793332331352
+          ]
+        }
+      },
+      "prior_speed": 1096,
+      "maximum_loss": 0.6141539623828358,
+      "max_three_minimum": 0.60229115736668
+    },
+    "rapier_parry_4_1_7_1_v187_0": {
+      "arm": "v187",
+      "acquired": 1151,
+      "last": 1146,
+      "period": 260,
+      "events": {
+        "speed": {
+          "runs": [
+            [
+              1094,
+              1146
+            ]
+          ],
+          "first": 1096,
+          "lead": 55,
+          "status": "usable",
+          "sample": [
+            1096,
+            "023",
+            "0123",
+            0.25795626785783754,
+            0.0008941828140158654
+          ]
+        },
+        "angle": {
+          "runs": [
+            [
+              1140,
+              1146
+            ]
+          ],
+          "first": 1142,
+          "lead": 9,
+          "status": "late",
+          "sample": [
+            1142,
+            "03",
+            "03",
+            0.2606247128571233,
+            0.12432793332331352
+          ]
+        },
+        "simultaneous": {
+          "runs": [
+            [
+              1140,
+              1146
+            ]
+          ],
+          "first": 1142,
+          "lead": 9,
+          "status": "late",
+          "sample": [
+            1142,
+            "03",
+            "03",
+            0.2606247128571233,
+            0.12432793332331352
+          ]
+        }
+      },
+      "prior_speed": 1096,
+      "maximum_loss": 0.6141539623828358,
+      "max_three_minimum": 0.60229115736668
+    },
+    "rapier_parry_4_1_7_1_v187_1": {
+      "arm": "v187",
+      "acquired": 1151,
+      "last": 1146,
+      "period": 260,
+      "events": {
+        "speed": {
+          "runs": [
+            [
+              1094,
+              1146
+            ]
+          ],
+          "first": 1096,
+          "lead": 55,
+          "status": "usable",
+          "sample": [
+            1096,
+            "023",
+            "0123",
+            0.25795626785783754,
+            0.0008941828140158654
+          ]
+        },
+        "angle": {
+          "runs": [
+            [
+              1140,
+              1146
+            ]
+          ],
+          "first": 1142,
+          "lead": 9,
+          "status": "late",
+          "sample": [
+            1142,
+            "03",
+            "03",
+            0.2606247128571233,
+            0.12432793332331352
+          ]
+        },
+        "simultaneous": {
+          "runs": [
+            [
+              1140,
+              1146
+            ]
+          ],
+          "first": 1142,
+          "lead": 9,
+          "status": "late",
+          "sample": [
+            1142,
+            "03",
+            "03",
+            0.2606247128571233,
+            0.12432793332331352
+          ]
+        }
+      },
+      "prior_speed": 1096,
+      "maximum_loss": 0.6141539623828358,
+      "max_three_minimum": 0.60229115736668
+    }
+  },
+  "measured_sha256": "fd4802f3a78f3a242b2d33894e01df796dc0471fad91c8c16678226330ba1ad7",
+  "independent_sha256": "fd4802f3a78f3a242b2d33894e01df796dc0471fad91c8c16678226330ba1ad7",
+  "independent_agreement": true,
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "trace": {
+    "path": "matched.jsonl",
+    "sha256": "7e69655e85540ad32cf53e1bd8c03a4e2baa78b92f73c022337af3867d7c376d",
+    "byte_length": 2176200
+  },
+  "independent_result": {
+    "starts": 32,
+    "source_frames": 39798,
+    "eligible_commands": 22372,
+    "primary": true,
+    "scores": {
+      "speed": {
+        "primary": {
+          "usable": 8
+        },
+        "control": {
+          "silent": 8
+        },
+        "lead": true
+      },
+      "angle": {
+        "primary": {
+          "late": 8
+        },
+        "control": {
+          "silent": 8
+        },
+        "lead": false
+      },
+      "simultaneous": {
+        "primary": {
+          "late": 8
+        },
+        "control": {
+          "silent": 8
+        },
+        "lead": false
+      }
+    },
+    "unchanged": 8,
+    "negative": 8,
+    "shared_prefixes": 16,
+    "prior_decision": {
+      "starts": 32,
+      "source_frames": 39798,
+      "eligible_commands": 22372,
+      "primary": false,
+      "scores": {
+        "speed": {
+          "primary": {
+            "usable": 8
+          },
+          "control": {
+            "nuisance": 8
+          },
+          "lead": false
+        },
+        "angle": {
+          "primary": {
+            "late": 8
+          },
+          "control": {
+            "silent": 8
+          },
+          "lead": false
+        },
+        "simultaneous": {
+          "primary": {
+            "late": 8
+          },
+          "control": {
+            "silent": 8
+          },
+          "lead": false
+        }
+      },
+      "unchanged": 8,
+      "negative": 8,
+      "shared_prefixes": 16
+    }
+  },
+  "model_trained": false,
+  "physical_acceptance_authority": false,
+  "automatic_adoption": false,
+  "training_data_authority": false,
+  "qualification_authority": false,
+  "release_authority": false,
+  "challenge_execution_authority": false,
+  "equivalence_authority": false,
+  "source_result": {
+    "path": "sdk/discovery/creature_cycle_loss_result_v1.json",
+    "sha256": "67c4d361ad88522dc333e066a10d933c8c4bd843775d447025042c8ea519045d",
+    "byte_length": 73463
+  },
+  "native_source": {
+    "path": "sdk/discovery/creature_reach_return_result_v1.json",
+    "sha256": "4dd3f138de2de2f7d456cf25f4a6cc89e84717b2609fc761e31487f198ef8767",
+    "byte_length": 299918
+  },
+  "status": "matched_cycle_speed_warning_on_exposed_histories",
+  "finding": "Using the 360 command lag on opening 7 removed all eight nuisance alerts. The 260 command comparison on stride 187 retained all eight early alerts at commands 1096 or 1098, 49 to 55 commands before acquisition. Both angle tests remained late on all eight.",
+  "interpretation": "The largest minimum loss across three consecutive commands stayed below 0.111 m/s on every control and exceeded 0.60 m/s on every impaired stride 187 prefix. A later peak is descriptive. Use only delivered measurements available by the first crossing of the fixed rule. Four body and side cases with two copies cannot establish the rate on unseen starts.",
+  "next_action": "Freeze the phase-matched sensor and verify the alerts on new Rapier starts before crediting any response. Compare a distinct change to the stance and swing path with unchanged stride 187 and opening 7. Preserve the original early and late distances, joint limits, intervention timing and motor delivery."
+}
