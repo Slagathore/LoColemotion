@@ -103,7 +103,7 @@ def signed_terms(packet):
     if packet.get("feedback_schema") != "locolemotion_signed_feedback_session_v1":
         return None
     lean = packet["schema_version"] in ("locolemotion_lean_return_input_v1", "locolemotion_timed_return_input_v1",
-                                          "locolemotion_plant_return_input_v1")
+                                          "locolemotion_plant_return_input_v1", "locolemotion_reach_return_input_v1")
     stride = lean or packet["schema_version"] == "locolemotion_stride_transfer_input_v1"
     require((stride or packet["schema_version"] == "locolemotion_signed_feedback_input_v1")
             and ("continuation" in packet) == stride

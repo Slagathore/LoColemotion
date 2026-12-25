@@ -12,7 +12,11 @@ from creature_feedback_replay import COMMAND, identity
 def reconstruct(packet, samples, case):
     # These roles have no Jolt effort channel. Bind the horizon to the signed
     # packet before accepting an absent effort stream on either complete role.
-    binding(packet)
+    if packet.get("schema_version") == "locolemotion_reach_return_input_v1":
+        from check_creature_reach_return_inputs import binding as validate
+        validate(packet)
+    else:
+        binding(packet)
     assert packet["feedback_schema"] == "locolemotion_signed_feedback_session_v1"
     count = packet["decisions"]
     assert type(count) is int and count in (1200, 1440) and len(samples) == count+1
@@ -30,7 +34,7 @@ def annotate(views, samples, n, packet):
     limbs = ["front_left_distal", "front_right_distal", "rear_left_distal", "rear_right_distal"]
     masks = [sum(1 << i for i, name in enumerate(limbs) if name in v["ground"]) for v in views]
     acquisition = None
-    if mode in ("return", "plant") and initial < n and masks[initial] == 9:
+    if mode in ("return", "plant", "reach") and initial < n and masks[initial] == 9:
         change = next((i for i in range(initial+1, n) if masks[i] != 9), None)
         if change is not None and masks[change] == 13:
             acquisition = change
@@ -42,13 +46,18 @@ def annotate(views, samples, n, packet):
 
 def reenact(p, ctrl, event, tick, state, support, kinematics, view, core):
     mode = p["continuation"]["program"]
-    assert ctrl.opening == 7 and mode in ("r7", "v187", "return", "plant")
+    reach = p["schema_version"] == "locolemotion_reach_return_input_v1"
+    if reach:
+        from check_creature_reach_return_inputs import binding as validate
+    else:
+        validate = binding
+    assert ctrl.opening == 7 and mode in ("r7", "v187", "return", "reach" if reach else "plant")
     alarm, at = view["alert"], view["acquired"]
     assert alarm is None or 184 <= alarm <= tick
-    assert at is None or (mode in ("return", "plant") and alarm is not None and alarm < at <= tick)
+    assert at is None or (mode in ("return", "plant", "reach") and alarm is not None and alarm < at <= tick)
     if tick == alarm:
         ctrl.probes = tuple(sorted(set(prior.CHECK + (tick,))))
-        if mode in ("return", "plant"):
+        if mode in ("return", "plant", "reach"):
             assert ctrl.variant == 187
             ctrl.variant = None
     if tick == at:
@@ -56,13 +65,20 @@ def reenact(p, ctrl, event, tick, state, support, kinematics, view, core):
         ctrl.probes = tuple(sorted(set(ctrl.probes + (tick, tick+1, tick+6, tick+12))))
         if mode == "plant":
             ctrl.variant = 128
+        if mode == "reach":
+            ctrl.variant = "discovery_outer_reach_v1"
+    if mode == "reach" and at is not None and tick - at == 12:
+        assert ctrl.variant == "discovery_outer_reach_v1"
+        ctrl.variant = None
     expected = None
     if mode == "v187" or mode != "r7" and alarm is None:
         expected = 187
     elif mode == "plant" and at is not None:
         expected = 128
+    elif mode == "reach" and at is not None and tick < at + 12:
+        expected = "discovery_outer_reach_v1"
     assert ctrl.variant == expected
-    prior.reenact(p, ctrl, event, tick, state, support, kinematics, view, core, probes=ctrl.probes, bind=binding)
+    prior.reenact(p, ctrl, event, tick, state, support, kinematics, view, core, probes=ctrl.probes, bind=validate)
 
 
 def contact(views, at):
@@ -80,7 +96,7 @@ def contact(views, at):
 def switches(views, record, packet):
     assert "alert" not in views[-1] and "acquired" not in views[-1] and len(views) == packet["decisions"]+1
     fire, hit = views[-2]["alert"], views[-2]["acquired"]
-    assert hit is None or (packet["continuation"]["program"] in ("return", "plant") and fire < hit)
+    assert hit is None or (packet["continuation"]["program"] in ("return", "plant", "reach") and fire < hit)
     times = set(prior.CHECK) | {fire}
     if hit is not None:
         times.update([hit, hit+1, hit+6, hit+12])
@@ -112,7 +128,8 @@ def transition(ids, rows, logs, alert, delta, role):
     slots = [] if early or t is None else late.immediate(ids, t, rows, logs)
     ok = alert["stride_delivered"] and tracks[1]["screen"]
     vetoes = [rows[k]["stride"][role]["first_at_600hz"] for k in (old, new)]
-    ready = (ok and alert["identified"] and bool(slots) and not early and t is not None
+    effective = (6 in slots and 7 in slots) if "_reach_" in new else bool(slots)
+    ready = (ok and alert["identified"] and effective and not early and t is not None
              and t < end-12 and tracks[1]["alert"] == alert["common"] < t
              and delta["schedule"] == t and all(v is None or v > 5*t for v in vetoes))
     return dict(cells=ids, common=alert["common"], acquired=t, acquisitions=when, first_veto_at_600hz=vetoes,
@@ -135,7 +152,11 @@ def certify(directory, packets, logs, rows, owner, route, traces):
     assert not traces and set(packets) == set(logs) == set(rows) == set(owner["observations"])
     size, steps = (8, 1200) if route else (32, 1440)
     assert len(packets) == size and all(len(history) == steps+1 for history in logs.values())
-    controls = [k for k in packets if "_plant_" not in k]
+    # Packet identity and command syntax were verified during replay. The
+    # comparison itself receives the ordered keys in the synthetic controls.
+    tag, = {role for role in ("reach", "plant") if any("_" + role + "_" in k for k in packets)}
+    mark = "_" + tag + "_"
+    controls = [k for k in packets if mark not in k]
 
     def subset(group):
         return {k: group[k] for k in controls}
@@ -151,11 +172,11 @@ def certify(directory, packets, logs, rows, owner, route, traces):
 
     for alert in previous["matched"]:
         _, original, warning = alert["cells"]
-        candidate = original.replace("_v187_", "_plant_")
+        candidate = original.replace("_v187_", mark)
         suffix = int(candidate[-1])
-        assert suffix in (0, 1) and candidate in packets and warning == candidate.replace("_plant_", "_return_")
+        assert suffix in (0, 1) and candidate in packets and warning == candidate.replace(mark, "_return_")
         compare(original, candidate, "response")
-        delta = compare(warning, candidate, "plant")
+        delta = compare(warning, candidate, tag)
         if suffix:
             compare(candidate[:-1]+"0", candidate, "copies")
         row = transition([original, warning, candidate], rows, logs, alert, delta, "route" if route else "full")
@@ -186,6 +207,8 @@ def certify(directory, packets, logs, rows, owner, route, traces):
                     and right["rr_at_12"] and (right["first_rr_absent"] is None or right["first_rr_absent"] > horizon)):
                 witnessed.append(pair["cells"])
         total.update(continuous_pairs=len(witnessed), contact_lead=len(witnessed)==8)
+        if tag == "reach":
+            total["joint_lead"] = len(witnessed) == 8 and counts.get("gain") == 4
     delivered = all(row["delivery"] for row in rows.values())
     passed = route and delivered and previous["route_ready"] and all(x["identified"] for x in pairs)
     result = dict(worlds=size, controls=steps*size, route=route, all_delivered=delivered, all_switched=all(

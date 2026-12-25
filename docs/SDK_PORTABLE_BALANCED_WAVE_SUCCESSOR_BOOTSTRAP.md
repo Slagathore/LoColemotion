@@ -310,6 +310,25 @@ body 4 sign 1 returns later crossed the joint 7 angle boundary.
 Neither the delay nor the early distance gain establishes safe
 walking for twelve seconds.
 
+[Component 39](../sdk/discovery/creature_comparison_component_v39.json)
+binds the [new reference](../sdk/discovery/creature_reach_return_v1.json)
+on Rapier. After the measured warning both return arms restore
+the opening gait. On the first matching support addition, one
+arm forecasts a floor point and drives the rear right hip and
+knee toward it for twelve commands. It withdraws the command
+even if the foot leaves early. A later touchdown cannot repair a
+gap in continuous support.
+
+The first rehearsal exposed a missing format in the independent
+window reader. A later gate caught stale working-copy assumptions
+in the older stride checks. The checks now require the published
+originals, both clock versions and the exact reach replacements.
+The duration image passed its 24 checks. Both complete gates
+passed 1,126 tests plus 103 adapter checks per input. Replaying
+9,600 short and 11,520 long commands with recorded observations
+rejected the four stale responses at the next boundary. Fresh
+delivery, support and travel are separate questions.
+
 [Component 38](../sdk/discovery/creature_comparison_component_v38.json)
 closes 16 ungraded starts and [128 scored drops](../sdk/discovery/creature_cpu_impact_result_v1.json)
 on CPU MuJoCo. The exact-side tuck improved the first 100 ms
@@ -326,8 +345,8 @@ speeds changed at all twelve additions on identical inputs after
 mapping to single precision. Each one-step comparison resets to
 the recorded memory. The first requested downward speed fell
 on body 2 at side index 0 and increased on the other three
-assignments. All later requests increased it. Fresh contact and
-travel remain unmeasured.
+assignments. All later requests increased it. These recorded
+observations establish only the change in commands.
 
 [Component 37](../sdk/discovery/creature_comparison_component_v37.json)
 closes the [contact comparison](../sdk/discovery/creature_plant_return_result_v1.json)

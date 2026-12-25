@@ -51,9 +51,17 @@ def policy(packet):
     return earlier.policy(dict(packet, continuation=spec))
 
 
-def check_packet(p, model, *, timed=False):
+def _image(timed, reach):
+    require(type(timed) is type(reach) is bool and not (timed and reach), "Crossed image role")
+    if reach:
+        from creature_reach_return_inputs import IMAGE as reachable
+        return reachable
+    return IMAGE
+
+
+def check_packet(p, model, *, timed=False, reach=False):
     require(type(timed) is bool and p["schema_version"] == (TIMED if timed else SCHEMA) and p["feedback_schema"] == initial.SESSION
-            and p["controller_sha256"] == IMAGE and p["host"] == HOST
+            and p["controller_sha256"] == _image(timed, reach) and p["host"] == HOST
             and not {"jolt_meter", "engine_sha256"}.intersection(p), "Not a Rapier return packet")
     spec = p.get("continuation")
     require(type(spec) is dict and set(spec) == {"program", "repetition", "first_tick", "family",
@@ -78,12 +86,12 @@ def check_packet(p, model, *, timed=False):
     policy(p)
 
 
-def build_packets(plan, rev, route, attempt, core, *, timed=False):
+def build_packets(plan, rev, route, attempt, core, *, timed=False, reach=False):
     path = checked(ROOT, plan["opening"])
     chosen = initial.roster(load(path), [7], route)
     chosen = {k:v for k,v in chosen.items() if initial.parse(k)[2] == 7}
     require(len(chosen) == (2 if route else 4) and plan["hosts"] == [HOST]
-            and plan["controller_sha256"] == IMAGE and plan["seed"] == 1062259
+            and plan["controller_sha256"] == _image(timed, reach) and plan["seed"] == 1062259
             and plan["route_steps"] == 1200 and plan["steps"] == 1440, "Lean panel size")
     origins = {}
     for cell, speed, source, rows in initial.source_histories(path, plan["opening_result"], chosen):
@@ -97,7 +105,7 @@ def build_packets(plan, rev, route, attempt, core, *, timed=False):
         projection = signed_setup(cell, speed, model)
         binding, morphology = model["binding"], model["compiled"]["morphology"]
         p = dict(schema_version=TIMED if timed else SCHEMA, feedback_schema=initial.SESSION, host=HOST, cell_id=label(b, side, code, group),
-                 source_commit=rev, attempt_id=attempt, seed=1062259, controller_sha256=IMAGE, frequency=120,
+                 source_commit=rev, attempt_id=attempt, seed=1062259, controller_sha256=plan["controller_sha256"], frequency=120,
                  decisions=1200 if route else 1440, input_only_controls=8, validate_only=False, arm="rise_mid",
                  assignment=cell, continuation=continuation(code, group, timed=timed), envelope=projection,
                  lateral_velocity_m_s=speed, height=model["spec"]["initial_qpos"][2],
@@ -106,7 +114,7 @@ def build_packets(plan, rev, route, attempt, core, *, timed=False):
                  morphology_sha256=binding["morphology_spec_sha256"], model_xml_sha256=binding["model_xml_sha256"],
                  xml=model["model_xml"], godot_caps=[m["jolt_impulse"] for m in projection["motors"]],
                  **initial.frames(core, HOST, rows, morphology["ordered_actuator_ids"]))
-        check_packet(p, model, timed=timed)
+        check_packet(p, model, timed=timed, reach=reach)
         audit_projection(tables, p)
         packets.append(p)
     require(len(packets) == len({p["cell_id"] for p in packets}) == ((8 if route else 32) if timed else (6 if route else 24)),

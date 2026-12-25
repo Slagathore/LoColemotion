@@ -158,15 +158,23 @@ def design(plan):
     return base
 
 
-def launch_evidence(plan, folder, *, lean=False, timed=False, plant=False):
+def launch_evidence(plan, folder, *, lean=False, timed=False, plant=False, reach=False):
     import os
     import sys
     import json
     bins = [os.environ["PORTABLE_BATCH_BASELINE_CORE"], os.environ["QUADRUPED_TEST_CORE"]]
-    source = plan["discovery_image"]
+    assert type(reach) is bool and (not reach or plant)
+    assert reach == (plan.get("schema_version") == "locolemotion_reach_return_design_v1")
+    source = plan["test_images"]["original"] if reach else plan["discovery_image"]
     binary = previous.checked(E.resolve() / source["archive_relative_path"], source["library"])
     bins.append(str(binary))
     assert [previous.digest(Path(p)) for p in bins] == [plan["runtime"]["baseline"], plan["runtime"]["core"], IMAGE]
+    if reach:
+        from check_creature_reach_return_inputs import IMAGE as expected
+        actual = plan["discovery_image"]
+        image = previous.checked(E.resolve() / actual["archive_relative_path"], actual["library"])
+        assert previous.digest(image) == plan["controller_sha256"] == expected != IMAGE
+        bins.append(str(image))
     paths = []
     for number, (label, module, _) in enumerate(plan["gates"]):
         leaf = json.loads((folder / (label+"-gate") / "leaf.json").read_bytes())
@@ -174,8 +182,11 @@ def launch_evidence(plan, folder, *, lean=False, timed=False, plant=False):
         env = leaf["env"]
         assert env["PORTABLE_BATCH_BASELINE_CORE"] == bins[0]
         role = 2 if label.startswith("stride-") else int(number >= 3)
+        if reach and number == 58:
+            assert (label, module) == ("stride-return-reach", "test_creature_reach_return")
+            role = 3
         assert env["QUADRUPED_TEST_CORE"] == env["SPORESPORE_LOCOMOTION_LIBRARY"] == bins[role]
-        if role == 2:
+        if role >= 2:
             assert env["LOCO_STRIDE_TEST_DESIGN"] == plan["test_images"]["sweep"]["sha256"]
         else:
             assert "LOCO_STRIDE_TEST_DESIGN" not in env
@@ -187,6 +198,6 @@ def launch_evidence(plan, folder, *, lean=False, timed=False, plant=False):
     assert type(timed) is type(lean) is bool and (not timed or lean)
     assert timed == (plan.get("schema_version") == "locolemotion_timed_return_design_v1")
     assert type(plant) is bool and (not plant or lean and not timed)
-    assert plant == (plan.get("schema_version") == "locolemotion_plant_return_design_v1")
+    assert (plant and not reach) == (plan.get("schema_version") == "locolemotion_plant_return_design_v1")
     assert (lean and not timed and not plant) == (plan.get("schema_version") == "locolemotion_lean_return_design_v1")
-    assert paths == [0]*3 + [1]*44 + [2]*(11 if plant else 10 if timed else 9 if lean else 8)
+    assert paths == [0]*3 + [1]*44 + [2]*(11 if plant else 10 if timed else 9 if lean else 8) + ([3] if reach else [])

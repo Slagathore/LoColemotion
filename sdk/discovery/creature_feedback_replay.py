@@ -85,7 +85,7 @@ def survey(key, p, body, record, version, motor=None, *, signed=None):
     else:
         assert p["feedback_schema"] == "locolemotion_signed_feedback_session_v1"
         lean = p["schema_version"] in ("locolemotion_lean_return_input_v1", "locolemotion_timed_return_input_v1",
-                                              "locolemotion_plant_return_input_v1")
+                                              "locolemotion_plant_return_input_v1", "locolemotion_reach_return_input_v1")
         assert not lean or p["host"] == "rapier_parry"
         stride = lean or p["schema_version"] == "locolemotion_stride_transfer_input_v1"
         assert ("continuation" in p) == stride
@@ -657,8 +657,12 @@ def replay(p, where, core, profile, views, stamps, raw):
             from creature_amplitude_repeat import Cell
             assert p["seed"] == 1062259 and identity(profile) == identity(p["assignment"]["profile"])
             if p["schema_version"] in ("locolemotion_lean_return_input_v1", "locolemotion_timed_return_input_v1",
-                                              "locolemotion_plant_return_input_v1"):
-                if p["schema_version"] == "locolemotion_plant_return_input_v1":
+                                              "locolemotion_plant_return_input_v1", "locolemotion_reach_return_input_v1"):
+                if p["schema_version"] == "locolemotion_reach_return_input_v1":
+                    from check_creature_reach_return_inputs import binding, Cell as Continuing
+                    from check_creature_plant_return_replay import annotate as contact_history, reenact as replay_return
+                    contact_history(views, raw["samples"], controls, p)
+                elif p["schema_version"] == "locolemotion_plant_return_input_v1":
                     from check_creature_plant_return_inputs import binding, Cell as Continuing
                     from check_creature_plant_return_replay import annotate as contact_history, reenact as replay_return
                     contact_history(views, raw["samples"], controls, p)
@@ -668,7 +672,7 @@ def replay(p, where, core, profile, views, stamps, raw):
                 else:
                     from check_creature_lean_return_inputs import binding, Cell as Continuing
                     from check_creature_lean_return_replay import annotate, reenact as replay_return
-                if p["schema_version"] != "locolemotion_plant_return_input_v1":
+                if p["schema_version"] not in ("locolemotion_plant_return_input_v1", "locolemotion_reach_return_input_v1"):
                     annotate(views, raw["samples"], controls)
                 controller = Continuing(core, binding(p), seed=1062259)
             elif p["schema_version"] == "locolemotion_stride_transfer_input_v1":
@@ -698,7 +702,7 @@ def replay(p, where, core, profile, views, stamps, raw):
                 event = json.loads(line)
                 state, stability, kin = observed(p, r, s, event["command"], k)
                 if p.get("schema_version") in ("locolemotion_lean_return_input_v1", "locolemotion_timed_return_input_v1",
-                                              "locolemotion_plant_return_input_v1"):
+                                              "locolemotion_plant_return_input_v1", "locolemotion_reach_return_input_v1"):
                     replay_return(p, controller, event, k, state, stability, kin, r, core)
                 elif p.get("schema_version") == "locolemotion_stride_transfer_input_v1":
                     from check_creature_stride_transfer_replay import reenact
@@ -866,7 +870,7 @@ def recount(packet, views, raw, codes, first, path, case, route, motor=None):
             if n == 520:
                 assert packet["schema_version"] == "locolemotion_stride_transfer_input_v1" or (
                     packet["schema_version"] in ("locolemotion_lean_return_input_v1", "locolemotion_timed_return_input_v1",
-                                              "locolemotion_plant_return_input_v1") and rap)
+                                              "locolemotion_plant_return_input_v1", "locolemotion_reach_return_input_v1") and rap)
             else:
                 assert n == 1440
             seconds = (n - t) / 120

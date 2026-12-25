@@ -264,7 +264,9 @@ def case(folder, p, metadata, plan, route, *, stride_core=None):
     require(timed == (p.get("schema_version") == "locolemotion_timed_return_input_v1"), "Crossed timing plan")
     plant = plan.get("schema_version") == "locolemotion_plant_return_design_v1"
     require(plant == (p.get("schema_version") == "locolemotion_plant_return_input_v1"), "Crossed contact plan")
-    lean = lean or timed or plant
+    reach = plan.get("schema_version") == "locolemotion_reach_return_design_v1"
+    require(reach == (p.get("schema_version") == "locolemotion_reach_return_input_v1"), "Crossed reach plan")
+    lean = lean or timed or plant or reach
     stride = lean or plan.get("schema_version") == "locolemotion_stride_transfer_design_v1"
     require(stride == ("continuation" in p) == (lean or p.get("schema_version") == "locolemotion_stride_transfer_input_v1")
             == (stride_core is not None), "Stride image mismatch")
@@ -322,7 +324,7 @@ def case(folder, p, metadata, plan, route, *, stride_core=None):
         report["stride"] = endpoints(p, m, views, controls, plan, report, route, ledger, lean=lean)
         if lean:
             from creature_lean_return_comparison import probes, snapshots
-            if plant:
+            if plant or reach:
                 from creature_plant_return_comparison import probes as contact_probes
                 report["activation"] = contact_probes(p, controls, stride_core, m["samples"])
             else:

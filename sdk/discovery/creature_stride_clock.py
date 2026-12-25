@@ -110,8 +110,11 @@ def validate(c):
             "Continuation changed the duration comparison")
     for source in plan["sources"]:
         path = HERE.parent.parent / source["path"]
-        require(path.stat().st_size == source["byte_length"] and base.digest(path) == source["sha256"],
-                "Changed continuation source")
+        if source["path"] == "sdk/core/src/stride_discovery.rs":
+            base.validate_pre_reach(path, source)
+        else:
+            require(path.stat().st_size == source["byte_length"] and base.digest(path) == source["sha256"],
+                    "Changed continuation source")
     failed = read(Path(plan["predecessor"]["path"]).name)
     require(failed["images"] == plan["images"] and failed["replay"]["replayed"] == 9600
             and failed["replay"]["extended_scalar_batch"] == 480 and failed["replay"]["rejected_1680"] == 2

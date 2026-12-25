@@ -33,14 +33,20 @@ def contact_window(rows, start):
 
 def probes(packet, controls, core, samples):
     code = packet["continuation"]["program"]
-    track = Landing(code)
+    reach = packet.get("schema_version") == "locolemotion_reach_return_input_v1"
+    if reach:
+        from creature_reach_return_session import Reach
+        from creature_reach_return_inputs import policy as assignment
+        track = Reach(code)
+    else:
+        assignment, track = policy, Landing(code)
     require(len(samples) == packet["decisions"]+1 and packet["decisions"] in (1200, 1440), "Contact horizon")
     sites = [feet(frame) for frame in samples]
     for t, row in enumerate(samples[:-1]):
         torso, = [b for b in row["snapshot"]["ordered_bodies"] if b["body_id"] == "torso"]
         track.observe(t, angle(torso["orientation_xyzw"]), sites[t])
-    report = measure(packet, controls, core, policy(packet), None if code == "r7" else 187,
-                     cue=track.watch.alert, respond=code in ("return", "plant"), landing=track)
+    report = measure(packet, controls, core, assignment(packet), None if code == "r7" else 187,
+                     cue=track.watch.alert, respond=code in ("return", "plant", "reach"), landing=track)
     return dict(report, alert=track.watch.alert, acquired=track.acquired, contact=contact_window(sites, track.acquired))
 
 
@@ -53,7 +59,8 @@ def transition(witness, names, delta, observed, signals, route):
     slots = [] if prior else warning.switched_words(t, signals[old], signals[new], a, b)
     stops = [observed[k]["stride"]["route" if route else "full"]["first_at_600hz"] for k in (old, new)]
     switched = witness["stride_delivered"] and b["screen"]
-    ok = (witness["identified"] and switched and not prior and bool(slots) and t is not None
+    changed = {6, 7} <= set(slots) if "_reach_" in new else bool(slots)
+    ok = (witness["identified"] and switched and not prior and changed and t is not None
           and witness["common"] == b["alert"] < t and t+12 < end and delta["schedule"] == t
           and all(mark is None or mark > 5*t for mark in stops))
     return dict(cells=names, common=witness["common"], acquired=t, acquisitions=[a["acquired"], b["acquired"]],
@@ -76,14 +83,20 @@ def assessment(pair, control, planted, references):
                 verdict=outcome if supported or outcome == "miss" else "unknown")
 
 
-def decision(packets, observed, signals, route):
+def decision(packets, observed, signals, route, *, reach=False):
+    require(type(reach) is bool, "Expected contact study")
+    if reach:
+        from creature_reach_return_inputs import SCHEMA as version, schedule as roster
+        arm = "reach"
+    else:
+        version, roster, arm = SCHEMA, schedule, "plant"
     panel = [p["cell_id"] for p in packets]
     horizon = 1200 if route else 1440
-    require(panel == [label(*k) for k in schedule(route)] and set(panel) == set(observed) == set(signals)
-            and all(p["host"] == "rapier_parry" and p["schema_version"] == SCHEMA
+    require(panel == [label(*k) for k in roster(route)] and set(panel) == set(observed) == set(signals)
+            and all(p["host"] == "rapier_parry" and p["schema_version"] == version
                     and p["decisions"] == horizon and p["attempt_id"] == packets[0]["attempt_id"]
                     for p in packets), "Incomplete landing comparison")
-    controls = [p for p in packets if p["continuation"]["program"] != "plant"]
+    controls = [p for p in packets if p["continuation"]["program"] != arm]
     subset = lambda values: {p["cell_id"]: values[p["cell_id"]] for p in controls}
     history = warning.decision(controls, subset(observed), subset(signals), route)
     witnesses = {v["cells"][1]: v for v in history["matched"]}
@@ -98,12 +111,12 @@ def decision(packets, observed, signals, route):
         references = [label(body, side, "r7", i) for i in range(1 if route else 2)]
         trials = []
         for rep in range(len(references)):
-            names = [label(body, side, c, rep) for c in ("v187", "return", "plant")]
+            names = [label(body, side, c, rep) for c in ("v187", "return", arm)]
             old, late, fresh = names
             compare(old, fresh, "response")
-            delta = compare(late, fresh, "plant")
+            delta = compare(late, fresh, arm)
             if rep:
-                compare(label(body, side, "plant", 0), fresh, "copies")
+                compare(label(body, side, arm, 0), fresh, "copies")
             pair = transition(witnesses[old], names, delta, observed, signals, route)
             if not route:
                 pair["warning_tilt_first"] = observed[late]["stride"]["full"]["ties"] == [["tilt", None]]
@@ -125,6 +138,8 @@ def decision(packets, observed, signals, route):
                     and (plant["rr_ticks"] is None or plant["rr_ticks"] > 12))
         evaluation["continuous_pairs"] = sum(retained(row) for row in matched)
         evaluation["contact_lead"] = evaluation["continuous_pairs"] == 8
+        if reach:
+            evaluation["joint_lead"] = evaluation["contact_lead"] and evaluation["finite_lead"]
     return dict(worlds=len(panel), controls=horizon*len(panel), route=route, comparisons=links, warning=history,
                 all_delivered=delivered, observed_before_response=history["observed_before_response"] or
                 any(x["earlier_difference"] for x in matched), all_switched=all(x["stride_delivered"] for x in matched),

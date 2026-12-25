@@ -25,6 +25,9 @@ def reenact(p, ctrl, event, tick, state, support, kinematics, view, core, *, pro
     request = cmd["request"]["command"]
     want = "discovery_stride_260_420_9" if ctrl.variant == 187 and tick > 180 else "lateral_wave"
     plant = p.get("schema_version") == "locolemotion_plant_return_input_v1"
+    reach = p.get("schema_version") == "locolemotion_reach_return_input_v1"
+    if reach and ctrl.variant == "discovery_outer_reach_v1":
+        want = "discovery_outer_reach_v1"
     if plant and ctrl.variant == 128:
         want = "discovery_stride_200_300_10"
     assert request["gait_family_id"] == want
@@ -32,7 +35,9 @@ def reenact(p, ctrl, event, tick, state, support, kinematics, view, core, *, pro
     view["observed_input"] = hashlib.sha256(identity([state, support, kinematics])).hexdigest()
     if tick not in probes:
         return
-    if plant:
+    if reach:
+        from check_creature_reach_return_inputs import Cell as Factory
+    elif plant:
         from check_creature_plant_return_inputs import Cell as Factory
     else:
         Factory = Cell
@@ -41,6 +46,8 @@ def reenact(p, ctrl, event, tick, state, support, kinematics, view, core, *, pro
         shadow.variant = None if ctrl.variant is not None else 187
         if plant and ctrl.variant is None and view["acquired"] is not None:
             shadow.variant = 128
+        if reach and view["acquired"] is not None and tick <= view["acquired"] + 12:
+            shadow.variant = "discovery_outer_reach_v1" if ctrl.variant is None else None
         for name in ("previous", "memory", "composition_memory", "provider_memory"):
             setattr(shadow, name, deepcopy(getattr(ctrl, name)))
         test = shadow.step(dict(cell_id=shadow.cell_id, descriptor_sha256=p["descriptor_sha256"],
@@ -72,10 +79,15 @@ def switches(views, record):
     return a
 
 
+def pilot_horizon(p, lean):
+    assert lean == (p.get("schema_version") in (
+        "locolemotion_lean_return_input_v1", "locolemotion_timed_return_input_v1",
+        "locolemotion_plant_return_input_v1", "locolemotion_reach_return_input_v1"))
+    return 1200 if lean else 209
+
+
 def windows(p, views, raw, failures, codes, first, path, record, route, effort, grade, *, lean=False):
-    assert lean == (p.get("schema_version") in ("locolemotion_lean_return_input_v1", "locolemotion_timed_return_input_v1",
-                                                           "locolemotion_plant_return_input_v1"))
-    horizon = 1200 if lean else 209
+    horizon = pilot_horizon(p, lean)
     assert len(codes) + 1 == len(views) == (horizon + 1 if route else 1441)
     assert set(record["stride"]) == ({"route"} if route else {"screen", "full"})
     for v in views:

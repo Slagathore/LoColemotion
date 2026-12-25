@@ -15,26 +15,24 @@ earlier decisions stay in the [dated history](SDK_PRODUCT_AND_ADAPTATION_ROADMAP
 <a id="current-execution-order---2026-12-20"></a>
 <a id="current-execution-order---2026-12-19"></a>
 
-**Resume from [comparison 38](../sdk/discovery/creature_comparison_component_v38.json).**
+**Resume from [comparison 39](../sdk/discovery/creature_comparison_component_v39.json).**
 [Verify source, ownership, identities and receipts](#resume-and-close-a-decision).
-The [128 scored CPU drops](../sdk/discovery/creature_cpu_impact_result_v1.json)
-confirmed a way to move first contact to the upper leg. All 32
-exact-side pairs improved the early turn within joint limits.
-At 1.45 radians every tucked hip crossed its limit later. None
-of the 64 tucks sustained an improvement over its initial up
-direction through 0.4 seconds. Entry and recovery remain open.
+The [reach comparison](../sdk/discovery/creature_reach_return_design_v1.json)
+passed both synthetic gates. Both readers rejected every stale
+motor response in the archived walk rehearsals. Neither check
+measures a new footfall.
 
-1. **Test the new walking command on fresh starts.** The
-   [recorded histories](../sdk/discovery/creature_outer_reach_result_v1.json)
-   leave too little time for a correction alone. The separate
-   reach build reproduced 21,120 previous commands. It changed
-   both rear right motor targets at all twelve recorded additions.
-   Preserve the warning and the first change from two feet to
-   three. Compare twelve commands of direct targeting with the
-   unchanged return on Rapier. Bind the new image explicitly.
-   Preserve the original pilot vetoes, bounds and control suites.
-   Require eight ungraded starts and independent replay before
-   32 scored starts. Check delivery, support and travel separately.
+1. **Test the twelve-command reach on Rapier.** From the clean
+   published [freeze](../sdk/discovery/creature_reach_return_v1.json),
+   use `sdk/discovery/run_creature_reach_return.py --run --route`.
+   Require eight complete ungraded starts, both rear right
+   readbacks and the original pilot vetoes. Require serial and
+   partitioned agreement on the exact receipt. Only then pass
+   its independent verification directory name to the same
+   owner with `--run --verified-route` for 32 fresh starts.
+   Keep the freeze through the second independent read.
+   Report continuous contact, first veto and travel separately.
+   Retain any vetoed pilot and withhold the entire main panel.
 2. **Change the motion through the second load.** The
    [knee end took load](../sdk/discovery/creature_distal_transfer_result_v1.json)
    just before the inward rate reversed. Changing the knee angle

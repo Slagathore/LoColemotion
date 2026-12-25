@@ -4327,6 +4327,28 @@ carries all four openings forward. Retain the earlier motor projection
 sources, licensing limits and distinction between Jolt images.
 These comparisons add no outside data, training authority or release claim.
 
+### 2026-12-25. Matching a new command to a measured motor response
+
+[Comparison 39](../../sdk/discovery/creature_comparison_component_v39.json)
+keeps the [previous trigger and decision rule](../../sdk/discovery/creature_reach_return_design_v1.json).
+Both readers reconstruct the first change from the diagonal
+pair to three feet, the twelve active commands and withdrawal.
+The rehearsal holds native readback fixed while replacing the
+request and its transport record. The reader must veto delivery
+on the next boundary. This tests an apparent improvement that
+could arise from scoring requests without their consequences.
+The first attempt stopped on a schema mismatch. The corrected
+pilot still requires 1,200 commands per start. The longer panel
+requires 1,440. Contact duration alone grants no walking credit.
+
+The first full synthetic gate stopped after 778 passing tests.
+A historical sweep expected the previous runtime in the current
+working tree. Verify its original bytes and the earlier clocks at
+their exact revisions, plus the reviewed successor on disk and
+at its publication. The [two archived exchange rehearsals](../../sdk/discovery/creature_comparison_component_v39.json)
+were repeated on the corrected source. The first gate produced
+no movement data.
+
 ### 2026-12-25. A second load and the time available to move a foot
 
 [Comparison 38](../../sdk/discovery/creature_comparison_component_v38.json)

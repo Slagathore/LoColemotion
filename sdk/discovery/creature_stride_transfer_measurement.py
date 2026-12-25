@@ -44,10 +44,17 @@ def measure(packet, controls, core, declaration, initial, *, cue=None, respond=F
     factory = Cell
     if landing is not None:
         from creature_plant_return_session import Cell as PlantCell, follow
-        require(packet["schema_version"] == "locolemotion_plant_return_input_v1"
-                and cue == landing.watch.alert and landing.code == packet["continuation"]["program"],
-                "Unbound landing probes")
-        factory = PlantCell
+        reach = packet["schema_version"] == "locolemotion_reach_return_input_v1"
+        if reach:
+            from creature_reach_return_session import Cell as ReachCell, Reach
+            require(isinstance(landing, Reach) and landing.program == packet["continuation"]["program"],
+                    "Unbound reach role")
+            factory = ReachCell
+        else:
+            require(packet["schema_version"] == "locolemotion_plant_return_input_v1"
+                    and landing.code == packet["continuation"]["program"], "Unbound landing probes")
+            factory = PlantCell
+        require(cue == landing.watch.alert, "Wrong warning clock")
         ticks = sorted(set(ticks) | {v for v in follow(landing.acquired) if v < n})
     require(len(controls) == n
             and [t for t, row in enumerate(controls) if "stride_prior" in row["command"]] == ticks,
@@ -63,7 +70,9 @@ def measure(packet, controls, core, declaration, initial, *, cue=None, respond=F
             other_variant = 187 if variant is None else None
             if landing is not None:
                 variant = landing.variant(tick)
-                if landing.acquired is not None and tick >= landing.acquired:
+                if reach:
+                    other_variant = landing.alternate(tick, variant)
+                elif landing.acquired is not None and tick >= landing.acquired:
                     other_variant = 128 if variant is None else None
             recorded = controls[tick]
             actual = recorded["command"]
@@ -134,7 +143,7 @@ def _window(packet, views, controls, delivery, grade, end, *, pilot=False):
 def endpoints(packet, raw, views, controls, plan, report, route, motor, *, lean=False):
     size = packet["decisions"]
     require(lean == (packet["schema_version"] in ("locolemotion_lean_return_input_v1", "locolemotion_timed_return_input_v1",
-                                                  "locolemotion_plant_return_input_v1"))
+                                                  "locolemotion_plant_return_input_v1", "locolemotion_reach_return_input_v1"))
             and (not lean or packet["host"] == "rapier_parry"), "Changed endpoint mode")
     require(size == ((1200 if lean else 209) if route else 1440) and len(views) == size + 1 and len(controls) == size,
             "Wrong endpoint population")

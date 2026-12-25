@@ -266,9 +266,39 @@ def validate(c):
         path = HERE.parent.parent / basis["path"]
         if basis["path"] == "sdk/core/src/stride_discovery.rs":
             validate_clock_source(path, basis)
+        elif basis["path"] == "sdk/core/src/runtime.rs":
+            validate_pre_reach(path, basis)
         else:
             require(path.stat().st_size == basis["byte_length"] and digest(path) == basis["sha256"],
                     "Changed stride basis")
+
+
+# Pin both sides of the opt-in reach change. The old sweep and the
+# fourteen-second controls keep their own declarations and libraries.
+BEFORE_REACH = "d4aa1366ce8014978110a23b65e5eeaae4048a33"
+AFTER_REACH = "069748ebfb13e49f8d02f84d87ef213013bf4491"
+REACH_SOURCES = {
+    "sdk/core/src/runtime.rs": (
+        (183804, "9ff01c67823486c1d5d7cc5822eb877200c53f54a7dc7ef0e45298b1ae3a5208"),
+        (189087, "5eaffdc0c1877473a7fb41014c032d3fd6d04fa59afd3b683cdc1139afbc051a")),
+    "sdk/core/src/stride_discovery.rs": (
+        (12576, "ef408df65fac30e4663f78f1b98dbdb3084cf680050edb1d29bd90f16032da05"),
+        (12767, "c537edade90e86516b6afef3f0939f5fe35ee3e987b34dce951fca58026d4e2c")),
+}
+
+
+def validate_pre_reach(path, basis):
+    import subprocess
+    relative = basis["path"]
+    root = HERE.parent.parent
+    require(relative in REACH_SOURCES and path == root / relative and path.resolve(strict=True) == path,
+            "Stride source path")
+    previous, current = REACH_SOURCES[relative]
+    require((basis["byte_length"], basis["sha256"]) == previous
+            and (path.stat().st_size, digest(path)) == current, "Changed reach source")
+    for version, pin in ((BEFORE_REACH, previous), (AFTER_REACH, current)):
+        raw = subprocess.check_output(["git", "show", version + ":" + relative], cwd=root)
+        require((len(raw), hashlib.sha256(raw).hexdigest()) == pin, "Changed published stride source")
 
 
 def validate_clock_source(path, basis):
@@ -284,10 +314,10 @@ def validate_clock_source(path, basis):
             and basis["sha256"] == "490f9e77dc39b1f4f96d5e9f65319306f57b6fcc3f253d118ce8590acdc93337",
             "Stride source identity")
     raw = subprocess.check_output(["git", "show", previous + ":" + relative], cwd=root)
-    require(len(raw) == basis["byte_length"] and hashlib.sha256(raw).hexdigest() == basis["sha256"]
-            and path.stat().st_size == 12576
-            and digest(path) == "ef408df65fac30e4663f78f1b98dbdb3084cf680050edb1d29bd90f16032da05",
+    require(len(raw) == basis["byte_length"] and hashlib.sha256(raw).hexdigest() == basis["sha256"],
             "Changed stride clock source")
+    length, clock = REACH_SOURCES[relative][0]
+    validate_pre_reach(path, dict(path=relative, byte_length=length, sha256=clock))
 
 
 def expand(c):

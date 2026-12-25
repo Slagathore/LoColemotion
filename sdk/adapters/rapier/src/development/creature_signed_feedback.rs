@@ -5,6 +5,9 @@ use super::*;
 const INPUT: &str = "locolemotion_signed_feedback_input_v1";
 const STRIDE: &str = "locolemotion_stride_transfer_input_v1";
 const LEAN: &str = "locolemotion_lean_return_input_v1";
+const REACH: &str = "locolemotion_reach_return_input_v1";
+const REACH_IMAGE: &str = "f01be8b18e046f0b0f9c841cac9c056e9071b7a2db3343f67b17ee9f0e0a2707";
+const STRIDE_IMAGE: &str = "d304076a8f3219bea45508ff5728b959c5b8c1bf3c072e36252c601a2fa274bd";
 const PLANT: &str = "locolemotion_plant_return_input_v1";
 const TIMED: &str = "locolemotion_timed_return_input_v1";
 const SESSION: &str = "locolemotion_signed_feedback_session_v1";
@@ -20,6 +23,7 @@ enum Route {
     Lean,
     Timed,
     Plant,
+    Reach,
 }
 
 impl Route {
@@ -30,6 +34,7 @@ impl Route {
             Route::Lean => LEAN,
             Route::Timed => TIMED,
             Route::Plant => PLANT,
+            Route::Reach => REACH,
         }
     }
 }
@@ -67,13 +72,14 @@ fn prepare(raw: &Value, compiled: &CompiledQuadruped, route: Route) -> Option<Pr
         let family = match role {
             "r7" => "lateral_wave",
             "v187" => "discovery_stride_260_420_9",
-            "return" if matches!(route, Route::Lean | Route::Timed | Route::Plant) => "discovery_stride_260_420_9",
+            "return" if matches!(route, Route::Lean | Route::Timed | Route::Plant | Route::Reach) => "discovery_stride_260_420_9",
+            "reach" if route == Route::Reach => "discovery_stride_260_420_9",
             "plant" if route == Route::Plant => "discovery_stride_260_420_9",
             "advance" if route == Route::Timed => "discovery_stride_260_420_9",
             _ => return None,
         };
-        let (fields, pilot) = if matches!(route, Route::Lean | Route::Timed | Route::Plant) {
-            let response = if matches!(role, "return" | "advance" | "plant") { "lateral_wave" } else { "observe" };
+        let (fields, pilot) = if matches!(route, Route::Lean | Route::Timed | Route::Plant | Route::Reach) {
+            let response = if matches!(role, "return" | "advance" | "plant" | "reach") { "lateral_wave" } else { "observe" };
             if spec.get("monitor_from")?.as_u64()? != 182
                 || spec.get("angle_rad")?.as_f64()?.to_bits() != 0.2_f64.to_bits()
                 || spec.get("run_length")?.as_u64()? != 3
@@ -83,24 +89,35 @@ fn prepare(raw: &Value, compiled: &CompiledQuadruped, route: Route) -> Option<Pr
             {
                 return None;
             }
-            if route == Route::Plant {
+            if matches!(route, Route::Plant | Route::Reach) {
+                let reach = route == Route::Reach;
+                let active = role == if reach { "reach" } else { "plant" };
                 let observation = spec.get("observe")?;
-                let next = spec.get("plant_family")?;
-                if matches!(role, "plant" | "return") {
+                let next = spec.get(if reach { "reach_family" } else { "plant_family" })?;
+                if active || role == "return" {
                     if observation.as_str()? != "first_03_to_023_from_alert" {
                         return None;
                     }
                 } else if !observation.is_null() {
                     return None;
                 }
-                if role == "plant" {
-                    if next.as_str()? != "discovery_stride_200_300_10" {
+                if active {
+                    let aim = if reach { "discovery_outer_reach_v1" } else { "discovery_stride_200_300_10" };
+                    if next.as_str()? != aim {
                         return None;
                     }
                 } else if !next.is_null() {
                     return None;
                 }
-                (10, 1200)
+                if reach {
+                    let expected = if active { 12 } else { 0 };
+                    if spec.get("reach_commands")?.as_u64()? != expected {
+                        return None;
+                    }
+                    (11, 1200)
+                } else {
+                    (10, 1200)
+                }
             } else if route == Route::Timed {
                 let fixed = spec.get("fixed_tick")?;
                 if role == "advance" {
@@ -117,12 +134,13 @@ fn prepare(raw: &Value, compiled: &CompiledQuadruped, route: Route) -> Option<Pr
         } else {
             (4, 209)
         };
+        let controller = if route == Route::Reach { REACH_IMAGE } else { STRIDE_IMAGE };
         if index != 7
             || spec.len() != fields
             || group > 1
             || spec.get("first_tick")?.as_u64()? != 181
             || spec.get("family")?.as_str()? != family
-            || raw["controller_sha256"] != "d304076a8f3219bea45508ff5728b959c5b8c1bf3c072e36252c601a2fa274bd"
+            || raw["controller_sha256"] != controller
             || !(steps == 1440 || (steps == pilot && shape == 2 && group == 0))
         {
             return None;
@@ -228,6 +246,12 @@ fn plant_checks() {
     validate_signed(Route::Plant);
 }
 
+#[test]
+#[ignore = "requires a signed reach comparison packet"]
+fn reach_checks() {
+    validate_signed(Route::Reach);
+}
+
 fn validate_signed(route: Route) {
     let (raw, compiled, frames) = verified_packet(route.schema());
     assert_eq!(raw["validate_only"], true);
@@ -274,7 +298,7 @@ fn validate_signed(route: Route) {
             assert!(prepare(&bad, &compiled, route).is_none());
         }
     }
-    if matches!(route, Route::Lean | Route::Timed | Route::Plant) {
+    if matches!(route, Route::Lean | Route::Timed | Route::Plant | Route::Reach) {
         assert!(prepare(&raw, &compiled, Route::Stride).is_none());
         for i in 0..9 {
             let mut bad = raw.clone();
@@ -317,7 +341,8 @@ fn validate_signed(route: Route) {
             assert!(prepare(&bad, &compiled, route).is_none());
         }
     }
-    if route == Route::Plant {
+    if matches!(route, Route::Plant | Route::Reach) {
+        let aim = if route == Route::Reach { "reach_family" } else { "plant_family" };
         assert!(prepare(&raw, &compiled, Route::Lean).is_none());
         assert!(prepare(&raw, &compiled, Route::Timed).is_none());
         for i in 0..11 {
@@ -327,25 +352,42 @@ fn validate_signed(route: Route) {
                 1 => bad["continuation"]["fixed_tick"] = json!(1080),
                 2 => bad["continuation"]["program"] = json!("advance"),
                 3 => bad["continuation"]["observe"] = json!("any_023"),
-                4 => bad["continuation"]["plant_family"] = json!("discovery_stride_260_420_9"),
-                5 => bad["continuation"]["plant_family"] = json!(128),
+                4 => bad["continuation"][aim] = json!("discovery_stride_260_420_9"),
+                5 => bad["continuation"][aim] = json!(128),
                 6 => bad["continuation"]["observe"] = json!(true),
                 7 => {
                     bad["continuation"].as_object_mut().unwrap().remove("observe");
                 }
                 8 => {
-                    bad["continuation"].as_object_mut().unwrap().remove("plant_family");
+                    bad["continuation"].as_object_mut().unwrap().remove(aim);
                 }
                 9 => bad["continuation"]["observe"] = if raw["continuation"]["observe"].is_null() {
                     json!("first_03_to_023_from_alert")
                 } else {
                     json!(null)
                 },
-                _ => bad["continuation"]["plant_family"] = if raw["continuation"]["program"] == "plant" {
+                _ => bad["continuation"][aim] = if raw["continuation"][aim].is_string() {
                     json!(null)
                 } else {
                     json!("discovery_stride_200_300_10")
                 },
+            }
+            assert!(prepare(&bad, &compiled, route).is_none());
+        }
+    }
+    if route == Route::Reach {
+        assert!(prepare(&raw, &compiled, Route::Plant).is_none());
+        for i in 0..6 {
+            let mut bad = raw.clone();
+            match i {
+                0 => bad["controller_sha256"] = json!(STRIDE_IMAGE),
+                1 => bad["continuation"]["reach_commands"] = json!(13),
+                2 => bad["continuation"]["reach_commands"] = json!(false),
+                3 => bad["continuation"]["reach_family"] = json!("discovery_stride_200_300_10"),
+                4 => bad["continuation"]["program"] = json!("plant"),
+                _ => {
+                    bad["continuation"].as_object_mut().unwrap().remove("reach_commands");
+                }
             }
             assert!(prepare(&bad, &compiled, route).is_none());
         }
@@ -356,6 +398,7 @@ fn validate_signed(route: Route) {
         Route::Lean => 83,
         Route::Timed => 90,
         Route::Plant => 96,
+        Route::Reach => 103,
     };
     check_delivery(raw, compiled, frames, count);
 }
@@ -384,6 +427,14 @@ fn lean_run() {
     walk(raw, compiled, setup.steps, setup.pairs, setup.start_z, true);
 }
 
+
+#[test]
+#[ignore = "requires a fresh reach-return claim on a verified publication"]
+fn reach_run() {
+    let (raw, compiled, _) = verified_packet(REACH);
+    let setup = prepare(&raw, &compiled, Route::Reach).expect("invalid reach interval");
+    walk(raw, compiled, setup.steps, setup.pairs, setup.start_z, true);
+}
 
 #[test]
 #[ignore = "requires a fresh plant-return claim on a verified publication"]

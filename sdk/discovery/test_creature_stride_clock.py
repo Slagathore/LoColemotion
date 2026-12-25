@@ -100,6 +100,22 @@ class Protocol(unittest.TestCase):
         with patch.object(base, "digest", return_value=item["sha256"]), self.assertRaises(ValueError):
             base.validate_clock_source(path, item)
 
+        runtime, = [v for v in base.design()["sources"] if v["path"] == "sdk/core/src/runtime.rs"]
+        extended, = [v for v in clock.design()["sources"] if v["path"] == item["path"]]
+        for before in (runtime, extended):
+            disk = clock.HERE.parent.parent / before["path"]
+            base.validate_pre_reach(disk, before)
+            for bad in (dict(before, sha256=base.digest(disk)), dict(before, byte_length=1), item,
+                        dict(before, path="sdk/core/src/outer_reach_discovery.rs")):
+                with self.assertRaises(ValueError):
+                    base.validate_pre_reach(disk, bad)
+            with patch.object(base, "digest", return_value=before["sha256"]), self.assertRaises(ValueError):
+                base.validate_pre_reach(disk, before)
+            with patch.object(base, "AFTER_REACH", base.BEFORE_REACH), self.assertRaises(ValueError):
+                base.validate_pre_reach(disk, before)
+            with patch.object(base, "BEFORE_REACH", base.AFTER_REACH), self.assertRaises(ValueError):
+                base.validate_pre_reach(disk, before)
+
     def test_unbound_runtime(self):
         with self.assertRaises(ValueError):
             clock.image("ordinary")
