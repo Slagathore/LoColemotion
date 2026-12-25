@@ -54,6 +54,9 @@ pub const BALANCED_WAVE_PERSISTENT_GUARD_MEMORY_VERSION: &str =
 #[cfg(locolemotion_stride_discovery)]
 #[path = "stride_discovery.rs"]
 mod stride_discovery;
+#[cfg(locolemotion_stride_discovery)]
+#[path = "outer_reach_discovery.rs"]
+mod outer_reach_discovery;
 
 const CYCLE_STEPS: u64 = 360;
 pub(crate) const SWING_STEPS: u64 = 72;
@@ -871,7 +874,11 @@ impl WaveControllerEngine {
             self.policy_id, command, state.semantic_step, hold_phase,
         );
         #[cfg(locolemotion_stride_discovery)]
-        let recognized = recognized || stride.is_some();
+        let reach = outer_reach_discovery::Target::select(
+            self.policy_id, command, state, &self.compiled, hold_phase,
+        )?;
+        #[cfg(locolemotion_stride_discovery)]
+        let recognized = recognized || stride.is_some() || reach.is_some();
         if !recognized {
             return Err(CoreError::Capability(format!(
                 "{}_gait_family:{}",
@@ -1118,6 +1125,10 @@ impl WaveControllerEngine {
             let local_phase_step =
                 (gait_step + CYCLE_STEPS - phase_index * (CYCLE_STEPS / 4)) % CYCLE_STEPS;
             #[cfg(locolemotion_stride_discovery)]
+            if reach.is_some() && gait_step != state.semantic_step {
+                return Err(CoreError::Time("discovery_reach_clock".to_owned()));
+            }
+            #[cfg(locolemotion_stride_discovery)]
             let reference = if let Some(program) = stride {
                 if gait_step != state.semantic_step {
                     return Err(CoreError::Time("discovery_stride_clock".to_owned()));
@@ -1222,6 +1233,11 @@ impl WaveControllerEngine {
                 // Support geometry, composition and slew are applied below.
                 knee_target = smooth_swing_knee_target(local_phase_step, command.gait_amplitude);
             }
+            #[cfg(locolemotion_stride_discovery)]
+            if let Some(goal) = reach.filter(|_| limb_id == "rear_right") {
+                hip_target = goal.hip;
+                knee_target = 0.0;
+            }
             let requested_target_position_rad = if actuator.joint_id.ends_with("_hip") {
                 hip_target
             } else if actuator.joint_id.ends_with("_knee") {
@@ -1289,6 +1305,10 @@ impl WaveControllerEngine {
             let raw_unsigned_velocity = MOTOR_POSITION_GAIN_PER_S
                 * (requested_target_position_rad - measured_position)
                 - MOTOR_RATE_DAMPING * measured_velocity;
+            #[cfg(locolemotion_stride_discovery)]
+            let raw_unsigned_velocity = reach.map_or(raw_unsigned_velocity, |goal| {
+                goal.velocity(&actuator.joint_id, measured_position, raw_unsigned_velocity)
+            });
             let base_unsigned_velocity = raw_unsigned_velocity.clamp(
                 -CONTROLLER_MAXIMUM_TARGET_SPEED_RAD_S,
                 CONTROLLER_MAXIMUM_TARGET_SPEED_RAD_S,
@@ -2424,6 +2444,88 @@ mod tests {
         let refused = controller.step(&memory, &s, &c);
         assert!(refused.actuation.safe_no_actuation);
         assert_eq!(memory, refused.next_memory);
+    }
+
+    #[test]
+    fn outer_reach_needs_its_own_image_and_changes_only_two_motor_requests() {
+        let fixture = controller();
+        let controller = BalancedWaveController::new_for_policy(
+            compile_bounded_quadruped(BoundedQuadrupedDescriptor::reference("runtime")).unwrap(),
+            BALANCED_WAVE_BW15F_B_POLICY_ID,
+        ).unwrap();
+        let enabled = cfg!(locolemotion_stride_discovery)
+            && option_env!("LOCO_STRIDE_REACH") == Some("outer_v1")
+            && option_env!("LOCO_STRIDE_187_END").is_none();
+        let mut memory = BalancedWaveControllerMemory::initial();
+        for tick in 0..=1440 {
+            let mut c = command(tick);
+            c.phase_progression_mode = PhaseProgressionMode::Clocked;
+            let mut s = state(&fixture, tick);
+            for j in &mut s.ordered_joint_observations {
+                if j.joint_id == "rear_right_hip" {
+                    j.position_rad = Some(0.14);
+                } else if j.joint_id == "rear_right_knee" {
+                    j.position_rad = Some(0.04);
+                }
+            }
+            let stock = controller.step(&memory, &s, &c);
+            assert!(!stock.actuation.safe_no_actuation);
+            if matches!(tick, 181 | 184 | 185 | 1147 | 1439 | 1440) {
+                c.gait_family_id = "discovery_outer_reach_v1".to_owned();
+                let refuse = |m: &BalancedWaveControllerMemory, cmd: &MotionCommand| {
+                    let out = controller.step(m, &s, cmd);
+                    assert!(out.actuation.safe_no_actuation);
+                    assert_eq!(&out.next_memory, m);
+                };
+                if enabled && (185..1440).contains(&tick) {
+                    let moved = controller.step(&memory, &s, &c);
+                    assert!(!moved.actuation.safe_no_actuation);
+                    assert_eq!(moved.next_memory, stock.next_memory);
+                    let motors = &moved.actuation.ordered_commands;
+                    assert_eq!(motors.len(), 8);
+                    for (a, b) in motors.iter().zip(&stock.actuation.ordered_commands) {
+                        assert_eq!(a.actuator_id, b.actuator_id);
+                        assert_eq!(a.maximum_target_speed_rad_s, b.maximum_target_speed_rad_s);
+                        assert!(a.target_velocity_rad_s.abs() <= a.maximum_target_speed_rad_s);
+                        match a.actuator_id.as_str() {
+                            "rear_right_hip_motor" => {
+                                // The upright, still torso gives zero feedforward.
+                                let v = 30.0 * (a.requested_target_position_rad - 0.14);
+                                let cap = a.maximum_target_speed_rad_s;
+                                assert_eq!(a.target_velocity_rad_s, -v.clamp(-cap, cap));
+                            }
+                            "rear_right_knee_motor" => {
+                                assert_eq!(a.requested_target_position_rad, 0.0);
+                                assert_eq!(a.target_velocity_rad_s, 1.2_f64.min(a.maximum_target_speed_rad_s));
+                            }
+                            _ => assert_eq!(a, b),
+                        }
+                    }
+                } else {
+                    refuse(&memory, &c);
+                }
+                let mut lag = memory.clone();
+                lag.ordered_limb_memory[0].gait_step -= 1;
+                refuse(&lag, &c);
+                for auth in [CommandAuthority::User, CommandAuthority::Autonomy] {
+                    c.authority = auth;
+                    refuse(&memory, &c);
+                }
+                c.authority = CommandAuthority::TestFixture;
+                c.valid_through_step += 1;
+                refuse(&memory, &c);
+                c.valid_through_step -= 1;
+                c.desired_planar_velocity_task_m_s.x = 0.1;
+                refuse(&memory, &c);
+                c.desired_planar_velocity_task_m_s.x = 0.2;
+                c.phase_progression_mode = PhaseProgressionMode::ContactGated;
+                refuse(&memory, &c);
+                c.phase_progression_mode = PhaseProgressionMode::Clocked;
+                c.gait_family_id.push('_');
+                refuse(&memory, &c);
+            }
+            memory = stock.next_memory;
+        }
     }
 
     #[test]

@@ -41,12 +41,12 @@ impl Stride {
         })
     }
 
-    pub(super) fn select(
+    pub(super) fn permits(
         policy: &str,
         command: &MotionCommand,
         tick: u64,
         held: bool,
-    ) -> Option<Self> {
+    ) -> bool {
         let v = command.desired_planar_velocity_task_m_s;
         // Only the separately built duration comparison has a longer clock.
         // The ordinary library excludes this module. The original discovery
@@ -58,7 +58,7 @@ impl Stride {
         } else {
             1440
         };
-        if held
+        !(held
             || policy != BALANCED_WAVE_BW15F_B_POLICY_ID
             || !(181..end).contains(&tick)
             || command.authority != CommandAuthority::TestFixture
@@ -69,8 +69,16 @@ impl Stride {
             || command.gait_amplitude != 1.0
             || command.desired_heading_rad != Some(0.0)
             || command.desired_yaw_rate_rad_s.is_some()
-            || (v.x, v.y, v.z) != (0.2, 0.0, 0.0)
-        {
+            || (v.x, v.y, v.z) != (0.2, 0.0, 0.0))
+    }
+
+    pub(super) fn select(
+        policy: &str,
+        command: &MotionCommand,
+        tick: u64,
+        held: bool,
+    ) -> Option<Self> {
+        if !Self::permits(policy, command, tick, held) {
             return None;
         }
         Self::parse(&command.gait_family_id)

@@ -4327,6 +4327,29 @@ carries all four openings forward. Retain the earlier motor projection
 sources, licensing limits and distinction between Jolt images.
 These comparisons add no outside data, training authority or release claim.
 
+### 2026-12-25. A second load and the time available to move a foot
+
+[Comparison 38](../../sdk/discovery/creature_comparison_component_v38.json)
+keeps two mechanisms separate. In the [prepared CPU drops](../../sdk/discovery/creature_cpu_impact_result_v1.json)
+the first loaded cap changed in every pair. The early advantage
+did not last. The [next contact](../../sdk/discovery/creature_distal_transfer_result_v1.json)
+was at the knee end while the foot tip was still clear at reversal.
+Even free hinge choices lost a clearance solution by solve 120
+along every measured torso path. Test changes to that path.
+
+For walking, [two geometric readers](../../sdk/discovery/creature_outer_reach_result_v1.json)
+agreed on 210 boundaries after an earlier reader stopped before
+scoring. On all twelve histories the nearest reachable point at
+loss required 7.64 to 10.93 mm of horizontal motion from the
+current foot. A correction starting at acquisition would need
+ten or eleven commands in the ideal integrator. Only four to six
+were available. The new deterministic reference projects the
+extended leg toward the floor and forecasts one command with
+measured twist. The independent check uses conjugate rotation
+and the hinge circle. It recomputes the motor limits, provider
+correction and mapped velocity. The comparison holds prior memory
+and observed state fixed. It cannot establish continued support.
+
 ### 2026-12-25. Contact location, joint limits and a prepared drop
 
 [Comparison 37](../../sdk/discovery/creature_comparison_component_v37.json)

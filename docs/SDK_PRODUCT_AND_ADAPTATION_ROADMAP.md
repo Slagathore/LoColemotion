@@ -15,35 +15,36 @@ earlier decisions stay in the [dated history](SDK_PRODUCT_AND_ADAPTATION_ROADMAP
 <a id="current-execution-order---2026-12-20"></a>
 <a id="current-execution-order---2026-12-19"></a>
 
-**Resume from [comparison 37](../sdk/discovery/creature_comparison_component_v37.json).**
+**Resume from [comparison 38](../sdk/discovery/creature_comparison_component_v38.json).**
 [Verify source, ownership, identities and receipts](#resume-and-close-a-decision).
-The [Rapier pilot](../sdk/discovery/creature_plant_return_result_v1.json)
-finished eight starts on 1aade3b0. Both changed walks crossed a hip
-limit after the first tilt veto. The pilot failed its rule. All 32
-scored starts remain withheld. The [distance gains on three weakened
-bodies](../sdk/discovery/creature_stride_duration_result_v2.json)
-remain specific to Warp.
+The [128 scored CPU drops](../sdk/discovery/creature_cpu_impact_result_v1.json)
+confirmed a way to move first contact to the upper leg. All 32
+exact-side pairs improved the early turn within joint limits.
+At 1.45 radians every tucked hip crossed its limit later. None
+of the 64 tucks sustained an improvement over its initial up
+direction through 0.4 seconds. Entry and recovery remain open.
 
-1. **Test the [prepared hip contact](../sdk/discovery/creature_cpu_impact_design_v1.json).**
-   The [static comparison](../sdk/discovery/creature_hip_cap_result_v1.json)
-   found a shared placement on all eight ordinary walking shapes.
-   Use CPU MuJoCo with the original walking hinges. Require a full
-   16-start ungraded pilot, exact duplicates, serial and split replay
-   and independent verification before the 128 fresh starts. Change
-   one hip and match clearance. Check the first load, the normal and
-   total moments, and actual motion separately on every pair.
-2. **Account for what happens after contact.** Inspect the first
-   change of support and the first disagreement between moment,
-   angular rate and orientation. Compare the first 100 ms after
-   loading with the fixed end time. Keep the ability to reach the
-   starting pose and to sustain the turn as separate questions.
-3. **Reconstruct the walking gap.** The reported height changes
-   reference point when contact ends. Follow the same rear right
-   cap through the measured motion of the torso. Test joint limits
-   and reach together before trying a change of posture. A target
-   velocity alone cannot establish ground support. Keep the two
-   Jolt builds and the Warp warning separate. Preserve the open
-   [push cases](../sdk/discovery/creature_rocking_hinges_result_v1.json).
+1. **Test the new walking command on fresh starts.** The
+   [recorded histories](../sdk/discovery/creature_outer_reach_result_v1.json)
+   leave too little time for a correction alone. The separate
+   reach build reproduced 21,120 previous commands. It changed
+   both rear right motor targets at all twelve recorded additions.
+   Preserve the warning and the first change from two feet to
+   three. Compare twelve commands of direct targeting with the
+   unchanged return on Rapier. Bind the new image explicitly.
+   Preserve the original pilot vetoes, bounds and control suites.
+   Require eight ungraded starts and independent replay before
+   32 scored starts. Check delivery, support and travel separately.
+2. **Change the motion through the second load.** The
+   [knee end took load](../sdk/discovery/creature_distal_transfer_result_v1.json)
+   just before the inward rate reversed. Changing the knee angle
+   alone cannot move that point. Compare a coordinated body
+   motion against the unchanged brake. Keep the first contact,
+   later joint safety and sustained turn separate. Preserve
+   the [four open push cases](../sdk/discovery/creature_rocking_hinges_result_v1.json).
+3. **Keep transfer separate.** The [distance gains](../sdk/discovery/creature_stride_duration_result_v2.json)
+   on weakened bodies 0, 12 and 23 remain specific to Warp.
+   Preserve the two Jolt builds and their separate measurements.
 
 Use one native child at a time. Four contained offline readers can
 reconstruct a complete panel only after native work exits. Keep the

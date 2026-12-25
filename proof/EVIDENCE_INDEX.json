@@ -13054,6 +13054,100 @@
       ],
       "external_artifact_ids": [],
       "dependency_closure_complete": false
+    },
+    {
+      "id": "creature-cpu-impact-result-v1",
+      "title": "Prepared first load and early turn on ordinary walking bodies",
+      "pillar": "locomotion",
+      "classification": "development_discovery",
+      "scope": "All 64 matched drops moved the first load from the lower limb to the intended upper cap at solve 20. On all 32 exact-side pairs the tuck improved total impulse, signed rate integral and up direction through solve 79 with no crossing. At 1.45 rad every tucked hip crossed its ordinary bound later, between solves 140 and 179. All straight controls stayed in range. All 64 tucked drops ended below their initial up direction at 0.4 s. The shared turn rule failed.",
+      "record": {
+        "path": "sdk/discovery/creature_cpu_impact_result_v1.json",
+        "pointer": null
+      },
+      "related_documents": [
+        "docs/SDK_PRODUCT_AND_ADAPTATION_ROADMAP.md",
+        "sdk/discovery/creature_comparison_component_v37.json",
+        "sdk/discovery/creature_comparison_component_v38.json",
+        "sdk/discovery/creature_cpu_impact_design_v1.json",
+        "sdk/discovery/creature_cpu_impact_v1.json"
+      ],
+      "source_commits": [
+        "d4aa1366ce8014978110a23b65e5eeaae4048a33"
+      ],
+      "external_artifact_ids": [],
+      "dependency_closure_complete": false
+    },
+    {
+      "id": "creature-distal-transfer-result-v1",
+      "title": "Inward rotation and load at the knee end",
+      "pillar": "locomotion",
+      "classification": "development_discovery",
+      "scope": "The first extra load was at the knee end of the selected distal capsule in all 64 tucked drops. Signed body X rate lost its inward sign 3 to 13 solves later. The tip remained at least 9.63 mm clear at reversal. The integrated body Y term helped the final up direction on every tucked drop. The tucked window improved up direction relative to straight on every pair. Only 32 passed the shared test individually.",
+      "record": {
+        "path": "sdk/discovery/creature_distal_transfer_result_v1.json",
+        "pointer": null
+      },
+      "related_documents": [
+        "docs/SDK_PRODUCT_AND_ADAPTATION_ROADMAP.md",
+        "sdk/discovery/creature_cpu_impact_result_v1.json",
+        "sdk/discovery/creature_comparison_component_v38.json"
+      ],
+      "source_commits": [
+        "d4aa1366ce8014978110a23b65e5eeaae4048a33"
+      ],
+      "external_artifact_ids": [],
+      "dependency_closure_complete": false
+    },
+    {
+      "id": "creature-outer-reach-result-v1",
+      "title": "Rear right floor reach on recorded Rapier walks",
+      "pillar": "locomotion",
+      "classification": "development_discovery",
+      "scope": "The rear right leg could reach floor height on all twelve Rapier histories. The nearest line points for both horizontal aims exceeded full length on all 93 samples from loss through the end. The nearest reachable points were the same for both aims. At first loss they required 7.64 to 10.93 mm of horizontal travel from the current position and 28.43 to 45.88 mm from the earlier one. All nearest paths fit 57.24 to 70.57 percent of the nominal speed limits at their peak.",
+      "record": {
+        "path": "sdk/discovery/creature_outer_reach_result_v1.json",
+        "pointer": null
+      },
+      "related_documents": [
+        "docs/SDK_PRODUCT_AND_ADAPTATION_ROADMAP.md",
+        "sdk/discovery/creature_comparison_component_v38.json",
+        "sdk/discovery/creature_plant_return_result_v1.json"
+      ],
+      "source_commits": [
+        "d4aa1366ce8014978110a23b65e5eeaae4048a33"
+      ],
+      "external_artifact_ids": [],
+      "dependency_closure_complete": false
+    },
+    {
+      "id": "creature-native-comparison-component-v38",
+      "title": "The second load and a direct foot target on recorded inputs",
+      "pillar": "locomotion",
+      "classification": "development_discovery",
+      "scope": "In the new discovery build the earlier command streams matched exactly. The same archived input and starting memory were then used for one return and one projected request per recorded tick. Both rear right targets changed at all 12 acquisitions after single precision mapping. The implied downward foot speed increased on 8 at acquisition and on 140 of 144 one-step comparisons. The four exceptions are repeated observations of body 2 with side index 0, lateral input -0.0045 m/s, at tick 1147. The hip target velocity changed from -1.276 to -0.028 rad/s. The knee target changed from -0.220 to -1.217 rad/s. Every later comparison increased the implied downward speed. Keep both signed starts. These are requested velocities through the existing mapping. No stance duration, joint motion or travel follows from this calculation.",
+      "record": {
+        "path": "sdk/discovery/creature_comparison_component_v38.json",
+        "pointer": null
+      },
+      "related_documents": [
+        "docs/SDK_PRODUCT_AND_ADAPTATION_ROADMAP.md",
+        "docs/ENGINE_NEUTRAL_LOCOMOTION_SDK_BOOTSTRAP.md",
+        "docs/SDK_PORTABLE_BALANCED_WAVE_SUCCESSOR_BOOTSTRAP.md",
+        "docs/research/LOCOMOTION_RESEARCH_SOURCES.md",
+        "sdk/release/quadruped_support_matrix.json",
+        "sdk/discovery/creature_cpu_impact_result_v1.json",
+        "sdk/discovery/creature_distal_transfer_result_v1.json",
+        "sdk/discovery/creature_outer_reach_result_v1.json",
+        "sdk/core/src/runtime.rs",
+        "sdk/core/src/stride_discovery.rs",
+        "sdk/core/src/outer_reach_discovery.rs"
+      ],
+      "source_commits": [
+        "d4aa1366ce8014978110a23b65e5eeaae4048a33"
+      ],
+      "external_artifact_ids": [],
+      "dependency_closure_complete": false
     }
   ],
   "local_files": [
@@ -13191,8 +13285,8 @@
     },
     {
       "path": "sdk/release/quadruped_support_matrix.json",
-      "sha256": "488b4ef882d79ed3b228f5eb2067b58de44324e7756f0b3239f057db23a7ec72",
-      "byte_length": 3829645
+      "sha256": "7714a0ab057e8ca3c6573e1069619316e56d3f53eff4bf515040df51b508c154",
+      "byte_length": 3835148
     },
     {
       "path": "sdk/discovery/creature_righting_component_v1.json",
@@ -13986,18 +14080,18 @@
     },
     {
       "path": "docs/SDK_PRODUCT_AND_ADAPTATION_ROADMAP.md",
-      "sha256": "30d16392475a2611047d0ce356c5a0edfada9e977444c8c80756e669075e7036",
-      "byte_length": 163273
+      "sha256": "2b2750d5f9d26e7965386fcc7d94cce0cc467755f795a81c7de3107b766ec3cd",
+      "byte_length": 163355
     },
     {
       "path": "docs/ENGINE_NEUTRAL_LOCOMOTION_SDK_BOOTSTRAP.md",
-      "sha256": "f8b52d27c72e37243f8c61355ccc87f77bc60057d4cdd61411b9fcf3fdfc00ef",
-      "byte_length": 51342
+      "sha256": "cf96c16332a472c7e4cc9c786e2aedf3811422351a5c0f311084d42ba452866e",
+      "byte_length": 51301
     },
     {
       "path": "docs/SDK_PORTABLE_BALANCED_WAVE_SUCCESSOR_BOOTSTRAP.md",
-      "sha256": "69bc4cf766270e9e6638bcb73802e772bd788a72ef50537dcc98678e1c9215c9",
-      "byte_length": 81581
+      "sha256": "120c578e4cef8f0a916c71cf91b5d6e03a87f67ccce008ba543036ae5986519f",
+      "byte_length": 82644
     },
     {
       "path": "sdk/explorer/studio/startup_native_validation_result_v1.json",
@@ -14366,8 +14460,8 @@
     },
     {
       "path": "docs/research/LOCOMOTION_RESEARCH_SOURCES.md",
-      "sha256": "fe396dbba22bb26e599a9600068a713885e643e53765897c800e6bbfee050b9b",
-      "byte_length": 326570
+      "sha256": "f7eb72f58eb7c05da6c94cdc7f7aa44e351a26275f0ec77fedef54cdabe50b97",
+      "byte_length": 327969
     },
     {
       "path": "sdk/discovery/creature_challenge.py",
@@ -18183,13 +18277,13 @@
     },
     {
       "path": "sdk/core/src/runtime.rs",
-      "sha256": "9ff01c67823486c1d5d7cc5822eb877200c53f54a7dc7ef0e45298b1ae3a5208",
-      "byte_length": 183804
+      "sha256": "5eaffdc0c1877473a7fb41014c032d3fd6d04fa59afd3b683cdc1139afbc051a",
+      "byte_length": 189087
     },
     {
       "path": "sdk/core/src/stride_discovery.rs",
-      "sha256": "ef408df65fac30e4663f78f1b98dbdb3084cf680050edb1d29bd90f16032da05",
-      "byte_length": 12576
+      "sha256": "c537edade90e86516b6afef3f0939f5fe35ee3e987b34dce951fca58026d4e2c",
+      "byte_length": 12767
     },
     {
       "path": "sdk/discovery/check_creature_leverage_pitch.py",
@@ -19665,6 +19759,31 @@
       "path": "sdk/discovery/test_creature_cpu_impact.py",
       "sha256": "316db65962b3e78c19cea95282f08bf1d1baecd18bd6dcada67f72fb356605a6",
       "byte_length": 12977
+    },
+    {
+      "path": "sdk/core/src/outer_reach_discovery.rs",
+      "sha256": "73d0c5044af28244708cd6135acd10861c2a4fbec905e292cd53cfb67f8550cd",
+      "byte_length": 8050
+    },
+    {
+      "path": "sdk/discovery/creature_comparison_component_v38.json",
+      "sha256": "c0f7da8b5496c0f751a6c91432b1817fa39611486ddd92181fabb673ad4d8f6d",
+      "byte_length": 715045
+    },
+    {
+      "path": "sdk/discovery/creature_cpu_impact_result_v1.json",
+      "sha256": "ba4b3d961d517b49318d17046bf3b000010e0b5b0215f79f41ad77a9cc72a4f6",
+      "byte_length": 137349
+    },
+    {
+      "path": "sdk/discovery/creature_distal_transfer_result_v1.json",
+      "sha256": "23cae56371dcc72faea902b17369bd1f1cca5300a1c603db6c7c39486528520e",
+      "byte_length": 275025
+    },
+    {
+      "path": "sdk/discovery/creature_outer_reach_result_v1.json",
+      "sha256": "829fb5ca1fa731e602636701fce5b89e5128e0e452d8c864b416a452fb7c7526",
+      "byte_length": 48991
     }
   ],
   "external_artifacts": [

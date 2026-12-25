@@ -310,6 +310,25 @@ body 4 sign 1 returns later crossed the joint 7 angle boundary.
 Neither the delay nor the early distance gain establishes safe
 walking for twelve seconds.
 
+[Component 38](../sdk/discovery/creature_comparison_component_v38.json)
+closes 16 ungraded starts and [128 scored drops](../sdk/discovery/creature_cpu_impact_result_v1.json)
+on CPU MuJoCo. The exact-side tuck improved the first 100 ms
+of turning in all 32 pairs. All 32 tucks at 1.45 radians later
+crossed a hip limit. In all 64 the [knee end](../sdk/discovery/creature_distal_transfer_result_v1.json)
+took load three to thirteen solver steps before the inward
+rate lost its sign. The prepared start leaves entry untested.
+
+[Recorded Rapier poses](../sdk/discovery/creature_outer_reach_result_v1.json)
+admit a floor target with a horizontal shift. A separate discovery
+build tracks that target from the torso pose and twist. The earlier
+commands replayed exactly on 16 histories. Both rear right target
+speeds changed at all twelve additions on identical inputs after
+mapping to single precision. Each one-step comparison resets to
+the recorded memory. The first requested downward speed fell
+on body 2 at side index 0 and increased on the other three
+assignments. All later requests increased it. Fresh contact and
+travel remain unmeasured.
+
 [Component 37](../sdk/discovery/creature_comparison_component_v37.json)
 closes the [contact comparison](../sdk/discovery/creature_plant_return_result_v1.json)
 at the eight-start Rapier pilot. Both changes to 128 reached six
@@ -326,9 +345,8 @@ because the reported point changed. The [next geometry test](../sdk/discovery/cr
 addresses a separate recovery question. One hip angle gives a
 shared first-contact opportunity on the eight ordinary walking
 models at three sampled pitch magnitudes. The [CPU comparison](../sdk/discovery/creature_cpu_impact_v1.json)
-requires fresh drops, first load on the intended cap and direct
-measurements of angular impulse, rate and orientation. Both arms
-use the same velocity brake. The placements start from rest.
+used the same velocity brake on both arms. The placements
+started from rest. The measured outcomes are above.
 
 [Component 36](../sdk/discovery/creature_comparison_component_v36.json)
 closes the [new duration test](../sdk/discovery/creature_stride_duration_result_v2.json).
