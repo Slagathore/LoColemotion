@@ -310,6 +310,27 @@ body 4 sign 1 returns later crossed the joint 7 angle boundary.
 Neither the delay nor the early distance gain establishes safe
 walking for twelve seconds.
 
+[Component 34](../sdk/discovery/creature_comparison_component_v34.json)
+binds five archive questions on 8940aee3. The [held motor test](../sdk/discovery/creature_rocking_hinges_result_v1.json)
+rules out the proposed load improvement on the last 60 solves
+of every counterstroke. The [wide recovery models](../sdk/discovery/creature_side_levers_result_v2.json)
+have favorable prepared leverage that the walking axes lack in
+the declared pure roll. Keep the radius exception on body 1.
+
+The [fixed warning screen](../sdk/discovery/creature_bearing_stride_result_v1.json)
+nominated no gait. The [measured third contact](../sdk/discovery/creature_support_geometry_result_v4.json)
+coincided with a reduction in projected distance that diminished
+when a different foot left. On the newly acquired contact only
+[128 and 180](../sdk/discovery/creature_third_contact_result_v1.json)
+met both command tests across the eight inputs. Only 128 leads.
+No controller has taken that action in a new world.
+
+Next run the [duration comparison](../sdk/discovery/creature_stride_duration_design_v1.json).
+Keep a single publication across the pilot, independent read and
+four impaired Warp panels. Preserve the original cutoff inside
+each extended capture and the separate grades on older histories.
+The new monitor only reads the saved inputs.
+
 [Component 33](../sdk/discovery/creature_comparison_component_v33.json)
 closes the [six-body comparison](../sdk/discovery/creature_stride_breadth_result_v1.json)
 on 0b532479. Thirteen native jobs and thirteen separate replays

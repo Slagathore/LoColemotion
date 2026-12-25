@@ -44,13 +44,13 @@ def check(d,path,commit,control_count):
  n=len(c['cells']);rows=n*c['outer_steps']
  assert a==r['audit'] and w==r['worker'] and a['ok'] and w['ok'] and not a['synthetic'] and not w['synthetic']
  assert a['reader_world_build_count']==0 and a['gpu_worlds']==w['constructed_gpu_worlds']==n
- full=c["mode"]=="route_ghost" or c.get("study") in ("stride_repeat_v1","stride_breadth_v1")
+ full=c["mode"]=="route_ghost" or c.get("study") in ("stride_repeat_v1","stride_breadth_v1","stride_duration_v1")
  assert c["capture_mode"]==("full" if full else "compact_v1")
  assert w["controller_rows"]==rows and w["native_rows"]==5*rows
  assert a["controller_rows_replayed"]==(rows if full else 0) and a["native_rows_verified"]==(5*rows if full else 0)
  assert a["capture"]==native.capture.report(rows,full)
  assert a["readback"]["reference_observations_checked"]==(rows if c["mode"]=="route_ghost" else 0)
- width=2 if full and c.get("study") in ("stride_sweep_v1","stride_repeat_v1","stride_breadth_v1") else 4
+ width=2 if full and c.get("study") in ("stride_sweep_v1","stride_repeat_v1","stride_breadth_v1","stride_duration_v1") else 4
  assert c["maximum_worlds_per_batch"]==width
  assert all(v["batch_id"]==f"batch_{k:03d}" and v["cell_indices"]==list(range(k*width,k*width+width)) for k,v in enumerate(a["batches"]))
  assert [i for batch in a["batches"] for i in batch["cell_indices"]] and sorted(i for batch in a['batches'] for i in batch['cell_indices'])==list(range(n))
@@ -86,7 +86,7 @@ def study_base(folder,contract,commit):
   p=E/r['comparison_route_prerequisite']['archive_relative_path']/'receipt.json'
   assert comparison.route_receipt(p,c,commit,r["bindings"],E)==r["comparison_route_prerequisite"]
   out['route_prerequisite']=r['comparison_route_prerequisite']
-  if c["study"] in ("stride_repeat_v1","stride_breadth_v1"):
+  if c["study"] in ("stride_repeat_v1","stride_breadth_v1","stride_duration_v1"):
    assert c["capture_mode"]=="full" and "capture_prerequisite" not in r and "capture_reference" not in c
   else:
    trial.same_pilot(r)

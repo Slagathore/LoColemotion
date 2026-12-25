@@ -63,6 +63,14 @@ FIXTURE_TESTS = (
 
 
 def stride_study(c):
+    if c.get("study") == "stride_duration_v1":
+        import creature_stride_duration as duration
+        return (c.get("stride_duration") == dict(plan=duration.PLAN, sha256=duration.PLAN_SHA)
+                and "stride_repeat" not in c and "stride_breadth" not in c
+                and c["campaign_id"] + ".json" in (duration.ROUTE, *duration.FILES)
+                and c["outer_steps"] == duration.STEPS and c["capture_mode"] == "full")
+    if "stride_duration" in c:
+        return False
     if c.get("study") == "stride_breadth_v1":
         import creature_stride_breadth as breadth
         return (c.get("stride_breadth") == dict(plan=breadth.PLAN, sha256=breadth.PLAN_SHA)
@@ -302,7 +310,7 @@ def verify_full(folder, c, audit, declared, engine, length, pairs, programs):
                     and sorted(set(proof["changed"])) == proof["changed"]
                     and all(t in engine.PROBES[1:] for t in proof["changed"])
                     and bool(proof["changed"]) == (names[i]["arm"] == "candidate"), "Pilot stride delivery")
-            if length == 1440 and names[i]["arm"] == "candidate":
+            if length in (1440, 1680) and names[i]["arm"] == "candidate":
                 require(any(t < 520 for t in proof["changed"]) and any(t >= 520 for t in proof["changed"]),
                         "Missing early or late pilot delivery")
             probes[i] = proof["changed"]
@@ -358,7 +366,7 @@ def verify_full(folder, c, audit, declared, engine, length, pairs, programs):
                     require(i not in initial, "Repeated first solve")
                     initial[i] = sample
                 step_count += 1
-    if c.get("study") == "stride_breadth_v1":
+    if c.get("study") in ("stride_breadth_v1", "stride_duration_v1"):
         protocol.validate_bindings(first, names)
     else:
         validate_bindings(first, names)

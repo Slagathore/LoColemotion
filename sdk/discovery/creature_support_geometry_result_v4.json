@@ -1,0 +1,2143 @@
+{
+  "schema_version": "locolemotion_creature_support_geometry_result_v4",
+  "source_commit": "8940aee38dbbcd63eb656c6d750c231438e8c8c9",
+  "date": "2026-12-24",
+  "component": {
+    "path": "sdk/discovery/creature_comparison_component_v33.json",
+    "sha256": "589cb5f3343517639b99c3f3f8d4b8388329710d5d8634c8907a7f3680cd81b2",
+    "byte_length": 14141
+  },
+  "retained_in": "SporeSpore_Evidence",
+  "all_attempts_retained": true,
+  "confirmed_gain": false,
+  "physical_acceptance_authority": false,
+  "automatic_adoption": false,
+  "training_data_authority": false,
+  "model_trained": false,
+  "equivalence_authority": false,
+  "challenge_execution_authority": false,
+  "qualification_authority": false,
+  "release_authority": false,
+  "step": "swing",
+  "question": "Does returning at the lean warning move the projected torso toward the hull of the reported feet consistently, compared with keeping 187?",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "rapier",
+    "authority_mode": "archive_only",
+    "question_class": "finite decision"
+  },
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "design": {
+    "label": "sdk2-creature-support-geometry-v4",
+    "ledger_scope": {
+      "subsystem": "discovery",
+      "engine_scope": "rapier",
+      "authority_mode": "archive_only",
+      "question_class": "finite decision"
+    },
+    "step": "swing",
+    "question": "Does returning at the lean warning move the projected torso toward the hull of the reported feet consistently, compared with keeping 187?",
+    "motivation": "The fixed action screen missed. A change in the bearing sites and another change in the gait waveform are distinct approaches. Test measured contact geometry before another intervention.",
+    "panel": "Keep all eight measured impaired pairs and both descriptive arms. Read 1080 through common warning plus 12 inclusive. Match the prefixes and clocks. Also record each first loss of a site, first diagonal and first departure from that diagonal. No pooling across repeated starts.",
+    "method": "Horizontal plane X Z. Distance from base center and separately from center plus linear velocity times sqrt(base height / 9.81) to the convex hull of the reported endpoints. Score the second. Missing support gives no distance and cannot count as a gain. Also record the directed distance from each point to the infinite front-left to rear-right line. Retain all positions and velocities. Independent measurements use direct sensor packets, reverse order, different hull and distance formulas and agreement within 1e-9 m.",
+    "rule": "Require the return to reduce projected distance by strictly more than 1e-6 m relative to 187 at both +6 and +12 decisions, for all eight pairs, before treating movement toward reported support as a common feature. Require an identified match and pre-veto endpoints for both compared arms. Opening 7 and early return are descriptive only, including any post-veto states. Record all contact transitions.",
+    "limit_seconds": 1800,
+    "cost": "One controls job and two reads of 32 histories. No physical worlds, integration, fitting, ranking, holdouts or regrading.",
+    "stop": "Stop for broken command links, missing histories, nonfinite or inconsistent geometry, unverified roles or disagreement. Preserve failures. A miss directs attention to earlier changes in the contact sequence or a distinct gait.",
+    "limits": "Presence only. Endpoints, base and ballistic scale are proxies. Neither load, center of mass, whole-body momentum, viability, causal mechanism nor a future response is established.",
+    "prior_declared": "sdk2-creature-support-geometry-v3",
+    "revision": "Keep the two read refusals and the packet manifest refusal. The native inventory uses bytes for length. Require that exact schema before checking the packet file and digest. Repeat the same published-role and scheduled-memory read byte for byte. No scientific change."
+  },
+  "status": "projected_gap_reduced_both_clocks",
+  "attempts": {
+    "1": {
+      "controls": {
+        "archive_relative_path": "sdk2-creature-support-geometry-v1-controls-verification-fc0fcf51e3f14f349eae1a533d8d80cc",
+        "ok": true,
+        "receipt": {
+          "path": "receipt.json",
+          "sha256": "83627279e4483cb477aad793d5d2e7c08223a979ee06461778d003e639e9a54c",
+          "byte_length": 3106
+        },
+        "invocation": {
+          "path": "invocation.json",
+          "sha256": "8254113ab9a5b9ee4cb02b6059c84cd10f7eeb1a1e2956124325bab1d892157e",
+          "byte_length": 17724
+        },
+        "leaf": {
+          "path": "replay/leaf.json",
+          "sha256": "f0d44c233ef1198b1803a0841405e543f4e8c4c63b12f531f5eb51f3847fcbf2",
+          "byte_length": 11605
+        },
+        "stdout": {
+          "path": "replay/stdout.log",
+          "sha256": "269f002eaf5ca4053ed850ee9e7b9891d4816233c6176e116daacdf630d3d10f",
+          "byte_length": 785
+        },
+        "stderr": {
+          "path": "replay/stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "byte_length": 0
+        },
+        "cleanup": {
+          "path": "replay/cleanup.json",
+          "sha256": "8a10905db0aee1360a4c7b80c65f60cd3c0af6b8d03c1515892aee948d5970c4",
+          "byte_length": 506
+        }
+      },
+      "read": {
+        "archive_relative_path": "sdk2-creature-support-geometry-v1-read-verification-fff958018e00447b8cb9b18761f42be1",
+        "ok": false,
+        "receipt": {
+          "path": "receipt.json",
+          "sha256": "6ed91b6a440346da1fdc197bc99a7920cf411738e3f40f99e8b727618d42c53f",
+          "byte_length": 3463
+        },
+        "invocation": {
+          "path": "invocation.json",
+          "sha256": "72854917d0f6ebc1625311da74bd5b9f7e762ce7dccf557db591eb3b5048f1fe",
+          "byte_length": 15674
+        },
+        "leaf": {
+          "path": "replay/leaf.json",
+          "sha256": "8d3b5a657ce4da2e570c66565bf5580634061b47cbf0d1bf4ba693bde869769d",
+          "byte_length": 9247
+        },
+        "stdout": {
+          "path": "replay/stdout.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "byte_length": 0
+        },
+        "stderr": {
+          "path": "replay/stderr.log",
+          "sha256": "2792ee86b4c381317a9aa9bda331cdb230dc3e679bdaff2f95c87f8766c34949",
+          "byte_length": 101
+        },
+        "cleanup": {
+          "path": "replay/cleanup.json",
+          "sha256": "8a10905db0aee1360a4c7b80c65f60cd3c0af6b8d03c1515892aee948d5970c4",
+          "byte_length": 506
+        }
+      }
+    },
+    "2": {
+      "controls": {
+        "archive_relative_path": "sdk2-creature-support-geometry-v2-controls-verification-c55beb52d5b540d0874246b9dfef9f1b",
+        "ok": true,
+        "receipt": {
+          "path": "receipt.json",
+          "sha256": "73463a1588c46d0ff09f2ec5cb4c4b03acaaa2dead6a376cf55d381b83c3456e",
+          "byte_length": 3431
+        },
+        "invocation": {
+          "path": "invocation.json",
+          "sha256": "a1924c88e40e4e4a0956f0c01502226a20b1ee24668dcf95a26c50b4dd80ac63",
+          "byte_length": 18342
+        },
+        "leaf": {
+          "path": "replay/leaf.json",
+          "sha256": "5215d9477cd9b745ae28ce04381eb18eb000fb974f2e25afe53f6f72f7e7c784",
+          "byte_length": 11605
+        },
+        "stdout": {
+          "path": "replay/stdout.log",
+          "sha256": "269f002eaf5ca4053ed850ee9e7b9891d4816233c6176e116daacdf630d3d10f",
+          "byte_length": 785
+        },
+        "stderr": {
+          "path": "replay/stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "byte_length": 0
+        },
+        "cleanup": {
+          "path": "replay/cleanup.json",
+          "sha256": "8a10905db0aee1360a4c7b80c65f60cd3c0af6b8d03c1515892aee948d5970c4",
+          "byte_length": 506
+        }
+      },
+      "read": {
+        "archive_relative_path": "sdk2-creature-support-geometry-v2-read-verification-7de02a7b51e44ec3afce6a68ade6b427",
+        "ok": false,
+        "receipt": {
+          "path": "receipt.json",
+          "sha256": "846db6dd0e5b2bf68f8a36a1a6f208609062239a1b3ca90a036dc47a62fb18ca",
+          "byte_length": 3788
+        },
+        "invocation": {
+          "path": "invocation.json",
+          "sha256": "708ba7b3e92c4ddc7ddb2651724d09ec154fe291257a6f749c3e87b03b9ef077",
+          "byte_length": 16534
+        },
+        "leaf": {
+          "path": "replay/leaf.json",
+          "sha256": "4c82bff1553d0d12aa1e0c04ccfe15c0abcbac285c27276fe9ed0f696e037bce",
+          "byte_length": 9489
+        },
+        "stdout": {
+          "path": "replay/stdout.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "byte_length": 0
+        },
+        "stderr": {
+          "path": "replay/stderr.log",
+          "sha256": "75a864c1e39934d07fc5327c69d08fa28aef0cdbabf02ece948f76ac9d9ebad8",
+          "byte_length": 461
+        },
+        "cleanup": {
+          "path": "replay/cleanup.json",
+          "sha256": "8a10905db0aee1360a4c7b80c65f60cd3c0af6b8d03c1515892aee948d5970c4",
+          "byte_length": 506
+        }
+      }
+    },
+    "3": {
+      "controls": {
+        "archive_relative_path": "sdk2-creature-support-geometry-v3-controls-verification-9491354c01a94e1fb8cf75e7c0ca8adb",
+        "ok": true,
+        "receipt": {
+          "path": "receipt.json",
+          "sha256": "172364deef35a559b284fe450644849b643af963033748fd0cc83836624d0e22",
+          "byte_length": 3756
+        },
+        "invocation": {
+          "path": "invocation.json",
+          "sha256": "5952b190be29e93c4bcfffff6a288922579028c7cf6b7c87906833753bd09040",
+          "byte_length": 18833
+        },
+        "leaf": {
+          "path": "replay/leaf.json",
+          "sha256": "c6ad6443570a6d38d762f8c63b29f784ce644303162a7d862021ed4d255f10ac",
+          "byte_length": 11605
+        },
+        "stdout": {
+          "path": "replay/stdout.log",
+          "sha256": "269f002eaf5ca4053ed850ee9e7b9891d4816233c6176e116daacdf630d3d10f",
+          "byte_length": 785
+        },
+        "stderr": {
+          "path": "replay/stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "byte_length": 0
+        },
+        "cleanup": {
+          "path": "replay/cleanup.json",
+          "sha256": "8a10905db0aee1360a4c7b80c65f60cd3c0af6b8d03c1515892aee948d5970c4",
+          "byte_length": 506
+        }
+      },
+      "read": {
+        "archive_relative_path": "sdk2-creature-support-geometry-v3-read-verification-20d45997b2094939b409a533aa832b27",
+        "ok": true,
+        "receipt": {
+          "path": "receipt.json",
+          "sha256": "b679e67b0b7a317bec4177aaad23f1265064657661d8b131f997bd3abdfbcb3c",
+          "byte_length": 3923
+        },
+        "invocation": {
+          "path": "invocation.json",
+          "sha256": "fd27cb25844a89ce9d8c3bce95045175f050c1b74a0ff391e0ffd7523393bb87",
+          "byte_length": 18574
+        },
+        "leaf": {
+          "path": "replay/leaf.json",
+          "sha256": "dfda7a96d2d6e08d1772327a6f7c40011f99ed208a5dae88fbf6d3c71fdf8c9b",
+          "byte_length": 11038
+        },
+        "stdout": {
+          "path": "replay/stdout.log",
+          "sha256": "a543f32f0e677e70a91c25dfabc4fea1a03efe134d422ad39d03e52b1a965026",
+          "byte_length": 1458545
+        },
+        "stderr": {
+          "path": "replay/stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "byte_length": 0
+        },
+        "cleanup": {
+          "path": "replay/cleanup.json",
+          "sha256": "8a10905db0aee1360a4c7b80c65f60cd3c0af6b8d03c1515892aee948d5970c4",
+          "byte_length": 506
+        }
+      },
+      "verify": {
+        "archive_relative_path": "sdk2-creature-support-geometry-v3-verify-verification-edbf3f09dd1e4ce4b8b9fe6dd70ae309",
+        "ok": false,
+        "receipt": {
+          "path": "receipt.json",
+          "sha256": "d94006d2e066275af36dbd84aabf0f8228040169842a61037a159713c7cb1f70",
+          "byte_length": 4274
+        },
+        "invocation": {
+          "path": "invocation.json",
+          "sha256": "2e489a5c16a7c57810b12c60dc2a604c986471a979c065fd6e80e664062d68d1",
+          "byte_length": 19419
+        },
+        "leaf": {
+          "path": "replay/leaf.json",
+          "sha256": "b0a59057cfe5ddbfdfa6a6ef6a67579b3d7d815c06eae098a60fb822b5d3730a",
+          "byte_length": 11597
+        },
+        "stdout": {
+          "path": "replay/stdout.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "byte_length": 0
+        },
+        "stderr": {
+          "path": "replay/stderr.log",
+          "sha256": "6f4dc09aee0fbc76a9d961243cf6105faad714619ae0d57a3b99ef2077ce5bfa",
+          "byte_length": 173
+        },
+        "cleanup": {
+          "path": "replay/cleanup.json",
+          "sha256": "8a10905db0aee1360a4c7b80c65f60cd3c0af6b8d03c1515892aee948d5970c4",
+          "byte_length": 506
+        }
+      }
+    },
+    "4": {
+      "controls": {
+        "archive_relative_path": "sdk2-creature-support-geometry-v4-controls-verification-2141ac71df5d410a8d629e92e923ab5f",
+        "ok": true,
+        "receipt": {
+          "path": "receipt.json",
+          "sha256": "3e412cd5d16c2b5bd82285ffa58a7fcca77eec986842e8dd736d3384308a5b9f",
+          "byte_length": 4240
+        },
+        "invocation": {
+          "path": "invocation.json",
+          "sha256": "66582f4e542c279d090c622a2894911f57f8d340ec53752ff4fa9fb5b513f301",
+          "byte_length": 19208
+        },
+        "leaf": {
+          "path": "replay/leaf.json",
+          "sha256": "e0b4f6bf6acaf80bb6d42b42cef51280fa9a7848ca65e1d9b160b892a101ff6e",
+          "byte_length": 11605
+        },
+        "stdout": {
+          "path": "replay/stdout.log",
+          "sha256": "269f002eaf5ca4053ed850ee9e7b9891d4816233c6176e116daacdf630d3d10f",
+          "byte_length": 785
+        },
+        "stderr": {
+          "path": "replay/stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "byte_length": 0
+        },
+        "cleanup": {
+          "path": "replay/cleanup.json",
+          "sha256": "8a10905db0aee1360a4c7b80c65f60cd3c0af6b8d03c1515892aee948d5970c4",
+          "byte_length": 506
+        }
+      },
+      "read": {
+        "archive_relative_path": "sdk2-creature-support-geometry-v4-read-verification-f1a8a1837cd541a58e90abfa2be6dece",
+        "ok": true,
+        "receipt": {
+          "path": "receipt.json",
+          "sha256": "5213ea4d5334c01fabf0f46eb108e637346c089c4e5e5760b873d1a9184f7925",
+          "byte_length": 4409
+        },
+        "invocation": {
+          "path": "invocation.json",
+          "sha256": "3137ed54b873ba81ef6e73add1b8b045db16483ec12d0fbe40337bc70c6599b0",
+          "byte_length": 18949
+        },
+        "leaf": {
+          "path": "replay/leaf.json",
+          "sha256": "9b810d072186cf8db776ae6261725d55612d4e0e56228834da8e916e2dfbcfb2",
+          "byte_length": 11038
+        },
+        "stdout": {
+          "path": "replay/stdout.log",
+          "sha256": "a543f32f0e677e70a91c25dfabc4fea1a03efe134d422ad39d03e52b1a965026",
+          "byte_length": 1458545
+        },
+        "stderr": {
+          "path": "replay/stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "byte_length": 0
+        },
+        "cleanup": {
+          "path": "replay/cleanup.json",
+          "sha256": "8a10905db0aee1360a4c7b80c65f60cd3c0af6b8d03c1515892aee948d5970c4",
+          "byte_length": 506
+        }
+      },
+      "verify": {
+        "archive_relative_path": "sdk2-creature-support-geometry-v4-verify-verification-ee7a3b33b47e48ffaac4d0c046a8c42a",
+        "ok": true,
+        "receipt": {
+          "path": "receipt.json",
+          "sha256": "4fabf493292b9261a3bd0cd45189e661409463949a6e5130e13da24761b64882",
+          "byte_length": 4566
+        },
+        "invocation": {
+          "path": "invocation.json",
+          "sha256": "b098e44fa0e460dc4bc3f0a347a6c24bc4d96d628c36c4f158674ab0a57c11b6",
+          "byte_length": 19937
+        },
+        "leaf": {
+          "path": "replay/leaf.json",
+          "sha256": "b2bf4068a0ff66f00f27c675094c05f297b5ba8bac0b9a2e1019170db586da03",
+          "byte_length": 11740
+        },
+        "stdout": {
+          "path": "replay/stdout.log",
+          "sha256": "69680fbb964d714a165a5ffad22d755585142544d518a2100a515e555d258a8f",
+          "byte_length": 6748
+        },
+        "stderr": {
+          "path": "replay/stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "byte_length": 0
+        },
+        "cleanup": {
+          "path": "replay/cleanup.json",
+          "sha256": "8a10905db0aee1360a4c7b80c65f60cd3c0af6b8d03c1515892aee948d5970c4",
+          "byte_length": 506
+        }
+      }
+    }
+  },
+  "receipt_count": 10,
+  "independent_agreement": true,
+  "controls": 28,
+  "measured_sha256": "fa1e568873c45f7bf82c7e4a0c3ff600e18f5deba9a55145be0b447944a9804f",
+  "rule": "Require the return to reduce projected distance by strictly more than 1e-6 m relative to 187 at both +6 and +12 decisions, for all eight pairs, before treating movement toward reported support as a common feature. Require an identified match and pre-veto endpoints for both compared arms. Opening 7 and early return are descriptive only, including any post-veto states. Record all contact transitions.",
+  "limits": "Presence only. Endpoints, base and ballistic scale are proxies. Neither load, center of mass, whole-body momentum, viability, causal mechanism nor a future response is established.",
+  "refusals": [
+    "The first read asked the native owner for the reference name. It was supplied by the published summary. Match that name by role and check all common fields.",
+    "The second read required the special memory journal at intermediate decisions. Require every original observation, actuation and consumption, and the exact journal calendar.",
+    "The first independent packet read required byte_length where the native owner records bytes. Require the original schema and check its size and digest. Both successful primary reads produced identical stdout."
+  ],
+  "earlier_declarations": [
+    {
+      "label": "sdk2-creature-support-geometry-v1",
+      "ledger_scope": {
+        "subsystem": "discovery",
+        "engine_scope": "rapier",
+        "authority_mode": "archive_only",
+        "question_class": "finite decision"
+      },
+      "step": "swing",
+      "question": "Does returning at the lean warning move the projected torso toward the hull of the reported feet consistently, compared with keeping 187?",
+      "motivation": "The fixed action screen missed. A change in the bearing sites and another change in the gait waveform are distinct approaches. Test measured contact geometry before another intervention.",
+      "panel": "Keep all eight measured impaired pairs and both descriptive arms. Read 1080 through common warning plus 12 inclusive. Match the prefixes and clocks. Also record each first loss of a site, first diagonal and first departure from that diagonal. No pooling across repeated starts.",
+      "method": "Horizontal plane X Z. Distance from base center and separately from center plus linear velocity times sqrt(base height / 9.81) to the convex hull of the reported endpoints. Score the second. Missing support gives no distance and cannot count as a gain. Also record the directed distance from each point to the infinite front-left to rear-right line. Retain all positions and velocities. Independent measurements use direct sensor packets, reverse order, different hull and distance formulas and agreement within 1e-9 m.",
+      "rule": "Require the return to reduce projected distance by strictly more than 1e-6 m relative to 187 at both +6 and +12 decisions, for all eight pairs, before treating movement toward reported support as a common feature. Require an identified match and pre-veto endpoints for both compared arms. Opening 7 and early return are descriptive only, including any post-veto states. Record all contact transitions.",
+      "limit_seconds": 1800,
+      "cost": "One controls job and two reads of 32 histories. No physical worlds, integration, fitting, ranking, holdouts or regrading.",
+      "stop": "Stop for broken command links, missing histories, nonfinite or inconsistent geometry, unverified roles or disagreement. Preserve failures. A miss directs attention to earlier changes in the contact sequence or a distinct gait.",
+      "limits": "Presence only. Endpoints, base and ballistic scale are proxies. Neither load, center of mass, whole-body momentum, viability, causal mechanism nor a future response is established."
+    },
+    {
+      "label": "sdk2-creature-support-geometry-v2",
+      "ledger_scope": {
+        "subsystem": "discovery",
+        "engine_scope": "rapier",
+        "authority_mode": "archive_only",
+        "question_class": "finite decision"
+      },
+      "step": "swing",
+      "question": "Does returning at the lean warning move the projected torso toward the hull of the reported feet consistently, compared with keeping 187?",
+      "motivation": "The fixed action screen missed. A change in the bearing sites and another change in the gait waveform are distinct approaches. Test measured contact geometry before another intervention.",
+      "panel": "Keep all eight measured impaired pairs and both descriptive arms. Read 1080 through common warning plus 12 inclusive. Match the prefixes and clocks. Also record each first loss of a site, first diagonal and first departure from that diagonal. No pooling across repeated starts.",
+      "method": "Horizontal plane X Z. Distance from base center and separately from center plus linear velocity times sqrt(base height / 9.81) to the convex hull of the reported endpoints. Score the second. Missing support gives no distance and cannot count as a gain. Also record the directed distance from each point to the infinite front-left to rear-right line. Retain all positions and velocities. Independent measurements use direct sensor packets, reverse order, different hull and distance formulas and agreement within 1e-9 m.",
+      "rule": "Require the return to reduce projected distance by strictly more than 1e-6 m relative to 187 at both +6 and +12 decisions, for all eight pairs, before treating movement toward reported support as a common feature. Require an identified match and pre-veto endpoints for both compared arms. Opening 7 and early return are descriptive only, including any post-veto states. Record all contact transitions.",
+      "limit_seconds": 1800,
+      "cost": "One controls job and two reads of 32 histories. No physical worlds, integration, fitting, ranking, holdouts or regrading.",
+      "stop": "Stop for broken command links, missing histories, nonfinite or inconsistent geometry, unverified roles or disagreement. Preserve failures. A miss directs attention to earlier changes in the contact sequence or a distinct gait.",
+      "limits": "Presence only. Endpoints, base and ballistic scale are proxies. Neither load, center of mass, whole-body momentum, viability, causal mechanism nor a future response is established.",
+      "prior_declared": "sdk2-creature-support-geometry-v1",
+      "revision": "The owner match does not include the opening name supplied by the public summary. Bind that name to the same role, check all common fields and preserve every metric and threshold. Keep the original read refusal."
+    },
+    {
+      "label": "sdk2-creature-support-geometry-v3",
+      "ledger_scope": {
+        "subsystem": "discovery",
+        "engine_scope": "rapier",
+        "authority_mode": "archive_only",
+        "question_class": "finite decision"
+      },
+      "step": "swing",
+      "question": "Does returning at the lean warning move the projected torso toward the hull of the reported feet consistently, compared with keeping 187?",
+      "motivation": "The fixed action screen missed. A change in the bearing sites and another change in the gait waveform are distinct approaches. Test measured contact geometry before another intervention.",
+      "panel": "Keep all eight measured impaired pairs and both descriptive arms. Read 1080 through common warning plus 12 inclusive. Match the prefixes and clocks. Also record each first loss of a site, first diagonal and first departure from that diagonal. No pooling across repeated starts.",
+      "method": "Horizontal plane X Z. Distance from base center and separately from center plus linear velocity times sqrt(base height / 9.81) to the convex hull of the reported endpoints. Score the second. Missing support gives no distance and cannot count as a gain. Also record the directed distance from each point to the infinite front-left to rear-right line. Retain all positions and velocities. Independent measurements use direct sensor packets, reverse order, different hull and distance formulas and agreement within 1e-9 m.",
+      "rule": "Require the return to reduce projected distance by strictly more than 1e-6 m relative to 187 at both +6 and +12 decisions, for all eight pairs, before treating movement toward reported support as a common feature. Require an identified match and pre-veto endpoints for both compared arms. Opening 7 and early return are descriptive only, including any post-veto states. Record all contact transitions.",
+      "limit_seconds": 1800,
+      "cost": "One controls job and two reads of 32 histories. No physical worlds, integration, fitting, ranking, holdouts or regrading.",
+      "stop": "Stop for broken command links, missing histories, nonfinite or inconsistent geometry, unverified roles or disagreement. Preserve failures. A miss directs attention to earlier changes in the contact sequence or a distinct gait.",
+      "limits": "Presence only. Endpoints, base and ballistic scale are proxies. Neither load, center of mass, whole-body momentum, viability, causal mechanism nor a future response is established.",
+      "prior_declared": "sdk2-creature-support-geometry-v2",
+      "revision": "Preserve both read refusals. Match the opening from the published same-role record. The original two-clock reader requires controller memory probes at all requests. Use it at the two interventions. For intermediate commands require the actual probe calendar and check every observation, command, delivery and consumption link. No change in spatial measures, panel or thresholds."
+    }
+  ],
+  "timing_source": {
+    "path": "sdk/discovery/creature_timed_return_result_v1.json",
+    "sha256": "0d880d4b045afc3233d21a2de5a867664fccebcefef125fe3f2418ba7dfa079b",
+    "byte_length": 42287
+  },
+  "exposures": 32,
+  "matched": 8,
+  "observations": 2480,
+  "reported_changes": 168,
+  "max_error_m": 2.7755575615628914e-16,
+  "site_digits": [
+    "front left",
+    "front right",
+    "rear left",
+    "rear right"
+  ],
+  "legend": "Distances in metres in base and projected order. Positive reduction means the return is nearer to the convex hull of the endpoints than unchanged 187. The later two arms are descriptive only. The fixed opening was clean. Earlier return measurements can follow their own veto.",
+  "measurements": [
+    {
+      "roles": [
+        "rapier_parry_2_1_7_0_v187_0",
+        "rapier_parry_2_1_7_0_return_0",
+        "rapier_parry_2_1_7_0_advance_0",
+        "rapier_parry_2_1_7_0_r7_0"
+      ],
+      "warning": 1143,
+      "acquired": 1147,
+      "lost": 1153,
+      "checkpoints": [
+        {
+          "offset": 0,
+          "reported": [
+            "03",
+            "03"
+          ],
+          "ordinary": [
+            0.0958684350994031,
+            0.21805905026702466
+          ],
+          "switched": [
+            0.0958684350994031,
+            0.21805905026702466
+          ],
+          "reduction_m": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "offset": 6,
+          "reported": [
+            "03",
+            "023"
+          ],
+          "ordinary": [
+            0.12465347676024373,
+            0.26420849565320204
+          ],
+          "switched": [
+            0.019895056770910836,
+            0.12421911038945038
+          ],
+          "reduction_m": [
+            0.10475841998933288,
+            0.13998938526375165
+          ]
+        },
+        {
+          "offset": 12,
+          "reported": [
+            "023",
+            "02"
+          ],
+          "ordinary": [
+            0.07630869208129995,
+            0.20839534714404503
+          ],
+          "switched": [
+            0.08867514598145493,
+            0.16771423508549085
+          ],
+          "reduction_m": [
+            -0.012366453900154978,
+            0.04068111205855418
+          ]
+        }
+      ]
+    },
+    {
+      "roles": [
+        "rapier_parry_2_1_7_0_v187_1",
+        "rapier_parry_2_1_7_0_return_1",
+        "rapier_parry_2_1_7_0_advance_1",
+        "rapier_parry_2_1_7_0_r7_1"
+      ],
+      "warning": 1143,
+      "acquired": 1147,
+      "lost": 1153,
+      "checkpoints": [
+        {
+          "offset": 0,
+          "reported": [
+            "03",
+            "03"
+          ],
+          "ordinary": [
+            0.0958684350994031,
+            0.21805905026702466
+          ],
+          "switched": [
+            0.0958684350994031,
+            0.21805905026702466
+          ],
+          "reduction_m": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "offset": 6,
+          "reported": [
+            "03",
+            "023"
+          ],
+          "ordinary": [
+            0.12465347676024373,
+            0.26420849565320204
+          ],
+          "switched": [
+            0.019895056770910836,
+            0.12421911038945038
+          ],
+          "reduction_m": [
+            0.10475841998933288,
+            0.13998938526375165
+          ]
+        },
+        {
+          "offset": 12,
+          "reported": [
+            "023",
+            "02"
+          ],
+          "ordinary": [
+            0.07630869208129995,
+            0.20839534714404503
+          ],
+          "switched": [
+            0.08867514598145493,
+            0.16771423508549085
+          ],
+          "reduction_m": [
+            -0.012366453900154978,
+            0.04068111205855418
+          ]
+        }
+      ]
+    },
+    {
+      "roles": [
+        "rapier_parry_2_1_7_1_v187_0",
+        "rapier_parry_2_1_7_1_return_0",
+        "rapier_parry_2_1_7_1_advance_0",
+        "rapier_parry_2_1_7_1_r7_0"
+      ],
+      "warning": 1144,
+      "acquired": 1149,
+      "lost": 1154,
+      "checkpoints": [
+        {
+          "offset": 0,
+          "reported": [
+            "03",
+            "03"
+          ],
+          "ordinary": [
+            0.09675141937475328,
+            0.2118072942741595
+          ],
+          "switched": [
+            0.09675141937475328,
+            0.2118072942741595
+          ],
+          "reduction_m": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "offset": 6,
+          "reported": [
+            "03",
+            "023"
+          ],
+          "ordinary": [
+            0.12404559103757837,
+            0.2567603874435551
+          ],
+          "switched": [
+            0.024245629460212713,
+            0.12562590590643835
+          ],
+          "reduction_m": [
+            0.09979996157736565,
+            0.13113448153711676
+          ]
+        },
+        {
+          "offset": 12,
+          "reported": [
+            "023",
+            "02"
+          ],
+          "ordinary": [
+            0.0776407255665533,
+            0.20644872688780602
+          ],
+          "switched": [
+            0.09103348710994116,
+            0.1665707302772164
+          ],
+          "reduction_m": [
+            -0.013392761543387866,
+            0.03987799661058963
+          ]
+        }
+      ]
+    },
+    {
+      "roles": [
+        "rapier_parry_2_1_7_1_v187_1",
+        "rapier_parry_2_1_7_1_return_1",
+        "rapier_parry_2_1_7_1_advance_1",
+        "rapier_parry_2_1_7_1_r7_1"
+      ],
+      "warning": 1144,
+      "acquired": 1149,
+      "lost": 1154,
+      "checkpoints": [
+        {
+          "offset": 0,
+          "reported": [
+            "03",
+            "03"
+          ],
+          "ordinary": [
+            0.09675141937475328,
+            0.2118072942741595
+          ],
+          "switched": [
+            0.09675141937475328,
+            0.2118072942741595
+          ],
+          "reduction_m": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "offset": 6,
+          "reported": [
+            "03",
+            "023"
+          ],
+          "ordinary": [
+            0.12404559103757837,
+            0.2567603874435551
+          ],
+          "switched": [
+            0.024245629460212713,
+            0.12562590590643835
+          ],
+          "reduction_m": [
+            0.09979996157736565,
+            0.13113448153711676
+          ]
+        },
+        {
+          "offset": 12,
+          "reported": [
+            "023",
+            "02"
+          ],
+          "ordinary": [
+            0.0776407255665533,
+            0.20644872688780602
+          ],
+          "switched": [
+            0.09103348710994116,
+            0.1665707302772164
+          ],
+          "reduction_m": [
+            -0.013392761543387866,
+            0.03987799661058963
+          ]
+        }
+      ]
+    },
+    {
+      "roles": [
+        "rapier_parry_4_1_7_0_v187_0",
+        "rapier_parry_4_1_7_0_return_0",
+        "rapier_parry_4_1_7_0_advance_0",
+        "rapier_parry_4_1_7_0_r7_0"
+      ],
+      "warning": 1145,
+      "acquired": 1149,
+      "lost": 1154,
+      "checkpoints": [
+        {
+          "offset": 0,
+          "reported": [
+            "03",
+            "03"
+          ],
+          "ordinary": [
+            0.08959698772402984,
+            0.18724818359770606
+          ],
+          "switched": [
+            0.08959698772402984,
+            0.18724818359770606
+          ],
+          "reduction_m": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "offset": 6,
+          "reported": [
+            "03",
+            "023"
+          ],
+          "ordinary": [
+            0.11310109730505613,
+            0.22783421185216224
+          ],
+          "switched": [
+            0.0,
+            0.08284183185930083
+          ],
+          "reduction_m": [
+            0.11310109730505613,
+            0.1449923799928614
+          ]
+        },
+        {
+          "offset": 12,
+          "reported": [
+            "023",
+            "02"
+          ],
+          "ordinary": [
+            0.045819106691999206,
+            0.15494060392465217
+          ],
+          "switched": [
+            0.09819573566097689,
+            0.11899915256304454
+          ],
+          "reduction_m": [
+            -0.052376628968977684,
+            0.03594145136160763
+          ]
+        }
+      ]
+    },
+    {
+      "roles": [
+        "rapier_parry_4_1_7_0_v187_1",
+        "rapier_parry_4_1_7_0_return_1",
+        "rapier_parry_4_1_7_0_advance_1",
+        "rapier_parry_4_1_7_0_r7_1"
+      ],
+      "warning": 1145,
+      "acquired": 1149,
+      "lost": 1154,
+      "checkpoints": [
+        {
+          "offset": 0,
+          "reported": [
+            "03",
+            "03"
+          ],
+          "ordinary": [
+            0.08959698772402984,
+            0.18724818359770606
+          ],
+          "switched": [
+            0.08959698772402984,
+            0.18724818359770606
+          ],
+          "reduction_m": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "offset": 6,
+          "reported": [
+            "03",
+            "023"
+          ],
+          "ordinary": [
+            0.11310109730505613,
+            0.22783421185216224
+          ],
+          "switched": [
+            0.0,
+            0.08284183185930083
+          ],
+          "reduction_m": [
+            0.11310109730505613,
+            0.1449923799928614
+          ]
+        },
+        {
+          "offset": 12,
+          "reported": [
+            "023",
+            "02"
+          ],
+          "ordinary": [
+            0.045819106691999206,
+            0.15494060392465217
+          ],
+          "switched": [
+            0.09819573566097689,
+            0.11899915256304454
+          ],
+          "reduction_m": [
+            -0.052376628968977684,
+            0.03594145136160763
+          ]
+        }
+      ]
+    },
+    {
+      "roles": [
+        "rapier_parry_4_1_7_1_v187_0",
+        "rapier_parry_4_1_7_1_return_0",
+        "rapier_parry_4_1_7_1_advance_0",
+        "rapier_parry_4_1_7_1_r7_0"
+      ],
+      "warning": 1146,
+      "acquired": 1151,
+      "lost": 1155,
+      "checkpoints": [
+        {
+          "offset": 0,
+          "reported": [
+            "03",
+            "03"
+          ],
+          "ordinary": [
+            0.08652723451456977,
+            0.1718608363240414
+          ],
+          "switched": [
+            0.08652723451456977,
+            0.1718608363240414
+          ],
+          "reduction_m": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "offset": 6,
+          "reported": [
+            "03",
+            "023"
+          ],
+          "ordinary": [
+            0.10729155244546516,
+            0.20939121510113304
+          ],
+          "switched": [
+            0.0,
+            0.07548363177077261
+          ],
+          "reduction_m": [
+            0.10729155244546516,
+            0.13390758333036043
+          ]
+        },
+        {
+          "offset": 12,
+          "reported": [
+            "023",
+            "02"
+          ],
+          "ordinary": [
+            0.043175131968999754,
+            0.15216979224265964
+          ],
+          "switched": [
+            0.09802822672720247,
+            0.10893316300525951
+          ],
+          "reduction_m": [
+            -0.05485309475820272,
+            0.043236629237400126
+          ]
+        }
+      ]
+    },
+    {
+      "roles": [
+        "rapier_parry_4_1_7_1_v187_1",
+        "rapier_parry_4_1_7_1_return_1",
+        "rapier_parry_4_1_7_1_advance_1",
+        "rapier_parry_4_1_7_1_r7_1"
+      ],
+      "warning": 1146,
+      "acquired": 1151,
+      "lost": 1155,
+      "checkpoints": [
+        {
+          "offset": 0,
+          "reported": [
+            "03",
+            "03"
+          ],
+          "ordinary": [
+            0.08652723451456977,
+            0.1718608363240414
+          ],
+          "switched": [
+            0.08652723451456977,
+            0.1718608363240414
+          ],
+          "reduction_m": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "offset": 6,
+          "reported": [
+            "03",
+            "023"
+          ],
+          "ordinary": [
+            0.10729155244546516,
+            0.20939121510113304
+          ],
+          "switched": [
+            0.0,
+            0.07548363177077261
+          ],
+          "reduction_m": [
+            0.10729155244546516,
+            0.13390758333036043
+          ]
+        },
+        {
+          "offset": 12,
+          "reported": [
+            "023",
+            "02"
+          ],
+          "ordinary": [
+            0.043175131968999754,
+            0.15216979224265964
+          ],
+          "switched": [
+            0.09802822672720247,
+            0.10893316300525951
+          ],
+          "reduction_m": [
+            -0.05485309475820272,
+            0.043236629237400126
+          ]
+        }
+      ]
+    }
+  ],
+  "ranges_m": {
+    "6": {
+      "base": [
+        0.09979996157736565,
+        0.11310109730505613
+      ],
+      "projected": [
+        0.13113448153711676,
+        0.1449923799928614
+      ]
+    },
+    "12": {
+      "base": [
+        -0.05485309475820272,
+        -0.012366453900154978
+      ],
+      "projected": [
+        0.03594145136160763,
+        0.043236629237400126
+      ]
+    }
+  },
+  "decision": {
+    "pairs": {
+      "rapier_parry_2_1_7_0_v187_0": [
+        true,
+        true
+      ],
+      "rapier_parry_2_1_7_0_v187_1": [
+        true,
+        true
+      ],
+      "rapier_parry_2_1_7_1_v187_0": [
+        true,
+        true
+      ],
+      "rapier_parry_2_1_7_1_v187_1": [
+        true,
+        true
+      ],
+      "rapier_parry_4_1_7_0_v187_0": [
+        true,
+        true
+      ],
+      "rapier_parry_4_1_7_0_v187_1": [
+        true,
+        true
+      ],
+      "rapier_parry_4_1_7_1_v187_0": [
+        true,
+        true
+      ],
+      "rapier_parry_4_1_7_1_v187_1": [
+        true,
+        true
+      ]
+    },
+    "passed": true,
+    "history": {
+      "rapier_parry_2_1_7_0_v187_0": {
+        "changes": [
+          [
+            1080,
+            "0123"
+          ],
+          [
+            1097,
+            "123"
+          ],
+          [
+            1103,
+            "12"
+          ],
+          [
+            1104,
+            "012"
+          ],
+          [
+            1120,
+            "0123"
+          ],
+          [
+            1125,
+            "023"
+          ],
+          [
+            1134,
+            "03"
+          ],
+          [
+            1153,
+            "023"
+          ]
+        ],
+        "first_loss": 1097,
+        "first_diagonal": 1134,
+        "after": 1153
+      },
+      "rapier_parry_2_1_7_0_return_0": {
+        "changes": [
+          [
+            1080,
+            "0123"
+          ],
+          [
+            1097,
+            "123"
+          ],
+          [
+            1103,
+            "12"
+          ],
+          [
+            1104,
+            "012"
+          ],
+          [
+            1120,
+            "0123"
+          ],
+          [
+            1125,
+            "023"
+          ],
+          [
+            1134,
+            "03"
+          ],
+          [
+            1147,
+            "023"
+          ],
+          [
+            1153,
+            "02"
+          ]
+        ],
+        "first_loss": 1097,
+        "first_diagonal": 1134,
+        "after": 1147
+      },
+      "rapier_parry_2_1_7_0_advance_0": {
+        "changes": [
+          [
+            1080,
+            "0123"
+          ],
+          [
+            1085,
+            "123"
+          ],
+          [
+            1094,
+            "0123"
+          ],
+          [
+            1110,
+            "023"
+          ],
+          [
+            1117,
+            "03"
+          ],
+          [
+            1145,
+            "023"
+          ],
+          [
+            1148,
+            "02"
+          ],
+          [
+            1155,
+            "2"
+          ]
+        ],
+        "first_loss": 1085,
+        "first_diagonal": 1117,
+        "after": 1145
+      },
+      "rapier_parry_2_1_7_0_r7_0": {
+        "changes": [
+          [
+            1080,
+            "023"
+          ],
+          [
+            1105,
+            "03"
+          ]
+        ],
+        "first_loss": 1080,
+        "first_diagonal": 1105,
+        "after": null
+      },
+      "rapier_parry_2_1_7_0_v187_1": {
+        "changes": [
+          [
+            1080,
+            "0123"
+          ],
+          [
+            1097,
+            "123"
+          ],
+          [
+            1103,
+            "12"
+          ],
+          [
+            1104,
+            "012"
+          ],
+          [
+            1120,
+            "0123"
+          ],
+          [
+            1125,
+            "023"
+          ],
+          [
+            1134,
+            "03"
+          ],
+          [
+            1153,
+            "023"
+          ]
+        ],
+        "first_loss": 1097,
+        "first_diagonal": 1134,
+        "after": 1153
+      },
+      "rapier_parry_2_1_7_0_return_1": {
+        "changes": [
+          [
+            1080,
+            "0123"
+          ],
+          [
+            1097,
+            "123"
+          ],
+          [
+            1103,
+            "12"
+          ],
+          [
+            1104,
+            "012"
+          ],
+          [
+            1120,
+            "0123"
+          ],
+          [
+            1125,
+            "023"
+          ],
+          [
+            1134,
+            "03"
+          ],
+          [
+            1147,
+            "023"
+          ],
+          [
+            1153,
+            "02"
+          ]
+        ],
+        "first_loss": 1097,
+        "first_diagonal": 1134,
+        "after": 1147
+      },
+      "rapier_parry_2_1_7_0_advance_1": {
+        "changes": [
+          [
+            1080,
+            "0123"
+          ],
+          [
+            1085,
+            "123"
+          ],
+          [
+            1094,
+            "0123"
+          ],
+          [
+            1110,
+            "023"
+          ],
+          [
+            1117,
+            "03"
+          ],
+          [
+            1145,
+            "023"
+          ],
+          [
+            1148,
+            "02"
+          ],
+          [
+            1155,
+            "2"
+          ]
+        ],
+        "first_loss": 1085,
+        "first_diagonal": 1117,
+        "after": 1145
+      },
+      "rapier_parry_2_1_7_0_r7_1": {
+        "changes": [
+          [
+            1080,
+            "023"
+          ],
+          [
+            1105,
+            "03"
+          ]
+        ],
+        "first_loss": 1080,
+        "first_diagonal": 1105,
+        "after": null
+      },
+      "rapier_parry_2_1_7_1_v187_0": {
+        "changes": [
+          [
+            1080,
+            "0123"
+          ],
+          [
+            1097,
+            "123"
+          ],
+          [
+            1103,
+            "12"
+          ],
+          [
+            1104,
+            "012"
+          ],
+          [
+            1119,
+            "0123"
+          ],
+          [
+            1124,
+            "023"
+          ],
+          [
+            1134,
+            "03"
+          ],
+          [
+            1155,
+            "023"
+          ]
+        ],
+        "first_loss": 1097,
+        "first_diagonal": 1134,
+        "after": 1155
+      },
+      "rapier_parry_2_1_7_1_return_0": {
+        "changes": [
+          [
+            1080,
+            "0123"
+          ],
+          [
+            1097,
+            "123"
+          ],
+          [
+            1103,
+            "12"
+          ],
+          [
+            1104,
+            "012"
+          ],
+          [
+            1119,
+            "0123"
+          ],
+          [
+            1124,
+            "023"
+          ],
+          [
+            1134,
+            "03"
+          ],
+          [
+            1149,
+            "023"
+          ],
+          [
+            1154,
+            "02"
+          ]
+        ],
+        "first_loss": 1097,
+        "first_diagonal": 1134,
+        "after": 1149
+      },
+      "rapier_parry_2_1_7_1_advance_0": {
+        "changes": [
+          [
+            1080,
+            "0123"
+          ],
+          [
+            1085,
+            "123"
+          ],
+          [
+            1094,
+            "0123"
+          ],
+          [
+            1109,
+            "023"
+          ],
+          [
+            1117,
+            "03"
+          ],
+          [
+            1145,
+            "023"
+          ],
+          [
+            1149,
+            "02"
+          ],
+          [
+            1156,
+            "2"
+          ]
+        ],
+        "first_loss": 1085,
+        "first_diagonal": 1117,
+        "after": 1145
+      },
+      "rapier_parry_2_1_7_1_r7_0": {
+        "changes": [
+          [
+            1080,
+            "023"
+          ],
+          [
+            1105,
+            "03"
+          ]
+        ],
+        "first_loss": 1080,
+        "first_diagonal": 1105,
+        "after": null
+      },
+      "rapier_parry_2_1_7_1_v187_1": {
+        "changes": [
+          [
+            1080,
+            "0123"
+          ],
+          [
+            1097,
+            "123"
+          ],
+          [
+            1103,
+            "12"
+          ],
+          [
+            1104,
+            "012"
+          ],
+          [
+            1119,
+            "0123"
+          ],
+          [
+            1124,
+            "023"
+          ],
+          [
+            1134,
+            "03"
+          ],
+          [
+            1155,
+            "023"
+          ]
+        ],
+        "first_loss": 1097,
+        "first_diagonal": 1134,
+        "after": 1155
+      },
+      "rapier_parry_2_1_7_1_return_1": {
+        "changes": [
+          [
+            1080,
+            "0123"
+          ],
+          [
+            1097,
+            "123"
+          ],
+          [
+            1103,
+            "12"
+          ],
+          [
+            1104,
+            "012"
+          ],
+          [
+            1119,
+            "0123"
+          ],
+          [
+            1124,
+            "023"
+          ],
+          [
+            1134,
+            "03"
+          ],
+          [
+            1149,
+            "023"
+          ],
+          [
+            1154,
+            "02"
+          ]
+        ],
+        "first_loss": 1097,
+        "first_diagonal": 1134,
+        "after": 1149
+      },
+      "rapier_parry_2_1_7_1_advance_1": {
+        "changes": [
+          [
+            1080,
+            "0123"
+          ],
+          [
+            1085,
+            "123"
+          ],
+          [
+            1094,
+            "0123"
+          ],
+          [
+            1109,
+            "023"
+          ],
+          [
+            1117,
+            "03"
+          ],
+          [
+            1145,
+            "023"
+          ],
+          [
+            1149,
+            "02"
+          ],
+          [
+            1156,
+            "2"
+          ]
+        ],
+        "first_loss": 1085,
+        "first_diagonal": 1117,
+        "after": 1145
+      },
+      "rapier_parry_2_1_7_1_r7_1": {
+        "changes": [
+          [
+            1080,
+            "023"
+          ],
+          [
+            1105,
+            "03"
+          ]
+        ],
+        "first_loss": 1080,
+        "first_diagonal": 1105,
+        "after": null
+      },
+      "rapier_parry_4_1_7_0_v187_0": {
+        "changes": [
+          [
+            1080,
+            "0123"
+          ],
+          [
+            1098,
+            "123"
+          ],
+          [
+            1102,
+            "012"
+          ],
+          [
+            1116,
+            "0123"
+          ],
+          [
+            1123,
+            "023"
+          ],
+          [
+            1133,
+            "03"
+          ],
+          [
+            1154,
+            "023"
+          ]
+        ],
+        "first_loss": 1098,
+        "first_diagonal": 1133,
+        "after": 1154
+      },
+      "rapier_parry_4_1_7_0_return_0": {
+        "changes": [
+          [
+            1080,
+            "0123"
+          ],
+          [
+            1098,
+            "123"
+          ],
+          [
+            1102,
+            "012"
+          ],
+          [
+            1116,
+            "0123"
+          ],
+          [
+            1123,
+            "023"
+          ],
+          [
+            1133,
+            "03"
+          ],
+          [
+            1149,
+            "023"
+          ],
+          [
+            1154,
+            "02"
+          ]
+        ],
+        "first_loss": 1098,
+        "first_diagonal": 1133,
+        "after": 1149
+      },
+      "rapier_parry_4_1_7_0_advance_0": {
+        "changes": [
+          [
+            1080,
+            "0123"
+          ],
+          [
+            1108,
+            "023"
+          ],
+          [
+            1118,
+            "03"
+          ],
+          [
+            1140,
+            "023"
+          ],
+          [
+            1147,
+            "02"
+          ]
+        ],
+        "first_loss": 1108,
+        "first_diagonal": 1118,
+        "after": 1140
+      },
+      "rapier_parry_4_1_7_0_r7_0": {
+        "changes": [
+          [
+            1080,
+            "023"
+          ],
+          [
+            1104,
+            "03"
+          ]
+        ],
+        "first_loss": 1080,
+        "first_diagonal": 1104,
+        "after": null
+      },
+      "rapier_parry_4_1_7_0_v187_1": {
+        "changes": [
+          [
+            1080,
+            "0123"
+          ],
+          [
+            1098,
+            "123"
+          ],
+          [
+            1102,
+            "012"
+          ],
+          [
+            1116,
+            "0123"
+          ],
+          [
+            1123,
+            "023"
+          ],
+          [
+            1133,
+            "03"
+          ],
+          [
+            1154,
+            "023"
+          ]
+        ],
+        "first_loss": 1098,
+        "first_diagonal": 1133,
+        "after": 1154
+      },
+      "rapier_parry_4_1_7_0_return_1": {
+        "changes": [
+          [
+            1080,
+            "0123"
+          ],
+          [
+            1098,
+            "123"
+          ],
+          [
+            1102,
+            "012"
+          ],
+          [
+            1116,
+            "0123"
+          ],
+          [
+            1123,
+            "023"
+          ],
+          [
+            1133,
+            "03"
+          ],
+          [
+            1149,
+            "023"
+          ],
+          [
+            1154,
+            "02"
+          ]
+        ],
+        "first_loss": 1098,
+        "first_diagonal": 1133,
+        "after": 1149
+      },
+      "rapier_parry_4_1_7_0_advance_1": {
+        "changes": [
+          [
+            1080,
+            "0123"
+          ],
+          [
+            1108,
+            "023"
+          ],
+          [
+            1118,
+            "03"
+          ],
+          [
+            1140,
+            "023"
+          ],
+          [
+            1147,
+            "02"
+          ]
+        ],
+        "first_loss": 1108,
+        "first_diagonal": 1118,
+        "after": 1140
+      },
+      "rapier_parry_4_1_7_0_r7_1": {
+        "changes": [
+          [
+            1080,
+            "023"
+          ],
+          [
+            1104,
+            "03"
+          ]
+        ],
+        "first_loss": 1080,
+        "first_diagonal": 1104,
+        "after": null
+      },
+      "rapier_parry_4_1_7_1_v187_0": {
+        "changes": [
+          [
+            1080,
+            "0123"
+          ],
+          [
+            1097,
+            "123"
+          ],
+          [
+            1103,
+            "12"
+          ],
+          [
+            1104,
+            "012"
+          ],
+          [
+            1115,
+            "0123"
+          ],
+          [
+            1116,
+            "023"
+          ],
+          [
+            1133,
+            "03"
+          ],
+          [
+            1155,
+            "023"
+          ]
+        ],
+        "first_loss": 1097,
+        "first_diagonal": 1133,
+        "after": 1155
+      },
+      "rapier_parry_4_1_7_1_return_0": {
+        "changes": [
+          [
+            1080,
+            "0123"
+          ],
+          [
+            1097,
+            "123"
+          ],
+          [
+            1103,
+            "12"
+          ],
+          [
+            1104,
+            "012"
+          ],
+          [
+            1115,
+            "0123"
+          ],
+          [
+            1116,
+            "023"
+          ],
+          [
+            1133,
+            "03"
+          ],
+          [
+            1151,
+            "023"
+          ],
+          [
+            1155,
+            "02"
+          ]
+        ],
+        "first_loss": 1097,
+        "first_diagonal": 1133,
+        "after": 1151
+      },
+      "rapier_parry_4_1_7_1_advance_0": {
+        "changes": [
+          [
+            1080,
+            "0123"
+          ],
+          [
+            1108,
+            "023"
+          ],
+          [
+            1118,
+            "03"
+          ],
+          [
+            1140,
+            "023"
+          ],
+          [
+            1147,
+            "02"
+          ]
+        ],
+        "first_loss": 1108,
+        "first_diagonal": 1118,
+        "after": 1140
+      },
+      "rapier_parry_4_1_7_1_r7_0": {
+        "changes": [
+          [
+            1080,
+            "023"
+          ],
+          [
+            1104,
+            "03"
+          ]
+        ],
+        "first_loss": 1080,
+        "first_diagonal": 1104,
+        "after": null
+      },
+      "rapier_parry_4_1_7_1_v187_1": {
+        "changes": [
+          [
+            1080,
+            "0123"
+          ],
+          [
+            1097,
+            "123"
+          ],
+          [
+            1103,
+            "12"
+          ],
+          [
+            1104,
+            "012"
+          ],
+          [
+            1115,
+            "0123"
+          ],
+          [
+            1116,
+            "023"
+          ],
+          [
+            1133,
+            "03"
+          ],
+          [
+            1155,
+            "023"
+          ]
+        ],
+        "first_loss": 1097,
+        "first_diagonal": 1133,
+        "after": 1155
+      },
+      "rapier_parry_4_1_7_1_return_1": {
+        "changes": [
+          [
+            1080,
+            "0123"
+          ],
+          [
+            1097,
+            "123"
+          ],
+          [
+            1103,
+            "12"
+          ],
+          [
+            1104,
+            "012"
+          ],
+          [
+            1115,
+            "0123"
+          ],
+          [
+            1116,
+            "023"
+          ],
+          [
+            1133,
+            "03"
+          ],
+          [
+            1151,
+            "023"
+          ],
+          [
+            1155,
+            "02"
+          ]
+        ],
+        "first_loss": 1097,
+        "first_diagonal": 1133,
+        "after": 1151
+      },
+      "rapier_parry_4_1_7_1_advance_1": {
+        "changes": [
+          [
+            1080,
+            "0123"
+          ],
+          [
+            1108,
+            "023"
+          ],
+          [
+            1118,
+            "03"
+          ],
+          [
+            1140,
+            "023"
+          ],
+          [
+            1147,
+            "02"
+          ]
+        ],
+        "first_loss": 1108,
+        "first_diagonal": 1118,
+        "after": 1140
+      },
+      "rapier_parry_4_1_7_1_r7_1": {
+        "changes": [
+          [
+            1080,
+            "023"
+          ],
+          [
+            1104,
+            "03"
+          ]
+        ],
+        "first_loss": 1080,
+        "first_diagonal": 1104,
+        "after": null
+      }
+    }
+  },
+  "interpretation": "The return narrowed the projected gap on all eight pairs at both deadlines. At six commands it already had rear left contact in addition to the diagonal. At twelve commands the return had lost rear right contact while 187 reported all three. The base alone was then farther outside the hull on every return. The projected advantage remained but was smaller. Both arms subsequently crossed tilt. Two repetitions of four signed cases do not create eight different geometries.",
+  "next_gate": "Consider an action at first rear left acquisition while the other two sites still report contact. Preserve the separate warning and timing failures."
+}

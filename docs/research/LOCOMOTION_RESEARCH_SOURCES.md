@@ -4327,6 +4327,28 @@ carries all four openings forward. Retain the earlier motor projection
 sources, licensing limits and distinction between Jolt images.
 These comparisons add no outside data, training authority or release claim.
 
+### 2026-12-24. A third contact and a held motor target
+
+[Component 34](../../sdk/discovery/creature_comparison_component_v34.json)
+records five studies on the exposed development archive. Imposing
+one target for all five solves of each command excluded the
+[normal load change](../../sdk/discovery/creature_rocking_hinges_result_v1.json)
+on the final window of eight counterstrokes. The [side leverage
+test](../../sdk/discovery/creature_side_levers_result_v2.json)
+separates wider prepared models from the actual walking bodies.
+
+No fixed stride passed at the [matched warning](../../sdk/discovery/creature_bearing_stride_result_v1.json).
+Reading [2,480 observations](../../sdk/discovery/creature_support_geometry_result_v4.json)
+placed a third contact between the warning and a change in the
+support pair. At acquisition two stride commands met the [foot
+and righting tests](../../sdk/discovery/creature_third_contact_result_v1.json).
+Only 128 leads. The request has no demonstrated physical effect.
+
+The [duration plan](../../sdk/discovery/creature_stride_duration_design_v1.json)
+preserves the earlier horizons while testing two more seconds on
+fresh starts. All bodies have been exposed. No outside data,
+training or qualification enters this comparison.
+
 ### 2026-12-24. Six more bodies and a late warning
 
 [Component 33](../../sdk/discovery/creature_comparison_component_v33.json)

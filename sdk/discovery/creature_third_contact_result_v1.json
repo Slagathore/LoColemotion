@@ -1,0 +1,1282 @@
+{
+  "schema_version": "locolemotion_creature_third_contact_result_v1",
+  "source_commit": "8940aee38dbbcd63eb656c6d750c231438e8c8c9",
+  "date": "2026-12-24",
+  "component": {
+    "path": "sdk/discovery/creature_comparison_component_v33.json",
+    "sha256": "589cb5f3343517639b99c3f3f8d4b8388329710d5d8634c8907a7f3680cd81b2",
+    "byte_length": 14141
+  },
+  "retained_in": "SporeSpore_Evidence",
+  "all_attempts_retained": true,
+  "confirmed_gain": false,
+  "physical_acceptance_authority": false,
+  "automatic_adoption": false,
+  "training_data_authority": false,
+  "model_trained": false,
+  "equivalence_authority": false,
+  "challenge_execution_authority": false,
+  "qualification_authority": false,
+  "release_authority": false,
+  "step": "sweep",
+  "question": "Can the stride at first rear left contact after the warning request more downward rear right motion without trading away the rear left contact or the immediate righting projection?",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "rapier",
+    "authority_mode": "archive_only",
+    "question_class": "finite decision"
+  },
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "design": {
+    "label": "sdk2-creature-third-contact-v1",
+    "ledger_scope": {
+      "subsystem": "discovery",
+      "engine_scope": "rapier",
+      "authority_mode": "archive_only",
+      "question_class": "finite decision"
+    },
+    "step": "sweep",
+    "question": "Can the stride at first rear left contact after the warning request more downward rear right motion without trading away the rear left contact or the immediate righting projection?",
+    "motivation": "At plus six commands every return had gained a third contact and reduced its projected gap. By plus twelve every return had lost the rear right contact. Change the action at acquisition, separate from the warning time. Alternatives include holding the current return, resuming 187 or continuing with a different stride.",
+    "panel": "All eight registered Rapier returns from both signs on bodies 2 and 4. First observation with front left and both rear sites present after the matched warning, while front right remains absent. Preserve the controls, both repetitions, the same exposed cases and seed 1062259.",
+    "method": "Recover the exact prior controller state and re-deliver the measured action. Replay from the stored warning and separately from decision 1080. Query unchanged lateral wave and all 108 opening 7 programs numbered 108 through 215 on each input. Change only the family. Use the host binary32 words, joint axes and endpoints. Positive downward delta is minus the Y component of joint axis crossed with endpoint offset, times the change in target speed. Sum per foot. Use the existing measured bearing projection and track transverse effect separately.",
+    "rule": "Require downward change greater than 1e-8 m/s for the rear right, at least -1e-8 m/s for rear left and righting change at least -1e-8 on each input. Also count the first two conditions alone. Rank only all-eight survivors by largest worst rear right change, then largest worst righting, rounded to twelve decimal places, then lowest index. Nominate only the first. The control cannot win. No after-action state enters the decision.",
+    "cost": "One control pass, two reconstruction passes, 872 queries per reader plus the recorded prefixes, single seed, no physical steps, at most 1800 seconds per job. Keep every reply and disposition.",
+    "limit_seconds": 1800,
+    "stop": "Stop for any missing exposure, invalid receipt, failed control, prefix disagreement, envelope violation, mismatched target or score, or failed reconstruction. On a scientific miss change the contact strategy or actuator coordination rather than tune a timing offset.",
+    "limits": "The endpoints are kinematic. This screen cannot measure force, acceleration, actual foot velocity, stability, gait success or torque feasibility. Neither the initial comparison nor a positive result proves the intervention will hold contact. No training, adoption or challenge."
+  },
+  "status": "one_kinematic_lead_only",
+  "attempts": {
+    "1": {
+      "controls": {
+        "archive_relative_path": "sdk2-creature-third-contact-v1-controls-verification-b8432ee42c654741bc2dd5f3be165e60",
+        "ok": true,
+        "receipt": {
+          "path": "receipt.json",
+          "sha256": "dd2c09b61f56c211cf336408d851fa277311e56426518e46dcd654e1f26590a9",
+          "byte_length": 4727
+        },
+        "invocation": {
+          "path": "invocation.json",
+          "sha256": "a1f7e033c7c5b066ed11bedcae46cc255d3a906ceac02ac160482efb7aa1afc7",
+          "byte_length": 18468
+        },
+        "leaf": {
+          "path": "replay/leaf.json",
+          "sha256": "a1be7bf4cb98269af0f8794384bc7b33e09ce073aca02cdfd8c75254d48f797c",
+          "byte_length": 10287
+        },
+        "stdout": {
+          "path": "replay/stdout.log",
+          "sha256": "c73aefd8334ae896466a123853b5860d51a1fabfa2fa8f7efc116b76e3fb195d",
+          "byte_length": 672
+        },
+        "stderr": {
+          "path": "replay/stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "byte_length": 0
+        },
+        "cleanup": {
+          "path": "replay/cleanup.json",
+          "sha256": "8a10905db0aee1360a4c7b80c65f60cd3c0af6b8d03c1515892aee948d5970c4",
+          "byte_length": 506
+        }
+      },
+      "read": {
+        "archive_relative_path": "sdk2-creature-third-contact-v1-read-verification-4dbf680bcb97415aacf4958801fd3e80",
+        "ok": true,
+        "receipt": {
+          "path": "receipt.json",
+          "sha256": "d516dedaa3af076855f0bb86c4b8296aaf24c31a78311bad8d908f5feec57132",
+          "byte_length": 4891
+        },
+        "invocation": {
+          "path": "invocation.json",
+          "sha256": "939d238d7e13ca17efff920ccd12b359ff96b5a65e3980ecb806e368355bc0ff",
+          "byte_length": 19395
+        },
+        "leaf": {
+          "path": "replay/leaf.json",
+          "sha256": "65bb7b3511e8ccee486bca6784aa3b5b45d86239e428e55d38077970313a11d3",
+          "byte_length": 10912
+        },
+        "stdout": {
+          "path": "replay/stdout.log",
+          "sha256": "b052d26d93a6327890b4a8126190fb96858c962c39d371234f5ce9498feffbfc",
+          "byte_length": 844138
+        },
+        "stderr": {
+          "path": "replay/stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "byte_length": 0
+        },
+        "cleanup": {
+          "path": "replay/cleanup.json",
+          "sha256": "8a10905db0aee1360a4c7b80c65f60cd3c0af6b8d03c1515892aee948d5970c4",
+          "byte_length": 506
+        }
+      },
+      "verify": {
+        "archive_relative_path": "sdk2-creature-third-contact-v1-verify-verification-1282e2cb3aa1450897e83bf21eedd009",
+        "ok": true,
+        "receipt": {
+          "path": "receipt.json",
+          "sha256": "e8a51c12efcc86ee78fea2ddf44f539bb708ee9631030e5a5bbdfe8736130c69",
+          "byte_length": 5048
+        },
+        "invocation": {
+          "path": "invocation.json",
+          "sha256": "842fbfc901f63e2e973c5ff04993697d84bdef90788f1b56f3a61f6f685250c7",
+          "byte_length": 21911
+        },
+        "leaf": {
+          "path": "replay/leaf.json",
+          "sha256": "d7a1637fa3b73afa828e93ab7ecaa15788c28782b317e8c08c5d7281083f218a",
+          "byte_length": 13148
+        },
+        "stdout": {
+          "path": "replay/stdout.log",
+          "sha256": "7526f687d3cb05d01314cdefd3f5372abb1221639a3a2b540e247c06a2729104",
+          "byte_length": 11002
+        },
+        "stderr": {
+          "path": "replay/stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "byte_length": 0
+        },
+        "cleanup": {
+          "path": "replay/cleanup.json",
+          "sha256": "8a10905db0aee1360a4c7b80c65f60cd3c0af6b8d03c1515892aee948d5970c4",
+          "byte_length": 506
+        }
+      }
+    }
+  },
+  "receipt_count": 3,
+  "independent_agreement": true,
+  "controls": 16,
+  "measured_sha256": "b675c7b9d0943ce85a2f807a55515ed235f3ec4c95ff3913b8cbb497405a5ddf",
+  "rule": "Require downward change greater than 1e-8 m/s for the rear right, at least -1e-8 m/s for rear left and righting change at least -1e-8 on each input. Also count the first two conditions alone. Rank only all-eight survivors by largest worst rear right change, then largest worst righting, rounded to twelve decimal places, then lowest index. Nominate only the first. The control cannot win. No after-action state enters the decision.",
+  "limits": "The endpoints are kinematic. This screen cannot measure force, acceleration, actual foot velocity, stability, gait success or torque feasibility. Neither the initial comparison nor a positive result proves the intervention will hold contact. No training, adoption or challenge.",
+  "readers": 2,
+  "cases": 8,
+  "profiles_per_input": 109,
+  "controller_sha256": "d304076a8f3219bea45508ff5728b959c5b8c1bf3c072e36252c601a2fa274bd",
+  "replies_per_reader": 872,
+  "support_input": {
+    "archive_relative_path": "sdk2-creature-support-geometry-v4-verify-verification-ee7a3b33b47e48ffaac4d0c046a8c42a",
+    "ok": true,
+    "receipt": {
+      "path": "receipt.json",
+      "sha256": "4fabf493292b9261a3bd0cd45189e661409463949a6e5130e13da24761b64882",
+      "byte_length": 4566
+    },
+    "invocation": {
+      "path": "invocation.json",
+      "sha256": "b098e44fa0e460dc4bc3f0a347a6c24bc4d96d628c36c4f158674ab0a57c11b6",
+      "byte_length": 19937
+    },
+    "leaf": {
+      "path": "replay/leaf.json",
+      "sha256": "b2bf4068a0ff66f00f27c675094c05f297b5ba8bac0b9a2e1019170db586da03",
+      "byte_length": 11740
+    },
+    "stdout": {
+      "path": "replay/stdout.log",
+      "sha256": "69680fbb964d714a165a5ffad22d755585142544d518a2100a515e555d258a8f",
+      "byte_length": 6748
+    },
+    "stderr": {
+      "path": "replay/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "byte_length": 0
+    },
+    "cleanup": {
+      "path": "replay/cleanup.json",
+      "sha256": "8a10905db0aee1360a4c7b80c65f60cd3c0af6b8d03c1515892aee948d5970c4",
+      "byte_length": 506
+    }
+  },
+  "warning_input": {
+    "archive_relative_path": "sdk2-creature-bearing-stride-v1-verify-verification-970a01774ca549ea9030ca9340338dca",
+    "ok": true,
+    "receipt": {
+      "path": "receipt.json",
+      "sha256": "bea1d2bc25d96c2a50ac61de9d32a69d295a57483025085928ff4cc65e8a4ced",
+      "byte_length": 2949
+    },
+    "invocation": {
+      "path": "invocation.json",
+      "sha256": "af6cae3b029a4fd920ea1d45da47da6344f821f7a857fe993009b65361481ef1",
+      "byte_length": 218204
+    },
+    "leaf": {
+      "path": "replay/leaf.json",
+      "sha256": "b42e7895b5ab65e8d1ac8d8e190f8fc61760e4386e387a4672eb1b0ddf103510",
+      "byte_length": 8497
+    },
+    "stdout": {
+      "path": "replay/stdout.log",
+      "sha256": "f03e67ff6d217c9a33531cc1d117bf830bf8773e39bc3a4a576a5f04eb7303cf",
+      "byte_length": 29640
+    },
+    "stderr": {
+      "path": "replay/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "byte_length": 0
+    },
+    "cleanup": {
+      "path": "replay/cleanup.json",
+      "sha256": "8a10905db0aee1360a4c7b80c65f60cd3c0af6b8d03c1515892aee948d5970c4",
+      "byte_length": 506
+    }
+  },
+  "feet_only": 31,
+  "both": 2,
+  "decision": {
+    "scores": [
+      {
+        "index": 108,
+        "feet": 0,
+        "passed": 0,
+        "minimum_down": -0.504517674274,
+        "minimum_right": 0.029059302016
+      },
+      {
+        "index": 109,
+        "feet": 0,
+        "passed": 0,
+        "minimum_down": -0.515524349704,
+        "minimum_right": 0.02942634993
+      },
+      {
+        "index": 110,
+        "feet": 0,
+        "passed": 0,
+        "minimum_down": -0.526066558692,
+        "minimum_right": 0.029769991596
+      },
+      {
+        "index": 111,
+        "feet": 0,
+        "passed": 0,
+        "minimum_down": -0.576930950771,
+        "minimum_right": 0.032179548766
+      },
+      {
+        "index": 112,
+        "feet": 0,
+        "passed": 0,
+        "minimum_down": -0.590038631355,
+        "minimum_right": 0.032616963629
+      },
+      {
+        "index": 113,
+        "feet": 0,
+        "passed": 0,
+        "minimum_down": -0.602601344343,
+        "minimum_right": 0.033026492628
+      },
+      {
+        "index": 114,
+        "feet": 0,
+        "passed": 0,
+        "minimum_down": -0.649344227268,
+        "minimum_right": 0.03529979538
+      },
+      {
+        "index": 115,
+        "feet": 0,
+        "passed": 0,
+        "minimum_down": -0.664552913006,
+        "minimum_right": 0.035807577095
+      },
+      {
+        "index": 116,
+        "feet": 0,
+        "passed": 0,
+        "minimum_down": -0.679136129993,
+        "minimum_right": 0.036282994027
+      },
+      {
+        "index": 117,
+        "feet": 0,
+        "passed": 0,
+        "minimum_down": -0.682694983109,
+        "minimum_right": 0.037053532924
+      },
+      {
+        "index": 118,
+        "feet": 0,
+        "passed": 0,
+        "minimum_down": -0.682694983109,
+        "minimum_right": 0.037026143066
+      },
+      {
+        "index": 119,
+        "feet": 0,
+        "passed": 0,
+        "minimum_down": -0.682694983109,
+        "minimum_right": 0.036986605949
+      },
+      {
+        "index": 120,
+        "feet": 0,
+        "passed": 0,
+        "minimum_down": -0.682694983109,
+        "minimum_right": 0.03764057361
+      },
+      {
+        "index": 121,
+        "feet": 0,
+        "passed": 0,
+        "minimum_down": -0.682694983109,
+        "minimum_right": 0.037610051945
+      },
+      {
+        "index": 122,
+        "feet": 0,
+        "passed": 0,
+        "minimum_down": -0.682694983109,
+        "minimum_right": 0.037565720243
+      },
+      {
+        "index": 123,
+        "feet": 0,
+        "passed": 0,
+        "minimum_down": -0.682694983109,
+        "minimum_right": 0.038050980819
+      },
+      {
+        "index": 124,
+        "feet": 0,
+        "passed": 0,
+        "minimum_down": -0.682694983109,
+        "minimum_right": 0.038179295173
+      },
+      {
+        "index": 125,
+        "feet": 0,
+        "passed": 0,
+        "minimum_down": -0.682694983109,
+        "minimum_right": 0.038144834537
+      },
+      {
+        "index": 126,
+        "feet": 8,
+        "passed": 4,
+        "minimum_down": 0.096215688313,
+        "minimum_right": -0.000231124463
+      },
+      {
+        "index": 127,
+        "feet": 8,
+        "passed": 6,
+        "minimum_down": 0.089190923126,
+        "minimum_right": -2.2515684e-05
+      },
+      {
+        "index": 128,
+        "feet": 8,
+        "passed": 8,
+        "minimum_down": 0.080788543683,
+        "minimum_right": 0.000253740096
+      },
+      {
+        "index": 129,
+        "feet": 8,
+        "passed": 2,
+        "minimum_down": 0.138684379845,
+        "minimum_right": -0.002998681395
+      },
+      {
+        "index": 130,
+        "feet": 8,
+        "passed": 2,
+        "minimum_down": 0.129973327689,
+        "minimum_right": -0.002737421034
+      },
+      {
+        "index": 131,
+        "feet": 8,
+        "passed": 2,
+        "minimum_down": 0.119974585782,
+        "minimum_right": -0.002399389209
+      },
+      {
+        "index": 132,
+        "feet": 8,
+        "passed": 0,
+        "minimum_down": 0.181153087082,
+        "minimum_right": -0.005718942819
+      },
+      {
+        "index": 133,
+        "feet": 8,
+        "passed": 0,
+        "minimum_down": 0.170755748373,
+        "minimum_right": -0.005415990125
+      },
+      {
+        "index": 134,
+        "feet": 8,
+        "passed": 0,
+        "minimum_down": 0.159160611761,
+        "minimum_right": -0.005023857901
+      },
+      {
+        "index": 135,
+        "feet": 8,
+        "passed": 0,
+        "minimum_down": 0.223621762909,
+        "minimum_right": -0.008439205967
+      },
+      {
+        "index": 136,
+        "feet": 8,
+        "passed": 0,
+        "minimum_down": 0.211538136816,
+        "minimum_right": -0.008094559321
+      },
+      {
+        "index": 137,
+        "feet": 8,
+        "passed": 0,
+        "minimum_down": 0.19834665386,
+        "minimum_right": -0.007648326262
+      },
+      {
+        "index": 138,
+        "feet": 6,
+        "passed": 0,
+        "minimum_down": 0.265943585623,
+        "minimum_right": -0.01115946739
+      },
+      {
+        "index": 139,
+        "feet": 6,
+        "passed": 0,
+        "minimum_down": 0.2523205575,
+        "minimum_right": -0.010773130242
+      },
+      {
+        "index": 140,
+        "feet": 6,
+        "passed": 0,
+        "minimum_down": 0.237532695959,
+        "minimum_right": -0.010272795567
+      },
+      {
+        "index": 141,
+        "feet": 2,
+        "passed": 0,
+        "minimum_down": 0.288272794066,
+        "minimum_right": -0.013127967158
+      },
+      {
+        "index": 142,
+        "feet": 2,
+        "passed": 0,
+        "minimum_down": 0.288272794066,
+        "minimum_right": -0.013288856028
+      },
+      {
+        "index": 143,
+        "feet": 2,
+        "passed": 0,
+        "minimum_down": 0.276718738058,
+        "minimum_right": -0.012694197684
+      },
+      {
+        "index": 144,
+        "feet": 0,
+        "passed": 0,
+        "minimum_down": -0.464359322279,
+        "minimum_right": 0.028017934832
+      },
+      {
+        "index": 145,
+        "feet": 0,
+        "passed": 0,
+        "minimum_down": -0.480565172615,
+        "minimum_right": 0.028592830028
+      },
+      {
+        "index": 146,
+        "feet": 0,
+        "passed": 0,
+        "minimum_down": -0.498449107348,
+        "minimum_right": 0.029226821473
+      },
+      {
+        "index": 147,
+        "feet": 0,
+        "passed": 0,
+        "minimum_down": -0.529074922964,
+        "minimum_right": 0.030937671486
+      },
+      {
+        "index": 148,
+        "feet": 0,
+        "passed": 0,
+        "minimum_down": -0.548384157564,
+        "minimum_right": 0.031622648686
+      },
+      {
+        "index": 149,
+        "feet": 0,
+        "passed": 0,
+        "minimum_down": -0.56969273138,
+        "minimum_right": 0.032378057272
+      },
+      {
+        "index": 150,
+        "feet": 0,
+        "passed": 0,
+        "minimum_down": -0.593790489568,
+        "minimum_right": 0.033857406947
+      },
+      {
+        "index": 151,
+        "feet": 0,
+        "passed": 0,
+        "minimum_down": -0.616203142512,
+        "minimum_right": 0.034652467111
+      },
+      {
+        "index": 152,
+        "feet": 0,
+        "passed": 0,
+        "minimum_down": -0.640936389493,
+        "minimum_right": 0.035529294563
+      },
+      {
+        "index": 153,
+        "feet": 0,
+        "passed": 0,
+        "minimum_down": -0.658506090253,
+        "minimum_right": 0.036564846446
+      },
+      {
+        "index": 154,
+        "feet": 0,
+        "passed": 0,
+        "minimum_down": -0.682694983109,
+        "minimum_right": 0.03762872607
+      },
+      {
+        "index": 155,
+        "feet": 0,
+        "passed": 0,
+        "minimum_down": -0.682694983109,
+        "minimum_right": 0.037649066531
+      },
+      {
+        "index": 156,
+        "feet": 0,
+        "passed": 0,
+        "minimum_down": -0.682694983109,
+        "minimum_right": 0.037532039252
+      },
+      {
+        "index": 157,
+        "feet": 0,
+        "passed": 0,
+        "minimum_down": -0.682694983109,
+        "minimum_right": 0.037638750837
+      },
+      {
+        "index": 158,
+        "feet": 0,
+        "passed": 0,
+        "minimum_down": -0.682694983109,
+        "minimum_right": 0.037775744131
+      },
+      {
+        "index": 159,
+        "feet": 0,
+        "passed": 0,
+        "minimum_down": -0.682694983109,
+        "minimum_right": 0.037530540462
+      },
+      {
+        "index": 160,
+        "feet": 0,
+        "passed": 0,
+        "minimum_down": -0.682694983109,
+        "minimum_right": 0.037648775604
+      },
+      {
+        "index": 161,
+        "feet": 0,
+        "passed": 0,
+        "minimum_down": -0.682694983109,
+        "minimum_right": 0.03780049143
+      },
+      {
+        "index": 162,
+        "feet": 8,
+        "passed": 4,
+        "minimum_down": 0.00610289676,
+        "minimum_right": -0.002640594691
+      },
+      {
+        "index": 163,
+        "feet": 8,
+        "passed": 4,
+        "minimum_down": 0.00627684817,
+        "minimum_right": -0.002834098949
+      },
+      {
+        "index": 164,
+        "feet": 8,
+        "passed": 4,
+        "minimum_down": 0.006401516489,
+        "minimum_right": -0.002090630487
+      },
+      {
+        "index": 165,
+        "feet": 8,
+        "passed": 4,
+        "minimum_down": 0.07086684763,
+        "minimum_right": -0.005601923996
+      },
+      {
+        "index": 166,
+        "feet": 8,
+        "passed": 4,
+        "minimum_down": 0.071075570477,
+        "minimum_right": -0.005832271986
+      },
+      {
+        "index": 167,
+        "feet": 8,
+        "passed": 4,
+        "minimum_down": 0.071225210152,
+        "minimum_right": -0.005127031274
+      },
+      {
+        "index": 168,
+        "feet": 8,
+        "passed": 4,
+        "minimum_down": 0.094069038362,
+        "minimum_right": -0.005851264207
+      },
+      {
+        "index": 169,
+        "feet": 8,
+        "passed": 4,
+        "minimum_down": 0.094069038362,
+        "minimum_right": -0.006118297041
+      },
+      {
+        "index": 170,
+        "feet": 8,
+        "passed": 2,
+        "minimum_down": 0.094069038362,
+        "minimum_right": -0.00545110879
+      },
+      {
+        "index": 171,
+        "feet": 8,
+        "passed": 4,
+        "minimum_down": 0.094069038362,
+        "minimum_right": -0.006100604374
+      },
+      {
+        "index": 172,
+        "feet": 8,
+        "passed": 2,
+        "minimum_down": 0.094069038362,
+        "minimum_right": -0.006404322096
+      },
+      {
+        "index": 173,
+        "feet": 8,
+        "passed": 2,
+        "minimum_down": 0.094069038362,
+        "minimum_right": -0.005775186306
+      },
+      {
+        "index": 174,
+        "feet": 8,
+        "passed": 2,
+        "minimum_down": 0.094069038362,
+        "minimum_right": -0.006349944674
+      },
+      {
+        "index": 175,
+        "feet": 8,
+        "passed": 2,
+        "minimum_down": 0.094069038362,
+        "minimum_right": -0.006690347063
+      },
+      {
+        "index": 176,
+        "feet": 8,
+        "passed": 2,
+        "minimum_down": 0.094069038362,
+        "minimum_right": -0.006099263822
+      },
+      {
+        "index": 177,
+        "feet": 8,
+        "passed": 2,
+        "minimum_down": 0.094069038362,
+        "minimum_right": -0.006599284885
+      },
+      {
+        "index": 178,
+        "feet": 8,
+        "passed": 2,
+        "minimum_down": 0.094069038362,
+        "minimum_right": -0.006976372118
+      },
+      {
+        "index": 179,
+        "feet": 8,
+        "passed": 2,
+        "minimum_down": 0.094069038362,
+        "minimum_right": -0.006443967004
+      },
+      {
+        "index": 180,
+        "feet": 8,
+        "passed": 8,
+        "minimum_down": 0.001295840241,
+        "minimum_right": 0.000198587544
+      },
+      {
+        "index": 181,
+        "feet": 0,
+        "passed": 0,
+        "minimum_down": -0.01047334676,
+        "minimum_right": -0.006665949862
+      },
+      {
+        "index": 182,
+        "feet": 0,
+        "passed": 0,
+        "minimum_down": -0.02660155881,
+        "minimum_right": -0.008227967718
+      },
+      {
+        "index": 183,
+        "feet": 2,
+        "passed": 2,
+        "minimum_down": 0.023348078406,
+        "minimum_right": -0.0015945097
+      },
+      {
+        "index": 184,
+        "feet": 0,
+        "passed": 0,
+        "minimum_down": 0.009100430583,
+        "minimum_right": -0.008858730061
+      },
+      {
+        "index": 185,
+        "feet": 0,
+        "passed": 0,
+        "minimum_down": -0.008738345797,
+        "minimum_right": -0.010076345016
+      },
+      {
+        "index": 186,
+        "feet": 2,
+        "passed": 2,
+        "minimum_down": 0.046567221572,
+        "minimum_right": -0.00349123025
+      },
+      {
+        "index": 187,
+        "feet": 0,
+        "passed": 0,
+        "minimum_down": 0.029694394764,
+        "minimum_right": -0.010905334378
+      },
+      {
+        "index": 188,
+        "feet": 0,
+        "passed": 0,
+        "minimum_down": 0.00798820591,
+        "minimum_right": -0.011991023024
+      },
+      {
+        "index": 189,
+        "feet": 2,
+        "passed": 0,
+        "minimum_down": 0.07018755688,
+        "minimum_right": -0.005660197793
+      },
+      {
+        "index": 190,
+        "feet": 0,
+        "passed": 0,
+        "minimum_down": 0.052087243628,
+        "minimum_right": -0.013036675749
+      },
+      {
+        "index": 191,
+        "feet": 0,
+        "passed": 0,
+        "minimum_down": 0.025159030606,
+        "minimum_right": -0.013799032444
+      },
+      {
+        "index": 192,
+        "feet": 0,
+        "passed": 0,
+        "minimum_down": 0.093807892187,
+        "minimum_right": -0.008004678148
+      },
+      {
+        "index": 193,
+        "feet": 0,
+        "passed": 0,
+        "minimum_down": 0.0735253661,
+        "minimum_right": -0.01517445868
+      },
+      {
+        "index": 194,
+        "feet": 0,
+        "passed": 0,
+        "minimum_down": 0.044318543964,
+        "minimum_right": -0.015674824843
+      },
+      {
+        "index": 195,
+        "feet": 0,
+        "passed": 0,
+        "minimum_down": 0.117428227495,
+        "minimum_right": -0.009509211929
+      },
+      {
+        "index": 196,
+        "feet": 0,
+        "passed": 0,
+        "minimum_down": 0.094963504693,
+        "minimum_right": -0.017312242159
+      },
+      {
+        "index": 197,
+        "feet": 0,
+        "passed": 0,
+        "minimum_down": 0.063478057322,
+        "minimum_right": -0.017550616677
+      },
+      {
+        "index": 198,
+        "feet": 0,
+        "passed": 0,
+        "minimum_down": -0.370045931624,
+        "minimum_right": 0.024809248398
+      },
+      {
+        "index": 199,
+        "feet": 0,
+        "passed": 0,
+        "minimum_down": -0.392313396204,
+        "minimum_right": 0.025722447456
+      },
+      {
+        "index": 200,
+        "feet": 0,
+        "passed": 0,
+        "minimum_down": -0.414812412368,
+        "minimum_right": 0.02663652978
+      },
+      {
+        "index": 201,
+        "feet": 0,
+        "passed": 0,
+        "minimum_down": -0.416681525119,
+        "minimum_right": 0.026825337335
+      },
+      {
+        "index": 202,
+        "feet": 0,
+        "passed": 0,
+        "minimum_down": -0.443231773816,
+        "minimum_right": 0.027921929234
+      },
+      {
+        "index": 203,
+        "feet": 0,
+        "passed": 0,
+        "minimum_down": -0.470042151667,
+        "minimum_right": 0.029031583172
+      },
+      {
+        "index": 204,
+        "feet": 0,
+        "passed": 0,
+        "minimum_down": -0.463317118615,
+        "minimum_right": 0.028468278203
+      },
+      {
+        "index": 205,
+        "feet": 0,
+        "passed": 0,
+        "minimum_down": -0.494150168469,
+        "minimum_right": 0.029740356929
+      },
+      {
+        "index": 206,
+        "feet": 0,
+        "passed": 0,
+        "minimum_down": -0.525271908006,
+        "minimum_right": 0.031028042916
+      },
+      {
+        "index": 207,
+        "feet": 0,
+        "passed": 0,
+        "minimum_down": -0.509952695069,
+        "minimum_right": 0.030111218404
+      },
+      {
+        "index": 208,
+        "feet": 0,
+        "passed": 0,
+        "minimum_down": -0.545068546082,
+        "minimum_right": 0.03155878466
+      },
+      {
+        "index": 209,
+        "feet": 0,
+        "passed": 0,
+        "minimum_down": -0.580501664346,
+        "minimum_right": 0.033024502659
+      },
+      {
+        "index": 210,
+        "feet": 0,
+        "passed": 0,
+        "minimum_down": -0.556588288565,
+        "minimum_right": 0.031754159975
+      },
+      {
+        "index": 211,
+        "feet": 0,
+        "passed": 0,
+        "minimum_down": -0.595986923694,
+        "minimum_right": 0.033377212391
+      },
+      {
+        "index": 212,
+        "feet": 0,
+        "passed": 0,
+        "minimum_down": -0.635731386603,
+        "minimum_right": 0.035020962403
+      },
+      {
+        "index": 213,
+        "feet": 0,
+        "passed": 0,
+        "minimum_down": -0.60322388206,
+        "minimum_right": 0.033397100179
+      },
+      {
+        "index": 214,
+        "feet": 0,
+        "passed": 0,
+        "minimum_down": -0.646905301307,
+        "minimum_right": 0.035195640104
+      },
+      {
+        "index": 215,
+        "feet": 0,
+        "passed": 0,
+        "minimum_down": -0.682694983109,
+        "minimum_right": 0.036881173544
+      }
+    ],
+    "rank": [
+      128,
+      180
+    ],
+    "nominated": 128
+  },
+  "nominated_program": 128,
+  "nominated_family": "discovery_stride_200_300_10",
+  "righting": "Positive and transverse projections in square metres per second. Downward requests in metres per second in front left, front right, rear left, rear right order. All differences are against continuing the warning return on the same input.",
+  "proposal": [
+    {
+      "arm": "rapier_parry_2_1_7_0_return_0",
+      "tick": 1147,
+      "controller_input_sha256": "d86fc84d2399e81092baef397fcb4a40e03238c52f27925ed65873cfe983f6c3",
+      "control_words": [
+        3204932665,
+        3188507250,
+        3200628845,
+        3202536479,
+        1075735249,
+        3216738677,
+        3215150300,
+        3194077318
+      ],
+      "candidate_words": [
+        3205143445,
+        1077781074,
+        3210399341,
+        3202536479,
+        1075957430,
+        3227166537,
+        3220383321,
+        3194077318
+      ],
+      "requested_down_m_s": [
+        -0.025558025565537976,
+        0.0824186628362746,
+        0.25290936792349955,
+        0.08917532437347209
+      ],
+      "righting_m2_s": 0.0004664453369441936,
+      "transverse_m2_s": 0.00018003560704203024,
+      "passing": 3
+    },
+    {
+      "arm": "rapier_parry_2_1_7_0_return_1",
+      "tick": 1147,
+      "controller_input_sha256": "619146fee7b720fb199918af51e10c128f6f77828524d0de3db7ac056776a743",
+      "control_words": [
+        3204932665,
+        3188507250,
+        3200628845,
+        3202536479,
+        1075735249,
+        3216738677,
+        3215150300,
+        3194077318
+      ],
+      "candidate_words": [
+        3205143445,
+        1077781074,
+        3210399341,
+        3202536479,
+        1075957430,
+        3227166537,
+        3220383321,
+        3194077318
+      ],
+      "requested_down_m_s": [
+        -0.025558025565537976,
+        0.0824186628362746,
+        0.25290936792349955,
+        0.08917532437347209
+      ],
+      "righting_m2_s": 0.0004664453369441936,
+      "transverse_m2_s": 0.00018003560704203024,
+      "passing": 3
+    },
+    {
+      "arm": "rapier_parry_2_1_7_1_return_0",
+      "tick": 1149,
+      "controller_input_sha256": "fb80d37cebd7110388b9163c6df8747a9b17ae5805cfe913375494c8a3870f5b",
+      "control_words": [
+        3209208763,
+        3195104617,
+        3198914549,
+        3201023786,
+        1068988144,
+        3208633990,
+        3213396544,
+        3188581098
+      ],
+      "candidate_words": [
+        3207624042,
+        1077760746,
+        3210097344,
+        3201023786,
+        1069028312,
+        3227036049,
+        3218566602,
+        3188581098
+      ],
+      "requested_down_m_s": [
+        -0.02766427037152297,
+        0.09187059342826553,
+        0.3610904662157879,
+        0.08862092906864395
+      ],
+      "righting_m2_s": 0.0002537400961710815,
+      "transverse_m2_s": 0.0034345661791621144,
+      "passing": 2
+    },
+    {
+      "arm": "rapier_parry_2_1_7_1_return_1",
+      "tick": 1149,
+      "controller_input_sha256": "8b230768f40b528651e245323f94c548daa570091f3ba275ad3323ce37c1aec9",
+      "control_words": [
+        3209208763,
+        3195104617,
+        3198914549,
+        3201023786,
+        1068988144,
+        3208633990,
+        3213396544,
+        3188581098
+      ],
+      "candidate_words": [
+        3207624042,
+        1077760746,
+        3210097344,
+        3201023786,
+        1069028312,
+        3227036049,
+        3218566602,
+        3188581098
+      ],
+      "requested_down_m_s": [
+        -0.02766427037152297,
+        0.09187059342826553,
+        0.3610904662157879,
+        0.08862092906864395
+      ],
+      "righting_m2_s": 0.0002537400961710815,
+      "transverse_m2_s": 0.0034345661791621144,
+      "passing": 2
+    },
+    {
+      "arm": "rapier_parry_4_1_7_0_return_0",
+      "tick": 1149,
+      "controller_input_sha256": "a3a55a72c585e836e67ddab92bfafd6927bb1ee4b5925889fa08c2831300c5e6",
+      "control_words": [
+        3206864461,
+        3186738117,
+        3205206462,
+        3201532337,
+        1068826065,
+        3207112825,
+        3213610329,
+        3191294949
+      ],
+      "candidate_words": [
+        3205210685,
+        1077749658,
+        3213073738,
+        3201532337,
+        1068867916,
+        3227075830,
+        3218621877,
+        3191294949
+      ],
+      "requested_down_m_s": [
+        0.0031492065390890454,
+        0.08778848890668069,
+        0.39046137282460464,
+        0.08078854368300387
+      ],
+      "righting_m2_s": 0.0042635448271096665,
+      "transverse_m2_s": 0.005771111317826964,
+      "passing": 16
+    },
+    {
+      "arm": "rapier_parry_4_1_7_0_return_1",
+      "tick": 1149,
+      "controller_input_sha256": "8e310fabbfb2e2b1b3c7b8034dfcef0dd87cb0b6f8a1b5addb7617b996365b89",
+      "control_words": [
+        3206864461,
+        3186738117,
+        3205206462,
+        3201532337,
+        1068826065,
+        3207112825,
+        3213610329,
+        3191294949
+      ],
+      "candidate_words": [
+        3205210685,
+        1077749658,
+        3213073738,
+        3201532337,
+        1068867916,
+        3227075830,
+        3218621877,
+        3191294949
+      ],
+      "requested_down_m_s": [
+        0.0031492065390890454,
+        0.08778848890668069,
+        0.39046137282460464,
+        0.08078854368300387
+      ],
+      "righting_m2_s": 0.0042635448271096665,
+      "transverse_m2_s": 0.005771111317826964,
+      "passing": 16
+    },
+    {
+      "arm": "rapier_parry_4_1_7_1_return_0",
+      "tick": 1151,
+      "controller_input_sha256": "6d27e9b8e5c21ceaf295973a314ebae7e27dca82f2c8214caa878882556ddcd5",
+      "control_words": [
+        3204920615,
+        3180477501,
+        3205784855,
+        3201127348,
+        1067482640,
+        3215500726,
+        3213076208,
+        3188818310
+      ],
+      "candidate_words": [
+        3197017810,
+        1077711369,
+        3213802724,
+        3201127348,
+        1067161657,
+        3226943180,
+        3218291545,
+        3188818310
+      ],
+      "requested_down_m_s": [
+        0.014345165016128307,
+        0.09998867000197771,
+        0.2999632809074275,
+        0.08190820048537112
+      ],
+      "righting_m2_s": 0.0017316509088992176,
+      "transverse_m2_s": 0.0038799035865839738,
+      "passing": 24
+    },
+    {
+      "arm": "rapier_parry_4_1_7_1_return_1",
+      "tick": 1151,
+      "controller_input_sha256": "f1385201f67faf48241655d95fec96ce24f1f3e80ae92354afe2cf140358479d",
+      "control_words": [
+        3204920615,
+        3180477501,
+        3205784855,
+        3201127348,
+        1067482640,
+        3215500726,
+        3213076208,
+        3188818310
+      ],
+      "candidate_words": [
+        3197017810,
+        1077711369,
+        3213802724,
+        3201127348,
+        1067161657,
+        3226943180,
+        3218291545,
+        3188818310
+      ],
+      "requested_down_m_s": [
+        0.014345165016128307,
+        0.09998867000197771,
+        0.2999632809074275,
+        0.08190820048537112
+      ],
+      "righting_m2_s": 0.0017316509088992176,
+      "transverse_m2_s": 0.0038799035865839738,
+      "passing": 24
+    }
+  ],
+  "interpretation": "Two programs met both criteria across all eight inputs. The least rear right downward change was 0.080789 m/s for 128 and 0.001296 m/s for 180. Resuming 187 met neither the paired foot criterion nor the full rule on any input. These are requested joint contributions on fixed states. Only the first program in the predeclared order is nominated.",
+  "next_gate": "Design a matched Rapier comparison with the original opening, 187 and the existing warning return. Switch from that return to 128 on actual acquisition of the third contact. Check shared history, actual delivery, contact duration, first veto and 520 and 1440 travel separately. Do not infer recovery from the instantaneous projection."
+}

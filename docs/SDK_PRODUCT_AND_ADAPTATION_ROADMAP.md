@@ -13,34 +13,32 @@ earlier decisions stay in the [dated history](SDK_PRODUCT_AND_ADAPTATION_ROADMAP
 <a id="current-execution-order---2026-12-20"></a>
 <a id="current-execution-order---2026-12-19"></a>
 
-**Resume from [comparison 33](../sdk/discovery/creature_comparison_component_v33.json).**
+**Resume from [comparison 34](../sdk/discovery/creature_comparison_component_v34.json).**
 [Verify source, ownership, identities and receipts](#resume-and-close-a-decision).
-The [six-body Warp result](../sdk/discovery/creature_stride_breadth_result_v1.json)
-on 0b532479 accounts for the ten pilot and 264 scored starts. Only
-bodies 0, 12 and 23 kept every impaired gain and every nominal walk.
-Opening 7 stayed clean on all 144 matching starts. Preserve those
-walks and keep the ten lost comparisons visible.
+Five archive studies on 8940aee3 account for 24 receipts including
+four technical refusals. No new motion came from those reads.
 
-1. **Check the load at the hinges.** The [held target study](../sdk/discovery/creature_rocking_hinges_design_v1.json)
-   tests whether one velocity per joint can balance all five solves
-   of each command. Use the recorded states of 32 inverted paths.
-   Check the lower and upper bounds independently. Hindsight on an
-   existing path cannot show that a controller could create it.
-2. **Change the stride at the warning.** The [Rapier screen](../sdk/discovery/creature_bearing_stride_design_v1.json)
-   tests 108 opening 7 alternatives and the measured return on
-   eight matched histories. Require the original motor words and
-   the live speed limits for each action. Only the common warning
-   can nominate a lead. Keep decision 1,080 diagnostic.
-3. **Keep timing and action separate.** The existing lean warning
-   anticipated all ten Warp failures, with two extra alerts near
-   the end. Use a fresh longer horizon to study what follows such
-   alerts. In Jolt, distinguish both changed actions while preserving
-   build and effort limits. Check the batch step, cancellation and
-   direct buffers independently of walking.
-
-Both new studies read existing evidence. Run each set of controls,
-then one complete read and an independent verification on the same
-publication. No new physical work follows from these designs.
+1. **Run the [duration comparison](../sdk/discovery/creature_stride_duration_design_v1.json).**
+   Use the eight ungraded Warp starts and a separate reconstruction.
+   Then run the four weakened panels in order 0, 1, 12 and 23.
+   Each compares six fresh starts of 187 with twelve of opening 7.
+   Preserve the same signed controls, the two earlier checkpoints
+   and the full fourteen seconds. Recount late warnings on the new
+   paths. The [two previous extras](../sdk/discovery/creature_stride_breadth_result_v1.json)
+   stay extra on their original histories.
+2. **Test the newly acquired contact.** On the [Rapier returns](../sdk/discovery/creature_support_geometry_result_v4.json)
+   a third reported foot coincided with a smaller projected gap.
+   The rear right contact then disappeared. [Program 128](../sdk/discovery/creature_third_contact_result_v1.json)
+   leads at acquisition. Design a separate comparison that matches
+   the original return up to that observation. Check actual contact,
+   travel and vetoes before crediting the switch. Keep the two Jolt
+   builds and their effort evidence separate.
+3. **Change support for recovery.** The [hinge bounds](../sdk/discovery/creature_rocking_hinges_result_v1.json)
+   exclude the proposed load shift on the recorded counterstrokes.
+   Four push cases remain open. Account for the [different joint
+   ranges](../sdk/discovery/creature_side_levers_result_v2.json)
+   before carrying a prepared recovery into walking. Keep batch
+   throughput, cancellation and direct buffers separate from motion.
 
 Use one native child at a time. Four contained offline readers can
 reconstruct a complete panel only after native work exits. Keep the
@@ -242,6 +240,18 @@ that stays consistent across the command at the recorded precision.
 Keep the load shift independent and require fresh motion before
 claiming a turn or a recovery.
 
+**Holding a motor target changed the load result.** In the
+[hinge calculation](../sdk/discovery/creature_rocking_hinges_result_v1.json)
+one target had to supply the required change at all five solves
+of a command. Both readers checked 92,160 hinge balances across
+32 recorded paths. Every counterstroke admitted a positive
+improvement over the full drive. On the last 60 solves even the
+upper bounds for directed impulse were negative, from -0.08758
+to -0.07434 N m s. Allowing a new target at every solve excluded
+none of the eight. Retain three numerical failures with conservative
+bounds. Four pushes remain open. Change the posture or contacts
+before proposing another intervention on these paths.
+
 **The longer reach came with less support.** In the [geometry check](../sdk/discovery/creature_prepared_leverage_result_v1.json)
 the combined placement extended the minimum forward lever by 34.49
 to 41.14 mm and increased clearance by 5.88 to 9.77 mm in all sixteen
@@ -332,6 +342,16 @@ In [84 recorded walks](../sdk/discovery/creature_gait_fall_time_result_v1.json)
 a 0.20 rad tilt cue gave none of the eight primary falls time to deploy
 from rest and also fired on twelve successful controls. The earlier
 cue check above still leaves deployment from motion unresolved.
+
+**Check which body is walking.** The [side lever test](../sdk/discovery/creature_side_levers_result_v2.json)
+used 348 walking starts with eight distinct body descriptors.
+In pure roll from 1.45 rad to the exact side, even an arbitrary
+point on the downhill distal axis fell at least 30.57 mm short of
+favorable vertical leverage. Both readers allowed any legal joint
+angles. Adding the full radius left body 1 inconclusive. On all
+48 wide recovery starts the prepared tips had favorable leverage.
+Those models have different joint ranges and anchors. The result
+does not address a moving fall, friction or other postures.
 
 The [coordinated drive](../sdk/discovery/creature_axial_drive_result_v1.json)
 yielded no paired gain and no stand in 160 main starts.
@@ -1932,6 +1952,25 @@ checkpoints. No tested correction passed the projection screen.
 Measure support before designing a new intervention. In the Jolt
 replay, both switching families and choosing 109 changed targets
 on all eight warning inputs. Subsequent motion remains unknown.
+
+**Separate contact acquisition from the first warning.** At
+the original warning none of [108 alternatives](../sdk/discovery/creature_bearing_stride_result_v1.json)
+met either projection rule on all eight matching inputs. The
+six quieter responses at 1,080 were diagnostic only. At six
+commands after the warning the [observed return](../sdk/discovery/creature_support_geometry_result_v4.json)
+had gained the rear left foot. The gap from the projected base to
+the reported feet had shrunk by 131 to 145 mm relative to 187.
+By twelve commands the rear right foot had lost contact. The gap
+advantage fell to 36 to 43 mm. The base without its velocity term
+was then farther outside the support area. Both arms later tilted.
+
+At that first [three-foot input](../sdk/discovery/creature_third_contact_result_v1.json)
+31 programs requested more downward rear right motion while
+preserving the rear left request across all eight cases. Two also
+preserved the immediate righting projection. The weakest rear right
+change was 0.08079 m/s for 128 and 0.00130 for 180. Only 128 advances
+to planning. The recorded motor words and contact reports establish
+neither force nor the next state.
 
 **Treat the early Jolt loss separately.** At 181 the affected
 [opening histories](../sdk/discovery/creature_jolt_opening_result_v1.json)

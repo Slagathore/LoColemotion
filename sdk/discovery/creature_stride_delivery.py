@@ -12,6 +12,9 @@ INPUTS = ("request", "native_observation", "stability", "kinematics", "stride_pr
 
 
 def schedule(name):
+    if isinstance(name, str) and name.startswith("duration_"):
+        import creature_stride_duration
+        return creature_stride_duration
     if isinstance(name, str) and name.startswith("breadth_"):
         import creature_stride_breadth
         return creature_stride_breadth
@@ -78,6 +81,7 @@ class Delivery:
         self.crossed = 0
         self.peak_excess = 0.
         self.first_crossing = None
+        self.monitor = self.program.Monitor() if self.steps == 1680 else None
         self.post_start = self.post_end = None
 
     def _apply(self, row, variant):
@@ -97,6 +101,8 @@ class Delivery:
     def check(self, row):
         tick = row["outer_step"]
         require(self.n == 5*tick, "Stride input chronology")
+        if self.monitor is not None:
+            self.monitor.observe(row)
         for sample in row["samples"]:
             self.n += 1
             q = sample["qpos"]
@@ -108,7 +114,7 @@ class Delivery:
                     self.first_crossing = self.n
             if self.n == 1200:
                 self.post_start = q[:2]
-            if self.n == 2600 and self.steps == 1440:
+            if self.n == 2600 and self.steps in (1440, 1680):
                 self.screen_end = q[:2]
             if self.n == 5*self.steps:
                 self.post_end = q[:2]
@@ -133,7 +139,9 @@ class Delivery:
     def finish(self):
         require(tuple(self.read) == self.program.PROBES, "Incomplete stride delivery checks")
         require(self.n == 5*self.steps and self.post_start and self.post_end, "Stride checkpoint count")
-        extra = dict(screen_end=self.screen_end) if self.steps == 1440 else {}
+        extra = dict(screen_end=self.screen_end) if self.steps in (1440, 1680) else {}
+        if self.monitor is not None:
+            extra.update(self.monitor.finish())
         return dict(**extra, cell_id=self.controller.cell_id, checked=self.read, changed=self.changed,
                     start=self.post_start, end=self.post_end, first_crossing=self.first_crossing,
                     crossed_samples=self.crossed, peak_excess=self.peak_excess)

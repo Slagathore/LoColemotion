@@ -1,0 +1,338 @@
+{
+  "schema_version": "locolemotion_creature_native_v1",
+  "campaign_id": "creature_stride_duration_b0_v1",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "mujoco_warp",
+    "authority_mode": "development_discovery",
+    "question_class": "finite decision"
+  },
+  "mode": "development_discovery",
+  "purpose": "When program 187 and opening 7 keep walking for fourteen seconds, do the previously successful bodies retain the impaired travel gain, and what follows a lean warning near twelve seconds?",
+  "controller_component": {
+    "path": "sdk/discovery/creature_batch_component_v1.json",
+    "sha256": "48641c186f4e33e3386f71d24af522309d567ae2cbdd49fa30c26deb7835bdbc"
+  },
+  "core_sha256": "d304076a8f3219bea45508ff5728b959c5b8c1bf3c072e36252c601a2fa274bd",
+  "baseline_core_sha256": "5fafe9a27578e4fbd642d7dd83599ff221853b095ab628e54a9c4f1e09d5f977",
+  "runtime": {
+    "mujoco": "3.11.0",
+    "mujoco-warp": "3.11.0",
+    "warp-lang": "1.16.0",
+    "numpy": "2.4.6"
+  },
+  "device": "cuda:0",
+  "seed": 1062259,
+  "outer_steps": 1680,
+  "internal_steps_per_outer": 5,
+  "timestep_s": 0.0016666666666666668,
+  "naconmax_per_world": 64,
+  "njmax": 128,
+  "njmax_nnz": 1792,
+  "nvmax": 14,
+  "cpu_warning_count": 7,
+  "capture_mode": "full",
+  "native_reads_reduced": true,
+  "maximum_trace_bytes_per_stream": 268435456,
+  "minimum_free_storage_bytes": 412316860416,
+  "maximum_worker_wall_seconds": 3600,
+  "maximum_reader_wall_seconds": 3600,
+  "coverage": "Run one owner each in order 0, 1, 12, 23. Each has three triplets of signed pairs, opening then candidate then opening. Alternate which sign is first across batches. Rebuild all states. Preserve both full and compact streams. Each owner follows the very same verified pilot at one source commit.",
+  "not_covered": [
+    "Nominal strength, unseen bodies, other periods, longer durations or other engine images.",
+    "Warning intervention, selector benefit, qualification, equivalence, release and actual fall recovery."
+  ],
+  "physical_acceptance_authority": false,
+  "release_authority": false,
+  "equivalence_authority": false,
+  "training_data_authority": false,
+  "safety_controls": [
+    {
+      "name": "measurement",
+      "module": "test_actuation_measurement",
+      "count": 7
+    },
+    {
+      "name": "quadruped",
+      "module": "test_gpu_quadruped_probe",
+      "count": 10
+    },
+    {
+      "name": "portable",
+      "module": "test_portable_search",
+      "count": 11
+    },
+    {
+      "name": "host-batch",
+      "module": "test_portable_batch",
+      "count": 7
+    },
+    {
+      "name": "graph-execution",
+      "module": "test_gpu_batch_execution",
+      "count": 7
+    },
+    {
+      "name": "motor-task",
+      "module": "test_motor_effectiveness_task",
+      "count": 7
+    },
+    {
+      "name": "motor-route",
+      "module": "test_gpu_motor_effectiveness",
+      "count": 5
+    },
+    {
+      "name": "stage-lifecycle",
+      "module": "test_contained_stage_owner_v2",
+      "count": 17
+    },
+    {
+      "name": "containment",
+      "module": "test_contact_sequence_containment_v2",
+      "count": 1
+    },
+    {
+      "name": "provider",
+      "module": "adaptation_provider.test_conformance",
+      "count": 2
+    },
+    {
+      "name": "creature-controller",
+      "module": "test_creature_batch",
+      "count": 14
+    },
+    {
+      "name": "creature-native",
+      "module": "test_creature_native",
+      "count": 22
+    },
+    {
+      "name": "creature-readback",
+      "module": "test_creature_readback",
+      "count": 12
+    },
+    {
+      "name": "creature-capture",
+      "module": "test_creature_capture",
+      "count": 10
+    },
+    {
+      "name": "creature-trajectory",
+      "module": "test_creature_trajectory_search",
+      "count": 6
+    },
+    {
+      "name": "comparison",
+      "module": "test_creature_comparison",
+      "count": 11
+    },
+    {
+      "name": "gait-action",
+      "module": "test_creature_gait_action",
+      "count": 11
+    },
+    {
+      "name": "gait-map",
+      "module": "test_creature_gait_map",
+      "count": 14
+    },
+    {
+      "name": "gait-coverage",
+      "module": "test_creature_gait_schedule",
+      "count": 12
+    },
+    {
+      "name": "gait-transfer",
+      "module": "test_creature_gait_transfer",
+      "count": 18
+    },
+    {
+      "name": "gait-pairing",
+      "module": "test_creature_gait_pairing",
+      "count": 14
+    },
+    {
+      "name": "support-feedback",
+      "module": "test_creature_support_feedback",
+      "count": 27
+    },
+    {
+      "name": "preventive-stroke",
+      "module": "test_creature_stroke_action",
+      "count": 20
+    },
+    {
+      "name": "support-sweep",
+      "module": "test_creature_support_sweep",
+      "count": 20
+    },
+    {
+      "name": "support-rank",
+      "module": "test_creature_support_rank",
+      "count": 16
+    },
+    {
+      "name": "opening-amplitude",
+      "module": "test_creature_opening_amplitude",
+      "count": 35
+    },
+    {
+      "name": "stride-action",
+      "module": "test_creature_stride_action",
+      "count": 23
+    },
+    {
+      "name": "stride-sweep",
+      "module": "test_creature_stride_sweep",
+      "count": 19
+    },
+    {
+      "name": "stride-rank",
+      "module": "test_creature_stride_rank",
+      "count": 20
+    },
+    {
+      "name": "stride-images",
+      "module": "test_creature_stride_images",
+      "count": 16
+    },
+    {
+      "name": "stride-segments",
+      "module": "test_creature_stride_segments",
+      "count": 16
+    },
+    {
+      "name": "stride-repeat",
+      "module": "test_creature_stride_repeat",
+      "count": 17
+    },
+    {
+      "name": "stride-retention",
+      "module": "test_creature_stride_retention",
+      "count": 24
+    },
+    {
+      "name": "stride-breadth",
+      "module": "test_creature_stride_breadth",
+      "count": 24
+    },
+    {
+      "name": "stride-duration",
+      "module": "test_creature_stride_duration",
+      "count": 32
+    }
+  ],
+  "batch_partition": "body_shape",
+  "predecessor": {
+    "path": "sdk/discovery/creature_stride_breadth_result_v1.json",
+    "sha256": "43dce0550e13da87a4ee920b08a8e9325cce163af05b3dc642cca7d9547a1ea3",
+    "byte_length": 74986
+  },
+  "production_entrypoints": [
+    "sdk/discovery/run_creature_native.py",
+    "sdk/discovery/creature_native.py",
+    "sdk/discovery/creature_batch.py",
+    "sdk/discovery/creature_comparison.py",
+    "sdk/discovery/creature_gait_action.py",
+    "sdk/discovery/creature_gait_map.py",
+    "sdk/discovery/creature_gait_schedule.py",
+    "sdk/discovery/creature_gait_transfer.py",
+    "sdk/discovery/creature_gait_pairing.py",
+    "sdk/discovery/creature_capture.py",
+    "sdk/discovery/creature_support_delivery.py",
+    "sdk/discovery/creature_stride_action.py",
+    "sdk/discovery/creature_stride_sweep.py",
+    "sdk/discovery/creature_stride_delivery.py",
+    "sdk/discovery/creature_stride_rank.py",
+    "sdk/discovery/creature_stride_repeat_action.py",
+    "sdk/discovery/creature_stride_repeat.py",
+    "sdk/discovery/creature_stride_retention.py",
+    "sdk/discovery/creature_stride_breadth.py",
+    "sdk/discovery/creature_stride_duration.py",
+    "sdk/discovery/creature_duration_score.py"
+  ],
+  "readback": {
+    "mode": "shared_snapshot",
+    "reference_check": false
+  },
+  "maximum_worlds_per_batch": 2,
+  "study": "stride_duration_v1",
+  "selection": {
+    "minimum_height_m": 0.25,
+    "maximum_tilt_rad": 0.6,
+    "maximum_torso_contact_steps": 0,
+    "maximum_safe_no_actuation_steps": 0,
+    "minimum_ground_contact_steps": 1,
+    "minimum_nonzero_force_steps": 1,
+    "target_planar_velocity_m_s": [
+      0.2,
+      0.0
+    ],
+    "shortlist_per_body_condition": 2,
+    "minimum_mean_absolute_coefficient_distance": 0.1
+  },
+  "covered_code_path_risks": [
+    "Two-sided start, repeats, seeded weakened controls and complete post-cutoff controller memory.",
+    "Fourteenth-second motion, full trace capacity, scalar delivery, joint ranges, lean clock and two readers.",
+    "Unchanged solver inputs, holder, command phase and per-command control budget."
+  ],
+  "decision": {
+    "unit": "One exposed development body. Evaluate each sign across three fresh candidate starts and six matching controls. The separate warning comparison uses every complete start and retains both signed groups. Fixed assignment without pooling across bodies.",
+    "stop": "Refuse a mismatched predecessor, unsafe launch, missing gate or digest, broken assignment, failed job, incomplete coverage, runtime drift or reader disagreement. Do not resume a consumed attempt. Valid scientific losses stay in the denominator and do not truncate the registered panel. Never extend a run based on its outcomes.",
+    "design": "creature_stride_duration_design_v1.json"
+  },
+  "stride_inputs": {
+    "cells": 18,
+    "sha256": "1169b89a930ad693af4f00ee90b32f0df4d965b07b8e41f615d3927d500a4d72"
+  },
+  "design_sha256": "930cd1299a16c571885a9110866a2e7e4c62d8e2e02ac2741a528c85797e248e",
+  "compact_capture": {
+    "schema_version": "locolemotion_creature_compact_capture_v1",
+    "native_reads_changed": false,
+    "file_buffering_changed": false,
+    "substeps_discarded": false,
+    "qualification_requires_fresh_full_capture": true
+  },
+  "gate_images": {
+    "measurement": "5fafe9a27578e4fbd642d7dd83599ff221853b095ab628e54a9c4f1e09d5f977",
+    "quadruped": "5fafe9a27578e4fbd642d7dd83599ff221853b095ab628e54a9c4f1e09d5f977",
+    "portable": "5fafe9a27578e4fbd642d7dd83599ff221853b095ab628e54a9c4f1e09d5f977",
+    "host-batch": "d304076a8f3219bea45508ff5728b959c5b8c1bf3c072e36252c601a2fa274bd",
+    "graph-execution": "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99",
+    "motor-task": "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99",
+    "motor-route": "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99",
+    "stage-lifecycle": "d304076a8f3219bea45508ff5728b959c5b8c1bf3c072e36252c601a2fa274bd",
+    "containment": "d304076a8f3219bea45508ff5728b959c5b8c1bf3c072e36252c601a2fa274bd",
+    "provider": "d304076a8f3219bea45508ff5728b959c5b8c1bf3c072e36252c601a2fa274bd",
+    "creature-controller": "d304076a8f3219bea45508ff5728b959c5b8c1bf3c072e36252c601a2fa274bd",
+    "creature-native": "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99",
+    "creature-readback": "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99",
+    "creature-capture": "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99",
+    "creature-trajectory": "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99",
+    "comparison": "d304076a8f3219bea45508ff5728b959c5b8c1bf3c072e36252c601a2fa274bd",
+    "gait-action": "d304076a8f3219bea45508ff5728b959c5b8c1bf3c072e36252c601a2fa274bd",
+    "gait-map": "d304076a8f3219bea45508ff5728b959c5b8c1bf3c072e36252c601a2fa274bd",
+    "gait-coverage": "d304076a8f3219bea45508ff5728b959c5b8c1bf3c072e36252c601a2fa274bd",
+    "gait-transfer": "d304076a8f3219bea45508ff5728b959c5b8c1bf3c072e36252c601a2fa274bd",
+    "gait-pairing": "d304076a8f3219bea45508ff5728b959c5b8c1bf3c072e36252c601a2fa274bd",
+    "support-feedback": "d304076a8f3219bea45508ff5728b959c5b8c1bf3c072e36252c601a2fa274bd",
+    "preventive-stroke": "d304076a8f3219bea45508ff5728b959c5b8c1bf3c072e36252c601a2fa274bd",
+    "support-sweep": "d304076a8f3219bea45508ff5728b959c5b8c1bf3c072e36252c601a2fa274bd",
+    "support-rank": "d304076a8f3219bea45508ff5728b959c5b8c1bf3c072e36252c601a2fa274bd",
+    "opening-amplitude": "d304076a8f3219bea45508ff5728b959c5b8c1bf3c072e36252c601a2fa274bd",
+    "stride-action": "d304076a8f3219bea45508ff5728b959c5b8c1bf3c072e36252c601a2fa274bd",
+    "stride-sweep": "d304076a8f3219bea45508ff5728b959c5b8c1bf3c072e36252c601a2fa274bd",
+    "stride-rank": "d304076a8f3219bea45508ff5728b959c5b8c1bf3c072e36252c601a2fa274bd",
+    "stride-images": "d304076a8f3219bea45508ff5728b959c5b8c1bf3c072e36252c601a2fa274bd",
+    "stride-segments": "d304076a8f3219bea45508ff5728b959c5b8c1bf3c072e36252c601a2fa274bd",
+    "stride-repeat": "d304076a8f3219bea45508ff5728b959c5b8c1bf3c072e36252c601a2fa274bd",
+    "stride-retention": "d304076a8f3219bea45508ff5728b959c5b8c1bf3c072e36252c601a2fa274bd",
+    "stride-breadth": "d304076a8f3219bea45508ff5728b959c5b8c1bf3c072e36252c601a2fa274bd",
+    "stride-duration": "d304076a8f3219bea45508ff5728b959c5b8c1bf3c072e36252c601a2fa274bd"
+  },
+  "stride_duration": {
+    "plan": "creature_stride_duration_design_v1.json",
+    "sha256": "710f819a5f8b270d717d64324e8e7c5dab4c31d98ff4da276df7eba4faeab397"
+  }
+}
