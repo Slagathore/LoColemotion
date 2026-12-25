@@ -265,6 +265,9 @@ class Plan(unittest.TestCase):
     def setUpClass(cls):
         cls.plan = study.load(study.PLAN)
         cls.prior = independent.reference(cls.plan)
+        failed = study.load(study.ROOT/cls.plan["predecessors"]["failed_neutral"]["path"])
+        recorded = study.ARCHIVE/failed["owner"]["archive_relative_path"]
+        cls.recorded = study.load(recorded/("motion-"+next(iter(failed["recordings"]))+".json"))
         cls.core = bridge.LocomotionCore(study.controller_image(cls.plan))
 
     def test_full_plan(self):
@@ -327,6 +330,12 @@ class Plan(unittest.TestCase):
         self.assertEqual(len(signals["native_sample"]),1201)
         self.assertIsNone(observed["activation"]["alert"])
         raw, full, stamps = raw_reader.messages(where,p,metadata)
+        from creature_stride_transfer_jobs import reconstruct_delivery
+        import creature_jolt_reconstruction as general
+        self.assertIsNone(reconstruct_delivery(full,raw["samples"],observed,replay,general,False,False,True))
+        for flags in ((False,False,False),(True,False,True),(False,True,True)):
+            with self.assertRaises(AssertionError):
+                reconstruct_delivery(full,raw["samples"],observed,replay,general,*flags)
         views, failed = raw_reader.survey(p["cell_id"],full,raw,observed["delivery"],
                                           self.plan["godot_version"],None,signed=p["envelope"])
         tags, first, path = raw_reader.replay(full,where,self.core,p["assignment"]["profile"],views,stamps,raw)
@@ -394,6 +403,95 @@ class Plan(unittest.TestCase):
         observer.accept(snap,0,None,"")
         with self.assertRaises(ValueError):
             session.respond(deepcopy(snap),"0"*64)
+
+
+
+    def test_retained_packet_lengths(self):
+        for route, count in ((True,1200),(False,1440)):
+            packets, _, _ = independent.inputs(self.plan, self.plan["source_parent_commit"], route,
+                                                self.plan["route" if route else "id"])
+            frames = [dict(tick=i,consumed_reply_sha256="a"*64 if i else "") for i in range(count+1)]
+            import creature_jolt_reconstruction as meter
+            for item in packets.values():
+                self.assertEqual(item["decisions"], count)
+                self.assertIsNone(jobs.reconstruct_delivery(item, frames, {}, replay, meter, False, False, True))
+
+    def test_first_reader_interruption(self):
+        refs = self.plan["predecessors"]
+        data = study.load(study.ROOT/refs["failed_neutral"]["path"])
+        self.assertTrue(data["invalid"])
+        self.assertEqual(data["component"],refs["first_comparison"])
+        self.assertEqual(data["technical"]["graded"],0)
+        self.assertEqual(data["technical"]["withheld"],24)
+        self.assertEqual(len(data["recordings"]),6)
+        self.assertTrue(all(v["wrong_horizon"] == 145 and v["commands"] == 1200 for v in data["recordings"].values()))
+
+    def test_unchanged_exposure(self):
+        original = study.load(study.ROOT/self.plan["predecessors"]["first_decl"]["path"])
+        for key in ("route", "id", "source_parent_commit", "schema_version", "binding_digest"):
+            self.assertNotEqual(original[key], self.plan[key])
+        for key in ("controller_sha256", "trigger", "response", "costs", "seed", "hosts", "measurement",
+                    "authority", "selection", "arms", "controls", "route_rule", "combined_rule", "rule", "stop"):
+            self.assertEqual(self.plan[key], original[key])
+
+    def test_reject_historical_reader_on_first_packet(self):
+        import creature_jolt_reconstruction as general
+        first = study.load(study.ROOT/self.plan["predecessors"]["failed_neutral"]["path"])
+        records = study.ARCHIVE/first["owner"]["archive_relative_path"]
+        label = next(iter(first["recordings"]))
+        packet = study.load(records/("motion-"+label+".json"))
+        frames = [dict(tick=i,consumed_reply_sha256="a"*64 if i else "") for i in range(1201)]
+        with self.assertRaises(AssertionError):
+            general.reconstruct(packet, frames, {})
+        self.assertIsNone(replay.reconstruct(packet, frames, {}))
+
+    def test_horizon_without_duplicate_zero(self):
+        packets, _, _ = independent.inputs(self.plan,self.plan["source_parent_commit"],True,self.plan["route"])
+        first = next(iter(packets.values()))
+        frames = [dict(tick=i,consumed_reply_sha256="a"*64 if i else "") for i in range(1201)]
+        for samples in (frames[1:],frames[:-1],frames+[frames[-1]]):
+            with self.assertRaises(AssertionError):
+                replay.reconstruct(first,samples,{})
+        with self.assertRaises(AssertionError):
+            replay.reconstruct(first,frames,{"solved_motors":None})
+
+    def test_extra_effort_channel(self):
+        packets, _, _ = independent.inputs(self.plan,self.plan["source_parent_commit"],False,self.plan["id"])
+        packet = next(iter(packets.values()))
+        frames = [dict(tick=i,consumed_reply_sha256="b"*64 if i else "") for i in range(1441)]
+        for field in ("engine_sha256","jolt_meter"):
+            with self.assertRaises(AssertionError):
+                replay.reconstruct(dict(packet,**{field:"unknown"}),frames,{})
+        for tick in (0,1,1440):
+            rows = frames[:]
+            rows[tick] = dict(rows[tick],solved_motors={})
+            with self.assertRaises(AssertionError):
+                replay.reconstruct(packet,rows,{})
+
+
+def invalid_envelope(index, key, value):
+    def test(self):
+        p = dict(self.recorded)
+        rows = [dict(tick=i,consumed_reply_sha256="b"*64 if i else "") for i in range(1201)]
+        if index is None:
+            p[key] = value
+        else:
+            rows[index][key] = value
+        with self.assertRaises((ValueError,AssertionError)):
+            replay.reconstruct(p,rows,{})
+    return test
+
+
+for num,(at,key,val) in enumerate([
+    (None,"host","godot_jolt"), (None,"schema_version","locolemotion_lean_return_input_v1"),
+    (None,"controller_sha256","0"*64), (None,"feedback_schema","other"), (None,"seed",True),
+    (None,"decisions",1200.), (None,"decisions",145), (None,"decisions",1440),
+    (None,"cell_id","rapier_parry_4_1_7_0_r7_0"), (None,"cell_id","rapier_parry_2_1_7_0_r7_1"),
+    (0,"tick",False), (1,"tick",True), (1176,"tick",1175), (1200,"tick",1199),
+    (0,"consumed_reply_sha256","a"*64), (1,"consumed_reply_sha256",""),
+    (1200,"consumed_reply_sha256","f"*63), (1,"consumed_reply_sha256","g"*64)
+]):
+    setattr(Plan, "test_envelope_%02d" % num, invalid_envelope(at,key,val))
 
 
 def incorrect_plan(key, value):

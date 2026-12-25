@@ -16,7 +16,7 @@ from creature_stride_repeat_action import Cell as Earlier
 
 D = Path("sdk/discovery")
 E = Path("../SporeSpore_Evidence")
-TEST = ["stride-neutral-return", "test_creature_neutral_return", 80]
+TEST = ["stride-neutral-return", "test_creature_neutral_return", 104]
 TOTAL = 1209 + TEST[2]
 
 
@@ -115,16 +115,16 @@ def launch_evidence(plan, folder):
 
 
 def design(plan):
-    src = D/"creature_neutral_return_design_v1.json"
-    assert previous.digest(src) == "e4112f63d94dba175c70ac0c8588e7a1578d85586bc7f5135f33f9836abc0f80"
+    src = D/"creature_neutral_return_design_v2.json"
+    assert previous.digest(src) == "f3a32d182e419aac6ceb09559f6936350eacaf90bd5f4acfb76655d5de1d62f9"
     spec = json.loads(src.read_bytes())
     assert identity(spec) == identity({k: plan[k] for k in spec})
     arch = reference(plan)
     inherited = observer.design(arch)
-    assert plan["schema_version"] == "locolemotion_neutral_return_design_v1"
+    assert plan["schema_version"] == "locolemotion_neutral_return_design_v2"
     assert plan["ledger_scope"] == arch["ledger_scope"]
     assert plan["gates"] == arch["gates"]+[TEST] and sum(t[2] for t in plan["gates"]) == TOTAL
-    assert (plan["id"], plan["route"]) == ("sdk2-neutral-return-v1", "sdk2-neutral-return-route-v1")
+    assert (plan["id"], plan["route"]) == ("sdk2-neutral-return-v2", "sdk2-neutral-return-route-v2")
     assert plan["independent_reader"] == (D/"check_creature_neutral_return.py").as_posix()
     assert plan["trigger"] == dict(opening_period=360, stride_period=260, compare_from=520, first_possible=522,
                                    consecutive=3, loss_m_s=.2, strict=True, stop_tilt_rad=.2,
@@ -177,9 +177,21 @@ training_data_authority witness_policy worker_limit_s world_build_count""".split
     assert fixed["window"]["decision"]["clocks"] == 8
     public = {t["path"]: t["sha256"] for t in plan["source_pins"]}
     assert len(public) == len(plan["source_pins"])
-    historical = {t["path"]: t["sha256"] for t in fixed["latest"]["source_pins"]}
+    first = fixed["first_comparison"]
+    invalid = fixed["failed_neutral"]
+    assert invalid["component"] == refs["first_comparison"] and invalid["invalid"] is True
+    assert first["neutral_return"] == refs["first_decl"] == invalid["declaration"]
+    assert first["return_design"] == refs["first_design"] == invalid["design"]
+    assert invalid["source_commit"] == spec["source_parent_commit"] and invalid["technical"]["graded"] == 0
+    assert invalid["technical"]["withheld"] == 24 and len(invalid["recordings"]) == 6
+    assert all(x["wrong_horizon"] == 145 and x["commands"] == 1200 for x in invalid["recordings"].values())
+    assert all(identity(v) == identity(spec[k]) for k,v in fixed["first_design"].items() if k not in
+               ("schema_version", "source_parent_commit", "revised_sources", "predecessors"))
+    historical = {t["path"]: t["sha256"] for t in first["source_pins"]}
     assert sorted(k for k,v in historical.items() if public.get(k) != v) == spec["revised_sources"]
-    assert "sdk/adapters/rapier/src/development/creature_signed_feedback.rs" in spec["revised_sources"]
+    assert all(k.startswith("sdk/discovery/") and k.endswith(".py") for k in spec["revised_sources"])
+    assert plan["controller_sha256"] == fixed["first_decl"]["controller_sha256"]
+    assert "sdk/discovery/creature_neutral_return.py" not in spec["revised_sources"]
     assert set(public) == (set(historical) | {t["path"] for t in fixed["walking"]["source_pins"]} |
                            {t["path"] for t in refs.values()} | {src.as_posix()} |
                            {item.as_posix() for item in D.glob("*.py")})

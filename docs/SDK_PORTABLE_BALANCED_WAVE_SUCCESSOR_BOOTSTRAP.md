@@ -310,6 +310,17 @@ body 4 sign 1 returns later crossed the joint 7 angle boundary.
 Neither the delay nor the early distance gain establishes safe
 walking for twelve seconds.
 
+[Component 53](../sdk/discovery/creature_comparison_component_v53.json)
+keeps the [first pilot](../sdk/discovery/creature_neutral_return_result_v1.json)
+invalid. All six starts finished. The partitioned reader expected
+145 commands for a pilot with 1,200. All four partitions stopped.
+The same error affected the serial path. The repaired paths
+agree on the 7,200 commands and 7,206 recorded states, including
+the terminal boundaries. The original 24 slots remain withheld.
+Keep the [same physical comparison](../sdk/discovery/creature_neutral_return_design_v2.json)
+and the same controller. Require the [fresh pilot](../sdk/discovery/creature_neutral_return_v2.json)
+and both independent readings on one publication before scoring.
+
 [Component 52](../sdk/discovery/creature_comparison_component_v52.json)
 opens a [Rapier response](../sdk/discovery/creature_neutral_return_design_v1.json)
 to the [measured speed loss](../sdk/discovery/creature_cycle_watch_result_v2.json).

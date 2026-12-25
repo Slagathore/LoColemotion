@@ -10,6 +10,20 @@ import check_creature_stride_transfer_replay as prior
 from creature_feedback_replay import identity
 
 
+def reconstruct(packet, samples, case):
+    """Bind the complete Rapier role before accepting its absence of Jolt measurements."""
+    binding(packet)
+    n = packet["decisions"]
+    assert type(n) is int and n in (1200, 1440) and len(samples) == n+1
+    assert "solved_motors" not in case and samples[0]["consumed_reply_sha256"] == ""
+    for t, frame in enumerate(samples):
+        assert type(frame["tick"]) is int and frame["tick"] == t and "solved_motors" not in frame
+        if t:
+            value = frame["consumed_reply_sha256"]
+            assert type(value) is str and len(value) == 64 and bytes.fromhex(value).hex() == value
+    return None
+
+
 def annotate(views, samples, n, packet):
     original.annotate(views, samples, n)
     solids = packet["morphology"]["morphology_spec"]["bodies"]

@@ -78,6 +78,14 @@ def last_sample(counts):
     return counts["user"] + counts["kernel"]
 
 
+def reconstruct_delivery(packet, samples, case, experiment, meter, plant, timed, neutral):
+    """Select one telemetry reader for serial and partitioned reconstruction."""
+    assert all(type(x) is bool for x in (plant, timed, neutral)) and sum((plant, timed, neutral)) <= 1
+    assert neutral == (packet.get("schema_version") == "locolemotion_neutral_return_input_v1")
+    reader = experiment if neutral or plant or timed else meter
+    return reader.reconstruct(packet, samples, case)
+
+
 def read_partition(*, lean=False, timed=False, plant=False, reach=False, neutral=False):
     assert type(neutral) is bool and (not neutral or lean and not (reach or plant or timed))
     assert type(reach) is bool and (not reach or plant and lean and not timed)
@@ -144,7 +152,7 @@ def read_partition(*, lean=False, timed=False, plant=False, reach=False, neutral
         if packet["host"] == "godot_jolt":
             reconstruct_shutdown((where / "stdout.log").read_text(encoding="utf8"), packet)
         raw, full, stamps = messages(where, packet, metadata)
-        solved = (check.reconstruct if plant or timed else meter.reconstruct)(full, raw["samples"], case)
+        solved = reconstruct_delivery(full, raw["samples"], case, check, meter, plant, timed, neutral)
         version = payload["instrumented"] if solved is not None else payload["stock"]
         views, failed = survey(k, full, raw, case["delivery"], version, solved, signed=packet["envelope"])
         codes, first, condition = replay(full, where, core, payload["profile"], views, stamps, raw)
@@ -282,7 +290,7 @@ def run(home, packets, profiles, library, record, plan, route, *, lean=False, ti
     assert reach == (plan.get("schema_version") in ("locolemotion_reach_return_design_v1",
                                                      "locolemotion_cycle_watch_design_v2"))
     assert (plant and not reach) == (plan.get("schema_version") == "locolemotion_plant_return_design_v1")
-    assert neutral == (plan.get("schema_version") == "locolemotion_neutral_return_design_v1")
+    assert neutral == (plan.get("schema_version") == "locolemotion_neutral_return_design_v2")
     assert (lean and not timed and not plant and not neutral) == (
         plan.get("schema_version") == "locolemotion_lean_return_design_v1")
     ready(record, ids)

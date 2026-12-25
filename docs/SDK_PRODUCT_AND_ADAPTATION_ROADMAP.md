@@ -15,22 +15,21 @@ earlier decisions stay in the [dated history](SDK_PRODUCT_AND_ADAPTATION_ROADMAP
 <a id="current-execution-order---2026-12-20"></a>
 <a id="current-execution-order---2026-12-19"></a>
 
-**Resume from [comparison 52](../sdk/discovery/creature_comparison_component_v52.json).**
+**Resume from [comparison 53](../sdk/discovery/creature_comparison_component_v53.json).**
 [Verify source, ownership, identities and receipts](#resume-and-close-a-decision).
-The [one-time response](../sdk/discovery/creature_neutral_return_design_v1.json)
-changes the motor commands on all ten recorded stride inputs
-at the [measured alarm](../sdk/discovery/creature_cycle_watch_result_v2.json).
-The previous [backward motion](../sdk/discovery/creature_warning_window_result_v1.json)
-had already begun by then. Keep all 24 prior tilt losses
-and all four late knee vetoes. The saved inputs show what the controller
-would send. Only new physics can show what happens next.
+The [first neutral pilot](../sdk/discovery/creature_neutral_return_result_v1.json)
+completed six starts. The independent reader used the wrong command count.
+Keep all six invalid and all 24 scored starts withheld. Both repaired
+readers now agree on all 7,200 commands and 7,206 recorded states.
+That check cannot authorize a scored comparison.
 
-1. **Check the six fresh starts.** Use the [signed plan](../sdk/discovery/creature_neutral_return_v1.json)
+1. **Check the six new starts.** Use the [successor plan](../sdk/discovery/creature_neutral_return_v2.json)
    and its [owner](../sdk/discovery/run_creature_neutral_return.py).
-   Require the full pilot, both signs, complete measured
-   restart and agreement between the serial and partitioned
-   [reviews](../sdk/discovery/check_creature_neutral_return.py).
-   Keep the same publication through the last reconstruction.
+   Keep the [same one-time interruption](../sdk/discovery/creature_neutral_return_design_v2.json),
+   control arms, clock, controller and rules. Require both signs,
+   every delivery and the entire restart. Verify the
+   [serial and partitioned readings](../sdk/discovery/check_creature_neutral_return.py)
+   agree on all six starts. Keep the publication fixed.
 2. **Measure the response on 24 scored starts.** Keep
    opening 7, uninterrupted stride 187 and the new response
    together. Require equal motion and motor words before the

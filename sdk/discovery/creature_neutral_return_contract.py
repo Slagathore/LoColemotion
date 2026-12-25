@@ -15,14 +15,14 @@ import creature_stride_transfer_contract as prior
 from run_creature_host_caps import ROOT, D, ARCHIVE, sha, load
 
 
-PLAN = D / "creature_neutral_return_v1.json"
-DESIGN = D / "creature_neutral_return_design_v1.json"
-COMPONENT = D / "creature_comparison_component_v52.json"
+PLAN = D / "creature_neutral_return_v2.json"
+DESIGN = D / "creature_neutral_return_design_v2.json"
+COMPONENT = D / "creature_comparison_component_v53.json"
 FIELD = "neutral_return"
 READER = D / "check_creature_neutral_return.py"
-ATTEMPT = "locolemotion_neutral_return_attempt_v1"
-DESIGN_SHA = "e4112f63d94dba175c70ac0c8588e7a1578d85586bc7f5135f33f9836abc0f80"
-REGISTRATION = ("stride-neutral-return", "test_creature_neutral_return", 80)
+ATTEMPT = "locolemotion_neutral_return_attempt_v2"
+DESIGN_SHA = "f3a32d182e419aac6ceb09559f6936350eacaf90bd5f4acfb76655d5de1d62f9"
+REGISTRATION = ("stride-neutral-return", "test_creature_neutral_return", 104)
 GATES = previous.GATES + [REGISTRATION]
 INHERIT = """authority automatic_adoption bodies build_plan build_receipt build_source
 build_tree challenge_execution_authority component condition controller_sha256
@@ -46,6 +46,19 @@ def template():
     d = load(DESIGN)
     refs = d["predecessors"]
     data = {key:load(checked(ROOT, item)) for key,item in refs.items()}
+    first, failed = data["first_comparison"], data["failed_neutral"]
+    require(first["neutral_return"] == failed["declaration"] == refs["first_decl"]
+            and first["return_design"] == failed["design"] == refs["first_design"]
+            and failed["component"] == refs["first_comparison"] and failed["invalid"] is True
+            and failed["source_commit"] == d["source_parent_commit"]
+            and failed["technical"] == dict(invalid=6, ungraded=6, graded=0, withheld=24,
+                                            commands=7200, states=7206, failed_partitions=4),
+            "Lost first neutral attempt")
+    historical = data["first_design"]
+    revised = {"schema_version", "source_parent_commit", "revised_sources", "predecessors"}
+    require(set(d) == set(historical) | {"repair"} and d["schema_version"] == "locolemotion_neutral_return_design_v2"
+            and all(encode(d[k]) == encode(historical[k]) for k in set(historical)-revised)
+            and all(refs[k] == v for k,v in historical["predecessors"].items()), "Changed neutral question")
     old, clock = data["observer"], data["clock"]
     previous.validate_plan(old)
     require(data["latest"]["closed_comparisons"]["pitch_duration"] == refs["duration"]
@@ -78,7 +91,7 @@ def template():
             "Changed exposure or authority")
     current = {k:old[k] for k in INHERIT}
     current.update(d)
-    current.update(id="sdk2-neutral-return-v1", route="sdk2-neutral-return-route-v1", gates=[list(g) for g in GATES],
+    current.update(id="sdk2-neutral-return-v2", route="sdk2-neutral-return-route-v2", gates=[list(g) for g in GATES],
                    independent_reader=READER.relative_to(ROOT).as_posix())
     current["test_images"] = dict(old["test_images"], observer=1, neutral=1, policy=d["image_roles"])
     current["reader_schedule"] = dict(old["reader_schedule"], question=d["question"])
@@ -90,7 +103,7 @@ def validate_plan(p):
     require(derived <= p.keys() and encode({k: v for k, v in p.items() if k not in derived}) == encode(template()),
             "Unbound neutral plan")
     refs = p["predecessors"]
-    checkpoint = load(checked(ROOT, refs["latest"]))
+    checkpoint = load(checked(ROOT, refs["first_comparison"]))
     walking = load(checked(ROOT, refs["walking"]))
     old = load(checked(ROOT, refs["observer"]))
     required = {t["path"] for t in checkpoint["source_pins"] + walking["source_pins"] + list(refs.values())}

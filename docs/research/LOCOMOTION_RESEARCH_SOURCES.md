@@ -4327,6 +4327,32 @@ carries all four openings forward. Retain the earlier motor projection
 sources, licensing limits and distinction between Jolt images.
 These comparisons add no outside data, training authority or release claim.
 
+### 2026-12-25. Checking the entire Rapier pilot after a replay failure
+
+[Comparison 53](../../sdk/discovery/creature_comparison_component_v53.json)
+keeps all six [first starts](../../sdk/discovery/creature_neutral_return_result_v1.json)
+invalid. Each had 1,200 commands. Both replay paths had selected
+a motor reader that assigned this packet a short pilot of 145
+commands or a full comparison of 1,440. All four workers stopped
+on the length check. No scored start ran.
+
+**Checking the recording.** The first archive diagnostic omitted
+its scope and remains invalid. A second check verified all 17,848
+files. Each of 7,200 replies matched the state that consumed it.
+All six packets failed the old length check. The recordings
+include six initial states and 7,200 subsequent states.
+
+**Checking the repair.** The serial and partitioned readers now
+check the [signed Rapier role](../../sdk/discovery/check_creature_neutral_return_replay.py),
+the exact clock, every reply digest and the absence of Jolt
+motor telemetry. Both readings matched on all six original starts
+and reconstructed the ungraded owner decision. The new synthetic
+gates each passed 1,313 checks in 61 suites. They also passed
+103 adapter checks per input. Keep the earlier grade, the
+[original physical question](../../sdk/discovery/creature_neutral_return_design_v2.json)
+and its limits. Only the [new pilot](../../sdk/discovery/creature_neutral_return_v2.json)
+with independent agreement can admit the new scored starts.
+
 ### 2026-12-25. Interrupting a stride on the measured loss of speed
 
 [Comparison 52](../../sdk/discovery/creature_comparison_component_v52.json)
