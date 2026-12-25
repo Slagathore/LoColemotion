@@ -290,7 +290,7 @@ def run(home, packets, profiles, library, record, plan, route, *, lean=False, ti
     assert reach == (plan.get("schema_version") in ("locolemotion_reach_return_design_v1",
                                                      "locolemotion_cycle_watch_design_v2"))
     assert (plant and not reach) == (plan.get("schema_version") == "locolemotion_plant_return_design_v1")
-    assert neutral == (plan.get("schema_version") == "locolemotion_neutral_return_design_v2")
+    assert neutral == (plan.get("schema_version") == "locolemotion_neutral_return_design_v3")
     assert (lean and not timed and not plant and not neutral) == (
         plan.get("schema_version") == "locolemotion_lean_return_design_v1")
     ready(record, ids)

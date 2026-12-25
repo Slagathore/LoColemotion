@@ -15,14 +15,14 @@ import creature_stride_transfer_contract as prior
 from run_creature_host_caps import ROOT, D, ARCHIVE, sha, load
 
 
-PLAN = D / "creature_neutral_return_v2.json"
-DESIGN = D / "creature_neutral_return_design_v2.json"
-COMPONENT = D / "creature_comparison_component_v53.json"
+PLAN = D / "creature_neutral_return_v3.json"
+DESIGN = D / "creature_neutral_return_design_v3.json"
+COMPONENT = D / "creature_comparison_component_v54.json"
 FIELD = "neutral_return"
 READER = D / "check_creature_neutral_return.py"
-ATTEMPT = "locolemotion_neutral_return_attempt_v2"
-DESIGN_SHA = "f3a32d182e419aac6ceb09559f6936350eacaf90bd5f4acfb76655d5de1d62f9"
-REGISTRATION = ("stride-neutral-return", "test_creature_neutral_return", 104)
+ATTEMPT = "locolemotion_neutral_return_attempt_v3"
+DESIGN_SHA = "2079ccaec084242ad72e7efe2c33307260f424971f9e7f821358cfa5afa48488"
+REGISTRATION = ("stride-neutral-return", "test_creature_neutral_return", 131)
 GATES = previous.GATES + [REGISTRATION]
 INHERIT = """authority automatic_adoption bodies build_plan build_receipt build_source
 build_tree challenge_execution_authority component condition controller_sha256
@@ -37,7 +37,9 @@ instrumented_version executables runtime reply_policy witness_policy opening
 opening_result experiment godot_dependencies signed_transfer measurement_watch""".split()
 
 
-def keys(route):
+def keys(route=True):
+    """The shared receipt verifier requests the pilot roster without arguments."""
+    require(type(route) is bool, "Unrecognized neutral role")
     return {label(*v): CHECKS[HOST] for v in schedule(route)}
 
 
@@ -50,13 +52,24 @@ def template():
     require(first["neutral_return"] == failed["declaration"] == refs["first_decl"]
             and first["return_design"] == failed["design"] == refs["first_design"]
             and failed["component"] == refs["first_comparison"] and failed["invalid"] is True
-            and failed["source_commit"] == d["source_parent_commit"]
+            and failed["source_commit"] == data["second_design"]["source_parent_commit"]
             and failed["technical"] == dict(invalid=6, ungraded=6, graded=0, withheld=24,
                                             commands=7200, states=7206, failed_partitions=4),
             "Lost first neutral attempt")
-    historical = data["first_design"]
+    prior, stopped = data["second_component"], data["failed_handoff"]
+    require(prior["neutral_return"] == stopped["declaration"] == refs["second_decl"]
+            and prior["return_design"] == stopped["design"] == refs["second_design"]
+            and stopped["component"] == refs["second_component"] and stopped["source_commit"] == d["source_parent_commit"]
+            and stopped["previous_interruption"] == prior["closed_comparisons"]["neutral_interruption"] == refs["failed_neutral"]
+            and stopped["verified_pilot"] is stopped["handoff_invalid"] is True
+            and stopped["technical"] == dict(ungraded=6, graded=0, invalid=0, withheld=24,
+                                              commands=7200, states=7206, failed_handoffs=1)
+            and stopped["route"]["observed_cells"] == list(keys()) and stopped["route"]["success"] is True,
+            "Lost pilot or interrupted handoff")
+    confirm_pilot(stopped["route"]["decision"])
+    historical = data["second_design"]
     revised = {"schema_version", "source_parent_commit", "revised_sources", "predecessors"}
-    require(set(d) == set(historical) | {"repair"} and d["schema_version"] == "locolemotion_neutral_return_design_v2"
+    require(set(d) == set(historical) | {"handoff"} and d["schema_version"] == "locolemotion_neutral_return_design_v3"
             and all(encode(d[k]) == encode(historical[k]) for k in set(historical)-revised)
             and all(refs[k] == v for k,v in historical["predecessors"].items()), "Changed neutral question")
     old, clock = data["observer"], data["clock"]
@@ -91,7 +104,7 @@ def template():
             "Changed exposure or authority")
     current = {k:old[k] for k in INHERIT}
     current.update(d)
-    current.update(id="sdk2-neutral-return-v2", route="sdk2-neutral-return-route-v2", gates=[list(g) for g in GATES],
+    current.update(id="sdk2-neutral-return-v3", route="sdk2-neutral-return-route-v3", gates=[list(g) for g in GATES],
                    independent_reader=READER.relative_to(ROOT).as_posix())
     current["test_images"] = dict(old["test_images"], observer=1, neutral=1, policy=d["image_roles"])
     current["reader_schedule"] = dict(old["reader_schedule"], question=d["question"])
@@ -103,7 +116,7 @@ def validate_plan(p):
     require(derived <= p.keys() and encode({k: v for k, v in p.items() if k not in derived}) == encode(template()),
             "Unbound neutral plan")
     refs = p["predecessors"]
-    checkpoint = load(checked(ROOT, refs["first_comparison"]))
+    checkpoint = load(checked(ROOT, refs["second_component"]))
     walking = load(checked(ROOT, refs["walking"]))
     old = load(checked(ROOT, refs["observer"]))
     required = {t["path"] for t in checkpoint["source_pins"] + walking["source_pins"] + list(refs.values())}
@@ -156,16 +169,24 @@ def matches_gate(record):
             "Incomplete Rapier return checks")
 
 
+def confirm_pilot(result):
+    roster = list(keys())
+    require(len(roster) == 6 and result["route"] is True and result["all_delivered"] is True
+            and result["observed_before_response"] is False and result["coverage"] is result["route_ready"] is True
+            and result["all_switched"] is True and result["assessment"] is None and result["neutral_lead"] is None
+            and result["controls"] == 7200 and result["worlds"] == 6
+            and len(result["matched"]) == len(result["resumption"]) == 2, "Incomplete neutral pilot")
+    for sign, (pair, motion) in enumerate(zip(result["matched"], result["resumption"], strict=True)):
+        require(pair["cells"] == roster[sign::2] and pair["identified"] and pair["changed_slots"]
+                and not pair["earlier_difference"] and pair["stride_delivered"]
+                and pair["alerts"] == [None, pair["common"], pair["common"]] and 522 <= pair["common"] < 1104
+                and motion["covered"] and motion["cell"] == pair["cells"][-1], "Unverified neutral interval")
+
+
 def linked_route(plan, rev, review):
     proof = stock.linked_route(plan, rev, review, sys.modules[__name__])
     source = load(ARCHIVE / proof["source"] / "receipt.json")
-    result = source["result"]
-    require(result["coverage"] and result["route_ready"] and result["all_switched"]
-            and result["neutral_lead"] is None and result["assessment"] is None
-            and result["controls"] == 7200 and result["worlds"] == 6 and len(result["matched"]) == 2
-            and len(result["resumption"]) == 2 and all(t["covered"] for t in result["resumption"])
-            and all(t["identified"] and t["changed_slots"] and t["alerts"] == [None,t["common"],t["common"]]
-                    and 522 <= t["common"] < 1104 for t in result["matched"]), "Unverified neutral interval")
+    confirm_pilot(source["result"])
     return proof
 
 

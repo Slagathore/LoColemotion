@@ -4327,6 +4327,34 @@ carries all four openings forward. Retain the earlier motor projection
 sources, licensing limits and distinction between Jolt images.
 These comparisons add no outside data, training authority or release claim.
 
+### 2026-12-25. Checking the link between replay and scoring
+
+[Comparison 54](../../sdk/discovery/creature_comparison_component_v54.json)
+records a [complete pilot](../../sdk/discovery/creature_neutral_return_result_v2.json)
+and the next failed check. On both signs the motor words changed
+at command 1,098. The serial and four partitioned readings matched
+across 7,200 commands and 7,206 states. The digest also matched the
+repaired reading of the [first recordings](../../sdk/discovery/creature_neutral_return_result_v1.json).
+Keep the earlier grade and both sets of 24 withheld starts.
+The pilot cannot earn a walking score.
+
+**Where the handoff stopped.** The shared prerequisite calls
+the study's roster without an argument. The neutral study required
+an explicit pilot or main flag. An independent check verified the
+17,848 files and reproduced that error on the same publication.
+The scored owner had no directory, claim or motion.
+
+**What must pass.** The [corrected roster](../../sdk/discovery/creature_neutral_return_contract.py)
+selects the six pilot inputs by default. An archival check used
+that roster and the shared verifier to check the previous gate and
+receipt. It also rejected six invalid links under the new plan.
+Both prospective rosters passed 1,340 checks in 61 suites and
+103 adapter checks per input. Keep both signs, exact command
+counts, paired changes and the full restart in the
+[new comparison](../../sdk/discovery/creature_neutral_return_v3.json).
+Use the new pilot's independent receipt only after the full
+handoff succeeds on that same clean publication.
+
 ### 2026-12-25. Checking the entire Rapier pilot after a replay failure
 
 [Comparison 53](../../sdk/discovery/creature_comparison_component_v53.json)

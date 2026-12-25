@@ -335,7 +335,7 @@ def inspect_feedback(name, effort=False, *, signed=False, warning=False, stride=
     if signed:
         f = D / ("creature_rapier_warning_v1.json" if warning else "creature_signed_feedback_v2.json")
     if stride:
-        f = D / ("creature_neutral_return_v2.json" if neutral else
+        f = D / ("creature_neutral_return_v3.json" if neutral else
                  "creature_cycle_watch_v2.json" if cycle else "creature_reach_return_v1.json" if reach else
                  "creature_plant_return_v1.json" if plant else "creature_timed_return_v1.json" if timed else
                  "creature_lean_return_v3.json" if lean else "creature_stride_transfer_v1.json")
@@ -353,7 +353,7 @@ def inspect_feedback(name, effort=False, *, signed=False, warning=False, stride=
             s = j(D/("creature_comparison_component_v27.json" if warning else "creature_comparison_component_v23.json"))
             field = "rapier_warning" if warning else "signed_feedback"
             if stride:
-                s = j(D / ("creature_comparison_component_v53.json" if neutral else
+                s = j(D / ("creature_comparison_component_v54.json" if neutral else
                            "creature_comparison_component_v48.json" if cycle else
                            "creature_comparison_component_v39.json" if reach else
                            "creature_comparison_component_v36.json" if plant else
@@ -403,7 +403,7 @@ def inspect_feedback(name, effort=False, *, signed=False, warning=False, stride=
         if warning:
             schema = "locolemotion_rapier_warning_attempt_v1"
         if stride:
-            schema = ("locolemotion_neutral_return_attempt_v2" if neutral else
+            schema = ("locolemotion_neutral_return_attempt_v3" if neutral else
                       "locolemotion_cycle_watch_attempt_v2" if cycle else
                       "locolemotion_reach_return_attempt_v1" if reach else
                       "locolemotion_plant_return_attempt_v1" if plant else

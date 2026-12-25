@@ -310,6 +310,22 @@ body 4 sign 1 returns later crossed the joint 7 angle boundary.
 Neither the delay nor the early distance gain establishes safe
 walking for twelve seconds.
 
+[Component 54](../sdk/discovery/creature_comparison_component_v54.json)
+traces a [second interruption](../sdk/discovery/creature_neutral_return_result_v2.json)
+to the check between a verified pilot and the scored comparison.
+All six fresh starts passed. The two responses began at command
+1,098. The serial and partitioned readings matched the old
+archive diagnostic. The shared verifier requested the pilot
+roster without a role. The study required an explicit role.
+All 24 scored starts remain withheld.
+
+The [corrected handoff](../sdk/discovery/creature_neutral_return_design_v3.json)
+uses the six pilot starts by default. The original files passed
+a separate archival check. Neither earlier receipt can authorize
+fresh scoring. Require the [new pilot](../sdk/discovery/creature_neutral_return_v3.json),
+replay and handoff on the same publication. The signed controller,
+response and scoring rules remain unchanged.
+
 [Component 53](../sdk/discovery/creature_comparison_component_v53.json)
 keeps the [first pilot](../sdk/discovery/creature_neutral_return_result_v1.json)
 invalid. All six starts finished. The partitioned reader expected

@@ -494,6 +494,85 @@ for num,(at,key,val) in enumerate([
     setattr(Plan, "test_envelope_%02d" % num, invalid_envelope(at,key,val))
 
 
+class Handoff(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.plan = study.load(study.PLAN)
+        ref = cls.plan["predecessors"]["failed_handoff"]
+        cls.closed = study.load(checked(study.ROOT, ref))
+        cls.pilot = cls.closed["route"]["decision"]
+
+    def test_default_roster(self):
+        self.assertEqual(list(study.keys().items()), list(study.keys(True).items()))
+        self.assertEqual(list(study.keys()), list(self.closed["route"]["observed_cells"]))
+        self.assertEqual((len(study.keys()), len(study.keys(False))), (6, 24))
+
+    def test_role_type(self):
+        for value in (0, 1, None, "route"):
+            with self.assertRaises(ValueError):
+                study.keys(value)
+
+    def test_complete_neutral_route(self):
+        study.confirm_pilot(self.pilot)
+        self.assertTrue(self.closed["verified_pilot"])
+        self.assertTrue(self.closed["handoff_invalid"])
+        self.assertEqual(self.closed["technical"]["withheld"], 24)
+
+    def test_previous_verification_refused(self):
+        name = self.closed["route"]["reader"]["archive_relative_path"]
+        with self.assertRaises(ValueError):
+            study.linked_route(self.plan, self.plan["source_parent_commit"], name)
+
+    def test_missing_verification_refused(self):
+        with self.assertRaises(ValueError):
+            study.linked_route(self.plan, self.plan["source_parent_commit"], None)
+
+    def test_reordered_signs(self):
+        record = deepcopy(self.pilot)
+        record["matched"].reverse()
+        with self.assertRaises(ValueError):
+            study.confirm_pilot(record)
+
+
+def reject_pilot(field, value):
+    def reject(self):
+        record = deepcopy(self.pilot)
+        row = record
+        *steps, name = field.split(".")
+        for part in steps:
+            row = row[int(part) if part.isdigit() else part]
+        row[name] = value
+        with self.assertRaises(ValueError):
+            study.confirm_pilot(record)
+    return reject
+
+
+for key, item in (
+        ("route", False),
+        ("worlds", 5),
+        ("controls", 7199),
+        ("all_switched", False),
+        ("coverage", False),
+        ("route_ready", False),
+        ("neutral_lead", False),
+        ("assessment", {}),
+        ("all_delivered", False),
+        ("observed_before_response", True),
+        ("matched", []),
+        ("resumption", []),
+        ("matched.0.cells", []),
+        ("matched.0.common", 1104),
+        ("matched.1.alerts", [None, 1097, 1098]),
+        ("matched.0.changed_slots", []),
+        ("matched.1.identified", False),
+        ("matched.1.earlier_difference", True),
+        ("matched.0.stride_delivered", False),
+        ("resumption.1.covered", False),
+        ("resumption.0.cell", "wrong"),
+):
+    setattr(Handoff, "test_refuse_"+key.replace(".", "_"), reject_pilot(key, item))
+
+
 def incorrect_plan(key, value):
     def test(self):
         plan = dict(self.plan)

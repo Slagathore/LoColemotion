@@ -15,21 +15,22 @@ earlier decisions stay in the [dated history](SDK_PRODUCT_AND_ADAPTATION_ROADMAP
 <a id="current-execution-order---2026-12-20"></a>
 <a id="current-execution-order---2026-12-19"></a>
 
-**Resume from [comparison 53](../sdk/discovery/creature_comparison_component_v53.json).**
+**Resume from [comparison 54](../sdk/discovery/creature_comparison_component_v54.json).**
 [Verify source, ownership, identities and receipts](#resume-and-close-a-decision).
-The [first neutral pilot](../sdk/discovery/creature_neutral_return_result_v1.json)
-completed six starts. The independent reader used the wrong command count.
-Keep all six invalid and all 24 scored starts withheld. Both repaired
-readers now agree on all 7,200 commands and 7,206 recorded states.
-That check cannot authorize a scored comparison.
+The [second neutral pilot](../sdk/discovery/creature_neutral_return_result_v2.json)
+passed independent review. Both interruptions began at command 1,098.
+The next check asked for the pilot roster without a role argument and
+stopped before opening the scored comparison. Keep all six valid pilot
+starts ungraded. Preserve the [first invalid attempt](../sdk/discovery/creature_neutral_return_result_v1.json)
+and all 24 withheld slots from each registration.
 
-1. **Check the six new starts.** Use the [successor plan](../sdk/discovery/creature_neutral_return_v2.json)
-   and its [owner](../sdk/discovery/run_creature_neutral_return.py).
-   Keep the [same one-time interruption](../sdk/discovery/creature_neutral_return_design_v2.json),
-   control arms, clock, controller and rules. Require both signs,
-   every delivery and the entire restart. Verify the
-   [serial and partitioned readings](../sdk/discovery/check_creature_neutral_return.py)
-   agree on all six starts. Keep the publication fixed.
+1. **Check the whole handoff.** Use the [new roster](../sdk/discovery/creature_neutral_return_v3.json)
+   and its [owner](../sdk/discovery/run_creature_neutral_return.py)
+   on one unchanged publication. The [same response](../sdk/discovery/creature_neutral_return_design_v3.json)
+   must reach the original restart on both signs of body 2.
+   Require the [serial and partitioned readings](../sdk/discovery/check_creature_neutral_return.py)
+   to agree. Verify that the shared prerequisite accepts that exact
+   pilot, its ordered six starts and its independent receipt.
 2. **Measure the response on 24 scored starts.** Keep
    opening 7, uninterrupted stride 187 and the new response
    together. Require equal motion and motor words before the
