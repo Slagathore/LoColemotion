@@ -310,6 +310,29 @@ body 4 sign 1 returns later crossed the joint 7 angle boundary.
 Neither the delay nor the early distance gain establishes safe
 walking for twelve seconds.
 
+[Component 35](../sdk/discovery/creature_comparison_component_v35.json)
+records an [interrupted development pilot](../sdk/discovery/creature_stride_duration_refusal_v1.json)
+on 746d0296. The schedule asked for a fourteen-second trial.
+The discovery image limited all strides to twelve seconds.
+The original batch and scalar calls both reproduced the cutoff.
+Four opening runs completed, two candidate prefixes stopped
+and two pilot roles never started. All 72 scored roles stayed
+withheld. No result from that pilot can enter a comparison.
+
+A separate build permits only 187 to continue through decision
+1679. The full 9,600 earlier controller records matched bit for
+bit. Both failed observations passed. On those two inputs and
+478 further held-pose inputs the scalar and batch controllers
+agreed. Each sign refused the first out-of-range stride.
+The ordinary core excludes the extension. The existing discovery
+image remains bound to its own studies.
+
+The [successor](../sdk/discovery/creature_stride_duration_design_v2.json)
+keeps the same panels and evaluation. Two synthetic gates with
+551 checks each cover the pilot and scored configuration. Require
+a fresh full pilot, separate reconstruction and all four weakened
+panels before deciding duration.
+
 [Component 34](../sdk/discovery/creature_comparison_component_v34.json)
 binds five archive questions on 8940aee3. The [held motor test](../sdk/discovery/creature_rocking_hinges_result_v1.json)
 rules out the proposed load improvement on the last 60 solves
@@ -325,7 +348,7 @@ when a different foot left. On the newly acquired contact only
 met both command tests across the eight inputs. Only 128 leads.
 No controller has taken that action in a new world.
 
-Next run the [duration comparison](../sdk/discovery/creature_stride_duration_design_v1.json).
+The [first duration comparison](../sdk/discovery/creature_stride_duration_design_v1.json) set the original plan.
 Keep a single publication across the pilot, independent read and
 four impaired Warp panels. Preserve the original cutoff inside
 each extended capture and the separate grades on older histories.

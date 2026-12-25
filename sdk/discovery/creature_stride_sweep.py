@@ -63,8 +63,11 @@ FIXTURE_TESTS = (
 
 
 def stride_study(c):
-    if c.get("study") == "stride_duration_v1":
-        import creature_stride_duration as duration
+    if c.get("study") in ("stride_duration_v1", "stride_duration_v2"):
+        if c["study"] == "stride_duration_v2":
+            import creature_stride_clock as duration
+        else:
+            import creature_stride_duration as duration
         return (c.get("stride_duration") == dict(plan=duration.PLAN, sha256=duration.PLAN_SHA)
                 and "stride_repeat" not in c and "stride_breadth" not in c
                 and c["campaign_id"] + ".json" in (duration.ROUTE, *duration.FILES)
@@ -85,6 +88,9 @@ def stride_study(c):
 
 
 def gate_images(c, suites):
+    if c.get("study") == "stride_duration_v2":
+        import creature_stride_clock as extended
+        return extended.gate_images(c, suites)
     spec = design()
     require(stride_study(c) and c["design_sha256"] == DESIGN_SHA
             and spec["core_sha256"] == c["core_sha256"]
@@ -116,7 +122,14 @@ def check_gate_images(folder, c, suites, baseline, fixture, core):
     """Verify the contained launch records before any claim, then on every recheck."""
     required = gate_images(c, suites)
     files = {digest(p): str(p) for p in (baseline, fixture, core)}
-    require(c["gate_images"] == required and len(files) == 3 and files[c["core_sha256"]] == str(core)
+    legacy, plan = c["core_sha256"], None
+    if c.get("study") == "stride_duration_v2":
+        import creature_stride_clock as extended
+        previous = extended.image("original")
+        legacy, plan = digest(previous), extended.PLAN_SHA
+        require(core == extended.image("duration") and legacy not in files, "Duration runtime role")
+        files[legacy] = str(previous)
+    require(c["gate_images"] == required and len(files) == (4 if plan else 3) and files[c["core_sha256"]] == str(core)
             and files[c["baseline_core_sha256"]] == str(baseline), "Stride gate image binding")
     observed = {}
     for name, module, _ in [*suites, ("runtime", None, 0)]:
@@ -125,7 +138,8 @@ def check_gate_images(folder, c, suites, baseline, fixture, core):
         sha = required[name] if module else c["core_sha256"]
         require(env["QUADRUPED_TEST_CORE"] == env["SPORESPORE_LOCOMOTION_LIBRARY"] == files[sha]
                 and env["PORTABLE_BATCH_BASELINE_CORE"] == str(baseline)
-                and env.get("LOCO_STRIDE_TEST_DESIGN") == (DESIGN_SHA if sha == c["core_sha256"] else None)
+                and env.get("LOCO_STRIDE_TEST_DESIGN") == (DESIGN_SHA if sha == legacy else None)
+                and env.get("LOCO_DURATION_TEST_DESIGN") == (plan if sha == c["core_sha256"] else None)
                 and env.get("LOCO_STRIDE_FIXTURE_CORE") == (str(fixture) if name == "stride-images" else None),
                 "Stride child image")
         if module:
@@ -250,8 +264,30 @@ def validate(c):
             and spec["prior_core_sha256"] != c["core_sha256"], "Stride grid, controls, build or budget changed")
     for basis in spec["sources"]:
         path = HERE.parent.parent / basis["path"]
-        require(path.stat().st_size == basis["byte_length"] and digest(path) == basis["sha256"],
-                "Changed stride basis")
+        if basis["path"] == "sdk/core/src/stride_discovery.rs":
+            validate_clock_source(path, basis)
+        else:
+            require(path.stat().st_size == basis["byte_length"] and digest(path) == basis["sha256"],
+                    "Changed stride basis")
+
+
+def validate_clock_source(path, basis):
+    # The legacy comparison and its controls still bind their original source.
+    # Also require the reviewed successor bytes in this checkout. No other
+    # revision or path may stand in for either side of this transition.
+    import subprocess
+    previous = "746d02963e071e1b079c7914d7f1762c32a23e46"
+    relative = "sdk/core/src/stride_discovery.rs"
+    root = HERE.parent.parent
+    require(path == root / relative and path.resolve(strict=True) == path
+            and basis["path"] == relative and basis["byte_length"] == 9950
+            and basis["sha256"] == "490f9e77dc39b1f4f96d5e9f65319306f57b6fcc3f253d118ce8590acdc93337",
+            "Stride source identity")
+    raw = subprocess.check_output(["git", "show", previous + ":" + relative], cwd=root)
+    require(len(raw) == basis["byte_length"] and hashlib.sha256(raw).hexdigest() == basis["sha256"]
+            and path.stat().st_size == 12576
+            and digest(path) == "ef408df65fac30e4663f78f1b98dbdb3084cf680050edb1d29bd90f16032da05",
+            "Changed stride clock source")
 
 
 def expand(c):
@@ -366,7 +402,7 @@ def verify_full(folder, c, audit, declared, engine, length, pairs, programs):
                     require(i not in initial, "Repeated first solve")
                     initial[i] = sample
                 step_count += 1
-    if c.get("study") in ("stride_breadth_v1", "stride_duration_v1"):
+    if c.get("study") in ("stride_breadth_v1", "stride_duration_v1", "stride_duration_v2"):
         protocol.validate_bindings(first, names)
     else:
         validate_bindings(first, names)

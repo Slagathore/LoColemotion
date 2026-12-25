@@ -281,7 +281,7 @@ def observe(proof, row, bounds):
 
 
 def read_batch(core, c, audit, arc, roles, pre, full, stack):
-    duration = c.get("study") == "stride_duration_v1"
+    duration = c.get("study") in ("stride_duration_v1", "stride_duration_v2")
     repeat = duration or c.get("study") in ("stride_repeat_v1", "stride_breadth_v1")
     length = 1680 if duration else 1440 if repeat else 520
     if repeat:
@@ -385,7 +385,16 @@ def verify_images(folder, receipt):
     assert len({prior, discovery, baseline}) == 3
     runtimes = receipt["bindings"]["runtime"]
     resolvers = {}
-    for digest in (baseline, prior, discovery):
+    extra = c.get("study") == "stride_duration_v2"
+    legacy, schedule = discovery, None
+    if extra:
+        plan = D/"creature_stride_duration_design_v2.json"
+        schedule = h(plan)
+        legacy = j(D/"creature_stride_sweep_design_v1.json")["core_sha256"]
+        assert c["stride_duration"] == dict(plan=plan.name, sha256=schedule)
+        assert c["design_sha256"] == h(D/"creature_stride_sweep_design_v1.json")
+        assert j(plan)["core_sha256"] == discovery and len({baseline, prior, legacy, discovery}) == 4
+    for digest in ((baseline, prior, legacy, discovery) if extra else (baseline, prior, discovery)):
         image, = [Path(k) for k, value in runtimes.items() if value == digest]
         assert image.resolve(strict=True) == image and image.is_relative_to(E.resolve()) and h(image) == digest
         resolvers[digest] = str(image)
@@ -394,7 +403,17 @@ def verify_images(folder, receipt):
                 "creature-capture", "creature-trajectory"}
     checks = {k["name"]: k["module"] for k in c["safety_controls"]}
     assert base | archived | {"stride-images"} <= checks.keys() and len(checks) == len(c["safety_controls"])
-    images = {key: baseline if key in base else prior if key in archived else discovery for key in checks}
+    old_tests = {"creature-controller", "gait-action", "support-feedback", "preventive-stroke",
+                 "stride-action", "stride-images", "stride-repeat"} if extra else set()
+    if extra:
+        assert old_tests | {"stride-clock"} <= checks.keys()
+        assert checks["stride-clock"] == "test_creature_stride_clock"
+        for key, sha in (("original", legacy), ("duration", discovery)):
+            pin = j(plan)["images"][key]
+            path = E.resolve()/pin["path"]
+            assert pin["sha256"] == sha and str(path) == resolvers[sha] and path.stat().st_size == pin["byte_length"]
+    images = {key: baseline if key in base else prior if key in archived else
+              legacy if key in old_tests else discovery for key in checks}
     assert c["gate_images"] == images and receipt["gate_images"] == dict(images, runtime=discovery)
     roles = ["runtime"] + ([] if receipt["synthetic"] else ["native", "reader"])
     for name in [*checks, *roles]:
@@ -404,7 +423,8 @@ def verify_images(folder, receipt):
         assert env["QUADRUPED_TEST_CORE"] == env["SPORESPORE_LOCOMOTION_LIBRARY"] == resolvers[sha]
         assert env["PORTABLE_BATCH_BASELINE_CORE"] == resolvers[baseline]
         assert env.get("LOCO_STRIDE_FIXTURE_CORE") == (resolvers[prior] if name == "stride-images" else None)
-        assert env.get("LOCO_STRIDE_TEST_DESIGN") == (c["design_sha256"] if sha == discovery else None)
+        assert env.get("LOCO_STRIDE_TEST_DESIGN") == (c["design_sha256"] if sha == legacy else None)
+        assert env.get("LOCO_DURATION_TEST_DESIGN") == (schedule if sha == discovery else None)
         if name in checks:
             assert cmd[1:] == ["-B", "-m", "unittest", "-v", checks[name]]
         else:

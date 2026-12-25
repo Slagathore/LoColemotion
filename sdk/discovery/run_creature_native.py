@@ -65,8 +65,14 @@ def main():
     logical = ROOT.parent / "SporeSpore_Evidence"
     evidence = archive_location(logical)
     require(shutil.disk_usage(evidence).free >= c["minimum_free_storage_bytes"], "Creature evidence storage")
-    fixture = None
-    if c.get("study") in ("stride_sweep_v1", "stride_repeat_v1", "stride_breadth_v1", "stride_duration_v1"):
+    require(not args.run or c.get("study") != "stride_duration_v1", "Consumed duration protocol")
+    fixture = previous = None
+    if c.get("study") == "stride_duration_v2":
+        import creature_stride_clock as extended
+        previous = extended.image("original")
+        require(core == extended.image("duration"), "Duration binary location")
+    if c.get("study") in ("stride_sweep_v1", "stride_repeat_v1", "stride_breadth_v1",
+                           "stride_duration_v1", "stride_duration_v2"):
         import creature_stride_sweep as stride
         fixture = stride.fixture_path(c, args.fixture_core, evidence)
         require(c["gate_images"] == stride.gate_images(c, gates(c)), "Stride gate roles")
@@ -79,6 +85,10 @@ def main():
         if fixture is not None:
             require(fixture == stride.fixture_path(c, args.fixture_core, evidence), "Stride fixture drift")
             bound["runtime"][str(fixture)] = sha(fixture)
+        if previous is not None:
+            require(previous == extended.image("original") and core == extended.image("duration"),
+                    "Duration evidence drift")
+            bound["runtime"][str(previous)] = sha(previous)
         bound["source"].update({p.relative_to(ROOT).as_posix(): sha(p) for p in sources})
         return bound
     schedule = comparison.schedule(c)
@@ -141,9 +151,15 @@ def main():
             OPENBLAS_NUM_THREADS="1", OMP_NUM_THREADS="1", MKL_NUM_THREADS="1")
         batch_env = dict(env, QUADRUPED_TEST_CORE=str(core), SPORESPORE_LOCOMOTION_LIBRARY=str(core))
         if fixture is not None:
-            batch_env["LOCO_STRIDE_TEST_DESIGN"] = c["design_sha256"]
+            if previous is None:
+                batch_env["LOCO_STRIDE_TEST_DESIGN"] = c["design_sha256"]
+            else:
+                batch_env["LOCO_DURATION_TEST_DESIGN"] = extended.PLAN_SHA
             fixture_env = dict(env, QUADRUPED_TEST_CORE=str(fixture), SPORESPORE_LOCOMOTION_LIBRARY=str(fixture))
             test_envs = {sha(baseline): env, sha(fixture): fixture_env, sha(core): batch_env}
+            if previous is not None:
+                test_envs[sha(previous)] = dict(env, QUADRUPED_TEST_CORE=str(previous),
+                    SPORESPORE_LOCOMOTION_LIBRARY=str(previous), LOCO_STRIDE_TEST_DESIGN=c["design_sha256"])
         def run_gate(index):
             name, module, count = plan[index]
             print(json.dumps(dict(stage=name, controls=count)), flush=True)

@@ -24,6 +24,19 @@ ORDER = (0, 1, 12, 23)
 FILES = [f"creature_stride_duration_b{b}_v1.json" for b in ORDER]
 
 
+REPAIRED = "creature_stride_duration_route_v2.json"
+BODIES = [f"creature_stride_duration_b{b}_v2.json" for b in ORDER]
+
+
+def layout(file):
+    # Translate only the unchanged positions and score keys. Verify each
+    # owner using the exact file, runtime, receipt and pilot of its version.
+    if file in (ROUTE, *FILES):
+        return file
+    assert file in (REPAIRED, *BODIES)
+    return ROUTE if file == REPAIRED else FILES[BODIES.index(file)]
+
+
 def assignment(file, pos):
     assert file in (ROUTE, *FILES) and type(pos) is int and 0 <= pos < (8 if file == ROUTE else 18)
     if file == ROUTE:
@@ -40,17 +53,27 @@ def assignment(file, pos):
 
 
 def grid(file, c):
-    assert file in (ROUTE, *FILES) and c["campaign_id"] == file[:-5] and c["study"] == "stride_duration_v1"
+    assert c["campaign_id"] == file[:-5]
+    key = layout(file)
+    repaired = key != file
+    assert c["study"] == ("stride_duration_v2" if repaired else "stride_duration_v1")
+    file = key
     assert c["outer_steps"] == 1680 and c["seed"] == 1062259 and c["timestep_s"] == 1/600
     assert c["internal_steps_per_outer"] == 5 and c["mode"] == ("route_ghost" if file == ROUTE else "development_discovery")
     assert c["maximum_worlds_per_batch"] == 2 and c["capture_mode"] == "full" and "capture_reference" not in c
     assert c["readback"] == dict(mode="shared_snapshot", reference_check=file == ROUTE)
     assert c["maximum_reader_wall_seconds"] == c["maximum_worker_wall_seconds"] == 3600
     assert c["maximum_trace_bytes_per_stream"] == 268435456 and c["minimum_free_storage_bytes"] >= 384*2**30
-    plan = D/"creature_stride_duration_design_v1.json"
+    plan = D/("creature_stride_duration_design_v2.json" if repaired else "creature_stride_duration_design_v1.json")
     assert c["stride_duration"] == dict(plan=plan.name, sha256=h(plan))
     spec = j(plan)
-    assert spec["probes"] == list(DURATION_READ) and spec["files"] == [ROUTE,*FILES]
+    assert spec["probes"] == list(DURATION_READ) and spec["files"] == ([REPAIRED,*BODIES] if repaired else [ROUTE,*FILES])
+    assert spec["core_sha256"] == c["core_sha256"]
+    if repaired:
+        earlier = j(D/"creature_stride_duration_design_v1.json")
+        assert spec["images"]["original"]["sha256"] == earlier["core_sha256"] != c["core_sha256"]
+        assert spec["images"]["duration"]["sha256"] == c["core_sha256"]
+        assert all(exact(spec[k], earlier[k]) for k in ("rule", "budget", "warning", "seed", "joint_rule", "factors"))
     assert spec["worlds"] == [8,72] and spec["bodies"] == list(ORDER)
     assert spec["windows"] == [1200,2600,7200,8400] and spec["factors"] == [7,260,420,9]
     pool = j(D/"creature_breadth_v1.json")["population_spec"]
@@ -158,7 +181,8 @@ def read_owner(folder, file, commit):
     complete(arc)
     assert len(proofs) == len(events) == len(roles) == len(pre) and h(image) == c["core_sha256"]
     assert exact(measurements[1680],receipt["audit"]["metrics"])
-    if file == ROUTE:
+    key = layout(file)
+    if key == ROUTE:
         cov = out["coverage"]
         assert cov["complete"] and cov["worlds"] == cov["identities_checked"] == 8
         assert cov["reference_checked"] == cov["compact_checked"] == 13440 and cov["matched_repeats"] == 2
@@ -168,13 +192,13 @@ def read_owner(folder, file, commit):
                 assert any(a <= k < b for k in p["changed"]) == (i >= 4)
         out["pilot_probes"] = proofs
     else:
-        rows = primary.measure(file,pre,proofs,measurements)
+        rows = primary.measure(key,pre,proofs,measurements)
         for i,row in enumerate(rows):
             assert exact(row["proof"],proofs[i])
             for clock in measurements:
                 assert exact(window(measurements[clock][i],proofs[i],clock,events[i]),row["windows"][str(clock)])
-        out["comparison"] = evaluate(file,rows)
-        assert exact(primary.assess(file,rows),out["comparison"])
+        out["comparison"] = evaluate(key,rows)
+        assert exact(primary.assess(key,rows),out["comparison"])
         out["episodes"] = rows
     assert h(folder/"receipt.json") == out["owner_receipt"]["sha256"]
     return dict(out, file=file, validation_agreement=True, source_commit=commit, delivery=delivery,
@@ -185,8 +209,9 @@ def read_owner(folder, file, commit):
 def verified_panel(route, items, commit):
     if not __debug__:
         raise RuntimeError("Assertions must be enabled")
-    assert route["file"] == ROUTE and route["coverage"]["complete"] and len(route["pilot_probes"]) == 8
-    assert [i["file"] for i in items] == FILES and "episodes" not in route
+    assert route["file"] in (ROUTE, REPAIRED) and route["coverage"]["complete"] and len(route["pilot_probes"]) == 8
+    expected = FILES if route["file"] == ROUTE else BODIES
+    assert [i["file"] for i in items] == expected and "episodes" not in route
     assert len({r["archive_relative_path"] for r in (route,*items)}) == 5
     for r in (route,*items):
         assert r["source_commit"] == commit and r["validation_agreement"]
@@ -198,7 +223,7 @@ def verified_panel(route, items, commit):
             link = r["route_prerequisite"]
             assert link["receipt_sha256"] == route["owner_receipt"]["sha256"] and link["coverage_complete"]
             assert link["archive_relative_path"] == route["archive_relative_path"] and link["source_commit"] == commit
-    cases = [evaluate(r["file"],r["episodes"]) for r in items]
+    cases = [evaluate(layout(r["file"]),r["episodes"]) for r in items]
     assert all(exact(r["comparison"],d) for r,d in zip(items,cases,strict=True))
     good = [r["body"] for r in cases if r["retained"]]
     counts = {s:{k:Counter() for k in ("1440","1680")} for s in ("rise_mid","candidate")}
@@ -217,14 +242,14 @@ def verified_panel(route, items, commit):
     warning = dict(counts=json.loads(json.dumps(counts)), extras=extra, both_exposed=covered,
                    all_followed=covered and not any(x["first"] is None for x in candidates), separated=aligned == 24)
     decision = dict(by_body=cases, retained=good, all_prior=all(i in good for i in [0,12,23]), warning=warning)
-    assert exact(primary.summarize({r["file"]:r["episodes"] for r in items}), decision)
+    assert exact(primary.summarize({layout(r["file"]):r["episodes"] for r in items}), decision)
     return decision
 
 
 def verified_role(name,file,commit):
     if not __debug__:
         raise RuntimeError("Assertions must be enabled")
-    assert file in (ROUTE,*FILES)
+    assert file in (ROUTE,*FILES,REPAIRED,*BODIES)
     assert re.fullmatch("sdk2-" + re.escape(file[:-5].replace("_","-")) + "-[0-9a-f]{32}",name)
     folder = E/name
     assert folder.resolve(strict=True) == E.resolve(strict=True)/name

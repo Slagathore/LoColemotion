@@ -48,9 +48,19 @@ impl Stride {
         held: bool,
     ) -> Option<Self> {
         let v = command.desired_planar_velocity_task_m_s;
+        // Only the separately built duration comparison has a longer clock.
+        // The ordinary library excludes this module. The original discovery
+        // build keeps its twelve-second envelope for every family.
+        let end = if option_env!("LOCO_STRIDE_187_END") == Some("1680")
+            && command.gait_family_id == "discovery_stride_260_420_9"
+        {
+            1680
+        } else {
+            1440
+        };
         if held
             || policy != BALANCED_WAVE_BW15F_B_POLICY_ID
-            || !(181..1440).contains(&tick)
+            || !(181..end).contains(&tick)
             || command.authority != CommandAuthority::TestFixture
             || command.phase_progression_mode != PhaseProgressionMode::Clocked
             || command.valid_from_step != tick
@@ -69,7 +79,7 @@ impl Stride {
     pub(super) fn reference(self, tick: u64, offset: u64) -> Reference {
         // Integrate frequency continuously, starting at half of a stock cycle.
         // Keep transitions and limb offsets rational until the final ratios.
-        // tick is a validated clocked tick in 181..1440. offset is 0..4.
+        // Keep the full clock through the optional tail. offset is 0..4.
         let dt = tick - END_OF_STOCK;
         let k = dt.min(RAMP);
         let den = 2 * RAMP * CYCLE_STEPS * self.period;
@@ -186,6 +196,52 @@ mod tests {
     }
 
     #[test]
+    fn duration_is_compiled_only_for_the_single_eligible_family() {
+        let policy = BALANCED_WAVE_BW15F_B_POLICY_ID;
+        let extended = option_env!("LOCO_STRIDE_187_END") == Some("1680");
+        let mut accepted = 0;
+        for period in [180, 200, 220, 240, 260, 280] {
+            for reach in [300, 360, 420, 480, 540, 600] {
+                for duty in [8, 9, 10] {
+                    let tail = extended && (period, reach, duty) == (260, 420, 9);
+                    for tick in 1439..=1680 {
+                        let mut c = command(tick);
+                        c.gait_family_id = format!("discovery_stride_{period}_{reach}_{duty}");
+                        let admitted = Stride::select(policy, &c, tick, false).is_some();
+                        assert_eq!(admitted, tick == 1439 || (tail && tick < 1680));
+                        if admitted && tick >= 1440 {
+                            accepted += 1;
+                        }
+                    }
+                }
+            }
+        }
+        assert_eq!(accepted, if extended { 240 } else { 0 });
+    }
+
+    #[test]
+    fn duration_does_not_broaden_authority_or_phase_modes() {
+        let policy = BALANCED_WAVE_BW15F_B_POLICY_ID;
+        for t in [1440, 1560, 1679] {
+            let mut c = command(t);
+            c.gait_family_id = "discovery_stride_260_420_9".to_owned();
+            assert!(Stride::select(policy, &c, t, true).is_none());
+            assert!(Stride::select("other", &c, t, false).is_none());
+            assert!(Stride::select(policy, &c, t - 1, false).is_none());
+            for authority in [CommandAuthority::User, CommandAuthority::Autonomy] {
+                c.authority = authority;
+                assert!(Stride::select(policy, &c, t, false).is_none());
+            }
+            c.authority = CommandAuthority::TestFixture;
+            c.phase_progression_mode = PhaseProgressionMode::ContactGated;
+            assert!(Stride::select(policy, &c, t, false).is_none());
+            c.phase_progression_mode = PhaseProgressionMode::Clocked;
+            c.gait_amplitude = 0.99;
+            assert!(Stride::select(policy, &c, t, false).is_none());
+        }
+    }
+
+    #[test]
     fn stock_endpoint_before_acceleration() {
         for wave in grid() {
             for limb in 0..4 {
@@ -204,7 +260,7 @@ mod tests {
         for wave in grid() {
             let p = wave.period as f64;
             let mut turns = 0.5;
-            for t in 181..1440 {
+            for t in 181..1680 {
                 let u = ((t - 180) as f64 / 60.0).min(1.0);
                 let mid = ((t as f64 - 180.5) / 60.0).min(1.0);
                 turns += (1.0 - mid) / 360.0 + mid / p;

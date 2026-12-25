@@ -11,10 +11,10 @@ import creature_stride_duration as plan
 CLOCKS = ((520, "screen_end", 181), (1440, "reference_end", 520), (1680, "end", 1440))
 
 
-def rehearse(file, bindings):
-    c = plan.expanded(file)
-    roles = plan.panel(file)[2]
-    plan.validate_bindings(bindings, roles)
+def rehearse(file, bindings, protocol=plan):
+    c = protocol.expanded(file)
+    roles = protocol.panel(file)[2]
+    protocol.validate_bindings(bindings, roles)
     for clock, _, _ in CLOCKS:
         m = dict(minimum_height_m=.35, torso_contact_steps=0, safe_no_actuation_steps=0, ground_contact_steps=1,
                  nonzero_force_steps=1, forward_displacement_m=.4, lateral_displacement_m=.01)

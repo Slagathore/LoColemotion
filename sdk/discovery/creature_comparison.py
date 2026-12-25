@@ -22,6 +22,9 @@ def lane(c):
     if c.get("study") == "support_sweep_v3":
         import creature_support_sweep
         return creature_support_sweep
+    if c.get("study") == "stride_duration_v2":
+        import creature_stride_clock
+        return creature_stride_clock
     if c.get("study") == "stride_duration_v1":
         import creature_stride_duration
         return creature_stride_duration

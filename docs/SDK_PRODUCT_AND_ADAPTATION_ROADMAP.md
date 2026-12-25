@@ -13,19 +13,22 @@ earlier decisions stay in the [dated history](SDK_PRODUCT_AND_ADAPTATION_ROADMAP
 <a id="current-execution-order---2026-12-20"></a>
 <a id="current-execution-order---2026-12-19"></a>
 
-**Resume from [comparison 34](../sdk/discovery/creature_comparison_component_v34.json).**
+**Resume from [comparison 35](../sdk/discovery/creature_comparison_component_v35.json).**
 [Verify source, ownership, identities and receipts](#resume-and-close-a-decision).
-Five archive studies on 8940aee3 account for 24 receipts including
-four technical refusals. No new motion came from those reads.
+The [first duration pilot](../sdk/discovery/creature_stride_duration_refusal_v1.json)
+stopped on 746d0296. Four ungraded openings finished, two strides
+reached twelve seconds and two starts never launched. All 72
+scored starts were withheld. Keep that identity closed.
 
-1. **Run the [duration comparison](../sdk/discovery/creature_stride_duration_design_v1.json).**
-   Use the eight ungraded Warp starts and a separate reconstruction.
-   Then run the four weakened panels in order 0, 1, 12 and 23.
-   Each compares six fresh starts of 187 with twelve of opening 7.
-   Preserve the same signed controls, the two earlier checkpoints
-   and the full fourteen seconds. Recount late warnings on the new
-   paths. The [two previous extras](../sdk/discovery/creature_stride_breadth_result_v1.json)
-   stay extra on their original histories.
+1. **Run the [repaired duration comparison](../sdk/discovery/creature_stride_duration_design_v2.json).**
+   Use only its extended image. Each complete gate includes the
+   failed inputs. Require eight new ungraded starts through fourteen
+   seconds, then independent reconstruction. Run the four weakened
+   panels in order 0, 1, 12 and 23 under the same source and pilot.
+   Compare the same six fresh starts of 187 against twelve of
+   opening 7 per body and keep all three checkpoints. Preserve the
+   [older alerts and grades](../sdk/discovery/creature_stride_breadth_result_v1.json)
+   on their original paths.
 2. **Test the newly acquired contact.** On the [Rapier returns](../sdk/discovery/creature_support_geometry_result_v4.json)
    a third reported foot coincided with a smaller projected gap.
    The rear right contact then disappeared. [Program 128](../sdk/discovery/creature_third_contact_result_v1.json)

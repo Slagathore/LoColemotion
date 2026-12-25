@@ -4327,6 +4327,23 @@ carries all four openings forward. Retain the earlier motor projection
 sources, licensing limits and distinction between Jolt images.
 These comparisons add no outside data, training authority or release claim.
 
+### 2026-12-24. The first command past twelve seconds
+
+[Comparison 35](../../sdk/discovery/creature_comparison_component_v35.json)
+preserves the [original refusal](../../sdk/discovery/creature_stride_duration_refusal_v1.json).
+At decision 1440 the opening worked on both saved observations.
+The declared stride failed on both. The original Rust discovery
+clock ended there even though the host planned another two seconds.
+The first integration check exercised the schedule and missed the
+compiled limit. The replacement gate restores both actual inputs.
+
+A separate development image changes that limit only for 187.
+The replay matched all 9,600 previously delivered records. Both
+interfaces agreed on 480 additional commands, including 478
+held-pose checks. Only fresh movement can answer the [duration
+question](../../sdk/discovery/creature_stride_duration_design_v2.json).
+All original panel roles, warning rules, scores and vetoes stand.
+
 ### 2026-12-24. A third contact and a held motor target
 
 [Component 34](../../sdk/discovery/creature_comparison_component_v34.json)
