@@ -35,7 +35,10 @@ def reenact(p, ctrl, event, tick, state, support, kinematics, view, core, *, pro
     view["observed_input"] = hashlib.sha256(identity([state, support, kinematics])).hexdigest()
     if tick not in probes:
         return
-    if reach:
+    neutral = p.get("schema_version") == "locolemotion_neutral_return_input_v1"
+    if neutral:
+        from check_creature_neutral_return_inputs import Cell as Factory
+    elif reach:
         from check_creature_reach_return_inputs import Cell as Factory
     elif plant:
         from check_creature_plant_return_inputs import Cell as Factory
@@ -44,6 +47,10 @@ def reenact(p, ctrl, event, tick, state, support, kinematics, view, core, *, pro
     shadow = Factory(core, bind(p), seed=1062259)
     try:
         shadow.variant = None if ctrl.variant is not None else 187
+        if neutral and view["alert"] is not None:
+            role = p["continuation"]["program"]
+            if role != "r7":
+                shadow.variant = 187 if role == "neutral" else ("neutral", view["alert"])
         if plant and ctrl.variant is None and view["acquired"] is not None:
             shadow.variant = 128
         if reach and view["acquired"] is not None and tick <= view["acquired"] + 12:
@@ -82,7 +89,8 @@ def switches(views, record):
 def pilot_horizon(p, lean):
     assert lean == (p.get("schema_version") in (
         "locolemotion_lean_return_input_v1", "locolemotion_timed_return_input_v1",
-        "locolemotion_plant_return_input_v1", "locolemotion_reach_return_input_v1"))
+        "locolemotion_plant_return_input_v1", "locolemotion_reach_return_input_v1",
+        "locolemotion_neutral_return_input_v1"))
     return 1200 if lean else 209
 
 

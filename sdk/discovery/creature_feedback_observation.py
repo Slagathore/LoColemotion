@@ -281,7 +281,15 @@ def case(folder, p, metadata, plan, route, *, stride_core=None):
     plant = plan.get("schema_version") == "locolemotion_plant_return_design_v1"
     require(plant == (p.get("schema_version") == "locolemotion_plant_return_input_v1"), "Crossed contact plan")
     reach = reach_plan(plan, p)
-    lean = lean or timed or plant or reach
+    neutral = plan.get("schema_version") == "locolemotion_neutral_return_design_v1"
+    require(neutral == (p.get("schema_version") == "locolemotion_neutral_return_input_v1"),
+            "Crossed neutral plan")
+    if neutral:
+        from creature_neutral_return import IMAGE
+        require(plan.get("id") == "sdk2-neutral-return-v1" and plan.get("route") == "sdk2-neutral-return-route-v1"
+                and plan.get("controller_sha256") == p["controller_sha256"] == IMAGE and not p["validate_only"]
+                and p["host"] == "rapier_parry", "Misbound neutral walk")
+    lean = lean or timed or plant or reach or neutral
     stride = lean or plan.get("schema_version") == "locolemotion_stride_transfer_design_v1"
     require(stride == ("continuation" in p) == (lean or p.get("schema_version") == "locolemotion_stride_transfer_input_v1")
             == (stride_core is not None), "Stride image mismatch")
@@ -339,7 +347,10 @@ def case(folder, p, metadata, plan, route, *, stride_core=None):
         report["stride"] = endpoints(p, m, views, controls, plan, report, route, ledger, lean=lean)
         if lean:
             from creature_lean_return_comparison import probes, snapshots
-            if plant or reach:
+            if neutral:
+                from creature_neutral_return import measure
+                report["activation"] = measure(folder, p, controls, stride_core, m["samples"])
+            elif plant or reach:
                 from creature_plant_return_comparison import probes as contact_probes
                 report["activation"] = contact_probes(p, controls, stride_core, m["samples"])
             else:

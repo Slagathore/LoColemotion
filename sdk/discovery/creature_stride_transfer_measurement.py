@@ -38,10 +38,15 @@ def activation(packet, controls, core):
     return measure(packet, controls, core, policy(packet), 187 if code == "v187" else None)
 
 
-def measure(packet, controls, core, declaration, initial, *, cue=None, respond=False, landing=None):
+def measure(packet, controls, core, declaration, initial, *, cue=None, respond=False, landing=None, neutral=False):
     n = packet["decisions"]
     ticks = sorted({t for t in PROBES if t < n} | ({cue} if cue is not None else set()))
     factory = Cell
+    if neutral:
+        from creature_neutral_return import Cell as NeutralCell, SCHEMA, probes, variant as pick
+        require(packet["schema_version"] == SCHEMA and landing is None and not respond, "Crossed neutral probe")
+        factory = NeutralCell
+        ticks = list(probes(n, cue))
     if landing is not None:
         from creature_plant_return_session import Cell as PlantCell, follow
         reach = packet["schema_version"] == "locolemotion_reach_return_input_v1"
@@ -74,6 +79,11 @@ def measure(packet, controls, core, declaration, initial, *, cue=None, respond=F
                     other_variant = landing.alternate(tick, variant)
                 elif landing.acquired is not None and tick >= landing.acquired:
                     other_variant = 128 if variant is None else None
+            if neutral:
+                role = packet["continuation"]["program"]
+                variant = pick(role, tick, cue)
+                if cue is not None and tick >= cue and role in ("v187", "neutral"):
+                    other_variant = 187 if role == "neutral" else pick("neutral", tick, cue)
             recorded = controls[tick]
             actual = recorded["command"]
             require(actual["request"]["state"]["semantic_step"] == tick, "Reordered probe")
@@ -143,7 +153,8 @@ def _window(packet, views, controls, delivery, grade, end, *, pilot=False):
 def endpoints(packet, raw, views, controls, plan, report, route, motor, *, lean=False):
     size = packet["decisions"]
     require(lean == (packet["schema_version"] in ("locolemotion_lean_return_input_v1", "locolemotion_timed_return_input_v1",
-                                                  "locolemotion_plant_return_input_v1", "locolemotion_reach_return_input_v1"))
+                                                  "locolemotion_plant_return_input_v1", "locolemotion_reach_return_input_v1",
+                                                  "locolemotion_neutral_return_input_v1"))
             and (not lean or packet["host"] == "rapier_parry"), "Changed endpoint mode")
     require(size == ((1200 if lean else 209) if route else 1440) and len(views) == size + 1 and len(controls) == size,
             "Wrong endpoint population")

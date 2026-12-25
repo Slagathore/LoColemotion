@@ -84,12 +84,15 @@ class Cycle:
 class Observer:
     """Record the measured comparison before the controller is allowed to reply."""
 
+    schema = SCHEMA
+    programs = PROGRAMS
+
     def __init__(self, packet, output):
         role = packet["continuation"]["program"]
-        require(packet["schema_version"] == SCHEMA and packet["controller_sha256"] == IMAGE
+        require(packet["schema_version"] == self.schema and packet["controller_sha256"] == IMAGE
                 and packet["host"] == "rapier_parry" and packet["frequency"] == 120
                 and packet["decisions"] in (1200, 1440) and packet["validate_only"] is False
-                and role in PROGRAMS and output.tell() == 0, "Invalid warning role")
+                and role in self.programs and output.tell() == 0, "Invalid warning role")
         self.steps = packet["decisions"]
         self.reference = role == "r7"
         self.index = 0

@@ -4327,6 +4327,54 @@ carries all four openings forward. Retain the earlier motor projection
 sources, licensing limits and distinction between Jolt images.
 These comparisons add no outside data, training authority or release claim.
 
+### 2026-12-25. Interrupting a stride on the measured loss of speed
+
+[Comparison 52](../../sdk/discovery/creature_comparison_component_v52.json)
+asks whether one change across all four legs can arrest the
+[backward motion](../../sdk/discovery/creature_warning_window_result_v1.json).
+A smaller reach at the same cadence would adjust one placement
+again. A [short reach](../../sdk/discovery/creature_reach_return_result_v1.json)
+already extended rear right contact without keeping the
+body upright. Even the [earlier return](../../sdk/discovery/creature_timed_return_result_v1.json)
+during a favorable [geometric interval](../../sdk/discovery/creature_cue_footprint_result_v1.json)
+advanced the tilt. Change the entire stance and swing
+reference once. Credit any gain to the full combination.
+
+**The test.** Use the same [measured loss](../../sdk/discovery/creature_cycle_watch_result_v2.json)
+across three consecutive commands against the speed one
+period earlier. Compare opening 7 and continuing stride 187
+with a third arm that follows the stride until the first
+alarm. Starting on that very command, set the amplitude of
+the original wave to zero for 32 commands, then raise it
+smoothly over 64 commands. Use the original clock. Force
+limits, provider, controller memories and feedback continue.
+A zero amplitude cannot guarantee stationary feet.
+
+**The pilot and replay.** Both rosters passed 1,289 checks
+in 61 suites each. The independent checks covered 618
+adapter checks for the pilot and 2,472 for the main roster.
+On [the recorded states](../../sdk/discovery/creature_passive_comparison_result_v2.json)
+check the exact signed motor words from the same state and
+memory on each command. All ten stride recordings changed
+at the first alarm. The 970 alternative commands were
+computed on the original trajectory. None determined the
+next input. Require the real change on both signs of body 2
+in the [fresh pilot](../../sdk/discovery/creature_neutral_return_v1.json)
+and independent replay before scoring.
+
+**What counts.** Four body and sign combinations each have
+two fresh repetitions. For both continuing arms preserve
+the early distance advantage over both copies of opening 7.
+Verify the first actual command difference at the common
+alarm. Require both unchanged copies to tip at least twelve
+commands later. The response must stay eligible at twelve
+seconds, beat both opening distances and make forward
+progress after the restart. Require the same motion on
+repetition and keep every late veto. An incomplete comparison
+earns no gain. Keep the response on Rapier given the
+[alerts on eligible walks](../../sdk/discovery/creature_cycle_transfer_result_v1.json)
+on CPU MuJoCo and instrumented Jolt.
+
 ### 2026-12-25. What remained after the pitch gain
 
 The [first 0.4 seconds](../../sdk/discovery/creature_end_pitch_result_v1.json)

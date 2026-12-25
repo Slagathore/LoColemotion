@@ -5,6 +5,7 @@ use super::*;
 const INPUT: &str = "locolemotion_signed_feedback_input_v1";
 const STRIDE: &str = "locolemotion_stride_transfer_input_v1";
 const LEAN: &str = "locolemotion_lean_return_input_v1";
+const NEUTRAL: &str = "locolemotion_neutral_return_input_v1";
 const REACH: &str = "locolemotion_reach_return_input_v1";
 const REACH_IMAGE: &str = "f01be8b18e046f0b0f9c841cac9c056e9071b7a2db3343f67b17ee9f0e0a2707";
 const STRIDE_IMAGE: &str = "d304076a8f3219bea45508ff5728b959c5b8c1bf3c072e36252c601a2fa274bd";
@@ -24,6 +25,7 @@ enum Route {
     Timed,
     Plant,
     Reach,
+    Neutral,
 }
 
 impl Route {
@@ -35,6 +37,7 @@ impl Route {
             Route::Timed => TIMED,
             Route::Plant => PLANT,
             Route::Reach => REACH,
+            Route::Neutral => NEUTRAL,
         }
     }
 }
@@ -73,12 +76,34 @@ fn prepare(raw: &Value, compiled: &CompiledQuadruped, route: Route) -> Option<Pr
             "r7" => "lateral_wave",
             "v187" => "discovery_stride_260_420_9",
             "return" if matches!(route, Route::Lean | Route::Timed | Route::Plant | Route::Reach) => "discovery_stride_260_420_9",
+            "neutral" if route == Route::Neutral => "discovery_stride_260_420_9",
             "reach" if route == Route::Reach => "discovery_stride_260_420_9",
             "plant" if route == Route::Plant => "discovery_stride_260_420_9",
             "advance" if route == Route::Timed => "discovery_stride_260_420_9",
             _ => return None,
         };
-        let (fields, pilot) = if matches!(route, Route::Lean | Route::Timed | Route::Plant | Route::Reach) {
+        let (fields, pilot) = if route == Route::Neutral {
+            let (pause, ramp, action) = if role == "neutral" {
+                (32, 64, "neutral_then_wave")
+            } else {
+                (0, 0, "observe")
+            };
+            let lag = if role == "r7" { 360 } else { 260 };
+            if spec.get("monitor_from")?.as_u64()? != 520
+                || spec.get("lag")?.as_u64()? != lag
+                || spec.get("run_length")?.as_u64()? != 3
+                || spec.get("speed_loss_m_s")?.as_f64()?.to_bits() != 0.2_f64.to_bits()
+                || spec.get("stop_tilt_rad")?.as_f64()?.to_bits() != 0.2_f64.to_bits()
+                || spec.get("response")?.as_str()? != action
+                || spec.get("neutral_steps")?.as_u64()? != pause
+                || spec.get("ramp_steps")?.as_u64()? != ramp
+                || raw.get("jolt_meter").is_some()
+                || raw.get("engine_sha256").is_some()
+            {
+                return None;
+            }
+            (12, 1200)
+        } else if matches!(route, Route::Lean | Route::Timed | Route::Plant | Route::Reach) {
             let response = if matches!(role, "return" | "advance" | "plant" | "reach") { "lateral_wave" } else { "observe" };
             if spec.get("monitor_from")?.as_u64()? != 182
                 || spec.get("angle_rad")?.as_f64()?.to_bits() != 0.2_f64.to_bits()
@@ -134,7 +159,7 @@ fn prepare(raw: &Value, compiled: &CompiledQuadruped, route: Route) -> Option<Pr
         } else {
             (4, 209)
         };
-        let controller = if route == Route::Reach { REACH_IMAGE } else { STRIDE_IMAGE };
+        let controller = if matches!(route, Route::Reach | Route::Neutral) { REACH_IMAGE } else { STRIDE_IMAGE };
         if index != 7
             || spec.len() != fields
             || group > 1
@@ -250,6 +275,12 @@ fn plant_checks() {
 #[ignore = "requires a signed reach comparison packet"]
 fn reach_checks() {
     validate_signed(Route::Reach);
+}
+
+#[test]
+#[ignore = "requires a signed neutral response packet"]
+fn neutral_checks() {
+    validate_signed(Route::Neutral);
 }
 
 fn validate_signed(route: Route) {
@@ -392,6 +423,44 @@ fn validate_signed(route: Route) {
             assert!(prepare(&bad, &compiled, route).is_none());
         }
     }
+    if route == Route::Neutral {
+        for other in [Route::Stride, Route::Lean, Route::Timed, Route::Plant, Route::Reach] {
+            assert!(prepare(&raw, &compiled, other).is_none());
+        }
+        for i in 0..25 {
+            let mut bad = raw.clone();
+            match i {
+                0 => bad["schema_version"] = json!(REACH),
+                1 => bad["controller_sha256"] = json!(STRIDE_IMAGE),
+                2 => bad["continuation"]["lag"] = json!(259),
+                3 => bad["continuation"]["lag"] = json!(false),
+                4 => bad["continuation"]["run_length"] = json!(2),
+                5 => bad["continuation"]["run_length"] = json!(3.0),
+                6 => bad["continuation"]["monitor_from"] = json!(519),
+                7 => bad["continuation"]["monitor_from"] = json!(520.0),
+                8 => bad["continuation"]["stop_tilt_rad"] = json!(0.21),
+                9 => bad["continuation"]["stop_tilt_rad"] = json!("0.2"),
+                10 => bad["continuation"]["speed_loss_m_s"] = json!(0.19),
+                11 => bad["continuation"]["speed_loss_m_s"] = json!("0.2"),
+                12 => bad["continuation"]["neutral_steps"] = json!(31),
+                13 => bad["continuation"]["neutral_steps"] = json!(false),
+                14 => bad["continuation"]["ramp_steps"] = json!(65),
+                15 => bad["continuation"]["ramp_steps"] = json!(false),
+                16 => bad["continuation"]["response"] = json!("lateral_wave"),
+                17 => bad["continuation"]["program"] = json!("reach"),
+                18 => bad["continuation"]["program"] = json!("return"),
+                19 => bad["continuation"]["program"] = json!("plant"),
+                20 => bad["continuation"]["response"] = json!(null),
+                21 => bad["jolt_meter"] = json!(false),
+                22 => bad["engine_sha256"] = json!(null),
+                23 => bad["decisions"] = json!(209),
+                _ => {
+                    bad["continuation"].as_object_mut().unwrap().remove("response");
+                }
+            }
+            assert!(prepare(&bad, &compiled, route).is_none());
+        }
+    }
     let count = match route {
         Route::Signed => 65,
         Route::Stride => 73,
@@ -399,6 +468,7 @@ fn validate_signed(route: Route) {
         Route::Timed => 90,
         Route::Plant => 96,
         Route::Reach => 103,
+        Route::Neutral => 103,
     };
     check_delivery(raw, compiled, frames, count);
 }
@@ -427,6 +497,14 @@ fn lean_run() {
     walk(raw, compiled, setup.steps, setup.pairs, setup.start_z, true);
 }
 
+
+#[test]
+#[ignore = "requires a fresh neutral response claim on a verified publication"]
+fn neutral_run() {
+    let (raw, compiled, _) = verified_packet(NEUTRAL);
+    let setup = prepare(&raw, &compiled, Route::Neutral).expect("invalid neutral interval");
+    walk(raw, compiled, setup.steps, setup.pairs, setup.start_z, true);
+}
 
 #[test]
 #[ignore = "requires a fresh reach-return claim on a verified publication"]

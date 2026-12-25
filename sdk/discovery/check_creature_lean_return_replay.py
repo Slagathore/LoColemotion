@@ -165,7 +165,9 @@ def match(ids, rows, streams, limits, horizon):
                 stride_delivered=stride, first_veto_at_600hz=failures, identified=usable)
 
 
-def certify(directory, packets, logs, rows, owner, route, traces):
+def certify(directory, packets, logs, rows, owner, route, traces, *, neutral=False):
+    if neutral:
+        assert all(p["schema_version"] == "locolemotion_neutral_return_input_v1" for p in packets.values())
     assert not traces and set(packets) == set(rows) == set(logs) == set(owner["observations"])
     horizon, count = (1200, 6) if route else (1440, 24)
     assert len(rows) == count and all(len(v) == horizon+1 for v in logs.values())
@@ -180,7 +182,7 @@ def certify(directory, packets, logs, rows, owner, route, traces):
         baseline = [head+"r7_0"] if route else [head+"r7_0", head+"r7_1"]
         verdicts = []
         for rep, reference in enumerate(baseline):
-            names = [reference, head+"v187_"+str(rep), head+"return_"+str(rep)]
+            names = [reference, head+"v187_"+str(rep), head+("neutral_" if neutral else "return_")+str(rep)]
             limits = [compare(names[0], names[1], "program"), compare(names[1], names[2], "response")]
             if rep:
                 for name in names:
@@ -202,5 +204,6 @@ def certify(directory, packets, logs, rows, owner, route, traces):
                     route_ready=route and delivered and all(v["identified"] for v in matches), confirmed_gain=False,
                     training_data_authority=False, automatic_adoption=False, equivalence_authority=False,
                     physical_acceptance_authority=False, release_authority=False)
-    assert identity(owner["result"]) == identity(decision)
+    if not neutral:
+        assert identity(owner["result"]) == identity(decision)
     return decision

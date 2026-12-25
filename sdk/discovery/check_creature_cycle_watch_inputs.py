@@ -96,7 +96,10 @@ def design(plan):
         "sdk/discovery/creature_feedback_observation.py", "sdk/discovery/creature_stride_transfer_jobs.py",
         "sdk/discovery/run_creature_feedback.py", "sdk/discovery/test_creature_cycle_watch.py"]
     sources = {k: public[Path(k).as_posix()] for k in before["source"]}
-    for name in D.glob("*.py"):
-        sources[str(name)] = public[name.as_posix()]
+    # Reconstruct the registered observer roster, including code added for
+    # that publication. Future experiments have separate source bindings.
+    for path, digest in public.items():
+        if path.startswith("sdk/discovery/") and path.endswith(".py"):
+            sources[str(Path(path))] = digest
     assert hashlib.sha256(identity(dict(before, source=sources))).hexdigest() == plan["binding_digest"]
     return inherited

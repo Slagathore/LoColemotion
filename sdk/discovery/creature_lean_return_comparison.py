@@ -100,10 +100,15 @@ def follow(witness, pair, controls):
                 attributable=attributed, return_without_tilt=tilt_free, verdict=verdict)
 
 
-def decision(packets, observed, signals, route):
+def decision(packets, observed, signals, route, *, neutral=False):
+    roster, last = schedule, "return"
+    if neutral:
+        from creature_neutral_return import schedule as roster, SCHEMA
+        require(all(p["schema_version"] == SCHEMA for p in packets), "Mixed neutral assignment")
+        last = "neutral"
     names = [p["cell_id"] for p in packets]
     horizon = 1200 if route else 1440
-    require(names == [label(*key) for key in schedule(route)] and set(names) == set(observed) == set(signals)
+    require(names == [label(*key) for key in roster(route)] and set(names) == set(observed) == set(signals)
             and all(p["decisions"] == horizon and p["host"] == "rapier_parry"
                     and p["attempt_id"] == packets[0]["attempt_id"] for p in packets), "Incomplete return panel")
     links, matched, cases = [], [], []
@@ -117,7 +122,7 @@ def decision(packets, observed, signals, route):
         references = [label(body, side, "r7", i) for i in range(1 if route else 2)]
         trials = []
         for rep in range(len(references)):
-            keys = [label(body, side, c, rep) for c in ("r7", "v187", "return")]
+            keys = [label(body, side, c, rep) for c in ("r7", "v187", last)]
             ref, original, changed = keys
             live = compare(ref, original, "program")
             delta = compare(original, changed, "response")

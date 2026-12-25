@@ -283,14 +283,20 @@ def inputs(plan, rev, role, attempt):
     return packets, {a["id"]: a for a in library if a["id"] in plan["profiles"]}, image
 
 
-def inspect_feedback(name, effort=False, *, signed=False, warning=False, stride=False, lean=False, timed=False, plant=False, reach=False, cycle=False):
+def inspect_feedback(name, effort=False, *, signed=False, warning=False, stride=False, lean=False, timed=False, plant=False, reach=False, cycle=False,
+                     neutral=False):
+    assert type(neutral) is bool and (not neutral or lean and not (cycle or reach or plant or timed))
     assert type(cycle) is bool and (not cycle or reach)
     assert type(reach) is bool and (not reach or plant and lean and not timed)
     assert type(plant) is bool and (not plant or lean and not timed)
     assert type(lean) is type(timed) is bool and (not lean or stride) and (not timed or lean)
     if stride:
         assert effort and signed and not warning
-        if cycle:
+        if neutral:
+            import check_creature_neutral_return_inputs as continuation
+            import check_creature_neutral_return_replay as experiment
+            import creature_neutral_return_jobs as jobs
+        elif cycle:
             import check_creature_cycle_watch_inputs as continuation
             import check_creature_cycle_watch_replay as experiment
             import creature_reach_return_jobs as jobs
@@ -329,7 +335,8 @@ def inspect_feedback(name, effort=False, *, signed=False, warning=False, stride=
     if signed:
         f = D / ("creature_rapier_warning_v1.json" if warning else "creature_signed_feedback_v2.json")
     if stride:
-        f = D / ("creature_cycle_watch_v2.json" if cycle else "creature_reach_return_v1.json" if reach else
+        f = D / ("creature_neutral_return_v1.json" if neutral else
+                 "creature_cycle_watch_v2.json" if cycle else "creature_reach_return_v1.json" if reach else
                  "creature_plant_return_v1.json" if plant else "creature_timed_return_v1.json" if timed else
                  "creature_lean_return_v3.json" if lean else "creature_stride_transfer_v1.json")
     plan = j(f)
@@ -346,12 +353,13 @@ def inspect_feedback(name, effort=False, *, signed=False, warning=False, stride=
             s = j(D/("creature_comparison_component_v27.json" if warning else "creature_comparison_component_v23.json"))
             field = "rapier_warning" if warning else "signed_feedback"
             if stride:
-                s = j(D / ("creature_comparison_component_v48.json" if cycle else
+                s = j(D / ("creature_comparison_component_v52.json" if neutral else
+                           "creature_comparison_component_v48.json" if cycle else
                            "creature_comparison_component_v39.json" if reach else
                            "creature_comparison_component_v36.json" if plant else
                            "creature_comparison_component_v31.json" if timed else
                            "creature_comparison_component_v30.json" if lean else "creature_comparison_component_v28.json"))
-                field = "cycle_watch" if cycle else "reach_return" if reach else "plant_return" if plant else "lean_return" if lean else "stride_transfer"
+                field = "neutral_return" if neutral else "cycle_watch" if cycle else "reach_return" if reach else "plant_return" if plant else "lean_return" if lean else "stride_transfer"
             assert subprocess.check_output(["git","rev-parse","HEAD^"]).decode().strip() == plan["source_parent_commit"]
         assert verified(P("."), s[field]) == f and name == plan["route" if route else "id"]
     else:
@@ -395,7 +403,8 @@ def inspect_feedback(name, effort=False, *, signed=False, warning=False, stride=
         if warning:
             schema = "locolemotion_rapier_warning_attempt_v1"
         if stride:
-            schema = ("locolemotion_cycle_watch_attempt_v2" if cycle else
+            schema = ("locolemotion_neutral_return_attempt_v1" if neutral else
+                      "locolemotion_cycle_watch_attempt_v2" if cycle else
                       "locolemotion_reach_return_attempt_v1" if reach else
                       "locolemotion_plant_return_attempt_v1" if plant else
                       "locolemotion_timed_return_attempt_v1" if timed else "locolemotion_lean_return_attempt_v1"
@@ -440,7 +449,7 @@ def inspect_feedback(name, effort=False, *, signed=False, warning=False, stride=
         physical_acceptance_authority=False,
         release_authority=False,
     )
-    if plant or timed:
+    if plant or timed or neutral:
         assert type(r["inventory_ns"]) is int and r["inventory_ns"] > 0
         out["inventory_ns"] = r["inventory_ns"]
     stages = list(r["wall_by_stage_s"])
@@ -692,6 +701,10 @@ def inspect_feedback(name, effort=False, *, signed=False, warning=False, stride=
             technical = decision["all_delivered"] and decision["all_switched"] and not decision["observed_before_response"]
             if lean:
                 path_ok = decision["route_ready"] if route else technical and all(t["identified"] for t in decision["matched"])
+                if neutral:
+                    return dict(out, status="neutral_route" if route else "neutral_return", complete=True,
+                                success=path_ok and (decision["coverage"] if route else decision["neutral_lead"]),
+                                delivery_review=path_ok, decision=decision)
                 if cycle:
                     timing = decision["cycle"]
                     return dict(out, status="cycle_route" if route else "cycle_watch", complete=True,

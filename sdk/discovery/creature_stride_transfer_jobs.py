@@ -15,6 +15,7 @@ from creature_feedback_replay import identity
 WIDTH = 4
 LIMIT = 900
 ENTRY = "from creature_stride_transfer_jobs import read_partition; read_partition()"
+NEUTRAL_ENTRY = "from creature_neutral_return_jobs import read_partition; read_partition()"
 REACH_ENTRY = "from creature_reach_return_jobs import read_partition; read_partition()"
 PLANT_ENTRY = "from creature_plant_return_jobs import read_partition; read_partition()"
 TIMED_ENTRY = "from creature_timed_return_jobs import read_partition; read_partition()"
@@ -77,7 +78,8 @@ def last_sample(counts):
     return counts["user"] + counts["kernel"]
 
 
-def read_partition(*, lean=False, timed=False, plant=False, reach=False):
+def read_partition(*, lean=False, timed=False, plant=False, reach=False, neutral=False):
+    assert type(neutral) is bool and (not neutral or lean and not (reach or plant or timed))
     assert type(reach) is bool and (not reach or plant and lean and not timed)
     """Each job can replay controller inputs. It has no native world entry point."""
     from r10v_windows_job import current_in_job
@@ -85,7 +87,9 @@ def read_partition(*, lean=False, timed=False, plant=False, reach=False):
     from creature_batch import bridge
     from creature_feedback_replay import replay, recount, source_words, messages, survey, STATE, COMMAND
     import creature_jolt_reconstruction as meter
-    if plant:
+    if neutral:
+        import check_creature_neutral_return_replay as check
+    elif plant:
         import check_creature_plant_return_replay as check
     elif timed:
         import check_creature_timed_return_replay as check
@@ -121,7 +125,8 @@ def read_partition(*, lean=False, timed=False, plant=False, reach=False):
         assert packet["seed"] == 1062259 and packet["arm"] == "rise_mid" and not packet["validate_only"]
         assert packet["decisions"] == ((1200 if lean else 209) if route else 1440)
         assert packet["assignment"]["profile"] == payload["profile"]
-        assert packet["schema_version"] == ("locolemotion_reach_return_input_v1" if reach
+        assert packet["schema_version"] == ("locolemotion_neutral_return_input_v1" if neutral
+                                             else "locolemotion_reach_return_input_v1" if reach
                                              else "locolemotion_plant_return_input_v1" if plant
                                              else "locolemotion_timed_return_input_v1" if timed
                                              else "locolemotion_lean_return_input_v1" if lean
@@ -167,10 +172,12 @@ class _Accounting(ctypes.Structure):
     ]
 
 
-def command(binding, sha, instance, *, lean=False, timed=False, plant=False, reach=False):
+def command(binding, sha, instance, *, lean=False, timed=False, plant=False, reach=False, neutral=False):
+    assert type(neutral) is bool and (not neutral or lean and not (reach or plant or timed))
     assert type(reach) is bool and (not reach or plant and lean and not timed)
     assert type(plant) is bool and (not plant or lean and not timed)
-    entry = REACH_ENTRY if reach else PLANT_ENTRY if plant else TIMED_ENTRY if timed else LEAN_ENTRY if lean else ENTRY
+    entry = (NEUTRAL_ENTRY if neutral else REACH_ENTRY if reach else PLANT_ENTRY if plant
+             else TIMED_ENTRY if timed else LEAN_ENTRY if lean else ENTRY)
     return [sys.executable, "-B", "-c", entry, str(binding), sha, str(instance)]
 
 
@@ -186,7 +193,8 @@ def account(leaf, deadline):
         time.sleep(.01)
 
 
-def execute(area, binding, sha, deadline, *, lean=False, timed=False, plant=False, reach=False):
+def execute(area, binding, sha, deadline, *, lean=False, timed=False, plant=False, reach=False, neutral=False):
+    assert type(neutral) is bool and (not neutral or lean and not (reach or plant or timed))
     assert type(reach) is bool and (not reach or plant and lean and not timed)
     from contained_stage_owner_v2 import OwnedChild, jobs
     from run_contact_sequence_native_v2 import validate_cleanup
@@ -202,7 +210,7 @@ def execute(area, binding, sha, deadline, *, lean=False, timed=False, plant=Fals
     def one(slot):
         folder = area / f"part-{slot}"
         folder.mkdir()
-        request = command(binding, sha, slot, lean=lean, timed=timed, plant=plant, reach=reach)
+        request = command(binding, sha, slot, lean=lean, timed=timed, plant=plant, reach=reach, neutral=neutral)
         child = OwnedChild(request, Path.cwd(), env, folder)
         try:
             remaining = deadline - time.monotonic()
@@ -263,7 +271,8 @@ def ready(owner, ids):
     assert owner["dispositions"] == {k: "observed" for k in ids}
 
 
-def run(home, packets, profiles, library, record, plan, route, *, lean=False, timed=False, plant=False, reach=False):
+def run(home, packets, profiles, library, record, plan, route, *, lean=False, timed=False, plant=False, reach=False, neutral=False):
+    assert type(neutral) is bool and (not neutral or lean and not (reach or plant or timed))
     assert type(reach) is bool and (not reach or plant and lean and not timed)
     """Run exactly four replays of disjoint cases. Never construct a simulator."""
     home = home.resolve(strict=True)
@@ -273,7 +282,9 @@ def run(home, packets, profiles, library, record, plan, route, *, lean=False, ti
     assert reach == (plan.get("schema_version") in ("locolemotion_reach_return_design_v1",
                                                      "locolemotion_cycle_watch_design_v2"))
     assert (plant and not reach) == (plan.get("schema_version") == "locolemotion_plant_return_design_v1")
-    assert (lean and not timed and not plant) == (plan.get("schema_version") == "locolemotion_lean_return_design_v1")
+    assert neutral == (plan.get("schema_version") == "locolemotion_neutral_return_design_v1")
+    assert (lean and not timed and not plant and not neutral) == (
+        plan.get("schema_version") == "locolemotion_lean_return_design_v1")
     ready(record, ids)
     assert home.name == plan["route" if route else "id"] and home.parent == directory()
     assert record["route"] is route and record["physical_launch_requested"]
@@ -300,7 +311,7 @@ def run(home, packets, profiles, library, record, plan, route, *, lean=False, ti
         stream.write(encoded)
     started = time.perf_counter_ns()
     deadline = time.monotonic() + LIMIT
-    jobs = execute(area, binding, digest(encoded), deadline, lean=lean, timed=timed, plant=plant, reach=reach)
+    jobs = execute(area, binding, digest(encoded), deadline, lean=lean, timed=timed, plant=plant, reach=reach, neutral=neutral)
     merged = collect(ids, route, [x[1] for x in jobs], lean=lean, timed=timed, plant=plant)
     signature = ordered_digest(merged)
     elapsed = time.perf_counter_ns() - started
@@ -325,7 +336,8 @@ def verify_audit(audit, route, reader):
         assert last_sample(entry["jobs"]) == entry["cpu_100ns"]
 
 
-def recheck(proof, reader, *, lean=False, timed=False, plant=False, reach=False):
+def recheck(proof, reader, *, lean=False, timed=False, plant=False, reach=False, neutral=False):
+    assert type(neutral) is bool and (not neutral or lean and not (reach or plant or timed))
     assert type(reach) is bool and (not reach or plant and lean and not timed)
     """Rehash all child files and the ordered join when linking a prior reader."""
     from run_contact_sequence_native_v2 import validate_cleanup
@@ -352,7 +364,7 @@ def recheck(proof, reader, *, lean=False, timed=False, plant=False, reach=False)
     for slot, entry in enumerate(audit["jobs"]):
         child = area / f"part-{slot}"
         request = json.loads((child / "leaf.json").read_bytes())
-        assert request["command"] == command(binding, audit["inputs"], slot, lean=lean, timed=timed, plant=plant, reach=reach)
+        assert request["command"] == command(binding, audit["inputs"], slot, lean=lean, timed=timed, plant=plant, reach=reach, neutral=neutral)
         assert (child / "contained.permit").read_text().strip() == str(entry["pid"])
         assert not (child / "stderr.log").read_bytes()
         validate_cleanup(json.loads((child / "cleanup.json").read_bytes()))

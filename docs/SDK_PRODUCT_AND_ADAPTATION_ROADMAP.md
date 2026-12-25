@@ -15,41 +15,40 @@ earlier decisions stay in the [dated history](SDK_PRODUCT_AND_ADAPTATION_ROADMAP
 <a id="current-execution-order---2026-12-20"></a>
 <a id="current-execution-order---2026-12-19"></a>
 
-**Resume from [comparison 51](../sdk/discovery/creature_comparison_component_v51.json).**
+**Resume from [comparison 52](../sdk/discovery/creature_comparison_component_v52.json).**
 [Verify source, ownership, identities and receipts](#resume-and-close-a-decision).
-All 48 steep active starts [rose farther and fell](../sdk/discovery/creature_pitch_duration_result_v1.json).
-Twelve exceeded 0.75 in vertical alignment. None reached
-0.90 or entered stance. The [first decline](../sdk/discovery/creature_peak_support_result_v1.json)
-preceded the next change in loaded parts on every start.
-The 36 [steep hip crossings](../sdk/discovery/creature_duration_margin_result_v2.json)
-occurred despite opposing motor torque at its cap. Keep
-the [first interrupted analysis](../sdk/discovery/creature_duration_margin_result_v1.json)
-invalid. The twelve active starts without crossings also fell.
+The [one-time response](../sdk/discovery/creature_neutral_return_design_v1.json)
+changes the motor commands on all ten recorded stride inputs
+at the [measured alarm](../sdk/discovery/creature_cycle_watch_result_v2.json).
+The previous [backward motion](../sdk/discovery/creature_warning_window_result_v1.json)
+had already begun by then. Keep all 24 prior tilt losses
+and all four late knee vetoes. The saved inputs show what the controller
+would send. Only new physics can show what happens next.
 
-1. **Test the Rapier response.** The [speed warning](../sdk/discovery/creature_cycle_watch_result_v2.json)
-   was consistent on this panel. All continuing strides
-   were [moving backward](../sdk/discovery/creature_warning_window_result_v1.json)
-   when it fired. A [short reach](../sdk/discovery/creature_reach_return_result_v1.json)
-   extended support without preventing tilt. Interrupt the
-   full stance and swing references once at the alarm, then
-   gradually restore them. Compare actual motor commands on
-   the saved inputs first. Require an independently replayed
-   pilot before measuring forward motion and eligibility on
-   new starts. Keep the same two opening controls and every
-   late veto. The [same cue](../sdk/discovery/creature_cycle_transfer_result_v1.json)
-   fired on eligible walks on other engines.
-2. **Change the approach to support.** Compare the
-   [projected impulse](../sdk/discovery/creature_upright_moment_result_v1.json)
-   with the [friction reserve](../sdk/discovery/creature_friction_reserve_result_v1.json).
-   On the twelve steep starts without crossings, the
-   constrained bound opposed the rise in every pre-peak
-   window. Change the approach and leg placement before
-   loading the hips. Compare coordinated movements across
-   the four poses in a bounded Warp sweep.
-   Keep the original controls, joint limits, early score
-   and full 2.2 second horizon. Verify fresh leads across
-   repeated starts. Keep [entry from a push](../sdk/discovery/creature_rocking_hinges_result_v1.json)
-   separate from motion out of a prepared pose.
+1. **Check the six fresh starts.** Use the [signed plan](../sdk/discovery/creature_neutral_return_v1.json)
+   and its [owner](../sdk/discovery/run_creature_neutral_return.py).
+   Require the full pilot, both signs, complete measured
+   restart and agreement between the serial and partitioned
+   [reviews](../sdk/discovery/check_creature_neutral_return.py).
+   Keep the same publication through the last reconstruction.
+2. **Measure the response on 24 scored starts.** Keep
+   opening 7, uninterrupted stride 187 and the new response
+   together. Require equal motion and motor words before the
+   common alert and a measured change at it. Check early
+   distance, full distance, every motion and delivery veto
+   and forward movement after the restart. On a miss locate
+   the first changes in the feet, speed, tilt and joints.
+   The [same alarm on other engines](../sdk/discovery/creature_cycle_transfer_result_v1.json)
+   could disrupt eligible walks. Keep this response on Rapier.
+3. **Keep recovery separate.** Use the [longer prepared drops](../sdk/discovery/creature_pitch_duration_result_v1.json)
+   and [their analysis](../sdk/discovery/creature_comparison_component_v51.json)
+   to change the approach before hip torque saturates.
+   All twelve steep active starts without a crossing had
+   [negative upper bounds](../sdk/discovery/creature_friction_reserve_result_v1.json)
+   for the projected impulse under fixed traction in the
+   60 solves ending at the peak. Sweep coordinated leg
+   placements against fresh controls. Retain both original
+   clocks and the separate entry problem.
 
 Use one native child at a time. Four contained offline readers can
 reconstruct a complete panel only after native work exits. Keep the

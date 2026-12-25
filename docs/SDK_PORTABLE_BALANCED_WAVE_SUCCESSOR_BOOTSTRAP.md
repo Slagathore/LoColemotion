@@ -310,6 +310,23 @@ body 4 sign 1 returns later crossed the joint 7 angle boundary.
 Neither the delay nor the early distance gain establishes safe
 walking for twelve seconds.
 
+[Component 52](../sdk/discovery/creature_comparison_component_v52.json)
+opens a [Rapier response](../sdk/discovery/creature_neutral_return_design_v1.json)
+to the [measured speed loss](../sdk/discovery/creature_cycle_watch_result_v2.json).
+Two historical pilot strides and eight scored strides
+provided 13,920 recorded inputs. Replaying 97 alternative
+commands per stride changed a motor word at every alarm.
+The recorded states and controller memories stay fixed for
+that comparison. Both synthetic roles passed their gates.
+Keep the controller image, feedback, global clocks and
+limits. Interrupt the stride once, set the original wave
+amplitude to zero for 32 commands and restore it over 64.
+Require the [six fresh pilot starts](../sdk/discovery/creature_neutral_return_v1.json)
+and independent review before the 24 scored starts. Keep
+the [eligibility warnings on other images](../sdk/discovery/creature_cycle_transfer_result_v1.json)
+and the [prepared drop results](../sdk/discovery/creature_pitch_duration_result_v1.json)
+separate. No new physical or transfer claim follows.
+
 [Component 51](../sdk/discovery/creature_comparison_component_v51.json)
 follows the [prepared rise](../sdk/discovery/creature_pitch_duration_result_v1.json)
 for six more cycles. Both physical roles and their independent
