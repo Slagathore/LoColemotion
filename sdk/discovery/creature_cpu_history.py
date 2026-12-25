@@ -65,7 +65,10 @@ def examine(path, trial, spec, cell):
     sites = c["compiled"]["morphology"]["morphology_spec"]["contact_sites"]
     feet = {model["ordered_geoms"].index(s["body_id"] + "_geom") for s in sites}
     require(feet == {3, 5, 7, 9}, "Unknown CPU contact site")
-    if trial in (trials.FOLD, trials.SIDE):
+    if trial is trials.IMPACT:
+        from creature_cpu_impact_grade import Drop
+        score = Drop(spec, c)
+    elif trial in (trials.FOLD, trials.SIDE):
         from creature_cpu_fold_grade import SupportScore
         score = SupportScore(spec, c)
     elif trial is trials.TURN:

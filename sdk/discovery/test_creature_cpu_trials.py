@@ -55,7 +55,7 @@ class Owner(unittest.TestCase):
             self.assertTrue(all((setup.ROOT / p).is_file() for p in setup.bound_sources(trial)))
 
     def test_fresh_order(self):
-        for trial, reader in zip(setup.TRIALS, (proof.SEEK, proof.ARRIVAL, proof.TURN, proof.STOP, proof.FOLD, proof.SIDE), strict=True):
+        for trial, reader in zip(setup.TRIALS, (proof.SEEK, proof.ARRIVAL, proof.TURN, proof.STOP, proof.FOLD, proof.SIDE, proof.IMPACT), strict=True):
             for route in (True, False):
                 a = trial.schedule(route)
                 self.assertEqual(encode(a), encode(reader.source_roles(route)))

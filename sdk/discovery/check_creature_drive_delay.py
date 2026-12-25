@@ -116,14 +116,14 @@ def counts(d, r, plan):
 
 
 def verify(owner, readback=delay):
-    require(readback in (delay, support, release, stagger, easing, gather, compression, rocking, axial, braced, leverage, reversal, cpu.SEEK, cpu.ARRIVAL, cpu.TURN, cpu.STOP, cpu.FOLD, cpu.SIDE))
-    panel = readback in (cpu.SEEK, cpu.ARRIVAL, cpu.TURN, cpu.STOP, cpu.FOLD, cpu.SIDE)
+    require(readback in (delay, support, release, stagger, easing, gather, compression, rocking, axial, braced, leverage, reversal, cpu.SEEK, cpu.ARRIVAL, cpu.TURN, cpu.STOP, cpu.FOLD, cpu.SIDE, cpu.IMPACT))
+    panel = readback in (cpu.SEEK, cpu.ARRIVAL, cpu.TURN, cpu.STOP, cpu.FOLD, cpu.SIDE, cpu.IMPACT)
     active = readback in (support, release, stagger, easing)
     PLAN, DESIGN = readback.PLAN, readback.DESIGN
     selector = "drive_support" if active else "drive_delay"
     version = "v10" if active else "v9"
     if panel:
-        selector, version = readback.selector, "v18" if readback is cpu.SIDE else "v17" if readback is cpu.FOLD else "v16" if readback is cpu.STOP else "v14"
+        selector, version = readback.selector, "v37" if readback is cpu.IMPACT else "v18" if readback is cpu.SIDE else "v17" if readback is cpu.FOLD else "v16" if readback is cpu.STOP else "v14"
     if readback is release:
         selector, version = "drive_release", "v11"
     if readback is easing:

@@ -227,6 +227,7 @@ def verify_inputs(plan, live):
                         cpu.STOP: ("v16", "cpu_stopping"),
                         cpu.FOLD: ("v17", "cpu_fold"),
                         cpu.SIDE: ("v18", "cpu_side"),
+                        cpu.IMPACT: ("v37", "cpu_impact"),
                         release: ("v11", "drive_release"), support: ("v10", "drive_support"),
                         delay: ("v9", "drive_delay")}[study]
     bundle = D / f"creature_comparison_component_{component}.json"

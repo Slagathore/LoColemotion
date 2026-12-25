@@ -310,6 +310,26 @@ body 4 sign 1 returns later crossed the joint 7 angle boundary.
 Neither the delay nor the early distance gain establishes safe
 walking for twelve seconds.
 
+[Component 37](../sdk/discovery/creature_comparison_component_v37.json)
+closes the [contact comparison](../sdk/discovery/creature_plant_return_result_v1.json)
+at the eight-start Rapier pilot. Both changes to 128 reached six
+target slots. The first measured response came one command later.
+The rear right foot stayed in contact for six commands each, against
+six and five. Both changed walks crossed the rear left hip limit
+after tilt. The 32 scored starts were withheld. The first offline
+review stopped at job ownership. The retained follow-up matched
+the serial reconstruction across all four parts.
+
+On twelve recorded walks the rear right cap center rose just 0.63
+to 1.36 mm at loss. The reported height changed by over 45 mm
+because the reported point changed. The [next geometry test](../sdk/discovery/creature_hip_cap_result_v1.json)
+addresses a separate recovery question. One hip angle gives a
+shared first-contact opportunity on the eight ordinary walking
+models at three sampled pitch magnitudes. The [CPU comparison](../sdk/discovery/creature_cpu_impact_v1.json)
+requires fresh drops, first load on the intended cap and direct
+measurements of angular impulse, rate and orientation. Both arms
+use the same velocity brake. The placements start from rest.
+
 [Component 36](../sdk/discovery/creature_comparison_component_v36.json)
 closes the [new duration test](../sdk/discovery/creature_stride_duration_result_v2.json).
 Independent reconstruction covers 134,400 commands and 672,000
@@ -331,9 +351,8 @@ the rear right foot left one command after the rear left joined
 the diagonal in all 16 alerted runs. Four of fourteen losses took
 thirteen commands to reach that addition. On Rapier the new
 [contact comparison](../sdk/discovery/creature_plant_return_design_v1.json)
-requires an observed addition. Test program 128 against the original
-return on fresh starts. Contact, delivery and walking have separate
-outcomes. Retain the original discovery image for this comparison.
+required an observed addition. The pilot above used the original
+discovery image and kept contact, delivery and walking separate.
 
 [Component 35](../sdk/discovery/creature_comparison_component_v35.json)
 records an [interrupted development pilot](../sdk/discovery/creature_stride_duration_refusal_v1.json)

@@ -1,0 +1,119 @@
+{
+  "schema_version": "locolemotion_creature_cpu_impact_design_v1",
+  "source": "1aade3b0c2fb7ceb1a44d3e865d9926ada58a281",
+  "step": "refine",
+  "seed": 1062511,
+  "route_steps": 24,
+  "outer_steps": 48,
+  "route_worlds": 16,
+  "worlds": 128,
+  "frequency": 120,
+  "solver_hz": 600,
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "mujoco_cpu",
+    "authority_mode": "development_discovery",
+    "question_class": "finite decision"
+  },
+  "question": "Can the inward hip pose turn a static clearance witness into a loaded upper cap at first impact, and does that change the initial rotation toward upright?",
+  "why": "On the ordinary walking models a one-hip placement admits a shared normal lever on a side drop. Distal contact and a loaded upper cap are distinct supports. Change one hip against an all-straight reset. Use the smallest common sampled pitch, without a search after observation.",
+  "panel": "Use the exact nominal models from the 348 earlier walking assignments. There are eight different shapes, with the same eight ordinary walking hinge ranges and no widened recovery joints. Each matched pair on one body, initial roll, selected end and side is an independent comparison for this finite test. Neither a repeat nor an end is another morphology. Use all 64 pairs and no reserved body.",
+  "roles": "Run 16 ungraded pilot drops on body 19, which had the closest clearance at 20 degrees. Use all limbs once across the two roll magnitudes. Pair the reset with its straight control and duplicate both in fresh worlds. Require exact replay and equality of physical histories within each duplicate. Give every entry a separate world, recorder, controller and reset. Keep both sign choices and both roll magnitudes in the main comparison. Reverse presentation of the two poses at exact side. No early termination for a behavioral miss.",
+  "rolls_rad": [
+    1.45,
+    1.5707963267948966
+  ],
+  "pitch_degrees": 20,
+  "tuck_rad": 0.67,
+  "clearance_m": 0.005,
+  "window_steps": 60,
+  "body_order": [
+    19,
+    0,
+    1,
+    2,
+    4,
+    12,
+    21,
+    23
+  ],
+  "reset": "Rotate by signed roll about X followed by signed pitch about Y. Roll is negative on the left. Pitch is positive for a front selection. Use a negative front or positive rear hinge angle of magnitude 0.67 rad on the one affected upper limb. All other hinges stay neutral. Place the lowest shape 5 mm above the plane, including the change of root height needed to keep the same gap. Initialize every speed at zero. Keep the same zero target velocity brake and all eight nominal velocity actuators throughout. A zero target can still produce force.",
+  "clock": "Use completed solves at 600 Hz with the prepared contact and moment arm from before integration. Positive load means a strictly positive net upward contact force on that geometry. For each arm, start the window on its own first positive solve. Integrate that solve through the next 59 inclusive. Also report the common fixed final time separately. Retain every reaction, constraint, warning, velocity, work, contact, controller reply and first difference.",
+  "measure": "Use the initial torso X axis in world coordinates, held fixed. Sign by positive left and negative right. Take the cross product of the displacement from the instantaneous whole-body mass center to each ground point with the signed force on the body. For the normal part keep only vertical force. The total adds all tangential forces and free moments. Resolve both moments along that fixed axis. Sum signed angular impulse at 1/600 second. Separately integrate signed body X angular speed after each solve, and measure the change of torso up dot world up from reset. Keep rate integration separate from orientation.",
+  "contact_rule": "At first positive load require only the selected upper geometry to carry positive load in the tucked arm. Require every positive point on it within 0.00005 m horizontally of the transformed hip axis endpoint center, and the signed normal arm above 1e-8 m. Require a loaded straight reference without that same event. All 64 pairs must meet this rule for a common loaded geometry. Report all misses. This is separate from movement.",
+  "turn_rule": "Require the contact rule, a full sixty-solve window for both arms, no joint crossings on either entire recording and a total signed angular impulse above 1e-8 N m s and above the straight value by more than 1e-8 N m s. Require signed integrated body X rate and up-dot change each above 1e-8 and above straight by more than 1e-8 at the end of the window. A lead requires all 64 matched pairs. Keep contact, normal and full impulse, rotation, tilt and any later reversal separate. The end at 0.4 s is descriptive. No standing or duration test.",
+  "evaluator": "Bind each role, exact compiled model and initial geometry independently. Reconstruct the controller and all solver measurements in the contained readers. Audit pilot duplicates and compare serial and partitioned results. Reopen the full declared files with an independent reader using separately derived roles, rigid tree preparation, constraints, cap location, impulse sums and paired verdicts. Store reduced moments, impulses, rate integrals, up differences and first point errors to ten decimal places for comparison. Apply the numeric guards to those reduced quantities.",
+  "budget": "One sequential physical child under the operation lock. Full gates on each role, 16 times 24 and 128 times 48 commands at five solves each. Two workers may reconstruct disjoint full histories after physics. Keep the serial pilot and independent full reconstruction for both roles. Limit each owner child and independent reader to 3600 s and reserve at least 30 GiB plus 256 MiB per planned world.",
+  "stop": "Stop for a failed gate, invalid claim, ownership problem, unexpected source, tool or core image, missing packet, warning, violated resource budget or failed reconstruction. Block main without complete independent pilot verification, proper first load and full windows for pilot coverage and exact duplicates. Retain every failed, incomplete and withheld role. A failed gate does not grade a pose.",
+  "limits": "Prepared drops on exposed walking models with one control and one candidate. The change includes the translation needed to match clearance. Contact velocity, friction and later supports can reverse a normal moment. No effect attributed to any single force. Zero initial velocity excludes approach momentum. No ability to acquire, stand, walk, adapt or transfer follows. Preserve independent source, delivery and release claims.",
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "training_data_authority": false,
+  "physical_acceptance_authority": false,
+  "release_authority": false,
+  "automatic_adoption": false,
+  "equivalence_authority": false,
+  "qualification_authority": false,
+  "challenge_execution_authority": false,
+  "model_trained": false,
+  "antecedents": [
+    {
+      "path": "sdk/discovery/creature_hip_cap_result_v1.json",
+      "sha256": "c206ccf268a73380acff495cafd82e92e905e4423b6a2a7348e4f9470911969d",
+      "byte_length": 42186
+    },
+    {
+      "path": "sdk/discovery/creature_plant_return_result_v1.json",
+      "sha256": "c37cae8184842215d238081b7dbbed332ad6c83ab177b8cbfa13ed46e9f19223",
+      "byte_length": 60295
+    },
+    {
+      "path": "sdk/discovery/creature_comparison_component_v36.json",
+      "sha256": "0d78cf6fa1d35a86c5d628135d7ae27a3661670ccceba4ca8a1925b808f5d33f",
+      "byte_length": 533441
+    },
+    {
+      "path": "sdk/discovery/creature_side_levers_result_v2.json",
+      "sha256": "0cbd5bec18a9db80340d6ffb3190159e2279239350cd2e3f377dc7cf8e998df5",
+      "byte_length": 33569
+    },
+    {
+      "path": "sdk/discovery/creature_cpu_side_result_v1.json",
+      "sha256": "01e0039e9c0b759a60dc3d915b46445bf07d329cfc67d6c4ab3b979aa2c0e3d3",
+      "byte_length": 12266
+    }
+  ],
+  "brake": {
+    "id": "zero_velocity_brake",
+    "mode": "zero_velocity_brake",
+    "pose_a": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "pose_b": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "half_period_steps": 120,
+    "position_gain_s_inv": 8.0,
+    "maximum_speed_rad_s": 3.5,
+    "maximum_slew_rad_s_per_step": 0.2
+  },
+  "assignments": {
+    "route": "909c44e127eff92fea92bad15489ed74c9c779907d9f71c5813af4b71efe4e0d",
+    "main": "d990aeec4e55d27bd6b37267b6f6c80ff965698b4034f039067a0a490bd2e9e1"
+  },
+  "date": "2026-12-25"
+}

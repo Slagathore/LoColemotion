@@ -4327,6 +4327,34 @@ carries all four openings forward. Retain the earlier motor projection
 sources, licensing limits and distinction between Jolt images.
 These comparisons add no outside data, training authority or release claim.
 
+### 2026-12-25. Contact location, joint limits and a prepared drop
+
+[Comparison 37](../../sdk/discovery/creature_comparison_component_v37.json)
+closes the [Rapier response pilot](../../sdk/discovery/creature_plant_return_result_v1.json)
+on 1aade3b0. Program 128 changed six targets at the new support.
+Tilt came one command later on both changed returns. Each then
+crossed the rear left hip limit twice. All eight histories survive
+and the main comparison stays closed. A reader ownership conflict
+and its successful separate reconstruction are both retained.
+
+Two reconstructions follow the same cap center on 210 boundaries
+of twelve walks. Clearance at loss was 2.98 to 3.92 mm. On the two
+pilot pairs the change in downward speed relative to the torso
+had the same sign. In the world frame it was +0.04249 and
+-0.00210 m/s. A posture intervention needs to account for torso
+motion and available joint travel.
+
+The [ordinary hinge screen](../../sdk/discovery/creature_hip_cap_result_v1.json)
+tested 84,912 placements against as many straight controls. At 20,
+21 and 22 degrees, all eight exposed shapes admit the near hip
+cap as the lowest point across both ends, sides and roll angles.
+At 20 degrees the narrowest clearance was 1.886 mm and the
+smallest signed normal lever was 20.785 mm. The
+[paired drop test](../../sdk/discovery/creature_cpu_impact_design_v1.json)
+asks whether this geometric opportunity becomes a positive load
+and carries through friction and any change in support to a turn.
+It leaves entry, durability and standing open.
+
 ### 2026-12-24. Distance over fourteen seconds and the first contact change
 
 [Comparison 36](../../sdk/discovery/creature_comparison_component_v36.json)

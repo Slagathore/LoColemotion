@@ -5,7 +5,9 @@ self-correcting locomotion in the SDK and live Studio. Detailed experiments
 stay in their result records and the [portable lineage](SDK_PORTABLE_BALANCED_WAVE_SUCCESSOR_BOOTSTRAP.md);
 earlier decisions stay in the [dated history](SDK_PRODUCT_AND_ADAPTATION_ROADMAP_HISTORY_2026-11-01.md).
 
-## Current execution order - 2026-12-24
+## Current execution order - 2026-12-25
+
+<a id="current-execution-order---2026-12-24"></a>
 
 <a id="current-execution-order---2026-12-23"></a>
 <a id="current-execution-order---2026-12-22"></a>
@@ -13,34 +15,35 @@ earlier decisions stay in the [dated history](SDK_PRODUCT_AND_ADAPTATION_ROADMAP
 <a id="current-execution-order---2026-12-20"></a>
 <a id="current-execution-order---2026-12-19"></a>
 
-**Resume from [comparison 36](../sdk/discovery/creature_comparison_component_v36.json).**
+**Resume from [comparison 37](../sdk/discovery/creature_comparison_component_v37.json).**
 [Verify source, ownership, identities and receipts](#resume-and-close-a-decision).
-All 80 starts in the [fourteen-second comparison](../sdk/discovery/creature_stride_duration_result_v2.json)
-finished on 36d70095. Under the tested weakness, bodies 0, 12 and 23
-kept their distance gains. Body 1 lost all six candidate walks.
-The [contact review](../sdk/discovery/creature_alert_support_result_v1.json)
-rules out assuming the same timing across engines.
+The [Rapier pilot](../sdk/discovery/creature_plant_return_result_v1.json)
+finished eight starts on 1aade3b0. Both changed walks crossed a hip
+limit after the first tilt veto. The pilot failed its rule. All 32
+scored starts remain withheld. The [distance gains on three weakened
+bodies](../sdk/discovery/creature_stride_duration_result_v2.json)
+remain specific to Warp.
 
-1. **Run the [Rapier contact comparison](../sdk/discovery/creature_plant_return_design_v1.json).**
-   Use the original discovery image. On both returns, go back to
-   opening 7 at the lean warning. Only the new arm changes to 128
-   when the rear left foot first joins the same diagonal. Use one
-   eight-start ungraded pilot and verify both readers before the
-   32 fresh scored starts. Keep every native readback, contact
-   duration, distance and veto. Holding a foot down alone cannot
-   establish a walking gain.
-2. **Separate the cause of the first loss.** Compare the two
-   returns on the shared state and the first changed boundary.
-   Measure continued support and tilt separately from the requested
-   velocity. If support fails, examine posture and contact geometry
-   before selecting another command. Keep the Warp warning and both
-   Jolt builds separate.
-3. **Change support for recovery.** The [hinge bounds](../sdk/discovery/creature_rocking_hinges_result_v1.json)
-   exclude the proposed load shift on the recorded counterstrokes.
-   Four push cases remain open. Account for the [different joint
-   ranges](../sdk/discovery/creature_side_levers_result_v2.json)
-   before carrying a prepared recovery into walking. Keep batch
-   throughput, cancellation and direct buffers separate from motion.
+1. **Test the [prepared hip contact](../sdk/discovery/creature_cpu_impact_design_v1.json).**
+   The [static comparison](../sdk/discovery/creature_hip_cap_result_v1.json)
+   found a shared placement on all eight ordinary walking shapes.
+   Use CPU MuJoCo with the original walking hinges. Require a full
+   16-start ungraded pilot, exact duplicates, serial and split replay
+   and independent verification before the 128 fresh starts. Change
+   one hip and match clearance. Check the first load, the normal and
+   total moments, and actual motion separately on every pair.
+2. **Account for what happens after contact.** Inspect the first
+   change of support and the first disagreement between moment,
+   angular rate and orientation. Compare the first 100 ms after
+   loading with the fixed end time. Keep the ability to reach the
+   starting pose and to sustain the turn as separate questions.
+3. **Reconstruct the walking gap.** The reported height changes
+   reference point when contact ends. Follow the same rear right
+   cap through the measured motion of the torso. Test joint limits
+   and reach together before trying a change of posture. A target
+   velocity alone cannot establish ground support. Keep the two
+   Jolt builds and the Warp warning separate. Preserve the open
+   [push cases](../sdk/discovery/creature_rocking_hinges_result_v1.json).
 
 Use one native child at a time. Four contained offline readers can
 reconstruct a complete panel only after native work exits. Keep the

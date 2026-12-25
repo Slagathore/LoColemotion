@@ -84,6 +84,10 @@ def completed(sample, meta, diagnostics, memory, step):
         if test:
             memory["events"].setdefault(key, step)
     role = memory["role"]
+    if role["trial"] == "impact":
+        from creature_cpu_impact_readback import trace
+        trace(sample, meta, memory)
+        return
     if role["trial"] in ("prepared_release", "fold", "side"):
         import creature_prepared_cpu_readback as prepared
         prepared.interval(memory, step, hit, bearing)
@@ -194,6 +198,9 @@ def inspect(path, spec, expected):
                 old = proof.walk_motor(cmd, spec, t, old, m)
                 if m["hip"]:
                     m.setdefault("first_resolved", m["resolved"])
+            elif spec["trial"] == "impact":
+                from creature_cpu_impact_readback import motor as brake
+                old = brake(cmd, spec, t, old, m, c, q)
             elif spec["trial"] == "stopping" and spec["index"] == 5:
                 from creature_cpu_stopping_readback import stopping_motor
                 old = stopping_motor(cmd, spec, t, old, m, c, q)
@@ -216,7 +223,11 @@ def inspect(path, spec, expected):
                terminal=m["dwell"], longest=m["best"], violations=m["cross"], signed_work_j=m["work"],
                joint_positive_j=m["charge"], active_motors=sorted(m["motors"]), impulses_ns=m["impulse"],
                maximum_residual=m["residual"], maximum_iterations=m["iterations"], iteration_limit_samples=m["cap"])
-    row.update(prepared.finish(m) if prepared_arm else walking(m) if walking_arm else approaching(m))
+    if spec["trial"] == "impact":
+        from creature_cpu_impact_readback import finish
+        row.update(finish(m))
+    else:
+        row.update(prepared.finish(m) if prepared_arm else walking(m) if walking_arm else approaching(m))
     if spec["trial"] in ("fold", "side"):
         from creature_cpu_fold_readback import fold_features
         row.update(fold_features(m))
@@ -290,7 +301,14 @@ def edge_report(paths, n):
 
 
 def grouped(role, route, rows):
-    if role in (proof.SEEK, proof.TURN, proof.STOP, proof.FOLD, proof.SIDE):
+    if role is proof.IMPACT:
+        stride = 4 if route else 2
+        for i in range(0, len(rows), stride):
+            group = sorted(rows[i:i+stride], key=lambda x: (x["repeat"], x["index"]))
+            indices = [[x[k] for k in ("body", "tilt", "limb")] for x in group]
+            require(len(group) == stride and indices == [indices[0]]*stride)
+            yield indices[0], [v["declaration"]["cell_id"] for v in group]
+    elif role in (proof.SEEK, proof.TURN, proof.STOP, proof.FOLD, proof.SIDE):
         stride = {proof.SIDE: (4, 2), proof.FOLD: (7, 5),
                    proof.TURN: (5, 4), proof.SEEK: (6, 5), proof.STOP: (8, 6)}[role][not route]
         for start in range(0, len(rows), stride):
@@ -339,7 +357,7 @@ def rebuild(folder, panel, route, report):
         timing.append(dict(case=case, ids=members, edges=edges))
     require(encode(timing) == encode(report["timing"]))
     checks = ([(4, 5)] if route else []) if panel is proof.SEEK else [(0, 1), (3, 4)]
-    if panel is proof.SIDE:
+    if panel in (proof.SIDE, proof.IMPACT):
         checks = [(0, 2), (1, 3)] if route else []
     elif panel is proof.FOLD:
         checks = [(1, 5), (4, 6)] if route else []
@@ -349,7 +367,10 @@ def rebuild(folder, panel, route, report):
         checks = [(4, 6), (5, 7)] if route else []
     pairs = replicate(timing, checks, samples)
     require(encode(pairs) == encode(report["pairs"]))
-    if panel is proof.SIDE:
+    if panel is proof.IMPACT:
+        from creature_cpu_impact_readback import verdict as impact_verdict
+        coverage, comparison = impact_verdict(route, samples, timing, pairs)
+    elif panel is proof.SIDE:
         from creature_cpu_side_readback import verdict as side_verdict
         coverage, comparison = side_verdict(route, samples, timing, pairs)
     elif panel is proof.FOLD:

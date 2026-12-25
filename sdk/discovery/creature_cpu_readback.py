@@ -24,7 +24,7 @@ class Panel:
 
     @property
     def version(self):
-        return "v1" if self.selector in ("cpu_prepared_release", "cpu_stopping", "cpu_fold", "cpu_side") else "v2"
+        return "v1" if self.selector in ("cpu_prepared_release", "cpu_stopping", "cpu_fold", "cpu_side", "cpu_impact") else "v2"
 
     @property
     def PLAN(self):
@@ -36,7 +36,10 @@ class Panel:
 
     def source_roles(self, route):
         require(type(route) is bool and digest(self.DESIGN) == self.expected)
-        if self is SIDE:
+        if self is IMPACT:
+            from creature_cpu_impact_readback import roles
+            rows = roles(route)
+        elif self is SIDE:
             from creature_cpu_side_readback import roles
             rows = roles(route)
         elif self is FOLD:
@@ -60,6 +63,9 @@ class Panel:
         return rebuild(folder, self, route, report)
 
 
+IMPACT = Panel("cpu_impact", "38e396aaf25a745ff5e9170d2d1e22c02c19a0767bd7ff1d622b6a3aa94ce109", (16, 128), (24, 48),
+               ("909c44e127eff92fea92bad15489ed74c9c779907d9f71c5813af4b71efe4e0d",
+                "d990aeec4e55d27bd6b37267b6f6c80ff965698b4034f039067a0a490bd2e9e1"))
 SIDE = Panel("cpu_side", "b4d15d6662935d815fe85b24500ec17aeedbe9ecede6d6c065715ee199a0861d", (16, 48), (74, 1440),
              ("a532a345301da421f2a88ef9b2f8ea5f08377fb225dd1aeb6df610c848df440f",
               "02f195bc791a91cc788bacd8cc1d4af37d5bed6cbfd14e1759ab66ff9f4c46a7"))
@@ -132,7 +138,10 @@ def start(path, role):
             and c["model_xml"].encode() == (path / "model.xml").read_bytes()
             and data["timestep"] == 1/600 and data["cone"] == 1 and data["integrator"] == 3)
     q, v = data["initial"], data["velocity"]
-    if role["trial"] == "arrival":
+    if role["trial"] == "impact":
+        from creature_cpu_impact_readback import placement
+        placement(c, role, q, v)
+    elif role["trial"] == "arrival":
         require(encode(q) == encode(c["spec"]["initial_qpos"]) and v == [0., role["velocity"]] + [0.]*12)
     else:
         from actuation_recovery_mechanics import RigidTree
