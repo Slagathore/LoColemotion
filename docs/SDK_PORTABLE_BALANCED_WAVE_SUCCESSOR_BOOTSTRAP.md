@@ -310,6 +310,17 @@ body 4 sign 1 returns later crossed the joint 7 angle boundary.
 Neither the delay nor the early distance gain establishes safe
 walking for twelve seconds.
 
+[Component 45](../sdk/discovery/creature_comparison_component_v45.json)
+keeps the original motions and tests the [new starting pitch](../sdk/discovery/creature_end_pitch_design_v1.json).
+Both synthetic roles passed 666 checks and a separate schedule
+review. Require the first brake load on the torso on two
+steeper front drops and on the upper leg on the other six
+drops. After all 32 pilot starts and their separate review,
+compare all 128 fresh starts. Require joint safety, a sustained
+gain above every same-pitch brake and an absolute advantage over
+both the initial and late reference values. No physical claim
+follows from a projected lever.
+
 [Component 44](../sdk/discovery/creature_comparison_component_v44.json)
 closes the [repeated comparison](../sdk/discovery/creature_tuck_repeat_result_v1.json)
 on two Warp bodies. The complete replay covers 3,840 commands

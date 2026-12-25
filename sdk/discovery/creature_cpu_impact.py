@@ -87,14 +87,19 @@ def hip_offset(upper):
 
 
 def reset(creature, role):
+    return placed(creature, role, 20)
+
+
+def placed(creature, role, magnitude):
     verify(role)
+    require(type(magnitude) is int and magnitude in (20, 80), "Unknown end pitch")
     xml = creature["model_xml"]
     require("recovery_compilation" not in creature and creature["binding"] == role["binding"]
             and hashlib.sha256(xml.encode()).hexdigest() == role["binding"]["model_xml_sha256"],
             "Missing nominal impact binding")
     torso = ET.fromstring(xml).find("worldbody/body")
     roll = -role["sign"] * (1.45, math.pi/2)[role["tilt"]]
-    pitch = role["end"] * math.radians(20.)
+    pitch = role["end"] * math.radians(magnitude)
     a, b = math.cos(roll/2), math.sin(roll/2)
     c, d = math.cos(pitch/2), math.sin(pitch/2)
     # World rotation Y(pitch) X(roll). Its bottom row projects local points onto world Z.

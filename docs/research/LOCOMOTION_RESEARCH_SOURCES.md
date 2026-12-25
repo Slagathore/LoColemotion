@@ -4327,6 +4327,26 @@ carries all four openings forward. Retain the earlier motor projection
 sources, licensing limits and distinction between Jolt images.
 These comparisons add no outside data, training authority or release claim.
 
+### 2026-12-25. Ground support after a pitch change
+
+[Comparison 45](../../sdk/discovery/creature_comparison_component_v45.json)
+changes the start after the [repeats](../../sdk/discovery/creature_tuck_repeat_result_v1.json)
+lost alignment on every active path. Another choice of stroke
+and a change to the initial geometry are separate options. The
+[projected path](../../sdk/discovery/creature_end_support_result_v1.json)
+suggested that at 80 degrees a larger portion of each motion
+could have a favorable lever. The [new comparison](../../sdk/discovery/creature_end_pitch_design_v1.json)
+uses no assistance after release. The new start changes height,
+orientation and which surface touches first. At a roll of
+1.45 radians, the initial vertical component falls from about
+0.1132 to 0.0209. A larger gain can leave the torso less upright.
+Require all 16 starts per active code at 80 degrees to beat both
+the best absolute late floor and the initial vertical component
+of the corresponding 20 degree starts, as well as the local
+gain and brake tests. Keep raw brakes even when they cross a
+joint limit. These four paired poses carry no standing, push
+entry, transfer or learning claim.
+
 ### 2026-12-25. Repeated loss, changed support and a cycle warning
 
 [Component 44](../../sdk/discovery/creature_comparison_component_v44.json)

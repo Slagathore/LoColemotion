@@ -51,9 +51,14 @@ def rehearsal(c, creatures, bindings):
                 and [m["maximum_target_speed_rad_s"] for m in spec["actuators"]] == [3.5]*8
                 and tuple(creature["spec"]["geom_names"]) == NAMES, "Prepared evaluator model")
         if pose not in seen:
-            placement(creature, role, *reset(creature, role))
+            if c["study"] == "end_pitch_v1":
+                from check_creature_end_pitch import check_reset
+                check_reset(creature, role, *family.reset(creature, role))
+            else:
+                placement(creature, role, *reset(creature, role))
             seen.add(pose)
-    require(len(seen) == (4 if c["tuck_role"] in ("route", "main") else 1), "Missing prepared pose")
+    expected = 4 if c["tuck_role"] in ("route", "main") else 1
+    require(len(seen) == (8 if c["study"] == "end_pitch_v1" else expected), "Missing prepared pose")
 
 
 def loaded(row, reaction):
@@ -72,11 +77,15 @@ def loaded(row, reaction):
 
 
 def target(role, step, q, reaction, bearing, points):
-    pos = quat_vector(q[3:7], ANCHORS[role["body"]]) + q[:3]
-    offset = max(math.dist(point[:2], pos[:2]) for point, _ in points)
+    if role.get("pitch_degrees") == 80 and role["body"] == 19:
+        from creature_end_pitch import corner_error
+        offset = corner_error(q, points)
+    else:
+        pos = quat_vector(q[3:7], ANCHORS[role["body"]]) + q[:3]
+        offset = max(math.dist(point[:2], pos[:2]) for point, _ in points)
     vertical = math.fsum(f for _, f in points)
     y = reaction["center_of_mass"][1]
-    signed = role["sign"] * math.cos(math.radians(20.)) * math.fsum(
+    signed = role["sign"] * math.cos(math.radians(role.get("pitch_degrees", 20))) * math.fsum(
         (point[1]-y)*f for point, f in points)/vertical
     return dict(step=step, bodies=bearing, vertical_n=vertical, error_m=round(offset, 10),
                 signed_arm_m=round(signed, 10))
@@ -159,19 +168,25 @@ class History:
     def finish(self):
         require(self.steps == len(self.gains) == 240 and self.controls == 48 and self.loads,
                 "Incomplete prepared history")
-        hit = at_hip(self.first, self.role["limb"])
+        if "pitch_degrees" in self.role:
+            from creature_end_pitch import contact_grade
+            hit, extra = contact_grade(self.role, self.first)
+        else:
+            hit, extra = at_hip(self.first, self.role["limb"]), {}
         active = self.decl["code"] is not None
         codes = [k for k, v in (("initial_load", not hit), ("joint", self.total_breaches),
                  ("safe_no_actuation", self.passive), ("unchanged", active and self.first_change is None)) if v]
         # Index 119 is the sample just after solve 120, exactly halfway through.
         floor = min(self.gains[119:])
-        return dict(cell_id=self.decl["cell_id"], pose=self.decl["pose"], slot=self.decl["slot"], code=self.decl["code"],
+        result = dict(cell_id=self.decl["cell_id"], pose=self.decl["pose"], slot=self.decl["slot"], code=self.decl["code"],
                     seed=self.seed, initial_up=self.initial, first=self.first, hip_contact=hit, first_distal=self.distal,
                     load_changes=self.loads, safe_commands=self.passive, first_command_change=self.first_change,
                     joint_guard_applications=self.guard_count, joint_limit_steps=self.total_breaches,
                     first_joint_veto=self.first_breach, gain_79=self.gains[78], gain_120=self.gains[119],
                     final_gain=self.gains[-1], minimum=floor, minimum_step=self.gains.index(floor, 119)+1,
                     admissible=not codes, vetoes=codes)
+        result.update(extra)
+        return result
 
 
 def verified_stream(path, expected, n):
@@ -257,6 +272,8 @@ def inspect_role(folder, c, audit):
         require(all(trial.same(cell, family.declaration_for(role, *order[index]))
                     for cell, index in zip(cells, indices, strict=True)), "Missing prepared stroke")
         rows.extend(open_batch(Path(folder)/"native"/report["batch_id"], cells, family))
+    if c["study"] == "end_pitch_v1":
+        return dict(coverage=family.coverage_metrics(rows, route), observations=rows)
     return dict(coverage=coverage(rows, route, repeat=role == "main"), observations=rows)
 
 

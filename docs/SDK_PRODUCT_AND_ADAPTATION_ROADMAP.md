@@ -15,39 +15,36 @@ earlier decisions stay in the [dated history](SDK_PRODUCT_AND_ADAPTATION_ROADMAP
 <a id="current-execution-order---2026-12-20"></a>
 <a id="current-execution-order---2026-12-19"></a>
 
-**Resume from [comparison 44](../sdk/discovery/creature_comparison_component_v44.json).**
+**Resume from [comparison 45](../sdk/discovery/creature_comparison_component_v45.json).**
 [Verify source, ownership, identities and receipts](#resume-and-close-a-decision).
-The [fresh repeats](../sdk/discovery/creature_tuck_repeat_result_v1.json)
-reproduced both the smaller loss of vertical alignment and the
-joint pattern on all four poses. All 48 active starts lost less
-than the strongest fresh brake on their pose. None sustained an
-upward gain. Stop tuning these strokes on this placement.
+The [pitch comparison](../sdk/discovery/creature_end_pitch_design_v1.json)
+passed both synthetic gates and a separate schedule review. It
+keeps the [three repeated strokes](../sdk/discovery/creature_tuck_repeat_result_v1.json)
+and changes the starting pose. The new placement has no
+physical result here.
 
-1. **Change the first support.** The [end pitch comparison](../sdk/discovery/creature_end_support_result_v1.json)
-   nominated 80 degrees. On the saved paths this moved the
-   lowest shape to the torso on body 19. Body 1 kept its rear
-   upper leg. The common interval of favorable normal leverage
-   extended from 43 to 233 of 241 samples. Eight active histories
-   still lost it. Compare 80 degrees with the original 20 on
-   fresh unassisted starts with the same programs and brake.
-   Check initial clearance, actual ground reactions, joint
-   limits, late gain and absolute vertical alignment. Preserve
-   [the separate push entries](../sdk/discovery/creature_rocking_hinges_result_v1.json).
-2. **Check the speed warning on fresh Rapier starts.** Comparing
-   [260 commands apart](../sdk/discovery/creature_cycle_loss_result_v1.json)
-   alerted on all eight impaired stride 187 starts and all eight
-   stable opening controls. Using [each gait's own period](../sdk/discovery/creature_own_period_result_v1.json)
-   kept the eight early alerts and removed all eight false
-   alerts. The warning led acquisition by 49 to 55 commands.
-   Reconstruct it from current and past inputs alone before
-   testing a change to stance and swing. Keep opening 7 and
-   unchanged 187. Retain the full joint and distance rules,
-   verify command delivery and report support separately.
-3. **Keep transfer claims separate.** Preserve the [longer
-   distance gains](../sdk/discovery/creature_stride_duration_result_v2.json)
-   on weakened bodies 0, 12 and 23 in Warp. Keep CPU MuJoCo,
-   Rapier and both Jolt builds distinct. A warning on the same
-   retained records cannot establish new walking coverage.
+1. **Check the new supports.** Run the [pilot](../sdk/discovery/creature_end_pitch_route_v1.json)
+   with the [native owner](../sdk/discovery/run_creature_native.py)
+   on the clean publication. Require all 32 starts, 1,536
+   reference observations, 7,680 solver samples, six brakes
+   loading the hip, two loading the torso and 24 changed active
+   paths. Reopen it with the [independent review](../sdk/discovery/check_creature_tuck_motion.py).
+   Pass the same receipt to the [main role](../sdk/discovery/creature_end_pitch_main_v1.json).
+2. **Compare all 128 fresh starts.** Match the four original
+   poses at 20 and 80 degrees, rotating the brake and each
+   stroke through every batch position. Check first ground
+   load and all joint limits. Require both [readers](../sdk/discovery/check_creature_end_pitch.py)
+   to agree on the late gain, advantage over every same-pitch
+   brake and absolute alignment against the shallower start and
+   late floor for that program. Diagnose the first divergence
+   if the measured motion misses the [geometric prediction](../sdk/discovery/creature_end_support_result_v1.json).
+   Preserve [the open push entries](../sdk/discovery/creature_rocking_hinges_result_v1.json).
+3. **Test the walking warning.** Check [the cycle comparison](../sdk/discovery/creature_own_period_result_v1.json)
+   with fresh Rapier starts using only available measurements.
+   Preserve opening 7 and stride 187 before changing stance
+   and swing. Keep the joint and distance rules and distinguish
+   [the longer gains](../sdk/discovery/creature_stride_duration_result_v2.json)
+   in Warp from CPU MuJoCo, Rapier and both Jolt builds.
 
 Use one native child at a time. Four contained offline readers can
 reconstruct a complete panel only after native work exits. Keep the

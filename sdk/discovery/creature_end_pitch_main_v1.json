@@ -1,0 +1,382 @@
+{
+  "schema_version": "locolemotion_creature_native_v1",
+  "campaign_id": "creature_end_pitch_main_v1",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "mujoco_warp",
+    "authority_mode": "development_discovery",
+    "question_class": "development"
+  },
+  "mode": "development_discovery",
+  "purpose": "Does the change from 20 to 80 degrees of prepared pitch produce a sustained unassisted gain in vertical alignment against fresh brakes and the same three strokes on the shallower drop? Group main",
+  "controller_component": {
+    "path": "sdk/discovery/creature_batch_component_v1.json",
+    "sha256": "48641c186f4e33e3386f71d24af522309d567ae2cbdd49fa30c26deb7835bdbc"
+  },
+  "core_sha256": "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99",
+  "baseline_core_sha256": "5fafe9a27578e4fbd642d7dd83599ff221853b095ab628e54a9c4f1e09d5f977",
+  "runtime": {
+    "mujoco": "3.11.0",
+    "mujoco-warp": "3.11.0",
+    "warp-lang": "1.16.0",
+    "numpy": "2.4.6"
+  },
+  "device": "cuda:0",
+  "seed": 1062545,
+  "outer_steps": 48,
+  "internal_steps_per_outer": 5,
+  "timestep_s": 0.0016666666666666668,
+  "naconmax_per_world": 64,
+  "njmax": 128,
+  "njmax_nnz": 1792,
+  "nvmax": 14,
+  "cpu_warning_count": 7,
+  "capture_mode": "full",
+  "native_reads_reduced": true,
+  "maximum_trace_bytes_per_stream": 268435456,
+  "minimum_free_storage_bytes": 68719476736,
+  "maximum_worker_wall_seconds": 3600,
+  "maximum_reader_wall_seconds": 3600,
+  "coverage": [
+    "two signed pitch magnitudes on four original poses",
+    "three strokes and fresh brake",
+    "four balanced rotations"
+  ],
+  "not_covered": [
+    "standing",
+    "push entry",
+    "learning",
+    "transfer",
+    "new bodies"
+  ],
+  "physical_acceptance_authority": false,
+  "release_authority": false,
+  "equivalence_authority": false,
+  "training_data_authority": false,
+  "safety_controls": [
+    {
+      "name": "measurement",
+      "module": "test_actuation_measurement",
+      "count": 7
+    },
+    {
+      "name": "quadruped",
+      "module": "test_gpu_quadruped_probe",
+      "count": 10
+    },
+    {
+      "name": "portable",
+      "module": "test_portable_search",
+      "count": 11
+    },
+    {
+      "name": "host-batch",
+      "module": "test_portable_batch",
+      "count": 7
+    },
+    {
+      "name": "graph-execution",
+      "module": "test_gpu_batch_execution",
+      "count": 7
+    },
+    {
+      "name": "motor-task",
+      "module": "test_motor_effectiveness_task",
+      "count": 7
+    },
+    {
+      "name": "motor-route",
+      "module": "test_gpu_motor_effectiveness",
+      "count": 5
+    },
+    {
+      "name": "stage-lifecycle",
+      "module": "test_contained_stage_owner_v2",
+      "count": 17
+    },
+    {
+      "name": "containment",
+      "module": "test_contact_sequence_containment_v2",
+      "count": 1
+    },
+    {
+      "name": "provider",
+      "module": "adaptation_provider.test_conformance",
+      "count": 2
+    },
+    {
+      "name": "creature-controller",
+      "module": "test_creature_batch",
+      "count": 14
+    },
+    {
+      "name": "creature-native",
+      "module": "test_creature_native",
+      "count": 22
+    },
+    {
+      "name": "creature-readback",
+      "module": "test_creature_readback",
+      "count": 12
+    },
+    {
+      "name": "creature-righting",
+      "module": "test_creature_righting",
+      "count": 12
+    },
+    {
+      "name": "creature-contact-reactions",
+      "module": "test_creature_contact_reactions",
+      "count": 8
+    },
+    {
+      "name": "comparison",
+      "module": "test_creature_comparison",
+      "count": 11
+    },
+    {
+      "name": "stand-map",
+      "module": "test_creature_stand",
+      "count": 10
+    },
+    {
+      "name": "spread",
+      "module": "test_creature_spread",
+      "count": 17
+    },
+    {
+      "name": "synthetic-schedule",
+      "module": "test_creature_gate_schedule",
+      "count": 11
+    },
+    {
+      "name": "paired-replay",
+      "module": "test_creature_post_worker",
+      "count": 18
+    },
+    {
+      "name": "distal-loading",
+      "module": "test_creature_distal_loading",
+      "count": 20
+    },
+    {
+      "name": "capture-projection",
+      "module": "test_creature_capture_projection",
+      "count": 20
+    },
+    {
+      "name": "loaded-repeat",
+      "module": "test_creature_loaded_repeat",
+      "count": 25
+    },
+    {
+      "name": "loaded-hold",
+      "module": "test_creature_loaded_hold",
+      "count": 22
+    },
+    {
+      "name": "loaded-reach",
+      "module": "test_creature_loaded_reach",
+      "count": 34
+    },
+    {
+      "name": "prepared-turn",
+      "module": "test_creature_prepared_turn",
+      "count": 64
+    },
+    {
+      "name": "cpu-impact",
+      "module": "test_creature_cpu_impact",
+      "count": 36
+    },
+    {
+      "name": "tuck-motion",
+      "module": "test_creature_tuck_motion",
+      "count": 56
+    },
+    {
+      "name": "tuck-outcomes",
+      "module": "test_creature_tuck_outcomes",
+      "count": 32
+    },
+    {
+      "name": "tuck-repeat",
+      "module": "test_creature_tuck_repeat",
+      "count": 68
+    },
+    {
+      "name": "end-pitch",
+      "module": "test_creature_end_pitch",
+      "count": 80
+    }
+  ],
+  "batch_partition": "body_shape",
+  "production_entrypoints": [
+    "sdk/discovery/run_creature_native.py",
+    "sdk/discovery/creature_native.py",
+    "sdk/discovery/creature_comparison.py",
+    "sdk/discovery/creature_righting.py",
+    "sdk/discovery/creature_cpu_impact.py",
+    "sdk/discovery/creature_contact_reactions.py",
+    "sdk/discovery/creature_tuck_motion.py",
+    "sdk/discovery/creature_tuck_outcomes.py",
+    "sdk/discovery/check_creature_tuck_motion.py",
+    "sdk/discovery/creature_tuck_repeat.py",
+    "sdk/discovery/check_creature_tuck_repeat.py",
+    "sdk/discovery/creature_end_pitch.py",
+    "sdk/discovery/check_creature_end_pitch.py"
+  ],
+  "maximum_worlds_per_batch": 4,
+  "covered_code_path_risks": [
+    "exact placement and separation",
+    "full native delivery",
+    "upper capsule and box loading",
+    "all 240 solve limits",
+    "command continuity and complete force streams"
+  ],
+  "study": "end_pitch_v1",
+  "readback": {
+    "mode": "shared_snapshot",
+    "reference_check": false
+  },
+  "predecessor": {
+    "path": "sdk/discovery/creature_comparison_component_v44.json",
+    "sha256": "23cc5df35525a88ab1983087b2e67fcae07a71f088206981f2b075997308dccc",
+    "byte_length": 523941
+  },
+  "decision": {
+    "schema_version": "locolemotion_creature_end_pitch_design_v1",
+    "ledger_scope": {
+      "subsystem": "discovery",
+      "engine_scope": "mujoco_warp",
+      "authority_mode": "development_discovery",
+      "question_class": "development"
+    },
+    "step": "swing",
+    "seed": 1062545,
+    "question": "Does the change from 20 to 80 degrees of prepared pitch produce a sustained unassisted gain in vertical alignment against fresh brakes and the same three strokes on the shallower drop?",
+    "mechanism": "Another free leg program and changing first support offer different ways to affect the turn. All 972 active search starts lost alignment and none of the 48 selected repeats sustained a gain. Stop tuning strokes on that drop. Test the much larger change of initial geometry nominated by the archived pitch comparison. It changes support, initial height and orientation together. Attribute any effect to this combination. Do not prescribe a rotation during motion.",
+    "selection": "Use exactly 141, 135 and 222, the prior three repeated codes. Keep the four exposed nominal poses from the repeated group. Compare both pitches without reranking. Brakes and active programs retain their original joint commands and guards. No retest of a consumed attempt and no reuse of physical data for the control.",
+    "codes": [
+      141,
+      135,
+      222
+    ],
+    "cases": [
+      [
+        19,
+        0,
+        0
+      ],
+      [
+        19,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        3
+      ],
+      [
+        1,
+        1,
+        3
+      ]
+    ],
+    "exposure": "Use the four declared body, roll and limb triples. Pose numbers zero through three use the original 20 degrees. Add four for 80 degrees. Use native Y pitch, positive on body 19 and negative on body 1, after the signed 1.45 radian or exact side roll on native X. Keep the 0.67 radian inward hip tuck, all other angles zero, all velocities zero and 5 mm minimum clearance above the plane. Preserve the same nominal models, gravity, clock and gain limits. No root control, no prescribed continuation, no external push and no reserved bodies. The first contact is a measurement only.",
+    "sequence": [
+      "route",
+      "main"
+    ],
+    "repetitions": 4,
+    "assignment": "Group the eight poses in the stated order, reversing pitch order between neighboring roll magnitudes. For each pose use one ungraded route batch in the order brake, 141, 135, 222. In the main group rotate the same list to the left by zero, one, two and three places on four new successive batches. The slot is four times the rotation plus the position. Every arm occupies every position on every pose. A matched pose across pitch is the unit. Repeats measure consistency and are never counted as independent poses.",
+    "schedule": "Regenerate the signed guarded profiles from each code and selected limb. Require nominal joint ranges, zero velocity brake, neutral override, slew cap, measured delivery and full ground reactions. The reference and altered pitch use identical control laws. Actual commands can differ in response to state. No caching of measured states, contacts or commands.",
+    "budget": {
+      "route_worlds": 32,
+      "main_worlds": 128,
+      "route_commands": 1536,
+      "main_commands": 6144,
+      "route_solves": 7680,
+      "main_solves": 30720,
+      "frequency_hz": 120,
+      "solver_hz": 600,
+      "per_world_commands": 48,
+      "per_worker_seconds": 3600,
+      "per_reader_seconds": 3600,
+      "minimum_free_gib": 64,
+      "offline_per_stage_seconds": 7200
+    },
+    "gates": "Require both complete synthetic gates and independent schedule verification before publication. Verify the native XML placement against the portable rigid tree, including the lowest shape, 5 mm clearance and strict separation of every nonadjacent pair on at least one torso axis. Repeat the full gate on the unchanged clean publication before each native role. Use one native child at a time under the operation mutex. Verify 32 pilot starts with all 1536 host reference checks, all eight brake contacts on the intended shapes, 24 changed active programs, complete records and a separate archived read. Use that same pilot receipt for the main group without intervening source or runtime changes. The pilot has no score.",
+    "stop": "Keep all original errors, partial records, safety and motion misses. A technical refusal, repeated role, invalid stream, failed pilot, budget overrun or reader disagreement blocks further physical work or grading of an incomplete comparison. No replacement starts. Keep safety misses in the full diagnostic record. Preserve the publication through the last reader.",
+    "measurement": "At the first positive load, sum vertical forces by geometry on the creature. Require only the selected upper leg at both pitches on body 1 and at 20 degrees on body 19. At 80 degrees on body 19 require only the torso. Each positive point must project within 0.00005 m horizontally of the hip anchor or a torso corner respectively. Require a signed normal arm above 1e-8 m about the initial longitudinal direction, with the measured force centroid relative to the mass center. Keep hip and target metrics distinct. Record first selected distal load. Check control delivery at native precision and nominal joint limits at every solve. Count every strict excursion, every safe no-actuation, missing target contact or failure to act in an active arm as a veto. A changed or incomplete stream blocks grading.",
+    "score": "The score at each solve is the native root up component minus its reset value. Use one minus twice the sum of squares of native quaternion x and y. Keep the minimum score over solves 120 through 240 inclusive. Add back initial up to obtain the absolute floor. The same-pitch reference is the strongest raw minimum of its four fresh brakes. For every 80 degree start also subtract from its absolute floor the highest absolute floor and separately the highest initial up of the four 20 degree starts of the same program on that matched pose. All references include vetoes. All three differences and raw scores are reported. Use strict 0.00001 for every required advantage. No tolerance on joint intervals.",
+    "decision": "For each active code at each pitch require 16 admissible starts for a repeated relative advantage and every raw minimum above its strongest brake by more than epsilon. Sustained local gain also requires every minimum strictly above epsilon. A pitch lead requires sustained local gain at 80 degrees, and every 80 degree absolute floor above both its shallower same-code floor reference and shallower initial reference by more than epsilon. This prevents rewarding a lower starting orientation. Report these conditions separately including all raw comparisons, safety counts and within-group spread. No automatic selection, replacement or ranking.",
+    "next": "If there is a pitch lead, measure it again in a distinct prospective comparison before credit or transfer. If there is none, retain all misses and locate the first divergence in actual ground forces, direction of turn and joint safety. Keep changes to the stroke, support, entry and body separate. Preserve old grades and both independent engines and Jolt builds. No standing, push recovery, learning, qualification or release follows.",
+    "world_build_count": 0,
+    "solver_steps": 0,
+    "training_data_authority": false,
+    "challenge_execution_authority": false,
+    "physical_acceptance_authority": false,
+    "qualification_authority": false,
+    "automatic_adoption": false,
+    "equivalence_authority": false,
+    "release_authority": false,
+    "model_trained": false,
+    "pitches_degrees": [
+      20,
+      80
+    ],
+    "pose_order": [
+      0,
+      4,
+      5,
+      1,
+      2,
+      6,
+      7,
+      3
+    ],
+    "source_parent_commit": "d79f7fd897d5f918cf3ce5d56c683f6f6c91b19f",
+    "antecedents": [
+      {
+        "path": "sdk/discovery/creature_comparison_component_v44.json",
+        "sha256": "23cc5df35525a88ab1983087b2e67fcae07a71f088206981f2b075997308dccc",
+        "byte_length": 523941
+      },
+      {
+        "path": "sdk/discovery/creature_end_support_result_v1.json",
+        "sha256": "2bdc3ac9bcd271bdedce3a00c8de3939734ad516b50289ca13e582f29f8e55c2",
+        "byte_length": 121402
+      },
+      {
+        "path": "sdk/discovery/creature_tuck_repeat_result_v1.json",
+        "sha256": "25d5e059397584fc056a17ec0f59c5cb8646af16f4386cddbf31dc5c366bc0a8",
+        "byte_length": 146002
+      },
+      {
+        "path": "sdk/discovery/creature_hip_cap_result_v1.json",
+        "sha256": "c206ccf268a73380acff495cafd82e92e905e4423b6a2a7348e4f9470911969d",
+        "byte_length": 42186
+      },
+      {
+        "path": "sdk/discovery/creature_tuck_motion_result_v1.json",
+        "sha256": "5fc36eb330c726155bf2db2488ccd70a45fb21d29a50132b4a686149ec9a47c1",
+        "byte_length": 1088570
+      }
+    ]
+  },
+  "tuck_role": "main",
+  "tuck_reactions": {
+    "schema_version": "locolemotion_contact_reactions_v1",
+    "sampling_stage": "completed_step_before_next_prepare",
+    "every_internal_step": true,
+    "coordinate_frame": "mujoco_world_z_up",
+    "ground_geom": 0,
+    "force_on": "geom_1",
+    "decode_float32_ulps": 32,
+    "root_balance_float32_ulps": 128,
+    "controller_input": false,
+    "recovery_authority": false
+  }
+}

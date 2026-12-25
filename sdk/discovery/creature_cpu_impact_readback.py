@@ -29,10 +29,14 @@ def roles(route):
 
 
 def placement(c, role, q, v):
+    check_placement(c, role, q, v, 1, 1+2*role["limb"])
+
+
+def check_placement(c, role, q, v, ninths, lowest):
     from actuation_recovery_mechanics import RigidTree
     tree = RigidTree(c["compiled"]["morphology"]["morphology_spec"])
     roll = (1.45 if role["tilt"] == 0 else math.pi/2) * -role["sign"]
-    pitch = math.pi * role["end"]/9
+    pitch = math.pi * role["end"]*ninths/9
     angles = [0.]*8
     if role["arm"] == "tuck":
         angles[role["limb"]*2] = -.67*role["end"]
@@ -55,7 +59,8 @@ def placement(c, role, q, v):
             and max(abs(x-y) for x, y in zip(q[3:7], [cr*cp, sr*cp, cr*sp, -sr*sp], strict=True)) < 1e-13
             and abs(float(min(levels)) + q[2] - .005) < 1e-12 and q[7:] == angles)
     if role["index"]:
-        require(levels.index(min(levels)) == 1+2*role["limb"])
+        require(levels.index(min(levels)) == lowest)
+    return tree, levels
 
 
 def motor(cmd, role, t, old, memory, c, q):
