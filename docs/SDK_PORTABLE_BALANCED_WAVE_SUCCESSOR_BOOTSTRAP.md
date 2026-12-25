@@ -310,6 +310,19 @@ body 4 sign 1 returns later crossed the joint 7 angle boundary.
 Neither the delay nor the early distance gain establishes safe
 walking for twelve seconds.
 
+[Component 46](../sdk/discovery/creature_comparison_component_v46.json)
+records [160 fresh Warp starts](../sdk/discovery/creature_end_pitch_result_v1.json).
+The 32 pilot starts stayed outside the score. All 96 scored
+active starts passed the joint and contact checks and beat
+the strongest same-pitch brake. Eight shallow brakes crossed a
+joint limit. All 48 steep active starts sustained a positive
+gain and exceeded the best corresponding shallow floor.
+Only 24 cleared the initial reference throughout solves 120
+to 240. The [turn](../sdk/discovery/creature_pitch_turn_result_v1.json)
+continued after favorable leverage ended. [All crossed](../sdk/discovery/creature_pitch_crossing_result_v1.json)
+by solve 168. Keep the original miss and test the duration
+of this gain separately. Check the Rapier warning on new walks.
+
 [Component 45](../sdk/discovery/creature_comparison_component_v45.json)
 keeps the original motions and tests the [new starting pitch](../sdk/discovery/creature_end_pitch_design_v1.json).
 Both synthetic roles passed 666 checks and a separate schedule

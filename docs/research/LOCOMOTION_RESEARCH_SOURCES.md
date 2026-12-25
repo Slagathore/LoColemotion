@@ -4327,6 +4327,38 @@ carries all four openings forward. Retain the earlier motor projection
 sources, licensing limits and distinction between Jolt images.
 These comparisons add no outside data, training authority or release claim.
 
+### 2026-12-25. Pitch gain and delayed crossing
+
+[Comparison 46](../../sdk/discovery/creature_comparison_component_v46.json)
+records the [measured change of placement](../../sdk/discovery/creature_end_pitch_result_v1.json).
+The four exposed body and roll pairs give four comparisons.
+Each brake and active stroke occupied all four batch positions.
+At 80 degrees all 48 active starts had a positive minimum
+gain over solves 120 to 240. At 20 degrees all 48 finished
+below their initial alignment. The absolute floor at 80 degrees
+beat the best matched 20 degree floor in every active case.
+Each code still missed the initial reference in eight starts.
+
+The [force reconstruction](../../sdk/discovery/creature_pitch_turn_result_v1.json)
+shows why a projected lever cannot certify a turn. In the
+steep active group the normal force lost favorable leverage
+on the moving axis at solves 103 to 105. The selected lower
+leg never bore weight. The local pitch contribution exceeded
+98 percent of the final gain on each path. On body 1 the
+full ground moment first opposed inward roll on 20 of 24
+active starts even with a favorable vertical contribution.
+
+A separate [timing analysis](../../sdk/discovery/creature_pitch_crossing_result_v1.json)
+keeps the original window fixed. At roll magnitude 1.45 the
+shallower initial mark was about 0.1132. The steep paths
+started near 0.0209. All 24 passed that mark between solves
+128 and 168, after scoring began at 120. The 24 exact side
+starts passed by solve 13. All 48 ended at their highest
+measured alignment, between 0.179 and 0.304 on a scale where
+one is upright. Test longer fresh records to locate the peak,
+any reversal and later contact or joint changes. Keep the
+prepared drop separate from getting into that pose.
+
 ### 2026-12-25. Ground support after a pitch change
 
 [Comparison 45](../../sdk/discovery/creature_comparison_component_v45.json)

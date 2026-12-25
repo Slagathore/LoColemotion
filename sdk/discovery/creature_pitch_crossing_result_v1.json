@@ -1,0 +1,8956 @@
+{
+  "schema_version": "locolemotion_creature_pitch_crossing_result_v1",
+  "date": "2026-12-25",
+  "step": "refine",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "mujoco_warp",
+    "authority_mode": "archive_only",
+    "question_class": "finite decision"
+  },
+  "source_commit": "103fa7a8725cf05d551d5e2426e2b91a053ac736",
+  "retained_in": "SporeSpore_Evidence",
+  "question": "Which starts clear the original reference late, and do they ever lose that gain before the stream ends? Measure the remaining distance to vertical.",
+  "protocol": {
+    "label": "sdk2-creature-pitch-crossing-v1",
+    "ledger_scope": {
+      "subsystem": "discovery",
+      "engine_scope": "mujoco_warp",
+      "authority_mode": "archive_only",
+      "question_class": "finite decision"
+    },
+    "step": "refine",
+    "question": "Which starts clear the original reference late, and do they ever lose that gain before the stream ends? Measure the remaining distance to vertical.",
+    "basis": "The steeper programs all passed their own late change and brake comparisons. Half of the active starts cleared the original initial alignment over the entire late window. Keep all original comparisons, vetoes and thresholds. This follow-up can locate a delayed crossing but cannot move the scoring window or supply a lead.",
+    "subset": "Use the complete linked comparison, both owners and the independent main read including the route. Analyze all 128 scored streams at 600 Hz, four repetitions in every pose and arm including all 32 brakes. No pilot enters the timing analysis. Include every joint violation.",
+    "metric": "After each solve compute vertical alignment as one minus twice the sum of the squared raw root quaternion x and y terms. Compare to the greatest raw starting alignment of the same program in the four shallow starts of that pose. Also compare to each own start and to absolute alignments 0.25, 0.5 and 0.75 for scale only. Apply a strict positive margin greater than 0.00001 by subtraction to each comparison. Exclude initialization at zero from the event clocks. Use steps 1 through 240 inclusive.",
+    "events": "Record first qualifying step, first step of the last uninterrupted qualifying interval through 240 or null, first loss, count of qualifying samples and whether the complete window 120 through 240 qualifies. Record raw start, minimum and terminal margin to the original start, terminal gap to vertical, first maximum alignment and largest signed inward X rate with their clocks. Count nonincreasing transitions from 120 to 240. Find latest common continuous crossing only if all starts in a group finish above the mark, and keep per-pose event counts separately by active or brake.",
+    "agreement": "Reopen the records twice. Compare forward streaks with reverse suffixes and an alternate arithmetic ordering. Demand exact event clocks, populations, scores and vetoes, 1e-12 absolute numerical agreement and agreement with the physical read at all fixed markers. Stop on failed controls, incomplete coverage or disagreement.",
+    "budget": "Three sequential archive stages at most 1800 seconds each without physics. Retain program, input, source, cleanup and result bindings. No selection, posture acquisition, transfer, training or release authority."
+  },
+  "source_files": [
+    {
+      "path": "sdk/discovery/creature_end_pitch_design_v1.json",
+      "sha256": "9e9d8137848173d5cd2e499ef6ea1df26a58507a7ee8edf599668a8461afa643",
+      "byte_length": 8734
+    },
+    {
+      "path": "sdk/discovery/creature_comparison.py",
+      "sha256": "e6711c4572526dbb87eaa687cc03bba0528abe007289fa855125fe1812d1a359",
+      "byte_length": 13090
+    },
+    {
+      "path": "sdk/discovery/creature_contact_reactions.py",
+      "sha256": "4b4d3bd5dc2c25ee7c07380c1dd3881671c9334ab6dd0a689c665c8aa60ec33c",
+      "byte_length": 13743
+    },
+    {
+      "path": "sdk/discovery/creature_native.py",
+      "sha256": "6ac7265d14f75f40f25ef19aa6a5847e35059aa7fe8c4d8308a4b7fdba804d4b",
+      "byte_length": 74643
+    },
+    {
+      "path": "sdk/discovery/run_creature_native.py",
+      "sha256": "c30c330b336e515315c8d91fd58e8c1dc160cf916450bceee3c552bd567c045e",
+      "byte_length": 19987
+    },
+    {
+      "path": "sdk/discovery/creature_cpu_impact.py",
+      "sha256": "9ca24897dc5bac320bad6b4889604ba34bf896096f51d2091b0ca82f98339952",
+      "byte_length": 6414
+    },
+    {
+      "path": "sdk/discovery/creature_cpu_impact_readback.py",
+      "sha256": "d7cf3da21b6975d428d6e8d3f5a7aa09310deb884d33eb5f65d5ac54f529c34d",
+      "byte_length": 10451
+    },
+    {
+      "path": "sdk/discovery/creature_tuck_outcomes.py",
+      "sha256": "13a1916f73036bd84b31d37270ff1cd9de44617aceb985fc9e7de8315bf97ef2",
+      "byte_length": 16456
+    },
+    {
+      "path": "sdk/discovery/check_creature_tuck_motion.py",
+      "sha256": "a4daaf9041535f4774e075e858e1f2215cdb0444dbfda2fa12abde280c1aacdc",
+      "byte_length": 27702
+    },
+    {
+      "path": "sdk/discovery/creature_end_pitch.py",
+      "sha256": "a36bc4c4d4cb3e926cc9392fe16e28e9fdebc54af297fd5c2f11d76ca71ee768",
+      "byte_length": 13243
+    },
+    {
+      "path": "sdk/discovery/check_creature_end_pitch.py",
+      "sha256": "83a73ed598015ea5f8c1c74f23187754915ac2b03e3719fbbbf39c88be994aae",
+      "byte_length": 7973
+    },
+    {
+      "path": "sdk/discovery/test_creature_end_pitch.py",
+      "sha256": "d480f822b304d892119ef1d3036b50a94d535ff8996cf5dea53e4e10adad5be1",
+      "byte_length": 17616
+    },
+    {
+      "path": "sdk/discovery/creature_end_pitch_route_v1.json",
+      "sha256": "df2d3e37b2651e51bde46142f939af4b4042ee103ccbc6a36d598c1b61f3b61b",
+      "byte_length": 15886
+    },
+    {
+      "path": "sdk/discovery/creature_end_pitch_main_v1.json",
+      "sha256": "2ad962df745d67168c089e7827588784264e484e1b0e92f01d3de9bd04a8480b",
+      "byte_length": 15847
+    },
+    {
+      "path": "sdk/discovery/creature_comparison_component_v45.json",
+      "sha256": "2ee3a73c701940be4bced7359d1e411bb96a7db5bec170141bc102f2d9da2a53",
+      "byte_length": 534980
+    },
+    {
+      "path": "sdk/discovery/creature_end_support_result_v1.json",
+      "sha256": "2bdc3ac9bcd271bdedce3a00c8de3939734ad516b50289ca13e582f29f8e55c2",
+      "byte_length": 121402
+    },
+    {
+      "path": "sdk/discovery/creature_tuck_repeat_result_v1.json",
+      "sha256": "25d5e059397584fc056a17ec0f59c5cb8646af16f4386cddbf31dc5c366bc0a8",
+      "byte_length": 146002
+    },
+    {
+      "path": "sdk/discovery/creature_trajectory_diagnosis.py",
+      "sha256": "b96fe25e8e9429fd4f1a3cf62d00f46b5dc12c88f409ad3e880a25e993100657",
+      "byte_length": 18391
+    }
+  ],
+  "programs": {
+    "controls": "cb20812401b2ce59a27347b1ca800f981e28d59d029147bd8abb0901dea04b5c",
+    "read": "cf40306d57941d17d327f73d83a74a6cba40a115e4041b428a5428f26292e427",
+    "verify": "346a12cc60205a461eec07f0f2876e5086e72f4ca64711c70bcaf29ed81a5790"
+  },
+  "input_receipts": {
+    "sdk2-creature-end-pitch-route-v1-79272a99ed68498a97ddecad499a106c": "599156624ea72078d155b07bc0cd2f3b27fe59b1c0e002f575ed65e562833eac",
+    "sdk2-creature-end-pitch-main-v1-d6cb661282734361b1229840533f26e7": "d0c2381e7b78db33c667dde8ff0beaeded9e0e2e332c9446064eb856fcf70609",
+    "sdk2-end-pitch-review-main-v1-verification-4108102044d0459ca49a95e8edaa51b6": "1a1dfaf3f207b8af03d234815ad159de69e2ffb5116595f3ce5a6d2736d8ae7e"
+  },
+  "attempts": {
+    "controls": {
+      "archive_relative_path": "sdk2-creature-pitch-crossing-v1-controls-verification-faec82b2bdd844f08e5ce85add549a4d",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "6cc59d5e65c1463383ddb4cadc78f54012e04c80be5a37cedde60e8f5ca32dfc",
+        "byte_length": 1913
+      },
+      "wall_s": 3.98499999998603,
+      "invocation": {
+        "path": "invocation.json",
+        "sha256": "17c80f3e4d42fdcf27da4b2ac07aa94b729c45629ba674d9e900574b9b99d8d0",
+        "byte_length": 16290
+      },
+      "stdout": {
+        "path": "replay/stdout.log",
+        "sha256": "15f08985ac1e57cc097ce36b320b9ead99426c3a0e9b787f90538d90bc0f1a14",
+        "byte_length": 630
+      },
+      "stderr": {
+        "path": "replay/stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "byte_length": 0
+      },
+      "leaf": {
+        "path": "replay/leaf.json",
+        "sha256": "7488267f78c6cb5f246f1ef6a2396e13bc2c69009a8b4d40af7d6baab3b09646",
+        "byte_length": 9380
+      },
+      "cleanup": {
+        "path": "replay/cleanup.json",
+        "sha256": "8a10905db0aee1360a4c7b80c65f60cd3c0af6b8d03c1515892aee948d5970c4",
+        "byte_length": 506
+      }
+    },
+    "read": {
+      "archive_relative_path": "sdk2-creature-pitch-crossing-v1-read-verification-d32d89d733334248aadb722e3ba3be44",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "f6e5c026a19ca7b3a73185f20cd0b3199020f948199355007dace79f83f39c52",
+        "byte_length": 2067
+      },
+      "wall_s": 6.375,
+      "invocation": {
+        "path": "invocation.json",
+        "sha256": "d904ca70c979a62c5e887fe5ebce87da1b0a67ebb63b22dd23dc716ca60bbb03",
+        "byte_length": 20294
+      },
+      "stdout": {
+        "path": "replay/stdout.log",
+        "sha256": "80abd2640d5f4f94377afcc992052bb28467933f9edd678df769012f3c4c9e54",
+        "byte_length": 85415
+      },
+      "stderr": {
+        "path": "replay/stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "byte_length": 0
+      },
+      "leaf": {
+        "path": "replay/leaf.json",
+        "sha256": "1d90fa412c71c72d4423bd4ca738c6b7733bfb00e5114a6df8016aba74c8934c",
+        "byte_length": 13080
+      },
+      "cleanup": {
+        "path": "replay/cleanup.json",
+        "sha256": "8a10905db0aee1360a4c7b80c65f60cd3c0af6b8d03c1515892aee948d5970c4",
+        "byte_length": 506
+      }
+    },
+    "verify": {
+      "archive_relative_path": "sdk2-creature-pitch-crossing-v1-verify-verification-d9f7a70b608d457f93e3d6c075f231c2",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "bbb9eec8d5169cdb3e2a7f2605e45003c6e665cf8b14b7facfca4c2b0fa93a78",
+        "byte_length": 2225
+      },
+      "wall_s": 5.625,
+      "invocation": {
+        "path": "invocation.json",
+        "sha256": "e32076963c562d50d7db84f6efc3b31fd88b00c163a73c28ce63d90d34cb3738",
+        "byte_length": 20732
+      },
+      "stdout": {
+        "path": "replay/stdout.log",
+        "sha256": "1a0b56985e2de10c7fd5426f16c3a744b08f065267c36c8efa4d46e521a7ed23",
+        "byte_length": 85511
+      },
+      "stderr": {
+        "path": "replay/stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "byte_length": 0
+      },
+      "leaf": {
+        "path": "replay/leaf.json",
+        "sha256": "e4ce1b61ebb15300e6f9fbec2b5ef3b45f45df839ed8c0e547dcd18b5bcccb22",
+        "byte_length": 13236
+      },
+      "cleanup": {
+        "path": "replay/cleanup.json",
+        "sha256": "8a10905db0aee1360a4c7b80c65f60cd3c0af6b8d03c1515892aee948d5970c4",
+        "byte_length": 506
+      }
+    }
+  },
+  "controls": 1023,
+  "control_counts": {
+    "strict_onset": 240,
+    "relapse": 240,
+    "pulse": 240,
+    "ties": 240,
+    "at_or_below": 4,
+    "multiple": 2,
+    "alignment": 49,
+    "refused": 8
+  },
+  "decision": {
+    "starts": 128,
+    "solves": 30720,
+    "original_leads": [],
+    "groups": [
+      {
+        "pose": 0,
+        "active": false,
+        "total": 4,
+        "vetoes": 4,
+        "increasing": 0,
+        "events": {
+          "shallow": {
+            "ever": 4,
+            "lost": 4,
+            "continuous": 0,
+            "through_end": 0,
+            "earliest": null,
+            "latest": null,
+            "common": null
+          },
+          "own": {
+            "ever": 4,
+            "lost": 4,
+            "continuous": 0,
+            "through_end": 0,
+            "earliest": null,
+            "latest": null,
+            "common": null
+          },
+          "quarter": {
+            "ever": 0,
+            "lost": 0,
+            "continuous": 0,
+            "through_end": 0,
+            "earliest": null,
+            "latest": null,
+            "common": null
+          },
+          "half": {
+            "ever": 0,
+            "lost": 0,
+            "continuous": 0,
+            "through_end": 0,
+            "earliest": null,
+            "latest": null,
+            "common": null
+          },
+          "three_quarters": {
+            "ever": 0,
+            "lost": 0,
+            "continuous": 0,
+            "through_end": 0,
+            "earliest": null,
+            "latest": null,
+            "common": null
+          }
+        }
+      },
+      {
+        "pose": 0,
+        "active": true,
+        "total": 12,
+        "vetoes": 0,
+        "increasing": 0,
+        "events": {
+          "shallow": {
+            "ever": 12,
+            "lost": 12,
+            "continuous": 0,
+            "through_end": 0,
+            "earliest": null,
+            "latest": null,
+            "common": null
+          },
+          "own": {
+            "ever": 12,
+            "lost": 12,
+            "continuous": 0,
+            "through_end": 0,
+            "earliest": null,
+            "latest": null,
+            "common": null
+          },
+          "quarter": {
+            "ever": 0,
+            "lost": 0,
+            "continuous": 0,
+            "through_end": 0,
+            "earliest": null,
+            "latest": null,
+            "common": null
+          },
+          "half": {
+            "ever": 0,
+            "lost": 0,
+            "continuous": 0,
+            "through_end": 0,
+            "earliest": null,
+            "latest": null,
+            "common": null
+          },
+          "three_quarters": {
+            "ever": 0,
+            "lost": 0,
+            "continuous": 0,
+            "through_end": 0,
+            "earliest": null,
+            "latest": null,
+            "common": null
+          }
+        }
+      },
+      {
+        "pose": 1,
+        "active": false,
+        "total": 4,
+        "vetoes": 0,
+        "increasing": 0,
+        "events": {
+          "shallow": {
+            "ever": 4,
+            "lost": 4,
+            "continuous": 0,
+            "through_end": 0,
+            "earliest": null,
+            "latest": null,
+            "common": null
+          },
+          "own": {
+            "ever": 4,
+            "lost": 4,
+            "continuous": 0,
+            "through_end": 0,
+            "earliest": null,
+            "latest": null,
+            "common": null
+          },
+          "quarter": {
+            "ever": 0,
+            "lost": 0,
+            "continuous": 0,
+            "through_end": 0,
+            "earliest": null,
+            "latest": null,
+            "common": null
+          },
+          "half": {
+            "ever": 0,
+            "lost": 0,
+            "continuous": 0,
+            "through_end": 0,
+            "earliest": null,
+            "latest": null,
+            "common": null
+          },
+          "three_quarters": {
+            "ever": 0,
+            "lost": 0,
+            "continuous": 0,
+            "through_end": 0,
+            "earliest": null,
+            "latest": null,
+            "common": null
+          }
+        }
+      },
+      {
+        "pose": 1,
+        "active": true,
+        "total": 12,
+        "vetoes": 0,
+        "increasing": 0,
+        "events": {
+          "shallow": {
+            "ever": 12,
+            "lost": 12,
+            "continuous": 0,
+            "through_end": 0,
+            "earliest": null,
+            "latest": null,
+            "common": null
+          },
+          "own": {
+            "ever": 12,
+            "lost": 12,
+            "continuous": 0,
+            "through_end": 0,
+            "earliest": null,
+            "latest": null,
+            "common": null
+          },
+          "quarter": {
+            "ever": 0,
+            "lost": 0,
+            "continuous": 0,
+            "through_end": 0,
+            "earliest": null,
+            "latest": null,
+            "common": null
+          },
+          "half": {
+            "ever": 0,
+            "lost": 0,
+            "continuous": 0,
+            "through_end": 0,
+            "earliest": null,
+            "latest": null,
+            "common": null
+          },
+          "three_quarters": {
+            "ever": 0,
+            "lost": 0,
+            "continuous": 0,
+            "through_end": 0,
+            "earliest": null,
+            "latest": null,
+            "common": null
+          }
+        }
+      },
+      {
+        "pose": 2,
+        "active": false,
+        "total": 4,
+        "vetoes": 4,
+        "increasing": 0,
+        "events": {
+          "shallow": {
+            "ever": 4,
+            "lost": 4,
+            "continuous": 0,
+            "through_end": 0,
+            "earliest": null,
+            "latest": null,
+            "common": null
+          },
+          "own": {
+            "ever": 4,
+            "lost": 4,
+            "continuous": 0,
+            "through_end": 0,
+            "earliest": null,
+            "latest": null,
+            "common": null
+          },
+          "quarter": {
+            "ever": 0,
+            "lost": 0,
+            "continuous": 0,
+            "through_end": 0,
+            "earliest": null,
+            "latest": null,
+            "common": null
+          },
+          "half": {
+            "ever": 0,
+            "lost": 0,
+            "continuous": 0,
+            "through_end": 0,
+            "earliest": null,
+            "latest": null,
+            "common": null
+          },
+          "three_quarters": {
+            "ever": 0,
+            "lost": 0,
+            "continuous": 0,
+            "through_end": 0,
+            "earliest": null,
+            "latest": null,
+            "common": null
+          }
+        }
+      },
+      {
+        "pose": 2,
+        "active": true,
+        "total": 12,
+        "vetoes": 0,
+        "increasing": 0,
+        "events": {
+          "shallow": {
+            "ever": 12,
+            "lost": 12,
+            "continuous": 0,
+            "through_end": 0,
+            "earliest": null,
+            "latest": null,
+            "common": null
+          },
+          "own": {
+            "ever": 12,
+            "lost": 12,
+            "continuous": 0,
+            "through_end": 0,
+            "earliest": null,
+            "latest": null,
+            "common": null
+          },
+          "quarter": {
+            "ever": 0,
+            "lost": 0,
+            "continuous": 0,
+            "through_end": 0,
+            "earliest": null,
+            "latest": null,
+            "common": null
+          },
+          "half": {
+            "ever": 0,
+            "lost": 0,
+            "continuous": 0,
+            "through_end": 0,
+            "earliest": null,
+            "latest": null,
+            "common": null
+          },
+          "three_quarters": {
+            "ever": 0,
+            "lost": 0,
+            "continuous": 0,
+            "through_end": 0,
+            "earliest": null,
+            "latest": null,
+            "common": null
+          }
+        }
+      },
+      {
+        "pose": 3,
+        "active": false,
+        "total": 4,
+        "vetoes": 0,
+        "increasing": 0,
+        "events": {
+          "shallow": {
+            "ever": 4,
+            "lost": 4,
+            "continuous": 0,
+            "through_end": 0,
+            "earliest": null,
+            "latest": null,
+            "common": null
+          },
+          "own": {
+            "ever": 4,
+            "lost": 4,
+            "continuous": 0,
+            "through_end": 0,
+            "earliest": null,
+            "latest": null,
+            "common": null
+          },
+          "quarter": {
+            "ever": 0,
+            "lost": 0,
+            "continuous": 0,
+            "through_end": 0,
+            "earliest": null,
+            "latest": null,
+            "common": null
+          },
+          "half": {
+            "ever": 0,
+            "lost": 0,
+            "continuous": 0,
+            "through_end": 0,
+            "earliest": null,
+            "latest": null,
+            "common": null
+          },
+          "three_quarters": {
+            "ever": 0,
+            "lost": 0,
+            "continuous": 0,
+            "through_end": 0,
+            "earliest": null,
+            "latest": null,
+            "common": null
+          }
+        }
+      },
+      {
+        "pose": 3,
+        "active": true,
+        "total": 12,
+        "vetoes": 0,
+        "increasing": 0,
+        "events": {
+          "shallow": {
+            "ever": 12,
+            "lost": 12,
+            "continuous": 0,
+            "through_end": 0,
+            "earliest": null,
+            "latest": null,
+            "common": null
+          },
+          "own": {
+            "ever": 12,
+            "lost": 12,
+            "continuous": 0,
+            "through_end": 0,
+            "earliest": null,
+            "latest": null,
+            "common": null
+          },
+          "quarter": {
+            "ever": 0,
+            "lost": 0,
+            "continuous": 0,
+            "through_end": 0,
+            "earliest": null,
+            "latest": null,
+            "common": null
+          },
+          "half": {
+            "ever": 0,
+            "lost": 0,
+            "continuous": 0,
+            "through_end": 0,
+            "earliest": null,
+            "latest": null,
+            "common": null
+          },
+          "three_quarters": {
+            "ever": 0,
+            "lost": 0,
+            "continuous": 0,
+            "through_end": 0,
+            "earliest": null,
+            "latest": null,
+            "common": null
+          }
+        }
+      },
+      {
+        "pose": 4,
+        "active": false,
+        "total": 4,
+        "vetoes": 0,
+        "increasing": 0,
+        "events": {
+          "shallow": {
+            "ever": 0,
+            "lost": 0,
+            "continuous": 0,
+            "through_end": 0,
+            "earliest": null,
+            "latest": null,
+            "common": null
+          },
+          "own": {
+            "ever": 4,
+            "lost": 4,
+            "continuous": 0,
+            "through_end": 0,
+            "earliest": null,
+            "latest": null,
+            "common": null
+          },
+          "quarter": {
+            "ever": 0,
+            "lost": 0,
+            "continuous": 0,
+            "through_end": 0,
+            "earliest": null,
+            "latest": null,
+            "common": null
+          },
+          "half": {
+            "ever": 0,
+            "lost": 0,
+            "continuous": 0,
+            "through_end": 0,
+            "earliest": null,
+            "latest": null,
+            "common": null
+          },
+          "three_quarters": {
+            "ever": 0,
+            "lost": 0,
+            "continuous": 0,
+            "through_end": 0,
+            "earliest": null,
+            "latest": null,
+            "common": null
+          }
+        }
+      },
+      {
+        "pose": 4,
+        "active": true,
+        "total": 12,
+        "vetoes": 0,
+        "increasing": 12,
+        "events": {
+          "shallow": {
+            "ever": 12,
+            "lost": 0,
+            "continuous": 0,
+            "through_end": 12,
+            "earliest": 145,
+            "latest": 168,
+            "common": 168
+          },
+          "own": {
+            "ever": 12,
+            "lost": 0,
+            "continuous": 12,
+            "through_end": 12,
+            "earliest": 1,
+            "latest": 13,
+            "common": 13
+          },
+          "quarter": {
+            "ever": 4,
+            "lost": 0,
+            "continuous": 0,
+            "through_end": 4,
+            "earliest": 236,
+            "latest": 236,
+            "common": null
+          },
+          "half": {
+            "ever": 0,
+            "lost": 0,
+            "continuous": 0,
+            "through_end": 0,
+            "earliest": null,
+            "latest": null,
+            "common": null
+          },
+          "three_quarters": {
+            "ever": 0,
+            "lost": 0,
+            "continuous": 0,
+            "through_end": 0,
+            "earliest": null,
+            "latest": null,
+            "common": null
+          }
+        }
+      },
+      {
+        "pose": 5,
+        "active": false,
+        "total": 4,
+        "vetoes": 0,
+        "increasing": 0,
+        "events": {
+          "shallow": {
+            "ever": 4,
+            "lost": 0,
+            "continuous": 4,
+            "through_end": 4,
+            "earliest": 20,
+            "latest": 20,
+            "common": 20
+          },
+          "own": {
+            "ever": 4,
+            "lost": 0,
+            "continuous": 4,
+            "through_end": 4,
+            "earliest": 20,
+            "latest": 20,
+            "common": 20
+          },
+          "quarter": {
+            "ever": 0,
+            "lost": 0,
+            "continuous": 0,
+            "through_end": 0,
+            "earliest": null,
+            "latest": null,
+            "common": null
+          },
+          "half": {
+            "ever": 0,
+            "lost": 0,
+            "continuous": 0,
+            "through_end": 0,
+            "earliest": null,
+            "latest": null,
+            "common": null
+          },
+          "three_quarters": {
+            "ever": 0,
+            "lost": 0,
+            "continuous": 0,
+            "through_end": 0,
+            "earliest": null,
+            "latest": null,
+            "common": null
+          }
+        }
+      },
+      {
+        "pose": 5,
+        "active": true,
+        "total": 12,
+        "vetoes": 0,
+        "increasing": 12,
+        "events": {
+          "shallow": {
+            "ever": 12,
+            "lost": 0,
+            "continuous": 12,
+            "through_end": 12,
+            "earliest": 1,
+            "latest": 13,
+            "common": 13
+          },
+          "own": {
+            "ever": 12,
+            "lost": 0,
+            "continuous": 12,
+            "through_end": 12,
+            "earliest": 1,
+            "latest": 13,
+            "common": 13
+          },
+          "quarter": {
+            "ever": 0,
+            "lost": 0,
+            "continuous": 0,
+            "through_end": 0,
+            "earliest": null,
+            "latest": null,
+            "common": null
+          },
+          "half": {
+            "ever": 0,
+            "lost": 0,
+            "continuous": 0,
+            "through_end": 0,
+            "earliest": null,
+            "latest": null,
+            "common": null
+          },
+          "three_quarters": {
+            "ever": 0,
+            "lost": 0,
+            "continuous": 0,
+            "through_end": 0,
+            "earliest": null,
+            "latest": null,
+            "common": null
+          }
+        }
+      },
+      {
+        "pose": 6,
+        "active": false,
+        "total": 4,
+        "vetoes": 0,
+        "increasing": 0,
+        "events": {
+          "shallow": {
+            "ever": 0,
+            "lost": 0,
+            "continuous": 0,
+            "through_end": 0,
+            "earliest": null,
+            "latest": null,
+            "common": null
+          },
+          "own": {
+            "ever": 4,
+            "lost": 4,
+            "continuous": 0,
+            "through_end": 0,
+            "earliest": null,
+            "latest": null,
+            "common": null
+          },
+          "quarter": {
+            "ever": 0,
+            "lost": 0,
+            "continuous": 0,
+            "through_end": 0,
+            "earliest": null,
+            "latest": null,
+            "common": null
+          },
+          "half": {
+            "ever": 0,
+            "lost": 0,
+            "continuous": 0,
+            "through_end": 0,
+            "earliest": null,
+            "latest": null,
+            "common": null
+          },
+          "three_quarters": {
+            "ever": 0,
+            "lost": 0,
+            "continuous": 0,
+            "through_end": 0,
+            "earliest": null,
+            "latest": null,
+            "common": null
+          }
+        }
+      },
+      {
+        "pose": 6,
+        "active": true,
+        "total": 12,
+        "vetoes": 0,
+        "increasing": 12,
+        "events": {
+          "shallow": {
+            "ever": 12,
+            "lost": 0,
+            "continuous": 0,
+            "through_end": 12,
+            "earliest": 128,
+            "latest": 143,
+            "common": 143
+          },
+          "own": {
+            "ever": 12,
+            "lost": 0,
+            "continuous": 12,
+            "through_end": 12,
+            "earliest": 1,
+            "latest": 1,
+            "common": 1
+          },
+          "quarter": {
+            "ever": 12,
+            "lost": 0,
+            "continuous": 0,
+            "through_end": 12,
+            "earliest": 222,
+            "latest": 230,
+            "common": 230
+          },
+          "half": {
+            "ever": 0,
+            "lost": 0,
+            "continuous": 0,
+            "through_end": 0,
+            "earliest": null,
+            "latest": null,
+            "common": null
+          },
+          "three_quarters": {
+            "ever": 0,
+            "lost": 0,
+            "continuous": 0,
+            "through_end": 0,
+            "earliest": null,
+            "latest": null,
+            "common": null
+          }
+        }
+      },
+      {
+        "pose": 7,
+        "active": false,
+        "total": 4,
+        "vetoes": 0,
+        "increasing": 0,
+        "events": {
+          "shallow": {
+            "ever": 4,
+            "lost": 4,
+            "continuous": 0,
+            "through_end": 0,
+            "earliest": null,
+            "latest": null,
+            "common": null
+          },
+          "own": {
+            "ever": 4,
+            "lost": 4,
+            "continuous": 0,
+            "through_end": 0,
+            "earliest": null,
+            "latest": null,
+            "common": null
+          },
+          "quarter": {
+            "ever": 0,
+            "lost": 0,
+            "continuous": 0,
+            "through_end": 0,
+            "earliest": null,
+            "latest": null,
+            "common": null
+          },
+          "half": {
+            "ever": 0,
+            "lost": 0,
+            "continuous": 0,
+            "through_end": 0,
+            "earliest": null,
+            "latest": null,
+            "common": null
+          },
+          "three_quarters": {
+            "ever": 0,
+            "lost": 0,
+            "continuous": 0,
+            "through_end": 0,
+            "earliest": null,
+            "latest": null,
+            "common": null
+          }
+        }
+      },
+      {
+        "pose": 7,
+        "active": true,
+        "total": 12,
+        "vetoes": 0,
+        "increasing": 12,
+        "events": {
+          "shallow": {
+            "ever": 12,
+            "lost": 0,
+            "continuous": 12,
+            "through_end": 12,
+            "earliest": 1,
+            "latest": 1,
+            "common": 1
+          },
+          "own": {
+            "ever": 12,
+            "lost": 0,
+            "continuous": 12,
+            "through_end": 12,
+            "earliest": 1,
+            "latest": 1,
+            "common": 1
+          },
+          "quarter": {
+            "ever": 0,
+            "lost": 0,
+            "continuous": 0,
+            "through_end": 0,
+            "earliest": null,
+            "latest": null,
+            "common": null
+          },
+          "half": {
+            "ever": 0,
+            "lost": 0,
+            "continuous": 0,
+            "through_end": 0,
+            "earliest": null,
+            "latest": null,
+            "common": null
+          },
+          "three_quarters": {
+            "ever": 0,
+            "lost": 0,
+            "continuous": 0,
+            "through_end": 0,
+            "earliest": null,
+            "latest": null,
+            "common": null
+          }
+        }
+      }
+    ],
+    "steep_active": {
+      "total": 48,
+      "vetoes": 0,
+      "increasing": 48,
+      "events": {
+        "shallow": {
+          "ever": 48,
+          "lost": 0,
+          "continuous": 24,
+          "through_end": 48,
+          "earliest": 1,
+          "latest": 168,
+          "common": 168
+        },
+        "own": {
+          "ever": 48,
+          "lost": 0,
+          "continuous": 48,
+          "through_end": 48,
+          "earliest": 1,
+          "latest": 13,
+          "common": 13
+        },
+        "quarter": {
+          "ever": 16,
+          "lost": 0,
+          "continuous": 0,
+          "through_end": 16,
+          "earliest": 222,
+          "latest": 236,
+          "common": null
+        },
+        "half": {
+          "ever": 0,
+          "lost": 0,
+          "continuous": 0,
+          "through_end": 0,
+          "earliest": null,
+          "latest": null,
+          "common": null
+        },
+        "three_quarters": {
+          "ever": 0,
+          "lost": 0,
+          "continuous": 0,
+          "through_end": 0,
+          "earliest": null,
+          "latest": null,
+          "common": null
+        }
+      }
+    }
+  },
+  "observations": {
+    "pitch_main_0_000": {
+      "pose": 0,
+      "code": null,
+      "slot": 0,
+      "vetoes": [
+        "joint"
+      ],
+      "first_breach": {
+        "step": 163,
+        "slots": [
+          0
+        ],
+        "radians": [
+          -0.7201312184333801
+        ]
+      },
+      "initial": 0.11323559659365401,
+      "reference": 0.11323559659365401,
+      "floor": -0.23052819840608407,
+      "minimum_margin": -0.3437637949997381,
+      "terminal_margin": -0.3437637949997381,
+      "peak": [
+        34,
+        0.1151424634619147
+      ],
+      "speed": [
+        24,
+        0.118811696767807
+      ],
+      "terminal": -0.23052819840608407,
+      "remaining": 1.230528198406084,
+      "events": {
+        "shallow": [
+          20,
+          null,
+          47,
+          27,
+          false
+        ],
+        "own": [
+          20,
+          null,
+          47,
+          27,
+          false
+        ],
+        "quarter": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 120
+    },
+    "pitch_main_0_001": {
+      "pose": 0,
+      "code": 141,
+      "slot": 1,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 0.11323559659365401,
+      "reference": 0.11323559659365401,
+      "floor": -0.19018184202402466,
+      "minimum_margin": -0.30341743861767867,
+      "terminal_margin": -0.30341743861767867,
+      "peak": [
+        34,
+        0.11577477316978246
+      ],
+      "speed": [
+        22,
+        0.08375723659992218
+      ],
+      "terminal": -0.19018184202402466,
+      "remaining": 1.1901818420240247,
+      "events": {
+        "shallow": [
+          1,
+          null,
+          52,
+          51,
+          false
+        ],
+        "own": [
+          1,
+          null,
+          52,
+          51,
+          false
+        ],
+        "quarter": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 120
+    },
+    "pitch_main_0_002": {
+      "pose": 0,
+      "code": 135,
+      "slot": 2,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 0.11323559659365401,
+      "reference": 0.11323559659365401,
+      "floor": -0.18823443201868728,
+      "minimum_margin": -0.3014700286123413,
+      "terminal_margin": -0.3014700286123413,
+      "peak": [
+        35,
+        0.11634307848216707
+      ],
+      "speed": [
+        22,
+        0.07334978133440018
+      ],
+      "terminal": -0.18823443201868728,
+      "remaining": 1.1882344320186873,
+      "events": {
+        "shallow": [
+          1,
+          null,
+          56,
+          55,
+          false
+        ],
+        "own": [
+          1,
+          null,
+          56,
+          55,
+          false
+        ],
+        "quarter": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 120
+    },
+    "pitch_main_0_003": {
+      "pose": 0,
+      "code": 222,
+      "slot": 3,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 0.11323559659365401,
+      "reference": 0.11323559659365401,
+      "floor": -0.182673727066609,
+      "minimum_margin": -0.295909323660263,
+      "terminal_margin": -0.295909323660263,
+      "peak": [
+        36,
+        0.11550384137652214
+      ],
+      "speed": [
+        22,
+        0.0984947606921196
+      ],
+      "terminal": -0.182673727066609,
+      "remaining": 1.182673727066609,
+      "events": {
+        "shallow": [
+          2,
+          null,
+          52,
+          50,
+          false
+        ],
+        "own": [
+          2,
+          null,
+          52,
+          50,
+          false
+        ],
+        "quarter": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 120
+    },
+    "pitch_main_0_004": {
+      "pose": 0,
+      "code": 141,
+      "slot": 4,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 0.11323559659365401,
+      "reference": 0.11323559659365401,
+      "floor": -0.19018184202402466,
+      "minimum_margin": -0.30341743861767867,
+      "terminal_margin": -0.30341743861767867,
+      "peak": [
+        34,
+        0.11577477316978246
+      ],
+      "speed": [
+        22,
+        0.08375723659992218
+      ],
+      "terminal": -0.19018184202402466,
+      "remaining": 1.1901818420240247,
+      "events": {
+        "shallow": [
+          1,
+          null,
+          52,
+          51,
+          false
+        ],
+        "own": [
+          1,
+          null,
+          52,
+          51,
+          false
+        ],
+        "quarter": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 120
+    },
+    "pitch_main_0_005": {
+      "pose": 0,
+      "code": 135,
+      "slot": 5,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 0.11323559659365401,
+      "reference": 0.11323559659365401,
+      "floor": -0.18823405860394793,
+      "minimum_margin": -0.30146965519760194,
+      "terminal_margin": -0.30146965519760194,
+      "peak": [
+        35,
+        0.11634307848216707
+      ],
+      "speed": [
+        22,
+        0.07334978133440018
+      ],
+      "terminal": -0.18823405860394793,
+      "remaining": 1.188234058603948,
+      "events": {
+        "shallow": [
+          1,
+          null,
+          56,
+          55,
+          false
+        ],
+        "own": [
+          1,
+          null,
+          56,
+          55,
+          false
+        ],
+        "quarter": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 120
+    },
+    "pitch_main_0_006": {
+      "pose": 0,
+      "code": 222,
+      "slot": 6,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 0.11323559659365401,
+      "reference": 0.11323559659365401,
+      "floor": -0.182673727066609,
+      "minimum_margin": -0.295909323660263,
+      "terminal_margin": -0.295909323660263,
+      "peak": [
+        36,
+        0.11550384137652214
+      ],
+      "speed": [
+        22,
+        0.0984947606921196
+      ],
+      "terminal": -0.182673727066609,
+      "remaining": 1.182673727066609,
+      "events": {
+        "shallow": [
+          2,
+          null,
+          52,
+          50,
+          false
+        ],
+        "own": [
+          2,
+          null,
+          52,
+          50,
+          false
+        ],
+        "quarter": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 120
+    },
+    "pitch_main_0_007": {
+      "pose": 0,
+      "code": null,
+      "slot": 7,
+      "vetoes": [
+        "joint"
+      ],
+      "first_breach": {
+        "step": 163,
+        "slots": [
+          0
+        ],
+        "radians": [
+          -0.7201312184333801
+        ]
+      },
+      "initial": 0.11323559659365401,
+      "reference": 0.11323559659365401,
+      "floor": -0.23052819860971696,
+      "minimum_margin": -0.34376379520337097,
+      "terminal_margin": -0.34376379520337097,
+      "peak": [
+        34,
+        0.1151424634619147
+      ],
+      "speed": [
+        24,
+        0.118811696767807
+      ],
+      "terminal": -0.23052819860971696,
+      "remaining": 1.230528198609717,
+      "events": {
+        "shallow": [
+          20,
+          null,
+          47,
+          27,
+          false
+        ],
+        "own": [
+          20,
+          null,
+          47,
+          27,
+          false
+        ],
+        "quarter": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 120
+    },
+    "pitch_main_0_008": {
+      "pose": 0,
+      "code": 135,
+      "slot": 8,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 0.11323559659365401,
+      "reference": 0.11323559659365401,
+      "floor": -0.18823405975593177,
+      "minimum_margin": -0.3014696563495858,
+      "terminal_margin": -0.3014696563495858,
+      "peak": [
+        35,
+        0.11634307848216707
+      ],
+      "speed": [
+        22,
+        0.07334978133440018
+      ],
+      "terminal": -0.18823405975593177,
+      "remaining": 1.1882340597559318,
+      "events": {
+        "shallow": [
+          1,
+          null,
+          56,
+          55,
+          false
+        ],
+        "own": [
+          1,
+          null,
+          56,
+          55,
+          false
+        ],
+        "quarter": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 120
+    },
+    "pitch_main_0_009": {
+      "pose": 0,
+      "code": 222,
+      "slot": 9,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 0.11323559659365401,
+      "reference": 0.11323559659365401,
+      "floor": -0.182673727066609,
+      "minimum_margin": -0.295909323660263,
+      "terminal_margin": -0.295909323660263,
+      "peak": [
+        36,
+        0.11550384137652214
+      ],
+      "speed": [
+        22,
+        0.0984947606921196
+      ],
+      "terminal": -0.182673727066609,
+      "remaining": 1.182673727066609,
+      "events": {
+        "shallow": [
+          2,
+          null,
+          52,
+          50,
+          false
+        ],
+        "own": [
+          2,
+          null,
+          52,
+          50,
+          false
+        ],
+        "quarter": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 120
+    },
+    "pitch_main_0_010": {
+      "pose": 0,
+      "code": null,
+      "slot": 10,
+      "vetoes": [
+        "joint"
+      ],
+      "first_breach": {
+        "step": 163,
+        "slots": [
+          0
+        ],
+        "radians": [
+          -0.7201312184333801
+        ]
+      },
+      "initial": 0.11323559659365401,
+      "reference": 0.11323559659365401,
+      "floor": -0.23052819840608407,
+      "minimum_margin": -0.3437637949997381,
+      "terminal_margin": -0.3437637949997381,
+      "peak": [
+        34,
+        0.1151424634619147
+      ],
+      "speed": [
+        24,
+        0.118811696767807
+      ],
+      "terminal": -0.23052819840608407,
+      "remaining": 1.230528198406084,
+      "events": {
+        "shallow": [
+          20,
+          null,
+          47,
+          27,
+          false
+        ],
+        "own": [
+          20,
+          null,
+          47,
+          27,
+          false
+        ],
+        "quarter": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 120
+    },
+    "pitch_main_0_011": {
+      "pose": 0,
+      "code": 141,
+      "slot": 11,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 0.11323559659365401,
+      "reference": 0.11323559659365401,
+      "floor": -0.19018184700225982,
+      "minimum_margin": -0.3034174435959138,
+      "terminal_margin": -0.3034174435959138,
+      "peak": [
+        34,
+        0.11577477316978246
+      ],
+      "speed": [
+        22,
+        0.08375723659992218
+      ],
+      "terminal": -0.19018184700225982,
+      "remaining": 1.1901818470022598,
+      "events": {
+        "shallow": [
+          1,
+          null,
+          52,
+          51,
+          false
+        ],
+        "own": [
+          1,
+          null,
+          52,
+          51,
+          false
+        ],
+        "quarter": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 120
+    },
+    "pitch_main_0_012": {
+      "pose": 0,
+      "code": 222,
+      "slot": 12,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 0.11323559659365401,
+      "reference": 0.11323559659365401,
+      "floor": -0.182673727066609,
+      "minimum_margin": -0.295909323660263,
+      "terminal_margin": -0.295909323660263,
+      "peak": [
+        36,
+        0.11550384137652214
+      ],
+      "speed": [
+        22,
+        0.0984947606921196
+      ],
+      "terminal": -0.182673727066609,
+      "remaining": 1.182673727066609,
+      "events": {
+        "shallow": [
+          2,
+          null,
+          52,
+          50,
+          false
+        ],
+        "own": [
+          2,
+          null,
+          52,
+          50,
+          false
+        ],
+        "quarter": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 120
+    },
+    "pitch_main_0_013": {
+      "pose": 0,
+      "code": null,
+      "slot": 13,
+      "vetoes": [
+        "joint"
+      ],
+      "first_breach": {
+        "step": 163,
+        "slots": [
+          0
+        ],
+        "radians": [
+          -0.7201312184333801
+        ]
+      },
+      "initial": 0.11323559659365401,
+      "reference": 0.11323559659365401,
+      "floor": -0.23052819840608407,
+      "minimum_margin": -0.3437637949997381,
+      "terminal_margin": -0.3437637949997381,
+      "peak": [
+        34,
+        0.1151424634619147
+      ],
+      "speed": [
+        24,
+        0.118811696767807
+      ],
+      "terminal": -0.23052819840608407,
+      "remaining": 1.230528198406084,
+      "events": {
+        "shallow": [
+          20,
+          null,
+          47,
+          27,
+          false
+        ],
+        "own": [
+          20,
+          null,
+          47,
+          27,
+          false
+        ],
+        "quarter": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 120
+    },
+    "pitch_main_0_014": {
+      "pose": 0,
+      "code": 141,
+      "slot": 14,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 0.11323559659365401,
+      "reference": 0.11323559659365401,
+      "floor": -0.19018184264630378,
+      "minimum_margin": -0.3034174392399578,
+      "terminal_margin": -0.3034174392399578,
+      "peak": [
+        34,
+        0.11577477316978246
+      ],
+      "speed": [
+        22,
+        0.08375723659992218
+      ],
+      "terminal": -0.19018184264630378,
+      "remaining": 1.1901818426463038,
+      "events": {
+        "shallow": [
+          1,
+          null,
+          52,
+          51,
+          false
+        ],
+        "own": [
+          1,
+          null,
+          52,
+          51,
+          false
+        ],
+        "quarter": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 120
+    },
+    "pitch_main_0_015": {
+      "pose": 0,
+      "code": 135,
+      "slot": 15,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 0.11323559659365401,
+      "reference": 0.11323559659365401,
+      "floor": -0.1882340603319237,
+      "minimum_margin": -0.3014696569255777,
+      "terminal_margin": -0.3014696569255777,
+      "peak": [
+        35,
+        0.11634307848216707
+      ],
+      "speed": [
+        22,
+        0.07334978133440018
+      ],
+      "terminal": -0.1882340603319237,
+      "remaining": 1.1882340603319237,
+      "events": {
+        "shallow": [
+          1,
+          null,
+          56,
+          55,
+          false
+        ],
+        "own": [
+          1,
+          null,
+          56,
+          55,
+          false
+        ],
+        "quarter": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 120
+    },
+    "pitch_main_4_000": {
+      "pose": 4,
+      "code": null,
+      "slot": 0,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 0.020925129588801994,
+      "reference": 0.11323559659365401,
+      "floor": 0.0010803785633353158,
+      "minimum_margin": -0.11215521803031869,
+      "terminal_margin": -0.10033170770211797,
+      "peak": [
+        100,
+        0.037324381225765535
+      ],
+      "speed": [
+        91,
+        0.1530916541814804
+      ],
+      "terminal": 0.012903888891536042,
+      "remaining": 0.987096111108464,
+      "events": {
+        "shallow": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "own": [
+          21,
+          null,
+          128,
+          107,
+          false
+        ],
+        "quarter": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 55
+    },
+    "pitch_main_4_001": {
+      "pose": 4,
+      "code": 141,
+      "slot": 1,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 0.020925129588801994,
+      "reference": 0.11323559659365401,
+      "floor": 0.07172866095329589,
+      "minimum_margin": -0.04150693564035812,
+      "terminal_margin": 0.1258826275995215,
+      "peak": [
+        240,
+        0.23911822419317552
+      ],
+      "speed": [
+        103,
+        0.31916192173957825
+      ],
+      "terminal": 0.23911822419317552,
+      "remaining": 0.7608817758068245,
+      "events": {
+        "shallow": [
+          162,
+          162,
+          null,
+          79,
+          false
+        ],
+        "own": [
+          1,
+          1,
+          null,
+          240,
+          true
+        ],
+        "quarter": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 0
+    },
+    "pitch_main_4_002": {
+      "pose": 4,
+      "code": 135,
+      "slot": 2,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 0.020925129588801994,
+      "reference": 0.11323559659365401,
+      "floor": 0.08593159804202877,
+      "minimum_margin": -0.02730399855162524,
+      "terminal_margin": 0.14752512563344133,
+      "peak": [
+        240,
+        0.26076072222709534
+      ],
+      "speed": [
+        102,
+        0.36358633637428284
+      ],
+      "terminal": 0.26076072222709534,
+      "remaining": 0.7392392777729047,
+      "events": {
+        "shallow": [
+          145,
+          145,
+          null,
+          96,
+          false
+        ],
+        "own": [
+          1,
+          1,
+          null,
+          240,
+          true
+        ],
+        "quarter": [
+          236,
+          236,
+          null,
+          5,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 0
+    },
+    "pitch_main_4_003": {
+      "pose": 4,
+      "code": 222,
+      "slot": 3,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 0.020925129588801994,
+      "reference": 0.11323559659365401,
+      "floor": 0.06522840356670656,
+      "minimum_margin": -0.04800719302694745,
+      "terminal_margin": 0.12553187673881006,
+      "peak": [
+        240,
+        0.23876747333246406
+      ],
+      "speed": [
+        102,
+        0.2286301702260971
+      ],
+      "terminal": 0.23876747333246406,
+      "remaining": 0.7612325266675359,
+      "events": {
+        "shallow": [
+          168,
+          168,
+          null,
+          73,
+          false
+        ],
+        "own": [
+          13,
+          13,
+          null,
+          228,
+          true
+        ],
+        "quarter": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 0
+    },
+    "pitch_main_4_004": {
+      "pose": 4,
+      "code": 141,
+      "slot": 4,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 0.020925129588801994,
+      "reference": 0.11323559659365401,
+      "floor": 0.07172866095329589,
+      "minimum_margin": -0.04150693564035812,
+      "terminal_margin": 0.1258826275995215,
+      "peak": [
+        240,
+        0.23911822419317552
+      ],
+      "speed": [
+        103,
+        0.31916192173957825
+      ],
+      "terminal": 0.23911822419317552,
+      "remaining": 0.7608817758068245,
+      "events": {
+        "shallow": [
+          162,
+          162,
+          null,
+          79,
+          false
+        ],
+        "own": [
+          1,
+          1,
+          null,
+          240,
+          true
+        ],
+        "quarter": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 0
+    },
+    "pitch_main_4_005": {
+      "pose": 4,
+      "code": 135,
+      "slot": 5,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 0.020925129588801994,
+      "reference": 0.11323559659365401,
+      "floor": 0.08593159804202877,
+      "minimum_margin": -0.02730399855162524,
+      "terminal_margin": 0.14752512563344133,
+      "peak": [
+        240,
+        0.26076072222709534
+      ],
+      "speed": [
+        102,
+        0.36358633637428284
+      ],
+      "terminal": 0.26076072222709534,
+      "remaining": 0.7392392777729047,
+      "events": {
+        "shallow": [
+          145,
+          145,
+          null,
+          96,
+          false
+        ],
+        "own": [
+          1,
+          1,
+          null,
+          240,
+          true
+        ],
+        "quarter": [
+          236,
+          236,
+          null,
+          5,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 0
+    },
+    "pitch_main_4_006": {
+      "pose": 4,
+      "code": 222,
+      "slot": 6,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 0.020925129588801994,
+      "reference": 0.11323559659365401,
+      "floor": 0.06522840356670656,
+      "minimum_margin": -0.04800719302694745,
+      "terminal_margin": 0.12553187673881006,
+      "peak": [
+        240,
+        0.23876747333246406
+      ],
+      "speed": [
+        102,
+        0.2286301702260971
+      ],
+      "terminal": 0.23876747333246406,
+      "remaining": 0.7612325266675359,
+      "events": {
+        "shallow": [
+          168,
+          168,
+          null,
+          73,
+          false
+        ],
+        "own": [
+          13,
+          13,
+          null,
+          228,
+          true
+        ],
+        "quarter": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 0
+    },
+    "pitch_main_4_007": {
+      "pose": 4,
+      "code": null,
+      "slot": 7,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 0.020925129588801994,
+      "reference": 0.11323559659365401,
+      "floor": 0.0010802523367896555,
+      "minimum_margin": -0.11215534425686435,
+      "terminal_margin": -0.10033165231397057,
+      "peak": [
+        100,
+        0.037324381225765535
+      ],
+      "speed": [
+        91,
+        0.1530916541814804
+      ],
+      "terminal": 0.012903944279683444,
+      "remaining": 0.9870960557203166,
+      "events": {
+        "shallow": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "own": [
+          21,
+          null,
+          128,
+          107,
+          false
+        ],
+        "quarter": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 55
+    },
+    "pitch_main_4_008": {
+      "pose": 4,
+      "code": 135,
+      "slot": 8,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 0.020925129588801994,
+      "reference": 0.11323559659365401,
+      "floor": 0.08593159804202877,
+      "minimum_margin": -0.02730399855162524,
+      "terminal_margin": 0.14752512563344133,
+      "peak": [
+        240,
+        0.26076072222709534
+      ],
+      "speed": [
+        102,
+        0.36358633637428284
+      ],
+      "terminal": 0.26076072222709534,
+      "remaining": 0.7392392777729047,
+      "events": {
+        "shallow": [
+          145,
+          145,
+          null,
+          96,
+          false
+        ],
+        "own": [
+          1,
+          1,
+          null,
+          240,
+          true
+        ],
+        "quarter": [
+          236,
+          236,
+          null,
+          5,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 0
+    },
+    "pitch_main_4_009": {
+      "pose": 4,
+      "code": 222,
+      "slot": 9,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 0.020925129588801994,
+      "reference": 0.11323559659365401,
+      "floor": 0.06522840356670656,
+      "minimum_margin": -0.04800719302694745,
+      "terminal_margin": 0.12553187673881006,
+      "peak": [
+        240,
+        0.23876747333246406
+      ],
+      "speed": [
+        102,
+        0.2286301702260971
+      ],
+      "terminal": 0.23876747333246406,
+      "remaining": 0.7612325266675359,
+      "events": {
+        "shallow": [
+          168,
+          168,
+          null,
+          73,
+          false
+        ],
+        "own": [
+          13,
+          13,
+          null,
+          228,
+          true
+        ],
+        "quarter": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 0
+    },
+    "pitch_main_4_010": {
+      "pose": 4,
+      "code": null,
+      "slot": 10,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 0.020925129588801994,
+      "reference": 0.11323559659365401,
+      "floor": 0.0010803785633353158,
+      "minimum_margin": -0.11215521803031869,
+      "terminal_margin": -0.10033188872295717,
+      "peak": [
+        100,
+        0.037324381225765535
+      ],
+      "speed": [
+        91,
+        0.1530916541814804
+      ],
+      "terminal": 0.012903707870696834,
+      "remaining": 0.9870962921293032,
+      "events": {
+        "shallow": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "own": [
+          21,
+          null,
+          128,
+          107,
+          false
+        ],
+        "quarter": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 55
+    },
+    "pitch_main_4_011": {
+      "pose": 4,
+      "code": 141,
+      "slot": 11,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 0.020925129588801994,
+      "reference": 0.11323559659365401,
+      "floor": 0.07172866095329589,
+      "minimum_margin": -0.04150693564035812,
+      "terminal_margin": 0.1258826275995215,
+      "peak": [
+        240,
+        0.23911822419317552
+      ],
+      "speed": [
+        103,
+        0.31916192173957825
+      ],
+      "terminal": 0.23911822419317552,
+      "remaining": 0.7608817758068245,
+      "events": {
+        "shallow": [
+          162,
+          162,
+          null,
+          79,
+          false
+        ],
+        "own": [
+          1,
+          1,
+          null,
+          240,
+          true
+        ],
+        "quarter": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 0
+    },
+    "pitch_main_4_012": {
+      "pose": 4,
+      "code": 222,
+      "slot": 12,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 0.020925129588801994,
+      "reference": 0.11323559659365401,
+      "floor": 0.06522840356670656,
+      "minimum_margin": -0.04800719302694745,
+      "terminal_margin": 0.12553187673881006,
+      "peak": [
+        240,
+        0.23876747333246406
+      ],
+      "speed": [
+        102,
+        0.2286301702260971
+      ],
+      "terminal": 0.23876747333246406,
+      "remaining": 0.7612325266675359,
+      "events": {
+        "shallow": [
+          168,
+          168,
+          null,
+          73,
+          false
+        ],
+        "own": [
+          13,
+          13,
+          null,
+          228,
+          true
+        ],
+        "quarter": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 0
+    },
+    "pitch_main_4_013": {
+      "pose": 4,
+      "code": null,
+      "slot": 13,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 0.020925129588801994,
+      "reference": 0.11323559659365401,
+      "floor": 0.0010803785633353158,
+      "minimum_margin": -0.11215521803031869,
+      "terminal_margin": -0.10033176309026892,
+      "peak": [
+        100,
+        0.037324381225765535
+      ],
+      "speed": [
+        91,
+        0.1530916541814804
+      ],
+      "terminal": 0.012903833503385087,
+      "remaining": 0.9870961664966149,
+      "events": {
+        "shallow": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "own": [
+          21,
+          null,
+          128,
+          107,
+          false
+        ],
+        "quarter": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 55
+    },
+    "pitch_main_4_014": {
+      "pose": 4,
+      "code": 141,
+      "slot": 14,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 0.020925129588801994,
+      "reference": 0.11323559659365401,
+      "floor": 0.07172866095329589,
+      "minimum_margin": -0.04150693564035812,
+      "terminal_margin": 0.1258826275995215,
+      "peak": [
+        240,
+        0.23911822419317552
+      ],
+      "speed": [
+        103,
+        0.31916192173957825
+      ],
+      "terminal": 0.23911822419317552,
+      "remaining": 0.7608817758068245,
+      "events": {
+        "shallow": [
+          162,
+          162,
+          null,
+          79,
+          false
+        ],
+        "own": [
+          1,
+          1,
+          null,
+          240,
+          true
+        ],
+        "quarter": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 0
+    },
+    "pitch_main_4_015": {
+      "pose": 4,
+      "code": 135,
+      "slot": 15,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 0.020925129588801994,
+      "reference": 0.11323559659365401,
+      "floor": 0.08593159804202877,
+      "minimum_margin": -0.02730399855162524,
+      "terminal_margin": 0.14752512563344133,
+      "peak": [
+        240,
+        0.26076072222709534
+      ],
+      "speed": [
+        102,
+        0.36358633637428284
+      ],
+      "terminal": 0.26076072222709534,
+      "remaining": 0.7392392777729047,
+      "events": {
+        "shallow": [
+          145,
+          145,
+          null,
+          96,
+          false
+        ],
+        "own": [
+          1,
+          1,
+          null,
+          240,
+          true
+        ],
+        "quarter": [
+          236,
+          236,
+          null,
+          5,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 0
+    },
+    "pitch_main_5_000": {
+      "pose": 5,
+      "code": null,
+      "slot": 0,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 1.749719835686392e-08,
+      "reference": 4.5852123875533835e-08,
+      "floor": 0.0014207025894705794,
+      "minimum_margin": 0.0014206567373467038,
+      "terminal_margin": 0.011876416701134929,
+      "peak": [
+        106,
+        0.021770739362166225
+      ],
+      "speed": [
+        97,
+        0.10593915730714798
+      ],
+      "terminal": 0.011876462553258804,
+      "remaining": 0.9881235374467412,
+      "events": {
+        "shallow": [
+          20,
+          20,
+          null,
+          221,
+          true
+        ],
+        "own": [
+          20,
+          20,
+          null,
+          221,
+          true
+        ],
+        "quarter": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 57
+    },
+    "pitch_main_5_001": {
+      "pose": 5,
+      "code": 141,
+      "slot": 1,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 1.749719835686392e-08,
+      "reference": 4.5852123875533835e-08,
+      "floor": 0.0447702106761696,
+      "minimum_margin": 0.04477016482404572,
+      "terminal_margin": 0.17914783080361474,
+      "peak": [
+        240,
+        0.1791478766557386
+      ],
+      "speed": [
+        103,
+        0.26835834980010986
+      ],
+      "terminal": 0.1791478766557386,
+      "remaining": 0.8208521233442614,
+      "events": {
+        "shallow": [
+          1,
+          1,
+          null,
+          240,
+          true
+        ],
+        "own": [
+          1,
+          1,
+          null,
+          240,
+          true
+        ],
+        "quarter": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 0
+    },
+    "pitch_main_5_002": {
+      "pose": 5,
+      "code": 135,
+      "slot": 2,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 1.749719835686392e-08,
+      "reference": 4.5852123875533835e-08,
+      "floor": 0.05662583997672854,
+      "minimum_margin": 0.05662579412460467,
+      "terminal_margin": 0.19458998808047312,
+      "peak": [
+        240,
+        0.194590033932597
+      ],
+      "speed": [
+        102,
+        0.3148963749408722
+      ],
+      "terminal": 0.194590033932597,
+      "remaining": 0.805409966067403,
+      "events": {
+        "shallow": [
+          1,
+          1,
+          null,
+          240,
+          true
+        ],
+        "own": [
+          1,
+          1,
+          null,
+          240,
+          true
+        ],
+        "quarter": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 0
+    },
+    "pitch_main_5_003": {
+      "pose": 5,
+      "code": 222,
+      "slot": 3,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 1.749719835686392e-08,
+      "reference": 4.5852123875533835e-08,
+      "floor": 0.04622836555290277,
+      "minimum_margin": 0.0462283197007789,
+      "terminal_margin": 0.2016692974337726,
+      "peak": [
+        240,
+        0.20166934328589647
+      ],
+      "speed": [
+        102,
+        0.16493423283100128
+      ],
+      "terminal": 0.20166934328589647,
+      "remaining": 0.7983306567141035,
+      "events": {
+        "shallow": [
+          13,
+          13,
+          null,
+          228,
+          true
+        ],
+        "own": [
+          13,
+          13,
+          null,
+          228,
+          true
+        ],
+        "quarter": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 0
+    },
+    "pitch_main_5_004": {
+      "pose": 5,
+      "code": 141,
+      "slot": 4,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 1.749719835686392e-08,
+      "reference": 4.5852123875533835e-08,
+      "floor": 0.0447702106761696,
+      "minimum_margin": 0.04477016482404572,
+      "terminal_margin": 0.17914783080361474,
+      "peak": [
+        240,
+        0.1791478766557386
+      ],
+      "speed": [
+        103,
+        0.26835834980010986
+      ],
+      "terminal": 0.1791478766557386,
+      "remaining": 0.8208521233442614,
+      "events": {
+        "shallow": [
+          1,
+          1,
+          null,
+          240,
+          true
+        ],
+        "own": [
+          1,
+          1,
+          null,
+          240,
+          true
+        ],
+        "quarter": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 0
+    },
+    "pitch_main_5_005": {
+      "pose": 5,
+      "code": 135,
+      "slot": 5,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 1.749719835686392e-08,
+      "reference": 4.5852123875533835e-08,
+      "floor": 0.05662583997672854,
+      "minimum_margin": 0.05662579412460467,
+      "terminal_margin": 0.19458977421074053,
+      "peak": [
+        240,
+        0.1945898200628644
+      ],
+      "speed": [
+        102,
+        0.3148963749408722
+      ],
+      "terminal": 0.1945898200628644,
+      "remaining": 0.8054101799371356,
+      "events": {
+        "shallow": [
+          1,
+          1,
+          null,
+          240,
+          true
+        ],
+        "own": [
+          1,
+          1,
+          null,
+          240,
+          true
+        ],
+        "quarter": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 0
+    },
+    "pitch_main_5_006": {
+      "pose": 5,
+      "code": 222,
+      "slot": 6,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 1.749719835686392e-08,
+      "reference": 4.5852123875533835e-08,
+      "floor": 0.04622836555290277,
+      "minimum_margin": 0.0462283197007789,
+      "terminal_margin": 0.2016692974337726,
+      "peak": [
+        240,
+        0.20166934328589647
+      ],
+      "speed": [
+        102,
+        0.16493423283100128
+      ],
+      "terminal": 0.20166934328589647,
+      "remaining": 0.7983306567141035,
+      "events": {
+        "shallow": [
+          13,
+          13,
+          null,
+          228,
+          true
+        ],
+        "own": [
+          13,
+          13,
+          null,
+          228,
+          true
+        ],
+        "quarter": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 0
+    },
+    "pitch_main_5_007": {
+      "pose": 5,
+      "code": null,
+      "slot": 7,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 1.749719835686392e-08,
+      "reference": 4.5852123875533835e-08,
+      "floor": 0.0014207025894705794,
+      "minimum_margin": 0.0014206567373467038,
+      "terminal_margin": 0.01187618026613535,
+      "peak": [
+        106,
+        0.021770739362166225
+      ],
+      "speed": [
+        97,
+        0.10593915730714798
+      ],
+      "terminal": 0.011876226118259225,
+      "remaining": 0.9881237738817408,
+      "events": {
+        "shallow": [
+          20,
+          20,
+          null,
+          221,
+          true
+        ],
+        "own": [
+          20,
+          20,
+          null,
+          221,
+          true
+        ],
+        "quarter": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 57
+    },
+    "pitch_main_5_008": {
+      "pose": 5,
+      "code": 135,
+      "slot": 8,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 1.749719835686392e-08,
+      "reference": 4.5852123875533835e-08,
+      "floor": 0.05662583997672854,
+      "minimum_margin": 0.05662579412460467,
+      "terminal_margin": 0.19458998808047312,
+      "peak": [
+        240,
+        0.194590033932597
+      ],
+      "speed": [
+        102,
+        0.3148963749408722
+      ],
+      "terminal": 0.194590033932597,
+      "remaining": 0.805409966067403,
+      "events": {
+        "shallow": [
+          1,
+          1,
+          null,
+          240,
+          true
+        ],
+        "own": [
+          1,
+          1,
+          null,
+          240,
+          true
+        ],
+        "quarter": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 0
+    },
+    "pitch_main_5_009": {
+      "pose": 5,
+      "code": 222,
+      "slot": 9,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 1.749719835686392e-08,
+      "reference": 4.5852123875533835e-08,
+      "floor": 0.04622836555290277,
+      "minimum_margin": 0.0462283197007789,
+      "terminal_margin": 0.2016692974337726,
+      "peak": [
+        240,
+        0.20166934328589647
+      ],
+      "speed": [
+        102,
+        0.16493423283100128
+      ],
+      "terminal": 0.20166934328589647,
+      "remaining": 0.7983306567141035,
+      "events": {
+        "shallow": [
+          13,
+          13,
+          null,
+          228,
+          true
+        ],
+        "own": [
+          13,
+          13,
+          null,
+          228,
+          true
+        ],
+        "quarter": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 0
+    },
+    "pitch_main_5_010": {
+      "pose": 5,
+      "code": null,
+      "slot": 10,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 1.749719835686392e-08,
+      "reference": 4.5852123875533835e-08,
+      "floor": 0.0014207025894705794,
+      "minimum_margin": 0.0014206567373467038,
+      "terminal_margin": 0.01187623942183258,
+      "peak": [
+        106,
+        0.021770739362166225
+      ],
+      "speed": [
+        97,
+        0.10593915730714798
+      ],
+      "terminal": 0.011876285273956455,
+      "remaining": 0.9881237147260435,
+      "events": {
+        "shallow": [
+          20,
+          20,
+          null,
+          221,
+          true
+        ],
+        "own": [
+          20,
+          20,
+          null,
+          221,
+          true
+        ],
+        "quarter": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 57
+    },
+    "pitch_main_5_011": {
+      "pose": 5,
+      "code": 141,
+      "slot": 11,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 1.749719835686392e-08,
+      "reference": 4.5852123875533835e-08,
+      "floor": 0.0447702106761696,
+      "minimum_margin": 0.04477016482404572,
+      "terminal_margin": 0.17914783080361474,
+      "peak": [
+        240,
+        0.1791478766557386
+      ],
+      "speed": [
+        103,
+        0.26835834980010986
+      ],
+      "terminal": 0.1791478766557386,
+      "remaining": 0.8208521233442614,
+      "events": {
+        "shallow": [
+          1,
+          1,
+          null,
+          240,
+          true
+        ],
+        "own": [
+          1,
+          1,
+          null,
+          240,
+          true
+        ],
+        "quarter": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 0
+    },
+    "pitch_main_5_012": {
+      "pose": 5,
+      "code": 222,
+      "slot": 12,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 1.749719835686392e-08,
+      "reference": 4.5852123875533835e-08,
+      "floor": 0.04622836555290277,
+      "minimum_margin": 0.0462283197007789,
+      "terminal_margin": 0.2016692974337726,
+      "peak": [
+        240,
+        0.20166934328589647
+      ],
+      "speed": [
+        102,
+        0.16493423283100128
+      ],
+      "terminal": 0.20166934328589647,
+      "remaining": 0.7983306567141035,
+      "events": {
+        "shallow": [
+          13,
+          13,
+          null,
+          228,
+          true
+        ],
+        "own": [
+          13,
+          13,
+          null,
+          228,
+          true
+        ],
+        "quarter": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 0
+    },
+    "pitch_main_5_013": {
+      "pose": 5,
+      "code": null,
+      "slot": 13,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 1.749719835686392e-08,
+      "reference": 4.5852123875533835e-08,
+      "floor": 0.0014207025894705794,
+      "minimum_margin": 0.0014206567373467038,
+      "terminal_margin": 0.01187618026613535,
+      "peak": [
+        106,
+        0.021770739362166225
+      ],
+      "speed": [
+        97,
+        0.10593915730714798
+      ],
+      "terminal": 0.011876226118259225,
+      "remaining": 0.9881237738817408,
+      "events": {
+        "shallow": [
+          20,
+          20,
+          null,
+          221,
+          true
+        ],
+        "own": [
+          20,
+          20,
+          null,
+          221,
+          true
+        ],
+        "quarter": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 57
+    },
+    "pitch_main_5_014": {
+      "pose": 5,
+      "code": 141,
+      "slot": 14,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 1.749719835686392e-08,
+      "reference": 4.5852123875533835e-08,
+      "floor": 0.0447702106761696,
+      "minimum_margin": 0.04477016482404572,
+      "terminal_margin": 0.17914783080361474,
+      "peak": [
+        240,
+        0.1791478766557386
+      ],
+      "speed": [
+        103,
+        0.26835834980010986
+      ],
+      "terminal": 0.1791478766557386,
+      "remaining": 0.8208521233442614,
+      "events": {
+        "shallow": [
+          1,
+          1,
+          null,
+          240,
+          true
+        ],
+        "own": [
+          1,
+          1,
+          null,
+          240,
+          true
+        ],
+        "quarter": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 0
+    },
+    "pitch_main_5_015": {
+      "pose": 5,
+      "code": 135,
+      "slot": 15,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 1.749719835686392e-08,
+      "reference": 4.5852123875533835e-08,
+      "floor": 0.05662583997672854,
+      "minimum_margin": 0.05662579412460467,
+      "terminal_margin": 0.19458977421074053,
+      "peak": [
+        240,
+        0.1945898200628644
+      ],
+      "speed": [
+        102,
+        0.3148963749408722
+      ],
+      "terminal": 0.1945898200628644,
+      "remaining": 0.8054101799371356,
+      "events": {
+        "shallow": [
+          1,
+          1,
+          null,
+          240,
+          true
+        ],
+        "own": [
+          1,
+          1,
+          null,
+          240,
+          true
+        ],
+        "quarter": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 0
+    },
+    "pitch_main_1_000": {
+      "pose": 1,
+      "code": null,
+      "slot": 0,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 4.5852123875533835e-08,
+      "reference": 4.5852123875533835e-08,
+      "floor": -0.28125528294861546,
+      "minimum_margin": -0.28125532880073933,
+      "terminal_margin": -0.28125532880073933,
+      "peak": [
+        99,
+        0.026708468151347642
+      ],
+      "speed": [
+        95,
+        0.316391259431839
+      ],
+      "terminal": -0.28125528294861546,
+      "remaining": 1.2812552829486155,
+      "events": {
+        "shallow": [
+          20,
+          null,
+          136,
+          116,
+          false
+        ],
+        "own": [
+          20,
+          null,
+          136,
+          116,
+          false
+        ],
+        "quarter": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 120
+    },
+    "pitch_main_1_001": {
+      "pose": 1,
+      "code": 141,
+      "slot": 1,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 4.5852123875533835e-08,
+      "reference": 4.5852123875533835e-08,
+      "floor": -0.24047068110961645,
+      "minimum_margin": -0.24047072696174032,
+      "terminal_margin": -0.24047072696174032,
+      "peak": [
+        106,
+        0.03044981456301954
+      ],
+      "speed": [
+        99,
+        0.2874995768070221
+      ],
+      "terminal": -0.24047068110961645,
+      "remaining": 1.2404706811096164,
+      "events": {
+        "shallow": [
+          1,
+          null,
+          167,
+          166,
+          false
+        ],
+        "own": [
+          1,
+          null,
+          167,
+          166,
+          false
+        ],
+        "quarter": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 120
+    },
+    "pitch_main_1_002": {
+      "pose": 1,
+      "code": 135,
+      "slot": 2,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 4.5852123875533835e-08,
+      "reference": 4.5852123875533835e-08,
+      "floor": -0.23740334590618506,
+      "minimum_margin": -0.23740339175830893,
+      "terminal_margin": -0.23740339175830893,
+      "peak": [
+        108,
+        0.028296071109483623
+      ],
+      "speed": [
+        102,
+        0.21417486667633057
+      ],
+      "terminal": -0.23740334590618506,
+      "remaining": 1.237403345906185,
+      "events": {
+        "shallow": [
+          1,
+          null,
+          165,
+          164,
+          false
+        ],
+        "own": [
+          1,
+          null,
+          165,
+          164,
+          false
+        ],
+        "quarter": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 120
+    },
+    "pitch_main_1_003": {
+      "pose": 1,
+      "code": 222,
+      "slot": 3,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 4.5852123875533835e-08,
+      "reference": 4.5852123875533835e-08,
+      "floor": -0.2233127681638627,
+      "minimum_margin": -0.22331281401598657,
+      "terminal_margin": -0.22331281401598657,
+      "peak": [
+        106,
+        0.0342249088679355
+      ],
+      "speed": [
+        97,
+        0.3515239357948303
+      ],
+      "terminal": -0.2233127681638627,
+      "remaining": 1.2233127681638627,
+      "events": {
+        "shallow": [
+          2,
+          null,
+          169,
+          167,
+          false
+        ],
+        "own": [
+          2,
+          null,
+          169,
+          167,
+          false
+        ],
+        "quarter": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 120
+    },
+    "pitch_main_1_004": {
+      "pose": 1,
+      "code": 141,
+      "slot": 4,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 4.5852123875533835e-08,
+      "reference": 4.5852123875533835e-08,
+      "floor": -0.24047068110961645,
+      "minimum_margin": -0.24047072696174032,
+      "terminal_margin": -0.24047072696174032,
+      "peak": [
+        106,
+        0.03044981456301954
+      ],
+      "speed": [
+        99,
+        0.2874995768070221
+      ],
+      "terminal": -0.24047068110961645,
+      "remaining": 1.2404706811096164,
+      "events": {
+        "shallow": [
+          1,
+          null,
+          167,
+          166,
+          false
+        ],
+        "own": [
+          1,
+          null,
+          167,
+          166,
+          false
+        ],
+        "quarter": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 120
+    },
+    "pitch_main_1_005": {
+      "pose": 1,
+      "code": 135,
+      "slot": 5,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 4.5852123875533835e-08,
+      "reference": 4.5852123875533835e-08,
+      "floor": -0.23740334590618506,
+      "minimum_margin": -0.23740339175830893,
+      "terminal_margin": -0.23740339175830893,
+      "peak": [
+        108,
+        0.028296071109483623
+      ],
+      "speed": [
+        102,
+        0.21417486667633057
+      ],
+      "terminal": -0.23740334590618506,
+      "remaining": 1.237403345906185,
+      "events": {
+        "shallow": [
+          1,
+          null,
+          165,
+          164,
+          false
+        ],
+        "own": [
+          1,
+          null,
+          165,
+          164,
+          false
+        ],
+        "quarter": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 120
+    },
+    "pitch_main_1_006": {
+      "pose": 1,
+      "code": 222,
+      "slot": 6,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 4.5852123875533835e-08,
+      "reference": 4.5852123875533835e-08,
+      "floor": -0.22331295556739272,
+      "minimum_margin": -0.2233130014195166,
+      "terminal_margin": -0.2233130014195166,
+      "peak": [
+        106,
+        0.0342249088679355
+      ],
+      "speed": [
+        97,
+        0.3515239357948303
+      ],
+      "terminal": -0.22331295556739272,
+      "remaining": 1.2233129555673927,
+      "events": {
+        "shallow": [
+          2,
+          null,
+          169,
+          167,
+          false
+        ],
+        "own": [
+          2,
+          null,
+          169,
+          167,
+          false
+        ],
+        "quarter": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 120
+    },
+    "pitch_main_1_007": {
+      "pose": 1,
+      "code": null,
+      "slot": 7,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 4.5852123875533835e-08,
+      "reference": 4.5852123875533835e-08,
+      "floor": -0.28125528195729,
+      "minimum_margin": -0.28125532780941387,
+      "terminal_margin": -0.28125532780941387,
+      "peak": [
+        99,
+        0.026708468151347642
+      ],
+      "speed": [
+        95,
+        0.316391259431839
+      ],
+      "terminal": -0.28125528195729,
+      "remaining": 1.28125528195729,
+      "events": {
+        "shallow": [
+          20,
+          null,
+          136,
+          116,
+          false
+        ],
+        "own": [
+          20,
+          null,
+          136,
+          116,
+          false
+        ],
+        "quarter": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 120
+    },
+    "pitch_main_1_008": {
+      "pose": 1,
+      "code": 135,
+      "slot": 8,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 4.5852123875533835e-08,
+      "reference": 4.5852123875533835e-08,
+      "floor": -0.2374029717563504,
+      "minimum_margin": -0.23740301760847426,
+      "terminal_margin": -0.23740301760847426,
+      "peak": [
+        108,
+        0.028296071109483623
+      ],
+      "speed": [
+        102,
+        0.21417486667633057
+      ],
+      "terminal": -0.2374029717563504,
+      "remaining": 1.2374029717563504,
+      "events": {
+        "shallow": [
+          1,
+          null,
+          165,
+          164,
+          false
+        ],
+        "own": [
+          1,
+          null,
+          165,
+          164,
+          false
+        ],
+        "quarter": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 120
+    },
+    "pitch_main_1_009": {
+      "pose": 1,
+      "code": 222,
+      "slot": 9,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 4.5852123875533835e-08,
+      "reference": 4.5852123875533835e-08,
+      "floor": -0.22331295556739272,
+      "minimum_margin": -0.2233130014195166,
+      "terminal_margin": -0.2233130014195166,
+      "peak": [
+        106,
+        0.0342249088679355
+      ],
+      "speed": [
+        97,
+        0.3515239357948303
+      ],
+      "terminal": -0.22331295556739272,
+      "remaining": 1.2233129555673927,
+      "events": {
+        "shallow": [
+          2,
+          null,
+          169,
+          167,
+          false
+        ],
+        "own": [
+          2,
+          null,
+          169,
+          167,
+          false
+        ],
+        "quarter": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 120
+    },
+    "pitch_main_1_010": {
+      "pose": 1,
+      "code": null,
+      "slot": 10,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 4.5852123875533835e-08,
+      "reference": 4.5852123875533835e-08,
+      "floor": -0.28125509277289296,
+      "minimum_margin": -0.28125513862501683,
+      "terminal_margin": -0.28125513862501683,
+      "peak": [
+        99,
+        0.026708468151347642
+      ],
+      "speed": [
+        95,
+        0.316391259431839
+      ],
+      "terminal": -0.28125509277289296,
+      "remaining": 1.281255092772893,
+      "events": {
+        "shallow": [
+          20,
+          null,
+          136,
+          116,
+          false
+        ],
+        "own": [
+          20,
+          null,
+          136,
+          116,
+          false
+        ],
+        "quarter": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 120
+    },
+    "pitch_main_1_011": {
+      "pose": 1,
+      "code": 141,
+      "slot": 11,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 4.5852123875533835e-08,
+      "reference": 4.5852123875533835e-08,
+      "floor": -0.24047121428949803,
+      "minimum_margin": -0.2404712601416219,
+      "terminal_margin": -0.2404712601416219,
+      "peak": [
+        106,
+        0.03044981456301954
+      ],
+      "speed": [
+        99,
+        0.2874995768070221
+      ],
+      "terminal": -0.24047121428949803,
+      "remaining": 1.240471214289498,
+      "events": {
+        "shallow": [
+          1,
+          null,
+          167,
+          166,
+          false
+        ],
+        "own": [
+          1,
+          null,
+          167,
+          166,
+          false
+        ],
+        "quarter": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 120
+    },
+    "pitch_main_1_012": {
+      "pose": 1,
+      "code": 222,
+      "slot": 12,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 4.5852123875533835e-08,
+      "reference": 4.5852123875533835e-08,
+      "floor": -0.22331295556739272,
+      "minimum_margin": -0.2233130014195166,
+      "terminal_margin": -0.2233130014195166,
+      "peak": [
+        106,
+        0.0342249088679355
+      ],
+      "speed": [
+        97,
+        0.3515239357948303
+      ],
+      "terminal": -0.22331295556739272,
+      "remaining": 1.2233129555673927,
+      "events": {
+        "shallow": [
+          2,
+          null,
+          169,
+          167,
+          false
+        ],
+        "own": [
+          2,
+          null,
+          169,
+          167,
+          false
+        ],
+        "quarter": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 120
+    },
+    "pitch_main_1_013": {
+      "pose": 1,
+      "code": null,
+      "slot": 13,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 4.5852123875533835e-08,
+      "reference": 4.5852123875533835e-08,
+      "floor": -0.28125509268277216,
+      "minimum_margin": -0.28125513853489603,
+      "terminal_margin": -0.28125513853489603,
+      "peak": [
+        99,
+        0.026708468151347642
+      ],
+      "speed": [
+        95,
+        0.316391259431839
+      ],
+      "terminal": -0.28125509268277216,
+      "remaining": 1.2812550926827722,
+      "events": {
+        "shallow": [
+          20,
+          null,
+          136,
+          116,
+          false
+        ],
+        "own": [
+          20,
+          null,
+          136,
+          116,
+          false
+        ],
+        "quarter": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 120
+    },
+    "pitch_main_1_014": {
+      "pose": 1,
+      "code": 141,
+      "slot": 14,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 4.5852123875533835e-08,
+      "reference": 4.5852123875533835e-08,
+      "floor": -0.24047068110961645,
+      "minimum_margin": -0.24047072696174032,
+      "terminal_margin": -0.24047072696174032,
+      "peak": [
+        106,
+        0.03044981456301954
+      ],
+      "speed": [
+        99,
+        0.2874995768070221
+      ],
+      "terminal": -0.24047068110961645,
+      "remaining": 1.2404706811096164,
+      "events": {
+        "shallow": [
+          1,
+          null,
+          167,
+          166,
+          false
+        ],
+        "own": [
+          1,
+          null,
+          167,
+          166,
+          false
+        ],
+        "quarter": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 120
+    },
+    "pitch_main_1_015": {
+      "pose": 1,
+      "code": 135,
+      "slot": 15,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 4.5852123875533835e-08,
+      "reference": 4.5852123875533835e-08,
+      "floor": -0.23740334590618506,
+      "minimum_margin": -0.23740339175830893,
+      "terminal_margin": -0.23740339175830893,
+      "peak": [
+        108,
+        0.028296071109483623
+      ],
+      "speed": [
+        102,
+        0.21417486667633057
+      ],
+      "terminal": -0.23740334590618506,
+      "remaining": 1.237403345906185,
+      "events": {
+        "shallow": [
+          1,
+          null,
+          165,
+          164,
+          false
+        ],
+        "own": [
+          1,
+          null,
+          165,
+          164,
+          false
+        ],
+        "quarter": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 120
+    },
+    "pitch_main_2_000": {
+      "pose": 2,
+      "code": null,
+      "slot": 0,
+      "vetoes": [
+        "joint"
+      ],
+      "first_breach": {
+        "step": 152,
+        "slots": [
+          6
+        ],
+        "radians": [
+          0.7205126285552979
+        ]
+      },
+      "initial": 0.11323559659365401,
+      "reference": 0.11323559659365401,
+      "floor": -0.29105272767556833,
+      "minimum_margin": -0.40428832426922234,
+      "terminal_margin": -0.40428832426922234,
+      "peak": [
+        75,
+        0.1320039995425173
+      ],
+      "speed": [
+        59,
+        0.28234946727752686
+      ],
+      "terminal": -0.29105272767556833,
+      "remaining": 1.2910527276755683,
+      "events": {
+        "shallow": [
+          20,
+          null,
+          121,
+          101,
+          false
+        ],
+        "own": [
+          20,
+          null,
+          121,
+          101,
+          false
+        ],
+        "quarter": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 120
+    },
+    "pitch_main_2_001": {
+      "pose": 2,
+      "code": 141,
+      "slot": 1,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 0.11323559659365401,
+      "reference": 0.11323559659365401,
+      "floor": -0.18789418809313663,
+      "minimum_margin": -0.30112978468679064,
+      "terminal_margin": -0.30112978468679064,
+      "peak": [
+        86,
+        0.13283576251710005
+      ],
+      "speed": [
+        60,
+        0.12634918093681335
+      ],
+      "terminal": -0.18789418809313663,
+      "remaining": 1.1878941880931366,
+      "events": {
+        "shallow": [
+          1,
+          null,
+          146,
+          145,
+          false
+        ],
+        "own": [
+          1,
+          null,
+          146,
+          145,
+          false
+        ],
+        "quarter": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 120
+    },
+    "pitch_main_2_002": {
+      "pose": 2,
+      "code": 135,
+      "slot": 2,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 0.11323559659365401,
+      "reference": 0.11323559659365401,
+      "floor": -0.19077554805767716,
+      "minimum_margin": -0.30401114465133117,
+      "terminal_margin": -0.30401114465133117,
+      "peak": [
+        80,
+        0.13223966758810668
+      ],
+      "speed": [
+        59,
+        0.17476724088191986
+      ],
+      "terminal": -0.19077554805767716,
+      "remaining": 1.1907755480576772,
+      "events": {
+        "shallow": [
+          1,
+          null,
+          142,
+          141,
+          false
+        ],
+        "own": [
+          1,
+          null,
+          142,
+          141,
+          false
+        ],
+        "quarter": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 120
+    },
+    "pitch_main_2_003": {
+      "pose": 2,
+      "code": 222,
+      "slot": 3,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 0.11323559659365401,
+      "reference": 0.11323559659365401,
+      "floor": -0.19164602974627787,
+      "minimum_margin": -0.3048816263399319,
+      "terminal_margin": -0.3048816263399319,
+      "peak": [
+        93,
+        0.1355747279585202
+      ],
+      "speed": [
+        60,
+        0.20556916296482086
+      ],
+      "terminal": -0.19164602974627787,
+      "remaining": 1.1916460297462779,
+      "events": {
+        "shallow": [
+          1,
+          null,
+          148,
+          147,
+          false
+        ],
+        "own": [
+          1,
+          null,
+          148,
+          147,
+          false
+        ],
+        "quarter": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 120
+    },
+    "pitch_main_2_004": {
+      "pose": 2,
+      "code": 141,
+      "slot": 4,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 0.11323559659365401,
+      "reference": 0.11323559659365401,
+      "floor": -0.187894020574092,
+      "minimum_margin": -0.301129617167746,
+      "terminal_margin": -0.301129617167746,
+      "peak": [
+        86,
+        0.13283576251710005
+      ],
+      "speed": [
+        60,
+        0.12634918093681335
+      ],
+      "terminal": -0.187894020574092,
+      "remaining": 1.187894020574092,
+      "events": {
+        "shallow": [
+          1,
+          null,
+          146,
+          145,
+          false
+        ],
+        "own": [
+          1,
+          null,
+          146,
+          145,
+          false
+        ],
+        "quarter": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 120
+    },
+    "pitch_main_2_005": {
+      "pose": 2,
+      "code": 135,
+      "slot": 5,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 0.11323559659365401,
+      "reference": 0.11323559659365401,
+      "floor": -0.19077554805767716,
+      "minimum_margin": -0.30401114465133117,
+      "terminal_margin": -0.30401114465133117,
+      "peak": [
+        80,
+        0.13223966758810668
+      ],
+      "speed": [
+        59,
+        0.17476724088191986
+      ],
+      "terminal": -0.19077554805767716,
+      "remaining": 1.1907755480576772,
+      "events": {
+        "shallow": [
+          1,
+          null,
+          142,
+          141,
+          false
+        ],
+        "own": [
+          1,
+          null,
+          142,
+          141,
+          false
+        ],
+        "quarter": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 120
+    },
+    "pitch_main_2_006": {
+      "pose": 2,
+      "code": 222,
+      "slot": 6,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 0.11323559659365401,
+      "reference": 0.11323559659365401,
+      "floor": -0.19164603686258386,
+      "minimum_margin": -0.30488163345623787,
+      "terminal_margin": -0.30488163345623787,
+      "peak": [
+        93,
+        0.1355747279585202
+      ],
+      "speed": [
+        60,
+        0.20556916296482086
+      ],
+      "terminal": -0.19164603686258386,
+      "remaining": 1.1916460368625839,
+      "events": {
+        "shallow": [
+          1,
+          null,
+          148,
+          147,
+          false
+        ],
+        "own": [
+          1,
+          null,
+          148,
+          147,
+          false
+        ],
+        "quarter": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 120
+    },
+    "pitch_main_2_007": {
+      "pose": 2,
+      "code": null,
+      "slot": 7,
+      "vetoes": [
+        "joint"
+      ],
+      "first_breach": {
+        "step": 152,
+        "slots": [
+          6
+        ],
+        "radians": [
+          0.7205126285552979
+        ]
+      },
+      "initial": 0.11323559659365401,
+      "reference": 0.11323559659365401,
+      "floor": -0.2910529236573476,
+      "minimum_margin": -0.4042885202510016,
+      "terminal_margin": -0.4042885202510016,
+      "peak": [
+        75,
+        0.1320039995425173
+      ],
+      "speed": [
+        59,
+        0.28234946727752686
+      ],
+      "terminal": -0.2910529236573476,
+      "remaining": 1.2910529236573476,
+      "events": {
+        "shallow": [
+          20,
+          null,
+          121,
+          101,
+          false
+        ],
+        "own": [
+          20,
+          null,
+          121,
+          101,
+          false
+        ],
+        "quarter": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 120
+    },
+    "pitch_main_2_008": {
+      "pose": 2,
+      "code": 135,
+      "slot": 8,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 0.11323559659365401,
+      "reference": 0.11323559659365401,
+      "floor": -0.19077554805767716,
+      "minimum_margin": -0.30401114465133117,
+      "terminal_margin": -0.30401114465133117,
+      "peak": [
+        80,
+        0.13223966758810668
+      ],
+      "speed": [
+        59,
+        0.17476724088191986
+      ],
+      "terminal": -0.19077554805767716,
+      "remaining": 1.1907755480576772,
+      "events": {
+        "shallow": [
+          1,
+          null,
+          142,
+          141,
+          false
+        ],
+        "own": [
+          1,
+          null,
+          142,
+          141,
+          false
+        ],
+        "quarter": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 120
+    },
+    "pitch_main_2_009": {
+      "pose": 2,
+      "code": 222,
+      "slot": 9,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 0.11323559659365401,
+      "reference": 0.11323559659365401,
+      "floor": -0.1916460335781338,
+      "minimum_margin": -0.3048816301717878,
+      "terminal_margin": -0.3048816301717878,
+      "peak": [
+        93,
+        0.1355747279585202
+      ],
+      "speed": [
+        60,
+        0.20556916296482086
+      ],
+      "terminal": -0.1916460335781338,
+      "remaining": 1.1916460335781338,
+      "events": {
+        "shallow": [
+          1,
+          null,
+          148,
+          147,
+          false
+        ],
+        "own": [
+          1,
+          null,
+          148,
+          147,
+          false
+        ],
+        "quarter": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 120
+    },
+    "pitch_main_2_010": {
+      "pose": 2,
+      "code": null,
+      "slot": 10,
+      "vetoes": [
+        "joint"
+      ],
+      "first_breach": {
+        "step": 152,
+        "slots": [
+          6
+        ],
+        "radians": [
+          0.7205126285552979
+        ]
+      },
+      "initial": 0.11323559659365401,
+      "reference": 0.11323559659365401,
+      "floor": -0.29105292021244455,
+      "minimum_margin": -0.40428851680609856,
+      "terminal_margin": -0.40428851680609856,
+      "peak": [
+        75,
+        0.1320039995425173
+      ],
+      "speed": [
+        59,
+        0.28234946727752686
+      ],
+      "terminal": -0.29105292021244455,
+      "remaining": 1.2910529202124446,
+      "events": {
+        "shallow": [
+          20,
+          null,
+          121,
+          101,
+          false
+        ],
+        "own": [
+          20,
+          null,
+          121,
+          101,
+          false
+        ],
+        "quarter": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 120
+    },
+    "pitch_main_2_011": {
+      "pose": 2,
+      "code": 141,
+      "slot": 11,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 0.11323559659365401,
+      "reference": 0.11323559659365401,
+      "floor": -0.1878941929299487,
+      "minimum_margin": -0.3011297895236027,
+      "terminal_margin": -0.3011297895236027,
+      "peak": [
+        86,
+        0.13283576251710005
+      ],
+      "speed": [
+        60,
+        0.12634918093681335
+      ],
+      "terminal": -0.1878941929299487,
+      "remaining": 1.1878941929299487,
+      "events": {
+        "shallow": [
+          1,
+          null,
+          146,
+          145,
+          false
+        ],
+        "own": [
+          1,
+          null,
+          146,
+          145,
+          false
+        ],
+        "quarter": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 120
+    },
+    "pitch_main_2_012": {
+      "pose": 2,
+      "code": 222,
+      "slot": 12,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 0.11323559659365401,
+      "reference": 0.11323559659365401,
+      "floor": -0.19164622616242633,
+      "minimum_margin": -0.30488182275608033,
+      "terminal_margin": -0.30488182275608033,
+      "peak": [
+        93,
+        0.1355747279585202
+      ],
+      "speed": [
+        60,
+        0.20556916296482086
+      ],
+      "terminal": -0.19164622616242633,
+      "remaining": 1.1916462261624263,
+      "events": {
+        "shallow": [
+          1,
+          null,
+          148,
+          147,
+          false
+        ],
+        "own": [
+          1,
+          null,
+          148,
+          147,
+          false
+        ],
+        "quarter": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 120
+    },
+    "pitch_main_2_013": {
+      "pose": 2,
+      "code": null,
+      "slot": 13,
+      "vetoes": [
+        "joint"
+      ],
+      "first_breach": {
+        "step": 152,
+        "slots": [
+          6
+        ],
+        "radians": [
+          0.7205126285552979
+        ]
+      },
+      "initial": 0.11323559659365401,
+      "reference": 0.11323559659365401,
+      "floor": -0.2910529196382958,
+      "minimum_margin": -0.40428851623194983,
+      "terminal_margin": -0.40428851623194983,
+      "peak": [
+        75,
+        0.1320039995425173
+      ],
+      "speed": [
+        59,
+        0.28234946727752686
+      ],
+      "terminal": -0.2910529196382958,
+      "remaining": 1.2910529196382958,
+      "events": {
+        "shallow": [
+          20,
+          null,
+          121,
+          101,
+          false
+        ],
+        "own": [
+          20,
+          null,
+          121,
+          101,
+          false
+        ],
+        "quarter": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 120
+    },
+    "pitch_main_2_014": {
+      "pose": 2,
+      "code": 141,
+      "slot": 14,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 0.11323559659365401,
+      "reference": 0.11323559659365401,
+      "floor": -0.18789418602021812,
+      "minimum_margin": -0.30112978261387213,
+      "terminal_margin": -0.30112978261387213,
+      "peak": [
+        86,
+        0.13283576251710005
+      ],
+      "speed": [
+        60,
+        0.12634918093681335
+      ],
+      "terminal": -0.18789418602021812,
+      "remaining": 1.1878941860202181,
+      "events": {
+        "shallow": [
+          1,
+          null,
+          146,
+          145,
+          false
+        ],
+        "own": [
+          1,
+          null,
+          146,
+          145,
+          false
+        ],
+        "quarter": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 120
+    },
+    "pitch_main_2_015": {
+      "pose": 2,
+      "code": 135,
+      "slot": 15,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 0.11323559659365401,
+      "reference": 0.11323559659365401,
+      "floor": -0.19077554805767716,
+      "minimum_margin": -0.30401114465133117,
+      "terminal_margin": -0.30401114465133117,
+      "peak": [
+        80,
+        0.13223966758810668
+      ],
+      "speed": [
+        59,
+        0.17476724088191986
+      ],
+      "terminal": -0.19077554805767716,
+      "remaining": 1.1907755480576772,
+      "events": {
+        "shallow": [
+          1,
+          null,
+          142,
+          141,
+          false
+        ],
+        "own": [
+          1,
+          null,
+          142,
+          141,
+          false
+        ],
+        "quarter": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 120
+    },
+    "pitch_main_6_000": {
+      "pose": 6,
+      "code": null,
+      "slot": 0,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 0.020925129588801994,
+      "reference": 0.11323559659365401,
+      "floor": -0.012591385699005642,
+      "minimum_margin": -0.12582698229265965,
+      "terminal_margin": -0.12582698229265965,
+      "peak": [
+        104,
+        0.0399228706229664
+      ],
+      "speed": [
+        87,
+        0.1803676187992096
+      ],
+      "terminal": -0.012591385699005642,
+      "remaining": 1.0125913856990056,
+      "events": {
+        "shallow": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "own": [
+          21,
+          null,
+          142,
+          121,
+          false
+        ],
+        "quarter": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 120
+    },
+    "pitch_main_6_001": {
+      "pose": 6,
+      "code": 141,
+      "slot": 1,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 0.020925129588801994,
+      "reference": 0.11323559659365401,
+      "floor": 0.10229455182533087,
+      "minimum_margin": -0.010941044768323138,
+      "terminal_margin": 0.1901784953888761,
+      "peak": [
+        240,
+        0.3034140919825301
+      ],
+      "speed": [
+        103,
+        0.4438520669937134
+      ],
+      "terminal": 0.3034140919825301,
+      "remaining": 0.6965859080174699,
+      "events": {
+        "shallow": [
+          128,
+          128,
+          null,
+          113,
+          false
+        ],
+        "own": [
+          1,
+          1,
+          null,
+          240,
+          true
+        ],
+        "quarter": [
+          222,
+          222,
+          null,
+          19,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 0
+    },
+    "pitch_main_6_002": {
+      "pose": 6,
+      "code": 135,
+      "slot": 2,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 0.020925129588801994,
+      "reference": 0.11323559659365401,
+      "floor": 0.08437989722336248,
+      "minimum_margin": -0.028855699370291532,
+      "terminal_margin": 0.16467618411922302,
+      "peak": [
+        240,
+        0.27791178071287703
+      ],
+      "speed": [
+        104,
+        0.36659911274909973
+      ],
+      "terminal": 0.27791178071287703,
+      "remaining": 0.722088219287123,
+      "events": {
+        "shallow": [
+          143,
+          143,
+          null,
+          98,
+          false
+        ],
+        "own": [
+          1,
+          1,
+          null,
+          240,
+          true
+        ],
+        "quarter": [
+          230,
+          230,
+          null,
+          11,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 0
+    },
+    "pitch_main_6_003": {
+      "pose": 6,
+      "code": 222,
+      "slot": 3,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 0.020925129588801994,
+      "reference": 0.11323559659365401,
+      "floor": 0.09091249128239376,
+      "minimum_margin": -0.02232310531126025,
+      "terminal_margin": 0.18442446581370397,
+      "peak": [
+        240,
+        0.297660062407358
+      ],
+      "speed": [
+        102,
+        0.39594754576683044
+      ],
+      "terminal": 0.297660062407358,
+      "remaining": 0.702339937592642,
+      "events": {
+        "shallow": [
+          136,
+          136,
+          null,
+          105,
+          false
+        ],
+        "own": [
+          1,
+          1,
+          null,
+          240,
+          true
+        ],
+        "quarter": [
+          224,
+          224,
+          null,
+          17,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 0
+    },
+    "pitch_main_6_004": {
+      "pose": 6,
+      "code": 141,
+      "slot": 4,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 0.020925129588801994,
+      "reference": 0.11323559659365401,
+      "floor": 0.10229455182533087,
+      "minimum_margin": -0.010941044768323138,
+      "terminal_margin": 0.1901784953888761,
+      "peak": [
+        240,
+        0.3034140919825301
+      ],
+      "speed": [
+        103,
+        0.4438520669937134
+      ],
+      "terminal": 0.3034140919825301,
+      "remaining": 0.6965859080174699,
+      "events": {
+        "shallow": [
+          128,
+          128,
+          null,
+          113,
+          false
+        ],
+        "own": [
+          1,
+          1,
+          null,
+          240,
+          true
+        ],
+        "quarter": [
+          222,
+          222,
+          null,
+          19,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 0
+    },
+    "pitch_main_6_005": {
+      "pose": 6,
+      "code": 135,
+      "slot": 5,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 0.020925129588801994,
+      "reference": 0.11323559659365401,
+      "floor": 0.08437989722336248,
+      "minimum_margin": -0.028855699370291532,
+      "terminal_margin": 0.16467618411922302,
+      "peak": [
+        240,
+        0.27791178071287703
+      ],
+      "speed": [
+        104,
+        0.36659911274909973
+      ],
+      "terminal": 0.27791178071287703,
+      "remaining": 0.722088219287123,
+      "events": {
+        "shallow": [
+          143,
+          143,
+          null,
+          98,
+          false
+        ],
+        "own": [
+          1,
+          1,
+          null,
+          240,
+          true
+        ],
+        "quarter": [
+          230,
+          230,
+          null,
+          11,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 0
+    },
+    "pitch_main_6_006": {
+      "pose": 6,
+      "code": 222,
+      "slot": 6,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 0.020925129588801994,
+      "reference": 0.11323559659365401,
+      "floor": 0.09091249128239376,
+      "minimum_margin": -0.02232310531126025,
+      "terminal_margin": 0.18442446581370397,
+      "peak": [
+        240,
+        0.297660062407358
+      ],
+      "speed": [
+        102,
+        0.39594754576683044
+      ],
+      "terminal": 0.297660062407358,
+      "remaining": 0.702339937592642,
+      "events": {
+        "shallow": [
+          136,
+          136,
+          null,
+          105,
+          false
+        ],
+        "own": [
+          1,
+          1,
+          null,
+          240,
+          true
+        ],
+        "quarter": [
+          224,
+          224,
+          null,
+          17,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 0
+    },
+    "pitch_main_6_007": {
+      "pose": 6,
+      "code": null,
+      "slot": 7,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 0.020925129588801994,
+      "reference": 0.11323559659365401,
+      "floor": -0.012591554726789411,
+      "minimum_margin": -0.12582715132044342,
+      "terminal_margin": -0.12582715132044342,
+      "peak": [
+        104,
+        0.0399228706229664
+      ],
+      "speed": [
+        87,
+        0.1803676187992096
+      ],
+      "terminal": -0.012591554726789411,
+      "remaining": 1.0125915547267894,
+      "events": {
+        "shallow": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "own": [
+          21,
+          null,
+          142,
+          121,
+          false
+        ],
+        "quarter": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 120
+    },
+    "pitch_main_6_008": {
+      "pose": 6,
+      "code": 135,
+      "slot": 8,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 0.020925129588801994,
+      "reference": 0.11323559659365401,
+      "floor": 0.08437989722336248,
+      "minimum_margin": -0.028855699370291532,
+      "terminal_margin": 0.16467618411922302,
+      "peak": [
+        240,
+        0.27791178071287703
+      ],
+      "speed": [
+        104,
+        0.36659911274909973
+      ],
+      "terminal": 0.27791178071287703,
+      "remaining": 0.722088219287123,
+      "events": {
+        "shallow": [
+          143,
+          143,
+          null,
+          98,
+          false
+        ],
+        "own": [
+          1,
+          1,
+          null,
+          240,
+          true
+        ],
+        "quarter": [
+          230,
+          230,
+          null,
+          11,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 0
+    },
+    "pitch_main_6_009": {
+      "pose": 6,
+      "code": 222,
+      "slot": 9,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 0.020925129588801994,
+      "reference": 0.11323559659365401,
+      "floor": 0.09091249128239376,
+      "minimum_margin": -0.02232310531126025,
+      "terminal_margin": 0.18442446581370397,
+      "peak": [
+        240,
+        0.297660062407358
+      ],
+      "speed": [
+        102,
+        0.39594754576683044
+      ],
+      "terminal": 0.297660062407358,
+      "remaining": 0.702339937592642,
+      "events": {
+        "shallow": [
+          136,
+          136,
+          null,
+          105,
+          false
+        ],
+        "own": [
+          1,
+          1,
+          null,
+          240,
+          true
+        ],
+        "quarter": [
+          224,
+          224,
+          null,
+          17,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 0
+    },
+    "pitch_main_6_010": {
+      "pose": 6,
+      "code": null,
+      "slot": 10,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 0.020925129588801994,
+      "reference": 0.11323559659365401,
+      "floor": -0.012591681540158106,
+      "minimum_margin": -0.12582727813381211,
+      "terminal_margin": -0.12582727813381211,
+      "peak": [
+        104,
+        0.0399228706229664
+      ],
+      "speed": [
+        87,
+        0.1803676187992096
+      ],
+      "terminal": -0.012591681540158106,
+      "remaining": 1.012591681540158,
+      "events": {
+        "shallow": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "own": [
+          21,
+          null,
+          142,
+          121,
+          false
+        ],
+        "quarter": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 120
+    },
+    "pitch_main_6_011": {
+      "pose": 6,
+      "code": 141,
+      "slot": 11,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 0.020925129588801994,
+      "reference": 0.11323559659365401,
+      "floor": 0.10229455182533087,
+      "minimum_margin": -0.010941044768323138,
+      "terminal_margin": 0.1901784953888761,
+      "peak": [
+        240,
+        0.3034140919825301
+      ],
+      "speed": [
+        103,
+        0.4438520669937134
+      ],
+      "terminal": 0.3034140919825301,
+      "remaining": 0.6965859080174699,
+      "events": {
+        "shallow": [
+          128,
+          128,
+          null,
+          113,
+          false
+        ],
+        "own": [
+          1,
+          1,
+          null,
+          240,
+          true
+        ],
+        "quarter": [
+          222,
+          222,
+          null,
+          19,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 0
+    },
+    "pitch_main_6_012": {
+      "pose": 6,
+      "code": 222,
+      "slot": 12,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 0.020925129588801994,
+      "reference": 0.11323559659365401,
+      "floor": 0.09091249128239376,
+      "minimum_margin": -0.02232310531126025,
+      "terminal_margin": 0.18442446581370397,
+      "peak": [
+        240,
+        0.297660062407358
+      ],
+      "speed": [
+        102,
+        0.39594754576683044
+      ],
+      "terminal": 0.297660062407358,
+      "remaining": 0.702339937592642,
+      "events": {
+        "shallow": [
+          136,
+          136,
+          null,
+          105,
+          false
+        ],
+        "own": [
+          1,
+          1,
+          null,
+          240,
+          true
+        ],
+        "quarter": [
+          224,
+          224,
+          null,
+          17,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 0
+    },
+    "pitch_main_6_013": {
+      "pose": 6,
+      "code": null,
+      "slot": 13,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 0.020925129588801994,
+      "reference": 0.11323559659365401,
+      "floor": -0.012591385699005642,
+      "minimum_margin": -0.12582698229265965,
+      "terminal_margin": -0.12582698229265965,
+      "peak": [
+        104,
+        0.0399228706229664
+      ],
+      "speed": [
+        87,
+        0.1803676187992096
+      ],
+      "terminal": -0.012591385699005642,
+      "remaining": 1.0125913856990056,
+      "events": {
+        "shallow": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "own": [
+          21,
+          null,
+          142,
+          121,
+          false
+        ],
+        "quarter": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 120
+    },
+    "pitch_main_6_014": {
+      "pose": 6,
+      "code": 141,
+      "slot": 14,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 0.020925129588801994,
+      "reference": 0.11323559659365401,
+      "floor": 0.10229455182533087,
+      "minimum_margin": -0.010941044768323138,
+      "terminal_margin": 0.1901784953888761,
+      "peak": [
+        240,
+        0.3034140919825301
+      ],
+      "speed": [
+        103,
+        0.4438520669937134
+      ],
+      "terminal": 0.3034140919825301,
+      "remaining": 0.6965859080174699,
+      "events": {
+        "shallow": [
+          128,
+          128,
+          null,
+          113,
+          false
+        ],
+        "own": [
+          1,
+          1,
+          null,
+          240,
+          true
+        ],
+        "quarter": [
+          222,
+          222,
+          null,
+          19,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 0
+    },
+    "pitch_main_6_015": {
+      "pose": 6,
+      "code": 135,
+      "slot": 15,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 0.020925129588801994,
+      "reference": 0.11323559659365401,
+      "floor": 0.08437989722336248,
+      "minimum_margin": -0.028855699370291532,
+      "terminal_margin": 0.16467618411922302,
+      "peak": [
+        240,
+        0.27791178071287703
+      ],
+      "speed": [
+        104,
+        0.36659911274909973
+      ],
+      "terminal": 0.27791178071287703,
+      "remaining": 0.722088219287123,
+      "events": {
+        "shallow": [
+          143,
+          143,
+          null,
+          98,
+          false
+        ],
+        "own": [
+          1,
+          1,
+          null,
+          240,
+          true
+        ],
+        "quarter": [
+          230,
+          230,
+          null,
+          11,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 0
+    },
+    "pitch_main_7_000": {
+      "pose": 7,
+      "code": null,
+      "slot": 0,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 1.749719835686392e-08,
+      "reference": 4.5852123875533835e-08,
+      "floor": -0.02935287857022928,
+      "minimum_margin": -0.029352924422353155,
+      "terminal_margin": -0.029352924422353155,
+      "peak": [
+        109,
+        0.016393830899840367
+      ],
+      "speed": [
+        95,
+        0.14441639184951782
+      ],
+      "terminal": -0.02935287857022928,
+      "remaining": 1.0293528785702293,
+      "events": {
+        "shallow": [
+          23,
+          null,
+          145,
+          122,
+          false
+        ],
+        "own": [
+          23,
+          null,
+          145,
+          122,
+          false
+        ],
+        "quarter": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 120
+    },
+    "pitch_main_7_001": {
+      "pose": 7,
+      "code": 141,
+      "slot": 1,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 1.749719835686392e-08,
+      "reference": 4.5852123875533835e-08,
+      "floor": 0.07396551664753304,
+      "minimum_margin": 0.07396547079540916,
+      "terminal_margin": 0.2442055620816319,
+      "peak": [
+        240,
+        0.24420560793375579
+      ],
+      "speed": [
+        103,
+        0.388266384601593
+      ],
+      "terminal": 0.24420560793375579,
+      "remaining": 0.7557943920662442,
+      "events": {
+        "shallow": [
+          1,
+          1,
+          null,
+          240,
+          true
+        ],
+        "own": [
+          1,
+          1,
+          null,
+          240,
+          true
+        ],
+        "quarter": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 0
+    },
+    "pitch_main_7_002": {
+      "pose": 7,
+      "code": 135,
+      "slot": 2,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 1.749719835686392e-08,
+      "reference": 4.5852123875533835e-08,
+      "floor": 0.05597530117539229,
+      "minimum_margin": 0.055975255323268414,
+      "terminal_margin": 0.21771835316086907,
+      "peak": [
+        240,
+        0.21771839901299295
+      ],
+      "speed": [
+        104,
+        0.3107164204120636
+      ],
+      "terminal": 0.21771839901299295,
+      "remaining": 0.782281600987007,
+      "events": {
+        "shallow": [
+          1,
+          1,
+          null,
+          240,
+          true
+        ],
+        "own": [
+          1,
+          1,
+          null,
+          240,
+          true
+        ],
+        "quarter": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 0
+    },
+    "pitch_main_7_003": {
+      "pose": 7,
+      "code": 222,
+      "slot": 3,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 1.749719835686392e-08,
+      "reference": 4.5852123875533835e-08,
+      "floor": 0.06223421372739146,
+      "minimum_margin": 0.06223416787526759,
+      "terminal_margin": 0.2359383979546621,
+      "peak": [
+        240,
+        0.23593844380678597
+      ],
+      "speed": [
+        102,
+        0.34340789914131165
+      ],
+      "terminal": 0.23593844380678597,
+      "remaining": 0.764061556193214,
+      "events": {
+        "shallow": [
+          1,
+          1,
+          null,
+          240,
+          true
+        ],
+        "own": [
+          1,
+          1,
+          null,
+          240,
+          true
+        ],
+        "quarter": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 0
+    },
+    "pitch_main_7_004": {
+      "pose": 7,
+      "code": 141,
+      "slot": 4,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 1.749719835686392e-08,
+      "reference": 4.5852123875533835e-08,
+      "floor": 0.07396551664753304,
+      "minimum_margin": 0.07396547079540916,
+      "terminal_margin": 0.2442055620816319,
+      "peak": [
+        240,
+        0.24420560793375579
+      ],
+      "speed": [
+        103,
+        0.388266384601593
+      ],
+      "terminal": 0.24420560793375579,
+      "remaining": 0.7557943920662442,
+      "events": {
+        "shallow": [
+          1,
+          1,
+          null,
+          240,
+          true
+        ],
+        "own": [
+          1,
+          1,
+          null,
+          240,
+          true
+        ],
+        "quarter": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 0
+    },
+    "pitch_main_7_005": {
+      "pose": 7,
+      "code": 135,
+      "slot": 5,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 1.749719835686392e-08,
+      "reference": 4.5852123875533835e-08,
+      "floor": 0.05597530117539229,
+      "minimum_margin": 0.055975255323268414,
+      "terminal_margin": 0.21771835316086907,
+      "peak": [
+        240,
+        0.21771839901299295
+      ],
+      "speed": [
+        104,
+        0.3107164204120636
+      ],
+      "terminal": 0.21771839901299295,
+      "remaining": 0.782281600987007,
+      "events": {
+        "shallow": [
+          1,
+          1,
+          null,
+          240,
+          true
+        ],
+        "own": [
+          1,
+          1,
+          null,
+          240,
+          true
+        ],
+        "quarter": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 0
+    },
+    "pitch_main_7_006": {
+      "pose": 7,
+      "code": 222,
+      "slot": 6,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 1.749719835686392e-08,
+      "reference": 4.5852123875533835e-08,
+      "floor": 0.06223421372739146,
+      "minimum_margin": 0.06223416787526759,
+      "terminal_margin": 0.2359383979546621,
+      "peak": [
+        240,
+        0.23593844380678597
+      ],
+      "speed": [
+        102,
+        0.34340789914131165
+      ],
+      "terminal": 0.23593844380678597,
+      "remaining": 0.764061556193214,
+      "events": {
+        "shallow": [
+          1,
+          1,
+          null,
+          240,
+          true
+        ],
+        "own": [
+          1,
+          1,
+          null,
+          240,
+          true
+        ],
+        "quarter": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 0
+    },
+    "pitch_main_7_007": {
+      "pose": 7,
+      "code": null,
+      "slot": 7,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 1.749719835686392e-08,
+      "reference": 4.5852123875533835e-08,
+      "floor": -0.02935299935077751,
+      "minimum_margin": -0.029353045202901384,
+      "terminal_margin": -0.029353045202901384,
+      "peak": [
+        109,
+        0.016393772000425244
+      ],
+      "speed": [
+        95,
+        0.14441639184951782
+      ],
+      "terminal": -0.02935299935077751,
+      "remaining": 1.0293529993507775,
+      "events": {
+        "shallow": [
+          23,
+          null,
+          145,
+          122,
+          false
+        ],
+        "own": [
+          23,
+          null,
+          145,
+          122,
+          false
+        ],
+        "quarter": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 120
+    },
+    "pitch_main_7_008": {
+      "pose": 7,
+      "code": 135,
+      "slot": 8,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 1.749719835686392e-08,
+      "reference": 4.5852123875533835e-08,
+      "floor": 0.05597530117539229,
+      "minimum_margin": 0.055975255323268414,
+      "terminal_margin": 0.21771835316086907,
+      "peak": [
+        240,
+        0.21771839901299295
+      ],
+      "speed": [
+        104,
+        0.3107164204120636
+      ],
+      "terminal": 0.21771839901299295,
+      "remaining": 0.782281600987007,
+      "events": {
+        "shallow": [
+          1,
+          1,
+          null,
+          240,
+          true
+        ],
+        "own": [
+          1,
+          1,
+          null,
+          240,
+          true
+        ],
+        "quarter": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 0
+    },
+    "pitch_main_7_009": {
+      "pose": 7,
+      "code": 222,
+      "slot": 9,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 1.749719835686392e-08,
+      "reference": 4.5852123875533835e-08,
+      "floor": 0.06223421372739146,
+      "minimum_margin": 0.06223416787526759,
+      "terminal_margin": 0.2359383979546621,
+      "peak": [
+        240,
+        0.23593844380678597
+      ],
+      "speed": [
+        102,
+        0.34340789914131165
+      ],
+      "terminal": 0.23593844380678597,
+      "remaining": 0.764061556193214,
+      "events": {
+        "shallow": [
+          1,
+          1,
+          null,
+          240,
+          true
+        ],
+        "own": [
+          1,
+          1,
+          null,
+          240,
+          true
+        ],
+        "quarter": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 0
+    },
+    "pitch_main_7_010": {
+      "pose": 7,
+      "code": null,
+      "slot": 10,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 1.749719835686392e-08,
+      "reference": 4.5852123875533835e-08,
+      "floor": -0.02935287857022928,
+      "minimum_margin": -0.029352924422353155,
+      "terminal_margin": -0.029352924422353155,
+      "peak": [
+        109,
+        0.016393830899840367
+      ],
+      "speed": [
+        95,
+        0.14441639184951782
+      ],
+      "terminal": -0.02935287857022928,
+      "remaining": 1.0293528785702293,
+      "events": {
+        "shallow": [
+          23,
+          null,
+          145,
+          122,
+          false
+        ],
+        "own": [
+          23,
+          null,
+          145,
+          122,
+          false
+        ],
+        "quarter": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 120
+    },
+    "pitch_main_7_011": {
+      "pose": 7,
+      "code": 141,
+      "slot": 11,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 1.749719835686392e-08,
+      "reference": 4.5852123875533835e-08,
+      "floor": 0.07396551664753304,
+      "minimum_margin": 0.07396547079540916,
+      "terminal_margin": 0.2442055620816319,
+      "peak": [
+        240,
+        0.24420560793375579
+      ],
+      "speed": [
+        103,
+        0.388266384601593
+      ],
+      "terminal": 0.24420560793375579,
+      "remaining": 0.7557943920662442,
+      "events": {
+        "shallow": [
+          1,
+          1,
+          null,
+          240,
+          true
+        ],
+        "own": [
+          1,
+          1,
+          null,
+          240,
+          true
+        ],
+        "quarter": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 0
+    },
+    "pitch_main_7_012": {
+      "pose": 7,
+      "code": 222,
+      "slot": 12,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 1.749719835686392e-08,
+      "reference": 4.5852123875533835e-08,
+      "floor": 0.06223421372739146,
+      "minimum_margin": 0.06223416787526759,
+      "terminal_margin": 0.2359383979546621,
+      "peak": [
+        240,
+        0.23593844380678597
+      ],
+      "speed": [
+        102,
+        0.34340789914131165
+      ],
+      "terminal": 0.23593844380678597,
+      "remaining": 0.764061556193214,
+      "events": {
+        "shallow": [
+          1,
+          1,
+          null,
+          240,
+          true
+        ],
+        "own": [
+          1,
+          1,
+          null,
+          240,
+          true
+        ],
+        "quarter": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 0
+    },
+    "pitch_main_7_013": {
+      "pose": 7,
+      "code": null,
+      "slot": 13,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 1.749719835686392e-08,
+      "reference": 4.5852123875533835e-08,
+      "floor": -0.02935287857022928,
+      "minimum_margin": -0.029352924422353155,
+      "terminal_margin": -0.029352924422353155,
+      "peak": [
+        109,
+        0.016393830899840367
+      ],
+      "speed": [
+        95,
+        0.14441639184951782
+      ],
+      "terminal": -0.02935287857022928,
+      "remaining": 1.0293528785702293,
+      "events": {
+        "shallow": [
+          23,
+          null,
+          145,
+          122,
+          false
+        ],
+        "own": [
+          23,
+          null,
+          145,
+          122,
+          false
+        ],
+        "quarter": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 120
+    },
+    "pitch_main_7_014": {
+      "pose": 7,
+      "code": 141,
+      "slot": 14,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 1.749719835686392e-08,
+      "reference": 4.5852123875533835e-08,
+      "floor": 0.07396551664753304,
+      "minimum_margin": 0.07396547079540916,
+      "terminal_margin": 0.2442055620816319,
+      "peak": [
+        240,
+        0.24420560793375579
+      ],
+      "speed": [
+        103,
+        0.388266384601593
+      ],
+      "terminal": 0.24420560793375579,
+      "remaining": 0.7557943920662442,
+      "events": {
+        "shallow": [
+          1,
+          1,
+          null,
+          240,
+          true
+        ],
+        "own": [
+          1,
+          1,
+          null,
+          240,
+          true
+        ],
+        "quarter": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 0
+    },
+    "pitch_main_7_015": {
+      "pose": 7,
+      "code": 135,
+      "slot": 15,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 1.749719835686392e-08,
+      "reference": 4.5852123875533835e-08,
+      "floor": 0.05597530117539229,
+      "minimum_margin": 0.055975255323268414,
+      "terminal_margin": 0.21771835316086907,
+      "peak": [
+        240,
+        0.21771839901299295
+      ],
+      "speed": [
+        104,
+        0.3107164204120636
+      ],
+      "terminal": 0.21771839901299295,
+      "remaining": 0.782281600987007,
+      "events": {
+        "shallow": [
+          1,
+          1,
+          null,
+          240,
+          true
+        ],
+        "own": [
+          1,
+          1,
+          null,
+          240,
+          true
+        ],
+        "quarter": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 0
+    },
+    "pitch_main_3_000": {
+      "pose": 3,
+      "code": null,
+      "slot": 0,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 4.5852123875533835e-08,
+      "reference": 4.5852123875533835e-08,
+      "floor": -0.2508629068011423,
+      "minimum_margin": -0.2508629526532662,
+      "terminal_margin": -0.2508629526532662,
+      "peak": [
+        118,
+        0.02366720823185353
+      ],
+      "speed": [
+        115,
+        0.22036051750183105
+      ],
+      "terminal": -0.2508629068011423,
+      "remaining": 1.2508629068011423,
+      "events": {
+        "shallow": [
+          20,
+          null,
+          154,
+          134,
+          false
+        ],
+        "own": [
+          20,
+          null,
+          154,
+          134,
+          false
+        ],
+        "quarter": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 120
+    },
+    "pitch_main_3_001": {
+      "pose": 3,
+      "code": 141,
+      "slot": 1,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 4.5852123875533835e-08,
+      "reference": 4.5852123875533835e-08,
+      "floor": -0.23797632955827375,
+      "minimum_margin": -0.23797637541039762,
+      "terminal_margin": -0.23797637541039762,
+      "peak": [
+        127,
+        0.019264513388651983
+      ],
+      "speed": [
+        122,
+        0.06080484390258789
+      ],
+      "terminal": -0.23797632955827375,
+      "remaining": 1.2379763295582737,
+      "events": {
+        "shallow": [
+          1,
+          null,
+          168,
+          167,
+          false
+        ],
+        "own": [
+          1,
+          null,
+          168,
+          167,
+          false
+        ],
+        "quarter": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 113
+    },
+    "pitch_main_3_002": {
+      "pose": 3,
+      "code": 135,
+      "slot": 2,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 4.5852123875533835e-08,
+      "reference": 4.5852123875533835e-08,
+      "floor": -0.23243243816601478,
+      "minimum_margin": -0.23243248401813865,
+      "terminal_margin": -0.23243248401813865,
+      "peak": [
+        126,
+        0.020921400890034914
+      ],
+      "speed": [
+        122,
+        0.11763722449541092
+      ],
+      "terminal": -0.23243243816601478,
+      "remaining": 1.2324324381660148,
+      "events": {
+        "shallow": [
+          1,
+          null,
+          168,
+          167,
+          false
+        ],
+        "own": [
+          1,
+          null,
+          168,
+          167,
+          false
+        ],
+        "quarter": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 114
+    },
+    "pitch_main_3_003": {
+      "pose": 3,
+      "code": 222,
+      "slot": 3,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 4.5852123875533835e-08,
+      "reference": 4.5852123875533835e-08,
+      "floor": -0.20763609338545708,
+      "minimum_margin": -0.20763613923758095,
+      "terminal_margin": -0.20763613923758095,
+      "peak": [
+        126,
+        0.02878588514441993
+      ],
+      "speed": [
+        120,
+        0.17400600016117096
+      ],
+      "terminal": -0.20763609338545708,
+      "remaining": 1.207636093385457,
+      "events": {
+        "shallow": [
+          1,
+          null,
+          172,
+          171,
+          false
+        ],
+        "own": [
+          1,
+          null,
+          172,
+          171,
+          false
+        ],
+        "quarter": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 114
+    },
+    "pitch_main_3_004": {
+      "pose": 3,
+      "code": 141,
+      "slot": 4,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 4.5852123875533835e-08,
+      "reference": 4.5852123875533835e-08,
+      "floor": -0.2379761585166631,
+      "minimum_margin": -0.23797620436878697,
+      "terminal_margin": -0.23797620436878697,
+      "peak": [
+        127,
+        0.019264513388651983
+      ],
+      "speed": [
+        122,
+        0.06080484390258789
+      ],
+      "terminal": -0.2379761585166631,
+      "remaining": 1.237976158516663,
+      "events": {
+        "shallow": [
+          1,
+          null,
+          168,
+          167,
+          false
+        ],
+        "own": [
+          1,
+          null,
+          168,
+          167,
+          false
+        ],
+        "quarter": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 113
+    },
+    "pitch_main_3_005": {
+      "pose": 3,
+      "code": 135,
+      "slot": 5,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 4.5852123875533835e-08,
+      "reference": 4.5852123875533835e-08,
+      "floor": -0.23243244055836287,
+      "minimum_margin": -0.23243248641048675,
+      "terminal_margin": -0.23243248641048675,
+      "peak": [
+        126,
+        0.020921400890034914
+      ],
+      "speed": [
+        122,
+        0.11763722449541092
+      ],
+      "terminal": -0.23243244055836287,
+      "remaining": 1.2324324405583629,
+      "events": {
+        "shallow": [
+          1,
+          null,
+          168,
+          167,
+          false
+        ],
+        "own": [
+          1,
+          null,
+          168,
+          167,
+          false
+        ],
+        "quarter": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 114
+    },
+    "pitch_main_3_006": {
+      "pose": 3,
+      "code": 222,
+      "slot": 6,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 4.5852123875533835e-08,
+      "reference": 4.5852123875533835e-08,
+      "floor": -0.20763609906334501,
+      "minimum_margin": -0.2076361449154689,
+      "terminal_margin": -0.2076361449154689,
+      "peak": [
+        126,
+        0.02878588514441993
+      ],
+      "speed": [
+        120,
+        0.17400600016117096
+      ],
+      "terminal": -0.20763609906334501,
+      "remaining": 1.207636099063345,
+      "events": {
+        "shallow": [
+          1,
+          null,
+          172,
+          171,
+          false
+        ],
+        "own": [
+          1,
+          null,
+          172,
+          171,
+          false
+        ],
+        "quarter": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 114
+    },
+    "pitch_main_3_007": {
+      "pose": 3,
+      "code": null,
+      "slot": 7,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 4.5852123875533835e-08,
+      "reference": 4.5852123875533835e-08,
+      "floor": -0.25086290589299454,
+      "minimum_margin": -0.2508629517451184,
+      "terminal_margin": -0.2508629517451184,
+      "peak": [
+        118,
+        0.02366720823185353
+      ],
+      "speed": [
+        115,
+        0.22036051750183105
+      ],
+      "terminal": -0.25086290589299454,
+      "remaining": 1.2508629058929945,
+      "events": {
+        "shallow": [
+          20,
+          null,
+          154,
+          134,
+          false
+        ],
+        "own": [
+          20,
+          null,
+          154,
+          134,
+          false
+        ],
+        "quarter": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 120
+    },
+    "pitch_main_3_008": {
+      "pose": 3,
+      "code": 135,
+      "slot": 8,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 4.5852123875533835e-08,
+      "reference": 4.5852123875533835e-08,
+      "floor": -0.23243263151917581,
+      "minimum_margin": -0.2324326773712997,
+      "terminal_margin": -0.2324326773712997,
+      "peak": [
+        126,
+        0.020921400890034914
+      ],
+      "speed": [
+        122,
+        0.11763722449541092
+      ],
+      "terminal": -0.23243263151917581,
+      "remaining": 1.2324326315191758,
+      "events": {
+        "shallow": [
+          1,
+          null,
+          168,
+          167,
+          false
+        ],
+        "own": [
+          1,
+          null,
+          168,
+          167,
+          false
+        ],
+        "quarter": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 114
+    },
+    "pitch_main_3_009": {
+      "pose": 3,
+      "code": 222,
+      "slot": 9,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 4.5852123875533835e-08,
+      "reference": 4.5852123875533835e-08,
+      "floor": -0.2076364724763171,
+      "minimum_margin": -0.207636518328441,
+      "terminal_margin": -0.207636518328441,
+      "peak": [
+        126,
+        0.02878588514441993
+      ],
+      "speed": [
+        120,
+        0.17400600016117096
+      ],
+      "terminal": -0.2076364724763171,
+      "remaining": 1.2076364724763171,
+      "events": {
+        "shallow": [
+          1,
+          null,
+          172,
+          171,
+          false
+        ],
+        "own": [
+          1,
+          null,
+          172,
+          171,
+          false
+        ],
+        "quarter": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 114
+    },
+    "pitch_main_3_010": {
+      "pose": 3,
+      "code": null,
+      "slot": 10,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 4.5852123875533835e-08,
+      "reference": 4.5852123875533835e-08,
+      "floor": -0.2508629063470684,
+      "minimum_margin": -0.2508629521991923,
+      "terminal_margin": -0.2508629521991923,
+      "peak": [
+        118,
+        0.02366720823185353
+      ],
+      "speed": [
+        115,
+        0.22036051750183105
+      ],
+      "terminal": -0.2508629063470684,
+      "remaining": 1.2508629063470684,
+      "events": {
+        "shallow": [
+          20,
+          null,
+          154,
+          134,
+          false
+        ],
+        "own": [
+          20,
+          null,
+          154,
+          134,
+          false
+        ],
+        "quarter": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 120
+    },
+    "pitch_main_3_011": {
+      "pose": 3,
+      "code": 141,
+      "slot": 11,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 4.5852123875533835e-08,
+      "reference": 4.5852123875533835e-08,
+      "floor": -0.2379765031678609,
+      "minimum_margin": -0.23797654901998477,
+      "terminal_margin": -0.23797654901998477,
+      "peak": [
+        127,
+        0.019264513388651983
+      ],
+      "speed": [
+        122,
+        0.06080484390258789
+      ],
+      "terminal": -0.2379765031678609,
+      "remaining": 1.237976503167861,
+      "events": {
+        "shallow": [
+          1,
+          null,
+          168,
+          167,
+          false
+        ],
+        "own": [
+          1,
+          null,
+          168,
+          167,
+          false
+        ],
+        "quarter": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 113
+    },
+    "pitch_main_3_012": {
+      "pose": 3,
+      "code": 222,
+      "slot": 12,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 4.5852123875533835e-08,
+      "reference": 4.5852123875533835e-08,
+      "floor": -0.20763609338545708,
+      "minimum_margin": -0.20763613923758095,
+      "terminal_margin": -0.20763613923758095,
+      "peak": [
+        126,
+        0.02878588514441993
+      ],
+      "speed": [
+        120,
+        0.17400600016117096
+      ],
+      "terminal": -0.20763609338545708,
+      "remaining": 1.207636093385457,
+      "events": {
+        "shallow": [
+          1,
+          null,
+          172,
+          171,
+          false
+        ],
+        "own": [
+          1,
+          null,
+          172,
+          171,
+          false
+        ],
+        "quarter": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 114
+    },
+    "pitch_main_3_013": {
+      "pose": 3,
+      "code": null,
+      "slot": 13,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 4.5852123875533835e-08,
+      "reference": 4.5852123875533835e-08,
+      "floor": -0.25086290589299454,
+      "minimum_margin": -0.2508629517451184,
+      "terminal_margin": -0.2508629517451184,
+      "peak": [
+        118,
+        0.02366720823185353
+      ],
+      "speed": [
+        115,
+        0.22036051750183105
+      ],
+      "terminal": -0.25086290589299454,
+      "remaining": 1.2508629058929945,
+      "events": {
+        "shallow": [
+          20,
+          null,
+          154,
+          134,
+          false
+        ],
+        "own": [
+          20,
+          null,
+          154,
+          134,
+          false
+        ],
+        "quarter": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 120
+    },
+    "pitch_main_3_014": {
+      "pose": 3,
+      "code": 141,
+      "slot": 14,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 4.5852123875533835e-08,
+      "reference": 4.5852123875533835e-08,
+      "floor": -0.2379759720673289,
+      "minimum_margin": -0.23797601791945278,
+      "terminal_margin": -0.23797601791945278,
+      "peak": [
+        127,
+        0.019264513388651983
+      ],
+      "speed": [
+        122,
+        0.06080484390258789
+      ],
+      "terminal": -0.2379759720673289,
+      "remaining": 1.237975972067329,
+      "events": {
+        "shallow": [
+          1,
+          null,
+          168,
+          167,
+          false
+        ],
+        "own": [
+          1,
+          null,
+          168,
+          167,
+          false
+        ],
+        "quarter": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 113
+    },
+    "pitch_main_3_015": {
+      "pose": 3,
+      "code": 135,
+      "slot": 15,
+      "vetoes": [],
+      "first_breach": null,
+      "initial": 4.5852123875533835e-08,
+      "reference": 4.5852123875533835e-08,
+      "floor": -0.23243244055836287,
+      "minimum_margin": -0.23243248641048675,
+      "terminal_margin": -0.23243248641048675,
+      "peak": [
+        126,
+        0.020921400890034914
+      ],
+      "speed": [
+        122,
+        0.11763722449541092
+      ],
+      "terminal": -0.23243244055836287,
+      "remaining": 1.2324324405583629,
+      "events": {
+        "shallow": [
+          1,
+          null,
+          168,
+          167,
+          false
+        ],
+        "own": [
+          1,
+          null,
+          168,
+          167,
+          false
+        ],
+        "quarter": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "half": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ],
+        "three_quarters": [
+          null,
+          null,
+          null,
+          0,
+          false
+        ]
+      },
+      "nonincreasing": 114
+    }
+  },
+  "measured_sha256": "0e421486420a82c92e1b57ed6f8572a94fe2be36afe180dd01aa88b437a06f3c",
+  "independent_sha256": "52940b268938ba5b2c2e211eecd8bb0232b5404df72eec73236db168c100c71e",
+  "independent_agreement": true,
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "model_trained": false,
+  "physical_acceptance_authority": false,
+  "automatic_adoption": false,
+  "training_data_authority": false,
+  "qualification_authority": false,
+  "release_authority": false,
+  "challenge_execution_authority": false,
+  "equivalence_authority": false,
+  "source_result": {
+    "path": "sdk/discovery/creature_end_pitch_result_v1.json",
+    "sha256": "c3351204f216f05f706a3a41f141c773f630e8d75a0180b5a616f1dedde34b3b",
+    "byte_length": 296023
+  },
+  "status": "delayed_crossings_on_both_near_side_poses",
+  "finding": "All 48 steep active starts cleared their matched shallower initial alignment by solve 168 and stayed above it through 240. Both exact side poses cleared by solve 13. At roll magnitude 1.45 the rear right cases crossed at solves 128 to 143 and the front left cases at 145 to 168. Every steep active alignment increased at each step from solve 120 to 240. Only four of sixteen steep brakes finished above their matched initial mark.",
+  "interpretation": "The last crossing came at 0.280 s. The original score starts at 0.200 s and remains a miss. At 0.400 s the steep active alignments ranged from 0.17914 to 0.30342 on an axis with zero at horizontal and one upright. Sixteen passed 0.25. None passed 0.5. The last recorded rise cannot establish a subsequent peak, a stable posture or an entry from a fall.",
+  "field_guide": "Event entries give first qualifying solve, first solve continuously above the mark through 240, first subsequent loss after any qualifying solve, number of qualifying solves and complete coverage of 120 through 240. Null denotes an absent event. The floor and minimum margin refer to the fixed late window. Peak and speed pairs give first solve then value. Speed is signed inward X velocity in radians per second. All alignment measures are dimensionless.",
+  "next_action": "Measure how far the same active strokes and brake travel on fresh longer records. Preserve the original scoring window as a separate prefix. Report the first peak or an unfinished rise and any later loss or joint crossing. No retroactive grade."
+}
