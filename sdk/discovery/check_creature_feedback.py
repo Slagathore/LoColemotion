@@ -283,13 +283,18 @@ def inputs(plan, rev, role, attempt):
     return packets, {a["id"]: a for a in library if a["id"] in plan["profiles"]}, image
 
 
-def inspect_feedback(name, effort=False, *, signed=False, warning=False, stride=False, lean=False, timed=False, plant=False, reach=False):
+def inspect_feedback(name, effort=False, *, signed=False, warning=False, stride=False, lean=False, timed=False, plant=False, reach=False, cycle=False):
+    assert type(cycle) is bool and (not cycle or reach)
     assert type(reach) is bool and (not reach or plant and lean and not timed)
     assert type(plant) is bool and (not plant or lean and not timed)
     assert type(lean) is type(timed) is bool and (not lean or stride) and (not timed or lean)
     if stride:
         assert effort and signed and not warning
-        if reach:
+        if cycle:
+            import check_creature_cycle_watch_inputs as continuation
+            import check_creature_cycle_watch_replay as experiment
+            import creature_reach_return_jobs as jobs
+        elif reach:
             import check_creature_reach_return_inputs as continuation
             import check_creature_plant_return_replay as experiment
             import creature_reach_return_jobs as jobs
@@ -324,7 +329,7 @@ def inspect_feedback(name, effort=False, *, signed=False, warning=False, stride=
     if signed:
         f = D / ("creature_rapier_warning_v1.json" if warning else "creature_signed_feedback_v2.json")
     if stride:
-        f = D / ("creature_reach_return_v1.json" if reach else
+        f = D / ("creature_cycle_watch_v1.json" if cycle else "creature_reach_return_v1.json" if reach else
                  "creature_plant_return_v1.json" if plant else "creature_timed_return_v1.json" if timed else
                  "creature_lean_return_v3.json" if lean else "creature_stride_transfer_v1.json")
     plan = j(f)
@@ -341,11 +346,12 @@ def inspect_feedback(name, effort=False, *, signed=False, warning=False, stride=
             s = j(D/("creature_comparison_component_v27.json" if warning else "creature_comparison_component_v23.json"))
             field = "rapier_warning" if warning else "signed_feedback"
             if stride:
-                s = j(D / ("creature_comparison_component_v39.json" if reach else
+                s = j(D / ("creature_comparison_component_v47.json" if cycle else
+                           "creature_comparison_component_v39.json" if reach else
                            "creature_comparison_component_v36.json" if plant else
                            "creature_comparison_component_v31.json" if timed else
                            "creature_comparison_component_v30.json" if lean else "creature_comparison_component_v28.json"))
-                field = "reach_return" if reach else "plant_return" if plant else "lean_return" if lean else "stride_transfer"
+                field = "cycle_watch" if cycle else "reach_return" if reach else "plant_return" if plant else "lean_return" if lean else "stride_transfer"
             assert subprocess.check_output(["git","rev-parse","HEAD^"]).decode().strip() == plan["source_parent_commit"]
         assert verified(P("."), s[field]) == f and name == plan["route" if route else "id"]
     else:
@@ -389,7 +395,8 @@ def inspect_feedback(name, effort=False, *, signed=False, warning=False, stride=
         if warning:
             schema = "locolemotion_rapier_warning_attempt_v1"
         if stride:
-            schema = ("locolemotion_reach_return_attempt_v1" if reach else
+            schema = ("locolemotion_cycle_watch_attempt_v1" if cycle else
+                      "locolemotion_reach_return_attempt_v1" if reach else
                       "locolemotion_plant_return_attempt_v1" if plant else
                       "locolemotion_timed_return_attempt_v1" if timed else "locolemotion_lean_return_attempt_v1"
                       if lean else "locolemotion_stride_transfer_attempt_v1")
@@ -685,6 +692,11 @@ def inspect_feedback(name, effort=False, *, signed=False, warning=False, stride=
             technical = decision["all_delivered"] and decision["all_switched"] and not decision["observed_before_response"]
             if lean:
                 path_ok = decision["route_ready"] if route else technical and all(t["identified"] for t in decision["matched"])
+                if cycle:
+                    timing = decision["cycle"]
+                    return dict(out, status="cycle_route" if route else "cycle_watch", complete=True,
+                                success=path_ok and (timing["coverage"] if route else timing["speed_lead"]),
+                                delivery_review=path_ok, decision=decision)
                 scored = path_ok if route else decision["assessment"]["joint_lead" if reach else "finite_lead"]
                 return dict(out, status=("reach_route" if route else "reach_return") if reach else (
                             "plant_route" if route else "plant_return") if plant else (

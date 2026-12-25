@@ -4327,6 +4327,39 @@ carries all four openings forward. Retain the earlier motor projection
 sources, licensing limits and distinction between Jolt images.
 These comparisons add no outside data, training authority or release claim.
 
+### 2026-12-25. Testing the warning at command time
+
+[Comparison 47](../../sdk/discovery/creature_comparison_component_v47.json)
+checks the [cycle comparison](../../sdk/discovery/creature_own_period_result_v1.json)
+before the controller replies. The [observer](../../sdk/discovery/creature_cycle_watch.py)
+projects mass-weighted velocity onto the horizontal forward
+axis. It compares each sample with the same point in the
+preceding period, 360 commands for opening 7 and 260 for
+stride 187. Starting at command 520, three consecutive losses
+above 0.2 m/s set the warning. The tilt and contact responses
+remain unchanged. Use the pre-command samples through the
+original tilt trigger on continuation arms and all commands
+on the stable reference.
+
+The [independent reader](../../sdk/discovery/check_creature_cycle_watch_replay.py)
+checks the previous reply, contact sites, velocity, angle and
+first alert from each native request. The deadline is the
+subsequent measured rear left support addition on the two
+return arms. The observer cannot read this future event.
+Require 24 to 260 commands of notice on all eight original
+stride continuations and no alerts on eight controls. Two
+repetitions on four body and sign pairs still describe only
+those four assignments. A timing result cannot establish a
+better response or increased travel.
+
+The first full rehearsal incorrectly expected the combined
+result to pass because the timing study had passed. On the
+earlier walks both orders on body 4 crossed a knee limit on
+side 0 with reach and side 1 with return after tilt. The
+second rehearsal required these same four vetoes, the original
+warning times and the same 32 journals. All three matched.
+Keep timing, delivery and motion outcomes distinct.
+
 ### 2026-12-25. Pitch gain and delayed crossing
 
 [Comparison 46](../../sdk/discovery/creature_comparison_component_v46.json)

@@ -15,32 +15,37 @@ earlier decisions stay in the [dated history](SDK_PRODUCT_AND_ADAPTATION_ROADMAP
 <a id="current-execution-order---2026-12-20"></a>
 <a id="current-execution-order---2026-12-19"></a>
 
-**Resume from [comparison 46](../sdk/discovery/creature_comparison_component_v46.json).**
+**Resume from [comparison 47](../sdk/discovery/creature_comparison_component_v47.json).**
 [Verify source, ownership, identities and receipts](#resume-and-close-a-decision).
-The [pitch comparison](../sdk/discovery/creature_end_pitch_result_v1.json)
-completed all 32 pilot and 128 scored starts. All 48 active
-starts at 80 degrees sustained a gain over solves 120 to 240.
-None at 20 degrees did. Only 24 of 48 cleared the shallower
-starting alignment throughout that window. All three programs
-missed the complete pitch rule.
+The [cycle observer](../sdk/discovery/creature_cycle_watch_design_v1.json)
+passed both full synthetic gates. The archived rehearsals
+reproduced the [matched warning](../sdk/discovery/creature_own_period_result_v1.json)
+without changing any motor request. The same four rear knee
+violations still prevent a combined delivery result. No new
+walk has been scored here.
 
-1. **Check the walking warning online.** Test the [matched cycle comparison](../sdk/discovery/creature_own_period_result_v1.json)
-   on fresh Rapier starts. Keep [the same reference walks and responses](../sdk/discovery/creature_reach_return_result_v1.json).
-   Require the observer to use only measurements available before
-   the command. Reconstruct every timing decision, delivered
-   motor command and motion score separately. A useful alert
-   permits a distinct test of stance and swing. Preserve the
-   original joint and distance rules and keep the [Warp duration gains](../sdk/discovery/creature_stride_duration_result_v2.json)
-   separate from CPU MuJoCo, Rapier and both Jolt builds.
-2. **Follow the pitch gain.** The [measured turn](../sdk/discovery/creature_pitch_turn_result_v1.json)
-   came mainly from pitch. All 48 steep active starts
-   [cleared the shallower initial mark](../sdk/discovery/creature_pitch_crossing_result_v1.json)
-   by solve 168 and kept rising through 240. Follow fresh
-   starts past 0.4 s with the same strokes, brakes and both
-   starting placements. Preserve the old prefix score.
-   Measure peak, subsequent loss, changes of support, joint
-   limits and remaining distance to vertical. Keep
-   [entry from a push](../sdk/discovery/creature_rocking_hinges_result_v1.json)
+1. **Check the live warning on Rapier.** Use the [signed owner](../sdk/discovery/run_creature_cycle_watch.py)
+   with the [frozen plan](../sdk/discovery/creature_cycle_watch_v1.json).
+   Run eight ungraded starts. Check every alert, support
+   change and delivered response with the [independent reader](../sdk/discovery/check_creature_cycle_watch.py).
+   Require full serial and partitioned agreement. Pass that
+   exact verification to the 32 fresh starts. Keep the
+   publication unchanged through the second review.
+2. **Measure the opportunity to act.** Require useful warning
+   on eight unchanged stride continuations and silence on
+   eight opening controls. Preserve the joint and distance
+   rules on all four arms. If warning holds, test a separate
+   response involving stance and swing. If it misses, locate
+   the first departure from the earlier traces. Keep the
+   [longer Warp gains](../sdk/discovery/creature_stride_duration_result_v2.json)
+   separate from Rapier, CPU MuJoCo and both Jolt builds.
+3. **Follow the pitch gain.** The [steeper drops](../sdk/discovery/creature_end_pitch_result_v1.json)
+   rose mainly through [pitch](../sdk/discovery/creature_pitch_turn_result_v1.json).
+   All 48 steep active starts [cleared the initial reference](../sdk/discovery/creature_pitch_crossing_result_v1.json)
+   by solve 168. Only 24 cleared it over the full window.
+   Keep that grade. Measure peak, loss, support, joint limits
+   and remaining distance to vertical on longer fresh records.
+   Keep [entry from a push](../sdk/discovery/creature_rocking_hinges_result_v1.json)
    separate from a prepared start.
 
 Use one native child at a time. Four contained offline readers can

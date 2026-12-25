@@ -310,6 +310,21 @@ body 4 sign 1 returns later crossed the joint 7 angle boundary.
 Neither the delay nor the early distance gain establishes safe
 walking for twelve seconds.
 
+[Component 47](../sdk/discovery/creature_comparison_component_v47.json)
+adds a [passive warning](../sdk/discovery/creature_cycle_watch_v1.json)
+to the [Rapier comparison](../sdk/discovery/creature_reach_return_result_v1.json).
+The four motor programs stay fixed. Both synthetic rosters
+passed 1,193 checks and 103 adapter controls per packet.
+The new observer and its independent reader agreed across
+all 55,680 historical commands and 40 terminal boundaries.
+A first long replay stopped when it expected the timing result
+to override four later delivery vetoes. The next reproduced all
+32 journals and preserved the combined failure. Run eight
+ungraded starts from the clean publication. Require
+the complete route and matching serial and partitioned reads
+before the 32 scored starts. A useful alert leaves the original
+walk grades unchanged.
+
 [Component 46](../sdk/discovery/creature_comparison_component_v46.json)
 records [160 fresh Warp starts](../sdk/discovery/creature_end_pitch_result_v1.json).
 The 32 pilot starts stayed outside the score. All 96 scored
