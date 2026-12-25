@@ -143,6 +143,8 @@ def main():
             target.parent.mkdir(parents=True, exist_ok=True)
             with target.open("xb") as stream:
                 stream.write(path.read_bytes())
+        if args.run and c.get("study") == "tuck_motion_v1":
+            receipt["tuck_predecessors"] = comparison.lane(c).admit(evidence, folder, c, receipt)
         write_new(folder / "declaration.json", receipt)
         env = dict(PYTHONPATH=";".join(str(ROOT / p) for p in
             ("sdk/discovery", "sdk/conformance", "sdk/explorer", "sdk/python", "sdk/adapters/mujoco", "sdk")),

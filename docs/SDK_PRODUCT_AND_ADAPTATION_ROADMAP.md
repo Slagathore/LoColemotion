@@ -15,32 +15,38 @@ earlier decisions stay in the [dated history](SDK_PRODUCT_AND_ADAPTATION_ROADMAP
 <a id="current-execution-order---2026-12-20"></a>
 <a id="current-execution-order---2026-12-19"></a>
 
-**Resume from [comparison 40](../sdk/discovery/creature_comparison_component_v40.json).**
+**Resume from [comparison 41](../sdk/discovery/creature_comparison_component_v41.json).**
 [Verify source, ownership, identities and receipts](#resume-and-close-a-decision).
-Both [Rapier roles](../sdk/discovery/creature_reach_return_result_v1.json)
-are consumed. The reach kept the rear right foot down for
-48 to 65 commands. All eight reaches tipped and missed the
-full distance comparison. Preserve all four later joint vetoes.
+The [coordinated stroke search](../sdk/discovery/creature_tuck_motion_design_v1.json)
+passed all five synthetic gates and the independent schedule
+check. No physical start is recorded in this component.
 
-1. **Move through the second load.** On the
-   [prepared drops](../sdk/discovery/creature_distal_transfer_result_v1.json)
-   the knee end took weight shortly before the turn reversed.
-   Sweep coordinated leg movements against unchanged braking
-   on exposed development bodies in Warp. Declare the cases,
-   ranking, gates and fresh repeats before measuring motion.
-   Keep first contact, later joint limits and sustained turn
-   separate. Preserve the [four open push cases](../sdk/discovery/creature_rocking_hinges_result_v1.json).
-2. **Change the approach before touchdown.** Neither the
-   [sideways test](../sdk/discovery/creature_lateral_bound_result_v1.json)
-   nor the [rear edge test](../sdk/discovery/creature_support_hull_result_v1.json)
-   warned early on every case. On body 2 even an immediate
-   change of foot placement at the observed torso pose left
-   a gap. Measure which earlier changes to the path and rear
-   left placement remain possible. Preserve the original
-   matched cases, full distance rule and delivery vetoes.
-3. **Keep transfer separate.** The [distance gains](../sdk/discovery/creature_stride_duration_result_v2.json)
+1. **Test the stroke through the second load.** From the clean
+   published freeze, use the [native owner](../sdk/discovery/run_creature_native.py)
+   with the [route](../sdk/discovery/creature_tuck_motion_route_v1.json)
+   and both bound core images. Require 16 ungraded starts, 768
+   commands, 3,840 solves, all four brake contacts and all twelve
+   active changes. Require the separate [archive reconstruction](../sdk/discovery/check_creature_tuck_motion.py)
+   before giving that same owner receipt to each search panel in
+   the order front near, front side, rear near, rear side. Stop
+   on a technical refusal and keep unstarted roles closed.
+2. **Rank only the full search.** Each of 243 strokes faces the
+   strongest raw minimum of thirteen fresh brakes on each of
+   four prepared poses. Require agreement on the full command,
+   force, joint safety and ranking records. Freeze a fresh
+   repeat comparison of the top three admissible programs and
+   the brake before claiming repeatability. Keep the
+   [four open push entries](../sdk/discovery/creature_rocking_hinges_result_v1.json)
+   separate from these prepared drops.
+3. **Change the walking approach before touchdown.** The
+   [rear right reach](../sdk/discovery/creature_reach_return_result_v1.json)
+   kept contact on all eight starts and all eight tipped.
+   Test earlier motion and rear left placement against the
+   [geometric gap](../sdk/discovery/creature_support_hull_result_v1.json)
+   while preserving the full distance rule and joint vetoes.
+   The [longer distance gains](../sdk/discovery/creature_stride_duration_result_v2.json)
    on weakened bodies 0, 12 and 23 remain specific to Warp.
-   Preserve the two Jolt builds and their separate measurements.
+   Preserve CPU MuJoCo, Rapier and both Jolt builds separately.
 
 Use one native child at a time. Four contained offline readers can
 reconstruct a complete panel only after native work exits. Keep the

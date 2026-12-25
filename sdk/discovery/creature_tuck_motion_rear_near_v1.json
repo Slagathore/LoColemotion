@@ -1,0 +1,383 @@
+{
+  "schema_version": "locolemotion_creature_native_v1",
+  "campaign_id": "creature_tuck_motion_rear_near_v1",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "mujoco_warp",
+    "authority_mode": "development_discovery",
+    "question_class": "development"
+  },
+  "mode": "development_discovery",
+  "purpose": "Can a coordinated movement of the other three legs change the entry to the second load enough to keep the upper body turning up through 0.4 s on the four selected starts? Group rear_near",
+  "controller_component": {
+    "path": "sdk/discovery/creature_batch_component_v1.json",
+    "sha256": "48641c186f4e33e3386f71d24af522309d567ae2cbdd49fa30c26deb7835bdbc"
+  },
+  "core_sha256": "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99",
+  "baseline_core_sha256": "5fafe9a27578e4fbd642d7dd83599ff221853b095ab628e54a9c4f1e09d5f977",
+  "runtime": {
+    "mujoco": "3.11.0",
+    "mujoco-warp": "3.11.0",
+    "warp-lang": "1.16.0",
+    "numpy": "2.4.6"
+  },
+  "device": "cuda:0",
+  "seed": 1062512,
+  "outer_steps": 48,
+  "internal_steps_per_outer": 5,
+  "timestep_s": 0.0016666666666666668,
+  "naconmax_per_world": 64,
+  "njmax": 128,
+  "njmax_nnz": 1792,
+  "nvmax": 14,
+  "cpu_warning_count": 7,
+  "capture_mode": "full",
+  "native_reads_reduced": true,
+  "maximum_trace_bytes_per_stream": 268435456,
+  "minimum_free_storage_bytes": 68719476736,
+  "maximum_worker_wall_seconds": 3600,
+  "maximum_reader_wall_seconds": 3600,
+  "coverage": [
+    "nominal bodies 19 and 1",
+    "two signed ends",
+    "two rolls",
+    "brake and three stroke clocks",
+    "replayed native velocities and reaction loads"
+  ],
+  "not_covered": [
+    "push entry",
+    "standing",
+    "unseen families",
+    "engine transfer",
+    "learning"
+  ],
+  "physical_acceptance_authority": false,
+  "release_authority": false,
+  "equivalence_authority": false,
+  "training_data_authority": false,
+  "safety_controls": [
+    {
+      "name": "measurement",
+      "module": "test_actuation_measurement",
+      "count": 7
+    },
+    {
+      "name": "quadruped",
+      "module": "test_gpu_quadruped_probe",
+      "count": 10
+    },
+    {
+      "name": "portable",
+      "module": "test_portable_search",
+      "count": 11
+    },
+    {
+      "name": "host-batch",
+      "module": "test_portable_batch",
+      "count": 7
+    },
+    {
+      "name": "graph-execution",
+      "module": "test_gpu_batch_execution",
+      "count": 7
+    },
+    {
+      "name": "motor-task",
+      "module": "test_motor_effectiveness_task",
+      "count": 7
+    },
+    {
+      "name": "motor-route",
+      "module": "test_gpu_motor_effectiveness",
+      "count": 5
+    },
+    {
+      "name": "stage-lifecycle",
+      "module": "test_contained_stage_owner_v2",
+      "count": 17
+    },
+    {
+      "name": "containment",
+      "module": "test_contact_sequence_containment_v2",
+      "count": 1
+    },
+    {
+      "name": "provider",
+      "module": "adaptation_provider.test_conformance",
+      "count": 2
+    },
+    {
+      "name": "creature-controller",
+      "module": "test_creature_batch",
+      "count": 14
+    },
+    {
+      "name": "creature-native",
+      "module": "test_creature_native",
+      "count": 22
+    },
+    {
+      "name": "creature-readback",
+      "module": "test_creature_readback",
+      "count": 12
+    },
+    {
+      "name": "creature-righting",
+      "module": "test_creature_righting",
+      "count": 12
+    },
+    {
+      "name": "creature-contact-reactions",
+      "module": "test_creature_contact_reactions",
+      "count": 8
+    },
+    {
+      "name": "comparison",
+      "module": "test_creature_comparison",
+      "count": 11
+    },
+    {
+      "name": "stand-map",
+      "module": "test_creature_stand",
+      "count": 10
+    },
+    {
+      "name": "spread",
+      "module": "test_creature_spread",
+      "count": 17
+    },
+    {
+      "name": "synthetic-schedule",
+      "module": "test_creature_gate_schedule",
+      "count": 11
+    },
+    {
+      "name": "paired-replay",
+      "module": "test_creature_post_worker",
+      "count": 18
+    },
+    {
+      "name": "distal-loading",
+      "module": "test_creature_distal_loading",
+      "count": 20
+    },
+    {
+      "name": "capture-projection",
+      "module": "test_creature_capture_projection",
+      "count": 20
+    },
+    {
+      "name": "loaded-repeat",
+      "module": "test_creature_loaded_repeat",
+      "count": 25
+    },
+    {
+      "name": "loaded-hold",
+      "module": "test_creature_loaded_hold",
+      "count": 22
+    },
+    {
+      "name": "loaded-reach",
+      "module": "test_creature_loaded_reach",
+      "count": 34
+    },
+    {
+      "name": "prepared-turn",
+      "module": "test_creature_prepared_turn",
+      "count": 64
+    },
+    {
+      "name": "cpu-impact",
+      "module": "test_creature_cpu_impact",
+      "count": 36
+    },
+    {
+      "name": "tuck-motion",
+      "module": "test_creature_tuck_motion",
+      "count": 56
+    },
+    {
+      "name": "tuck-outcomes",
+      "module": "test_creature_tuck_outcomes",
+      "count": 32
+    }
+  ],
+  "batch_partition": "body_shape",
+  "production_entrypoints": [
+    "sdk/discovery/run_creature_native.py",
+    "sdk/discovery/creature_native.py",
+    "sdk/discovery/creature_comparison.py",
+    "sdk/discovery/creature_righting.py",
+    "sdk/discovery/creature_cpu_impact.py",
+    "sdk/discovery/creature_contact_reactions.py",
+    "sdk/discovery/creature_tuck_motion.py",
+    "sdk/discovery/creature_tuck_outcomes.py",
+    "sdk/discovery/check_creature_tuck_motion.py"
+  ],
+  "maximum_worlds_per_batch": 4,
+  "covered_code_path_risks": [
+    "unchanged brake",
+    "selected hip tuck",
+    "reversal and no reversal",
+    "every solve joint guard",
+    "force direction",
+    "ordered full streams"
+  ],
+  "study": "tuck_motion_v1",
+  "readback": {
+    "mode": "shared_snapshot",
+    "reference_check": false
+  },
+  "predecessor": {
+    "path": "sdk/discovery/creature_comparison_component_v40.json",
+    "sha256": "06bc38f7cfb207e32acf76d8dce649eff37b9c7911c73db5e699357b0a38bedc",
+    "byte_length": 526483
+  },
+  "decision": {
+    "schema_version": "locolemotion_creature_tuck_motion_design_v1",
+    "ledger_scope": {
+      "subsystem": "discovery",
+      "engine_scope": "mujoco_warp",
+      "authority_mode": "development_discovery",
+      "question_class": "development"
+    },
+    "step": "sweep",
+    "seed": 1062512,
+    "question": "Can a coordinated movement of the other three legs change the entry to the second load enough to keep the upper body turning up through 0.4 s on the four selected starts?",
+    "mechanism": "At the prepared start the knee end took load before the inward turn reversed. The knee angle cannot move its own center. Even a freely chosen hip angle lost clearance by solve 120 on every recorded CPU path. Changing initial placement and coordinating a motion of the other limbs are distinct approaches. Change the trajectory with an active stroke while keeping the exact prepared placement. Credit the full combination only. Search sign, bend and period because the useful direction and delay are unknown.",
+    "cases": [
+      [
+        19,
+        0,
+        0
+      ],
+      [
+        19,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        3
+      ],
+      [
+        1,
+        1,
+        3
+      ]
+    ],
+    "predecessor_knee_steps": [
+      25,
+      96,
+      60,
+      116
+    ],
+    "exposure": "Only four prepared development poses from the ordinary walking models. Compare the shortest and longest transfers observed at roll magnitude 1.45 in the earlier CPU study and the same limbs at a right angle. Always reuse the same 0.67 radian tuck, signed 20 degree pitch, 5 mm clearance, gravity and zero initial velocity. No external impulse, no body assistance, no push entry and no reserved bodies. Keep forces out of the controller.",
+    "sequence": [
+      "route",
+      "front_near",
+      "front_side",
+      "rear_near",
+      "rear_side"
+    ],
+    "schedule": "Use the five base-three digits of each integer from 0 through 242, most significant first. Subtract one from each of the first three digits to obtain the hip factors for the other end on the selected side, the opposite side at the selected end, and the diagonal limb, in that order. Each limb uses its own end sign, positive in front. In phase A each free hip requests -0.90 times its end sign and its factor. The selected hip requests -0.90 times its end sign with a neutral knee. The fourth digit chooses neutral, bend both opposite-side knees to 0.90, or bend all free knees to 0.90. Phase B reverses free hip signs, requests -0.55 times the selected end sign at the selected hip and sets every knee to neutral. The last digit selects 18, 24 or 120 commands per half period starting in phase A. Switch back when a second period ends. Targets are fractions of the corresponding signed joint ranges. Preserve the existing upright override, position guard, speed cap of 3.5 rad/s, slew cap of 0.2 rad/s per command and active gain of 12 per second. Brakes keep the unchanged zero velocity policy and gain of 8.",
+    "pilot_codes": [
+      0,
+      121,
+      242
+    ],
+    "main_brake_slots": [
+      0,
+      21,
+      42,
+      63,
+      84,
+      105,
+      126,
+      147,
+      168,
+      189,
+      210,
+      231,
+      255
+    ],
+    "assignment": "One ungraded brake and the three stated codes in order on each of the four poses. For each subsequent pose assign fresh brakes to the thirteen indexed slots and fill the other slots with codes (53*i + seed + 41*pose_index) modulo 243, i from 0 to 242. Pose and slot indices start at zero. Four adjacent starts of the same shape per batch. Exactly one owner and one native child at a time. Full capture and readback on every role.",
+    "budget": {
+      "route_worlds": 16,
+      "main_worlds": 1024,
+      "route_commands": 768,
+      "main_commands": 49152,
+      "route_solves": 3840,
+      "main_solves": 245760,
+      "frequency_hz": 120,
+      "solver_hz": 600,
+      "per_world_commands": 48,
+      "per_worker_seconds": 3600,
+      "per_reader_seconds": 3600,
+      "minimum_free_gib": 64,
+      "offline_per_stage_seconds": 7200
+    },
+    "gates": "Run complete synthetic gates, binding and schedule rehearsal for each role before any physical start. Launch the 16 ungraded starts on the clean published freeze. Require the original owner and independent replay, all 3840 reaction samples, 768 host reference checks and matching readback. Each brake must place the selected upper leg at first load and every active start must change an applied target. Retain even late joint crossings. No pilot scoring. Require a separate archive reconstruction before the first main role. Pass this same verified owner receipt to all four roles in order on unchanged source and runtime.",
+    "stop": "Stop the linked series at a technical refusal, a failed route, an incomplete or mismatched record, an exceeded budget or a reused role. Retain every refusal, error, unstarted allocation and observed miss with its original identity. No replacement starts. A safety or motion miss is an outcome and does not truncate the main schedule. Freeze publication through independent reconstruction of the last completed role. No partial ranking.",
+    "measurement": "Use the ground reaction on the creature, positive vertical force summed per geometry. The first loaded solve must bear solely on the selected upper link, within 0.00005 m in the horizontal plane of its hip anchor and with signed normal moment arm above 1e-8 m. Preserve the prepared impact criterion. Record first selected distal load separately. At all 240 solves require exact control delivery at native precision. Count every strict excursion beyond the nominal joint interval and every safe no-actuation. Any such event or missing target contact is a veto. Require an applied change on each active start. No tolerance on the angle limit. An invalid stream blocks ranking.",
+    "score": "Use up = 1 - 2*(qx^2 + qy^2) from each raw solver quaternion. Subtract the initial value on this start. Record the early gain at solve 79 and the final gain at 240. Score the minimum gain across solves 120 through 240 inclusive. Compare each active score to the maximum raw score across all thirteen new matching brakes, including vetoed starts. A brake veto never supplies a win. Record all vetoes. The epsilon is 0.00001 for positive gain and positive comparison only.",
+    "selection": "A lead requires all four admissible starts, every minimum strictly above epsilon and every margin over the strongest raw brake strictly above epsilon. Sort by more admissible starts, larger worst raw minimum, larger worst raw margin, larger worst terminal gain, then lower code. Compute each worst value over all four poses without dropping vetoed outcomes. No truncation or post-selection. Retain all arms, scores and reasons including vetoed arms. Complete search produces development leads only.",
+    "repeat": "Rerun the top three programs admissible on every pose, or all such programs if fewer, with the unchanged brake at least three times per pose on a new published freeze and full streams. Keep diagnostic misses labelled as misses. If none is admissible, identify the first divergence, retain the complete ordering and switch approach. Require repeated gains before considering separate CPU MuJoCo, Rapier and Jolt comparisons. No cross-engine, acquisition, sustained standing, adaptation, qualification or release claim.",
+    "world_build_count": 0,
+    "solver_steps": 0,
+    "training_data_authority": false,
+    "challenge_execution_authority": false,
+    "physical_acceptance_authority": false,
+    "qualification_authority": false,
+    "automatic_adoption": false,
+    "equivalence_authority": false,
+    "release_authority": false,
+    "source_parent_commit": "3794178c940297493751516e142d99bae552b546",
+    "antecedents": [
+      {
+        "path": "sdk/discovery/creature_comparison_component_v40.json",
+        "sha256": "06bc38f7cfb207e32acf76d8dce649eff37b9c7911c73db5e699357b0a38bedc",
+        "byte_length": 526483
+      },
+      {
+        "path": "sdk/discovery/creature_cpu_impact_result_v1.json",
+        "sha256": "ba4b3d961d517b49318d17046bf3b000010e0b5b0215f79f41ad77a9cc72a4f6",
+        "byte_length": 137349
+      },
+      {
+        "path": "sdk/discovery/creature_distal_transfer_result_v1.json",
+        "sha256": "23cae56371dcc72faea902b17369bd1f1cca5300a1c603db6c7c39486528520e",
+        "byte_length": 275025
+      },
+      {
+        "path": "sdk/discovery/creature_cpu_impact_design_v1.json",
+        "sha256": "38e396aaf25a745ff5e9170d2d1e22c02c19a0767bd7ff1d622b6a3aa94ce109",
+        "byte_length": 8579
+      },
+      {
+        "path": "sdk/discovery/creature_hip_cap_result_v1.json",
+        "sha256": "c206ccf268a73380acff495cafd82e92e905e4423b6a2a7348e4f9470911969d",
+        "byte_length": 42186
+      },
+      {
+        "path": "sdk/discovery/creature_prepared_turn_route_v1.json",
+        "sha256": "8dce73b58c4889895b0202b546dfae8b13455926ae156b5d1e0cb94fd0e6a083",
+        "byte_length": 19973
+      }
+    ]
+  },
+  "tuck_role": "rear_near",
+  "tuck_reactions": {
+    "schema_version": "locolemotion_contact_reactions_v1",
+    "sampling_stage": "completed_step_before_next_prepare",
+    "every_internal_step": true,
+    "coordinate_frame": "mujoco_world_z_up",
+    "ground_geom": 0,
+    "force_on": "geom_1",
+    "decode_float32_ulps": 32,
+    "root_balance_float32_ulps": 128,
+    "controller_input": false,
+    "recovery_authority": false
+  }
+}

@@ -4327,6 +4327,30 @@ carries all four openings forward. Retain the earlier motor projection
 sources, licensing limits and distinction between Jolt images.
 These comparisons add no outside data, training authority or release claim.
 
+### 2026-12-25. Changing the body path through the second load
+
+[Comparison 41](../../sdk/discovery/creature_comparison_component_v41.json)
+uses two [prepared CPU cases](../../sdk/discovery/creature_distal_transfer_result_v1.json)
+with the earliest and latest knee transfers at 1.45 radians.
+On body 19 at the front left the transfer came at solve 25.
+On body 1 at the rear right it came at solve 60. At a right
+angle on the same two limbs the transfers came at solves 96
+and 116. These are anchors for a test in Warp. Agreement
+between the engines remains open.
+
+The [search](../../sdk/discovery/creature_tuck_motion_design_v1.json)
+varies the other three legs together while preserving the
+prepared placement. Use full histories. Count the first
+loaded shape, every strict angle violation and the lowest
+upward gain throughout the last 0.2 seconds. Compare each
+minimum with the largest raw minimum among the thirteen
+brakes for that pose, including vetoed brakes. The independent
+reader recovers the vertical forces from the constraint
+indices and recalculates the guarded targets. A first
+schedule check caught an extra brake in the reader at slot
+252. Both enumerations now put the last two brakes at slots
+231 and 255. No movement evidence follows from those checks.
+
 ### 2026-12-25. Long contact and the direction of the first tilt
 
 [Comparison 40](../../sdk/discovery/creature_comparison_component_v40.json)

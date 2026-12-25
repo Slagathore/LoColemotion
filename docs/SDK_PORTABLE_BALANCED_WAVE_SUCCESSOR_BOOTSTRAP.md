@@ -310,6 +310,21 @@ body 4 sign 1 returns later crossed the joint 7 angle boundary.
 Neither the delay nor the early distance gain establishes safe
 walking for twelve seconds.
 
+[Component 41](../sdk/discovery/creature_comparison_component_v41.json)
+binds four ordinary prepared poses for a [coordinated stroke search](../sdk/discovery/creature_tuck_motion_design_v1.json).
+Keep the original model and braking policy. Across the 243 active
+programs, vary the signs of three free hips, the knee bends
+and the stroke period. A stronger initial reaction alone cannot
+pass. Compare the lowest upward gain from solve 120 through
+240 with thirteen fresh brakes for each pose. Keep every
+joint limit, delivery and contact check.
+
+All five declarations passed their complete 518 checks
+and an independent read of the schedule. The 16-start pilot
+must also reproduce every applied command, measured force and
+host readback. One pilot receipt binds all four 256-start
+panels. Rank only the complete set. Any lead needs fresh repeats.
+
 [Component 40](../sdk/discovery/creature_comparison_component_v40.json)
 closes [eight ungraded and 32 scored starts](../sdk/discovery/creature_reach_return_result_v1.json)
 on the same Rapier publication. The serial pilot check and four

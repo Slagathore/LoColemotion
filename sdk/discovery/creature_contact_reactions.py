@@ -22,6 +22,10 @@ FIELDS = ("contact.dim", "contact.friction", "contact.efc_address", "efc.force",
 
 
 def enabled(c):
+    if c.get("study") == "tuck_motion_v1":
+        import creature_tuck_motion
+        return creature_tuck_motion.validates_capture(c)
+    require("tuck_role" not in c and "tuck_reactions" not in c, "Unbound prepared motion reactions")
     if c.get("study") == "rear_arrival_v1":
         import creature_rear_arrival
         return creature_rear_arrival.validates_capture(c)
