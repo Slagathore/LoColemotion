@@ -241,6 +241,22 @@ def project(views, controls):
     return signals
 
 
+def reach_plan(plan, packet):
+    """The second cycle observer reuses the exact reach commands and readback."""
+    schema = plan.get("schema_version")
+    observer = schema == "locolemotion_cycle_watch_design_v2"
+    reach = schema == "locolemotion_reach_return_design_v1" or observer
+    require(reach == (packet.get("schema_version") == "locolemotion_reach_return_input_v1"),
+            "Crossed reach plan")
+    if observer:
+        from creature_reach_return_inputs import IMAGE
+        require(plan.get("id") == "sdk2-cycle-watch-v2" and plan.get("route") == "sdk2-cycle-watch-route-v2"
+                and plan.get("controller_sha256") == packet.get("controller_sha256") == IMAGE
+                and packet.get("host") == "rapier_parry" and packet.get("validate_only") is False,
+                "Changed observer walk")
+    return reach
+
+
 def case(folder, p, metadata, plan, route, *, stride_core=None):
     m, controls = capture(folder, p, metadata)
     # The legacy eight commands check construction. Only these just-recorded
@@ -264,8 +280,7 @@ def case(folder, p, metadata, plan, route, *, stride_core=None):
     require(timed == (p.get("schema_version") == "locolemotion_timed_return_input_v1"), "Crossed timing plan")
     plant = plan.get("schema_version") == "locolemotion_plant_return_design_v1"
     require(plant == (p.get("schema_version") == "locolemotion_plant_return_input_v1"), "Crossed contact plan")
-    reach = plan.get("schema_version") == "locolemotion_reach_return_design_v1"
-    require(reach == (p.get("schema_version") == "locolemotion_reach_return_input_v1"), "Crossed reach plan")
+    reach = reach_plan(plan, p)
     lean = lean or timed or plant or reach
     stride = lean or plan.get("schema_version") == "locolemotion_stride_transfer_design_v1"
     require(stride == ("continuation" in p) == (lean or p.get("schema_version") == "locolemotion_stride_transfer_input_v1")

@@ -64,7 +64,7 @@ def python_controls(folder, record, run, checks=GATES, *, stride=None):
         if stride is not None and index >= 47:
             library, design = stride
             expected = design["controller_sha256"]
-            if design.get("schema_version") == "locolemotion_cycle_watch_design_v1":
+            if design.get("schema_version") == "locolemotion_cycle_watch_design_v2":
                 import creature_cycle_watch_contract as watch
                 library, expected = watch.suite_library(name, module, library, design)
             elif design.get("schema_version") == "locolemotion_reach_return_design_v1":
@@ -110,7 +110,7 @@ def command(folder, tools, image, site, packet, prefix, record, study=stock):
         lean = packet["schema_version"] == "locolemotion_lean_return_input_v1"
         stride = packet["schema_version"] == "locolemotion_stride_transfer_input_v1"
         owner = getattr(study, "ATTEMPT", None)
-        require(reach == (owner in ("locolemotion_reach_return_attempt_v1", "locolemotion_cycle_watch_attempt_v1"))
+        require(reach == (owner in ("locolemotion_reach_return_attempt_v1", "locolemotion_cycle_watch_attempt_v2"))
                 and plant == (owner == "locolemotion_plant_return_attempt_v1")
                 and timed == (owner == "locolemotion_timed_return_attempt_v1")
                 and lean == (owner == "locolemotion_lean_return_attempt_v1")
@@ -182,7 +182,7 @@ def handshake(run, folder, label, args, env, p, core, seconds, study=stock):
                     raise ValueError("Feedback child finished before permit")
                 require(time.monotonic() - begin < 45.0, "Missing containment permit")
                 time.sleep(0.005)
-            if getattr(study, "ATTEMPT", None) == "locolemotion_cycle_watch_attempt_v1":
+            if getattr(study, "ATTEMPT", None) == "locolemotion_cycle_watch_attempt_v2":
                 from creature_cycle_watch import Observer
                 with (folder / ("cycle-"+p["cell_id"]+".jsonl")).open("xb") as log:
                     frames, spent = conversation(leaf, p, core, child, begin + seconds, Observer(p, log))
@@ -225,7 +225,7 @@ def signed_role(record):
                                            "locolemotion_lean_return_attempt_v1",
                                            "locolemotion_timed_return_attempt_v1",
                                            "locolemotion_plant_return_attempt_v1",
-                                           "locolemotion_cycle_watch_attempt_v1",
+                                           "locolemotion_cycle_watch_attempt_v2",
                                            "locolemotion_reach_return_attempt_v1")
 
 
@@ -309,7 +309,7 @@ def execute(folder, plan, record, bindings, study=stock):
         study.identify(run, folder, tools, site, record, plan)
     if plan.get("schema_version") in ("locolemotion_stride_transfer_design_v1", "locolemotion_lean_return_design_v1",
                                        "locolemotion_timed_return_design_v1", "locolemotion_plant_return_design_v1",
-                                              "locolemotion_reach_return_design_v1", "locolemotion_cycle_watch_design_v1"):
+                                              "locolemotion_reach_return_design_v1", "locolemotion_cycle_watch_design_v2"):
         python_controls(folder, record, run, study.GATES, stride=(tools["feedback"], plan))
         study.suite_images(folder, plan, tools)
     else:
@@ -319,7 +319,7 @@ def execute(folder, plan, record, bindings, study=stock):
                                               "locolemotion_stride_transfer_design_v1",
                                               "locolemotion_lean_return_design_v1",
                                               "locolemotion_timed_return_design_v1", "locolemotion_plant_return_design_v1",
-                                              "locolemotion_reach_return_design_v1", "locolemotion_cycle_watch_design_v1")
+                                              "locolemotion_reach_return_design_v1", "locolemotion_cycle_watch_design_v2")
     builder = study.rapier_image if signed else rust_image
     image = builder(folder, tools, record, run)
     for p in packets:
@@ -395,7 +395,7 @@ def run_once(physical, route, review, study=stock):
                                               "locolemotion_stride_transfer_design_v1",
                                               "locolemotion_lean_return_design_v1",
                                               "locolemotion_timed_return_design_v1", "locolemotion_plant_return_design_v1",
-                                              "locolemotion_reach_return_design_v1", "locolemotion_cycle_watch_design_v1")
+                                              "locolemotion_reach_return_design_v1", "locolemotion_cycle_watch_design_v2")
     initial = study.inputs(plan, physical)
     commit, tools, bindings = initial
     require((route and review is None) or (not route and physical and review)
@@ -474,7 +474,7 @@ def run_once(physical, route, review, study=stock):
             scan = time.monotonic_ns()
             record["artifacts"] = inventory(folder)
             if record["schema_version"] in ("locolemotion_timed_return_attempt_v1", "locolemotion_plant_return_attempt_v1",
-                                             "locolemotion_cycle_watch_attempt_v1",
+                                             "locolemotion_cycle_watch_attempt_v2",
                                              "locolemotion_reach_return_attempt_v1"):
                 record["inventory_ns"] = time.monotonic_ns() - scan
             write_new(folder / "receipt.json", record)

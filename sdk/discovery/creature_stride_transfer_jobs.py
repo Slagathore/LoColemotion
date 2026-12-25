@@ -271,7 +271,7 @@ def run(home, packets, profiles, library, record, plan, route, *, lean=False, ti
     divide(ids, route, lean=lean, timed=timed, plant=plant)
     assert timed == (plan.get("schema_version") == "locolemotion_timed_return_design_v1")
     assert reach == (plan.get("schema_version") in ("locolemotion_reach_return_design_v1",
-                                                     "locolemotion_cycle_watch_design_v1"))
+                                                     "locolemotion_cycle_watch_design_v2"))
     assert (plant and not reach) == (plan.get("schema_version") == "locolemotion_plant_return_design_v1")
     assert (lean and not timed and not plant) == (plan.get("schema_version") == "locolemotion_lean_return_design_v1")
     ready(record, ids)

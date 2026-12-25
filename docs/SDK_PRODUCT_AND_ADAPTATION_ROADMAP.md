@@ -15,29 +15,30 @@ earlier decisions stay in the [dated history](SDK_PRODUCT_AND_ADAPTATION_ROADMAP
 <a id="current-execution-order---2026-12-20"></a>
 <a id="current-execution-order---2026-12-19"></a>
 
-**Resume from [comparison 47](../sdk/discovery/creature_comparison_component_v47.json).**
+**Resume from [comparison 48](../sdk/discovery/creature_comparison_component_v48.json).**
 [Verify source, ownership, identities and receipts](#resume-and-close-a-decision).
-The [cycle observer](../sdk/discovery/creature_cycle_watch_design_v1.json)
-passed both full synthetic gates. The archived rehearsals
-reproduced the [matched warning](../sdk/discovery/creature_own_period_result_v1.json)
-without changing any motor request. The same four rear knee
-violations still prevent a combined delivery result. No new
-walk has been scored here.
+The [first cycle pilot](../sdk/discovery/creature_cycle_watch_interruption_result_v1.json)
+recorded one complete opening and stopped before grading it.
+The completed walk check refused the existing reach packet
+with the first observer plan. Keep that pilot invalid.
+All seven remaining pilot walks and all 32 scored walks stayed
+closed. The [successor](../sdk/discovery/creature_cycle_watch_design_v2.json)
+reproduced the refusal and separately matched every grade and
+warning journal on the earlier eight and 32 recorded walks.
 
-1. **Check the live warning on Rapier.** Use the [signed owner](../sdk/discovery/run_creature_cycle_watch.py)
-   with the [frozen plan](../sdk/discovery/creature_cycle_watch_v1.json).
-   Run eight ungraded starts. Check every alert, support
-   change and delivered response with the [independent reader](../sdk/discovery/check_creature_cycle_watch.py).
-   Require full serial and partitioned agreement. Pass that
-   exact verification to the 32 fresh starts. Keep the
-   publication unchanged through the second review.
-2. **Measure the opportunity to act.** Require useful warning
-   on eight unchanged stride continuations and silence on
-   eight opening controls. Preserve the joint and distance
-   rules on all four arms. If warning holds, test a separate
-   response involving stance and swing. If it misses, locate
-   the first departure from the earlier traces. Keep the
-   [longer Warp gains](../sdk/discovery/creature_stride_duration_result_v2.json)
+1. **Run the new pilot.** Use the [same four motor programs](../sdk/discovery/creature_reach_return_result_v1.json)
+   and the [second observer plan](../sdk/discovery/creature_cycle_watch_v2.json).
+   Require all eight fresh starts, independent serial and
+   partitioned agreement, and the full coverage check before
+   any of the 32 scored walks. Keep the publication fixed
+   through the last [review](../sdk/discovery/check_creature_cycle_watch.py).
+2. **Measure the time left.** Check the warning on every
+   unchanged stride, silence on opening 7 and all earlier
+   delivery and motion rules. Compare recorded native requests
+   and replies with the earlier walks. Locate any change.
+   Measure rear left presence, slowing and reversal at the alert
+   before choosing a distinct stance and swing response.
+   Keep the [Warp duration gains](../sdk/discovery/creature_stride_duration_result_v2.json)
    separate from Rapier, CPU MuJoCo and both Jolt builds.
 3. **Follow the pitch gain.** The [steeper drops](../sdk/discovery/creature_end_pitch_result_v1.json)
    rose mainly through [pitch](../sdk/discovery/creature_pitch_turn_result_v1.json).

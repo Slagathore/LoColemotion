@@ -4327,6 +4327,37 @@ carries all four openings forward. Retain the earlier motor projection
 sources, licensing limits and distinction between Jolt images.
 These comparisons add no outside data, training authority or release claim.
 
+### 2026-12-25. Checking a completed walk before a fresh pilot
+
+[Comparison 48](../../sdk/discovery/creature_comparison_component_v48.json)
+separates an [invalid pilot](../../sdk/discovery/creature_cycle_watch_interruption_result_v1.json)
+from a missed warning. The observer used the same signed
+reach packets as the earlier comparison. The host accepted
+the first packet and the journal held every request. The
+[completed walk grader](../../sdk/discovery/creature_feedback_observation.py)
+recognized only the original reach plan and stopped on the
+first opening. The owner retained a false final binding flag.
+Its independent reader recorded one claimed start and zero
+accepted walks. Keep the error, seven unused pilot slots and
+32 withheld starts.
+
+An initial offline check expected a successful owner and
+stopped at that condition. A second required the actual
+refusal, checked the saved journal independently and reproduced
+the exception at the plan check. Neither read created a world.
+
+The [second design](../../sdk/discovery/creature_cycle_watch_design_v2.json)
+pairs only the named successor with the unchanged reach input,
+controller and host. The [regression test](../../sdk/discovery/test_creature_cycle_watch.py)
+calls the production grader on the saved walk. Both historical
+rehearsals first reproduce the original refusal and check the
+successor against the same archived walk. They then reconstruct
+all 40 earlier [reach histories](../../sdk/discovery/creature_reach_return_result_v1.json)
+through the completed walk grader and the aggregate decision.
+Every grade and journal agrees. A new pilot still has to
+complete all eight walks and both forms of independent review.
+No motion result follows from these replays.
+
 ### 2026-12-25. Testing the warning at command time
 
 [Comparison 47](../../sdk/discovery/creature_comparison_component_v47.json)

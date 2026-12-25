@@ -16,14 +16,14 @@ import creature_stride_transfer_contract as prior
 from run_creature_host_caps import ROOT, D, ARCHIVE, sha, load
 
 
-PLAN = D / "creature_cycle_watch_v1.json"
-DESIGN = D / "creature_cycle_watch_design_v1.json"
-COMPONENT = D / "creature_comparison_component_v47.json"
+PLAN = D / "creature_cycle_watch_v2.json"
+DESIGN = D / "creature_cycle_watch_design_v2.json"
+COMPONENT = D / "creature_comparison_component_v48.json"
 FIELD = "cycle_watch"
 READER = D / "check_creature_cycle_watch.py"
-ATTEMPT = "locolemotion_cycle_watch_attempt_v1"
-DESIGN_SHA = "4fdc3a4535ff47e5a5737c96625263704416bf953c04202059819e2e945d4b21"
-REGISTRATION = ("stride-cycle-watch", "test_creature_cycle_watch", 67)
+ATTEMPT = "locolemotion_cycle_watch_attempt_v2"
+DESIGN_SHA = "95ea8615b3d3f0713ba978a762962a5bf7c96fd2232c2a7bc31c1e3035c56eef"
+REGISTRATION = ("stride-cycle-watch", "test_creature_cycle_watch", 83)
 GATES = previous.GATES + [REGISTRATION]
 
 
@@ -41,8 +41,21 @@ def template():
     parent, research, period, fixed, result, earlier, launch, baseline, setup = d["antecedents"]
     checkpoint, record, selected, rejected, closed, observations, component, old, proposal = [
         load(checked(ROOT, row)) for row in d["antecedents"]]
+    stopped = load(checked(ROOT, d["interruption"]))
+    prior = load(checked(ROOT, checkpoint["cycle_watch"]))
+    source = load(checked(ROOT, checkpoint["watch_design"]))
+    preserved = source.keys() - {"schema_version", "source_parent_commit", "antecedents"}
+    require(stopped["status"] == "invalid_after_first_native_trace" and not stopped["pilot"]["success"]
+            and stopped["declaration"] == checkpoint["cycle_watch"] and stopped["component"] == parent
+            and stopped["source_commit"] == d["source_parent_commit"]
+            and stopped["diagnosis"]["error"] == "ValueError: Crossed reach plan"
+            and (stopped["technical"]["graded"], stopped["technical"]["main_withheld"]) == (0, 32)
+            and source["antecedents"][1:] == d["antecedents"][1:]
+            and all(encode(d[k]) == encode(source[k]) == encode(prior[k]) for k in preserved)
+            and prior["id"] == "sdk2-cycle-watch-v1" and prior["route"] == "sdk2-cycle-watch-route-v1",
+            "Missing observer interruption or changed decision")
     previous.validate_plan(old)
-    require(checkpoint["schema_version"] == "locolemotion_creature_comparison_component_v46"
+    require(checkpoint["schema_version"] == "locolemotion_creature_comparison_component_v47"
             and record["closed_comparisons"]["own_period"] == period
             and record["closed_comparisons"]["cycle_loss"] == fixed
             and selected["independent_agreement"] and rejected["independent_agreement"]
@@ -64,7 +77,7 @@ def template():
     # Preserve the measured motion contract. The observer has its own role, checks and decision.
     current = {k: v for k, v in old.items() if k not in ("source_pins", "binding_digest")}
     current.update(d)
-    current.update(id="sdk2-cycle-watch-v1", route="sdk2-cycle-watch-route-v1", gates=[list(g) for g in GATES],
+    current.update(id="sdk2-cycle-watch-v2", route="sdk2-cycle-watch-route-v2", gates=[list(g) for g in GATES],
                    independent_reader=READER.relative_to(ROOT).as_posix())
     return current
 
@@ -77,7 +90,7 @@ def validate_plan(p):
     parents = load(checked(ROOT, p["antecedents"][-2]))
     required = {t["path"] for t in checkpoint["source_pins"] + parents["source_pins"] + p["antecedents"]}
     required.update(t.relative_to(ROOT).as_posix() for t in D.glob("*creature_cycle_watch*.py"))
-    required.add(DESIGN.relative_to(ROOT).as_posix())
+    required.update([DESIGN.relative_to(ROOT).as_posix(), p["interruption"]["path"]])
     paths = {x["path"] for x in p["source_pins"]}
     require(len(paths) == len(p["source_pins"]) and required <= paths, "Missing cycle source")
     # Carry over the exact old host and images. Only the recorded source set changes.
@@ -91,7 +104,9 @@ def validate_plan(p):
     changed = {e["path"] for e in checkpoint["source_pins"] if hashes[e["path"]] != e["sha256"]}
     require(changed == {"sdk/discovery/"+x+".py" for x in
                         ("check_creature_feedback", "creature_feedback_contract",
-                         "creature_stride_transfer_jobs", "run_creature_feedback")},
+                         "creature_stride_transfer_jobs", "run_creature_feedback",
+                         "creature_feedback_observation", "creature_cycle_watch_contract",
+                         "check_creature_cycle_watch_inputs", "test_creature_cycle_watch")},
             "Unreviewed change to earlier sources")
     for k in binding["source"]:
         binding["source"][k] = hashes[Path(k).as_posix()]

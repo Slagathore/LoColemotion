@@ -259,6 +259,63 @@ class Plan(unittest.TestCase):
         cls.plan = json.loads(contract.PLAN.read_bytes())
         cls.original = proof.reference(cls.plan)
 
+    def test_reach_pairing(self):
+        from creature_feedback_observation import reach_plan
+        for code in ("r7", "v187", "return", "reach"):
+            self.assertTrue(reach_plan(self.plan, packet(code)))
+            self.assertTrue(reach_plan(self.original, packet(code)))
+
+    def test_unused_return(self):
+        from creature_feedback_observation import reach_plan
+        self.assertFalse(reach_plan(dict(schema_version="locolemotion_plant_return_design_v1"),
+                                    dict(schema_version="locolemotion_plant_return_input_v1")))
+
+    def test_previous_refusal(self):
+        from creature_feedback_observation import reach_plan
+        old = json.loads((contract.D/"creature_cycle_watch_v1.json").read_bytes())
+        with self.assertRaisesRegex(ValueError, "Crossed reach plan"):
+            reach_plan(old, packet("r7"))
+
+    def test_old_interruption(self):
+        interrupted = json.loads((contract.ROOT/self.plan["interruption"]["path"]).read_bytes())
+        self.assertEqual(interrupted["diagnosis"]["error"], "ValueError: Crossed reach plan")
+        self.assertEqual(interrupted["technical"]["graded"], 0)
+        self.assertEqual(interrupted["technical"]["main_withheld"], 32)
+
+    def test_preserved_rules(self):
+        old = json.loads((contract.D/"creature_cycle_watch_design_v1.json").read_bytes())
+        for key in old.keys() - {"schema_version", "source_parent_commit", "antecedents"}:
+            self.assertEqual(self.plan[key], old[key])
+
+    def test_preserved_history(self):
+        old = json.loads((contract.D/"creature_cycle_watch_v1.json").read_bytes())
+        self.assertEqual(self.plan["antecedents"][1:], old["antecedents"][1:])
+        self.assertNotEqual(self.plan["route"], old["route"])
+        self.assertNotEqual(self.plan["id"], old["id"])
+
+    def test_retained_captured_walk(self):
+        """Exercise the complete post-child path that the observer-only tests missed."""
+        from run_creature_feedback import case
+        from run_creature_host_caps import marker
+        from creature_batch import bridge
+        from creature_command_sources import checked
+        stop = contract.load(checked(contract.ROOT, self.plan["interruption"]))
+        home = contract.ARCHIVE.resolve(strict=True)/stop["pilot"]["archive_relative_path"]
+        owner = contract.load(checked(home, stop["pilot"]["receipt"]))
+        cell, = owner["started_cells"]
+        folder = home/("motion-"+cell)
+        raw = folder.with_suffix(".json")
+        self.assertEqual(contract.sha(raw), owner["packets"][cell])
+        self.assertEqual(checked(home, stop["diagnosis"]["control"]), folder/"control.jsonl")
+        p = contract.load(raw)
+        message = marker(folder/"stdout.log", "LOCO_ROUTE_RESULT ")
+        image = bridge.LocomotionCore(contract.controller_image(self.plan))
+        row, fields = case(folder, p, message, self.plan, True, stride_core=image)
+        self.assertEqual(row["observed"], 1201)
+        self.assertEqual(len(fields["native_sample"]), 1201)
+        self.assertEqual(len(fields["host_words"]), 1200)
+        self.assertIn("activation", row)
+
     def test_serial_replay_interfaces(self):
         import check_creature_plant_return_replay as earlier
         self.assertIs(reader.reconstruct, earlier.reconstruct)
@@ -345,6 +402,26 @@ class Plan(unittest.TestCase):
                     "challenge_execution_authority", "release_authority", "qualification_authority",
                     "equivalence_authority", "world_build_count", "solver_steps"):
             self.assertFalse(self.plan[key])
+
+
+def wrong_binding(side, field, value):
+    def refuse(self):
+        from creature_feedback_observation import reach_plan
+        launch, sample = dict(self.plan), packet()
+        (sample if side == "input" else launch)[field] = value
+        with self.assertRaises(ValueError):
+            reach_plan(launch, sample)
+    return refuse
+
+
+for side, variants in (("plan", dict(schema_version="unknown", id="sdk2-cycle-watch-v1",
+                                     route="sdk2-cycle-watch-route-v1", controller_sha256="1"*64)),
+                       ("input", dict(schema_version="locolemotion_plant_return_input_v1",
+                                      host="godot_jolt", validate_only=True, controller_sha256="2"*64,
+                                      validate_only_null=None))):
+    for key, value in variants.items():
+        name = "validate_only" if key == "validate_only_null" else key
+        setattr(Plan, "test_binding_"+side+"_"+key, wrong_binding(side, name, value))
 
 
 def invalid_role(parameter, value):

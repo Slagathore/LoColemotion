@@ -289,7 +289,7 @@ def inputs(plan, run, successor=None):
     )
     runtime = inherited(tools["core"], tools["baseline"])
     require(sha_bindings(runtime) == plan["binding_digest"], "Inherited qualification changed")
-    if plan.get("schema_version") == "locolemotion_cycle_watch_design_v1":
+    if plan.get("schema_version") == "locolemotion_cycle_watch_design_v2":
         import creature_cycle_watch_contract as watch
         require(successor is watch, "Wrong cycle observer owner")
         tools["feedback"] = watch.controller_image(plan)
@@ -415,7 +415,7 @@ def linked_route(plan, rev, review, successor=None):
         "Unverified feedback route",
     )
     if getattr(successor, "ATTEMPT", None) in ("locolemotion_reach_return_attempt_v1",
-                                             "locolemotion_cycle_watch_attempt_v1"):
+                                             "locolemotion_cycle_watch_attempt_v2"):
         import creature_reach_return_jobs
         creature_reach_return_jobs.recheck(data, review)
     elif getattr(successor, "ATTEMPT", None) == "locolemotion_plant_return_attempt_v1":

@@ -310,6 +310,20 @@ body 4 sign 1 returns later crossed the joint 7 angle boundary.
 Neither the delay nor the early distance gain establishes safe
 walking for twelve seconds.
 
+[Component 48](../sdk/discovery/creature_comparison_component_v48.json)
+retains the [interruption](../sdk/discovery/creature_cycle_watch_interruption_result_v1.json).
+One of eight pilot walks supplied all 1,201 requests and
+1,200 motor replies. The completed walk grader rejected the
+first plan with its reach packet. Seven starts remained unused
+and the 32 scored walks were withheld. There was no grade.
+The [new plan](../sdk/discovery/creature_cycle_watch_v2.json)
+keeps the original motor image, thresholds and signed inputs.
+Both synthetic rosters passed 1,209 checks. The new grader
+reopened the rejected stream and recovered every observation
+and decision on all 40 earlier walks. The four earlier knee
+vetoes still stand. Require the fresh eight before 32 sequence
+and independent review at both stops.
+
 [Component 47](../sdk/discovery/creature_comparison_component_v47.json)
 adds a [passive warning](../sdk/discovery/creature_cycle_watch_v1.json)
 to the [Rapier comparison](../sdk/discovery/creature_reach_return_result_v1.json).
