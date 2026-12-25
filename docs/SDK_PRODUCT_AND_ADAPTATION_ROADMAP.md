@@ -13,34 +13,34 @@ earlier decisions stay in the [dated history](SDK_PRODUCT_AND_ADAPTATION_ROADMAP
 <a id="current-execution-order---2026-12-20"></a>
 <a id="current-execution-order---2026-12-19"></a>
 
-**Resume from [comparison 32](../sdk/discovery/creature_comparison_component_v32.json).**
+**Resume from [comparison 33](../sdk/discovery/creature_comparison_component_v33.json).**
 [Verify source, ownership, identities and receipts](#resume-and-close-a-decision).
-The [Rapier timing comparison](../sdk/discovery/creature_timed_return_result_v1.json)
-on 3f71e75e accounted for all eight pilot and 32 main starts.
-All eight earlier returns kept the early gain and tilted sooner than
-unchanged 187. Six returns later violated a joint limit. Stop moving
-the switch earlier. Preserve the earlier refused pilot separately.
+The [six-body Warp result](../sdk/discovery/creature_stride_breadth_result_v1.json)
+on 0b532479 accounts for the ten pilot and 264 scored starts. Only
+bodies 0, 12 and 23 kept every impaired gain and every nominal walk.
+Opening 7 stayed clean on all 144 matching starts. Preserve those
+walks and keep the ten lost comparisons visible.
 
-1. **Find where 187 still helps.** Use the frozen [breadth design](../sdk/discovery/creature_stride_breadth_design_v1.json)
-   on six more exposed Warp bodies. Require the ten ungraded full
-   [pilot starts](../sdk/discovery/creature_stride_breadth_route_v1.json)
-   and [independent replay](../sdk/discovery/check_creature_stride_breadth.py)
-   before the twelve 22-start roles. Use the same verified pilot on
-   one publication. Score both signs, both motor conditions, both
-   distances and all joint samples. Keep all six references per sign,
-   the fixed controls and every lost case. No selector runs here.
-2. **Check whether the joints can sustain a shift in load.** On the
-   [saved paths](../sdk/discovery/creature_return_diagnostics_result_v1.json)
-   the torso alone failed. Redistribution across contact sites kept
-   counterstrokes feasible under the power screen. Test the demands
-   at the hinges before proposing a physical action. Keep preparation
-   and the drive join separate.
-3. **Change the response to a loss of balance.** In Rapier, test
-   whether contact and support distinguish the transverse motion
-   before tilt. In Jolt, distinguish two actions that changed targets
-   at the warning. Keep the two binaries and missing effort separate.
-   Check the host batch step, cancellation acknowledgment and direct
-   buffer integration apart from locomotion.
+1. **Check the load at the hinges.** The [held target study](../sdk/discovery/creature_rocking_hinges_design_v1.json)
+   tests whether one velocity per joint can balance all five solves
+   of each command. Use the recorded states of 32 inverted paths.
+   Check the lower and upper bounds independently. Hindsight on an
+   existing path cannot show that a controller could create it.
+2. **Change the stride at the warning.** The [Rapier screen](../sdk/discovery/creature_bearing_stride_design_v1.json)
+   tests 108 opening 7 alternatives and the measured return on
+   eight matched histories. Require the original motor words and
+   the live speed limits for each action. Only the common warning
+   can nominate a lead. Keep decision 1,080 diagnostic.
+3. **Keep timing and action separate.** The existing lean warning
+   anticipated all ten Warp failures, with two extra alerts near
+   the end. Use a fresh longer horizon to study what follows such
+   alerts. In Jolt, distinguish both changed actions while preserving
+   build and effort limits. Check the batch step, cancellation and
+   direct buffers independently of walking.
+
+Both new studies read existing evidence. Run each set of controls,
+then one complete read and an independent verification on the same
+publication. No new physical work follows from these designs.
 
 Use one native child at a time. Four contained offline readers can
 reconstruct a complete panel only after native work exits. Keep the
@@ -1368,17 +1368,24 @@ any gain in physical throughput.
 
 ### Recount the walking problem
 
-**Measure the cost of using 187 beyond the two selection bodies.**
+**Keep the gains and losses together.**
 The [full repeats](../sdk/discovery/creature_stride_repeat_result_v1.json)
-left one candidate. The [breadth comparison](../sdk/discovery/creature_stride_breadth_design_v1.json)
-holds that candidate fixed on bodies 0, 1, 12, 19, 21 and 23.
-Start with both left limbs at 75 percent, then reverse body order
-at nominal strength. For each sign use three fresh candidates,
-six matching opening 7 controls and two fixed profile 27 controls.
-Count a body only if every weakened candidate beats the strongest
-eligible opening at both distances with every reference safe, and
-all six nominal candidates walk cleanly. Report losses, additions
-and tracking error separately. These bodies were already exposed.
+left one candidate. The [breadth result](../sdk/discovery/creature_stride_breadth_result_v1.json)
+on six other exposed bodies gave program 187 all six impaired gains
+on 0, 12, 21 and 23. Body 21 then lost two nominal walks. Bodies
+0, 12 and 23 passed both conditions. On those three, average speed
+after the ramp rose from 0.111 to 0.184 m/s with weakened legs and
+from 0.110 to 0.181 m/s at normal strength. These averages describe
+the three that passed. Across the full panel 187 lost eight impaired
+and two nominal walks. The matched opening lost none.
+
+The eight impaired failures on 1 and 19 included a rear left hip
+breach. Four crossed that limit first. Body 21 tilted first on
+both nominal misses. All ten had an earlier lean warning. Two
+additional warnings on clean starts occurred at decisions 1,410
+and 1,421. Preserve those extras. With only 30 or 19 commands left,
+neither trace can show whether a later fall would have occurred.
+Test duration separately. No selector ran.
 
 **Preserve the openings and address the continuing gait.**
 The [time windows](../sdk/discovery/creature_signed_tracking_windows_result_v1.json)

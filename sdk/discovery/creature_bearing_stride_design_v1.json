@@ -1,0 +1,107 @@
+{
+  "schema_version": "locolemotion_creature_bearing_stride_design_v1",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "rapier",
+    "authority_mode": "archive_only",
+    "question_class": "finite decision"
+  },
+  "step": "sweep",
+  "question": "At the original common Rapier warning, can a change of the underlying stride improve the immediate righting projection or reduce its perpendicular component while retaining a positive projection on every matched input?",
+  "rationale": "The earlier return worsened first tilt on all eight starts. The smaller lean reversed and transverse excess dominated at both later checkpoints. Pure correction could not beat the return projection. Alter the reference motion across the complete available grid before proposing a new physical response. A change to the support set remains a separate approach.",
+  "inputs_rule": "Use all eight original program 187 starts on impaired bodies 2 and 4, both signed lateral velocities and both repetitions at seed 1062259. Verify their matching measured return at the common warning and the separate early branch at 1080. Reproduce all original and switched motor words before using another command. No other clock, engine, posture, body, or challenge input.",
+  "grid": {
+    "opening": 7,
+    "period": [
+      180,
+      200,
+      220,
+      240,
+      260,
+      280
+    ],
+    "stroke_mrad": [
+      300,
+      360,
+      420,
+      480,
+      540,
+      600
+    ],
+    "duty": [
+      8,
+      9,
+      10
+    ],
+    "first_index": 108,
+    "last_index": 215,
+    "reference": 187,
+    "substitute": "lateral_wave",
+    "seed": 1062259,
+    "early": 1080,
+    "instances": 8
+  },
+  "unit": "One signed exposed case. Require both repetitions on all four cases. The two clocks use the same histories. Only the warning can nominate a lead. Keep 1080 diagnostic.",
+  "method": "Restore the measured pre-command state, provider memory, composition state, previous corrections and request memory. Change only the gait family. Use the original discovery image and Rapier host mapping. Check limits, clamp flags, adaptation, change in numeric binary32 targets and presence-qualified support. Keep unchanged 187 and the observed return as controls. Rebind the live speed ceilings for each gait. Require agreement between the host map and the resolved frame, with each ceiling inside the body limit. Apply the actual limit to both the delivered number and the rounded word.",
+  "metric": "For every qualified foot and its two axes, take the vertical component of joint axis crossed with foot endpoint minus joint anchor. Multiply by the negative horizontal lever from base center along the measured torso up direction, and separately perpendicular to it. Use the horizontal component of the rotated torso up vector without rescaling. Set sub-1e-12 coefficients to zero. Sum against changes from the eight original float32 target speeds. The two projections have units of square metres per second.",
+  "rule": "Retain the full grid of 108 and both measured controls at each clock. A candidate must change a numeric target on each input. The stronger screen requires righting above max(0, measured return) by more than 1e-8 and absolute transverse projection at most the absolute return plus 1e-8. The quieter screen instead requires righting above 1e-8 and reduction of absolute transverse projection by more than 1e-8. Both require qualified bearing and all eight matched starts. Keep the two dispositions separate.",
+  "ranking": "For each screen discard incomplete and failing actions. For the stronger screen rank by descending worst righting improvement and then by descending worst reduction of transverse magnitude. For the quieter screen reverse those keys and use positive righting instead of its improvement. Round ranking keys to 12 decimal places and break ties by lower grid index. Nominate the first of each list, skipping any duplicate. No substitute for a miss and no change of clock. Retain every disposition and every input, score and motor word.",
+  "stop": "Stop on any failed control, stale binding, incomplete history, mismatch with original action or projection, unsafe target, invalid numbers, or independent disagreement. A verified lead permits planning fresh matched intervention starts only. If neither warning screen passes, move to contact geometry or a different mechanism.",
+  "cost": "Zero physical worlds and no advance of a physics solver. Two serial reads in opposite orders, 16 recorded inputs per reader, 109 controller calls per input including the observed controls. Retain 3488 replies across both reads. Bound each read to 3600 seconds.",
+  "limits": "Instantaneous kinematics on measured inputs. Support reports pair presence with unknown load. The calculation cannot predict contact force, effort, motion, safety, transfer, beneficial adaptation or a successful recovery. No selection on reserved cases and no training.",
+  "physical_acceptance_authority": false,
+  "automatic_adoption": false,
+  "training_data_authority": false,
+  "model_trained": false,
+  "equivalence_authority": false,
+  "challenge_execution_authority": false,
+  "qualification_authority": false,
+  "release_authority": false,
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "sources": {
+    "timing": {
+      "path": "sdk/discovery/creature_timed_return_result_v1.json",
+      "sha256": "0d880d4b045afc3233d21a2de5a867664fccebcefef125fe3f2418ba7dfa079b",
+      "byte_length": 42287
+    },
+    "diagnostics": {
+      "path": "sdk/discovery/creature_return_diagnostics_result_v1.json",
+      "sha256": "bd0f70b455e4054ca4d519559d0357aadd8f459330ee402f65394e09eccc5632",
+      "byte_length": 81809
+    }
+  },
+  "source_parent_commit": "0b532479d74ff0c5717cc58802a253003813fdda",
+  "component": {
+    "path": "sdk/discovery/creature_comparison_component_v32.json",
+    "sha256": "fff329d819ddb474fb4575f1a538807f92bb94cb3b9006955f514cb06559cc61",
+    "byte_length": 332364
+  },
+  "modules": [
+    {
+      "path": "sdk/discovery/creature_frozen_input.py",
+      "sha256": "8e9d9c81a0110646eca271e6da0784a12b82f24c1bc44a5743deb17a08c69b63",
+      "byte_length": 2272
+    },
+    {
+      "path": "sdk/discovery/creature_bearing_inputs.py",
+      "sha256": "e9b8dde46ee183d361758597b1d64615109996dc1d739dc979dcac67cac5111a",
+      "byte_length": 15224
+    },
+    {
+      "path": "sdk/discovery/creature_bearing_stride.py",
+      "sha256": "876b65eae65a2329a8148bd5b6002d9e6b4eb581639b4e0da271f3b454d65ea4",
+      "byte_length": 5231
+    },
+    {
+      "path": "sdk/discovery/check_creature_bearing_stride.py",
+      "sha256": "852b20303a367f019a449ae8949f250a3977e671d3fde9215fdf8d64c85d0f66",
+      "byte_length": 8654
+    },
+    {
+      "path": "sdk/discovery/test_creature_bearing_stride.py",
+      "sha256": "51a507710ff9027e32ddfcb72fc85dee6f0d7a96e4edae7e83b8fc5cedd4532a",
+      "byte_length": 8787
+    }
+  ]
+}

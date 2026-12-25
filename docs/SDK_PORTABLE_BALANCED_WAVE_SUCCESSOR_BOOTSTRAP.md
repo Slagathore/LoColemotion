@@ -310,6 +310,21 @@ body 4 sign 1 returns later crossed the joint 7 angle boundary.
 Neither the delay nor the early distance gain establishes safe
 walking for twelve seconds.
 
+[Component 33](../sdk/discovery/creature_comparison_component_v33.json)
+closes the [six-body comparison](../sdk/discovery/creature_stride_breadth_result_v1.json)
+on 0b532479. Thirteen native jobs and thirteen separate replays
+account for 394,560 commands and 1,972,800 solves. Opening 7 walked
+on all 144 starts. Fixed 27 walked on 16 of 24 impaired and all
+24 nominal starts. Program 187 gained on 28 of 36 impaired and 34
+of 36 nominal starts. Only 0, 12 and 23 met the two-condition rule.
+Keep the ten losses and the two extra warnings at the original cutoff.
+
+Read the saved [hinge loads](../sdk/discovery/creature_rocking_hinges_design_v1.json)
+and [Rapier input pairs](../sdk/discovery/creature_bearing_stride_design_v1.json)
+independently. The first checks the compatibility of a held command.
+The second checks projections from actual binary32 motor changes.
+Neither observes a new state transition or authorizes changes to the SDK.
+
 [Component 32](../sdk/discovery/creature_comparison_component_v32.json)
 closes the [four-arm timing comparison](../sdk/discovery/creature_timed_return_result_v1.json)
 on 3f71e75e. The eight pilot and 32 main starts account for 55,680

@@ -1,0 +1,105 @@
+{
+  "schema_version": "locolemotion_creature_rocking_hinges_design_v1",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "mujoco_cpu",
+    "authority_mode": "archive_only",
+    "question_class": "finite decision"
+  },
+  "step": "refine",
+  "question": "After allowing vertical support to move only among loaded contacts, can a single bounded velocity target per hinge supply the compensating torque at all five solves of each command and still allow both directed roll impulses to improve and be positive?",
+  "rationale": "The previous exact normal allocation allowed an impulse gain with nonincreasing vertical power on all eight counterstrokes, while the torso alone could not do so. Check the missing joint constraint before looking for a policy. Keep the negative steering and binary32 results separate.",
+  "unit": "One recorded development body and sign. Require all eight counterstrokes for the primary calculation. Also report the eight push and sixteen split histories separately. No pooling across signs or selecting a new arm.",
+  "population": {
+    "bodies": [
+      0,
+      1,
+      3,
+      6
+    ],
+    "signs": [
+      -1,
+      1
+    ],
+    "arms": [
+      "counter",
+      "push",
+      "fore",
+      "hind"
+    ],
+    "seed": 1061228,
+    "source_starts": 128,
+    "histories": 32,
+    "commands_per_history": 72,
+    "solves_per_command": 5,
+    "frequency_hz": 600,
+    "windows": [
+      360,
+      60
+    ]
+  },
+  "physics": "Reuse only the 360 solves beginning 120 solves after the measured pulse on each designated inverted history. Hold measured state, geometry, tangential loads and contact set fixed. Transfer only positive normal load above the prior optimistic friction floor. Hold total upward force and allow no increase of normal power at the same rounded point velocities. Keep the measured impulse and current target as the unchanged control.",
+  "constraints": "Each joint gets one velocity target bounded by the declared speed for all five solves. Use the recorded pre-solve rate, gain 10 and clipped torque with the exact model limit. The difference from measured actuator torque plus the change in contact torque must be within 1e-8 Nm at every solve. Treat each site lever from the primary geometry as uncertain by 1e-11 m, check a separate reconstruction against that interval and cover the interval in both bounds.",
+  "lower": "Try unchanged targets and an inner linear problem per command on the torque segments containing them. Also try the segments containing the mean targets of the relaxed solution. Normalize nonnegative residual force, repair any power excess toward the slowest loaded site, and check the actual five torques for each target. Use only exact feasible witnesses. Fall back to the unchanged trajectory on a block without improvement. Keep all numerical solver dispositions.",
+  "upper": "For each joint bound the common target by the force range of each sample. Relax the torque vector to mixtures of its values at the endpoints and all saturation breakpoints in that interval. Recover prices for power and hinge balances and evaluate the support bound in exact rational arithmetic. Bound each sample separately as a secondary diagnostic by allowing a new target at each solve. Cap every upper bound at the independently recomputed previous power limit. Zero prices remain a valid loose bound.",
+  "rule": "For both windows separately require the resulting impulse and improvement over the original to be strictly greater than 1e-8 N m s. A concrete assignment passing both is a witness. An upper bound missing either rules out the declared screen. Everything between remains open. Require witnesses on all eight counterstrokes before testing a causal approximation. A certified miss shifts attention to posture or contact set. Otherwise tighten the bounds without regrading a prior result.",
+  "cost": "Zero new worlds. Two independent reads of the 32 paths, 2304 commands, 11520 solved states and 92160 hinge demands. At most four candidate linear programs per command, 20000 iterations each. Limit each reader to 3600 seconds. Retain every candidate, refusal, numerical status, certificate and source binding under a fresh identity.",
+  "stop": "Refuse a changed path, digest, membership, control, assignment, solver option, time limit, input equation, geometry, certificate, score or reader comparison. Missing or invalid inputs give no scientific decision. A numerical optimizer miss alone supplies no bound or negative decision. Only the independently checked inequalities enter the two tests.",
+  "limits": "Hindsight on fixed states at the original accuracy. Loads need not arise from a realizable contact law. The held velocity calculation permits continuous values and checks stored double witnesses only. It says nothing about a binary32 command, causal availability, the next state, a new posture, creating the entry, motion, recovery or release.",
+  "physical_acceptance_authority": false,
+  "automatic_adoption": false,
+  "training_data_authority": false,
+  "model_trained": false,
+  "equivalence_authority": false,
+  "challenge_execution_authority": false,
+  "qualification_authority": false,
+  "release_authority": false,
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "arithmetic": "Use the exact rationals represented by inputs and by proposed prices and targets. Normalize candidate shares, certify load, power and all 40 hinge equations per block, then round only the final lower and upper improvement of each command outward to 1e-12 N m s. A threshold equality is a miss for an upper bound. Never turn a relaxed upper into a witness.",
+  "inputs": {
+    "drive": {
+      "path": "sdk/discovery/creature_rocking_drive_result_v1.json",
+      "sha256": "a427fbd15b74fe7ca720323a20523eede4599dacf6820a7fb2dba6576c34757d",
+      "byte_length": 581756
+    },
+    "diagnostics": {
+      "path": "sdk/discovery/creature_return_diagnostics_result_v1.json",
+      "sha256": "bd0f70b455e4054ca4d519559d0357aadd8f459330ee402f65394e09eccc5632",
+      "byte_length": 81809
+    }
+  },
+  "source_parent_commit": "0b532479d74ff0c5717cc58802a253003813fdda",
+  "component": {
+    "path": "sdk/discovery/creature_comparison_component_v32.json",
+    "sha256": "fff329d819ddb474fb4575f1a538807f92bb94cb3b9006955f514cb06559cc61",
+    "byte_length": 332364
+  },
+  "modules": [
+    {
+      "path": "sdk/discovery/creature_frozen_input.py",
+      "sha256": "8e9d9c81a0110646eca271e6da0784a12b82f24c1bc44a5743deb17a08c69b63",
+      "byte_length": 2272
+    },
+    {
+      "path": "sdk/discovery/creature_hinge_sources.py",
+      "sha256": "e558d07e6e63979826da0e815cd4fa2b4fe6913e5fbc9cb7a3e8a055ec547170",
+      "byte_length": 15493
+    },
+    {
+      "path": "sdk/discovery/creature_rocking_hinges.py",
+      "sha256": "8fe9db36375423ff28728def7c8d938629429a6fbc9cec8d49c4b888193ecb04",
+      "byte_length": 13319
+    },
+    {
+      "path": "sdk/discovery/check_creature_rocking_hinges.py",
+      "sha256": "83517b04e2c398614b27bdaeaa6b1cae7f405ea5667a9d3b04b48637f660db7b",
+      "byte_length": 11623
+    },
+    {
+      "path": "sdk/discovery/test_creature_rocking_hinges.py",
+      "sha256": "82536a826677977dbf9e3e3ea77106e169a7eac64a76851ca6deeb439e43ab5c",
+      "byte_length": 10482
+    }
+  ]
+}

@@ -4327,6 +4327,28 @@ carries all four openings forward. Retain the earlier motor projection
 sources, licensing limits and distinction between Jolt images.
 These comparisons add no outside data, training authority or release claim.
 
+### 2026-12-24. Six more bodies and a late warning
+
+[Component 33](../../sdk/discovery/creature_comparison_component_v33.json)
+binds the [Warp result](../../sdk/discovery/creature_stride_breadth_result_v1.json)
+to 31 receipts on 0b532479, including the refused first warning
+read. All six exposed bodies used the same command and controller
+build in both motor conditions. Program 187 kept every impaired gain
+and every nominal walk on three. All 72 candidates changed targets
+on a matched input at decision 181. Separate runs already differed
+earlier in their solved motion, including pairs of unchanged controls.
+
+The previous three-observation lean signal gave 187 to 272 solves
+of notice on all ten failures. Two clean starts also triggered.
+The latter had less time left than the shortest observed lead.
+Treat both as extras and keep the original grade. This observation
+comes from previously inspected histories.
+
+The next two questions reuse the existing development archive.
+Test held joint demands on the recovery paths. Test alternatives
+to the Rapier return on matched stride states. No outside data,
+learning or physical outcomes enter either calculation.
+
 ### 2026-12-24. Earlier return and the limits of one stride
 
 [Component 32](../../sdk/discovery/creature_comparison_component_v32.json)
