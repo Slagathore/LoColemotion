@@ -15,39 +15,34 @@ earlier decisions stay in the [dated history](SDK_PRODUCT_AND_ADAPTATION_ROADMAP
 <a id="current-execution-order---2026-12-20"></a>
 <a id="current-execution-order---2026-12-19"></a>
 
-**Resume from [comparison 42](../sdk/discovery/creature_comparison_component_v42.json).**
+**Resume from [comparison 43](../sdk/discovery/creature_comparison_component_v43.json).**
 [Verify source, ownership, identities and receipts](#resume-and-close-a-decision).
-The [prepared motion search](../sdk/discovery/creature_tuck_motion_result_v1.json)
-completed all 1,024 scored starts after a separate 16-start pilot.
-All 972 active starts stayed within the joint limits. The unchanged
-brake crossed a hip limit on all 26 starts at 1.45 rad. Fifty-eight
-programs lost less vertical alignment than every matching brake on
-all four poses. None kept a positive gain over the full late interval.
+The [repeat design](../sdk/discovery/creature_tuck_repeat_design_v1.json)
+passed both synthetic gates and a separate schedule review. No
+physical start is recorded here. The [original search](../sdk/discovery/creature_tuck_motion_result_v1.json)
+keeps all 243 misses and the 26 brake crossings.
 
-1. **Repeat the selected programs.** Freeze programs 141, 135 and
-   222 with the unchanged brake on all four poses. Require at least
-   three fresh starts of each combination, full streams and a
-   separate ungraded route. Reconstruct the original safety and
-   minimum gain tests on every start. Report the raw margins and
-   the joint crossings separately. The original search remains a
-   miss even if a repeated difference is useful.
-2. **Change the support geometry if the turn still fades.** In the
-   [twelve selected histories](../sdk/discovery/creature_tuck_axes_result_v1.json)
-   the longitudinal rotation dominated the final loss. Eleven
-   first lost inward rate shortly after the lower leg took load.
-   One lost it earlier and turned inward again. Compare an
-   alternative initial support with the unchanged preparation.
-   Keep the [four open push entries](../sdk/discovery/creature_rocking_hinges_result_v1.json)
-   separate from prepared starts.
-3. **Move the walking intervention earlier.** Across eight recorded
-   Rapier approaches the [common forward speed change](../sdk/discovery/creature_approach_speed_result_v1.json)
-   needed to place the moving projection inside support was
-   0.7724 m/s. Even a relaxed choice of rear left placement
-   needed 0.5229 m/s. Change the movement of the body and feet
-   before touchdown. Preserve the earlier distance and joint
-   tests and verify motor delivery. The [longer gains](../sdk/discovery/creature_stride_duration_result_v2.json)
-   on weakened bodies 0, 12 and 23 remain specific to Warp.
-   Keep CPU MuJoCo, Rapier and each Jolt build separate.
+1. **Check the prepared route.** Use the [native owner](../sdk/discovery/run_creature_native.py)
+   from the clean published version with the new [pilot](../sdk/discovery/creature_tuck_repeat_route_v1.json).
+   Require 16 ungraded starts, 768 checked commands, all 3,840
+   solver samples, four selected brake contacts and twelve changed
+   strokes. Require the [archived review](../sdk/discovery/check_creature_tuck_motion.py)
+   separately. Give that same pilot receipt to the [main role](../sdk/discovery/creature_tuck_repeat_main_v1.json)
+   on unchanged source and runtime.
+2. **Read the complete repeat.** On the four original poses
+   compare programs 141, 135 and 222 with the unchanged brake.
+   Use four fresh starts per arm and pose. Check joint limits,
+   margins over the strongest raw brake and positive gain
+   separately on [all 64 starts](../sdk/discovery/check_creature_tuck_repeat.py).
+   Keep the original grade. If loss persists, change the initial
+   support geometry in light of the [measured reversal](../sdk/discovery/creature_tuck_axes_result_v1.json).
+   Preserve the [open push cases](../sdk/discovery/creature_rocking_hinges_result_v1.json).
+3. **Change the walking approach.** The [Rapier projection](../sdk/discovery/creature_approach_speed_result_v1.json)
+   still needed a common forward offset of 0.5229 m/s with
+   optimistic placement of the rear left foot. Change the body
+   and foot paths before that foot joins support. Keep every
+   distance and joint test and distinguish [the longer gains](../sdk/discovery/creature_stride_duration_result_v2.json)
+   in Warp from CPU MuJoCo, Rapier and both Jolt builds.
 
 Use one native child at a time. Four contained offline readers can
 reconstruct a complete panel only after native work exits. Keep the

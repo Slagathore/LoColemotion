@@ -185,10 +185,10 @@ def validate(c):
             "Changed prepared movement declaration")
 
 
-def initial_arrays(creatures, c):
+def initial_arrays(creatures, c, check_cell=checked):
     positions, velocities = [], []
     for creature, cell in zip(creatures, c["cells"], strict=True):
-        q, v = impact.reset(creature, checked(cell))
+        q, v = impact.reset(creature, check_cell(cell))
         positions.append(q)
         velocities.append(v)
     return np.asarray(positions, np.float32), np.asarray(velocities, np.float32)
@@ -197,9 +197,12 @@ def initial_arrays(creatures, c):
 class Cell(RightingController):
     """Keep the ordinary model and reuse the existing guarded position controller."""
 
+    expected_seed = SEED
+    check_cell = staticmethod(checked)
+
     def __init__(self, core, declaration, seed):
-        require(type(seed) is int and seed == SEED, "Prepared stroke seed")
-        case = checked(declaration)
+        require(type(seed) is int and seed == self.expected_seed, "Prepared stroke seed")
+        case = self.check_cell(declaration)
         self.cell_id = declaration["cell_id"]
         self.candidate = profile(declaration["profile"])
         self.creature = compile_creature(core, declaration["descriptor"], declaration["motor_effectiveness"])
@@ -224,10 +227,13 @@ def coverage(folder, c, audit):
 REVIEW = "from check_creature_tuck_motion import retained_review\nretained_review()"
 
 
-def prior_roles(role, attempts, source, bindings):
+REVIEW_GLOB = "sdk2-tuck-review-route-v1-verification-*"
+
+
+def prior_roles(role, attempts, source, bindings, *, roles=ROLES, study=STUDY):
     """Once a role starts, a technical failure or missing receipt consumes the sequence."""
-    require(role in ROLES, "Prepared approval role")
-    needed = ROLES[:ROLES.index(role)]
+    require(role in roles, "Prepared approval role")
+    needed = roles[:roles.index(role)]
     require(set(attempts) == set(needed), "Already used role or missing earlier prepared movement")
     for earlier in needed:
         owner, sha, r = attempts[earlier]
@@ -235,7 +241,7 @@ def prior_roles(role, attempts, source, bindings):
                 and r["ok"] is True and r["synthetic"] is False and r["physical_started"] is True
                 and r["source_runtime_unchanged"] is True and r["zero_world_gate_passed"] is True
                 and r["audit"]["ok"] is True and r["bindings"] == bindings
-                and r["contract"]["tuck_role"] == earlier and r["contract"]["study"] == STUDY,
+                and r["contract"]["tuck_role"] == earlier and r["contract"]["study"] == study,
                 "Earlier prepared role failed or mixed publications")
         if earlier != "route":
             proof = r["comparison_route_prerequisite"]
@@ -247,10 +253,12 @@ def prior_roles(role, attempts, source, bindings):
 def admit(evidence, folder, c, receipt):
     # Called with the native operation mutex held, before any world can be claimed.
     from run_contact_sequence_native_v2 import validate_cleanup
+    from creature_comparison import lane
+    family = lane(c)
     source, role = receipt["source_commit"], c["tuck_role"]
     seen = {}
-    for key in ROLES:
-        for entry in evidence.glob("sdk2-"+Path(file(key)).stem.replace("_", "-")+"-*"):
+    for key in family.ROLES:
+        for entry in evidence.glob("sdk2-"+Path(family.file(key)).stem.replace("_", "-")+"-*"):
             if entry == folder:
                 continue
             require(entry.resolve(strict=True) == entry and entry.parent == evidence, "Prepared archive alias")
@@ -262,13 +270,13 @@ def admit(evidence, folder, c, receipt):
                 continue
             require(key not in seen, "Multiple prepared owners")
             seen[key] = (entry.name, hashlib.sha256(data).hexdigest(), r)
-    previous_roles = prior_roles(role, seen, source, receipt["bindings"])
+    previous_roles = prior_roles(role, seen, source, receipt["bindings"], roles=family.ROLES, study=family.STUDY)
     if role != "route":
         pilot = receipt["comparison_route_prerequisite"]
         require((pilot["archive_relative_path"], pilot["receipt_sha256"]) == seen["route"][:2],
                 "Unbound prepared pilot prerequisite")
         valid = []
-        for d in evidence.glob("sdk2-tuck-review-route-v1-verification-*"):
+        for d in evidence.glob(family.REVIEW_GLOB):
             require(d.resolve(strict=True) == d and d.parent == evidence, "Prepared review alias")
             check = json.loads((d/"receipt.json").read_bytes())
             if not check["ok"] or check["source_commit"] != source:
@@ -288,7 +296,7 @@ def admit(evidence, folder, c, receipt):
             validate_cleanup(json.loads(files["cleanup"]))
             inv = json.loads(files["invocation"])
             result = json.loads(files["stdout"])
-            require(inv["program"] == REVIEW and inv["source_commit"] == result["source_commit"] == source
+            require(inv["program"] == family.REVIEW and inv["source_commit"] == result["source_commit"] == source
                     and inv["input_receipts"] == check["input_receipts"] and result["ok"]
                     and result["independent_agreement"] and result["decision"] is None
                     and result["owners"]["route"]["receipt_sha256"] == seen["route"][1]

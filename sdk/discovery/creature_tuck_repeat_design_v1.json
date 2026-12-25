@@ -1,0 +1,103 @@
+{
+  "schema_version": "locolemotion_creature_tuck_repeat_design_v1",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "mujoco_warp",
+    "authority_mode": "development_discovery",
+    "question_class": "development"
+  },
+  "step": "refine",
+  "seed": 1062543,
+  "question": "Do the three highest ranked admissible strokes keep their joint safety and smaller loss of vertical alignment on fresh starts? Does any meet the original positive gain rule on all repeats?",
+  "mechanism": "The search found no sustained gain. Fifty-eight strokes lost less vertical alignment than the strongest raw brake at all four poses. Freeze the selected three and vary only fresh start and batch position. Reproduce the contrast before changing the support geometry. This is a diagnostic repeat and cannot reverse the original miss.",
+  "selection": "Use exactly the first three programs admissible on every pose in the complete prior ranking, in that order. The prior result and the selected joint trajectories stay fixed. Use all four exposed starts and the same unchanged brake. No new selection on these outcomes.",
+  "codes": [
+    141,
+    135,
+    222
+  ],
+  "cases": [
+    [
+      19,
+      0,
+      0
+    ],
+    [
+      19,
+      1,
+      0
+    ],
+    [
+      1,
+      0,
+      3
+    ],
+    [
+      1,
+      1,
+      3
+    ]
+  ],
+  "exposure": "Only four prepared development poses from the ordinary walking models. Compare the shortest and longest transfers observed at roll magnitude 1.45 in the earlier CPU study and the same limbs at a right angle. Always reuse the same 0.67 radian tuck, signed 20 degree pitch, 5 mm clearance, gravity and zero initial velocity. No external impulse, no body assistance, no push entry and no reserved bodies. Keep forces out of the controller.",
+  "sequence": [
+    "route",
+    "main"
+  ],
+  "repetitions": 4,
+  "assignment": "In the ungraded route use one batch per pose in the order brake, 141, 135, 222. For the main comparison take the four poses in the same order. For each pose rotate the four entries to the left by zero, one, two and three places on four successive batches. Each arm occupies each position exactly once per pose. The slot within a pose is four times the repetition plus the position. Count the pose as the unit. Repeated starts at one pose are never four independent cases.",
+  "schedule": "Regenerate the original signed profiles by code and selected limb. Preserve the reset, nominal ranges, position gain, guard, speed limit, slew cap, neutral override, solver clock and complete reaction capture. Every start is a fresh physical world. Reuse no measured state, load or motor command.",
+  "budget": {
+    "route_worlds": 16,
+    "main_worlds": 64,
+    "route_commands": 768,
+    "main_commands": 3072,
+    "route_solves": 3840,
+    "main_solves": 15360,
+    "frequency_hz": 120,
+    "solver_hz": 600,
+    "per_world_commands": 48,
+    "per_worker_seconds": 3600,
+    "per_reader_seconds": 3600,
+    "minimum_free_gib": 64,
+    "offline_per_stage_seconds": 7200
+  },
+  "gates": "Require both complete synthetic gates and independent verification of both schedules before publication. Repeat the full gate on the unchanged clean publication before each native role. Use one native child at a time under the operation mutex. Verify 16 pilot starts with all 768 host reference checks, all four brake contacts and twelve changed programs, complete command and force records and a separate archived read. Use that same pilot receipt for the 64 main starts without intervening source or runtime change.",
+  "stop": "Keep all original errors, partial records, safety and motion misses. A technical refusal, repeated role, invalid stream, failed pilot, budget overrun or reader disagreement blocks further physical work or grading of an incomplete comparison. No replacement starts. Keep safety misses in the full diagnostic record. Preserve the publication through the last reader.",
+  "measurement": "Use the ground reaction on the creature, positive vertical force summed per geometry. The first loaded solve must bear solely on the selected upper link, within 0.00005 m in the horizontal plane of its hip anchor and with signed normal moment arm above 1e-8 m. Preserve the prepared impact criterion. Record first selected distal load separately. At all 240 solves require exact control delivery at native precision. Count every strict excursion beyond the nominal joint interval and every safe no-actuation. Any such event or missing target contact is a veto. Require an applied change on each active start. No tolerance on the angle limit. An invalid stream blocks ranking.",
+  "score": "Use the original raw up component and the same minimum change over solves 120 through 240 inclusive. On each pose set the reference to the largest raw minimum across its four new brakes including all vetoes. Compare each active minimum to that reference. Record the minimum gain, minimum margin, final gain, safety, all joint crossings and the four raw gains and margins per pose. Compare strictly to 0.00001 for both positive gain and margin. No tolerance on joint intervals.",
+  "decision": "For each fixed code require sixteen admissible active starts. The repeated relative result additionally requires all sixteen margins above epsilon. The sustained result requires the repeated relative result and all sixteen raw gains above epsilon. A brake veto never awards a pass. Separately reproduce the joint pattern only if no active start crosses a limit, all eight brakes at 1.45 rad first cross on the selected hip alone, and all eight exact-side brakes stay joint clean. Do not require a particular crossing clock. Retain every veto, range of raw minima within each pose and code, and early and late scores. There is no reordering or replacement.",
+  "next": "If no code sustains the positive gain, keep the search and this diagnostic as misses for turning. Investigate a different supporting geometry before another active stroke. If a code sustains the gain retain the discordance with the original search and design a separate prospective check before engine transfer. Preserve each engine and both Jolt images separately. No push entry, adaptation, qualification or release follows.",
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "training_data_authority": false,
+  "challenge_execution_authority": false,
+  "physical_acceptance_authority": false,
+  "qualification_authority": false,
+  "automatic_adoption": false,
+  "equivalence_authority": false,
+  "release_authority": false,
+  "model_trained": false,
+  "source_parent_commit": "f63e6716199e162964048cbdec38bfabd41cbe52",
+  "antecedents": [
+    {
+      "path": "sdk/discovery/creature_comparison_component_v42.json",
+      "sha256": "1615025308b3abfa664bf2947775955cd71ab4097433a151cb914a015a540b12",
+      "byte_length": 523427
+    },
+    {
+      "path": "sdk/discovery/creature_tuck_motion_result_v1.json",
+      "sha256": "5fc36eb330c726155bf2db2488ccd70a45fb21d29a50132b4a686149ec9a47c1",
+      "byte_length": 1088570
+    },
+    {
+      "path": "sdk/discovery/creature_tuck_motion_design_v1.json",
+      "sha256": "e3a2f32a671f49ef171cc9fd22d7d08a635e304b1d77a81d5e724686299cad4f",
+      "byte_length": 8799
+    },
+    {
+      "path": "sdk/discovery/creature_tuck_axes_result_v1.json",
+      "sha256": "fd25324bfb94acddab905c763e39c07292f3c19f1b052ffded4e5811234f05e4",
+      "byte_length": 36557
+    }
+  ]
+}

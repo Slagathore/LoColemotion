@@ -4327,6 +4327,22 @@ carries all four openings forward. Retain the earlier motor projection
 sources, licensing limits and distinction between Jolt images.
 These comparisons add no outside data, training authority or release claim.
 
+### 2026-12-25. Repeated motion and batch position
+
+[Comparison 43](../../sdk/discovery/creature_comparison_component_v43.json)
+takes the first three programs admissible on every pose from the
+[complete ordering](../../sdk/discovery/creature_tuck_motion_result_v1.json).
+All three beat the raw brake by the required margin on the four
+poses. All three lost vertical alignment. The [repeat](../../sdk/discovery/creature_tuck_repeat_design_v1.json)
+keeps the selected programs fixed and rotates each through all
+four positions. A single active veto blocks a repeated advantage
+for its program. A smaller loss still fails the positive gain
+test. A separate comparison checks whether the hip crossings
+on the two 1.45 rad brake starts recur on every copy without
+crossings on the active or exact side starts. These are four
+exposed poses on two bodies. No transfer, learning or recovery
+claim follows from the schedule.
+
 ### 2026-12-25. Safety and direction through the second load
 
 [Comparison 42](../../sdk/discovery/creature_comparison_component_v42.json)

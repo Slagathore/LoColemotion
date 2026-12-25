@@ -70,6 +70,9 @@ def policy(case, code):
 
 
 def crosscheck_schedule(c, bindings):
+    if c.get("study") == "tuck_repeat_v1":
+        from check_creature_tuck_repeat import crosscheck
+        return crosscheck(c, bindings)
     role, poses = c["tuck_role"], cases()
     require(c["seed"] == 1062512 and c["outer_steps"] == 48 and c["internal_steps_per_outer"] == 5
             and c["timestep_s"] == 1/600 and c["readback"]["reference_check"] is (role == "route")
@@ -172,7 +175,7 @@ def agree_impact(h, other):
             and math.isclose(h["signed_arm_m"], other["signed_arm_m"], rel_tol=4.e-6, abs_tol=1.e-9))
 
 
-def replay_one(cell, case, body, binding, logs, observed, initial):
+def replay_one(cell, case, body, binding, logs, observed, initial, seed=1062512):
     require(len(logs["controller"]) == 48 and len(logs["trace"]) == len(logs["reactions"]) == 240,
             "Incomplete archived movement")
     shape = body["compiled"]["morphology"]["morphology_spec"]
@@ -230,7 +233,7 @@ def replay_one(cell, case, body, binding, logs, observed, initial):
         failures.append("unchanged")
     low, tick = min((gain, t) for t, gain in enumerate(heights, start=1) if t >= 120)
     check = dict(initial_up=vertical(initial[0]), gain_79=heights[78], gain_120=heights[119], final_gain=heights[239],
-                 minimum=low, minimum_step=tick, seed=1062512, code=code, pose=cell["pose"], slot=cell["slot"],
+                 minimum=low, minimum_step=tick, seed=seed, code=code, pose=cell["pose"], slot=cell["slot"],
                  first_distal=distal, hip_contact=target, load_changes=loads, safe_commands=passive,
                  first_command_change=changed, joint_guard_applications=guards, joint_limit_steps=len(crossings),
                  first_joint_veto=crossings[0] if crossings else None, admissible=not failures, vetoes=failures,
@@ -266,7 +269,7 @@ def confirm_rows(archive, c, bindings, core, observed):
             cell = c["cells"][i]
             p = cell["pose"]
             body, initial = prepared[p]
-            checked.append(replay_one(cell, poses[p], body, bindings[i], logs, observed[i], initial))
+            checked.append(replay_one(cell, poses[p], body, bindings[i], logs, observed[i], initial, c["seed"]))
     return checked
 
 
@@ -302,13 +305,16 @@ def independent_rank(tables):
                 training_data_authority=False, physical_acceptance_authority=False, release_authority=False)
 
 
-def reopen(evidence, name, sha, source, role, synthetic, core_path, status, route=None):
+def reopen(evidence, name, sha, source, role, synthetic, core_path, status, route=None, *, repeat=False):
     from creature_native import declaration, gates
-    from creature_tuck_motion import file
+    if repeat:
+        from creature_tuck_repeat import file
+    else:
+        from creature_tuck_motion import file
     from run_creature_native import source_paths
     folder = evidence / name
     require(folder.resolve(strict=True) == folder and folder.parent == evidence
-            and name.startswith("sdk2-creature-tuck-motion-"+role.replace("_", "-")+"-v1-"),
+            and name.startswith("sdk2-"+Path(file(role)).stem.replace("_", "-")+"-"),
             "Prepared owner archive")
     data = (folder/"receipt.json").read_bytes()
     require(hashlib.sha256(data).hexdigest() == sha, "Prepared owner receipt changed")
@@ -394,17 +400,24 @@ def reopen(evidence, name, sha, source, role, synthetic, core_path, status, rout
     return report, r, archive
 
 
-def review(evidence, owners, source, core_path, synthetic=False, status=None):
-    from creature_tuck_outcomes import inspect_role, rank
-    from creature_tuck_motion import design
+def review(evidence, owners, source, core_path, synthetic=False, status=None, *, repeat=False):
+    from creature_tuck_outcomes import inspect_role
+    if repeat:
+        from creature_tuck_repeat import design, assess
+        from check_creature_tuck_repeat import independent_assessment
+        sequence = ["route", "main"]
+    else:
+        from creature_tuck_motion import design
+        from creature_tuck_outcomes import rank
+        sequence = ["route", *ORDER]
     names = list(owners)
-    require(names == ["route", *ORDER] or (not synthetic and names == ["route"]),
+    require(names == sequence or (not synthetic and names == ["route"]),
             "Refuse partial prepared outcome")
     observed, reports, panels, bindings = {}, {}, {}, None
     core = bridge.LocomotionCore(core_path)
     for role, (name, sha) in owners.items():
         item, r, archive = reopen(evidence, name, sha, source, role, synthetic, core_path, status or [],
-                                  tuple(owners["route"]) if role != "route" else None)
+                                  tuple(owners["route"]) if role != "route" else None, repeat=repeat)
         if bindings is None:
             bindings = r["bindings"]
         require(bindings == r["bindings"], "Mixed prepared sources or runtimes")
@@ -420,7 +433,10 @@ def review(evidence, owners, source, core_path, synthetic=False, status=None):
         else:
             panels[role] = rows
     decision = None
-    if panels:
+    if panels and repeat:
+        decision = assess(observed["main"])
+        require(strict(decision, independent_assessment(panels["main"])), "Repeat outcome disagrees")
+    elif panels:
         decision = rank({k: observed[k] for k in ORDER})
         require(strict(decision, independent_rank(panels)), "Prepared ranking differs")
     return dict(ok=True, source_commit=source, ledger_scope=design()["ledger_scope"],
@@ -431,23 +447,28 @@ def review(evidence, owners, source, core_path, synthetic=False, status=None):
                 model_trained=False, equivalence_authority=False)
 
 
-def retained_review():
+def retained_review(*, repeat=False):
     """The contained offline owner binds the exact input receipts and interpreter."""
     import os
     from creature_archive_location import archive_location
-    from creature_tuck_motion import PLAN, PLAN_SHA
+    programs = ["creature_tuck_motion.py", "creature_tuck_outcomes.py", "check_creature_tuck_motion.py"]
+    if repeat:
+        from creature_tuck_repeat import PLAN, PLAN_SHA
+        programs += ["creature_tuck_repeat.py", "check_creature_tuck_repeat.py"]
+    else:
+        from creature_tuck_motion import PLAN, PLAN_SHA
     evidence = archive_location(ROOT.parent / "SporeSpore_Evidence")
     folder = evidence/os.environ["LOCO_OFFLINE_ID"]
     require(folder.parent == evidence and folder.resolve(strict=True) == folder, "Prepared review storage")
     inv = json.loads((folder/"invocation.json").read_bytes())
     args = inv["additional_bindings"]
     require(digest(PLAN) == args["plan"] == PLAN_SHA and inv["ledger_scope"]["authority_mode"] == "archive_only"
-            and args["programs"] == {k: digest(HERE/k) for k in (
-                "creature_tuck_motion.py", "creature_tuck_outcomes.py", "check_creature_tuck_motion.py")},
+            and args["programs"] == {k: digest(HERE/k) for k in programs},
             "Prepared review program drift")
     owners = args["owners"]
     require(all(inv["input_receipts"][name] == sha for name, sha in owners.values()), "Unbound owner inputs")
-    result = review(evidence, owners, inv["source_commit"], Path(args["core"]), args["synthetic"], args["status"])
+    result = review(evidence, owners, inv["source_commit"], Path(args["core"]), args["synthetic"], args["status"],
+                    repeat=repeat)
     result["decision_scope"] = result["ledger_scope"]
     result["ledger_scope"] = inv["ledger_scope"]
     print(json.dumps(result, allow_nan=False, separators=(",", ":")))

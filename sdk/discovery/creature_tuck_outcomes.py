@@ -35,10 +35,12 @@ def up(q):
 
 def rehearsal(c, creatures, bindings):
     from check_creature_tuck_motion import crosscheck_schedule
+    from creature_comparison import lane
+    family = lane(c)
     crosscheck_schedule(c, bindings)
     seen = set()
     for decl, creature, ref in zip(c["cells"], creatures, bindings, strict=True):
-        role = trial.checked(decl)
+        role = family.checked(decl)
         pose = decl["pose"]
         require(creature["binding"] == role["binding"] and ref == dict(role["binding"],
                 cell_id=decl["cell_id"], candidate_id=decl["profile"]["id"]), "Prepared compile path")
@@ -51,7 +53,7 @@ def rehearsal(c, creatures, bindings):
         if pose not in seen:
             placement(creature, role, *reset(creature, role))
             seen.add(pose)
-    require(len(seen) == (4 if c["tuck_role"] == "route" else 1), "Missing prepared pose")
+    require(len(seen) == (4 if c["tuck_role"] in ("route", "main") else 1), "Missing prepared pose")
 
 
 def loaded(row, reaction):
@@ -92,9 +94,10 @@ def violations(q):
 class History:
     """One phase-continuous record per start. No stops at a favorable sample."""
 
-    def __init__(self, decl, i):
+    def __init__(self, decl, i, family=trial):
         self.decl, self.index = decl, i
-        self.role = trial.checked(decl)
+        self.role = family.checked(decl)
+        self.seed = family.SEED
         self.bound = dict(self.role["binding"], cell_id=decl["cell_id"], candidate_id=decl["profile"]["id"])
         self.controls, self.steps = 0, 0
         self.last, self.initial = None, None
@@ -163,7 +166,7 @@ class History:
         # Index 119 is the sample just after solve 120, exactly halfway through.
         floor = min(self.gains[119:])
         return dict(cell_id=self.decl["cell_id"], pose=self.decl["pose"], slot=self.decl["slot"], code=self.decl["code"],
-                    seed=trial.SEED, initial_up=self.initial, first=self.first, hip_contact=hit, first_distal=self.distal,
+                    seed=self.seed, initial_up=self.initial, first=self.first, hip_contact=hit, first_distal=self.distal,
                     load_changes=self.loads, safe_commands=self.passive, first_command_change=self.first_change,
                     joint_guard_applications=self.guard_count, joint_limit_steps=self.total_breaches,
                     first_joint_veto=self.first_breach, gain_79=self.gains[78], gain_120=self.gains[119],
@@ -182,14 +185,14 @@ def verified_stream(path, expected, n):
         require(not stream.read(1) and h.hexdigest() == expected, "Extra or changed prepared stream")
 
 
-def open_batch(path, cells):
+def open_batch(path, cells, family=trial):
     meta = json.loads((path / "worker-result.json").read_bytes())
     require(meta["ok"] is True and meta["synthetic"] is False and meta["model_unchanged"] is True
             and meta["constructed_gpu_worlds"] == 4 and meta["stepped_cpu_worlds"] == 0
             and meta["controller_rows"] == 192 and meta["native_rows"] == 960, "Missing full prepared batch")
     streams = [verified_stream(path/(name+".jsonl"), meta["stream_sha256"][name], n)
                for name, n in (("controller", 192), ("trace", 960), ("reactions", 960))]
-    states = [History(decl, i) for i, decl in enumerate(cells)]
+    states = [History(decl, i, family) for i, decl in enumerate(cells)]
     for state in states:
         binding = json.loads((path / f"cell_{state.index}/native-model.json").read_bytes())
         require(binding["binding"] == state.role["binding"] and tuple(binding["ordered_geoms"]) == NAMES,
@@ -220,11 +223,11 @@ def audit_scope(audit, count, route):
             "Incomplete prepared independent replay")
 
 
-def coverage(rows, route):
-    require(len(rows) == (16 if route else 256), "Incomplete prepared panel")
+def coverage(rows, route, *, repeat=False):
+    require(len(rows) == (16 if route else (64 if repeat else 256)), "Incomplete prepared panel")
     brakes = [r for r in rows if r["code"] is None]
     active = [r for r in rows if r["code"] is not None]
-    require(len(brakes) == (4 if route else 13) and all(r["first_command_change"] is None for r in brakes),
+    require(len(brakes) == (4 if route else (16 if repeat else 13)) and all(r["first_command_change"] is None for r in brakes),
             "Missing or active prepared brake")
     changes = sum(r["first_command_change"] is not None for r in active)
     hip = sum(r["hip_contact"] for r in brakes)
@@ -236,12 +239,14 @@ def coverage(rows, route):
 
 
 def inspect_role(folder, c, audit):
+    from creature_comparison import lane
+    family = lane(c)
     role = c["tuck_role"]
     route = role == "route"
-    order = trial.assignments(role)
+    order = family.assignments(role)
     count = len(order)
     audit_scope(audit, count, route)
-    require(len(c["cells"]) == count and trial.validates_capture(c), "Incomplete tuck motion declaration")
+    require(len(c["cells"]) == count and family.validates_capture(c), "Incomplete tuck motion declaration")
     rows = []
     for i, report in enumerate(audit["batches"]):
         indices = list(range(4*i, 4*i+4))
@@ -249,10 +254,10 @@ def inspect_role(folder, c, audit):
                 and report["audit"]["ok"] and report["audit"]["contact_reactions"]["samples_verified"] == 960,
                 "Prepared partition changed")
         cells = [c["cells"][index] for index in indices]
-        require(all(trial.same(cell, trial.declaration_for(role, *order[index]))
+        require(all(trial.same(cell, family.declaration_for(role, *order[index]))
                     for cell, index in zip(cells, indices, strict=True)), "Missing prepared stroke")
-        rows.extend(open_batch(Path(folder)/"native"/report["batch_id"], cells))
-    return dict(coverage=coverage(rows, route), observations=rows)
+        rows.extend(open_batch(Path(folder)/"native"/report["batch_id"], cells, family))
+    return dict(coverage=coverage(rows, route, repeat=role == "main"), observations=rows)
 
 
 def ordering(row):

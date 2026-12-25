@@ -310,6 +310,16 @@ body 4 sign 1 returns later crossed the joint 7 angle boundary.
 Neither the delay nor the early distance gain establishes safe
 walking for twelve seconds.
 
+[Component 43](../sdk/discovery/creature_comparison_component_v43.json)
+freezes [fresh starts for the selected programs](../sdk/discovery/creature_tuck_repeat_design_v1.json).
+Both roles passed 586 controls and the independent schedule
+reconstruction. Require all 16 pilot starts before 64 scored
+starts. Rotate the brake and three fixed programs through the
+four positions in each batch. Keep every raw brake, including
+joint vetoes, and the original positive minimum and margin
+tests. Report repeated safety, smaller losses and sustained
+gain separately. The earlier search remains a miss.
+
 [Component 42](../sdk/discovery/creature_comparison_component_v42.json)
 closes all five [prepared motion roles](../sdk/discovery/creature_tuck_motion_result_v1.json)
 on one Warp publication. Two readers agree on 49,920 commands,
