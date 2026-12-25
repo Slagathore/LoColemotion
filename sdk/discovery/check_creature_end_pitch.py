@@ -93,19 +93,24 @@ def box_error(body, q, points):
 
 
 def independent_assessment(rows):
+    return compare(rows, "pitch", 1062545)
+
+
+def compare(rows, prefix, seed, *, continuation=False):
     by_slot = {}
     for r, (p, slot, code) in zip(rows, slots("main"), strict=True):
         hit = "initial_load" not in r["vetoes"]
         chest = p in [4, 5]
         require(strict([r["pose"], r["slot"], r["code"]], [p, slot, code])
-                and r["cell_id"] == "pitch_main_%d_%03d" % (p, slot) and r["seed"] == 1062545
+                and r["cell_id"] == "%s_main_%d_%03d" % (prefix, p, slot) and r["seed"] == seed
                 and r["pitch_degrees"] == [20, 80][p//4] and r["admissible"] is (len(r["vetoes"]) == 0)
                 and r["target_contact"] is hit and r["torso_contact"] is (chest and hit)
                 and r["hip_contact"] is (not chest and hit)
                 and ("joint" in r["vetoes"]) == (r["first_joint_veto"] is not None), "Pitch record disagrees")
         for key in ("minimum", "gain_79", "gain_120", "initial_up", "final_gain"):
             require(type(r[key]) in (int, float) and math.isfinite(r[key]), "Pitch score is invalid")
-        require(r["gain_120"] >= r["minimum"] <= r["final_gain"], "Pitch score outside late bounds")
+        left = r["duration"]["at_240"] if continuation else r["gain_120"]
+        require(left >= r["minimum"] <= r["final_gain"], "Pitch score outside late bounds")
         by_slot[p, slot//4, code] = r
     require(len(by_slot) == 128, "Incomplete pitch panel")
     best, intervals, arms, leads = [], [], [], []

@@ -70,6 +70,9 @@ def policy(case, code):
 
 
 def crosscheck_schedule(c, bindings):
+    if c.get("study") == "pitch_duration_v1":
+        from check_creature_pitch_duration import crosscheck
+        return crosscheck(c, bindings)
     if c.get("study") == "end_pitch_v1":
         from check_creature_end_pitch import crosscheck
         return crosscheck(c, bindings)
@@ -182,8 +185,9 @@ def agree_impact(h, other):
             and math.isclose(h["signed_arm_m"], other["signed_arm_m"], rel_tol=4.e-6, abs_tol=1.e-9))
 
 
-def replay_one(cell, case, body, binding, logs, observed, initial, seed=1062512):
-    require(len(logs["controller"]) == 48 and len(logs["trace"]) == len(logs["reactions"]) == 240,
+def replay_one(cell, case, body, binding, logs, observed, initial, seed=1062512, *, duration=False):
+    ticks = 264 if duration else 48
+    require(len(logs["controller"]) == ticks and len(logs["trace"]) == len(logs["reactions"]) == 5*ticks,
             "Incomplete archived movement")
     shape = body["compiled"]["morphology"]["morphology_spec"]
     code = cell["code"]
@@ -240,8 +244,8 @@ def replay_one(cell, case, body, binding, logs, observed, initial, seed=1062512)
         failures.append("safe_no_actuation")
     if code is not None and changed is None:
         failures.append("unchanged")
-    low, tick = min((gain, t) for t, gain in enumerate(heights, start=1) if t >= 120)
-    check = dict(initial_up=vertical(initial[0]), gain_79=heights[78], gain_120=heights[119], final_gain=heights[239],
+    low, tick = min((gain, t) for t, gain in enumerate(heights, start=1) if t >= (240 if duration else 120))
+    check = dict(initial_up=vertical(initial[0]), gain_79=heights[78], gain_120=heights[119], final_gain=heights[-1],
                  minimum=low, minimum_step=tick, seed=seed, code=code, pose=cell["pose"], slot=cell["slot"],
                  first_distal=distal, hip_contact=target, load_changes=loads, safe_commands=passive,
                  first_command_change=changed, joint_guard_applications=guards, joint_limit_steps=len(crossings),
@@ -250,6 +254,11 @@ def replay_one(cell, case, body, binding, logs, observed, initial, seed=1062512)
     if "pitch_degrees" in case:
         check.update(pitch_degrees=case["pitch_degrees"], target_contact=target, hip_contact=target and not box,
                      torso_contact=target and box)
+    if duration:
+        from check_creature_pitch_duration import followup
+        early = {k: seq[:48 if k == "controller" else 240] for k, seq in logs.items()}
+        check["prefix"] = replay_one(cell, case, body, binding, early, observed["prefix"], initial, seed)
+        check["duration"] = followup(heights, vertical(initial[0]), logs["trace"], logs["controller"], shape["joints"])
     require(strict(check, observed), "Prepared grade disagrees")
     return check
 
@@ -258,7 +267,9 @@ def confirm_rows(archive, c, bindings, core, observed):
     from creature_cpu_impact import reset
     poses = cases()
     verify = placement.placement
-    if c["study"] == "end_pitch_v1":
+    duration = c["study"] == "pitch_duration_v1"
+    n = 264 if duration else 48
+    if duration or c["study"] == "end_pitch_v1":
         from check_creature_end_pitch import check_reset as verify, placements
         from creature_end_pitch import reset
         poses = placements()
@@ -274,7 +285,7 @@ def confirm_rows(archive, c, bindings, core, observed):
     for start in range(0, len(observed), 4):
         directory = "native/batch_%03d/" % (start//4)
         streams = [{} for _ in range(4)]
-        for name, count in (("trace", 240), ("reactions", 240), ("controller", 48)):
+        for name, count in (("trace", n*5), ("reactions", n*5), ("controller", n)):
             for group in streams:
                 group[name] = []
             raw = archive.lines(directory+name+".jsonl")
@@ -286,7 +297,8 @@ def confirm_rows(archive, c, bindings, core, observed):
             cell = c["cells"][i]
             p = cell["pose"]
             body, initial = prepared[p]
-            checked.append(replay_one(cell, poses[p], body, bindings[i], logs, observed[i], initial, c["seed"]))
+            checked.append(replay_one(cell, poses[p], body, bindings[i], logs, observed[i], initial, c["seed"],
+                                      duration=duration))
     return checked
 
 
@@ -322,10 +334,12 @@ def independent_rank(tables):
                 training_data_authority=False, physical_acceptance_authority=False, release_authority=False)
 
 
-def reopen(evidence, name, sha, source, role, synthetic, core_path, status, route=None, *, repeat=False, pitch=False):
+def reopen(evidence, name, sha, source, role, synthetic, core_path, status, route=None, *, repeat=False, pitch=False, duration=False):
     from creature_native import declaration, gates
-    require(not (repeat and pitch), "Ambiguous movement family")
-    if pitch:
+    require(sum((repeat, pitch, duration)) <= 1, "Ambiguous movement family")
+    if duration:
+        from creature_pitch_duration import file
+    elif pitch:
         from creature_end_pitch import file
     elif repeat:
         from creature_tuck_repeat import file
@@ -397,7 +411,7 @@ def reopen(evidence, name, sha, source, role, synthetic, core_path, status, rout
                 and strict(archive.document("native/worker-result.json"), worker)
                 and strict(archive.document("independent-audit.json"), audit)
                 and worker["ok"] and worker["constructed_gpu_worlds"] == n and worker["stepped_cpu_worlds"] == 0
-                and worker["controller_rows"] == 48*n and worker["native_rows"] == 240*n,
+                and worker["controller_rows"] == c["outer_steps"]*n and worker["native_rows"] == 5*c["outer_steps"]*n,
                 "Prepared owner and replay mismatch")
         if role == "route":
             require(route is None and r["comparison_route_coverage"]["complete"] is True, "Unverified pilot")
@@ -405,7 +419,7 @@ def reopen(evidence, name, sha, source, role, synthetic, core_path, status, rout
             proof = r["comparison_route_prerequisite"]
             require(route == (proof["archive_relative_path"], proof["receipt_sha256"])
                     and proof["source_commit"] == source and proof["coverage_complete"]
-                    and proof["route_worlds"] == (32 if pitch else 16) and not proof["physical_acceptance_authority"],
+                    and proof["route_worlds"] == (32 if pitch or duration else 16) and not proof["physical_acceptance_authority"],
                     "Prepared pilot prerequisite")
             report["route"] = proof
         report.update(claim=archive.inventory["consumed.json"], audit=archive.inventory["independent-audit.json"],
@@ -420,10 +434,14 @@ def reopen(evidence, name, sha, source, role, synthetic, core_path, status, rout
     return report, r, archive
 
 
-def review(evidence, owners, source, core_path, synthetic=False, status=None, *, repeat=False, pitch=False):
+def review(evidence, owners, source, core_path, synthetic=False, status=None, *, repeat=False, pitch=False, duration=False):
     from creature_tuck_outcomes import inspect_role
-    require(not (repeat and pitch), "Ambiguous prepared review")
-    if pitch:
+    require(sum((repeat, pitch, duration)) <= 1, "Ambiguous prepared review")
+    if duration:
+        from creature_pitch_duration import design, assess
+        from check_creature_pitch_duration import independent_assessment
+        sequence = ["route", "main"]
+    elif pitch:
         from creature_end_pitch import design, assess
         from check_creature_end_pitch import independent_assessment
         sequence = ["route", "main"]
@@ -442,7 +460,7 @@ def review(evidence, owners, source, core_path, synthetic=False, status=None, *,
     core = bridge.LocomotionCore(core_path)
     for role, (name, sha) in owners.items():
         item, r, archive = reopen(evidence, name, sha, source, role, synthetic, core_path, status or [],
-                                  tuple(owners["route"]) if role != "route" else None, repeat=repeat, pitch=pitch)
+                                  tuple(owners["route"]) if role != "route" else None, repeat=repeat, pitch=pitch, duration=duration)
         if bindings is None:
             bindings = r["bindings"]
         require(bindings == r["bindings"], "Mixed prepared sources or runtimes")
@@ -458,7 +476,7 @@ def review(evidence, owners, source, core_path, synthetic=False, status=None, *,
         else:
             panels[role] = rows
     decision = None
-    if panels and (repeat or pitch):
+    if panels and (repeat or pitch or duration):
         decision = assess(observed["main"])
         require(strict(decision, independent_assessment(panels["main"])), "Repeat outcome disagrees")
     elif panels:
@@ -472,15 +490,19 @@ def review(evidence, owners, source, core_path, synthetic=False, status=None, *,
                 model_trained=False, equivalence_authority=False)
 
 
-def retained_review(*, repeat=False, pitch=False):
+def retained_review(*, repeat=False, pitch=False, duration=False):
     """The contained offline owner binds the exact input receipts and interpreter."""
     import os
     from creature_archive_location import archive_location
     programs = ["creature_tuck_motion.py", "creature_tuck_outcomes.py", "check_creature_tuck_motion.py"]
-    require(not (repeat and pitch), "Ambiguous retained review")
-    if repeat or pitch:
+    require(sum((repeat, pitch, duration)) <= 1, "Ambiguous retained review")
+    if repeat or pitch or duration:
         programs += ["creature_tuck_repeat.py", "check_creature_tuck_repeat.py"]
-    if pitch:
+    if duration:
+        from creature_pitch_duration import PLAN, PLAN_SHA
+        programs += ["creature_end_pitch.py", "check_creature_end_pitch.py",
+                     "creature_pitch_duration.py", "check_creature_pitch_duration.py"]
+    elif pitch:
         from creature_end_pitch import PLAN, PLAN_SHA
         programs += ["creature_end_pitch.py", "check_creature_end_pitch.py"]
     elif repeat:
@@ -498,7 +520,7 @@ def retained_review(*, repeat=False, pitch=False):
     owners = args["owners"]
     require(all(inv["input_receipts"][name] == sha for name, sha in owners.values()), "Unbound owner inputs")
     result = review(evidence, owners, inv["source_commit"], Path(args["core"]), args["synthetic"], args["status"],
-                    repeat=repeat, pitch=pitch)
+                    repeat=repeat, pitch=pitch, duration=duration)
     result["decision_scope"] = result["ledger_scope"]
     result["ledger_scope"] = inv["ledger_scope"]
     print(json.dumps(result, allow_nan=False, separators=(",", ":")))

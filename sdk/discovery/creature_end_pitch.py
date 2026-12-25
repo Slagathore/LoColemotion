@@ -203,13 +203,17 @@ def coverage_metrics(rows, route):
 
 
 def assess(rows):
+    return compare(rows, "pitch", SEED)
+
+
+def compare(rows, prefix, seed, *, continuation=False):
     """Compare raw gains within pitch and absolute vertical floors across pitch."""
     groups = {(p, code): [] for p in range(8) for code in CODES}
     require(len(rows) == 128, "Missing pitched start")
     for row, item in zip(rows, assignments("main"), strict=True):
         p, s, code = item
         require(same([row["pose"], row["slot"], row["code"]], item)
-                and row["cell_id"] == f"pitch_main_{p}_{s:03d}" and row["seed"] == SEED
+                and row["cell_id"] == f"{prefix}_main_{p}_{s:03d}" and row["seed"] == seed
                 and row["pitch_degrees"] == (20 if p < 4 else 80)
                 and row["admissible"] is (not row["vetoes"])
                 and (row["first_joint_veto"] is not None) == ("joint" in row["vetoes"])
@@ -218,7 +222,8 @@ def assess(rows):
                 and row["hip_contact"] is (row["target_contact"] and p not in (4, 5))
                 and all(type(row[k]) in (int, float) and math.isfinite(row[k])
                         for k in ("initial_up", "minimum", "gain_79", "gain_120", "final_gain"))
-                and row["minimum"] <= min(row["gain_120"], row["final_gain"]), "Invalid pitch record")
+                and row["minimum"] <= min(row["duration"]["at_240"] if continuation else row["gain_120"],
+                                      row["final_gain"]), "Invalid pitch record")
         groups[p, code].append(row)
 
     def floor(row):

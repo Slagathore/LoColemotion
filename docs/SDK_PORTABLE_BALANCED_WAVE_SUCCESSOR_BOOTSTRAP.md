@@ -310,6 +310,17 @@ body 4 sign 1 returns later crossed the joint 7 angle boundary.
 Neither the delay nor the early distance gain establishes safe
 walking for twelve seconds.
 
+[Component 50](../sdk/discovery/creature_comparison_component_v50.json)
+preserves the [two starting pitches](../sdk/discovery/creature_end_pitch_result_v1.json),
+the brake and all three active programs. The [new design](../sdk/discovery/creature_pitch_duration_design_v1.json)
+runs to solve 1320. It keeps the original solves 120 to 240
+separate from 240 to 1320 and checks the final cycle against
+each start at solve 240. A later joint violation vetoes the
+long result and leaves the short record intact. Both synthetic
+roles passed 747 checks each and independent review. Verify
+the pilot and its full replay before scoring. A prepared rise
+cannot establish recovery from a push or return to walking.
+
 [Component 49](../sdk/discovery/creature_comparison_component_v49.json)
 closes the [second Rapier observer](../sdk/discovery/creature_cycle_watch_result_v2.json).
 The eight ungraded starts passed full replay. The 32 scored

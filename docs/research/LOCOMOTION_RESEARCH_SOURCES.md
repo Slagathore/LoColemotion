@@ -4327,6 +4327,35 @@ carries all four openings forward. Retain the earlier motor projection
 sources, licensing limits and distinction between Jolt images.
 These comparisons add no outside data, training authority or release claim.
 
+### 2026-12-25. Following the rise for six more cycles
+
+[Comparison 50](../../sdk/discovery/creature_comparison_component_v50.json)
+extends the [earlier test](../../sdk/discovery/creature_end_pitch_result_v1.json)
+because the [48 steep active starts](../../sdk/discovery/creature_pitch_crossing_result_v1.json)
+were still improving their vertical alignment when the
+recording ended. Their [pitch change](../../sdk/discovery/creature_pitch_turn_result_v1.json)
+accounted for most of that improvement. The earlier same
+program comparisons with the shallower start still stand.
+
+The [duration rule](../../sdk/discovery/creature_pitch_duration_design_v1.json)
+changes the recording length on fresh starts. Keep the four
+matched placements, both angles, three strokes, braking and
+four balanced rotations. Preserve every motor command,
+contact reaction and native solve. Compare the shortest
+record first. The longer comparison begins with the very
+last sample of that record and spans 216 additional commands
+at 120 Hz. A later veto affects the longer comparison. The
+old endpoint stays in both records.
+
+The final 180 solver intervals cover a whole stroke cycle.
+Compare its minimum, including both endpoints, with that
+same start at solve 240. A temporary maximum cannot earn a
+gain for that cycle. Record the closest joint margin and
+when ground load, posture and support changed. Crossing an
+alignment marker or activating the stance controller cannot
+establish sustained standing. Keep preparation separate from
+entry and from the [walking observations](../../sdk/discovery/creature_cycle_watch_result_v2.json).
+
 ### 2026-12-25. The time left at the speed warning
 
 [Comparison 49](../../sdk/discovery/creature_comparison_component_v49.json)

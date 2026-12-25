@@ -99,7 +99,7 @@ def gates(c):
             + ([("creature-readback", "test_creature_readback", 12)]
                if "readback" in c or "maximum_worlds_per_batch" in c else [])
             + ([("creature-confirmation", "test_creature_confirmation", 10)] if "confirmation_spec" in c else [])
-            + ([("creature-righting", "test_creature_righting", 12)] if "righting_spec" in c or c.get("study") in ("tuck_motion_v1", "tuck_repeat_v1", "end_pitch_v1") else [])
+            + ([("creature-righting", "test_creature_righting", 12)] if "righting_spec" in c or c.get("study") in ("tuck_motion_v1", "tuck_repeat_v1", "end_pitch_v1", "pitch_duration_v1") else [])
             + ([("creature-righting-sequence", "test_creature_righting_sequence", 9)] if work_enabled(c) else [])
             + ([("creature-capture", "test_creature_capture", 10)] if "compact_capture" in c else [])
             + ([("creature-trajectory", "test_creature_trajectory_search", 6)]
@@ -162,7 +162,7 @@ def declaration(path):
     require(path.resolve().is_relative_to(ROOT), "Creature declaration outside repository")
     c = json.loads(path.read_text(encoding="utf-8"))
     comparison.validate(c,path)
-    if c.get("study") in ("tuck_motion_v1", "tuck_repeat_v1", "end_pitch_v1"):
+    if c.get("study") in ("tuck_motion_v1", "tuck_repeat_v1", "end_pitch_v1", "pitch_duration_v1"):
         comparison.lane(c).expand(c)
     if c.get("study") in ("support_sweep_v3", "stride_sweep_v1", "stride_repeat_v1", "stride_breadth_v1", "stride_duration_v1", "stride_duration_v2"):
         comparison.lane(c).expand(c)
@@ -245,7 +245,7 @@ def declaration(path):
 
 
 def initial_arrays(creatures, c):
-    if c.get("study") in ("tuck_motion_v1", "tuck_repeat_v1", "end_pitch_v1"):
+    if c.get("study") in ("tuck_motion_v1", "tuck_repeat_v1", "end_pitch_v1", "pitch_duration_v1"):
         return comparison.lane(c).initial_arrays(creatures, c)
     if c.get("study") in ("stand_v1","stand_entry_v1","spread_v1","prepared_repeat_v1","wider_v1","distal_loading_v1","wider_repeat_v1","loaded_repeat_v1","loaded_hold_v1","reaction_timing_v1","loaded_reach_v1","seek_window_v1","prepared_turn_v1"):
         return comparison.lane(c).initial_arrays(creatures,c)
@@ -260,7 +260,7 @@ def initial_arrays(creatures, c):
 
 
 def controller_types(c):
-    if c.get("study") in ("tuck_motion_v1", "tuck_repeat_v1", "end_pitch_v1"):
+    if c.get("study") in ("tuck_motion_v1", "tuck_repeat_v1", "end_pitch_v1", "pitch_duration_v1"):
         module = comparison.lane(c)
         return module.Batch, module.Cell
     if c.get("study") in ("pair_clock_v1","amplitude_repeat_v2","opening_amplitude_v1","support_sweep_v3","stride_sweep_v1","stride_repeat_v1","stride_breadth_v1","stride_duration_v1","stride_duration_v2","first_stance_v1","pulse_return_v1","grounded_action_v1","knee_phase_v1","knee_transfer_v1","rear_arrival_v1"):
@@ -313,7 +313,7 @@ def preflight(c, core_path):
                 batch.close()
         if c.get("study") in ("mass_v1","mass_files_v1"):
             comparison.lane(c).validate_compiled(creatures,c)
-        if c.get("study") in ("tuck_motion_v1", "tuck_repeat_v1", "end_pitch_v1"):
+        if c.get("study") in ("tuck_motion_v1", "tuck_repeat_v1", "end_pitch_v1", "pitch_duration_v1"):
             from creature_tuck_outcomes import rehearsal
             rehearsal(c, creatures, bindings)
         if c.get("study") == "support_sweep_v3":

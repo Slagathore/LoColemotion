@@ -1,6 +1,7 @@
 """Full-stream prepared motion measurements, fixed ranking and refusal rules."""
 
 from collections import defaultdict
+from copy import deepcopy
 import hashlib
 import json
 import math
@@ -51,14 +52,14 @@ def rehearsal(c, creatures, bindings):
                 and [m["maximum_target_speed_rad_s"] for m in spec["actuators"]] == [3.5]*8
                 and tuple(creature["spec"]["geom_names"]) == NAMES, "Prepared evaluator model")
         if pose not in seen:
-            if c["study"] == "end_pitch_v1":
+            if c["study"] in ("end_pitch_v1", "pitch_duration_v1"):
                 from check_creature_end_pitch import check_reset
                 check_reset(creature, role, *family.reset(creature, role))
             else:
                 placement(creature, role, *reset(creature, role))
             seen.add(pose)
     expected = 4 if c["tuck_role"] in ("route", "main") else 1
-    require(len(seen) == (8 if c["study"] == "end_pitch_v1" else expected), "Missing prepared pose")
+    require(len(seen) == (8 if c["study"] in ("end_pitch_v1", "pitch_duration_v1") else expected), "Missing prepared pose")
 
 
 def loaded(row, reaction):
@@ -103,6 +104,8 @@ def violations(q):
 class History:
     """One phase-continuous record per start. No stops at a favorable sample."""
 
+    commands = 48
+
     def __init__(self, decl, i, family=trial):
         self.decl, self.index = decl, i
         self.role = family.checked(decl)
@@ -119,7 +122,7 @@ class History:
 
     def command(self, cmd):
         require(cmd["binding"] == self.bound and cmd["cell"] == self.index
-                and cmd["outer_step"] == self.controls and self.controls < 48
+                and cmd["outer_step"] == self.controls and self.controls < self.commands
                 and self.controls*5 == self.steps, "Prepared command order")
         obs = cmd["native_observation"]
         require(self.last is None or (obs["qpos"], obs["qvel"]) == self.last, "Prepared command continuity")
@@ -144,7 +147,7 @@ class History:
 
     def solve(self, row, reaction):
         step = self.steps+1
-        require(self.controls == 1+self.steps//5 and 1 <= step <= 240 and row["step"] == step
+        require(self.controls == 1+self.steps//5 and 1 <= step <= 5*self.commands and row["step"] == step
                 and row["cell"] == self.index and (row["before_qpos"], row["before_qvel"]) == self.last
                 and row["backend"] == "gpu" and row["ctrl"] == self.velocity
                 and not row["overflow"] and not row["warnings"], "Changed prepared solver sample")
@@ -168,6 +171,9 @@ class History:
     def finish(self):
         require(self.steps == len(self.gains) == 240 and self.controls == 48 and self.loads,
                 "Incomplete prepared history")
+        return self.measured(120)
+
+    def measured(self, start):
         if "pitch_degrees" in self.role:
             from creature_end_pitch import contact_grade
             hit, extra = contact_grade(self.role, self.first)
@@ -176,16 +182,53 @@ class History:
         active = self.decl["code"] is not None
         codes = [k for k, v in (("initial_load", not hit), ("joint", self.total_breaches),
                  ("safe_no_actuation", self.passive), ("unchanged", active and self.first_change is None)) if v]
-        # Index 119 is the sample just after solve 120, exactly halfway through.
-        floor = min(self.gains[119:])
+        # Solve numbers start at one. Both limits belong to the scoring interval.
+        floor = min(self.gains[start-1:])
         result = dict(cell_id=self.decl["cell_id"], pose=self.decl["pose"], slot=self.decl["slot"], code=self.decl["code"],
                     seed=self.seed, initial_up=self.initial, first=self.first, hip_contact=hit, first_distal=self.distal,
                     load_changes=self.loads, safe_commands=self.passive, first_command_change=self.first_change,
                     joint_guard_applications=self.guard_count, joint_limit_steps=self.total_breaches,
                     first_joint_veto=self.first_breach, gain_79=self.gains[78], gain_120=self.gains[119],
-                    final_gain=self.gains[-1], minimum=floor, minimum_step=self.gains.index(floor, 119)+1,
+                    final_gain=self.gains[-1], minimum=floor, minimum_step=self.gains.index(floor, start-1)+1,
                     admissible=not codes, vetoes=codes)
         result.update(extra)
+        return result
+
+
+class LongHistory(History):
+    """Keep the original decision at solve 240 and measure the subsequent cycles."""
+
+    commands = 264
+
+    def __init__(self, decl, i, family):
+        super().__init__(decl, i, family)
+        self.stance = []
+        self.closest = None
+        self.prefix = None
+
+    def command(self, cmd):
+        phase = cmd["resolution"]["phase"]
+        require(phase in ("rock_0", "rock_1", "upright_stance"), "Unknown posture phase")
+        if phase == "upright_stance":
+            self.stance.append(self.controls)
+        super().command(cmd)
+
+    def solve(self, row, reaction):
+        super().solve(row, reaction)
+        for j, ((lo, hi), x) in enumerate(zip(RANGES, row["qpos"][7:], strict=True)):
+            event = (min(x-lo, hi-x), self.steps, j, x)
+            if self.closest is None or event < self.closest:
+                self.closest = event
+        if self.steps == 240:
+            # Freeze the lists too. Later load changes and vetoes must stay out of this view.
+            self.prefix = deepcopy(self.measured(120))
+
+    def finish(self):
+        from creature_pitch_duration import metrics
+        require(self.controls == self.commands and len(self.gains) == self.steps == self.controls*5
+                and self.loads and self.closest and self.prefix is not None, "Incomplete duration history")
+        result = self.measured(240)
+        result.update(prefix=self.prefix, duration=metrics(self.initial, self.gains, self.stance, self.closest))
         return result
 
 
@@ -201,20 +244,22 @@ def verified_stream(path, expected, n):
 
 
 def open_batch(path, cells, family=trial):
+    history = LongHistory if family.STUDY == "pitch_duration_v1" else History
+    controls_count = 4*history.commands
     meta = json.loads((path / "worker-result.json").read_bytes())
     require(meta["ok"] is True and meta["synthetic"] is False and meta["model_unchanged"] is True
             and meta["constructed_gpu_worlds"] == 4 and meta["stepped_cpu_worlds"] == 0
-            and meta["controller_rows"] == 192 and meta["native_rows"] == 960, "Missing full prepared batch")
+            and meta["controller_rows"] == controls_count and meta["native_rows"] == 5*controls_count, "Missing full prepared batch")
     streams = [verified_stream(path/(name+".jsonl"), meta["stream_sha256"][name], n)
-               for name, n in (("controller", 192), ("trace", 960), ("reactions", 960))]
-    states = [History(decl, i, family) for i, decl in enumerate(cells)]
+               for name, n in (("controller", controls_count), ("trace", 5*controls_count), ("reactions", 5*controls_count))]
+    states = [history(decl, i, family) for i, decl in enumerate(cells)]
     for state in states:
         binding = json.loads((path / f"cell_{state.index}/native-model.json").read_bytes())
         require(binding["binding"] == state.role["binding"] and tuple(binding["ordered_geoms"]) == NAMES,
                 "Changed prepared model binding")
     controls, samples, contacts = streams
     try:
-        for _ in range(48):
+        for _ in range(history.commands):
             for state in states:
                 state.command(next(controls))
             for _ in range(5):
@@ -228,11 +273,12 @@ def open_batch(path, cells, family=trial):
     return [state.finish() for state in states]
 
 
-def audit_scope(audit, count, route):
+def audit_scope(audit, count, route, *, duration=False):
+    ticks = 264 if duration else 48
     require(audit["ok"] is True and audit["synthetic"] is False and audit["reader_world_build_count"] == 0
-            and audit["gpu_worlds"] == count and audit["controller_rows_replayed"] == count*48
-            and audit["native_rows_verified"] == audit["contact_reactions"]["samples_verified"] == count*240
-            and audit["readback"]["reference_observations_checked"] == (count*48 if route else 0)
+            and audit["gpu_worlds"] == count and audit["controller_rows_replayed"] == count*ticks
+            and audit["native_rows_verified"] == audit["contact_reactions"]["samples_verified"] == count*ticks*5
+            and audit["readback"]["reference_observations_checked"] == (count*ticks if route else 0)
             and audit["gpu_batches"] == len(audit["batches"]) == count//4
             and not audit["physical_acceptance_authority"] and not audit["release_authority"],
             "Incomplete prepared independent replay")
@@ -260,19 +306,19 @@ def inspect_role(folder, c, audit):
     route = role == "route"
     order = family.assignments(role)
     count = len(order)
-    audit_scope(audit, count, route)
+    audit_scope(audit, count, route, duration=c["study"] == "pitch_duration_v1")
     require(len(c["cells"]) == count and family.validates_capture(c), "Incomplete tuck motion declaration")
     rows = []
     for i, report in enumerate(audit["batches"]):
         indices = list(range(4*i, 4*i+4))
         require(report["batch_id"] == f"batch_{i:03d}" and report["cell_indices"] == indices
-                and report["audit"]["ok"] and report["audit"]["contact_reactions"]["samples_verified"] == 960,
+                and report["audit"]["ok"] and report["audit"]["contact_reactions"]["samples_verified"] == 20*c["outer_steps"],
                 "Prepared partition changed")
         cells = [c["cells"][index] for index in indices]
         require(all(trial.same(cell, family.declaration_for(role, *order[index]))
                     for cell, index in zip(cells, indices, strict=True)), "Missing prepared stroke")
         rows.extend(open_batch(Path(folder)/"native"/report["batch_id"], cells, family))
-    if c["study"] == "end_pitch_v1":
+    if c["study"] in ("end_pitch_v1", "pitch_duration_v1"):
         return dict(coverage=family.coverage_metrics(rows, route), observations=rows)
     return dict(coverage=coverage(rows, route, repeat=role == "main"), observations=rows)
 
