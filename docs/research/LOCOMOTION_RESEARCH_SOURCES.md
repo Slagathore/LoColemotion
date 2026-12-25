@@ -4327,6 +4327,40 @@ carries all four openings forward. Retain the earlier motor projection
 sources, licensing limits and distinction between Jolt images.
 These comparisons add no outside data, training authority or release claim.
 
+### 2026-12-25. Safety and direction through the second load
+
+[Comparison 42](../../sdk/discovery/creature_comparison_component_v42.json)
+records the [prepared motion search](../../sdk/discovery/creature_tuck_motion_result_v1.json).
+At solve 79, 729 of 972 active starts had gained vertical alignment.
+At 120, 667 retained a positive gain. At 240, none did. Every
+active start stayed inside the joint limits. The comparison keeps
+the 26 brakes with hip crossings in the raw scores. Fifty-eight
+programs lost less than the strongest brake on each pose. No
+program passed both the positive gain and margin requirements.
+
+The [rotation reconstruction](../../sdk/discovery/creature_tuck_axes_result_v1.json)
+covers the selected brake, the best individual stroke and the
+first program in the full ranking on each pose. The eight active
+histories first differed in applied velocity and force on solve
+one. On eleven of twelve traces the first loss of inward rate
+followed lower leg loading by three to ten solves. Program 141
+on the rear side lost it at 24, moved inward again by 120 and
+loaded the lower leg at 125. On all twelve the longitudinal
+rotation contributed a larger loss of alignment than the size
+of the transverse contribution. These histories cannot identify
+a single cause for the reversal.
+
+The separate [Rapier projection study](../../sdk/discovery/creature_approach_speed_result_v1.json)
+tested one velocity offset across 104 frames from eight approaches.
+The smallest common forward offset was 0.7724 m/s on the recorded
+contacts. Optimistic rear left placements with 24 commands of
+notice reduced it to 0.5229 m/s. Even with motion in both horizontal
+axes the smallest common change remained 0.5112 m/s. A forward
+change within 0.20 m/s then worked geometrically on the four body
+4 copies alone. These calculations hold each pose fixed, allow
+a different placement at every sample and cannot predict how a
+physical change in speed would move the body.
+
 ### 2026-12-25. Changing the body path through the second load
 
 [Comparison 41](../../sdk/discovery/creature_comparison_component_v41.json)

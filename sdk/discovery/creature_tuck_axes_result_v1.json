@@ -1,0 +1,1046 @@
+{
+  "schema_version": "locolemotion_creature_tuck_axes_result_v1",
+  "date": "2026-12-25",
+  "step": "refine",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "mujoco_warp",
+    "authority_mode": "archive_only",
+    "question_class": "finite decision"
+  },
+  "source_commit": "837ecf2ec85a194b64acabda81c2bf57c24f5b76",
+  "retained_in": "SporeSpore_Evidence",
+  "question": "Where does the selected motion first diverge from braking, and does the initial turn stop before or after lower leg loading? Which rotation components help or oppose the upward turn over the full measured interval?",
+  "protocol": {
+    "label": "sdk2-creature-tuck-axes-v1",
+    "ledger_scope": {
+      "subsystem": "discovery",
+      "engine_scope": "mujoco_warp",
+      "authority_mode": "archive_only",
+      "question_class": "finite decision"
+    },
+    "step": "refine",
+    "question": "Where does the selected motion first diverge from braking, and does the initial turn stop before or after lower leg loading? Which rotation components help or oppose the upward turn over the full measured interval?",
+    "basis": "Separate a changed command from the first response, contact transition, inward rate reversal and later joint crossing. A single final angle cannot assign these events. Analyse the original full streams before changing timing or choosing a different start.",
+    "subset": "Use only a complete independently reconstructed main search. In each pose choose the strongest raw brake, strongest raw active arm, strongest individually admissible arm when available, and the first program in the original four-pose ranking. Choose by largest raw minimum at this pose, tie by lower slot for a brake or lower program number for an active arm. Retain overlapping roles. Reuse no score for confirmation. Vetoes remain vetoes.",
+    "clock": "Inspect 48 commands and all 240 solves for each selected cell. Compare every active cell to the selected brake of the same pose at identical clocks. Record the first changed target and applied velocity, actuator force, joint position, root position, root orientation and positive vertical ground load set. Record first selected upper and distal loads separately, first strictly inward signed body X rate and first subsequent nonpositive rate. Preserve absence of any event. A distal load alone cannot identify which end of a link touched. Preserve the first joint excursion and the original scores.",
+    "rotation": "Normalize each pre- and post-step orientation and use the shortest rotation. Decompose each vertical change of the torso up axis into rotations about the two local horizontal axes along this arc. Attribute mixed terms through the rotational midpoint. Report sums through solves 79, 120 and 240 and the tick of the late minimum. Verify closure at every solve. This decomposition is descriptive and supplies no control effect by itself.",
+    "impulse": "Project the ground moment about the instantaneous mass center on the fixed initial world direction of the inward longitudinal body axis. Sum the vertical contribution separately from the whole applied wrench. Integrate using 1/600 second through each checkpoint. One reader uses recorded world wrenches. The second recovers them from the constraint vector, signed contact frame and active addresses. Use all contacting shapes in both and separate selected and remaining limb loads. The contact moments describe external rotation of the complete body. They cannot partition torso motion into isolated motor effects.",
+    "agreement": "Use identical inputs, original checksums and exact discrete clocks and selections. Compare both orientation component sums to 1e-8 and impulse sums to 0.00001 N m s. Compare scores to the archived grade without altering any veto. Require every selected stream, command and native row in order, including the underlying four-cell batches. Stop at the first invalid input or discrepancy.",
+    "budget": "Three sequential stages with no physical world. At most 1800 seconds per stage. Retain controls, source and input bindings, original logs, measured outputs and independent reconstruction. No new ranking, training, posture acquisition, engine transfer or release claim."
+  },
+  "source_files": [
+    {
+      "path": "sdk/discovery/creature_tuck_motion_design_v1.json",
+      "sha256": "e3a2f32a671f49ef171cc9fd22d7d08a635e304b1d77a81d5e724686299cad4f",
+      "byte_length": 8799
+    },
+    {
+      "path": "sdk/discovery/check_creature_tuck_motion.py",
+      "sha256": "606978dcff06d547e6ae2dbf579101a9178943795ae4a1f122ae7f521d8f3b3c",
+      "byte_length": 25185
+    },
+    {
+      "path": "sdk/discovery/creature_tuck_motion.py",
+      "sha256": "e9840d9db63dd342970cf1573d2ef33e6d5269fa0d339c00a2a1beda51f13e82",
+      "byte_length": 15128
+    },
+    {
+      "path": "sdk/discovery/creature_tuck_outcomes.py",
+      "sha256": "2288465d9116ac6a5822518fd04c79e210cc72a076babe132f88266aa80a488a",
+      "byte_length": 15327
+    },
+    {
+      "path": "sdk/discovery/creature_comparison_component_v41.json",
+      "sha256": "0123098096dac9fe631bf8d14a82fdd49fa853cdd87e07e8a6964b75689e73f0",
+      "byte_length": 536002
+    },
+    {
+      "path": "sdk/discovery/creature_distal_transfer_result_v1.json",
+      "sha256": "23cae56371dcc72faea902b17369bd1f1cca5300a1c603db6c7c39486528520e",
+      "byte_length": 275025
+    }
+  ],
+  "programs": {
+    "controls": "492b654ec61e37163e005f5fe961c1cfa335ba7fbfc5bafe781ebfbdd08130a9",
+    "read": "102dbf318f34ed246fa2c76d3fc5790c98c85ed14ee33454ad69ca988777bfb6",
+    "verify": "11f23103662e28b435fffb04cbc82624e5faf7c14f6bc2836644ea29b019ec7b"
+  },
+  "input_receipts": {
+    "sdk2-tuck-review-main-v1-verification-685a89f9675c45d983c194f435eacdd3": "72f762b4864c26b7bc3652cec7beb2f20d3360e09cc460adc2bada0f554b005b",
+    "sdk2-creature-tuck-motion-route-v1-6eac509f0f644f32b16da7ffb796cd8d": "a25714789103fa2a57d278c64e9bb1f1f8782f561cfd2ea3c59568d19be84e1f",
+    "sdk2-creature-tuck-motion-front-near-v1-3a996a06b35b4caa8fa414d6c8ff001c": "c0a121ba17dca3b6c15847fa87ce60dcca926dd642241ee4516f8eb83abf983b",
+    "sdk2-creature-tuck-motion-front-side-v1-d257ef9753104eb1a353288eece72032": "88a0ff4654c952dde5bd1d9acad8a2c95a206e5c76d85cef5c15debd7870ffa5",
+    "sdk2-creature-tuck-motion-rear-near-v1-32e1fbcd9016416683175ad2ce2462aa": "95f1aa2487236d2b4054f450ecd02e2194d9f396be2db6da4ff81e7ef2728bf5",
+    "sdk2-creature-tuck-motion-rear-side-v1-4074163a76764b8f97e3ecd371bd0543": "f5cefe3e50165bcb7005985627b273018753f0f8ba843f1f0dc0db6cb95d101a"
+  },
+  "attempts": {
+    "controls": {
+      "archive_relative_path": "sdk2-creature-tuck-axes-v1-controls-verification-ee301adf33ab4e17a090fcc503a31313",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "7ef671512b1b6177547574fc492f3f58af6097a3efb79d2f3af5853efd9b957b",
+        "byte_length": 2362
+      },
+      "wall_s": 4.032000000006519,
+      "invocation": {
+        "path": "invocation.json",
+        "sha256": "5d960acf2a77a1f47bb2a634a9f525b7e07864ae723099efc0f18c558939dce4",
+        "byte_length": 19227
+      },
+      "stdout": {
+        "path": "replay/stdout.log",
+        "sha256": "26579dd434e6ccbea5cec2ae8c4b543aec44df368bc562d7a9d7e1e75a2082aa",
+        "byte_length": 577
+      },
+      "stderr": {
+        "path": "replay/stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "byte_length": 0
+      },
+      "leaf": {
+        "path": "replay/leaf.json",
+        "sha256": "8ddf67107ed7a61ab3c362619ab6777dff4850565c4fcf71a2b5ace300e57463",
+        "byte_length": 13297
+      },
+      "cleanup": {
+        "path": "replay/cleanup.json",
+        "sha256": "8a10905db0aee1360a4c7b80c65f60cd3c0af6b8d03c1515892aee948d5970c4",
+        "byte_length": 506
+      }
+    },
+    "read": {
+      "archive_relative_path": "sdk2-creature-tuck-axes-v1-read-verification-6a448ae0f193488b8d86f2c743733d5f",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "50841b231e95501113c5d6b005dcb1658e0ecd8f744cf9f94bad664d39a2aa85",
+        "byte_length": 2520
+      },
+      "wall_s": 6.14100000000326,
+      "invocation": {
+        "path": "invocation.json",
+        "sha256": "a6a4db3eb2655c26472cdc00e5503e0a82c3db4b75bca8d8ce5c75ecdd2134f9",
+        "byte_length": 21911
+      },
+      "stdout": {
+        "path": "replay/stdout.log",
+        "sha256": "96a1ec03002f6508fe12282fb85660f65820ff4f4dc1b3714a3aad87b7db9837",
+        "byte_length": 12880
+      },
+      "stderr": {
+        "path": "replay/stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "byte_length": 0
+      },
+      "leaf": {
+        "path": "replay/leaf.json",
+        "sha256": "0dcd18b314ee9835e1acd0ec63a32b0f02dc80fdb306be35071a6a3c5dc38559",
+        "byte_length": 15687
+      },
+      "cleanup": {
+        "path": "replay/cleanup.json",
+        "sha256": "8a10905db0aee1360a4c7b80c65f60cd3c0af6b8d03c1515892aee948d5970c4",
+        "byte_length": 506
+      }
+    },
+    "verify": {
+      "archive_relative_path": "sdk2-creature-tuck-axes-v1-verify-verification-99ef5db28ef84f62aa28836fccbda9ee",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "cff76f4cca6a07e03b3b67a869b60ec81de6d6abe5bcc6858a27d2f98617834d",
+        "byte_length": 2674
+      },
+      "wall_s": 6.282000000006519,
+      "invocation": {
+        "path": "invocation.json",
+        "sha256": "107a5d3a0b802113cbf71fb779a733c84dd4d6147240d84fe171d1f39a991629",
+        "byte_length": 23190
+      },
+      "stdout": {
+        "path": "replay/stdout.log",
+        "sha256": "e609edb22f582aa7e5aa77214d7d96bf99d23506fe644016ef21ba6901b50810",
+        "byte_length": 12982
+      },
+      "stderr": {
+        "path": "replay/stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "byte_length": 0
+      },
+      "leaf": {
+        "path": "replay/leaf.json",
+        "sha256": "7d13f3c2e10e74ee1569dbae96ae830cd2ee525b1a6e12cc4328201ebdc2cb73",
+        "byte_length": 16694
+      },
+      "cleanup": {
+        "path": "replay/cleanup.json",
+        "sha256": "8a10905db0aee1360a4c7b80c65f60cd3c0af6b8d03c1515892aee948d5970c4",
+        "byte_length": 506
+      }
+    }
+  },
+  "controls": 294,
+  "control_counts": {
+    "shortest": 200,
+    "refusal": 48,
+    "force": 40,
+    "clock": 4,
+    "choice": 2
+  },
+  "decision": {
+    "cases": 4,
+    "program": 141,
+    "starts": 12,
+    "commands": 576,
+    "solves": 2880
+  },
+  "observations": {
+    "front_near": {
+      "selection": {
+        "brake": 0,
+        "raw": 151,
+        "overall": 88,
+        "admissible": 151
+      },
+      "rows": {
+        "0": {
+          "slot": 0,
+          "cell": "tuck_front_near_0_000",
+          "code": null,
+          "first_load": 20,
+          "first_distal": 25,
+          "before": 20,
+          "loss": 31,
+          "difference": 6,
+          "minimum_step": 240,
+          "minimum": -0.3437637949997381,
+          "first_breach": {
+            "step": 163,
+            "slots": [
+              0
+            ],
+            "radians": [
+              -0.7201312184333801
+            ]
+          },
+          "vetoes": [
+            "joint"
+          ],
+          "peak_step": 34,
+          "peak_gain": 0.0019068668682606926,
+          "samples": [
+            {
+              "solve": 79,
+              "x": -0.027371767822300587,
+              "y": 0.0066964783426758335,
+              "up": -0.02067543562561991,
+              "inward_rate": -0.6537545323371887,
+              "impulse": [
+                -0.18953563131768889,
+                -0.08931871413586345,
+                -0.08931871413586345,
+                0.0
+              ]
+            },
+            {
+              "solve": 120,
+              "x": -0.08381345359199624,
+              "y": 0.008582142987850047,
+              "up": -0.0752313637580927,
+              "inward_rate": -1.0491690635681152,
+              "impulse": [
+                -0.3479274152353101,
+                -0.1404343627727118,
+                -0.1404343627727118,
+                0.0
+              ]
+            },
+            {
+              "solve": 240,
+              "x": -0.3514224771850728,
+              "y": 0.007658822554482181,
+              "up": -0.3437637949997381,
+              "inward_rate": -0.6371214985847473,
+              "impulse": [
+                -0.2881013294538952,
+                -0.10478109935331255,
+                -0.2722733923721988,
+                0.16749229301888618
+              ]
+            }
+          ]
+        },
+        "88": {
+          "slot": 88,
+          "cell": "tuck_front_near_0_088",
+          "code": 141,
+          "first_load": 20,
+          "first_distal": 23,
+          "before": 1,
+          "loss": 29,
+          "difference": 6,
+          "minimum_step": 240,
+          "minimum": -0.30341743861767867,
+          "first_breach": null,
+          "vetoes": [],
+          "peak_step": 34,
+          "peak_gain": 0.0025391765761284546,
+          "samples": [
+            {
+              "solve": 79,
+              "x": -0.018803001743921376,
+              "y": 0.005013559986364573,
+              "up": -0.013789520984017867,
+              "inward_rate": -0.4441946744918823,
+              "impulse": [
+                -0.19555837647549196,
+                -0.06517541108693704,
+                -0.06517541108693704,
+                0.0
+              ]
+            },
+            {
+              "solve": 120,
+              "x": -0.05276538169124065,
+              "y": 0.0012523368604451313,
+              "up": -0.05151316315136434,
+              "inward_rate": -0.5996372699737549,
+              "impulse": [
+                -0.4580446906769187,
+                -0.09146333912428707,
+                -0.09146333912428707,
+                0.0
+              ]
+            },
+            {
+              "solve": 240,
+              "x": -0.28454946922798635,
+              "y": -0.018867850066754625,
+              "up": -0.30341743861767867,
+              "inward_rate": -0.7293592095375061,
+              "impulse": [
+                -0.33759314649091493,
+                -0.08533374920808687,
+                -0.21788612876626728,
+                0.13255237955818042
+              ]
+            }
+          ],
+          "first_difference": {
+            "request": 0,
+            "vertical_set": 23,
+            "applied": 1,
+            "force": 1,
+            "joint": 1,
+            "position": 1,
+            "angle": 1,
+            "joint_position": 1
+          }
+        },
+        "151": {
+          "slot": 151,
+          "cell": "tuck_front_near_0_151",
+          "code": 162,
+          "first_load": 20,
+          "first_distal": 24,
+          "before": 1,
+          "loss": 30,
+          "difference": 6,
+          "minimum_step": 240,
+          "minimum": -0.2932075951771407,
+          "first_breach": null,
+          "vetoes": [],
+          "peak_step": 32,
+          "peak_gain": 0.0012164148459827828,
+          "samples": [
+            {
+              "solve": 79,
+              "x": -0.024719030150678195,
+              "y": 0.0019463388233810282,
+              "up": -0.02277274703361032,
+              "inward_rate": -0.5805901288986206,
+              "impulse": [
+                -0.25090819166617506,
+                -0.0917703981487463,
+                -0.0917703981487463,
+                0.0
+              ]
+            },
+            {
+              "solve": 120,
+              "x": -0.0692932610526604,
+              "y": -0.0024032178520451528,
+              "up": -0.07169655123279073,
+              "inward_rate": -0.7520236968994141,
+              "impulse": [
+                -0.5055350588660128,
+                -0.12045961078513288,
+                -0.12045961078513288,
+                0.0
+              ]
+            },
+            {
+              "solve": 240,
+              "x": -0.2699205200668711,
+              "y": -0.02328695556524609,
+              "up": -0.2932075951771407,
+              "inward_rate": -0.7427659034729004,
+              "impulse": [
+                -0.3085024243652223,
+                -0.07807294568667948,
+                -0.1894902330004966,
+                0.11141728731381714
+              ]
+            }
+          ],
+          "first_difference": {
+            "request": 0,
+            "vertical_set": 24,
+            "applied": 1,
+            "force": 1,
+            "joint": 1,
+            "position": 1,
+            "angle": 1,
+            "joint_position": 1
+          }
+        }
+      }
+    },
+    "front_side": {
+      "selection": {
+        "brake": 105,
+        "raw": 165,
+        "overall": 159,
+        "admissible": 165
+      },
+      "rows": {
+        "105": {
+          "slot": 105,
+          "cell": "tuck_front_side_1_105",
+          "code": null,
+          "first_load": 20,
+          "first_distal": 96,
+          "before": 1,
+          "loss": 100,
+          "difference": 4,
+          "minimum_step": 240,
+          "minimum": -0.2812551383095945,
+          "first_breach": null,
+          "vetoes": [],
+          "peak_step": 99,
+          "peak_gain": 0.026708422299223766,
+          "samples": [
+            {
+              "solve": 79,
+              "x": 0.015431040440668283,
+              "y": 0.0019158960390153602,
+              "up": 0.017346838012380683,
+              "inward_rate": 0.2597605288028717,
+              "impulse": [
+                0.12418901188847653,
+                0.047182079049778516,
+                0.047182079049778516,
+                0.0
+              ]
+            },
+            {
+              "solve": 120,
+              "x": 0.012356183896046173,
+              "y": 0.0036110476583410974,
+              "up": 0.015967179404813292,
+              "inward_rate": -0.5196877717971802,
+              "impulse": [
+                -0.11260950846688166,
+                -0.05522322632367812,
+                -0.05522322632367812,
+                0.0
+              ]
+            },
+            {
+              "solve": 240,
+              "x": -0.2848760217304654,
+              "y": 0.0036209694444397857,
+              "up": -0.2812551383095945,
+              "inward_rate": -1.3118712902069092,
+              "impulse": [
+                -0.4531947617830769,
+                -0.1919455671329875,
+                -0.13761841086449766,
+                -0.054327156268489836
+              ]
+            }
+          ]
+        },
+        "159": {
+          "slot": 159,
+          "cell": "tuck_front_side_1_159",
+          "code": 141,
+          "first_load": 20,
+          "first_distal": 100,
+          "before": 1,
+          "loss": 105,
+          "difference": 5,
+          "minimum_step": 240,
+          "minimum": -0.2404712601416219,
+          "first_breach": null,
+          "vetoes": [],
+          "peak_step": 106,
+          "peak_gain": 0.030449768710895664,
+          "samples": [
+            {
+              "solve": 79,
+              "x": 0.011992561033608566,
+              "y": 0.005957055502935301,
+              "up": 0.017949521720635242,
+              "inward_rate": 0.20263825356960297,
+              "impulse": [
+                0.13372957191240428,
+                0.03490858420582639,
+                0.03490858420582639,
+                0.0
+              ]
+            },
+            {
+              "solve": 120,
+              "x": 0.017388557807969978,
+              "y": 0.010576258806868544,
+              "up": 0.02796464696488088,
+              "inward_rate": -0.19305238127708435,
+              "impulse": [
+                -0.08866617526701948,
+                -0.007062875109568569,
+                -0.007062875109568569,
+                0.0
+              ]
+            },
+            {
+              "solve": 240,
+              "x": -0.24857258955276004,
+              "y": 0.00810139570949194,
+              "up": -0.2404712601416219,
+              "inward_rate": -1.728999376296997,
+              "impulse": [
+                -0.6784495795993971,
+                -0.2420796534881157,
+                -0.09145977600656416,
+                -0.1506198774815515
+              ]
+            }
+          ],
+          "first_difference": {
+            "request": 0,
+            "vertical_set": 96,
+            "applied": 1,
+            "force": 1,
+            "joint": 1,
+            "position": 1,
+            "angle": 1,
+            "joint_position": 1
+          }
+        },
+        "165": {
+          "slot": 165,
+          "cell": "tuck_front_side_1_165",
+          "code": 216,
+          "first_load": 19,
+          "first_distal": 101,
+          "before": 1,
+          "loss": 106,
+          "difference": 5,
+          "minimum_step": 240,
+          "minimum": -0.21399552398331023,
+          "first_breach": null,
+          "vetoes": [],
+          "peak_step": 108,
+          "peak_gain": 0.03302605126033853,
+          "samples": [
+            {
+              "solve": 79,
+              "x": 0.013007008340676862,
+              "y": 0.005949937534872407,
+              "up": 0.01895680228119545,
+              "inward_rate": 0.21518343687057495,
+              "impulse": [
+                0.13368715662893466,
+                0.039730975258593086,
+                0.039730975258593086,
+                0.0
+              ]
+            },
+            {
+              "solve": 120,
+              "x": 0.01950800427254746,
+              "y": 0.01144847283041058,
+              "up": 0.030956447523877495,
+              "inward_rate": -0.19335408508777618,
+              "impulse": [
+                -0.08009068057945809,
+                -0.0006418207573685226,
+                -0.0006418207573685226,
+                0.0
+              ]
+            },
+            {
+              "solve": 240,
+              "x": -0.22335755861454393,
+              "y": 0.009361913271835097,
+              "up": -0.21399552398331023,
+              "inward_rate": -1.4879624843597412,
+              "impulse": [
+                -0.5567180485411727,
+                -0.17625156543837223,
+                -0.08843775913486103,
+                -0.08781380630351121
+              ]
+            }
+          ],
+          "first_difference": {
+            "request": 0,
+            "vertical_set": 19,
+            "applied": 1,
+            "force": 1,
+            "joint": 1,
+            "position": 1,
+            "angle": 1,
+            "joint_position": 1
+          }
+        }
+      }
+    },
+    "rear_near": {
+      "selection": {
+        "brake": 21,
+        "raw": 149,
+        "overall": 230,
+        "admissible": 149
+      },
+      "rows": {
+        "21": {
+          "slot": 21,
+          "cell": "tuck_rear_near_2_021",
+          "code": null,
+          "first_load": 20,
+          "first_distal": 60,
+          "before": 20,
+          "loss": 70,
+          "difference": 10,
+          "minimum_step": 240,
+          "minimum": -0.40428832374292,
+          "first_breach": {
+            "step": 152,
+            "slots": [
+              6
+            ],
+            "radians": [
+              0.7205126285552979
+            ]
+          },
+          "vetoes": [
+            "joint"
+          ],
+          "peak_step": 75,
+          "peak_gain": 0.018768402948863283,
+          "samples": [
+            {
+              "solve": 79,
+              "x": 0.012514164391603745,
+              "y": 0.006126375266665814,
+              "up": 0.018640442200846152,
+              "inward_rate": -0.11628664284944534,
+              "impulse": [
+                0.04979819632402543,
+                0.0018358580474273016,
+                0.0018358580474273016,
+                0.0
+              ]
+            },
+            {
+              "solve": 120,
+              "x": -0.009672274228295504,
+              "y": 0.0100684115332644,
+              "up": 0.0003959966418947136,
+              "inward_rate": -0.5523049831390381,
+              "impulse": [
+                -0.15582383110630066,
+                -0.05995381344790122,
+                -0.05995381344790122,
+                0.0
+              ]
+            },
+            {
+              "solve": 240,
+              "x": -0.41643385721804566,
+              "y": 0.012145578286011378,
+              "up": -0.40428832374292,
+              "inward_rate": -2.7027816772460938,
+              "impulse": [
+                -1.0778682330901013,
+                -0.42393773410536945,
+                -0.24461453701741562,
+                -0.17932319708795377
+              ]
+            }
+          ]
+        },
+        "149": {
+          "slot": 149,
+          "cell": "tuck_rear_near_2_149",
+          "code": 138,
+          "first_load": 20,
+          "first_distal": 61,
+          "before": 1,
+          "loss": 68,
+          "difference": 7,
+          "minimum_step": 240,
+          "minimum": -0.29765257551702007,
+          "first_breach": null,
+          "vetoes": [],
+          "peak_step": 89,
+          "peak_gain": 0.020769814073065884,
+          "samples": [
+            {
+              "solve": 79,
+              "x": 0.006357345900257838,
+              "y": 0.0139522634994808,
+              "up": 0.020309450749076308,
+              "inward_rate": -0.12189186364412308,
+              "impulse": [
+                0.0705394559704725,
+                -0.01548076309972169,
+                -0.01548076309972169,
+                0.0
+              ]
+            },
+            {
+              "solve": 120,
+              "x": -0.005900744532733616,
+              "y": 0.02406927699066505,
+              "up": 0.018168397679595882,
+              "inward_rate": -0.24211789667606354,
+              "impulse": [
+                -0.1578739289582186,
+                -0.02705642219719831,
+                -0.02705642219719831,
+                0.0
+              ]
+            },
+            {
+              "solve": 240,
+              "x": -0.32409748361812135,
+              "y": 0.026445258899224684,
+              "up": -0.29765257551702007,
+              "inward_rate": -2.9346699714660645,
+              "impulse": [
+                -1.255726435368983,
+                -0.4126046024006347,
+                -0.22882107948991978,
+                -0.1837835229107149
+              ]
+            }
+          ],
+          "first_difference": {
+            "request": 0,
+            "vertical_set": 60,
+            "applied": 1,
+            "force": 1,
+            "joint": 1,
+            "position": 1,
+            "angle": 1,
+            "joint_position": 1
+          }
+        },
+        "230": {
+          "slot": 230,
+          "cell": "tuck_rear_near_2_230",
+          "code": 141,
+          "first_load": 20,
+          "first_distal": 61,
+          "before": 1,
+          "loss": 66,
+          "difference": 5,
+          "minimum_step": 240,
+          "minimum": -0.3011297895236027,
+          "first_breach": null,
+          "vetoes": [],
+          "peak_step": 86,
+          "peak_gain": 0.019600165923446045,
+          "samples": [
+            {
+              "solve": 79,
+              "x": 0.004162156313956302,
+              "y": 0.01516608687939055,
+              "up": 0.019328201866309125,
+              "inward_rate": -0.15121100842952728,
+              "impulse": [
+                0.07162855582691524,
+                -0.016984318281614574,
+                -0.016984318281614574,
+                0.0
+              ]
+            },
+            {
+              "solve": 120,
+              "x": -0.010271673946240626,
+              "y": 0.026288060642678336,
+              "up": 0.016016299198262418,
+              "inward_rate": -0.27894189953804016,
+              "impulse": [
+                -0.15560540178949947,
+                -0.02633081097693675,
+                -0.02633081097693675,
+                0.0
+              ]
+            },
+            {
+              "solve": 240,
+              "x": -0.32998948312145676,
+              "y": 0.02885993103432528,
+              "up": -0.3011297895236027,
+              "inward_rate": -2.9835968017578125,
+              "impulse": [
+                -1.2708080543282343,
+                -0.40687245112422554,
+                -0.21014357721015023,
+                -0.19672887391407531
+              ]
+            }
+          ],
+          "first_difference": {
+            "request": 0,
+            "vertical_set": 60,
+            "applied": 1,
+            "force": 1,
+            "joint": 1,
+            "position": 1,
+            "angle": 1,
+            "joint_position": 1
+          }
+        }
+      }
+    },
+    "rear_side": {
+      "selection": {
+        "brake": 255,
+        "raw": 217,
+        "overall": 47,
+        "admissible": 217
+      },
+      "rows": {
+        "47": {
+          "slot": 47,
+          "cell": "tuck_rear_side_3_047",
+          "code": 141,
+          "first_load": 19,
+          "first_distal": 125,
+          "before": 1,
+          "loss": 24,
+          "difference": -101,
+          "minimum_step": 240,
+          "minimum": -0.2379761863930936,
+          "first_breach": null,
+          "vetoes": [],
+          "peak_step": 127,
+          "peak_gain": 0.019264467536528107,
+          "samples": [
+            {
+              "solve": 79,
+              "x": -0.0026241653187482304,
+              "y": 0.010639117326723879,
+              "up": 0.008014963128635255,
+              "inward_rate": -0.03152359277009964,
+              "impulse": [
+                0.12763402366154006,
+                0.0024457211775185546,
+                0.0024457211775185546,
+                0.0
+              ]
+            },
+            {
+              "solve": 120,
+              "x": -0.001010105460742475,
+              "y": 0.019151265513372175,
+              "up": 0.018141032257478318,
+              "inward_rate": 0.05656587705016136,
+              "impulse": [
+                0.1908055573570361,
+                0.050369227049282636,
+                0.050369227049282636,
+                0.0
+              ]
+            },
+            {
+              "solve": 240,
+              "x": -0.25755998383957845,
+              "y": 0.01958382467456585,
+              "up": -0.2379761863930936,
+              "inward_rate": -1.9954057931900024,
+              "impulse": [
+                -0.8268487007026948,
+                -0.25773938131085444,
+                0.004135188918012645,
+                -0.26187457022886707
+              ]
+            }
+          ],
+          "first_difference": {
+            "request": 0,
+            "vertical_set": 19,
+            "applied": 1,
+            "force": 1,
+            "joint": 1,
+            "position": 1,
+            "angle": 1,
+            "joint_position": 1
+          }
+        },
+        "217": {
+          "slot": 217,
+          "cell": "tuck_rear_side_3_217",
+          "code": 222,
+          "first_load": 19,
+          "first_distal": 121,
+          "before": 1,
+          "loss": 125,
+          "difference": 4,
+          "minimum_step": 240,
+          "minimum": -0.2076361420765247,
+          "first_breach": null,
+          "vetoes": [],
+          "peak_step": 126,
+          "peak_gain": 0.028785839292296056,
+          "samples": [
+            {
+              "solve": 79,
+              "x": 0.004002109089650082,
+              "y": 0.00752506827812891,
+              "up": 0.011527135013648215,
+              "inward_rate": 0.07897826284170151,
+              "impulse": [
+                0.12305489567880383,
+                0.020253741487648965,
+                0.020253741487648965,
+                0.0
+              ]
+            },
+            {
+              "solve": 120,
+              "x": 0.013178902689297391,
+              "y": 0.014534264384229537,
+              "up": 0.02771301374119861,
+              "inward_rate": 0.17400600016117096,
+              "impulse": [
+                0.18407181589895003,
+                0.057151638209665755,
+                0.057151638209665755,
+                0.0
+              ]
+            },
+            {
+              "solve": 240,
+              "x": -0.2206135127594527,
+              "y": 0.012977324171007342,
+              "up": -0.2076361420765247,
+              "inward_rate": -1.719226598739624,
+              "impulse": [
+                -0.74260136537998,
+                -0.21326829354672336,
+                -0.03623257761148926,
+                -0.1770357159352341
+              ]
+            }
+          ],
+          "first_difference": {
+            "request": 0,
+            "vertical_set": 19,
+            "applied": 1,
+            "force": 1,
+            "joint": 1,
+            "position": 1,
+            "angle": 1,
+            "joint_position": 1
+          }
+        },
+        "255": {
+          "slot": 255,
+          "cell": "tuck_rear_side_3_255",
+          "code": null,
+          "first_load": 20,
+          "first_distal": 116,
+          "before": 20,
+          "loss": 119,
+          "difference": 3,
+          "minimum_step": 240,
+          "minimum": -0.2508629515180816,
+          "first_breach": null,
+          "vetoes": [],
+          "peak_step": 118,
+          "peak_gain": 0.023667162379729656,
+          "samples": [
+            {
+              "solve": 79,
+              "x": 0.00900629694594373,
+              "y": 0.0016694439034153892,
+              "up": 0.010675604868725652,
+              "inward_rate": 0.1490059196949005,
+              "impulse": [
+                0.11031450528230735,
+                0.041902311425564914,
+                0.041902311425564914,
+                0.0
+              ]
+            },
+            {
+              "solve": 120,
+              "x": 0.020165895177453312,
+              "y": 0.003419864467703588,
+              "up": 0.023585626912028257,
+              "inward_rate": -0.07051558047533035,
+              "impulse": [
+                0.10267035469604822,
+                0.024396686161127574,
+                0.024396686161127574,
+                0.0
+              ]
+            },
+            {
+              "solve": 240,
+              "x": -0.25595507896609393,
+              "y": 0.005092120720197427,
+              "up": -0.2508629515180816,
+              "inward_rate": -1.8104863166809082,
+              "impulse": [
+                -0.6823747102359616,
+                -0.2685814210502395,
+                -0.09672677624918812,
+                -0.17185464480105142
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "measured_sha256": "f1de425cec97e8dc500bf5b2e1cbad17086396d71b79d812e8135cf73c349417",
+  "independent_sha256": "ea4845ed1c80452eebdf5a9f59783da56db73e9cfe814496484c1a57744e0b24",
+  "independent_agreement": true,
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "model_trained": false,
+  "physical_acceptance_authority": false,
+  "automatic_adoption": false,
+  "training_data_authority": false,
+  "qualification_authority": false,
+  "release_authority": false,
+  "challenge_execution_authority": false,
+  "equivalence_authority": false,
+  "source_result": {
+    "path": "sdk/discovery/creature_tuck_motion_result_v1.json",
+    "sha256": "5fc36eb330c726155bf2db2488ccd70a45fb21d29a50132b4a686149ec9a47c1",
+    "byte_length": 1088570
+  },
+  "status": "observed_roll_reversal_with_one_early_exception",
+  "finding": "In eleven of twelve selected traces inward roll first ceased three to ten solves after the selected lower leg took load. Program 141 on the rear right side first lost inward rate at solve 24, regained it by 120 and loaded the lower leg at 125.",
+  "delivery": "All eight selected active traces changed the command at index zero. Applied velocity, actuator force, joint position, root position and orientation first differed from the matched brake at solve one.",
+  "interpretation": "On each of the twelve traces, the rotation about the local longitudinal axis contributed a larger loss of vertical alignment by solve 240 than the magnitude of the transverse contribution. Integrated ground moment about the initial inward axis was negative on all twelve. The association does not identify a single cause.",
+  "units": "The sample x and y values partition the normalized up change about the local longitudinal and transverse axes. The impulse vector in N m s gives the contribution of normal force, the full ground impulse moment, the selected limb and the remaining loads. The last two sum to the second. The difference field is first loss of inward rate minus first selected lower load in solves.",
+  "next_action": "Keep the fresh comparison. If the loss repeats, distinguish changing the original supporting geometry from changing free limb timing. Do not treat the lower contact as the only trigger."
+}

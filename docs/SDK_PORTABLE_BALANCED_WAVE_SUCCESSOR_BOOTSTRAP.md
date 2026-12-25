@@ -310,6 +310,25 @@ body 4 sign 1 returns later crossed the joint 7 angle boundary.
 Neither the delay nor the early distance gain establishes safe
 walking for twelve seconds.
 
+[Component 42](../sdk/discovery/creature_comparison_component_v42.json)
+closes all five [prepared motion roles](../sdk/discovery/creature_tuck_motion_result_v1.json)
+on one Warp publication. Two readers agree on 49,920 commands,
+249,600 solver samples and the complete order of 243 programs.
+The sixteen route starts are ungraded. All 972 active scored starts
+stayed within the joint limits. At 1.45 rad all 26 scored brakes
+crossed a hip limit. The first crossings occurred at solve 163 on
+body 19 and 152 on body 1. Every late minimum occurred at solve 240.
+No start sustained an upward gain. Repeat 141, 135 and 222 against
+fresh brakes before carrying any relative effect forward.
+
+In the [rotation study](../sdk/discovery/creature_tuck_axes_result_v1.json)
+the first inward rate loss usually followed the shift in load.
+On a separate set of [eight Rapier approaches](../sdk/discovery/creature_approach_speed_result_v1.json)
+a common forward change within 0.20 m/s could not bring the
+projected mass into support across the full window, even with
+optimistic rear left placement. Both calculations use retained
+streams. No acquisition, transfer or release claim changes.
+
 [Component 41](../sdk/discovery/creature_comparison_component_v41.json)
 binds four ordinary prepared poses for a [coordinated stroke search](../sdk/discovery/creature_tuck_motion_design_v1.json).
 Keep the original model and braking policy. Across the 243 active
