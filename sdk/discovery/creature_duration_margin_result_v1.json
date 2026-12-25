@@ -1,0 +1,293 @@
+{
+  "schema_version": "locolemotion_creature_duration_margin_result_v1",
+  "date": "2026-12-25",
+  "step": "refine",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "mujoco_warp",
+    "authority_mode": "archive_only",
+    "question_class": "finite decision"
+  },
+  "source_commit": "6920aff1737d667df225f3c75925028a27d8dbb3",
+  "retained_in": "SporeSpore_Evidence",
+  "question": "Can the observed joint velocity at a command boundary warn of the first strict excursion within the next command? Does the target actually delivered predict the same event?",
+  "protocol": {
+    "label": "sdk2-creature-duration-margin-v1",
+    "ledger_scope": {
+      "subsystem": "discovery",
+      "engine_scope": "mujoco_warp",
+      "authority_mode": "archive_only",
+      "question_class": "finite decision"
+    },
+    "step": "refine",
+    "question": "Can the observed joint velocity at a command boundary warn of the first strict excursion within the next command? Does the target actually delivered predict the same event?",
+    "basis": "The earlier shorter drops crossed a hip limit on eight braking starts. A position guard bounds the target speed but the native joint can move faster. Preserve the original strict limit and check measured motion against the applied velocity in the longer recordings before proposing a guard.",
+    "population": "All 128 scored pitch duration starts including every rejected movement. Keep pitch, code, slot and the four matched placements separate. The route has no score. These measurements provide no additional independent starts.",
+    "measurement": "Reopen each of eight hinge positions at every native solve and the position and actual rate at the start of every command. Rebuild the nominal intervals in order. Use zero through 263 for pre-command clocks and one through 1320 for solves. Find the first strict crossing of either bound and retain every hinge crossing on that same solve. Preserve the smallest signed clearance with earliest-solve and then lowest-slot tie breaking. Record force, velocity, commanded velocity, guard, phase, constraint torque, clipping and signed distance to the same bound on the crossing solve and closest sample. For joint and actuator torque record the signed native values. A torque directed against the excursion has a negative product with its outward sign.",
+    "contrast": "At every pre-command boundary before the first excursion, extrapolate observed velocity over five solves at 600 Hz with constant rate. A strict forecast outside either nominal bound fires an alert. Retain the first alert and every alert up to the first excursion. Compare the same rule using the velocity delivered in native single precision over five solves. Keep measured ten and twenty solve horizons as diagnostics only. These longer clocks intentionally assume the observed rate continues. At the tail a forecast that does not have its full horizon remains visible. No extrapolation enters any command.",
+    "rule": "A first alert matches only if it names at least one first crossing hinge and side and precedes its actual crossing by one through the specified number of solves inclusive. Score an earlier out of window alert, a wrong hinge or side and an absent alert separately. On a clean start only silence counts. At each horizon also report whether a later alert was available on the correct joint in time. Report the number of measured warnings at least five solves before the event separately. Count the five solve measured rule as separating this panel only if it matches every first event, stays quiet on every clean start and both groups are present. Ordering and signs are diagnostics and never change a veto.",
+    "verification": "One implementation uses command observations and the quantized controller output. A second uses native solver boundaries and recorded controls. Reconstruct every original crossing, all alert sets, eligibility clocks and torque directions. Compare all 33792 command records and their complete alert and stopped histories, along with 168960 solves, exact event and minimum-margin values and categorical counts. Require equality of all reported values. The two implementations use the same nominal limits with no tolerance. Stop at any missing, nonfinite, inconsistent or changed record.",
+    "budget": "Zero new worlds. One contained job per stage, 1800 seconds each. Run controls first, then two separate full reads. Keep a trace of the four alert sets for every command through its first excursion and record the censored commands afterward. No extra starts or credit to any new policy.",
+    "next": "Isolate an early guard opportunity from a late reaction. A quiet or accurate predictor would still need a separate intervention with all motion and joint scores. A miss cannot excuse any earlier veto or support general failure, adaptation or release claims.",
+    "source_commit": "6920aff1737d667df225f3c75925028a27d8dbb3"
+  },
+  "question_code": "margin_before_breach",
+  "input_receipts": {
+    "sdk2-creature-pitch-duration-route-v1-7dd3596e696c4cb289fde6851107d3c5": "a8a6f3d676fecb9a8d1d85389a621a2f7d54d1b065508df6c1b1fecea554df89",
+    "sdk2-creature-pitch-duration-main-v1-731026596fcb43fcb8d47a40e2a55ebd": "ab01ae2ba3b154352c1de0a478b6e2b9fcf72d9c4114c2c4b8e6f2bd5bab8373",
+    "sdk2-pitch-duration-review-main-v1-verification-8f6bc9aa0a4346e39afafcdafefb8c46": "2beff846269b7bce6b38dd64615122b4278dd2bbe984a456248192acdff65ed5",
+    "sdk2-pitch-duration-review-route-v1-verification-4b91b965c0534e2eae56d20ee3709287": "42a9e7b0628dd22f4d552e3eaf7cfd1dbac75997eea5a28fc264f3736fb78c14"
+  },
+  "source_files": [
+    {
+      "path": "sdk/discovery/creature_end_pitch_design_v1.json",
+      "sha256": "9e9d8137848173d5cd2e499ef6ea1df26a58507a7ee8edf599668a8461afa643",
+      "byte_length": 8734
+    },
+    {
+      "path": "sdk/discovery/creature_comparison.py",
+      "sha256": "a8192419c7426736ff304e36f3cc214d47f9abd5e0b0dbdc70f97c4a6e104b48",
+      "byte_length": 13270
+    },
+    {
+      "path": "sdk/discovery/creature_contact_reactions.py",
+      "sha256": "52fc7d65f5c9feb4a3354289f24f153c3f14da450a2329489db18dc17e6a9b98",
+      "byte_length": 13764
+    },
+    {
+      "path": "sdk/discovery/creature_native.py",
+      "sha256": "26ff084f74b05855f87d97de7356927ced7888b04433c6caeedb34653f118291",
+      "byte_length": 74748
+    },
+    {
+      "path": "sdk/discovery/run_creature_native.py",
+      "sha256": "aac733a8f3679d8c1826c880351a7f0a27e69cf6c116605153ec710d1d4bb9ce",
+      "byte_length": 20008
+    },
+    {
+      "path": "sdk/discovery/creature_cpu_impact.py",
+      "sha256": "9ca24897dc5bac320bad6b4889604ba34bf896096f51d2091b0ca82f98339952",
+      "byte_length": 6414
+    },
+    {
+      "path": "sdk/discovery/creature_cpu_impact_readback.py",
+      "sha256": "d7cf3da21b6975d428d6e8d3f5a7aa09310deb884d33eb5f65d5ac54f529c34d",
+      "byte_length": 10451
+    },
+    {
+      "path": "sdk/discovery/creature_tuck_outcomes.py",
+      "sha256": "22cf1714116f81cf802f1def37ccd0fd3a53d03591c2db47e8680a95d47f45bf",
+      "byte_length": 18507
+    },
+    {
+      "path": "sdk/discovery/check_creature_tuck_motion.py",
+      "sha256": "f75f6b9a416ecd75b9518b38853c4dc696f3e95789cdf8aec5c6df395262a178",
+      "byte_length": 29158
+    },
+    {
+      "path": "sdk/discovery/creature_end_pitch.py",
+      "sha256": "be7110a939d78d6ba62c8beef94e9f78ad9875dbd8c09331260338db5ecb0533",
+      "byte_length": 13429
+    },
+    {
+      "path": "sdk/discovery/check_creature_end_pitch.py",
+      "sha256": "fe8923730181afc46b17fb746d1a0103ef6d0d6fbd93eaaefd49bf93b6d814fd",
+      "byte_length": 8141
+    },
+    {
+      "path": "sdk/discovery/test_creature_end_pitch.py",
+      "sha256": "d480f822b304d892119ef1d3036b50a94d535ff8996cf5dea53e4e10adad5be1",
+      "byte_length": 17616
+    },
+    {
+      "path": "sdk/discovery/creature_end_pitch_route_v1.json",
+      "sha256": "df2d3e37b2651e51bde46142f939af4b4042ee103ccbc6a36d598c1b61f3b61b",
+      "byte_length": 15886
+    },
+    {
+      "path": "sdk/discovery/creature_end_pitch_main_v1.json",
+      "sha256": "2ad962df745d67168c089e7827588784264e484e1b0e92f01d3de9bd04a8480b",
+      "byte_length": 15847
+    },
+    {
+      "path": "sdk/discovery/creature_comparison_component_v45.json",
+      "sha256": "2ee3a73c701940be4bced7359d1e411bb96a7db5bec170141bc102f2d9da2a53",
+      "byte_length": 534980
+    },
+    {
+      "path": "sdk/discovery/creature_end_support_result_v1.json",
+      "sha256": "2bdc3ac9bcd271bdedce3a00c8de3939734ad516b50289ca13e582f29f8e55c2",
+      "byte_length": 121402
+    },
+    {
+      "path": "sdk/discovery/creature_tuck_repeat_result_v1.json",
+      "sha256": "25d5e059397584fc056a17ec0f59c5cb8646af16f4386cddbf31dc5c366bc0a8",
+      "byte_length": 146002
+    },
+    {
+      "path": "sdk/discovery/creature_trajectory_diagnosis.py",
+      "sha256": "b96fe25e8e9429fd4f1a3cf62d00f46b5dc12c88f409ad3e880a25e993100657",
+      "byte_length": 18391
+    },
+    {
+      "path": "sdk/discovery/creature_pitch_duration_design_v1.json",
+      "sha256": "e1aa6653a07cc523539ce09d646675cca2ea868d7c80b61b6b9cf15ace77e55e",
+      "byte_length": 10748
+    },
+    {
+      "path": "sdk/discovery/creature_pitch_duration.py",
+      "sha256": "5c996f68b519c093639a67ed1964e6a498266a825240bd14a5a7cc850b4d3ab8",
+      "byte_length": 10631
+    },
+    {
+      "path": "sdk/discovery/check_creature_pitch_duration.py",
+      "sha256": "7ef9e2f91f4db1ddf603a5b5515b389eb004eb21ade2f7852adfc563085a1e06",
+      "byte_length": 5762
+    },
+    {
+      "path": "sdk/discovery/test_creature_pitch_duration.py",
+      "sha256": "a25c9103331e58da1d43d3612295d6a6a3bfb71fc56057e895d1146f7aaf0391",
+      "byte_length": 19071
+    },
+    {
+      "path": "sdk/discovery/creature_pitch_duration_route_v1.json",
+      "sha256": "76095dc972b6f62f44bf117914f99be3fd66ba8c64970977ab8e2e03d60a0481",
+      "byte_length": 18143
+    },
+    {
+      "path": "sdk/discovery/creature_pitch_duration_main_v1.json",
+      "sha256": "9d457f85297c7d80e87a6dce639cc4fdfb3608e80ed091e374a2a198490b7560",
+      "byte_length": 18093
+    },
+    {
+      "path": "sdk/discovery/creature_comparison_component_v50.json",
+      "sha256": "181b6b6711bb547fbd7733b8bd449f269b1e28c3ee9516dd7ce64e46767c4ec6",
+      "byte_length": 543318
+    },
+    {
+      "path": "sdk/discovery/creature_end_pitch_result_v1.json",
+      "sha256": "c3351204f216f05f706a3a41f141c773f630e8d75a0180b5a616f1dedde34b3b",
+      "byte_length": 296023
+    },
+    {
+      "path": "sdk/discovery/creature_pitch_turn_result_v1.json",
+      "sha256": "acd36e2a2384262b47ab2c3f46c19dbdc56b846333c2f5b2571af8ab28aa1e96",
+      "byte_length": 747661
+    },
+    {
+      "path": "sdk/discovery/creature_pitch_crossing_result_v1.json",
+      "sha256": "da83d51525629a5e2a339f7d0cd8c8c0a2854a1520e27b233221c09954d2d68f",
+      "byte_length": 183291
+    }
+  ],
+  "programs": {
+    "controls": "8f05bd43ac7df4d6cbe41a25e9d10735bb985fa4b0c38442cc2af31d5b4ba339",
+    "read": "9eac15372109c989776821454b7d6036637b82b74896b431f116fb8030d0d882",
+    "verify": "5ce75a0a8cc4ee727faac78e01307ebda53751915c85b61df1a257362685b3e1"
+  },
+  "attempts": {
+    "controls": {
+      "archive_relative_path": "sdk2-creature-duration-margin-v1-controls-verification-eac194654aef456097a2a1575d581b73",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "24d6d8727fa6025b252b4a448d34bed4f20eceaf2e901e1ae225d17347fa4aab",
+        "byte_length": 2087
+      },
+      "wall_s": 4.047000000020489,
+      "invocation": {
+        "path": "invocation.json",
+        "sha256": "078e38bf2917ca9c8ef4e37773d789a7c6066c2b89230ba345f6d33a4c413e5a",
+        "byte_length": 23924
+      },
+      "stdout": {
+        "path": "replay/stdout.log",
+        "sha256": "4f2930a2d6cfe97fa62e07e9813344009a7b1e80140a9fbb0addfb67a87f1bed",
+        "byte_length": 572
+      },
+      "stderr": {
+        "path": "replay/stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "byte_length": 0
+      },
+      "leaf": {
+        "path": "replay/leaf.json",
+        "sha256": "8b73f6677e0e66dc354ceacb5be2a151168a7ca4ac82711f27772bcff1409ef5",
+        "byte_length": 13205
+      },
+      "cleanup": {
+        "path": "replay/cleanup.json",
+        "sha256": "8a10905db0aee1360a4c7b80c65f60cd3c0af6b8d03c1515892aee948d5970c4",
+        "byte_length": 506
+      }
+    },
+    "read": {
+      "archive_relative_path": "sdk2-creature-duration-margin-v1-read-verification-b112185bc0134517b4dbed18abcf31a7",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "1c38244046bd0cd48a40155cc41b3fcbc04c8a9d216eb5947e52688ae401e0ec",
+        "byte_length": 2442
+      },
+      "wall_s": 3.922000000020489,
+      "invocation": {
+        "path": "invocation.json",
+        "sha256": "68dcbea33f498b191ed891d163eba600e2485cf6de11e94304b4c75bd1e22f76",
+        "byte_length": 27998
+      },
+      "stdout": {
+        "path": "replay/stdout.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "byte_length": 0
+      },
+      "stderr": {
+        "path": "replay/stderr.log",
+        "sha256": "12c767b8d6a0222fde96d16ea2ead8162017d5abcb7d730c78e3ec4faa484489",
+        "byte_length": 215
+      },
+      "leaf": {
+        "path": "replay/leaf.json",
+        "sha256": "bc8411f8c5778a25284b68b27210a239dd2fac41f91fb37987ea0ead2e1889ea",
+        "byte_length": 16973
+      },
+      "cleanup": {
+        "path": "replay/cleanup.json",
+        "sha256": "fc5a7a5844792cb7e48b7e0ebf610f4ebb111e26cd883ff0c509b1bc3b0a3abb",
+        "byte_length": 718
+      }
+    }
+  },
+  "controls": 401,
+  "control_counts": {
+    "joint_forecast": 288,
+    "clock": 80,
+    "reject": 23,
+    "grade": 10
+  },
+  "status": "invalid_interrupted_before_first_forecast",
+  "rows": 0,
+  "trace": {
+    "path": "margin-forecast.jsonl",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "byte_length": 0
+  },
+  "failure": "AttributeError: 'str' object has no attribute 'write'",
+  "reader_reached": false,
+  "retained_source_check": false,
+  "finding": "The first pass used the last input channel name as the output stream. The trace is empty. No prediction was saved or independently verified. Preserve the invalid read and all original input receipts.",
+  "next_action": "The first archival attempt passed 401 synthetic checks but stopped before recording one alert. Its loop replaced the output stream with the last input channel name. Preserve the first invocation and empty trace. Reproduce the original refusal, then call the corrected batch path with a full synthetic four-cell batch in both directions. Reject incomplete histories and altered forecast bytes. Use distinct input channel and output variables in the new attempts. Keep all measurement clocks, signs, thresholds, controls, hypotheses and historic grades. No new physics.",
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "model_trained": false,
+  "physical_acceptance_authority": false,
+  "automatic_adoption": false,
+  "training_data_authority": false,
+  "qualification_authority": false,
+  "release_authority": false,
+  "challenge_execution_authority": false,
+  "equivalence_authority": false,
+  "source_result": {
+    "path": "sdk/discovery/creature_pitch_duration_result_v1.json",
+    "sha256": "20117874837d47b95f5bc20ad21abeec94e7b99b61316480a131b05a0a9fadb7",
+    "byte_length": 1073903
+  },
+  "independent_agreement": false
+}

@@ -15,39 +15,41 @@ earlier decisions stay in the [dated history](SDK_PRODUCT_AND_ADAPTATION_ROADMAP
 <a id="current-execution-order---2026-12-20"></a>
 <a id="current-execution-order---2026-12-19"></a>
 
-**Resume from [comparison 50](../sdk/discovery/creature_comparison_component_v50.json).**
+**Resume from [comparison 51](../sdk/discovery/creature_comparison_component_v51.json).**
 [Verify source, ownership, identities and receipts](#resume-and-close-a-decision).
-The [new duration test](../sdk/discovery/creature_pitch_duration_design_v1.json)
-follows the [steep prepared drops](../sdk/discovery/creature_end_pitch_result_v1.json)
-that were still gaining alignment at 0.4 seconds. Both full
-synthetic checks and their independent review passed. No
-longer drop has been scored here.
+All 48 steep active starts [rose farther and fell](../sdk/discovery/creature_pitch_duration_result_v1.json).
+Twelve exceeded 0.75 in vertical alignment. None reached
+0.90 or entered stance. The [first decline](../sdk/discovery/creature_peak_support_result_v1.json)
+preceded the next change in loaded parts on every start.
+The 36 [steep hip crossings](../sdk/discovery/creature_duration_margin_result_v2.json)
+occurred despite opposing motor torque at its cap. Keep
+the [first interrupted analysis](../sdk/discovery/creature_duration_margin_result_v1.json)
+invalid. The twelve active starts without crossings also fell.
 
-1. **Check both clocks.** Use the [declared owner](../sdk/discovery/run_creature_native.py)
-   on the [32 ungraded starts](../sdk/discovery/creature_pitch_duration_route_v1.json).
-   Require all eight braking contacts, a measured response
-   on each of the 24 active starts and a
-   complete independent reconstruction. Bind the pilot and
-   its review to the [128 scored starts](../sdk/discovery/creature_pitch_duration_main_v1.json).
-   Keep the publication fixed through the [last reconstruction](../sdk/discovery/check_creature_pitch_duration.py).
-2. **Measure persistence and further progress separately.**
-   Recompute the first 0.4 seconds on the fresh starts.
-   Require each active program to beat the strongest brake,
-   its own initial alignment and both shallower comparisons
-   throughout 0.4 to 2.2 seconds. Score progress in the
-   last full cycle against that start at 0.4 seconds. Keep
-   all joint and control vetoes. Locate the first loss of
-   support or control near the peak. A prepared start leaves
-   [entry from a push](../sdk/discovery/creature_rocking_hinges_result_v1.json)
-   open.
-3. **Follow the walking evidence.** The [speed alarm](../sdk/discovery/creature_cycle_watch_result_v2.json)
-   came [after reversal](../sdk/discovery/creature_warning_window_result_v1.json)
-   on every continuing stride. The [contact outline](../sdk/discovery/creature_cue_footprint_result_v1.json)
-   left at most two commands before a projection crossed an
-   edge. Verify the actual motor changes for a brief pause
-   and gradual restart using saved inputs before new motion.
-   Keep the [Warp walking gains](../sdk/discovery/creature_stride_duration_result_v2.json)
-   separate from Rapier, CPU MuJoCo and both Jolt builds.
+1. **Test the Rapier response.** The [speed warning](../sdk/discovery/creature_cycle_watch_result_v2.json)
+   was consistent on this panel. All continuing strides
+   were [moving backward](../sdk/discovery/creature_warning_window_result_v1.json)
+   when it fired. A [short reach](../sdk/discovery/creature_reach_return_result_v1.json)
+   extended support without preventing tilt. Interrupt the
+   full stance and swing references once at the alarm, then
+   gradually restore them. Compare actual motor commands on
+   the saved inputs first. Require an independently replayed
+   pilot before measuring forward motion and eligibility on
+   new starts. Keep the same two opening controls and every
+   late veto. The [same cue](../sdk/discovery/creature_cycle_transfer_result_v1.json)
+   fired on eligible walks on other engines.
+2. **Change the approach to support.** Compare the
+   [projected impulse](../sdk/discovery/creature_upright_moment_result_v1.json)
+   with the [friction reserve](../sdk/discovery/creature_friction_reserve_result_v1.json).
+   On the twelve steep starts without crossings, the
+   constrained bound opposed the rise in every pre-peak
+   window. Change the approach and leg placement before
+   loading the hips. Compare coordinated movements across
+   the four poses in a bounded Warp sweep.
+   Keep the original controls, joint limits, early score
+   and full 2.2 second horizon. Verify fresh leads across
+   repeated starts. Keep [entry from a push](../sdk/discovery/creature_rocking_hinges_result_v1.json)
+   separate from motion out of a prepared pose.
 
 Use one native child at a time. Four contained offline readers can
 reconstruct a complete panel only after native work exits. Keep the

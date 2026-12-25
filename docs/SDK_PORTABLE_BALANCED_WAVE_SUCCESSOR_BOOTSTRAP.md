@@ -310,6 +310,26 @@ body 4 sign 1 returns later crossed the joint 7 angle boundary.
 Neither the delay nor the early distance gain establishes safe
 walking for twelve seconds.
 
+[Component 51](../sdk/discovery/creature_comparison_component_v51.json)
+follows the [prepared rise](../sdk/discovery/creature_pitch_duration_result_v1.json)
+for six more cycles. Both physical roles and their independent
+readers agreed. All 48 steep active starts gained more alignment
+after 0.4 seconds, peaked between 0.488 and 0.844 seconds
+and fell. The [pitch loss](../sdk/discovery/creature_peak_support_result_v1.json)
+began before the next change in load-bearing parts. The
+[first warning read](../sdk/discovery/creature_duration_margin_result_v1.json)
+stopped before writing its first forecast. The
+[corrected comparison](../sdk/discovery/creature_duration_margin_result_v2.json)
+found 52 first hip crossings in 128 scored starts. Projecting
+the delivered velocity missed them all. Projecting measured
+velocity over one command got 48 first alerts in time and
+four early. No measured alert occurred on a clean start.
+The [optimistic bound](../sdk/discovery/creature_upright_moment_result_v1.json)
+and the [friction calculation](../sdk/discovery/creature_friction_reserve_result_v1.json)
+leave actual command delivery open. Preserve the preparation
+and entry distinction. Next test the separate [Rapier speed cue](../sdk/discovery/creature_cycle_watch_result_v2.json)
+with a change in stance and swing. No release decision.
+
 [Component 50](../sdk/discovery/creature_comparison_component_v50.json)
 preserves the [two starting pitches](../sdk/discovery/creature_end_pitch_result_v1.json),
 the brake and all three active programs. The [new design](../sdk/discovery/creature_pitch_duration_design_v1.json)

@@ -4327,6 +4327,130 @@ carries all four openings forward. Retain the earlier motor projection
 sources, licensing limits and distinction between Jolt images.
 These comparisons add no outside data, training authority or release claim.
 
+### 2026-12-25. What remained after the pitch gain
+
+The [first 0.4 seconds](../../sdk/discovery/creature_end_pitch_result_v1.json)
+ended during a rise. [Comparison 51](../../sdk/discovery/creature_comparison_component_v51.json)
+followed the [same programs on fresh starts](../../sdk/discovery/creature_pitch_duration_result_v1.json)
+to 2.2 seconds. Both readers verified the 32 ungraded starts
+and 128 scored starts, 42,240 commands and 211,200 solves.
+The first contact decisions and early vetoes on all 128
+scored starts matched the earlier test. Paired minima in the
+original window differed by less than 0.00000038.
+
+**A larger turn without a recovery.** At 80 degrees all
+48 active starts again stayed above their own starting
+alignment and beat their strongest fresh brake over solves
+120 through 240. Only 24 cleared the matched shallow
+start throughout. All 48 improved beyond solve 240 and
+then fell below their own initial alignment. None beat
+its strongest braking floor over the longer interval.
+All 16 steep brakes reached their highest later alignment
+at the last solve. At 20 degrees all 48 active starts
+missed the local gain and stayed inside the joint limits.
+All 16 shallow brakes crossed a hip limit by the end.
+
+The table shows peak alignment at 80 degrees, rounded to
+three decimals. A value of one is upright and zero means
+the torso up axis is horizontal. Each cell covers four
+slot rotations on one pose. Keep all readings, including
+joint failures. The brake column gives the final reading,
+which is also its peak in the longer window.
+
+| Prepared body and roll magnitude | 141 | 135 | 222 | Brake |
+| --- | ---: | ---: | ---: | ---: |
+| 19 at 1.45 radians | 0.335 | 0.632 | 0.337 | 0.150 |
+| 19 on its side | 0.316 | 0.564 | 0.323 | 0.091 |
+| 1 at 1.45 radians | 0.823 | 0.698 | 0.787 | 0.339 |
+| 1 on its side | 0.754 | 0.638 | 0.727 | 0.208 |
+
+Twelve active starts cleared 0.75 and none cleared 0.90.
+All twelve above 0.75 had a hip veto. Only program 135
+kept any steep starts inside all joint limits. Those
+twelve also fell. None reached the controller stance.
+
+**Ordering the decline.** Both [contact and rotation calculations](../../sdk/discovery/creature_peak_support_result_v1.json)
+found the first peak between solves 293 and 506. The first
+loss above 0.00001 came one solve later on 24 starts and
+two solves later on 24. The next change in loaded parts
+followed that loss by one to 160 solves. Pitch contributed
+more than roll to both the rise after solve 240 and the
+subsequent decline on every steep active start. None loaded
+three distal segments together after the early endpoint.
+Only the torso carried load on every final sample in this group.
+
+**Why a final warning may be too late.** The
+[initial margin analysis](../../sdk/discovery/creature_duration_margin_result_v1.json)
+passed 401 synthetic checks and stopped before writing any
+forecast. A loop assigned an input name to the output stream
+variable. The [successor](../../sdk/discovery/creature_duration_margin_result_v2.json)
+reproduced that error and checked the corrected path with
+a four-cell synthetic batch. Two new readings agreed on
+all 33,792 commands. The first read remains invalid.
+
+| Rate used and forecast horizon | Matched first alert | Early | Missed | Quiet on 76 clean starts |
+| --- | ---: | ---: | ---: | ---: |
+| Measured, five solves | 48 | 4 | 0 | 76 |
+| Delivered, five solves | 0 | 0 | 52 | 76 |
+| Measured, ten solves | 40 | 12 | 0 | 76 |
+| Measured, twenty solves | 40 | 12 | 0 | 76 |
+
+At five solves only four matched first alerts left an entire
+command of notice. The four early alerts preceded the crossing
+by seven solves on the same rear preparation under program
+222. A later alert gave two solves of notice. Preserve the
+first result. All 36 steep crossings occurred with opposing
+motor torque at its cap and outward constraint torque of
+greater magnitude. The comparison covers two terms in the
+joint equation. It cannot isolate the acceleration.
+Thirty-two occurred before the peak. A late demand for more
+opposing velocity cannot raise the same motor cap.
+
+**How much can shifting load do?** In each solve the
+[projection](../../sdk/discovery/creature_upright_moment_result_v1.json)
+uses the torso up axis crossed with world up. Its dot
+product with angular velocity gives the instantaneous
+rate of change of alignment. Project the contact moment
+about the whole-body mass center in that direction. The
+direction changes with the body. The integrated projection
+alone cannot predict the rotation.
+
+On all 48 active steep starts the projected contact impulse
+was positive over solves 1 through 240. It was negative over the
+60 solves ending at peak and the following 60. Moving all
+positive vertical force to the best reported point at each
+solve could give a positive bound in 40 of the first windows
+and all 48 later windows. The eight negative upper bounds
+before peak involved both rear poses under 135. The best
+point would have needed another 63 to 81 mm of favorable
+horizontal reach to reach zero in that calculation.
+
+**What remains after friction.** [Reserving normal force](../../sdk/discovery/creature_friction_reserve_result_v1.json)
+for each measured tangential demand reduced the available
+change. The table counts positive upper bounds across the
+same 48 steep active starts. Each side of the peak covers
+0.1 seconds. The single peak solve belongs to the first
+window.
+
+| Allowed destinations and load | Through peak | Peak solve | After peak |
+| --- | ---: | ---: | ---: |
+| Every reported point | 40 | 36 | 48 |
+| Only loaded points | 40 | 36 | 48 |
+| Loaded points with friction reserve | 16 | 8 | 20 |
+| Only the prepared end with reserve | 8 | 4 | 8 |
+| Only the opposite end with reserve | 0 | 0 | 0 |
+| Only the torso with reserve | 8 | 4 | 16 |
+
+With the reserve, four starts retained a positive upper
+bound on both sides. They were the four repetitions of
+222 on body 19 at the exact side roll. All four crossed
+a hip limit. No steep active start without a crossing
+had a positive bound in the first window. These calculations
+hold the recorded trajectories and horizontal forces fixed.
+A realizable motor response remains open. Change the
+coordinated approach to loading and the contact positions
+before another attempt to redistribute force alone.
+
 ### 2026-12-25. Following the rise for six more cycles
 
 [Comparison 50](../../sdk/discovery/creature_comparison_component_v50.json)
