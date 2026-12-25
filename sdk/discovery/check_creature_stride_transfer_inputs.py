@@ -112,7 +112,12 @@ def design(plan):
     manifest = previous.read(root, plan["component"])
     used = {v["path"] for v in plan["source_pins"]}
     assert len(used) == len(plan["source_pins"]) and all(x["path"] in used for x in manifest["source_pins"])
-    assert all(t.as_posix() in used for t in D.glob("*creature_stride*.py"))
+    # Check every historical binding, including the 27 stride modules present at 973517a8.
+    historical = D / "creature_stride_transfer_v1.json"
+    assert previous.digest(historical) == "17dbbb5cff3037228757242129950661eab9c4523655b676ae136f857637d754"
+    import json
+    assert identity(plan["source_pins"]) == identity(json.loads(historical.read_bytes())["source_pins"])
+    assert sum("creature_stride" in path and path.endswith(".py") for path in used) == 27
     assert manifest["discovery_image"] == plan["discovery_image"]
     image = plan["discovery_image"]
     folder = E/image["archive_relative_path"]
@@ -153,7 +158,7 @@ def design(plan):
     return base
 
 
-def launch_evidence(plan, folder, *, lean=False, timed=False):
+def launch_evidence(plan, folder, *, lean=False, timed=False, plant=False):
     import os
     import sys
     import json
@@ -181,5 +186,7 @@ def launch_evidence(plan, folder, *, lean=False, timed=False):
         paths.append(role)
     assert type(timed) is type(lean) is bool and (not timed or lean)
     assert timed == (plan.get("schema_version") == "locolemotion_timed_return_design_v1")
-    assert (lean and not timed) == (plan.get("schema_version") == "locolemotion_lean_return_design_v1")
-    assert paths == [0]*3 + [1]*44 + [2]*(10 if timed else 9 if lean else 8)
+    assert type(plant) is bool and (not plant or lean and not timed)
+    assert plant == (plan.get("schema_version") == "locolemotion_plant_return_design_v1")
+    assert (lean and not timed and not plant) == (plan.get("schema_version") == "locolemotion_lean_return_design_v1")
+    assert paths == [0]*3 + [1]*44 + [2]*(11 if plant else 10 if timed else 9 if lean else 8)

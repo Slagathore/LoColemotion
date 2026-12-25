@@ -5,6 +5,7 @@ use super::*;
 const INPUT: &str = "locolemotion_signed_feedback_input_v1";
 const STRIDE: &str = "locolemotion_stride_transfer_input_v1";
 const LEAN: &str = "locolemotion_lean_return_input_v1";
+const PLANT: &str = "locolemotion_plant_return_input_v1";
 const TIMED: &str = "locolemotion_timed_return_input_v1";
 const SESSION: &str = "locolemotion_signed_feedback_session_v1";
 const LABELS: [&str; 8] = [
@@ -18,6 +19,7 @@ enum Route {
     Stride,
     Lean,
     Timed,
+    Plant,
 }
 
 impl Route {
@@ -27,6 +29,7 @@ impl Route {
             Route::Stride => STRIDE,
             Route::Lean => LEAN,
             Route::Timed => TIMED,
+            Route::Plant => PLANT,
         }
     }
 }
@@ -64,12 +67,13 @@ fn prepare(raw: &Value, compiled: &CompiledQuadruped, route: Route) -> Option<Pr
         let family = match role {
             "r7" => "lateral_wave",
             "v187" => "discovery_stride_260_420_9",
-            "return" if matches!(route, Route::Lean | Route::Timed) => "discovery_stride_260_420_9",
+            "return" if matches!(route, Route::Lean | Route::Timed | Route::Plant) => "discovery_stride_260_420_9",
+            "plant" if route == Route::Plant => "discovery_stride_260_420_9",
             "advance" if route == Route::Timed => "discovery_stride_260_420_9",
             _ => return None,
         };
-        let (fields, pilot) = if matches!(route, Route::Lean | Route::Timed) {
-            let response = if matches!(role, "return" | "advance") { "lateral_wave" } else { "observe" };
+        let (fields, pilot) = if matches!(route, Route::Lean | Route::Timed | Route::Plant) {
+            let response = if matches!(role, "return" | "advance" | "plant") { "lateral_wave" } else { "observe" };
             if spec.get("monitor_from")?.as_u64()? != 182
                 || spec.get("angle_rad")?.as_f64()?.to_bits() != 0.2_f64.to_bits()
                 || spec.get("run_length")?.as_u64()? != 3
@@ -79,7 +83,25 @@ fn prepare(raw: &Value, compiled: &CompiledQuadruped, route: Route) -> Option<Pr
             {
                 return None;
             }
-            if route == Route::Timed {
+            if route == Route::Plant {
+                let observation = spec.get("observe")?;
+                let next = spec.get("plant_family")?;
+                if matches!(role, "plant" | "return") {
+                    if observation.as_str()? != "first_03_to_023_from_alert" {
+                        return None;
+                    }
+                } else if !observation.is_null() {
+                    return None;
+                }
+                if role == "plant" {
+                    if next.as_str()? != "discovery_stride_200_300_10" {
+                        return None;
+                    }
+                } else if !next.is_null() {
+                    return None;
+                }
+                (10, 1200)
+            } else if route == Route::Timed {
                 let fixed = spec.get("fixed_tick")?;
                 if role == "advance" {
                     if fixed.as_u64()? != 1080 {
@@ -200,6 +222,12 @@ fn timed_checks() {
     validate_signed(Route::Timed);
 }
 
+#[test]
+#[ignore = "requires a signed contact return packet"]
+fn plant_checks() {
+    validate_signed(Route::Plant);
+}
+
 fn validate_signed(route: Route) {
     let (raw, compiled, frames) = verified_packet(route.schema());
     assert_eq!(raw["validate_only"], true);
@@ -246,7 +274,7 @@ fn validate_signed(route: Route) {
             assert!(prepare(&bad, &compiled, route).is_none());
         }
     }
-    if matches!(route, Route::Lean | Route::Timed) {
+    if matches!(route, Route::Lean | Route::Timed | Route::Plant) {
         assert!(prepare(&raw, &compiled, Route::Stride).is_none());
         for i in 0..9 {
             let mut bad = raw.clone();
@@ -289,11 +317,45 @@ fn validate_signed(route: Route) {
             assert!(prepare(&bad, &compiled, route).is_none());
         }
     }
+    if route == Route::Plant {
+        assert!(prepare(&raw, &compiled, Route::Lean).is_none());
+        assert!(prepare(&raw, &compiled, Route::Timed).is_none());
+        for i in 0..11 {
+            let mut bad = raw.clone();
+            match i {
+                0 => bad["schema_version"] = json!(TIMED),
+                1 => bad["continuation"]["fixed_tick"] = json!(1080),
+                2 => bad["continuation"]["program"] = json!("advance"),
+                3 => bad["continuation"]["observe"] = json!("any_023"),
+                4 => bad["continuation"]["plant_family"] = json!("discovery_stride_260_420_9"),
+                5 => bad["continuation"]["plant_family"] = json!(128),
+                6 => bad["continuation"]["observe"] = json!(true),
+                7 => {
+                    bad["continuation"].as_object_mut().unwrap().remove("observe");
+                }
+                8 => {
+                    bad["continuation"].as_object_mut().unwrap().remove("plant_family");
+                }
+                9 => bad["continuation"]["observe"] = if raw["continuation"]["observe"].is_null() {
+                    json!("first_03_to_023_from_alert")
+                } else {
+                    json!(null)
+                },
+                _ => bad["continuation"]["plant_family"] = if raw["continuation"]["program"] == "plant" {
+                    json!(null)
+                } else {
+                    json!("discovery_stride_200_300_10")
+                },
+            }
+            assert!(prepare(&bad, &compiled, route).is_none());
+        }
+    }
     let count = match route {
         Route::Signed => 65,
         Route::Stride => 73,
         Route::Lean => 83,
         Route::Timed => 90,
+        Route::Plant => 96,
     };
     check_delivery(raw, compiled, frames, count);
 }
@@ -322,6 +384,14 @@ fn lean_run() {
     walk(raw, compiled, setup.steps, setup.pairs, setup.start_z, true);
 }
 
+
+#[test]
+#[ignore = "requires a fresh plant-return claim on a verified publication"]
+fn plant_run() {
+    let (raw, compiled, _) = verified_packet(PLANT);
+    let setup = prepare(&raw, &compiled, Route::Plant).expect("invalid contact return");
+    walk(raw, compiled, setup.steps, setup.pairs, setup.start_z, true);
+}
 
 #[test]
 #[ignore = "requires a fresh timed-return claim on a verified publication"]

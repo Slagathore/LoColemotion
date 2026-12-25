@@ -310,6 +310,31 @@ body 4 sign 1 returns later crossed the joint 7 angle boundary.
 Neither the delay nor the early distance gain establishes safe
 walking for twelve seconds.
 
+[Component 36](../sdk/discovery/creature_comparison_component_v36.json)
+closes the [new duration test](../sdk/discovery/creature_stride_duration_result_v2.json).
+Independent reconstruction covers 134,400 commands and 672,000
+Warp steps. Eight starts served only as a pilot. On bodies 0, 12
+and 23, all 18 weakened starts of 187 beat every matching opening
+at 520, 1440 and 1680 decisions. Mean forward speed after the first
+two seconds was 0.18380 m/s against 0.11612 on those three.
+The smallest final distance advantage was 0.785 m.
+
+Body 1 won all six early comparisons and lost all six by fourteen
+seconds. All six crossed the rear left hip bound. Tilt came first
+in three. The fresh warning at decision 1408 preceded the later
+tilt by 212 solves. No extra warning recurred on body 0. Keep the
+two earlier extras on their own histories. The two-body exposure
+test remains incomplete.
+
+Across the [60 impaired histories](../sdk/discovery/creature_alert_support_result_v1.json),
+the rear right foot left one command after the rear left joined
+the diagonal in all 16 alerted runs. Four of fourteen losses took
+thirteen commands to reach that addition. On Rapier the new
+[contact comparison](../sdk/discovery/creature_plant_return_design_v1.json)
+requires an observed addition. Test program 128 against the original
+return on fresh starts. Contact, delivery and walking have separate
+outcomes. Retain the original discovery image for this comparison.
+
 [Component 35](../sdk/discovery/creature_comparison_component_v35.json)
 records an [interrupted development pilot](../sdk/discovery/creature_stride_duration_refusal_v1.json)
 on 746d0296. The schedule asked for a fourteen-second trial.
@@ -329,9 +354,8 @@ image remains bound to its own studies.
 
 The [successor](../sdk/discovery/creature_stride_duration_design_v2.json)
 keeps the same panels and evaluation. Two synthetic gates with
-551 checks each cover the pilot and scored configuration. Require
-a fresh full pilot, separate reconstruction and all four weakened
-panels before deciding duration.
+551 checks each covered the pilot and scored configuration.
+The full fresh comparison appears above.
 
 [Component 34](../sdk/discovery/creature_comparison_component_v34.json)
 binds five archive questions on 8940aee3. The [held motor test](../sdk/discovery/creature_rocking_hinges_result_v1.json)

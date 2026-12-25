@@ -24,14 +24,23 @@ def reenact(p, ctrl, event, tick, state, support, kinematics, view, core, *, pro
     assert ("stride_prior" in cmd) == (tick in probes)
     request = cmd["request"]["command"]
     want = "discovery_stride_260_420_9" if ctrl.variant == 187 and tick > 180 else "lateral_wave"
+    plant = p.get("schema_version") == "locolemotion_plant_return_input_v1"
+    if plant and ctrl.variant == 128:
+        want = "discovery_stride_200_300_10"
     assert request["gait_family_id"] == want
     view["schedule"] = hashlib.sha256(identity([request])).hexdigest()
     view["observed_input"] = hashlib.sha256(identity([state, support, kinematics])).hexdigest()
     if tick not in probes:
         return
-    shadow = Cell(core, bind(p), seed=1062259)
+    if plant:
+        from check_creature_plant_return_inputs import Cell as Factory
+    else:
+        Factory = Cell
+    shadow = Factory(core, bind(p), seed=1062259)
     try:
         shadow.variant = None if ctrl.variant is not None else 187
+        if plant and ctrl.variant is None and view["acquired"] is not None:
+            shadow.variant = 128
         for name in ("previous", "memory", "composition_memory", "provider_memory"):
             setattr(shadow, name, deepcopy(getattr(ctrl, name)))
         test = shadow.step(dict(cell_id=shadow.cell_id, descriptor_sha256=p["descriptor_sha256"],
@@ -64,7 +73,8 @@ def switches(views, record):
 
 
 def windows(p, views, raw, failures, codes, first, path, record, route, effort, grade, *, lean=False):
-    assert lean == (p.get("schema_version") in ("locolemotion_lean_return_input_v1", "locolemotion_timed_return_input_v1"))
+    assert lean == (p.get("schema_version") in ("locolemotion_lean_return_input_v1", "locolemotion_timed_return_input_v1",
+                                                           "locolemotion_plant_return_input_v1"))
     horizon = 1200 if lean else 209
     assert len(codes) + 1 == len(views) == (horizon + 1 if route else 1441)
     assert set(record["stride"]) == ({"route"} if route else {"screen", "full"})

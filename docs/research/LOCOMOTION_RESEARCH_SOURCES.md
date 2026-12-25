@@ -4327,6 +4327,28 @@ carries all four openings forward. Retain the earlier motor projection
 sources, licensing limits and distinction between Jolt images.
 These comparisons add no outside data, training authority or release claim.
 
+### 2026-12-24. Distance over fourteen seconds and the first contact change
+
+[Comparison 36](../../sdk/discovery/creature_comparison_component_v36.json)
+records a [fresh Warp comparison](../../sdk/discovery/creature_stride_duration_result_v2.json)
+under the same weakened actuation. Bodies 0, 12 and 23 retained all
+three distance gains. Body 1 lost its last surviving repetition
+just after twelve seconds. That repetition had already warned.
+The earlier warning on body 0 did not recur.
+
+The [two contact readers](../../sdk/discovery/creature_alert_support_result_v1.json)
+agree on all 92,160 decisions. All 16 alerts preceded a rear left
+addition followed one command later by loss of the rear right.
+Four of fourteen losses missed the proposed twelve-command window
+for the addition. These were observations during unchanged 187.
+
+The [Rapier test](../../sdk/discovery/creature_plant_return_design_v1.json)
+takes the first contact change after the warning. Test a new
+command only if the original diagonal remains intact and the rear
+left joins alone. Compare the measured contacts with the continued
+return and inspect the exact readbacks before attributing motion.
+A presence bit gives no normal force.
+
 ### 2026-12-24. The first command past twelve seconds
 
 [Comparison 35](../../sdk/discovery/creature_comparison_component_v35.json)

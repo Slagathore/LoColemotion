@@ -13,29 +13,28 @@ earlier decisions stay in the [dated history](SDK_PRODUCT_AND_ADAPTATION_ROADMAP
 <a id="current-execution-order---2026-12-20"></a>
 <a id="current-execution-order---2026-12-19"></a>
 
-**Resume from [comparison 35](../sdk/discovery/creature_comparison_component_v35.json).**
+**Resume from [comparison 36](../sdk/discovery/creature_comparison_component_v36.json).**
 [Verify source, ownership, identities and receipts](#resume-and-close-a-decision).
-The [first duration pilot](../sdk/discovery/creature_stride_duration_refusal_v1.json)
-stopped on 746d0296. Four ungraded openings finished, two strides
-reached twelve seconds and two starts never launched. All 72
-scored starts were withheld. Keep that identity closed.
+All 80 starts in the [fourteen-second comparison](../sdk/discovery/creature_stride_duration_result_v2.json)
+finished on 36d70095. Under the tested weakness, bodies 0, 12 and 23
+kept their distance gains. Body 1 lost all six candidate walks.
+The [contact review](../sdk/discovery/creature_alert_support_result_v1.json)
+rules out assuming the same timing across engines.
 
-1. **Run the [repaired duration comparison](../sdk/discovery/creature_stride_duration_design_v2.json).**
-   Use only its extended image. Each complete gate includes the
-   failed inputs. Require eight new ungraded starts through fourteen
-   seconds, then independent reconstruction. Run the four weakened
-   panels in order 0, 1, 12 and 23 under the same source and pilot.
-   Compare the same six fresh starts of 187 against twelve of
-   opening 7 per body and keep all three checkpoints. Preserve the
-   [older alerts and grades](../sdk/discovery/creature_stride_breadth_result_v1.json)
-   on their original paths.
-2. **Test the newly acquired contact.** On the [Rapier returns](../sdk/discovery/creature_support_geometry_result_v4.json)
-   a third reported foot coincided with a smaller projected gap.
-   The rear right contact then disappeared. [Program 128](../sdk/discovery/creature_third_contact_result_v1.json)
-   leads at acquisition. Design a separate comparison that matches
-   the original return up to that observation. Check actual contact,
-   travel and vetoes before crediting the switch. Keep the two Jolt
-   builds and their effort evidence separate.
+1. **Run the [Rapier contact comparison](../sdk/discovery/creature_plant_return_design_v1.json).**
+   Use the original discovery image. On both returns, go back to
+   opening 7 at the lean warning. Only the new arm changes to 128
+   when the rear left foot first joins the same diagonal. Use one
+   eight-start ungraded pilot and verify both readers before the
+   32 fresh scored starts. Keep every native readback, contact
+   duration, distance and veto. Holding a foot down alone cannot
+   establish a walking gain.
+2. **Separate the cause of the first loss.** Compare the two
+   returns on the shared state and the first changed boundary.
+   Measure continued support and tilt separately from the requested
+   velocity. If support fails, examine posture and contact geometry
+   before selecting another command. Keep the Warp warning and both
+   Jolt builds separate.
 3. **Change support for recovery.** The [hinge bounds](../sdk/discovery/creature_rocking_hinges_result_v1.json)
    exclude the proposed load shift on the recorded counterstrokes.
    Four push cases remain open. Account for the [different joint

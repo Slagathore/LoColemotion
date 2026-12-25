@@ -38,13 +38,21 @@ def activation(packet, controls, core):
     return measure(packet, controls, core, policy(packet), 187 if code == "v187" else None)
 
 
-def measure(packet, controls, core, declaration, initial, *, cue=None, respond=False):
+def measure(packet, controls, core, declaration, initial, *, cue=None, respond=False, landing=None):
     n = packet["decisions"]
     ticks = sorted({t for t in PROBES if t < n} | ({cue} if cue is not None else set()))
+    factory = Cell
+    if landing is not None:
+        from creature_plant_return_session import Cell as PlantCell, follow
+        require(packet["schema_version"] == "locolemotion_plant_return_input_v1"
+                and cue == landing.watch.alert and landing.code == packet["continuation"]["program"],
+                "Unbound landing probes")
+        factory = PlantCell
+        ticks = sorted(set(ticks) | {v for v in follow(landing.acquired) if v < n})
     require(len(controls) == n
             and [t for t, row in enumerate(controls) if "stride_prior" in row["command"]] == ticks,
             "Skipped command probes")
-    cell = Cell(core, declaration, seed=packet["seed"])
+    cell = factory(core, declaration, seed=packet["seed"])
     try:
         cell.probes = tuple(ticks)
         require(cell.variant == initial, "Wrong stride program")
@@ -52,6 +60,11 @@ def measure(packet, controls, core, declaration, initial, *, cue=None, respond=F
         rows, changes = [], []
         for tick in ticks:
             variant = None if respond and cue is not None and tick >= cue else initial
+            other_variant = 187 if variant is None else None
+            if landing is not None:
+                variant = landing.variant(tick)
+                if landing.acquired is not None and tick >= landing.acquired:
+                    other_variant = 128 if variant is None else None
             recorded = controls[tick]
             actual = recorded["command"]
             require(actual["request"]["state"]["semantic_step"] == tick, "Reordered probe")
@@ -61,7 +74,7 @@ def measure(packet, controls, core, declaration, initial, *, cue=None, respond=F
             require(encode(recorded["delivery"]) == encode(applied)
                     and encode(recorded["reply"]["targets"]) == encode(applied["targets"]),
                     "Measured command differs from replay")
-            alternative = _run(cell, actual, 187 if variant is None else None)
+            alternative = _run(cell, actual, other_variant)
             control = deliver(core, alternative["resolution_request"], host)
             ours = _words(host, applied["targets"])
             other = _words(host, control["targets"])
@@ -120,7 +133,8 @@ def _window(packet, views, controls, delivery, grade, end, *, pilot=False):
 
 def endpoints(packet, raw, views, controls, plan, report, route, motor, *, lean=False):
     size = packet["decisions"]
-    require(lean == (packet["schema_version"] in ("locolemotion_lean_return_input_v1", "locolemotion_timed_return_input_v1"))
+    require(lean == (packet["schema_version"] in ("locolemotion_lean_return_input_v1", "locolemotion_timed_return_input_v1",
+                                                  "locolemotion_plant_return_input_v1"))
             and (not lean or packet["host"] == "rapier_parry"), "Changed endpoint mode")
     require(size == ((1200 if lean else 209) if route else 1440) and len(views) == size + 1 and len(controls) == size,
             "Wrong endpoint population")

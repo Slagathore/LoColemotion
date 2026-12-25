@@ -148,7 +148,9 @@ def validate_plan(p):
     require(derived <= p.keys() and encode({k: v for k, v in p.items() if k not in derived}) == encode(template()),
             "Unbound continuation plan")
     required = {t["path"] for t in load(checked(ROOT, p["component"]))["source_pins"]}
-    required.update(t.relative_to(ROOT).as_posix() for t in D.glob("*creature_stride*.py"))
+    # This transfer is closed. Its 973517a8 publication predates the breadth and duration suites.
+    require(sha(PLAN) == "17dbbb5cff3037228757242129950661eab9c4523655b676ae136f857637d754"
+            and encode(p["source_pins"]) == encode(load(PLAN)["source_pins"]), "Historical transfer pins changed")
     required.update(v["path"] for k, v in p.items() if k not in ("build_receipt", "build_plan")
                     and isinstance(v, dict) and "path" in v)
     required.update([DESIGN.relative_to(ROOT).as_posix(), p["independent_reader"], *p["godot_dependencies"]])
