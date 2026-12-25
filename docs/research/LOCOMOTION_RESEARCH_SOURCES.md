@@ -4327,6 +4327,93 @@ carries all four openings forward. Retain the earlier motor projection
 sources, licensing limits and distinction between Jolt images.
 These comparisons add no outside data, training authority or release claim.
 
+### 2026-12-25. The time left at the speed warning
+
+[Comparison 49](../../sdk/discovery/creature_comparison_component_v49.json)
+separates the time before a foot returns from the time
+remaining to prevent a reversal. Eight ungraded and 32
+scored starts completed [independent replay](../../sdk/discovery/creature_cycle_watch_result_v2.json).
+The speed alarm fired at command 1098 on body 2 and 1096 on
+body 4, on both signs and both repetitions. Opening 7 was
+silent throughout. The angle alarm came late
+on all eight strides. Requiring both conditions did too. Two
+repetitions on each sign give four body and sign cases.
+
+[Comparing both histories](../../sdk/discovery/creature_passive_comparison_result_v2.json)
+required checking the attempt, cell, clock and two digest
+links for each pair of files. The [initial count](../../sdk/discovery/creature_passive_comparison_result_v1.json)
+stopped after 79,709 pairs. It had included a Windows
+access log under the request prefix. Keep the attempt
+invalid. Two new readings checked the exact messages and
+both access records independently. Each access record
+reported a single refusal followed by a recorded request.
+Both new passes reproduced the initial count error and
+all preceding pairs. Only the attempt and the
+verified link values could differ. Both readings found
+identical remaining bytes on 111,400 paired records. This
+addresses whether the observer affected these walks. It
+does not measure overhead or predict a new start.
+Every opening stayed eligible. Every other walk tilted.
+After tilt, four walks exceeded 1.1 radians at the rear right
+knee, first at boundary 1307. Keep all 22 crossings and
+the combined veto.
+
+**Where the time went.** The alarm came 49 to 55 commands
+before the measured rear left contact on the old responses.
+In the [unchanged stride](../../sdk/discovery/creature_warning_window_result_v1.json)
+the rear left foot was still present for 36 or 37 commands
+from that alarm. The center of mass was moving backward on
+both the heading and world X axes. The negative run containing
+the alarm had begun two to four commands earlier. Over 24
+commands, acceleration one cycle earlier contributed more
+to the speed comparison than the current slowdown did. In
+the last twelve commands the current slowdown dominated.
+Opening controls moved forward at the paired times.
+
+**Where the body was.** The [two geometry calculations](../../sdk/discovery/creature_cue_footprint_result_v1.json)
+used the static center and a projection incorporating its
+velocity and height. Body 2 had just lost front left contact.
+Both projections lay outside the remaining triangle. Body 4
+lost front left contact one or two commands after the alarm
+and both points went outside. The moving point was also
+outside at those times on all eight eligible openings.
+An outline of contact points cannot establish force or
+determine failure.
+
+The longest preceding forward intervals with rear left
+presence overlapped the two interior measurements on every
+stride at commands 1075 through 1091. This is a retrospective
+intersection. The [old switch at 1080](../../sdk/discovery/creature_timed_return_result_v1.json)
+already lay in it and advanced the tilt failure. A new
+response can test whether briefly interrupting the reference
+and then rebuilding it will arrest the reversal. Require
+same-state motor comparisons followed by a new physical
+comparison. Keep prevention of the earlier reversal open.
+
+**Would the warning travel across engines?** The
+[archived comparison](../../sdk/discovery/creature_cycle_transfer_result_v1.json)
+used all 92,160 pre-command records from the [64 earlier walks](../../sdk/discovery/creature_stride_transfer_result_v1.json).
+It measured notice to the first veto, a different endpoint
+from the rear left contact used above. All 32 pairs of
+repetitions had matching first alerts and dispositions.
+
+| Recorded image | Opening 7 | Continuing stride 187 |
+| --- | --- | --- |
+| Rapier | Eight quiet, eligible starts | Eight warnings 65 to 79 commands before tilt |
+| CPU MuJoCo | Eight quiet, eligible starts | Four warnings among eight eligible starts, all on body 2 |
+| Instrumented Jolt | Four warnings on four eligible starts, two before a joint veto and two early tilt losses | Six warnings on six eligible starts and two early tilt losses |
+| Stock Jolt | Four alarms with unknown effort and no other veto, two before a joint veto and two early tilt losses | Six alarms with unknown effort and no other veto, plus two early tilt losses |
+
+All 16 matched Jolt clocks agreed. Stock effort remains
+unknown. Neither Jolt build can catch the early losses
+with a sensor that first fires at command 522. On both
+signs of body 2, the eligible CPU strides were already
+moving backward along the heading when they warned.
+Requiring a negative speed at the alarm alone would
+retain these four false indications. Keep any response
+specific to the Rapier experiment. The other images need
+separate evidence of benefit and protection of clean walks.
+
 ### 2026-12-25. Checking a completed walk before a fresh pilot
 
 [Comparison 48](../../sdk/discovery/creature_comparison_component_v48.json)

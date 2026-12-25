@@ -310,6 +310,29 @@ body 4 sign 1 returns later crossed the joint 7 angle boundary.
 Neither the delay nor the early distance gain establishes safe
 walking for twelve seconds.
 
+[Component 49](../sdk/discovery/creature_comparison_component_v49.json)
+closes the [second Rapier observer](../sdk/discovery/creature_cycle_watch_result_v2.json).
+The eight ungraded starts passed full replay. The 32 scored
+starts reproduced every earlier motion decision and all
+four late knee vetoes. The [paired records](../sdk/discovery/creature_passive_comparison_result_v2.json)
+agreed on all 55,720 requests and 55,680 replies after checking
+each digest chain and accounting for the run identities.
+Speed gave 49 to 55 commands of notice on every stride and
+stayed quiet on every control. Angle alone and both cues
+together were late. The combined delivery rule remains false.
+The [backward motion](../sdk/discovery/creature_warning_window_result_v1.json)
+had already begun. Neither [mass projection](../sdk/discovery/creature_cue_footprint_result_v1.json)
+remained inside the reported contacts for twelve commands
+after the alert. Test a distinct response after verifying
+its actual motor effect. On [earlier signed records](../sdk/discovery/creature_cycle_transfer_result_v1.json)
+the cue also fired on four of eight clean CPU MuJoCo
+continuations and all ten eligible instrumented Jolt
+walks. Each Jolt build had four tilt losses before the
+sensor could warn. Keep the response on Rapier. Keep
+the duration of the
+[prepared rise](../sdk/discovery/creature_end_pitch_result_v1.json)
+as the next separate question.
+
 [Component 48](../sdk/discovery/creature_comparison_component_v48.json)
 retains the [interruption](../sdk/discovery/creature_cycle_watch_interruption_result_v1.json).
 One of eight pilot walks supplied all 1,201 requests and

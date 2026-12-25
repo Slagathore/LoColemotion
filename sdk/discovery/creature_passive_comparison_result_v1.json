@@ -1,0 +1,199 @@
+{
+  "schema_version": "locolemotion_creature_passive_comparison_result_v1",
+  "date": "2026-12-25",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "rapier",
+    "authority_mode": "archive_only",
+    "question_class": "finite decision"
+  },
+  "source_commit": "b7411b35b1ca6face19ceca3022092442aba25ee",
+  "step": "refine",
+  "retained_in": "SporeSpore_Evidence",
+  "component": {
+    "path": "sdk/discovery/creature_comparison_component_v48.json",
+    "sha256": "d56b165043d10e0caed49eb5bc6fc49627855dd9bc22e42cdea8762afcee9f83",
+    "byte_length": 582780
+  },
+  "status": "invalid_exchange_count",
+  "invalid": true,
+  "source_result": {
+    "path": "sdk/discovery/creature_cycle_watch_result_v2.json",
+    "sha256": "0e82e89e963a3bbaff1976ddbe730f20cb526b9aec582518f4b90e39b90648dd",
+    "byte_length": 326351
+  },
+  "earlier_result": {
+    "path": "sdk/discovery/creature_reach_return_result_v1.json",
+    "sha256": "4dd3f138de2de2f7d456cf25f4a6cc89e84717b2609fc761e31487f198ef8767",
+    "byte_length": 299918
+  },
+  "protocol": {
+    "label": "sdk2-creature-passive-comparison-v1",
+    "ledger_scope": {
+      "subsystem": "discovery",
+      "engine_scope": "rapier",
+      "authority_mode": "archive_only",
+      "question_class": "finite decision"
+    },
+    "step": "refine",
+    "question": "Were the previously recorded and newly observed walks identical on the native request and motor reply wires apart from each run name and the two digest links?",
+    "basis": "A warning should not feed a motor response. Comparing only the selected events or the distance at the endpoint could conceal a changed state or command earlier in the walk. Verify the full boundary and reply sequence after separately validating the identity chain for each attempt.",
+    "population": "Use all eight pilot histories at 1200 commands each and all 32 scored histories at 1440 commands each. Pair by role and exact cell on the two complete reach and cycle watch comparisons. The pilot is never scored. Keep the earlier physical score and the new score separate. No additional independent motion trials.",
+    "clock": "Read both initial and final boundaries and every intermediate request on each history. Require the raw request digest on every corresponding reply and its complete digest on the next request. The first request has the empty link and the terminal request has no reply. Check attempts, ticks, cells and artifact hashes against their own inventory before comparing.",
+    "decision": "Compare the original UTF-8 bytes on every matched wire after replacing only the validated attempt name and the value of the unique consumed_reply_sha256 on requests or sha256 on replies with empty values. Require exact equality on all 55720 paired boundaries and 55680 paired motor replies. Preserve clocks, motor words, signs, numerical formatting, actual state and contact histories. Report the count and first difference of each type by history. A changed byte is a miss on that comparison. A broken chain, changed artifact or incomplete inventory prevents a verdict.",
+    "verification": "The first reader matches unique field tokens and compares the remaining bytes. The second decodes and checks the addressed fields, rebuilds the corresponding peer by substituting that peer's own chain values and independently checks equality. Compare all 111400 equality results and both raw digest inventories. Reconcile both physical dispositions without changing them.",
+    "budget": "No new simulation. One contained stage at a time with 1800 seconds per stage. Validate synthetic controls first. Each read opens 222800 archived request or reply files. Keep both receipts, programs and trace. Do not reassign a start.",
+    "next": "If all records agree, describe only equality on these observed pairs. No claim of timing overhead, general reproducibility, performance, cross-engine agreement or benefit follows. If any comparison differs, report its earliest differing native or motor boundary before using the fresh measurements.",
+    "previous_source": "3b73f68b2c2fe9961e6b89e7ac1e266192959395",
+    "source_commit": "b7411b35b1ca6face19ceca3022092442aba25ee"
+  },
+  "controls": 50,
+  "source_files": [
+    {
+      "path": "sdk/discovery/creature_comparison_component_v48.json",
+      "sha256": "d56b165043d10e0caed49eb5bc6fc49627855dd9bc22e42cdea8762afcee9f83",
+      "byte_length": 582780
+    },
+    {
+      "path": "sdk/discovery/creature_cycle_watch_v2.json",
+      "sha256": "97c9564abeffb31cbd038fd57e8310d43c5d4eab4eedcbb849858890aa155588",
+      "byte_length": 555834
+    },
+    {
+      "path": "sdk/discovery/creature_cycle_watch_design_v2.json",
+      "sha256": "95ea8615b3d3f0713ba978a762962a5bf7c96fd2232c2a7bc31c1e3035c56eef",
+      "byte_length": 9705
+    },
+    {
+      "path": "sdk/discovery/creature_reach_return_result_v1.json",
+      "sha256": "4dd3f138de2de2f7d456cf25f4a6cc89e84717b2609fc761e31487f198ef8767",
+      "byte_length": 299918
+    },
+    {
+      "path": "sdk/discovery/creature_own_period_result_v1.json",
+      "sha256": "54745f3657148649dd2df0b0d338bde520778fdbd810f8b93e8ee4845c6b255f",
+      "byte_length": 53749
+    },
+    {
+      "path": "sdk/discovery/creature_comparison_component_v40.json",
+      "sha256": "06bc38f7cfb207e32acf76d8dce649eff37b9c7911c73db5e699357b0a38bedc",
+      "byte_length": 526483
+    }
+  ],
+  "programs": {
+    "controls": "4948bd9cd951224aa9bb222477c7f17cb03d90791924e00c14656048e9e31ba9",
+    "read": "74e04373acb68cb02143bbf17da835104150643479e6b0237befc550d0c7a99a",
+    "verify": "96499a48e849b000eb3e422e74ea417b8dcf05bdc5e7cf5a6e7591b6c16b633b"
+  },
+  "input_receipts": {
+    "sdk2-cycle-watch-route-v2": "1f93439fca1a54a5c786c267c62c77908afe12383a89ee30fd4d7aa787e928a9",
+    "sdk2-cycle-watch-route-v2-verification-7cf447a69093404f8f82481bfdd620dc": "72ef0d6a5e0d8a9f98ba3b4611de233885682ae9253f89efaefeb762a30623a7",
+    "sdk2-cycle-watch-v2": "fb0b4ee6c33df3b76d693e83c50a268aeeacf5e41412b8d96b98e965e75d11bd",
+    "sdk2-cycle-watch-v2-verification-bcb7975453cb477298057f5e50ba0d6c": "975178baabb4613b39ceb2c8000fb6af8bd1f83523b3667375f99f0b449d578b",
+    "sdk2-reach-return-route-v1": "b5f32fc65d5de53f5d6177605c985b9517ead8d19bd36d21354c689e94b7fc2e",
+    "sdk2-reach-return-route-v1-verification-45ba933ec11344e996ff523a618fa0da": "08cb7e54bdf854b464ea5a4bccc851002c9d7c02e2e2182f1215b4961139a633",
+    "sdk2-reach-return-v1": "87e741c0889e65ad4c9b447ddc1bdbb10ff2b3db35ecc179f42a84b0a38148f5",
+    "sdk2-reach-return-v1-verification-b7f775a3dec940a59c36726cd400c519": "76eee771ba1ed62c433772b90e010b8835747853789240f0978568590fec0105"
+  },
+  "attempts": {
+    "controls": {
+      "archive_relative_path": "sdk2-creature-passive-comparison-v1-controls-verification-dee5fc5f800e4b5ab38fe6facb14fa00",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "e163bb2d9809fd89bde90ffb8c37e68b85365caafab97d6a273caf2fd4f72cc2",
+        "byte_length": 2450
+      },
+      "wall_s": 3.594000000040978,
+      "invocation": {
+        "path": "invocation.json",
+        "sha256": "b53502af6284bb900dfd5183fa04ae41dc660068ea3af035f88ea41c46bbd5e5",
+        "byte_length": 19278
+      },
+      "stdout": {
+        "path": "replay/stdout.log",
+        "sha256": "cd1ec3e32e6e9446b2c266c6240bd91e8e249273de11d45d0d259f8c2fb9a8ee",
+        "byte_length": 667
+      },
+      "stderr": {
+        "path": "replay/stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "byte_length": 0
+      },
+      "leaf": {
+        "path": "replay/leaf.json",
+        "sha256": "85df645402ee0719ce769528118ba75f245b0ec08ddae8ca45baab7a198781de",
+        "byte_length": 13734
+      },
+      "cleanup": {
+        "path": "replay/cleanup.json",
+        "sha256": "8a10905db0aee1360a4c7b80c65f60cd3c0af6b8d03c1515892aee948d5970c4",
+        "byte_length": 506
+      }
+    },
+    "read": {
+      "archive_relative_path": "sdk2-creature-passive-comparison-v1-read-verification-d7bdebc5eca64a8fbb405ddd43d938e4",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "24d3ff44cdda9b6f598968bdc56eeb665a49227c754b6a5fd7d8de113437b568",
+        "byte_length": 2810
+      },
+      "wall_s": 769.030999999959,
+      "exit_code": null,
+      "source_and_input_receipts_unchanged": false,
+      "invocation": {
+        "path": "invocation.json",
+        "sha256": "bcc4465b0183914141c118d4c72a8bc8ffa1f72467f7e0b59ee61ef458d10a6a",
+        "byte_length": 17817
+      },
+      "stdout": {
+        "path": "replay/stdout.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "byte_length": 0
+      },
+      "stderr": {
+        "path": "replay/stderr.log",
+        "sha256": "0fee49ae81d8973bd24ac2ae40d754e13e5a28253e1b103e3cbd36c44b3f1e81",
+        "byte_length": 131
+      },
+      "leaf": {
+        "path": "replay/leaf.json",
+        "sha256": "d43cb91882ade2cf6e37a85c42d858db0a9a21bcf5d0cccbf47bf3ef3c9b90c9",
+        "byte_length": 11961
+      },
+      "cleanup": {
+        "path": "replay/cleanup.json",
+        "sha256": "8a10905db0aee1360a4c7b80c65f60cd3c0af6b8d03c1515892aee948d5970c4",
+        "byte_length": 506
+      }
+    }
+  },
+  "partial": {
+    "path": "pairs.jsonl",
+    "sha256": "29a177780f7ebe6932ed0d21cd6fb9f403d94fe969653e9079885f5deffa79d7",
+    "byte_length": 14557901
+  },
+  "partial_rows": 79709,
+  "failure": "AssertionError in the request count at line 159. The failing history had all 1441 numbered requests plus an access record for request 471. The original reader counted every name with the request prefix. It did not complete its final input check.",
+  "finding": "The first comparison stopped after 79709 paired records because a read retry log was counted as an additional request. Preserve this invalid analysis and both completed physical panels.",
+  "independent_agreement": false,
+  "verification_withheld": true,
+  "first_interruption": {
+    "cell": "rapier_parry_4_1_7_0_return_1",
+    "owner": "sdk2-cycle-watch-v2",
+    "before": 79709,
+    "extra": [
+      "ask_0471.access.json"
+    ]
+  },
+  "next_action": "Use a fresh analysis with exact numbered messages. Reconstruct the original refusal and verify access logs separately.",
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "model_trained": false,
+  "physical_acceptance_authority": false,
+  "automatic_adoption": false,
+  "training_data_authority": false,
+  "qualification_authority": false,
+  "release_authority": false,
+  "challenge_execution_authority": false,
+  "equivalence_authority": false
+}

@@ -1,0 +1,745 @@
+{
+  "schema_version": "locolemotion_creature_passive_comparison_result_v2",
+  "date": "2026-12-25",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "rapier",
+    "authority_mode": "archive_only",
+    "question_class": "finite decision"
+  },
+  "source_commit": "b7411b35b1ca6face19ceca3022092442aba25ee",
+  "step": "refine",
+  "retained_in": "SporeSpore_Evidence",
+  "component": {
+    "path": "sdk/discovery/creature_comparison_component_v48.json",
+    "sha256": "d56b165043d10e0caed49eb5bc6fc49627855dd9bc22e42cdea8762afcee9f83",
+    "byte_length": 582780
+  },
+  "prior_interruption": {
+    "path": "sdk/discovery/creature_passive_comparison_result_v1.json",
+    "sha256": "79a0071ecd1f5bd4c40e95f1512ae48796feeb78ea682d57cc7d38f4cb2c853e",
+    "byte_length": 10578
+  },
+  "status": "all_paired_native_and_motor_bytes_match_after_chain_validation",
+  "source_result": {
+    "path": "sdk/discovery/creature_cycle_watch_result_v2.json",
+    "sha256": "0e82e89e963a3bbaff1976ddbe730f20cb526b9aec582518f4b90e39b90648dd",
+    "byte_length": 326351
+  },
+  "earlier_result": {
+    "path": "sdk/discovery/creature_reach_return_result_v1.json",
+    "sha256": "4dd3f138de2de2f7d456cf25f4a6cc89e84717b2609fc761e31487f198ef8767",
+    "byte_length": 299918
+  },
+  "agreement": {
+    "route": {
+      "aggregate": true,
+      "selected": true,
+      "warning": true
+    },
+    "main": {
+      "aggregate": true,
+      "selected": true,
+      "warning": true
+    }
+  },
+  "finding": "All 55720 paired native requests and 55680 paired replies agreed byte for byte after verifying both histories and accounting only for run identities and the digest links.",
+  "next_action": "If all records agree, describe only equality on these observed pairs. No claim of timing overhead, general reproducibility, performance, cross-engine agreement or benefit follows. If any comparison differs, report its earliest differing native or motor boundary before using the fresh measurements.",
+  "protocol": {
+    "label": "sdk2-creature-passive-comparison-v2",
+    "ledger_scope": {
+      "subsystem": "discovery",
+      "engine_scope": "rapier",
+      "authority_mode": "archive_only",
+      "question_class": "finite decision"
+    },
+    "step": "refine",
+    "question": "Were the previously recorded and newly observed walks identical on the native request and motor reply wires apart from each run name and the two digest links?",
+    "basis": "A warning should not feed a motor response. Comparing only the selected events or the distance at the endpoint could conceal a changed state or command earlier in the walk. Verify the full boundary and reply sequence after separately validating the identity chain for each attempt.",
+    "population": "Use all eight pilot histories at 1200 commands each and all 32 scored histories at 1440 commands each. Pair by role and exact cell on the two complete reach and cycle watch comparisons. The pilot is never scored. Keep the earlier physical score and the new score separate. No additional independent motion trials.",
+    "clock": "Read both initial and final boundaries and every intermediate request on each history. Require the raw request digest on every corresponding reply and its complete digest on the next request. The first request has the empty link and the terminal request has no reply. Check attempts, ticks, cells and artifact hashes against their own inventory before comparing.",
+    "decision": "Compare the original UTF-8 bytes on every matched wire after replacing only the validated attempt name and the value of the unique consumed_reply_sha256 on requests or sha256 on replies with empty values. Require exact equality on all 55720 paired boundaries and 55680 paired motor replies. Preserve clocks, motor words, signs, numerical formatting, actual state and contact histories. Report the count and first difference of each type by history. A changed byte is a miss on that comparison. A broken chain, changed artifact or incomplete inventory prevents a verdict.",
+    "verification": "The first reader matches unique field tokens and compares the remaining bytes. The second decodes and checks the addressed fields, rebuilds the corresponding peer by substituting that peer's own chain values and independently checks equality. Compare all 111400 equality results and both raw digest inventories. Reconcile both physical dispositions without changing them.",
+    "budget": "No new physical work. Use the same two complete panels, one contained job at a time, at most 1800 seconds per stage. Read all 222800 messages in each reconstruction. Account separately for all access records, the original controls and the invalid initial read.",
+    "next": "If all records agree, describe only equality on these observed pairs. No claim of timing overhead, general reproducibility, performance, cross-engine agreement or benefit follows. If any comparison differs, report its earliest differing native or motor boundary before using the fresh measurements.",
+    "predecessor": {
+      "control": "sdk2-creature-passive-comparison-v1-controls-verification-dee5fc5f800e4b5ab38fe6facb14fa00",
+      "control_receipt": {
+        "path": "receipt.json",
+        "sha256": "e163bb2d9809fd89bde90ffb8c37e68b85365caafab97d6a273caf2fd4f72cc2",
+        "byte_length": 2450
+      },
+      "interrupted": "sdk2-creature-passive-comparison-v1-read-verification-d7bdebc5eca64a8fbb405ddd43d938e4",
+      "interrupted_receipt": {
+        "path": "receipt.json",
+        "sha256": "24d3ff44cdda9b6f598968bdc56eeb665a49227c754b6a5fd7d8de113437b568",
+        "byte_length": 2810
+      },
+      "partial": {
+        "path": "pairs.jsonl",
+        "sha256": "29a177780f7ebe6932ed0d21cd6fb9f403d94fe969653e9079885f5deffa79d7",
+        "byte_length": 14557901
+      },
+      "original_programs": {
+        "controls": "4948bd9cd951224aa9bb222477c7f17cb03d90791924e00c14656048e9e31ba9",
+        "read": "74e04373acb68cb02143bbf17da835104150643479e6b0237befc550d0c7a99a",
+        "verify": "96499a48e849b000eb3e422e74ea417b8dcf05bdc5e7cf5a6e7591b6c16b633b"
+      },
+      "failure_log": {
+        "path": "replay/stderr.log",
+        "sha256": "0fee49ae81d8973bd24ac2ae40d754e13e5a28253e1b103e3cbd36c44b3f1e81",
+        "byte_length": 131
+      },
+      "partial_rows": 79709
+    },
+    "disposition": "The first archive reader passed 50 controls and wrote 79709 paired records. Its prefix counter included a Windows access log as an extra native request. Retain the failed read as invalid. It never completed the owner check. Recheck its inputs, invocation, failure location, log and partial record. Require a fresh full read from the first file. Do not reuse its partial work as evidence.",
+    "revision": "Use exact sensor and motor filenames and the existing Rapier access diagnostic contract. Require every expected exchange with no unrecognized names, missing files or duplicate names. Validate access diagnostics independently, including the corresponding file, canonical payload, refusal type, attempt number and retry bound. Reproduce the first failure from the original filename counts. Both new passes must match every byte of the old partial trace and agree on all verified diagnostics separately. No change to the paired eligibility rule or motion measurements.",
+    "main": "sdk2-cycle-watch-v2",
+    "previous_source": "3b73f68b2c2fe9961e6b89e7ac1e266192959395",
+    "source_commit": "b7411b35b1ca6face19ceca3022092442aba25ee"
+  },
+  "source_files": [
+    {
+      "path": "sdk/discovery/creature_comparison_component_v48.json",
+      "sha256": "d56b165043d10e0caed49eb5bc6fc49627855dd9bc22e42cdea8762afcee9f83",
+      "byte_length": 582780
+    },
+    {
+      "path": "sdk/discovery/creature_cycle_watch_v2.json",
+      "sha256": "97c9564abeffb31cbd038fd57e8310d43c5d4eab4eedcbb849858890aa155588",
+      "byte_length": 555834
+    },
+    {
+      "path": "sdk/discovery/creature_cycle_watch_design_v2.json",
+      "sha256": "95ea8615b3d3f0713ba978a762962a5bf7c96fd2232c2a7bc31c1e3035c56eef",
+      "byte_length": 9705
+    },
+    {
+      "path": "sdk/discovery/creature_reach_return_result_v1.json",
+      "sha256": "4dd3f138de2de2f7d456cf25f4a6cc89e84717b2609fc761e31487f198ef8767",
+      "byte_length": 299918
+    },
+    {
+      "path": "sdk/discovery/creature_own_period_result_v1.json",
+      "sha256": "54745f3657148649dd2df0b0d338bde520778fdbd810f8b93e8ee4845c6b255f",
+      "byte_length": 53749
+    },
+    {
+      "path": "sdk/discovery/creature_comparison_component_v40.json",
+      "sha256": "06bc38f7cfb207e32acf76d8dce649eff37b9c7911c73db5e699357b0a38bedc",
+      "byte_length": 526483
+    },
+    {
+      "path": "sdk/discovery/creature_feedback_files.py",
+      "sha256": "5a2c86eac966664d1733b8034a6d45a43895a1a8834e4d7028140a40e7fa479a",
+      "byte_length": 3160
+    }
+  ],
+  "programs": {
+    "controls": "cc627dcf38948cbdd8e258ec4a08ef36796434abce3b72d8baecfe23bd13a358",
+    "read": "110a6f878eb386dbf201398356a1ad48840695f0fdf0b082ff03566d2d84645c",
+    "verify": "c3b1d9f6f229fee85606ebb0d1dc474c122295c8f68bfcdedba3f6ae7b6dae67"
+  },
+  "input_receipts": {
+    "sdk2-cycle-watch-route-v2": "1f93439fca1a54a5c786c267c62c77908afe12383a89ee30fd4d7aa787e928a9",
+    "sdk2-cycle-watch-route-v2-verification-7cf447a69093404f8f82481bfdd620dc": "72ef0d6a5e0d8a9f98ba3b4611de233885682ae9253f89efaefeb762a30623a7",
+    "sdk2-cycle-watch-v2": "fb0b4ee6c33df3b76d693e83c50a268aeeacf5e41412b8d96b98e965e75d11bd",
+    "sdk2-cycle-watch-v2-verification-bcb7975453cb477298057f5e50ba0d6c": "975178baabb4613b39ceb2c8000fb6af8bd1f83523b3667375f99f0b449d578b",
+    "sdk2-reach-return-route-v1": "b5f32fc65d5de53f5d6177605c985b9517ead8d19bd36d21354c689e94b7fc2e",
+    "sdk2-reach-return-route-v1-verification-45ba933ec11344e996ff523a618fa0da": "08cb7e54bdf854b464ea5a4bccc851002c9d7c02e2e2182f1215b4961139a633",
+    "sdk2-reach-return-v1": "87e741c0889e65ad4c9b447ddc1bdbb10ff2b3db35ecc179f42a84b0a38148f5",
+    "sdk2-reach-return-v1-verification-b7f775a3dec940a59c36726cd400c519": "76eee771ba1ed62c433772b90e010b8835747853789240f0978568590fec0105",
+    "sdk2-creature-passive-comparison-v1-controls-verification-dee5fc5f800e4b5ab38fe6facb14fa00": "e163bb2d9809fd89bde90ffb8c37e68b85365caafab97d6a273caf2fd4f72cc2",
+    "sdk2-creature-passive-comparison-v1-read-verification-d7bdebc5eca64a8fbb405ddd43d938e4": "24d3ff44cdda9b6f598968bdc56eeb665a49227c754b6a5fd7d8de113437b568"
+  },
+  "attempts": {
+    "controls": {
+      "archive_relative_path": "sdk2-creature-passive-comparison-v2-controls-verification-fcce80b28c8f4b05bf9be5cb87fe4ab2",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "72fcc5074dc7f62de02d9bdde2341fa812948777fd6629fd27d1567391fa91d5",
+        "byte_length": 2765
+      },
+      "wall_s": 4.25,
+      "invocation": {
+        "path": "invocation.json",
+        "sha256": "3a22693cb9aa0d6ccada18d5f2dff33c462f00998da922ab8fe98913a36851e1",
+        "byte_length": 26213
+      },
+      "stdout": {
+        "path": "replay/stdout.log",
+        "sha256": "661c2a1d092526da8bb819342f022c17526b99cc3fe58938c3d625ef0ffd9800",
+        "byte_length": 766
+      },
+      "stderr": {
+        "path": "replay/stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "byte_length": 0
+      },
+      "leaf": {
+        "path": "replay/leaf.json",
+        "sha256": "89bc93c20199ae84ffee367632b03e2bd867bd0cd36ee1dd9201bd5f64872b35",
+        "byte_length": 17727
+      },
+      "cleanup": {
+        "path": "replay/cleanup.json",
+        "sha256": "8a10905db0aee1360a4c7b80c65f60cd3c0af6b8d03c1515892aee948d5970c4",
+        "byte_length": 506
+      }
+    },
+    "read": {
+      "archive_relative_path": "sdk2-creature-passive-comparison-v2-read-verification-47abbbd9926348dfb338e793bfd703a7",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "6ca624c049fa3a0ba909b0ae957136722bf10ec702b5cbbf0d10ad4a7431cca3",
+        "byte_length": 2944
+      },
+      "wall_s": 363.844000000041,
+      "invocation": {
+        "path": "invocation.json",
+        "sha256": "0b61627028f802e8b2963e483f21a75a16d367fecfe4778da9e6cef5a70ad354",
+        "byte_length": 25349
+      },
+      "stdout": {
+        "path": "replay/stdout.log",
+        "sha256": "9b3e1e7cb124e3fc83e01f916fdc727d1196672cda963a28b6b69c47549115be",
+        "byte_length": 9905
+      },
+      "stderr": {
+        "path": "replay/stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "byte_length": 0
+      },
+      "leaf": {
+        "path": "replay/leaf.json",
+        "sha256": "22ce44261d459a0ccb6c2b9432e14b785b8e772b698bc25fc569da163bb50749",
+        "byte_length": 16551
+      },
+      "cleanup": {
+        "path": "replay/cleanup.json",
+        "sha256": "1fd81851e9505615a54d4309a06676bf6979129151c029e929bc1c612f3f9552",
+        "byte_length": 718
+      }
+    },
+    "verify": {
+      "archive_relative_path": "sdk2-creature-passive-comparison-v2-verify-verification-105e323d74b64d698a7e56f6164c4fa9",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "80b026e288c969498f38eea8178d3dddc074d1e5c8d22b3a4bf87a9fc68a6170",
+        "byte_length": 3108
+      },
+      "wall_s": 90.43699999997625,
+      "invocation": {
+        "path": "invocation.json",
+        "sha256": "b2aa223be705872e04c22ccd6242dcceb7ce53da0e20f31f3e960a49b1f95494",
+        "byte_length": 27725
+      },
+      "stdout": {
+        "path": "replay/stdout.log",
+        "sha256": "ba2ddd0df4c4cc83ad1883825ad88fad11f52b87bfcc8503f5f0edbcb068470f",
+        "byte_length": 10072
+      },
+      "stderr": {
+        "path": "replay/stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "byte_length": 0
+      },
+      "leaf": {
+        "path": "replay/leaf.json",
+        "sha256": "71c7de1f895ba4963b230f3b1599a69701acb3987948ee73c433e88bc8ef023d",
+        "byte_length": 18637
+      },
+      "cleanup": {
+        "path": "replay/cleanup.json",
+        "sha256": "8a10905db0aee1360a4c7b80c65f60cd3c0af6b8d03c1515892aee948d5970c4",
+        "byte_length": 506
+      }
+    }
+  },
+  "controls": 150,
+  "control_counts": {
+    "equivalent": 4,
+    "data": 4,
+    "precision": 4,
+    "extra_space": 4,
+    "id": 4,
+    "cell": 4,
+    "link": 4,
+    "clock": 4,
+    "truncated": 4,
+    "words": 2,
+    "initial": 2,
+    "empty": 2,
+    "native": 6,
+    "final": 2,
+    "plain": 2,
+    "incomplete_or_extra": 16,
+    "allowed_retry": 28,
+    "bad_record": 48,
+    "orphan": 4,
+    "unidentified": 2
+  },
+  "decision": {
+    "requests": 55720,
+    "replies": 55680,
+    "different_requests": 0,
+    "different_replies": 0,
+    "starts": 40,
+    "same": true,
+    "scored": 32,
+    "ungraded": 8,
+    "access": {
+      "sdk2-cycle-watch-v2/motion-rapier_parry_4_1_7_0_return_1/ask_0471.access.json": {
+        "message": "ask_0471.json",
+        "retries": 1,
+        "record": {
+          "path": "motion-rapier_parry_4_1_7_0_return_1/ask_0471.access.json",
+          "bytes": 79,
+          "sha256": "79db0b66647cd757d17570262e660024394bc544cf72c0873dbc27759311f4d5"
+        }
+      },
+      "sdk2-cycle-watch-v2/motion-rapier_parry_4_1_7_1_v187_0/ask_0934.access.json": {
+        "message": "ask_0934.json",
+        "retries": 1,
+        "record": {
+          "path": "motion-rapier_parry_4_1_7_1_v187_0/ask_0934.access.json",
+          "bytes": 79,
+          "sha256": "3ea167cd9701bf655c98c9901dcc2ccc25df23735e2444e5623e99a958fcad23"
+        }
+      }
+    },
+    "first_interruption": {
+      "cell": "rapier_parry_4_1_7_0_return_1",
+      "owner": "sdk2-cycle-watch-v2",
+      "before": 79709,
+      "extra": [
+        "ask_0471.access.json"
+      ]
+    },
+    "verified_prior_rows": 79709
+  },
+  "observations": {
+    "pilot/rapier_parry_2_1_7_0_r7_0": {
+      "pilot": true,
+      "cell": "rapier_parry_2_1_7_0_r7_0",
+      "requests": 1201,
+      "first_requests": null,
+      "different_requests": 0,
+      "replies": 1200,
+      "first_replies": null,
+      "different_replies": 0
+    },
+    "pilot/rapier_parry_2_1_7_0_reach_0": {
+      "pilot": true,
+      "cell": "rapier_parry_2_1_7_0_reach_0",
+      "requests": 1201,
+      "first_requests": null,
+      "different_requests": 0,
+      "replies": 1200,
+      "first_replies": null,
+      "different_replies": 0
+    },
+    "pilot/rapier_parry_2_1_7_0_return_0": {
+      "pilot": true,
+      "cell": "rapier_parry_2_1_7_0_return_0",
+      "requests": 1201,
+      "first_requests": null,
+      "different_requests": 0,
+      "replies": 1200,
+      "first_replies": null,
+      "different_replies": 0
+    },
+    "pilot/rapier_parry_2_1_7_0_v187_0": {
+      "pilot": true,
+      "cell": "rapier_parry_2_1_7_0_v187_0",
+      "requests": 1201,
+      "first_requests": null,
+      "different_requests": 0,
+      "replies": 1200,
+      "first_replies": null,
+      "different_replies": 0
+    },
+    "pilot/rapier_parry_2_1_7_1_r7_0": {
+      "pilot": true,
+      "cell": "rapier_parry_2_1_7_1_r7_0",
+      "requests": 1201,
+      "first_requests": null,
+      "different_requests": 0,
+      "replies": 1200,
+      "first_replies": null,
+      "different_replies": 0
+    },
+    "pilot/rapier_parry_2_1_7_1_reach_0": {
+      "pilot": true,
+      "cell": "rapier_parry_2_1_7_1_reach_0",
+      "requests": 1201,
+      "first_requests": null,
+      "different_requests": 0,
+      "replies": 1200,
+      "first_replies": null,
+      "different_replies": 0
+    },
+    "pilot/rapier_parry_2_1_7_1_return_0": {
+      "pilot": true,
+      "cell": "rapier_parry_2_1_7_1_return_0",
+      "requests": 1201,
+      "first_requests": null,
+      "different_requests": 0,
+      "replies": 1200,
+      "first_replies": null,
+      "different_replies": 0
+    },
+    "pilot/rapier_parry_2_1_7_1_v187_0": {
+      "pilot": true,
+      "cell": "rapier_parry_2_1_7_1_v187_0",
+      "requests": 1201,
+      "first_requests": null,
+      "different_requests": 0,
+      "replies": 1200,
+      "first_replies": null,
+      "different_replies": 0
+    },
+    "main/rapier_parry_2_1_7_0_r7_0": {
+      "pilot": false,
+      "cell": "rapier_parry_2_1_7_0_r7_0",
+      "requests": 1441,
+      "first_requests": null,
+      "different_requests": 0,
+      "replies": 1440,
+      "first_replies": null,
+      "different_replies": 0
+    },
+    "main/rapier_parry_2_1_7_0_r7_1": {
+      "pilot": false,
+      "cell": "rapier_parry_2_1_7_0_r7_1",
+      "requests": 1441,
+      "first_requests": null,
+      "different_requests": 0,
+      "replies": 1440,
+      "first_replies": null,
+      "different_replies": 0
+    },
+    "main/rapier_parry_2_1_7_0_reach_0": {
+      "pilot": false,
+      "cell": "rapier_parry_2_1_7_0_reach_0",
+      "requests": 1441,
+      "first_requests": null,
+      "different_requests": 0,
+      "replies": 1440,
+      "first_replies": null,
+      "different_replies": 0
+    },
+    "main/rapier_parry_2_1_7_0_reach_1": {
+      "pilot": false,
+      "cell": "rapier_parry_2_1_7_0_reach_1",
+      "requests": 1441,
+      "first_requests": null,
+      "different_requests": 0,
+      "replies": 1440,
+      "first_replies": null,
+      "different_replies": 0
+    },
+    "main/rapier_parry_2_1_7_0_return_0": {
+      "pilot": false,
+      "cell": "rapier_parry_2_1_7_0_return_0",
+      "requests": 1441,
+      "first_requests": null,
+      "different_requests": 0,
+      "replies": 1440,
+      "first_replies": null,
+      "different_replies": 0
+    },
+    "main/rapier_parry_2_1_7_0_return_1": {
+      "pilot": false,
+      "cell": "rapier_parry_2_1_7_0_return_1",
+      "requests": 1441,
+      "first_requests": null,
+      "different_requests": 0,
+      "replies": 1440,
+      "first_replies": null,
+      "different_replies": 0
+    },
+    "main/rapier_parry_2_1_7_0_v187_0": {
+      "pilot": false,
+      "cell": "rapier_parry_2_1_7_0_v187_0",
+      "requests": 1441,
+      "first_requests": null,
+      "different_requests": 0,
+      "replies": 1440,
+      "first_replies": null,
+      "different_replies": 0
+    },
+    "main/rapier_parry_2_1_7_0_v187_1": {
+      "pilot": false,
+      "cell": "rapier_parry_2_1_7_0_v187_1",
+      "requests": 1441,
+      "first_requests": null,
+      "different_requests": 0,
+      "replies": 1440,
+      "first_replies": null,
+      "different_replies": 0
+    },
+    "main/rapier_parry_2_1_7_1_r7_0": {
+      "pilot": false,
+      "cell": "rapier_parry_2_1_7_1_r7_0",
+      "requests": 1441,
+      "first_requests": null,
+      "different_requests": 0,
+      "replies": 1440,
+      "first_replies": null,
+      "different_replies": 0
+    },
+    "main/rapier_parry_2_1_7_1_r7_1": {
+      "pilot": false,
+      "cell": "rapier_parry_2_1_7_1_r7_1",
+      "requests": 1441,
+      "first_requests": null,
+      "different_requests": 0,
+      "replies": 1440,
+      "first_replies": null,
+      "different_replies": 0
+    },
+    "main/rapier_parry_2_1_7_1_reach_0": {
+      "pilot": false,
+      "cell": "rapier_parry_2_1_7_1_reach_0",
+      "requests": 1441,
+      "first_requests": null,
+      "different_requests": 0,
+      "replies": 1440,
+      "first_replies": null,
+      "different_replies": 0
+    },
+    "main/rapier_parry_2_1_7_1_reach_1": {
+      "pilot": false,
+      "cell": "rapier_parry_2_1_7_1_reach_1",
+      "requests": 1441,
+      "first_requests": null,
+      "different_requests": 0,
+      "replies": 1440,
+      "first_replies": null,
+      "different_replies": 0
+    },
+    "main/rapier_parry_2_1_7_1_return_0": {
+      "pilot": false,
+      "cell": "rapier_parry_2_1_7_1_return_0",
+      "requests": 1441,
+      "first_requests": null,
+      "different_requests": 0,
+      "replies": 1440,
+      "first_replies": null,
+      "different_replies": 0
+    },
+    "main/rapier_parry_2_1_7_1_return_1": {
+      "pilot": false,
+      "cell": "rapier_parry_2_1_7_1_return_1",
+      "requests": 1441,
+      "first_requests": null,
+      "different_requests": 0,
+      "replies": 1440,
+      "first_replies": null,
+      "different_replies": 0
+    },
+    "main/rapier_parry_2_1_7_1_v187_0": {
+      "pilot": false,
+      "cell": "rapier_parry_2_1_7_1_v187_0",
+      "requests": 1441,
+      "first_requests": null,
+      "different_requests": 0,
+      "replies": 1440,
+      "first_replies": null,
+      "different_replies": 0
+    },
+    "main/rapier_parry_2_1_7_1_v187_1": {
+      "pilot": false,
+      "cell": "rapier_parry_2_1_7_1_v187_1",
+      "requests": 1441,
+      "first_requests": null,
+      "different_requests": 0,
+      "replies": 1440,
+      "first_replies": null,
+      "different_replies": 0
+    },
+    "main/rapier_parry_4_1_7_0_r7_0": {
+      "pilot": false,
+      "cell": "rapier_parry_4_1_7_0_r7_0",
+      "requests": 1441,
+      "first_requests": null,
+      "different_requests": 0,
+      "replies": 1440,
+      "first_replies": null,
+      "different_replies": 0
+    },
+    "main/rapier_parry_4_1_7_0_r7_1": {
+      "pilot": false,
+      "cell": "rapier_parry_4_1_7_0_r7_1",
+      "requests": 1441,
+      "first_requests": null,
+      "different_requests": 0,
+      "replies": 1440,
+      "first_replies": null,
+      "different_replies": 0
+    },
+    "main/rapier_parry_4_1_7_0_reach_0": {
+      "pilot": false,
+      "cell": "rapier_parry_4_1_7_0_reach_0",
+      "requests": 1441,
+      "first_requests": null,
+      "different_requests": 0,
+      "replies": 1440,
+      "first_replies": null,
+      "different_replies": 0
+    },
+    "main/rapier_parry_4_1_7_0_reach_1": {
+      "pilot": false,
+      "cell": "rapier_parry_4_1_7_0_reach_1",
+      "requests": 1441,
+      "first_requests": null,
+      "different_requests": 0,
+      "replies": 1440,
+      "first_replies": null,
+      "different_replies": 0
+    },
+    "main/rapier_parry_4_1_7_0_return_0": {
+      "pilot": false,
+      "cell": "rapier_parry_4_1_7_0_return_0",
+      "requests": 1441,
+      "first_requests": null,
+      "different_requests": 0,
+      "replies": 1440,
+      "first_replies": null,
+      "different_replies": 0
+    },
+    "main/rapier_parry_4_1_7_0_return_1": {
+      "pilot": false,
+      "cell": "rapier_parry_4_1_7_0_return_1",
+      "requests": 1441,
+      "first_requests": null,
+      "different_requests": 0,
+      "replies": 1440,
+      "first_replies": null,
+      "different_replies": 0
+    },
+    "main/rapier_parry_4_1_7_0_v187_0": {
+      "pilot": false,
+      "cell": "rapier_parry_4_1_7_0_v187_0",
+      "requests": 1441,
+      "first_requests": null,
+      "different_requests": 0,
+      "replies": 1440,
+      "first_replies": null,
+      "different_replies": 0
+    },
+    "main/rapier_parry_4_1_7_0_v187_1": {
+      "pilot": false,
+      "cell": "rapier_parry_4_1_7_0_v187_1",
+      "requests": 1441,
+      "first_requests": null,
+      "different_requests": 0,
+      "replies": 1440,
+      "first_replies": null,
+      "different_replies": 0
+    },
+    "main/rapier_parry_4_1_7_1_r7_0": {
+      "pilot": false,
+      "cell": "rapier_parry_4_1_7_1_r7_0",
+      "requests": 1441,
+      "first_requests": null,
+      "different_requests": 0,
+      "replies": 1440,
+      "first_replies": null,
+      "different_replies": 0
+    },
+    "main/rapier_parry_4_1_7_1_r7_1": {
+      "pilot": false,
+      "cell": "rapier_parry_4_1_7_1_r7_1",
+      "requests": 1441,
+      "first_requests": null,
+      "different_requests": 0,
+      "replies": 1440,
+      "first_replies": null,
+      "different_replies": 0
+    },
+    "main/rapier_parry_4_1_7_1_reach_0": {
+      "pilot": false,
+      "cell": "rapier_parry_4_1_7_1_reach_0",
+      "requests": 1441,
+      "first_requests": null,
+      "different_requests": 0,
+      "replies": 1440,
+      "first_replies": null,
+      "different_replies": 0
+    },
+    "main/rapier_parry_4_1_7_1_reach_1": {
+      "pilot": false,
+      "cell": "rapier_parry_4_1_7_1_reach_1",
+      "requests": 1441,
+      "first_requests": null,
+      "different_requests": 0,
+      "replies": 1440,
+      "first_replies": null,
+      "different_replies": 0
+    },
+    "main/rapier_parry_4_1_7_1_return_0": {
+      "pilot": false,
+      "cell": "rapier_parry_4_1_7_1_return_0",
+      "requests": 1441,
+      "first_requests": null,
+      "different_requests": 0,
+      "replies": 1440,
+      "first_replies": null,
+      "different_replies": 0
+    },
+    "main/rapier_parry_4_1_7_1_return_1": {
+      "pilot": false,
+      "cell": "rapier_parry_4_1_7_1_return_1",
+      "requests": 1441,
+      "first_requests": null,
+      "different_requests": 0,
+      "replies": 1440,
+      "first_replies": null,
+      "different_replies": 0
+    },
+    "main/rapier_parry_4_1_7_1_v187_0": {
+      "pilot": false,
+      "cell": "rapier_parry_4_1_7_1_v187_0",
+      "requests": 1441,
+      "first_requests": null,
+      "different_requests": 0,
+      "replies": 1440,
+      "first_replies": null,
+      "different_replies": 0
+    },
+    "main/rapier_parry_4_1_7_1_v187_1": {
+      "pilot": false,
+      "cell": "rapier_parry_4_1_7_1_v187_1",
+      "requests": 1441,
+      "first_requests": null,
+      "different_requests": 0,
+      "replies": 1440,
+      "first_replies": null,
+      "different_replies": 0
+    }
+  },
+  "measured_sha256": "ced13332faadf754d840e31b0b6cfbe2750d2a3206c896c98b269d66d18fb3f3",
+  "independent_sha256": "ced13332faadf754d840e31b0b6cfbe2750d2a3206c896c98b269d66d18fb3f3",
+  "independent_agreement": true,
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "trace": {
+    "path": "pairs.jsonl",
+    "sha256": "61b1ed29d032b15c01ed97e8516ba4d314017061001c703f12e5df6884f83bbe",
+    "byte_length": 20344458
+  },
+  "independent_result": {
+    "files": 222800,
+    "equality_flags": 111400
+  },
+  "model_trained": false,
+  "physical_acceptance_authority": false,
+  "automatic_adoption": false,
+  "training_data_authority": false,
+  "qualification_authority": false,
+  "release_authority": false,
+  "challenge_execution_authority": false,
+  "equivalence_authority": false
+}

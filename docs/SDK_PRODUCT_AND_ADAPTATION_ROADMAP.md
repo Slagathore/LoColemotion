@@ -15,39 +15,42 @@ earlier decisions stay in the [dated history](SDK_PRODUCT_AND_ADAPTATION_ROADMAP
 <a id="current-execution-order---2026-12-20"></a>
 <a id="current-execution-order---2026-12-19"></a>
 
-**Resume from [comparison 48](../sdk/discovery/creature_comparison_component_v48.json).**
+**Resume from [comparison 49](../sdk/discovery/creature_comparison_component_v49.json).**
 [Verify source, ownership, identities and receipts](#resume-and-close-a-decision).
-The [first cycle pilot](../sdk/discovery/creature_cycle_watch_interruption_result_v1.json)
-recorded one complete opening and stopped before grading it.
-The completed walk check refused the existing reach packet
-with the first observer plan. Keep that pilot invalid.
-All seven remaining pilot walks and all 32 scored walks stayed
-closed. The [successor](../sdk/discovery/creature_cycle_watch_design_v2.json)
-reproduced the refusal and separately matched every grade and
-warning journal on the earlier eight and 32 recorded walks.
+The [Rapier speed warning](../sdk/discovery/creature_cycle_watch_result_v2.json)
+gave 49 to 55 commands of notice before rear left contact on
+all eight unchanged strides. All eight opening controls stayed
+silent. The [recorded requests and replies](../sdk/discovery/creature_passive_comparison_result_v2.json)
+matched the earlier walks after checking both identity chains.
+Keep the [first file count](../sdk/discovery/creature_passive_comparison_result_v1.json)
+invalid. It counted a read retry as an extra request.
+All 24 starts on stride 187, immediate return and short reach
+still tilted. Four later knee violations kept the combined
+warning rule false. Keep the [first pilot](../sdk/discovery/creature_cycle_watch_interruption_result_v1.json)
+invalid. Neither pilot contributes to the motion grade.
 
-1. **Run the new pilot.** Use the [same four motor programs](../sdk/discovery/creature_reach_return_result_v1.json)
-   and the [second observer plan](../sdk/discovery/creature_cycle_watch_v2.json).
-   Require all eight fresh starts, independent serial and
-   partitioned agreement, and the full coverage check before
-   any of the 32 scored walks. Keep the publication fixed
-   through the last [review](../sdk/discovery/check_creature_cycle_watch.py).
-2. **Measure the time left.** Check the warning on every
-   unchanged stride, silence on opening 7 and all earlier
-   delivery and motion rules. Compare recorded native requests
-   and replies with the earlier walks. Locate any change.
-   Measure rear left presence, slowing and reversal at the alert
-   before choosing a distinct stance and swing response.
-   Keep the [Warp duration gains](../sdk/discovery/creature_stride_duration_result_v2.json)
+1. **Measure the duration of the rise.** Extend the
+   [prepared pitch comparison](../sdk/discovery/creature_end_pitch_result_v1.json)
+   on fresh starts. The [steep active drops](../sdk/discovery/creature_pitch_turn_result_v1.json)
+   were still gaining alignment at the earlier endpoint.
+   Preserve both pitches, all three programs and the brake.
+   Keep the [original window](../sdk/discovery/creature_pitch_crossing_result_v1.json)
+   separate from further improvement. Locate any reversal,
+   support change and joint violation. Entry from a push remains open.
+2. **Test arresting the reversal.** The [speed records](../sdk/discovery/creature_warning_window_result_v1.json)
+   show backward movement at every warning. The [contact geometry](../sdk/discovery/creature_cue_footprint_result_v1.json)
+   gave no twelve-command interval with both mass projections
+   inside at that time. The [earlier return](../sdk/discovery/creature_timed_return_result_v1.json)
+   at command 1080 fell sooner. Keep the warning fixed. Test
+   a brief pause in the stance and swing references and a gradual
+   return to the original wave. Verify the motor response on
+   the saved inputs first. Then require new signed starts,
+   an unchanged stride, both opening copies and every veto.
+   The [historical transfer check](../sdk/discovery/creature_cycle_transfer_result_v1.json)
+   warned on four eligible CPU continuations and all ten
+   eligible instrumented Jolt walks. Keep the active test on Rapier.
+   Keep the [Warp gains](../sdk/discovery/creature_stride_duration_result_v2.json)
    separate from Rapier, CPU MuJoCo and both Jolt builds.
-3. **Follow the pitch gain.** The [steeper drops](../sdk/discovery/creature_end_pitch_result_v1.json)
-   rose mainly through [pitch](../sdk/discovery/creature_pitch_turn_result_v1.json).
-   All 48 steep active starts [cleared the initial reference](../sdk/discovery/creature_pitch_crossing_result_v1.json)
-   by solve 168. Only 24 cleared it over the full window.
-   Keep that grade. Measure peak, loss, support, joint limits
-   and remaining distance to vertical on longer fresh records.
-   Keep [entry from a push](../sdk/discovery/creature_rocking_hinges_result_v1.json)
-   separate from a prepared start.
 
 Use one native child at a time. Four contained offline readers can
 reconstruct a complete panel only after native work exits. Keep the

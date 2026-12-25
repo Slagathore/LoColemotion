@@ -1,0 +1,4686 @@
+{
+  "schema_version": "locolemotion_creature_warning_window_result_v1",
+  "date": "2026-12-25",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "rapier",
+    "authority_mode": "archive_only",
+    "question_class": "finite decision"
+  },
+  "source_commit": "b7411b35b1ca6face19ceca3022092442aba25ee",
+  "step": "refine",
+  "retained_in": "SporeSpore_Evidence",
+  "component": {
+    "path": "sdk/discovery/creature_comparison_component_v48.json",
+    "sha256": "d56b165043d10e0caed49eb5bc6fc49627855dd9bc22e42cdea8762afcee9f83",
+    "byte_length": 582780
+  },
+  "status": "already_reversing_in_both_projections",
+  "source_result": {
+    "path": "sdk/discovery/creature_cycle_watch_result_v2.json",
+    "sha256": "0e82e89e963a3bbaff1976ddbe730f20cb526b9aec582518f4b90e39b90648dd",
+    "byte_length": 326351
+  },
+  "paired_result": {
+    "path": "sdk/discovery/creature_passive_comparison_result_v2.json",
+    "sha256": "125990a0556feaa6006d24c22d1e49e074f416f8dc0b9e5591fc100510766eaf",
+    "byte_length": 27879
+  },
+  "finding": "The rear left foot stayed present for 36 or 37 commands from the alarm. Every unchanged stride was already moving backward in both projections. None had twelve uninterrupted forward commands at that point.",
+  "description": "On both repetitions the longest preceding interval of rear left presence and positive mass velocity in both projections lasted 19 commands on body 2 and 22 or 23 on body 4. It ended four or five commands before the alert. At the alert heading speed was between -0.0816 and -0.0616 m/s. World X speed was between -0.0623 and -0.0324 m/s. The eight matched openings were moving forward on both axes at that clock and kept the rear left foot for only seven or eight commands. Over the preceding 24 commands, current slowing contributed 0.0604 to 0.0936 m/s to the change in speed loss. Acceleration at the matched phase one period earlier contributed 0.1580 to 0.1724 m/s. Current slowing dominated only over the final twelve commands. These are measured differences, without a force attribution.",
+  "next_action": "Keep the speed alarm unchanged. Test whether a brief interruption of the stance and swing references followed by a gradual restart can reverse the loss. Compare against uninterrupted stride 187 and opening 7. Check actual motor targets on the recorded states before new motion. Require every original motion and delivery veto. Keep this separate from preventing the earlier reversal.",
+  "protocol": {
+    "label": "sdk2-creature-warning-window-v1",
+    "ledger_scope": {
+      "subsystem": "discovery",
+      "engine_scope": "rapier",
+      "authority_mode": "archive_only",
+      "question_class": "finite decision"
+    },
+    "step": "refine",
+    "question": "When the speed alarm sounds on the unchanged stride, are there still twelve forward commands with rear left contact before the leg leaves or the mass center reverses? Which part of the speed loss comes from the current cycle?",
+    "basis": "The earlier reach changed the rear foot reference for twelve commands. Its long reported contact did not avert tilt. A warning before the next landing might still arrive after the useful opportunity to act in the preceding stance. Measure this timing before choosing a different response. This mechanical question remains separate from the prospective delivery and motion scores.",
+    "population": "Only the complete, independently reviewed cycle watch panel on the four exposed body and sign pairs. Use both repetitions of stride 187 and the matched opening 7. Use the measured rear left acquisition on the two old responses only as a retrospective deadline. They are copies of the same prefix and do not provide new trials. Keep all vetoes, including those after the alert.",
+    "clock": "Require all eight identified uninterrupted prefixes, eight usable speed clocks on the unchanged stride and silence on all eight opening controls. Reopen all 1441 measurements for those sixteen walks, including the final boundary. Use 260 commands for the moving stride and 360 for the opening. Reconstruct the speed rule from command 520 through its original window. On each pair anchor both arms on the stride alert. Inspect the quarter stride before it, 65 commands, through the measured deadline inclusive. Keep the full 260 commands before the deadline for reversal history. Both are retrospective views. Never supply an acquisition or an alert from another arm to a controller.",
+    "quantities": "Using the nominal body masses and all nine reported velocities, evaluate horizontal speed projected on the normalized torso heading used by the alarm, and separately on world X. Positive speed is strictly forward. Record individual and uninterrupted runs below zero over the last 260 commands before the deadline, contact changes, rear left loss and return, the diagonal, and longitudinal reversal between the quarter stride start and deadline. Compare simultaneous body velocity and rear left presence in the twelve consecutive commands starting at the alert. Zero is not forward. For each axis record first nonpositive speed from the alert and the number of uninterrupted positive commands before the deadline. Record rear left hip and knee positions and rates at the same clocks. A presence bit never denotes measured force.",
+    "contrast": "For 12, 24 and 48 commands ending at the alert, split the change in observed heading speed loss into current slowing and earlier cycle acceleration. The former equals speed at the start less speed at the alert. The latter equals earlier speed at the matched alert phase less earlier speed at the matched start. Their sum is the change in loss. The primary split uses 24. Count a slowing majority only on increased loss when the current term strictly exceeds the earlier term. Show the two other clocks separately. No attribution to forces or to a causal intervention.",
+    "decision": "A full stance interval requires uninterrupted rear left presence and strictly positive forward speed in both projections for all twelve commands starting with the alert and ending before reacquisition. Require this on all eight unchanged strides. Also measure the longest joint contact and forward interval in the quarter stride up to and including the alert, breaking ties at the earliest start, the first sign reversal, the first loss of rear left contact and the available duration on every case. Compare the matched opening at the same times without requiring its contacts to be in the same phase. Report counts on both arms. The twelve commands reflect the duration of the earlier reach only. A missed interval cannot rule out faster control.",
+    "verification": "One implementation uses the stability body fields and a normalized quaternion. The other uses the native body snapshot and a separate rotation calculation. Both verify the same immutable journal and archived frames and independently derive the event clocks, split and intervals. Require matching signs, labels, discrete measurements and row counts, and agreement within 1e-7 on continuous values. Stop on a missing, nonfinite, out of order, changed or ambiguous entry. Retain controls, primary trace and second result.",
+    "budget": "No new worlds. One contained process at a time, 1800 seconds per stage, 23056 frames and 16 complete journals in each of the two readings. No replacement. Preserve the source, reviewed owner receipts and both initial decisions.",
+    "next": "If a full interval is present, separate the earlier stance and next swing from the late arrival. Otherwise identify the preceding event and measure available alternatives before testing a different mechanism. Never promote timing to safety, learning, adaptation, engine equivalence or release.",
+    "source_commit": "b7411b35b1ca6face19ceca3022092442aba25ee"
+  },
+  "source_files": [
+    {
+      "path": "sdk/discovery/creature_comparison_component_v48.json",
+      "sha256": "d56b165043d10e0caed49eb5bc6fc49627855dd9bc22e42cdea8762afcee9f83",
+      "byte_length": 582780
+    },
+    {
+      "path": "sdk/discovery/creature_cycle_watch_v2.json",
+      "sha256": "97c9564abeffb31cbd038fd57e8310d43c5d4eab4eedcbb849858890aa155588",
+      "byte_length": 555834
+    },
+    {
+      "path": "sdk/discovery/creature_cycle_watch_design_v2.json",
+      "sha256": "95ea8615b3d3f0713ba978a762962a5bf7c96fd2232c2a7bc31c1e3035c56eef",
+      "byte_length": 9705
+    },
+    {
+      "path": "sdk/discovery/creature_reach_return_result_v1.json",
+      "sha256": "4dd3f138de2de2f7d456cf25f4a6cc89e84717b2609fc761e31487f198ef8767",
+      "byte_length": 299918
+    },
+    {
+      "path": "sdk/discovery/creature_own_period_result_v1.json",
+      "sha256": "54745f3657148649dd2df0b0d338bde520778fdbd810f8b93e8ee4845c6b255f",
+      "byte_length": 53749
+    }
+  ],
+  "programs": {
+    "controls": "c1c80d6a4a1b4cf408cd41e371b413b4a8322cac99b2bc3a05b6f0cc69f60cdf",
+    "read": "b053ed2eca24564617b196880720ce5a2e87676e886f2ce206393c3b0ac2b9f2",
+    "verify": "2695484de3eb8a3ac5cee26230bf52c21d3510a67886a2f0c989597bb69ea5cb"
+  },
+  "input_receipts": {
+    "sdk2-cycle-watch-route-v2": "1f93439fca1a54a5c786c267c62c77908afe12383a89ee30fd4d7aa787e928a9",
+    "sdk2-cycle-watch-route-v2-verification-7cf447a69093404f8f82481bfdd620dc": "72ef0d6a5e0d8a9f98ba3b4611de233885682ae9253f89efaefeb762a30623a7",
+    "sdk2-cycle-watch-v2": "fb0b4ee6c33df3b76d693e83c50a268aeeacf5e41412b8d96b98e965e75d11bd",
+    "sdk2-cycle-watch-v2-verification-bcb7975453cb477298057f5e50ba0d6c": "975178baabb4613b39ceb2c8000fb6af8bd1f83523b3667375f99f0b449d578b"
+  },
+  "attempts": {
+    "controls": {
+      "archive_relative_path": "sdk2-creature-warning-window-v1-controls-verification-42501d4abf084668ab8b552bd670940d",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "ed8be2359671ad53b3cf2b9638de972218d42daa53b96d0bf68b92a71c45f3d2",
+        "byte_length": 1950
+      },
+      "wall_s": 4.375,
+      "invocation": {
+        "path": "invocation.json",
+        "sha256": "b50c1efd1cee9d970b23f698275e49d1a57fba0e68ac32c06bacbab77d33ed50",
+        "byte_length": 23913
+      },
+      "stdout": {
+        "path": "replay/stdout.log",
+        "sha256": "11f889b882139e2b530b7e640d90e2ab4c4dc5b31ec6d1216b0bc399d8a2a748",
+        "byte_length": 626
+      },
+      "stderr": {
+        "path": "replay/stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "byte_length": 0
+      },
+      "leaf": {
+        "path": "replay/leaf.json",
+        "sha256": "8a43df3000f4a7ed98047a2a096fc582bcbe97c519aa39006e729c1b74cd91e7",
+        "byte_length": 16826
+      },
+      "cleanup": {
+        "path": "replay/cleanup.json",
+        "sha256": "8a10905db0aee1360a4c7b80c65f60cd3c0af6b8d03c1515892aee948d5970c4",
+        "byte_length": 506
+      }
+    },
+    "read": {
+      "archive_relative_path": "sdk2-creature-warning-window-v1-read-verification-4c5e755dd2074de1a096c2cb14dbb996",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "9aa155e33b427a2e8b7755e69aeb2e2dde3ca1a1db3d9c4d689358e314bc61a6",
+        "byte_length": 2126
+      },
+      "wall_s": 16.06199999997625,
+      "invocation": {
+        "path": "invocation.json",
+        "sha256": "3181fc08168093f82821cf5b92c4ad13ce466d7630e5c7fa3fe0f6de6b66be12",
+        "byte_length": 23105
+      },
+      "stdout": {
+        "path": "replay/stdout.log",
+        "sha256": "3cc86c774f2b3a703b5f0eb94bb808ba642c2762f16c0ff6aad7ab069568e618",
+        "byte_length": 35259
+      },
+      "stderr": {
+        "path": "replay/stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "byte_length": 0
+      },
+      "leaf": {
+        "path": "replay/leaf.json",
+        "sha256": "d49a322fb76cac6295f53540e5ecbb59557a63623cfb47dbf730d62e1bca684b",
+        "byte_length": 15714
+      },
+      "cleanup": {
+        "path": "replay/cleanup.json",
+        "sha256": "8a10905db0aee1360a4c7b80c65f60cd3c0af6b8d03c1515892aee948d5970c4",
+        "byte_length": 506
+      }
+    },
+    "verify": {
+      "archive_relative_path": "sdk2-creature-warning-window-v1-verify-verification-9f06b59f5ef84ea58b8500f58ac5847f",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "0907bbca1b621296119aef8d4483fad26a75bcf707ff5976222e94466f0ad7d7",
+        "byte_length": 2285
+      },
+      "wall_s": 15.422000000020489,
+      "invocation": {
+        "path": "invocation.json",
+        "sha256": "c223835ac0a4f3246edf684b1df0cd6fa06b517aa318e201c90b9c52614348e0",
+        "byte_length": 24027
+      },
+      "stdout": {
+        "path": "replay/stdout.log",
+        "sha256": "7e2a8bfdf2723d54454a2fc689e138f1de106849751b7f112e5498187e68e6ab",
+        "byte_length": 35441
+      },
+      "stderr": {
+        "path": "replay/stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "byte_length": 0
+      },
+      "leaf": {
+        "path": "replay/leaf.json",
+        "sha256": "0c7a989e1130de9e84031ea9b05f31def9d640dc811695da6703df42685c667f",
+        "byte_length": 16354
+      },
+      "cleanup": {
+        "path": "replay/cleanup.json",
+        "sha256": "80d6d0a9927bce3a48f20d5a8c6927336e85e103658d79ef31a0ce7683707011",
+        "byte_length": 701
+      }
+    }
+  },
+  "controls": 65,
+  "control_counts": {
+    "duration": 24,
+    "sign": 2,
+    "contact": 2,
+    "split": 2,
+    "clock": 8,
+    "missing": 2,
+    "latch": 8,
+    "heading": 8,
+    "finite": 4,
+    "comparison": 5
+  },
+  "decision": {
+    "starts": 16,
+    "frames": 23056,
+    "clocks": 8,
+    "arms": {
+      "r7": {
+        "full": 0,
+        "contact": 0,
+        "forward": 8,
+        "world": 8,
+        "left_present": 8,
+        "backward": 0,
+        "slowing": [
+          0,
+          0,
+          0
+        ]
+      },
+      "v187": {
+        "full": 0,
+        "contact": 8,
+        "forward": 0,
+        "world": 0,
+        "left_present": 8,
+        "backward": 8,
+        "slowing": [
+          8,
+          0,
+          0
+        ]
+      }
+    },
+    "joint_window": false
+  },
+  "observations": {
+    "rapier_parry_2_1_7_0_v187_0": {
+      "arm": "v187",
+      "period": 260,
+      "alert": 1098,
+      "deadline": 1147,
+      "at_alert": [
+        -0.06520888580039502,
+        -0.0324761484662797,
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          -0.23892302811145782,
+          -0.0017070230096578598,
+          -0.006880147848278284,
+          0.1583372801542282
+        ]
+      ],
+      "contact": 36,
+      "forward": 0,
+      "world": 0,
+      "available": 0,
+      "full": false,
+      "longest": [
+        1075,
+        1093
+      ],
+      "negative": [
+        [
+          [
+            933,
+            944
+          ],
+          [
+            1043,
+            1074
+          ],
+          [
+            1094,
+            1146
+          ]
+        ],
+        [
+          [
+            932,
+            944
+          ],
+          [
+            1043,
+            1074
+          ],
+          [
+            1095,
+            1146
+          ]
+        ]
+      ],
+      "reversal": [
+        1043,
+        1043
+      ],
+      "left_loss": 1043,
+      "left_return": 1057,
+      "changes": [
+        [
+          1033,
+          [
+            0,
+            1,
+            2
+          ]
+        ],
+        [
+          1038,
+          [
+            0,
+            1,
+            2,
+            3
+          ]
+        ],
+        [
+          1043,
+          [
+            0,
+            1,
+            3
+          ]
+        ],
+        [
+          1057,
+          [
+            0,
+            1,
+            2,
+            3
+          ]
+        ],
+        [
+          1097,
+          [
+            1,
+            2,
+            3
+          ]
+        ],
+        [
+          1103,
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          1104,
+          [
+            0,
+            1,
+            2
+          ]
+        ],
+        [
+          1120,
+          [
+            0,
+            1,
+            2,
+            3
+          ]
+        ],
+        [
+          1125,
+          [
+            0,
+            2,
+            3
+          ]
+        ],
+        [
+          1134,
+          [
+            0,
+            3
+          ]
+        ]
+      ],
+      "parts": [
+        [
+          12,
+          0.10614331969879465,
+          0.055088396590768515,
+          0.16123171628956318,
+          true
+        ],
+        [
+          24,
+          0.06042001226206762,
+          0.17238132790020436,
+          0.23280134016227197,
+          false
+        ],
+        [
+          48,
+          -0.026995302453270836,
+          0.24718111912465018,
+          0.22018581667137935,
+          false
+        ]
+      ],
+      "samples": [
+        [
+          1033,
+          0.17526288844930554,
+          0.1680353597122229,
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            -0.09175213426351547,
+            -0.36889904737472534,
+            -0.019160384312272072,
+            0.08049803227186203
+          ],
+          0.1662784123815178
+        ],
+        [
+          1043,
+          -0.001917378109483148,
+          -0.004273433219029774,
+          [
+            0,
+            1,
+            3
+          ],
+          [
+            -0.12011855095624924,
+            -0.325461208820343,
+            -0.014615368098020554,
+            0.07242493331432343
+          ],
+          0.004175147645868274
+        ],
+        [
+          1050,
+          -0.09220418825366586,
+          -0.09287267179717705,
+          [
+            0,
+            1,
+            3
+          ],
+          [
+            -0.14006704092025757,
+            -0.36993974447250366,
+            -0.011082259006798267,
+            0.054792650043964386
+          ],
+          -0.07645864369158067
+        ],
+        [
+          1057,
+          -0.1628809445609643,
+          -0.15823203786513057,
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            -0.16129116714000702,
+            -0.38348811864852905,
+            -0.008432085625827312,
+            0.04179776832461357
+          ],
+          -0.15015576767650143
+        ],
+        [
+          1074,
+          -0.004788873538327402,
+          -0.00668686685330921,
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            -0.19289559125900269,
+            -0.24123848974704742,
+            -0.011775144375860691,
+            0.14361022412776947
+          ],
+          -0.0016588524671348485
+        ],
+        [
+          1086,
+          0.040934433898399625,
+          0.04661431559657489,
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            -0.21625211834907532,
+            -0.2592754662036896,
+            -0.010186298750340939,
+            0.07579416781663895
+          ],
+          0.115634078842301
+        ],
+        [
+          1098,
+          -0.06520888580039502,
+          -0.0324761484662797,
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            -0.23892302811145782,
+            -0.0017070230096578598,
+            -0.006880147848278284,
+            0.1583372801542282
+          ],
+          0.1707224754330695
+        ],
+        [
+          1110,
+          -0.26950194656969073,
+          -0.2265234441760833,
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            -0.2674015462398529,
+            -0.10499539226293564,
+            0.23786388337612152,
+            2.7211813926696777
+          ],
+          0.2545135151882462
+        ],
+        [
+          1147,
+          -0.1969284508155937,
+          -0.04941986290169722,
+          [
+            0,
+            3
+          ],
+          [
+            0.012638354673981667,
+            1.680586814880371,
+            0.8908597826957703,
+            -0.7637885212898254
+          ],
+          0.27248719726972637
+        ]
+      ]
+    },
+    "rapier_parry_2_1_7_0_r7_0": {
+      "arm": "r7",
+      "period": 360,
+      "alert": 1098,
+      "deadline": 1147,
+      "at_alert": [
+        0.20514462039387868,
+        0.207790500976903,
+        [
+          0,
+          2,
+          3
+        ],
+        [
+          -0.26961180567741394,
+          0.44727692008018494,
+          0.3777518570423126,
+          2.8787906169891357
+        ]
+      ],
+      "contact": 7,
+      "forward": 49,
+      "world": 49,
+      "available": 7,
+      "full": false,
+      "longest": [
+        1033,
+        1098
+      ],
+      "negative": [
+        [
+          [
+            1002,
+            1009
+          ]
+        ],
+        [
+          [
+            1002,
+            1009
+          ]
+        ]
+      ],
+      "reversal": [
+        null,
+        null
+      ],
+      "left_loss": 1105,
+      "left_return": null,
+      "changes": [
+        [
+          1033,
+          [
+            0,
+            2,
+            3
+          ]
+        ],
+        [
+          1105,
+          [
+            0,
+            3
+          ]
+        ]
+      ],
+      "parts": [
+        [
+          12,
+          -0.07790526971158107,
+          0.08410334550217465,
+          0.006198075790593574,
+          false
+        ],
+        [
+          24,
+          -0.10523790208939782,
+          0.11002636513656547,
+          0.0047884630471676515,
+          false
+        ],
+        [
+          48,
+          -0.09121943615611727,
+          0.0923551690746314,
+          0.0011357329185141263,
+          false
+        ]
+      ],
+      "samples": [
+        [
+          1033,
+          0.11143773085532305,
+          0.11327624610483142,
+          [
+            0,
+            2,
+            3
+          ],
+          [
+            -0.1590215414762497,
+            -0.29261907935142517,
+            -0.0008386671543121338,
+            0.020442452281713486
+          ],
+          0.11802901723080352
+        ],
+        [
+          1050,
+          0.1139251842377614,
+          0.11694212349415838,
+          [
+            0,
+            2,
+            3
+          ],
+          [
+            -0.20254091918468475,
+            -0.31090831756591797,
+            -0.0044761039316654205,
+            -0.03228907287120819
+          ],
+          0.11403108281760033
+        ],
+        [
+          1074,
+          0.09990671830448086,
+          0.10275033301342343,
+          [
+            0,
+            2,
+            3
+          ],
+          [
+            -0.25631043314933777,
+            -0.22507703304290771,
+            -0.012876510620117188,
+            -0.04499370604753494
+          ],
+          0.09635988675566626
+        ],
+        [
+          1086,
+          0.1272393506822976,
+          0.12581052951735713,
+          [
+            0,
+            2,
+            3
+          ],
+          [
+            -0.29206669330596924,
+            -0.1697876900434494,
+            0.0988849624991417,
+            2.504678964614868
+          ],
+          0.12228290639005708
+        ],
+        [
+          1098,
+          0.20514462039387868,
+          0.207790500976903,
+          [
+            0,
+            2,
+            3
+          ],
+          [
+            -0.26961180567741394,
+            0.44727692008018494,
+            0.3777518570423126,
+            2.8787906169891357
+          ],
+          0.20638625189223173
+        ],
+        [
+          1105,
+          0.19138452194646274,
+          0.19496571623199319,
+          [
+            0,
+            3
+          ],
+          [
+            -0.23752707242965698,
+            0.6195698380470276,
+            0.544314980506897,
+            2.8755123615264893
+          ],
+          0.19433221214031732
+        ],
+        [
+          1110,
+          0.17844536591264187,
+          0.18217499096546388,
+          [
+            0,
+            3
+          ],
+          [
+            -0.20868325233459473,
+            0.7399009466171265,
+            0.6828997135162354,
+            3.3526625633239746
+          ],
+          0.18236059775362046
+        ],
+        [
+          1147,
+          0.15072378694512256,
+          0.15193211507304746,
+          [
+            0,
+            3
+          ],
+          [
+            0.09504817426204681,
+            0.9044501185417175,
+            0.8925965428352356,
+            -2.652761220932007
+          ],
+          0.16229578374136322
+        ]
+      ]
+    },
+    "rapier_parry_2_1_7_0_v187_1": {
+      "arm": "v187",
+      "period": 260,
+      "alert": 1098,
+      "deadline": 1147,
+      "at_alert": [
+        -0.06520888580039502,
+        -0.0324761484662797,
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          -0.23892302811145782,
+          -0.0017070230096578598,
+          -0.006880147848278284,
+          0.1583372801542282
+        ]
+      ],
+      "contact": 36,
+      "forward": 0,
+      "world": 0,
+      "available": 0,
+      "full": false,
+      "longest": [
+        1075,
+        1093
+      ],
+      "negative": [
+        [
+          [
+            933,
+            944
+          ],
+          [
+            1043,
+            1074
+          ],
+          [
+            1094,
+            1146
+          ]
+        ],
+        [
+          [
+            932,
+            944
+          ],
+          [
+            1043,
+            1074
+          ],
+          [
+            1095,
+            1146
+          ]
+        ]
+      ],
+      "reversal": [
+        1043,
+        1043
+      ],
+      "left_loss": 1043,
+      "left_return": 1057,
+      "changes": [
+        [
+          1033,
+          [
+            0,
+            1,
+            2
+          ]
+        ],
+        [
+          1038,
+          [
+            0,
+            1,
+            2,
+            3
+          ]
+        ],
+        [
+          1043,
+          [
+            0,
+            1,
+            3
+          ]
+        ],
+        [
+          1057,
+          [
+            0,
+            1,
+            2,
+            3
+          ]
+        ],
+        [
+          1097,
+          [
+            1,
+            2,
+            3
+          ]
+        ],
+        [
+          1103,
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          1104,
+          [
+            0,
+            1,
+            2
+          ]
+        ],
+        [
+          1120,
+          [
+            0,
+            1,
+            2,
+            3
+          ]
+        ],
+        [
+          1125,
+          [
+            0,
+            2,
+            3
+          ]
+        ],
+        [
+          1134,
+          [
+            0,
+            3
+          ]
+        ]
+      ],
+      "parts": [
+        [
+          12,
+          0.10614331969879465,
+          0.055088396590768515,
+          0.16123171628956318,
+          true
+        ],
+        [
+          24,
+          0.06042001226206762,
+          0.17238132790020436,
+          0.23280134016227197,
+          false
+        ],
+        [
+          48,
+          -0.026995302453270836,
+          0.24718111912465018,
+          0.22018581667137935,
+          false
+        ]
+      ],
+      "samples": [
+        [
+          1033,
+          0.17526288844930554,
+          0.1680353597122229,
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            -0.09175213426351547,
+            -0.36889904737472534,
+            -0.019160384312272072,
+            0.08049803227186203
+          ],
+          0.1662784123815178
+        ],
+        [
+          1043,
+          -0.001917378109483148,
+          -0.004273433219029774,
+          [
+            0,
+            1,
+            3
+          ],
+          [
+            -0.12011855095624924,
+            -0.325461208820343,
+            -0.014615368098020554,
+            0.07242493331432343
+          ],
+          0.004175147645868274
+        ],
+        [
+          1050,
+          -0.09220418825366586,
+          -0.09287267179717705,
+          [
+            0,
+            1,
+            3
+          ],
+          [
+            -0.14006704092025757,
+            -0.36993974447250366,
+            -0.011082259006798267,
+            0.054792650043964386
+          ],
+          -0.07645864369158067
+        ],
+        [
+          1057,
+          -0.1628809445609643,
+          -0.15823203786513057,
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            -0.16129116714000702,
+            -0.38348811864852905,
+            -0.008432085625827312,
+            0.04179776832461357
+          ],
+          -0.15015576767650143
+        ],
+        [
+          1074,
+          -0.004788873538327402,
+          -0.00668686685330921,
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            -0.19289559125900269,
+            -0.24123848974704742,
+            -0.011775144375860691,
+            0.14361022412776947
+          ],
+          -0.0016588524671348485
+        ],
+        [
+          1086,
+          0.040934433898399625,
+          0.04661431559657489,
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            -0.21625211834907532,
+            -0.2592754662036896,
+            -0.010186298750340939,
+            0.07579416781663895
+          ],
+          0.115634078842301
+        ],
+        [
+          1098,
+          -0.06520888580039502,
+          -0.0324761484662797,
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            -0.23892302811145782,
+            -0.0017070230096578598,
+            -0.006880147848278284,
+            0.1583372801542282
+          ],
+          0.1707224754330695
+        ],
+        [
+          1110,
+          -0.26950194656969073,
+          -0.2265234441760833,
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            -0.2674015462398529,
+            -0.10499539226293564,
+            0.23786388337612152,
+            2.7211813926696777
+          ],
+          0.2545135151882462
+        ],
+        [
+          1147,
+          -0.1969284508155937,
+          -0.04941986290169722,
+          [
+            0,
+            3
+          ],
+          [
+            0.012638354673981667,
+            1.680586814880371,
+            0.8908597826957703,
+            -0.7637885212898254
+          ],
+          0.27248719726972637
+        ]
+      ]
+    },
+    "rapier_parry_2_1_7_0_r7_1": {
+      "arm": "r7",
+      "period": 360,
+      "alert": 1098,
+      "deadline": 1147,
+      "at_alert": [
+        0.20514462039387868,
+        0.207790500976903,
+        [
+          0,
+          2,
+          3
+        ],
+        [
+          -0.26961180567741394,
+          0.44727692008018494,
+          0.3777518570423126,
+          2.8787906169891357
+        ]
+      ],
+      "contact": 7,
+      "forward": 49,
+      "world": 49,
+      "available": 7,
+      "full": false,
+      "longest": [
+        1033,
+        1098
+      ],
+      "negative": [
+        [
+          [
+            1002,
+            1009
+          ]
+        ],
+        [
+          [
+            1002,
+            1009
+          ]
+        ]
+      ],
+      "reversal": [
+        null,
+        null
+      ],
+      "left_loss": 1105,
+      "left_return": null,
+      "changes": [
+        [
+          1033,
+          [
+            0,
+            2,
+            3
+          ]
+        ],
+        [
+          1105,
+          [
+            0,
+            3
+          ]
+        ]
+      ],
+      "parts": [
+        [
+          12,
+          -0.07790526971158107,
+          0.08410334550217465,
+          0.006198075790593574,
+          false
+        ],
+        [
+          24,
+          -0.10523790208939782,
+          0.11002636513656547,
+          0.0047884630471676515,
+          false
+        ],
+        [
+          48,
+          -0.09121943615611727,
+          0.0923551690746314,
+          0.0011357329185141263,
+          false
+        ]
+      ],
+      "samples": [
+        [
+          1033,
+          0.11143773085532305,
+          0.11327624610483142,
+          [
+            0,
+            2,
+            3
+          ],
+          [
+            -0.1590215414762497,
+            -0.29261907935142517,
+            -0.0008386671543121338,
+            0.020442452281713486
+          ],
+          0.11802901723080352
+        ],
+        [
+          1050,
+          0.1139251842377614,
+          0.11694212349415838,
+          [
+            0,
+            2,
+            3
+          ],
+          [
+            -0.20254091918468475,
+            -0.31090831756591797,
+            -0.0044761039316654205,
+            -0.03228907287120819
+          ],
+          0.11403108281760033
+        ],
+        [
+          1074,
+          0.09990671830448086,
+          0.10275033301342343,
+          [
+            0,
+            2,
+            3
+          ],
+          [
+            -0.25631043314933777,
+            -0.22507703304290771,
+            -0.012876510620117188,
+            -0.04499370604753494
+          ],
+          0.09635988675566626
+        ],
+        [
+          1086,
+          0.1272393506822976,
+          0.12581052951735713,
+          [
+            0,
+            2,
+            3
+          ],
+          [
+            -0.29206669330596924,
+            -0.1697876900434494,
+            0.0988849624991417,
+            2.504678964614868
+          ],
+          0.12228290639005708
+        ],
+        [
+          1098,
+          0.20514462039387868,
+          0.207790500976903,
+          [
+            0,
+            2,
+            3
+          ],
+          [
+            -0.26961180567741394,
+            0.44727692008018494,
+            0.3777518570423126,
+            2.8787906169891357
+          ],
+          0.20638625189223173
+        ],
+        [
+          1105,
+          0.19138452194646274,
+          0.19496571623199319,
+          [
+            0,
+            3
+          ],
+          [
+            -0.23752707242965698,
+            0.6195698380470276,
+            0.544314980506897,
+            2.8755123615264893
+          ],
+          0.19433221214031732
+        ],
+        [
+          1110,
+          0.17844536591264187,
+          0.18217499096546388,
+          [
+            0,
+            3
+          ],
+          [
+            -0.20868325233459473,
+            0.7399009466171265,
+            0.6828997135162354,
+            3.3526625633239746
+          ],
+          0.18236059775362046
+        ],
+        [
+          1147,
+          0.15072378694512256,
+          0.15193211507304746,
+          [
+            0,
+            3
+          ],
+          [
+            0.09504817426204681,
+            0.9044501185417175,
+            0.8925965428352356,
+            -2.652761220932007
+          ],
+          0.16229578374136322
+        ]
+      ]
+    },
+    "rapier_parry_2_1_7_1_v187_0": {
+      "arm": "v187",
+      "period": 260,
+      "alert": 1098,
+      "deadline": 1149,
+      "at_alert": [
+        -0.06995394242132616,
+        -0.03897741910196462,
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          -0.24354705214500427,
+          0.0025744077283889055,
+          -0.0061666169203817844,
+          0.16368162631988525
+        ]
+      ],
+      "contact": 36,
+      "forward": 0,
+      "world": 0,
+      "available": 0,
+      "full": false,
+      "longest": [
+        1075,
+        1093
+      ],
+      "negative": [
+        [
+          [
+            933,
+            944
+          ],
+          [
+            1043,
+            1074
+          ],
+          [
+            1094,
+            1148
+          ]
+        ],
+        [
+          [
+            932,
+            945
+          ],
+          [
+            1043,
+            1074
+          ],
+          [
+            1095,
+            1148
+          ]
+        ]
+      ],
+      "reversal": [
+        1043,
+        1043
+      ],
+      "left_loss": 1043,
+      "left_return": 1056,
+      "changes": [
+        [
+          1033,
+          [
+            0,
+            1,
+            2
+          ]
+        ],
+        [
+          1038,
+          [
+            0,
+            1,
+            2,
+            3
+          ]
+        ],
+        [
+          1043,
+          [
+            0,
+            1,
+            3
+          ]
+        ],
+        [
+          1056,
+          [
+            0,
+            1,
+            2,
+            3
+          ]
+        ],
+        [
+          1097,
+          [
+            1,
+            2,
+            3
+          ]
+        ],
+        [
+          1103,
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          1104,
+          [
+            0,
+            1,
+            2
+          ]
+        ],
+        [
+          1119,
+          [
+            0,
+            1,
+            2,
+            3
+          ]
+        ],
+        [
+          1124,
+          [
+            0,
+            2,
+            3
+          ]
+        ],
+        [
+          1134,
+          [
+            0,
+            3
+          ]
+        ]
+      ],
+      "parts": [
+        [
+          12,
+          0.11011035075212558,
+          0.05127363236397543,
+          0.16138398311610103,
+          true
+        ],
+        [
+          24,
+          0.06563179170768037,
+          0.16385504455481742,
+          0.22948683626249777,
+          false
+        ],
+        [
+          48,
+          -0.02488659121204692,
+          0.24812857872733748,
+          0.22324198751529056,
+          false
+        ]
+      ],
+      "samples": [
+        [
+          1033,
+          0.1829217842898606,
+          0.17691474456371645,
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            -0.09367409348487854,
+            -0.48020148277282715,
+            -0.018571792170405388,
+            0.013233018107712269
+          ],
+          0.1709098574597921
+        ],
+        [
+          1043,
+          -0.00391240341203735,
+          -0.00595968295233048,
+          [
+            0,
+            1,
+            3
+          ],
+          [
+            -0.1225723996758461,
+            -0.3100247383117676,
+            -0.013822278007864952,
+            0.07202227413654327
+          ],
+          0.003221473344672723
+        ],
+        [
+          1050,
+          -0.09484053363337308,
+          -0.09522092802986756,
+          [
+            0,
+            1,
+            3
+          ],
+          [
+            -0.1431206613779068,
+            -0.38024649024009705,
+            -0.010484147816896439,
+            0.051985058933496475
+          ],
+          -0.07767909774324239
+        ],
+        [
+          1056,
+          -0.15609350562529023,
+          -0.15225140994130557,
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            -0.16172243654727936,
+            -0.3914836049079895,
+            -0.008297557011246681,
+            0.0412384569644928
+          ],
+          -0.14150695776098393
+        ],
+        [
+          1074,
+          -0.004322150713645789,
+          -0.006251142153780813,
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            -0.19783920049667358,
+            -0.22423778474330902,
+            -0.011076477356255054,
+            0.12334457039833069
+          ],
+          0.006594436429277676
+        ],
+        [
+          1086,
+          0.04015640833079942,
+          0.045487424125894904,
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            -0.22155693173408508,
+            -0.2596389353275299,
+            -0.009783605113625526,
+            0.07393769174814224
+          ],
+          0.11917584862011966
+        ],
+        [
+          1098,
+          -0.06995394242132616,
+          -0.03897741910196462,
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            -0.24354705214500427,
+            0.0025744077283889055,
+            -0.0061666169203817844,
+            0.16368162631988525
+          ],
+          0.1704494809840951
+        ],
+        [
+          1110,
+          -0.2577685400067837,
+          -0.22233373338072485,
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            -0.2745595872402191,
+            -0.16227395832538605,
+            0.23685483634471893,
+            2.6489176750183105
+          ],
+          0.25326023678201487
+        ],
+        [
+          1149,
+          -0.18677148462255205,
+          -0.06279196173536702,
+          [
+            0,
+            3
+          ],
+          [
+            0.04523943364620209,
+            1.7122595310211182,
+            0.8689882755279541,
+            -1.3239811658859253
+          ],
+          0.2765071310601066
+        ]
+      ]
+    },
+    "rapier_parry_2_1_7_1_r7_0": {
+      "arm": "r7",
+      "period": 360,
+      "alert": 1098,
+      "deadline": 1149,
+      "at_alert": [
+        0.20532699215277744,
+        0.20786437497048058,
+        [
+          0,
+          2,
+          3
+        ],
+        [
+          -0.27080783247947693,
+          0.44839274883270264,
+          0.37770384550094604,
+          2.878833532333374
+        ]
+      ],
+      "contact": 7,
+      "forward": 51,
+      "world": 51,
+      "available": 7,
+      "full": false,
+      "longest": [
+        1033,
+        1098
+      ],
+      "negative": [
+        [
+          [
+            1002,
+            1009
+          ]
+        ],
+        [
+          [
+            1002,
+            1009
+          ]
+        ]
+      ],
+      "reversal": [
+        null,
+        null
+      ],
+      "left_loss": 1105,
+      "left_return": null,
+      "changes": [
+        [
+          1033,
+          [
+            0,
+            2,
+            3
+          ]
+        ],
+        [
+          1105,
+          [
+            0,
+            3
+          ]
+        ]
+      ],
+      "parts": [
+        [
+          12,
+          -0.07862291283409614,
+          0.08445660017710027,
+          0.005833687343004129,
+          false
+        ],
+        [
+          24,
+          -0.10583575437650097,
+          0.11031994990423274,
+          0.004484195527731771,
+          false
+        ],
+        [
+          48,
+          -0.09149641816254973,
+          0.09254882038662764,
+          0.001052402224077903,
+          false
+        ]
+      ],
+      "samples": [
+        [
+          1033,
+          0.11282290627259077,
+          0.11469939176182627,
+          [
+            0,
+            2,
+            3
+          ],
+          [
+            -0.1594318151473999,
+            -0.29658815264701843,
+            -0.0009303689585067332,
+            0.0223008394241333
+          ],
+          0.11822190800919982
+        ],
+        [
+          1050,
+          0.11383057399022771,
+          0.11675941645783389,
+          [
+            0,
+            2,
+            3
+          ],
+          [
+            -0.20320044457912445,
+            -0.3121011257171631,
+            -0.0044601596891880035,
+            -0.0314781628549099
+          ],
+          0.11401640736949488
+        ],
+        [
+          1074,
+          0.09949123777627647,
+          0.10224540004727699,
+          [
+            0,
+            2,
+            3
+          ],
+          [
+            -0.25721070170402527,
+            -0.2268056571483612,
+            -0.012793628498911858,
+            -0.045288942754268646
+          ],
+          0.09624527785188977
+        ],
+        [
+          1086,
+          0.1267040793186813,
+          0.12532151981840953,
+          [
+            0,
+            2,
+            3
+          ],
+          [
+            -0.29318875074386597,
+            -0.17301465570926666,
+            0.09890160709619522,
+            2.502168655395508
+          ],
+          0.12210862757902224
+        ],
+        [
+          1098,
+          0.20532699215277744,
+          0.20786437497048058,
+          [
+            0,
+            2,
+            3
+          ],
+          [
+            -0.27080783247947693,
+            0.44839274883270264,
+            0.37770384550094604,
+            2.878833532333374
+          ],
+          0.20656522775612252
+        ],
+        [
+          1105,
+          0.19175984186351053,
+          0.1952057848700275,
+          [
+            0,
+            3
+          ],
+          [
+            -0.23859460651874542,
+            0.6220937967300415,
+            0.5442635416984558,
+            2.875560760498047
+          ],
+          0.19463349549624157
+        ],
+        [
+          1110,
+          0.17891592420716596,
+          0.1825047797744431,
+          [
+            0,
+            3
+          ],
+          [
+            -0.20962312817573547,
+            0.743256688117981,
+            0.6828452944755554,
+            3.352695941925049
+          ],
+          0.1826734183877219
+        ],
+        [
+          1149,
+          0.15379878155480242,
+          0.15454965742399634,
+          [
+            0,
+            3
+          ],
+          [
+            0.10999901592731476,
+            0.8546789288520813,
+            0.843749463558197,
+            -3.0103185176849365
+          ],
+          0.16572975800923745
+        ]
+      ]
+    },
+    "rapier_parry_2_1_7_1_v187_1": {
+      "arm": "v187",
+      "period": 260,
+      "alert": 1098,
+      "deadline": 1149,
+      "at_alert": [
+        -0.06995394242132616,
+        -0.03897741910196462,
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          -0.24354705214500427,
+          0.0025744077283889055,
+          -0.0061666169203817844,
+          0.16368162631988525
+        ]
+      ],
+      "contact": 36,
+      "forward": 0,
+      "world": 0,
+      "available": 0,
+      "full": false,
+      "longest": [
+        1075,
+        1093
+      ],
+      "negative": [
+        [
+          [
+            933,
+            944
+          ],
+          [
+            1043,
+            1074
+          ],
+          [
+            1094,
+            1148
+          ]
+        ],
+        [
+          [
+            932,
+            945
+          ],
+          [
+            1043,
+            1074
+          ],
+          [
+            1095,
+            1148
+          ]
+        ]
+      ],
+      "reversal": [
+        1043,
+        1043
+      ],
+      "left_loss": 1043,
+      "left_return": 1056,
+      "changes": [
+        [
+          1033,
+          [
+            0,
+            1,
+            2
+          ]
+        ],
+        [
+          1038,
+          [
+            0,
+            1,
+            2,
+            3
+          ]
+        ],
+        [
+          1043,
+          [
+            0,
+            1,
+            3
+          ]
+        ],
+        [
+          1056,
+          [
+            0,
+            1,
+            2,
+            3
+          ]
+        ],
+        [
+          1097,
+          [
+            1,
+            2,
+            3
+          ]
+        ],
+        [
+          1103,
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          1104,
+          [
+            0,
+            1,
+            2
+          ]
+        ],
+        [
+          1119,
+          [
+            0,
+            1,
+            2,
+            3
+          ]
+        ],
+        [
+          1124,
+          [
+            0,
+            2,
+            3
+          ]
+        ],
+        [
+          1134,
+          [
+            0,
+            3
+          ]
+        ]
+      ],
+      "parts": [
+        [
+          12,
+          0.11011035075212558,
+          0.05127363236397543,
+          0.16138398311610103,
+          true
+        ],
+        [
+          24,
+          0.06563179170768037,
+          0.16385504455481742,
+          0.22948683626249777,
+          false
+        ],
+        [
+          48,
+          -0.02488659121204692,
+          0.24812857872733748,
+          0.22324198751529056,
+          false
+        ]
+      ],
+      "samples": [
+        [
+          1033,
+          0.1829217842898606,
+          0.17691474456371645,
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            -0.09367409348487854,
+            -0.48020148277282715,
+            -0.018571792170405388,
+            0.013233018107712269
+          ],
+          0.1709098574597921
+        ],
+        [
+          1043,
+          -0.00391240341203735,
+          -0.00595968295233048,
+          [
+            0,
+            1,
+            3
+          ],
+          [
+            -0.1225723996758461,
+            -0.3100247383117676,
+            -0.013822278007864952,
+            0.07202227413654327
+          ],
+          0.003221473344672723
+        ],
+        [
+          1050,
+          -0.09484053363337308,
+          -0.09522092802986756,
+          [
+            0,
+            1,
+            3
+          ],
+          [
+            -0.1431206613779068,
+            -0.38024649024009705,
+            -0.010484147816896439,
+            0.051985058933496475
+          ],
+          -0.07767909774324239
+        ],
+        [
+          1056,
+          -0.15609350562529023,
+          -0.15225140994130557,
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            -0.16172243654727936,
+            -0.3914836049079895,
+            -0.008297557011246681,
+            0.0412384569644928
+          ],
+          -0.14150695776098393
+        ],
+        [
+          1074,
+          -0.004322150713645789,
+          -0.006251142153780813,
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            -0.19783920049667358,
+            -0.22423778474330902,
+            -0.011076477356255054,
+            0.12334457039833069
+          ],
+          0.006594436429277676
+        ],
+        [
+          1086,
+          0.04015640833079942,
+          0.045487424125894904,
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            -0.22155693173408508,
+            -0.2596389353275299,
+            -0.009783605113625526,
+            0.07393769174814224
+          ],
+          0.11917584862011966
+        ],
+        [
+          1098,
+          -0.06995394242132616,
+          -0.03897741910196462,
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            -0.24354705214500427,
+            0.0025744077283889055,
+            -0.0061666169203817844,
+            0.16368162631988525
+          ],
+          0.1704494809840951
+        ],
+        [
+          1110,
+          -0.2577685400067837,
+          -0.22233373338072485,
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            -0.2745595872402191,
+            -0.16227395832538605,
+            0.23685483634471893,
+            2.6489176750183105
+          ],
+          0.25326023678201487
+        ],
+        [
+          1149,
+          -0.18677148462255205,
+          -0.06279196173536702,
+          [
+            0,
+            3
+          ],
+          [
+            0.04523943364620209,
+            1.7122595310211182,
+            0.8689882755279541,
+            -1.3239811658859253
+          ],
+          0.2765071310601066
+        ]
+      ]
+    },
+    "rapier_parry_2_1_7_1_r7_1": {
+      "arm": "r7",
+      "period": 360,
+      "alert": 1098,
+      "deadline": 1149,
+      "at_alert": [
+        0.20532699215277744,
+        0.20786437497048058,
+        [
+          0,
+          2,
+          3
+        ],
+        [
+          -0.27080783247947693,
+          0.44839274883270264,
+          0.37770384550094604,
+          2.878833532333374
+        ]
+      ],
+      "contact": 7,
+      "forward": 51,
+      "world": 51,
+      "available": 7,
+      "full": false,
+      "longest": [
+        1033,
+        1098
+      ],
+      "negative": [
+        [
+          [
+            1002,
+            1009
+          ]
+        ],
+        [
+          [
+            1002,
+            1009
+          ]
+        ]
+      ],
+      "reversal": [
+        null,
+        null
+      ],
+      "left_loss": 1105,
+      "left_return": null,
+      "changes": [
+        [
+          1033,
+          [
+            0,
+            2,
+            3
+          ]
+        ],
+        [
+          1105,
+          [
+            0,
+            3
+          ]
+        ]
+      ],
+      "parts": [
+        [
+          12,
+          -0.07862291283409614,
+          0.08445660017710027,
+          0.005833687343004129,
+          false
+        ],
+        [
+          24,
+          -0.10583575437650097,
+          0.11031994990423274,
+          0.004484195527731771,
+          false
+        ],
+        [
+          48,
+          -0.09149641816254973,
+          0.09254882038662764,
+          0.001052402224077903,
+          false
+        ]
+      ],
+      "samples": [
+        [
+          1033,
+          0.11282290627259077,
+          0.11469939176182627,
+          [
+            0,
+            2,
+            3
+          ],
+          [
+            -0.1594318151473999,
+            -0.29658815264701843,
+            -0.0009303689585067332,
+            0.0223008394241333
+          ],
+          0.11822190800919982
+        ],
+        [
+          1050,
+          0.11383057399022771,
+          0.11675941645783389,
+          [
+            0,
+            2,
+            3
+          ],
+          [
+            -0.20320044457912445,
+            -0.3121011257171631,
+            -0.0044601596891880035,
+            -0.0314781628549099
+          ],
+          0.11401640736949488
+        ],
+        [
+          1074,
+          0.09949123777627647,
+          0.10224540004727699,
+          [
+            0,
+            2,
+            3
+          ],
+          [
+            -0.25721070170402527,
+            -0.2268056571483612,
+            -0.012793628498911858,
+            -0.045288942754268646
+          ],
+          0.09624527785188977
+        ],
+        [
+          1086,
+          0.1267040793186813,
+          0.12532151981840953,
+          [
+            0,
+            2,
+            3
+          ],
+          [
+            -0.29318875074386597,
+            -0.17301465570926666,
+            0.09890160709619522,
+            2.502168655395508
+          ],
+          0.12210862757902224
+        ],
+        [
+          1098,
+          0.20532699215277744,
+          0.20786437497048058,
+          [
+            0,
+            2,
+            3
+          ],
+          [
+            -0.27080783247947693,
+            0.44839274883270264,
+            0.37770384550094604,
+            2.878833532333374
+          ],
+          0.20656522775612252
+        ],
+        [
+          1105,
+          0.19175984186351053,
+          0.1952057848700275,
+          [
+            0,
+            3
+          ],
+          [
+            -0.23859460651874542,
+            0.6220937967300415,
+            0.5442635416984558,
+            2.875560760498047
+          ],
+          0.19463349549624157
+        ],
+        [
+          1110,
+          0.17891592420716596,
+          0.1825047797744431,
+          [
+            0,
+            3
+          ],
+          [
+            -0.20962312817573547,
+            0.743256688117981,
+            0.6828452944755554,
+            3.352695941925049
+          ],
+          0.1826734183877219
+        ],
+        [
+          1149,
+          0.15379878155480242,
+          0.15454965742399634,
+          [
+            0,
+            3
+          ],
+          [
+            0.10999901592731476,
+            0.8546789288520813,
+            0.843749463558197,
+            -3.0103185176849365
+          ],
+          0.16572975800923745
+        ]
+      ]
+    },
+    "rapier_parry_4_1_7_0_v187_0": {
+      "arm": "v187",
+      "period": 260,
+      "alert": 1096,
+      "deadline": 1149,
+      "at_alert": [
+        -0.061655773341638374,
+        -0.03987860137946768,
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          -0.2491253912448883,
+          -0.04172932356595993,
+          -0.005534894298762083,
+          0.14333002269268036
+        ]
+      ],
+      "contact": 37,
+      "forward": 0,
+      "world": 0,
+      "available": 0,
+      "full": false,
+      "longest": [
+        1070,
+        1092
+      ],
+      "negative": [
+        [
+          [
+            928,
+            937
+          ],
+          [
+            1045,
+            1069
+          ],
+          [
+            1093,
+            1148
+          ]
+        ],
+        [
+          [
+            927,
+            937
+          ],
+          [
+            1044,
+            1069
+          ],
+          [
+            1094,
+            1134
+          ],
+          [
+            1146,
+            1148
+          ]
+        ]
+      ],
+      "reversal": [
+        1045,
+        1044
+      ],
+      "left_loss": 1133,
+      "left_return": null,
+      "changes": [
+        [
+          1031,
+          [
+            0,
+            1,
+            2
+          ]
+        ],
+        [
+          1042,
+          [
+            0,
+            1,
+            2,
+            3
+          ]
+        ],
+        [
+          1098,
+          [
+            1,
+            2,
+            3
+          ]
+        ],
+        [
+          1102,
+          [
+            0,
+            1,
+            2
+          ]
+        ],
+        [
+          1116,
+          [
+            0,
+            1,
+            2,
+            3
+          ]
+        ],
+        [
+          1123,
+          [
+            0,
+            2,
+            3
+          ]
+        ],
+        [
+          1133,
+          [
+            0,
+            3
+          ]
+        ]
+      ],
+      "parts": [
+        [
+          12,
+          0.11715434133589564,
+          0.05109665616432196,
+          0.1682509975002176,
+          true
+        ],
+        [
+          24,
+          0.07311686714775292,
+          0.15908471641286842,
+          0.23220158356062134,
+          false
+        ],
+        [
+          48,
+          0.015376276379086277,
+          0.2065144406367843,
+          0.2218907170158706,
+          false
+        ]
+      ],
+      "samples": [
+        [
+          1031,
+          0.18677886622139125,
+          0.181619501749102,
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            -0.09595596790313721,
+            -0.48455044627189636,
+            -0.023850828409194946,
+            0.0049994210712611675
+          ],
+          0.17276191658925125
+        ],
+        [
+          1044,
+          0.0009937641030408845,
+          -0.0008574693247991807,
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            -0.1327856332063675,
+            -0.38066717982292175,
+            -0.017421673983335495,
+            0.08041942864656448
+          ],
+          0.013431910928437105
+        ],
+        [
+          1045,
+          -0.007271748915973797,
+          -0.008549013946376815,
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            -0.1353832334280014,
+            -0.3028390407562256,
+            -0.016785968095064163,
+            0.08142037689685822
+          ],
+          0.004616550748933481
+        ],
+        [
+          1048,
+          -0.0462794969625521,
+          -0.0465809878851936,
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            -0.14364755153656006,
+            -0.3563038408756256,
+            -0.014949996955692768,
+            0.07312268018722534
+          ],
+          -0.030067770214128906
+        ],
+        [
+          1072,
+          0.01146109380611455,
+          0.010603136963577231,
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            -0.19814357161521912,
+            -0.3052026033401489,
+            -0.01149502769112587,
+            0.13181939721107483
+          ],
+          0.017361954009787003
+        ],
+        [
+          1084,
+          0.05549856799425726,
+          0.05788190320087627,
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            -0.22636453807353973,
+            -0.29692187905311584,
+            -0.009823808446526527,
+            0.05888987332582474
+          ],
+          0.12535001425833345
+        ],
+        [
+          1096,
+          -0.061655773341638374,
+          -0.03987860137946768,
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            -0.2491253912448883,
+            -0.04172932356595993,
+            -0.005534894298762083,
+            0.14333002269268036
+          ],
+          0.1764466704226554
+        ],
+        [
+          1108,
+          -0.22714118921181506,
+          -0.2088262834045929,
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            -0.2865070402622223,
+            -0.5219835042953491,
+            0.18825209140777588,
+            2.603673219680786
+          ],
+          0.2505037295336319
+        ],
+        [
+          1133,
+          -0.05710922539931891,
+          -0.02108462260195548,
+          [
+            0,
+            3
+          ],
+          [
+            -0.17279890179634094,
+            1.4519299268722534,
+            0.7558247447013855,
+            2.8646674156188965
+          ],
+          0.3070592623492568
+        ],
+        [
+          1149,
+          -0.11216118949964156,
+          -0.0431607545727902,
+          [
+            0,
+            3
+          ],
+          [
+            0.05159330368041992,
+            1.7667944431304932,
+            0.8630897402763367,
+            -1.2957758903503418
+          ],
+          0.2805557686027145
+        ]
+      ]
+    },
+    "rapier_parry_4_1_7_0_r7_0": {
+      "arm": "r7",
+      "period": 360,
+      "alert": 1096,
+      "deadline": 1149,
+      "at_alert": [
+        0.20452578927136914,
+        0.20589073165318061,
+        [
+          0,
+          2,
+          3
+        ],
+        [
+          -0.2793057858943939,
+          0.397451251745224,
+          0.3360975980758667,
+          2.879263162612915
+        ]
+      ],
+      "contact": 8,
+      "forward": 53,
+      "world": 53,
+      "available": 8,
+      "full": false,
+      "longest": [
+        1031,
+        1096
+      ],
+      "negative": [
+        [
+          [
+            1004,
+            1006
+          ]
+        ],
+        [
+          [
+            1003,
+            1006
+          ]
+        ]
+      ],
+      "reversal": [
+        null,
+        null
+      ],
+      "left_loss": 1104,
+      "left_return": null,
+      "changes": [
+        [
+          1031,
+          [
+            0,
+            2,
+            3
+          ]
+        ],
+        [
+          1104,
+          [
+            0,
+            3
+          ]
+        ]
+      ],
+      "parts": [
+        [
+          12,
+          -0.09278279620350918,
+          0.09716343451839936,
+          0.004380638314890176,
+          false
+        ],
+        [
+          24,
+          -0.10626507620197756,
+          0.10946368793566191,
+          0.0031986117336843534,
+          false
+        ],
+        [
+          48,
+          -0.0857959033051579,
+          0.08692174327245007,
+          0.0011258399672921665,
+          false
+        ]
+      ],
+      "samples": [
+        [
+          1031,
+          0.10925733966916762,
+          0.11040801792409094,
+          [
+            0,
+            2,
+            3
+          ],
+          [
+            -0.15545612573623657,
+            -0.271640419960022,
+            0.001448094961233437,
+            0.04027266427874565
+          ],
+          0.11528933278867452
+        ],
+        [
+          1048,
+          0.11872988596621123,
+          0.12093136087643659,
+          [
+            0,
+            2,
+            3
+          ],
+          [
+            -0.20004881918430328,
+            -0.32317087054252625,
+            -0.0021449332125484943,
+            -0.03050456941127777
+          ],
+          0.11860661492519302
+        ],
+        [
+          1072,
+          0.09826071306939158,
+          0.10030480589737524,
+          [
+            0,
+            2,
+            3
+          ],
+          [
+            -0.25656601786613464,
+            -0.24134914577007294,
+            -0.010158821009099483,
+            -0.04856369271874428
+          ],
+          0.09606467026198118
+        ],
+        [
+          1084,
+          0.11174299306785995,
+          0.11085507739455222,
+          [
+            0,
+            2,
+            3
+          ],
+          [
+            -0.2910635769367218,
+            -0.33772289752960205,
+            0.059797253459692,
+            2.2434229850769043
+          ],
+          0.10836492367924373
+        ],
+        [
+          1096,
+          0.20452578927136914,
+          0.20589073165318061,
+          [
+            0,
+            2,
+            3
+          ],
+          [
+            -0.2793057858943939,
+            0.397451251745224,
+            0.3360975980758667,
+            2.879263162612915
+          ],
+          0.2055283581976431
+        ],
+        [
+          1104,
+          0.192852657041584,
+          0.19523491544699206,
+          [
+            0,
+            3
+          ],
+          [
+            -0.2454129159450531,
+            0.593310534954071,
+            0.5264790654182434,
+            2.876033067703247
+          ],
+          0.19613032717601253
+        ],
+        [
+          1108,
+          0.18302526940484115,
+          0.1855166293511799,
+          [
+            0,
+            3
+          ],
+          [
+            -0.22351722419261932,
+            0.6986597180366516,
+            0.6373317837715149,
+            3.353734254837036
+          ],
+          0.18706595635680368
+        ],
+        [
+          1149,
+          0.16497288769422136,
+          0.16470522835575735,
+          [
+            0,
+            3
+          ],
+          [
+            0.11103662103414536,
+            0.8553029894828796,
+            0.8457168340682983,
+            -3.0202043056488037
+          ],
+          0.1783830652368361
+        ]
+      ]
+    },
+    "rapier_parry_4_1_7_0_v187_1": {
+      "arm": "v187",
+      "period": 260,
+      "alert": 1096,
+      "deadline": 1149,
+      "at_alert": [
+        -0.061655773341638374,
+        -0.03987860137946768,
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          -0.2491253912448883,
+          -0.04172932356595993,
+          -0.005534894298762083,
+          0.14333002269268036
+        ]
+      ],
+      "contact": 37,
+      "forward": 0,
+      "world": 0,
+      "available": 0,
+      "full": false,
+      "longest": [
+        1070,
+        1092
+      ],
+      "negative": [
+        [
+          [
+            928,
+            937
+          ],
+          [
+            1045,
+            1069
+          ],
+          [
+            1093,
+            1148
+          ]
+        ],
+        [
+          [
+            927,
+            937
+          ],
+          [
+            1044,
+            1069
+          ],
+          [
+            1094,
+            1134
+          ],
+          [
+            1146,
+            1148
+          ]
+        ]
+      ],
+      "reversal": [
+        1045,
+        1044
+      ],
+      "left_loss": 1133,
+      "left_return": null,
+      "changes": [
+        [
+          1031,
+          [
+            0,
+            1,
+            2
+          ]
+        ],
+        [
+          1042,
+          [
+            0,
+            1,
+            2,
+            3
+          ]
+        ],
+        [
+          1098,
+          [
+            1,
+            2,
+            3
+          ]
+        ],
+        [
+          1102,
+          [
+            0,
+            1,
+            2
+          ]
+        ],
+        [
+          1116,
+          [
+            0,
+            1,
+            2,
+            3
+          ]
+        ],
+        [
+          1123,
+          [
+            0,
+            2,
+            3
+          ]
+        ],
+        [
+          1133,
+          [
+            0,
+            3
+          ]
+        ]
+      ],
+      "parts": [
+        [
+          12,
+          0.11715434133589564,
+          0.05109665616432196,
+          0.1682509975002176,
+          true
+        ],
+        [
+          24,
+          0.07311686714775292,
+          0.15908471641286842,
+          0.23220158356062134,
+          false
+        ],
+        [
+          48,
+          0.015376276379086277,
+          0.2065144406367843,
+          0.2218907170158706,
+          false
+        ]
+      ],
+      "samples": [
+        [
+          1031,
+          0.18677886622139125,
+          0.181619501749102,
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            -0.09595596790313721,
+            -0.48455044627189636,
+            -0.023850828409194946,
+            0.0049994210712611675
+          ],
+          0.17276191658925125
+        ],
+        [
+          1044,
+          0.0009937641030408845,
+          -0.0008574693247991807,
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            -0.1327856332063675,
+            -0.38066717982292175,
+            -0.017421673983335495,
+            0.08041942864656448
+          ],
+          0.013431910928437105
+        ],
+        [
+          1045,
+          -0.007271748915973797,
+          -0.008549013946376815,
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            -0.1353832334280014,
+            -0.3028390407562256,
+            -0.016785968095064163,
+            0.08142037689685822
+          ],
+          0.004616550748933481
+        ],
+        [
+          1048,
+          -0.0462794969625521,
+          -0.0465809878851936,
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            -0.14364755153656006,
+            -0.3563038408756256,
+            -0.014949996955692768,
+            0.07312268018722534
+          ],
+          -0.030067770214128906
+        ],
+        [
+          1072,
+          0.01146109380611455,
+          0.010603136963577231,
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            -0.19814357161521912,
+            -0.3052026033401489,
+            -0.01149502769112587,
+            0.13181939721107483
+          ],
+          0.017361954009787003
+        ],
+        [
+          1084,
+          0.05549856799425726,
+          0.05788190320087627,
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            -0.22636453807353973,
+            -0.29692187905311584,
+            -0.009823808446526527,
+            0.05888987332582474
+          ],
+          0.12535001425833345
+        ],
+        [
+          1096,
+          -0.061655773341638374,
+          -0.03987860137946768,
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            -0.2491253912448883,
+            -0.04172932356595993,
+            -0.005534894298762083,
+            0.14333002269268036
+          ],
+          0.1764466704226554
+        ],
+        [
+          1108,
+          -0.22714118921181506,
+          -0.2088262834045929,
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            -0.2865070402622223,
+            -0.5219835042953491,
+            0.18825209140777588,
+            2.603673219680786
+          ],
+          0.2505037295336319
+        ],
+        [
+          1133,
+          -0.05710922539931891,
+          -0.02108462260195548,
+          [
+            0,
+            3
+          ],
+          [
+            -0.17279890179634094,
+            1.4519299268722534,
+            0.7558247447013855,
+            2.8646674156188965
+          ],
+          0.3070592623492568
+        ],
+        [
+          1149,
+          -0.11216118949964156,
+          -0.0431607545727902,
+          [
+            0,
+            3
+          ],
+          [
+            0.05159330368041992,
+            1.7667944431304932,
+            0.8630897402763367,
+            -1.2957758903503418
+          ],
+          0.2805557686027145
+        ]
+      ]
+    },
+    "rapier_parry_4_1_7_0_r7_1": {
+      "arm": "r7",
+      "period": 360,
+      "alert": 1096,
+      "deadline": 1149,
+      "at_alert": [
+        0.20452578927136914,
+        0.20589073165318061,
+        [
+          0,
+          2,
+          3
+        ],
+        [
+          -0.2793057858943939,
+          0.397451251745224,
+          0.3360975980758667,
+          2.879263162612915
+        ]
+      ],
+      "contact": 8,
+      "forward": 53,
+      "world": 53,
+      "available": 8,
+      "full": false,
+      "longest": [
+        1031,
+        1096
+      ],
+      "negative": [
+        [
+          [
+            1004,
+            1006
+          ]
+        ],
+        [
+          [
+            1003,
+            1006
+          ]
+        ]
+      ],
+      "reversal": [
+        null,
+        null
+      ],
+      "left_loss": 1104,
+      "left_return": null,
+      "changes": [
+        [
+          1031,
+          [
+            0,
+            2,
+            3
+          ]
+        ],
+        [
+          1104,
+          [
+            0,
+            3
+          ]
+        ]
+      ],
+      "parts": [
+        [
+          12,
+          -0.09278279620350918,
+          0.09716343451839936,
+          0.004380638314890176,
+          false
+        ],
+        [
+          24,
+          -0.10626507620197756,
+          0.10946368793566191,
+          0.0031986117336843534,
+          false
+        ],
+        [
+          48,
+          -0.0857959033051579,
+          0.08692174327245007,
+          0.0011258399672921665,
+          false
+        ]
+      ],
+      "samples": [
+        [
+          1031,
+          0.10925733966916762,
+          0.11040801792409094,
+          [
+            0,
+            2,
+            3
+          ],
+          [
+            -0.15545612573623657,
+            -0.271640419960022,
+            0.001448094961233437,
+            0.04027266427874565
+          ],
+          0.11528933278867452
+        ],
+        [
+          1048,
+          0.11872988596621123,
+          0.12093136087643659,
+          [
+            0,
+            2,
+            3
+          ],
+          [
+            -0.20004881918430328,
+            -0.32317087054252625,
+            -0.0021449332125484943,
+            -0.03050456941127777
+          ],
+          0.11860661492519302
+        ],
+        [
+          1072,
+          0.09826071306939158,
+          0.10030480589737524,
+          [
+            0,
+            2,
+            3
+          ],
+          [
+            -0.25656601786613464,
+            -0.24134914577007294,
+            -0.010158821009099483,
+            -0.04856369271874428
+          ],
+          0.09606467026198118
+        ],
+        [
+          1084,
+          0.11174299306785995,
+          0.11085507739455222,
+          [
+            0,
+            2,
+            3
+          ],
+          [
+            -0.2910635769367218,
+            -0.33772289752960205,
+            0.059797253459692,
+            2.2434229850769043
+          ],
+          0.10836492367924373
+        ],
+        [
+          1096,
+          0.20452578927136914,
+          0.20589073165318061,
+          [
+            0,
+            2,
+            3
+          ],
+          [
+            -0.2793057858943939,
+            0.397451251745224,
+            0.3360975980758667,
+            2.879263162612915
+          ],
+          0.2055283581976431
+        ],
+        [
+          1104,
+          0.192852657041584,
+          0.19523491544699206,
+          [
+            0,
+            3
+          ],
+          [
+            -0.2454129159450531,
+            0.593310534954071,
+            0.5264790654182434,
+            2.876033067703247
+          ],
+          0.19613032717601253
+        ],
+        [
+          1108,
+          0.18302526940484115,
+          0.1855166293511799,
+          [
+            0,
+            3
+          ],
+          [
+            -0.22351722419261932,
+            0.6986597180366516,
+            0.6373317837715149,
+            3.353734254837036
+          ],
+          0.18706595635680368
+        ],
+        [
+          1149,
+          0.16497288769422136,
+          0.16470522835575735,
+          [
+            0,
+            3
+          ],
+          [
+            0.11103662103414536,
+            0.8553029894828796,
+            0.8457168340682983,
+            -3.0202043056488037
+          ],
+          0.1783830652368361
+        ]
+      ]
+    },
+    "rapier_parry_4_1_7_1_v187_0": {
+      "arm": "v187",
+      "period": 260,
+      "alert": 1096,
+      "deadline": 1151,
+      "at_alert": [
+        -0.08154488475748391,
+        -0.06225989736982637,
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          -0.2518540024757385,
+          -0.011346733197569847,
+          -0.005315637681633234,
+          0.16036860644817352
+        ]
+      ],
+      "contact": 37,
+      "forward": 0,
+      "world": 0,
+      "available": 0,
+      "full": false,
+      "longest": [
+        1070,
+        1091
+      ],
+      "negative": [
+        [
+          [
+            928,
+            937
+          ],
+          [
+            1045,
+            1069
+          ],
+          [
+            1092,
+            1131
+          ],
+          [
+            1145,
+            1150
+          ]
+        ],
+        [
+          [
+            927,
+            938
+          ],
+          [
+            1045,
+            1069
+          ],
+          [
+            1092,
+            1129
+          ],
+          [
+            1149,
+            1150
+          ]
+        ]
+      ],
+      "reversal": [
+        1045,
+        1045
+      ],
+      "left_loss": 1133,
+      "left_return": null,
+      "changes": [
+        [
+          1031,
+          [
+            0,
+            1,
+            2
+          ]
+        ],
+        [
+          1043,
+          [
+            0,
+            1,
+            2,
+            3
+          ]
+        ],
+        [
+          1097,
+          [
+            1,
+            2,
+            3
+          ]
+        ],
+        [
+          1103,
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          1104,
+          [
+            0,
+            1,
+            2
+          ]
+        ],
+        [
+          1115,
+          [
+            0,
+            1,
+            2,
+            3
+          ]
+        ],
+        [
+          1116,
+          [
+            0,
+            2,
+            3
+          ]
+        ],
+        [
+          1133,
+          [
+            0,
+            3
+          ]
+        ]
+      ],
+      "parts": [
+        [
+          12,
+          0.14057364446961712,
+          0.04882662559509229,
+          0.18940027006470941,
+          true
+        ],
+        [
+          24,
+          0.09355254577286407,
+          0.15809321772293833,
+          0.25164576349580237,
+          false
+        ],
+        [
+          48,
+          0.04375636929948215,
+          0.20876254508413614,
+          0.2525189143836183,
+          false
+        ]
+      ],
+      "samples": [
+        [
+          1031,
+          0.17262888641692406,
+          0.1678091644236555,
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            -0.09621044993400574,
+            -0.4214589595794678,
+            -0.023081308230757713,
+            0.0556274838745594
+          ],
+          0.17544258418473765
+        ],
+        [
+          1045,
+          -0.00043384040086902694,
+          -0.0018545332346808724,
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            -0.1364089548587799,
+            -0.2973528504371643,
+            -0.01574171893298626,
+            0.0757480189204216
+          ],
+          0.0037434230698850926
+        ],
+        [
+          1048,
+          -0.037788515458001756,
+          -0.038216194989844576,
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            -0.14527007937431335,
+            -0.38620898127555847,
+            -0.01400494109839201,
+            0.06935833394527435
+          ],
+          -0.03235116190688959
+        ],
+        [
+          1072,
+          0.012007661015380153,
+          0.01111507244364362,
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            -0.20254409313201904,
+            -0.3141272962093353,
+            -0.011296212673187256,
+            0.1317119300365448
+          ],
+          0.018318165454308234
+        ],
+        [
+          1084,
+          0.05902875971213323,
+          0.06050066724354796,
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            -0.23136375844478607,
+            -0.29672691226005554,
+            -0.009675630368292332,
+            0.06145213171839714
+          ],
+          0.12758475758215426
+        ],
+        [
+          1096,
+          -0.08154488475748391,
+          -0.06225989736982637,
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            -0.2518540024757385,
+            -0.011346733197569847,
+            -0.005315637681633234,
+            0.16036860644817352
+          ],
+          0.17641138317724656
+        ],
+        [
+          1108,
+          -0.2895718546475999,
+          -0.2688959532273797,
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            -0.2837004065513611,
+            -0.4159899353981018,
+            0.19206897914409637,
+            2.533085584640503
+          ],
+          0.24984899695393126
+        ],
+        [
+          1133,
+          0.03457564407961335,
+          0.06711201267850704,
+          [
+            0,
+            3
+          ],
+          [
+            -0.16895459592342377,
+            1.434770941734314,
+            0.7535579800605774,
+            2.868328809738159
+          ],
+          0.3104749629682227
+        ],
+        [
+          1151,
+          -0.09394527878161678,
+          -0.031567192385511256,
+          [
+            0,
+            3
+          ],
+          [
+            0.08287640661001205,
+            1.7324098348617554,
+            0.8335191011428833,
+            -1.8527451753616333
+          ],
+          0.28501613575105605
+        ]
+      ]
+    },
+    "rapier_parry_4_1_7_1_r7_0": {
+      "arm": "r7",
+      "period": 360,
+      "alert": 1096,
+      "deadline": 1151,
+      "at_alert": [
+        0.20453152137425573,
+        0.20589672208389806,
+        [
+          0,
+          2,
+          3
+        ],
+        [
+          -0.2793213427066803,
+          0.39741629362106323,
+          0.3360898196697235,
+          2.8792953491210938
+        ]
+      ],
+      "contact": 8,
+      "forward": 55,
+      "world": 55,
+      "available": 8,
+      "full": false,
+      "longest": [
+        1031,
+        1096
+      ],
+      "negative": [
+        [
+          [
+            1004,
+            1006
+          ]
+        ],
+        [
+          [
+            1003,
+            1006
+          ]
+        ]
+      ],
+      "reversal": [
+        null,
+        null
+      ],
+      "left_loss": 1104,
+      "left_return": null,
+      "changes": [
+        [
+          1031,
+          [
+            0,
+            2,
+            3
+          ]
+        ],
+        [
+          1104,
+          [
+            0,
+            3
+          ]
+        ]
+      ],
+      "parts": [
+        [
+          12,
+          -0.09279185851876742,
+          0.0971867595498233,
+          0.004394901031055873,
+          false
+        ],
+        [
+          24,
+          -0.1062751045838725,
+          0.10947809891456699,
+          0.0032029943306944864,
+          false
+        ],
+        [
+          48,
+          -0.085808064138519,
+          0.08692290643260386,
+          0.0011148422940848585,
+          false
+        ]
+      ],
+      "samples": [
+        [
+          1031,
+          0.10927712844702937,
+          0.11042904370996605,
+          [
+            0,
+            2,
+            3
+          ],
+          [
+            -0.15546923875808716,
+            -0.2718673348426819,
+            0.0014360548229888082,
+            0.04038974642753601
+          ],
+          0.11527417396766516
+        ],
+        [
+          1048,
+          0.11872345723573673,
+          0.12092614202966841,
+          [
+            0,
+            2,
+            3
+          ],
+          [
+            -0.2000633180141449,
+            -0.3231913149356842,
+            -0.0021525328047573566,
+            -0.03054210916161537
+          ],
+          0.11860498993386351
+        ],
+        [
+          1072,
+          0.09825641679038323,
+          0.10030187443009994,
+          [
+            0,
+            2,
+            3
+          ],
+          [
+            -0.25658169388771057,
+            -0.24147817492485046,
+            -0.01015861239284277,
+            -0.04849494621157646
+          ],
+          0.09604979745190038
+        ],
+        [
+          1084,
+          0.11173966285548831,
+          0.11085102446333985,
+          [
+            0,
+            2,
+            3
+          ],
+          [
+            -0.2910800874233246,
+            -0.3378330171108246,
+            0.059795018285512924,
+            2.243643045425415
+          ],
+          0.10834113681664408
+        ],
+        [
+          1096,
+          0.20453152137425573,
+          0.20589672208389806,
+          [
+            0,
+            2,
+            3
+          ],
+          [
+            -0.2793213427066803,
+            0.39741629362106323,
+            0.3360898196697235,
+            2.8792953491210938
+          ],
+          0.20552789636646737
+        ],
+        [
+          1104,
+          0.19286397226430163,
+          0.1952474148521073,
+          [
+            0,
+            3
+          ],
+          [
+            -0.2454257756471634,
+            0.5931196808815002,
+            0.5264719128608704,
+            2.8760340213775635
+          ],
+          0.19614334575089987
+        ],
+        [
+          1108,
+          0.18303815351685965,
+          0.1855306760668988,
+          [
+            0,
+            3
+          ],
+          [
+            -0.22352823615074158,
+            0.6988264918327332,
+            0.6373240947723389,
+            3.353717565536499
+          ],
+          0.18707995222553456
+        ],
+        [
+          1151,
+          0.16777540859880316,
+          0.16716435409917613,
+          [
+            0,
+            3
+          ],
+          [
+            0.12473642826080322,
+            0.7932277917861938,
+            0.7910370826721191,
+            -3.3576109409332275
+          ],
+          0.18219744014442715
+        ]
+      ]
+    },
+    "rapier_parry_4_1_7_1_v187_1": {
+      "arm": "v187",
+      "period": 260,
+      "alert": 1096,
+      "deadline": 1151,
+      "at_alert": [
+        -0.08154488475748391,
+        -0.06225989736982637,
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          -0.2518540024757385,
+          -0.011346733197569847,
+          -0.005315637681633234,
+          0.16036860644817352
+        ]
+      ],
+      "contact": 37,
+      "forward": 0,
+      "world": 0,
+      "available": 0,
+      "full": false,
+      "longest": [
+        1070,
+        1091
+      ],
+      "negative": [
+        [
+          [
+            928,
+            937
+          ],
+          [
+            1045,
+            1069
+          ],
+          [
+            1092,
+            1131
+          ],
+          [
+            1145,
+            1150
+          ]
+        ],
+        [
+          [
+            927,
+            938
+          ],
+          [
+            1045,
+            1069
+          ],
+          [
+            1092,
+            1129
+          ],
+          [
+            1149,
+            1150
+          ]
+        ]
+      ],
+      "reversal": [
+        1045,
+        1045
+      ],
+      "left_loss": 1133,
+      "left_return": null,
+      "changes": [
+        [
+          1031,
+          [
+            0,
+            1,
+            2
+          ]
+        ],
+        [
+          1043,
+          [
+            0,
+            1,
+            2,
+            3
+          ]
+        ],
+        [
+          1097,
+          [
+            1,
+            2,
+            3
+          ]
+        ],
+        [
+          1103,
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          1104,
+          [
+            0,
+            1,
+            2
+          ]
+        ],
+        [
+          1115,
+          [
+            0,
+            1,
+            2,
+            3
+          ]
+        ],
+        [
+          1116,
+          [
+            0,
+            2,
+            3
+          ]
+        ],
+        [
+          1133,
+          [
+            0,
+            3
+          ]
+        ]
+      ],
+      "parts": [
+        [
+          12,
+          0.14057364446961712,
+          0.04882662559509229,
+          0.18940027006470941,
+          true
+        ],
+        [
+          24,
+          0.09355254577286407,
+          0.15809321772293833,
+          0.25164576349580237,
+          false
+        ],
+        [
+          48,
+          0.04375636929948215,
+          0.20876254508413614,
+          0.2525189143836183,
+          false
+        ]
+      ],
+      "samples": [
+        [
+          1031,
+          0.17262888641692406,
+          0.1678091644236555,
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            -0.09621044993400574,
+            -0.4214589595794678,
+            -0.023081308230757713,
+            0.0556274838745594
+          ],
+          0.17544258418473765
+        ],
+        [
+          1045,
+          -0.00043384040086902694,
+          -0.0018545332346808724,
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            -0.1364089548587799,
+            -0.2973528504371643,
+            -0.01574171893298626,
+            0.0757480189204216
+          ],
+          0.0037434230698850926
+        ],
+        [
+          1048,
+          -0.037788515458001756,
+          -0.038216194989844576,
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            -0.14527007937431335,
+            -0.38620898127555847,
+            -0.01400494109839201,
+            0.06935833394527435
+          ],
+          -0.03235116190688959
+        ],
+        [
+          1072,
+          0.012007661015380153,
+          0.01111507244364362,
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            -0.20254409313201904,
+            -0.3141272962093353,
+            -0.011296212673187256,
+            0.1317119300365448
+          ],
+          0.018318165454308234
+        ],
+        [
+          1084,
+          0.05902875971213323,
+          0.06050066724354796,
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            -0.23136375844478607,
+            -0.29672691226005554,
+            -0.009675630368292332,
+            0.06145213171839714
+          ],
+          0.12758475758215426
+        ],
+        [
+          1096,
+          -0.08154488475748391,
+          -0.06225989736982637,
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            -0.2518540024757385,
+            -0.011346733197569847,
+            -0.005315637681633234,
+            0.16036860644817352
+          ],
+          0.17641138317724656
+        ],
+        [
+          1108,
+          -0.2895718546475999,
+          -0.2688959532273797,
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            -0.2837004065513611,
+            -0.4159899353981018,
+            0.19206897914409637,
+            2.533085584640503
+          ],
+          0.24984899695393126
+        ],
+        [
+          1133,
+          0.03457564407961335,
+          0.06711201267850704,
+          [
+            0,
+            3
+          ],
+          [
+            -0.16895459592342377,
+            1.434770941734314,
+            0.7535579800605774,
+            2.868328809738159
+          ],
+          0.3104749629682227
+        ],
+        [
+          1151,
+          -0.09394527878161678,
+          -0.031567192385511256,
+          [
+            0,
+            3
+          ],
+          [
+            0.08287640661001205,
+            1.7324098348617554,
+            0.8335191011428833,
+            -1.8527451753616333
+          ],
+          0.28501613575105605
+        ]
+      ]
+    },
+    "rapier_parry_4_1_7_1_r7_1": {
+      "arm": "r7",
+      "period": 360,
+      "alert": 1096,
+      "deadline": 1151,
+      "at_alert": [
+        0.20453152137425573,
+        0.20589672208389806,
+        [
+          0,
+          2,
+          3
+        ],
+        [
+          -0.2793213427066803,
+          0.39741629362106323,
+          0.3360898196697235,
+          2.8792953491210938
+        ]
+      ],
+      "contact": 8,
+      "forward": 55,
+      "world": 55,
+      "available": 8,
+      "full": false,
+      "longest": [
+        1031,
+        1096
+      ],
+      "negative": [
+        [
+          [
+            1004,
+            1006
+          ]
+        ],
+        [
+          [
+            1003,
+            1006
+          ]
+        ]
+      ],
+      "reversal": [
+        null,
+        null
+      ],
+      "left_loss": 1104,
+      "left_return": null,
+      "changes": [
+        [
+          1031,
+          [
+            0,
+            2,
+            3
+          ]
+        ],
+        [
+          1104,
+          [
+            0,
+            3
+          ]
+        ]
+      ],
+      "parts": [
+        [
+          12,
+          -0.09279185851876742,
+          0.0971867595498233,
+          0.004394901031055873,
+          false
+        ],
+        [
+          24,
+          -0.1062751045838725,
+          0.10947809891456699,
+          0.0032029943306944864,
+          false
+        ],
+        [
+          48,
+          -0.085808064138519,
+          0.08692290643260386,
+          0.0011148422940848585,
+          false
+        ]
+      ],
+      "samples": [
+        [
+          1031,
+          0.10927712844702937,
+          0.11042904370996605,
+          [
+            0,
+            2,
+            3
+          ],
+          [
+            -0.15546923875808716,
+            -0.2718673348426819,
+            0.0014360548229888082,
+            0.04038974642753601
+          ],
+          0.11527417396766516
+        ],
+        [
+          1048,
+          0.11872345723573673,
+          0.12092614202966841,
+          [
+            0,
+            2,
+            3
+          ],
+          [
+            -0.2000633180141449,
+            -0.3231913149356842,
+            -0.0021525328047573566,
+            -0.03054210916161537
+          ],
+          0.11860498993386351
+        ],
+        [
+          1072,
+          0.09825641679038323,
+          0.10030187443009994,
+          [
+            0,
+            2,
+            3
+          ],
+          [
+            -0.25658169388771057,
+            -0.24147817492485046,
+            -0.01015861239284277,
+            -0.04849494621157646
+          ],
+          0.09604979745190038
+        ],
+        [
+          1084,
+          0.11173966285548831,
+          0.11085102446333985,
+          [
+            0,
+            2,
+            3
+          ],
+          [
+            -0.2910800874233246,
+            -0.3378330171108246,
+            0.059795018285512924,
+            2.243643045425415
+          ],
+          0.10834113681664408
+        ],
+        [
+          1096,
+          0.20453152137425573,
+          0.20589672208389806,
+          [
+            0,
+            2,
+            3
+          ],
+          [
+            -0.2793213427066803,
+            0.39741629362106323,
+            0.3360898196697235,
+            2.8792953491210938
+          ],
+          0.20552789636646737
+        ],
+        [
+          1104,
+          0.19286397226430163,
+          0.1952474148521073,
+          [
+            0,
+            3
+          ],
+          [
+            -0.2454257756471634,
+            0.5931196808815002,
+            0.5264719128608704,
+            2.8760340213775635
+          ],
+          0.19614334575089987
+        ],
+        [
+          1108,
+          0.18303815351685965,
+          0.1855306760668988,
+          [
+            0,
+            3
+          ],
+          [
+            -0.22352823615074158,
+            0.6988264918327332,
+            0.6373240947723389,
+            3.353717565536499
+          ],
+          0.18707995222553456
+        ],
+        [
+          1151,
+          0.16777540859880316,
+          0.16716435409917613,
+          [
+            0,
+            3
+          ],
+          [
+            0.12473642826080322,
+            0.7932277917861938,
+            0.7910370826721191,
+            -3.3576109409332275
+          ],
+          0.18219744014442715
+        ]
+      ]
+    }
+  },
+  "measured_sha256": "081ec7feae375fdb672f10671c18b1f3d4062d464a8f0cc05f0433387cbfbffb",
+  "independent_sha256": "29c711e9c1e557e8f464855c2e84bce579ecadbc99ab2e129f74e085b11b75b0",
+  "independent_agreement": true,
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "trace": {
+    "path": "warning-window.jsonl",
+    "sha256": "0066796357af1e1447489af061338ab08e898523aa2bd7a8e20d29eb9c8db075",
+    "byte_length": 3819038
+  },
+  "independent_result": {
+    "frames": 23056,
+    "journals": 16,
+    "clocks": 8,
+    "tolerance": 1e-07
+  },
+  "model_trained": false,
+  "physical_acceptance_authority": false,
+  "automatic_adoption": false,
+  "training_data_authority": false,
+  "qualification_authority": false,
+  "release_authority": false,
+  "challenge_execution_authority": false,
+  "equivalence_authority": false
+}
