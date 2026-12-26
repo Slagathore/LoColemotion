@@ -310,6 +310,16 @@ body 4 sign 1 returns later crossed the joint 7 angle boundary.
 Neither the delay nor the early distance gain establishes safe
 walking for twelve seconds.
 
+[Component 56](../sdk/discovery/creature_comparison_component_v56.json)
+prepares a [single change in approach](../sdk/discovery/creature_pitch_landing_design_v1.json)
+during the ascent from an 80 degree drop. Two calculations check
+the original and alternative commands against 48 recorded starts.
+That comparison never advances the solver. Keep the same source and
+runtime through the pilot, independent read and all four panels.
+Compare the new programs with fresh brakes and unchanged strokes.
+Require a separate repeated study before any confirmation. Entry
+from an external push remains a separate question.
+
 [Component 55](../sdk/discovery/creature_comparison_component_v55.json)
 records the [neutral response](../sdk/discovery/creature_neutral_return_result_v3.json)
 on Rapier bodies 2 and 4. The six ungraded starts and independent

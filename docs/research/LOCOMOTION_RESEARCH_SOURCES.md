@@ -4327,6 +4327,46 @@ carries all four openings forward. Retain the earlier motor projection
 sources, licensing limits and distinction between Jolt images.
 These comparisons add no outside data, training authority or release claim.
 
+### 2026-12-25. A measured change of leg posture during the rise
+
+[Comparison 56](../../sdk/discovery/creature_comparison_component_v56.json)
+uses the [earlier loss of alignment](../../sdk/discovery/creature_pitch_duration_result_v1.json)
+and [observed joint limits](../../sdk/discovery/creature_duration_margin_result_v2.json).
+Opposing torque was already at its cap on every steep hip crossing.
+On the twelve active steep starts without crossings even the
+[bound with fixed traction](../../sdk/discovery/creature_friction_reserve_result_v1.json)
+opposed the rise in the 60 solves ending at peak alignment.
+Changing the movement before reaching that state could alter
+the load distribution. An earlier brake applied at the same
+crossing may lack time and spare torque.
+
+The [fixed search](../../sdk/discovery/creature_pitch_landing_design_v1.json)
+compares three measured switch levels and three opening strokes with
+24 coordinated leg targets. The active legs take a single target in
+place of further rocking. The ordinary upright override still applies.
+Compare every candidate with ten new brakes and ten copies of each
+unchanged stroke on each pose. Count the early and longer minima, the
+last cycle against the strongest control and any gain beyond solve
+240. Preserve raw values under a veto. Results remain specific to
+four exposed starting conditions in GPU MuJoCo Warp. Repeated
+confirmation and entry from a push are separate experiments.
+
+**Sensor check.** The first historical replay stopped before
+any new motion. Its checker used the generalized coordinate
+quaternion. The controller receives a quaternion built from
+the separately rounded torso matrix. Reconstruct that input
+and require an exact match to the request. Compute normalized
+alignment independently and retain the same numerical check.
+Keep the original reader, its failure and both source states
+verifiable. The motion scores still use the solver coordinates.
+
+The second replay checked 165,888 commands from 48 histories.
+Every one of the 3,456 paired alternatives reached a motor
+before command 48 on those inputs. In 3,224 pairs the first
+delivered change coincided with the switch. The other 232
+needed one to ten more commands. Measure both clocks on
+fresh starts.
+
 ### 2026-12-25. Preserving the early Rapier gain through twelve seconds
 
 [Comparison 55](../../sdk/discovery/creature_comparison_component_v55.json)

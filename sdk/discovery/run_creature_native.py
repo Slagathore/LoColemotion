@@ -143,7 +143,7 @@ def main():
             target.parent.mkdir(parents=True, exist_ok=True)
             with target.open("xb") as stream:
                 stream.write(path.read_bytes())
-        if args.run and c.get("study") in ("tuck_motion_v1", "tuck_repeat_v1", "end_pitch_v1", "pitch_duration_v1"):
+        if args.run and c.get("study") in ("tuck_motion_v1", "tuck_repeat_v1", "end_pitch_v1", "pitch_duration_v1", "pitch_landing_v1"):
             receipt["tuck_predecessors"] = comparison.lane(c).admit(evidence, folder, c, receipt)
         write_new(folder / "declaration.json", receipt)
         env = dict(PYTHONPATH=";".join(str(ROOT / p) for p in

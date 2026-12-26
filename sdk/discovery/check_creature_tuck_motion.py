@@ -70,6 +70,9 @@ def policy(case, code):
 
 
 def crosscheck_schedule(c, bindings):
+    if c.get("study") == "pitch_landing_v1":
+        from check_creature_pitch_landing import crosscheck
+        return crosscheck(c, bindings)
     if c.get("study") == "pitch_duration_v1":
         from check_creature_pitch_duration import crosscheck
         return crosscheck(c, bindings)
@@ -185,13 +188,17 @@ def agree_impact(h, other):
             and math.isclose(h["signed_arm_m"], other["signed_arm_m"], rel_tol=4.e-6, abs_tol=1.e-9))
 
 
-def replay_one(cell, case, body, binding, logs, observed, initial, seed=1062512, *, duration=False):
+def replay_one(cell, case, body, binding, logs, observed, initial, seed=1062512, *, duration=False, landing=False):
     ticks = 264 if duration else 48
     require(len(logs["controller"]) == ticks and len(logs["trace"]) == len(logs["reactions"]) == 5*ticks,
             "Incomplete archived movement")
     shape = body["compiled"]["morphology"]["morphology_spec"]
     code = cell["code"]
-    candidate = policy(case, code)
+    switch = None
+    if landing and code is not None and code >= 1000:
+        from check_creature_pitch_landing import Replay
+        switch = Replay(case, code)
+    candidate = policy(case, code) if switch is None else switch.control
     prior = [0.] * 8
     previous = initial
     passive, guards, changed = [], 0, None
@@ -209,6 +216,10 @@ def replay_one(cell, case, body, binding, logs, observed, initial, seed=1062512,
             observation = command["native_observation"]
             require((observation["qpos"], observation["qvel"]) == previous
                     and command["binding"] == binding and command["outer_step"] == j//5, "Prepared control join")
+            if switch is not None:
+                candidate = switch.changed(command, previous[0], j//5, prior, body)
+            elif landing:
+                require("landing" not in command["resolution"], "Landing appeared on a control")
             prior, g = independent_motor(command, previous[0], candidate, j//5, prior, body)
             guards += g
             if command["resolution"]["safe_no_actuation"]:
@@ -257,8 +268,14 @@ def replay_one(cell, case, body, binding, logs, observed, initial, seed=1062512,
     if duration:
         from check_creature_pitch_duration import followup
         early = {k: seq[:48 if k == "controller" else 240] for k, seq in logs.items()}
-        check["prefix"] = replay_one(cell, case, body, binding, early, observed["prefix"], initial, seed)
+        check["prefix"] = replay_one(cell, case, body, binding, early, observed["prefix"], initial, seed,
+                                     landing=landing)
         check["duration"] = followup(heights, vertical(initial[0]), logs["trace"], logs["controller"], shape["joints"])
+        if switch is not None:
+            check["landing"] = switch.summary()
+            if not check["landing"]["delivered"]:
+                check["vetoes"].append("late_or_missing_switch")
+                check["admissible"] = False
     require(strict(check, observed), "Prepared grade disagrees")
     return check
 
@@ -267,7 +284,8 @@ def confirm_rows(archive, c, bindings, core, observed):
     from creature_cpu_impact import reset
     poses = cases()
     verify = placement.placement
-    duration = c["study"] == "pitch_duration_v1"
+    landing = c["study"] == "pitch_landing_v1"
+    duration = landing or c["study"] == "pitch_duration_v1"
     n = 264 if duration else 48
     if duration or c["study"] == "end_pitch_v1":
         from check_creature_end_pitch import check_reset as verify, placements
@@ -298,7 +316,7 @@ def confirm_rows(archive, c, bindings, core, observed):
             p = cell["pose"]
             body, initial = prepared[p]
             checked.append(replay_one(cell, poses[p], body, bindings[i], logs, observed[i], initial, c["seed"],
-                                      duration=duration))
+                                      duration=duration, landing=landing))
     return checked
 
 
@@ -334,10 +352,12 @@ def independent_rank(tables):
                 training_data_authority=False, physical_acceptance_authority=False, release_authority=False)
 
 
-def reopen(evidence, name, sha, source, role, synthetic, core_path, status, route=None, *, repeat=False, pitch=False, duration=False):
+def reopen(evidence, name, sha, source, role, synthetic, core_path, status, route=None, *, repeat=False, pitch=False, duration=False, landing=False):
     from creature_native import declaration, gates
-    require(sum((repeat, pitch, duration)) <= 1, "Ambiguous movement family")
-    if duration:
+    require(sum((repeat, pitch, duration, landing)) <= 1, "Ambiguous movement family")
+    if landing:
+        from creature_pitch_landing import file
+    elif duration:
         from creature_pitch_duration import file
     elif pitch:
         from creature_end_pitch import file
@@ -419,7 +439,7 @@ def reopen(evidence, name, sha, source, role, synthetic, core_path, status, rout
             proof = r["comparison_route_prerequisite"]
             require(route == (proof["archive_relative_path"], proof["receipt_sha256"])
                     and proof["source_commit"] == source and proof["coverage_complete"]
-                    and proof["route_worlds"] == (32 if pitch or duration else 16) and not proof["physical_acceptance_authority"],
+                    and proof["route_worlds"] == (32 if pitch or duration or landing else 16) and not proof["physical_acceptance_authority"],
                     "Prepared pilot prerequisite")
             report["route"] = proof
         report.update(claim=archive.inventory["consumed.json"], audit=archive.inventory["independent-audit.json"],
@@ -434,10 +454,14 @@ def reopen(evidence, name, sha, source, role, synthetic, core_path, status, rout
     return report, r, archive
 
 
-def review(evidence, owners, source, core_path, synthetic=False, status=None, *, repeat=False, pitch=False, duration=False):
+def review(evidence, owners, source, core_path, synthetic=False, status=None, *, repeat=False, pitch=False, duration=False, landing=False):
     from creature_tuck_outcomes import inspect_role
-    require(sum((repeat, pitch, duration)) <= 1, "Ambiguous prepared review")
-    if duration:
+    require(sum((repeat, pitch, duration, landing)) <= 1, "Ambiguous prepared review")
+    if landing:
+        from creature_pitch_landing import design, assess
+        from check_creature_pitch_landing import independent_assessment, SEQUENCE
+        sequence = list(SEQUENCE)
+    elif duration:
         from creature_pitch_duration import design, assess
         from check_creature_pitch_duration import independent_assessment
         sequence = ["route", "main"]
@@ -460,7 +484,7 @@ def review(evidence, owners, source, core_path, synthetic=False, status=None, *,
     core = bridge.LocomotionCore(core_path)
     for role, (name, sha) in owners.items():
         item, r, archive = reopen(evidence, name, sha, source, role, synthetic, core_path, status or [],
-                                  tuple(owners["route"]) if role != "route" else None, repeat=repeat, pitch=pitch, duration=duration)
+                                  tuple(owners["route"]) if role != "route" else None, repeat=repeat, pitch=pitch, duration=duration, landing=landing)
         if bindings is None:
             bindings = r["bindings"]
         require(bindings == r["bindings"], "Mixed prepared sources or runtimes")
@@ -476,7 +500,10 @@ def review(evidence, owners, source, core_path, synthetic=False, status=None, *,
         else:
             panels[role] = rows
     decision = None
-    if panels and (repeat or pitch or duration):
+    if panels and landing:
+        decision = assess({k: observed[k] for k in sequence[1:]})
+        require(strict(decision, independent_assessment(panels)), "Pitch landing ranking disagrees")
+    elif panels and (repeat or pitch or duration):
         decision = assess(observed["main"])
         require(strict(decision, independent_assessment(panels["main"])), "Repeat outcome disagrees")
     elif panels:
@@ -490,15 +517,20 @@ def review(evidence, owners, source, core_path, synthetic=False, status=None, *,
                 model_trained=False, equivalence_authority=False)
 
 
-def retained_review(*, repeat=False, pitch=False, duration=False):
+def retained_review(*, repeat=False, pitch=False, duration=False, landing=False):
     """The contained offline owner binds the exact input receipts and interpreter."""
     import os
     from creature_archive_location import archive_location
     programs = ["creature_tuck_motion.py", "creature_tuck_outcomes.py", "check_creature_tuck_motion.py"]
-    require(sum((repeat, pitch, duration)) <= 1, "Ambiguous retained review")
-    if repeat or pitch or duration:
+    require(sum((repeat, pitch, duration, landing)) <= 1, "Ambiguous retained review")
+    if repeat or pitch or duration or landing:
         programs += ["creature_tuck_repeat.py", "check_creature_tuck_repeat.py"]
-    if duration:
+    if landing:
+        from creature_pitch_landing import PLAN, PLAN_SHA
+        programs += ["creature_end_pitch.py", "check_creature_end_pitch.py",
+                     "creature_pitch_duration.py", "check_creature_pitch_duration.py",
+                     "creature_pitch_landing.py", "check_creature_pitch_landing.py"]
+    elif duration:
         from creature_pitch_duration import PLAN, PLAN_SHA
         programs += ["creature_end_pitch.py", "check_creature_end_pitch.py",
                      "creature_pitch_duration.py", "check_creature_pitch_duration.py"]
@@ -520,7 +552,7 @@ def retained_review(*, repeat=False, pitch=False, duration=False):
     owners = args["owners"]
     require(all(inv["input_receipts"][name] == sha for name, sha in owners.values()), "Unbound owner inputs")
     result = review(evidence, owners, inv["source_commit"], Path(args["core"]), args["synthetic"], args["status"],
-                    repeat=repeat, pitch=pitch, duration=duration)
+                    repeat=repeat, pitch=pitch, duration=duration, landing=landing)
     result["decision_scope"] = result["ledger_scope"]
     result["ledger_scope"] = inv["ledger_scope"]
     print(json.dumps(result, allow_nan=False, separators=(",", ":")))

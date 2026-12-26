@@ -1,0 +1,457 @@
+{
+  "schema_version": "locolemotion_creature_native_v1",
+  "campaign_id": "creature_pitch_landing_route_v1",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "mujoco_warp",
+    "authority_mode": "development_route_ghost",
+    "question_class": "development"
+  },
+  "mode": "route_ghost",
+  "purpose": "Can a single measured change from the rising stroke to a held leg posture preserve the early gain and finish the prepared steep drop above its own early endpoint, the brake and the original continuing strokes on all four exposed poses? Group route",
+  "controller_component": {
+    "path": "sdk/discovery/creature_batch_component_v1.json",
+    "sha256": "48641c186f4e33e3386f71d24af522309d567ae2cbdd49fa30c26deb7835bdbc"
+  },
+  "core_sha256": "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99",
+  "baseline_core_sha256": "5fafe9a27578e4fbd642d7dd83599ff221853b095ab628e54a9c4f1e09d5f977",
+  "runtime": {
+    "mujoco": "3.11.0",
+    "mujoco-warp": "3.11.0",
+    "warp-lang": "1.16.0",
+    "numpy": "2.4.6"
+  },
+  "device": "cuda:0",
+  "seed": 1062554,
+  "outer_steps": 264,
+  "internal_steps_per_outer": 5,
+  "timestep_s": 0.0016666666666666668,
+  "naconmax_per_world": 64,
+  "njmax": 128,
+  "njmax_nnz": 1792,
+  "nvmax": 14,
+  "cpu_warning_count": 7,
+  "capture_mode": "full",
+  "native_reads_reduced": true,
+  "maximum_trace_bytes_per_stream": 268435456,
+  "minimum_free_storage_bytes": 68719476736,
+  "maximum_worker_wall_seconds": 3600,
+  "maximum_reader_wall_seconds": 3600,
+  "coverage": [
+    "80 degree prepared pitch",
+    "three unchanged strokes and unchanged brake",
+    "eight pilot batches"
+  ],
+  "not_covered": [
+    "standing",
+    "push entry",
+    "learning",
+    "transfer",
+    "new bodies",
+    "repeat consistency",
+    "motion decisions"
+  ],
+  "physical_acceptance_authority": false,
+  "release_authority": false,
+  "equivalence_authority": false,
+  "training_data_authority": false,
+  "safety_controls": [
+    {
+      "name": "measurement",
+      "module": "test_actuation_measurement",
+      "count": 7
+    },
+    {
+      "name": "quadruped",
+      "module": "test_gpu_quadruped_probe",
+      "count": 10
+    },
+    {
+      "name": "portable",
+      "module": "test_portable_search",
+      "count": 11
+    },
+    {
+      "name": "host-batch",
+      "module": "test_portable_batch",
+      "count": 7
+    },
+    {
+      "name": "graph-execution",
+      "module": "test_gpu_batch_execution",
+      "count": 7
+    },
+    {
+      "name": "motor-task",
+      "module": "test_motor_effectiveness_task",
+      "count": 7
+    },
+    {
+      "name": "motor-route",
+      "module": "test_gpu_motor_effectiveness",
+      "count": 5
+    },
+    {
+      "name": "stage-lifecycle",
+      "module": "test_contained_stage_owner_v2",
+      "count": 17
+    },
+    {
+      "name": "containment",
+      "module": "test_contact_sequence_containment_v2",
+      "count": 1
+    },
+    {
+      "name": "provider",
+      "module": "adaptation_provider.test_conformance",
+      "count": 2
+    },
+    {
+      "name": "creature-controller",
+      "module": "test_creature_batch",
+      "count": 14
+    },
+    {
+      "name": "creature-native",
+      "module": "test_creature_native",
+      "count": 22
+    },
+    {
+      "name": "creature-readback",
+      "module": "test_creature_readback",
+      "count": 12
+    },
+    {
+      "name": "creature-righting",
+      "module": "test_creature_righting",
+      "count": 12
+    },
+    {
+      "name": "creature-contact-reactions",
+      "module": "test_creature_contact_reactions",
+      "count": 8
+    },
+    {
+      "name": "comparison",
+      "module": "test_creature_comparison",
+      "count": 11
+    },
+    {
+      "name": "stand-map",
+      "module": "test_creature_stand",
+      "count": 10
+    },
+    {
+      "name": "spread",
+      "module": "test_creature_spread",
+      "count": 17
+    },
+    {
+      "name": "synthetic-schedule",
+      "module": "test_creature_gate_schedule",
+      "count": 11
+    },
+    {
+      "name": "paired-replay",
+      "module": "test_creature_post_worker",
+      "count": 18
+    },
+    {
+      "name": "distal-loading",
+      "module": "test_creature_distal_loading",
+      "count": 20
+    },
+    {
+      "name": "capture-projection",
+      "module": "test_creature_capture_projection",
+      "count": 20
+    },
+    {
+      "name": "loaded-repeat",
+      "module": "test_creature_loaded_repeat",
+      "count": 25
+    },
+    {
+      "name": "loaded-hold",
+      "module": "test_creature_loaded_hold",
+      "count": 22
+    },
+    {
+      "name": "loaded-reach",
+      "module": "test_creature_loaded_reach",
+      "count": 34
+    },
+    {
+      "name": "prepared-turn",
+      "module": "test_creature_prepared_turn",
+      "count": 64
+    },
+    {
+      "name": "cpu-impact",
+      "module": "test_creature_cpu_impact",
+      "count": 36
+    },
+    {
+      "name": "tuck-motion",
+      "module": "test_creature_tuck_motion",
+      "count": 56
+    },
+    {
+      "name": "tuck-outcomes",
+      "module": "test_creature_tuck_outcomes",
+      "count": 32
+    },
+    {
+      "name": "tuck-repeat",
+      "module": "test_creature_tuck_repeat",
+      "count": 68
+    },
+    {
+      "name": "end-pitch",
+      "module": "test_creature_end_pitch",
+      "count": 80
+    },
+    {
+      "name": "pitch-duration",
+      "module": "test_creature_pitch_duration",
+      "count": 81
+    },
+    {
+      "name": "pitch-landing",
+      "module": "test_creature_pitch_landing",
+      "count": 95
+    }
+  ],
+  "batch_partition": "body_shape",
+  "production_entrypoints": [
+    "sdk/discovery/run_creature_native.py",
+    "sdk/discovery/creature_native.py",
+    "sdk/discovery/creature_comparison.py",
+    "sdk/discovery/creature_righting.py",
+    "sdk/discovery/creature_cpu_impact.py",
+    "sdk/discovery/creature_contact_reactions.py",
+    "sdk/discovery/creature_tuck_motion.py",
+    "sdk/discovery/creature_tuck_outcomes.py",
+    "sdk/discovery/check_creature_tuck_motion.py",
+    "sdk/discovery/creature_tuck_repeat.py",
+    "sdk/discovery/check_creature_tuck_repeat.py",
+    "sdk/discovery/creature_end_pitch.py",
+    "sdk/discovery/check_creature_end_pitch.py",
+    "sdk/discovery/creature_pitch_duration.py",
+    "sdk/discovery/check_creature_pitch_duration.py",
+    "sdk/discovery/creature_pitch_landing.py",
+    "sdk/discovery/check_creature_pitch_landing.py"
+  ],
+  "maximum_worlds_per_batch": 4,
+  "covered_code_path_risks": [
+    "measured latch, held commands and original overrides",
+    "full original streams, controls and joint guards",
+    "all 1320 steps with complete reaction and timing checks",
+    "single precision word comparisons against same-input continuations"
+  ],
+  "study": "pitch_landing_v1",
+  "readback": {
+    "mode": "shared_snapshot",
+    "reference_check": true
+  },
+  "predecessor": {
+    "path": "sdk/discovery/creature_comparison_component_v55.json",
+    "sha256": "d300694cb2dc14ec6f4eab4f48874df26dfddf7c32be08b1c25b14f0c9ba6d05",
+    "byte_length": 540240
+  },
+  "decision": {
+    "schema_version": "locolemotion_creature_pitch_landing_design_v1",
+    "ledger_scope": {
+      "subsystem": "discovery",
+      "engine_scope": "mujoco_warp",
+      "authority_mode": "development_discovery",
+      "question_class": "development"
+    },
+    "step": "sweep",
+    "seed": 1062554,
+    "question": "Can a single measured change from the rising stroke to a held leg posture preserve the early gain and finish the prepared steep drop above its own early endpoint, the brake and the original continuing strokes on all four exposed poses?",
+    "basis": "All 48 active steep starts continued rising after solve 240 and then fell. On 32, even moving vertical load among existing contacts subject to the friction reserve left a negative projected impulse over the 60 solves ending at peak. The same bound was negative there on every joint-clean active start. The 36 steep hip crossings came while the corresponding motor already opposed the motion at its cap. The first decline in alignment preceded the next change of supporting parts on every start. Keep all those observations and the shallow comparison intact.",
+    "choice": "One option is to slow the same repeated stroke or to command more braking near a measured crossing. It leaves little response time and often no remaining opposing torque. Change the loading approach instead. Stop repeated reversals during the ascent and aim both pairs of legs at a single posture before the old peak. Vary the measured switch level, opening motion, two hip targets and supporting knee target together. The favorable region is unknown. Use a broad fixed grid and attribute any advantage to the whole program until isolated.",
+    "sequence": [
+      "route",
+      "front_near",
+      "front_side",
+      "rear_near",
+      "rear_side"
+    ],
+    "control_codes": [
+      null,
+      141,
+      135,
+      222
+    ],
+    "cases": [
+      [
+        19,
+        0,
+        0
+      ],
+      [
+        19,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        3
+      ],
+      [
+        1,
+        1,
+        3
+      ]
+    ],
+    "pose_order": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "exposure": "Use only the same four prepared drops at signed 80 degrees on bodies 19 and 1. Keep the signed roll 1.45 radians or exact side, one 0.67 radian inward hip tuck at limb 0 or 3, the 5 mm clearance, zero initial velocities, original nominal models and ground. Keep the older 20 degree starts out of this search. No root or height control and no external impulse. One pose on one body is a unit. The four units do not establish population coverage.",
+    "grid": {
+      "start": [
+        141,
+        135,
+        222
+      ],
+      "switch_up": [
+        0.04,
+        0.1,
+        0.16
+      ],
+      "near_hip": [
+        -0.7,
+        0,
+        0.45,
+        0.9
+      ],
+      "far_hip": [
+        -0.8,
+        0,
+        0.8
+      ],
+      "near_knee": [
+        0,
+        0.8
+      ],
+      "codes": [
+        1000,
+        1215
+      ]
+    },
+    "generation": "Use all 216 combinations once on each pose. Enumerate in the listed factor order with near knee varying fastest, code 1000 plus the zero-based index. Keep the three opening programs unchanged before the latch. Multiply the hip settings by plus one at the front and minus one at the rear. Both legs at the prepared end use the near hip and near knee settings. Both opposite legs use the far hip setting and a straight knee. Map each signed fraction through its corresponding nominal bound exactly as in the original controller. A zero fraction gives a zero target.",
+    "mechanism": "At each pre-command observation compute normalized torso alignment with world up. On the first value at least the switch level (0.04, 0.10 or 0.16, never the gain over reset), immediately replace both rocking references with the selected landing posture. Keep this change until the end. The clock, previous command, actuator limits, slew protection, observed joint guard and standing override continue without any reset. The original gain, target speed and slew bounds are 12 per second, 3.5 radians per second and 0.2 radians per second per command. Do not add a force source or a late change of gain. No other arm, future state or captured motion enters the switch.",
+    "measurement": "Recalculate the unchanged opening on each candidate's own observation and previous issued targets, using the original phase clock. For every command compare the original and landing motor outputs after conversion to the same single precision consumed by the host. Log the first latch, first changed command, changed indices, first changed native targets, number of changed commands and all original commands. An unobserved switch, any changed command earlier than the switch or any reference mismatch blocks delivery credit. Require the latch and at least one changed motor word before command 48. Record the previous early window independently.",
+    "assignment": "The pilot uses two fresh four-world batches for each of poses 4, 5, 6 and 7 in order. Use the four controls, then the four declared alternatives. Each main role covers one pose with 64 new four-world batches. The ten batches numbered 0 through 63 at intervals of seven contain the brake and three unchanged programs, rotated left by the control batch ordinal plus the pose number modulo four. For all other slots in row order let j start at zero. Use code 1000 plus the remainder of 53 times j plus 41 times the zero-based pose index modulo 216. Keep every slot and control in its original order. The multiplier is coprime to 216. There is no random search or reuse of a control.",
+    "pilot_codes": [
+      1000,
+      1071,
+      1110,
+      1215
+    ],
+    "budget": {
+      "pilot_worlds": 32,
+      "main_worlds": 1024,
+      "main_variants": 864,
+      "main_controls": 160,
+      "per_role": 256,
+      "per_world_commands": 264,
+      "frequency_hz": 120,
+      "solver_hz": 600,
+      "pilot_commands": 8448,
+      "main_commands": 270336,
+      "pilot_solves": 42240,
+      "main_solves": 1351680,
+      "minimum_free_gib": 64,
+      "worker_limit_s": 3600,
+      "reader_limit_s": 3600,
+      "offline_limit_s": 7200
+    },
+    "gates": "Require all prospective gates and independent review on all five rosters, then a clean publication. Repeat the complete gate before every native role. Keep the original placement check and reject any nonadjacent overlap or changed model. Use one contained worker at a time. Retain every request and command, full state and contact reactions at all 1320 steps in every start. The 32 ungraded starts must exercise all four controls and the landing branch on both ends, both rolls, all three switch levels, both knee settings and both signs of the hip targets. Require all four brakes on the original first shape, 28 active inputs, 16 identified switches with motor changes before 48, all 8448 reference checks and independent reconstruction of every sample. Require the verified pilot and review on this same freeze before every main role.",
+    "safety": "Keep the original nominal joint limits with no tolerance. A missing first load on the required shape, any nominal violation on any solve, any safe no-actuation, no active movement or missing early response is a veto for that start. The arm must still count every missed and vetoed case. Treat unknown delivery, a broken receipt, a crossed program, an earlier motor change, data loss or disagreement between readers as technical failure. Never truncate a complete motion at peak, a limit crossing or a contact change.",
+    "score": "Keep the duration metric and original sign conventions. Initial alignment is the raw reset value. The early, long and last floors are minima of absolute alignment at solves 120 through 240, 240 through 1320 and 1140 through 1320 respectively. Include both endpoints. Use the strongest raw early and long brake gains relative to reset among the ten fresh same-pose brakes, and the largest raw last floor across all 40 same-pose controls, including vetoes. A local result requires admissible delivered movement and early and long gains each exceeding both zero and their matched brake by more than 0.00001. A finish also requires a last floor higher by more than 0.00001 than both the best control last floor and that start's own solve 240 alignment. Preserve initial alignment, all raw margins, strict vetoes, extrema, contact changes and entry into the existing upright override separately.",
+    "rank": "Evaluate all four poses of a code together. Rank by descending count of finishes, then count of local results, then count of admissible starts. Next maximize the smallest finish margin across poses. It is the smaller of the advantage over the strongest control last floor and the further gain over the early endpoint. Next maximize the worst absolute last floor. Break remaining ties by ascending code. Include every raw margin even under a veto. A complete screening lead requires four finishes. Record the full order. Retain the best three by that rule, clearing no veto. Search rankings cannot establish confirmation.",
+    "repeat": "Require a new prospective comparison of the top three and all unchanged control arms with independent fresh repetitions across positions on all four poses before crediting any gain. Compare the original clocks and full criteria including losses and vetoes. Where there is no admissible alternative, stop and investigate the first obstruction before another physical study. Keep the challenge sealed. No generalization, automatic selection, learning, qualification, deployment or release.",
+    "stop": "Each role is single use. Stop at any missing prerequisite, failed containment, invalid launch, changed runtime, budget overrun or technical failure. Retain all original errors, partial histories, unreachable slots and skipped roles. No replacement starts or scoring a partial grid. Ordinary safety and motion failures remain in the complete panel. All linked runs and independent replay must use the same publication.",
+    "next": "Locate the first difference in alignment, reaction geometry, switches and motor targets relative to the unaltered approaches. Evaluate fresh confirmation separately from screening, prepared recovery separately from entry and physical results separately on each engine. Change the mechanism if no approach reaches the next support.",
+    "world_build_count": 0,
+    "solver_steps": 0,
+    "training_data_authority": false,
+    "challenge_execution_authority": false,
+    "physical_acceptance_authority": false,
+    "qualification_authority": false,
+    "automatic_adoption": false,
+    "equivalence_authority": false,
+    "release_authority": false,
+    "model_trained": false,
+    "historical": "Before any fresh motion, replay the first 48 measured pre-command states and memories on all 48 older steep active trajectories. For each of the 72 assigned alternatives sharing that opening, compare the old and new signed motor targets on the same measured inputs. There are 3456 program and trajectory pairs and 165888 paired commands. Require every old word, threshold clock, signed change and both calculations to agree and all pilot alternatives to deliver within 48 commands. Retain any late or silent main alternative for the full roster and apply the delivery veto on fresh inputs. The saved states can test the action path only. They never become new motion or an extra independent start.",
+    "design_rule": "A stance command can override the leg target under the original height and alignment rule. The latch itself never clears. Credit the delivered movement only after a changed motor word appears on an active trajectory. Interpret absolute alignment as the signed vertical component before subtracting the reset, never its magnitude.",
+    "source_parent_commit": "6b637eaa85761e7f6eb6342a10c8bd0e501ec246",
+    "antecedents": [
+      {
+        "path": "sdk/discovery/creature_comparison_component_v55.json",
+        "sha256": "d300694cb2dc14ec6f4eab4f48874df26dfddf7c32be08b1c25b14f0c9ba6d05",
+        "byte_length": 540240
+      },
+      {
+        "path": "sdk/discovery/creature_comparison_component_v51.json",
+        "sha256": "f44895b7285a08e8b6587eec43a9eb1545da17791fa77cfec445a7fa22141104",
+        "byte_length": 567060
+      },
+      {
+        "path": "sdk/discovery/creature_comparison_component_v50.json",
+        "sha256": "181b6b6711bb547fbd7733b8bd449f269b1e28c3ee9516dd7ce64e46767c4ec6",
+        "byte_length": 543318
+      },
+      {
+        "path": "sdk/discovery/creature_pitch_duration_result_v1.json",
+        "sha256": "20117874837d47b95f5bc20ad21abeec94e7b99b61316480a131b05a0a9fadb7",
+        "byte_length": 1073903
+      },
+      {
+        "path": "sdk/discovery/creature_peak_support_result_v1.json",
+        "sha256": "633dc6a8aaba7b821b6f18cbdb1f760898f15d8f619132ef47c4fb2dbffb35d7",
+        "byte_length": 581398
+      },
+      {
+        "path": "sdk/discovery/creature_duration_margin_result_v2.json",
+        "sha256": "37878ce4493fa9e6ce190a0c8c13a427dbc1a38a37db01532185b22fb2de5bc7",
+        "byte_length": 303661
+      },
+      {
+        "path": "sdk/discovery/creature_upright_moment_result_v1.json",
+        "sha256": "6a879ef119a39b6d66cfcee502a8c5a0c915c16839b82aa5d9424b8f1a263e76",
+        "byte_length": 293005
+      },
+      {
+        "path": "sdk/discovery/creature_friction_reserve_result_v1.json",
+        "sha256": "dabf78f98c5dab3b2c325c0d3383ba89f440b6e31577d09ac04b11dbdba14b93",
+        "byte_length": 551417
+      },
+      {
+        "path": "sdk/discovery/creature_pitch_duration_design_v1.json",
+        "sha256": "e1aa6653a07cc523539ce09d646675cca2ea868d7c80b61b6b9cf15ace77e55e",
+        "byte_length": 10748
+      }
+    ]
+  },
+  "tuck_role": "route",
+  "tuck_reactions": {
+    "schema_version": "locolemotion_contact_reactions_v1",
+    "sampling_stage": "completed_step_before_next_prepare",
+    "every_internal_step": true,
+    "coordinate_frame": "mujoco_world_z_up",
+    "ground_geom": 0,
+    "force_on": "geom_1",
+    "decode_float32_ulps": 32,
+    "root_balance_float32_ulps": 128,
+    "controller_input": false,
+    "recovery_authority": false
+  }
+}

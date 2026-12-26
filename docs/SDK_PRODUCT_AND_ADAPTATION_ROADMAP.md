@@ -15,26 +15,33 @@ earlier decisions stay in the [dated history](SDK_PRODUCT_AND_ADAPTATION_ROADMAP
 <a id="current-execution-order---2026-12-20"></a>
 <a id="current-execution-order---2026-12-19"></a>
 
-**Resume from [comparison 55](../sdk/discovery/creature_comparison_component_v55.json).**
+**Resume from [comparison 56](../sdk/discovery/creature_comparison_component_v56.json).**
 [Verify source, ownership, identities and receipts](#resume-and-close-a-decision).
-The [neutral interval](../sdk/discovery/creature_neutral_return_result_v3.json)
-kept all eight Rapier responses eligible. All eight unchanged
-strides tipped. All four exposed body and sign pairs gained on
-both starts. Scored distance averaged 1.383 m against 1.187 m
-for opening 7. The [timing of the response](../sdk/discovery/creature_response_sequence_result_v1.json)
-also shows a cost. From the alert to the end it gained only
-0.078 m against 0.340 m for opening 7. Keep the lead at twelve
-seconds and its persistence as separate questions.
+The [last complete ascent](../sdk/discovery/creature_pitch_duration_result_v1.json)
+lost the gain after an early rise on all 48 active steep starts.
+The [measured leg change](../sdk/discovery/creature_pitch_landing_design_v1.json)
+is ready for a fresh pilot. Replay on the original states checks
+which motor commands would have changed. It cannot predict a fall.
 
-1. **Change the approach on the steep drops.** The
-   [continuing strokes](../sdk/discovery/creature_pitch_duration_result_v1.json)
-   lost the early gain on all 48 active steep starts. On every
-   start that stayed inside the joint limits the [projected impulse](../sdk/discovery/creature_friction_reserve_result_v1.json)
-   had a negative upper bound under the fixed friction reserve
-   over the last 60 solves to the peak. Sweep coordinated leg
-   placements during the ascent against the same controls.
-   Preserve the two clocks, late joint vetoes and entry question.
-2. **Confirm the Rapier lead separately.** Keep the [same response](../sdk/discovery/creature_neutral_return_result_v3.json)
+1. **Reconstruct the 32 ungraded starts.** Use the
+   [declared pilot](../sdk/discovery/creature_pitch_landing_route_v1.json)
+   and [native owner](../sdk/discovery/run_creature_native.py).
+   Keep both bodies, both roll angles and all four controls.
+   Require all 16 changes to appear before command 48 and verify
+   every recorded control and solver observation. Reopen the
+   result independently before starting any main panel.
+2. **Measure all 216 programs on each pose.** In order, use
+   [front near](../sdk/discovery/creature_pitch_landing_front_near_v1.json),
+   [front side](../sdk/discovery/creature_pitch_landing_front_side_v1.json),
+   [rear near](../sdk/discovery/creature_pitch_landing_rear_near_v1.json)
+   and [rear side](../sdk/discovery/creature_pitch_landing_rear_side_v1.json).
+   Retain the same pilot for every role and 40 new controls on
+   each pose. Keep every late joint crossing and every missed
+   switch. Rebuild the [ranking](../sdk/discovery/check_creature_pitch_landing.py)
+   from the full panel. Require independent repeated starts for
+   the top three and all controls. Keep prepared recovery
+   separate from entry after a push.
+3. **Confirm the Rapier lead separately.** Keep the [same response](../sdk/discovery/creature_neutral_return_result_v3.json)
    and both controls. Require fresh twelve-second starts, both
    signs, both orders and independent reconstruction on a new
    publication. Measure whether the advantage lasts after the
