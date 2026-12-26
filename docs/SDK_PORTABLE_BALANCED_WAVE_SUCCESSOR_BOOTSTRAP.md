@@ -310,6 +310,21 @@ body 4 sign 1 returns later crossed the joint 7 angle boundary.
 Neither the delay nor the early distance gain establishes safe
 walking for twelve seconds.
 
+[Component 57](../sdk/discovery/creature_comparison_component_v57.json)
+records [1,024 scored starts](../sdk/discovery/creature_pitch_landing_result_v1.json)
+after 32 ungraded starts. All 864 switches reached the motors.
+Of 216 programs, 27 finished all four poses. All 27 used a
+near hip target of -0.7 and a near knee target of zero in
+normalized units. The original strokes, switch levels and
+opposite hip targets varied. The first three finished with
+a worst vertical alignment of about 0.428, where 1 is fully
+upright. Repeat 1072, 1000 and 1144 against fresh controls
+in all positions. The [event reconstruction](../sdk/discovery/creature_landing_divergence_result_v1.json)
+keeps departures before delivery separate from later changes.
+Of 20 starts that reached stance, 18 crossed a hip limit
+later. Two clean starts on a single prepared pose do not
+establish standing, entry or transfer.
+
 [Component 56](../sdk/discovery/creature_comparison_component_v56.json)
 prepares a [single change in approach](../sdk/discovery/creature_pitch_landing_design_v1.json)
 during the ascent from an 80 degree drop. Two calculations check

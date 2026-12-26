@@ -15,32 +15,28 @@ earlier decisions stay in the [dated history](SDK_PRODUCT_AND_ADAPTATION_ROADMAP
 <a id="current-execution-order---2026-12-20"></a>
 <a id="current-execution-order---2026-12-19"></a>
 
-**Resume from [comparison 56](../sdk/discovery/creature_comparison_component_v56.json).**
+**Resume from [comparison 57](../sdk/discovery/creature_comparison_component_v57.json).**
 [Verify source, ownership, identities and receipts](#resume-and-close-a-decision).
-The [last complete ascent](../sdk/discovery/creature_pitch_duration_result_v1.json)
-lost the gain after an early rise on all 48 active steep starts.
-The [measured leg change](../sdk/discovery/creature_pitch_landing_design_v1.json)
-is ready for a fresh pilot. Replay on the original states checks
-which motor commands would have changed. It cannot predict a fall.
+The [screen](../sdk/discovery/creature_pitch_landing_result_v1.json)
+found 27 of 216 programs that improved on all four prepared
+poses. None of the top three entered the stance controller.
+The [timing comparison](../sdk/discovery/creature_landing_divergence_result_v1.json)
+keeps the first changed command, load and alignment on every
+start. Keep improvement and standing separate.
 
-1. **Reconstruct the 32 ungraded starts.** Use the
-   [declared pilot](../sdk/discovery/creature_pitch_landing_route_v1.json)
-   and [native owner](../sdk/discovery/run_creature_native.py).
-   Keep both bodies, both roll angles and all four controls.
-   Require all 16 changes to appear before command 48 and verify
-   every recorded control and solver observation. Reopen the
-   result independently before starting any main panel.
-2. **Measure all 216 programs on each pose.** In order, use
-   [front near](../sdk/discovery/creature_pitch_landing_front_near_v1.json),
-   [front side](../sdk/discovery/creature_pitch_landing_front_side_v1.json),
-   [rear near](../sdk/discovery/creature_pitch_landing_rear_near_v1.json)
-   and [rear side](../sdk/discovery/creature_pitch_landing_rear_side_v1.json).
-   Retain the same pilot for every role and 40 new controls on
-   each pose. Keep every late joint crossing and every missed
-   switch. Rebuild the [ranking](../sdk/discovery/check_creature_pitch_landing.py)
-   from the full panel. Require independent repeated starts for
-   the top three and all controls. Keep prepared recovery
-   separate from entry after a push.
+1. **Repeat 1072, 1000 and 1144 in that order.** Test each
+   on every pose against new brakes and all three original
+   strokes. Rotate all four batch positions and balance order.
+   Require the original early and late gains, every joint
+   check and the last floor against both fresh controls and
+   the same start at solve 240. Preserve every prior grade.
+2. **Check stance separately.** Eighteen of 20 starts that
+   entered stance crossed a rear hip limit later. Only 1129
+   and 1131 reached stance cleanly and only on the exact
+   side on body 1. Program 1131 had three or more feet
+   carrying load at only six solves. Check support and
+   the first loss of contact before targeting a new test. Keep that pose
+   separate from the four-pose comparison and from entry.
 3. **Confirm the Rapier lead separately.** Keep the [same response](../sdk/discovery/creature_neutral_return_result_v3.json)
    and both controls. Require fresh twelve-second starts, both
    signs, both orders and independent reconstruction on a new

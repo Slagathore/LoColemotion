@@ -4327,6 +4327,53 @@ carries all four openings forward. Retain the earlier motor projection
 sources, licensing limits and distinction between Jolt images.
 These comparisons add no outside data, training authority or release claim.
 
+### 2026-12-25. Sustained alignment and two clean entries into stance mode
+
+[Component 57](../../sdk/discovery/creature_comparison_component_v57.json)
+keeps all [four poses](../../sdk/discovery/creature_pitch_landing_result_v1.json).
+The 32 ungraded starts exercised both limbs and both rolls.
+Each pose then received 216 new movements, ten fresh brakes
+and ten starts on each of three unchanged strokes. Every
+change reached the motors before command 48. In 58 starts
+the issued values changed later than the posture request.
+
+**Screen.** Of 864 changes, 846 stayed within the guards.
+Of 216 programs, 27 finished on all four poses. All 27
+held the near hip at -0.7 and the near knee at zero in
+the normalized target convention. Every combination of
+the other three choices in that slice finished. The first
+three were 1072, 1000 and 1144. They used different opening
+strokes and the same posture from 0.04 alignment. Their
+lowest final floors were about 0.428. No selected start
+entered stance. Require new starts in all four positions
+and all original comparisons before crediting this result.
+
+**First departures.** The [two event readers](../../sdk/discovery/creature_landing_divergence_result_v1.json)
+checked every solve against ten unchanged strokes on
+the same pose and opening. Before the first delivered
+change, all three measures stayed within their measured
+ranges. Afterwards alignment departed first on 810
+starts and tied with the center of vertical load on 36.
+That center moved outside the range first on 18. A new
+set of loaded parts never led. This comparison cannot
+identify a cause. Of 864 starts, 148 finished their pose.
+The long margin was the first miss in 668.
+
+**A different outcome on one body.** Stance mode uses
+height and alignment. It appeared in 20 changed starts
+on body 1 and in none of 160 controls. Eighteen reached
+the mode before a rear hip crossed its limit at solves
+843 through 892. Two clean starts came from the exact
+side. Program 1129 entered for 18 commands. Program 1131
+remained in that mode from command 153 through 263 and
+kept its last floor above 0.984. Each program missed
+the other three poses. Program 1129 never loaded three
+feet together. Program 1131 first did so at solve 1205.
+Of the remaining 116 solves including that one, only
+six had at least three feet carrying upward force.
+Neither the first stance command nor the endpoint at
+2.2 seconds tests entry or a twelve-second hold.
+
 ### 2026-12-25. A measured change of leg posture during the rise
 
 [Comparison 56](../../sdk/discovery/creature_comparison_component_v56.json)
