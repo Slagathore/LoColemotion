@@ -310,6 +310,26 @@ body 4 sign 1 returns later crossed the joint 7 angle boundary.
 Neither the delay nor the early distance gain establishes safe
 walking for twelve seconds.
 
+[Component 55](../sdk/discovery/creature_comparison_component_v55.json)
+records the [neutral response](../sdk/discovery/creature_neutral_return_result_v3.json)
+on Rapier bodies 2 and 4. The six ungraded starts and independent
+review passed the scoring prerequisite. The 24 fresh starts
+retained both signs and both orders. Both controls reproduced
+all earlier grades. Every signed input reached the host.
+All eight interrupted starts remained eligible, regained
+forward displacement after the ramp and finished ahead of both
+matching opening controls. Every uninterrupted stride tipped.
+
+The [two event readings](../sdk/discovery/creature_response_sequence_result_v1.json)
+agree on 34,584 boundaries. The feet first differed four to
+six steps after the alert. Rear left contact remained present
+on every responding start. The mean gain over opening 7 was
+0.195 m over the scored interval. After the alert the response
+lost relative distance to that opening. Require fresh twelve-second
+confirmation, then measure persistence and isolate the change
+before considering transfer. Both repetitions use the same
+four exposed pairs. Keep the recovery and entry claims separate.
+
 [Component 54](../sdk/discovery/creature_comparison_component_v54.json)
 traces a [second interruption](../sdk/discovery/creature_neutral_return_result_v2.json)
 to the check between a verified pilot and the scored comparison.

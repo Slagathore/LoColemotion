@@ -15,40 +15,32 @@ earlier decisions stay in the [dated history](SDK_PRODUCT_AND_ADAPTATION_ROADMAP
 <a id="current-execution-order---2026-12-20"></a>
 <a id="current-execution-order---2026-12-19"></a>
 
-**Resume from [comparison 54](../sdk/discovery/creature_comparison_component_v54.json).**
+**Resume from [comparison 55](../sdk/discovery/creature_comparison_component_v55.json).**
 [Verify source, ownership, identities and receipts](#resume-and-close-a-decision).
-The [second neutral pilot](../sdk/discovery/creature_neutral_return_result_v2.json)
-passed independent review. Both interruptions began at command 1,098.
-The next check asked for the pilot roster without a role argument and
-stopped before opening the scored comparison. Keep all six valid pilot
-starts ungraded. Preserve the [first invalid attempt](../sdk/discovery/creature_neutral_return_result_v1.json)
-and all 24 withheld slots from each registration.
+The [neutral interval](../sdk/discovery/creature_neutral_return_result_v3.json)
+kept all eight Rapier responses eligible. All eight unchanged
+strides tipped. All four exposed body and sign pairs gained on
+both starts. Scored distance averaged 1.383 m against 1.187 m
+for opening 7. The [timing of the response](../sdk/discovery/creature_response_sequence_result_v1.json)
+also shows a cost. From the alert to the end it gained only
+0.078 m against 0.340 m for opening 7. Keep the lead at twelve
+seconds and its persistence as separate questions.
 
-1. **Check the whole handoff.** Use the [new roster](../sdk/discovery/creature_neutral_return_v3.json)
-   and its [owner](../sdk/discovery/run_creature_neutral_return.py)
-   on one unchanged publication. The [same response](../sdk/discovery/creature_neutral_return_design_v3.json)
-   must reach the original restart on both signs of body 2.
-   Require the [serial and partitioned readings](../sdk/discovery/check_creature_neutral_return.py)
-   to agree. Verify that the shared prerequisite accepts that exact
-   pilot, its ordered six starts and its independent receipt.
-2. **Measure the response on 24 scored starts.** Keep
-   opening 7, uninterrupted stride 187 and the new response
-   together. Require equal motion and motor words before the
-   common alert and a measured change at it. Check early
-   distance, full distance, every motion and delivery veto
-   and forward movement after the restart. On a miss locate
-   the first changes in the feet, speed, tilt and joints.
-   The [same alarm on other engines](../sdk/discovery/creature_cycle_transfer_result_v1.json)
-   could disrupt eligible walks. Keep this response on Rapier.
-3. **Keep recovery separate.** Use the [longer prepared drops](../sdk/discovery/creature_pitch_duration_result_v1.json)
-   and [their analysis](../sdk/discovery/creature_comparison_component_v51.json)
-   to change the approach before hip torque saturates.
-   All twelve steep active starts without a crossing had
-   [negative upper bounds](../sdk/discovery/creature_friction_reserve_result_v1.json)
-   for the projected impulse under fixed traction in the
-   60 solves ending at the peak. Sweep coordinated leg
-   placements against fresh controls. Retain both original
-   clocks and the separate entry problem.
+1. **Change the approach on the steep drops.** The
+   [continuing strokes](../sdk/discovery/creature_pitch_duration_result_v1.json)
+   lost the early gain on all 48 active steep starts. On every
+   start that stayed inside the joint limits the [projected impulse](../sdk/discovery/creature_friction_reserve_result_v1.json)
+   had a negative upper bound under the fixed friction reserve
+   over the last 60 solves to the peak. Sweep coordinated leg
+   placements during the ascent against the same controls.
+   Preserve the two clocks, late joint vetoes and entry question.
+2. **Confirm the Rapier lead separately.** Keep the [same response](../sdk/discovery/creature_neutral_return_result_v3.json)
+   and both controls. Require fresh twelve-second starts, both
+   signs, both orders and independent reconstruction on a new
+   publication. Measure whether the advantage lasts after the
+   original endpoint. Isolate the change before any transfer.
+   The [speed alarm](../sdk/discovery/creature_cycle_transfer_result_v1.json)
+   also fires on eligible walks on other engines.
 
 Use one native child at a time. Four contained offline readers can
 reconstruct a complete panel only after native work exits. Keep the

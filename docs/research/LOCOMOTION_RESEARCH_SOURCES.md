@@ -4327,6 +4327,54 @@ carries all four openings forward. Retain the earlier motor projection
 sources, licensing limits and distinction between Jolt images.
 These comparisons add no outside data, training authority or release claim.
 
+### 2026-12-25. Preserving the early Rapier gain through twelve seconds
+
+[Comparison 55](../../sdk/discovery/creature_comparison_component_v55.json)
+completed the [neutral interval and restart](../../sdk/discovery/creature_neutral_return_result_v3.json)
+on both signs of bodies 2 and 4. The six pilot starts passed
+the repaired handoff. They did not enter the score. Both orders
+of the 24 scored starts agreed exactly. The 20 control grades
+and ten existing alerts across both roles matched the previous
+recordings. Independent readers verified 41,760 commands.
+All 24 scored starts passed delivery. All eight opening walks
+and all eight responding walks stayed eligible. Each unchanged
+stride 187 exceeded the tilt limit and touched the torso down.
+
+**Travel.** The score measures torso X displacement from
+boundary 240 to 1,440 in a twelve-second test. Each row gives
+one exposed pair. The repeated starts returned the same values.
+
+| Body | Sign | Opening 7 (m) | Response (m) | Lead (m) |
+| --- | --- | ---: | ---: | ---: |
+| 2 | 0 | 1.18204 | 1.32865 | 0.14661 |
+| 2 | 1 | 1.18311 | 1.33499 | 0.15188 |
+| 4 | 0 | 1.19197 | 1.42289 | 0.23091 |
+| 4 | 1 | 1.19201 | 1.44402 | 0.25202 |
+
+**Timing.** The [independent event readings](../../sdk/discovery/creature_response_sequence_result_v1.json)
+agree on 34,584 boundaries. The speed cue arrived at 1,096 or
+1,098 during backward motion. First the signed motor words
+changed. Speed, tilt and joint motion differed at the next
+boundary. The set of feet differed four to six steps after
+the change. The rear left foot stayed present on all eight
+responses. It left on all eight unchanged strides. They crossed
+0.6 rad 65 to 79 steps after the cue. The responding walks
+stayed below the warning threshold after the cue. These are
+contact observations. The sequence alone cannot identify the
+supporting impulse.
+
+**Why the lead still needs testing.** The neutral interval
+and ramp cost 0.039 to 0.082 m. Every responding walk gained
+0.138 to 0.146 m after the ramp. Over the whole interval
+from the cue to the end the response gained a mean 0.078 m.
+Opening 7 gained 0.340 m over that same interval. The earlier
+lead was large enough to finish 16.45% ahead on the ratio of
+means. Require a fresh comparison on the original clock and
+a later observation before crediting persistence. Isolate the
+contribution of the intervention on Rapier. The
+[other engines](../../sdk/discovery/creature_cycle_transfer_result_v1.json)
+have different warning patterns. Keep them separate.
+
 ### 2026-12-25. Checking the link between replay and scoring
 
 [Comparison 54](../../sdk/discovery/creature_comparison_component_v54.json)
