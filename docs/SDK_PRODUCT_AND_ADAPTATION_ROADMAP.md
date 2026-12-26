@@ -17,29 +17,29 @@ earlier decisions stay in the [dated history](SDK_PRODUCT_AND_ADAPTATION_ROADMAP
 <a id="current-execution-order---2026-12-20"></a>
 <a id="current-execution-order---2026-12-19"></a>
 
-**Resume from [comparison 60](../sdk/discovery/creature_comparison_component_v60.json).**
+**Resume from [comparison 61](../sdk/discovery/creature_comparison_component_v61.json).**
 [Verify source, ownership, identities and receipts](#resume-and-close-a-decision).
-The [first result](../sdk/discovery/creature_neutral_return_result_v3.json)
-preserved the Rapier distance advantage through twelve seconds
-on four exposed pairs. The [repeat](../sdk/discovery/creature_neutral_return_design_v4.json)
-changes acquisition order while preserving the response, score,
-motor settings, initial states and both controls.
+The [fresh Rapier comparison](../sdk/discovery/creature_neutral_return_result_v4.json)
+reproduced all four gains in the opposite acquisition order.
+The [paired reading](../sdk/discovery/creature_response_repetition_result_v1.json)
+found the same motion and alarms on all 24 scored starts.
+At twelve seconds the responding walk still led opening 7
+by 0.19535 m on average. It gave up 0.26208 m of its earlier
+advantage after the alarm.
 
-1. **Run and check the new pilot.** Use the [signed plan](../sdk/discovery/creature_neutral_return_v4.json)
-   with the [feedback owner](../sdk/discovery/run_creature_feedback.py).
-   Use six starts on body 2. Require complete delivery, both
-   interventions, both returns to full motion and agreement
-   between the serial and partitioned readings. Require the
-   new independent verification for this publication.
-2. **Repeat the four comparisons.** Run all 24 fresh starts
-   on bodies 4 and 2, sign 1 then 0. Compare the response
-   with stride 187 and opening 7. Verify both repetitions,
-   early distance, eligibility, distance in the final ten
-   seconds and positive motion after the ramp. Compare
-   observations, actions and alerts with the earlier starts
-   on both publications. On a recurring gain isolate the
-   interruption against a direct switch and extend the clock.
-   Keep a missed result and find the first difference.
+1. **Separate the pause from the change of gait.** Refine this
+   confirmed result on the same two bodies and both signs. Keep
+   opening 7 unchanged. At the same measured alarm return directly
+   to the wave or suppress amplitude for 32 commands and restore it
+   over 64. Keep phase and motor limits fixed. Match the input and
+   measured output at the change before interpreting a difference.
+2. **Test how long the advantage lasts.** Retain the 520-command
+   and twelve-second comparisons. Add two whole wave periods.
+   Inspect each new endpoint and require forward travel in each
+   additional period for a claim of persistence. Keep the earlier
+   result if that fails. Record the first changed motion or loss
+   of eligibility. Freeze the comparison, limits, rules, start
+   order and both readers before new evidence.
 
 3. **Compare the prepared movements across engines.** Carry
    1072, 1000 and 1144 and all four controls to targeted

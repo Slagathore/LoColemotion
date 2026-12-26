@@ -310,6 +310,19 @@ body 4 sign 1 returns later crossed the joint 7 angle boundary.
 Neither the delay nor the early distance gain establishes safe
 walking for twelve seconds.
 
+[Component 61](../sdk/discovery/creature_comparison_component_v61.json)
+reports [four repeated gains](../sdk/discovery/creature_neutral_return_result_v4.json)
+through twelve seconds on this Rapier build. Reordering the
+starts preserved the [same 24 histories](../sdk/discovery/creature_response_repetition_result_v1.json).
+The response averaged 1.38264 m in the last ten seconds against
+1.18728 m for opening 7. All eight unchanged strides tipped.
+The lead developed before the warning. After it the response
+advanced only 0.07825 m against 0.34033 m for opening 7.
+Keep the result scoped to two exposed bodies and both initial
+velocity signs. Compare the amplitude schedule against an
+immediate change and test two further wave periods before
+considering any transfer. No automatic adoption or qualification.
+
 [Component 60](../sdk/discovery/creature_comparison_component_v60.json)
 keeps the [Rapier comparison](../sdk/discovery/creature_neutral_return_result_v3.json)
 fixed while changing the order of fresh starts. The

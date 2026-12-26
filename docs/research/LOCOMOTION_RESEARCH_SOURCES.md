@@ -4327,6 +4327,33 @@ carries all four openings forward. Retain the earlier motor projection
 sources, licensing limits and distinction between Jolt images.
 These comparisons add no outside data, training authority or release claim.
 
+### 2026-12-26. Repeating the four Rapier gains
+
+[Component 61](../../sdk/discovery/creature_comparison_component_v61.json)
+closed the [fresh starts](../../sdk/discovery/creature_neutral_return_result_v4.json)
+on the same two bodies, impairment and signed lateral velocities.
+All six ungraded starts cleared the delivery check. Each of the
+four body and sign comparisons passed twice. From seconds two
+through twelve the response added between 0.14661 m and 0.25202 m
+over opening 7. All eight continuous strides tipped. All eight
+responses and eight opening controls stayed eligible.
+
+**What repeated.** Changing the acquisition order moved each
+start to another slot. Two readings of the [paired histories](../../sdk/discovery/creature_response_repetition_result_v1.json)
+checked the original and fresh records at 34,584 pairs of
+boundaries and reconstructed 69,120 replies. All 24 trajectories
+agreed, including the warnings and grades. Repeated measurements
+of the same cases do not increase the number of bodies tested.
+
+**Where the lead came from.** The gap from boundary 240 to the
+warning averaged 0.45743 m. During the pause and ramp the response
+moved backward 0.06406 m, then forward 0.14230 m. Over that same
+post-warning interval opening 7 gained 0.34033 m. Subtracting
+the two displacements leaves a mean advantage of 0.19535 m at
+the end. Test whether the pause itself matters and whether that
+remaining advantage lasts another two periods. Keep standing and
+engine transfer as separate decisions.
+
 ### 2026-12-26. Reversing the order of the Rapier comparison
 
 [Component 60](../../sdk/discovery/creature_comparison_component_v60.json)
