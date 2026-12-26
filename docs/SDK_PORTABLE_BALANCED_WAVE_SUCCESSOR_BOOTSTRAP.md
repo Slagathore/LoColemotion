@@ -310,6 +310,21 @@ body 4 sign 1 returns later crossed the joint 7 angle boundary.
 Neither the delay nor the early distance gain establishes safe
 walking for twelve seconds.
 
+[Component 59](../sdk/discovery/creature_comparison_component_v59.json)
+confirms [1072, 1000 and 1144](../sdk/discovery/creature_landing_repeat_result_v2.json)
+on four prepared Warp poses. Each had 16 clean finishes
+across the four batch positions. The lowest alignment
+in the final window was at least 0.19046 above the best
+control on the same pose. Every [first change](../sdk/discovery/creature_landing_repetition_drift_result_v1.json)
+repeated at its earlier command. No selected start entered
+stance. The [standing review](../sdk/discovery/creature_landing_dwell_result_v1.json)
+found no fully successful sample across 1,152 histories.
+One other program on one pose held four loaded feet for
+six solves. Rotation was too fast throughout those six.
+Keep that lead separate from the three repeated gains,
+from the [invalid pilot](../sdk/discovery/creature_landing_repeat_result_v1.json)
+and from any test of entry after a fall.
+
 [Component 58b](../sdk/discovery/creature_comparison_component_v58b.json)
 keeps the [first repeat pilot](../sdk/discovery/creature_landing_repeat_result_v1.json)
 invalid. All 32 starts ran. The owner called a missing

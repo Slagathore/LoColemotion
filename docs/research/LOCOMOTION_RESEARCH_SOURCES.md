@@ -4327,6 +4327,47 @@ carries all four openings forward. Retain the earlier motor projection
 sources, licensing limits and distinction between Jolt images.
 These comparisons add no outside data, training authority or release claim.
 
+### 2026-12-26. Three repeated gains and a short interval of support
+
+[Component 59](../../sdk/discovery/creature_comparison_component_v59.json)
+retains the [failed first pilot](../../sdk/discovery/creature_landing_repeat_result_v1.json)
+and 128 withheld starts. On a [new publication](../../sdk/discovery/creature_landing_repeat_result_v2.json)
+the 32 ungraded starts passed both readers. The 128 scored
+starts included 32 brakes, 48 continuing strokes and 48
+selected movements. Every selected movement improved on
+its own early endpoint and the best final floor among all
+20 controls on that pose. None crossed a joint limit.
+Each program passed four fresh starts on each of the four
+prepared poses. The smallest advantage over the early
+endpoint was 0.18548 and over the controls was 0.19046.
+The final floors lay between 0.42824 and 0.47557 on a
+scale where 1 is fully upright. No selected start entered
+stance mode.
+
+**Differences after selection.** The [event readers](../../sdk/discovery/creature_landing_repetition_drift_result_v1.json)
+matched each fresh movement to the same program and pose
+in the screen. Every changed word first appeared at the
+original command. Against the screened history, six had
+a later departure of the load center. The other 42 never
+left the declared ranges. All final floors differed by
+less than 0.0000003. Against fresh unchanged strokes,
+alignment departed first in all 48 cases. Differences in
+arrival time and support remain descriptive.
+
+**Support.** The [standing readers](../../sdk/discovery/creature_landing_dwell_result_v1.json)
+checked all 1,520,640 solves across both scored studies.
+Among the 48 new placements, eight reported four contacts
+at least once and four loaded all four feet. No solve
+in either study met all six standing conditions. Among
+admissible histories only program 1131 on body 1 at the
+exact side came within one condition. At its first stance
+request only the rear feet carried load. At solves 1205
+through 1210, all four did. Only angular speed failed
+then. At solve 1211 both rear contacts disappeared.
+On 254 solves, including the last one, only the contact
+requirement failed. Keep these measured clocks separate
+from entry, a new twelve-second test and engine transfer.
+
 ### 2026-12-25. Restoring the final pilot coverage check
 
 [Component 58b](../../sdk/discovery/creature_comparison_component_v58b.json)

@@ -5,7 +5,9 @@ self-correcting locomotion in the SDK and live Studio. Detailed experiments
 stay in their result records and the [portable lineage](SDK_PORTABLE_BALANCED_WAVE_SUCCESSOR_BOOTSTRAP.md);
 earlier decisions stay in the [dated history](SDK_PRODUCT_AND_ADAPTATION_ROADMAP_HISTORY_2026-11-01.md).
 
-## Current execution order - 2026-12-25
+## Current execution order - 2026-12-26
+
+<a id="current-execution-order---2026-12-25"></a>
 
 <a id="current-execution-order---2026-12-24"></a>
 
@@ -15,43 +17,36 @@ earlier decisions stay in the [dated history](SDK_PRODUCT_AND_ADAPTATION_ROADMAP
 <a id="current-execution-order---2026-12-20"></a>
 <a id="current-execution-order---2026-12-19"></a>
 
-**Resume from [comparison 58b](../sdk/discovery/creature_comparison_component_v58b.json).**
+**Resume from [comparison 59](../sdk/discovery/creature_comparison_component_v59.json).**
 [Verify source, ownership, identities and receipts](#resume-and-close-a-decision).
-The [first pilot](../sdk/discovery/creature_landing_repeat_result_v1.json)
-completed native replay, then failed to collect coverage.
-The old route is invalid and all 128 scored starts stayed
-closed. The repaired reader verified the saved inputs.
-Only a fresh pilot can admit the comparison.
-The [screen](../sdk/discovery/creature_pitch_landing_result_v1.json)
-ranked 216 programs over four steep prepared drops. Keep its first
-three choices in order, including all earlier misses. The
-[fresh comparison](../sdk/discovery/creature_landing_repeat_design_v2.json)
-checks whether they work in all four batch positions.
+On [fresh starts](../sdk/discovery/creature_landing_repeat_result_v2.json)
+the three selected placements each sustained a gain on all 16
+trials. No sample in the [two studies](../sdk/discovery/creature_landing_dwell_result_v1.json)
+met every standing condition. Keep the old invalid pilot and
+all earlier misses. Preserve the three partial improvements.
 
-1. **Check the 32 ungraded starts.** Use the [pilot](../sdk/discovery/creature_landing_repeat_route_v2.json)
-   and [native owner](../sdk/discovery/run_creature_native.py).
-   Check both ends, both rolls, all four brakes and 16 early
-   changes to the issued commands. Reconstruct every motion and
-   the unchanged controls independently.
-2. **Compare 128 new starts.** Use that same verified pilot
-   for the [rotated assignments](../sdk/discovery/creature_landing_repeat_main_v2.json).
-   Each selected code has four fresh starts on each pose.
-   Compare to eight brakes and twelve original motions on that
-   pose. Keep every veto, both duration clocks and the last
-   floor. Require all sixteen finishes plus all four earlier
-   ones for confirmation. [Check every result again](../sdk/discovery/check_creature_landing_repeat.py).
-   Trace the first differences from the selected histories
-   and the new unchanged strokes. Reconstruct the standing
-   criteria across the screen and the repeat. Check reported
-   contact separately from positive upward force. Preserve
-   each original grade. Keep entry after a fall separate.
-3. **Confirm the Rapier lead separately.** Keep the [same response](../sdk/discovery/creature_neutral_return_result_v3.json)
+1. **Confirm the Rapier lead separately.** Keep the [same response](../sdk/discovery/creature_neutral_return_result_v3.json)
    and both controls. Require fresh twelve-second starts, both
    signs, both orders and independent reconstruction on a new
    publication. Measure whether the advantage lasts after the
    original endpoint. Isolate the change before any transfer.
    The [speed alarm](../sdk/discovery/creature_cycle_transfer_result_v1.json)
    also fires on eligible walks on other engines.
+2. **Compare the prepared movements across engines.** Carry
+   1072, 1000 and 1144 and all four controls to targeted
+   CPU MuJoCo, Rapier and Jolt trials on the same exposed
+   cases. Match the initial state, input order, limits and
+   windows. Report differences in support and delivery
+   alongside agreement by engine and across common cases.
+   A missing reset or measurement blocks that comparison.
+3. **Separate the near miss from the repeated gains.** On
+   body 1 at the exact side, program 1131 rotated too fast
+   on the six solves that loaded all four feet. Both rear
+   feet then lost contact. Check which motion to slow and
+   whether it repeats. Preserve the opposite roll and all
+   original controls, full standing conditions and twelve
+   seconds for confirmation. A prepared drop cannot test
+   entry after an actual disturbance.
 
 Use one native child at a time. Four contained offline readers can
 reconstruct a complete panel only after native work exits. Keep the
