@@ -4327,6 +4327,43 @@ carries all four openings forward. Retain the earlier motor projection
 sources, licensing limits and distinction between Jolt images.
 These comparisons add no outside data, training authority or release claim.
 
+### 2026-12-25. Repeating the three highest ranked switches
+
+[Component 58](../../sdk/discovery/creature_comparison_component_v58.json)
+selects 1072, 1000 and 1144 from the [complete panel](../../sdk/discovery/creature_pitch_landing_result_v1.json).
+Each screening score used one start on each of four poses.
+Variation across new starts and across batch positions could
+change the order. The [repeat](../../sdk/discovery/creature_landing_repeat_design_v1.json)
+keeps the choices, original strokes, contact limits, endpoint
+and vetoes. There is no replacement for a missed trial.
+
+**Assignment.** Each pose receives four repetitions. Each
+uses two brakes, three unchanged approaches and the three
+selected programs. Rotate positions and put each program
+in the first batch twice and the second batch twice. For
+a repeated finish require all 16 starts of that code. For
+confirmation also require four original finishes. Retain
+both results even when they differ.
+
+**Prior checks.** Replaying 33,792 commands from 92 retained
+histories verified all 128 proposed assignments, signed words
+and switch times on the old inputs. Both rosters passed 911
+checks and independent review. Fresh motion still requires
+the full [pilot](../../sdk/discovery/creature_landing_repeat_route_v1.json)
+and its exact proof on this publication. Keep each earlier
+grade and every new outcome.
+
+**Two later checks.** The [comparison](../../sdk/discovery/creature_comparison_component_v58.json)
+also fixes the two archive questions and reader digests.
+Match each repeat to the original choice and four new
+unchanged strokes. Check for earlier departures and
+movement after the first changed command. Separately
+apply the [standing conditions](../../sdk/discovery/creature_righting.py)
+to all 1,152 scored histories in the two studies. Keep
+reported contacts and positive upward loads separate.
+No reading can extend a history beyond 2.2 seconds or
+change a selection.
+
 ### 2026-12-25. Sustained alignment and two clean entries into stance mode
 
 [Component 57](../../sdk/discovery/creature_comparison_component_v57.json)

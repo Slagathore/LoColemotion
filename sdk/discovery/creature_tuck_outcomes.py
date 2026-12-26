@@ -52,7 +52,7 @@ def rehearsal(c, creatures, bindings):
                 and [m["maximum_target_speed_rad_s"] for m in spec["actuators"]] == [3.5]*8
                 and tuple(creature["spec"]["geom_names"]) == NAMES, "Prepared evaluator model")
         if pose not in seen:
-            if c["study"] in ("end_pitch_v1", "pitch_duration_v1", "pitch_landing_v1"):
+            if c["study"] in ("end_pitch_v1", "pitch_duration_v1", "pitch_landing_v1", "landing_repeat_v1"):
                 from check_creature_end_pitch import check_reset
                 check_reset(creature, role, *family.reset(creature, role))
             else:
@@ -245,7 +245,7 @@ def verified_stream(path, expected, n):
 
 def open_batch(path, cells, family=trial):
     history = LongHistory if family.STUDY == "pitch_duration_v1" else History
-    if family.STUDY == "pitch_landing_v1":
+    if family.STUDY in ("pitch_landing_v1", "landing_repeat_v1"):
         history = family.Record
     controls_count = 4*history.commands
     meta = json.loads((path / "worker-result.json").read_bytes())
@@ -308,7 +308,7 @@ def inspect_role(folder, c, audit):
     route = role == "route"
     order = family.assignments(role)
     count = len(order)
-    audit_scope(audit, count, route, duration=c["study"] in ("pitch_duration_v1", "pitch_landing_v1"))
+    audit_scope(audit, count, route, duration=c["study"] in ("pitch_duration_v1", "pitch_landing_v1", "landing_repeat_v1"))
     require(len(c["cells"]) == count and family.validates_capture(c), "Incomplete tuck motion declaration")
     rows = []
     for i, report in enumerate(audit["batches"]):
@@ -320,7 +320,7 @@ def inspect_role(folder, c, audit):
         require(all(trial.same(cell, family.declaration_for(role, *order[index]))
                     for cell, index in zip(cells, indices, strict=True)), "Missing prepared stroke")
         rows.extend(open_batch(Path(folder)/"native"/report["batch_id"], cells, family))
-    if c["study"] in ("end_pitch_v1", "pitch_duration_v1", "pitch_landing_v1"):
+    if c["study"] in ("end_pitch_v1", "pitch_duration_v1", "pitch_landing_v1", "landing_repeat_v1"):
         return dict(coverage=family.coverage_metrics(rows, route), observations=rows)
     return dict(coverage=coverage(rows, route, repeat=role == "main"), observations=rows)
 

@@ -70,6 +70,9 @@ def policy(case, code):
 
 
 def crosscheck_schedule(c, bindings):
+    if c.get("study") == "landing_repeat_v1":
+        from check_creature_landing_repeat import crosscheck
+        return crosscheck(c, bindings)
     if c.get("study") == "pitch_landing_v1":
         from check_creature_pitch_landing import crosscheck
         return crosscheck(c, bindings)
@@ -284,7 +287,7 @@ def confirm_rows(archive, c, bindings, core, observed):
     from creature_cpu_impact import reset
     poses = cases()
     verify = placement.placement
-    landing = c["study"] == "pitch_landing_v1"
+    landing = c["study"] in ("pitch_landing_v1", "landing_repeat_v1")
     duration = landing or c["study"] == "pitch_duration_v1"
     n = 264 if duration else 48
     if duration or c["study"] == "end_pitch_v1":
@@ -352,10 +355,12 @@ def independent_rank(tables):
                 training_data_authority=False, physical_acceptance_authority=False, release_authority=False)
 
 
-def reopen(evidence, name, sha, source, role, synthetic, core_path, status, route=None, *, repeat=False, pitch=False, duration=False, landing=False):
+def reopen(evidence, name, sha, source, role, synthetic, core_path, status, route=None, *, repeat=False, pitch=False, duration=False, landing=False, confirmation=False):
     from creature_native import declaration, gates
-    require(sum((repeat, pitch, duration, landing)) <= 1, "Ambiguous movement family")
-    if landing:
+    require(sum((repeat, pitch, duration, landing, confirmation)) <= 1, "Ambiguous movement family")
+    if confirmation:
+        from creature_landing_repeat import file
+    elif landing:
         from creature_pitch_landing import file
     elif duration:
         from creature_pitch_duration import file
@@ -439,7 +444,7 @@ def reopen(evidence, name, sha, source, role, synthetic, core_path, status, rout
             proof = r["comparison_route_prerequisite"]
             require(route == (proof["archive_relative_path"], proof["receipt_sha256"])
                     and proof["source_commit"] == source and proof["coverage_complete"]
-                    and proof["route_worlds"] == (32 if pitch or duration or landing else 16) and not proof["physical_acceptance_authority"],
+                    and proof["route_worlds"] == (32 if pitch or duration or landing or confirmation else 16) and not proof["physical_acceptance_authority"],
                     "Prepared pilot prerequisite")
             report["route"] = proof
         report.update(claim=archive.inventory["consumed.json"], audit=archive.inventory["independent-audit.json"],
@@ -454,10 +459,14 @@ def reopen(evidence, name, sha, source, role, synthetic, core_path, status, rout
     return report, r, archive
 
 
-def review(evidence, owners, source, core_path, synthetic=False, status=None, *, repeat=False, pitch=False, duration=False, landing=False):
+def review(evidence, owners, source, core_path, synthetic=False, status=None, *, repeat=False, pitch=False, duration=False, landing=False, confirmation=False):
     from creature_tuck_outcomes import inspect_role
-    require(sum((repeat, pitch, duration, landing)) <= 1, "Ambiguous prepared review")
-    if landing:
+    require(sum((repeat, pitch, duration, landing, confirmation)) <= 1, "Ambiguous prepared review")
+    if confirmation:
+        from creature_landing_repeat import design, assess
+        from check_creature_landing_repeat import independent_assessment, SEQUENCE
+        sequence = list(SEQUENCE)
+    elif landing:
         from creature_pitch_landing import design, assess
         from check_creature_pitch_landing import independent_assessment, SEQUENCE
         sequence = list(SEQUENCE)
@@ -484,7 +493,7 @@ def review(evidence, owners, source, core_path, synthetic=False, status=None, *,
     core = bridge.LocomotionCore(core_path)
     for role, (name, sha) in owners.items():
         item, r, archive = reopen(evidence, name, sha, source, role, synthetic, core_path, status or [],
-                                  tuple(owners["route"]) if role != "route" else None, repeat=repeat, pitch=pitch, duration=duration, landing=landing)
+                                  tuple(owners["route"]) if role != "route" else None, repeat=repeat, pitch=pitch, duration=duration, landing=landing, confirmation=confirmation)
         if bindings is None:
             bindings = r["bindings"]
         require(bindings == r["bindings"], "Mixed prepared sources or runtimes")
@@ -503,7 +512,7 @@ def review(evidence, owners, source, core_path, synthetic=False, status=None, *,
     if panels and landing:
         decision = assess({k: observed[k] for k in sequence[1:]})
         require(strict(decision, independent_assessment(panels)), "Pitch landing ranking disagrees")
-    elif panels and (repeat or pitch or duration):
+    elif panels and (repeat or pitch or duration or confirmation):
         decision = assess(observed["main"])
         require(strict(decision, independent_assessment(panels["main"])), "Repeat outcome disagrees")
     elif panels:
@@ -517,15 +526,21 @@ def review(evidence, owners, source, core_path, synthetic=False, status=None, *,
                 model_trained=False, equivalence_authority=False)
 
 
-def retained_review(*, repeat=False, pitch=False, duration=False, landing=False):
+def retained_review(*, repeat=False, pitch=False, duration=False, landing=False, confirmation=False):
     """The contained offline owner binds the exact input receipts and interpreter."""
     import os
     from creature_archive_location import archive_location
     programs = ["creature_tuck_motion.py", "creature_tuck_outcomes.py", "check_creature_tuck_motion.py"]
-    require(sum((repeat, pitch, duration, landing)) <= 1, "Ambiguous retained review")
-    if repeat or pitch or duration or landing:
+    require(sum((repeat, pitch, duration, landing, confirmation)) <= 1, "Ambiguous retained review")
+    if repeat or pitch or duration or landing or confirmation:
         programs += ["creature_tuck_repeat.py", "check_creature_tuck_repeat.py"]
-    if landing:
+    if confirmation:
+        from creature_landing_repeat import PLAN, PLAN_SHA
+        programs += ["creature_end_pitch.py", "check_creature_end_pitch.py",
+                     "creature_pitch_duration.py", "check_creature_pitch_duration.py",
+                     "creature_pitch_landing.py", "check_creature_pitch_landing.py",
+                     "creature_landing_repeat.py", "check_creature_landing_repeat.py"]
+    elif landing:
         from creature_pitch_landing import PLAN, PLAN_SHA
         programs += ["creature_end_pitch.py", "check_creature_end_pitch.py",
                      "creature_pitch_duration.py", "check_creature_pitch_duration.py",
@@ -552,7 +567,7 @@ def retained_review(*, repeat=False, pitch=False, duration=False, landing=False)
     owners = args["owners"]
     require(all(inv["input_receipts"][name] == sha for name, sha in owners.values()), "Unbound owner inputs")
     result = review(evidence, owners, inv["source_commit"], Path(args["core"]), args["synthetic"], args["status"],
-                    repeat=repeat, pitch=pitch, duration=duration, landing=landing)
+                    repeat=repeat, pitch=pitch, duration=duration, landing=landing, confirmation=confirmation)
     result["decision_scope"] = result["ledger_scope"]
     result["ledger_scope"] = inv["ledger_scope"]
     print(json.dumps(result, allow_nan=False, separators=(",", ":")))

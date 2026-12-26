@@ -310,6 +310,18 @@ body 4 sign 1 returns later crossed the joint 7 angle boundary.
 Neither the delay nor the early distance gain establishes safe
 walking for twelve seconds.
 
+[Component 58](../sdk/discovery/creature_comparison_component_v58.json)
+holds the [screening order](../sdk/discovery/creature_pitch_landing_result_v1.json)
+fixed. The [repeat design](../sdk/discovery/creature_landing_repeat_design_v1.json)
+tests 1072, 1000 and 1144 on the same two bodies and four poses. The
+pilot exercises both signs of pitch and both roll choices.
+An independent check must verify all 16 early changes and
+all four brakes. A separate comparison assigns each program
+to all four positions. It compares every start with fresh
+controls. A single missed finish blocks confirmation. Keep
+each earlier refusal and every new result. A prepared drop
+cannot show how the body reaches the starting pose.
+
 [Component 57](../sdk/discovery/creature_comparison_component_v57.json)
 records [1,024 scored starts](../sdk/discovery/creature_pitch_landing_result_v1.json)
 after 32 ungraded starts. All 864 switches reached the motors.
