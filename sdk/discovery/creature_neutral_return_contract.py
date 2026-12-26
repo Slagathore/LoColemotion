@@ -8,21 +8,21 @@ from creature_command_packet import encode
 from creature_command_sources import checked
 import creature_cycle_watch_contract as previous
 import creature_feedback_contract as stock
-from creature_neutral_return import IMAGE, HOST, PROGRAMS, decision, label, packets as build_packets, schedule
+from creature_neutral_return import IMAGE, HOST, PROGRAMS, decision as original_decision, label, packets as build_packets, schedule
 from creature_reach_return_contract import CHECKS, controller_image
 from creature_signed_contract import host, runtime, rapier_image, identify, expected_id
 import creature_stride_transfer_contract as prior
 from run_creature_host_caps import ROOT, D, ARCHIVE, sha, load
 
 
-PLAN = D / "creature_neutral_return_v3.json"
-DESIGN = D / "creature_neutral_return_design_v3.json"
-COMPONENT = D / "creature_comparison_component_v54.json"
+PLAN = D / "creature_neutral_return_v4.json"
+DESIGN = D / "creature_neutral_return_design_v4.json"
+COMPONENT = D / "creature_comparison_component_v60.json"
 FIELD = "neutral_return"
 READER = D / "check_creature_neutral_return.py"
-ATTEMPT = "locolemotion_neutral_return_attempt_v3"
-DESIGN_SHA = "2079ccaec084242ad72e7efe2c33307260f424971f9e7f821358cfa5afa48488"
-REGISTRATION = ("stride-neutral-return", "test_creature_neutral_return", 131)
+ATTEMPT = "locolemotion_neutral_return_attempt_v4"
+DESIGN_SHA = "dd8a1b3c90ab32238ef862f0f8c06b89fa4554e98e4eb84f567b3040eaa85e1d"
+REGISTRATION = ("stride-neutral-return", "test_creature_neutral_return", 168)
 GATES = previous.GATES + [REGISTRATION]
 INHERIT = """authority automatic_adoption bodies build_plan build_receipt build_source
 build_tree challenge_execution_authority component condition controller_sha256
@@ -37,10 +37,62 @@ instrumented_version executables runtime reply_policy witness_policy opening
 opening_result experiment godot_dependencies signed_transfer measurement_watch""".split()
 
 
+def acquisition(route):
+    require(type(route) is bool, "Expected an acquisition role")
+    if route:
+        return list(schedule(True))
+    # The first block now starts on the other body, sign and control arm.
+    def key(row):
+        body, sign, program, repeat = row
+        index = PROGRAMS.index(program)
+        return -repeat, -body, -index if repeat else index, -sign
+    return sorted(schedule(False), key=key)
+
+
+def decision(packets, observed, signals, route):
+    names = list(keys(route))
+    require([p["cell_id"] for p in packets] == names and list(observed) == list(signals) == names,
+            "Unexpected acquisition order")
+    # The matched estimator keeps its original four cases and both references.
+    lookup = {p["cell_id"]: p for p in packets}
+    canonical = [lookup[label(*item)] for item in schedule(route)]
+    return original_decision(canonical, observed, signals, route)
+
+
+def verify_lead(data, refs):
+    original, event = data["lead"], data["events"]
+    campaign, source = data["evidence"], data["lead_component"]
+    require(campaign["closed_comparisons"] == dict(neutral_return=refs["lead"], response_sequence=refs["events"])
+            and campaign["previous_component"] == original["component"] == event["component"] == refs["lead_component"]
+            and campaign["source_parent_commit"] == original["source_commit"] == event["source_commit"]
+            and source["neutral_return"] == original["declaration"] == refs["lead_plan"]
+            and source["return_design"] == original["design"] == refs["lead_design"]
+            and event["source_result"] == refs["lead"] and event["independent_agreement"] is True
+            and event["decision"]["frames"] == 34584 and original["neutral_lead"] is True
+            and original["controller_sha256"] == IMAGE and original["seed"] == 1062259,
+            "Missing scored predecessor")
+    route, scored = original["route"], original["main"]
+    confirm_pilot(route["decision"])
+    require(scored["archive_relative_path"] == "sdk2-neutral-return-v3"
+            and scored["prior"] == dict(source=route["archive_relative_path"],
+                 owner_sha256=route["receipt"]["sha256"], verification=route["reader"]["archive_relative_path"],
+                 verification_sha256=route["reader"]["receipt"]["sha256"])
+            and scored["complete"] is scored["delivery_review"] is scored["success"] is True
+            and scored["graded"] == 24 and scored["technical_invalid"] == scored["withheld"] == 0
+            and scored["controls"] == 34560 and list(scored["outcomes"]) == [label(*v) for v in schedule(False)]
+            and set(scored["outcomes"]) == set(keys(False)), "Unbound earlier ordering")
+    old = scored["decision"]
+    require(old["copies_agree"] is old["all_delivered"] is old["coverage"] is old["neutral_lead"] is True
+            and old["assessment"]["counts"] == {"gain": 4} and len(old["resumption"]) == 8
+            and all(v["positive_tail"] and v["tail_m"] > 0 for v in old["resumption"])
+            and len(old["matched"]) == 8 and all(v["identified"] and v["assessment"]["verdict"] == "gain"
+                                                   for v in old["matched"]), "Previous lead not established")
+
+
 def keys(route=True):
     """The shared receipt verifier requests the pilot roster without arguments."""
     require(type(route) is bool, "Unrecognized neutral role")
-    return {label(*v): CHECKS[HOST] for v in schedule(route)}
+    return {label(*v): CHECKS[HOST] for v in acquisition(route)}
 
 
 def template():
@@ -59,7 +111,7 @@ def template():
     prior, stopped = data["second_component"], data["failed_handoff"]
     require(prior["neutral_return"] == stopped["declaration"] == refs["second_decl"]
             and prior["return_design"] == stopped["design"] == refs["second_design"]
-            and stopped["component"] == refs["second_component"] and stopped["source_commit"] == d["source_parent_commit"]
+            and stopped["component"] == refs["second_component"] and stopped["source_commit"] == data["lead_design"]["source_parent_commit"]
             and stopped["previous_interruption"] == prior["closed_comparisons"]["neutral_interruption"] == refs["failed_neutral"]
             and stopped["verified_pilot"] is stopped["handoff_invalid"] is True
             and stopped["technical"] == dict(ungraded=6, graded=0, invalid=0, withheld=24,
@@ -67,11 +119,17 @@ def template():
             and stopped["route"]["observed_cells"] == list(keys()) and stopped["route"]["success"] is True,
             "Lost pilot or interrupted handoff")
     confirm_pilot(stopped["route"]["decision"])
-    historical = data["second_design"]
-    revised = {"schema_version", "source_parent_commit", "revised_sources", "predecessors"}
-    require(set(d) == set(historical) | {"handoff"} and d["schema_version"] == "locolemotion_neutral_return_design_v3"
+    historical = data["lead_design"]
+    revised = {"schema_version", "source_parent_commit", "revised_sources", "predecessors",
+               "order", "question", "why", "basis", "step", "next"}
+    require(set(d) == set(historical) | {"replication"} and d["schema_version"] == "locolemotion_neutral_return_design_v4"
             and all(encode(d[k]) == encode(historical[k]) for k in set(historical)-revised)
-            and all(refs[k] == v for k,v in historical["predecessors"].items()), "Changed neutral question")
+            and all(refs[k] == v for k,v in historical["predecessors"].items()), "Changed neutral comparison")
+    verify_lead(data, refs)
+    proof = d["replication"]
+    require(proof["bodies"] == [4, 2] and proof["signs"] == [1, 0] and proof["first_repetition"] == 1
+            and proof["first_arms"] == list(reversed(PROGRAMS)) and proof["later_arms"] == list(PROGRAMS)
+            and proof["earlier"] == data["lead_plan"]["id"], "Unexpected replication design")
     old, clock = data["observer"], data["clock"]
     previous.validate_plan(old)
     require(data["latest"]["closed_comparisons"]["pitch_duration"] == refs["duration"]
@@ -96,7 +154,7 @@ def template():
             and data["passive"]["earlier_result"] == refs["reach"]
             and data["passive"]["decision"]["same"] and data["window"]["decision"]["clocks"] == 8,
             "Wrong warning basis or lost veto")
-    require(d["ledger_scope"] == old["ledger_scope"] and d["step"] == "swing"
+    require(d["ledger_scope"] == old["ledger_scope"] and d["step"] == "refine"
             and d["arms"] == list(PROGRAMS) and (d["route_worlds"], d["main_worlds"]) == (6, 24)
             and d["route_controls"] + d["main_controls"] == 41760
             and all(encode(d[k]) == encode(old[k]) for k in set(INHERIT).intersection(d))
@@ -104,7 +162,7 @@ def template():
             "Changed exposure or authority")
     current = {k:old[k] for k in INHERIT}
     current.update(d)
-    current.update(id="sdk2-neutral-return-v3", route="sdk2-neutral-return-route-v3", gates=[list(g) for g in GATES],
+    current.update(id="sdk2-neutral-return-v4", route="sdk2-neutral-return-route-v4", gates=[list(g) for g in GATES],
                    independent_reader=READER.relative_to(ROOT).as_posix())
     current["test_images"] = dict(old["test_images"], observer=1, neutral=1, policy=d["image_roles"])
     current["reader_schedule"] = dict(old["reader_schedule"], question=d["question"])
@@ -116,7 +174,7 @@ def validate_plan(p):
     require(derived <= p.keys() and encode({k: v for k, v in p.items() if k not in derived}) == encode(template()),
             "Unbound neutral plan")
     refs = p["predecessors"]
-    checkpoint = load(checked(ROOT, refs["second_component"]))
+    checkpoint = load(checked(ROOT, refs["checkpoint"]))
     walking = load(checked(ROOT, refs["walking"]))
     old = load(checked(ROOT, refs["observer"]))
     required = {t["path"] for t in checkpoint["source_pins"] + walking["source_pins"] + list(refs.values())}
@@ -151,8 +209,9 @@ def fresh_packets(plan, rev, route, attempt):
     validate_plan(plan)
     core = bridge.LocomotionCore(controller_image(plan))
     packets = build_packets(plan, rev, route, attempt, core)
-    require([p["cell_id"] for p in packets] == list(keys(route)), "Changed start order")
-    return packets
+    require([p["cell_id"] for p in packets] == [label(*item) for item in schedule(route)], "Changed packet input")
+    lookup = {p["cell_id"]: p for p in packets}
+    return [lookup[k] for k in keys(route)]
 
 
 def matches_gate(record):

@@ -16,7 +16,7 @@ from creature_stride_repeat_action import Cell as Earlier
 
 D = Path("sdk/discovery")
 E = Path("../SporeSpore_Evidence")
-TEST = ["stride-neutral-return", "test_creature_neutral_return", 131]
+TEST = ["stride-neutral-return", "test_creature_neutral_return", 168]
 TOTAL = 1209 + TEST[2]
 
 
@@ -59,10 +59,10 @@ def inputs(plan, rev, route, name):
     original, profiles, library = previous.setup_inputs(prior_plan, rev, route, name, image, [7])
     assert library == image and list(profiles) == ["rise_mid"]
     packets = {}
-    for r in range(1 if route else 2):
-        for b in range(2, 3 if route else 5, 2):
+    for r in ((0,) if route else (1, 0)):
+        for b in ((2,) if route else (4, 2)):
             for arm in (("neutral", "v187", "r7") if r else ("r7", "v187", "neutral")):
-                for sign in (0, 1):
+                for sign in ((0, 1) if route else (1, 0)):
                     key = f"rapier_parry_{b}_1_7_{sign}"
                     cell = f"{key}_{arm}_{r}"
                     packet = dict(original[key], schema_version="locolemotion_neutral_return_input_v1",
@@ -115,16 +115,16 @@ def launch_evidence(plan, folder):
 
 
 def design(plan):
-    src = D/"creature_neutral_return_design_v3.json"
-    assert previous.digest(src) == "2079ccaec084242ad72e7efe2c33307260f424971f9e7f821358cfa5afa48488"
+    src = D/"creature_neutral_return_design_v4.json"
+    assert previous.digest(src) == "dd8a1b3c90ab32238ef862f0f8c06b89fa4554e98e4eb84f567b3040eaa85e1d"
     spec = json.loads(src.read_bytes())
     assert identity(spec) == identity({k: plan[k] for k in spec})
     arch = reference(plan)
     inherited = observer.design(arch)
-    assert plan["schema_version"] == "locolemotion_neutral_return_design_v3"
+    assert plan["schema_version"] == "locolemotion_neutral_return_design_v4"
     assert plan["ledger_scope"] == arch["ledger_scope"]
     assert plan["gates"] == arch["gates"]+[TEST] and sum(t[2] for t in plan["gates"]) == TOTAL
-    assert (plan["id"], plan["route"]) == ("sdk2-neutral-return-v3", "sdk2-neutral-return-route-v3")
+    assert (plan["id"], plan["route"]) == ("sdk2-neutral-return-v4", "sdk2-neutral-return-route-v4")
     assert plan["independent_reader"] == (D/"check_creature_neutral_return.py").as_posix()
     assert plan["trigger"] == dict(opening_period=360, stride_period=260, compare_from=520, first_possible=522,
                                    consecutive=3, loss_m_s=.2, strict=True, stop_tilt_rad=.2,
@@ -185,22 +185,43 @@ training_data_authority witness_policy worker_limit_s world_build_count""".split
     assert invalid["source_commit"] == fixed["second_design"]["source_parent_commit"] and invalid["technical"]["graded"] == 0
     assert invalid["technical"]["withheld"] == 24 and len(invalid["recordings"]) == 6
     assert all(x["wrong_horizon"] == 145 and x["commands"] == 1200 for x in invalid["recordings"].values())
-    assert all(identity(v) == identity(spec[k]) for k,v in fixed["first_design"].items() if k not in
+    assert all(identity(v) == identity(fixed["lead_design"][k]) for k,v in fixed["first_design"].items() if k not in
                ("schema_version", "source_parent_commit", "revised_sources", "predecessors"))
     prior = fixed["second_component"]
     stop = fixed["failed_handoff"]
     assert stop["verified_pilot"] and stop["handoff_invalid"] and not stop["comparison_complete"]
-    assert stop["component"] == refs["second_component"] and stop["source_commit"] == spec["source_parent_commit"]
+    assert stop["component"] == refs["second_component"] and stop["source_commit"] == fixed["lead_design"]["source_parent_commit"]
     assert prior["neutral_return"] == refs["second_decl"] == stop["declaration"]
     assert prior["return_design"] == refs["second_design"] == stop["design"]
     assert prior["closed_comparisons"]["neutral_interruption"] == stop["previous_interruption"] == refs["failed_neutral"]
     assert stop["route"]["partition"]["serial"] == prior["archived_check"]["serial"]
     assert stop["technical"] == dict(ungraded=6, graded=0, invalid=0, withheld=24,
                                      commands=7200, states=7206, failed_handoffs=1)
-    assert all(identity(v) == identity(spec[k]) for k,v in fixed["second_design"].items() if k not in
+    assert all(identity(v) == identity(fixed["lead_design"][k]) for k,v in fixed["second_design"].items() if k not in
                ("schema_version", "source_parent_commit", "revised_sources", "predecessors"))
     assert all(spec["predecessors"][k] == v for k, v in fixed["second_design"]["predecessors"].items())
-    historical = {t["path"]: t["sha256"] for t in prior["source_pins"]}
+    prior = fixed["lead"]
+    evidence = fixed["evidence"]
+    assert evidence["closed_comparisons"] == dict(neutral_return=refs["lead"], response_sequence=refs["events"])
+    assert prior["component"] == fixed["events"]["component"] == evidence["previous_component"] == refs["lead_component"]
+    assert prior["source_commit"] == evidence["source_parent_commit"] == fixed["events"]["source_commit"]
+    assert fixed["lead_component"]["neutral_return"] == refs["lead_plan"] == prior["declaration"]
+    assert fixed["lead_component"]["return_design"] == refs["lead_design"] == prior["design"]
+    assert fixed["events"]["source_result"] == refs["lead"] and fixed["events"]["independent_agreement"]
+    assert fixed["events"]["decision"]["frames"] == 34584 and prior["neutral_lead"]
+    assert prior["main"]["graded"] == 24 and prior["main"]["decision"]["assessment"]["counts"] == {"gain": 4}
+    assert all(prior["main"][k] for k in ("complete","success","delivery_review"))
+    assert all(prior["main"]["decision"][k] for k in ("copies_agree","coverage","all_delivered","neutral_lead"))
+    assert prior["main"]["decision"]["controls"] == 34560 and len(prior["main"]["decision"]["matched"]) == 8
+    assert len(prior["main"]["decision"]["resumption"]) == 8 and all(
+        t["covered"] and t["positive_tail"] and t["tail_m"] > 0 for t in prior["main"]["decision"]["resumption"])
+    assert all(spec["predecessors"][k] == v for k, v in fixed["lead_design"]["predecessors"].items())
+    assert all(identity(v) == identity(spec[k]) for k,v in fixed["lead_design"].items() if k not in
+               ("schema_version", "source_parent_commit", "revised_sources", "predecessors",
+                "order", "question", "why", "basis", "step", "next"))
+    assert spec["step"] == "refine" and spec["replication"]["earlier"] == "sdk2-neutral-return-v3"
+    assert spec["replication"]["bodies"] == [4,2] and spec["replication"]["signs"] == [1,0]
+    historical = {t["path"]: t["sha256"] for t in fixed["checkpoint"]["source_pins"]}
     assert sorted(k for k,v in historical.items() if public.get(k) != v) == spec["revised_sources"]
     assert all(k.startswith("sdk/discovery/") and k.endswith(".py") for k in spec["revised_sources"])
     assert plan["controller_sha256"] == fixed["first_decl"]["controller_sha256"]

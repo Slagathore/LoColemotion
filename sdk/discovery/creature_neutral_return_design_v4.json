@@ -1,0 +1,263 @@
+{
+  "schema_version": "locolemotion_neutral_return_design_v4",
+  "step": "refine",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "rapier",
+    "authority_mode": "development_discovery",
+    "question_class": "finite decision"
+  },
+  "question": "Can the previous twelve-second Rapier lead recur on every exposed pair in a new campaign with the two repeats, bodies and signs in the opposite order?",
+  "why": "The first complete comparison had four gains in four pairs and all eight responding starts stayed upright while the unchanged stride tipped. Test a different acquisition order while keeping the controller, active response, controls, scoring and signed input format fixed. The alternative is to go straight to a longer test. The cost after the alert makes that important but longer scoring alone would leave the original comparison without an independent fresh check.",
+  "basis": "The first neutral comparison measured 1.38264 m mean scored displacement against 1.18728 m for opening 7 over 240 to 1440. It gained only 0.07825 m from the measured cue to the end against 0.34033 m for the opening. Motor changes preceded contact differences by four to six steps. The combined intervention must reproduce before separating its parts or applying it elsewhere. These runs are deterministic repetitions on four exposed cases.",
+  "arms": [
+    "r7",
+    "v187",
+    "neutral"
+  ],
+  "order": "Keep the original pilot order. In scoring acquire repetition 1 first with body 4 then 2, neutral response then stride 187 then opening 7, sign 1 then sign 0 for every arm. Then acquire repetition 0 with the same body and sign order but reverse the three arms. Use canonical body, sign and repetition order only for the unchanged estimator. Both repeats belong to one body and sign unit.",
+  "route_worlds": 6,
+  "main_worlds": 24,
+  "route_controls": 7200,
+  "main_controls": 34560,
+  "costs": {
+    "starts": 30,
+    "setup_projections": 240,
+    "transactions": 41760,
+    "native_steps": 41760,
+    "validate_per_image": {
+      "rapier_parry": 103
+    },
+    "route_validate": 618,
+    "main_validate": 2472
+  },
+  "trigger": {
+    "opening_period": 360,
+    "stride_period": 260,
+    "compare_from": 520,
+    "first_possible": 522,
+    "consecutive": 3,
+    "loss_m_s": 0.2,
+    "strict": true,
+    "stop_tilt_rad": 0.2,
+    "old_tilt_from": 182,
+    "old_tilt_consecutive": 3
+  },
+  "measurement": "Recreate the observer at every start. Record the sensed values, changes, four contact bits and first alerts before issuing a command. Verify the digest of the previously consumed reply. Compare forward speed with the same gait one full period earlier from 520. Latch on the third consecutive loss strictly above 0.2 m/s. Preserve the angle and simultaneous diagnostics separately. Observe opening 7 through the final command. On both other arms stop the signal comparison after the first old tilt alert, defined from command 182 by three consecutive torso tilts strictly above 0.2 rad. Keep the outgoing response active. Record the final boundary without a new command. No absolute trigger time, second firing, cross-arm information or future sample.",
+  "controls": "Start each arm at the unchanged opening with the same signed setup. Opening 7 keeps the original wave throughout. The unchanged arm begins the registered stride at command 181. Both controls only observe their alarms. The new arm follows the unchanged stride through its last pre-alert command. At the alert itself restore the original lateral wave at zero amplitude for 32 commands, using the existing global clock. For the next 64 commands multiply full amplitude by 3x squared minus 2x cubed, with x increasing from 1/64 to one. Use full amplitude for all remaining commands. Require the same sensor and memory chronology, provider and host. Do not reset any controller. Do not infer a static pose or planted feet from a zero amplitude.",
+  "response": {
+    "family": "lateral_wave",
+    "neutral_steps": 32,
+    "ramp_steps": 64,
+    "probe_offsets": [
+      0,
+      1,
+      12,
+      31,
+      32,
+      63,
+      94,
+      95,
+      96
+    ],
+    "phase": "clocked",
+    "trigger_command_included": true
+  },
+  "timing_basis": "A single 32-command neutral interval fits before the earliest previous rear left return after the speed alarm. It lasts about half the 58-command swing. A 64-command restart gives the new wave roughly one swing to reach full motion. Preserve the original 1200- and 1440-command horizons. Compare positions at alert, plus 32, plus 96 and the terminal boundary. A short positive tail alone earns no gain.",
+  "capture": "Keep every request, sensor, feedback memory, response, motor word and native boundary. Mutating the response after publication is forbidden. Require the same packet, stable controller and duplicate clocks throughout. At every declared probe reconstruct the opposite program from identical measured inputs and policy memories. Before the alarm compare opening and continuation. At and after the alarm on the two stride arms compare the continuing stride and the complete timed response. Verify the actual motor words of each switch in both directions on the shared state. Ignore signed zero alone.",
+  "agreement": "On every triple require identical measured state through the scheduled program change and no earlier issued difference. Likewise require equal state and actions up to the common latched speed alarm on unchanged and active strides. At the alert require a changed schedule and at least one changed signed motor word with matching same-state alternatives and consumed native readbacks. Require no veto by the alert, no opening speed alarm and more than 96 commands remaining. A missing or early warning, missing switch, earlier difference or loss of alignment in the two prefix reads blocks attribution.",
+  "route_rule": "Six body 2 starts cover all three assignments and both lateral signs through command 1199. Require a complete gate, signed delivery throughout, both identified interventions, the complete restart with at least one later full command, all probes and final records, independent reconstruction and exact serial and partitioned agreement. An ungraded pilot tests the real path and cannot earn a score. Only its verified receipt on the same untouched publication may unlock the 24 main starts.",
+  "rule": "For each body and sign require both fresh unchanged strides to tip first at least twelve commands after the common speed alert. Require early eligibility and strictly greater distance than both matched opening copies for both stride arms to command 520. Require identical early displacement. The response must also stay eligible through 1440 and strictly beat both matching opening distances from boundary 240 to 1440. Both distances must be forward. Count every original delivery and motion veto. A technical error is invalid. A missed comparison stays a miss. An unidentified gain stays unknown.",
+  "combined_rule": "Require every body and sign to gain on both repetitions, no delivery failures on any arm, response coverage on every triple, identical repeated trajectories and a strictly positive torso X displacement from the first post-ramp boundary at alert plus 96 through the terminal observation for every active start. One miss or unknown blocks the finite lead. Keep the other results separately. No continuous walk or recovery claim.",
+  "budget": "Use exposed development cases only. Each synthetic and live role runs the full safety suites and 103 native input checks on every packet. At most six ungraded and 24 scored fresh starts, 41760 commands at 120 Hz, one native child at a time. Use four contained readers only after the native owner closes. Keep all original safety and time budgets. Archive failed gates and every consumed identity. No replacements.",
+  "stop": "Stop before physical work on missing inputs, insufficient space, failed containment, runtime drift, a failed synthetic or adapter check or an unverifiable publication. Stop before scoring on a failed pilot. Preserve every invalid, missed and withheld start. Stop on broken delivery protocol or incomplete replay. Count ordinary motion and joint vetoes in the finished panel. No changes to the source, runtime, policy or criterion across linked roles.",
+  "evaluator": "Regenerate the signed setup and controls from the bound original histories with an independent clock and amplitude implementation. Check every native transition and command reply, rebuild the warning journal, compare repeated trajectories, retain every first difference and reconstruct the entire paired decision independently. Do not discard late vetoes.",
+  "next": "Test the duration of any recurring lead separately with the original opening and the fully resumed wave. Isolate the role of the interruption against a direct switch at the same alert. If the response misses, locate the first divergence from the previous campaign. Preserve the sealed challenge, engine boundaries and the independent recovery study.",
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "training_data_authority": false,
+  "challenge_execution_authority": false,
+  "physical_acceptance_authority": false,
+  "qualification_authority": false,
+  "automatic_adoption": false,
+  "equivalence_authority": false,
+  "release_authority": false,
+  "model_trained": false,
+  "image_roles": "Retain three baseline suites, 44 original fixture suites and eleven earlier discovery suites. Require the same verified reach controller image for reach, observer and neutral response. Check each environment and library before launch.",
+  "revised_sources": [
+    "sdk/discovery/check_creature_feedback.py",
+    "sdk/discovery/check_creature_neutral_return_inputs.py",
+    "sdk/discovery/creature_feedback_contract.py",
+    "sdk/discovery/creature_feedback_observation.py",
+    "sdk/discovery/creature_neutral_return_contract.py",
+    "sdk/discovery/creature_stride_transfer_jobs.py",
+    "sdk/discovery/run_creature_feedback.py",
+    "sdk/discovery/test_creature_neutral_return.py"
+  ],
+  "repair": "The first reader treated 1200 signed neutral commands as a 145-command pilot. Retain all six starts as invalid and all 24 scored slots as withheld. Both replay paths must bind the exact neutral schema and reject truncated records, invalid reply digests or Jolt telemetry on Rapier. Require a full archive diagnostic on all six recorded walks with serial and partitioned agreement. The original signed controller, inputs, claims, windows and costs stay fixed. Only a fresh pilot and its independent replay on the same new source can open the scored roster. No result from the old pilot counts.",
+  "handoff": "The second pilot passed serial and partitioned replay. The gate for starting the comparison then called the roster without a role. Require the default to select the same six starts in the same order as the explicit pilot, distinguish all 24 scored inputs and reject a changed roster or incomplete handoff. Check the full link with the earlier ungraded record before a fresh pilot. The old receipt cannot authorize new starts. Preserve the original exposure, controller, decision and every earlier outcome.",
+  "replication": {
+    "earlier": "sdk2-neutral-return-v3",
+    "first_repetition": 1,
+    "bodies": [
+      4,
+      2
+    ],
+    "signs": [
+      1,
+      0
+    ],
+    "first_arms": [
+      "neutral",
+      "v187",
+      "r7"
+    ],
+    "later_arms": [
+      "r7",
+      "v187",
+      "neutral"
+    ],
+    "explicit_pairing": "Require the same four previously successful exposure units and a new trial pair for each. No reuse of an old motion, response, verifier or cached reference. Require original source, program, signed state and motor bindings before comparing the two recordings. Every slot gets a new launch and a separate fresh setup. The first pilot is ungraded and unchanged in order.",
+    "rule": "A finite replication requires both complete independently read comparisons to pass the original combined rule, two different publications, verified fresh owners and the declared acquisition order. Require the same signed controller image, exposure, response, original controls and evaluator. Keep all failures. A new finite lead is not by itself a claim about the length of time the advantage persists.",
+    "diagnostic": "For every scored cell compare the complete old and new signed input observations, state and delivered motor outputs by command and boundary. Compare all controller words, alerts, distances, vetoes, first changes, outcomes and repeated trajectories. Preserve the first difference for each stream even if the grade survives. Exact trajectory agreement across campaigns is descriptive. No entry or additional coverage follows from a repeated walk.",
+    "limits": "Use no late extension, additional response, fitting, alternate threshold, reset or host. The twelve-second scores use the final ten seconds. Eligible motion on this host does not settle the same cases on CPU MuJoCo or Jolt."
+  },
+  "source_parent_commit": "96380e0083158a3db9374bdf8999009f6b606e0b",
+  "predecessors": {
+    "latest": {
+      "path": "sdk/discovery/creature_comparison_component_v51.json",
+      "sha256": "f44895b7285a08e8b6587eec43a9eb1545da17791fa77cfec445a7fa22141104",
+      "byte_length": 567060
+    },
+    "walking": {
+      "path": "sdk/discovery/creature_comparison_component_v49.json",
+      "sha256": "4c8b972138c9201016dfd766f21db088485bdd63cb764ad335e0e17abe4d9afb",
+      "byte_length": 545560
+    },
+    "observer": {
+      "path": "sdk/discovery/creature_cycle_watch_v2.json",
+      "sha256": "97c9564abeffb31cbd038fd57e8310d43c5d4eab4eedcbb849858890aa155588",
+      "byte_length": 555834
+    },
+    "registration": {
+      "path": "sdk/discovery/creature_comparison_component_v48.json",
+      "sha256": "d56b165043d10e0caed49eb5bc6fc49627855dd9bc22e42cdea8762afcee9f83",
+      "byte_length": 582780
+    },
+    "clock": {
+      "path": "sdk/discovery/creature_cycle_watch_result_v2.json",
+      "sha256": "0e82e89e963a3bbaff1976ddbe730f20cb526b9aec582518f4b90e39b90648dd",
+      "byte_length": 326351
+    },
+    "passive": {
+      "path": "sdk/discovery/creature_passive_comparison_result_v2.json",
+      "sha256": "125990a0556feaa6006d24c22d1e49e074f416f8dc0b9e5591fc100510766eaf",
+      "byte_length": 27879
+    },
+    "window": {
+      "path": "sdk/discovery/creature_warning_window_result_v1.json",
+      "sha256": "a841e3d3511208527b948bff4a769b0893de18b2c5c4a26fc6373a57ba39d8ef",
+      "byte_length": 97505
+    },
+    "reach": {
+      "path": "sdk/discovery/creature_reach_return_result_v1.json",
+      "sha256": "4dd3f138de2de2f7d456cf25f4a6cc89e84717b2609fc761e31487f198ef8767",
+      "byte_length": 299918
+    },
+    "duration": {
+      "path": "sdk/discovery/creature_pitch_duration_result_v1.json",
+      "sha256": "20117874837d47b95f5bc20ad21abeec94e7b99b61316480a131b05a0a9fadb7",
+      "byte_length": 1073903
+    },
+    "geometry": {
+      "path": "sdk/discovery/creature_cue_footprint_result_v1.json",
+      "sha256": "6164157f2721646d123fff62ed278e6ef7715fc8a02e30958fa6bd9e1d1b585a",
+      "byte_length": 178401
+    },
+    "cross": {
+      "path": "sdk/discovery/creature_cycle_transfer_result_v1.json",
+      "sha256": "5f37813c8aca7155421c05801419f186e03d02eb4f271dcd74dc0b7f252a62fa",
+      "byte_length": 83745
+    },
+    "interruption": {
+      "path": "sdk/discovery/creature_passive_comparison_result_v1.json",
+      "sha256": "79a0071ecd1f5bd4c40e95f1512ae48796feeb78ea682d57cc7d38f4cb2c853e",
+      "byte_length": 10578
+    },
+    "first_comparison": {
+      "path": "sdk/discovery/creature_comparison_component_v52.json",
+      "sha256": "ef1d6befcf422d8ce73c3a34d68437100bea735dfca755ee714f9b2c08975751",
+      "byte_length": 584600
+    },
+    "first_decl": {
+      "path": "sdk/discovery/creature_neutral_return_v1.json",
+      "sha256": "bde1df2461377a78fc91cb7aff18e4870b61a7a4af116d5208570f03c960085a",
+      "byte_length": 558764
+    },
+    "first_design": {
+      "path": "sdk/discovery/creature_neutral_return_design_v1.json",
+      "sha256": "e4112f63d94dba175c70ac0c8588e7a1578d85586bc7f5135f33f9836abc0f80",
+      "byte_length": 13678
+    },
+    "failed_neutral": {
+      "path": "sdk/discovery/creature_neutral_return_result_v1.json",
+      "sha256": "6bc300811e71f81271037bd770b9af287a5768ff93c898e54fcbcbfe97860b18",
+      "byte_length": 15006
+    },
+    "second_component": {
+      "path": "sdk/discovery/creature_comparison_component_v53.json",
+      "sha256": "90817853a63c60eb14ff1f674034fb020d16eae6eadd20a6fe2e0e76bda33d80",
+      "byte_length": 568201
+    },
+    "second_decl": {
+      "path": "sdk/discovery/creature_neutral_return_v2.json",
+      "sha256": "f90c7c746c016a2e219e16890d9394ca1b0890fcff057eb6cdae03ec3d24804c",
+      "byte_length": 560653
+    },
+    "second_design": {
+      "path": "sdk/discovery/creature_neutral_return_design_v2.json",
+      "sha256": "f3a32d182e419aac6ceb09559f6936350eacaf90bd5f4acfb76655d5de1d62f9",
+      "byte_length": 14794
+    },
+    "failed_handoff": {
+      "path": "sdk/discovery/creature_neutral_return_result_v2.json",
+      "sha256": "73c6022351e09f0d776b76d62e9b6d679c3a8879d2877d9e0442581406e4cc4c",
+      "byte_length": 127960
+    },
+    "lead_design": {
+      "path": "sdk/discovery/creature_neutral_return_design_v3.json",
+      "sha256": "2079ccaec084242ad72e7efe2c33307260f424971f9e7f821358cfa5afa48488",
+      "byte_length": 16097
+    },
+    "lead_plan": {
+      "path": "sdk/discovery/creature_neutral_return_v3.json",
+      "sha256": "29fc9c9718a0e0119e7a112825ee6f8da5f5523506527d6dcb55f378dc8b85c1",
+      "byte_length": 562728
+    },
+    "lead_component": {
+      "path": "sdk/discovery/creature_comparison_component_v54.json",
+      "sha256": "1f4e6171355c5b69ef55ac7da1874139152f5cbe43c03c350f8613e71763cb69",
+      "byte_length": 565684
+    },
+    "lead": {
+      "path": "sdk/discovery/creature_neutral_return_result_v3.json",
+      "sha256": "d869d6ed9a01fdab457d84fc5f29993e5813109dd20d4e046bd78db6bfbb191c",
+      "byte_length": 753813
+    },
+    "events": {
+      "path": "sdk/discovery/creature_response_sequence_result_v1.json",
+      "sha256": "a9bb3c8877f3d45e09b8ed6f40bcf777467b02fb3401713c89a1ffb95fd8cdb2",
+      "byte_length": 81379
+    },
+    "evidence": {
+      "path": "sdk/discovery/creature_comparison_component_v55.json",
+      "sha256": "d300694cb2dc14ec6f4eab4f48874df26dfddf7c32be08b1c25b14f0c9ba6d05",
+      "byte_length": 540240
+    },
+    "checkpoint": {
+      "path": "sdk/discovery/creature_comparison_component_v59.json",
+      "sha256": "559fef1cae911b81b1f1b6ab045c7407b4ab740233af962adf87b0eedc10387d",
+      "byte_length": 587315
+    }
+  }
+}

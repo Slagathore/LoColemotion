@@ -133,7 +133,7 @@ class Schedule(unittest.TestCase):
             self.assertEqual(len(keys),6 if route else 24)
             self.assertEqual([k.split("_")[-2] for k in keys[::2]],
                              ["r7","v187","neutral"] if route else
-                             ["r7","v187","neutral"]*2+["neutral","v187","r7"]*2)
+                             ["neutral","v187","r7"]*2+["r7","v187","neutral"]*2)
             self.assertEqual(len(set(keys)),len(keys))
             self.assertEqual(set(study.keys(route).values()),{103})
             self.assertEqual(len(jobs.divide(keys,route,lean=True)),4)
@@ -222,6 +222,9 @@ class Comparison(unittest.TestCase):
                         for k,series in values.items()}
             logs[cell] = [{k:series[i] for k,series in observed.items() if i<len(series)} for i in range(n+1)]
         decision = active.decision(list(packets.values()),outcomes,signals,route)
+        ordered = list(study.keys(route))
+        assert decision == study.decision([packets[k] for k in ordered], {k:outcomes[k] for k in ordered},
+                                          {k:signals[k] for k in ordered},route)
         owner = dict(observations=outcomes,result=decision)
         def journal(home,p):
             t = rows[p["cell_id"]]["activation"]["alert"]
@@ -494,6 +497,103 @@ for num,(at,key,val) in enumerate([
     setattr(Plan, "test_envelope_%02d" % num, invalid_envelope(at,key,val))
 
 
+class Replication(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.plan = study.load(study.PLAN)
+        cls.refs = cls.plan["predecessors"]
+        cls.prior = {k: study.load(checked(study.ROOT, v)) for k,v in cls.refs.items()}
+        cls.fresh = list(study.keys(False))
+        cls.old = list(cls.prior["lead"]["main"]["outcomes"])
+
+    def test_signed_match(self):
+        self.assertEqual(set(self.fresh), set(self.old))
+        self.assertEqual(self.fresh[:2], ["rapier_parry_4_1_7_1_neutral_1", "rapier_parry_4_1_7_0_neutral_1"])
+        self.assertEqual(self.fresh[-2:], ["rapier_parry_2_1_7_1_neutral_0", "rapier_parry_2_1_7_0_neutral_0"])
+        self.assertTrue(all(a != b for a,b in zip(self.fresh,self.old,strict=True)))
+
+    def test_separate_builders(self):
+        for route in (True,False):
+            name = self.plan["route" if route else "id"]
+            revision = self.plan["source_parent_commit"]
+            inputs = study.fresh_packets(self.plan,revision,route,name)
+            packets,_,_ = independent.inputs(self.plan,revision,route,name)
+            self.assertEqual(list(study.keys(route)), list(packets))
+            self.assertEqual([v["cell_id"] for v in inputs], list(packets))
+            for supplied,expected in zip(inputs,packets.values(),strict=True):
+                self.assertEqual(study.encode(supplied),study.encode(expected))
+
+    def test_actual_score_order(self):
+        from unittest.mock import patch
+        with patch.object(study, "original_decision", return_value="ordered") as compare:
+            for route in (True,False):
+                keys = list(study.keys(route))
+                inputs = [dict(cell_id=k) for k in keys]
+                measurements = dict.fromkeys(keys)
+                self.assertEqual(study.decision(inputs,measurements,measurements,route),"ordered")
+                expected = list(study.keys()) if route else self.old
+                self.assertEqual([v["cell_id"] for v in compare.call_args.args[0]], expected)
+                self.assertEqual([v["cell_id"] for v in inputs],keys)
+
+    def test_fresh_proof_required(self):
+        old = self.prior["lead"]["route"]["reader"]["archive_relative_path"]
+        with self.assertRaises(ValueError):
+            study.linked_route(self.plan,self.plan["source_parent_commit"],old)
+
+    def test_earlier_score(self):
+        study.verify_lead(self.prior,self.refs)
+        self.assertEqual(self.prior["lead"]["main"]["decision"]["assessment"]["counts"],{"gain":4})
+
+
+def broken_sequence(field, action):
+    def test(self):
+        keys = self.fresh[:]
+        order = [self.fresh, self.fresh, self.fresh]
+        if action == "earlier":
+            keys = self.old
+        if action == "swap":
+            keys[0], keys[1] = keys[1], keys[0]
+        if action == "truncated":
+            keys.pop()
+        if action == "duplicate":
+            keys[1] = keys[0]
+        order[field] = keys
+        with self.assertRaises(ValueError):
+            study.decision([dict(cell_id=k) for k in order[0]],
+                           dict.fromkeys(order[1]),dict.fromkeys(order[2]),False)
+    return test
+
+
+for field in (0,1,2):
+    for action in ("earlier","swap","truncated","duplicate"):
+        setattr(Replication, f"test_reject_order_{field}_{action}", broken_sequence(field,action))
+
+
+def broken_original(path, value):
+    def test(self):
+        old = dict(self.prior)
+        label, *items = path.split(".")
+        q = old[label] = deepcopy(old[label])
+        for item in items[:-1]:
+            q = q[int(item) if item.isdigit() else item]
+        q[items[-1]] = value
+        with self.assertRaises(ValueError):
+            study.verify_lead(old, self.refs)
+    return test
+
+
+for index, (field, value) in enumerate((
+        ("lead.main.graded",23), ("lead.main.technical_invalid",1), ("lead.main.withheld",1),
+        ("lead.main.complete",False), ("lead.main.success",False), ("lead.main.delivery_review",False),
+        ("lead.main.prior.verification","stale"), ("lead.main.prior.owner_sha256","0"*64),
+        ("lead.controller_sha256","old"), ("lead.seed",0), ("lead.neutral_lead",False),
+        ("lead.main.decision.copies_agree",False), ("lead.main.decision.assessment.counts",{"gain":3}),
+        ("lead.main.decision.matched.7.identified",False), ("lead.main.decision.resumption.0.tail_m",0.),
+        ("events.decision.frames",34583), ("events.independent_agreement",False),
+        ("evidence.previous_component",{}))):
+    setattr(Replication, f"test_reject_previous_{index}", broken_original(field,value))
+
+
 class Handoff(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -603,7 +703,7 @@ def wrong_clock(key, value):
 
 
 for k,v in dict(trigger={}, response={}, seed=1, id="previous", route="previous", source_parent_commit="old",
-                costs={}, arms=["r7"], reader_schedule={}, gate_only_controls={}, gates=[], main_worlds=25,
+                costs={}, arms=["r7"], reader_schedule={}, gate_only_controls={}, gates=[], main_worlds=25, replication={}, order="old",
                 route_worlds=5, training_data_authority=True, qualification_authority=True, starts=[.0045],
                 route_steps=1199, steps=1500, independent_reader="old", frequency=60, model_trained=True,
                 binding_digest="5"*64, controller_sha256="e"*64, combined_rule="omit", test_images={},

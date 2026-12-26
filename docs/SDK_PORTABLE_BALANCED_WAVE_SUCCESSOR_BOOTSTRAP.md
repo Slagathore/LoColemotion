@@ -310,6 +310,19 @@ body 4 sign 1 returns later crossed the joint 7 angle boundary.
 Neither the delay nor the early distance gain establishes safe
 walking for twelve seconds.
 
+[Component 60](../sdk/discovery/creature_comparison_component_v60.json)
+keeps the [Rapier comparison](../sdk/discovery/creature_neutral_return_result_v3.json)
+fixed while changing the order of fresh starts. The
+[response](../sdk/discovery/creature_neutral_return_design_v4.json)
+interrupts the lateral wave for 32 commands and restores
+it over 64. Keep the same phase and observations, the
+same exposure and the two unchanged controls. No scored
+start can use an earlier pilot. Check all four cases
+twice through the last observation before interpreting
+any gain. The [standing review](../sdk/discovery/creature_landing_dwell_result_v1.json)
+covers separate prepared starts. No new engine evidence
+or release claim follows from these checks.
+
 [Component 59](../sdk/discovery/creature_comparison_component_v59.json)
 confirms [1072, 1000 and 1144](../sdk/discovery/creature_landing_repeat_result_v2.json)
 on four prepared Warp poses. Each had 16 clean finishes

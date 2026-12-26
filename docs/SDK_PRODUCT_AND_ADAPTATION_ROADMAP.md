@@ -17,29 +17,38 @@ earlier decisions stay in the [dated history](SDK_PRODUCT_AND_ADAPTATION_ROADMAP
 <a id="current-execution-order---2026-12-20"></a>
 <a id="current-execution-order---2026-12-19"></a>
 
-**Resume from [comparison 59](../sdk/discovery/creature_comparison_component_v59.json).**
+**Resume from [comparison 60](../sdk/discovery/creature_comparison_component_v60.json).**
 [Verify source, ownership, identities and receipts](#resume-and-close-a-decision).
-On [fresh starts](../sdk/discovery/creature_landing_repeat_result_v2.json)
-the three selected placements each sustained a gain on all 16
-trials. No sample in the [two studies](../sdk/discovery/creature_landing_dwell_result_v1.json)
-met every standing condition. Keep the old invalid pilot and
-all earlier misses. Preserve the three partial improvements.
+The [first result](../sdk/discovery/creature_neutral_return_result_v3.json)
+preserved the Rapier distance advantage through twelve seconds
+on four exposed pairs. The [repeat](../sdk/discovery/creature_neutral_return_design_v4.json)
+changes acquisition order while preserving the response, score,
+motor settings, initial states and both controls.
 
-1. **Confirm the Rapier lead separately.** Keep the [same response](../sdk/discovery/creature_neutral_return_result_v3.json)
-   and both controls. Require fresh twelve-second starts, both
-   signs, both orders and independent reconstruction on a new
-   publication. Measure whether the advantage lasts after the
-   original endpoint. Isolate the change before any transfer.
-   The [speed alarm](../sdk/discovery/creature_cycle_transfer_result_v1.json)
-   also fires on eligible walks on other engines.
-2. **Compare the prepared movements across engines.** Carry
+1. **Run and check the new pilot.** Use the [signed plan](../sdk/discovery/creature_neutral_return_v4.json)
+   with the [feedback owner](../sdk/discovery/run_creature_feedback.py).
+   Use six starts on body 2. Require complete delivery, both
+   interventions, both returns to full motion and agreement
+   between the serial and partitioned readings. Require the
+   new independent verification for this publication.
+2. **Repeat the four comparisons.** Run all 24 fresh starts
+   on bodies 4 and 2, sign 1 then 0. Compare the response
+   with stride 187 and opening 7. Verify both repetitions,
+   early distance, eligibility, distance in the final ten
+   seconds and positive motion after the ramp. Compare
+   observations, actions and alerts with the earlier starts
+   on both publications. On a recurring gain isolate the
+   interruption against a direct switch and extend the clock.
+   Keep a missed result and find the first difference.
+
+3. **Compare the prepared movements across engines.** Carry
    1072, 1000 and 1144 and all four controls to targeted
    CPU MuJoCo, Rapier and Jolt trials on the same exposed
    cases. Match the initial state, input order, limits and
    windows. Report differences in support and delivery
    alongside agreement by engine and across common cases.
    A missing reset or measurement blocks that comparison.
-3. **Separate the near miss from the repeated gains.** On
+4. **Separate the near miss from the repeated gains.** On
    body 1 at the exact side, program 1131 rotated too fast
    on the six solves that loaded all four feet. Both rear
    feet then lost contact. Check which motion to slow and

@@ -281,12 +281,12 @@ def case(folder, p, metadata, plan, route, *, stride_core=None):
     plant = plan.get("schema_version") == "locolemotion_plant_return_design_v1"
     require(plant == (p.get("schema_version") == "locolemotion_plant_return_input_v1"), "Crossed contact plan")
     reach = reach_plan(plan, p)
-    neutral = plan.get("schema_version") == "locolemotion_neutral_return_design_v3"
+    neutral = plan.get("schema_version") == "locolemotion_neutral_return_design_v4"
     require(neutral == (p.get("schema_version") == "locolemotion_neutral_return_input_v1"),
             "Crossed neutral plan")
     if neutral:
         from creature_neutral_return import IMAGE
-        require(plan.get("id") == "sdk2-neutral-return-v3" and plan.get("route") == "sdk2-neutral-return-route-v3"
+        require(plan.get("id") == "sdk2-neutral-return-v4" and plan.get("route") == "sdk2-neutral-return-route-v4"
                 and plan.get("controller_sha256") == p["controller_sha256"] == IMAGE and not p["validate_only"]
                 and p["host"] == "rapier_parry", "Misbound neutral walk")
     lean = lean or timed or plant or reach or neutral

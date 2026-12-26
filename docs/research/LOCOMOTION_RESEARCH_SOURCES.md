@@ -4327,6 +4327,34 @@ carries all four openings forward. Retain the earlier motor projection
 sources, licensing limits and distinction between Jolt images.
 These comparisons add no outside data, training authority or release claim.
 
+### 2026-12-26. Reversing the order of the Rapier comparison
+
+[Component 60](../../sdk/discovery/creature_comparison_component_v60.json)
+asks if the [earlier advantage](../../sdk/discovery/creature_neutral_return_result_v3.json)
+recurs with new starts and a different order. All four
+pairs previously beat the opening motion over the last
+ten seconds. Every unchanged stride eventually tipped. No
+new response, threshold or motion is fitted here.
+
+**Order.** The [repeat](../../sdk/discovery/creature_neutral_return_design_v4.json)
+opens with the same six ungraded assignments. A fresh
+verified route admits 24 scored starts. Start with the
+second repetition on body 4, then body 2. Visit sign 1
+before sign 0. Run the response before the unchanged
+stride and the opening. Reverse the three arms in the
+remaining repetition. Keep both repetitions in one
+body and sign comparison. Restore the original order
+only for the fixed estimator.
+
+**Checks.** Both setup readers reproduced all 30 earlier
+input packets. The old pilot did not authorize a new
+comparison. Both prospective rosters passed 1,377 checks.
+Retain both sets of signed inputs, alerts and commands
+to identify the first difference. Require all four cases
+to pass both times, including forward displacement after
+the ramp. Motion beyond twelve seconds and the effect of
+the interruption itself require a separate comparison.
+
 ### 2026-12-26. Three repeated gains and a short interval of support
 
 [Component 59](../../sdk/discovery/creature_comparison_component_v59.json)
