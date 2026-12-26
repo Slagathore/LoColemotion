@@ -10,7 +10,7 @@ HERE = Path(__file__).resolve().parent
 
 
 def lane(c):
-    if c.get("study") == "landing_repeat_v1":
+    if c.get("study") == "landing_repeat_v2":
         import creature_landing_repeat
         return creature_landing_repeat
     if c.get("study") == "pitch_landing_v1":

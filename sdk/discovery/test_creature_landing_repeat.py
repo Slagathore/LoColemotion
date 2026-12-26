@@ -312,3 +312,49 @@ def bad_delivery(key, value):
 
 for key, value in dict(opening=222, level=.16, latch=48, first=None, count=264, delivered=False).items():
     setattr(Decisions, "test_pilot_delivery_"+key, bad_delivery(key, value))
+
+
+class CoverageDispatch(unittest.TestCase):
+    """Exercise the owner entrypoint and preserve the refusal of the first pilot."""
+
+    def test_same_dispatch_for_both_roles(self):
+        from creature_comparison import lane
+        for role in trial.ROLES:
+            self.assertIs(lane(trial.declaration(role)), trial)
+            self.assertIs(trial.coverage, earlier.coverage)
+
+    def test_runner_reads_the_actual_coverage_field(self):
+        from unittest.mock import patch
+        from creature_comparison import verify_route
+        c = native.declaration(trial.HERE / trial.ROUTE)
+        audit = dict(ok=True)
+        result = trial.coverage_metrics(panel("route"), True)
+        with patch("creature_tuck_outcomes.inspect_role", return_value=dict(coverage=result)) as reader:
+            self.assertIs(verify_route(trial.HERE, dict(contract=c, audit=audit)), result)
+            reader.assert_called_once_with(trial.HERE, c, audit)
+
+    def test_no_main_as_route(self):
+        from creature_comparison import verify_route
+        with self.assertRaises(ValueError):
+            verify_route(trial.HERE, dict(contract=trial.declaration("main"), audit={}))
+
+    def test_incomplete_native_audit_stops_at_dispatch(self):
+        from creature_comparison import verify_route
+        c = native.declaration(trial.HERE / trial.ROUTE)
+        with self.assertRaises(ValueError):
+            verify_route(trial.HERE, dict(contract=c, audit={"ok": False}))
+
+    def test_retired_pilot_cannot_be_declared_again(self):
+        from creature_comparison import lane
+        old = json.loads((trial.HERE / "creature_landing_repeat_route_v1.json").read_bytes())
+        with self.assertRaises(ValueError):
+            lane(old)
+        with self.assertRaises(ValueError):
+            trial.validate(dict(trial.declaration("route"), campaign_id=old["campaign_id"]))
+
+    def test_late_failure_cannot_supply_a_main_prerequisite(self):
+        from creature_comparison import ready
+        c = native.declaration(trial.HERE / trial.ROUTE)
+        late = dict(contract=c, source_commit="commit", source_status=[], bindings={}, ok=False)
+        with self.assertRaises(ValueError):
+            ready(late, "commit", {}, c, {})

@@ -15,21 +15,26 @@ earlier decisions stay in the [dated history](SDK_PRODUCT_AND_ADAPTATION_ROADMAP
 <a id="current-execution-order---2026-12-20"></a>
 <a id="current-execution-order---2026-12-19"></a>
 
-**Resume from [comparison 58](../sdk/discovery/creature_comparison_component_v58.json).**
+**Resume from [comparison 58b](../sdk/discovery/creature_comparison_component_v58b.json).**
 [Verify source, ownership, identities and receipts](#resume-and-close-a-decision).
+The [first pilot](../sdk/discovery/creature_landing_repeat_result_v1.json)
+completed native replay, then failed to collect coverage.
+The old route is invalid and all 128 scored starts stayed
+closed. The repaired reader verified the saved inputs.
+Only a fresh pilot can admit the comparison.
 The [screen](../sdk/discovery/creature_pitch_landing_result_v1.json)
 ranked 216 programs over four steep prepared drops. Keep its first
 three choices in order, including all earlier misses. The
-[fresh comparison](../sdk/discovery/creature_landing_repeat_design_v1.json)
+[fresh comparison](../sdk/discovery/creature_landing_repeat_design_v2.json)
 checks whether they work in all four batch positions.
 
-1. **Check the 32 ungraded starts.** Use the [pilot](../sdk/discovery/creature_landing_repeat_route_v1.json)
+1. **Check the 32 ungraded starts.** Use the [pilot](../sdk/discovery/creature_landing_repeat_route_v2.json)
    and [native owner](../sdk/discovery/run_creature_native.py).
    Check both ends, both rolls, all four brakes and 16 early
    changes to the issued commands. Reconstruct every motion and
    the unchanged controls independently.
 2. **Compare 128 new starts.** Use that same verified pilot
-   for the [rotated assignments](../sdk/discovery/creature_landing_repeat_main_v1.json).
+   for the [rotated assignments](../sdk/discovery/creature_landing_repeat_main_v2.json).
    Each selected code has four fresh starts on each pose.
    Compare to eight brakes and twelve original motions on that
    pose. Keep every veto, both duration clocks and the last

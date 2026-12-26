@@ -70,7 +70,7 @@ def policy(case, code):
 
 
 def crosscheck_schedule(c, bindings):
-    if c.get("study") == "landing_repeat_v1":
+    if c.get("study") == "landing_repeat_v2":
         from check_creature_landing_repeat import crosscheck
         return crosscheck(c, bindings)
     if c.get("study") == "pitch_landing_v1":
@@ -287,7 +287,7 @@ def confirm_rows(archive, c, bindings, core, observed):
     from creature_cpu_impact import reset
     poses = cases()
     verify = placement.placement
-    landing = c["study"] in ("pitch_landing_v1", "landing_repeat_v1")
+    landing = c["study"] in ("pitch_landing_v1", "landing_repeat_v2")
     duration = landing or c["study"] == "pitch_duration_v1"
     n = 264 if duration else 48
     if duration or c["study"] == "end_pitch_v1":

@@ -33,7 +33,7 @@ def slots(role):
 
 def crosscheck(c, bindings):
     role, poses = c["tuck_role"], placements()
-    require(c["study"] == "landing_repeat_v1" and c["seed"] == 1062571
+    require(c["study"] == "landing_repeat_v2" and c["seed"] == 1062571
             and c["mode"] == ("route_ghost" if role == "route" else "development_discovery")
             and c["readback"]["reference_check"] is (role == "route")
             and (c["outer_steps"], c["internal_steps_per_outer"], c["timestep_s"]) == (264, 5, 1/600)

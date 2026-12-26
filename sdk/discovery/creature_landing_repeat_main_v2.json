@@ -1,0 +1,439 @@
+{
+  "schema_version": "locolemotion_creature_native_v1",
+  "campaign_id": "creature_landing_repeat_main_v2",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "mujoco_warp",
+    "authority_mode": "development_discovery",
+    "question_class": "development"
+  },
+  "mode": "development_discovery",
+  "purpose": "Which of the three highest ranked switches can keep the initial gain on all four prepared poses when every program starts fresh in every batch position? Group main",
+  "controller_component": {
+    "path": "sdk/discovery/creature_batch_component_v1.json",
+    "sha256": "48641c186f4e33e3386f71d24af522309d567ae2cbdd49fa30c26deb7835bdbc"
+  },
+  "core_sha256": "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99",
+  "baseline_core_sha256": "5fafe9a27578e4fbd642d7dd83599ff221853b095ab628e54a9c4f1e09d5f977",
+  "runtime": {
+    "mujoco": "3.11.0",
+    "mujoco-warp": "3.11.0",
+    "warp-lang": "1.16.0",
+    "numpy": "2.4.6"
+  },
+  "device": "cuda:0",
+  "seed": 1062571,
+  "outer_steps": 264,
+  "internal_steps_per_outer": 5,
+  "timestep_s": 0.0016666666666666668,
+  "naconmax_per_world": 64,
+  "njmax": 128,
+  "njmax_nnz": 1792,
+  "nvmax": 14,
+  "cpu_warning_count": 7,
+  "capture_mode": "full",
+  "native_reads_reduced": true,
+  "maximum_trace_bytes_per_stream": 268435456,
+  "minimum_free_storage_bytes": 68719476736,
+  "maximum_worker_wall_seconds": 3600,
+  "maximum_reader_wall_seconds": 3600,
+  "coverage": [
+    "same four prepared poses",
+    "original duration and switch rules",
+    "four rotated repetitions per pose"
+  ],
+  "not_covered": [
+    "standing",
+    "push entry",
+    "learning",
+    "transfer",
+    "new bodies"
+  ],
+  "physical_acceptance_authority": false,
+  "release_authority": false,
+  "equivalence_authority": false,
+  "training_data_authority": false,
+  "safety_controls": [
+    {
+      "name": "measurement",
+      "module": "test_actuation_measurement",
+      "count": 7
+    },
+    {
+      "name": "quadruped",
+      "module": "test_gpu_quadruped_probe",
+      "count": 10
+    },
+    {
+      "name": "portable",
+      "module": "test_portable_search",
+      "count": 11
+    },
+    {
+      "name": "host-batch",
+      "module": "test_portable_batch",
+      "count": 7
+    },
+    {
+      "name": "graph-execution",
+      "module": "test_gpu_batch_execution",
+      "count": 7
+    },
+    {
+      "name": "motor-task",
+      "module": "test_motor_effectiveness_task",
+      "count": 7
+    },
+    {
+      "name": "motor-route",
+      "module": "test_gpu_motor_effectiveness",
+      "count": 5
+    },
+    {
+      "name": "stage-lifecycle",
+      "module": "test_contained_stage_owner_v2",
+      "count": 17
+    },
+    {
+      "name": "containment",
+      "module": "test_contact_sequence_containment_v2",
+      "count": 1
+    },
+    {
+      "name": "provider",
+      "module": "adaptation_provider.test_conformance",
+      "count": 2
+    },
+    {
+      "name": "creature-controller",
+      "module": "test_creature_batch",
+      "count": 14
+    },
+    {
+      "name": "creature-native",
+      "module": "test_creature_native",
+      "count": 22
+    },
+    {
+      "name": "creature-readback",
+      "module": "test_creature_readback",
+      "count": 12
+    },
+    {
+      "name": "creature-righting",
+      "module": "test_creature_righting",
+      "count": 12
+    },
+    {
+      "name": "creature-contact-reactions",
+      "module": "test_creature_contact_reactions",
+      "count": 8
+    },
+    {
+      "name": "comparison",
+      "module": "test_creature_comparison",
+      "count": 11
+    },
+    {
+      "name": "stand-map",
+      "module": "test_creature_stand",
+      "count": 10
+    },
+    {
+      "name": "spread",
+      "module": "test_creature_spread",
+      "count": 17
+    },
+    {
+      "name": "synthetic-schedule",
+      "module": "test_creature_gate_schedule",
+      "count": 11
+    },
+    {
+      "name": "paired-replay",
+      "module": "test_creature_post_worker",
+      "count": 18
+    },
+    {
+      "name": "distal-loading",
+      "module": "test_creature_distal_loading",
+      "count": 20
+    },
+    {
+      "name": "capture-projection",
+      "module": "test_creature_capture_projection",
+      "count": 20
+    },
+    {
+      "name": "loaded-repeat",
+      "module": "test_creature_loaded_repeat",
+      "count": 25
+    },
+    {
+      "name": "loaded-hold",
+      "module": "test_creature_loaded_hold",
+      "count": 22
+    },
+    {
+      "name": "loaded-reach",
+      "module": "test_creature_loaded_reach",
+      "count": 34
+    },
+    {
+      "name": "prepared-turn",
+      "module": "test_creature_prepared_turn",
+      "count": 64
+    },
+    {
+      "name": "cpu-impact",
+      "module": "test_creature_cpu_impact",
+      "count": 36
+    },
+    {
+      "name": "tuck-motion",
+      "module": "test_creature_tuck_motion",
+      "count": 56
+    },
+    {
+      "name": "tuck-outcomes",
+      "module": "test_creature_tuck_outcomes",
+      "count": 32
+    },
+    {
+      "name": "tuck-repeat",
+      "module": "test_creature_tuck_repeat",
+      "count": 68
+    },
+    {
+      "name": "end-pitch",
+      "module": "test_creature_end_pitch",
+      "count": 80
+    },
+    {
+      "name": "pitch-duration",
+      "module": "test_creature_pitch_duration",
+      "count": 81
+    },
+    {
+      "name": "pitch-landing",
+      "module": "test_creature_pitch_landing",
+      "count": 95
+    },
+    {
+      "name": "landing-repeat",
+      "module": "test_creature_landing_repeat",
+      "count": 75
+    }
+  ],
+  "batch_partition": "body_shape",
+  "production_entrypoints": [
+    "sdk/discovery/run_creature_native.py",
+    "sdk/discovery/creature_native.py",
+    "sdk/discovery/creature_comparison.py",
+    "sdk/discovery/creature_righting.py",
+    "sdk/discovery/creature_cpu_impact.py",
+    "sdk/discovery/creature_contact_reactions.py",
+    "sdk/discovery/creature_tuck_motion.py",
+    "sdk/discovery/creature_tuck_outcomes.py",
+    "sdk/discovery/check_creature_tuck_motion.py",
+    "sdk/discovery/creature_tuck_repeat.py",
+    "sdk/discovery/check_creature_tuck_repeat.py",
+    "sdk/discovery/creature_end_pitch.py",
+    "sdk/discovery/check_creature_end_pitch.py",
+    "sdk/discovery/creature_pitch_duration.py",
+    "sdk/discovery/check_creature_pitch_duration.py",
+    "sdk/discovery/creature_pitch_landing.py",
+    "sdk/discovery/check_creature_pitch_landing.py",
+    "sdk/discovery/creature_landing_repeat.py",
+    "sdk/discovery/check_creature_landing_repeat.py"
+  ],
+  "maximum_worlds_per_batch": 4,
+  "covered_code_path_risks": [
+    "measured latch, held commands and original overrides",
+    "full original streams, controls and joint guards",
+    "all 1320 steps with complete reaction and timing checks",
+    "single precision word comparisons against same-input continuations"
+  ],
+  "study": "landing_repeat_v2",
+  "readback": {
+    "mode": "shared_snapshot",
+    "reference_check": false
+  },
+  "predecessor": {
+    "path": "sdk/discovery/creature_comparison_component_v57.json",
+    "sha256": "606934fa99fe15ef4e229a221866558edb2730d861946e9b28d00491844c3813",
+    "byte_length": 554164
+  },
+  "decision": {
+    "schema_version": "locolemotion_creature_landing_repeat_design_v2",
+    "ledger_scope": {
+      "subsystem": "discovery",
+      "engine_scope": "mujoco_warp",
+      "authority_mode": "development_discovery",
+      "question_class": "development"
+    },
+    "step": "refine",
+    "seed": 1062571,
+    "question": "Which of the three highest ranked switches can keep the initial gain on all four prepared poses when every program starts fresh in every batch position?",
+    "choice": "The screening order uses one start per code and pose. A new set of starts can separate a repeatable effect on these specific poses from a favorable slot or run on the GPU. Reuse only the three fixed choices and the unchanged controls. Test all of them against new brakes, new original strokes and their own early endpoints. Keep the nominal limits and both clocks. No refitting or replacement.",
+    "selection": "Require a complete independently checked screen and at least one admissible measured alternative. Take the first three codes from its exact order, including any prior vetoes. Require the 216 unique entries and every pose. Preserve all earlier vetoes, rankings, misses and controls. This test cannot undo the screen.",
+    "sequence": [
+      "route",
+      "main"
+    ],
+    "control_codes": [
+      null,
+      141,
+      135,
+      222
+    ],
+    "pilot_codes": [
+      1000,
+      1071,
+      1110,
+      1215
+    ],
+    "cases": [
+      [
+        19,
+        0,
+        0
+      ],
+      [
+        19,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        3
+      ],
+      [
+        1,
+        1,
+        3
+      ]
+    ],
+    "pose_order": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "exposure": "One prepared steep drop on one body and roll is a unit. Use only the same four development poses on bodies 19 and 1. Keep the signed 80 degree pitch, near or exact side, hip tuck and placement. Keep the same model, controller, joint limits, unmeasured entry and all original overrides. X and Y displacements are not a standing criterion. These repetitions cannot establish new body coverage.",
+    "pilot": "First repeat the full 32-start route with the four known controls and four fixed route codes on each pose. It tests the actual switch, full capture and both signs of the motor inputs. Both readers must verify all 8448 commands, 42240 solves, four brake contacts, all 28 active responses and 16 delivered switches before command 48. Match the complete gate, model and original ground setup in both roles. Exclude the pilot from scoring. Only this fresh verified pilot on the same publication may admit the main role.",
+    "assignment": "Visit the four poses in order. Use four repetitions per pose. In each repetition use two successive four-world batches. In column zero place the unchanged brake in both batches. In columns one through three pair the original programs 141, 135 and 222 with the selected codes in rank order. In repetition order 0 through 3 the selected code goes first in that column according to masks 0011, 0101 and 0110 respectively, reading one bit at a time from the left. A zero places the original first. Swap the two batches on odd poses. Rotate each four-slot batch right by the repetition plus the pose number modulo four. Every distinct arm occurs once per repetition, once in each slot and twice early and twice late on every pose. Keep both brakes each repetition.",
+    "measurement": "Freeze the original signed command calculation, pre-command threshold, measured change after conversion to single precision, guards, stance override and both duration scores. For each candidate require the first changed command before 48. A latch is not sufficient. Require every original motion and joint check at every solve. Retain eight brakes per pose across the four repetitions, and four copies per original stroke and selected arm. Record complete reaction, state, controller, binding and delivery streams.",
+    "score": "For each pose take the maximum early minimum and maximum long minimum relative to reset over all eight brakes. Take the highest signed last floor across all twenty unchanged controls. Include vetoed controls. Each fresh trial must be admissible in both windows. Its early and long minima must each exceed zero and the corresponding best brake by strictly more than 0.00001. It must also exceed the best control last floor and its own solve 240 alignment by strictly more than 0.00001 on its worst solve in 1140 through 1320. Use 120 through 240 and 240 through 1320 inclusive for the two prior windows. No tolerance for joint crossings. Retain every margin on every trial.",
+    "rule": "Report delivered, admissible, local and full counts separately for each code and pose. Require all four repetitions on all four poses for a repeat result. A confirmed screening lead also requires that same code to have passed all four poses in the original screen. No pooling across programs or replacement of missing starts. One failure blocks that claim. Report the previous screen and these fresh outcomes separately. Keep the fixed order even if the order of outcomes changes.",
+    "budget": {
+      "pilot_worlds": 32,
+      "main_worlds": 128,
+      "main_variants": 48,
+      "main_controls": 80,
+      "per_world_commands": 264,
+      "frequency_hz": 120,
+      "solver_hz": 600,
+      "pilot_commands": 8448,
+      "main_commands": 33792,
+      "pilot_solves": 42240,
+      "main_solves": 168960,
+      "minimum_free_gib": 64,
+      "worker_limit_s": 3600,
+      "reader_limit_s": 3600,
+      "offline_limit_s": 7200
+    },
+    "stop": "Do not proceed after an invalid or incomplete prerequisite, a changed program, source, host or consumed identity, an unknown delivery, missed safety check, failed containment or incomplete recording. Preserve every interrupted stage. No scoring a partial comparison. Keep negative physical results and motion vetoes in the denominator. Do not restart a slot. Keep both linked roles and both independent reviews on the same clean publication.",
+    "next": "On a miss compare the first divergence with the screen and every fresh baseline. Stop refining a mechanism after three valid successors without a confirmed gain. On a survivor isolate the causal intervention and test measured entry separately. No training, automatic adoption, equivalence, held-out claim or release.",
+    "world_build_count": 0,
+    "solver_steps": 0,
+    "training_data_authority": false,
+    "challenge_execution_authority": false,
+    "physical_acceptance_authority": false,
+    "qualification_authority": false,
+    "automatic_adoption": false,
+    "equivalence_authority": false,
+    "release_authority": false,
+    "model_trained": false,
+    "historical": "In the archive only, map each of the 128 new main slots to a measured history with the same pose and same program. Use the first eight old brakes and the first four of each old stroke in slot order on each pose. Each selected program has one recorded history per pose. Read it for all four independent positions in the proposed schedule. Verify all 33792 issued commands, latches, previous velocities and original word differences with the live controller logic and independent motor reader. Require 92 distinct source histories. This checks the planned assignment and motor law. These are never new starts or a source of motion scores.",
+    "selection_order": [
+      1072,
+      1000,
+      1144
+    ],
+    "prior_pass": [
+      1072,
+      1000,
+      1144
+    ],
+    "successor": "The first route completed native replay then failed to dispatch the final coverage calculation. It has no original final source check. Keep all 32 starts invalid and all 128 scored starts withheld. Use separate version two contracts, claims, proof and source publication. Restore the prepared coverage entrypoint without changing any measured state, controller parameter, seed, pairing, guard or selection. Require fresh motion for both roles.",
+    "historical_route": "Verify the original failure receipt and diagnostic. Reject the invalid route for admission. For an isolated reader check, use the new declaration to reread all 32 old input streams through the production coverage dispatcher. Require identical cells, capture clocks and measured counts plus independent motor agreement. Give this replay no status as a route. Require a newly consumed, fully checked pilot and its own independent read before starting any scored trial.",
+    "source_parent_commit": "88cd3bcc1c0db9032f3d23c0b54961f99ee0a956",
+    "antecedents": [
+      {
+        "path": "sdk/discovery/creature_comparison_component_v57.json",
+        "sha256": "606934fa99fe15ef4e229a221866558edb2730d861946e9b28d00491844c3813",
+        "byte_length": 554164
+      },
+      {
+        "path": "sdk/discovery/creature_pitch_landing_result_v1.json",
+        "sha256": "015b1e4459430ec07db685972dc4cae3b2197dfa9cf83daaede50d7283f22d11",
+        "byte_length": 1933202
+      },
+      {
+        "path": "sdk/discovery/creature_landing_divergence_result_v1.json",
+        "sha256": "b044754ad79fb6bf34402fa8c1ee01ec59abc34fe7e9bbfe4b8450614e1a4edd",
+        "byte_length": 1385087
+      },
+      {
+        "path": "sdk/discovery/creature_comparison_component_v56.json",
+        "sha256": "6abb65136dbc07cf85dd39b1f5cf4ee1bc966186f3ec15fd592ecd28782fde86",
+        "byte_length": 569112
+      },
+      {
+        "path": "sdk/discovery/creature_pitch_landing_design_v1.json",
+        "sha256": "37cc46f95b99e922dd8973a21d7e77a0126ab500017e5bae42f6cc59f89528e7",
+        "byte_length": 13439
+      },
+      {
+        "path": "sdk/discovery/creature_comparison_component_v58.json",
+        "sha256": "28549adbecbd8f8830d4aceee9bc6675a4b5e3be5890ebba8bfafb0cc60496de",
+        "byte_length": 601771
+      },
+      {
+        "path": "sdk/discovery/creature_landing_repeat_design_v1.json",
+        "sha256": "e82093e064ef6bed4ea6f51fda052b84c81b393403b3b19eddd60850252a0081",
+        "byte_length": 8389
+      },
+      {
+        "path": "sdk/discovery/creature_landing_repeat_route_v1.json",
+        "sha256": "39b0fa60e4f0a18041e4c96165a1ad217dae299d3f3a56907dc574ab2aa33dc9",
+        "byte_length": 16224
+      },
+      {
+        "path": "sdk/discovery/creature_landing_repeat_main_v1.json",
+        "sha256": "c4dc1f8e19e7ed24210bd4116fffa23086b4deb65fd9ddea5646439c47f71f2f",
+        "byte_length": 16194
+      },
+      {
+        "path": "sdk/discovery/creature_landing_repeat_result_v1.json",
+        "sha256": "dff40a01c97856936af13fdc6cb16b25806ce52791363e8747f1ac4dd6c3985e",
+        "byte_length": 9120
+      }
+    ]
+  },
+  "tuck_role": "main",
+  "tuck_reactions": {
+    "schema_version": "locolemotion_contact_reactions_v1",
+    "sampling_stage": "completed_step_before_next_prepare",
+    "every_internal_step": true,
+    "coordinate_frame": "mujoco_world_z_up",
+    "ground_geom": 0,
+    "force_on": "geom_1",
+    "decode_float32_ulps": 32,
+    "root_balance_float32_ulps": 128,
+    "controller_input": false,
+    "recovery_authority": false
+  }
+}

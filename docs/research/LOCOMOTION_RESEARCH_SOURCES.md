@@ -4327,6 +4327,37 @@ carries all four openings forward. Retain the earlier motor projection
 sources, licensing limits and distinction between Jolt images.
 These comparisons add no outside data, training authority or release claim.
 
+### 2026-12-25. Restoring the final pilot coverage check
+
+[Component 58b](../../sdk/discovery/creature_comparison_component_v58b.json)
+keeps the [first pilot](../../sdk/discovery/creature_landing_repeat_result_v1.json)
+invalid. The native reader had verified 8,448 commands
+and 42,240 solves. The owner then asked the selected
+module for a coverage function it did not expose. The
+final source check never ran. The 128 scored starts
+stayed closed. The archive diagnostic reproduced the
+error and rechecked 4,501 files. An independent decoder
+verified all 32 histories on the original publication.
+This cannot fill in a missing check from the original run.
+
+**Change.** The [fresh comparison](../../sdk/discovery/creature_landing_repeat_design_v2.json)
+exposes the same prepared motion reader as the earlier
+screen. Six added controls cover the dispatch and refusal
+of stale or incomplete inputs. Both roles passed 917
+checks. On the old logs the production dispatch and the
+independent decoder agreed on the 32 histories. Admission
+refused the retired identity. The first archive check
+expected a later rejection message. A fresh check changed
+only that expectation and preserved the refusal.
+
+**Unchanged.** Keep the original seed, selection, motions,
+joint limits, order, paired controls, time windows and
+the two planned archive checks. On 92 saved histories
+the same 33,792 commands matched the repeat schedule.
+Require a [new pilot](../../sdk/discovery/creature_landing_repeat_route_v2.json)
+and independent audit before the [128 starts](../../sdk/discovery/creature_landing_repeat_main_v2.json).
+The old pilot cannot be used for scoring or admission.
+
 ### 2026-12-25. Repeating the three highest ranked switches
 
 [Component 58](../../sdk/discovery/creature_comparison_component_v58.json)

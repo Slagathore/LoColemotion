@@ -310,6 +310,19 @@ body 4 sign 1 returns later crossed the joint 7 angle boundary.
 Neither the delay nor the early distance gain establishes safe
 walking for twelve seconds.
 
+[Component 58b](../sdk/discovery/creature_comparison_component_v58b.json)
+keeps the [first repeat pilot](../sdk/discovery/creature_landing_repeat_result_v1.json)
+invalid. All 32 starts ran. The owner called a missing
+coverage function after the independent native audit and
+before its final source check. None of 128 scored starts
+ran. The [successor](../sdk/discovery/creature_landing_repeat_design_v2.json)
+restores that entrypoint and gives both roles new claims.
+On archived inputs the new dispatcher recovered the
+recorded motion checks. It also rejected the old pilot
+as a prerequisite. Keep all three selected codes and
+their unchanged controls. Only fresh motion and a new
+independent review can admit the scored comparison.
+
 [Component 58](../sdk/discovery/creature_comparison_component_v58.json)
 holds the [screening order](../sdk/discovery/creature_pitch_landing_result_v1.json)
 fixed. The [repeat design](../sdk/discovery/creature_landing_repeat_design_v1.json)

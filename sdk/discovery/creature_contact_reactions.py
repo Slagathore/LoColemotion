@@ -22,7 +22,7 @@ FIELDS = ("contact.dim", "contact.friction", "contact.efc_address", "efc.force",
 
 
 def enabled(c):
-    if c.get("study") in ("tuck_motion_v1", "tuck_repeat_v1", "end_pitch_v1", "pitch_duration_v1", "pitch_landing_v1", "landing_repeat_v1"):
+    if c.get("study") in ("tuck_motion_v1", "tuck_repeat_v1", "end_pitch_v1", "pitch_duration_v1", "pitch_landing_v1", "landing_repeat_v2"):
         from creature_comparison import lane
         return lane(c).validates_capture(c)
     require("tuck_role" not in c and "tuck_reactions" not in c, "Unbound prepared motion reactions")

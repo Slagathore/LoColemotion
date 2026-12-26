@@ -8,21 +8,21 @@ import numpy as np
 
 from creature_batch import require
 import creature_pitch_landing as grid
-from creature_pitch_landing import BASE, EPS, HERE, PILOT, ROOT, Record, admit, same, reset
+from creature_pitch_landing import BASE, EPS, HERE, PILOT, ROOT, Record, admit, coverage, same, reset
 from creature_tuck_motion import prepared
 
 
-PLAN = HERE/"creature_landing_repeat_design_v1.json"
-PLAN_SHA = "e82093e064ef6bed4ea6f51fda052b84c81b393403b3b19eddd60850252a0081"
-STUDY = "landing_repeat_v1"
+PLAN = HERE/"creature_landing_repeat_design_v2.json"
+PLAN_SHA = "088fdc3fe10c47d3f7b9e94156ec71468d10d5b53db18d783fce97d471a62153"
+STUDY = "landing_repeat_v2"
 ROLES = ("route", "main")
-ROUTE = "creature_landing_repeat_route_v1.json"
+ROUTE = "creature_landing_repeat_route_v2.json"
 REVIEW = "from check_creature_tuck_motion import retained_review\nretained_review(confirmation=True)"
-REVIEW_GLOB = "sdk2-landing-repeat-review-route-v1-verification-*"
+REVIEW_GLOB = "sdk2-landing-repeat-review-route-v2-verification-*"
 SEED = 1062571
 SELECTED = (1072, 1000, 1144)
 SCREENED = (1072, 1000, 1144)
-GATES = [*grid.GATES, ("landing-repeat", "test_creature_landing_repeat", 69)]
+GATES = [*grid.GATES, ("landing-repeat", "test_creature_landing_repeat", 75)]
 
 
 def predecessor(report, events):
@@ -58,7 +58,16 @@ def design():
         require(len(raw) == item["byte_length"] and hashlib.sha256(raw).hexdigest() == item["sha256"],
                 "Changed screening source")
         records.append(json.loads(raw))
-    outcome, panel, effects, registration, original = records
+    outcome, panel, effects, registration, original, frozen, first, route, main, failed = records
+    require(d["schema_version"] == "locolemotion_creature_landing_repeat_design_v2"
+            and frozen["design"] == failed["design"] == refs[6] and failed["prospective_component"] == refs[5]
+            and failed["source_commit"] == d["source_parent_commit"] and failed["invalid_worlds"] == 32
+            and failed["withheld"] == 128 and failed["graded"] == 0
+            and not failed["diagnosis"]["result"]["admission"] and failed["diagnosis"]["result"]["refused"]
+            and route["decision"] == main["decision"] == first and first["antecedents"] == refs[:5]
+            and all(same(d[key], val) for key, val in first.items()
+                    if key not in ("antecedents", "source_parent_commit", "schema_version")),
+            "Unbound first pilot or changed question")
     require(outcome["schema_version"] == "locolemotion_creature_comparison_component_v57"
             and outcome["closed_comparisons"] == dict(pitch_landing=refs[1], landing_divergence=refs[2])
             and panel["prospective_component"] == outcome["previous_component"] == refs[3]
@@ -74,7 +83,7 @@ def design():
 
 def file(role):
     require(role in ROLES, "Unknown landing repeat role")
-    return f"creature_landing_repeat_{role}_v1.json"
+    return f"creature_landing_repeat_{role}_v2.json"
 
 
 def dependencies():
