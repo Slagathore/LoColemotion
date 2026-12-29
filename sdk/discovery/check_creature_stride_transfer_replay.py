@@ -36,7 +36,11 @@ def reenact(p, ctrl, event, tick, state, support, kinematics, view, core, *, pro
     if tick not in probes:
         return
     neutral = p.get("schema_version") == "locolemotion_neutral_return_input_v1"
-    if neutral:
+    tail = p.get("schema_version") == "locolemotion_wave_tail_input_v1"
+    if tail:
+        from check_creature_wave_tail_inputs import Cell as Factory
+        from check_creature_wave_tail_replay import request_id
+    elif neutral:
         from check_creature_neutral_return_inputs import Cell as Factory
     elif reach:
         from check_creature_reach_return_inputs import Cell as Factory
@@ -47,6 +51,8 @@ def reenact(p, ctrl, event, tick, state, support, kinematics, view, core, *, pro
     shadow = Factory(core, bind(p), seed=1062259)
     try:
         shadow.variant = None if ctrl.variant is not None else 187
+        if tail:
+            shadow.variant = request_id(p["continuation"]["program"], tick, view["alert"], other=True)
         if neutral and view["alert"] is not None:
             role = p["continuation"]["program"]
             if role != "r7":
@@ -87,6 +93,9 @@ def switches(views, record):
 
 
 def pilot_horizon(p, lean):
+    if p.get("schema_version") == "locolemotion_wave_tail_input_v1":
+        assert lean and p["host"] == "rapier_parry"
+        return 1560
     assert lean == (p.get("schema_version") in (
         "locolemotion_lean_return_input_v1", "locolemotion_timed_return_input_v1",
         "locolemotion_plant_return_input_v1", "locolemotion_reach_return_input_v1",
@@ -96,15 +105,19 @@ def pilot_horizon(p, lean):
 
 def windows(p, views, raw, failures, codes, first, path, record, route, effort, grade, *, lean=False):
     horizon = pilot_horizon(p, lean)
-    assert len(codes) + 1 == len(views) == (horizon + 1 if route else 1441)
-    assert set(record["stride"]) == ({"route"} if route else {"screen", "full"})
+    tail = horizon == 1560
+    assert len(codes) + 1 == len(views) == (horizon + 1 if route else 2161 if tail else 1441)
+    times = ([("screen", 520), ("previous", 1440), ("one_cycle", 1800), ("full", 2160)] if tail else
+             [("screen", 520), ("full", 1440)])
+    expected = [("route", horizon)] if route else times
+    assert set(record["stride"]) == {name for name, _ in expected}
     for v in views:
         v["position"] = v["poses"]["torso"][0]
     assert set(failures) == set(record["delivery"]["failed"])
     cpu = p["host"] == "mujoco"
     moved = next((k for k, x in enumerate(views) if x["angle"] != views[0]["angle"]), None)
     assert moved == record["delivery"]["first_motion_tick"]
-    for phase, limit in ([("route", horizon)] if route else [("screen", 520), ("full", 1440)]):
+    for phase, limit in expected:
         original = record["stride"][phase]
         current = original["screen"]
         veto = {}
@@ -124,7 +137,7 @@ def windows(p, views, raw, failures, codes, first, path, record, route, effort, 
             veto["provider"] = [[limit, 120, None]]
         if correction is None:
             veto["adaptation"] = [[limit, 120, None]]
-        if phase == "screen":
+        if phase not in ("route", "full"):
             evidence = dict(raw, samples=raw["samples"][:limit+1], updates=raw["updates"][:5*limit] if cpu else [])
             measured = None if effort is None else dict(nonzero_steps=[t for t in effort["nonzero_steps"] if t <= limit])
             if cpu:

@@ -1,0 +1,157 @@
+{
+  "schema_version": "locolemotion_wave_tail_design_v1",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "rapier",
+    "authority_mode": "development_discovery",
+    "question_class": "finite decision"
+  },
+  "step": "refine",
+  "question": "After the original twelve seconds, does the buffered response retain its advantage over the opening for two further wave periods? On the same fresh cases, does its amplitude schedule improve on an immediate return at the very same measured alarm?",
+  "why": "A return to the opening at the speed cue can change two things at once. It leaves the fast stride and it briefly reduces the amplitude. A later measurement can distinguish accumulated distance from continued forward progress. Keep the alarm, controller, setup, ground, clock and heading constant. Use one direct switch as the contrast to the entire pause and ramp. A second option is changing the speed threshold or the ramp duration. Neither would separate removal of the fast stride from a temporary change to amplitude.",
+  "arms": [
+    "r7",
+    "direct",
+    "neutral"
+  ],
+  "order": "For both signs acquire the opening, direct return and neutral response in that order for each body. Use the original ascending body and sign order. Reverse the arms on the second repetition. The pilot uses only repetition zero on body 2. Never reuse an earlier start or reset a clock.",
+  "trigger": {
+    "opening_period": 360,
+    "stride_period": 260,
+    "compare_from": 520,
+    "first_possible": 522,
+    "consecutive": 3,
+    "loss_m_s": 0.2,
+    "strict": true,
+    "stop_tilt_rad": 0.2,
+    "old_tilt_from": 182,
+    "old_tilt_consecutive": 3
+  },
+  "measurement": "Use the same pre-command speed and nose comparisons, signed reply digests and consecutive count as before through command 1439. Compare both stride arms against themselves 260 commands earlier and opening 7 against itself one period of 360 commands earlier. Start comparing at 520. Latch on the third consecutive speed loss strictly over 0.2 m/s. As before stop updating the two stride comparisons after the old tilt alarm. Continue recording all sensors, feet, consumed replies and latched times to the terminal state. Freeze the diagnostic and alert clocks after command 1439. No late retrigger.",
+  "controls": "Continue the opening throughout on r7. Both alternatives start on the identical opening and use stride 187 at command 181. On the same pre-command warning immediately switch the family on both to the original lateral wave. On direct use full amplitude at once. On neutral use zero amplitude for 32 commands including the alarm, then rise from 1/64 through 64/64 with the original cubic smoothstep over 64 commands. Preserve both stance and swing, ongoing phase, feedback history, previous motor targets and every limit. Both return to the ordinary full wave. No later stride, reset, additional actuator or outside input.",
+  "response": {
+    "family": "lateral_wave",
+    "neutral_steps": 32,
+    "ramp_steps": 64,
+    "probe_offsets": [
+      0,
+      1,
+      12,
+      31,
+      32,
+      63,
+      94,
+      95,
+      96
+    ],
+    "phase": "clocked",
+    "trigger_command_included": true,
+    "full_steps": 2160,
+    "old_steps": 1440,
+    "additional_steps": 720,
+    "period": 360,
+    "pilot_steps": 1560,
+    "extra_probes": [
+      1440,
+      1559,
+      1620,
+      1799,
+      1800,
+      1980,
+      2159
+    ],
+    "direct": "immediate_wave",
+    "missing": "fallback_at_1440"
+  },
+  "safety": "The stride controller is defined only through command 1439. If no alert appeared by then, return to the ordinary full wave at 1440 without crediting a response. An alert after 1343 has insufficient time for the original comparison and fails coverage. Finish any already started ramp. Count every veto through the final state. Do not convert a tilt or negative progress into a technical interruption. No driver may request a continued stride or probe that hypothetical stride after 1439.",
+  "capture": "Retain every signed input, pre-command observation, clock, controller state, output, delivered word and observation of consumption. Recalculate both policies on the same inputs and current memory at every original probe, every scheduled warning offset and the added probes. Reconstruct the opposite program on the two active arms during the response. Compare against the unchanged opening for the initial stride and use the same full wave as a negative control after the original horizon. Sign of zero alone is not a changed actuator. Check that both controls and the tested response issue their declared schedules.",
+  "agreement": "Require the same native boundary and commands until the scheduled change at 181 and between the two stride arms until the measured shared alarm. Require no earlier difference, a quiet opening, delivery of the fast stride, a common measured alarm at 522 through 1343, no veto through that pre-command state and a change in at least one motor word at the alert between the direct and neutral arms. Check both same-state alternatives against the other delivered command. Missing coverage blocks attribution. A disagreement between recorded and reconstructed commands invalidates the read.",
+  "route_rule": "Require all six ungraded starts with 1560 commands on body 2 to cover both signs and all arms. Require delivery, both common warnings, both identified changes, resumed wave and the first 120 additional commands with the new probe records. Require independent serial and partitioned equality, final records and a verified link on the same clean revision. Pilot outcomes never enter a grade.",
+  "rule": "Use four exposed body and sign units with two repetitions each. For each response independently measure the original windows at 520 and 1440 and two additional endpoints at 1800 and 2160 commands. Use all native states through each endpoint with the same delivery, eligibility and joint criteria. At each endpoint require positive distance from the beginning and from boundary 240, plus strictly greater X displacement from 240 than both eligible copies of the same opening. A lead that lasts also requires positive forward displacement on each of 1440 to 1800 and 1800 to 2160 and from alarm plus 96 to 1440. Require both repeats in every unit and agreement of their full trajectories. Keep the original comparison even if the advantage is lost later.",
+  "combined_rule": "Measure persistence for each arm separately with every required comparison covered and delivered. For isolation require both responses to have matched the opening comparison at 520, shared delivery, exact repeats and identified intervention. Credit the neutral schedule over direct only if neutral persists on every case and for every matched start either direct has a recorded motion veto by 2160 or both remain eligible and neutral has strictly greater displacement at 2160. Apply the symmetric rule to direct. Equal distance, mixed directions, missing information or a shared failure earns no uniform preference. A safety difference is never a distance margin. Neither choice identifies which part of the 32 and 64 schedule matters.",
+  "route_steps": 1560,
+  "steps": 2160,
+  "route_worlds": 6,
+  "main_worlds": 24,
+  "route_controls": 9360,
+  "main_controls": 51840,
+  "budget": "Six ungraded and 24 scored starts. Use 61200 full command and native step pairs and 240 setup projections. Use one contained child at a time, unchanged disk floor and worker limits and at most four offline readers after the native owner exits. Preserve denials and all prior attempts. Never overlap linked native roles or modify the publication until independent reconstruction closes.",
+  "stop": "Stop before physical work on missing inputs, insufficient space, failed containment, runtime drift, a failed synthetic or adapter check or an unverifiable publication. Stop before scoring on a failed pilot. Preserve every invalid, missed and withheld start. Stop on broken delivery protocol or incomplete replay. Count ordinary motion and joint vetoes in the finished panel. No changes to the source, runtime, policy or criterion across linked roles.",
+  "evaluator": "Verify the exact exposure, archived controller and Rapier image before every launch. Rebuild each word, alarm, observed effect, delivery and score on a separate read of the full starts. Compare the new twelve second prefixes against the previous signed records separately. Repeated trajectories measure deterministic behavior on the same four development cases only.",
+  "next": "Find the first divergence in speed, feet, angle and delivered motor words. A gain here stays on Rapier. The earlier controls on the other engines sometimes triggered the same speed alarm on eligible walks. Require independent evidence about their conditions before transferring the response. Keep all challenge bodies sealed.",
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "training_data_authority": false,
+  "challenge_execution_authority": false,
+  "physical_acceptance_authority": false,
+  "qualification_authority": false,
+  "automatic_adoption": false,
+  "equivalence_authority": false,
+  "release_authority": false,
+  "model_trained": false,
+  "costs": {
+    "starts": 30,
+    "setup_projections": 240,
+    "transactions": 61200,
+    "native_steps": 61200,
+    "validate_per_image": {
+      "rapier_parry": 116
+    },
+    "route_validate": 696,
+    "main_validate": 2784
+  },
+  "gate_only_controls": {
+    "rapier_parry": 116
+  },
+  "image_roles": "Keep all prior 61 suites and their controller images. Require the same reach controller for the added signed continuation suite.",
+  "revised_sources": [
+    "sdk/adapters/rapier/src/development/creature_signed_feedback.rs",
+    "sdk/discovery/check_creature_cycle_watch_replay.py",
+    "sdk/discovery/check_creature_feedback.py",
+    "sdk/discovery/check_creature_neutral_return_inputs.py",
+    "sdk/discovery/check_creature_stride_transfer_replay.py",
+    "sdk/discovery/creature_command_observation.py",
+    "sdk/discovery/creature_cycle_watch.py",
+    "sdk/discovery/creature_feedback_contract.py",
+    "sdk/discovery/creature_feedback_observation.py",
+    "sdk/discovery/creature_feedback_replay.py",
+    "sdk/discovery/creature_feedback_session.py",
+    "sdk/discovery/creature_neutral_return_contract.py",
+    "sdk/discovery/creature_stride_transfer_jobs.py",
+    "sdk/discovery/creature_stride_transfer_measurement.py",
+    "sdk/discovery/run_creature_feedback.py"
+  ],
+  "source_parent_commit": "cb66b8857befa784a65a326749303c659303cd13",
+  "predecessors": {
+    "checkpoint": {
+      "path": "sdk/discovery/creature_comparison_component_v61.json",
+      "sha256": "a8f2c9a342fb609fed38c1d6b11ad6a71331780f695806a59547dbc0920d04db",
+      "byte_length": 547978
+    },
+    "comparison": {
+      "path": "sdk/discovery/creature_comparison_component_v60.json",
+      "sha256": "5f3fe78d80cdd690f58cf9ad663fe74f78369983838e8dee3b246c74b9871a83",
+      "byte_length": 586112
+    },
+    "base": {
+      "path": "sdk/discovery/creature_neutral_return_v4.json",
+      "sha256": "64c3252572f1e37601bb29dc8781a1b0d4e36b0fe2fc2ba74f5aa4a45f245a5a",
+      "byte_length": 572094
+    },
+    "replication": {
+      "path": "sdk/discovery/creature_neutral_return_result_v4.json",
+      "sha256": "2cd6c4e8ca29f39daf97fc1ff8714a68109ccaa1f1b9ef1beb6a5c79daf3f536",
+      "byte_length": 756488
+    },
+    "histories": {
+      "path": "sdk/discovery/creature_response_repetition_result_v1.json",
+      "sha256": "289d4fa146c5a30bc2ed6eaf57db04b600962a45cf5da59f2ea39f26654cf23b",
+      "byte_length": 116441
+    },
+    "lead": {
+      "path": "sdk/discovery/creature_neutral_return_result_v3.json",
+      "sha256": "d869d6ed9a01fdab457d84fc5f29993e5813109dd20d4e046bd78db6bfbb191c",
+      "byte_length": 753813
+    }
+  }
+}

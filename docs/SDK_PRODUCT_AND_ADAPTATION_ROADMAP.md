@@ -5,7 +5,9 @@ self-correcting locomotion in the SDK and live Studio. Detailed experiments
 stay in their result records and the [portable lineage](SDK_PORTABLE_BALANCED_WAVE_SUCCESSOR_BOOTSTRAP.md);
 earlier decisions stay in the [dated history](SDK_PRODUCT_AND_ADAPTATION_ROADMAP_HISTORY_2026-11-01.md).
 
-## Current execution order - 2026-12-26
+## Current execution order - 2026-12-29
+
+<a id="current-execution-order---2026-12-26"></a>
 
 <a id="current-execution-order---2026-12-25"></a>
 
@@ -17,29 +19,31 @@ earlier decisions stay in the [dated history](SDK_PRODUCT_AND_ADAPTATION_ROADMAP
 <a id="current-execution-order---2026-12-20"></a>
 <a id="current-execution-order---2026-12-19"></a>
 
-**Resume from [comparison 61](../sdk/discovery/creature_comparison_component_v61.json).**
+**Resume from [comparison 62](../sdk/discovery/creature_comparison_component_v62.json).**
 [Verify source, ownership, identities and receipts](#resume-and-close-a-decision).
-The [fresh Rapier comparison](../sdk/discovery/creature_neutral_return_result_v4.json)
-reproduced all four gains in the opposite acquisition order.
-The [paired reading](../sdk/discovery/creature_response_repetition_result_v1.json)
-found the same motion and alarms on all 24 scored starts.
-At twelve seconds the responding walk still led opening 7
-by 0.19535 m on average. It gave up 0.26208 m of its earlier
-advantage after the alarm.
+The [repeated gain](../sdk/discovery/creature_neutral_return_result_v4.json)
+survived a change in acquisition order on all four exposed
+Rapier cases. The advantage shrank from 0.45743 m at the alarm
+to 0.19535 m at twelve seconds. The [new comparison](../sdk/discovery/creature_wave_tail_design_v1.json)
+isolates the pause and ramp together and measures two more
+periods at full amplitude.
 
-1. **Separate the pause from the change of gait.** Refine this
-   confirmed result on the same two bodies and both signs. Keep
-   opening 7 unchanged. At the same measured alarm return directly
-   to the wave or suppress amplitude for 32 commands and restore it
-   over 64. Keep phase and motor limits fixed. Match the input and
-   measured output at the change before interpreting a difference.
-2. **Test how long the advantage lasts.** Retain the 520-command
-   and twelve-second comparisons. Add two whole wave periods.
-   Inspect each new endpoint and require forward travel in each
-   additional period for a claim of persistence. Keep the earlier
-   result if that fails. Record the first changed motion or loss
-   of eligibility. Freeze the comparison, limits, rules, start
-   order and both readers before new evidence.
+1. **Rehearse the entire return.** Use the [frozen plan](../sdk/discovery/creature_wave_tail_v1.json)
+   with the [Rapier owner](../sdk/discovery/run_creature_wave_tail.py).
+   Complete all six ungraded starts on body 2 through thirteen
+   seconds. Require the same pre-command warning, distinct
+   delivered motor targets and a return to the ordinary wave.
+   Require agreement between serial and partitioned replay
+   and the new pilot verification.
+2. **Compare both responses through eighteen seconds.** Run
+   24 fresh starts on the unchanged publication. Keep opening 7
+   throughout on the controls. At the warning return to full
+   amplitude directly or pause for 32 commands and restore it
+   over 64. Compare with both opening controls at 520, 1440,
+   1800 and 2160 commands. Check forward travel in each added
+   period. Reconstruct the first measured difference before
+   giving either response credit. Preserve the earlier result
+   and distinguish a lost lead from a motion veto.
 
 3. **Compare the prepared movements across engines.** Carry
    1072, 1000 and 1144 and all four controls to targeted

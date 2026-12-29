@@ -226,16 +226,20 @@ training_data_authority witness_policy worker_limit_s world_build_count""".split
     assert all(k.startswith("sdk/discovery/") and k.endswith(".py") for k in spec["revised_sources"])
     assert plan["controller_sha256"] == fixed["first_decl"]["controller_sha256"]
     assert "sdk/discovery/creature_neutral_return.py" not in spec["revised_sources"]
+    original = D/"creature_comparison_component_v60.json"
+    assert previous.digest(original) == "5f3fe78d80cdd690f58cf9ad663fe74f78369983838e8dee3b246c74b9871a83"
+    modules = {v["path"] for v in json.loads(original.read_bytes())["source_pins"]
+               if v["path"].startswith("sdk/discovery/") and v["path"].endswith(".py")}
     assert set(public) == (set(historical) | {t["path"] for t in fixed["walking"]["source_pins"]} |
                            {t["path"] for t in refs.values()} | {src.as_posix()} |
-                           {item.as_posix() for item in D.glob("*.py")})
+                           modules)
     role = report["route"]
     base = E.resolve(strict=True) / role["archive_relative_path"]
     assert base.resolve(strict=True) == base and base.parent == E.resolve()
     before = previous.read(base, role["receipt"])["bindings"]
     assert hashlib.sha256(identity(before)).hexdigest() == arch["binding_digest"]
     sources = {k: public[Path(k).as_posix()] for k in before["source"]}
-    for name in D.glob("*.py"):
-        sources[str(name)] = public[name.as_posix()]
+    for item in modules:
+        sources[str(Path(item))] = public[item]
     assert hashlib.sha256(identity(dict(before, source=sources))).hexdigest() == plan["binding_digest"]
     return inherited

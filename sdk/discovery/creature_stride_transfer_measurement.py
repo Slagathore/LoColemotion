@@ -38,10 +38,17 @@ def activation(packet, controls, core):
     return measure(packet, controls, core, policy(packet), 187 if code == "v187" else None)
 
 
-def measure(packet, controls, core, declaration, initial, *, cue=None, respond=False, landing=None, neutral=False):
+def measure(packet, controls, core, declaration, initial, *, cue=None, respond=False, landing=None, neutral=False, tail=False):
     n = packet["decisions"]
     ticks = sorted({t for t in PROBES if t < n} | ({cue} if cue is not None else set()))
     factory = Cell
+    require(type(tail) is bool and tail == (packet.get("schema_version") == "locolemotion_wave_tail_input_v1"),
+            "Wave tail probe mode")
+    if tail:
+        from creature_wave_tail import Cell as TailCell, probes, variant as pick, opposite
+        require(not neutral and not respond and landing is None, "Crossed wave probe request")
+        factory = TailCell
+        ticks = list(probes(n, cue))
     if neutral:
         from creature_neutral_return import Cell as NeutralCell, SCHEMA, probes, variant as pick
         require(packet["schema_version"] == SCHEMA and landing is None and not respond, "Crossed neutral probe")
@@ -79,6 +86,9 @@ def measure(packet, controls, core, declaration, initial, *, cue=None, respond=F
                     other_variant = landing.alternate(tick, variant)
                 elif landing.acquired is not None and tick >= landing.acquired:
                     other_variant = 128 if variant is None else None
+            if tail:
+                role = packet["continuation"]["program"]
+                variant, other_variant = pick(role, tick, cue), opposite(role, tick, cue)
             if neutral:
                 role = packet["continuation"]["program"]
                 variant = pick(role, tick, cue)
@@ -106,7 +116,7 @@ def measure(packet, controls, core, declaration, initial, *, cue=None, respond=F
                 changes.append(tick)
             rows.append(dict(tick=tick, measured=ours, alternative=other, changed=changed))
         return dict(probes=rows, changed=changes, screen=any(180 < t < 520 for t in changes),
-                    extension=any(t >= 520 for t in changes) if n == 1440 else None)
+                    extension=any(t >= 520 for t in changes) if n == (2160 if tail else 1440) else None)
     finally:
         cell.close()
 
@@ -152,11 +162,13 @@ def _window(packet, views, controls, delivery, grade, end, *, pilot=False):
 
 def endpoints(packet, raw, views, controls, plan, report, route, motor, *, lean=False):
     size = packet["decisions"]
-    require(lean == (packet["schema_version"] in ("locolemotion_lean_return_input_v1", "locolemotion_timed_return_input_v1",
+    tail = packet["schema_version"] == "locolemotion_wave_tail_input_v1"
+    require(lean == (tail or packet["schema_version"] in ("locolemotion_lean_return_input_v1", "locolemotion_timed_return_input_v1",
                                                   "locolemotion_plant_return_input_v1", "locolemotion_reach_return_input_v1",
                                                   "locolemotion_neutral_return_input_v1"))
             and (not lean or packet["host"] == "rapier_parry"), "Changed endpoint mode")
-    require(size == ((1200 if lean else 209) if route else 1440) and len(views) == size + 1 and len(controls) == size,
+    expected = (1560 if route else 2160) if tail else (1200 if lean else 209) if route else 1440
+    require(size == expected and len(views) == size + 1 and len(controls) == size,
             "Wrong endpoint population")
     final = _window(packet, views, controls, report["delivery"], report["screen"], size, pilot=route)
     if route:
@@ -164,6 +176,14 @@ def endpoints(packet, raw, views, controls, plan, report, route, motor, *, lean=
         return dict(route=final)
     require(report["eligible"] is (final["verdict"] == "eligible"), "Whole-history disagreement")
     # Truncation affects the contact and effort witnesses as well as the final pose.
+    if tail:
+        require(motor is None, "Unexpected effort meter")
+        windows = {}
+        for key, count in (("screen", 520), ("previous", 1440), ("one_cycle", 1800)):
+            early = screen(dict(raw, samples=raw["samples"][:count+1]), views[:count+1], controls[:count],
+                           plan["eligibility"], False, signed=True, stride=True, prefix=True, lean=True, tail=True)
+            windows[key] = _window(packet, views, controls, report["delivery"], early, count)
+        return dict(windows, full=final)
     initial = dict(raw, samples=raw["samples"][:521])
     if packet["host"] == "mujoco":
         initial["updates"] = raw["updates"][:2600]

@@ -178,7 +178,10 @@ def validate_plan(p):
     walking = load(checked(ROOT, refs["walking"]))
     old = load(checked(ROOT, refs["observer"]))
     required = {t["path"] for t in checkpoint["source_pins"] + walking["source_pins"] + list(refs.values())}
-    required.update(t.relative_to(ROOT).as_posix() for t in D.glob("*.py"))
+    # This declaration covered the exact Python set at comparison 60.
+    require(sha(COMPONENT) == "5f3fe78d80cdd690f58cf9ad663fe74f78369983838e8dee3b246c74b9871a83", "Changed original neutral inventory")
+    required.update(v["path"] for v in load(COMPONENT)["source_pins"]
+                    if v["path"].startswith("sdk/discovery/") and v["path"].endswith(".py"))
     required.add(DESIGN.relative_to(ROOT).as_posix())
     hashes = {x["path"]: x["sha256"] for x in p["source_pins"]}
     require(len(hashes) == len(p["source_pins"]) and required == hashes.keys(), "Missing neutral source")

@@ -310,6 +310,16 @@ body 4 sign 1 returns later crossed the joint 7 angle boundary.
 Neither the delay nor the early distance gain establishes safe
 walking for twelve seconds.
 
+[Component 62](../sdk/discovery/creature_comparison_component_v62.json)
+compares [two ways to leave the fast stride](../sdk/discovery/creature_wave_tail_v1.json).
+At the same speed warning, return immediately to the ordinary wave
+or use the 32-command pause and 64-command ramp. Test each against
+both copies of opening 7 on the same two bodies and signed starts.
+Require a lead and positive travel through each added period.
+Recheck the first difference before assigning a preference. The
+[earlier result](../sdk/discovery/creature_response_repetition_result_v1.json)
+ends at twelve seconds. Carry no claim to another engine or body.
+
 [Component 61](../sdk/discovery/creature_comparison_component_v61.json)
 reports [four repeated gains](../sdk/discovery/creature_neutral_return_result_v4.json)
 through twelve seconds on this Rapier build. Reordering the

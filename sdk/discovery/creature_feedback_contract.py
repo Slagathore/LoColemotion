@@ -289,7 +289,11 @@ def inputs(plan, run, successor=None):
     )
     runtime = inherited(tools["core"], tools["baseline"])
     require(sha_bindings(runtime) == plan["binding_digest"], "Inherited qualification changed")
-    if plan.get("schema_version") == "locolemotion_neutral_return_design_v4":
+    if plan.get("schema_version") == "locolemotion_wave_tail_design_v1":
+        import creature_wave_tail_contract as tail
+        require(successor is tail, "Wrong wave tail owner")
+        tools["feedback"] = tail.controller_image(plan)
+    elif plan.get("schema_version") == "locolemotion_neutral_return_design_v4":
         import creature_neutral_return_contract as neutral
         require(successor is neutral, "Wrong neutral owner")
         tools["feedback"] = neutral.controller_image(plan)
@@ -418,7 +422,10 @@ def linked_route(plan, rev, review, successor=None):
         and data["decision"] == owner["result"],
         "Unverified feedback route",
     )
-    if getattr(successor, "ATTEMPT", None) == "locolemotion_neutral_return_attempt_v4":
+    if getattr(successor, "ATTEMPT", None) == "locolemotion_wave_tail_attempt_v1":
+        import creature_wave_tail_jobs
+        creature_wave_tail_jobs.recheck(data, review)
+    elif getattr(successor, "ATTEMPT", None) == "locolemotion_neutral_return_attempt_v4":
         import creature_neutral_return_jobs
         creature_neutral_return_jobs.recheck(data, review)
     elif getattr(successor, "ATTEMPT", None) in ("locolemotion_reach_return_attempt_v1",

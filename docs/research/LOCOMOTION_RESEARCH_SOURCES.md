@@ -4327,6 +4327,55 @@ carries all four openings forward. Retain the earlier motor projection
 sources, licensing limits and distinction between Jolt images.
 These comparisons add no outside data, training authority or release claim.
 
+### 2026-12-29. Separating the pause and testing two further periods
+
+[Component 62](../../sdk/discovery/creature_comparison_component_v62.json)
+refines the [repeated Rapier result](../../sdk/discovery/creature_neutral_return_result_v4.json).
+The earlier response gave up 57.29 percent of its mean lead
+between the warning and twelve seconds. An immediate return
+at the same warning isolates the effect of the entire pause
+and ramp. An extra two periods separate the distance gained
+before the warning from the ability to keep moving.
+
+**Comparison.** The [protocol](../../sdk/discovery/creature_wave_tail_design_v1.json)
+keeps the controller, phase, signed inputs and motor limits
+fixed. The ungraded pilot covers both signs, all three arms
+and 120 commands beyond the earlier endpoint. Require a new
+pilot verification and all 24 scored starts. Check the exact
+repeats and compare both responses with both copies of opening 7
+at four endpoints. Count continued advantage separately for
+each response. A preference requires the same direction on
+every matched start. If one response loses eligibility, report
+the veto separately from measured distance margins.
+
+**Before motion.** Both schedules passed the synthetic checks.
+On recorded inputs the controller reproduced the original
+targets through the part each arm shares with its predecessor.
+The extra commands used held inputs to test the longer clock.
+Only fresh starts can resolve the displacement and safety
+questions. No pilot grade enters the scored panel.
+
+The first synthetic pilot check stopped in five older effort tests.
+The shared reader required a field absent from the short fixtures.
+No world started. The refusal review retains the original sources
+and all six withheld inputs. A second attempt stopped during suite 53.
+Its 849 completed checks, partial log and 3,303 file digests have
+a separate review. The last test lacks an exit record. Both
+rosters then passed in fresh attempts.
+
+All 24 deliveries and both copies of each trajectory must agree.
+A joint-limit failure blocks both persistence claims. Distinguish
+the warning's heading-projected speed from world X speed of the
+mass center and the torso displacement used to score distance.
+Repeated histories do not increase the number of distinct cases.
+
+**Which clocks apply.** The plan inherited the text of the earlier
+split, including 1,200 and 1,440 commands. Its population stays
+fixed. The new schedule, input checks and packet budgets require
+1,560 commands for each ungraded pilot walk and 2,160 for each
+scored walk. Keep the 1,440 boundary for the twelve-second
+comparison. A truncated walk cannot count as a complete start.
+
 ### 2026-12-26. Repeating the four Rapier gains
 
 [Component 61](../../sdk/discovery/creature_comparison_component_v61.json)

@@ -86,14 +86,17 @@ class Observer:
 
     schema = SCHEMA
     programs = PROGRAMS
+    durations = (1200, 1440)
 
     def __init__(self, packet, output):
         role = packet["continuation"]["program"]
         require(packet["schema_version"] == self.schema and packet["controller_sha256"] == IMAGE
                 and packet["host"] == "rapier_parry" and packet["frequency"] == 120
-                and packet["decisions"] in (1200, 1440) and packet["validate_only"] is False
+                and packet["decisions"] in self.durations and packet["validate_only"] is False
                 and role in self.programs and output.tell() == 0, "Invalid warning role")
         self.steps = packet["decisions"]
+        # Later observations cannot create a warning beyond the original decision window.
+        self.watched = min(self.steps, 1440)
         self.reference = role == "r7"
         self.index = 0
         self.mass = weights(packet["morphology"])
@@ -109,7 +112,7 @@ class Observer:
                 "Cycle observation is stale or belongs to another reply")
         sites = [j for j, present in enumerate(feet(frame)) if present]
         reading = change = None
-        if t < self.steps:
+        if t < self.watched:
             torso, = [s for s in frame["snapshot"]["ordered_bodies"] if s["body_id"] == "torso"]
             cue = self.watch.observe(t, angle(torso["orientation_xyzw"]))
             if self.reference or cue is None or t == cue:
@@ -122,8 +125,8 @@ class Observer:
         self.index += 1
 
     def finish(self):
-        require(self.index == self.steps+1 and self.watch.next_tick == self.steps
-                and self.rule.index == (self.steps if self.reference or self.watch.alert is None
+        require(self.index == self.steps+1 and self.watch.next_tick == self.watched
+                and self.rule.index == (self.watched if self.reference or self.watch.alert is None
                                         else self.watch.alert+1), "Incomplete warning observation")
 
 

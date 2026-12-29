@@ -30,13 +30,19 @@ def observe(m, views):
             yield torso["p"][1], i * i + k * k, v["ground"], effort
 
 
-def screen(m, views, controls, threshold, route, motor_steps=None, *, signed=False, stride=False, prefix=False, lean=False):
+def screen(m, views, controls, threshold, route, motor_steps=None, *, signed=False, stride=False, prefix=False, lean=False,
+           tail=False):
     engine = m["engine"]
     n = len(controls)
     require(type(stride) is bool and type(prefix) is bool and (not stride or signed is True)
             and type(lean) is bool and (not lean or (stride and engine == "rapier_parry"))
             and (not prefix or (stride and route is False)), "Undeclared stride endpoint")
+    require(type(tail) is bool and (not tail or lean), "Unbound wave horizon")
     horizon = (1200 if lean else 209 if stride else 145 if signed else 33) if route else (520 if prefix else 1440)
+    if tail:
+        require((route and n == 1560) or (not route and (n in (520, 1440, 1800) if prefix else n == 2160)),
+                "Undeclared wave checkpoint")
+        horizon = n
     require(n == horizon and len(views) == n + 1, "Wrong feedback horizon")
     hz = 600 if engine == "mujoco" else 120
     if motor_steps is not None:
@@ -289,7 +295,15 @@ def case(folder, p, metadata, plan, route, *, stride_core=None):
         require(plan.get("id") == "sdk2-neutral-return-v4" and plan.get("route") == "sdk2-neutral-return-route-v4"
                 and plan.get("controller_sha256") == p["controller_sha256"] == IMAGE and not p["validate_only"]
                 and p["host"] == "rapier_parry", "Misbound neutral walk")
-    lean = lean or timed or plant or reach or neutral
+    tail = plan.get("schema_version") == "locolemotion_wave_tail_design_v1"
+    require(tail == (p.get("schema_version") == "locolemotion_wave_tail_input_v1"), "Crossed tail plan")
+    if tail:
+        from creature_wave_tail import IMAGE
+        require(plan["id"] == "sdk2-wave-tail-v1" and plan["route"] == "sdk2-wave-tail-route-v1"
+                and plan["controller_sha256"] == p["controller_sha256"] == IMAGE and not p["validate_only"]
+                and p["host"] == "rapier_parry" and p["decisions"] == (1560 if route else 2160),
+                "Wrong extended response")
+    lean = lean or timed or plant or reach or neutral or tail
     stride = lean or plan.get("schema_version") == "locolemotion_stride_transfer_design_v1"
     require(stride == ("continuation" in p) == (lean or p.get("schema_version") == "locolemotion_stride_transfer_input_v1")
             == (stride_core is not None), "Stride image mismatch")
@@ -307,7 +321,7 @@ def case(folder, p, metadata, plan, route, *, stride_core=None):
                 peak_fraction=max(v["peak_fraction"] for v in ledger["motors"]), measured_impulse_available=True)
     require(ledger is not None or "jolt_meter" not in p, "Missing metered delivery")
     grade = screen(m, views, controls, plan["eligibility"], route,
-                   None if ledger is None else ledger["nonzero_steps"], signed=signed, stride=stride, lean=lean)
+                   None if ledger is None else ledger["nonzero_steps"], signed=signed, stride=stride, lean=lean, tail=tail)
     signals = project(views, controls)
     first = next((k for k, z in enumerate(signals["applied"]) if any(z)), None)
     witness = grade["first_witness"]
@@ -347,7 +361,10 @@ def case(folder, p, metadata, plan, route, *, stride_core=None):
         report["stride"] = endpoints(p, m, views, controls, plan, report, route, ledger, lean=lean)
         if lean:
             from creature_lean_return_comparison import probes, snapshots
-            if neutral:
+            if tail:
+                from creature_wave_tail import measure
+                report["activation"] = measure(folder, p, controls, stride_core, m["samples"])
+            elif neutral:
                 from creature_neutral_return import measure
                 report["activation"] = measure(folder, p, controls, stride_core, m["samples"])
             elif plant or reach:

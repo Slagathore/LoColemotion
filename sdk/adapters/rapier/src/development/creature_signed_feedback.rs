@@ -5,6 +5,7 @@ use super::*;
 const INPUT: &str = "locolemotion_signed_feedback_input_v1";
 const STRIDE: &str = "locolemotion_stride_transfer_input_v1";
 const LEAN: &str = "locolemotion_lean_return_input_v1";
+const TAIL: &str = "locolemotion_wave_tail_input_v1";
 const NEUTRAL: &str = "locolemotion_neutral_return_input_v1";
 const REACH: &str = "locolemotion_reach_return_input_v1";
 const REACH_IMAGE: &str = "f01be8b18e046f0b0f9c841cac9c056e9071b7a2db3343f67b17ee9f0e0a2707";
@@ -26,6 +27,7 @@ enum Route {
     Plant,
     Reach,
     Neutral,
+    Tail,
 }
 
 impl Route {
@@ -38,6 +40,7 @@ impl Route {
             Route::Plant => PLANT,
             Route::Reach => REACH,
             Route::Neutral => NEUTRAL,
+            Route::Tail => TAIL,
         }
     }
 }
@@ -74,17 +77,20 @@ fn prepare(raw: &Value, compiled: &CompiledQuadruped, route: Route) -> Option<Pr
         let role = spec.get("program")?.as_str()?;
         let family = match role {
             "r7" => "lateral_wave",
-            "v187" => "discovery_stride_260_420_9",
+            "v187" if route != Route::Tail => "discovery_stride_260_420_9",
+            "direct" if route == Route::Tail => "discovery_stride_260_420_9",
             "return" if matches!(route, Route::Lean | Route::Timed | Route::Plant | Route::Reach) => "discovery_stride_260_420_9",
-            "neutral" if route == Route::Neutral => "discovery_stride_260_420_9",
+            "neutral" if matches!(route, Route::Neutral | Route::Tail) => "discovery_stride_260_420_9",
             "reach" if route == Route::Reach => "discovery_stride_260_420_9",
             "plant" if route == Route::Plant => "discovery_stride_260_420_9",
             "advance" if route == Route::Timed => "discovery_stride_260_420_9",
             _ => return None,
         };
-        let (fields, pilot) = if route == Route::Neutral {
+        let (fields, pilot) = if matches!(route, Route::Neutral | Route::Tail) {
             let (pause, ramp, action) = if role == "neutral" {
                 (32, 64, "neutral_then_wave")
+            } else if role == "direct" {
+                (0, 0, "immediate_wave")
             } else {
                 (0, 0, "observe")
             };
@@ -102,7 +108,16 @@ fn prepare(raw: &Value, compiled: &CompiledQuadruped, route: Route) -> Option<Pr
             {
                 return None;
             }
-            (12, 1200)
+            if route == Route::Tail {
+                if spec.get("monitor_end")?.as_u64()? != 1440
+                    || spec.get("end_family")?.as_str()? != "lateral_wave"
+                {
+                    return None;
+                }
+                (14, 1560)
+            } else {
+                (12, 1200)
+            }
         } else if matches!(route, Route::Lean | Route::Timed | Route::Plant | Route::Reach) {
             let response = if matches!(role, "return" | "advance" | "plant" | "reach") { "lateral_wave" } else { "observe" };
             if spec.get("monitor_from")?.as_u64()? != 182
@@ -159,14 +174,19 @@ fn prepare(raw: &Value, compiled: &CompiledQuadruped, route: Route) -> Option<Pr
         } else {
             (4, 209)
         };
-        let controller = if matches!(route, Route::Reach | Route::Neutral) { REACH_IMAGE } else { STRIDE_IMAGE };
+        let end = if route == Route::Tail { 2160 } else { 1440 };
+        let controller = if matches!(route, Route::Reach | Route::Neutral | Route::Tail) {
+            REACH_IMAGE
+        } else {
+            STRIDE_IMAGE
+        };
         if index != 7
             || spec.len() != fields
             || group > 1
             || spec.get("first_tick")?.as_u64()? != 181
             || spec.get("family")?.as_str()? != family
             || raw["controller_sha256"] != controller
-            || !(steps == 1440 || (steps == pilot && shape == 2 && group == 0))
+            || !(steps == end || (steps == pilot && shape == 2 && group == 0))
         {
             return None;
         }
@@ -281,6 +301,12 @@ fn reach_checks() {
 #[ignore = "requires a signed neutral response packet"]
 fn neutral_checks() {
     validate_signed(Route::Neutral);
+}
+
+#[test]
+#[ignore = "requires a signed two-period wave packet"]
+fn tail_checks() {
+    validate_signed(Route::Tail);
 }
 
 fn validate_signed(route: Route) {
@@ -423,7 +449,7 @@ fn validate_signed(route: Route) {
             assert!(prepare(&bad, &compiled, route).is_none());
         }
     }
-    if route == Route::Neutral {
+    if matches!(route, Route::Neutral | Route::Tail) {
         for other in [Route::Stride, Route::Lean, Route::Timed, Route::Plant, Route::Reach] {
             assert!(prepare(&raw, &compiled, other).is_none());
         }
@@ -461,6 +487,29 @@ fn validate_signed(route: Route) {
             assert!(prepare(&bad, &compiled, route).is_none());
         }
     }
+    if route == Route::Tail {
+        assert!(prepare(&raw, &compiled, Route::Neutral).is_none());
+        for i in 0..12 {
+            let mut bad = raw.clone();
+            match i {
+                0 => bad["schema_version"] = json!(NEUTRAL),
+                1 => bad["continuation"]["program"] = json!("v187"),
+                2 => bad["continuation"]["monitor_end"] = json!(1439),
+                3 => bad["continuation"]["monitor_end"] = json!(1440.0),
+                4 => bad["continuation"]["end_family"] = json!("discovery_stride_260_420_9"),
+                5 => bad["decisions"] = json!(1440),
+                6 => bad["decisions"] = json!(1200),
+                7 => bad["decisions"] = json!(2159),
+                8 => bad["decisions"] = json!(2161),
+                9 => bad["decisions"] = json!(1560.0),
+                10 => bad["continuation"]["response"] = json!("direct"),
+                _ => {
+                    bad["continuation"].as_object_mut().unwrap().remove("end_family");
+                }
+            }
+            assert!(prepare(&bad, &compiled, route).is_none());
+        }
+    }
     let count = match route {
         Route::Signed => 65,
         Route::Stride => 73,
@@ -469,6 +518,7 @@ fn validate_signed(route: Route) {
         Route::Plant => 96,
         Route::Reach => 103,
         Route::Neutral => 103,
+        Route::Tail => 116,
     };
     check_delivery(raw, compiled, frames, count);
 }
@@ -497,6 +547,14 @@ fn lean_run() {
     walk(raw, compiled, setup.steps, setup.pairs, setup.start_z, true);
 }
 
+
+#[test]
+#[ignore = "requires a fresh signed wave continuation claim and full gate"]
+fn tail_run() {
+    let (raw, compiled, _) = verified_packet(TAIL);
+    let setup = prepare(&raw, &compiled, Route::Tail).expect("invalid wave continuation");
+    walk(raw, compiled, setup.steps, setup.pairs, setup.start_z, true);
+}
 
 #[test]
 #[ignore = "requires a fresh neutral response claim on a verified publication"]
