@@ -21,24 +21,32 @@ earlier decisions stay in the [dated history](SDK_PRODUCT_AND_ADAPTATION_ROADMAP
 <a id="current-execution-order---2026-12-20"></a>
 <a id="current-execution-order---2026-12-19"></a>
 
-**Resume from [comparison 83](../sdk/discovery/creature_comparison_component_v83.json).**
+**Resume from [comparison 84](../sdk/discovery/creature_comparison_component_v84.json).**
 [Verify source, ownership, identities and receipts](#resume-and-close-a-decision).
-On four exposed Rapier conditions, [starting the ramp](../sdk/discovery/creature_wave_ramp_result_v2.json)
-on the warning beat waiting by 15.2 to 17.5 cm at
-eighteen seconds. Both gradual returns stayed ahead
-of opening 7. The [command histories](../sdk/discovery/creature_wave_timing_result_v1.json)
-locate most of the difference before twelve seconds.
+The [earlier ramp](../sdk/discovery/creature_wave_ramp_result_v2.json) gained
+15.2 to 17.5 cm over the delayed ramp on four Rapier
+conditions. A fresh timing comparison is still due.
+The [Jolt design](../sdk/discovery/creature_jolt_lean_design_v1.json) uses the earlier
+[angle warning](../sdk/discovery/creature_jolt_following_result_v2.json). Both responses changed
+the motor request on recorded input. Their effect on new
+motion remains open.
 
-1. **Test early responses on Jolt.** Compare the
-   [two changes](../sdk/discovery/creature_return_diagnostics_result_v1.json)
-   on both builds at the [angle cue](../sdk/discovery/creature_jolt_following_result_v2.json).
-   Protect unaffected histories. Require a fresh ungraded
-   pilot before any score. Keep stock effort unknown.
-2. **Reopen front hip placement on new identities.** Verify
+1. **Check the two responses.** Run the [24 ungraded starts](../sdk/discovery/creature_jolt_lean_v1.json)
+   first. On body 2 require the original early loss on the
+   negative offset and the same observation through the
+   cue. The two changes must reach the motors on that
+   command. Protect the other sign. Require the independent
+   reader and serial comparison to agree.
+2. **Test persistence on both builds.** Keep this publication
+   fixed. Only the new, verified pilot can open the 96 starts.
+   Recheck the original loss, both travel intervals and all
+   vetoes at 520 and 1,440 commands. Keep every protected
+   history. Leave effort unknown on stock Jolt.
+3. **Reopen front hip placement on new identities.** Verify
    the [changing-pose fixture and all forty histories](../sdk/discovery/creature_front_response_clock_result_v1.json)
    before new starts. Keep the [earlier rules](../sdk/discovery/creature_front_response_design_v1.json).
    Neither scored role can use the refused pilot.
-3. **Check the timing result on fresh Rapier starts.**
+4. **Check the timing result on fresh Rapier starts.**
    Repeat the [three arms and the same rule](../sdk/discovery/creature_wave_ramp_design_v2.json)
    on both bodies, both signs and both copies after a
    new pilot. Require independent agreement before

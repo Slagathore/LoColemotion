@@ -479,6 +479,9 @@ def conversation(folder, packet, core, child, limit, monitor=None):
     elif packet.get("schema_version") == "locolemotion_lean_return_input_v1":
         from creature_lean_return_session import ReturnSession
         policy = ReturnSession(core, packet)
+    elif packet.get("schema_version") == "locolemotion_jolt_lean_input_v1":
+        from creature_jolt_lean import LeanSession
+        policy = LeanSession(core, packet)
     elif packet.get("schema_version") == "locolemotion_stride_transfer_input_v1":
         from creature_stride_transfer_inputs import StrideSession
         policy = StrideSession(core, packet)

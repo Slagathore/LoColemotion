@@ -145,6 +145,7 @@ def command(folder, tools, image, site, packet, prefix, record, study=stock):
         plant = packet["schema_version"] == "locolemotion_plant_return_input_v1"
         timed = packet["schema_version"] == "locolemotion_timed_return_input_v1"
         lean = packet["schema_version"] == "locolemotion_lean_return_input_v1"
+        early = packet["schema_version"] == "locolemotion_jolt_lean_input_v1"
         stride = packet["schema_version"] == "locolemotion_stride_transfer_input_v1"
         owner = getattr(study, "ATTEMPT", None)
         require(reach == (owner in ("locolemotion_reach_return_attempt_v1", "locolemotion_cycle_watch_attempt_v2"))
@@ -154,11 +155,12 @@ def command(folder, tools, image, site, packet, prefix, record, study=stock):
                 and plant == (owner == "locolemotion_plant_return_attempt_v1")
                 and timed == (owner == "locolemotion_timed_return_attempt_v1")
                 and lean == (owner == "locolemotion_lean_return_attempt_v1")
+                and early == (owner == "locolemotion_jolt_lean_attempt_v1") and (not early or host == "godot_jolt")
                 and stride == (owner == "locolemotion_stride_transfer_attempt_v1")
-                and ("continuation" in packet) == (stride or lean or timed or plant or reach or neutral or tail), "Crossed stride owner")
+                and ("continuation" in packet) == (early or stride or lean or timed or plant or reach or neutral or tail), "Crossed stride owner")
         require(study is not stock and (study.ATTEMPT == "locolemotion_signed_feedback_attempt_v2"
                 or (study.ATTEMPT == "locolemotion_rapier_warning_attempt_v1" and host == "rapier_parry")
-                or stride or ((lean or timed or plant or reach or neutral or tail) and host == "rapier_parry")),
+                or early or stride or ((lean or timed or plant or reach or neutral or tail) and host == "rapier_parry")),
                 "Wrong owner for signed transfer")
     if host == "mujoco":
         if signed:
@@ -282,7 +284,7 @@ def check_shutdown(raw, packet):
 def signed_role(record):
     return record.get("schema_version") in ("locolemotion_signed_feedback_attempt_v2",
                                            "locolemotion_rapier_warning_attempt_v1",
-                                           "locolemotion_stride_transfer_attempt_v1",
+                                           "locolemotion_jolt_lean_attempt_v1", "locolemotion_stride_transfer_attempt_v1",
                                            "locolemotion_lean_return_attempt_v1",
                                            "locolemotion_timed_return_attempt_v1",
                                            "locolemotion_plant_return_attempt_v1",
@@ -337,7 +339,7 @@ def child(run, folder, tools, image, site, packet, record, core, plan, study=sto
         if packet["schema_version"] == "locolemotion_rapier_landing_input_v2":
             from creature_rapier_landing_grade import case as prepared_case
             return prepared_case(where, packet, m, core)
-        if packet.get("schema_version") in ("locolemotion_stride_transfer_input_v1", "locolemotion_lean_return_input_v1",
+        if packet.get("schema_version") in ("locolemotion_jolt_lean_input_v1", "locolemotion_stride_transfer_input_v1", "locolemotion_lean_return_input_v1",
                                                "locolemotion_timed_return_input_v1", "locolemotion_plant_return_input_v1",
                                                "locolemotion_reach_return_input_v1", "locolemotion_neutral_return_input_v1",
                                                "locolemotion_wave_tail_input_v1", "locolemotion_wave_ramp_input_v1"):
@@ -381,7 +383,7 @@ def execute(folder, plan, record, bindings, study=stock):
     }
     if study is not stock:
         study.identify(run, folder, tools, site, record, plan)
-    if plan.get("schema_version") in ("locolemotion_stride_transfer_design_v1", "locolemotion_lean_return_design_v1",
+    if plan.get("schema_version") in ("locolemotion_jolt_lean_design_v1", "locolemotion_stride_transfer_design_v1", "locolemotion_lean_return_design_v1",
                                        "locolemotion_timed_return_design_v1", "locolemotion_plant_return_design_v1",
                                               "locolemotion_reach_return_design_v1", "locolemotion_cycle_watch_design_v2",
                                        "locolemotion_neutral_return_design_v4", "locolemotion_wave_tail_design_v1",
@@ -394,7 +396,7 @@ def execute(folder, plan, record, bindings, study=stock):
                                               "locolemotion_rapier_landing_design_v2",
                                               "locolemotion_signed_feedback_design_v2",
                                               "locolemotion_rapier_warning_design_v1",
-                                              "locolemotion_stride_transfer_design_v1",
+                                              "locolemotion_jolt_lean_design_v1", "locolemotion_stride_transfer_design_v1",
                                               "locolemotion_lean_return_design_v1",
                                               "locolemotion_timed_return_design_v1", "locolemotion_plant_return_design_v1",
                                               "locolemotion_reach_return_design_v1", "locolemotion_cycle_watch_design_v2",
@@ -474,7 +476,7 @@ def run_once(physical, route, review, study=stock):
                                               "locolemotion_rapier_landing_design_v2",
                                               "locolemotion_signed_feedback_design_v2",
                                               "locolemotion_rapier_warning_design_v1",
-                                              "locolemotion_stride_transfer_design_v1",
+                                              "locolemotion_jolt_lean_design_v1", "locolemotion_stride_transfer_design_v1",
                                               "locolemotion_lean_return_design_v1",
                                               "locolemotion_timed_return_design_v1", "locolemotion_plant_return_design_v1",
                                               "locolemotion_reach_return_design_v1", "locolemotion_cycle_watch_design_v2",
@@ -557,7 +559,7 @@ def run_once(physical, route, review, study=stock):
             # Keep the historical owner clock. Cost the complete inventory separately.
             scan = time.monotonic_ns()
             record["artifacts"] = inventory(folder)
-            if record["schema_version"] in ("locolemotion_timed_return_attempt_v1", "locolemotion_plant_return_attempt_v1",
+            if record["schema_version"] in ("locolemotion_jolt_lean_attempt_v1", "locolemotion_timed_return_attempt_v1", "locolemotion_plant_return_attempt_v1",
                                              "locolemotion_neutral_return_attempt_v4", "locolemotion_cycle_watch_attempt_v2",
                                            "locolemotion_wave_tail_attempt_v1", "locolemotion_wave_ramp_attempt_v2",
                                            "locolemotion_rapier_landing_attempt_v2",

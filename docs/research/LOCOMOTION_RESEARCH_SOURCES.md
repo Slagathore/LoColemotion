@@ -4327,6 +4327,68 @@ carries all four openings forward. Retain the earlier motor projection
 sources, licensing limits and distinction between Jolt images.
 These comparisons add no outside data, training authority or release claim.
 
+### 2026-12-30. Changing the Jolt command at the first sustained lean
+
+**Why test the angle cue**
+
+The [speed warning](../../sdk/discovery/creature_transfer_warning_result_v3.json)
+could first fire on command 522. Both early Jolt losses
+were already visible by step 284. On the negative offset
+of body 2, the [angle cue](../../sdk/discovery/creature_jolt_following_result_v2.json) arrived on
+command 242 for opening 7 and 238 for stride 187.
+This gives the controller a chance to change the next
+motor request on that same observation.
+
+A preparation change would affect both signs before the
+body leans. The [new comparison](../../sdk/discovery/creature_jolt_lean_design_v1.json)
+keeps preparation fixed. Starting at command 182, watch
+for three successive observations strictly above 0.20
+radians. A cue through command 299 can change the family
+once. Either exchange the two starting programs or select
+program 109. Keep the running clock and all prior state.
+The alternatives differ in timing and reach. Credit any
+gain to the entire response.
+
+**Recorded checks**
+
+The [earlier signed starts](../../sdk/discovery/creature_stride_transfer_result_v1.json) supplied
+eight short histories and ten full histories, including
+two full views of the same body 4 guard. The test uses
+in-memory labels and 16,800 recorded command intervals.
+Both readings agreed on the unchanged histories. On each
+of the four short histories with a cue, both alternatives
+changed a numerical velocity target on that command.
+This calculation cannot establish what a new start will do.
+The archive check took 1,742 of its 1,800 seconds. It
+includes rebuilding messages, generating control replies
+and checking recorded behavior on the same worker. Record
+the separate four-worker and serial pilot costs before
+starting the longer comparison. The four-worker limits
+are 900 seconds on the pilot and 2,400 seconds on the
+longer comparison. A timeout leaves the result ungraded.
+
+Each schedule passed 991 checks in 56 suites. Each stock
+input passed 99 adapter checks and each instrumented input
+passed 107. The new [pilot](../../sdk/discovery/creature_jolt_lean_v1.json)
+uses both offsets, both starting programs, both Jolt builds
+and all three assignments. Require the 24 starts to agree
+in serial and four-part reconstruction, including each
+unaffected history.
+
+**How to decide**
+
+Keep the same pilot receipt and source for 96 new starts.
+Check each change against its own control on two copies
+of both builds and both programs. Count a new lead only
+if all eight affected comparisons reproduce the original
+early tilt, deliver the change and clear the motion and
+progress tests at both 520 and 1,440 commands. All 24
+other comparisons for that change must preserve the
+originals, including any later failures. A later fall alone
+cannot qualify. Stock can reveal a failure but cannot
+supply the missing effort measurement. Both builds use
+one physics engine. Any lead would need fresh confirmation.
+
 ### 2026-12-30. Two start times for the same restoration ramp
 
 **The timing decision**

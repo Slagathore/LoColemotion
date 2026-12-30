@@ -83,6 +83,8 @@ func _clock_ok() -> bool:
 func _checks_passed() -> int:
 	if not _gated_input() or not _feedback_tests() or not _replay_checks() or not _point_checks() or not _meter_checks():
 		return 0
+	if packet["schema_version"] == "locolemotion_jolt_lean_input_v1":
+		return 107
 	return 101 if packet["schema_version"] == "locolemotion_stride_transfer_input_v1" else (93 if _signed_mode() else 63)
 
 

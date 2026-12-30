@@ -52,7 +52,8 @@ static func _budget(x: float) -> float:
 
 
 static func _signed_role(doc: Dictionary) -> bool:
-	var stride: bool = doc.get("schema_version") == "locolemotion_stride_transfer_input_v1"
+	var early: bool = doc.get("schema_version") == "locolemotion_jolt_lean_input_v1"
+	var stride: bool = early or doc.get("schema_version") == "locolemotion_stride_transfer_input_v1"
 	if not stride and (doc.get("schema_version") != "locolemotion_signed_feedback_input_v1" or doc.has("continuation")):
 		return false
 	if doc.get("host") != "godot_jolt":
@@ -88,15 +89,19 @@ static func _signed_role(doc: Dictionary) -> bool:
 		if not doc.get("continuation") is Dictionary:
 			return false
 		var spec: Dictionary = doc["continuation"]
-		if spec.size() != 4 or spec.get("first_tick") != 181 or spec.get("repetition") not in [0.0, 1.0]:
+		if spec.size() != (5 if early else 4) or spec.get("first_tick") != 181 or spec.get("repetition") not in [0.0, 1.0]:
 			return false
 		if spec.get("program") not in ["r7", "v187"]:
 			return false
 		var expected := "lateral_wave" if spec["program"] == "r7" else "discovery_stride_260_420_9"
-		if spec.get("family") != expected or (doc["decisions"] == 209 and spec["repetition"] != 0):
+		pilot = 300 if early else 209
+		if spec.get("family") != expected or (doc["decisions"] == pilot and spec["repetition"] != 0):
 			return false
 		external += "_%s_%d" % [spec["program"], int(spec["repetition"])]
-		pilot = 209
+		if early:
+			if spec.get("action") not in ["keep", "swap", "v109"]:
+				return false
+			external += "_" + str(spec["action"])
 	var profile := "joint_population_27"
 	if role == 2:
 		profile = "baseline"

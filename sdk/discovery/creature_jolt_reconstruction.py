@@ -58,6 +58,11 @@ def reconstruct(p, frames, report):
         assert signed and p["host"] == "rapier_parry" and type(n) is int
         binding(p)
         horizon = 1200
+    elif schema == "locolemotion_jolt_lean_input_v1":
+        from check_creature_jolt_lean_inputs import binding
+        assert signed and p["host"] == "godot_jolt" and type(n) is int
+        binding(p)
+        horizon = 300
     else:
         horizon = 209 if schema == "locolemotion_stride_transfer_input_v1" else 145
     assert n in ((horizon, 1440) if signed else (33, 1440)) and n+1 == len(frames)

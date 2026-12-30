@@ -171,7 +171,7 @@ func _gated_input() -> bool:
 			_: bad["descriptor_sha256"] = "other"
 		if _valid(bad, true):
 			return false
-	if packet["schema_version"] == "locolemotion_stride_transfer_input_v1":
+	if packet["schema_version"] in ["locolemotion_stride_transfer_input_v1", "locolemotion_jolt_lean_input_v1"]:
 		for j in range(8):
 			var changed := packet.duplicate(true)
 			match j:
@@ -184,6 +184,18 @@ func _gated_input() -> bool:
 				6: changed["decisions"] = 145
 				_: changed["schema_version"] = "locolemotion_signed_feedback_input_v1"
 			if _valid(changed, true):
+				return false
+	if packet["schema_version"] == "locolemotion_jolt_lean_input_v1":
+		for probe in range(6):
+			var frozen := packet.duplicate(true)
+			match probe:
+				0: frozen["continuation"].erase("action")
+				1: frozen["continuation"]["action"] = "v187"
+				2: frozen["continuation"]["action"] = "swap" if packet["continuation"]["action"] == "keep" else "keep"
+				3: frozen["decisions"] = 209
+				4: frozen["cell_id"] = str(packet["cell_id"]) + "_other"
+				_: frozen["schema_version"] = "locolemotion_stride_transfer_input_v1"
+			if _valid(frozen, true):
 				return false
 	return true
 
@@ -576,7 +588,7 @@ func _initialize() -> void:
 		if not _gated_input() or not _feedback_tests() or not _replay_checks() or not _point_checks():
 			quit(4)
 			return
-		print("LOCO_ROUTE_CHECK ", Transport.stringify({"body":packet["name"],"controls":(93 if packet["schema_version"] == "locolemotion_stride_transfer_input_v1" else (85 if _signed_mode() else 55)),"worlds":0}))
+		print("LOCO_ROUTE_CHECK ", Transport.stringify({"body":packet["name"],"controls":(99 if packet["schema_version"] == "locolemotion_jolt_lean_input_v1" else 93 if packet["schema_version"] == "locolemotion_stride_transfer_input_v1" else (85 if _signed_mode() else 55)),"worlds":0}))
 		quit(0)
 		return
 	var leaf := OS.get_environment("LOCO_ROUTE_LEAF")

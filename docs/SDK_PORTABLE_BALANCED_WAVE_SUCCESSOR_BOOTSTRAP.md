@@ -310,6 +310,15 @@ body 4 sign 1 returns later crossed the joint 7 angle boundary.
 Neither the delay nor the early distance gain establishes safe
 walking for twelve seconds.
 
+[Component 84](../sdk/discovery/creature_comparison_component_v84.json)
+binds a [new Jolt comparison](../sdk/discovery/creature_jolt_lean_v1.json) on the
+[two earlier signed bodies](../sdk/discovery/creature_stride_transfer_result_v1.json). Check
+whether changing the stride on a sustained lean can avert
+the first loss on the negative offset of body 2. Keep both
+builds, all three histories per starting program and the
+original protection rules. The pilot and comparison remain
+unopened here.
+
 [Component 83](../sdk/discovery/creature_comparison_component_v83.json)
 records [two successful gradual returns](../sdk/discovery/creature_wave_ramp_result_v2.json)
 on four exposed Rapier conditions. Starting on the warning

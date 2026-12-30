@@ -288,7 +288,8 @@ def inputs(plan, rev, role, attempt):
 
 
 def inspect_feedback(name, effort=False, *, signed=False, warning=False, stride=False, lean=False, timed=False, plant=False, reach=False, cycle=False,
-                     neutral=False, tail=False, landing=False, metered_drop=False, ramp=False):
+                     neutral=False, tail=False, landing=False, metered_drop=False, ramp=False, early=False):
+    assert type(early) is bool and (not early or stride and not (lean or tail or ramp or landing))
     assert type(ramp) is bool and (not ramp or tail and not landing)
     assert type(metered_drop) is bool and (not metered_drop or landing is True)
     assert type(landing) is bool and (not landing or effort and signed and not (warning or stride))
@@ -306,7 +307,11 @@ def inspect_feedback(name, effort=False, *, signed=False, warning=False, stride=
     assert type(lean) is type(timed) is bool and (not lean or stride) and (not timed or lean)
     if stride:
         assert effort and signed and not warning
-        if ramp:
+        if early:
+            import check_creature_jolt_lean_inputs as continuation
+            import check_creature_jolt_lean_replay as experiment
+            import creature_jolt_lean_jobs as jobs
+        elif ramp:
             import check_creature_wave_ramp_inputs as continuation
             import check_creature_wave_ramp_replay as experiment
             import creature_wave_ramp_jobs as jobs
@@ -357,7 +362,8 @@ def inspect_feedback(name, effort=False, *, signed=False, warning=False, stride=
     if signed:
         f = D / ("creature_rapier_warning_v1.json" if warning else "creature_signed_feedback_v2.json")
     if stride:
-        f = D / ("creature_wave_ramp_v2.json" if ramp else "creature_wave_tail_v1.json" if tail else "creature_neutral_return_v4.json" if neutral else
+        f = D / ("creature_jolt_lean_v1.json" if early else
+                 "creature_wave_ramp_v2.json" if ramp else "creature_wave_tail_v1.json" if tail else "creature_neutral_return_v4.json" if neutral else
                  "creature_cycle_watch_v2.json" if cycle else "creature_reach_return_v1.json" if reach else
                  "creature_plant_return_v1.json" if plant else "creature_timed_return_v1.json" if timed else
                  "creature_lean_return_v3.json" if lean else "creature_stride_transfer_v1.json")
@@ -380,7 +386,8 @@ def inspect_feedback(name, effort=False, *, signed=False, warning=False, stride=
                 s = j(D / ("creature_comparison_component_v74.json" if metered_drop else "creature_comparison_component_v68.json"))
                 field = "jolt_landing" if metered_drop else "rapier_landing"
             if stride:
-                s = j(D / ("creature_comparison_component_v82.json" if ramp else
+                s = j(D / ("creature_comparison_component_v84.json" if early else
+                           "creature_comparison_component_v82.json" if ramp else
                            "creature_comparison_component_v62.json" if tail else
                            "creature_comparison_component_v60.json" if neutral else
                            "creature_comparison_component_v48.json" if cycle else
@@ -388,7 +395,7 @@ def inspect_feedback(name, effort=False, *, signed=False, warning=False, stride=
                            "creature_comparison_component_v36.json" if plant else
                            "creature_comparison_component_v31.json" if timed else
                            "creature_comparison_component_v30.json" if lean else "creature_comparison_component_v28.json"))
-                field = "wave_ramp" if ramp else "wave_tail" if tail else "neutral_return" if neutral else "cycle_watch" if cycle else "reach_return" if reach else "plant_return" if plant else "lean_return" if lean else "stride_transfer"
+                field = "jolt_lean" if early else "wave_ramp" if ramp else "wave_tail" if tail else "neutral_return" if neutral else "cycle_watch" if cycle else "reach_return" if reach else "plant_return" if plant else "lean_return" if lean else "stride_transfer"
             assert subprocess.check_output(["git","rev-parse","HEAD^"]).decode().strip() == plan["source_parent_commit"]
         assert verified(P("."), s[field]) == f and name == plan["route" if route else "id"]
     else:
@@ -432,7 +439,8 @@ def inspect_feedback(name, effort=False, *, signed=False, warning=False, stride=
         if warning:
             schema = "locolemotion_rapier_warning_attempt_v1"
         if stride:
-            schema = ("locolemotion_wave_ramp_attempt_v2" if ramp else
+            schema = ("locolemotion_jolt_lean_attempt_v1" if early else
+                      "locolemotion_wave_ramp_attempt_v2" if ramp else
                       "locolemotion_wave_tail_attempt_v1" if tail else
                       "locolemotion_neutral_return_attempt_v4" if neutral else
                       "locolemotion_cycle_watch_attempt_v2" if cycle else
@@ -482,7 +490,7 @@ def inspect_feedback(name, effort=False, *, signed=False, warning=False, stride=
         physical_acceptance_authority=False,
         release_authority=False,
     )
-    if plant or timed or neutral or tail or landing:
+    if early or plant or timed or neutral or tail or landing:
         assert type(r["inventory_ns"]) is int and r["inventory_ns"] > 0
         out["inventory_ns"] = r["inventory_ns"]
     stages = list(r["wall_by_stage_s"])
@@ -507,13 +515,13 @@ def inspect_feedback(name, effort=False, *, signed=False, warning=False, stride=
         assert prev["success"] and prev["complete"] and prv["verification"] == r["review"]
         assert prev["archive_relative_path"] == prv["source"] == plan["route"]
         assert prev["worlds"] == plan["route_worlds" if signed else "worlds_per_role"]
-        assert prev["controls"] == (264 if landing else 1560 if tail else 1200 if lean else 209 if stride else 145 if signed else 33) * prev["worlds"]
+        assert prev["controls"] == (264 if landing else 300 if early else 1560 if tail else 1200 if lean else 209 if stride else 145 if signed else 33) * prev["worlds"]
         if landing:
             assert prev["decision"]["route_ready"] and prev["decision"]["assessment"] is None
             prepared_jobs.recheck(prev, prv["verification"])
         if stride:
             assert prev["decision"]["all_switched"]
-            if lean:
+            if lean or early:
                 assert prev["decision"]["route_ready"] and prev["decision"]["assessment"] is None
             else:
                 assert prev["decision"]["carryover"] is None
@@ -539,7 +547,7 @@ def inspect_feedback(name, effort=False, *, signed=False, warning=False, stride=
     ids = list(packets)
     assert (
         r["safety_controls"] == {k: n for k, _, n in plan["gates"]}
-        and sum(r["safety_controls"].values()) == (prepared.TOTAL if landing else continuation.TOTAL if lean else 939 if stride else 755 if warning else 729 if signed else 379 if effort else 325)
+        and sum(r["safety_controls"].values()) == (prepared.TOTAL if landing else continuation.TOTAL if (lean or early) else 939 if stride else 755 if warning else 729 if signed else 379 if effort else 325)
         and r["safety_controls"]["feedback-witness"] == 32
     )
     if stride:
@@ -687,7 +695,7 @@ def inspect_feedback(name, effort=False, *, signed=False, warning=False, stride=
         raw, full, stamps = messages(where, p, metadata)
         if stride:
             from creature_stride_transfer_jobs import reconstruct_delivery
-            solved = reconstruct_delivery(full, raw["samples"], case, experiment, meter, plant, timed, neutral, tail, ramp)
+            solved = reconstruct_delivery(full, raw["samples"], case, experiment, meter, plant, timed, neutral, tail, ramp, early)
         else:
             solved = meter.reconstruct(full, raw["samples"], case) if effort else None
         version = plan["instrumented_version"] if solved is not None else plan["godot_version"]
@@ -749,6 +757,10 @@ def inspect_feedback(name, effort=False, *, signed=False, warning=False, stride=
             assert out["controls"] == decision["controls"] == plan["route_controls" if route else "main_controls"]
             assert out["worlds"] == decision["worlds"] == r["world_limit"]
             technical = decision["all_delivered"] and decision["all_switched"] and not decision["observed_before_response"]
+            if early:
+                admitted = technical and decision["route_ready"] if route else decision["assessment"]["lead"]
+                return dict(out, status="jolt_lean_route" if route else "jolt_lean", complete=True,
+                            delivery_review=technical, success=admitted, decision=decision)
             if lean:
                 path_ok = decision["route_ready"] if route else technical and all(t["identified"] for t in decision["matched"])
                 if tail:

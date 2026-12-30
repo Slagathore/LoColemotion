@@ -96,6 +96,9 @@ def switches(views, record):
 
 
 def pilot_horizon(p, lean):
+    if p.get("schema_version") == "locolemotion_jolt_lean_input_v1":
+        assert not lean and p["host"] == "godot_jolt"
+        return 300
     if p.get("schema_version") in ("locolemotion_wave_tail_input_v1", "locolemotion_wave_ramp_input_v1"):
         assert lean and p["host"] == "rapier_parry"
         return 1560

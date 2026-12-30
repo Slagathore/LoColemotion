@@ -106,11 +106,13 @@ def signed_terms(packet):
     lean = tail or packet["schema_version"] in ("locolemotion_lean_return_input_v1", "locolemotion_timed_return_input_v1",
                                           "locolemotion_plant_return_input_v1", "locolemotion_reach_return_input_v1",
                                         "locolemotion_neutral_return_input_v1")
-    stride = lean or packet["schema_version"] == "locolemotion_stride_transfer_input_v1"
+    early = packet["schema_version"] == "locolemotion_jolt_lean_input_v1"
+    stride = lean or early or packet["schema_version"] == "locolemotion_stride_transfer_input_v1"
     require((stride or packet["schema_version"] == "locolemotion_signed_feedback_input_v1")
             and ("continuation" in packet) == stride
             and (not lean or packet["host"] == "rapier_parry")
-            and packet["decisions"] in ((1560, 2160) if tail else (1200, 1440) if lean
+            and (not early or packet["host"] == "godot_jolt")
+            and packet["decisions"] in ((300, 1440) if early else (1560, 2160) if tail else (1200, 1440) if lean
                                          else (209, 1440) if stride else (145, 1440))
             and packet["envelope"]["condition"] == 1,
             "Signed transfer observation")

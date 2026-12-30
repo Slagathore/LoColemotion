@@ -170,7 +170,9 @@ def endpoints(packet, raw, views, controls, plan, report, route, motor, *, lean=
                                                   "locolemotion_plant_return_input_v1", "locolemotion_reach_return_input_v1",
                                                   "locolemotion_neutral_return_input_v1"))
             and (not lean or packet["host"] == "rapier_parry"), "Changed endpoint mode")
-    expected = (1560 if route else 2160) if tail else (1200 if lean else 209) if route else 1440
+    early = packet["schema_version"] == "locolemotion_jolt_lean_input_v1"
+    require(not early or packet["host"] == "godot_jolt", "Wrong early Jolt host")
+    expected = (1560 if route else 2160) if tail else (1200 if lean else 300 if early else 209) if route else 1440
     require(size == expected and len(views) == size + 1 and len(controls) == size,
             "Wrong endpoint population")
     final = _window(packet, views, controls, report["delivery"], report["screen"], size, pilot=route)

@@ -31,14 +31,16 @@ def observe(m, views):
 
 
 def screen(m, views, controls, threshold, route, motor_steps=None, *, signed=False, stride=False, prefix=False, lean=False,
-           tail=False):
+           tail=False, early=False):
     engine = m["engine"]
     n = len(controls)
     require(type(stride) is bool and type(prefix) is bool and (not stride or signed is True)
             and type(lean) is bool and (not lean or (stride and engine == "rapier_parry"))
             and (not prefix or (stride and route is False)), "Undeclared stride endpoint")
     require(type(tail) is bool and (not tail or lean), "Unbound wave horizon")
-    horizon = (1200 if lean else 209 if stride else 145 if signed else 33) if route else (520 if prefix else 1440)
+    require(type(early) is bool and (not early or (stride and not lean and engine == "godot_jolt")),
+            "Crossed early angle screen")
+    horizon = (300 if early else 1200 if lean else 209 if stride else 145 if signed else 33) if route else (520 if prefix else 1440)
     if tail:
         require((route and n == 1560) or (not route and (n in (520, 1440, 1800) if prefix else n == 2160)),
                 "Undeclared wave checkpoint")
@@ -308,8 +310,16 @@ def case(folder, p, metadata, plan, route, *, stride_core=None):
                 and p["host"] == "rapier_parry" and p["decisions"] == (1560 if route else 2160),
                 "Wrong extended response")
     lean = lean or timed or plant or reach or neutral or tail
-    stride = lean or plan.get("schema_version") == "locolemotion_stride_transfer_design_v1"
-    require(stride == ("continuation" in p) == (lean or p.get("schema_version") == "locolemotion_stride_transfer_input_v1")
+    early = plan.get("schema_version") == "locolemotion_jolt_lean_design_v1"
+    require(early == (p.get("schema_version") == "locolemotion_jolt_lean_input_v1"), "Crossed Jolt response")
+    if early:
+        from creature_jolt_lean import previous, activation as early_measure
+        previous(p)
+        require(plan["id"] == "sdk2-jolt-lean-v1" and plan["route"] == "sdk2-jolt-lean-route-v1"
+                and p["decisions"] == (300 if route else 1440) and not p["validate_only"]
+                and p["controller_sha256"] == plan["controller_sha256"], "Unbound Jolt response")
+    stride = early or lean or plan.get("schema_version") == "locolemotion_stride_transfer_design_v1"
+    require(stride == ("continuation" in p) == (early or lean or p.get("schema_version") == "locolemotion_stride_transfer_input_v1")
             == (stride_core is not None), "Stride image mismatch")
     signed = stride or plan.get("schema_version") in ("locolemotion_signed_feedback_design_v2",
                                               "locolemotion_rapier_warning_design_v1")
@@ -325,7 +335,7 @@ def case(folder, p, metadata, plan, route, *, stride_core=None):
                 peak_fraction=max(v["peak_fraction"] for v in ledger["motors"]), measured_impulse_available=True)
     require(ledger is not None or "jolt_meter" not in p, "Missing metered delivery")
     grade = screen(m, views, controls, plan["eligibility"], route,
-                   None if ledger is None else ledger["nonzero_steps"], signed=signed, stride=stride, lean=lean, tail=tail)
+                   None if ledger is None else ledger["nonzero_steps"], signed=signed, stride=stride, lean=lean, tail=tail, early=early)
     signals = project(views, controls)
     first = next((k for k, z in enumerate(signals["applied"]) if any(z)), None)
     witness = grade["first_witness"]
@@ -380,6 +390,8 @@ def case(folder, p, metadata, plan, route, *, stride_core=None):
             else:
                 report["activation"] = probes(p, controls, stride_core, views[:-1])
             signals["native_sample"] = snapshots(m["samples"])
+        elif early:
+            report["activation"] = early_measure(p, m["samples"], controls)
         else:
             report["activation"] = activation(p, controls, stride_core)
         signals.update(switch_signals(views, controls))
