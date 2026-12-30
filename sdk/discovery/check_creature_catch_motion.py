@@ -50,6 +50,12 @@ def up(q):
     return 1.-(q[4]*q[4]+q[5]*q[5])*2.
 
 
+def gain_at_solve(gains, number):
+    """One entry per completed solve. The initial pose is outside this list."""
+    require(type(number) is int and 1 <= number <= len(gains), "Outside completed solve history")
+    return gains[number - 1]
+
+
 class Reader:
     def __init__(self, cell, i, body, initial, claimed):
         self.slot = i
@@ -129,8 +135,8 @@ class Reader:
             failures.append("unchanged")
         return dict(slot=self.cell["slot"],pose=m.p,cell_id=self.cell["cell_id"],code=m.arm,seed=1062602,
                     target_contact=target,pitch_degrees=80,torso_contact=torso and target,hip_contact=not torso and target,
-                    first=claimed["first"],first_distal=self.distal,initial_up=self.initial,gain_79=a[81],
-                    gain_120=a[119],final_gain=a[-1],minimum=low,minimum_step=step,load_changes=list(self.loading),
+                    first=claimed["first"],first_distal=self.distal,initial_up=self.initial,gain_79=gain_at_solve(a,79),
+                    gain_120=gain_at_solve(a,120),final_gain=a[-1],minimum=low,minimum_step=step,load_changes=list(self.loading),
                     safe_commands=list(m.fallback),first_command_change=m.first_motion,joint_guard_applications=m.guards,
                     joint_limit_steps=len(self.breaches),first_joint_veto=next(iter(self.breaches),None),
                     vetoes=failures,admissible=not failures)

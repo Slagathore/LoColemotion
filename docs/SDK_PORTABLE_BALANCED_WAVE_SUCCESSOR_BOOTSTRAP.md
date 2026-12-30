@@ -310,6 +310,15 @@ body 4 sign 1 returns later crossed the joint 7 angle boundary.
 Neither the delay nor the early distance gain establishes safe
 walking for twelve seconds.
 
+[Component 81](../sdk/discovery/creature_comparison_component_v81.json)
+retains [forty complete starts](../sdk/discovery/creature_front_response_failure_v1.json)
+and the first failed review. The [repaired reader](../sdk/discovery/creature_front_response_clock_result_v1.json)
+reconstructed the records exactly. The fault affected the
+same alignment gain in three views of each start. All
+160 scored starts were withheld. Neither direction has
+a standing result. Use the old recordings as regression
+cases and require fresh pilot agreement.
+
 [Component 80](../sdk/discovery/creature_comparison_component_v80.json)
 binds the [front hip test](../sdk/discovery/creature_front_response_design_v1.json)
 on five placements. Each adjustment has two unchanged copies

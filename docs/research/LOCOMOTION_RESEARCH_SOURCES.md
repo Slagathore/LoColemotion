@@ -4327,6 +4327,64 @@ carries all four openings forward. Retain the earlier motor projection
 sources, licensing limits and distinction between Jolt images.
 These comparisons add no outside data, training authority or release claim.
 
+### 2026-12-30. The front hip pilot and the five-millisecond replay error
+
+The [pilot](../../sdk/discovery/creature_front_response_failure_v1.json)
+finished ten groups of four. Its independent reader rejected
+the first group during record comparison. The owner had
+verified 57,600 commands, 288,000 solves and the matching
+contact reactions. A completed recording alone cannot admit
+either scored role.
+
+**Which sample changed**
+
+A fresh archive check reopened all ten groups and compared
+both record builders field by field. The only disagreement
+was the change in vertical alignment at solve 79. Each
+start reports that gain in three views. The 120 differences
+are repeated entries for forty measurements.
+
+| View through solve | Starts checked | Different at solve 79 | Other differences |
+| ---: | ---: | ---: | ---: |
+| 240 | 40 | 40 | 0 |
+| 1,320 | 40 | 40 | 0 |
+| 7,200 | 40 | 40 | 0 |
+
+The gain list starts after the first solve. Its entry at
+position 78 is solve 79. During renumbering the reader index
+changed to 81, which selects solve 82. At 600 Hz that is
+five milliseconds late. The synthetic motion held the same
+pose across those solves, so the earlier tests agreed.
+
+**Checks against the original states**
+
+The [clock check](../../sdk/discovery/creature_front_response_clock_result_v1.json)
+hashed all ten trace files and read the first 120 states
+of every start. It used the solve labels and the stored
+quaternions independently of the two record builders. The
+largest absolute difference in alignment gain was 0.0027893.
+Replacing only the misidentified gain in diagnostic copies
+made the complete records agree exactly. The check also
+refused twelve malformed or out-of-range samples.
+
+The [reader](../../sdk/discovery/check_creature_catch_motion.py)
+now converts a numbered solve to a list position explicitly.
+A [moving test pose](../../sdk/discovery/test_creature_catch_motion.py)
+distinguishes the neighboring solves. The old reader rejected
+that stream. The successor passed the three stream tests
+and reproduced every retained record from the original
+motion and command streams. The earlier failed receipt
+still records its incomplete post-run verification.
+
+All five brakes hit their targets, all 35 active starts
+moved and all 20 landing switches reached the motors.
+Both adjustments changed a target on each exact rear
+side. These are delivery observations from ungraded starts.
+Both groups of eighty stayed closed. There is no comparison
+of standing or direction and no scientific miss.
+[Component 81](../../sdk/discovery/creature_comparison_component_v81.json)
+requires a new pilot on a fresh declaration.
+
 ### 2026-12-30. A twelve-second test of front foot placement on both rolls
 
 On the original path only one command saw all four feet

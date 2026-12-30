@@ -13,7 +13,7 @@ from creature_catch_roster import anchor, assignments, checked, declared
 from creature_point_history import quat_vector
 from creature_righting import quaternion_rotation
 from creature_tuck_outcomes import f32
-from check_creature_catch_motion import Reader, finish_batch
+from check_creature_catch_motion import Reader, finish_batch, gain_at_solve
 from test_creature_catch_action import fixture, sample
 
 
@@ -94,7 +94,13 @@ def drive(group):
             after = unit(state_at(actor,t+1)[1])
             for j in range(1,6):
                 n = 5*t+j
-                s,f = boundary(a,q,v,after if j==5 else (q,v),n)
+                # Give each intermediate solve near the reported gain its own
+                # orientation. A flat pose would hide the 79 vs 82 error.
+                target = after if j==5 else (q,v)
+                if 76 <= n <= 84 and j!=5:
+                    target = unit(sample(actor,angle=-1.55+(n-75)*.002)[1])
+                s,f = boundary(a,q,v,target,n)
+                q,v = target
                 a.solve(s,f)
                 if n==240:
                     b.grade["prefix"] = a.prefix
@@ -127,6 +133,18 @@ class Stream(TestCase):
                 first = 81 if r["code"] == 3001 else 87
                 self.assertEqual(r["response"]["first"],first)
                 self.assertEqual(r["response"]["stop"],1350)
+        for (actor,a,b), entry in zip(group,rows,strict=True):
+            start = a.initial
+            # Independently measure the labelled pose, without indexing either
+            # gain list. The quaternion formula uses the stored components.
+            self.assertEqual(len(set(a.gains[76:83])),7)
+            expected = 1.-2.*sample(actor,angle=-1.542)[1]["qpos"][5]**2-start
+            for view in (entry,entry["prefix"],entry["followup"]):
+                self.assertEqual(view["gain_79"],expected)
+                view["gain_79"] = gain_at_solve(b.angles,82)
+                with self.assertRaisesRegex(ValueError,"Rebuilt response differs"):
+                    finish_batch(readers)
+                view["gain_79"] = expected
         row = next(x for x in rows if x["code"] == 3002)
         for path in (("standing","stood"),("prefix","minimum_step"),("followup","final_gain"),
                      ("response","first"),("landing","latch"),("reversal","identified")):
@@ -137,6 +155,13 @@ class Stream(TestCase):
             row[path[0]][path[1]] = original
 
     def test_short(self):
+        sample_numbers = list(range(1,121))
+        for n in (1,78,79,80,82,119,120):
+            self.assertEqual(gain_at_solve(sample_numbers,n),n)
+        for n in (0,-1,121,True,79.):
+            with self.assertRaises(ValueError):
+                gain_at_solve(sample_numbers,n)
+
         group = setup()
         for actor,record,review in group:
             commands(actor,record,review,0)
