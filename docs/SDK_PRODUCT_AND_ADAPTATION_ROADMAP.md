@@ -21,22 +21,22 @@ earlier decisions stay in the [dated history](SDK_PRODUCT_AND_ADAPTATION_ROADMAP
 <a id="current-execution-order---2026-12-20"></a>
 <a id="current-execution-order---2026-12-19"></a>
 
-**Resume from [comparison 73](../sdk/discovery/creature_comparison_component_v73.json).**
+**Resume from [comparison 74](../sdk/discovery/creature_comparison_component_v74.json).**
 [Verify source, ownership, identities and receipts](#resume-and-close-a-decision).
-The [box](../sdk/discovery/creature_jolt_floor_stop_result_v1.json)
-and [plane](../sdk/discovery/creature_jolt_floor_stop_result_v2.json)
-pilots stopped on the same measured direction. Retire both pairs
-of roles. Preserve the [other three implementations](../sdk/discovery/creature_rapier_comparison_result_v2.json)
-and their control disagreements.
+Keep the [box refusal](../sdk/discovery/creature_jolt_floor_stop_result_v1.json),
+the [plane refusal](../sdk/discovery/creature_jolt_floor_stop_result_v2.json)
+and the [other host comparisons](../sdk/discovery/creature_rapier_comparison_result_v2.json).
+The [new Jolt plan](../sdk/discovery/creature_jolt_landing_v3.json)
+disables contact reuse only in the isolated prepared project.
 
-1. **Test fresh contact detection in Jolt.** Keep the plane
-   and disable body-pair contact reuse only in the isolated
-   prepared project. Verify the setting before construction.
-   Preserve every point and every limit. Check shutdown on
-   refusal and completion. Require all gates, 16 new ungraded
-   starts and independent replay on that source before opening
-   the 56 scored starts. Compare all twelve matched cases,
-   controls and joint vetoes with Rapier, CPU MuJoCo and Warp.
+1. **Check delivery on the same Jolt plane.** Require both
+   setting reads and keep all points, including zero impulses.
+   Verify the first twenty solves against the earlier plane
+   brake. Require the full ungraded pilot, serial and split
+   replay and an independent read on this source. Only that
+   result can open 56 scored starts. Preserve every veto and
+   compare the twelve matched cases and sixteen controls with
+   Rapier, CPU MuJoCo and Warp.
 2. **Keep the near miss separate.** Check which motion to slow
    on the six solves where program 1131 loaded all four feet.
    Preserve the opposite roll, the original controls, every

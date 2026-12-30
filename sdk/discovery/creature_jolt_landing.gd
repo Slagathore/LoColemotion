@@ -1,6 +1,6 @@
 extends "res://sdk/discovery/creature_jolt_effort.gd"
 ## Prepared-drop route only. Control advances once for each five measured solves.
-## Only the prepared floor changes. The nine moving solids keep their original geometry.
+## The isolated project disables contact reuse. Keep the plane and each moving solid.
 
 const ENABLE := &"space_set_contact_frames_enabled"
 const FRAMES := &"space_get_contact_frames"
@@ -8,8 +8,11 @@ const SOLVED := &"space_get_solved_contact_telemetry"
 const ENERGY := &"space_get_solver_energy_exchange_telemetry"
 const HZ := 600
 const PERIOD := 1.0 / HZ
-const DROP := "locolemotion_jolt_landing_input_v2"
+const DROP := "locolemotion_jolt_landing_input_v3"
 const PROGRAMS := [null, 141, 135, 222, 1072, 1000, 1144]
+const PAIR_CACHE := "physics/jolt_physics_3d/simulation/body_pair_contact_cache_enabled"
+var cache_at_start := []
+var refused_exchange := false
 var solves := 0
 var samples := []
 var population := []
@@ -84,6 +87,7 @@ func _reset_status(space: RID) -> Dictionary:
 	for joint in hinges:
 		active.append(ClassDB.class_call_static(&"JoltPhysicsServer3D", API, joint.get_rid()) != null)
 	return {"counts":counts, "motors":active, "basis":axes,
+		"cache":[cache_at_start, _cache_state()],
 		"assembly":assembly, "after":_hinge_bindings(),
 		"solved":ClassDB.class_call_static(&"JoltPhysicsServer3D", SOLVED, space) != null,
 		"frames":ClassDB.class_call_static(&"JoltPhysicsServer3D", FRAMES, space) != null,
@@ -221,7 +225,45 @@ func _gate_drop() -> bool:
 	return true
 
 
+func _cache_state() -> Array:
+	# The isolated project must supply this before process startup. Read it
+	# before creating the viewport and again from the assembled reset.
+	return [ProjectSettings.has_setting(PAIR_CACHE), ProjectSettings.get_setting(PAIR_CACHE),
+		ProjectSettings.get_setting_with_override(PAIR_CACHE)]
+
+
+func _cache_off(state: Array) -> bool:
+	return (state.size() == 3 and typeof(state[0]) == TYPE_BOOL and state[0]
+		and typeof(state[1]) == TYPE_BOOL and not state[1]
+		and typeof(state[2]) == TYPE_BOOL and not state[2])
+
+
+func _drop_stopped(tick: int, step: int, refused: bool) -> bool:
+	# Early shutdown may only drain an already stopped exchange. It can
+	# never emit a complete result, even if the final exchange was refused.
+	return tick >= 0 and tick <= 264 and step == tick * 5 and (refused or tick == 264)
+
+
+func _cache_and_stop_checks() -> bool:
+	if not _cache_off(cache_at_start) or not _cache_off(_cache_state()):
+		return false
+	for bad in [[], [true,false], [true,false,false,false], [false,false,false],
+			[true,true,false], [true,false,true], [true,0,false], [true,false,0],
+			[1,false,false], [true,null,false], [true,false,"false"]]:
+		if _cache_off(bad):
+			return false
+	for row in [[264,1320,false,true], [4,20,true,true], [0,0,true,true],
+			[264,1320,true,true], [4,20,false,false], [264,1319,false,false],
+			[4,21,true,false], [-1,-5,true,false], [265,1325,true,false]]:
+		if _drop_stopped(row[0],row[1],row[2]) != row[3]:
+			return false
+	return true
+
+
 func _clock_ok() -> bool:
+	cache_at_start = _cache_state()
+	if not _cache_off(cache_at_start):
+		return false
 	if Engine.physics_ticks_per_second != 120 or not _setup_ok(packet):
 		return false
 	for method in [ENABLE, FRAMES, SOLVED, API, ENERGY]:
@@ -233,7 +275,8 @@ func _clock_ok() -> bool:
 
 
 func _checks_passed() -> int:
-	return 69 if _gate_drop() and _plane_checks() else 0
+	# 69 inherited, 12 configuration checks and 9 exchange boundaries.
+	return 90 if _gate_drop() and _plane_checks() and _cache_and_stop_checks() else 0
 
 
 func _plane() -> WorldBoundaryShape3D:
@@ -416,11 +459,15 @@ func _capture(index: int, delta: float) -> Dictionary:
 
 
 func _at_terminal(delta: float) -> bool:
-	return (not armed and tick_index == 264 and solves == 1320 and samples.is_empty()
+	return (not armed and _drop_stopped(tick_index, solves, refused_exchange) and samples.is_empty()
 		and shutdown_frame == initial_tick + solves and absf(delta - PERIOD) <= 1.0e-10)
 
 
 func _report_terminal() -> void:
+	if refused_exchange:
+		site.queue_free()
+		quit(19)
+		return
 	print("LOCO_ROUTE_RESULT ", Transport.stringify({"engine":"godot_jolt","name":packet["name"],
 		"cell_id":packet["cell_id"], "version":identity,"gravity":ProjectSettings.get_setting("physics/3d/default_gravity"),
 		"native_steps":solves,"worlds":1,"commands":tick_index,"contact_stage":"contact_detection_before_integration",
@@ -448,12 +495,9 @@ func _physics_process(delta: float) -> bool:
 	if solves % 5 == 0:
 		var answer := _exchange({"tick":tick_index, "samples":samples})
 		samples.clear()
-		if answer.is_empty():
-			PhysicsServer3D.set_active(false)
-			armed = false
-			quit(19)
-			return false
-		if tick_index == int(packet["decisions"]):
+		refused_exchange = answer.is_empty()
+		if refused_exchange or tick_index == int(packet["decisions"]):
+			# Stop solving before draining. A refused exchange has no next command.
 			PhysicsServer3D.set_active(false)
 			armed = false
 			population.clear()

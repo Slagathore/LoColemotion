@@ -178,7 +178,8 @@ def delivery(s,run,model):
     count=run["step"]
     parts=s["bodies"]
     if not count:
-        clean=dict(counts=[0]*9, motors=[False]*8, solved=False, frames=False, solver=False)
+        clean=dict(counts=[0]*9, motors=[False]*8, solved=False, frames=False, solver=False,
+                   cache=[[True,False,False],[True,False,False]])
         initial=s["reset"].copy()
         assembly(s,model)
         initial.pop("assembly")

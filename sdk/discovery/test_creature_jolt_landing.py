@@ -48,7 +48,7 @@ def synthetic(p):
     for k, j in enumerate(spec["joints"]):
         stops = [permitted_limit(-j["upper_limit_rad"], False), permitted_limit(-j["lower_limit_rad"], True)]
         motors.append(dict(id=j["joint_id"], enabled=True, limits=stops, velocity=0, cap=p["godot_caps"][k]))
-    reset = dict(counts=[0]*9,motors=[False]*8,solved=False,frames=False,solver=False)
+    reset = dict(cache=[[True,False,False],[True,False,False]], counts=[0]*9,motors=[False]*8,solved=False,frames=False,solver=False)
     positions = {"torso":[0.,q[2],0.]}
     joints = []
     for i,joint in enumerate(spec["joints"]):
@@ -243,16 +243,65 @@ class Roster(Fixture):
                     with self.assertRaises(AssertionError):
                         audit.check_hit(item,step,order,{})
 
+    def test_plane_pilot_retired(self):
+        prior = load(owner.PLAN.with_name("creature_jolt_landing_v2.json"))
+        with self.assertRaises(ValueError):
+            owner.validate_plan(prior)
+        with self.assertRaises(AssertionError):
+            second.design(prior)
+        self.assertTrue({prior["route"],prior["id"]}.isdisjoint((self.cfg["route"],self.cfg["id"])))
+        with self.assertRaises((ValueError,AssertionError)):
+            owner.linked_route(self.cfg, self.rev, prior["route"]+"-verification-"+"4"*32)
+
+    def test_cache_isolation(self):
+        from run_creature_feedback import project_configuration
+        old = project_configuration({"schema_version":"locolemotion_jolt_landing_design_v2"})
+        self.assertEqual(hashlib.sha256(old).hexdigest(), "341ebbe33a23430239c22ace7957e995b062c04eee13da30b681c0224b90592a")
+        for other in ({}, {"schema_version":"locolemotion_rapier_landing_design_v2"}, {"schema_version":"locolemotion_wave_tail_design_v1"}):
+            self.assertEqual(project_configuration(other), old)
+        fresh = project_configuration(self.cfg)
+        self.assertEqual(fresh, old+b"jolt_physics_3d/simulation/body_pair_contact_cache_enabled=false\n")
+        self.assertEqual(hashlib.sha256(fresh).hexdigest(), owner.PROJECT_SHA)
+        second.check_project(fresh)
+        for bad in (old, fresh.replace(b"false",b"true"), fresh.replace(b"false",b"0"),
+                    fresh.replace(b"false",b'"false"'), fresh+fresh, fresh.replace(b"\n",b"\r\n"),
+                    fresh+b"jolt_physics_3d/simulation/body_pair_contact_cache_enabled.windows=true\n"):
+            with self.assertRaises(AssertionError):
+                second.check_project(bad)
+
+    def test_cache_binding(self):
+        from run_creature_feedback import project_configuration
+        for setting in (None, {}, True, 0, "false", {"key":"wrong","enabled":False}):
+            bad = dict(self.cfg,contact_cache=setting)
+            with self.assertRaises(ValueError):
+                project_configuration(bad)
+            with self.assertRaises(ValueError):
+                owner.validate_plan(bad)
+            with self.assertRaises(AssertionError):
+                second.design(bad)
+
+    def test_stop_proof(self):
+        from run_creature_feedback import check_shutdown
+        packet = self.inputs[0]
+        proof = dict(cell=packet["cell_id"], tick=4, initial=11, terminal=31, empty=32,
+                     finish=34, nodes=29, remaining=0)
+        msg = "LOCO_ROUTE_SHUTDOWN "+json.dumps(proof)+"\n"
+        with self.assertRaises(ValueError):
+            check_shutdown(msg,packet)
+        with self.assertRaises(ValueError):
+            check_shutdown(msg+"LOCO_ROUTE_RESULT {}\n",packet)
+
     def test_admission(self):
         for stamp in ("", "sdk2-rapier-landing-route-v2-verification-"+"2"*32,
-                          "../sdk2-jolt-landing-route-v2-verification-"+"2"*32):
+                          "../sdk2-jolt-landing-route-v3-verification-"+"2"*32):
             with self.assertRaises((ValueError,AssertionError)):
                 owner.linked_route(self.cfg, self.rev, stamp)
 
     def test_gate(self):
         for route in (True,False):
             ids = owner.keys(route)
-            untouched = dict(schema_version=owner.ATTEMPT,zero_world_gate_passed=True,route=route,
+            untouched = dict(project={"project.godot":owner.PROJECT_SHA},
+                             schema_version=owner.ATTEMPT,zero_world_gate_passed=True,route=route,
                              safety_controls={a:n for a,_,n in owner.GATES},adapter_controls=ids,
                              packets={k:"a"*64 for k in ids}, dispositions={k:"not_started" for k in ids},
                              physical_started=False,started_cells=[],observations={},
@@ -261,7 +310,8 @@ class Roster(Fixture):
             owner.matches_gate(untouched)
             for field, bad in [("packets",{}),("safety_controls",{}),("route",not route),
                                ("runtime_probes",{}),("physical_started",True),("observations",{"bad":1}),
-                               ("adapter_controls",{}),("zero_world_gate_passed",False)]:
+                               ("adapter_controls",{}),("zero_world_gate_passed",False),("project",{}),
+                               ("project",{"project.godot":"341ebbe33a23430239c22ace7957e995b062c04eee13da30b681c0224b90592a"})]:
                 with self.assertRaises(ValueError):
                     owner.matches_gate(dict(untouched,**{field:bad}))
 
@@ -594,6 +644,18 @@ CORRUPT = [
     (["reset", "solids", 0,8], word(-1.)),
     (["reset", "solids", 0,18], word(.05)),
     (["reset", "solids", 0,28], word(-1.)),
+    (["reset","reset","cache"], []),
+    (["reset","reset","cache",0], [True,False]),
+    (["reset","reset","cache",1], [True,False,False,False]),
+    (["reset","reset","cache",0,0], False),
+    (["reset","reset","cache",1,0], False),
+    (["reset","reset","cache",0,1], True),
+    (["reset","reset","cache",1,1], True),
+    (["reset","reset","cache",0,2], True),
+    (["reset","reset","cache",1,2], True),
+    (["reset","reset","cache",0,1], 0),
+    (["reset","reset","cache",1,2], 0),
+    (["reset","reset","cache",0,0], 1),
     (["reset", "solids"], []),
     (["reset", "population", "floor"], 101),
     (["reset", "solids", 1,1], 24),

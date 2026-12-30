@@ -28,6 +28,23 @@ from run_residual_native import verify_tests
 RUST_MODULE = "locomotion::creature_command_route::feedback::"
 
 
+def project_configuration(plan):
+    raw = (
+        b'config_version=5\n[application]\nconfig/name="Locomotion feedback comparison"\n'
+        b'[physics]\ncommon/physics_ticks_per_second=120\n3d/physics_engine="Jolt Physics"\n'
+        b'3d/default_gravity=9.8\n3d/default_gravity_vector=Vector3(0, -1, 0)\n'
+    )
+    if plan.get("schema_version") == "locolemotion_jolt_landing_design_v3":
+        # Scope the change to this route. Other studies keep the previous bytes.
+        mode = plan.get("contact_cache")
+        require(type(mode) is dict and set(mode) == {"key","enabled","project_sha256"}
+                and mode["key"] == "physics/jolt_physics_3d/simulation/body_pair_contact_cache_enabled"
+                and mode["enabled"] is False, "Unbound contact cache setting")
+        raw += b"jolt_physics_3d/simulation/body_pair_contact_cache_enabled=false\n"
+        require(hashlib.sha256(raw).hexdigest() == mode["project_sha256"], "Changed drop settings")
+    return raw
+
+
 def project(folder, plan):
     site = folder / "isolated"
     site.mkdir()
@@ -38,10 +55,8 @@ def project(folder, plan):
         with dest.open("xb") as out:
             out.write((ROOT / path).read_bytes())
         require(sha(dest) == sha(ROOT / path), "Adapter copy differs")
-    with (site / "project.godot").open("x", encoding="utf8", newline="\n") as p:
-        p.write(
-            'config_version=5\n[application]\nconfig/name="Locomotion feedback comparison"\n[physics]\ncommon/physics_ticks_per_second=120\n3d/physics_engine="Jolt Physics"\n3d/default_gravity=9.8\n3d/default_gravity_vector=Vector3(0, -1, 0)\n'
-        )
+    with (site / "project.godot").open("xb") as p:
+        p.write(project_configuration(plan))
     return site
 
 
@@ -109,8 +124,8 @@ def command(folder, tools, image, site, packet, prefix, record, study=stock):
             LOCO_FEEDBACK_CORE=str(tools["feedback"]), LOCO_FEEDBACK_CLAIM=sha(folder / "consumed.json")
         )
     signed = packet.get("feedback_schema") == "locolemotion_signed_feedback_session_v1"
-    drop = packet.get("schema_version") == "locolemotion_jolt_landing_input_v2"
-    require(drop == (getattr(study, "ATTEMPT", None) == "locolemotion_jolt_landing_attempt_v2")
+    drop = packet.get("schema_version") == "locolemotion_jolt_landing_input_v3"
+    require(drop == (getattr(study, "ATTEMPT", None) == "locolemotion_jolt_landing_attempt_v3")
             and (not drop or (host == "godot_jolt" and packet.get("jolt_meter") == "motor_v2"
                  and packet.get("feedback_schema") == "locolemotion_prepared_transfer_session_v1")),
             "Unbound Jolt drop")
@@ -246,7 +261,7 @@ def check_shutdown(raw, packet):
     require(set(proof) == fields | {"cell"} and proof["cell"] == packet["cell_id"]
             and all(type(proof[k]) is int for k in fields), "Shutdown identity or number")
     steps = packet["decisions"]
-    if packet.get("schema_version") == "locolemotion_jolt_landing_input_v2":
+    if packet.get("schema_version") == "locolemotion_jolt_landing_input_v3":
         require(steps == 264 and packet["solver_hz"] == 600 and packet["frequency"] == 120, "Wrong Jolt clock")
         steps *= 5
     require(proof["nodes"] == 29 and proof["remaining"] == 0 and proof["initial"] >= 0
@@ -264,7 +279,7 @@ def signed_role(record):
                                            "locolemotion_plant_return_attempt_v1",
                                            "locolemotion_neutral_return_attempt_v4", "locolemotion_cycle_watch_attempt_v2",
                                            "locolemotion_wave_tail_attempt_v1", "locolemotion_rapier_landing_attempt_v2",
-                                           "locolemotion_jolt_landing_attempt_v2",
+                                           "locolemotion_jolt_landing_attempt_v3",
                                            "locolemotion_reach_return_attempt_v1")
 
 
@@ -277,7 +292,7 @@ def child(run, folder, tools, image, site, packet, record, core, plan, study=sto
             not (folder / label).exists() and packet["cell_id"] not in record["started_cells"],
             "Duplicate launch",
         )
-        if packet.get("schema_version") == "locolemotion_jolt_landing_input_v2":
+        if packet.get("schema_version") == "locolemotion_jolt_landing_input_v3":
             require(shutil.disk_usage(folder).free >= plan["storage_min_gib"] * 2**30,
                     "Insufficient reserve for the next complete Jolt start")
         record["started_cells"].append(packet["cell_id"])
@@ -306,7 +321,7 @@ def child(run, folder, tools, image, site, packet, record, core, plan, study=sto
         require(ticket.read_text(encoding="utf8") == packet["name"], "Missing host claim")
         if signed_role(record) and packet["host"] == "godot_jolt":
             check_shutdown(raw, packet)
-        if packet.get("schema_version") == "locolemotion_jolt_landing_input_v2":
+        if packet.get("schema_version") == "locolemotion_jolt_landing_input_v3":
             from creature_jolt_landing_grade import case as metered_case
             return metered_case(where, packet, m, core)
         if packet["schema_version"] == "locolemotion_rapier_landing_input_v2":
@@ -364,7 +379,7 @@ def execute(folder, plan, record, bindings, study=stock):
         study.suite_images(folder, plan, tools)
     else:
         python_controls(folder, record, run, study.GATES)
-    signed = plan.get("schema_version") in ("locolemotion_jolt_landing_design_v2",
+    signed = plan.get("schema_version") in ("locolemotion_jolt_landing_design_v3",
                                               "locolemotion_rapier_landing_design_v2",
                                               "locolemotion_signed_feedback_design_v2",
                                               "locolemotion_rapier_warning_design_v1",
@@ -443,7 +458,7 @@ def execute(folder, plan, record, bindings, study=stock):
 
 def run_once(physical, route, review, study=stock):
     plan = load(study.PLAN)
-    signed = plan.get("schema_version") in ("locolemotion_jolt_landing_design_v2",
+    signed = plan.get("schema_version") in ("locolemotion_jolt_landing_design_v3",
                                               "locolemotion_rapier_landing_design_v2",
                                               "locolemotion_signed_feedback_design_v2",
                                               "locolemotion_rapier_warning_design_v1",
@@ -532,7 +547,7 @@ def run_once(physical, route, review, study=stock):
             if record["schema_version"] in ("locolemotion_timed_return_attempt_v1", "locolemotion_plant_return_attempt_v1",
                                              "locolemotion_neutral_return_attempt_v4", "locolemotion_cycle_watch_attempt_v2",
                                            "locolemotion_wave_tail_attempt_v1", "locolemotion_rapier_landing_attempt_v2",
-                                           "locolemotion_jolt_landing_attempt_v2",
+                                           "locolemotion_jolt_landing_attempt_v3",
                                              "locolemotion_reach_return_attempt_v1"):
                 record["inventory_ns"] = time.monotonic_ns() - scan
             write_new(folder / "receipt.json", record)

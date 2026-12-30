@@ -312,7 +312,7 @@ def run(home, packets, profiles, library, record, plan, route, *, lean=False, ti
     assert reach == (plan.get("schema_version") in ("locolemotion_reach_return_design_v1",
                                                      "locolemotion_cycle_watch_design_v2"))
     assert (plant and not reach) == (plan.get("schema_version") == "locolemotion_plant_return_design_v1")
-    assert metered == (plan.get("schema_version") == "locolemotion_jolt_landing_design_v2")
+    assert metered == (plan.get("schema_version") == "locolemotion_jolt_landing_design_v3")
     assert landing == (metered or plan.get("schema_version") == "locolemotion_rapier_landing_design_v2")
     assert tail == (plan.get("schema_version") == "locolemotion_wave_tail_design_v1")
     assert neutral == (plan.get("schema_version") == "locolemotion_neutral_return_design_v4")
@@ -417,7 +417,7 @@ def verify_join(proof, record, payload, children, *, lean, timed, plant, tail, l
     route = proof["route"]
     assert all((payload["cells"][k]["request"]["schema_version"] == "locolemotion_wave_tail_input_v1") == tail
                for k in ids)
-    assert all((payload["cells"][k]["request"]["schema_version"] == "locolemotion_jolt_landing_input_v2") == metered
+    assert all((payload["cells"][k]["request"]["schema_version"] == "locolemotion_jolt_landing_input_v3") == metered
                for k in ids)
     assert all((payload["cells"][k]["request"]["schema_version"] == "locolemotion_rapier_landing_input_v2") == (landing and not metered)
                for k in ids)

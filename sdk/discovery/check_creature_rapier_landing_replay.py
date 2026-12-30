@@ -49,7 +49,7 @@ def reset(p, row):
     x, y, z, w = unit(parts[0])
     assert math.dist(parts[0]["p"], [0., q[2], 0.]) < 1e-6
     error = math.dist([w, x, -z, y], q[3:7])
-    if p["schema_version"] == "locolemotion_jolt_landing_input_v2":
+    if p["schema_version"] == "locolemotion_jolt_landing_input_v3":
         error = min(error, math.dist([-w, -x, z, -y], q[3:7]))
     assert error < 1e-6
     levels = []

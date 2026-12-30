@@ -97,7 +97,8 @@ def assembly(sample, core, table):
 def callbacks(sample, core, table, step, masses):
     if step == 0:
         reset = sample["reset"]
-        require(set(reset) == {"counts","motors","solved","frames","solver","basis","assembly","after"}
+        require(set(reset) == {"counts","motors","solved","frames","solver","basis","assembly","after","cache"}
+                and encode(reset["cache"]) == encode([[True,False,False]]*2)
                 and len(reset["counts"]) == 9 and all(type(x) is int and x == 0 for x in reset["counts"])
                 and len(reset["motors"]) == 8 and all(x is False for x in reset["motors"])
                 and all(reset[k] is False for k in ("solved","frames","solver")), "Active reset")

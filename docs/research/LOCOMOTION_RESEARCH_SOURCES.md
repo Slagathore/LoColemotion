@@ -4327,6 +4327,55 @@ carries all four openings forward. Retain the earlier motor projection
 sources, licensing limits and distinction between Jolt images.
 These comparisons add no outside data, training authority or release claim.
 
+### 2026-12-30. A prepared Jolt drop with fresh contact detection
+
+The [two earlier brakes](../../sdk/discovery/creature_jolt_floor_stop_result_v2.json)
+stopped on a point whose measured direction followed the leg's
+rotation. The [new test](../../sdk/discovery/creature_jolt_landing_design_v3.json)
+keeps the plane at Y=0. The isolated project requests fresh
+contact detection by disabling the body-pair contact cache at
+startup. This setting can change contact timing, forces, cost
+and motion. Speculative contacts and warm starting remain
+available. Results apply only to this configuration.
+
+Pin the exact project bytes and check the declared and effective
+values before viewport creation and at reset. Both reads must
+show a present setting with two Boolean false values. A change
+in the working project or another experiment is outside this
+test. Neither read can establish the engine's internal history.
+
+Both readers keep every reported contact. The floor height
+and the direction error must each stay within 0.00001, even
+at a point with no impulse. A refused exchange stops solving
+before another command. It follows the same bounded removal
+and empty-space shutdown path as completion, exits with failure
+and cannot emit a result. The synthetic checks exercise this
+distinction. They cannot demonstrate a successful native exit.
+
+| Check before freezing the source | Observed |
+| --- | --- |
+| Independent input comparison | 16 pilot and 56 scored probes match the earlier plane inputs after restoring identifiers and schema |
+| Earlier admissions | Both invalid Jolt pilots and the earlier host approvals refused |
+| Decisions reconstructed on retained states | 33,792 on Warp and 19,008 each on CPU MuJoCo and Rapier |
+| Software checks per schedule | 2,737 across 100 suites, including 158 for the prepared Jolt route |
+| Adapter checks per input | 90 including 12 on settings and 9 on exchange boundaries |
+| Adapter totals | 1,440 for the pilot and 5,040 for the scored schedule |
+
+For the ungraded brake on body 19, compare the first 20 solves
+with the earlier plane attempt. Check the four commands and
+record the first differences in contact, load, body, joint
+and motor observations. Report the upper front left leg's
+direction error and impulse on solve 20 or its absence.
+
+[Component 74](../../sdk/discovery/creature_comparison_component_v74.json)
+and the [plan](../../sdk/discovery/creature_jolt_landing_v3.json)
+require all 16 pilot entries, the serial read, four replay
+partitions and independent verification on the same source.
+Only then can 56 scored starts test the twelve matched gains
+and sixteen controls. Both fresh copies count. Keep each veto,
+contact history and first change in motion. This decision
+opened no physical world.
+
 ### 2026-12-30. The same Jolt direction failure on two floors
 
 Changing the box to an analytical plane left the first Jolt

@@ -310,6 +310,16 @@ body 4 sign 1 returns later crossed the joint 7 angle boundary.
 Neither the delay nor the early distance gain establishes safe
 walking for twelve seconds.
 
+[Component 74](../sdk/discovery/creature_comparison_component_v74.json)
+sets the [isolated Jolt project](../sdk/discovery/creature_jolt_landing_design_v3.json)
+to request fresh contact detection. The level plane, every floor
+limit, all 264 commands and the four placements stay fixed.
+Retire both earlier pilots. An interrupted exchange must stop
+the world and cannot issue a result. The [new roles](../sdk/discovery/creature_jolt_landing_v3.json)
+require all 16 ungraded starts and independent replay before
+any of the 56 scored starts. The preflight supplied no motion
+or performance result.
+
 [Component 73](../sdk/discovery/creature_comparison_component_v73.json)
 records the [second invalid Jolt brake](../sdk/discovery/creature_jolt_floor_stop_result_v2.json).
 On both floors the torso first carried load on solve 19. A point
