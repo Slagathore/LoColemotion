@@ -310,6 +310,17 @@ body 4 sign 1 returns later crossed the joint 7 angle boundary.
 Neither the delay nor the early distance gain establishes safe
 walking for twelve seconds.
 
+[Component 73](../sdk/discovery/creature_comparison_component_v73.json)
+records the [second invalid Jolt brake](../sdk/discovery/creature_jolt_floor_stop_result_v2.json).
+On both floors the torso first carried load on solve 19. A point
+on the upper front left leg failed the floor direction check one
+solve later. The direction closely follows the rotation of that
+leg. Neither recording shows whether Jolt reused the contact.
+The plane run also logged an assertion in a destructor on shutdown.
+Keep both results invalid. Change only contact reuse during the
+drop, check shutdown separately and keep all scored starts sealed
+until a complete pilot and independent replay agree.
+
 [Component 72](../sdk/discovery/creature_comparison_component_v72.json)
 fixes a [level plane](../sdk/discovery/creature_jolt_landing_design_v2.json)
 at Y=0 for the new Jolt pilot. The [first pilot](../sdk/discovery/creature_jolt_floor_stop_result_v1.json)

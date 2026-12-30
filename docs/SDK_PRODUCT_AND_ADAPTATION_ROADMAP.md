@@ -21,20 +21,22 @@ earlier decisions stay in the [dated history](SDK_PRODUCT_AND_ADAPTATION_ROADMAP
 <a id="current-execution-order---2026-12-20"></a>
 <a id="current-execution-order---2026-12-19"></a>
 
-**Resume from [comparison 72](../sdk/discovery/creature_comparison_component_v72.json).**
+**Resume from [comparison 73](../sdk/discovery/creature_comparison_component_v73.json).**
 [Verify source, ownership, identities and receipts](#resume-and-close-a-decision).
-Retain the [invalid box pilot](../sdk/discovery/creature_jolt_floor_stop_result_v1.json)
-and the [earlier matched cases](../sdk/discovery/creature_rapier_comparison_result_v2.json).
-The new [Jolt plan](../sdk/discovery/creature_jolt_landing_v2.json)
-uses a level plane. Keep all measured floor directions in the test.
+The [box](../sdk/discovery/creature_jolt_floor_stop_result_v1.json)
+and [plane](../sdk/discovery/creature_jolt_floor_stop_result_v2.json)
+pilots stopped on the same measured direction. Retire both pairs
+of roles. Preserve the [other three implementations](../sdk/discovery/creature_rapier_comparison_result_v2.json)
+and their control disagreements.
 
-1. **Verify the floor and the three movements in Jolt.** Require
-   all 16 ungraded starts on the new source, the four replay
-   partitions, the serial comparison and independent verification.
-   Only the verified pilot on that same publication can admit the 56
-   scored starts. Preserve missed targets and every joint veto.
-   Compare the same twelve cases across Jolt, Rapier, CPU MuJoCo
-   and Warp, including the original controls and loaded solids.
+1. **Test fresh contact detection in Jolt.** Keep the plane
+   and disable body-pair contact reuse only in the isolated
+   prepared project. Verify the setting before construction.
+   Preserve every point and every limit. Check shutdown on
+   refusal and completion. Require all gates, 16 new ungraded
+   starts and independent replay on that source before opening
+   the 56 scored starts. Compare all twelve matched cases,
+   controls and joint vetoes with Rapier, CPU MuJoCo and Warp.
 2. **Keep the near miss separate.** Check which motion to slow
    on the six solves where program 1131 loaded all four feet.
    Preserve the opposite roll, the original controls, every

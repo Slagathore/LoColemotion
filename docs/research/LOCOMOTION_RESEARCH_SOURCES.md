@@ -4327,6 +4327,61 @@ carries all four openings forward. Retain the earlier motor projection
 sources, licensing limits and distinction between Jolt images.
 These comparisons add no outside data, training authority or release claim.
 
+### 2026-12-30. The same Jolt direction failure on two floors
+
+Changing the box to an analytical plane left the first Jolt
+brake invalid. The [plane pilot](../../sdk/discovery/creature_jolt_floor_stop_result_v2.json)
+passed 2,721 safety checks and 1,104 adapter checks. On body 19,
+the upper front left leg again reported an unloaded point with a
+direction outside the original limit of 0.00001 on solve 20.
+Both pilots stopped before any selected movement. Each left
+15 pilot entries and 56 scored starts unopened.
+
+The [declared comparison](../../sdk/discovery/creature_jolt_landing_design_v2.json)
+covers the first 20 solves. The initial moving bodies, joints,
+motors and four brake commands matched exactly. The ordered point
+records differed on solve 1. Body, joint and motor observations
+first differed on solve 19. The sets of loaded bodies agreed
+throughout. Both runs reported 40 torso points and 12 leg points.
+Only the torso had positive vertical impulse, once on each of
+solves 19 and 20. Every reported floor height passed.
+
+| Measurement | [Box](../../sdk/discovery/creature_jolt_floor_stop_result_v1.json) | Plane |
+| --- | ---: | ---: |
+| First footprint error from the projected torso corner in metres | 0.0000004979 | 0.0000000500 |
+| Vertical impulse on solve 19 in N s | 0.35133 | 0.35151 |
+| Vertical impulse on solve 20 in N s | 0.82108 | 0.82081 |
+| Distance of the failed direction from vertical | 0.00043384 | 0.00043417 |
+| Distance from the direction predicted by the leg rotation | 0.0000000320 | 0.0000000381 |
+| Distance of the torso direction from its rotation prediction | 0.00019628 | 0.00019634 |
+
+We added the last two comparisons after seeing the failures.
+Jolt can [store a direction in the second body's frame](https://github.com/godotengine/godot/blob/5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88/thirdparty/jolt_physics/Jolt/Physics/Constraints/ContactConstraintManager.cpp#L964-L972)
+and [carry it through that body's rotation](https://github.com/godotengine/godot/blob/5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88/thirdparty/jolt_physics/Jolt/Physics/Constraints/ContactConstraintManager.cpp#L730-L850).
+Here the floor was first and the moving body second. We expressed
+the measured direction at solve 19 in the moving frame, then
+rotated it back to world space with the detection axes at solve 20.
+The leg prediction was close on both floors. The torso direction
+stayed much closer to vertical. The record also includes solve 18,
+the other earlier pose within the [default distance and angle bounds](https://github.com/godotengine/godot/blob/5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88/modules/jolt_physics/jolt_project_settings.cpp#L47-L89).
+Neither recording identifies an internal cache hit or which
+earlier pose supplied a cached value.
+
+The plane child also logged a [free-object count assertion](https://github.com/godotengine/godot/blob/5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88/thirdparty/jolt_physics/Jolt/Core/FixedSizeFreeList.inl#L8-L16)
+during shutdown. Process containment passed. The affected object
+and the cause remain unknown. Keep the raw error and check early
+shutdown separately from normal completion. After 1,215 synthetic
+checks, the two retrospective reads agreed on the plane refusal,
+the 160 measured motor applications and the two contact histories.
+[Component 73](../../sdk/discovery/creature_comparison_component_v73.json)
+keeps both pilots invalid.
+
+The next comparison keeps the plane and disables body-pair contact
+reuse in the isolated project before startup. Godot [copies the setting into each space](https://github.com/godotengine/godot/blob/5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88/modules/jolt_physics/spaces/jolt_space_3d.cpp#L109-L128).
+This [bypasses the reuse branch](https://github.com/godotengine/godot/blob/5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88/thirdparty/jolt_physics/Jolt/Physics/PhysicsSystem.cpp#L964-L985) and may change
+contact times, loads, cost and motion. Keep all checks, including
+unloaded points, and require a fresh pilot before scoring.
+
 ### 2026-12-30. A level plane for the prepared Jolt drop
 
 The [first Jolt pilot](../../sdk/discovery/creature_jolt_floor_stop_result_v1.json)
