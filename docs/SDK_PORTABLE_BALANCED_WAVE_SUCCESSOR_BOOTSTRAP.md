@@ -310,6 +310,14 @@ body 4 sign 1 returns later crossed the joint 7 angle boundary.
 Neither the delay nor the early distance gain establishes safe
 walking for twelve seconds.
 
+[Component 78](../sdk/discovery/creature_comparison_component_v78.json)
+keeps [six ungraded Rapier starts](../sdk/discovery/creature_wave_ramp_failure_v1.json).
+All four workers needed a scoring function the reader failed
+to expose. Two [separate readings](../sdk/discovery/creature_wave_ramp_replay_stop_result_v1.json)
+matched the original requests, replies and consumption hashes.
+Retain the failed audit. Require a new pilot after testing
+both scoring durations on recorded inputs.
+
 [Component 77](../sdk/discovery/creature_comparison_component_v77.json)
 keeps the 64-command ramp and changes when it starts.
 The [new schedules](../sdk/discovery/creature_wave_ramp_v1.json)

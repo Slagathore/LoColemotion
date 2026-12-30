@@ -4327,6 +4327,93 @@ carries all four openings forward. Retain the earlier motor projection
 sources, licensing limits and distinction between Jolt images.
 These comparisons add no outside data, training authority or release claim.
 
+### 2026-12-30. Why the first restoration replay stopped
+
+[Component 78](../../sdk/discovery/creature_comparison_component_v78.json) closes the
+[first pilot](../../sdk/discovery/creature_wave_ramp_failure_v1.json) without a walking grade.
+All six starts ran on body 2. Each supplied 1,560 commands
+and 1,561 observations. No scored start ran.
+
+The safety gate passed 1,571 checks across 63 suites and 768
+adapter checks. The controller replay had reached the warning
+on earlier inputs. The merge test used empty grades. Neither
+exercised the first window score through the new reader.
+
+**The missing call**
+
+Four workers took the six starts in order, with every fourth
+start going to the same worker. On each worker the first
+window score called `windows` through the ramp replay module.
+The module loaded the earlier reader but did not expose that
+function. Each worker logged the same missing attribute and
+returned zero bytes of scores. The serial path needs the same
+function. The failure prevented the serial comparison.
+
+| Retained work | Count | What the check established |
+| --- | ---: | --- |
+| Native starts | 6 | Every start reached the terminal observation |
+| Files in the original inventory | 22,178 | All lengths and digests matched |
+| Requests and journal entries | 9,366 each | Every clock and consumed reply matched |
+| Command replies | 9,360 | Each named the correct request |
+| Worker assignments | 2, 2, 1, 1 | Four first assignments failed and two remained queued |
+| Scored starts | 0 of 24 | The failed reader blocked admission |
+
+The [refusal review](../../sdk/discovery/creature_wave_ramp_replay_stop_result_v1.json) passed
+1,047 controls. A forward and a backward reading agreed.
+The original failed reader never completed its final binding
+check. The separate diagnosis verified 1,667 source files
+and 1,359 runtime files against the owner. The owner, four
+workers and their coordinator retained their cleanup records.
+
+**What to exercise before another start**
+
+Use the public replay function on recorded input through
+the actual caller. Check the 1,560-command pilot window
+and the 520, 1,440, 1,800 and 2,160-command scores, including
+a deliberately changed grade. Require agreement on the
+reconstructed controls and reject crossed identities.
+The existing six histories may test a repair. A fresh
+declaration, safety gate and pilot still precede scoring.
+Keep the original responses, order, thresholds and treatment
+of every veto. This interruption gives no reason to change
+either walking program.
+
+**Next recovery comparison**
+
+The [earlier rear hip calculation](../../sdk/discovery/creature_rear_catch_result_v1.json)
+found no extra effort. Waiting to bend the legs until all four
+feet touched would leave one command on that approach. Check
+a different action before front contact. At the first upright
+stance command with only both rear feet present, alignment
+at least 0.985, pitch rate below -0.5 rad/s and pitch helping
+alignment, add or subtract 1.2 rad/s on both front hip proposals.
+Stop on first loss of the cue. Use the original slew and joint
+guards. Require at least one common command with a numerical
+target change and a change in modeled effort exceeding both
+error bounds together on all five solves before 1,205, for
+each direction on both hips. Recompute both proposals at
+the recorded states on program 1131. The comparison can
+motivate a fresh motion test. It cannot measure a new landing.
+
+**Does the warning reach other engines in time?**
+
+Apply the same speed comparison to the [earlier transfer](../../sdk/discovery/creature_stride_transfer_result_v1.json).
+Keep both copies of each body, start and program on each
+build. Recheck every request and reply link. Count the first
+third consecutive loss over 0.20 m/s from command 520, with
+a lag of 260 on stride 187 and 360 on opening 7. Use the
+mass center velocity in the horizontal heading of the torso.
+
+End the stride comparison on the original three-command
+angle warning, including that command. On both programs
+stop before the first recorded tilt veto or after command
+1439. Separate tilts too early for any warning, later tilts
+with and without a warning, and warnings without a tilt.
+Distinguish same-case agreement from alarms at the same
+time. Count Jolt once in each comparison across engines.
+Stock Jolt still lacks an effort measurement. The check
+cannot show how any of those walks would have changed.
+
 ### 2026-12-30. Does the 32-command wait protect the walk?
 
 A walk that restores full amplitude at the warning can tip.

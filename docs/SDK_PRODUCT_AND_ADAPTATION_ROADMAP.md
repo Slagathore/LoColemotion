@@ -21,32 +21,35 @@ earlier decisions stay in the [dated history](SDK_PRODUCT_AND_ADAPTATION_ROADMAP
 <a id="current-execution-order---2026-12-20"></a>
 <a id="current-execution-order---2026-12-19"></a>
 
-**Resume from [comparison 77](../sdk/discovery/creature_comparison_component_v77.json).**
+**Resume from [comparison 78](../sdk/discovery/creature_comparison_component_v78.json).**
 [Verify source, ownership, identities and receipts](#resume-and-close-a-decision).
-On the [separate catch](../sdk/discovery/creature_rear_catch_result_v1.json),
-the rear hip proposals changed eight commands and added no
-braking effort. Set that correction aside.
-The [earlier eighteen-second walks](../sdk/discovery/creature_wave_tail_result_v1.json)
-kept a lead after a pause and gradual return. All eight
-immediate full returns tipped. Keep the failures.
+The [first pilot](../sdk/discovery/creature_wave_ramp_failure_v1.json) completed
+all six walks. The [independent reader](../sdk/discovery/creature_wave_ramp_replay_stop_result_v1.json)
+stopped before it could compare scores. Keep all six ungraded.
+No scored start ran. The effect of the wait remains open.
 
-1. **Start the same ramp on the warning.** Run the
-   [six ungraded starts](../sdk/discovery/creature_wave_ramp_v1.json) on body 2.
-   Verify the common warning, the changed motor word on that
-   command and the first 120 commands beyond twelve seconds.
-   Require independent replay before opening the 24 scored
-   starts on the same publication.
-2. **Check the earlier controls and progress.** Read both
-   [unchanged histories](../sdk/discovery/creature_wave_persistence_result_v1.json)
-   through eighteen seconds and each previous immediate
-   return through the shared warning state. Check the new
-   responses against both opening copies and each other
-   through both additional cycles. Keep every veto.
-3. **Prepare for front contact.** First check whether changes to
-   the front hip targets could reach the motors before the six
-   solves of four-foot load on program 1131. Compare placing the
-   feet earlier with bending the knees at contact. Preserve
-   both rolls, all original controls and the standing test.
+1. **Check the approach on the earlier near miss.** Program
+   1131 had only one command observing four feet. The rear
+   hip correction [added no effort](../sdk/discovery/creature_rear_catch_result_v1.json).
+   Read the recorded approach independently twice. Check
+   whether placing the front feet forward and backward can
+   both change modeled effort before touchdown on the same
+   recorded inputs. Require five solves of one command on
+   both hips. Open no new world for that check.
+2. **Find the warnings that could arrive in time.** On all
+   [64 earlier transfer walks](../sdk/discovery/creature_stride_transfer_result_v1.json)
+   count opportunities before excessive tilt on each engine
+   and both Jolt builds. Separate walks that failed before
+   the first possible warning from later misses. Keep all
+   original grades and unknown effort on stock Jolt.
+3. **Repair and repeat the walking comparison.** Keep the
+   same [two start times](../sdk/discovery/creature_wave_ramp_design_v1.json).
+   Test the real scoring call at both durations, including
+   every scored window. Reconstruct the six original walks
+   as ungraded fixtures. Use a new declaration and new role
+   identities. Require six fresh pilot starts with agreement
+   in serial and across four readers before the 24 scored
+   starts. Keep both earlier controls and their full clocks.
 
 Use one native child at a time. Four contained offline readers can
 reconstruct a complete panel only after native work exits. Keep the
