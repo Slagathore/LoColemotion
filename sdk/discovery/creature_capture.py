@@ -65,6 +65,11 @@ def options(c):
 def streams(c, shared):
     opt = options(c)
     from creature_contact_reactions import enabled
+    if c.get("study") == "front_response_v1":
+        import creature_pair_capture as pairs
+        require(shared and opt["full"] and not opt["active"] and enabled(c) and pairs.enabled(c),
+                "Incomplete response recording")
+        return [*pairs.STREAMS, "trace", "timing", "readback", "reactions"]
     if c.get("study") == "pair_clock_v1":
         import creature_pair_capture as pairs
         if pairs.enabled(c):

@@ -90,6 +90,12 @@ def controller_rows(inputs, horizon):
 
 
 def enabled(c):
+    if c.get("study") == "front_response_v1":
+        from creature_front_response import validates_capture
+        if (not validates_capture(c) or c["maximum_trace_bytes_per_stream"] != MAXIMUM_BYTES
+                or c["batch_partition"] == "single" and len(c["cells"]) != 4):
+            raise ValueError("Unbound response partition")
+        return True
     if c.get("study") != "pair_clock_v1":
         return False
     width = c["maximum_worlds_per_batch"]

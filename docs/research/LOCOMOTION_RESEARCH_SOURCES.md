@@ -4327,6 +4327,90 @@ carries all four openings forward. Retain the earlier motor projection
 sources, licensing limits and distinction between Jolt images.
 These comparisons add no outside data, training authority or release claim.
 
+### 2026-12-30. A twelve-second test of front foot placement on both rolls
+
+On the original path only one command saw all four feet
+together. The [approach calculation](../../sdk/discovery/creature_front_approach_result_v1.json)
+found room to change both front hip efforts before that
+contact. A knee adjustment after touchdown would have
+less time to act. The [new design](../../sdk/discovery/creature_front_response_design_v1.json)
+changes the front hip proposals before touchdown. This
+can change foot placement, approach velocity and the
+lever through which the floor force acts. Credit the
+combination until a separate test isolates those effects.
+
+**Intervention**
+
+After the original switch, start at the first upright stance
+command with both rear feet present and both fronts absent,
+alignment at least 0.985, pitch speed below -0.5 rad/s and
+pitch contributing positively to the rate of alignment.
+Stop at the first loss of the cue. Never re-enter. The
+controller sees only the observation available before
+the command. Ground reactions stay out of the decision.
+
+| Program | Front hip proposal before speed, slew and joint limits |
+| --- | --- |
+| 1131 twice | Original velocity |
+| 3001 | Add 1.2 rad/s at each front hip |
+| 3002 | Subtract 1.2 rad/s at each front hip |
+
+Keep the brake and strokes 141, 135 and 222 in a separate
+group at each placement. Rotate the four slots and alternate
+the order of the groups over the four scored repetitions.
+Keep the original two bodies and four poses. Add the
+opposite exact roll on body 1, reflecting the tuck and anchor.
+The arrangement can affect the result on Warp. The two
+unchanged copies check how much they disagree on fresh starts.
+
+**What opens the scored comparison**
+
+All three schedules passed 979 checks each in 40 suites.
+The 62 focused checks and an independent read of all three
+schedules also passed. This opened zero worlds.
+
+| Role | Groups of four | Starts | Use |
+| --- | ---: | ---: | --- |
+| [Pilot](../../sdk/discovery/creature_front_response_route_v1.json) | 10 | 40 | Coverage and delivery |
+| [First](../../sdk/discovery/creature_front_response_first_v1.json) | 20 | 80 | Two turns on each placement |
+| [Second](../../sdk/discovery/creature_front_response_second_v1.json) | 20 | 80 | Two remaining turns |
+
+The five brakes must stay quiet and hit their targets.
+All 35 active starts must move and all 20 landing switches
+must take effect before command 48. Each sign must change a
+delivered velocity on at least one exact rear side. Require
+independent pilot verification and use that same receipt for
+both scored roles without changing source. Retain all
+recordings, including invalid starts and every missed cue.
+
+**Decision**
+
+Run 1,440 commands and 7,200 solves per start, counting the
+approach in the twelve seconds. From solve 6,901 to 7,200
+require alignment of at least 0.95, at least three quarters
+of reference height, spin at most 0.5 rad/s, all joints in
+bounds, four distal contacts and no torso contact on every
+solve. A joint crossing anywhere in the start vetoes credit.
+Measure positive loads separately from contact presence.
+Keep the first hold, longest hold, any loss and the terminal
+hold. Separate an ending from an eligible win.
+
+For attribution require exact inputs, state and motor words
+up to the declared boundary, the prescribed load and geometry
+checks and the first numerical motor difference at delivery.
+Compare each sign with both unchanged copies and the signs
+with each other. One sign needs eight identified wins over
+the two exact rear sides, with eligible misses by both
+copies and the opposite sign every time. The earlier controls
+must hit the target and supply no eligible stand there. Any
+loss of a valid stand against a copy or an earlier control
+anywhere in the twenty groups vetoes a directional lead.
+A vetoed control cannot establish superiority.
+
+[Component 80](../../sdk/discovery/creature_comparison_component_v80.json) fixes the stop rules.
+A lead still needs fresh confirmation. Prepared poses give
+no evidence of entry after a disturbance or resumed walking.
+
 ### 2026-12-30. Checking front hip effort before the first four-foot load
 
 Can a different foot placement reach the motors in time to

@@ -21,37 +21,39 @@ earlier decisions stay in the [dated history](SDK_PRODUCT_AND_ADAPTATION_ROADMAP
 <a id="current-execution-order---2026-12-20"></a>
 <a id="current-execution-order---2026-12-19"></a>
 
-**Resume from [comparison 79](../sdk/discovery/creature_comparison_component_v79.json).**
+**Resume from [comparison 80](../sdk/discovery/creature_comparison_component_v80.json).**
 [Verify source, ownership, identities and receipts](#resume-and-close-a-decision).
-The [transfer review](../sdk/discovery/creature_transfer_warning_result_v3.json)
-found time for the speed warning before every Rapier tilt.
-The first Jolt losses came before any speed comparison.
-The [front hip test](../sdk/discovery/creature_front_approach_result_v1.json)
-replayed the original near miss on body 1. Both directions changed modeled effort on both front hips for eleven complete commands before touchdown.
+The [front hip calculation](../sdk/discovery/creature_front_approach_result_v1.json)
+motivates a [paired front hip test](../sdk/discovery/creature_front_response_design_v1.json).
+Keep the [earlier landing gains](../sdk/discovery/creature_jolt_comparison_result_v3.json)
+separate from standing.
 
-1. **Try both front hip adjustments on fresh starts.** Compare
-   both directions with two unchanged copies of program 1131.
-   Keep the four earlier controls on all five placements,
-   including both exact rear sides. Check delivery first on
-   forty ungraded starts. Only after independent verification
-   run two sets of eighty on the same source. Use twelve
-   seconds per start and score all 300 final solves.
-2. **Repair the walking comparison.** Keep the
-   [failed pilot](../sdk/discovery/creature_wave_ramp_failure_v1.json)
-   ungraded. Test every scoring window in serial and across
-   four readers on archived walks before any new launch.
-   Keep both start times and all grading rules. Use a new
-   declaration and new identities for six pilot walks and,
-   only if verified, 24 scored walks.
-3. **Test the early Jolt responses.** The
-   [angle check](../sdk/discovery/creature_jolt_following_result_v2.json)
-   separated the early losses through command 300. On the
-   [same inputs](../sdk/discovery/creature_return_diagnostics_result_v1.json)
-   switching between opening 7 and stride 187 or selecting
-   program 109 changed the requested velocities. Compare both
-   choices with the unchanged program. Keep the other sign,
-   body 4, both copies and both builds. Check delivery and
-   first veto before crediting any change in motion.
+1. **Check that both adjustments reach the motors.** Run the
+   [forty ungraded starts](../sdk/discovery/creature_front_response_route_v1.json).
+   Keep missed cues, masked commands, lost contacts and vetoes.
+   Verify the original target, landing switch and both directions.
+   Withhold both scored roles on a missed delivery requirement.
+2. **Measure the last half second.** Only after the independent
+   pilot read, use the same verified receipt on this source for
+   [the first eighty](../sdk/discovery/creature_front_response_first_v1.json)
+   and [the last eighty](../sdk/discovery/creature_front_response_second_v1.json).
+   Use both copies and the opposite direction in each group.
+   Check all six conditions, joint limits across the whole
+   start and which histories match before any motor difference.
+   Require fresh confirmation for a lead.
+3. **Resume the walking comparison with the reader repaired.**
+   Retain the [six ungraded walks](../sdk/discovery/creature_wave_ramp_failure_v1.json)
+   as fixtures. Exercise the full scoring call at both durations
+   in serial and in four parts. Keep the same wait, ramp and
+   grading rules. Use a fresh declaration. Require agreement
+   on six new pilot walks before the 24 scored ones.
+4. **Test early responses on Jolt.** The [speed check](../sdk/discovery/creature_transfer_warning_result_v3.json)
+   left the early losses uncovered. The [angle warning](../sdk/discovery/creature_jolt_following_result_v2.json)
+   reached those cases in time to change a command. Compare
+   [both alternatives](../sdk/discovery/creature_return_diagnostics_result_v1.json)
+   with the unchanged program. Protect the unaffected cases.
+   Use both builds and keep the effort limits of stock Jolt
+   distinct from the measured instrumented result.
 
 Use one native child at a time. Four contained offline readers can
 reconstruct a complete panel only after native work exits. Keep the

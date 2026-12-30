@@ -310,6 +310,14 @@ body 4 sign 1 returns later crossed the joint 7 angle boundary.
 Neither the delay nor the early distance gain establishes safe
 walking for twelve seconds.
 
+[Component 80](../sdk/discovery/creature_comparison_component_v80.json)
+binds the [front hip test](../sdk/discovery/creature_front_response_design_v1.json)
+on five placements. Each adjustment has two unchanged copies
+of program 1131 for comparison. Separate the measured ending,
+eligibility and attribution. A directional lead needs all eight
+comparisons across the two exact rear sides and fresh
+confirmation. No new motion was measured at registration.
+
 [Component 79](../sdk/discovery/creature_comparison_component_v79.json)
 checks [both directions on the recorded approach](../sdk/discovery/creature_front_approach_result_v1.json)
 to the first four-foot load on program 1131. Both directions changed modeled effort on both front hips for eleven complete commands before touchdown.

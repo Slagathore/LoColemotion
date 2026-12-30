@@ -70,6 +70,9 @@ def policy(case, code):
 
 
 def crosscheck_schedule(c, bindings):
+    if c.get("study") == "front_response_v1":
+        from check_creature_catch_roster import crosscheck
+        return crosscheck(c, bindings)
     if c.get("study") == "landing_repeat_v2":
         from check_creature_landing_repeat import crosscheck
         return crosscheck(c, bindings)
@@ -355,10 +358,12 @@ def independent_rank(tables):
                 training_data_authority=False, physical_acceptance_authority=False, release_authority=False)
 
 
-def reopen(evidence, name, sha, source, role, synthetic, core_path, status, route=None, *, repeat=False, pitch=False, duration=False, landing=False, confirmation=False):
+def reopen(evidence, name, sha, source, role, synthetic, core_path, status, route=None, *, repeat=False, pitch=False, duration=False, landing=False, confirmation=False, catch=False):
     from creature_native import declaration, gates
-    require(sum((repeat, pitch, duration, landing, confirmation)) <= 1, "Ambiguous movement family")
-    if confirmation:
+    require(sum((repeat, pitch, duration, landing, confirmation, catch)) <= 1, "Ambiguous movement family")
+    if catch:
+        from creature_front_response import file
+    elif confirmation:
         from creature_landing_repeat import file
     elif landing:
         from creature_pitch_landing import file
@@ -444,7 +449,7 @@ def reopen(evidence, name, sha, source, role, synthetic, core_path, status, rout
             proof = r["comparison_route_prerequisite"]
             require(route == (proof["archive_relative_path"], proof["receipt_sha256"])
                     and proof["source_commit"] == source and proof["coverage_complete"]
-                    and proof["route_worlds"] == (32 if pitch or duration or landing or confirmation else 16) and not proof["physical_acceptance_authority"],
+                    and proof["route_worlds"] == (40 if catch else 32 if pitch or duration or landing or confirmation else 16) and not proof["physical_acceptance_authority"],
                     "Prepared pilot prerequisite")
             report["route"] = proof
         report.update(claim=archive.inventory["consumed.json"], audit=archive.inventory["independent-audit.json"],
