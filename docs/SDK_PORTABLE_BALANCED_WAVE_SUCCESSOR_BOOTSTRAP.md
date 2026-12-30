@@ -310,6 +310,16 @@ body 4 sign 1 returns later crossed the joint 7 angle boundary.
 Neither the delay nor the early distance gain establishes safe
 walking for twelve seconds.
 
+[Component 79](../sdk/discovery/creature_comparison_component_v79.json)
+checks [both directions on the recorded approach](../sdk/discovery/creature_front_approach_result_v1.json)
+to the first four-foot load on program 1131. Both directions changed modeled effort on both front hips for eleven complete commands before touchdown.
+Both signs merit a fresh comparison with two unchanged
+copies and the four earlier controls. The impulses cannot tell us
+which direction lands better. Check delivery on both sides
+and keep every miss.
+The [separate alarm check](../sdk/discovery/creature_transfer_warning_result_v3.json)
+read the 64 earlier walks. The speed alarm preceded all eight Rapier tilts. The earliest Jolt losses came before it could fire.
+
 [Component 78](../sdk/discovery/creature_comparison_component_v78.json)
 keeps [six ungraded Rapier starts](../sdk/discovery/creature_wave_ramp_failure_v1.json).
 All four workers needed a scoring function the reader failed

@@ -4327,6 +4327,202 @@ carries all four openings forward. Retain the earlier motor projection
 sources, licensing limits and distinction between Jolt images.
 These comparisons add no outside data, training authority or release claim.
 
+### 2026-12-30. Checking front hip effort before the first four-foot load
+
+Can a different foot placement reach the motors in time to
+change the approach? Keep the recorded motion fixed first.
+If either direction cannot change the effort, another physical
+comparison on this cue would be hard to justify.
+
+The [earlier correction](../../sdk/discovery/creature_rear_catch_result_v1.json)
+had no effect on rear hip effort. Only one command saw four
+feet. Flexing the knees at contact would have little time to
+act. The [approach plan](../../sdk/discovery/creature_comparison_component_v78.json)
+uses both front hips before contact. At the first upright
+stance command with only the rear feet present, alignment
+at least 0.985, pitch rate below -0.5 rad/s and pitch helping
+alignment, add or subtract 1.2 rad/s on both front hip
+proposals. Stop at the first missing condition. Use the
+original slew, position, speed and effort limits throughout.
+
+At a gain of 12 per second this changes the nominal target
+angle by 0.1 rad. On a straight 350 mm leg this would move
+the end by 34.94 mm forward or back and shorten vertical reach
+by 1.75 mm. Those are geometric targets. The recorded
+positions and reactions stay fixed throughout the calculation.
+
+**Effect before solve 1,205**
+
+After 5,447 checks, each reader tested 48 prescribed streams.
+Both readers independently reconstructed 1,056 commands and
+5,280 solves in the [original four-slot batch](../../sdk/discovery/creature_pitch_landing_result_v1.json).
+Only program 1131 on body 1 in slot 244 supplied the
+[measurements](../../sdk/discovery/creature_front_approach_result_v1.json) below. The active commands were
+229 through 240. Each cell gives left and right values.
+
+| Forefeet | First target change | First effort change | Changed targets | Effective changes | Effort impulse (N m s) |
+| --- | --- | --- | --- | --- | --- |
+| Forward | 1146 / 1146 | 1146 / 1146 | 59 / 59 | 59 / 59 | 0.631089 / 0.631075 |
+| Backward | 1146 / 1146 | 1146 / 1146 | 59 / 59 | 59 / 59 | -0.633711 / -0.633725 |
+
+The first two numeric columns are solve indices. Counts cover
+solves 1 through 1,204. An effective change must exceed the
+sum of both effort error bounds in the requested direction
+after clipping. Impulses integrate the change in modeled
+joint torque at the original velocities. Both directions
+must move both hips for all five solves of the same active
+command. Only the original command reached the simulator.
+
+The first change came almost a tenth of a second before
+contact, with both front feet still about 69 mm clear.
+Commands 229 through 239 each had five effective solves
+on both hips in both directions. Command 240 added four
+before the first common load. Limiting the change per
+command left different targets after the cue ended. The
+forward difference lasted through command 244 and the
+backward difference through 249. A physical trial would
+therefore test the approach and some of the landing together.
+
+**Original contact geometry**
+
+| Solve | Left gap (mm) | Right gap (mm) | Loaded solids | Command pitch (rad/s) |
+| ---: | ---: | ---: | --- | ---: |
+| 1146 | 68.6647 | 68.7283 | 7, 9 | -1.25784 |
+| 1200 | 6.0668 | 6.0707 | 7, 9 | -2.04064 |
+| 1201 | 4.5713 | 4.5746 | 7, 9 | -2.11979 |
+| 1204 | 0.0115 | 0.0132 | 7, 9 | -2.11979 |
+| 1205 | -1.5325 | -1.5312 | 3, 5, 7, 9 | -2.11979 |
+| 1206 | -2.8284 | -2.8276 | 3, 5, 7, 9 | -1.86177 |
+| 1211 | -6.5538 | -6.5555 | 3, 5 | -0.87360 |
+| 1214 | -7.2648 | -7.2678 | 3, 5 | -0.87360 |
+| 1225 | -6.0380 | -6.0428 | 3, 5 | -0.24386 |
+
+The gap uses the lower end of each front distal capsule
+less its radius before the solve. Negative values indicate
+overlap. Pitch is the local angular speed at the preceding
+command boundary. Numbers in the load column identify solids
+with positive vertical force in that solve. The front feet
+are 3 and 5. The rear feet are 7 and 9.
+
+Both signs merit a fresh comparison with two unchanged
+copies and the four earlier controls. The impulses cannot tell us
+which direction lands better. Check delivery on both sides
+and keep every miss.
+
+[Component 79](../../sdk/discovery/creature_comparison_component_v79.json) retains the two reconstructions.
+The check gives no new movement, standing, recovery or
+transfer result.
+
+**When a speed warning can reach the controller**
+
+The [warning times](../../sdk/discovery/creature_transfer_warning_result_v3.json)
+come from the [same 64 transfer walks](../../sdk/discovery/creature_stride_transfer_result_v1.json).
+Every row below contains two exposed bodies, both lateral
+signs and two starts per combination. The sixteen pilot walks
+stay outside this count. Use one Jolt build at a time for a
+three-engine comparison.
+
+Compare speed along the torso heading with its value 260
+commands earlier on stride 187 and 360 earlier on opening 7.
+Begin at command 520. Three consecutive losses above 0.20 m/s
+give the first possible alarm at 522. Stop before the first
+native tilt over 0.6 rad or after command 1,439. On stride
+187 also stop after the third consecutive tilt above 0.20 rad,
+counting from command 182. Report that angle on opening 7
+without using it to stop the search. Read CPU MuJoCo vetoes
+at 600 Hz and the other builds at 120 Hz.
+
+| Build | Program | Before tilt | Tilt by 522 | Later tilt, silent | Alarm, no tilt | Quiet, no tilt |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| CPU MuJoCo | Opening 7 | 0 | 0 | 0 | 0 | 8 |
+| CPU MuJoCo | Stride 187 | 0 | 0 | 0 | 4 | 4 |
+| Rapier | Opening 7 | 0 | 0 | 0 | 0 | 8 |
+| Rapier | Stride 187 | 8 | 0 | 0 | 0 | 0 |
+| Stock Jolt | Opening 7 | 2 | 2 | 0 | 4 | 0 |
+| Stock Jolt | Stride 187 | 0 | 2 | 0 | 6 | 0 |
+| Instrumented Jolt | Opening 7 | 2 | 2 | 0 | 4 | 0 |
+| Instrumented Jolt | Stride 187 | 0 | 2 | 0 | 6 | 0 |
+
+**Timing by case**
+
+Both copies agreed on the clocks and categories. Quiet
+cases are omitted here. The Jolt rows apply separately to
+both builds, whose timing and speed measurements agreed.
+The tilt column gives the first veto at 120 Hz in these
+cases. Time left runs from the warning to that veto.
+
+| Build | Program | Body | Sign | Third angle | Last tested | Alarm | Tilt | Time left (s) |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| CPU MuJoCo | Stride 187 | 2 | Negative | none | 1439 | 952 | none | none |
+| CPU MuJoCo | Stride 187 | 2 | Positive | none | 1439 | 1213 | none | none |
+| Rapier | Stride 187 | 2 | Negative | 1143 | 1143 | 1098 | 1163 | 0.5417 |
+| Rapier | Stride 187 | 2 | Positive | 1144 | 1144 | 1098 | 1165 | 0.5583 |
+| Rapier | Stride 187 | 4 | Negative | 1145 | 1145 | 1096 | 1172 | 0.6333 |
+| Rapier | Stride 187 | 4 | Positive | 1146 | 1146 | 1096 | 1175 | 0.6583 |
+| Each Jolt build | Opening 7 | 2 | Negative | 242 | 283 | none | 284 | none |
+| Each Jolt build | Opening 7 | 2 | Positive | none | 1439 | 950 | none | none |
+| Each Jolt build | Opening 7 | 4 | Negative | 784 | 878 | 588 | 879 | 2.4250 |
+| Each Jolt build | Opening 7 | 4 | Positive | none | 1439 | 1137 | none | none |
+| Each Jolt build | Stride 187 | 2 | Negative | 238 | 238 | none | 277 | none |
+| Each Jolt build | Stride 187 | 2 | Positive | none | 1439 | 1280 | none | none |
+| Each Jolt build | Stride 187 | 4 | Negative | none | 1439 | 1014 | none | none |
+| Each Jolt build | Stride 187 | 4 | Positive | none | 1439 | 762 | none | none |
+
+On Rapier, the speed alarm preceded tilt by 65 to 79
+commands on all eight stride starts. On Jolt, body 2 with
+the negative offset tipped before any speed comparison
+on both programs. Its third angle reading left 39 commands
+on stride 187 and 42 on opening 7. A timing margin
+alone cannot show that the response would help.
+
+On CPU MuJoCo all sixteen starts remained eligible, including
+four with a warning. Rapier kept eight eligible openings and
+eight missed strides. Instrumented Jolt kept four eligible
+openings and six eligible strides. Stock Jolt retained four
+and six unknown grades respectively, with effort unmeasured.
+Both builds retained the same six misses. No body, sign and
+program combination shared a category across all three
+engines. Only stride 187 on body 2 with the positive offset
+raised an alarm on all three. Each engine warned at a
+different time.
+
+**What this adds to the earlier warning check**
+
+All 64 first speed alarms and third-angle times, including
+absences, agree with the [earlier comparison](../../sdk/discovery/creature_cycle_transfer_result_v1.json).
+That comparison measured time to the first veto. This one
+uses excessive tilt as the deadline and compares matched
+cases across builds. The two clocks differ on opening 7
+with the negative offset on body 4. On both Jolt builds,
+the alarm came at 588. A joint crossed its limit at 876,
+three commands before excessive tilt at 879. The extra time
+cannot count toward preventing the first failure.
+
+The [early angle study](../../sdk/discovery/creature_jolt_following_result_v2.json)
+already separated the eight early losses from 24 other starts
+on the two Jolt builds through command 300. Two alternatives
+[changed the motor targets](../../sdk/discovery/creature_return_diagnostics_result_v1.json)
+on all eight warning inputs. One switches between the two
+programs. The other chooses 109. Both need fresh motion tests
+with the original program and the unaffected histories as
+controls. Keep the earlier long Warp miss for 109.
+
+**Verification history**
+
+The first verifier stopped when the saved model identifiers
+were text and its keys were integers. It wrote no comparison.
+The next launch stopped at the command length check before
+the first control. Keep the original receipts and the empty
+attempt directory. Both new readers construct text keys.
+The synthetic program omits an unused archive function.
+Both reconstructions retain it.
+
+After 936 checks, each reader verified 92,224 observations
+and 92,160 replies. The first reproduced the original saved
+table exactly. The second agreed independently under the
+original tolerances. The test changed no command and leaves
+all grades in force.
+
 ### 2026-12-30. Why the first restoration replay stopped
 
 [Component 78](../../sdk/discovery/creature_comparison_component_v78.json) closes the

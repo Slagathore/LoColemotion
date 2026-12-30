@@ -1,0 +1,4381 @@
+{
+  "schema_version": "locolemotion_creature_front_approach_result_v1",
+  "date": "2026-12-30",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "mujoco_warp",
+    "authority_mode": "archive_only",
+    "question_class": "finite decision"
+  },
+  "retained_in": "SporeSpore_Evidence",
+  "source_commit": "cd9096c7c4a3661fad1ca1ee5fc27d71e71bc81b",
+  "previous_component": {
+    "path": "sdk/discovery/creature_comparison_component_v78.json",
+    "sha256": "521538a926a7f7c375dc19327ce3f7ac27fe1f4e5c1bdba656b824dae7d68006",
+    "byte_length": 570430
+  },
+  "step": "swing",
+  "question": "Can changing the forefoot placement during the approach reach both front hip actuators before the short four-foot catch, in both directions?",
+  "status": "Both front hips can change effort in both directions on the recorded approach.",
+  "finding": "Both directions changed target and modeled effort on each front hip for 59 solves before the first simultaneous load on all four feet. Commands 229 through 239 each supplied five effective solves in both directions. The original four-foot load began at solve 1205.",
+  "limits": "One selected recording with velocities and contacts held fixed. The calculation establishes room for a motor intervention. Only the original program ran. It cannot predict landing, recovery, a better direction or transfer.",
+  "next_action": "Test both signs on fresh starts against two unchanged copies of 1131 and all four earlier controls. Include both exact rear sides, retain every attempt and require an independent read of the delivery pilot before scoring.",
+  "receipt_digests": {
+    "sdk2-front-approach-reading-v1-controls-verification-d9d14e230f7f409989bc74a8fece9955": "b695874fccf401c3ac9198fa8c14c32c8adce127efd7d1da2c70464fa8f3b407",
+    "sdk2-front-approach-reading-v1-read-verification-d2c72b20139f4032b9be26d5a3dc7a01": "47e1dbcb9a8d3266fdc116b2b50fb3d04d24f65dd82e10375ffe9f6eba2a8d18",
+    "sdk2-front-approach-reading-v1-verify-verification-ea1077428e6e4ad4a1f3263d77dc247e": "bc48b26b051790d65d5e81e0871d19ba759e2e6301aa4033f51f1fa33d4fe4eb"
+  },
+  "independent_unit": "One selected observation. Reopen the archived four-slot batch, its 1056 commands, 5280 completed solves and every reaction row. Reconstruct the grades. Apply the diagnostic to program 1131 on the exact side of exposed body 1 in slot 244 only. No other slot, alteration of the observed path, new start, selection, training or acceptance.",
+  "denominator": {
+    "selected": 1,
+    "replications": 0,
+    "reopened": 4,
+    "controller_commands": 1056,
+    "recorded_solves": 5280,
+    "retained_series": 1320,
+    "loaded_solves": 6,
+    "prescribed_boundary_tests_per_reader": 48,
+    "paired_series_values": 2640
+  },
+  "fields": {
+    "speed": [
+      "body_roll",
+      "body_yaw",
+      "body_pitch",
+      "norm",
+      "transverse",
+      "pitch_up_rate",
+      "roll_up_rate",
+      "total_up_rate"
+    ],
+    "reference": "At command t use the SDK state after 5t completed solves. Foot presence, alignment and pitch determine the response. Solved reactions are withheld from it.",
+    "delta": "Hypothetical minus measured-input actuator model on the same presolve state. Positive adds effort to the hip and applies a negative internal pitch moment to the torso.",
+    "points": "The two original front distal capsule endpoints in the torso frame and the world. Each gap uses the lower of the two capsule ends less the radius before the solve. All coordinates in meters. No motion is synthesized.",
+    "solves": [
+      "numerically_changed",
+      "beyond_model_error",
+      "at_original_cap"
+    ],
+    "impulse": "Integral through 1204 of hypothetical minus original clipped effort at the original measured velocity. Torque is internal to the mechanism.",
+    "pitch_external": "Projection of the measured ground moment about the mass center onto the instantaneous torso pitch axis, before integration.",
+    "pitch_root": "Projection of the measured ground moment about the torso center onto the same axis.",
+    "units": "Use seconds, meters, kilograms, radians, newtons and their derived SI units. Force impulses and angular impulses integrate the signed values using 600 solves per second.",
+    "flags": [
+      "alignment",
+      "height",
+      "speed",
+      "joint_limits",
+      "four_contacts",
+      "torso_clear"
+    ]
+  },
+  "protocol": {
+    "label": "sdk2-front-approach-reading-v1",
+    "ledger_scope": {
+      "subsystem": "discovery",
+      "engine_scope": "mujoco_warp",
+      "authority_mode": "archive_only",
+      "question_class": "finite decision"
+    },
+    "step": "swing",
+    "selection": {
+      "freeze": "845885db45fd56503e1090838c0fffc1aeb86432",
+      "prior": "creature_pitch_landing_result_v1.json",
+      "result_sha256": "015b1e4459430ec07db685972dc4cae3b2197dfa9cf83daaede50d7283f22d11",
+      "selected": "landing_rear_side_7_244",
+      "slot": 244,
+      "order": [
+        1131,
+        1184,
+        1021,
+        1074
+      ],
+      "batch": 61,
+      "profile": "land_7_1131",
+      "body": 1,
+      "seed": 1062554,
+      "owner": "sdk2-creature-pitch-landing-rear-side-v1-9db1ff1ac07f41b7ae89d2fac103cd7f",
+      "digest": "6b28b319277adc34b2a64014110965e6769dcb418123949e3e6e376563049b27",
+      "xml": "98e6c2a3363858d6b435eb44910811d206e68c96835467836d79a02331cc1225",
+      "dwell": "creature_landing_dwell_result_v1.json",
+      "dwell_sha256": "53b975eaaee4e3d50f96cc0f90de1a322ec51e170df00f3c88b6f58dcc41344b",
+      "signature": "4f66478b3b39e5dcab4b894fa260074bb1a07fe77031ebafe5ed09d11d15c685"
+    },
+    "question": "Can changing the forefoot placement during the approach reach both front hip actuators before the short four-foot catch, in both directions?",
+    "rationale": "The measured rear hip correction added no effort on this path. Waiting for all four feet would leave one observed command. One option is to flex the front knees during the load transfer. Another is to set the front feet forward or back while only the rears are present. Check the latter first because it can work before the transfer, using two previously untouched hips.",
+    "roster": "One selected observation. Reopen the archived four-slot batch, its 1056 commands, 5280 completed solves and every reaction row. Reconstruct the grades. Apply the diagnostic to program 1131 on the exact side of exposed body 1 in slot 244 only. No other slot, alteration of the observed path, new start, selection, training or acceptance.",
+    "clock": "Use zero-based commands. Observe after 5t solves and apply the command to solves 5t+1 through 5t+5. A solution for the approach must fit strictly before solve 1205. Keep the entire series through 1320, with release and residual slew after the cue. Report the original feet, motor effort and speed even if the intervention fails.",
+    "mechanism": "Keep the original landing and upright stance. At the first upright stance command with both rear feet present, both fronts absent, up at least 0.985, body pitch rate below -0.5 rad/s and a positive pitch contribution to the rate of alignment, modify only the proposals of front hips 0 and 2. Add 1.2 rad/s for the forward placement or subtract 1.2 rad/s for the backward placement. Preserve the original speed, slew, joint and force limits. Stop on the first loss of the cue with no re-entry. Use the observation and previous proposed history for each arm. Neither solved contact loads nor future states enter the command.",
+    "placement": "The nominal target displacement is 0.1 rad at the original gain of 12 per second. Report the implied straight-leg endpoint shift and loss of vertical reach for each direction. Reconstruct endpoint positions and clearance from both capsule ends, including radius, using the normalized torso orientation and the observed joint angles on the unchanged path. Verify the model dimensions against the recorded XML. Never treat the commanded geometry as a measured new position.",
+    "delivery": "Require a numerical change in the applied binary32 target, ignoring a sign of zero. Compute original and alternative torques on the same measured joint speeds after clipping. Reproduce the original two force sensors, caps and saturation flags at the previously bound tolerance. For each model use 64 binary32 epsilons times the larger of 1 and 10 times the sum of absolute target and measured speed. Require the modeled signed increment to exceed the sum of both error bounds. The original channels must agree within 32 epsilons times each cap. Preserve every masked, clipped and residual step.",
+    "rule": "Both signs must be effective at both front hips on all five solves of at least one common complete command during the cue, strictly before the first four-foot solve at 1205. Require both numeric word changes and qualifying force changes in the requested directions on each solve. A changed target alone is insufficient. The starts of possible delivery, clipping counts, signed increments and recorded front geometry are diagnostics only. No new gain, simulated response or superiority is inferred.",
+    "budget": "Run a synthetic gate and two independent readings through the contained archive owner. Each has 1800 seconds and no new worlds. Stop for any incomplete record, disagreement on an identity, activation, clock, bit, saturation, temporal grade or decision, numeric disagreement beyond 1e-8 absolute or 1e-10 relative, changed source or lost containment.",
+    "next": "Only a positive delivery check warrants a prospective test of both front placements against two copies of the unchanged 1131 and four earlier controls. Require fresh starts on both exact rear sides and all earlier positions. Keep the pilot excluded. Measure the full twelve seconds and the final 300 solves under all six conditions. Otherwise change the support strategy.",
+    "reader_self_checks": 48,
+    "safety_controls": 5447,
+    "checks": "Require a common command before impact. Test consecutive, partial, disjoint and late effort, all foot masks and equality cases, two independent geometry and action calculations, closed-loop slew and limits. Before opening the batch each reader must also check 48 prescribed streams including both signs, re-entry, residual slew, full masking at the torque cap and refusals for altered words, cap flags and either or both sensors.",
+    "source_commit": "cd9096c7c4a3661fad1ca1ee5fc27d71e71bc81b",
+    "inputs": {
+      "sdk2-creature-pitch-landing-route-v1-1e6f58af8a1c4127aea62d5816dc9a79": "a937781c43d75ef6011ddb69c3df16e94fcfebe6d88bbbbfcbc6339d372d9538",
+      "sdk2-creature-pitch-landing-front-near-v1-a0550da1ba48402089d3ad783ce24af3": "439f147b01d22d2ad48a24eb9192a0e930ef5ff0f50677d1a5f98a440ddac1d8",
+      "sdk2-creature-pitch-landing-front-side-v1-2c12072a0dd04772b1adb4c18cef16ac": "59463d66b97ef566c255bc3ec9d10e1e065d59650407678b4a548605ca0ce0e4",
+      "sdk2-creature-pitch-landing-rear-near-v1-adbdf5ea605443c48b689d63ea84e3a2": "80c3a1d532593bbca0899c4d0db37680bcc1a47edcca188d45390d219e2e2a3f",
+      "sdk2-creature-pitch-landing-rear-side-v1-9db1ff1ac07f41b7ae89d2fac103cd7f": "6b28b319277adc34b2a64014110965e6769dcb418123949e3e6e376563049b27",
+      "sdk2-pitch-landing-review-route-v1-verification-3ebc6d1873514392959863d6a5c10082": "8dcbf038a165328492f77572586e46f47cac08c6a1aec9c66355bfac960a9940",
+      "sdk2-pitch-landing-review-main-v1-verification-120d750ddd4440198c36d4d027b71a81": "37f3459acda2ca2119d5e19e59e64d7b7eeebc1727585ec759e66a86d575d9e7",
+      "sdk2-creature-landing-repeat-route-v2-1408d69c3b6d4f3cadc0097004644b85": "939f3229597aab1de0f0e01b076c813a25fb92668163d95d10e1cbe2befc032a",
+      "sdk2-creature-landing-repeat-main-v2-9722aa41327d4729b31152ce2f78e9a1": "f70b2bbcf55639240b0acbe8210d538924d3af8d7ec0c6c8a2e75c83215be462",
+      "sdk2-landing-repeat-review-route-v2-verification-f9b186e563b34e97b931fe020d38d47f": "3011e2fde2fa988a74d50d879fb2bf254bee9bc24b20e64221fa94dcf253af93",
+      "sdk2-landing-repeat-review-main-v2-verification-bae149018d6e4cd08c72728296f56ab3": "46b4e3f96f0b9ad30e28e896243bc33f83f75e19632ce16eb45793e3b7ee7544",
+      "sdk2-creature-landing-dwell-v1-controls-verification-b527f3451f8443d3b3509fd996a3279f": "005a738394edfce973f3f6a1c7a3b08dd93ef79d6977bf6e060e44d2da82acd6",
+      "sdk2-creature-landing-dwell-v1-read-verification-e11285b8760e4d16a1254c71350181c1": "5b76423deebef1dfc767609145f08b4205e4d155f3850ad000babae30e77bb0e",
+      "sdk2-creature-landing-dwell-v1-verify-verification-222077be08034d1d9f649b3210f1a91e": "82185461537cd83c3b6683aae41af461d5ca0854bf98c452cead0dcb81e850ef",
+      "sdk2-rear-catch-reading-v1-controls-verification-a57038f9a7dc4aa2b1c588df9921e898": "3e7681737ee96f7902e35f63a46a6dfcb74325426b8c14283b5fc37169796542",
+      "sdk2-rear-catch-reading-v1-read-verification-5d85158178a64185ba27e768ca731afe": "470ea5aef1353985a5929557b9bdfce3e2c187d6880b53a870fe3fa2e77025b8",
+      "sdk2-rear-catch-reading-v1-verify-verification-21a958deb37547f78ae84f980b1eb67c": "5fc7af2d291acbac72c1c9a61f41af0a5fc1ae08caad36a72d3a2eefad158252"
+    }
+  },
+  "source_files": [
+    {
+      "path": "sdk/discovery/creature_comparison_component_v78.json",
+      "sha256": "521538a926a7f7c375dc19327ce3f7ac27fe1f4e5c1bdba656b824dae7d68006",
+      "byte_length": 570430
+    },
+    {
+      "path": "sdk/discovery/creature_comparison_component_v76.json",
+      "sha256": "0205e0964c1355ebe6d7d6f5d8ea98f170d17f8c143d4cc46d7cd7e68028dece",
+      "byte_length": 557855
+    },
+    {
+      "path": "sdk/discovery/creature_rear_catch_result_v1.json",
+      "sha256": "e491caab4215b209a0cda9839eae91d66657a13d8f05face1f192d7d3a391a2d",
+      "byte_length": 72664
+    },
+    {
+      "path": "sdk/discovery/creature_landing_dwell_result_v1.json",
+      "sha256": "53b975eaaee4e3d50f96cc0f90de1a322ec51e170df00f3c88b6f58dcc41344b",
+      "byte_length": 2656594
+    },
+    {
+      "path": "sdk/discovery/creature_pitch_landing_result_v1.json",
+      "sha256": "015b1e4459430ec07db685972dc4cae3b2197dfa9cf83daaede50d7283f22d11",
+      "byte_length": 1933202
+    },
+    {
+      "path": "sdk/discovery/creature_comparison_component_v56.json",
+      "sha256": "6abb65136dbc07cf85dd39b1f5cf4ee1bc966186f3ec15fd592ecd28782fde86",
+      "byte_length": 569112
+    },
+    {
+      "path": "sdk/discovery/creature_pitch_landing_rear_side_v1.json",
+      "sha256": "0363b0765e4e25624ac6e05b6cc3db08b0255895626d34ec7cafddd9dc47b0dc",
+      "byte_length": 21241
+    },
+    {
+      "path": "sdk/discovery/creature_pitch_landing_design_v1.json",
+      "sha256": "37cc46f95b99e922dd8973a21d7e77a0126ab500017e5bae42f6cc59f89528e7",
+      "byte_length": 13439
+    },
+    {
+      "path": "sdk/discovery/creature_cpu_impact_result_v1.json",
+      "sha256": "ba4b3d961d517b49318d17046bf3b000010e0b5b0215f79f41ad77a9cc72a4f6",
+      "byte_length": 137349
+    },
+    {
+      "path": "sdk/discovery/creature_batch.py",
+      "sha256": "be2e002b67960beeadffcfeb28e43511df8a619094dc7ab496a24c88d53c9fc5",
+      "byte_length": 17795
+    },
+    {
+      "path": "sdk/discovery/creature_tuck_outcomes.py",
+      "sha256": "7ba63d6eba99f767f812511bf42766a6009da8551898e33884b967c511d2e68d",
+      "byte_length": 18730
+    },
+    {
+      "path": "sdk/discovery/check_creature_tuck_motion.py",
+      "sha256": "7860081e2b185bbd2a95214888c2996d6a2ccf701f1e94ecf2add0682d3b4820",
+      "byte_length": 32097
+    },
+    {
+      "path": "sdk/discovery/creature_pitch_landing.py",
+      "sha256": "7bfad97784f73c675cf669c7552c629311b12a8e6245b684a13b39419dc3ec13",
+      "byte_length": 18383
+    },
+    {
+      "path": "sdk/discovery/check_creature_pitch_landing.py",
+      "sha256": "3885e979c4566005fa5c68241e055ddedf4b3553db52240fc41709ec1f0c925a",
+      "byte_length": 9680
+    },
+    {
+      "path": "sdk/discovery/creature_pitch_duration.py",
+      "sha256": "5c996f68b519c093639a67ed1964e6a498266a825240bd14a5a7cc850b4d3ab8",
+      "byte_length": 10631
+    },
+    {
+      "path": "sdk/discovery/check_creature_pitch_duration.py",
+      "sha256": "7ef9e2f91f4db1ddf603a5b5515b389eb004eb21ade2f7852adfc563085a1e06",
+      "byte_length": 5762
+    },
+    {
+      "path": "sdk/discovery/creature_end_pitch.py",
+      "sha256": "be7110a939d78d6ba62c8beef94e9f78ad9875dbd8c09331260338db5ecb0533",
+      "byte_length": 13429
+    },
+    {
+      "path": "sdk/discovery/check_creature_end_pitch.py",
+      "sha256": "fe8923730181afc46b17fb746d1a0103ef6d0d6fbd93eaaefd49bf93b6d814fd",
+      "byte_length": 8141
+    },
+    {
+      "path": "sdk/discovery/creature_righting.py",
+      "sha256": "cbf8b399eb34f763968ca44c36718d300907e9a4121fecb3c3cd30f5b6663467",
+      "byte_length": 34538
+    },
+    {
+      "path": "sdk/discovery/creature_contact_reactions.py",
+      "sha256": "039c8d5669875dabb2bce7a844204bdf146b224e6072e830ba825e86e7b6ad75",
+      "byte_length": 13805
+    },
+    {
+      "path": "sdk/discovery/creature_native.py",
+      "sha256": "e3e43660b15beb3cad807f4885020b2271d0bd7e00432478934824736098e559",
+      "byte_length": 74953
+    },
+    {
+      "path": "sdk/discovery/actuation_recovery_mechanics.py",
+      "sha256": "1da330ed9e39fd249f8ee21fc9316e82b14fe7259d6c124099a76e6ece1b976e",
+      "byte_length": 10269
+    },
+    {
+      "path": "sdk/discovery/gpu_quadruped_probe.py",
+      "sha256": "23ce1bbf8a7caf9ed695b0c485e456042016988b1e782871d60e81e57764b356",
+      "byte_length": 11522
+    },
+    {
+      "path": "sdk/discovery/gpu_batch_execution.py",
+      "sha256": "0dcc30739f95db71fbd0bceec3f488c09e416f4178998fa05de531c40dcf7ca0",
+      "byte_length": 22110
+    }
+  ],
+  "programs": {
+    "controls": "acb8eb5d3dbfd72ba5422dbaaedc4e2f5249d848da52eb9234a600fe3078454a",
+    "read": "d0998fd80af8c570b60e922467f2dae694b7b02a4186fca1a2acfe6e60c4e21d",
+    "verify": "75054d954cbce1e9450bfa47bf0262806850bd4cc58621048e8c5117152b9d63"
+  },
+  "input_receipts": {
+    "sdk2-creature-pitch-landing-route-v1-1e6f58af8a1c4127aea62d5816dc9a79": "a937781c43d75ef6011ddb69c3df16e94fcfebe6d88bbbbfcbc6339d372d9538",
+    "sdk2-creature-pitch-landing-front-near-v1-a0550da1ba48402089d3ad783ce24af3": "439f147b01d22d2ad48a24eb9192a0e930ef5ff0f50677d1a5f98a440ddac1d8",
+    "sdk2-creature-pitch-landing-front-side-v1-2c12072a0dd04772b1adb4c18cef16ac": "59463d66b97ef566c255bc3ec9d10e1e065d59650407678b4a548605ca0ce0e4",
+    "sdk2-creature-pitch-landing-rear-near-v1-adbdf5ea605443c48b689d63ea84e3a2": "80c3a1d532593bbca0899c4d0db37680bcc1a47edcca188d45390d219e2e2a3f",
+    "sdk2-creature-pitch-landing-rear-side-v1-9db1ff1ac07f41b7ae89d2fac103cd7f": "6b28b319277adc34b2a64014110965e6769dcb418123949e3e6e376563049b27",
+    "sdk2-pitch-landing-review-route-v1-verification-3ebc6d1873514392959863d6a5c10082": "8dcbf038a165328492f77572586e46f47cac08c6a1aec9c66355bfac960a9940",
+    "sdk2-pitch-landing-review-main-v1-verification-120d750ddd4440198c36d4d027b71a81": "37f3459acda2ca2119d5e19e59e64d7b7eeebc1727585ec759e66a86d575d9e7",
+    "sdk2-creature-landing-repeat-route-v2-1408d69c3b6d4f3cadc0097004644b85": "939f3229597aab1de0f0e01b076c813a25fb92668163d95d10e1cbe2befc032a",
+    "sdk2-creature-landing-repeat-main-v2-9722aa41327d4729b31152ce2f78e9a1": "f70b2bbcf55639240b0acbe8210d538924d3af8d7ec0c6c8a2e75c83215be462",
+    "sdk2-landing-repeat-review-route-v2-verification-f9b186e563b34e97b931fe020d38d47f": "3011e2fde2fa988a74d50d879fb2bf254bee9bc24b20e64221fa94dcf253af93",
+    "sdk2-landing-repeat-review-main-v2-verification-bae149018d6e4cd08c72728296f56ab3": "46b4e3f96f0b9ad30e28e896243bc33f83f75e19632ce16eb45793e3b7ee7544",
+    "sdk2-creature-landing-dwell-v1-controls-verification-b527f3451f8443d3b3509fd996a3279f": "005a738394edfce973f3f6a1c7a3b08dd93ef79d6977bf6e060e44d2da82acd6",
+    "sdk2-creature-landing-dwell-v1-read-verification-e11285b8760e4d16a1254c71350181c1": "5b76423deebef1dfc767609145f08b4205e4d155f3850ad000babae30e77bb0e",
+    "sdk2-creature-landing-dwell-v1-verify-verification-222077be08034d1d9f649b3210f1a91e": "82185461537cd83c3b6683aae41af461d5ca0854bf98c452cead0dcb81e850ef",
+    "sdk2-rear-catch-reading-v1-controls-verification-a57038f9a7dc4aa2b1c588df9921e898": "3e7681737ee96f7902e35f63a46a6dfcb74325426b8c14283b5fc37169796542",
+    "sdk2-rear-catch-reading-v1-read-verification-5d85158178a64185ba27e768ca731afe": "470ea5aef1353985a5929557b9bdfce3e2c187d6880b53a870fe3fa2e77025b8",
+    "sdk2-rear-catch-reading-v1-verify-verification-21a958deb37547f78ae84f980b1eb67c": "5fc7af2d291acbac72c1c9a61f41af0a5fc1ae08caad36a72d3a2eefad158252"
+  },
+  "attempts": {
+    "controls": {
+      "archive_relative_path": "sdk2-front-approach-reading-v1-controls-verification-d9d14e230f7f409989bc74a8fece9955",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "b695874fccf401c3ac9198fa8c14c32c8adce127efd7d1da2c70464fa8f3b407",
+        "byte_length": 4084
+      },
+      "wall_s": 4.0310000000026776,
+      "invocation": {
+        "path": "invocation.json",
+        "sha256": "42f40b37e26040065432a25555920a27abb98a68caea3ae63dc216974637bdaa",
+        "byte_length": 44314
+      },
+      "stdout": {
+        "path": "replay/stdout.log",
+        "sha256": "b39509bc6ae8e48370110d268f0b58f68643e1ae4024cbacca0b476b3b0bac05",
+        "byte_length": 666
+      },
+      "stderr": {
+        "path": "replay/stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "byte_length": 0
+      },
+      "leaf": {
+        "path": "replay/leaf.json",
+        "sha256": "2430b1e8ea2a67d726cc9e0f2082e4102d3fe6368de685072bbbe7266a47295a",
+        "byte_length": 27968
+      },
+      "cleanup": {
+        "path": "replay/cleanup.json",
+        "sha256": "8a10905db0aee1360a4c7b80c65f60cd3c0af6b8d03c1515892aee948d5970c4",
+        "byte_length": 506
+      }
+    },
+    "read": {
+      "archive_relative_path": "sdk2-front-approach-reading-v1-read-verification-d2c72b20139f4032b9be26d5a3dc7a01",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "47e1dbcb9a8d3266fdc116b2b50fb3d04d24f65dd82e10375ffe9f6eba2a8d18",
+        "byte_length": 4246
+      },
+      "wall_s": 8.921999999998661,
+      "invocation": {
+        "path": "invocation.json",
+        "sha256": "a2807316eea2d50bca658ff76070b97ff26f2e6a4ffc7710ea6a7d0e84c3492a",
+        "byte_length": 47252
+      },
+      "stdout": {
+        "path": "replay/stdout.log",
+        "sha256": "fff3618246e6ece4d62709a5c6ae52f5a8ceb798a59f4b25725f25deda764ad2",
+        "byte_length": 45166
+      },
+      "stderr": {
+        "path": "replay/stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "byte_length": 0
+      },
+      "leaf": {
+        "path": "replay/leaf.json",
+        "sha256": "b3a9a947c39f44d6de2f938e42f70e04c81012ba7154d03c5013cde2367be39d",
+        "byte_length": 30604
+      },
+      "cleanup": {
+        "path": "replay/cleanup.json",
+        "sha256": "8a10905db0aee1360a4c7b80c65f60cd3c0af6b8d03c1515892aee948d5970c4",
+        "byte_length": 506
+      }
+    },
+    "verify": {
+      "archive_relative_path": "sdk2-front-approach-reading-v1-verify-verification-ea1077428e6e4ad4a1f3263d77dc247e",
+      "receipt": {
+        "path": "receipt.json",
+        "sha256": "bc48b26b051790d65d5e81e0871d19ba759e2e6301aa4033f51f1fa33d4fe4eb",
+        "byte_length": 4404
+      },
+      "wall_s": 7.4689999999973224,
+      "invocation": {
+        "path": "invocation.json",
+        "sha256": "88c51cd2a23572845ff0cb896645fc1076231868ea6bd9be45a8d2c9382bfbe1",
+        "byte_length": 49742
+      },
+      "stdout": {
+        "path": "replay/stdout.log",
+        "sha256": "f070b1a8b01979ce2dc0bceeb0a2a061a30ad960878bcee37efbf640bbad41d6",
+        "byte_length": 45998
+      },
+      "stderr": {
+        "path": "replay/stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "byte_length": 0
+      },
+      "leaf": {
+        "path": "replay/leaf.json",
+        "sha256": "5cb5f0debed931784b87cfcfec1e9f18fec69a4d78c3de1223d341b0fb9e70b7",
+        "byte_length": 32814
+      },
+      "cleanup": {
+        "path": "replay/cleanup.json",
+        "sha256": "8a10905db0aee1360a4c7b80c65f60cd3c0af6b8d03c1515892aee948d5970c4",
+        "byte_length": 506
+      }
+    }
+  },
+  "controls": 5447,
+  "control_counts": {
+    "observer": 96,
+    "observer_refusal": 96,
+    "slew": 2800,
+    "guard": 32,
+    "clipping": 28,
+    "wrench": 72,
+    "reaction_refusal": 432,
+    "onset": 1728,
+    "window": 63,
+    "geometry": 100
+  },
+  "decision": {
+    "arms": {
+      "forward": {
+        "active": [
+          229,
+          230,
+          231,
+          232,
+          233,
+          234,
+          235,
+          236,
+          237,
+          238,
+          239,
+          240
+        ],
+        "first_word": [
+          1146,
+          1146
+        ],
+        "first_effort": [
+          1146,
+          1146
+        ],
+        "complete": [
+          229,
+          230,
+          231,
+          232,
+          233,
+          234,
+          235,
+          236,
+          237,
+          238,
+          239
+        ],
+        "solves": [
+          [
+            59,
+            59
+          ],
+          [
+            59,
+            59
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "backward": {
+        "active": [
+          229,
+          230,
+          231,
+          232,
+          233,
+          234,
+          235,
+          236,
+          237,
+          238,
+          239,
+          240
+        ],
+        "first_word": [
+          1146,
+          1146
+        ],
+        "first_effort": [
+          1146,
+          1146
+        ],
+        "complete": [
+          229,
+          230,
+          231,
+          232,
+          233,
+          234,
+          235,
+          236,
+          237,
+          238,
+          239
+        ],
+        "solves": [
+          [
+            59,
+            59
+          ],
+          [
+            59,
+            59
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    "simultaneous": [
+      229,
+      230,
+      231,
+      232,
+      233,
+      234,
+      235,
+      236,
+      237,
+      238,
+      239
+    ],
+    "justifies_test": true
+  },
+  "observations": {
+    "reading": {
+      "arms": {
+        "forward": {
+          "active": [
+            229,
+            230,
+            231,
+            232,
+            233,
+            234,
+            235,
+            236,
+            237,
+            238,
+            239,
+            240
+          ],
+          "first_word": [
+            1146,
+            1146
+          ],
+          "first_effort": [
+            1146,
+            1146
+          ],
+          "complete": [
+            229,
+            230,
+            231,
+            232,
+            233,
+            234,
+            235,
+            236,
+            237,
+            238,
+            239
+          ],
+          "solves": [
+            [
+              59,
+              59
+            ],
+            [
+              59,
+              59
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "backward": {
+          "active": [
+            229,
+            230,
+            231,
+            232,
+            233,
+            234,
+            235,
+            236,
+            237,
+            238,
+            239,
+            240
+          ],
+          "first_word": [
+            1146,
+            1146
+          ],
+          "first_effort": [
+            1146,
+            1146
+          ],
+          "complete": [
+            229,
+            230,
+            231,
+            232,
+            233,
+            234,
+            235,
+            236,
+            237,
+            238,
+            239
+          ],
+          "solves": [
+            [
+              59,
+              59
+            ],
+            [
+              59,
+              59
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "simultaneous": [
+        229,
+        230,
+        231,
+        232,
+        233,
+        234,
+        235,
+        236,
+        237,
+        238,
+        239
+      ],
+      "justifies_test": true
+    },
+    "profiles": {
+      "forward": {
+        "nominal_dx_m": 0.034941695826389854,
+        "nominal_shortening_m": 0.0017485421526909626,
+        "impulse": [
+          0.6310894117804431,
+          0.6310749171624411
+        ],
+        "unclipped": [
+          0.9292696416205217,
+          0.9292579869686961
+        ],
+        "first_changed": 1146,
+        "last_changed": 1225,
+        "identical_when_saturated": [
+          0,
+          0
+        ],
+        "residual": [
+          241,
+          242,
+          243,
+          244
+        ],
+        "peak_pair_disagreement": 0.0,
+        "peak_error": 1.9073486328125e-06,
+        "maximum_fraction": 0.011414251529736297,
+        "steps": [
+          {
+            "step": 1146,
+            "command": 229,
+            "reference": {
+              "state": 1,
+              "pitch": -1.2578445417633015,
+              "norm": 1.2578553297066088,
+              "pitch_gain": 0.21029813918101312,
+              "presence": [
+                false,
+                false,
+                true,
+                true
+              ],
+              "bias": 1.2
+            },
+            "flags": [
+              true,
+              true,
+              false,
+              true,
+              false,
+              true
+            ],
+            "up": 0.9862780360689878,
+            "height_ratio": 1.059762449986344,
+            "speed": [
+              0.0014714606804773211,
+              -0.005037800874561071,
+              -1.2756657600402832,
+              1.275676556174542,
+              0.005248298218081655,
+              0.2106031419907237,
+              2.275659928930425e-07,
+              0.2106033695567166
+            ],
+            "previous_spin": [
+              0.0014831948792561889,
+              -0.004993931856006384,
+              -1.2578445672988892,
+              1.2578553552399265,
+              0.0052095318822603575,
+              0.2102981452697623,
+              2.3503117737547882e-07,
+              0.21029838030093967
+            ],
+            "sigma": [
+              9.313225746154785e-10,
+              1.1641532182693481e-10,
+              0.0,
+              2.9103830456733704e-10,
+              5.960464477539063e-08,
+              2.60770320892334e-08,
+              1.7881393432617188e-07,
+              2.2351741790771484e-08
+            ],
+            "within": [
+              7.62939453125e-06,
+              7.62939453125e-06,
+              7.62939453125e-06,
+              7.62939453125e-06,
+              8.418023071499192e-05,
+              1.509836991431257e-05,
+              8.325279623022652e-05,
+              1.4803695478349255e-05
+            ],
+            "sensor_gap": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "contact": [
+              7,
+              9
+            ],
+            "load": [
+              7,
+              9
+            ],
+            "vertical": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              15.3780517578125,
+              0.0,
+              15.307382583618164
+            ],
+            "world_force": [
+              -0.530031681060791,
+              6.910580158233643,
+              30.685434341430664
+            ],
+            "root_moment": [
+              -0.746300498696459,
+              -0.06361512000459069,
+              -0.007078215783088204
+            ],
+            "external_moment": [
+              -1.9224546708568822,
+              -0.15659785104920498,
+              -0.006453631397376647
+            ],
+            "pitch_external": -1.928823127216374,
+            "pitch_root": -0.7490024025264408,
+            "old": [
+              -0.002977108582854271,
+              -0.0031226705759763718
+            ],
+            "shadow": [
+              0.1967393159866333,
+              0.19658894836902618
+            ],
+            "original_bits": [
+              3141737368,
+              3142362552
+            ],
+            "shadow_bits": [
+              1045001736,
+              1044991645
+            ],
+            "sensed": [
+              0.016009531915187836,
+              0.01508055254817009
+            ],
+            "joint_sensor": [
+              0.016009531915187836,
+              0.01508055254817009
+            ],
+            "saturated": [
+              false,
+              false
+            ],
+            "model": [
+              0.01600953284651041,
+              0.01508055254817009
+            ],
+            "alternative": [
+              2.013173778541386,
+              2.0121967419981956
+            ],
+            "changed": [
+              true,
+              true
+            ],
+            "delta": [
+              1.9971642456948757,
+              1.9971161894500256
+            ],
+            "unclipped": [
+              1.9971642456948757,
+              1.9971161894500256
+            ],
+            "points": [
+              {
+                "local": [
+                  0.22010686502129603,
+                  0.198,
+                  -0.39999998315632584
+                ],
+                "center": [
+                  -0.30426587014220474,
+                  0.864425763406595,
+                  0.10466473640068086
+                ],
+                "gap": 0.06866473640068085
+              },
+              {
+                "local": [
+                  0.22011164394246188,
+                  -0.198,
+                  -0.39999998163600425
+                ],
+                "center": [
+                  0.0904299534547604,
+                  0.8965381102396663,
+                  0.1047282881432115
+                ],
+                "gap": 0.0687282881432115
+              }
+            ],
+            "changed_robust": [
+              true,
+              true
+            ],
+            "inertia": 0.054225
+          },
+          {
+            "step": 1200,
+            "command": 239,
+            "reference": {
+              "state": 1,
+              "pitch": -2.0406446814775423,
+              "norm": 2.0406515910342615,
+              "pitch_gain": 0.06016793870003599,
+              "presence": [
+                false,
+                false,
+                true,
+                true
+              ],
+              "bias": 1.2
+            },
+            "flags": [
+              true,
+              true,
+              false,
+              true,
+              false,
+              true
+            ],
+            "up": 0.9999269692771103,
+            "height_ratio": 1.0043229531804354,
+            "speed": [
+              0.0007659177645109594,
+              -0.00508904829621315,
+              -2.11979341506958,
+              2.1197996621414337,
+              0.005146362072686241,
+              0.025618475584904248,
+              6.364400556772042e-09,
+              0.025618481949304807
+            ],
+            "previous_spin": [
+              0.0007804146152921021,
+              -0.005118028726428747,
+              -2.1042323112487793,
+              2.104238680133125,
+              0.00517718697907574,
+              0.032863925298925206,
+              7.57177702748813e-09,
+              0.03286393287070223
+            ],
+            "sigma": [
+              4.656612873077393e-10,
+              4.656612873077393e-10,
+              9.89530235528946e-10,
+              5.820766091346741e-10,
+              0.0,
+              2.9802322387695312e-08,
+              1.4901161193847656e-07,
+              3.91155481338501e-08
+            ],
+            "within": [
+              7.62939453125e-06,
+              7.62939453125e-06,
+              7.62939453125e-06,
+              7.62939453125e-06,
+              4.1914681787602603e-05,
+              1.3160207572582294e-05,
+              4.136785605624027e-05,
+              1.2924036880690437e-05
+            ],
+            "sensor_gap": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "contact": [
+              7,
+              9
+            ],
+            "load": [
+              7,
+              9
+            ],
+            "vertical": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              14.564285278320312,
+              0.0,
+              14.596684455871582
+            ],
+            "world_force": [
+              -0.9587143063545227,
+              11.682774066925049,
+              29.160969734191895
+            ],
+            "root_moment": [
+              -0.6955035613442799,
+              -0.05668612798492356,
+              0.003986230380037981
+            ],
+            "external_moment": [
+              -1.869298702312845,
+              -0.1526397073492043,
+              0.003837737178686851
+            ],
+            "pitch_external": -1.8755197238175578,
+            "pitch_root": -0.6978096259392508,
+            "old": [
+              0.000263310968875885,
+              0.0002100752026308328
+            ],
+            "shadow": [
+              1.200263261795044,
+              1.2002100944519043
+            ],
+            "original_bits": [
+              965348608,
+              962348962
+            ],
+            "shadow_bits": [
+              1067033146,
+              1067032700
+            ],
+            "sensed": [
+              -0.014829441905021667,
+              -0.014329838566482067
+            ],
+            "joint_sensor": [
+              -0.014829441905021667,
+              -0.014329838566482067
+            ],
+            "saturated": [
+              false,
+              false
+            ],
+            "model": [
+              -0.014829442370682955,
+              -0.014329837576951832
+            ],
+            "alternative": [
+              7.260000228881836,
+              7.260000228881836
+            ],
+            "changed": [
+              true,
+              true
+            ],
+            "delta": [
+              7.274829671252519,
+              7.274330066458788
+            ],
+            "unclipped": [
+              11.99999950826168,
+              12.000000192492735
+            ],
+            "points": [
+              {
+                "local": [
+                  0.22001056495524354,
+                  0.198,
+                  -0.3999999995579945
+                ],
+                "center": [
+                  -0.30560375684836355,
+                  0.883537530151634,
+                  0.042066815532039836
+                ],
+                "gap": 0.006066815532039839
+              },
+              {
+                "local": [
+                  0.22001203884310128,
+                  -0.198,
+                  -0.399999999503997
+                ],
+                "center": [
+                  0.08910752320373844,
+                  0.9154593939265445,
+                  0.042070680695886986
+                ],
+                "gap": 0.006070680695886989
+              }
+            ],
+            "changed_robust": [
+              true,
+              true
+            ],
+            "inertia": 0.054225
+          },
+          {
+            "step": 1201,
+            "command": 240,
+            "reference": {
+              "state": 1,
+              "pitch": -2.119793741407045,
+              "norm": 2.1197999885032472,
+              "pitch_gain": 0.025618480610869777,
+              "presence": [
+                false,
+                false,
+                true,
+                true
+              ],
+              "bias": 1.2
+            },
+            "flags": [
+              true,
+              true,
+              false,
+              true,
+              false,
+              true
+            ],
+            "up": 0.9999636582368385,
+            "height_ratio": 1.002694078541677,
+            "speed": [
+              0.0007543681422248483,
+              -0.0050503285601735115,
+              -2.1361031532287598,
+              2.1361092565980115,
+              0.005106357788062644,
+              0.018211097235558398,
+              5.2545757354727995e-09,
+              0.018211102490134135
+            ],
+            "previous_spin": [
+              0.0007659177645109594,
+              -0.00508904829621315,
+              -2.11979341506958,
+              2.1197996621414337,
+              0.005146362072686241,
+              0.025618475584904248,
+              6.364400556772042e-09,
+              0.025618481949304807
+            ],
+            "sigma": [
+              2.3283064365386963e-10,
+              6.984919309616089e-10,
+              3.7834979593753815e-10,
+              9.313225746154785e-10,
+              2.9802322387695312e-08,
+              4.0978193283081055e-08,
+              2.9802322387695312e-08,
+              3.725290298461914e-09
+            ],
+            "within": [
+              7.62939453125e-06,
+              7.62939453125e-06,
+              7.62939453125e-06,
+              7.62939453125e-06,
+              4.068057364747801e-05,
+              1.301725447433455e-05,
+              4.016795514871774e-05,
+              1.2796631807532322e-05
+            ],
+            "sensor_gap": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "contact": [
+              7,
+              9
+            ],
+            "load": [
+              7,
+              9
+            ],
+            "vertical": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              14.232784271240234,
+              0.0,
+              14.268689155578613
+            ],
+            "world_force": [
+              -0.9289986193180084,
+              11.28150749206543,
+              28.501473426818848
+            ],
+            "root_moment": [
+              -0.7908217843715626,
+              -0.0638355427834596,
+              0.005216947425588536
+            ],
+            "external_moment": [
+              -1.9203906961103918,
+              -0.15641971970323487,
+              0.005045767718852012
+            ],
+            "pitch_external": -1.9267501436517096,
+            "pitch_root": -0.7933939689273538,
+            "old": [
+              0.00010460242629051208,
+              6.176253373268992e-05
+            ],
+            "shadow": [
+              1.2001045942306519,
+              1.2000617980957031
+            ],
+            "original_bits": [
+              953900544,
+              948012674
+            ],
+            "shadow_bits": [
+              1067031815,
+              1067031456
+            ],
+            "sensed": [
+              -0.016474438831210136,
+              -0.01588388718664646
+            ],
+            "joint_sensor": [
+              -0.016474438831210136,
+              -0.01588388718664646
+            ],
+            "saturated": [
+              false,
+              false
+            ],
+            "model": [
+              -0.016474438598379493,
+              -0.015883886808296666
+            ],
+            "alternative": [
+              7.260000228881836,
+              7.260000228881836
+            ],
+            "changed": [
+              true,
+              true
+            ],
+            "delta": [
+              7.276474667480215,
+              7.275884115690133
+            ],
+            "unclipped": [
+              11.999999918043613,
+              12.000000355619704
+            ],
+            "points": [
+              {
+                "local": [
+                  0.22001177959735757,
+                  0.198,
+                  -0.3999999995117372
+                ],
+                "center": [
+                  -0.30562010795562894,
+                  0.8837845846060437,
+                  0.04057129757723771
+                ],
+                "gap": 0.004571297577237711
+              },
+              {
+                "local": [
+                  0.2200131865247319,
+                  -0.198,
+                  -0.39999999945536757
+                ],
+                "center": [
+                  0.08909144517623507,
+                  0.9157030716514978,
+                  0.04057460520239664
+                ],
+                "gap": 0.0045746052023966435
+              }
+            ],
+            "changed_robust": [
+              true,
+              true
+            ],
+            "inertia": 0.054225
+          },
+          {
+            "step": 1204,
+            "command": 240,
+            "reference": {
+              "state": 1,
+              "pitch": -2.119793741407045,
+              "norm": 2.1197999885032472,
+              "pitch_gain": 0.025618480610869777,
+              "presence": [
+                false,
+                false,
+                true,
+                true
+              ],
+              "bias": 1.2
+            },
+            "flags": [
+              true,
+              true,
+              false,
+              true,
+              false,
+              true
+            ],
+            "up": 0.9999973179805153,
+            "height_ratio": 0.997652837989527,
+            "speed": [
+              0.0007130721351131797,
+              -0.004944093059748411,
+              -2.1842761039733887,
+              2.1842818158189248,
+              0.004995250549604822,
+              -0.005058861322618403,
+              2.3191472356635874e-09,
+              -0.005058859003471167
+            ],
+            "previous_spin": [
+              0.0007271648501046002,
+              -0.004978413227945566,
+              -2.168346643447876,
+              2.168352480460374,
+              0.005031239110538381,
+              0.0028718062052975005,
+              3.226071247172821e-09,
+              0.0028718094313687475
+            ],
+            "sigma": [
+              4.656612873077393e-10,
+              3.4924596548080444e-10,
+              1.4551915228366852e-10,
+              5.820766091346741e-10,
+              0.0,
+              3.725290298461914e-08,
+              5.960464477539063e-08,
+              3.725290298461914e-08
+            ],
+            "within": [
+              7.62939453125e-06,
+              7.62939453125e-06,
+              7.62939453125e-06,
+              7.62939453125e-06,
+              4.022112989332527e-05,
+              1.3276307697651646e-05,
+              3.97171083932335e-05,
+              1.3056794898602675e-05
+            ],
+            "sensor_gap": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "contact": [
+              7,
+              9
+            ],
+            "load": [
+              7,
+              9
+            ],
+            "vertical": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              14.181035041809082,
+              0.0,
+              14.217976570129395
+            ],
+            "world_force": [
+              -0.9549961090087891,
+              11.607196807861328,
+              28.399011611938477
+            ],
+            "root_moment": [
+              -0.7827381942208778,
+              -0.06337883231889574,
+              0.004723362444963186
+            ],
+            "external_moment": [
+              -1.9135187410898826,
+              -0.1560394447159359,
+              0.0045697987212349744
+            ],
+            "pitch_external": -1.9198698842886575,
+            "pitch_root": -0.7852998874291812,
+            "old": [
+              0.00010460242629051208,
+              6.176253373268992e-05
+            ],
+            "shadow": [
+              1.2001045942306519,
+              1.2000617980957031
+            ],
+            "original_bits": [
+              953900544,
+              948012674
+            ],
+            "shadow_bits": [
+              1067031815,
+              1067031456
+            ],
+            "sensed": [
+              -0.028224939480423927,
+              -0.027629537507891655
+            ],
+            "joint_sensor": [
+              -0.028224939480423927,
+              -0.027629537507891655
+            ],
+            "saturated": [
+              false,
+              false
+            ],
+            "model": [
+              -0.02822493901476264,
+              -0.027629537362372503
+            ],
+            "alternative": [
+              7.260000228881836,
+              7.260000228881836
+            ],
+            "changed": [
+              true,
+              true
+            ],
+            "delta": [
+              7.288225167896599,
+              7.287629766244208
+            ],
+            "unclipped": [
+              11.999999918043613,
+              12.000000355619704
+            ],
+            "points": [
+              {
+                "local": [
+                  0.2200172860517989,
+                  0.198,
+                  -0.39999999925183544
+                ],
+                "center": [
+                  -0.3056670674292944,
+                  0.8844985053064939,
+                  0.03601146163507446
+                ],
+                "gap": 1.1461635074462573e-05
+              },
+              {
+                "local": [
+                  0.22001848979094937,
+                  -0.198,
+                  -0.3999999991847454
+                ],
+                "center": [
+                  0.08904530350357978,
+                  0.916406877732956,
+                  0.03601322015281372
+                ],
+                "gap": 1.3220152813721298e-05
+              }
+            ],
+            "changed_robust": [
+              true,
+              true
+            ],
+            "inertia": 0.054225
+          },
+          {
+            "step": 1205,
+            "command": 240,
+            "reference": {
+              "state": 1,
+              "pitch": -2.119793741407045,
+              "norm": 2.1197999885032472,
+              "pitch_gain": 0.025618480610869777,
+              "presence": [
+                false,
+                false,
+                true,
+                true
+              ],
+              "bias": 1.2
+            },
+            "flags": [
+              true,
+              true,
+              false,
+              true,
+              true,
+              true
+            ],
+            "up": 0.999985317336784,
+            "height_ratio": 0.996233331500937,
+            "speed": [
+              0.0007678151596337557,
+              -0.004162138793617487,
+              -1.8617680072784424,
+              1.8617728180057305,
+              0.004232368067252545,
+              -0.010088842402446337,
+              1.5351370967124081e-09,
+              -0.01008884086730924
+            ],
+            "previous_spin": [
+              0.0007130721351131797,
+              -0.004944093059748411,
+              -2.1842761039733887,
+              2.1842818158189248,
+              0.004995250549604822,
+              -0.005058861322618403,
+              2.3191472356635874e-09,
+              -0.005058859003471167
+            ],
+            "sigma": [
+              4.656612873077393e-10,
+              8.149072527885437e-10,
+              7.8580342233181e-10,
+              3.4924596548080444e-10,
+              1.7881393432617188e-07,
+              1.862645149230957e-08,
+              0.0,
+              3.3527612686157227e-08
+            ],
+            "within": [
+              7.62939453125e-06,
+              7.62939453125e-06,
+              7.62939453125e-06,
+              7.62939453125e-06,
+              4.0182469547289656e-05,
+              1.3269095830992228e-05,
+              3.9680635381955653e-05,
+              1.3050649414481086e-05
+            ],
+            "sensor_gap": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "contact": [
+              3,
+              5,
+              7,
+              9
+            ],
+            "load": [
+              3,
+              5,
+              7,
+              9
+            ],
+            "vertical": [
+              0.0,
+              0.0,
+              0.0,
+              107.88294219970703,
+              0.0,
+              108.4193115234375,
+              0.0,
+              25.779462814331055,
+              0.0,
+              25.970855712890625
+            ],
+            "world_force": [
+              -0.017840296030044556,
+              -5.0525267124176025,
+              268.0525722503662
+            ],
+            "root_moment": [
+              34.31776846870596,
+              2.8146469309749422,
+              0.10867718886172195
+            ],
+            "external_moment": [
+              32.37277775317335,
+              2.6253099594512896,
+              0.10497892434558675
+            ],
+            "pitch_external": 32.47905385282588,
+            "pitch_root": 34.43297605557122,
+            "old": [
+              0.00010460242629051208,
+              6.176253373268992e-05
+            ],
+            "shadow": [
+              1.2001045942306519,
+              1.2000617980957031
+            ],
+            "original_bits": [
+              953900544,
+              948012674
+            ],
+            "shadow_bits": [
+              1067031815,
+              1067031456
+            ],
+            "sensed": [
+              -0.029019491747021675,
+              -0.028437109664082527
+            ],
+            "joint_sensor": [
+              -0.029019491747021675,
+              -0.028437109664082527
+            ],
+            "saturated": [
+              false,
+              false
+            ],
+            "model": [
+              -0.029019492212682962,
+              -0.02843711044988595
+            ],
+            "alternative": [
+              7.260000228881836,
+              7.260000228881836
+            ],
+            "changed": [
+              true,
+              true
+            ],
+            "delta": [
+              7.289019721094519,
+              7.288437339331722
+            ],
+            "unclipped": [
+              11.999999918043613,
+              12.000000355619704
+            ],
+            "points": [
+              {
+                "local": [
+                  0.22001932406531105,
+                  0.198,
+                  -0.39999999913344114
+                ],
+                "center": [
+                  -0.30568202993670646,
+                  0.8847274173022114,
+                  0.03446749447819897
+                ],
+                "gap": -0.0015325055218010294
+              },
+              {
+                "local": [
+                  0.22002046138306455,
+                  -0.198,
+                  -0.39999999906344547
+                ],
+                "center": [
+                  0.08903061142416016,
+                  0.9166324443288312,
+                  0.03446877983754931
+                ],
+                "gap": -0.0015312201624506847
+              }
+            ],
+            "changed_robust": [
+              true,
+              true
+            ],
+            "inertia": 0.054225
+          },
+          {
+            "step": 1206,
+            "command": 241,
+            "reference": {
+              "state": 2,
+              "pitch": -1.861768198667173,
+              "norm": 1.8617730094406193,
+              "pitch_gain": -0.01008884314478111,
+              "presence": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "bias": 0.0
+            },
+            "flags": [
+              true,
+              true,
+              false,
+              true,
+              true,
+              true
+            ],
+            "up": 0.9999675842380211,
+            "height_ratio": 0.9950642055327737,
+            "speed": [
+              0.00079212716082111,
+              -0.0034991574939340353,
+              -1.579703688621521,
+              1.5797077626615137,
+              0.003587696838678713,
+              -0.012719358862740768,
+              5.690943620824913e-10,
+              -0.012719358293646404
+            ],
+            "previous_spin": [
+              0.0007678151596337557,
+              -0.004162138793617487,
+              -1.8617680072784424,
+              1.8617728180057305,
+              0.004232368067252545,
+              -0.010088842402446337,
+              1.5351370967124081e-09,
+              -0.01008884086730924
+            ],
+            "sigma": [
+              7.543712854385376e-08,
+              1.4901161193847656e-08,
+              5.122274160385132e-08,
+              7.916241884231567e-09,
+              5.960464477539063e-08,
+              0.0,
+              5.960464477539063e-08,
+              2.9802322387695312e-08
+            ],
+            "within": [
+              1.3654686306097119e-05,
+              7.62939453125e-06,
+              1.3666731710770819e-05,
+              7.62939453125e-06,
+              5.10731183567259e-05,
+              1.8573252873466117e-05,
+              5.0636213018151466e-05,
+              1.8375748140897485e-05
+            ],
+            "sensor_gap": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "contact": [
+              3,
+              5,
+              7,
+              9
+            ],
+            "load": [
+              3,
+              5,
+              7,
+              9
+            ],
+            "vertical": [
+              0.0,
+              0.0,
+              0.0,
+              103.36405944824219,
+              0.0,
+              103.85202026367188,
+              0.0,
+              16.21702003479004,
+              0.0,
+              16.37689208984375
+            ],
+            "world_force": [
+              1.362619400024414,
+              -21.477891445159912,
+              239.80999183654785
+            ],
+            "root_moment": [
+              28.82287570300557,
+              2.3632668768844565,
+              0.09244614059970857
+            ],
+            "external_moment": [
+              28.426087427274187,
+              2.3030277535259995,
+              0.08930557942349182
+            ],
+            "pitch_external": 28.51922794008562,
+            "pitch_root": 28.91957938639792,
+            "old": [
+              0.003393994178622961,
+              0.003363137599080801
+            ],
+            "shadow": [
+              1.000104546546936,
+              1.0000617504119873
+            ],
+            "original_bits": [
+              996044230,
+              995911702
+            ],
+            "shadow_bits": [
+              1065354093,
+              1065353734
+            ],
+            "sensed": [
+              1.7897471189498901,
+              1.7913258075714111
+            ],
+            "joint_sensor": [
+              1.7897471189498901,
+              1.7913258075714111
+            ],
+            "saturated": [
+              false,
+              false
+            ],
+            "model": [
+              1.7897470435127616,
+              1.7913258587941527
+            ],
+            "alternative": [
+              7.260000228881836,
+              7.260000228881836
+            ],
+            "changed": [
+              true,
+              true
+            ],
+            "delta": [
+              5.470253185369074,
+              5.468674370087683
+            ],
+            "unclipped": [
+              9.96710552368313,
+              9.966986128129065
+            ],
+            "points": [
+              {
+                "local": [
+                  0.2198922754859523,
+                  0.198,
+                  -0.3999999833214712
+                ],
+                "center": [
+                  -0.3057022542712776,
+                  0.8850141707982929,
+                  0.03317163942702761
+                ],
+                "gap": -0.002828360572972387
+              },
+              {
+                "local": [
+                  0.2198933597842755,
+                  -0.198,
+                  -0.39999998365772205
+                ],
+                "center": [
+                  0.08901061245001443,
+                  0.9169164096729899,
+                  0.03317242496063566
+                ],
+                "gap": -0.002827575039364337
+              }
+            ],
+            "changed_robust": [
+              true,
+              true
+            ],
+            "inertia": 0.054225
+          },
+          {
+            "step": 1211,
+            "command": 242,
+            "reference": {
+              "state": 2,
+              "pitch": -0.8735975654566792,
+              "norm": 0.873599568966564,
+              "pitch_gain": -0.013343195252687123,
+              "presence": [
+                true,
+                true,
+                false,
+                false
+              ],
+              "bias": 0.0
+            },
+            "flags": [
+              true,
+              true,
+              false,
+              true,
+              false,
+              true
+            ],
+            "up": 0.9998640214455388,
+            "height_ratio": 0.9922722200734898,
+            "speed": [
+              0.0007094877073541284,
+              -0.0014011518796905875,
+              -0.7301203012466431,
+              0.7301219904179613,
+              0.0015705411159365056,
+              -0.012040092708170339,
+              -3.883214322330378e-09,
+              -0.01204009659138466
+            ],
+            "previous_spin": [
+              0.0007540247752331197,
+              -0.001712288474664092,
+              -0.8735975027084351,
+              0.8735995061946843,
+              0.0018709583592728192,
+              -0.013343193787199592,
+              -3.2636040783895655e-09,
+              -0.013343197050803671
+            ],
+            "sigma": [
+              0.0,
+              2.123415470123291e-07,
+              0.0,
+              2.086162567138672e-07,
+              5.960464477539063e-08,
+              1.7881393432617188e-07,
+              2.384185791015625e-07,
+              1.4901161193847656e-07
+            ],
+            "within": [
+              5.6778593773287866e-05,
+              3.285645490791467e-05,
+              5.678215387661112e-05,
+              3.283888304395077e-05,
+              7.452729505530442e-05,
+              3.457416596575058e-05,
+              7.42282372812042e-05,
+              3.4454254773663706e-05
+            ],
+            "sensor_gap": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "contact": [
+              3,
+              5
+            ],
+            "load": [
+              3,
+              5
+            ],
+            "vertical": [
+              0.0,
+              0.0,
+              0.0,
+              79.28001403808594,
+              0.0,
+              79.6197280883789,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "world_force": [
+              3.266681432723999,
+              -42.663936614990234,
+              158.89974212646484
+            ],
+            "root_moment": [
+              14.943784699260153,
+              1.2189767640771816,
+              0.0422982181967555
+            ],
+            "external_moment": [
+              16.997897826938004,
+              1.3712400276048182,
+              0.0409515640857947
+            ],
+            "pitch_external": 17.0531175723932,
+            "pitch_root": 14.993414158977961,
+            "old": [
+              0.05639307573437691,
+              0.05637423321604729
+            ],
+            "shadow": [
+              0.8001046180725098,
+              0.8000617623329163
+            ],
+            "original_bits": [
+              1030159469,
+              1030154411
+            ],
+            "shadow_bits": [
+              1061999528,
+              1061998809
+            ],
+            "sensed": [
+              7.260000228881836,
+              7.260000228881836
+            ],
+            "joint_sensor": [
+              7.260000228881836,
+              7.260000228881836
+            ],
+            "saturated": [
+              true,
+              true
+            ],
+            "model": [
+              7.260000228881836,
+              7.260000228881836
+            ],
+            "alternative": [
+              7.260000228881836,
+              7.260000228881836
+            ],
+            "changed": [
+              true,
+              true
+            ],
+            "delta": [
+              0.0,
+              0.0
+            ],
+            "unclipped": [
+              7.437115423381329,
+              7.43687529116869
+            ],
+            "points": [
+              {
+                "local": [
+                  0.21789722051528354,
+                  0.198,
+                  -0.3999934066433689
+                ],
+                "center": [
+                  -0.3058353160262929,
+                  0.8867721678859635,
+                  0.029446225704771345
+                ],
+                "gap": -0.006553774295228652
+              },
+              {
+                "local": [
+                  0.2178983080172649,
+                  -0.198,
+                  -0.3999934138248742
+                ],
+                "center": [
+                  0.08887822344817489,
+                  0.9186660819402253,
+                  0.02944448792868548
+                ],
+                "gap": -0.006555512071314516
+              }
+            ],
+            "changed_robust": [
+              false,
+              false
+            ],
+            "inertia": 0.054225
+          },
+          {
+            "step": 1214,
+            "command": 242,
+            "reference": {
+              "state": 2,
+              "pitch": -0.8735975654566792,
+              "norm": 0.873599568966564,
+              "pitch_gain": -0.013343195252687123,
+              "presence": [
+                true,
+                true,
+                false,
+                false
+              ],
+              "bias": 0.0
+            },
+            "flags": [
+              true,
+              true,
+              true,
+              true,
+              false,
+              true
+            ],
+            "up": 0.9998175996845258,
+            "height_ratio": 0.9923361993710927,
+            "speed": [
+              0.0005406632553786039,
+              -0.0006838052067905664,
+              -0.4376617670059204,
+              0.4376626351484224,
+              0.0008717260559088955,
+              -0.008358850168476078,
+              -4.536639316665864e-09,
+              -0.008358854705115394
+            ],
+            "previous_spin": [
+              0.0006003340822644532,
+              -0.0008922957931645215,
+              -0.5155549049377441,
+              0.515556026633536,
+              0.0010754500419951666,
+              -0.00947052308120839,
+              -4.509524400436412e-09,
+              -0.00947052759073279
+            ],
+            "sigma": [
+              0.0,
+              9.313225746154785e-08,
+              0.0,
+              8.940696716308594e-08,
+              1.7881393432617188e-07,
+              2.9802322387695312e-08,
+              1.7881393432617188e-07,
+              5.960464477539063e-08
+            ],
+            "within": [
+              8.258650638026666e-05,
+              3.552626296254857e-05,
+              8.259112604491747e-05,
+              3.551535769474867e-05,
+              5.416259000412538e-05,
+              2.2364650931194774e-05,
+              5.389681746237329e-05,
+              2.2263037635639193e-05
+            ],
+            "sensor_gap": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "contact": [
+              3,
+              5
+            ],
+            "load": [
+              3,
+              5
+            ],
+            "vertical": [
+              0.0,
+              0.0,
+              0.0,
+              58.214866638183594,
+              0.0,
+              58.46711730957031,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "world_force": [
+              3.197196125984192,
+              -41.126150131225586,
+              116.6819839477539
+            ],
+            "root_moment": [
+              6.31324538684758,
+              0.5150936442172824,
+              0.029174996849988588
+            ],
+            "external_moment": [
+              8.617312514660721,
+              0.6916821141460989,
+              0.028282394875013495
+            ],
+            "pitch_external": 8.645026021352459,
+            "pitch_root": 6.334221416860556,
+            "old": [
+              0.05639307573437691,
+              0.05637423321604729
+            ],
+            "shadow": [
+              0.8001046180725098,
+              0.8000617623329163
+            ],
+            "original_bits": [
+              1030159469,
+              1030154411
+            ],
+            "shadow_bits": [
+              1061999528,
+              1061998809
+            ],
+            "sensed": [
+              7.260000228881836,
+              7.260000228881836
+            ],
+            "joint_sensor": [
+              7.260000228881836,
+              7.260000228881836
+            ],
+            "saturated": [
+              true,
+              true
+            ],
+            "model": [
+              7.260000228881836,
+              7.260000228881836
+            ],
+            "alternative": [
+              7.260000228881836,
+              7.260000228881836
+            ],
+            "changed": [
+              true,
+              true
+            ],
+            "delta": [
+              0.0,
+              0.0
+            ],
+            "unclipped": [
+              7.437115423381329,
+              7.43687529116869
+            ],
+            "points": [
+              {
+                "local": [
+                  0.2158913755525725,
+                  0.198,
+                  -0.39997492703940074
+                ],
+                "center": [
+                  -0.3059043149329229,
+                  0.8876589063292539,
+                  0.028735242671559857
+                ],
+                "gap": -0.00726475732844014
+              },
+              {
+                "local": [
+                  0.2158924709724832,
+                  -0.198,
+                  -0.3999749413842263
+                ],
+                "center": [
+                  0.08880940680789995,
+                  0.9195505645121342,
+                  0.02873223357694038
+                ],
+                "gap": -0.007267766423059617
+              }
+            ],
+            "changed_robust": [
+              false,
+              false
+            ],
+            "inertia": 0.054225
+          },
+          {
+            "step": 1225,
+            "command": 244,
+            "reference": {
+              "state": 2,
+              "pitch": -0.24386481196340257,
+              "norm": 0.24386493699450645,
+              "pitch_gain": -0.005373944292109338,
+              "presence": [
+                true,
+                true,
+                false,
+                false
+              ],
+              "bias": 0.0
+            },
+            "flags": [
+              true,
+              true,
+              true,
+              true,
+              false,
+              true
+            ],
+            "up": 0.9997070379687247,
+            "height_ratio": 0.9971618515635848,
+            "speed": [
+              1.476321699556138e-06,
+              0.0004974952898919582,
+              -0.2856188416481018,
+              0.2856192749240612,
+              0.0004974974803860258,
+              -0.006913144554349345,
+              -1.8291102942497957e-11,
+              -0.006913144572640448
+            ],
+            "previous_spin": [
+              3.283163459855132e-05,
+              0.0004444125515874475,
+              -0.269170880317688,
+              0.2691712491917206,
+              0.000445623644164982,
+              -0.006386939977480884,
+              -4.0601991225394234e-10,
+              -0.006386940383500796
+            ],
+            "sigma": [
+              0.0,
+              8.940696716308594e-08,
+              0.0,
+              2.086162567138672e-07,
+              2.9802322387695312e-08,
+              1.4901161193847656e-08,
+              0.0,
+              0.0
+            ],
+            "within": [
+              0.00011014856681867968,
+              3.128875391666952e-05,
+              0.00011019211569873733,
+              3.1287648880606866e-05,
+              3.1638800237487885e-05,
+              1.3618444540952623e-05,
+              3.14094882014615e-05,
+              1.353408265458711e-05
+            ],
+            "sensor_gap": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "contact": [
+              3,
+              5
+            ],
+            "load": [
+              3,
+              5
+            ],
+            "vertical": [
+              0.0,
+              0.0,
+              0.0,
+              30.24066734313965,
+              0.0,
+              30.31256866455078,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "world_force": [
+              2.769452929496765,
+              -34.659067153930664,
+              60.55323600769043
+            ],
+            "root_moment": [
+              -3.254525405471675,
+              -0.2634544830951082,
+              0.007188306166774794
+            ],
+            "external_moment": [
+              -0.9732103592161323,
+              -0.08152461734279548,
+              0.006982285739709937
+            ],
+            "pitch_external": -0.9766148201649701,
+            "pitch_root": -3.265171389229807,
+            "old": [
+              0.28361618518829346,
+              0.28363409638404846
+            ],
+            "shadow": [
+              0.4001046121120453,
+              0.4000617563724518
+            ],
+            "original_bits": [
+              1049703972,
+              1049704573
+            ],
+            "shadow_bits": [
+              1053612675,
+              1053611237
+            ],
+            "sensed": [
+              7.260000228881836,
+              7.260000228881836
+            ],
+            "joint_sensor": [
+              7.260000228881836,
+              7.260000228881836
+            ],
+            "saturated": [
+              true,
+              true
+            ],
+            "model": [
+              7.260000228881836,
+              7.260000228881836
+            ],
+            "alternative": [
+              7.260000228881836,
+              7.260000228881836
+            ],
+            "changed": [
+              true,
+              true
+            ],
+            "delta": [
+              0.0,
+              0.0
+            ],
+            "unclipped": [
+              1.1648842692375183,
+              1.1642765998840332
+            ],
+            "points": [
+              {
+                "local": [
+                  0.20684602386337494,
+                  0.198,
+                  -0.39974718909290186
+                ],
+                "center": [
+                  -0.3060452877100843,
+                  0.8894455067512824,
+                  0.029962029866721196
+                ],
+                "gap": -0.006037970133278801
+              },
+              {
+                "local": [
+                  0.20684504707642534,
+                  -0.198,
+                  -0.39974715607330324
+                ],
+                "center": [
+                  0.08866861146459723,
+                  0.9213349685817821,
+                  0.029957188829919712
+                ],
+                "gap": -0.006042811170080285
+              }
+            ],
+            "changed_robust": [
+              false,
+              false
+            ],
+            "inertia": 0.054225
+          }
+        ]
+      },
+      "backward": {
+        "nominal_dx_m": -0.034941695826389854,
+        "nominal_shortening_m": 0.0017485421526909626,
+        "impulse": [
+          -0.6337106198020713,
+          -0.6337251206288905
+        ],
+        "unclipped": [
+          -0.9305094252202859,
+          -0.9305173558235765
+        ],
+        "first_changed": 1146,
+        "last_changed": 1250,
+        "identical_when_saturated": [
+          0,
+          0
+        ],
+        "residual": [
+          241,
+          242,
+          243,
+          244,
+          245,
+          246,
+          247,
+          248,
+          249
+        ],
+        "peak_pair_disagreement": 0.0,
+        "peak_error": 1.9073486328125e-06,
+        "maximum_fraction": 0.011414251529736297,
+        "steps": [
+          {
+            "step": 1146,
+            "command": 229,
+            "reference": {
+              "state": 1,
+              "pitch": -1.2578445417633015,
+              "norm": 1.2578553297066088,
+              "pitch_gain": 0.21029813918101312,
+              "presence": [
+                false,
+                false,
+                true,
+                true
+              ],
+              "bias": -1.2
+            },
+            "flags": [
+              true,
+              true,
+              false,
+              true,
+              false,
+              true
+            ],
+            "up": 0.9862780360689878,
+            "height_ratio": 1.059762449986344,
+            "speed": [
+              0.0014714606804773211,
+              -0.005037800874561071,
+              -1.2756657600402832,
+              1.275676556174542,
+              0.005248298218081655,
+              0.2106031419907237,
+              2.275659928930425e-07,
+              0.2106033695567166
+            ],
+            "previous_spin": [
+              0.0014831948792561889,
+              -0.004993931856006384,
+              -1.2578445672988892,
+              1.2578553552399265,
+              0.0052095318822603575,
+              0.2102981452697623,
+              2.3503117737547882e-07,
+              0.21029838030093967
+            ],
+            "sigma": [
+              9.313225746154785e-10,
+              1.1641532182693481e-10,
+              0.0,
+              2.9103830456733704e-10,
+              5.960464477539063e-08,
+              2.60770320892334e-08,
+              1.7881393432617188e-07,
+              2.2351741790771484e-08
+            ],
+            "within": [
+              7.62939453125e-06,
+              7.62939453125e-06,
+              7.62939453125e-06,
+              7.62939453125e-06,
+              8.418023071499192e-05,
+              1.509836991431257e-05,
+              8.325279623022652e-05,
+              1.4803695478349255e-05
+            ],
+            "sensor_gap": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "contact": [
+              7,
+              9
+            ],
+            "load": [
+              7,
+              9
+            ],
+            "vertical": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              15.3780517578125,
+              0.0,
+              15.307382583618164
+            ],
+            "world_force": [
+              -0.530031681060791,
+              6.910580158233643,
+              30.685434341430664
+            ],
+            "root_moment": [
+              -0.746300498696459,
+              -0.06361512000459069,
+              -0.007078215783088204
+            ],
+            "external_moment": [
+              -1.9224546708568822,
+              -0.15659785104920498,
+              -0.006453631397376647
+            ],
+            "pitch_external": -1.928823127216374,
+            "pitch_root": -0.7490024025264408,
+            "old": [
+              -0.002977108582854271,
+              -0.0031226705759763718
+            ],
+            "shadow": [
+              -0.20326068997383118,
+              -0.2034110426902771
+            ],
+            "original_bits": [
+              3141737368,
+              3142362552
+            ],
+            "shadow_bits": [
+              3192923026,
+              3192933116
+            ],
+            "sensed": [
+              0.016009531915187836,
+              0.01508055254817009
+            ],
+            "joint_sensor": [
+              0.016009531915187836,
+              0.01508055254817009
+            ],
+            "saturated": [
+              false,
+              false
+            ],
+            "model": [
+              0.01600953284651041,
+              0.01508055254817009
+            ],
+            "alternative": [
+              -1.9868262810632586,
+              -1.9878031685948372
+            ],
+            "changed": [
+              true,
+              true
+            ],
+            "delta": [
+              -2.002835813909769,
+              -2.0028837211430073
+            ],
+            "unclipped": [
+              -2.002835813909769,
+              -2.0028837211430073
+            ],
+            "points": [
+              {
+                "local": [
+                  0.22010686502129603,
+                  0.198,
+                  -0.39999998315632584
+                ],
+                "center": [
+                  -0.30426587014220474,
+                  0.864425763406595,
+                  0.10466473640068086
+                ],
+                "gap": 0.06866473640068085
+              },
+              {
+                "local": [
+                  0.22011164394246188,
+                  -0.198,
+                  -0.39999998163600425
+                ],
+                "center": [
+                  0.0904299534547604,
+                  0.8965381102396663,
+                  0.1047282881432115
+                ],
+                "gap": 0.0687282881432115
+              }
+            ],
+            "changed_robust": [
+              true,
+              true
+            ],
+            "inertia": 0.054225
+          },
+          {
+            "step": 1200,
+            "command": 239,
+            "reference": {
+              "state": 1,
+              "pitch": -2.0406446814775423,
+              "norm": 2.0406515910342615,
+              "pitch_gain": 0.06016793870003599,
+              "presence": [
+                false,
+                false,
+                true,
+                true
+              ],
+              "bias": -1.2
+            },
+            "flags": [
+              true,
+              true,
+              false,
+              true,
+              false,
+              true
+            ],
+            "up": 0.9999269692771103,
+            "height_ratio": 1.0043229531804354,
+            "speed": [
+              0.0007659177645109594,
+              -0.00508904829621315,
+              -2.11979341506958,
+              2.1197996621414337,
+              0.005146362072686241,
+              0.025618475584904248,
+              6.364400556772042e-09,
+              0.025618481949304807
+            ],
+            "previous_spin": [
+              0.0007804146152921021,
+              -0.005118028726428747,
+              -2.1042323112487793,
+              2.104238680133125,
+              0.00517718697907574,
+              0.032863925298925206,
+              7.57177702748813e-09,
+              0.03286393287070223
+            ],
+            "sigma": [
+              4.656612873077393e-10,
+              4.656612873077393e-10,
+              9.89530235528946e-10,
+              5.820766091346741e-10,
+              0.0,
+              2.9802322387695312e-08,
+              1.4901161193847656e-07,
+              3.91155481338501e-08
+            ],
+            "within": [
+              7.62939453125e-06,
+              7.62939453125e-06,
+              7.62939453125e-06,
+              7.62939453125e-06,
+              4.1914681787602603e-05,
+              1.3160207572582294e-05,
+              4.136785605624027e-05,
+              1.2924036880690437e-05
+            ],
+            "sensor_gap": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "contact": [
+              7,
+              9
+            ],
+            "load": [
+              7,
+              9
+            ],
+            "vertical": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              14.564285278320312,
+              0.0,
+              14.596684455871582
+            ],
+            "world_force": [
+              -0.9587143063545227,
+              11.682774066925049,
+              29.160969734191895
+            ],
+            "root_moment": [
+              -0.6955035613442799,
+              -0.05668612798492356,
+              0.003986230380037981
+            ],
+            "external_moment": [
+              -1.869298702312845,
+              -0.1526397073492043,
+              0.003837737178686851
+            ],
+            "pitch_external": -1.8755197238175578,
+            "pitch_root": -0.6978096259392508,
+            "old": [
+              0.000263310968875885,
+              0.0002100752026308328
+            ],
+            "shadow": [
+              -1.1997367143630981,
+              -1.1997898817062378
+            ],
+            "original_bits": [
+              965348608,
+              962348962
+            ],
+            "shadow_bits": [
+              3214512377,
+              3214512823
+            ],
+            "sensed": [
+              -0.014829441905021667,
+              -0.014329838566482067
+            ],
+            "joint_sensor": [
+              -0.014829441905021667,
+              -0.014329838566482067
+            ],
+            "saturated": [
+              false,
+              false
+            ],
+            "model": [
+              -0.014829442370682955,
+              -0.014329837576951832
+            ],
+            "alternative": [
+              -7.260000228881836,
+              -7.260000228881836
+            ],
+            "changed": [
+              true,
+              true
+            ],
+            "delta": [
+              -7.245170786511153,
+              -7.245670391304884
+            ],
+            "unclipped": [
+              -12.00000025331974,
+              -11.999999569088686
+            ],
+            "points": [
+              {
+                "local": [
+                  0.22001056495524354,
+                  0.198,
+                  -0.3999999995579945
+                ],
+                "center": [
+                  -0.30560375684836355,
+                  0.883537530151634,
+                  0.042066815532039836
+                ],
+                "gap": 0.006066815532039839
+              },
+              {
+                "local": [
+                  0.22001203884310128,
+                  -0.198,
+                  -0.399999999503997
+                ],
+                "center": [
+                  0.08910752320373844,
+                  0.9154593939265445,
+                  0.042070680695886986
+                ],
+                "gap": 0.006070680695886989
+              }
+            ],
+            "changed_robust": [
+              true,
+              true
+            ],
+            "inertia": 0.054225
+          },
+          {
+            "step": 1201,
+            "command": 240,
+            "reference": {
+              "state": 1,
+              "pitch": -2.119793741407045,
+              "norm": 2.1197999885032472,
+              "pitch_gain": 0.025618480610869777,
+              "presence": [
+                false,
+                false,
+                true,
+                true
+              ],
+              "bias": -1.2
+            },
+            "flags": [
+              true,
+              true,
+              false,
+              true,
+              false,
+              true
+            ],
+            "up": 0.9999636582368385,
+            "height_ratio": 1.002694078541677,
+            "speed": [
+              0.0007543681422248483,
+              -0.0050503285601735115,
+              -2.1361031532287598,
+              2.1361092565980115,
+              0.005106357788062644,
+              0.018211097235558398,
+              5.2545757354727995e-09,
+              0.018211102490134135
+            ],
+            "previous_spin": [
+              0.0007659177645109594,
+              -0.00508904829621315,
+              -2.11979341506958,
+              2.1197996621414337,
+              0.005146362072686241,
+              0.025618475584904248,
+              6.364400556772042e-09,
+              0.025618481949304807
+            ],
+            "sigma": [
+              2.3283064365386963e-10,
+              6.984919309616089e-10,
+              3.7834979593753815e-10,
+              9.313225746154785e-10,
+              2.9802322387695312e-08,
+              4.0978193283081055e-08,
+              2.9802322387695312e-08,
+              3.725290298461914e-09
+            ],
+            "within": [
+              7.62939453125e-06,
+              7.62939453125e-06,
+              7.62939453125e-06,
+              7.62939453125e-06,
+              4.068057364747801e-05,
+              1.301725447433455e-05,
+              4.016795514871774e-05,
+              1.2796631807532322e-05
+            ],
+            "sensor_gap": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "contact": [
+              7,
+              9
+            ],
+            "load": [
+              7,
+              9
+            ],
+            "vertical": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              14.232784271240234,
+              0.0,
+              14.268689155578613
+            ],
+            "world_force": [
+              -0.9289986193180084,
+              11.28150749206543,
+              28.501473426818848
+            ],
+            "root_moment": [
+              -0.7908217843715626,
+              -0.0638355427834596,
+              0.005216947425588536
+            ],
+            "external_moment": [
+              -1.9203906961103918,
+              -0.15641971970323487,
+              0.005045767718852012
+            ],
+            "pitch_external": -1.9267501436517096,
+            "pitch_root": -0.7933939689273538,
+            "old": [
+              0.00010460242629051208,
+              6.176253373268992e-05
+            ],
+            "shadow": [
+              -1.1998953819274902,
+              -1.199938178062439
+            ],
+            "original_bits": [
+              953900544,
+              948012674
+            ],
+            "shadow_bits": [
+              3214513708,
+              3214514067
+            ],
+            "sensed": [
+              -0.016474438831210136,
+              -0.01588388718664646
+            ],
+            "joint_sensor": [
+              -0.016474438831210136,
+              -0.01588388718664646
+            ],
+            "saturated": [
+              false,
+              false
+            ],
+            "model": [
+              -0.016474438598379493,
+              -0.015883886808296666
+            ],
+            "alternative": [
+              -7.260000228881836,
+              -7.260000228881836
+            ],
+            "changed": [
+              true,
+              true
+            ],
+            "delta": [
+              -7.2435257902834564,
+              -7.244116342073539
+            ],
+            "unclipped": [
+              -11.999999843537807,
+              -11.999999405961717
+            ],
+            "points": [
+              {
+                "local": [
+                  0.22001177959735757,
+                  0.198,
+                  -0.3999999995117372
+                ],
+                "center": [
+                  -0.30562010795562894,
+                  0.8837845846060437,
+                  0.04057129757723771
+                ],
+                "gap": 0.004571297577237711
+              },
+              {
+                "local": [
+                  0.2200131865247319,
+                  -0.198,
+                  -0.39999999945536757
+                ],
+                "center": [
+                  0.08909144517623507,
+                  0.9157030716514978,
+                  0.04057460520239664
+                ],
+                "gap": 0.0045746052023966435
+              }
+            ],
+            "changed_robust": [
+              true,
+              true
+            ],
+            "inertia": 0.054225
+          },
+          {
+            "step": 1204,
+            "command": 240,
+            "reference": {
+              "state": 1,
+              "pitch": -2.119793741407045,
+              "norm": 2.1197999885032472,
+              "pitch_gain": 0.025618480610869777,
+              "presence": [
+                false,
+                false,
+                true,
+                true
+              ],
+              "bias": -1.2
+            },
+            "flags": [
+              true,
+              true,
+              false,
+              true,
+              false,
+              true
+            ],
+            "up": 0.9999973179805153,
+            "height_ratio": 0.997652837989527,
+            "speed": [
+              0.0007130721351131797,
+              -0.004944093059748411,
+              -2.1842761039733887,
+              2.1842818158189248,
+              0.004995250549604822,
+              -0.005058861322618403,
+              2.3191472356635874e-09,
+              -0.005058859003471167
+            ],
+            "previous_spin": [
+              0.0007271648501046002,
+              -0.004978413227945566,
+              -2.168346643447876,
+              2.168352480460374,
+              0.005031239110538381,
+              0.0028718062052975005,
+              3.226071247172821e-09,
+              0.0028718094313687475
+            ],
+            "sigma": [
+              4.656612873077393e-10,
+              3.4924596548080444e-10,
+              1.4551915228366852e-10,
+              5.820766091346741e-10,
+              0.0,
+              3.725290298461914e-08,
+              5.960464477539063e-08,
+              3.725290298461914e-08
+            ],
+            "within": [
+              7.62939453125e-06,
+              7.62939453125e-06,
+              7.62939453125e-06,
+              7.62939453125e-06,
+              4.022112989332527e-05,
+              1.3276307697651646e-05,
+              3.97171083932335e-05,
+              1.3056794898602675e-05
+            ],
+            "sensor_gap": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "contact": [
+              7,
+              9
+            ],
+            "load": [
+              7,
+              9
+            ],
+            "vertical": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              14.181035041809082,
+              0.0,
+              14.217976570129395
+            ],
+            "world_force": [
+              -0.9549961090087891,
+              11.607196807861328,
+              28.399011611938477
+            ],
+            "root_moment": [
+              -0.7827381942208778,
+              -0.06337883231889574,
+              0.004723362444963186
+            ],
+            "external_moment": [
+              -1.9135187410898826,
+              -0.1560394447159359,
+              0.0045697987212349744
+            ],
+            "pitch_external": -1.9198698842886575,
+            "pitch_root": -0.7852998874291812,
+            "old": [
+              0.00010460242629051208,
+              6.176253373268992e-05
+            ],
+            "shadow": [
+              -1.1998953819274902,
+              -1.199938178062439
+            ],
+            "original_bits": [
+              953900544,
+              948012674
+            ],
+            "shadow_bits": [
+              3214513708,
+              3214514067
+            ],
+            "sensed": [
+              -0.028224939480423927,
+              -0.027629537507891655
+            ],
+            "joint_sensor": [
+              -0.028224939480423927,
+              -0.027629537507891655
+            ],
+            "saturated": [
+              false,
+              false
+            ],
+            "model": [
+              -0.02822493901476264,
+              -0.027629537362372503
+            ],
+            "alternative": [
+              -7.260000228881836,
+              -7.260000228881836
+            ],
+            "changed": [
+              true,
+              true
+            ],
+            "delta": [
+              -7.231775289867073,
+              -7.232370691519463
+            ],
+            "unclipped": [
+              -11.999999843537807,
+              -11.999999405961717
+            ],
+            "points": [
+              {
+                "local": [
+                  0.2200172860517989,
+                  0.198,
+                  -0.39999999925183544
+                ],
+                "center": [
+                  -0.3056670674292944,
+                  0.8844985053064939,
+                  0.03601146163507446
+                ],
+                "gap": 1.1461635074462573e-05
+              },
+              {
+                "local": [
+                  0.22001848979094937,
+                  -0.198,
+                  -0.3999999991847454
+                ],
+                "center": [
+                  0.08904530350357978,
+                  0.916406877732956,
+                  0.03601322015281372
+                ],
+                "gap": 1.3220152813721298e-05
+              }
+            ],
+            "changed_robust": [
+              true,
+              true
+            ],
+            "inertia": 0.054225
+          },
+          {
+            "step": 1205,
+            "command": 240,
+            "reference": {
+              "state": 1,
+              "pitch": -2.119793741407045,
+              "norm": 2.1197999885032472,
+              "pitch_gain": 0.025618480610869777,
+              "presence": [
+                false,
+                false,
+                true,
+                true
+              ],
+              "bias": -1.2
+            },
+            "flags": [
+              true,
+              true,
+              false,
+              true,
+              true,
+              true
+            ],
+            "up": 0.999985317336784,
+            "height_ratio": 0.996233331500937,
+            "speed": [
+              0.0007678151596337557,
+              -0.004162138793617487,
+              -1.8617680072784424,
+              1.8617728180057305,
+              0.004232368067252545,
+              -0.010088842402446337,
+              1.5351370967124081e-09,
+              -0.01008884086730924
+            ],
+            "previous_spin": [
+              0.0007130721351131797,
+              -0.004944093059748411,
+              -2.1842761039733887,
+              2.1842818158189248,
+              0.004995250549604822,
+              -0.005058861322618403,
+              2.3191472356635874e-09,
+              -0.005058859003471167
+            ],
+            "sigma": [
+              4.656612873077393e-10,
+              8.149072527885437e-10,
+              7.8580342233181e-10,
+              3.4924596548080444e-10,
+              1.7881393432617188e-07,
+              1.862645149230957e-08,
+              0.0,
+              3.3527612686157227e-08
+            ],
+            "within": [
+              7.62939453125e-06,
+              7.62939453125e-06,
+              7.62939453125e-06,
+              7.62939453125e-06,
+              4.0182469547289656e-05,
+              1.3269095830992228e-05,
+              3.9680635381955653e-05,
+              1.3050649414481086e-05
+            ],
+            "sensor_gap": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "contact": [
+              3,
+              5,
+              7,
+              9
+            ],
+            "load": [
+              3,
+              5,
+              7,
+              9
+            ],
+            "vertical": [
+              0.0,
+              0.0,
+              0.0,
+              107.88294219970703,
+              0.0,
+              108.4193115234375,
+              0.0,
+              25.779462814331055,
+              0.0,
+              25.970855712890625
+            ],
+            "world_force": [
+              -0.017840296030044556,
+              -5.0525267124176025,
+              268.0525722503662
+            ],
+            "root_moment": [
+              34.31776846870596,
+              2.8146469309749422,
+              0.10867718886172195
+            ],
+            "external_moment": [
+              32.37277775317335,
+              2.6253099594512896,
+              0.10497892434558675
+            ],
+            "pitch_external": 32.47905385282588,
+            "pitch_root": 34.43297605557122,
+            "old": [
+              0.00010460242629051208,
+              6.176253373268992e-05
+            ],
+            "shadow": [
+              -1.1998953819274902,
+              -1.199938178062439
+            ],
+            "original_bits": [
+              953900544,
+              948012674
+            ],
+            "shadow_bits": [
+              3214513708,
+              3214514067
+            ],
+            "sensed": [
+              -0.029019491747021675,
+              -0.028437109664082527
+            ],
+            "joint_sensor": [
+              -0.029019491747021675,
+              -0.028437109664082527
+            ],
+            "saturated": [
+              false,
+              false
+            ],
+            "model": [
+              -0.029019492212682962,
+              -0.02843711044988595
+            ],
+            "alternative": [
+              -7.260000228881836,
+              -7.260000228881836
+            ],
+            "changed": [
+              true,
+              true
+            ],
+            "delta": [
+              -7.230980736669153,
+              -7.23156311843195
+            ],
+            "unclipped": [
+              -11.999999843537807,
+              -11.999999405961717
+            ],
+            "points": [
+              {
+                "local": [
+                  0.22001932406531105,
+                  0.198,
+                  -0.39999999913344114
+                ],
+                "center": [
+                  -0.30568202993670646,
+                  0.8847274173022114,
+                  0.03446749447819897
+                ],
+                "gap": -0.0015325055218010294
+              },
+              {
+                "local": [
+                  0.22002046138306455,
+                  -0.198,
+                  -0.39999999906344547
+                ],
+                "center": [
+                  0.08903061142416016,
+                  0.9166324443288312,
+                  0.03446877983754931
+                ],
+                "gap": -0.0015312201624506847
+              }
+            ],
+            "changed_robust": [
+              true,
+              true
+            ],
+            "inertia": 0.054225
+          },
+          {
+            "step": 1206,
+            "command": 241,
+            "reference": {
+              "state": 2,
+              "pitch": -1.861768198667173,
+              "norm": 1.8617730094406193,
+              "pitch_gain": -0.01008884314478111,
+              "presence": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "bias": 0.0
+            },
+            "flags": [
+              true,
+              true,
+              false,
+              true,
+              true,
+              true
+            ],
+            "up": 0.9999675842380211,
+            "height_ratio": 0.9950642055327737,
+            "speed": [
+              0.00079212716082111,
+              -0.0034991574939340353,
+              -1.579703688621521,
+              1.5797077626615137,
+              0.003587696838678713,
+              -0.012719358862740768,
+              5.690943620824913e-10,
+              -0.012719358293646404
+            ],
+            "previous_spin": [
+              0.0007678151596337557,
+              -0.004162138793617487,
+              -1.8617680072784424,
+              1.8617728180057305,
+              0.004232368067252545,
+              -0.010088842402446337,
+              1.5351370967124081e-09,
+              -0.01008884086730924
+            ],
+            "sigma": [
+              7.543712854385376e-08,
+              1.4901161193847656e-08,
+              5.122274160385132e-08,
+              7.916241884231567e-09,
+              5.960464477539063e-08,
+              0.0,
+              5.960464477539063e-08,
+              2.9802322387695312e-08
+            ],
+            "within": [
+              1.3654686306097119e-05,
+              7.62939453125e-06,
+              1.3666731710770819e-05,
+              7.62939453125e-06,
+              5.10731183567259e-05,
+              1.8573252873466117e-05,
+              5.0636213018151466e-05,
+              1.8375748140897485e-05
+            ],
+            "sensor_gap": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "contact": [
+              3,
+              5,
+              7,
+              9
+            ],
+            "load": [
+              3,
+              5,
+              7,
+              9
+            ],
+            "vertical": [
+              0.0,
+              0.0,
+              0.0,
+              103.36405944824219,
+              0.0,
+              103.85202026367188,
+              0.0,
+              16.21702003479004,
+              0.0,
+              16.37689208984375
+            ],
+            "world_force": [
+              1.362619400024414,
+              -21.477891445159912,
+              239.80999183654785
+            ],
+            "root_moment": [
+              28.82287570300557,
+              2.3632668768844565,
+              0.09244614059970857
+            ],
+            "external_moment": [
+              28.426087427274187,
+              2.3030277535259995,
+              0.08930557942349182
+            ],
+            "pitch_external": 28.51922794008562,
+            "pitch_root": 28.91957938639792,
+            "old": [
+              0.003393994178622961,
+              0.003363137599080801
+            ],
+            "shadow": [
+              -0.9998953938484192,
+              -0.9999382495880127
+            ],
+            "original_bits": [
+              996044230,
+              995911702
+            ],
+            "shadow_bits": [
+              3212835109,
+              3212835828
+            ],
+            "sensed": [
+              1.7897471189498901,
+              1.7913258075714111
+            ],
+            "joint_sensor": [
+              1.7897471189498901,
+              1.7913258075714111
+            ],
+            "saturated": [
+              false,
+              false
+            ],
+            "model": [
+              1.7897470435127616,
+              1.7913258587941527
+            ],
+            "alternative": [
+              -7.260000228881836,
+              -7.260000228881836
+            ],
+            "changed": [
+              true,
+              true
+            ],
+            "delta": [
+              -9.049747272394598,
+              -9.051326087675989
+            ],
+            "unclipped": [
+              -10.032893880270422,
+              -10.033013871870935
+            ],
+            "points": [
+              {
+                "local": [
+                  0.2198922754859523,
+                  0.198,
+                  -0.3999999833214712
+                ],
+                "center": [
+                  -0.3057022542712776,
+                  0.8850141707982929,
+                  0.03317163942702761
+                ],
+                "gap": -0.002828360572972387
+              },
+              {
+                "local": [
+                  0.2198933597842755,
+                  -0.198,
+                  -0.39999998365772205
+                ],
+                "center": [
+                  0.08901061245001443,
+                  0.9169164096729899,
+                  0.03317242496063566
+                ],
+                "gap": -0.002827575039364337
+              }
+            ],
+            "changed_robust": [
+              true,
+              true
+            ],
+            "inertia": 0.054225
+          },
+          {
+            "step": 1211,
+            "command": 242,
+            "reference": {
+              "state": 2,
+              "pitch": -0.8735975654566792,
+              "norm": 0.873599568966564,
+              "pitch_gain": -0.013343195252687123,
+              "presence": [
+                true,
+                true,
+                false,
+                false
+              ],
+              "bias": 0.0
+            },
+            "flags": [
+              true,
+              true,
+              false,
+              true,
+              false,
+              true
+            ],
+            "up": 0.9998640214455388,
+            "height_ratio": 0.9922722200734898,
+            "speed": [
+              0.0007094877073541284,
+              -0.0014011518796905875,
+              -0.7301203012466431,
+              0.7301219904179613,
+              0.0015705411159365056,
+              -0.012040092708170339,
+              -3.883214322330378e-09,
+              -0.01204009659138466
+            ],
+            "previous_spin": [
+              0.0007540247752331197,
+              -0.001712288474664092,
+              -0.8735975027084351,
+              0.8735995061946843,
+              0.0018709583592728192,
+              -0.013343193787199592,
+              -3.2636040783895655e-09,
+              -0.013343197050803671
+            ],
+            "sigma": [
+              0.0,
+              2.123415470123291e-07,
+              0.0,
+              2.086162567138672e-07,
+              5.960464477539063e-08,
+              1.7881393432617188e-07,
+              2.384185791015625e-07,
+              1.4901161193847656e-07
+            ],
+            "within": [
+              5.6778593773287866e-05,
+              3.285645490791467e-05,
+              5.678215387661112e-05,
+              3.283888304395077e-05,
+              7.452729505530442e-05,
+              3.457416596575058e-05,
+              7.42282372812042e-05,
+              3.4454254773663706e-05
+            ],
+            "sensor_gap": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "contact": [
+              3,
+              5
+            ],
+            "load": [
+              3,
+              5
+            ],
+            "vertical": [
+              0.0,
+              0.0,
+              0.0,
+              79.28001403808594,
+              0.0,
+              79.6197280883789,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "world_force": [
+              3.266681432723999,
+              -42.663936614990234,
+              158.89974212646484
+            ],
+            "root_moment": [
+              14.943784699260153,
+              1.2189767640771816,
+              0.0422982181967555
+            ],
+            "external_moment": [
+              16.997897826938004,
+              1.3712400276048182,
+              0.0409515640857947
+            ],
+            "pitch_external": 17.0531175723932,
+            "pitch_root": 14.993414158977961,
+            "old": [
+              0.05639307573437691,
+              0.05637423321604729
+            ],
+            "shadow": [
+              -0.7998954057693481,
+              -0.7999382615089417
+            ],
+            "original_bits": [
+              1030159469,
+              1030154411
+            ],
+            "shadow_bits": [
+              3209479666,
+              3209480385
+            ],
+            "sensed": [
+              7.260000228881836,
+              7.260000228881836
+            ],
+            "joint_sensor": [
+              7.260000228881836,
+              7.260000228881836
+            ],
+            "saturated": [
+              true,
+              true
+            ],
+            "model": [
+              7.260000228881836,
+              7.260000228881836
+            ],
+            "alternative": [
+              -1.1208009719848633,
+              -1.1205744743347168
+            ],
+            "changed": [
+              true,
+              true
+            ],
+            "delta": [
+              -8.3808012008667,
+              -8.380574703216553
+            ],
+            "unclipped": [
+              -8.56288481503725,
+              -8.56312494724989
+            ],
+            "points": [
+              {
+                "local": [
+                  0.21789722051528354,
+                  0.198,
+                  -0.3999934066433689
+                ],
+                "center": [
+                  -0.3058353160262929,
+                  0.8867721678859635,
+                  0.029446225704771345
+                ],
+                "gap": -0.006553774295228652
+              },
+              {
+                "local": [
+                  0.2178983080172649,
+                  -0.198,
+                  -0.3999934138248742
+                ],
+                "center": [
+                  0.08887822344817489,
+                  0.9186660819402253,
+                  0.02944448792868548
+                ],
+                "gap": -0.006555512071314516
+              }
+            ],
+            "changed_robust": [
+              true,
+              true
+            ],
+            "inertia": 0.054225
+          },
+          {
+            "step": 1214,
+            "command": 242,
+            "reference": {
+              "state": 2,
+              "pitch": -0.8735975654566792,
+              "norm": 0.873599568966564,
+              "pitch_gain": -0.013343195252687123,
+              "presence": [
+                true,
+                true,
+                false,
+                false
+              ],
+              "bias": 0.0
+            },
+            "flags": [
+              true,
+              true,
+              true,
+              true,
+              false,
+              true
+            ],
+            "up": 0.9998175996845258,
+            "height_ratio": 0.9923361993710927,
+            "speed": [
+              0.0005406632553786039,
+              -0.0006838052067905664,
+              -0.4376617670059204,
+              0.4376626351484224,
+              0.0008717260559088955,
+              -0.008358850168476078,
+              -4.536639316665864e-09,
+              -0.008358854705115394
+            ],
+            "previous_spin": [
+              0.0006003340822644532,
+              -0.0008922957931645215,
+              -0.5155549049377441,
+              0.515556026633536,
+              0.0010754500419951666,
+              -0.00947052308120839,
+              -4.509524400436412e-09,
+              -0.00947052759073279
+            ],
+            "sigma": [
+              0.0,
+              9.313225746154785e-08,
+              0.0,
+              8.940696716308594e-08,
+              1.7881393432617188e-07,
+              2.9802322387695312e-08,
+              1.7881393432617188e-07,
+              5.960464477539063e-08
+            ],
+            "within": [
+              8.258650638026666e-05,
+              3.552626296254857e-05,
+              8.259112604491747e-05,
+              3.551535769474867e-05,
+              5.416259000412538e-05,
+              2.2364650931194774e-05,
+              5.389681746237329e-05,
+              2.2263037635639193e-05
+            ],
+            "sensor_gap": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "contact": [
+              3,
+              5
+            ],
+            "load": [
+              3,
+              5
+            ],
+            "vertical": [
+              0.0,
+              0.0,
+              0.0,
+              58.214866638183594,
+              0.0,
+              58.46711730957031,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "world_force": [
+              3.197196125984192,
+              -41.126150131225586,
+              116.6819839477539
+            ],
+            "root_moment": [
+              6.31324538684758,
+              0.5150936442172824,
+              0.029174996849988588
+            ],
+            "external_moment": [
+              8.617312514660721,
+              0.6916821141460989,
+              0.028282394875013495
+            ],
+            "pitch_external": 8.645026021352459,
+            "pitch_root": 6.334221416860556,
+            "old": [
+              0.05639307573437691,
+              0.05637423321604729
+            ],
+            "shadow": [
+              -0.7998954057693481,
+              -0.7999382615089417
+            ],
+            "original_bits": [
+              1030159469,
+              1030154411
+            ],
+            "shadow_bits": [
+              3209479666,
+              3209480385
+            ],
+            "sensed": [
+              7.260000228881836,
+              7.260000228881836
+            ],
+            "joint_sensor": [
+              7.260000228881836,
+              7.260000228881836
+            ],
+            "saturated": [
+              true,
+              true
+            ],
+            "model": [
+              7.260000228881836,
+              7.260000228881836
+            ],
+            "alternative": [
+              2.2618937492370605,
+              2.2622591257095337
+            ],
+            "changed": [
+              true,
+              true
+            ],
+            "delta": [
+              -4.998106479644775,
+              -4.997741103172302
+            ],
+            "unclipped": [
+              -8.56288481503725,
+              -8.56312494724989
+            ],
+            "points": [
+              {
+                "local": [
+                  0.2158913755525725,
+                  0.198,
+                  -0.39997492703940074
+                ],
+                "center": [
+                  -0.3059043149329229,
+                  0.8876589063292539,
+                  0.028735242671559857
+                ],
+                "gap": -0.00726475732844014
+              },
+              {
+                "local": [
+                  0.2158924709724832,
+                  -0.198,
+                  -0.3999749413842263
+                ],
+                "center": [
+                  0.08880940680789995,
+                  0.9195505645121342,
+                  0.02873223357694038
+                ],
+                "gap": -0.007267766423059617
+              }
+            ],
+            "changed_robust": [
+              true,
+              true
+            ],
+            "inertia": 0.054225
+          },
+          {
+            "step": 1250,
+            "command": 249,
+            "reference": {
+              "state": 2,
+              "pitch": -0.8217461870177364,
+              "norm": 0.821746542416759,
+              "pitch_gain": -0.035365804606825174,
+              "presence": [
+                true,
+                true,
+                false,
+                false
+              ],
+              "bias": 0.0
+            },
+            "flags": [
+              true,
+              true,
+              false,
+              true,
+              false,
+              true
+            ],
+            "up": 0.9987365812015239,
+            "height_ratio": 1.0158434646938919,
+            "speed": [
+              -9.421958384336904e-05,
+              0.0006520943716168404,
+              -0.8890026211738586,
+              0.8890028653263108,
+              0.0006588659950809265,
+              -0.04467396098833132,
+              7.889487857503951e-10,
+              -0.04467396019938254
+            ],
+            "previous_spin": [
+              -0.00010068991832667962,
+              0.0006722953985445201,
+              -0.8800053000450134,
+              0.8800055626113261,
+              0.0006797937647233671,
+              -0.042919549307148426,
+              8.533545561133815e-10,
+              -0.04291954845379387
+            ],
+            "sigma": [
+              2.2351741790771484e-07,
+              2.9802322387695312e-08,
+              1.4901161193847656e-07,
+              1.341104507446289e-07,
+              1.4901161193847656e-08,
+              7.450580596923828e-09,
+              0.0,
+              7.450580596923828e-09
+            ],
+            "within": [
+              5.197074472107488e-05,
+              2.4239574258899665e-05,
+              5.196606139179494e-05,
+              2.427405604521482e-05,
+              2.117205610829842e-05,
+              8.607142092387221e-06,
+              2.103011979670555e-05,
+              8.555961414913327e-06
+            ],
+            "sensor_gap": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "contact": [
+              3,
+              5
+            ],
+            "load": [
+              3,
+              5
+            ],
+            "vertical": [
+              0.0,
+              0.0,
+              0.0,
+              22.589866638183594,
+              0.0,
+              22.59893798828125,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "world_force": [
+              1.8841468691825867,
+              -23.384998321533203,
+              45.188804626464844
+            ],
+            "root_moment": [
+              -2.3130638216673276,
+              -0.18596893660480163,
+              -0.0026716945647677903
+            ],
+            "external_moment": [
+              -0.6749606770470962,
+              -0.05404818991345728,
+              -0.002704013883544576
+            ],
+            "pitch_external": -0.6771209921876562,
+            "pitch_root": -2.320527445274085,
+            "old": [
+              0.6110942363739014,
+              0.6114594340324402
+            ],
+            "shadow": [
+              0.6001046299934387,
+              0.6000617742538452
+            ],
+            "original_bits": [
+              1058828460,
+              1058834587
+            ],
+            "shadow_bits": [
+              1058644085,
+              1058643366
+            ],
+            "sensed": [
+              5.409975051879883,
+              5.417892932891846
+            ],
+            "joint_sensor": [
+              5.409975051879883,
+              5.417892932891846
+            ],
+            "saturated": [
+              false,
+              false
+            ],
+            "model": [
+              5.409975275397301,
+              5.417893081903458
+            ],
+            "alternative": [
+              5.300079211592674,
+              5.303916484117508
+            ],
+            "changed": [
+              true,
+              true
+            ],
+            "delta": [
+              -0.10989606380462646,
+              -0.11397659778594971
+            ],
+            "unclipped": [
+              -0.10989606380462646,
+              -0.11397659778594971
+            ],
+            "points": [
+              {
+                "local": [
+                  0.19864264808750223,
+                  0.198,
+                  -0.3993303708757755
+                ],
+                "center": [
+                  -0.3061894529648923,
+                  0.8912384279814625,
+                  0.034004509030302554
+                ],
+                "gap": -0.001995490969697443
+              },
+              {
+                "local": [
+                  0.19863055759185014,
+                  -0.198,
+                  -0.39932962745297873
+                ],
+                "center": [
+                  0.0885243780437596,
+                  0.9231287361190453,
+                  0.03400248511559639
+                ],
+                "gap": -0.0019975148844036048
+              }
+            ],
+            "changed_robust": [
+              true,
+              true
+            ],
+            "inertia": 0.054225
+          }
+        ]
+      }
+    }
+  },
+  "measured_sha256": "e6a9a7c942458178fa1f9cd6ba685c3f84cbcdbaf31a1b8eae18df564b02cbb7",
+  "independent_sha256": "f92396eeacfa543b42eeff9fe1f9f9810ce3a34afce5320c007eb538fa1352ee",
+  "independent_agreement": true,
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "trace": {
+    "path": "forefeet.jsonl",
+    "sha256": "d7f076928978fb63a7c5d945e584164bc6395669e4143129ece0b5fdb7866642",
+    "byte_length": 6011707
+  },
+  "independent_result": {
+    "controller_rows": 1056,
+    "batch_solves": 5280,
+    "contacts": 5280,
+    "selected_commands": 264,
+    "selected_solves": 1320,
+    "hypothetical_solves": 2640,
+    "clocks_and_bits_exact": true,
+    "decision": {
+      "arms": {
+        "forward": {
+          "active": [
+            229,
+            230,
+            231,
+            232,
+            233,
+            234,
+            235,
+            236,
+            237,
+            238,
+            239,
+            240
+          ],
+          "first_word": [
+            1146,
+            1146
+          ],
+          "first_effort": [
+            1146,
+            1146
+          ],
+          "complete": [
+            229,
+            230,
+            231,
+            232,
+            233,
+            234,
+            235,
+            236,
+            237,
+            238,
+            239
+          ],
+          "solves": [
+            [
+              59,
+              59
+            ],
+            [
+              59,
+              59
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "backward": {
+          "active": [
+            229,
+            230,
+            231,
+            232,
+            233,
+            234,
+            235,
+            236,
+            237,
+            238,
+            239,
+            240
+          ],
+          "first_word": [
+            1146,
+            1146
+          ],
+          "first_effort": [
+            1146,
+            1146
+          ],
+          "complete": [
+            229,
+            230,
+            231,
+            232,
+            233,
+            234,
+            235,
+            236,
+            237,
+            238,
+            239
+          ],
+          "solves": [
+            [
+              59,
+              59
+            ],
+            [
+              59,
+              59
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "simultaneous": [
+        229,
+        230,
+        231,
+        232,
+        233,
+        234,
+        235,
+        236,
+        237,
+        238,
+        239
+      ],
+      "justifies_test": true
+    }
+  },
+  "model_trained": false,
+  "physical_acceptance_authority": false,
+  "automatic_adoption": false,
+  "training_data_authority": false,
+  "qualification_authority": false,
+  "release_authority": false,
+  "challenge_execution_authority": false,
+  "equivalence_authority": false
+}

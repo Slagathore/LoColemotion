@@ -21,35 +21,37 @@ earlier decisions stay in the [dated history](SDK_PRODUCT_AND_ADAPTATION_ROADMAP
 <a id="current-execution-order---2026-12-20"></a>
 <a id="current-execution-order---2026-12-19"></a>
 
-**Resume from [comparison 78](../sdk/discovery/creature_comparison_component_v78.json).**
+**Resume from [comparison 79](../sdk/discovery/creature_comparison_component_v79.json).**
 [Verify source, ownership, identities and receipts](#resume-and-close-a-decision).
-The [first pilot](../sdk/discovery/creature_wave_ramp_failure_v1.json) completed
-all six walks. The [independent reader](../sdk/discovery/creature_wave_ramp_replay_stop_result_v1.json)
-stopped before it could compare scores. Keep all six ungraded.
-No scored start ran. The effect of the wait remains open.
+The [transfer review](../sdk/discovery/creature_transfer_warning_result_v3.json)
+found time for the speed warning before every Rapier tilt.
+The first Jolt losses came before any speed comparison.
+The [front hip test](../sdk/discovery/creature_front_approach_result_v1.json)
+replayed the original near miss on body 1. Both directions changed modeled effort on both front hips for eleven complete commands before touchdown.
 
-1. **Check the approach on the earlier near miss.** Program
-   1131 had only one command observing four feet. The rear
-   hip correction [added no effort](../sdk/discovery/creature_rear_catch_result_v1.json).
-   Read the recorded approach independently twice. Check
-   whether placing the front feet forward and backward can
-   both change modeled effort before touchdown on the same
-   recorded inputs. Require five solves of one command on
-   both hips. Open no new world for that check.
-2. **Find the warnings that could arrive in time.** On all
-   [64 earlier transfer walks](../sdk/discovery/creature_stride_transfer_result_v1.json)
-   count opportunities before excessive tilt on each engine
-   and both Jolt builds. Separate walks that failed before
-   the first possible warning from later misses. Keep all
-   original grades and unknown effort on stock Jolt.
-3. **Repair and repeat the walking comparison.** Keep the
-   same [two start times](../sdk/discovery/creature_wave_ramp_design_v1.json).
-   Test the real scoring call at both durations, including
-   every scored window. Reconstruct the six original walks
-   as ungraded fixtures. Use a new declaration and new role
-   identities. Require six fresh pilot starts with agreement
-   in serial and across four readers before the 24 scored
-   starts. Keep both earlier controls and their full clocks.
+1. **Try both front hip adjustments on fresh starts.** Compare
+   both directions with two unchanged copies of program 1131.
+   Keep the four earlier controls on all five placements,
+   including both exact rear sides. Check delivery first on
+   forty ungraded starts. Only after independent verification
+   run two sets of eighty on the same source. Use twelve
+   seconds per start and score all 300 final solves.
+2. **Repair the walking comparison.** Keep the
+   [failed pilot](../sdk/discovery/creature_wave_ramp_failure_v1.json)
+   ungraded. Test every scoring window in serial and across
+   four readers on archived walks before any new launch.
+   Keep both start times and all grading rules. Use a new
+   declaration and new identities for six pilot walks and,
+   only if verified, 24 scored walks.
+3. **Test the early Jolt responses.** The
+   [angle check](../sdk/discovery/creature_jolt_following_result_v2.json)
+   separated the early losses through command 300. On the
+   [same inputs](../sdk/discovery/creature_return_diagnostics_result_v1.json)
+   switching between opening 7 and stride 187 or selecting
+   program 109 changed the requested velocities. Compare both
+   choices with the unchanged program. Keep the other sign,
+   body 4, both copies and both builds. Check delivery and
+   first veto before crediting any change in motion.
 
 Use one native child at a time. Four contained offline readers can
 reconstruct a complete panel only after native work exits. Keep the
