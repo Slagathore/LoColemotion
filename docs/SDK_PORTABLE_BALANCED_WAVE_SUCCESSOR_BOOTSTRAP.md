@@ -310,6 +310,31 @@ body 4 sign 1 returns later crossed the joint 7 angle boundary.
 Neither the delay nor the early distance gain establishes safe
 walking for twelve seconds.
 
+[Component 76](../sdk/discovery/creature_comparison_component_v76.json)
+reconstructs the [rear hip and ground impulses](../sdk/discovery/creature_rear_catch_result_v1.json)
+for program 1131. Pitch dominated all six loaded solves. The two rear hips were at the torque limit on all 40 solves with changed targets. The proposed correction added zero braking effort. This is one selected observation.
+The measured trajectory supplies all commands and states.
+The cue first appeared at command 169. Through command 176
+the proposed velocities changed, but both rear hips were
+already producing -5.94 N m on every affected solve from
+846 through 885. From commands 177 through 182 both schedules
+requested -3.5 rad/s on both hips. At command 183 the speed
+was below the threshold. The one permitted activation ended.
+
+By command 240 the hips were below the torque limit again.
+Command 240 saw only rear feet. Command 241 saw all four.
+Command 242 saw only fronts. At solve 1,205 the front feet
+carried 216.30 N together and the rear feet 51.75 N. At solve
+1,210 those totals were 172.96 N and 17.16 N. The next solve
+lost both rear loads. Speed first passed the limit after that
+loss at 1,214, with both front feet still loaded.
+
+Skip this correction. Test how the legs take the front load.
+An adjustment that waits for all four feet has just one
+observed command opportunity on this path. A change in foot
+placement during approach could act sooner. Test effective
+delivery before crediting either idea.
+
 [Component 75](../sdk/discovery/creature_comparison_component_v75.json)
 records the [Jolt placements](../sdk/discovery/creature_jolt_landing_result_v3.json)
 and the [matched histories](../sdk/discovery/creature_jolt_comparison_result_v3.json).

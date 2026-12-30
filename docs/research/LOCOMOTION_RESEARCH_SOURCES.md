@@ -4327,6 +4327,105 @@ carries all four openings forward. Retain the earlier motor projection
 sources, licensing limits and distinction between Jolt images.
 These comparisons add no outside data, training authority or release claim.
 
+### 2026-12-30. Rear hip effort when all four feet carried weight
+
+The [original batch](../../sdk/discovery/creature_pitch_landing_result_v1.json)
+included body 1, position 7, program 1131 at slot 244. In the
+[earlier review](../../sdk/discovery/creature_landing_dwell_result_v1.json)
+this was the only joint-clean near miss among 864 candidate
+starts. The speed test failed on all six solves where all four
+feet carried load. It passed at solve 1,214 after the rear
+feet had lost support.
+
+The proposed correction adds one fifth of signed body pitch
+speed to the two rear hip velocity proposals, with the added
+term limited to plus or minus 0.2 rad/s. Use the first upright
+stance command with both rear feet present, both fronts
+absent, alignment of at least 0.95, speed above 0.5 rad/s and
+pitch helping alignment. Stop at the first loss of that cue.
+Carry the proposed velocity history forward under the original
+slew, velocity and joint limits. Evaluate both efforts using
+the same measured joint velocities. This checks whether the
+motors have room to apply the change.
+
+The [analysis plan](../../sdk/discovery/creature_comparison_component_v75.json)
+fixed the slot and the decision rule before this reading.
+After 2,647 checks, each of two readers checked 40 prescribed
+streams. Each reconstructed the same four original starts,
+including 1,056 controller commands and 5,280 solver steps.
+Only one start supplied the [measurements](../../sdk/discovery/creature_rear_catch_result_v1.json) below.
+
+The speed limit was 0.5 rad/s. The other axes column combines
+roll and yaw by their Euclidean norm. All rate columns use rad/s.
+The last column gives the minimum reduction in pitch speed for
+that solve, holding the other axes fixed. If their combined speed
+exceeds the limit, stopping pitch alone is insufficient. At exactly
+0.5 rad/s, only zero pitch can meet the limit. The decision also
+requires a strict margin on the combined speed of those axes.
+
+| Solve | Pitch | Other axes combined | Total speed | Required pitch reduction |
+| ---: | ---: | ---: | ---: | ---: |
+| 1205 | -1.861768 | 0.004232 | 1.861773 | 1.361786 |
+| 1206 | -1.579704 | 0.003588 | 1.579708 | 1.079717 |
+| 1207 | -1.333683 | 0.003046 | 1.333686 | 0.833692 |
+| 1208 | -1.138128 | 0.002590 | 1.138131 | 0.638135 |
+| 1209 | -0.988162 | 0.002202 | 0.988164 | 0.488166 |
+| 1210 | -0.873598 | 0.001871 | 0.873600 | 0.373601 |
+
+Pitch kept its sign and exceeded the combined speed on the
+other axes at all six solves.
+
+The following columns show the first solve with a different
+target and the first with modeled effort opposing the original
+pitch direction before solve 1,205. Both use the measured
+state. Positive angular impulse means braking in that direction.
+
+| Rear hip | First changed target | First opposing effort | Signed braking impulse (N m s) |
+| --- | ---: | ---: | ---: |
+| 4 | 846 | none | 0 |
+| 6 | 846 | none | 0 |
+
+The two changes sum to 0 N m s through solve 1,204.
+The isolated torso estimate for solve 1,205 was 0.073843 N m s.
+The full rule for a rear hip trial did not pass. Retain this check
+and examine how to keep support through the load change.
+
+The two original torque sensors differed by at most
+0 N m. The largest difference
+from the reconstructed torque was 1.9073e-6 N m.
+It reached at most 1.141 percent
+of the allowed error when each sample used its own bound.
+Internal joint effort and measured external ground moment
+remain separate. The calculation holds the observed motion
+fixed and cannot predict new ground impulses.
+
+The cue first appeared at command 169. Through command 176
+the proposed velocities changed, but both rear hips were
+already producing -5.94 N m on every affected solve from
+846 through 885. From commands 177 through 182 both schedules
+requested -3.5 rad/s on both hips. At command 183 the speed
+was below the threshold. The one permitted activation ended.
+
+By command 240 the hips were below the torque limit again.
+Command 240 saw only rear feet. Command 241 saw all four.
+Command 242 saw only fronts. At solve 1,205 the front feet
+carried 216.30 N together and the rear feet 51.75 N. At solve
+1,210 those totals were 172.96 N and 17.16 N. The next solve
+lost both rear loads. Speed first passed the limit after that
+loss at 1,214, with both front feet still loaded.
+
+Skip this correction. Test how the legs take the front load.
+An adjustment that waits for all four feet has just one
+observed command opportunity on this path. A change in foot
+placement during approach could act sooner. Test effective
+delivery before crediting either idea.
+
+[Component 76](../../sdk/discovery/creature_comparison_component_v76.json)
+keeps the original movement, all six standing requirements
+and the opposite roll for the next physical comparison.
+No new world ran here. The calculation gives no standing,
+recovery or transfer credit.
+
 ### 2026-12-30. Agreement on prepared landings across the three target engines
 
 The three target engines repeated the same twelve prepared
