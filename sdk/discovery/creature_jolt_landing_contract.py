@@ -14,17 +14,17 @@ from creature_signed_contract import host, identify, expected_id, rapier_image
 from run_creature_host_caps import ROOT, D, ARCHIVE, sha, load
 
 
-PLAN = D/"creature_jolt_landing_v1.json"
-DESIGN = D/"creature_jolt_landing_design_v1.json"
-COMPONENT = D/"creature_comparison_component_v70.json"
+PLAN = D/"creature_jolt_landing_v2.json"
+DESIGN = D/"creature_jolt_landing_design_v2.json"
+COMPONENT = D/"creature_comparison_component_v72.json"
 READER = D/"check_creature_jolt_landing.py"
 ADAPTER = "sdk/discovery/creature_jolt_landing.gd"
 FIELD = "jolt_landing"
-ATTEMPT = "locolemotion_jolt_landing_attempt_v1"
-DESIGN_SHA = "56c997fd63afcb5c9374e9d5a0610403f72520e1042a216cf5bfe9e71aec4e9c"
+ATTEMPT = "locolemotion_jolt_landing_attempt_v2"
+DESIGN_SHA = "b2af8c7cee4ed0534f2524594839a6ce47faf0ed04de93754fc3350ec0aa3b49"
 PARENT = D/"creature_rapier_landing_v2.json"
-TEST = ("jolt-landing", "test_creature_jolt_landing", 132)
-CHECKS = {HOST: 60}
+TEST = ("jolt-landing", "test_creature_jolt_landing", 142)
+CHECKS = {HOST: 69}
 INHERITED = ("executables", "runtime", "experiment", "worker_limit_s", "reply_policy",
              "godot_version", "instrumented_version", "godot_dependencies", "reconstruction_limit_s")
 
@@ -49,7 +49,19 @@ def template():
     design = load(DESIGN)
     earlier = {k:load(checked(ROOT, v)) for k, v in design["predecessors"].items()}
     fixed = design["predecessors"]
-    source, selected, parent = earlier["checkpoint"], earlier["selected"], earlier["protocol"]
+    halted, stop = earlier["checkpoint"], earlier["interruption"]
+    require(halted["closed_comparisons"] == {"jolt_floor_stop": fixed["interruption"]}
+            and halted["previous_component"] == fixed["first_jolt"]
+            and earlier["first_jolt"]["previous_component"] == fixed["prior_comparison"]
+            and earlier["first_jolt"]["jolt_landing"] == stop["plan"] == fixed["old_plan"]
+            and stop["component"] == fixed["first_jolt"] and stop["status"] == "invalid_prepared_jolt_pilot"
+            and stop["attempt"]["invalid"] == 1 and stop["attempt"]["grade"] is None
+            and stop["withheld"]["authorization"] is False and stop["withheld"]["started"] == 0
+            and (halted["previous_graded"], halted["previous_invalid"], halted["previous_main_withheld"]) == (0,1,56)
+            and earlier["old_plan"]["contact_rule"] == design["contact_rule"]
+            and design["floor"] == dict(shape="plane", normal=[0,1,0], distance_m=0, body="identity", local="identity"),
+            "Unbound floor successor")
+    source, selected, parent = earlier["prior_comparison"], earlier["selected"], earlier["protocol"]
     base = earlier["base"]
     require(source["closed_comparisons"] == dict(rapier_landing=fixed["rapier"], rapier_comparison=fixed["history"])
             and source["previous_component"] == fixed["contracts"] and source["previous_graded"] == 56
@@ -69,7 +81,7 @@ def template():
     require(not set(plan).intersection(design), "Crossed host dependency")
     plan.update(design)
     plan["godot_dependencies"] = [*plan["godot_dependencies"], ADAPTER]
-    plan.update(id="sdk2-jolt-landing-v1", route="sdk2-jolt-landing-route-v1",
+    plan.update(id="sdk2-jolt-landing-v2", route="sdk2-jolt-landing-route-v2",
                 gates=list(map(list, GATES)), independent_reader=READER.relative_to(ROOT).as_posix(),
                 controller_sha256=IMAGE, reader_schedule=dict(base["reader_schedule"], question=design["question"]))
     return plan

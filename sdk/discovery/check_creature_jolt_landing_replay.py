@@ -76,7 +76,7 @@ def check_hit(record, seq, table, seen):
                 vector(hit[key])
             assert math.dist(position, [o+x[0]*u+x[1]*v+x[2]*w for o,u,v,w in zip(origin,a,b,c,strict=True)]) <= 1.e-6
             if owner == table[0]:
-                assert math.dist(origin,[0.,-.05,0.]) <= 1.e-6 and abs(position[1]) <= .00001
+                assert math.dist(origin,[0.,0.,0.]) <= 1.e-6 and abs(position[1]) <= .00001
                 for j, axis in enumerate((a,b,c)):
                     assert math.dist(axis,[int(k==j) for k in range(3)]) <= 1.e-6
                 point = [position[0],-position[2],position[1]]
@@ -315,7 +315,11 @@ def read_sample(s, targets, receipt, context, run, model):
     if not t:
         geometry=s["solids"]
         assert type(geometry) is list and len(geometry) == 10
-        assert identity(geometry[0])==identity(["box",0,word(20.),word(.1),word(20.)])
+        plane = ["plane",word(0.),word(1.),word(0.),word(0.)]
+        for _ in range(2):
+            plane.extend([word(0.)]*3)
+            plane.extend(word(float(i==j)) for i in range(3) for j in range(3))
+        assert identity(geometry[0]) == identity(plane)
         for g,b in zip(geometry[1:],model["bodies"],strict=True):
             collider=b["collision"]
             if collider["kind"]=="capsule":

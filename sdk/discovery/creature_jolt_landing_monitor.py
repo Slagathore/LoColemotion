@@ -12,7 +12,9 @@ from creature_rapier_landing_grade import verify_start
 
 
 def shapes(model):
-    expected = [["box",0,word(20.),word(.1),word(20.)]]
+    unit = word(1.)
+    pose = [0,0,0, unit,0,0, 0,unit,0, 0,0,unit]
+    expected = [["plane",0,unit,0,0,*pose,*pose]]
     for b in model["bodies"]:
         g = b["collision"]
         if g["kind"] == "box":

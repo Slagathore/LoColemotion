@@ -289,7 +289,7 @@ def inputs(plan, run, successor=None):
     )
     runtime = inherited(tools["core"], tools["baseline"])
     require(sha_bindings(runtime) == plan["binding_digest"], "Inherited qualification changed")
-    if plan.get("schema_version") == "locolemotion_jolt_landing_design_v1":
+    if plan.get("schema_version") == "locolemotion_jolt_landing_design_v2":
         import creature_jolt_landing_contract as metered_drop
         require(successor is metered_drop and sha(tools["core"]) == plan["controller_sha256"], "Wrong Jolt drop compiler")
         tools["feedback"] = tools["core"]
@@ -430,7 +430,7 @@ def linked_route(plan, rev, review, successor=None):
         and data["decision"] == owner["result"],
         "Unverified feedback route",
     )
-    if getattr(successor, "ATTEMPT", None) == "locolemotion_jolt_landing_attempt_v1":
+    if getattr(successor, "ATTEMPT", None) == "locolemotion_jolt_landing_attempt_v2":
         import creature_jolt_landing_jobs
         creature_jolt_landing_jobs.recheck(data, review)
     if getattr(successor, "ATTEMPT", None) == "locolemotion_rapier_landing_attempt_v2":

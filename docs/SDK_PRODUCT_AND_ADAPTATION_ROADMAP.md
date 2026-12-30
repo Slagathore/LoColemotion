@@ -21,21 +21,20 @@ earlier decisions stay in the [dated history](SDK_PRODUCT_AND_ADAPTATION_ROADMAP
 <a id="current-execution-order---2026-12-20"></a>
 <a id="current-execution-order---2026-12-19"></a>
 
-**Resume from [comparison 71](../sdk/discovery/creature_comparison_component_v71.json).**
+**Resume from [comparison 72](../sdk/discovery/creature_comparison_component_v72.json).**
 [Verify source, ownership, identities and receipts](#resume-and-close-a-decision).
-The [first Jolt pilot](../sdk/discovery/creature_jolt_floor_stop_result_v1.json)
-stopped on a floor direction at solve 20, before any of the
-three selected movements. Both pilot and scored roles are
-retired. Keep the earlier [matched comparisons](../sdk/discovery/creature_rapier_comparison_result_v2.json)
-and their control disagreements.
+Retain the [invalid box pilot](../sdk/discovery/creature_jolt_floor_stop_result_v1.json)
+and the [earlier matched cases](../sdk/discovery/creature_rapier_comparison_result_v2.json).
+The new [Jolt plan](../sdk/discovery/creature_jolt_landing_v2.json)
+uses a level plane. Keep all measured floor directions in the test.
 
-1. **Check a level plane in Jolt.** Change the ground in the
-   prepared route only. Verify its geometry, keep every point
-   and preserve the original measurement and movement rules.
-   Freeze fresh roles and run the complete gates. Require all
-   16 pilot starts and independent replay on that source before
-   the 56 scored starts. Match the twelve cases, controls and
-   vetoes across Jolt, Rapier, CPU MuJoCo and Warp.
+1. **Verify the floor and the three movements in Jolt.** Require
+   all 16 ungraded starts on the new source, the four replay
+   partitions, the serial comparison and independent verification.
+   Only the verified pilot on that same publication can admit the 56
+   scored starts. Preserve missed targets and every joint veto.
+   Compare the same twelve cases across Jolt, Rapier, CPU MuJoCo
+   and Warp, including the original controls and loaded solids.
 2. **Keep the near miss separate.** Check which motion to slow
    on the six solves where program 1131 loaded all four feet.
    Preserve the opposite roll, the original controls, every

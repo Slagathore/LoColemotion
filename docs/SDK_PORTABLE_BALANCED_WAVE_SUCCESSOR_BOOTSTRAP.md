@@ -310,6 +310,17 @@ body 4 sign 1 returns later crossed the joint 7 angle boundary.
 Neither the delay nor the early distance gain establishes safe
 walking for twelve seconds.
 
+[Component 72](../sdk/discovery/creature_comparison_component_v72.json)
+fixes a [level plane](../sdk/discovery/creature_jolt_landing_design_v2.json)
+at Y=0 for the new Jolt pilot. The [first pilot](../sdk/discovery/creature_jolt_floor_stop_result_v1.json)
+remains invalid. Both readers check the equation and both transforms
+at reset. They retain the original direction and height checks on
+every measured point. Verify the same four placements, the signed
+motor commands and the first load before comparing the twelve
+program and placement pairs across hosts. The new
+[plan](../sdk/discovery/creature_jolt_landing_v2.json) supplies
+no physical result.
+
 [Component 71](../sdk/discovery/creature_comparison_component_v71.json)
 records one [invalid Jolt start](../sdk/discovery/creature_jolt_floor_stop_result_v1.json).
 Two readers verified four brake commands and 160 measured motor

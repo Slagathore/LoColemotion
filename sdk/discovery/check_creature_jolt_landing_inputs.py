@@ -46,7 +46,7 @@ def rebuild(c, spec, rev, attempt):
                  torque=list(forces), impulse=list(small), dt=pack(1/600))
     raw = spec["declaration"]
     label = "godot_jolt_metered_landing_%s_%d_%02d" % (raw["role"], i, raw["slot"])
-    return dict(host="godot_jolt", schema_version="locolemotion_jolt_landing_input_v1",
+    return dict(host="godot_jolt", schema_version="locolemotion_jolt_landing_input_v2",
                 feedback_schema="locolemotion_prepared_transfer_session_v1", source_commit=rev,
                 engine_sha256=ENGINE, jolt_meter="motor_v2", jolt_contacts="contact_frames_v7",
                 controller_sha256="f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99",
@@ -75,8 +75,8 @@ def design(plan):
     from check_creature_feedback import h, j, verified
     root = Path(".")
     folder = root / "sdk/discovery"
-    raw = folder/"creature_jolt_landing_design_v1.json"
-    assert h(raw) == "56c997fd63afcb5c9374e9d5a0610403f72520e1042a216cf5bfe9e71aec4e9c"
+    raw = folder/"creature_jolt_landing_design_v2.json"
+    assert h(raw) == "b2af8c7cee4ed0534f2524594839a6ce47faf0ed04de93754fc3350ec0aa3b49"
     spec = j(raw)
     refs = {k:j(verified(root, v)) for k, v in spec["predecessors"].items()}
     cfg = refs["protocol"]
@@ -86,21 +86,33 @@ def design(plan):
     assert spec["arms"] == [None,141,135,222,1072,1000,1144]
     assert spec["selected"] == refs["selected"]["confirmed"] == spec["arms"][4:]
     assert cfg["arms"] == refs["cpu_protocol"]["experiment"]["arms"] == spec["arms"]
-    assert spec["gate_only_controls"] == {"godot_jolt_metered":60}
+    assert spec["gate_only_controls"] == {"godot_jolt_metered":69}
     assert refs["rapier"]["component"] == spec["predecessors"]["contracts"]
-    assert refs["checkpoint"]["closed_comparisons"] == {
+    stop = refs["interruption"]
+    assert refs["checkpoint"]["closed_comparisons"] == {"jolt_floor_stop":spec["predecessors"]["interruption"]}
+    assert refs["checkpoint"]["previous_component"] == stop["component"] == spec["predecessors"]["first_jolt"]
+    assert refs["first_jolt"]["previous_component"] == spec["predecessors"]["prior_comparison"]
+    assert stop["plan"] == refs["first_jolt"]["jolt_landing"] == spec["predecessors"]["old_plan"]
+    assert stop["status"] == "invalid_prepared_jolt_pilot" and stop["attempt"]["grade"] is None
+    assert stop["attempt"]["invalid"] == 1 and stop["withheld"]["started"] == 0
+    assert not stop["withheld"]["authorization"] and stop["withheld"]["worlds"] == 56
+    assert identity(spec["floor"]) == identity(dict(shape="plane",normal=[0,1,0],distance_m=0,body="identity",local="identity"))
+    for field in ("arms","openings","selected","rolls_rad","pitch_degrees","tuck_rad","clearance_m","body_order","panel",
+                  "roles","clock","motors","measure","contact_rule","delivery","vetoes","rule","route_rule","evaluator","stop"):
+        assert spec[field] == refs["old_plan"][field]
+    assert refs["prior_comparison"]["closed_comparisons"] == {
         "rapier_landing":spec["predecessors"]["rapier"], "rapier_comparison":spec["predecessors"]["history"]}
     assert cfg["controller_sha256"] == refs["cpu_protocol"]["core_sha256"]
     suites = list(cfg["gates"])
     assert len(suites) == 99 and suites[-1] == ["rapier-landing","test_creature_rapier_landing",80]
-    suites.append(["jolt-landing","test_creature_jolt_landing",132])
+    suites.append(["jolt-landing","test_creature_jolt_landing",142])
     assert len(suites) == 100 and sum(v[2] for v in suites) == TOTAL
     base = refs["base"]
     names = "executables runtime experiment worker_limit_s reply_policy godot_version instrumented_version"
     inherited = {k:base[k] for k in (names+" godot_dependencies reconstruction_limit_s").split()}
     expected = dict(inherited, **spec)
     expected["godot_dependencies"] = base["godot_dependencies"] + ["sdk/discovery/creature_jolt_landing.gd"]
-    expected.update(id="sdk2-jolt-landing-v1", route="sdk2-jolt-landing-route-v1", gates=suites,
+    expected.update(id="sdk2-jolt-landing-v2", route="sdk2-jolt-landing-route-v2", gates=suites,
                     independent_reader="sdk/discovery/check_creature_jolt_landing.py",
                     controller_sha256=cfg["controller_sha256"], reader_schedule=dict(base["reader_schedule"],
                                                                              question=spec["question"]))
@@ -125,4 +137,4 @@ def inputs(plan, rev, route, attempt):
     return packets, models, image
 
 
-TOTAL = 2579 + 132
+TOTAL = 2579 + 142

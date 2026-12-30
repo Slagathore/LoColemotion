@@ -449,7 +449,7 @@ def check_consumption(snapshot, expected):
 def conversation(folder, packet, core, child, limit, monitor=None):
     # Never advance from a partial message. The producer owns one file name at
     # each tick. Publish by exclusive create and a same-directory Windows rename.
-    if packet.get("schema_version") == "locolemotion_jolt_landing_input_v1":
+    if packet.get("schema_version") == "locolemotion_jolt_landing_input_v2":
         from creature_jolt_landing import Session as MeteredLanding
         from creature_jolt_landing_monitor import Monitor
         require(type(monitor) is Monitor and monitor.p is packet, "Missing metered landing feedback")
@@ -508,7 +508,7 @@ def conversation(folder, packet, core, child, limit, monitor=None):
                 # The prepared route retains its raw asks on disk and grades
                 # them independently at exit. The launcher needs the count.
                 prepared = packet.get("schema_version") in ("locolemotion_rapier_landing_input_v2",
-                                                           "locolemotion_jolt_landing_input_v1")
+                                                           "locolemotion_jolt_landing_input_v2")
                 observed.append(tick if prepared else frame)
                 if tick == packet["decisions"]:
                     break

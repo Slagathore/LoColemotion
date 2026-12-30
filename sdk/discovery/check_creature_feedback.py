@@ -79,7 +79,7 @@ def reconstruct_shutdown(raw, packet):
     base = observed["initial"]
     n = packet["decisions"]
     solves = n
-    if packet.get("schema_version") == "locolemotion_jolt_landing_input_v1":
+    if packet.get("schema_version") == "locolemotion_jolt_landing_input_v2":
         assert (n,packet["solver_hz"],packet["frequency"]) == (264,600,120)
         solves = 1320
     # JSON identity also distinguishes integer counts from booleans and floats.
@@ -357,7 +357,7 @@ def inspect_feedback(name, effort=False, *, signed=False, warning=False, stride=
                  "creature_plant_return_v1.json" if plant else "creature_timed_return_v1.json" if timed else
                  "creature_lean_return_v3.json" if lean else "creature_stride_transfer_v1.json")
     if landing:
-        f = D / ("creature_jolt_landing_v1.json" if metered_drop else "creature_rapier_landing_v2.json")
+        f = D / ("creature_jolt_landing_v2.json" if metered_drop else "creature_rapier_landing_v2.json")
     plan = j(f)
     prior = prepared.design(plan) if landing else continuation.design(plan) if stride else review.design(plan) if warning else transfer.design(plan) if signed else meter.design(plan) if effort else plan
     r = j(d / "receipt.json")
@@ -372,7 +372,7 @@ def inspect_feedback(name, effort=False, *, signed=False, warning=False, stride=
             s = j(D/("creature_comparison_component_v27.json" if warning else "creature_comparison_component_v23.json"))
             field = "rapier_warning" if warning else "signed_feedback"
             if landing:
-                s = j(D / ("creature_comparison_component_v70.json" if metered_drop else "creature_comparison_component_v68.json"))
+                s = j(D / ("creature_comparison_component_v72.json" if metered_drop else "creature_comparison_component_v68.json"))
                 field = "jolt_landing" if metered_drop else "rapier_landing"
             if stride:
                 s = j(D / ("creature_comparison_component_v62.json" if tail else
@@ -434,7 +434,7 @@ def inspect_feedback(name, effort=False, *, signed=False, warning=False, stride=
                       "locolemotion_timed_return_attempt_v1" if timed else "locolemotion_lean_return_attempt_v1"
                       if lean else "locolemotion_stride_transfer_attempt_v1")
         if landing:
-            schema = "locolemotion_jolt_landing_attempt_v1" if metered_drop else "locolemotion_rapier_landing_attempt_v2"
+            schema = "locolemotion_jolt_landing_attempt_v2" if metered_drop else "locolemotion_rapier_landing_attempt_v2"
         assert r["schema_version"] == schema and r["ledger_scope"] == plan["ledger_scope"]
         if signed:
             assert r["world_limit"] == plan["route_worlds" if route else "main_worlds"]

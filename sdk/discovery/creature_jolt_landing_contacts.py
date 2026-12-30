@@ -85,7 +85,7 @@ def solved(doc, stamp, population, ids):
         touches.add(body)
         origin, axes, ground, down, opposite = frame_point(row, floor)
         _, _, other, normal, impulse = frame_point(row, 3-floor)
-        require(math.dist(origin,[0.,-.05,0.]) <= 1.e-6 and abs(ground[1]) <= 1.e-5
+        require(math.dist(origin,[0.,0.,0.]) <= 1.e-6 and abs(ground[1]) <= 1.e-5
                 and all(math.dist(v,e) <= 1.e-6 for v,e in zip(axes,[[1,0,0],[0,1,0],[0,0,1]],strict=True))
                 and max(abs(x+y) for x,y in zip(normal, down, strict=True)) <= 1.e-6
                 and all(x == -y for x,y in zip(impulse, opposite, strict=True)), "Invalid floor pair")

@@ -4327,6 +4327,67 @@ carries all four openings forward. Retain the earlier motor projection
 sources, licensing limits and distinction between Jolt images.
 These comparisons add no outside data, training authority or release claim.
 
+### 2026-12-30. A level plane for the prepared Jolt drop
+
+The [first Jolt pilot](../../sdk/discovery/creature_jolt_floor_stop_result_v1.json)
+ended on an unloaded direction at solve 20. Filtering out that
+point would change the test after observation. This
+[successor](../../sdk/discovery/creature_jolt_landing_design_v2.json)
+changes the ground in the prepared route only. The finite box
+is replaced by a plane facing up at Y=0. All nine moving solids
+keep their original dimensions and margins. A different ground
+shape can change the timing and size of the impulses. The old
+brake is excluded from all movement comparisons.
+
+Both readers check the measured plane equation and all entries
+of the static body and shape transforms. At each reported
+contact, reconstruct both witnesses in their detection frames.
+The floor height and the Euclidean distance of the moving normal
+from up must each be within 0.00001 in their original units.
+An unloaded point still has to pass. Keep the signed vertical
+impulse once on the moving side and sum by solid. The first
+positive footprint has the same 0.00005 m horizontal limit and
+signed arm requirement as before.
+
+The first local draft passed 142 focused checks. An indentation
+error in the separate replay program stopped compilation before
+its owner launched. Moving the helper to module scope changed
+the program digest and its dependent bindings. The earlier
+receipt and draft checksums stay separate. All figures below
+use the corrected source and fresh verification identifiers.
+
+| Check before freezing the source | Observed |
+| --- | --- |
+| Independent input comparison | All 16 pilot and 56 scored probe packets matched the retained inputs after restoring their original identifiers and schema |
+| Earlier admission records | The interrupted Jolt receipt and the earlier host approvals could not admit these starts |
+| Earlier decisions checked on their recorded states | 33,792 on Warp and 19,008 each on CPU MuJoCo and Rapier |
+| Software checks per schedule | 2,721 across 100 suites, including 142 for the metered route |
+| Adapter checks per input | 69, including nine on the plane without creating a test body |
+| Totals across input checks | 1,104 for the pilot and 3,864 for the scored schedule |
+
+The [plan](../../sdk/discovery/creature_jolt_landing_v2.json)
+retains the four exposed placements and seven programs, with
+two fresh starts per combination. The 16 ungraded starts must
+first establish setup, delivery, switching, repeat and replay
+agreement. Compare four independent replay partitions with the
+serial read and require the separate reader on the same source.
+Withhold the entire panel on a failed pilot.
+
+For the ungraded brake on body 19, compare only the first 20
+solves against the interrupted record. Keep changes in the order
+of contacts separate from changes in load and motion. Count
+height and direction failures at every point and match the four
+command vectors. This diagnostic cannot grant any credit.
+
+Each of the twelve comparisons needs both fresh copies under
+the same load, joint, command and alignment rules. Preserve
+each failure. Record the first difference in motor commands,
+contact, load and motion. Keep the contact and load histories
+for solves 1,140 through 1,320 as descriptive evidence. They
+carry no new threshold. [Component 72](../../sdk/discovery/creature_comparison_component_v72.json)
+binds both schedules and both later comparison readers. No
+physical start contributed to this decision.
+
 ### 2026-12-30. Why the first Jolt pilot stopped at the floor check
 
 The [first metered pilot](../../sdk/discovery/creature_jolt_floor_stop_result_v1.json)

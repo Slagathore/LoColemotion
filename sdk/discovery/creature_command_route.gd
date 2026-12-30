@@ -225,6 +225,11 @@ func _new_actor() -> RigidBody3D:
 	return RigidBody3D.new()
 
 
+func _place_ground(fixed_body: StaticBody3D) -> void:
+	fixed_body.position = Vector3(0.0, -0.05, 0.0)
+	fixed_body.add_child(_shape({"kind":"box", "size_m":{"x":20.0,"y":0.1,"z":20.0}}))
+
+
 func _construct() -> void:
 	site = SubViewport.new()
 	site.size = Vector2i(1, 1)
@@ -234,11 +239,10 @@ func _construct() -> void:
 	var world := Node3D.new()
 	site.add_child(world)
 	ground = StaticBody3D.new()
-	ground.position = Vector3(0.0, -0.05, 0.0)
 	ground.collision_layer = 1
 	ground.collision_mask = 2
 	ground.physics_material_override = _material()
-	ground.add_child(_shape({"kind":"box", "size_m":{"x":20.0,"y":0.1,"z":20.0}}))
+	_place_ground(ground)
 	world.add_child(ground)
 	var spec: Dictionary = packet["morphology"]["morphology_spec"]
 	var locations := {"torso": Vector3(0, packet["height"], 0)}

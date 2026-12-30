@@ -76,7 +76,7 @@ def impact(step, member=1, positive=True):
     if member:
         point = dict(manifold_point_index=0)
         for i, body in enumerate(([member, 0] if step%2 else [0, member]), 1):
-            origin = [0.,.05 if body else -.05,0.]
+            origin = [0.,.05 if body else 0.,0.]
             sign = 1. if body else -1.
             point.update({f"body{i}_instance_id":100+body, f"body{i}_jolt_id":900+body,
                           f"shape{i}_index":0,f"subshape{i}_id":4294967295,
@@ -207,9 +207,45 @@ class Roster(Fixture):
             self.assertEqual(encode(issued), identity(list(received.values())))
             self.assertEqual(list(owner.keys(route)), list(received))
 
+    def test_invalid_pilot_retired(self):
+        old = load(owner.PLAN.with_name("creature_jolt_landing_v1.json"))
+        with self.assertRaises(ValueError):
+            owner.validate_plan(old)
+        with self.assertRaises(AssertionError):
+            second.design(old)
+        self.assertTrue({old["route"],old["id"]}.isdisjoint((self.cfg["route"],self.cfg["id"])))
+        with self.assertRaises((ValueError,AssertionError)):
+            owner.linked_route(self.cfg, self.rev, old["route"]+"-verification-"+"3"*32)
+
+    def test_floor_frame_and_unloaded_direction(self):
+        order = list(range(100,110))
+        for step in (1,2):
+            floor = 3-step
+            for positive in (True,False):
+                for fault in ("old_origin", "tilted", "height"):
+                    item = impact(step, 2, positive)
+                    point = item["frames"]["points"][0]
+                    # Keep both directions opposite, both witness transforms
+                    # consistent and the moving side at its original height.
+                    if fault == "old_origin":
+                        point[f"body{floor}_transform_at_detection"][0][1] = -.05
+                        point[f"point{floor}_body_local_m"][1] = .05
+                    elif fault == "height":
+                        point[f"point{floor}_world_m"][1] = .000011
+                        point[f"point{floor}_body_local_m"][1] = .000011
+                    else:
+                        # Neither horizontal component alone exceeds the limit.
+                        n = [8.e-6, math.sqrt(1.-2.*(8.e-6)**2), 8.e-6]
+                        point[f"normal{step}_world_unit"] = n
+                        point[f"normal{floor}_world_unit"] = [-x for x in n]
+                    with self.assertRaises(ValueError):
+                        solved(item,step,dict(zip(order,range(10))),{})
+                    with self.assertRaises(AssertionError):
+                        audit.check_hit(item,step,order,{})
+
     def test_admission(self):
         for stamp in ("", "sdk2-rapier-landing-route-v2-verification-"+"2"*32,
-                          "../sdk2-jolt-landing-route-v1-verification-"+"2"*32):
+                          "../sdk2-jolt-landing-route-v2-verification-"+"2"*32):
             with self.assertRaises((ValueError,AssertionError)):
                 owner.linked_route(self.cfg, self.rev, stamp)
 
@@ -550,6 +586,14 @@ CORRUPT = [
     (["sample", "motors", 3,"limits"], [0,0]),
     (["sample", "joints", 6,2], -0.001),
     (["reset", "population"], {}),
+    (["reset", "solids", 0], ["box",0,word(20.),word(.1),word(20.)]),
+    (["reset", "solids", 0,0], "box"),
+    (["reset", "solids", 0,2], word(-1.)),
+    (["reset", "solids", 0,4], word(.05)),
+    (["reset", "solids", 0,6], word(-.05)),
+    (["reset", "solids", 0,8], word(-1.)),
+    (["reset", "solids", 0,18], word(.05)),
+    (["reset", "solids", 0,28], word(-1.)),
     (["reset", "solids"], []),
     (["reset", "population", "floor"], 101),
     (["reset", "solids", 1,1], 24),

@@ -9,7 +9,7 @@ from creature_rapier_landing import IMAGE, word, value, observation
 from creature_rapier_landing import reply as canonical_reply
 
 
-SCHEMA = "locolemotion_jolt_landing_input_v1"
+SCHEMA = "locolemotion_jolt_landing_input_v2"
 ENGINE = "caf58a3c09a918be7328072a7c73b6d7b14642c01f643c5bc52a1dfbc9c39e97"
 HOST = "godot_jolt_metered"
 DT = f32(1./600)

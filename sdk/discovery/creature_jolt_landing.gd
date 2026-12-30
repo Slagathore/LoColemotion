@@ -1,6 +1,6 @@
 extends "res://sdk/discovery/creature_jolt_effort.gd"
 ## Prepared-drop route only. Control advances once for each five measured solves.
-## The floor and all nine rigid bodies use the ordinary articulated constructor.
+## Only the prepared floor changes. The nine moving solids keep their original geometry.
 
 const ENABLE := &"space_set_contact_frames_enabled"
 const FRAMES := &"space_get_contact_frames"
@@ -8,7 +8,7 @@ const SOLVED := &"space_get_solved_contact_telemetry"
 const ENERGY := &"space_get_solver_energy_exchange_telemetry"
 const HZ := 600
 const PERIOD := 1.0 / HZ
-const DROP := "locolemotion_jolt_landing_input_v1"
+const DROP := "locolemotion_jolt_landing_input_v2"
 const PROGRAMS := [null, 141, 135, 222, 1072, 1000, 1144]
 var solves := 0
 var samples := []
@@ -180,8 +180,8 @@ func _setup_ok(doc: Dictionary) -> bool:
 func _gate_drop() -> bool:
 	if not _setup_ok(packet) or not _feedback_tests() or not _replay_checks() or not _meter_checks():
 		return false
-	# One positive and 31 mutated setup inputs. Count only this block and
-	# the 28 explicit response and drain cases in the adapter tally.
+	# One positive and 31 mutated setup inputs. Count this block and
+	# the 28 response and drain cases. Nine floor checks are counted separately.
 	for k in range(31):
 		var changed := packet.duplicate(true)
 		match k:
@@ -233,7 +233,57 @@ func _clock_ok() -> bool:
 
 
 func _checks_passed() -> int:
-	return 60 if _gate_drop() else 0
+	return 69 if _gate_drop() and _plane_checks() else 0
+
+
+func _plane() -> WorldBoundaryShape3D:
+	var boundary := WorldBoundaryShape3D.new()
+	boundary.plane = Plane(Vector3.UP, 0.0)
+	return boundary
+
+
+func _place_ground(fixed_body: StaticBody3D) -> void:
+	var entry := CollisionShape3D.new()
+	entry.shape = _plane()
+	fixed_body.add_child(entry)
+
+
+func _plane_words(raw: Shape3D, world_pose: Transform3D, local_pose: Transform3D) -> Array:
+	if not raw is WorldBoundaryShape3D:
+		return []
+	var surface: Plane = raw.plane
+	if surface != Plane(Vector3.UP, 0.0) or world_pose != Transform3D.IDENTITY or local_pose != Transform3D.IDENTITY:
+		return []
+	# Preserve the measured equation, body in world coordinates and
+	# shape in body coordinates for both readers, including unused axes.
+	var n := surface.normal
+	var row := ["plane", _bits(n.x), _bits(n.y), _bits(n.z), _bits(surface.d)]
+	for pose: Transform3D in [world_pose, local_pose]:
+		for column: Vector3 in [pose.origin, pose.basis.x, pose.basis.y, pose.basis.z]:
+			row.append_array([_bits(column.x), _bits(column.y), _bits(column.z)])
+	return row
+
+
+func _plane_checks() -> bool:
+	# Resources only. No viewport, body, space, time step or world claim.
+	var id := Transform3D.IDENTITY
+	var moved := Transform3D(Basis.IDENTITY, Vector3(0, -0.05, 0))
+	var turned := Transform3D(Basis(Vector3.UP, 0.2), Vector3.ZERO)
+	var raw := _plane()
+	var unit := _bits(1.0)
+	var identity_words := [0,0,0, unit,0,0, 0,unit,0, 0,0,unit]
+	if _plane_words(raw, id, id) != ["plane",0,unit,0,0] + identity_words + identity_words:
+		return false
+	if not _plane_words(BoxShape3D.new(), id, id).is_empty():
+		return false
+	for pose: Transform3D in [moved, turned]:
+		if not _plane_words(raw, pose, id).is_empty() or not _plane_words(raw, id, pose).is_empty():
+			return false
+	for wrong: Plane in [Plane(Vector3.DOWN, 0.0), Plane(Vector3.UP, 0.05), Plane(Vector3(0.6, 0.8, 0), 0.0)]:
+		raw.plane = wrong
+		if not _plane_words(raw, id, id).is_empty():
+			return false
+	return true
 
 
 func _shape(spec: Dictionary) -> CollisionShape3D:
@@ -255,7 +305,12 @@ func _solids() -> Array:
 		if entry == null or entry.disabled or body.get_child_count() != 1 or not entry.transform.is_equal_approx(Transform3D.IDENTITY):
 			return []
 		var raw: Shape3D = entry.shape
-		if raw is BoxShape3D:
+		if i == 0:
+			var floor_words := _plane_words(raw, body.global_transform, entry.transform)
+			if floor_words.is_empty():
+				return []
+			shapes.append(floor_words)
+		elif raw is BoxShape3D:
 			shapes.append(["box", _bits(raw.margin), _bits(raw.size.x), _bits(raw.size.y), _bits(raw.size.z)])
 		elif raw is CapsuleShape3D:
 			shapes.append(["capsule", _bits(raw.margin), _bits(raw.radius), _bits(raw.height)])
