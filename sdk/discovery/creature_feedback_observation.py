@@ -297,9 +297,13 @@ def case(folder, p, metadata, plan, route, *, stride_core=None):
                 and p["host"] == "rapier_parry", "Misbound neutral walk")
     tail = plan.get("schema_version") == "locolemotion_wave_tail_design_v1"
     require(tail == (p.get("schema_version") == "locolemotion_wave_tail_input_v1"), "Crossed tail plan")
+    ramp = plan.get("schema_version") == "locolemotion_wave_ramp_design_v1"
+    require(ramp == (p.get("schema_version") == "locolemotion_wave_ramp_input_v1"), "Crossed ramp plan")
+    tail = tail or ramp
     if tail:
         from creature_wave_tail import IMAGE
-        require(plan["id"] == "sdk2-wave-tail-v1" and plan["route"] == "sdk2-wave-tail-route-v1"
+        require(plan["id"] == ("sdk2-wave-ramp-v1" if ramp else "sdk2-wave-tail-v1")
+                and plan["route"] == ("sdk2-wave-ramp-route-v1" if ramp else "sdk2-wave-tail-route-v1")
                 and plan["controller_sha256"] == p["controller_sha256"] == IMAGE and not p["validate_only"]
                 and p["host"] == "rapier_parry" and p["decisions"] == (1560 if route else 2160),
                 "Wrong extended response")
@@ -362,7 +366,10 @@ def case(folder, p, metadata, plan, route, *, stride_core=None):
         if lean:
             from creature_lean_return_comparison import probes, snapshots
             if tail:
-                from creature_wave_tail import measure
+                if ramp:
+                    from creature_wave_ramp import measure
+                else:
+                    from creature_wave_tail import measure
                 report["activation"] = measure(folder, p, controls, stride_core, m["samples"])
             elif neutral:
                 from creature_neutral_return import measure

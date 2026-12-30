@@ -98,7 +98,11 @@ def validate_plan(p):
     refs = p["predecessors"]
     prev = load(checked(ROOT, refs["checkpoint"]))
     names = {r["path"] for r in prev["source_pins"] + list(refs.values())}
-    names.update(t.relative_to(ROOT).as_posix() for t in D.glob("*.py"))
+    # Component 62 records the exact Python set on that publication.
+    require(sha(COMPONENT) == "4ebb802af7e14994e3736cd5231efe5dd7c7fcdba133d5d232cdd5d0217d2242",
+            "Changed historical wave inventory")
+    names.update(t["path"] for t in load(COMPONENT)["source_pins"]
+                 if t["path"].startswith("sdk/discovery/") and t["path"].endswith(".py"))
     names.add(DESIGN.relative_to(ROOT).as_posix())
     hashes = {item["path"]:item["sha256"] for item in p["source_pins"]}
     require(len(hashes) == len(p["source_pins"]) and names == hashes.keys(), "Incomplete wave files")
@@ -118,9 +122,9 @@ def validate_plan(p):
         prior_binding = binding
     for key in binding["source"]:
         binding["source"][key] = hashes[Path(key).as_posix()]
-    for t in D.glob("*.py"):
-        rel = t.relative_to(ROOT)
-        binding["source"][str(rel)] = hashes[rel.as_posix()]
+    for name, value in hashes.items():
+        if name.startswith("sdk/discovery/") and name.endswith(".py"):
+            binding["source"][str(Path(name))] = value
     require(stock.sha_bindings(binding) == p["binding_digest"], "Wave runtime changed")
 
 

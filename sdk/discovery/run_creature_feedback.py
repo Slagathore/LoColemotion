@@ -79,7 +79,10 @@ def python_controls(folder, record, run, checks=GATES, *, stride=None):
         if stride is not None and index >= 47:
             library, design = stride
             expected = design["controller_sha256"]
-            if design.get("schema_version") == "locolemotion_wave_tail_design_v1":
+            if design.get("schema_version") == "locolemotion_wave_ramp_design_v1":
+                import creature_wave_ramp_contract as ramp
+                library, expected = ramp.suite_library(name, module, library, design)
+            elif design.get("schema_version") == "locolemotion_wave_tail_design_v1":
                 import creature_wave_tail_contract as tail
                 library, expected = tail.suite_library(name, module, library, design)
             elif design.get("schema_version") == "locolemotion_neutral_return_design_v4":
@@ -135,7 +138,8 @@ def command(folder, tools, image, site, packet, prefix, record, study=stock):
                  packet.get("feedback_schema") == "locolemotion_prepared_transfer_session_v1"),
             "Unbound prepared drop")
     if signed:
-        tail = packet["schema_version"] == "locolemotion_wave_tail_input_v1"
+        ramp = packet["schema_version"] == "locolemotion_wave_ramp_input_v1"
+        tail = ramp or packet["schema_version"] == "locolemotion_wave_tail_input_v1"
         neutral = packet["schema_version"] == "locolemotion_neutral_return_input_v1"
         reach = packet["schema_version"] == "locolemotion_reach_return_input_v1"
         plant = packet["schema_version"] == "locolemotion_plant_return_input_v1"
@@ -144,7 +148,8 @@ def command(folder, tools, image, site, packet, prefix, record, study=stock):
         stride = packet["schema_version"] == "locolemotion_stride_transfer_input_v1"
         owner = getattr(study, "ATTEMPT", None)
         require(reach == (owner in ("locolemotion_reach_return_attempt_v1", "locolemotion_cycle_watch_attempt_v2"))
-                and tail == (owner == "locolemotion_wave_tail_attempt_v1")
+                and tail == (owner in ("locolemotion_wave_tail_attempt_v1", "locolemotion_wave_ramp_attempt_v1"))
+                and ramp == (owner == "locolemotion_wave_ramp_attempt_v1")
                 and neutral == (owner == "locolemotion_neutral_return_attempt_v4")
                 and plant == (owner == "locolemotion_plant_return_attempt_v1")
                 and timed == (owner == "locolemotion_timed_return_attempt_v1")
@@ -165,7 +170,9 @@ def command(folder, tools, image, site, packet, prefix, record, study=stock):
         if prepared:
             name = "prepared::checks" if validate else "prepared::run"
         if signed:
-            if tail:
+            if ramp:
+                name = "signed::ramp_checks" if validate else "signed::ramp_run"
+            elif tail:
                 name = "signed::tail_checks" if validate else "signed::tail_run"
             elif neutral:
                 name = "signed::neutral_checks" if validate else "signed::neutral_run"
@@ -225,8 +232,10 @@ def handshake(run, folder, label, args, env, p, core, seconds, study=stock):
                 time.sleep(0.005)
             owner = getattr(study, "ATTEMPT", None)
             if owner in ("locolemotion_cycle_watch_attempt_v2", "locolemotion_neutral_return_attempt_v4",
-                         "locolemotion_wave_tail_attempt_v1"):
-                if owner == "locolemotion_wave_tail_attempt_v1":
+                         "locolemotion_wave_tail_attempt_v1", "locolemotion_wave_ramp_attempt_v1"):
+                if owner == "locolemotion_wave_ramp_attempt_v1":
+                    from creature_wave_ramp import Observer
+                elif owner == "locolemotion_wave_tail_attempt_v1":
                     from creature_wave_tail import Observer
                 elif owner == "locolemotion_neutral_return_attempt_v4":
                     from creature_neutral_return import Observer
@@ -278,7 +287,8 @@ def signed_role(record):
                                            "locolemotion_timed_return_attempt_v1",
                                            "locolemotion_plant_return_attempt_v1",
                                            "locolemotion_neutral_return_attempt_v4", "locolemotion_cycle_watch_attempt_v2",
-                                           "locolemotion_wave_tail_attempt_v1", "locolemotion_rapier_landing_attempt_v2",
+                                           "locolemotion_wave_tail_attempt_v1", "locolemotion_wave_ramp_attempt_v1",
+                                           "locolemotion_rapier_landing_attempt_v2",
                                            "locolemotion_jolt_landing_attempt_v3",
                                            "locolemotion_reach_return_attempt_v1")
 
@@ -330,7 +340,7 @@ def child(run, folder, tools, image, site, packet, record, core, plan, study=sto
         if packet.get("schema_version") in ("locolemotion_stride_transfer_input_v1", "locolemotion_lean_return_input_v1",
                                                "locolemotion_timed_return_input_v1", "locolemotion_plant_return_input_v1",
                                                "locolemotion_reach_return_input_v1", "locolemotion_neutral_return_input_v1",
-                                               "locolemotion_wave_tail_input_v1"):
+                                               "locolemotion_wave_tail_input_v1", "locolemotion_wave_ramp_input_v1"):
             return case(where, packet, m, plan, record["route"], stride_core=core)
         return case(where, packet, m, plan, record["route"])
 
@@ -374,7 +384,8 @@ def execute(folder, plan, record, bindings, study=stock):
     if plan.get("schema_version") in ("locolemotion_stride_transfer_design_v1", "locolemotion_lean_return_design_v1",
                                        "locolemotion_timed_return_design_v1", "locolemotion_plant_return_design_v1",
                                               "locolemotion_reach_return_design_v1", "locolemotion_cycle_watch_design_v2",
-                                       "locolemotion_neutral_return_design_v4", "locolemotion_wave_tail_design_v1"):
+                                       "locolemotion_neutral_return_design_v4", "locolemotion_wave_tail_design_v1",
+                                       "locolemotion_wave_ramp_design_v1"):
         python_controls(folder, record, run, study.GATES, stride=(tools["feedback"], plan))
         study.suite_images(folder, plan, tools)
     else:
@@ -387,7 +398,8 @@ def execute(folder, plan, record, bindings, study=stock):
                                               "locolemotion_lean_return_design_v1",
                                               "locolemotion_timed_return_design_v1", "locolemotion_plant_return_design_v1",
                                               "locolemotion_reach_return_design_v1", "locolemotion_cycle_watch_design_v2",
-                                       "locolemotion_neutral_return_design_v4", "locolemotion_wave_tail_design_v1")
+                                       "locolemotion_neutral_return_design_v4", "locolemotion_wave_tail_design_v1",
+                                       "locolemotion_wave_ramp_design_v1")
     builder = study.rapier_image if signed else rust_image
     image = builder(folder, tools, record, run)
     for p in packets:
@@ -466,7 +478,8 @@ def run_once(physical, route, review, study=stock):
                                               "locolemotion_lean_return_design_v1",
                                               "locolemotion_timed_return_design_v1", "locolemotion_plant_return_design_v1",
                                               "locolemotion_reach_return_design_v1", "locolemotion_cycle_watch_design_v2",
-                                       "locolemotion_neutral_return_design_v4", "locolemotion_wave_tail_design_v1")
+                                       "locolemotion_neutral_return_design_v4", "locolemotion_wave_tail_design_v1",
+                                       "locolemotion_wave_ramp_design_v1")
     initial = study.inputs(plan, physical)
     commit, tools, bindings = initial
     require((route and review is None) or (not route and physical and review)
@@ -546,7 +559,8 @@ def run_once(physical, route, review, study=stock):
             record["artifacts"] = inventory(folder)
             if record["schema_version"] in ("locolemotion_timed_return_attempt_v1", "locolemotion_plant_return_attempt_v1",
                                              "locolemotion_neutral_return_attempt_v4", "locolemotion_cycle_watch_attempt_v2",
-                                           "locolemotion_wave_tail_attempt_v1", "locolemotion_rapier_landing_attempt_v2",
+                                           "locolemotion_wave_tail_attempt_v1", "locolemotion_wave_ramp_attempt_v1",
+                                           "locolemotion_rapier_landing_attempt_v2",
                                            "locolemotion_jolt_landing_attempt_v3",
                                              "locolemotion_reach_return_attempt_v1"):
                 record["inventory_ns"] = time.monotonic_ns() - scan

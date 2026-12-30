@@ -42,10 +42,13 @@ def measure(packet, controls, core, declaration, initial, *, cue=None, respond=F
     n = packet["decisions"]
     ticks = sorted({t for t in PROBES if t < n} | ({cue} if cue is not None else set()))
     factory = Cell
-    require(type(tail) is bool and tail == (packet.get("schema_version") == "locolemotion_wave_tail_input_v1"),
+    require(type(tail) is bool and tail == (packet.get("schema_version") in ("locolemotion_wave_tail_input_v1", "locolemotion_wave_ramp_input_v1")),
             "Wave tail probe mode")
     if tail:
-        from creature_wave_tail import Cell as TailCell, probes, variant as pick, opposite
+        if packet["schema_version"] == "locolemotion_wave_ramp_input_v1":
+            from creature_wave_ramp import Cell as TailCell, probes, variant as pick, opposite
+        else:
+            from creature_wave_tail import Cell as TailCell, probes, variant as pick, opposite
         require(not neutral and not respond and landing is None, "Crossed wave probe request")
         factory = TailCell
         ticks = list(probes(n, cue))
@@ -162,7 +165,7 @@ def _window(packet, views, controls, delivery, grade, end, *, pilot=False):
 
 def endpoints(packet, raw, views, controls, plan, report, route, motor, *, lean=False):
     size = packet["decisions"]
-    tail = packet["schema_version"] == "locolemotion_wave_tail_input_v1"
+    tail = packet["schema_version"] in ("locolemotion_wave_tail_input_v1", "locolemotion_wave_ramp_input_v1")
     require(lean == (tail or packet["schema_version"] in ("locolemotion_lean_return_input_v1", "locolemotion_timed_return_input_v1",
                                                   "locolemotion_plant_return_input_v1", "locolemotion_reach_return_input_v1",
                                                   "locolemotion_neutral_return_input_v1"))

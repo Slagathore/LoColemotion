@@ -21,29 +21,32 @@ earlier decisions stay in the [dated history](SDK_PRODUCT_AND_ADAPTATION_ROADMAP
 <a id="current-execution-order---2026-12-20"></a>
 <a id="current-execution-order---2026-12-19"></a>
 
-**Resume from [comparison 76](../sdk/discovery/creature_comparison_component_v76.json).**
+**Resume from [comparison 77](../sdk/discovery/creature_comparison_component_v77.json).**
 [Verify source, ownership, identities and receipts](#resume-and-close-a-decision).
-The [prepared landing comparison](../sdk/discovery/creature_jolt_comparison_result_v3.json)
-still credits twelve orientation gains and no four-foot load
-in the selected late samples.
+On the [separate catch](../sdk/discovery/creature_rear_catch_result_v1.json),
+the rear hip proposals changed eight commands and added no
+braking effort. Set that correction aside.
+The [earlier eighteen-second walks](../sdk/discovery/creature_wave_tail_result_v1.json)
+kept a lead after a pause and gradual return. All eight
+immediate full returns tipped. Keep the failures.
 
-The [near miss on body 1](../sdk/discovery/creature_rear_catch_result_v1.json)
-kept all four feet loaded for six solves. Pitch dominated all six loaded solves. The two rear hips were at the torque limit on all 40 solves with changed targets. The proposed correction added zero braking effort.
-
-1. **Isolate the wait in walking.** Compare the same ramp at
-   the warning and 32 commands later. Keep opening 7 and the
-   [immediate full return failure](../sdk/discovery/creature_wave_tail_result_v1.json).
-   Require a changed motor target on the warning command,
-   verify both unchanged histories through eighteen seconds
-   and retain any loss in either additional cycle.
-2. **Change the way the legs take load.** Skip the rear hip
-   correction. Compare a change in foot placement before
-   front contact with an active adjustment of leg length.
-   Only one command saw all four feet in the short catch.
-   Check whether the chosen change can take effect in time.
-   Keep both roll directions, the unchanged program and four
-   earlier controls. Require a fresh twelve-second test with
-   all six standing conditions.
+1. **Start the same ramp on the warning.** Run the
+   [six ungraded starts](../sdk/discovery/creature_wave_ramp_v1.json) on body 2.
+   Verify the common warning, the changed motor word on that
+   command and the first 120 commands beyond twelve seconds.
+   Require independent replay before opening the 24 scored
+   starts on the same publication.
+2. **Check the earlier controls and progress.** Read both
+   [unchanged histories](../sdk/discovery/creature_wave_persistence_result_v1.json)
+   through eighteen seconds and each previous immediate
+   return through the shared warning state. Check the new
+   responses against both opening copies and each other
+   through both additional cycles. Keep every veto.
+3. **Prepare for front contact.** First check whether changes to
+   the front hip targets could reach the motors before the six
+   solves of four-foot load on program 1131. Compare placing the
+   feet earlier with bending the knees at contact. Preserve
+   both rolls, all original controls and the standing test.
 
 Use one native child at a time. Four contained offline readers can
 reconstruct a complete panel only after native work exits. Keep the

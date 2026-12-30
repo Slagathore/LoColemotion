@@ -310,6 +310,16 @@ body 4 sign 1 returns later crossed the joint 7 angle boundary.
 Neither the delay nor the early distance gain establishes safe
 walking for twelve seconds.
 
+[Component 77](../sdk/discovery/creature_comparison_component_v77.json)
+keeps the 64-command ramp and changes when it starts.
+The [new schedules](../sdk/discovery/creature_wave_ramp_v1.json)
+use the same warning, both signed starts and opening 7.
+A six-start pilot must demonstrate delivery on both signs.
+Keep the 24 scored starts separate. Compare both unchanged
+controls with their earlier eighteen seconds and inspect
+the first real response at the warning. No standing or
+continuous propulsion claim follows from the design.
+
 [Component 76](../sdk/discovery/creature_comparison_component_v76.json)
 reconstructs the [rear hip and ground impulses](../sdk/discovery/creature_rear_catch_result_v1.json)
 for program 1131. Pitch dominated all six loaded solves. The two rear hips were at the torque limit on all 40 solves with changed targets. The proposed correction added zero braking effort. This is one selected observation.

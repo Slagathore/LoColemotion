@@ -102,7 +102,7 @@ def ground(row,bodies,geom_body):
 def signed_terms(packet):
     if packet.get("feedback_schema") != "locolemotion_signed_feedback_session_v1":
         return None
-    tail = packet["schema_version"] == "locolemotion_wave_tail_input_v1"
+    tail = packet["schema_version"] in ("locolemotion_wave_tail_input_v1", "locolemotion_wave_ramp_input_v1")
     lean = tail or packet["schema_version"] in ("locolemotion_lean_return_input_v1", "locolemotion_timed_return_input_v1",
                                           "locolemotion_plant_return_input_v1", "locolemotion_reach_return_input_v1",
                                         "locolemotion_neutral_return_input_v1")

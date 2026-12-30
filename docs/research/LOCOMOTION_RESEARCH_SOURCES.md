@@ -4327,6 +4327,99 @@ carries all four openings forward. Retain the earlier motor projection
 sources, licensing limits and distinction between Jolt images.
 These comparisons add no outside data, training authority or release claim.
 
+### 2026-12-30. Does the 32-command wait protect the walk?
+
+A walk that restores full amplitude at the warning can tip.
+In the [earlier comparison](../../sdk/discovery/creature_wave_tail_result_v1.json)
+all eight such returns tipped and six later crossed a knee
+limit. A pause followed by a gradual return stayed eligible
+on all eight and kept a lead over opening 7 through eighteen
+seconds. That change combined two choices. The [new design](../../sdk/discovery/creature_wave_ramp_design_v1.json)
+removes only the wait. Changing the warning or ramp length
+as well would leave its contribution unclear.
+
+**Same commands until the warning**
+
+Use exposed bodies 2 and 4 and both signed starts in
+condition 1. Acquire both signs for each program and
+reverse program order for the second copy. Keep identical
+observations up to each intended change. Opening 7 stays
+on its original clock. Both other arms switch to stride
+187 at command 181. From command 520, compare speed with
+one stride earlier. The warning needs three consecutive
+losses strictly above 0.2 m/s. Require the same warning
+on the two stride arms between 522 and 1,343 inclusive.
+
+| Program | At the warning | First full wave amplitude |
+| --- | --- | --- |
+| Opening 7 | Keep the original wave | Already active |
+| Ramp | Begin the 64-command ramp | Offset 63 |
+| Wait and ramp | Zero amplitude for 32 commands, then the same ramp | Offset 95 |
+
+The wave phase keeps running. For ramp commands 1 through
+64, divide the command number by 64 to obtain x. Multiply
+wave amplitude by x squared times (3 minus 2x). Preserve the
+previous velocities, stance, feedback, slew and joint limits.
+Deliver at least one numerically different motor target on
+the warning command. A difference in the sign of zero is
+insufficient. Reconstruct both schedules from each original
+input at the prescribed probes. If the warning never arrives,
+restore the ordinary wave at command 1,440 and deny credit.
+Never extend stride 187 beyond its defined interval.
+
+**Delivery and scoring**
+
+Each role passed 1,571 checks across 63 suites and 128
+adapter checks per input. The separate replay reproduced
+17,280 earlier commands and checked the two responses on four
+warning inputs. The earlier and later ramp schedules gave
+different numerical targets on motors 0, 2, 4, 5 and 6 for
+all four inputs. That first difference came on command 1,098
+on body 2 and 1,096 on body 4. The check refused the earlier
+pilot as an input to the new scored run. These checks opened
+no world.
+
+| Role | Fresh starts | Commands per start | Use |
+| --- | ---: | ---: | --- |
+| Pilot on body 2 | 6 | 1,560 | Delivery and the first extra second |
+| Scored on both bodies | 24 | 2,160 | Two copies per body, sign and arm |
+
+Require the complete pilot, serial and partitioned agreement,
+independent verification and a clean publication before
+scoring. Use the [registered roles](../../sdk/discovery/creature_wave_ramp_v1.json)
+and retain technical refusals separately from completed walks
+with a tilt, a joint crossing or a loss of progress.
+
+Keep the grades at 520 and 1,440 commands and score again at
+1,800 and 2,160. For each endpoint require eligibility and
+positive travel from the start and boundary 240. Forward
+travel from 240 must beat both eligible copies of opening 7.
+Also require progress from 96 commands after the warning to
+1,440 and in each additional 360-command cycle. Require both
+copies and full repeat agreement in all four units.
+
+Only compare responses with matched progress at 520 and a
+common eligible prefix. A preference requires delivery on
+all 24 starts, persistence in every unit and a win on every
+paired start. Either the other response has a motion veto
+or both are eligible and the preferred walk goes strictly
+farther at 2,160. Never assign a distance advantage to a
+veto. A tie, mixed result or loss by both gives no preference.
+
+**Independent historical comparison**
+
+[Component 77](../../sdk/discovery/creature_comparison_component_v77.json)
+binds the independent checks of both publications. For each
+unchanged arm compare every command and all 2,161 boundary
+states with the earlier walk. For the immediate full return
+compare commands before the warning and observations through
+the warning. Report the first different applied target,
+motion and contact separately. Record the smallest lead and
+any loss or regain after twelve seconds. A cue or historical
+mismatch blocks attribution. A timing lead needs fresh
+confirmation. These starts cannot settle sustained propulsion,
+transfer to another engine or performance on new bodies.
+
 ### 2026-12-30. Rear hip effort when all four feet carried weight
 
 The [original batch](../../sdk/discovery/creature_pitch_landing_result_v1.json)

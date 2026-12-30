@@ -86,11 +86,12 @@ def survey(key, p, body, record, version, motor=None, *, signed=None):
         assert p["feedback_schema"] == "locolemotion_signed_feedback_session_v1"
         lean = p["schema_version"] in ("locolemotion_lean_return_input_v1", "locolemotion_timed_return_input_v1",
                                               "locolemotion_plant_return_input_v1", "locolemotion_reach_return_input_v1",
-                                  "locolemotion_neutral_return_input_v1", "locolemotion_wave_tail_input_v1")
+                                  "locolemotion_neutral_return_input_v1", "locolemotion_wave_tail_input_v1",
+                                  "locolemotion_wave_ramp_input_v1")
         assert not lean or p["host"] == "rapier_parry"
         stride = lean or p["schema_version"] == "locolemotion_stride_transfer_input_v1"
         assert ("continuation" in p) == stride
-        durations = (1560, 2160) if p["schema_version"] == "locolemotion_wave_tail_input_v1" else (
+        durations = (1560, 2160) if p["schema_version"] in ("locolemotion_wave_tail_input_v1", "locolemotion_wave_ramp_input_v1") else (
             (1200, 1440) if lean else (209, 1440) if stride else (145, 1440))
         assert identity(signed) == identity(p["envelope"]) and steps in durations
         assert signed["condition"] == 1 and signed["speed"] in (-.0045, .0045)
@@ -661,8 +662,13 @@ def replay(p, where, core, profile, views, stamps, raw):
             assert p["seed"] == 1062259 and identity(profile) == identity(p["assignment"]["profile"])
             if p["schema_version"] in ("locolemotion_lean_return_input_v1", "locolemotion_timed_return_input_v1",
                                               "locolemotion_plant_return_input_v1", "locolemotion_reach_return_input_v1",
-                                  "locolemotion_neutral_return_input_v1", "locolemotion_wave_tail_input_v1"):
-                if p["schema_version"] == "locolemotion_wave_tail_input_v1":
+                                  "locolemotion_neutral_return_input_v1", "locolemotion_wave_tail_input_v1",
+                                  "locolemotion_wave_ramp_input_v1"):
+                if p["schema_version"] == "locolemotion_wave_ramp_input_v1":
+                    from check_creature_wave_ramp_inputs import binding, Cell as Continuing
+                    from check_creature_wave_ramp_replay import annotate as wave_history, reenact as replay_return
+                    wave_history(views, raw["samples"], controls, p)
+                elif p["schema_version"] == "locolemotion_wave_tail_input_v1":
                     from check_creature_wave_tail_inputs import binding, Cell as Continuing
                     from check_creature_wave_tail_replay import annotate as wave_history, reenact as replay_return
                     wave_history(views, raw["samples"], controls, p)
@@ -685,7 +691,8 @@ def replay(p, where, core, profile, views, stamps, raw):
                     from check_creature_lean_return_inputs import binding, Cell as Continuing
                     from check_creature_lean_return_replay import annotate, reenact as replay_return
                 if p["schema_version"] not in ("locolemotion_plant_return_input_v1", "locolemotion_reach_return_input_v1",
-                                  "locolemotion_neutral_return_input_v1", "locolemotion_wave_tail_input_v1"):
+                                  "locolemotion_neutral_return_input_v1", "locolemotion_wave_tail_input_v1",
+                                  "locolemotion_wave_ramp_input_v1"):
                     annotate(views, raw["samples"], controls)
                 controller = Continuing(core, binding(p), seed=1062259)
             elif p["schema_version"] == "locolemotion_stride_transfer_input_v1":
@@ -716,7 +723,8 @@ def replay(p, where, core, profile, views, stamps, raw):
                 state, stability, kin = observed(p, r, s, event["command"], k)
                 if p.get("schema_version") in ("locolemotion_lean_return_input_v1", "locolemotion_timed_return_input_v1",
                                               "locolemotion_plant_return_input_v1", "locolemotion_reach_return_input_v1",
-                                  "locolemotion_neutral_return_input_v1", "locolemotion_wave_tail_input_v1"):
+                                  "locolemotion_neutral_return_input_v1", "locolemotion_wave_tail_input_v1",
+                                  "locolemotion_wave_ramp_input_v1"):
                     replay_return(p, controller, event, k, state, stability, kin, r, core)
                 elif p.get("schema_version") == "locolemotion_stride_transfer_input_v1":
                     from check_creature_stride_transfer_replay import reenact
@@ -885,8 +893,9 @@ def recount(packet, views, raw, codes, first, path, case, route, motor=None):
                 assert packet["schema_version"] == "locolemotion_stride_transfer_input_v1" or (
                     packet["schema_version"] in ("locolemotion_lean_return_input_v1", "locolemotion_timed_return_input_v1",
                                               "locolemotion_plant_return_input_v1", "locolemotion_reach_return_input_v1",
-                                  "locolemotion_neutral_return_input_v1", "locolemotion_wave_tail_input_v1") and rap)
-            elif packet.get("schema_version") == "locolemotion_wave_tail_input_v1":
+                                  "locolemotion_neutral_return_input_v1", "locolemotion_wave_tail_input_v1",
+                                  "locolemotion_wave_ramp_input_v1") and rap)
+            elif packet.get("schema_version") in ("locolemotion_wave_tail_input_v1", "locolemotion_wave_ramp_input_v1"):
                 assert rap and n in (1440, 1800, 2160)
             else:
                 assert n == 1440

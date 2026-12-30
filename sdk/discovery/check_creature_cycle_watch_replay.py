@@ -83,7 +83,7 @@ def replay(root, packet, file):
             row = json.loads(line)
             assert len(row) == 7 and identity(row[:3]) == identity([t, previous, foot_set(snap)])
             reading = delta = None
-            if t < (1440 if packet.get("schema_version") == "locolemotion_wave_tail_input_v1" else n):
+            if t < (1440 if packet.get("schema_version") in ("locolemotion_wave_tail_input_v1", "locolemotion_wave_ramp_input_v1") else n):
                 torso, = [q["orientation_xyzw"] for q in snap["snapshot"]["ordered_bodies"] if q["body_id"] == "torso"]
                 tilt.append(t >= 182 and 1.-2.*(torso["x"]**2+torso["z"]**2) < math.cos(.2))
                 if trigger is None and t >= 184 and all(tilt[-3:]):

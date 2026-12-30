@@ -458,6 +458,9 @@ def conversation(folder, packet, core, child, limit, monitor=None):
         from creature_rapier_landing import Session as Landing
         require(monitor is None, "Unexpected prepared supervisor")
         policy = Landing(core, packet)
+    elif packet.get("schema_version") == "locolemotion_wave_ramp_input_v1":
+        from creature_wave_ramp import RampSession
+        policy = RampSession(core, packet, monitor)
     elif packet.get("schema_version") == "locolemotion_wave_tail_input_v1":
         from creature_wave_tail import TailSession
         policy = TailSession(core, packet, monitor)

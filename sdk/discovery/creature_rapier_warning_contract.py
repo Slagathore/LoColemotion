@@ -79,7 +79,15 @@ def validate_plan(p):
             "Unbound Rapier diagnostic")
     base = load(checked(ROOT,p["signed_transfer"]))
     required = {x["path"] for x in base["source_pins"]}
-    required.update(v.relative_to(ROOT).as_posix() for v in D.glob("*creature_rapier_*.py"))
+    # Comparison 27 fixes the inventory used by the original warning run.
+    # Files for later landing studies share the prefix and were absent then.
+    require(sha(COMPONENT) == "9b79237b3eeb5a5e5c69a936e5b251b6ebf8c47add737466c33aa37c94e307a1",
+            "Changed warning comparison")
+    history = load(COMPONENT)
+    require(encode(p) == encode(load(checked(ROOT, history[FIELD]))), "Changed warning plan")
+    required.update(r["path"] for r in history["source_pins"]
+                    if r["path"].startswith("sdk/discovery/")
+                    and "creature_rapier_" in r["path"] and r["path"].endswith(".py"))
     required.update({DESIGN.relative_to(ROOT).as_posix(), p["independent_reader"],
                      p["signed_transfer"]["path"], p["delivery_review"]["path"],
                      p["rehearsal"]["path"], p["component"]["path"]})

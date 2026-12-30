@@ -177,15 +177,18 @@ training_data_authority witness_policy worker_limit_s world_build_count""".split
     assert sorted(k for k,v in prior_sources.items() if public.get(k) != v) == spec["revised_sources"]
     assert "sdk/discovery/creature_neutral_return.py" not in spec["revised_sources"]
     assert "sdk/adapters/rapier/src/development/creature_signed_feedback.rs" in spec["revised_sources"]
-    assert set(public) == (set(prior_sources) | {v["path"] for v in refs.values()} |
-                           {src.as_posix()} | {item.as_posix() for item in D.glob("*.py")})
+    receipt = D/"creature_comparison_component_v62.json"
+    assert previous.digest(receipt) == "4ebb802af7e14994e3736cd5231efe5dd7c7fcdba133d5d232cdd5d0217d2242"
+    historical = {z["path"] for z in json.loads(receipt.read_bytes())["source_pins"]
+                  if z["path"].startswith("sdk/discovery/") and z["path"].endswith(".py")}
+    assert set(public) == set(prior_sources) | {v["path"] for v in refs.values()} | {src.as_posix()} | historical
     role = fresh["main"]
     base = E.resolve(strict=True)/role["archive_relative_path"]
     assert base.resolve(strict=True) == base and base.parent == E.resolve()
     before = previous.read(base, role["receipt"])["bindings"]
     assert hashlib.sha256(identity(before)).hexdigest() == neutral["binding_digest"]
     sources = {k:public[Path(k).as_posix()] for k in before["source"]}
-    for name in D.glob("*.py"):
-        sources[str(name)] = public[name.as_posix()]
+    for name in historical:
+        sources[str(Path(name))] = public[name]
     assert hashlib.sha256(identity(dict(before, source=sources))).hexdigest() == plan["binding_digest"]
     return prior
