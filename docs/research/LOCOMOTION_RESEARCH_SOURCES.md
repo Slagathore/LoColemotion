@@ -4327,6 +4327,289 @@ carries all four openings forward. Retain the earlier motor projection
 sources, licensing limits and distinction between Jolt images.
 These comparisons add no outside data, training authority or release claim.
 
+### 2026-12-30. Agreement on prepared landings across the three target engines
+
+The three target engines repeated the same twelve prepared
+landing gains selected on Warp. All 120 starts of the three
+selected programs stayed within the joint limits. The torso
+still carried load throughout the last 181 solves on body 19.
+Neither body loaded all four feet together on any of those
+solves. These drops leave the standing problem open.
+
+The [design](../../sdk/discovery/creature_jolt_landing_design_v3.json)
+kept two bodies, four starting positions and three variants.
+The three variants use the same held leg targets after the
+switch. Count these as three versions of one strategy. The [comparison](../../sdk/discovery/creature_jolt_landing_result_v3.json)
+retains both fresh starts for every movement, including the
+brake and each of the three unchanged strokes.
+
+**Delivery before scoring**
+
+Both roles ran the 2,737 checks on the
+[same source](../../sdk/discovery/creature_comparison_component_v74.json) before simulation. Each role also tested every native packet with 90 checks before simulation.
+All 16 pilot starts completed. The four brakes first loaded the
+intended target, both repeated pairs matched, and all twelve
+active starts moved their targets on time. The partitioned and
+serial reconstructions agreed. Independent verification of the
+pilot admitted the 56 scored starts. All completed.
+
+| Pilot pose | Program | Switch command | First changed target | First differing solve | Matched |
+| --- | ---: | ---: | ---: | ---: | --- |
+| 19 near | 1072 | 13 | 13 | 66 | Yes |
+| 19 near | 1000 | 15 | 15 | 76 | Yes |
+| 19 near | 1144 | 17 | 17 | 86 | Yes |
+| 1 side | 1072 | 20 | 20 | 101 | Yes |
+| 1 side | 1000 | 17 | 17 | 86 | Yes |
+| 1 side | 1144 | 20 | 24 | 121 | Yes |
+
+Commands start at zero. The first changed target is the first
+different numerical velocity at float32 precision on the same
+input. A signed zero alone does not count. The solve column
+compares applied controls with the separately started original
+stroke. Command k first applies on solve 5k + 1. These pilot
+measurements check delivery and receive no score.
+
+**The point that stopped the earlier pilots**
+
+On the [previous plane](../../sdk/discovery/creature_jolt_floor_stop_result_v2.json),
+the upper front left leg had an unloaded point on solve 20.
+The distance of its normal from vertical was 0.00043417.
+With body-pair contact reuse disabled the point was still
+present and still unloaded. The distance fell to 0.000000028.
+All 52 points in the new prefix met the same 0.00001 direction
+limit. Both runs passed the floor height check.
+
+The starting state and four brake commands matched. The ordered
+point records first differed on solve 2. The moving bodies, hinges
+and motor observations first differed on solve 19. Both runs
+loaded only the torso on solves 19 and 20. No body had earlier
+positive load. Both setting reads confirmed that the isolated
+project requested fresh detection. Neither run identified which
+internal collision branch produced the earlier error. The new
+brake completed all 1,320 solves. Successful completion leaves
+the separate shutdown path on refusal untested in a live start.
+
+The table below compares delivery on the two ungraded positions.
+The number in parentheses after a brake's first loaded solve
+identifies the loaded body. Solid 1 is the torso and 8 is the
+upper rear right leg. A response row gives the switch command
+and first changed target. The three other responses matched
+on both command indices across all three implementations.
+
+| Input | CPU MuJoCo | Rapier | Jolt |
+| --- | ---: | ---: | ---: |
+| 19 near brake | 20 (1) | 20 (1) | 19 (1) |
+| 19 near response 1144 | 18 / 18 | 18 / 18 | 17 / 17 |
+| 1 side brake | 20 (8) | 20 (8) | 19 (8) |
+| 1 side response 1072 | 21 / 21 | 21 / 21 | 20 / 20 |
+| 1 side response 1000 | 18 / 18 | 18 / 18 | 17 / 17 |
+
+**Late alignment**
+
+The brake gave the highest control score on every placement
+in every implementation. All 28 Jolt pairs repeated exactly.
+Jolt's selected starts beat the strongest control by at least
+0.35137 and improved by at least 0.15982 from solve 240.
+
+The larger lead on body 1 came from the brake finishing much
+lower. Jolt actually finished lower on every matched selected
+start, by 0.02632 to 0.06352 compared with Rapier and 0.01453
+to 0.03960 compared with CPU MuJoCo or Warp.
+
+The table gives the range of final minima across selected
+starts. For the same program and placement it also shows
+the lowest repeat, the strongest brake and their difference.
+Differences use the unrounded values. This descriptive check
+leaves the rules and grades fixed.
+
+| Implementation | Selected range | 1072 on body 1 near | Best brake there | Lead there |
+| --- | ---: | ---: | ---: | ---: |
+| Warp | 0.42825 to 0.47557 | 0.42825 | 0.23779 | 0.19046 |
+| CPU MuJoCo | 0.42825 to 0.47557 | 0.42825 | 0.23778 | 0.19047 |
+| Rapier | 0.44831 to 0.48754 | 0.45147 | 0.43076 | 0.02071 |
+| Jolt | 0.38865 to 0.46104 | 0.39065 | 0.03728 | 0.35337 |
+
+The next table covers all twelve Jolt decisions.
+
+| Pose | Program | CPU credit | Rapier credit | Jolt minimum | Best control | Lead | Change from solve 240 | Clear | Pass | Credited |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| 19 near | 1072 | Yes | Yes | 0.46103 | 0.03658 | 0.42445 | 0.23564 | 2 | 2 | Yes |
+| 19 near | 1000 | Yes | Yes | 0.46102 | 0.03658 | 0.42443 | 0.24044 | 2 | 2 | Yes |
+| 19 near | 1144 | Yes | Yes | 0.46103 | 0.03658 | 0.42444 | 0.23309 | 2 | 2 | Yes |
+| 19 side | 1072 | Yes | Yes | 0.46104 | 0.03558 | 0.42546 | 0.28959 | 2 | 2 | Yes |
+| 19 side | 1000 | Yes | Yes | 0.46102 | 0.03558 | 0.42544 | 0.30190 | 2 | 2 | Yes |
+| 19 side | 1144 | Yes | Yes | 0.46102 | 0.03558 | 0.42544 | 0.24520 | 2 | 2 | Yes |
+| 1 near | 1072 | Yes | Yes | 0.39065 | 0.03728 | 0.35337 | 0.16497 | 2 | 2 | Yes |
+| 1 near | 1000 | Yes | Yes | 0.38865 | 0.03728 | 0.35137 | 0.16472 | 2 | 2 | Yes |
+| 1 near | 1144 | Yes | Yes | 0.38905 | 0.03728 | 0.35177 | 0.15982 | 2 | 2 | Yes |
+| 1 side | 1072 | Yes | Yes | 0.39055 | 0.01645 | 0.37410 | 0.21632 | 2 | 2 | Yes |
+| 1 side | 1000 | Yes | Yes | 0.39092 | 0.01645 | 0.37447 | 0.21396 | 2 | 2 | Yes |
+| 1 side | 1144 | Yes | Yes | 0.39074 | 0.01645 | 0.37429 | 0.19606 | 2 | 2 | Yes |
+
+The final minimum is the lowest vertical component of the torso
+up axis on solves 1140 through 1320. One means upright.
+The first two credit columns are the earlier decisions for the same placement and movement.
+The remaining columns describe Jolt. Lead and change show the smaller value on two starts.
+Lead uses the highest final minimum of the eight same-pose
+controls, including those with vetoes. Change compares each
+start's final minimum with its alignment at solve 240.
+
+Clear counts starts without a veto. For Pass, the minimum gain
+from the starting orientation must be positive and beat the
+better brake on each of two windows, solves 120 to 240 and
+240 to 1320 inclusive. Lead and change must both be positive.
+A credited case needs both starts to pass, matching repeats
+on all seven arms at that pose and both interventions
+identified. The unrounded margin must exceed 0.00001.
+Near and side denote the 1.45 radian and exact side starts on
+the indicated body. The number in the Pose column identifies the body.
+
+**When the histories separated**
+
+The [Jolt, Rapier, CPU and Warp comparison](../../sdk/discovery/creature_jolt_comparison_result_v3.json)
+passed 6,205 checks. Two readings reconstructed
+78,144 commands and 390,720 solves each. The pilots are excluded.
+
+Each reading matched 368 pairs from 296 scored histories.
+Jolt reported contacts from solve 1 in all 56 starts. The first
+positive vertical load arrived on solve 19 in 40 and on solve
+20 in 16. In every active pair the motor targets first differed
+by over 0.001 rad/s on solve 6, before that first load.
+
+The earlier implementations agreed on the command indices of
+the switch and response in all twelve cases. Jolt switched
+one command sooner on seven. The target changed one command
+sooner on six. In the seventh case, program 1144 on body 19 at
+exact side, Jolt switched at 22 and the others at 23. All four
+first changed their target at 24. The table below compares
+the full command histories, including the original strokes.
+
+| First disagreement | Warp (256) | CPU MuJoCo (56) | Rapier (56) |
+| --- | ---: | ---: | ---: |
+| Motor target value | 192 (1 to 6) | 48 (1 to 6) | 48 (1 to 6) |
+| Motor target over 0.001 rad/s | 192 (6) | 48 (6) | 48 (6) |
+| Floor contact set | 256 (1) | 56 (1) | 56 (1) |
+| Bodies with positive vertical load | 256 (19 to 20) | 56 (19 to 20) | 56 (19 to 320) |
+| Joint angle over 0.001 rad | 256 (10 to 20) | 56 (10 to 20) | 56 (14 to 22) |
+| Torso up component over 0.00001 | 256 (1 to 19) | 56 (1 to 19) | 56 (2 to 20) |
+| Joints beyond their limits | 72 (277 to 607) | 16 (277 to 461) | 18 (277 to 699) |
+
+Each column compares Jolt with the named host on matching
+inputs. Each entry gives the number of pairs that differed
+and, in parentheses, the earliest and latest first disagreement.
+A single step means every first disagreement fell on that
+step. Each step lasts 1/600 second. The two target rows use
+binary32 values and ignore the sign of zero. The thresholds
+use strict absolute differences. The load row compares which
+solids carried positive vertical load in each host's own reading.
+Impulse and force magnitudes stay separate.
+
+Each earlier Warp repetition contributes a pair for each matching
+new start. For each target engine, pair the same copy of each
+assignment. Reusing histories in these comparisons leaves the
+decision at twelve cases.
+
+Each pair of implementations uses the same twelve cases. For each target engine, credit requires both fresh starts
+to pass, identified changes to the targets and agreement
+between repeats on every arm. Warp's count uses the four earlier
+finishes for each selected movement.
+All twelve were selected for that result.
+
+| Left | Right | Both | Left only | Right only | Neither |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Warp | CPU MuJoCo | 12 | 0 | 0 | 0 |
+| Warp | Rapier | 12 | 0 | 0 | 0 |
+| Warp | Jolt | 12 | 0 | 0 | 0 |
+| CPU MuJoCo | Rapier | 12 | 0 | 0 | 0 |
+| CPU MuJoCo | Jolt | 12 | 0 | 0 | 0 |
+| Rapier | Jolt | 12 | 0 | 0 | 0 |
+
+**Joint limits on the scored starts**
+
+| Host | Controls with a crossing | Selected starts with a crossing |
+| --- | ---: | ---: |
+| Warp | 36/80 | 0/48 |
+| CPU MuJoCo | 16/32 | 0/24 |
+| Rapier | 18/32 | 0/24 |
+| Jolt | 14/32 | 0/24 |
+
+The table below lists every placement and program where the
+hosts differed on whether a joint crossed a limit, or repeats
+split. The number after each fraction is the first offending
+solve. Different first solves are shown together. Earlier
+and later crossings count once per start in these fractions.
+
+| Placement | Program | Warp | CPU MuJoCo | Rapier | Jolt |
+| --- | --- | --- | --- | --- | --- |
+| 1 side | 141 | 4/4 at 461 | 2/2 at 461 | 2/2 at 699 | 0/2 |
+| 1 side | 222 | 4/4 at 607 | 0/2 | 2/2 at 661 | 0/2 |
+
+**Vertical impulse check in Jolt**
+
+Subtract gravity from the change in vertical momentum, then
+subtract the recorded ground impulse. A signed sum can hide
+opposing errors. The peak column shows the largest absolute
+difference in one solve. All three measurements use N s.
+They have no performance cutoff.
+
+| Starts | Solves | Ground impulse | Signed difference | Peak | Solve |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 16 pilot | 21,120 | 1625.67 | -1.122e-4 | 1.653e-6 | 1082 |
+| 56 scored | 73,920 | 5689.63 | -3.989e-4 | 1.781e-6 | 1240 |
+
+Of 444,942 recorded points in the panel, 82
+had a negative vertical component on the moving side.
+All 73,920 solves had recorded points. The mean absolute
+difference was 4.243e-8 N s. The largest
+offset between a later detection frame and the preceding
+body reading was 0 m at the origin and 0 in
+a basis entry. Continuous collision detection was active on
+0 solves. The energy record was incomplete on
+0 solves. These counts can overlap.
+
+**What carried the load late in the drop**
+
+| Host | Programs | Starts | Solves | Torso seen | Torso loaded | Any upper | Four distal | Distal only | Exactly four | No load |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Warp | selected | 48 | 8688 | 4344 | 4344 | 4344 | 0 | 0 | 0 | 0 |
+| Warp | controls | 80 | 14480 | 11420 | 11420 | 2896 | 0 | 0 | 0 | 164 |
+| CPU MuJoCo | selected | 24 | 4344 | 2172 | 2172 | 2172 | 0 | 0 | 0 | 0 |
+| CPU MuJoCo | controls | 32 | 5792 | 4990 | 4990 | 724 | 0 | 0 | 0 | 78 |
+| Rapier | selected | 24 | 4344 | 2172 | 2172 | 2172 | 0 | 0 | 0 | 0 |
+| Rapier | controls | 32 | 5792 | 5068 | 5068 | 654 | 0 | 70 | 0 | 0 |
+| Jolt | selected | 24 | 4344 | 4344 | 2172 | 836 | 0 | 1316 | 0 | 20 |
+| Jolt | controls | 32 | 5792 | 5792 | 5068 | 724 | 0 | 0 | 0 | 0 |
+
+Each start contributes 181 solves. The selected group includes
+every start of programs 1072, 1000 and 1144. Controls include
+the brake and all three unchanged strokes, including vetoes.
+Torso seen counts contact reports. A load requires a positive
+vertical reaction on that solid. Four distal allows additional
+loads. Distal only allows one to four distal links with no
+other load. Exactly four requires all four distal links with no
+other load. Counts can overlap. Repeated samples within a start
+describe its motion. They give no extra votes or standing credit.
+
+**Interpretation**
+
+Body 19 carried load on its torso in all 10,860 selected late
+samples. On body 1 the torso carried none. At least one upper
+leg carried load throughout that window on body 1 in Warp,
+CPU MuJoCo and Rapier. In Jolt an upper leg carried load on
+836 of 2,172 such solves, only distal links carried load on
+1,316, and 20 had no load. Jolt reported torso contact on
+every one of those solves. Counting contact alone would have
+misidentified the support.
+
+The shared gain is a change in orientation from a prepared
+drop on two exposed bodies. The size of the gain depends on
+the control. Two original strokes on body 1 at exact side
+also disagreed on joint limits. Keep each implementation's
+measurements and vetoes. The comparison establishes neither
+solver equivalence nor recovery after a disturbance. Use the
+separate six solves of four-foot support in program 1131 to
+choose the next motion to test.
+
 ### 2026-12-30. A prepared Jolt drop with fresh contact detection
 
 The [two earlier brakes](../../sdk/discovery/creature_jolt_floor_stop_result_v2.json)

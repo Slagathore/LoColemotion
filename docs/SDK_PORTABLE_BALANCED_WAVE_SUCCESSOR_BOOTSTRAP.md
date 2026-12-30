@@ -310,6 +310,34 @@ body 4 sign 1 returns later crossed the joint 7 angle boundary.
 Neither the delay nor the early distance gain establishes safe
 walking for twelve seconds.
 
+[Component 75](../sdk/discovery/creature_comparison_component_v75.json)
+records the [Jolt placements](../sdk/discovery/creature_jolt_landing_result_v3.json)
+and the [matched histories](../sdk/discovery/creature_jolt_comparison_result_v3.json).
+The three target engines repeated the same twelve prepared
+landing gains selected on Warp. All 120 starts of the three
+selected programs stayed within the joint limits. The torso
+still carried load throughout the last 181 solves on body 19.
+Neither body loaded all four feet together on any of those
+solves. These drops leave the standing problem open.
+
+Body 19 carried load on its torso in all 10,860 selected late
+samples. On body 1 the torso carried none. At least one upper
+leg carried load throughout that window on body 1 in Warp,
+CPU MuJoCo and Rapier. In Jolt an upper leg carried load on
+836 of 2,172 such solves, only distal links carried load on
+1,316, and 20 had no load. Jolt reported torso contact on
+every one of those solves. Counting contact alone would have
+misidentified the support.
+
+The shared gain is a change in orientation from a prepared
+drop on two exposed bodies. The size of the gain depends on
+the control. Two original strokes on body 1 at exact side
+also disagreed on joint limits. Keep each implementation's
+measurements and vetoes. The comparison establishes neither
+solver equivalence nor recovery after a disturbance. Use the
+separate six solves of four-foot support in program 1131 to
+choose the next motion to test.
+
 [Component 74](../sdk/discovery/creature_comparison_component_v74.json)
 sets the [isolated Jolt project](../sdk/discovery/creature_jolt_landing_design_v3.json)
 to request fresh contact detection. The level plane, every floor
