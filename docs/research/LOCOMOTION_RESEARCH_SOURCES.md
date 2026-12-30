@@ -4327,6 +4327,137 @@ carries all four openings forward. Retain the earlier motor projection
 sources, licensing limits and distinction between Jolt images.
 These comparisons add no outside data, training authority or release claim.
 
+### 2026-12-30. Two start times for the same restoration ramp
+
+**The timing decision**
+
+Start the 64-command rise on the warning for the next
+Rapier comparison. It moved the torso 15.2 to 17.5 cm
+farther than waiting 32 commands before the same rise.
+Both passed the [registered rule](../../sdk/discovery/creature_wave_ramp_design_v2.json)
+on both copies of each of four conditions. Starting the
+rise immediately differs from restoring full amplitude
+in a single command. The [earlier abrupt return](../../sdk/discovery/creature_wave_tail_result_v1.json)
+tipped in all eight starts.
+
+The [new pilot and scored panel](../../sdk/discovery/creature_wave_ramp_result_v2.json)
+used separate starts on one publication. Both roles
+passed 1,579 controls in 63 suites and each start passed
+128 adapter checks. The serial and four-worker reads of
+the six ungraded pilot starts agreed on 9,360 commands.
+The independent reader then reconstructed all 51,840
+commands of the 24 scored walks at 120 Hz. All 24 had
+complete delivery, passed every window and avoided tilt
+and joint vetoes. The [first pilot](../../sdk/discovery/creature_wave_ramp_failure_v1.json)
+retains its failed read and has no grade.
+
+**Where the extra distance came from**
+
+Each row averages eight starts. Leads use the difference
+in forward torso travel from two seconds against the
+matched opening 7. Interval columns give travel within
+the interval. Distances are in meters. Speed is the mean
+world X velocity of the mass center in m/s over the last
+six seconds.
+
+| Response | Eligible at 18 s | Lead at 12 s | 12 to 15 s | 15 to 18 s | Lead at 18 s | Late mean speed |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Opening 7 | 8 of 8 | 0.00000 | 0.35982 | 0.35818 | 0.00000 | 0.11989 |
+| Ramp | 8 of 8 | 0.35465 | 0.36100 | 0.36298 | 0.36062 | 0.12084 |
+| Wait and ramp | 8 of 8 | 0.19535 | 0.35954 | 0.36165 | 0.19855 | 0.12036 |
+
+In the first 32 commands after the alarm the early ramp
+went 1.17 cm farther backward. It made up 9.85 cm on the
+delayed ramp over the next 64 commands. That put it
+8.68 cm ahead after 0.8 seconds. By twelve seconds its
+mean advantage was 15.93 cm. Only another 0.28 cm
+separated the means over the next six seconds. Every
+walk had some backward velocity in that final interval.
+
+The first two columns below start at the matched warning
+and split the following 96 commands. The third runs from
+that point to twelve seconds. The last 720 commands cover
+twelve through eighteen seconds. The opening uses the
+cue of its paired responses. Its lead over itself is zero.
+
+| Response | First 32 | Next 64 | Then to 12 s | Last 720 | Positive lead throughout last 720 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Opening 7 | 0.04584 | 0.07125 | 0.22323 | 0.71800 | 0 of 8 |
+| Ramp | -0.02904 | 0.05181 | 0.21477 | 0.72398 | 8 of 8 |
+| Wait and ramp | -0.01733 | -0.04673 | 0.14230 | 0.72119 | 8 of 8 |
+
+**The four comparisons**
+
+The signs specify lateral speed at launch in m/s.
+Both copies matched, so each pair appears once. Entries
+at twelve, fifteen and eighteen seconds are leads in
+meters over the opening. The lowest lead covers every
+boundary from 1,440 through 2,160 inclusive. The final
+columns give the first tilt or joint veto if one occurred.
+
+| Body | Start | Cue | Response | 12 s | 15 s | 18 s | Lowest late lead | Boundary | Tipped | Joint |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2 | -0.0045 | 1098 | Wait and ramp | 0.14661 | 0.14403 | 0.15000 | 0.12302 | 1905 | none | none |
+| 2 | -0.0045 | 1098 | Ramp | 0.30648 | 0.30746 | 0.30805 | 0.30530 | 1536 | none | none |
+| 2 | +0.0045 | 1098 | Wait and ramp | 0.15188 | 0.14956 | 0.15539 | 0.13081 | 1904 | none | none |
+| 2 | +0.0045 | 1098 | Ramp | 0.31310 | 0.32226 | 0.33018 | 0.30412 | 1549 | none | none |
+| 4 | -0.0045 | 1096 | Wait and ramp | 0.23091 | 0.23198 | 0.23260 | 0.22199 | 1897 | none | none |
+| 4 | -0.0045 | 1096 | Ramp | 0.38342 | 0.38064 | 0.38429 | 0.36038 | 1897 | none | none |
+| 4 | +0.0045 | 1096 | Wait and ramp | 0.25202 | 0.25473 | 0.25621 | 0.25202 | 1440 | none | none |
+| 4 | +0.0045 | 1096 | Ramp | 0.41559 | 0.41293 | 0.41998 | 0.38602 | 1898 | none | none |
+
+**What changed first**
+
+Two archive reads compared the [earlier histories](../../sdk/discovery/creature_wave_persistence_result_v1.json)
+and the [new histories](../../sdk/discovery/creature_wave_timing_result_v1.json)
+after 1,207 controls. Each read covered 103,728 states,
+103,680 signed replies and 48 journals. Both unchanged
+arms matched the earlier commands and measurements for
+all eighteen seconds on all sixteen starts. The other
+eight prefixes matched the abrupt return through the
+pre-command warning state and every preceding command.
+All warnings matched. The two calculations agreed on
+the clocks exactly and the measurements within 1e-7.
+
+The warning is indexed from command zero. On all eight
+starts the first differing target word was issued on
+that command. The table counts completed commands from
+that instant to the first different observed value.
+Motor refers to the following motor feedback. Speed
+is measured at the mass center. Feet and ground record
+contact presence.
+
+| Body | Start | Motor | Speed | Torso X | Tilt | Hinges | Feet | Ground |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2 | -0.0045 | 1 | 1 | 1 | 2 | 1 | 38 | 38 |
+| 2 | +0.0045 | 1 | 1 | 1 | 1 | 1 | 38 | 38 |
+| 4 | -0.0045 | 1 | 1 | 2 | 1 | 1 | 3 | 3 |
+| 4 | +0.0045 | 1 | 1 | 2 | 1 | 1 | 41 | 41 |
+
+The final table follows the two responses from the same
+state. X gives mean torso travel from the cue in meters,
+speed is in m/s and tilt in radians. The final column
+counts pairs with different four-foot presence masks.
+
+| Offset | Ramp X | Wait X | Ramp speed | Wait speed | Ramp tilt | Wait tilt | Foot masks differ |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0 | 0.000000 | 0.000000 | -0.043398 | -0.043398 | 0.091703 | 0.091703 | 0 of 8 |
+| 1 | -0.000433 | -0.000433 | -0.057114 | -0.057066 | 0.087563 | 0.087564 | 0 of 8 |
+| 12 | -0.007029 | -0.006620 | -0.090253 | -0.078244 | 0.036585 | 0.036908 | 0 of 8 |
+| 32 | -0.029039 | -0.017327 | -0.071914 | -0.042230 | 0.013394 | 0.011738 | 0 of 8 |
+| 64 | -0.021692 | -0.029211 | 0.016511 | -0.066088 | 0.128556 | 0.002294 | 8 of 8 |
+| 96 | 0.022769 | -0.064057 | 0.194775 | -0.098298 | 0.054499 | 0.007645 | 8 of 8 |
+
+The rise reaches full amplitude on relative command
+63 or 95. The foot flags do not measure vertical load.
+Moving the rise also changes its phase on the running
+wave clock. These histories leave the effect of phase
+versus waiting unresolved. The small late speed gap
+offers little support for a faster sustained gait.
+Repeat the same comparison on fresh starts before using
+it to study the next mechanism. These four conditions
+establish no transfer, recovery or release claim.
+
 ### 2026-12-30. Repeating the timing comparison after a replay failure
 
 The [original reader](../../sdk/discovery/creature_wave_ramp_replay_stop_result_v1.json)

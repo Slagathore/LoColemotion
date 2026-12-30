@@ -310,6 +310,18 @@ body 4 sign 1 returns later crossed the joint 7 angle boundary.
 Neither the delay nor the early distance gain establishes safe
 walking for twelve seconds.
 
+[Component 83](../sdk/discovery/creature_comparison_component_v83.json)
+records [two successful gradual returns](../sdk/discovery/creature_wave_ramp_result_v2.json)
+on four exposed Rapier conditions. Starting on the warning
+beat waiting 32 commands on both copies of every condition.
+The mean lead over opening 7 from the two-second boundary
+was 36.1 cm at eighteen seconds for the earlier ramp and
+19.9 cm for the delayed one. The [paired histories](../sdk/discovery/creature_wave_timing_result_v1.json)
+place most of that difference in the return to walking.
+The earlier [abrupt return](../sdk/discovery/creature_wave_tail_result_v1.json)
+still failed. Require fresh confirmation and keep Jolt
+response timing and front hip placement separate.
+
 [Component 82](../sdk/discovery/creature_comparison_component_v82.json)
 retains the [failed pilot](../sdk/discovery/creature_wave_ramp_failure_v1.json)
 and binds [two new roles](../sdk/discovery/creature_wave_ramp_v2.json).
