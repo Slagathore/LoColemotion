@@ -4327,6 +4327,48 @@ carries all four openings forward. Retain the earlier motor projection
 sources, licensing limits and distinction between Jolt images.
 These comparisons add no outside data, training authority or release claim.
 
+### 2026-12-29. Why the first Rapier landing stopped at the floor check
+
+The [pilot](../../sdk/discovery/creature_rapier_floor_stop_result_v1.json)
+ended on its first start, the unchanged brake on body 19.
+The gate passed 2,576 safety checks and 992 adapter checks.
+The child consumed all 264 commands and finished 1,320 solves.
+Evaluation stopped at a selected point on the front right lower
+leg. The [original protocol](../../sdk/discovery/creature_rapier_landing_v1.json)
+requires both the point and its direction to agree with the
+floor. The error message covered both tests.
+
+At solve 93 the point was at floor height. Its normal had
+horizontal components of about 0.00001311 and -0.00001449.
+Either exceeded the limit of 0.00001. Subtracting the incoming
+multiplier left about 0.04225 N s of normal impulse at this
+point. Ignoring points with zero net impulse would still have
+left the first refusal.
+
+| Check on the retained journal | Result |
+| --- | --- |
+| Selected points | 5,812 on 1,305 solves |
+| Direction exceeded the limit | 83 points on 39 solves, all on the same lower leg |
+| Of those, positive net normal impulse | 31 points on 16 solves |
+| Largest direction error in one component | 0.00004200 at solve 241 |
+| Largest absolute height error | 0.00000001490 m at solve 102 |
+| Height exceeded the limit | 0 points |
+
+Two reads checked the original request and reply chain and
+agreed on all 39 rejected steps. The observed points were at
+most 0.424 m from the center along either horizontal axis.
+The floor extended 10 m each way. These observations isolate
+the failed condition. They do not establish why the engine
+returned those directions.
+
+[Component 67](../../sdk/discovery/creature_comparison_component_v67.json)
+retains the invalid start, 15 untouched pilot entries and the
+withheld panel of 56. There is no grade or transfer decision.
+Use a fresh route with an analytical floor, keep the measured
+normal and the original limits, and verify the new geometry
+before any scored comparison. A changed collision shape can
+change the impulses even at the same height.
+
 ### 2026-12-29. First load and actuator delivery in Rapier
 
 [Component 66](../../sdk/discovery/creature_comparison_component_v66.json)

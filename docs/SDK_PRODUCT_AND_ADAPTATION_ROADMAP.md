@@ -19,22 +19,21 @@ earlier decisions stay in the [dated history](SDK_PRODUCT_AND_ADAPTATION_ROADMAP
 <a id="current-execution-order---2026-12-20"></a>
 <a id="current-execution-order---2026-12-19"></a>
 
-**Resume from [comparison 66](../sdk/discovery/creature_comparison_component_v66.json).**
+**Resume from [comparison 67](../sdk/discovery/creature_comparison_component_v67.json).**
 [Verify source, ownership, identities and receipts](#resume-and-close-a-decision).
-On CPU MuJoCo both fresh starts passed in each of the twelve
-prepared cases. All 24 improved their late minimum alignment
-over eight controls and their own alignment at solve 240.
-The original stroke 222 crossed a hip limit on body 1 only on Warp
-when the body started exactly on its side. Preserve that disagreement.
+The [first Rapier pilot](../sdk/discovery/creature_rapier_floor_stop_result_v1.json)
+stopped on a brake before it could test any of the three
+movements. Preserve the invalid start and retire both roles.
+The twelve CPU gains and the disagreement with Warp on the
+original stroke 222 stand.
 
-1. **Test the three movements in Rapier.** Follow the
-   [frozen plan](../sdk/discovery/creature_rapier_landing_v1.json).
-   Check all 16 ungraded starts, four replay partitions, the
-   serial comparison and the independent reader. Require the
-   verified pilot on the same source before the 56 scored
-   starts. Record the first change in motor commands, contact
-   and motion. Report the twelve cases individually, including
-   vetoes, and match them across Rapier, CPU MuJoCo and Warp.
+1. **Repair the floor measurement in Rapier.** Test a level
+   half-space in the prepared route only. Keep the original
+   contact, clock, delivery and movement rules. Freeze fresh
+   identities and pass both gates. Require 16 valid pilot
+   starts and independent replay on that source before the
+   56 scored starts. Compare the same twelve cases with CPU
+   MuJoCo and Warp, including every veto.
 2. **Measure Jolt separately.** Take the same programs to a
    metered build. Match the prepared state, track actual motor
    delivery, distinguish detected contacts from solved impulses

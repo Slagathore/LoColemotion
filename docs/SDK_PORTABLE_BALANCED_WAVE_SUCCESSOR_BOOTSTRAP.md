@@ -310,6 +310,16 @@ body 4 sign 1 returns later crossed the joint 7 angle boundary.
 Neither the delay nor the early distance gain establishes safe
 walking for twelve seconds.
 
+[Component 67](../sdk/discovery/creature_comparison_component_v67.json)
+records one [invalid Rapier start](../sdk/discovery/creature_rapier_floor_stop_result_v1.json).
+The native child completed 1,320 steps. Two reads traced the
+first refusal to a floor normal on the front right lower leg
+at solve 93. Of 5,812 points the solver selected, 83 failed
+the direction check and none failed the height check. No grade
+was possible. Retire both roles. Keep the CPU and Warp
+observations separate and try an analytical floor with the
+same measurement limits.
+
 [Component 66](../sdk/discovery/creature_comparison_component_v66.json)
 freezes the [Rapier transfer](../sdk/discovery/creature_rapier_landing_v1.json)
 of three leg movements on two exposed bodies.
