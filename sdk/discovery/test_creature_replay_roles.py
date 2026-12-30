@@ -44,6 +44,8 @@ ROLES = (
     ("sdk2-drive-reversal-v2", False, 64),
     ("sdk2-cpu-impact-route-v1", True, 16),
     ("sdk2-cpu-impact-v1", False, 128),
+    ("sdk2-cpu-landing-route-v1", True, 16),
+    ("sdk2-cpu-landing-v1", False, 56),
 )
 
 
@@ -69,13 +71,13 @@ class ReplayRoles(unittest.TestCase):
             expected = {"arrival": cpu.ARRIVAL, "seek": cpu.SEEK, "gather": gather, "prepared": cpu.TURN,
                         "stopping": cpu.STOP, "compression": compression, "fold": cpu.FOLD, "rocking": rocking,
                         "side": cpu.SIDE, "axial": axial, "braced": braced, "leverage": leverage,
-                        "reversal": reversal, "impact": cpu.IMPACT}
+                        "reversal": reversal, "impact": cpu.IMPACT, "landing": cpu.LANDING}
             self.assertIs(gate.select(k), expected[k.split("-")[2]])
             self.assertEqual(r, "-route-" in k)
 
     def test_full_plan_order(self):
         owners = (cpu.ARRIVAL, cpu.SEEK, gather, cpu.TURN, cpu.STOP, compression, cpu.FOLD, rocking, cpu.SIDE, axial, braced,
-                  leverage, reversal, cpu.IMPACT)
+                  leverage, reversal, cpu.IMPACT, cpu.LANDING)
         for study, start in zip(owners, range(0, len(ROLES), 2), strict=True):
             pair = ROLES[start:start+2]
             plan = dict(route=pair[0][0], id=pair[1][0], route_worlds=pair[0][2], worlds=pair[1][2],

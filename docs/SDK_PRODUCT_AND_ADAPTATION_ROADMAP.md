@@ -19,32 +19,35 @@ earlier decisions stay in the [dated history](SDK_PRODUCT_AND_ADAPTATION_ROADMAP
 <a id="current-execution-order---2026-12-20"></a>
 <a id="current-execution-order---2026-12-19"></a>
 
-**Resume from [comparison 63](../sdk/discovery/creature_comparison_component_v63.json).**
+**Resume from [comparison 64](../sdk/discovery/creature_comparison_component_v64.json).**
 [Verify source, ownership, identities and receipts](#resume-and-close-a-decision).
-The [pause and ramp](../sdk/discovery/creature_wave_tail_result_v1.json)
-kept a mean lead of 0.19855 m over opening 7 at eighteen seconds
-on four exposed Rapier cases. Each immediate return tipped.
-Six later crossed a rear knee limit. The all-start delivery rule
-withheld persistence for both responses and left the overall
-preference open. Keep the [recorded sequence](../sdk/discovery/creature_wave_persistence_result_v1.json)
-with that decision.
+The [Warp repeats](../sdk/discovery/creature_landing_repeat_result_v2.json)
+improved the minimum torso alignment late in a prepared landing.
+They leave recovery to standing open. The
+[CPU comparison](../sdk/discovery/creature_cpu_landing_design_v1.json)
+keeps the four positions, three selected movements and four controls.
+The archive checks covered the controller at all 33,792 original
+observations and the new motion checks on 35,900 earlier CPU solves.
+No fresh trial has run.
 
-1. **Compare the prepared movements across engines.** Carry
-   1072, 1000 and 1144 and all four controls to targeted
-   CPU MuJoCo, Rapier and Jolt trials on the same exposed
-   cases. Match the initial state, input order, limits and
-   windows. Report differences in support and delivery
-   alongside agreement by engine and across common cases.
-   A missing reset or measurement blocks that comparison.
-2. **Separate the near miss from the repeated gains.** On
-   body 1 at the exact side, program 1131 rotated too fast
-   on the six solves that loaded all four feet. Both rear
-   feet then lost contact. Check which motion to slow and
-   whether it repeats. Preserve the opposite roll and all
-   original controls, full standing conditions and twelve
-   seconds for confirmation. A prepared drop cannot test
-   entry after an actual disturbance.
-3. **Isolate the wait during the return.** Compare a ramp
+1. **Check delivery on CPU MuJoCo.** Run the complete 16 ungraded
+   starts. Require both replay partitions, serial reconstruction and
+   independent review on the unchanged publication. A complete
+   pilot can still fail delivery. Only a verified pass admits
+   the 56 scored starts using that exact receipt. Report each of
+   the twelve pose and program pairs under the frozen rule,
+   including vetoes. Locate the first disagreement with Warp on
+   the same exposed cases.
+2. **Keep each host separate.** Take the same poses and controls
+   to Rapier and metered Jolt. Compare measured delivery, contact,
+   safety and orientation by host and on the same cases across all
+   three. Missing measurements limit the comparison.
+3. **Separate the near miss.** Establish which motion to slow on
+   program 1131 before choosing a fresh intervention. Keep the
+   opposite roll, all controls, the full standing criteria and
+   twelve seconds. A prepared drop cannot establish recovery from
+   a disturbance.
+4. **Resume the walking question.** Compare a ramp
    starting at the warning with the unchanged pause and ramp
    and opening 7. A shorter wait also moves the ramp to another
    phase. Check that actual motor words first differ on cue.

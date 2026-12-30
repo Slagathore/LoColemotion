@@ -84,6 +84,12 @@ def completed(sample, meta, diagnostics, memory, step):
         if test:
             memory["events"].setdefault(key, step)
     role = memory["role"]
+    if role["trial"] == "landing":
+        from creature_cpu_landing_readback import trace as read_transfer, verify_integrated
+        verify_integrated(sample, meta["spec"], diagnostics)
+        memory["landing_frame"].check(sample, memory["landing_input"] if step % 5 == 1 else None)
+        read_transfer(sample, meta, memory)
+        return
     if role["trial"] == "impact":
         from creature_cpu_impact_readback import trace
         trace(sample, meta, memory)
@@ -198,6 +204,12 @@ def inspect(path, spec, expected):
                 old = proof.walk_motor(cmd, spec, t, old, m)
                 if m["hip"]:
                     m.setdefault("first_resolved", m["resolved"])
+            elif spec["trial"] == "landing":
+                from creature_cpu_landing_readback import motor as transfer, NativeFrame
+                if not t:
+                    m["landing_frame"] = NativeFrame(c)
+                m["landing_input"] = obs
+                old = transfer(cmd, obs, spec, t, old, m, c, q)
             elif spec["trial"] == "impact":
                 from creature_cpu_impact_readback import motor as brake
                 old = brake(cmd, spec, t, old, m, c, q)
@@ -223,7 +235,10 @@ def inspect(path, spec, expected):
                terminal=m["dwell"], longest=m["best"], violations=m["cross"], signed_work_j=m["work"],
                joint_positive_j=m["charge"], active_motors=sorted(m["motors"]), impulses_ns=m["impulse"],
                maximum_residual=m["residual"], maximum_iterations=m["iterations"], iteration_limit_samples=m["cap"])
-    if spec["trial"] == "impact":
+    if spec["trial"] == "landing":
+        from creature_cpu_landing_readback import finish as finish_transfer
+        row.update(finish_transfer(m))
+    elif spec["trial"] == "impact":
         from creature_cpu_impact_readback import finish
         row.update(finish(m))
     else:
@@ -301,7 +316,10 @@ def edge_report(paths, n):
 
 
 def grouped(role, route, rows):
-    if role is proof.IMPACT:
+    if role is proof.LANDING:
+        from creature_cpu_landing_readback import groups
+        yield from groups(route, rows)
+    elif role is proof.IMPACT:
         stride = 4 if route else 2
         for i in range(0, len(rows), stride):
             group = sorted(rows[i:i+stride], key=lambda x: (x["repeat"], x["index"]))
@@ -357,7 +375,9 @@ def rebuild(folder, panel, route, report):
         timing.append(dict(case=case, ids=members, edges=edges))
     require(encode(timing) == encode(report["timing"]))
     checks = ([(4, 5)] if route else []) if panel is proof.SEEK else [(0, 1), (3, 4)]
-    if panel in (proof.SIDE, proof.IMPACT):
+    if panel is proof.LANDING:
+        checks = [(0, 7)] if route else list(zip(range(7), range(7, 14), strict=True))
+    elif panel in (proof.SIDE, proof.IMPACT):
         checks = [(0, 2), (1, 3)] if route else []
     elif panel is proof.FOLD:
         checks = [(1, 5), (4, 6)] if route else []
@@ -367,7 +387,10 @@ def rebuild(folder, panel, route, report):
         checks = [(4, 6), (5, 7)] if route else []
     pairs = replicate(timing, checks, samples)
     require(encode(pairs) == encode(report["pairs"]))
-    if panel is proof.IMPACT:
+    if panel is proof.LANDING:
+        from creature_cpu_landing_readback import verdict as landing_verdict
+        coverage, comparison = landing_verdict(route, samples, timing, pairs)
+    elif panel is proof.IMPACT:
         from creature_cpu_impact_readback import verdict as impact_verdict
         coverage, comparison = impact_verdict(route, samples, timing, pairs)
     elif panel is proof.SIDE:

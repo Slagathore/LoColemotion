@@ -115,15 +115,51 @@ def counts(d, r, plan):
     return len(observed)
 
 
+def landing_proof(previous, plan, head):
+    """Recover the exact review used at admission."""
+    source = plan["route"]
+    uid = previous["verification"]
+    require(re.fullmatch(re.escape(source) + r"-verification-[0-9a-f]{32}", uid))
+    directory = E / uid
+    require(directory.resolve() == directory and directory.is_dir())
+    receipt = directory / "receipt.json"
+    require(digest(receipt) == previous["verification_sha256"])
+    proof = load(receipt)
+    require(proof["source_commit"] == head and proof["archive_relative_path"] == uid
+            and proof["ok"] is True and proof["source_and_input_receipts_unchanged"] is True
+            and proof["exit_code"] == proof["world_build_count"] == proof["solver_steps"] == 0
+            and proof["input_receipts"] == {source: previous["owner_sha256"]})
+    for role, name in (("stdout", "stdout.log"), ("stderr", "stderr.log"), ("invocation", "invocation.json")):
+        observed = directory / name
+        require(observed.resolve() == observed and encode(pin(observed, directory)) == encode(proof[role]))
+    call = load(directory / "invocation.json")
+    require(call["program"] == (D / "check_creature_cpu_landing.py").read_text(encoding="utf8")
+            and call["executable_sha256"] == digest(Path(sys.executable))
+            and encode(call["additional_bindings"]) == encode(dict(attempt_id=source, route=True,
+                                                                   plan=digest(cpu.LANDING.PLAN))))
+    return load(directory / "stdout.log")
+
+
+def landing_authorization(previous, plan, head):
+    """On a main audit, reconstruct the complete pilot once more on the unchanged revision."""
+    source = plan["route"]
+    sealed = landing_proof(previous, plan, head)
+    require(sealed["archive_relative_path"] == source and sealed["source_commit"] == head
+            and sealed["live"] is True and (sealed["worlds"], sealed["controls"], sealed["steps"]) == (16, 4224, 21120)
+            and sealed["route"] is True and sealed["complete"] is True and sealed["comparison"] is None
+            and sealed["coverage"]["ready"] is True and sealed["route_binding"] is None
+            and encode(verify(source, cpu.LANDING)) == encode(sealed))
+
+
 def verify(owner, readback=delay):
-    require(readback in (delay, support, release, stagger, easing, gather, compression, rocking, axial, braced, leverage, reversal, cpu.SEEK, cpu.ARRIVAL, cpu.TURN, cpu.STOP, cpu.FOLD, cpu.SIDE, cpu.IMPACT))
-    panel = readback in (cpu.SEEK, cpu.ARRIVAL, cpu.TURN, cpu.STOP, cpu.FOLD, cpu.SIDE, cpu.IMPACT)
+    require(readback in (delay, support, release, stagger, easing, gather, compression, rocking, axial, braced, leverage, reversal, cpu.SEEK, cpu.ARRIVAL, cpu.TURN, cpu.STOP, cpu.FOLD, cpu.SIDE, cpu.IMPACT, cpu.LANDING))
+    panel = readback in (cpu.SEEK, cpu.ARRIVAL, cpu.TURN, cpu.STOP, cpu.FOLD, cpu.SIDE, cpu.IMPACT, cpu.LANDING)
     active = readback in (support, release, stagger, easing)
     PLAN, DESIGN = readback.PLAN, readback.DESIGN
     selector = "drive_support" if active else "drive_delay"
     version = "v10" if active else "v9"
     if panel:
-        selector, version = readback.selector, "v37" if readback is cpu.IMPACT else "v18" if readback is cpu.SIDE else "v17" if readback is cpu.FOLD else "v16" if readback is cpu.STOP else "v14"
+        selector, version = readback.selector, "v64" if readback is cpu.LANDING else "v37" if readback is cpu.IMPACT else "v18" if readback is cpu.SIDE else "v17" if readback is cpu.FOLD else "v16" if readback is cpu.STOP else "v14"
     if readback is release:
         selector, version = "drive_release", "v11"
     if readback is easing:
@@ -320,6 +356,8 @@ def verify(owner, readback=delay):
     )
     if not route:
         prev = r["route_receipt"]
+        if readback is cpu.LANDING:
+            landing_authorization(prev, plan, head)
         require(
             prev["source"] == plan["route"]
             and digest(E / plan["route"] / "receipt.json") == prev["owner_sha256"]

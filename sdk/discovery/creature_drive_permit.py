@@ -88,6 +88,37 @@ def gates(study):
     return checks
 
 
+def landing_review(data, result, name, rev):
+    """Use the same pilot conditions before the first scored start and at audit."""
+    from creature_command_packet import encode
+    from creature_cpu_landing_grade import require_ready
+
+    require(data["archive_relative_path"] == name and data["source_commit"] == rev
+            and data["live"] is True and data["route"] is True and data["complete"] is True
+            and data["route_binding"] is None and data["comparison"] is None
+            and (data["worlds"], data["controls"], data["steps"]) == (16, 4224, 21120)
+            and data["coverage"]["ready"] is True
+            and all(encode(data[key]) == encode(result[key]) for key in ("coverage", "timing", "pairs")),
+            "Unbound landing pilot review")
+    require_ready(result)
+
+
+def landing_claim(claim, gate, plan):
+    """Verify the pilot link without replaying another world in each child."""
+    import re
+    from creature_command_packet import encode
+    prior = claim["route_receipt"]
+    require(encode(prior) == encode(gate["route_receipt"]), "Lost pilot authorization")
+    if claim["route"]:
+        require(prior is None, "A pilot cannot depend on its own proof")
+    else:
+        require(type(prior) is dict and set(prior) == {"source", "verification", "owner_sha256", "verification_sha256"}
+                and prior["source"] == plan["route"]
+                and re.fullmatch(re.escape(plan["route"]) + r"-verification-[a-f0-9]{32}", prior["verification"])
+                and all(re.fullmatch(r"[a-f0-9]{64}", prior[k]) for k in ("owner_sha256", "verification_sha256")),
+                "Wrong landing authorization")
+
+
 def authorize(folder, attempt, worker):
     require(
         jobs.current_in_job() and folder.parent == archive_location(ARCHIVE) and folder.name == attempt,
@@ -110,7 +141,10 @@ def authorize(folder, attempt, worker):
         and role == os.environ["LOCO_POINT_ROLE"],
         "Unbound leaf",
     )
-    gate_result(load(folder / "gate-receipt.json"), claim["source_commit"], plan)
+    gate = load(folder / "gate-receipt.json")
+    gate_result(gate, claim["source_commit"], plan)
+    if study is cpu.LANDING:
+        landing_claim(claim, gate, plan)
     require(
         claim["ledger_scope"] == plan["ledger_scope"]
         and claim["core_sha256"] == plan["core_sha256"]
@@ -228,6 +262,7 @@ def verify_inputs(plan, live):
                         cpu.FOLD: ("v17", "cpu_fold"),
                         cpu.SIDE: ("v18", "cpu_side"),
                         cpu.IMPACT: ("v37", "cpu_impact"),
+                        cpu.LANDING: ("v64", "cpu_landing"),
                         release: ("v11", "drive_release"), support: ("v10", "drive_support"),
                         delay: ("v9", "drive_delay")}[study]
     bundle = D / f"creature_comparison_component_{component}.json"
@@ -558,6 +593,20 @@ def linked_route(plan, rev, review):
         and (data["worlds"], data["controls"], data["steps"]) == total(True, study),
         "Independent route review mismatch",
     )
+    if study is cpu.LANDING:
+        import re
+        from creature_command_packet import encode
+
+        require(re.fullmatch(re.escape(source.name) + r"-verification-[a-f0-9]{32}", review)
+                and proof["archive_relative_path"] == review
+                and proof["stdout"]["path"] == "stdout.log" and proof["stderr"]["path"] == "stderr.log"
+                and proof["invocation"]["path"] == "invocation.json"
+                and original["route_receipt"] is gate["route_receipt"] is claim["route_receipt"] is None
+                and invocation["source_commit"] == rev and invocation["input_receipts"] == proof["input_receipts"]
+                and encode(invocation["additional_bindings"]) == encode(dict(attempt_id=source.name, route=True,
+                                                                           plan=sha(study.PLAN))),
+                "Unbound landing review files")
+        landing_review(data, result, source.name, rev)
     evidence_files(source, original)
     return dict(
         source=source.name,

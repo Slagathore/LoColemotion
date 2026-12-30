@@ -37,7 +37,7 @@ class Trial:
 
     @property
     def version(self):
-        return "v1" if self.code in ("prepared_release", "stopping", "fold", "side", "impact") else "v2"
+        return "v1" if self.code in ("prepared_release", "stopping", "fold", "side", "impact", "landing") else "v2"
 
     @property
     def DESIGN(self):
@@ -59,7 +59,7 @@ class Trial:
     def design(self):
         require(sha(self.DESIGN) == self.DESIGN_SHA, "Changed prospective trial")
         v = load(self.DESIGN)
-        if self in (SIDE, IMPACT):
+        if self in (SIDE, IMPACT, LANDING):
             for item in v["antecedents"]:
                 path = ROOT / item["path"]
                 require(path.stat().st_size == item["byte_length"] and sha(path) == item["sha256"],
@@ -75,10 +75,14 @@ class Trial:
     def schedule(self, route):
         n, decisions, _ = self.total(route)
         self.design()
-        from creature_cpu_impact import roles as impacts
-        rows = list({IMPACT: lambda role: impacts(self, role), SEEK: seek, ARRIVAL: arrival, TURN: prepared_rows, STOP: stopping_rows,
-                     FOLD: fold_rows, SIDE: side_rows}[self](route))
-        if self in (TURN, STOP, FOLD, SIDE, IMPACT):
+        if self is LANDING:
+            from creature_cpu_landing import roles
+            rows = roles(self, route)
+        else:
+            from creature_cpu_impact import roles as impacts
+            rows = list({IMPACT: lambda role: impacts(self, role), SEEK: seek, ARRIVAL: arrival, TURN: prepared_rows,
+                         STOP: stopping_rows, FOLD: fold_rows, SIDE: side_rows}[self](route))
+        if self in (TURN, STOP, FOLD, SIDE, IMPACT, LANDING):
             require(identity(rows) == self.design()["assignments"]["route" if route else "main"],
                     "CPU assignment drift")
         require(len(rows) == n == len({s["declaration"]["cell_id"] for s in rows})
@@ -111,7 +115,9 @@ SIDE = Trial("side", "b4d15d6662935d815fe85b24500ec17aeedbe9ecede6d6c065715ee199
 IMPACT = Trial("impact", "38e396aaf25a745ff5e9170d2d1e22c02c19a0767bd7ff1d622b6a3aa94ce109", 1062511,
                (16, 128), (24, 48), (19, 0, 1, 2, 4, 12, 21, 23),
                ("cpu-impact", "test_creature_cpu_impact", 36))
-TRIALS = (SEEK, ARRIVAL, TURN, STOP, FOLD, SIDE, IMPACT)
+LANDING = Trial("landing", "ae465086172625a237d99794d396e03535f0923cace23492853c167175087078", 1062571,
+                (16, 56), (264, 264), (19, 1), ("cpu-landing", "test_creature_cpu_landing", 77))
+TRIALS = (SEEK, ARRIVAL, TURN, STOP, FOLD, SIDE, IMPACT, LANDING)
 ATTEMPTS = {v.name(role): v for v in TRIALS for role in (True, False)}
 
 
@@ -261,6 +267,9 @@ def arrival(route):
 
 
 def initial(c, spec):
+    if spec["trial"] == LANDING.code:
+        from creature_cpu_landing import initial as reset_landing
+        return reset_landing(c, spec)
     if spec["trial"] == "impact":
         from creature_cpu_impact import reset
         return reset(c, spec)
@@ -286,6 +295,9 @@ def initial(c, spec):
 
 def controller(trial, core, spec):
     require(trial in TRIALS and spec["trial"] == trial.code, "Crossed CPU program")
+    if trial is LANDING:
+        from creature_cpu_landing import Cell
+        return Cell(core, spec["declaration"], trial.seed)
     if trial is IMPACT:
         from creature_cpu_impact import Cell
         return Cell(core, spec, trial.seed)
@@ -296,6 +308,9 @@ def controller(trial, core, spec):
 
 def controls(trial, inherited):
     from creature_native import gates as native_gates
+    if trial is LANDING:
+        from creature_cpu_landing import controls as transfer_controls
+        return transfer_controls(controls(IMPACT, inherited), trial)
     if trial is IMPACT:
         # Retain both the complete ordinary model and prepared impact predecessor checks.
         checks = controls(SIDE, inherited)
@@ -362,6 +377,13 @@ def bound_sources(study):
              "creature_cpu_scoring.py", "creature_cpu_decisions.py", "test_creature_cpu_trials.py",
              "test_creature_replay_roles.py",
              f"run_{study.__name__}.py", f"check_{study.__name__}.py", f"test_{study.__name__}.py"]
+    if study is LANDING:
+        import creature_landing_repeat as confirmed
+        names.extend(("creature_cpu_landing.py", "creature_cpu_landing_grade.py", "creature_cpu_landing_readback.py",
+                      "creature_cpu_impact_v1.json", "creature_landing_repeat_result_v2.json"))
+        return ({"sdk/discovery/" + name for name in names} | bound_sources(IMPACT)
+                | {path.relative_to(ROOT).as_posix() for path in confirmed.dependencies()}
+                | {p["path"] for p in study.design()["antecedents"]})
     if study is IMPACT:
         names += ["creature_cpu_impact.py", "creature_cpu_impact_grade.py", "creature_cpu_impact_readback.py",
                   "creature_cpu_side_v1.json", "creature_cpu_arrival_v2.json", "creature_hip_cap_result_v1.json"]

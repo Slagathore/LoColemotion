@@ -4327,6 +4327,92 @@ carries all four openings forward. Retain the earlier motor projection
 sources, licensing limits and distinction between Jolt images.
 These comparisons add no outside data, training authority or release claim.
 
+### 2026-12-29. The repeated leg movements on CPU MuJoCo
+
+[Component 64](../../sdk/discovery/creature_comparison_component_v64.json)
+asks whether the [three repeated gains](../../sdk/discovery/creature_landing_repeat_result_v2.json)
+survive a change of solver. Hold the four prepared poses, the
+original three strokes and the brake fixed. Each of 264 commands
+covers five integrations. Retain all four controls and both fresh
+copies. The independent unit is a pose and a selected program.
+There are twelve such comparisons.
+
+All three [controllers](../../sdk/discovery/creature_pitch_landing.py)
+switch when the measured up component first reaches 0.04.
+They use the same held leg targets on a given pose. The opening
+stroke differs. Compare each switch with its own unchanged stroke
+on the same measured input before interpreting the joint motion.
+
+Program 1072 opens with stroke 135, program 1000 with 141 and
+program 1144 with 222. The held hip targets are -0.504 rad in
+front and +0.576 rad in back for the front preparation. The rear
+preparation uses -0.576 rad in front and +0.504 rad in back.
+The held knee targets are zero. The stance override, rate limits
+and guards still apply. Count the three variants as one strategy
+on two bodies. Body 19 starts at the front and body 1 at the rear.
+Each has a 1.45 rad roll magnitude and an exact side start.
+
+On 40 of the 48 selected Warp starts the first changed target
+coincided with the switch. The eight delays occurred on the
+exact side with program 1144. On body 19 the switch was at
+command 23 and the first change at 24. On body 1 these were 20
+and 24. Each pattern repeated four times. The latter delay is
+one thirtieth of a second. The [controller replay](../../sdk/discovery/creature_comparison_component_v64.json)
+compares eight float32 targets against the unchanged stroke on
+the same input. The recorded switch alone cannot establish a
+changed motor command.
+
+The [plan](../../sdk/discovery/creature_cpu_landing_design_v1.json)
+uses the worst alignment in the last 181 measured states, including
+both boundaries. Require the two earlier improvement tests and the
+same force, contact and joint checks. Compare against the strongest
+control on each pose. Check the first change in the applied command
+and the first change in the motion separately. Keep the terminal
+solve even after the last controller reply.
+
+The earlier Warp panel included four copies of each selected motion
+and twenty controls per pose, eight of them brakes. CPU uses two
+copies of each motion and eight controls, two of them brakes.
+A larger control set can raise the benchmark. More repeats give
+more chances for a veto. Compare the individual cases, the
+delivered targets and the measured gains directly. Counts alone
+cannot establish engine equivalence.
+
+The 15 position coordinates describe the free root with a
+quaternion and the eight hinges. The 14 velocities use three
+angular components. Measure torso alignment as the vertical
+component of the up axis, with one for fully upright. Preserve
+the hip limits of +/-0.72 rad and knee interval from -0.15 to
+1.10 rad. A boundary value is allowed. A crossing on any
+solve vetoes the full start.
+
+The [geometry check](../../sdk/discovery/actuation_recovery_mechanics.py)
+limits the error in the squared quaternion norm to 1e-10 before
+normalizing it. An early test used the norm itself. A scale error
+of 8e-11 changes the squared norm by about 1.6e-10 and correctly
+failed the original check. Both readers now use that original
+limit. The [regression cases](../../sdk/discovery/test_creature_cpu_landing.py)
+cover both signs of the error at 4e-11 and 8e-11. The readers
+still compare signed orientation components after integration.
+The pilot must also be live, complete and ready before admission.
+A receipt from another pilot blocks scoring even if the totals match.
+
+The controller matched all 270,336 recorded targets across
+33,792 original Warp observations. Two checks of the
+[earlier CPU records](../../sdk/discovery/creature_cpu_impact_result_v1.json)
+covered the motion of each body, the joint axes, the center of
+mass and the state after all 30,720 integrations. Those earlier
+20-degree starts used braking. The same two checks covered
+another 5,180 integrations and 1,036 command boundaries in the
+[fold pilot](../../sdk/discovery/creature_cpu_fold_result_v1.json),
+including active motion in all 14 starts. Across the eight
+actuators, 46 samples reached a force limit. The new comparison
+uses 80 degrees and adds all three strokes and their three
+switched variants. Both history checks used existing data.
+Only a fresh pilot can admit the scored panel. A change in
+orientation after a prepared drop cannot establish unassisted
+standing or recovery from a fall.
+
 ### 2026-12-29. Two responses through the 18-second boundary
 
 [Comparison 63](../../sdk/discovery/creature_comparison_component_v63.json)

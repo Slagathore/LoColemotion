@@ -34,6 +34,8 @@ SPLIT_ROLES = {
     "sdk2-cpu-side-v1": (False, 48),
     "sdk2-cpu-impact-route-v1": (True, 16),
     "sdk2-cpu-impact-v1": (False, 128),
+    "sdk2-cpu-landing-route-v1": (True, 16),
+    "sdk2-cpu-landing-v1": (False, 56),
     "sdk2-cpu-fold-route-v1": (True, 14),
     "sdk2-cpu-fold-v1": (False, 60),
     "sdk2-drive-rocking-route-v1": (True, 41),

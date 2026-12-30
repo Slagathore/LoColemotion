@@ -1,0 +1,172 @@
+{
+  "schema_version": "locolemotion_cpu_landing_design_v1",
+  "source": "9ae7d70e22000e6f680e04f3d7c1d8b6be9b077e",
+  "step": "refine",
+  "seed": 1062571,
+  "route_steps": 264,
+  "outer_steps": 264,
+  "route_worlds": 16,
+  "worlds": 56,
+  "frequency": 120,
+  "solver_hz": 600,
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "mujoco_cpu",
+    "authority_mode": "development_discovery",
+    "question_class": "finite decision"
+  },
+  "question": "Do the three changes in leg placement that improved the last cycle on Warp repeat on fresh CPU MuJoCo starts under the original rule? Where does the first difference in actuation, contact, joint safety or orientation appear?",
+  "why": "The three selected programs passed on all four placements and all four fresh Warp repetitions but none restored standing. Keep the nominal body and unchanged sensor controller. Moving to the CPU implementation tests the same finite decision on one new runtime. The solver, numeric precision and contacts may differ. Do not credit a particular cause without a separate contrast.",
+  "panel": "Twelve units formed by four prepared starts and three controllers. Keep two fresh repeats per unit, one in each order. Use brake and all three unmodified strokes twice on each pose. No optimization, fitness search, challenge families, learned selection or hidden cases.",
+  "roles": "First test positions 4 and 7 with all seven arms and another brake, in opposing orders. Rehearse both contact targets, both signs of hip tuck and every opening. Use the full 264 commands and independent serial and split replay. No pilot outcome enters the graded panel. For scoring visit positions 4 to 7, then 7 to 4 from new starts. Use the declared arm order for even positions and reverse it for odd positions. Reverse again for the second copy of each pose. One complete reset per arm with no shared states.",
+  "arms": [
+    null,
+    141,
+    135,
+    222,
+    1072,
+    1000,
+    1144
+  ],
+  "selected": [
+    1072,
+    1000,
+    1144
+  ],
+  "openings": [
+    135,
+    141,
+    222
+  ],
+  "rolls_rad": [
+    1.45,
+    1.5707963267948966
+  ],
+  "pitch_degrees": 80,
+  "tuck_rad": 0.67,
+  "clearance_m": 0.005,
+  "body_order": [
+    19,
+    1
+  ],
+  "reset": "Preserve poses 4 and 5 on nominal body 19 at the front left and 6 and 7 on body 1 at the rear right. Alternate 1.45 rad and exactly pi/2, use the original signed pitch followed in matrix order by signed local roll and tuck the same hip. All velocities are zero. Use the original analytic clearance in double precision. Check geometry and the unique lowest solid independently. Match the archived float32 inputs after projection. Keep any precision difference visible.",
+  "clock": "One 120 Hz observation sets eight velocity targets for five CPU solves at 600 Hz. Start from the exact rock or brake profile on ordinary walking models. On variants only, latch at the first pre-command observed up component at least 0.04. Then hold the original placement with the original phase, velocity history, joint range, actuator force and slew limits. The upright stance override stays in force. Recompute the unmodified action on the same input at every tick. A sign of zero alone never identifies an action.",
+  "measure": "Keep every command, observation and solver step. Score up as the vertical component of the body up axis. For each start retain the minimum improvement over its initial orientation at solves 120 through 240 and 240 through 1320 and the absolute minimum up at solves 1140 through 1320. Endpoints are inclusive. Compare this last floor with the same start at solve 240. A peak, a stance command or touching the ground once is insufficient.",
+  "contact_rule": "On each solve sum vertical force by solid with the sign of the ground contact corrected. For the first positive load require the torso alone on body 19 or the rear right upper alone on body 1. The horizontal position of every positive point must be within 0.00005 m of a projected box corner or the intended hip respectively. The signed vertical arm about the mass center must exceed 1e-8 m. Keep the original ten-place rounding. Record all later loaded sets separately from ground contact.",
+  "delivery": "A variant must change a delivered float32 velocity on the same input before command 48. Rebuild the original and alternative from their matched state. Also compare the first differences in the two independent CPU trajectories at native double precision. Require like initial states, no earlier difference in prepared state or native observation, and the first numeric control at the declared change. Record later divergences without adjusting a switch. Keep a discrepancy between native and float32 onset as an attribution failure. Require the first differing requested and applied words at the same command boundary. Earlier signed zero differences may be recorded but never count as a numeric change.",
+  "vetoes": "As on Warp require the correct first load, no joint beyond its original inclusive limits on any solve, no safe fallback, a nonzero command for each active arm and an on-time change for the variant. Evaluate the initial 240 solves and the entire record separately. Include every measured control in the comparisons even on a veto. Record control vetoes separately. Technical errors, missing records and reader disagreement invalidate the comparison.",
+  "rule": "For each pose take the larger of the two brake minima separately on each initial and long window. Use the largest final floor of all eight controls, including both copies of every original stroke. Require each tested variant to be admissible on both windows with both gain minima positive and greater than their brake minima, then a last floor above the best control and above that start at solve 240. Every strict margin must exceed 0.00001. Require both copies of the same program on the same position. Report common successful cases, losses and vetoes against the twelve confirmed Warp units. A controller repeats across all cases only with four of four. Report attribution and repeat agreement separately.",
+  "route_rule": "Require the complete ungraded 16 starts on the two distinct poses, correct reset and full history for all arms, all four brakes on target, all twelve active starts actuated in the first 48 commands, all six variant switches demonstrated with the same input and a matched original, and both fresh brake pairs identical. Require the full serial replay to match both partitions, all controls and the independent receipt on the same publication. Do not require an improvement to admit the scored panel. A missing route blocks all 56. Keep each technical failure and each ordinary miss. Retain a valid negative pilot as complete with ready false and withhold every scored start. Record the per-start command and applied onsets, matched comparisons, load checks and duplicates. A repeated brake must agree on full grade and measured history.",
+  "evaluator": "Use the existing contained CPU comparison owner, its full numerical and command replay, then a separate read of the raw records rebuilding the placement, held pose, motors, force projection, timing and grades. Keep two partitions after the sole native child closes, with a serial comparison on the route. A repeated arm is an agreement check, never an independent body. Require exact agreement on numeric repeats before attributing any gain. Report the first differing channel even if the grade agrees. Check every completed state, including the terminal state with no later preparation. Independent readers reconstruct the implicit velocity step from the retained symmetric inertia, motor saturation, unbounded servo gains and force terms, then integrate native translation, body-local WXYZ rotation and hinge angles with the completed velocity. Require absolute errors at most 1e-8 for the implicit equation, 1e-10 for the velocity solution and 1e-12 per position or quaternion component. A failure invalidates the replay before grading. Use compiled body masses and joint anchors to reconstruct the pre-solve mass center on every step. Check all nine body positions, inertial centers and rotation matrices plus the eight ordered, signed hinge axes and anchors at every command. Require an absolute component error at most 1e-11. Earlier command inputs alone cannot certify a completed state.",
+  "budget": "One ungraded panel of 16 and a scored panel of 56. Each start lasts 2.2 s with 264 commands and 1320 completed steps. In total 19008 commands and 95040 solves. Reserve 30 GiB plus 256 MiB for each start in the role, totaling 34 GiB for rehearsal or 44 GiB for scoring. Each stream and the entire recorded episode must fit within 256 MiB. Allow 3600 seconds for the worker and a separate 3600 seconds for the two replay partitions and serial pilot check together. One native owner and no concurrent campaigns. The independent scored audit also reconstructs all 16 pilot starts from their originals and checks the exact pinned authorization within the same reader limit. No additional starts are allocated.",
+  "stop": "Require the full zero-world gate on each new role before any live execution. Refuse drift, an unavailable archive, a crossed model, the wrong pilot, missing containment, warning or incomplete history. Stop before scoring unless both pilot reads and the independent audit agree on a complete route. No resampling, changing the rule or replacing a consumed attempt. Record retained, invalid, missed and withheld starts separately.",
+  "limits": "This is a short prepared drop on two exposed bodies. It cannot establish entry from a fall, useful walking, terminal recovery, robustness, learned correction, engine equivalence or release readiness. Check Rapier and Jolt separately on the same cases with a verified reset, compatible observations and a declared time comparison. Missing measurements prevent a claim.",
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "training_data_authority": false,
+  "physical_acceptance_authority": false,
+  "release_authority": false,
+  "automatic_adoption": false,
+  "equivalence_authority": false,
+  "qualification_authority": false,
+  "challenge_execution_authority": false,
+  "model_trained": false,
+  "assignments": {
+    "route": "c31c775c4b873edd2400ccefff0a12e6cb95859c1d09d44c1336921eafd31bb5",
+    "main": "347f8912b2094990e336b6f4d6ff8dad8e7861e8c22fb648a37b725aaf83f6a9"
+  },
+  "revised_sources": [
+    "sdk/discovery/check_creature_drive_delay.py",
+    "sdk/discovery/creature_cpu_contrasts.py",
+    "sdk/discovery/creature_cpu_decisions.py",
+    "sdk/discovery/creature_cpu_history.py",
+    "sdk/discovery/creature_cpu_readback.py",
+    "sdk/discovery/creature_cpu_reconstruction.py",
+    "sdk/discovery/creature_cpu_trials.py",
+    "sdk/discovery/creature_drive_history.py",
+    "sdk/discovery/creature_drive_permit.py",
+    "sdk/discovery/creature_point_native.py",
+    "sdk/discovery/test_creature_cpu_trials.py",
+    "sdk/discovery/test_creature_replay_roles.py"
+  ],
+  "record_check": "For each of the 128 verified Warp starts replay the CPU controller at all 264 stored inputs with the same descriptor, nominal XML and initial state projected to float32. Require exact old motion commands and switch records on every observation. Recompute all velocities separately. Refuse the prior pilot for CPU scoring. Separately reconstruct the body frames, center of mass and solver advances of 128 CPU braking starts and 14 earlier CPU fold pilot starts including each terminal solve. Count commanded starts and individual samples at a force limit. No physics or authority transfers from this check.",
+  "archive_sha256": "1e9b8d6c9c804eaf91aa6b85bf0237c446780067ba9a413b08efb01396ffd21c",
+  "antecedents": [
+    {
+      "path": "sdk/discovery/creature_comparison_component_v63.json",
+      "sha256": "2675f0545b22dda72c768d36671b986cc225c453500b796897a1271a2601ee05",
+      "byte_length": 580509
+    },
+    {
+      "path": "sdk/discovery/creature_comparison_component_v59.json",
+      "sha256": "559fef1cae911b81b1f1b6ab045c7407b4ab740233af962adf87b0eedc10387d",
+      "byte_length": 587315
+    },
+    {
+      "path": "sdk/discovery/creature_landing_repeat_result_v2.json",
+      "sha256": "f647b531a2cd7665b652256102e3e1fc8c7ac8346a4c380bf6b99b7c510fd2d0",
+      "byte_length": 259796
+    },
+    {
+      "path": "sdk/discovery/creature_landing_dwell_result_v1.json",
+      "sha256": "53b975eaaee4e3d50f96cc0f90de1a322ec51e170df00f3c88b6f58dcc41344b",
+      "byte_length": 2656594
+    },
+    {
+      "path": "sdk/discovery/creature_landing_repeat_design_v2.json",
+      "sha256": "088fdc3fe10c47d3f7b9e94156ec71468d10d5b53db18d783fce97d471a62153",
+      "byte_length": 10309
+    },
+    {
+      "path": "sdk/discovery/creature_landing_repeat_main_v2.json",
+      "sha256": "87d7d43122708136b57216bcbf812ce6ee2b3ebdb1626e40878bc01bc569fb1d",
+      "byte_length": 18168
+    },
+    {
+      "path": "sdk/discovery/creature_landing_repeat_route_v2.json",
+      "sha256": "badaab454dab90ce45d7a14733c8ca8dd09e324bf70aa49950e123f14b7e3f72",
+      "byte_length": 18198
+    },
+    {
+      "path": "sdk/discovery/creature_pitch_landing_result_v1.json",
+      "sha256": "015b1e4459430ec07db685972dc4cae3b2197dfa9cf83daaede50d7283f22d11",
+      "byte_length": 1933202
+    },
+    {
+      "path": "sdk/discovery/creature_cpu_impact_result_v1.json",
+      "sha256": "ba4b3d961d517b49318d17046bf3b000010e0b5b0215f79f41ad77a9cc72a4f6",
+      "byte_length": 137349
+    },
+    {
+      "path": "sdk/discovery/creature_cpu_impact_v1.json",
+      "sha256": "20d95c0d3fec2805593ea131aabc52a26644c3a717a86a2ecab866ad39c94ef0",
+      "byte_length": 523266
+    },
+    {
+      "path": "sdk/discovery/creature_cpu_impact_design_v1.json",
+      "sha256": "38e396aaf25a745ff5e9170d2d1e22c02c19a0767bd7ff1d622b6a3aa94ce109",
+      "byte_length": 8579
+    },
+    {
+      "path": "sdk/discovery/creature_hip_cap_result_v1.json",
+      "sha256": "c206ccf268a73380acff495cafd82e92e905e4423b6a2a7348e4f9470911969d",
+      "byte_length": 42186
+    },
+    {
+      "path": "sdk/discovery/creature_end_pitch_result_v1.json",
+      "sha256": "c3351204f216f05f706a3a41f141c773f630e8d75a0180b5a616f1dedde34b3b",
+      "byte_length": 296023
+    },
+    {
+      "path": "sdk/discovery/creature_pitch_duration_result_v1.json",
+      "sha256": "20117874837d47b95f5bc20ad21abeec94e7b99b61316480a131b05a0a9fadb7",
+      "byte_length": 1073903
+    },
+    {
+      "path": "sdk/discovery/creature_cpu_fold_result_v1.json",
+      "sha256": "a8679e87efb0b2d7391666661466a3b57acca51430770a54485d4c6847c437ed",
+      "byte_length": 152114
+    }
+  ],
+  "date": "2026-12-29"
+}

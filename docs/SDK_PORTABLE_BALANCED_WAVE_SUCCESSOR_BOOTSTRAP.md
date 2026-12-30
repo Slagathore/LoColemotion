@@ -310,6 +310,14 @@ body 4 sign 1 returns later crossed the joint 7 angle boundary.
 Neither the delay nor the early distance gain establishes safe
 walking for twelve seconds.
 
+[Component 64](../sdk/discovery/creature_comparison_component_v64.json)
+freezes the [CPU MuJoCo comparison](../sdk/discovery/creature_cpu_landing_v1.json)
+of the [three repeated placements](../sdk/discovery/creature_landing_repeat_result_v2.json).
+The controller reproduced the original target velocities at every
+archived input. Earlier CPU records exercised the motion checks down
+to the final solve. These checks leave delivery in a new world and
+transfer of the twelve measured gains open.
+
 [Component 63](../sdk/discovery/creature_comparison_component_v63.json)
 closes the [18-second Rapier panel](../sdk/discovery/creature_wave_tail_result_v1.json).
 The pause and ramp advanced in both extra periods and beat opening 7

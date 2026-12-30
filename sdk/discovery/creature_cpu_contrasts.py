@@ -49,7 +49,7 @@ def delivered(first, end):
                 and all(first.get(key, end + 1) > t for key in ("prepared", "warm", "observation")))
 
 
-def compare(paths, n, *, prepared=False, stopping=False, fold=False, side=False, impact=False):
+def compare(paths, n, *, prepared=False, stopping=False, fold=False, side=False, impact=False, landing=False):
     """Read each trace once per matched group, including duplicate and untreated roles."""
     shape = ((len(paths), n) in ((5, 74), (4, 1440)) if prepared
              else len(paths) in (5, 6, 7) and n in (106, 108, 288, 1440))
@@ -58,6 +58,10 @@ def compare(paths, n, *, prepared=False, stopping=False, fold=False, side=False,
     require(type(side) is bool and not (side and (prepared or stopping or fold)), "Mixed tilt comparison")
     require(type(impact) is bool and not (impact and (prepared or stopping or fold or side)),
             "Mixed impact comparison")
+    require(type(landing) is bool and not (landing and (prepared or stopping or fold or side or impact)),
+            "Mixed landing transfer")
+    if landing:
+        shape = len(paths) in (8, 14) and n == 264
     if impact:
         shape = (len(paths), n) in ((4, 24), (2, 48))
     if side:
@@ -106,6 +110,9 @@ def compare(paths, n, *, prepared=False, stopping=False, fold=False, side=False,
 def order(rows, trial, route):
     """A row's position in the native file does not define its physical contrast."""
     require(len(rows) == trial.total(route)[0], "Missing comparison arm")
+    if trial is trials.LANDING:
+        from creature_cpu_landing import groups as transfer_groups
+        return transfer_groups(rows, route)
     groups = {}
     for record in rows:
         if trial is trials.IMPACT:
@@ -155,7 +162,7 @@ def reduce_history(root, specs, trial, route):
     n = trial.steps[not route]
     return [dict(case=case, ids=keys, edges=compare([root / key for key in keys], n, prepared=trial is trials.TURN,
                        stopping=trial is trials.STOP, fold=trial is trials.FOLD, side=trial is trials.SIDE,
-                       impact=trial is trials.IMPACT))
+                       impact=trial is trials.IMPACT, landing=trial is trials.LANDING))
             for case, keys in order(specs, trial, route)]
 
 

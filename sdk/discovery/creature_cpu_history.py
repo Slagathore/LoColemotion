@@ -65,7 +65,11 @@ def examine(path, trial, spec, cell):
     sites = c["compiled"]["morphology"]["morphology_spec"]["contact_sites"]
     feet = {model["ordered_geoms"].index(s["body_id"] + "_geom") for s in sites}
     require(feet == {3, 5, 7, 9}, "Unknown CPU contact site")
-    if trial is trials.IMPACT:
+    if trial is trials.LANDING:
+        from creature_cpu_landing_grade import Score, check_advance, PreparedFrame
+        prepared_frame = PreparedFrame(c)
+        score = Score(spec)
+    elif trial is trials.IMPACT:
         from creature_cpu_impact_grade import Drop
         score = Drop(spec, c)
     elif trial in (trials.FOLD, trials.SIDE):
@@ -108,6 +112,9 @@ def examine(path, trial, spec, cell):
                         "Mismatched CPU prepare and first solve")
             phys = solve(r, count, prior, targets, c, feet)
             verify_reactions(r)
+            if trial is trials.LANDING:
+                check_advance(r, c["spec"], positions)
+                prepared_frame.verify(r, obs if sub == 0 else None)
             error, it = diagnostics.verify(r["solver"], warm, positions, config, r["qfrc_constraint"])
             warm = r["solver"]["after"]
             residual = max(residual, error)

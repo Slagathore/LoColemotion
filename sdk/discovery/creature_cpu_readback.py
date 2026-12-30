@@ -24,7 +24,7 @@ class Panel:
 
     @property
     def version(self):
-        return "v1" if self.selector in ("cpu_prepared_release", "cpu_stopping", "cpu_fold", "cpu_side", "cpu_impact") else "v2"
+        return "v1" if self.selector in ("cpu_prepared_release", "cpu_stopping", "cpu_fold", "cpu_side", "cpu_impact", "cpu_landing") else "v2"
 
     @property
     def PLAN(self):
@@ -36,7 +36,10 @@ class Panel:
 
     def source_roles(self, route):
         require(type(route) is bool and digest(self.DESIGN) == self.expected)
-        if self is IMPACT:
+        if self is LANDING:
+            from creature_cpu_landing_readback import roles
+            rows = roles(route)
+        elif self is IMPACT:
             from creature_cpu_impact_readback import roles
             rows = roles(route)
         elif self is SIDE:
@@ -63,6 +66,9 @@ class Panel:
         return rebuild(folder, self, route, report)
 
 
+LANDING = Panel("cpu_landing", "ae465086172625a237d99794d396e03535f0923cace23492853c167175087078", (16, 56), (264, 264),
+                ("c31c775c4b873edd2400ccefff0a12e6cb95859c1d09d44c1336921eafd31bb5",
+                 "347f8912b2094990e336b6f4d6ff8dad8e7861e8c22fb648a37b725aaf83f6a9"))
 IMPACT = Panel("cpu_impact", "38e396aaf25a745ff5e9170d2d1e22c02c19a0767bd7ff1d622b6a3aa94ce109", (16, 128), (24, 48),
                ("909c44e127eff92fea92bad15489ed74c9c779907d9f71c5813af4b71efe4e0d",
                 "d990aeec4e55d27bd6b37267b6f6c80ff965698b4034f039067a0a490bd2e9e1"))
@@ -138,7 +144,10 @@ def start(path, role):
             and c["model_xml"].encode() == (path / "model.xml").read_bytes()
             and data["timestep"] == 1/600 and data["cone"] == 1 and data["integrator"] == 3)
     q, v = data["initial"], data["velocity"]
-    if role["trial"] == "impact":
+    if role["trial"] == "landing":
+        from creature_cpu_landing_readback import placed as place_transfer
+        place_transfer(c, role, q, v)
+    elif role["trial"] == "impact":
         from creature_cpu_impact_readback import placement
         placement(c, role, q, v)
     elif role["trial"] == "arrival":
