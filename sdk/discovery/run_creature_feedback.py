@@ -109,8 +109,8 @@ def command(folder, tools, image, site, packet, prefix, record, study=stock):
             LOCO_FEEDBACK_CORE=str(tools["feedback"]), LOCO_FEEDBACK_CLAIM=sha(folder / "consumed.json")
         )
     signed = packet.get("feedback_schema") == "locolemotion_signed_feedback_session_v1"
-    prepared = packet["schema_version"] == "locolemotion_rapier_landing_input_v1"
-    require(prepared == (getattr(study, "ATTEMPT", None) == "locolemotion_rapier_landing_attempt_v1")
+    prepared = packet["schema_version"] == "locolemotion_rapier_landing_input_v2"
+    require(prepared == (getattr(study, "ATTEMPT", None) == "locolemotion_rapier_landing_attempt_v2")
             and (not prepared or host == "rapier_parry" and
                  packet.get("feedback_schema") == "locolemotion_prepared_transfer_session_v1"),
             "Unbound prepared drop")
@@ -254,7 +254,7 @@ def signed_role(record):
                                            "locolemotion_timed_return_attempt_v1",
                                            "locolemotion_plant_return_attempt_v1",
                                            "locolemotion_neutral_return_attempt_v4", "locolemotion_cycle_watch_attempt_v2",
-                                           "locolemotion_wave_tail_attempt_v1", "locolemotion_rapier_landing_attempt_v1",
+                                           "locolemotion_wave_tail_attempt_v1", "locolemotion_rapier_landing_attempt_v2",
                                            "locolemotion_reach_return_attempt_v1")
 
 
@@ -293,7 +293,7 @@ def child(run, folder, tools, image, site, packet, record, core, plan, study=sto
         require(ticket.read_text(encoding="utf8") == packet["name"], "Missing host claim")
         if signed_role(record) and packet["host"] == "godot_jolt":
             check_shutdown(raw, packet)
-        if packet["schema_version"] == "locolemotion_rapier_landing_input_v1":
+        if packet["schema_version"] == "locolemotion_rapier_landing_input_v2":
             from creature_rapier_landing_grade import case as prepared_case
             return prepared_case(where, packet, m, core)
         if packet.get("schema_version") in ("locolemotion_stride_transfer_input_v1", "locolemotion_lean_return_input_v1",
@@ -348,7 +348,7 @@ def execute(folder, plan, record, bindings, study=stock):
         study.suite_images(folder, plan, tools)
     else:
         python_controls(folder, record, run, study.GATES)
-    signed = plan.get("schema_version") in ("locolemotion_rapier_landing_design_v1",
+    signed = plan.get("schema_version") in ("locolemotion_rapier_landing_design_v2",
                                               "locolemotion_signed_feedback_design_v2",
                                               "locolemotion_rapier_warning_design_v1",
                                               "locolemotion_stride_transfer_design_v1",
@@ -426,7 +426,7 @@ def execute(folder, plan, record, bindings, study=stock):
 
 def run_once(physical, route, review, study=stock):
     plan = load(study.PLAN)
-    signed = plan.get("schema_version") in ("locolemotion_rapier_landing_design_v1",
+    signed = plan.get("schema_version") in ("locolemotion_rapier_landing_design_v2",
                                               "locolemotion_signed_feedback_design_v2",
                                               "locolemotion_rapier_warning_design_v1",
                                               "locolemotion_stride_transfer_design_v1",
@@ -513,7 +513,7 @@ def run_once(physical, route, review, study=stock):
             record["artifacts"] = inventory(folder)
             if record["schema_version"] in ("locolemotion_timed_return_attempt_v1", "locolemotion_plant_return_attempt_v1",
                                              "locolemotion_neutral_return_attempt_v4", "locolemotion_cycle_watch_attempt_v2",
-                                           "locolemotion_wave_tail_attempt_v1", "locolemotion_rapier_landing_attempt_v1",
+                                           "locolemotion_wave_tail_attempt_v1", "locolemotion_rapier_landing_attempt_v2",
                                              "locolemotion_reach_return_attempt_v1"):
                 record["inventory_ns"] = time.monotonic_ns() - scan
             write_new(folder / "receipt.json", record)

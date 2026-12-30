@@ -29,7 +29,8 @@ def synthetic(p):
     motors = [dict(id=k, target=0, force=pair[1], damping=word(10.), stiffness=0, impulse=0.,
                    small_cap=word(f32(value(pair[1])*f32(1./600)/16)))
               for k, pair in zip(ids, p["reset"]["force"], strict=True)]
-    return dict(step=0, bodies=actors, points=[], motors=motors, joints=[[f32(x), 0., 0.] for x in q[7:]])
+    return dict(step=0, floor=dict(kind="halfspace", origin=[0.]*3, axis=[0.,1.,0.], fixed=True),
+                bodies=actors, points=[], motors=motors, joints=[[f32(x), 0., 0.] for x in q[7:]])
 
 from copy import deepcopy
 import hashlib
@@ -45,7 +46,7 @@ def point_fixture(state, impulse=.5):
     pos = state["bodies"][0]["p"]
     tip = [pos[0], pos[1], pos[2]]
     return dict(body=1, manifold=0, point=0, body_first=True, enabled=True, count=1, last=0.,
-                gap=pos[1], normal=[0.,1.,0.], ground=[pos[0], f32(.05), pos[2]],
+                gap=pos[1], normal=[0.,1.,0.], ground=[pos[0], 0., pos[2]],
                 local=[0.,0.,0.], impulse=f32(impulse),
                 solver=dict(slot=0, id=0, mid=[pos[0], f32(tip[1]/2), pos[2]],
                             dist=pos[1], mu=f32(.95), restitution=0., incoming=0.))
@@ -132,7 +133,7 @@ class Roster(Fixture):
 
     def test_admission(self):
         for stamp in ("", "sdk2-cpu-landing-route-v1-verification-"+"2"*32,
-                          "../sdk2-rapier-landing-route-v1-verification-"+"2"*32):
+                          "../sdk2-rapier-landing-route-v2-verification-"+"2"*32):
             with self.assertRaises((ValueError,AssertionError)):
                 owner.linked_route(self.cfg, self.rev, stamp)
 
@@ -259,6 +260,75 @@ class Geometry(Fixture):
             self.assertEqual(first.index(min(first)), 0 if p["assignment"]["pose"] < 6 else 7)
             self.assertLess(abs(min(first)-.005), 1e-6)
 
+    def test_plane_identity(self):
+        p = self.inputs[0]
+        row = synthetic(p)
+        for field, value in (("fixed", False), ("fixed", 1), ("kind", "cuboid"),
+                             ("origin", [0., -f32(.05), 0.]), ("axis", [f32(1.e-7), 1., 0.]),
+                             ("axis", [0., 1., math.nan]), ("axis", [0., 1.]), ("extra", 0)):
+            with self.subTest(field=field, value=value):
+                changed = dict(row, floor=dict(row["floor"], **{field:value}))
+                with self.assertRaises(ValueError):
+                    gr.inspect(p, changed, 0, [0]*8)
+                with self.assertRaises(AssertionError):
+                    audit.read_sample(p, changed, 0, [0]*8)
+        old = dict(p, floor="slab")
+        with self.assertRaises(ValueError):
+            gr.inspect(old, row, 0, [0]*8)
+        with self.assertRaises(AssertionError):
+            audit.read_sample(old, row, 0, [0]*8)
+
+    def test_original_plane_limits(self):
+        p = self.inputs[0]
+        tree = p["morphology"]["morphology_spec"]
+        before = synthetic(p)
+
+        def check(normal, height, x, valid, impulse):
+            state = deepcopy(before)
+            state["bodies"][0]["p"][0] = x
+            point = point_fixture(state, impulse)
+            point["normal"] = normal
+            point["ground"][1] = height
+            point["solver"]["mid"][1] = f32((state["bodies"][0]["p"][1]+height)/2)
+            row = dict(before, step=1, points=[point])
+            if valid:
+                first = gr.inspect(p, row, 1, [0]*8, state)
+                second = audit.support(row, tree, state)
+                self.assertEqual(first[0], second[0])
+                self.assertEqual(first[1], list(zip(second[1], second[2], strict=True)))
+            else:
+                with self.assertRaisesRegex(ValueError, "Non-floor selected contact"):
+                    gr.inspect(p, row, 1, [0]*8, state)
+                with self.assertRaises(AssertionError):
+                    audit.support(row, tree, state)
+
+        up = [0., 1., 0.]
+        for impulse in (.5, 0.):
+            check(up, 0., 0., True, impulse)
+            # The exact binary32 direction rejected at solve 93 stays outside.
+            check([value(928777525), 1., value(3077778989)], 0., 0., False, impulse)
+            for sign in (-1., 1.):
+                for valid, d in [(True, 9.99e-6), (False, 1.01e-5)]:
+                    change = f32(sign*d)
+                    check(up, change, 0., valid, impulse)
+                    check([0., 1., change], 0., 0., valid, impulse)
+                    check([change, 1., 0.], 0., 0., valid, impulse)
+                check(up, 0., sign*10., False, impulse)
+                check(up, 0., sign*9.5, True, impulse)
+
+    def test_pair_queries(self):
+        sample = dict(points=1, normal=[0., 1., 0.], height=0.)
+        rows = [dict(solve=v["solve"], pose=v["pose"], body_first=b, halfspace=sample, slab=sample)
+                for v in self.cfg["floor_check"]["cases"] for b in (False, True)]
+        second.check_floor_queries(self.cfg, rows)
+        for changed in (rows[1:], rows[::-1], rows+[rows[0]]):
+            with self.assertRaises((AssertionError, ValueError)):
+                second.check_floor_queries(self.cfg, changed)
+        for key, bad in (("height", f32(.05)), ("points", 0), ("normal", [0., 1., f32(1.1e-5)])):
+            changed = dict(rows[1], halfspace=dict(sample, **{key:bad}))
+            with self.assertRaises(AssertionError):
+                second.check_floor_queries(self.cfg, [rows[0], changed, *rows[2:]])
+
     def test_ground_witness(self):
         p = self.inputs[0]
         tree = p["morphology"]["morphology_spec"]
@@ -291,7 +361,7 @@ class Geometry(Fixture):
         solver = witness["solver"]
         verify(dict(witness, solver=dict(solver, incoming=.375), last=.03125), .125)
         verify(dict(witness, solver=dict(solver, incoming=.5)), 0.)
-        for field, bad in [("body",0), ("normal",[0.,-1.,0.]), ("ground",[0.]*3),
+        for field, bad in [("body",0), ("normal",[0.,-1.,0.]), ("ground",[0.,f32(.05),0.]),
                            ("local",[.1,0.,0.]), ("impulse",-.5), ("manifold",-1), ("last",.75),
                            ("enabled",False), ("point",1), ("count",2), ("count",True)]:
             with self.subTest(field=field):

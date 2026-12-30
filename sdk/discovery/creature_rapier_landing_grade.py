@@ -99,9 +99,15 @@ def hinges(spec, s):
 
 
 def inspect(p, s, step, targets, prior=None):
-    require(set(s) == {"bodies", "joints", "points", "motors", "step"} and s["step"] == step
+    require(set(s) == {"bodies", "floor", "joints", "points", "motors", "step"} and s["step"] == step
             and type(step) is type(s["step"]) is int and len(s["bodies"]) == 9
             and len(s["motors"]) == len(s["joints"]) == 8, "Missing solver observation")
+    require(p["floor"] == "fixed_halfspace_y0" and s["floor"].get("kind") == "halfspace"
+            and s["floor"].get("fixed") is True and set(s["floor"]) == {"kind", "fixed", "origin", "axis"},
+            "Wrong floor type")
+    for name, vector in (("axis", [0., 1., 0.]), ("origin", [0., 0., 0.])):
+        finite(s["floor"][name], 3)
+        require(s["floor"][name] == vector, "Floor transform moved")
     for part in s["bodies"]:
         require(set(part) == {"p", "v", "xyzw", "omega"}, "Body observation changed")
         for k in part:
@@ -159,12 +165,12 @@ def inspect(p, s, step, targets, prior=None):
         rot = quaternion_rotation([v/math.hypot(*old["xyzw"]) for v in old["xyzw"]])
         body_point = rot @ item["local"] + old["p"]
         floor_point = list(item["ground"])
-        floor_point[1] -= f32(.05)
         for x, y, z in zip(body_point, floor_point, solver["mid"], strict=True):
             require(abs(.5*(x+y)-z) <= 2e-6*max(1., abs(x), abs(y), abs(z)), "Stale contact frame")
         nx, ny, nz = item["normal"]
         x, h, z = floor_point
-        require(max(abs(nx), abs(ny-1.), abs(nz), abs(h)) <= 1e-5, "Non-floor selected contact")
+        require(max(abs(nx), abs(ny-1.), abs(nz), abs(h)) <= 1e-5
+                and max(abs(x), abs(z)) < 10., "Non-floor selected contact")
         # The tracked total includes one incoming multiplier before the 16 tiny
         # steps. Subtract it once. The final multiplier stays in the record.
         weight = (item["impulse"]-solver["incoming"])*ny
@@ -238,7 +244,7 @@ def case(folder, p, metadata, core):
                 solids, points = inspect(p, sample, step, targets, prior)
                 # A commanded speed is already part of the separate actions.
                 # Compare the measured state and contacts before crediting motion.
-                physical = {k:sample[k] for k in ("bodies", "joints", "points", "step")}
+                physical = {k:sample[k] for k in ("bodies", "floor", "joints", "points", "step")}
                 signals["state"].append(digest(encode(physical)))
                 q, v = coordinates(sample)
                 if not step:

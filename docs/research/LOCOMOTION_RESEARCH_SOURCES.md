@@ -4327,6 +4327,77 @@ carries all four openings forward. Retain the earlier motor projection
 sources, licensing limits and distinction between Jolt images.
 These comparisons add no outside data, training authority or release claim.
 
+### 2026-12-29. A level plane for the second Rapier landing pilot
+
+The [first pilot](../../sdk/discovery/creature_rapier_floor_stop_result_v1.json)
+stopped on a floor direction at solve 93. To test a different
+floor, the [second design](../../sdk/discovery/creature_rapier_landing_design_v2.json)
+uses an upward half-space on the same fixed parent. Height,
+material, collision groups and the checks on every selected
+contact stay the same. The walking adapter keeps its floor.
+
+The probes placed the front right lower leg at the recorded
+poses just before the first refusal, the largest height error
+and the largest direction error. Each query began with a fresh
+contact manifold. It used a prediction distance of 5 mm to
+include the positive gap at solve 241. Simulation keeps its
+own prediction distance. Direction error is the largest absolute
+component of the difference from vertical.
+
+| Solve | First shape | Slab points | Direction error | Height error (m) | Plane points | Direction error | Height error (m) |
+| ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 93 | floor | 3 | 1.449e-5 | 3.725e-9 | 1 | 0 | 0 |
+| 93 | body | 3 | 8.821e-6 | 7.935e-7 | 1 | 2.384e-7 | 0 |
+| 102 | floor | 3 | 2.954e-6 | 3.725e-9 | 2 | 0 | 0 |
+| 102 | body | 3 | 2.977e-6 | 2.608e-8 | 2 | 1.192e-7 | 0 |
+| 241 | floor | 3 | 1.053e-5 | 3.725e-9 | 1 | 0 | 0 |
+| 241 | body | 3 | 4.897e-6 | 3.837e-7 | 1 | 2.384e-7 | 0 |
+
+Of six slab queries, two exceeded the 0.00001 direction
+limit. Both took the floor as the first shape. At solve 93
+that order reproduced all three recorded normal components
+bit for bit, even with a fresh manifold. Reversing the order
+put the error below the limit. Neither order reproduced the
+stored direction exactly at 102 or 241. The probes show that
+the slab can exceed the limit without solver history. They
+cannot explain the full sequence of errors in the first pilot.
+
+The half-space passed all six checks. It returned one or two
+points per query while the slab returned three. The largest
+direction error on the half-space was under 2.4 percent of
+the limit and the measured height error was zero throughout.
+The point counts give a reason to check impulse delivery again
+during motion.
+
+Both schedules passed 2,579 checks across 99 suites apiece.
+Each input passed 74 adapter checks, including the six paired
+queries and four simple box and capsule queries. The readings
+above agreed across all 16 pilot inputs and all 56 panel
+inputs. The archive checks reconstructed 33,792 Warp commands
+and 19,008 CPU commands and refused the earlier authorizations.
+There were no new integrations.
+
+[Component 68](../../sdk/discovery/creature_comparison_component_v68.json)
+requires an ungraded pilot. Both brake pairs must repeat,
+all four brakes must be on target and all twelve active starts
+must actuate. Verify six changes against their original strokes.
+An independent reader must confirm the whole route before any
+scored start on that publication.
+
+Report the total signed difference between required and
+measured vertical impulse and its largest absolute value in
+one solve. Keep pilot and panel separate. These quantities
+carry no movement grade.
+
+Programs 1072, 1000 and 1144 each face two bodies and two
+placements per body. On each placement both fresh repeats
+must clear the original limits and improve on all eight
+controls and their own alignment at solve 240. Record the
+minimum from solves 1,140 through 1,320 and both earlier
+improvement windows. A changed floor can redistribute
+impulses. These tests cannot establish floor equivalence,
+entry from a fall or sustained recovery.
+
 ### 2026-12-29. Why the first Rapier landing stopped at the floor check
 
 The [pilot](../../sdk/discovery/creature_rapier_floor_stop_result_v1.json)

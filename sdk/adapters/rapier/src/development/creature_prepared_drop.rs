@@ -1,9 +1,12 @@
 //! Four prepared placements on the unmodified bounded bodies. This is a
 //! discovery clock. Production walking continues to use its 120 Hz step.
 use super::*;
-use rapier3d::prelude::Rotation;
+use rapier3d::prelude::{
+    CoefficientCombineRule, Group, InteractionGroups, InteractionTestMode, Pose, Rotation,
+    SharedShape,
+};
 
-const INPUT: &str = "locolemotion_rapier_landing_input_v1";
+const INPUT: &str = "locolemotion_rapier_landing_input_v2";
 const DT: f32 = 1.0 / 600.0;
 const STEPS: u64 = 264;
 const SHAPES: [&str; 2] = [
@@ -73,6 +76,7 @@ fn prepare(raw: &Value, c: &CompiledQuadruped) -> Option<(usize, Vec<[u32; 2]>)>
         || raw["feedback_schema"] != "locolemotion_prepared_transfer_session_v1"
         || raw["controller_sha256"]
             != "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99"
+        || raw["floor"] != "fixed_halfspace_y0"
         || raw["host"] != "rapier_parry"
         || raw["frequency"] != 120
         || raw["solver_hz"] != 600
@@ -162,6 +166,55 @@ fn poses(c: &CompiledQuadruped, pin: usize) -> Vec<(Vector, Rotation)> {
 fn values(p: Vector) -> [f64; 3] {
     assert!(p.is_finite());
     [p.x as f64, p.y as f64, p.z as f64]
+}
+
+// Only the prepared comparison replaces the fixed cuboid. Keep its parent,
+// groups, combine rule and material. A local floor point is now in world axes.
+fn replace_ground(robot: &mut HostRobot) {
+    assert_eq!(robot.solver_step_count, 0);
+    let handle = robot.ground_collider;
+    let ground = &robot.world.colliders[handle];
+    let parent = ground.parent().unwrap();
+    let body = &robot.world.bodies[parent];
+    assert!(body.is_fixed());
+    assert_eq!(body.colliders(), &[handle]);
+    assert_eq!(body.translation(), Vector::new(0.0, -0.05, 0.0));
+    assert_eq!(body.rotation(), &Rotation::IDENTITY);
+    assert_eq!(ground.position_wrt_parent(), Some(&Pose::IDENTITY));
+    assert_eq!(
+        ground.shape().as_cuboid().unwrap().half_extents,
+        Vector::new(10.0, 0.05, 10.0)
+    );
+    robot.world.colliders[handle].set_shape(SharedShape::halfspace(Vector::Y));
+    robot.world.bodies[parent].set_translation(Vector::ZERO, true);
+    robot
+        .world
+        .bodies
+        .propagate_modified_body_positions_to_colliders(&mut robot.world.colliders);
+}
+
+fn floor_readback(robot: &HostRobot) -> Value {
+    let ground = &robot.world.colliders[robot.ground_collider];
+    let parent = &robot.world.bodies[ground.parent().unwrap()];
+    let shape = ground.shape().as_halfspace().unwrap();
+    assert!(parent.is_fixed() && parent.is_enabled() && ground.is_enabled());
+    assert_eq!(parent.position(), &Pose::IDENTITY);
+    assert_eq!(ground.position_wrt_parent(), Some(&Pose::IDENTITY));
+    assert_eq!(ground.position(), &Pose::IDENTITY);
+    assert_eq!(shape.normal, Vector::Y);
+    assert_eq!(ground.contact_skin(), 0.0);
+    assert!(!ground.is_sensor());
+    assert_eq!(ground.friction(), BW19V_AUTHORED_FRICTION);
+    assert_eq!(ground.friction_combine_rule(), CoefficientCombineRule::Min);
+    assert_eq!(ground.restitution(), 0.0);
+    assert_eq!(
+        ground.collision_groups(),
+        InteractionGroups::new(Group::GROUP_1, Group::GROUP_2, InteractionTestMode::And)
+    );
+    json!({
+        "kind":"halfspace","origin":values(ground.translation()),
+        "axis":values(shape.normal),"fixed":parent.is_fixed()
+    })
 }
 
 fn sample(robot: &HostRobot, c: &CompiledQuadruped, targets: [f32; 8]) -> Value {
@@ -270,7 +323,105 @@ fn sample(robot: &HostRobot, c: &CompiledQuadruped, targets: [f32; 8]) -> Value 
             row
         })
         .collect();
-    json!({"step":outer,"bodies":bodies,"joints":joints,"points":points,"motors":motors})
+    json!({"step":outer,"floor":floor_readback(robot),"bodies":bodies,"joints":joints,"points":points,"motors":motors})
+}
+
+// A fresh query has no persistent manifold, solver or world. Compare
+// directions at identical poses without claiming dynamic equivalence.
+fn floor_query(floor: &SharedShape, part: &SharedShape, pos: Pose, reversed: bool) -> Value {
+    use rapier3d::parry::query::{
+        ContactManifold, DefaultQueryDispatcher, PersistentQueryDispatcher,
+    };
+
+    let (relative, a, b) = if reversed {
+        (pos.inverse(), part, floor)
+    } else {
+        (pos, floor, part)
+    };
+    let mut result: Vec<ContactManifold<(), ()>> = Vec::new();
+    DefaultQueryDispatcher
+        .contact_manifolds(
+            &relative,
+            a.as_ref(),
+            b.as_ref(),
+            0.005,
+            &mut result,
+            &mut None,
+        )
+        .unwrap();
+    assert_eq!(result.len(), 1);
+    let manifold = &result[0];
+    assert!(!manifold.points.is_empty());
+    let axis = if reversed {
+        -(pos.rotation * manifold.local_n1)
+    } else {
+        manifold.local_n1
+    };
+    let level = floor.as_halfspace().is_some();
+    let y = if level { 0.0 } else { 0.05 };
+    let mut height = 0.0_f32;
+    for pt in &manifold.points {
+        let witness = if reversed { pt.local_p2 } else { pt.local_p1 };
+        assert!(witness.is_finite() && pt.dist.is_finite());
+        height = height.max((witness.y - y).abs());
+    }
+    assert!(axis.is_finite());
+    if level {
+        assert!(height <= 1e-5);
+        assert!((axis - Vector::Y).abs().max_element() <= 1e-5);
+    }
+    json!({"normal":values(axis),"height":height as f64,"points":manifold.points.len()})
+}
+
+fn check_floor_queries() {
+    let plane = SharedShape::halfspace(Vector::Y);
+    let slab = SharedShape::cuboid(10.0, 0.05, 10.0);
+    let box_shape = SharedShape::cuboid(0.3, 0.12, 0.2);
+    let capsule = SharedShape::capsule_y(0.08, 0.04);
+    for part in [&box_shape, &capsule] {
+        for reversed in [false, true] {
+            floor_query(&plane, part, Pose::translation(0.1, 0.1199, 0.2), reversed);
+        }
+    }
+
+    // Body 19's front right distal capsule just before the three recorded
+    // solves. The adapter gate binds these bit patterns to the failed pilot.
+    let leg = SharedShape::capsule_y(f32::from_bits(1034588890), f32::from_bits(1026642480));
+    let mut rows = Vec::new();
+    for (step, words) in [
+        (
+            93,
+            [
+                1043325632, 1027528868, 1051571408, 3203482450, 1055669394, 3204572340, 1057881150,
+            ],
+        ),
+        (
+            102,
+            [
+                1043430042, 1026875155, 1051558820, 3203483091, 1055709629, 3204781848, 1057667645,
+            ],
+        ),
+        (
+            241,
+            [
+                1043566942, 1028058383, 1051476615, 3203662709, 1055562442, 3205133291, 1057300253,
+            ],
+        ),
+    ] {
+        let [x, y, z, a, b, c, d] = words.map(f32::from_bits);
+        let mut pose = Pose::translation(x, y, z);
+        pose.rotation = Rotation::from_xyzw(a, b, c, d);
+        let mut offset = Pose::translation(x, y + 0.05, z);
+        offset.rotation = pose.rotation;
+        for flip in [false, true] {
+            rows.push(json!({
+                "solve":step,"pose":words,"body_first":flip,
+                "slab":floor_query(&slab,&leg,offset,flip),
+                "halfspace":floor_query(&plane,&leg,pose,flip)
+            }));
+        }
+    }
+    println!("LOCO_FLOOR_QUERIES {}", json!(rows));
 }
 
 #[test]
@@ -281,7 +432,7 @@ fn checks() {
     let (pin, pairs) = prepare(&raw, &compiled).expect("unregistered drop");
     assert_eq!(pairs.len(), 8);
     poses(&compiled, pin);
-    for k in 0..30 {
+    for k in 0..32 {
         let mut bad = raw.clone();
         match k {
             0 => bad["schema_version"] = json!("walk"),
@@ -313,16 +464,20 @@ fn checks() {
             26 => bad["release_authority"] = json!(true),
             27 => bad["physical_acceptance_authority"] = json!(true),
             28 => bad["continuation"] = Value::Null,
+            29 => bad["floor"] = json!("cuboid"),
+            30 => bad["schema_version"] = json!("locolemotion_rapier_landing_input_v1"),
             _ => bad["reset"]["force"] = json!([]),
         }
         assert!(prepare(&bad, &compiled).is_none(), "accepted mutation {k}");
     }
-    // Two positive preparation and geometry checks, 30 mutations and 30 exchange checks.
+    // Two preparation checks, 32 refusals, 30 exchanges and ten shape queries
+    // (four simple contacts and six paired comparisons in both shape orders).
+    check_floor_queries();
     check_reply_transport(&raw);
     println!(
         "LOCO_ROUTE_CHECK {}",
         json!({
-            "body":compiled.morphology_id,"controls":62,"worlds":0
+            "body":compiled.morphology_id,"controls":74,"worlds":0
         })
     );
 }
@@ -342,7 +497,11 @@ fn run() {
         robot.world.colliders[robot.ground_collider].contact_skin(),
         0.0
     );
-    assert_eq!(robot.world.integration_parameters.warmstart_coefficient, 1.0);
+    assert_eq!(
+        robot.world.integration_parameters.warmstart_coefficient,
+        1.0
+    );
+    replace_ground(&mut robot);
     robot.world.integration_parameters.dt = DT;
     install_inward(&mut robot, &c, &pairs);
     // Establish the hinges at zero first. Tucking a hip must not shift its

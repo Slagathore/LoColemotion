@@ -310,6 +310,15 @@ body 4 sign 1 returns later crossed the joint 7 angle boundary.
 Neither the delay nor the early distance gain establishes safe
 walking for twelve seconds.
 
+[Component 68](../sdk/discovery/creature_comparison_component_v68.json)
+fixes the [second Rapier pilot](../sdk/discovery/creature_rapier_landing_v2.json)
+to a level half-space. Both schedules passed the static checks.
+The first pilot stays invalid. Check every selected point
+against the original limits through all 1,320 solves of each
+new start. Require the full pilot and its independent read
+before measuring the three programs on four placements.
+No landing was scored in this step.
+
 [Component 67](../sdk/discovery/creature_comparison_component_v67.json)
 records one [invalid Rapier start](../sdk/discovery/creature_rapier_floor_stop_result_v1.json).
 The native child completed 1,320 steps. Two reads traced the

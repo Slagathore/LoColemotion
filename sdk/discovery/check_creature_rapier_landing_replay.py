@@ -110,7 +110,13 @@ def match_hinges(parts, layout, readings):
 
 
 def read_sample(p, row, t, words):
-    assert sorted(row) == ["bodies", "joints", "motors", "points", "step"] and identity(row["step"]) == identity(t)
+    assert sorted(row) == ["bodies", "floor", "joints", "motors", "points", "step"] and identity(row["step"]) == identity(t)
+    plane = row["floor"]
+    assert p["floor"] == "fixed_halfspace_y0" and sorted(plane) == ["axis", "fixed", "kind", "origin"]
+    assert plane["kind"] == "halfspace" and plane["fixed"] is True
+    finite(plane["axis"], 3)
+    finite(plane["origin"], 3)
+    assert plane["axis"] == [0., 1., 0.] and plane["origin"] == [0.]*3
     assert len(row["bodies"]) == 9 and len(row["motors"]) == len(row["joints"]) == 8
     for actor in row["bodies"]:
         assert sorted(actor) == ["omega", "p", "v", "xyzw"]
@@ -162,7 +168,8 @@ def support(row, model, prior):
         assert 0. <= match["incoming"] <= v["impulse"] and v["impulse"] >= v["last"]
         finite(match["mid"], 3)
         x, y, z = v["ground"]
-        plane = (x, y-f32(.05), z)
+        plane = (x, y, z)
+        assert -10. < x < 10. and -10. < z < 10.
         moving = project(prior["bodies"][i-1], dict(zip("xyz", v["local"], strict=True)))
         for a, b, observed in zip(plane, moving, match["mid"], strict=True):
             assert abs(a+b-2*observed) <= 4e-6*max(1., abs(a), abs(b), abs(observed))

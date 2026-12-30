@@ -14,17 +14,17 @@ from creature_signed_contract import GATES as SIGNED, host, identify, expected_i
 from run_creature_host_caps import ROOT, D, ARCHIVE, sha, load
 
 
-PLAN = D/"creature_rapier_landing_v1.json"
-DESIGN = D/"creature_rapier_landing_design_v1.json"
-COMPONENT = D/"creature_comparison_component_v66.json"
+PLAN = D/"creature_rapier_landing_v2.json"
+DESIGN = D/"creature_rapier_landing_design_v2.json"
+COMPONENT = D/"creature_comparison_component_v68.json"
 READER = D/"check_creature_rapier_landing.py"
 ADAPTER = "sdk/adapters/rapier/src/development/creature_prepared_drop.rs"
 FIELD = "rapier_landing"
-ATTEMPT = "locolemotion_rapier_landing_attempt_v1"
-DESIGN_SHA = "e2235df502825c881d19d23c3ab425f8d5e30994b2c4b785bf8fac728b47db84"
+ATTEMPT = "locolemotion_rapier_landing_attempt_v2"
+DESIGN_SHA = "a88cfdeaa4d1d8470ff14659ba27b51843e5e142d1e56b3168e6cc50563a84a8"
 PARENT = D/"creature_cpu_landing_v1.json"
-TEST = ("rapier-landing", "test_creature_rapier_landing", 77)
-CHECKS = {HOST: 62}
+TEST = ("rapier-landing", "test_creature_rapier_landing", 80)
+CHECKS = {HOST: 74}
 INHERITED = ("executables", "runtime", "experiment", "worker_limit_s", "reply_policy",
              "godot_version", "instrumented_version", "godot_dependencies", "reconstruction_limit_s")
 
@@ -54,10 +54,27 @@ def template():
     design = load(DESIGN)
     earlier = {k:load(checked(ROOT, v)) for k, v in design["predecessors"].items()}
     fixed = design["predecessors"]
-    source, selected, parent = earlier["checkpoint"], earlier["selected"], earlier["protocol"]
+    source, selected, parent = earlier["cpu_checkpoint"], earlier["selected"], earlier["protocol"]
     base = earlier["base"]
-    require(source["closed_comparisons"] == dict(cpu_landing=fixed["cpu"], landing_transfer=fixed["history"])
-            and source["previous_component"] == fixed["contracts"] and source["previous_graded"] == 56
+    original = earlier["original"]
+    stop = earlier["stop"]
+    checkpoint = earlier["checkpoint"]
+    frozen = ("seed", "solver_hz", "frequency", "controller_sha256", "roles", "route_worlds", "main_worlds",
+              "openings", "selected", "arms", "rolls_rad", "pitch_degrees", "tuck_rad", "clearance_m", "body_order",
+              "clock", "panel", "motors", "measure", "delivery", "vetoes", "rule", "route_rule")
+    require(checkpoint["closed_comparisons"] == dict(rapier_floor_stop=fixed["stop"])
+            and checkpoint["previous_component"] == stop["component"] == fixed["pilot"]
+            and earlier["pilot"]["rapier_landing"] == stop["plan"] == fixed["original"]
+            and stop["attempt"]["error"] == "ValueError: Non-floor selected contact"
+            and stop["attempt"]["grade"] is None and stop["owner"] == original["route"]
+            and stop["withheld"]["id"] == original["id"] and stop["withheld"]["started"] == 0
+            and all(original[k] == (IMAGE if k == "controller_sha256" else design[k]) for k in frozen)
+            and design["floor_check"]["owner"] == original["route"]
+            and design["floor_check"]["receipt_sha256"] == stop["receipt_digests"][original["route"]],
+            "Wrong floor predecessor or changed comparison")
+    require(source["previous_graded"] == 56 and earlier["pilot"]["previous_component"] == fixed["cpu_checkpoint"]
+            and source["closed_comparisons"] == dict(cpu_landing=fixed["cpu"], landing_transfer=fixed["history"])
+            and source["previous_component"] == fixed["contracts"]
             and source["previous_main_withheld"] == source["previous_invalid"] == 0
             and earlier["cpu"]["declaration"] == fixed["protocol"] and parent == load(PARENT)
             and parent["core_sha256"] == base["runtime"]["core"] == IMAGE
@@ -72,7 +89,7 @@ def template():
     plan = {field:base[field] for field in INHERITED}
     require(not set(plan).intersection(design), "Crossed host dependency")
     plan.update(design)
-    plan.update(id="sdk2-rapier-landing-v1", route="sdk2-rapier-landing-route-v1",
+    plan.update(id="sdk2-rapier-landing-v2", route="sdk2-rapier-landing-route-v2",
                 gates=list(map(list, GATES)), independent_reader=READER.relative_to(ROOT).as_posix(),
                 controller_sha256=IMAGE, reader_schedule=dict(base["reader_schedule"], question=design["question"]))
     return plan

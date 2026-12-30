@@ -19,21 +19,19 @@ earlier decisions stay in the [dated history](SDK_PRODUCT_AND_ADAPTATION_ROADMAP
 <a id="current-execution-order---2026-12-20"></a>
 <a id="current-execution-order---2026-12-19"></a>
 
-**Resume from [comparison 67](../sdk/discovery/creature_comparison_component_v67.json).**
+**Resume from [comparison 68](../sdk/discovery/creature_comparison_component_v68.json).**
 [Verify source, ownership, identities and receipts](#resume-and-close-a-decision).
-The [first Rapier pilot](../sdk/discovery/creature_rapier_floor_stop_result_v1.json)
-stopped on a brake before it could test any of the three
-movements. Preserve the invalid start and retire both roles.
-The twelve CPU gains and the disagreement with Warp on the
-original stroke 222 stand.
+Both safety gates passed for the [second Rapier pilot](../sdk/discovery/creature_rapier_landing_v2.json).
+The level half-space passed the static checks. Keep the
+[invalid first pilot](../sdk/discovery/creature_rapier_floor_stop_result_v1.json)
+and its 56 withheld entries separate.
 
-1. **Repair the floor measurement in Rapier.** Test a level
-   half-space in the prepared route only. Keep the original
-   contact, clock, delivery and movement rules. Freeze fresh
-   identities and pass both gates. Require 16 valid pilot
-   starts and independent replay on that source before the
-   56 scored starts. Compare the same twelve cases with CPU
-   MuJoCo and Warp, including every veto.
+1. **Test the new floor through motion.** On this exact
+   publication, repeat the gate and run the 16 ungraded
+   starts. Require each reset, contact, target, switch and
+   repeat check and the independent reader. Only then run
+   the 56 starts on that source. Reconstruct all twelve cases
+   against CPU MuJoCo and Warp. Count vetoes separately.
 2. **Measure Jolt separately.** Take the same programs to a
    metered build. Match the prepared state, track actual motor
    delivery, distinguish detected contacts from solved impulses

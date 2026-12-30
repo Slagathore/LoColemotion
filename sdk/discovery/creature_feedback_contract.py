@@ -289,7 +289,7 @@ def inputs(plan, run, successor=None):
     )
     runtime = inherited(tools["core"], tools["baseline"])
     require(sha_bindings(runtime) == plan["binding_digest"], "Inherited qualification changed")
-    if plan.get("schema_version") == "locolemotion_rapier_landing_design_v1":
+    if plan.get("schema_version") == "locolemotion_rapier_landing_design_v2":
         import creature_rapier_landing_contract as landing
         require(successor is landing and sha(tools["core"]) == plan["controller_sha256"], "Wrong drop compiler")
         tools["feedback"] = tools["core"]
@@ -426,7 +426,7 @@ def linked_route(plan, rev, review, successor=None):
         and data["decision"] == owner["result"],
         "Unverified feedback route",
     )
-    if getattr(successor, "ATTEMPT", None) == "locolemotion_rapier_landing_attempt_v1":
+    if getattr(successor, "ATTEMPT", None) == "locolemotion_rapier_landing_attempt_v2":
         import creature_rapier_landing_jobs
         creature_rapier_landing_jobs.recheck(data, review)
     if getattr(successor, "ATTEMPT", None) == "locolemotion_wave_tail_attempt_v1":

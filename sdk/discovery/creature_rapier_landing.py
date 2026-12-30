@@ -9,7 +9,7 @@ import creature_cpu_landing as trial
 from creature_tuck_outcomes import f32
 
 
-SCHEMA = "locolemotion_rapier_landing_input_v1"
+SCHEMA = "locolemotion_rapier_landing_input_v2"
 IMAGE = "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99"
 HOST = "rapier_parry"
 DT = f32(1./600)
@@ -59,7 +59,8 @@ def name(spec):
 def packet(c, spec, rev, attempt):
     require(c["binding"] == spec["binding"], "Crossed nominal body")
     model = c["compiled"]["morphology"]
-    return dict(schema_version=SCHEMA, feedback_schema="locolemotion_prepared_transfer_session_v1",
+    return dict(schema_version=SCHEMA, floor="fixed_halfspace_y0",
+                feedback_schema="locolemotion_prepared_transfer_session_v1",
                 source_commit=rev, controller_sha256=IMAGE, attempt_id=attempt, host=HOST, cell_id=name(spec),
                 name=c["descriptor"]["morphology_id"], descriptor=c["descriptor"], morphology=model,
                 descriptor_sha256=c["binding"]["descriptor_sha256"], model_xml_sha256=c["binding"]["model_xml_sha256"],
