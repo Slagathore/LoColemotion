@@ -4327,6 +4327,157 @@ carries all four openings forward. Retain the earlier motor projection
 sources, licensing limits and distinction between Jolt images.
 These comparisons add no outside data, training authority or release claim.
 
+### 2026-12-29. Two MuJoCo implementations on the same four placements
+
+All three selected movements repeated the late alignment gain
+on each of the four starting positions. Both CPU copies passed
+in every case. The smallest lead over the strongest control
+was 0.19047 on a scale where one is upright.
+
+The [design](../../sdk/discovery/creature_cpu_landing_design_v1.json)
+kept two bodies, four starting positions and three variants.
+On each pose the three openings
+lead to the same set of held leg targets after the switch. Count these as three versions of
+one strategy. The [comparison](../../sdk/discovery/creature_cpu_landing_result_v1.json)
+retains both fresh starts for every movement, including the
+brake and each of the three unchanged strokes.
+
+**Delivery before scoring**
+
+Both roles ran the 2,010 checks on the
+[same source](../../sdk/discovery/creature_comparison_component_v64.json) before simulation.
+All 16 pilot starts completed. The four brakes first loaded the
+intended target, both repeated pairs matched, and all twelve
+active starts moved their targets on time. The partitioned and
+serial reconstructions agreed. Independent verification of the
+pilot admitted the 56 scored starts. All completed.
+
+| Pilot pose | Program | Switch command | First changed target | First differing solve | Matched |
+| --- | ---: | ---: | ---: | ---: | --- |
+| 19 near | 1072 | 13 | 13 | 66 | Yes |
+| 19 near | 1000 | 15 | 15 | 76 | Yes |
+| 19 near | 1144 | 18 | 18 | 91 | Yes |
+| 1 side | 1072 | 21 | 21 | 106 | Yes |
+| 1 side | 1000 | 18 | 18 | 91 | Yes |
+| 1 side | 1144 | 20 | 24 | 121 | Yes |
+
+Commands start at zero. The first changed target is the first
+different numerical velocity at float32 precision on the same
+input. A signed zero alone does not count. The solve column
+compares applied controls with the separately started original
+stroke. Command k first applies on solve 5k + 1. These pilot
+measurements check delivery and receive no score.
+
+**Late alignment**
+
+All 28 repeat pairs matched. The 24 selected starts first loaded
+the intended solid, changed targets on time and stayed inside
+the joint limits. Sixteen of the 32 controls crossed a joint
+limit, for 744 steps across those starts. They still count
+among the controls. None of the 56 starts reached the
+controller's upright stance phase.
+
+The openings gave different alignments at solve 240. By the
+last window the minima across both positions and all three
+openings differed by less than 0.00000003 on either body.
+The shared held position is worth testing separately.
+These assignments cannot isolate its effect.
+
+| Pose | Program | Warp minimum | CPU minimum | Best control | Lead | Change from solve 240 | Clear | Pass | Credited |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| 19 near | 1072 | 0.47557 | 0.47557 | 0.11405 | 0.36151 | 0.25458 | 2 | 2 | Yes |
+| 19 near | 1000 | 0.47557 | 0.47557 | 0.11405 | 0.36151 | 0.25956 | 2 | 2 | Yes |
+| 19 near | 1144 | 0.47557 | 0.47557 | 0.11405 | 0.36151 | 0.24921 | 2 | 2 | Yes |
+| 19 side | 1072 | 0.47557 | 0.47557 | 0.06872 | 0.40685 | 0.30857 | 2 | 2 | Yes |
+| 19 side | 1000 | 0.47557 | 0.47557 | 0.06872 | 0.40685 | 0.31429 | 2 | 2 | Yes |
+| 19 side | 1144 | 0.47557 | 0.47557 | 0.06872 | 0.40685 | 0.28708 | 2 | 2 | Yes |
+| 1 near | 1072 | 0.42825 | 0.42825 | 0.23778 | 0.19047 | 0.19372 | 2 | 2 | Yes |
+| 1 near | 1000 | 0.42825 | 0.42825 | 0.23778 | 0.19047 | 0.19309 | 2 | 2 | Yes |
+| 1 near | 1144 | 0.42825 | 0.42825 | 0.23778 | 0.19047 | 0.18549 | 2 | 2 | Yes |
+| 1 side | 1072 | 0.42825 | 0.42825 | 0.14222 | 0.28603 | 0.24013 | 2 | 2 | Yes |
+| 1 side | 1000 | 0.42825 | 0.42825 | 0.14222 | 0.28603 | 0.22538 | 2 | 2 | Yes |
+| 1 side | 1144 | 0.42825 | 0.42825 | 0.14222 | 0.28603 | 0.22047 | 2 | 2 | Yes |
+
+The final minimum is the lowest vertical component of the torso
+up axis on solves 1140 through 1320. One means upright.
+The CPU columns use two starts. The Warp column uses four.
+The lead and change columns show the smaller of the two CPU values.
+Lead uses the highest final minimum of the eight same-pose
+controls, including those with vetoes. Change compares each
+start's final minimum with its alignment at solve 240.
+
+Clear counts starts without a veto. For Pass, the minimum gain
+from the starting orientation must be positive and beat the
+better brake on each of two windows, solves 120 to 240 and
+240 to 1320 inclusive. Lead and change must both be positive.
+A credited case needs both starts to
+pass, matching repeats on all seven arms at that pose and both
+interventions identified. The unrounded margin must exceed 0.00001.
+Near and side denote the 1.45 radian and exact side starts on
+the indicated body. The number in the Pose column identifies the body.
+
+**When the histories separated**
+
+The [CPU and Warp comparison](../../sdk/discovery/creature_landing_transfer_result_v1.json)
+passed 1,947 checks. Two readings reconstructed
+48,576 commands and 242,880 solves each. The pilots are excluded.
+
+All 256 pairs agreed on the first loaded step. All 96 selected
+pairs agreed on the switch command and the onset of its effect.
+Their largest gap in late minimum alignment was under 0.0000013.
+The largest gap across all controls was 0.00873.
+
+The first numerical velocity difference on every active pair
+appeared on solve 6. The largest such difference was below
+0.00000081 rad/s. Of the selected movements, only 1144 on
+body 1 at exact side later exceeded 0.001 rad/s. In all eight
+pairs the measured actuator and vertical force gaps crossed
+their diagnostic thresholds on solve 349, the target on 351,
+alignment on 360 and a joint angle on 440. Contact and positive
+support sets first differed on 493. Warp reported both rear
+distal links. CPU also reported both rear upper links.
+
+The eight pairs with different vetoes all use the original
+stroke 222 on that same pose. At step 508 Warp carried weight
+on both rear distal links while CPU carried it only on the
+rear left. At 607, the
+[four Warp copies](../../sdk/discovery/creature_landing_repeat_result_v2.json)
+reported rear right hip angles from 0.72007173 to 0.72007227
+rad. The upper limit is 0.72 rad. Neither CPU copy crossed
+the limit. The event order does not establish causation.
+
+| First difference | Selected pairs (96) | Control pairs (160) | Earliest step | Latest first step |
+| --- | ---: | ---: | ---: | ---: |
+| Any binary32 target | 96 | 96 | 6 | 6 |
+| Target over 0.001 rad/s | 8 | 40 | 351 | 1281 |
+| Floor contact set | 8 | 48 | 416 | 1319 |
+| Loaded body set | 8 | 48 | 416 | 1319 |
+| Hinge angle over 0.001 rad | 8 | 16 | 440 | 676 |
+| Torso up component over 0.00001 | 8 | 120 | 360 | 1291 |
+| Actuator force over 0.001 N m | 32 | 94 | 304 | 1287 |
+| Total vertical ground force over 0.1 N | 8 | 74 | 349 | 1307 |
+| Joints outside their limits | 0 | 8 | 607 | 607 |
+
+Each row counts pairs that disagreed at least once. The last
+two columns give the range of first differences among those
+pairs. Solver steps start at one, at 600 steps per second. A
+motor command first applies at step one of its five-step block.
+The first row compares values at float32 precision, ignoring
+the sign of zero. The other numerical rows use absolute gaps
+strictly above the stated value. A geometrical contact and a
+positive vertical load are separate observations.
+
+Each new CPU start is compared with every Warp repetition for
+the same pose and program. The 256 comparisons reuse the
+same 184 histories. They locate differences in time. Only the
+twelve original pose and movement combinations count toward
+the transfer decision.
+
+The switch improved a short prepared landing on two exposed
+bodies. A minimum near 0.48 still leaves considerable tilt.
+Check Rapier and Jolt separately before making any wider
+claim. Keep the longer standing test of movement 1131 separate.
+
 ### 2026-12-29. The repeated leg movements on CPU MuJoCo
 
 [Component 64](../../sdk/discovery/creature_comparison_component_v64.json)

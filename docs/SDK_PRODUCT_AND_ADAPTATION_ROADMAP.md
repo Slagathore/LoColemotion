@@ -19,29 +19,25 @@ earlier decisions stay in the [dated history](SDK_PRODUCT_AND_ADAPTATION_ROADMAP
 <a id="current-execution-order---2026-12-20"></a>
 <a id="current-execution-order---2026-12-19"></a>
 
-**Resume from [comparison 64](../sdk/discovery/creature_comparison_component_v64.json).**
+**Resume from [comparison 65](../sdk/discovery/creature_comparison_component_v65.json).**
 [Verify source, ownership, identities and receipts](#resume-and-close-a-decision).
-The [Warp repeats](../sdk/discovery/creature_landing_repeat_result_v2.json)
-improved the minimum torso alignment late in a prepared landing.
-They leave recovery to standing open. The
-[CPU comparison](../sdk/discovery/creature_cpu_landing_design_v1.json)
-keeps the four positions, three selected movements and four controls.
-The archive checks covered the controller at all 33,792 original
-observations and the new motion checks on 35,900 earlier CPU solves.
-No fresh trial has run.
+The [56 scored CPU starts](../sdk/discovery/creature_cpu_landing_result_v1.json)
+confirmed all twelve prepared landing gains on the two exposed
+bodies. Both repetitions passed every time. The
+[matched histories](../sdk/discovery/creature_landing_transfer_result_v1.json)
+separate agreement on the outcome from differences in motion.
+Better landing orientation leaves standing open.
 
-1. **Check delivery on CPU MuJoCo.** Run the complete 16 ungraded
-   starts. Require both replay partitions, serial reconstruction and
-   independent review on the unchanged publication. A complete
-   pilot can still fail delivery. Only a verified pass admits
-   the 56 scored starts using that exact receipt. Report each of
-   the twelve pose and program pairs under the frozen rule,
-   including vetoes. Locate the first disagreement with Warp on
-   the same exposed cases.
-2. **Keep each host separate.** Take the same poses and controls
-   to Rapier and metered Jolt. Compare measured delivery, contact,
-   safety and orientation by host and on the same cases across all
-   three. Missing measurements limit the comparison.
+1. **Refine by testing the same result in Rapier.** Keep all
+   four positions and seven arms. Check the measured reset, the
+   applied velocities and the first loaded solid. Measure impulse
+   at the step where the solver used it. Verify an ungraded
+   pilot before scoring any starts. Report differences from both
+   MuJoCo implementations on the same cases.
+2. **Check Jolt separately.** Use the metered build to verify
+   the same timing, delivery and loaded bodies. Retain every
+   host outcome and identify gains on the same cases across
+   the three target engines.
 3. **Separate the near miss.** Establish which motion to slow on
    program 1131 before choosing a fresh intervention. Keep the
    opposite roll, all controls, the full standing criteria and
@@ -54,7 +50,6 @@ No fresh trial has run.
    Require the same eighteen seconds, all delivery gates and
    exact reproduction of the two retained arms. Preserve the
    complete immediate-return failure as a separate result.
-
 Use one native child at a time. Four contained offline readers can
 reconstruct a complete panel only after native work exits. Keep the
 publication fixed across linked roles and both independent reads.

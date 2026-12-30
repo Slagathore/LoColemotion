@@ -310,6 +310,19 @@ body 4 sign 1 returns later crossed the joint 7 angle boundary.
 Neither the delay nor the early distance gain establishes safe
 walking for twelve seconds.
 
+[Component 65](../sdk/discovery/creature_comparison_component_v65.json)
+records the [CPU MuJoCo placements](../sdk/discovery/creature_cpu_landing_result_v1.json)
+and the [matched histories](../sdk/discovery/creature_landing_transfer_result_v1.json).
+All three selected movements repeated the late alignment gain
+on each of the four starting positions. Both CPU copies passed
+in every case. The smallest lead over the strongest control
+was 0.19047 on a scale where one is upright.
+
+The switch improved a short prepared landing on two exposed
+bodies. A minimum near 0.48 still leaves considerable tilt.
+Check Rapier and Jolt separately before making any wider
+claim. Keep the longer standing test of movement 1131 separate.
+
 [Component 64](../sdk/discovery/creature_comparison_component_v64.json)
 freezes the [CPU MuJoCo comparison](../sdk/discovery/creature_cpu_landing_v1.json)
 of the [three repeated placements](../sdk/discovery/creature_landing_repeat_result_v2.json).

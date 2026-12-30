@@ -15237,6 +15237,78 @@
       ],
       "external_artifact_ids": [],
       "dependency_closure_complete": false
+    },
+    {
+      "id": "creature-cpu-landing-result-v1",
+      "title": "Prepared landing on CPU MuJoCo",
+      "pillar": "locomotion",
+      "classification": "development_discovery",
+      "scope": "Both CPU starts passed in each of the twelve comparisons. All 24 selected starts cleared the impact, intervention and joint checks and passed both improvement windows. The smallest lead over the best of eight controls was 0.19047 in minimum late torso alignment. Every selected start also improved on its own alignment at solve 240 by at least 0.18548. All 28 repeat pairs matched. Sixteen controls crossed joint limits. No CPU start issued an upright stance command.",
+      "record": {
+        "path": "sdk/discovery/creature_cpu_landing_result_v1.json",
+        "pointer": null
+      },
+      "related_documents": [
+        "sdk/discovery/creature_comparison_component_v64.json",
+        "sdk/discovery/creature_cpu_landing_design_v1.json",
+        "sdk/discovery/creature_cpu_landing_v1.json",
+        "docs/SDK_PORTABLE_BALANCED_WAVE_SUCCESSOR_BOOTSTRAP.md",
+        "sdk/discovery/check_creature_cpu_landing.py",
+        "sdk/discovery/creature_landing_repeat_result_v2.json"
+      ],
+      "source_commits": [
+        "4a3b58e90c357157c0595db44a76389f0f266e54"
+      ],
+      "external_artifact_ids": [],
+      "dependency_closure_complete": false
+    },
+    {
+      "id": "creature-landing-transfer-result-v1",
+      "title": "Differences between CPU MuJoCo and Warp during the prepared landing",
+      "pillar": "locomotion",
+      "classification": "development_discovery",
+      "scope": "All three movements repeated their late alignment gain on the same four positions. The 96 selected pairs agreed on the first loaded step, switch, changed target onset and vetoes. The largest gap in minimum late alignment was below 0.0000013 for these pairs. Numerical differences in the applied velocities began at solve 6 on all 192 active pairs. The only veto disagreement concerned the original stroke 222 on body 1 at exact side. All four Warp starts crossed the rear right hip limit at solve 607. Both CPU starts stayed within the limits.",
+      "record": {
+        "path": "sdk/discovery/creature_landing_transfer_result_v1.json",
+        "pointer": null
+      },
+      "related_documents": [
+        "sdk/discovery/creature_comparison_component_v64.json",
+        "sdk/discovery/creature_cpu_landing_result_v1.json",
+        "docs/research/LOCOMOTION_RESEARCH_SOURCES.md",
+        "sdk/discovery/creature_landing_repeat_result_v2.json"
+      ],
+      "source_commits": [
+        "4a3b58e90c357157c0595db44a76389f0f266e54"
+      ],
+      "external_artifact_ids": [],
+      "dependency_closure_complete": false
+    },
+    {
+      "id": "creature-native-comparison-component-v65",
+      "title": "Comparing the leg placements on CPU MuJoCo and Warp",
+      "pillar": "locomotion",
+      "classification": "development_discovery",
+      "scope": "CPU MuJoCo repeated the alignment gain on all twelve prepared cases. Both starts passed each time. The final minimum was 0.42825 on body 1 and 0.47557 on body 19 to five decimals. Standing remains open.",
+      "record": {
+        "path": "sdk/discovery/creature_comparison_component_v65.json",
+        "pointer": null
+      },
+      "related_documents": [
+        "docs/SDK_PRODUCT_AND_ADAPTATION_ROADMAP.md",
+        "docs/ENGINE_NEUTRAL_LOCOMOTION_SDK_BOOTSTRAP.md",
+        "docs/SDK_PORTABLE_BALANCED_WAVE_SUCCESSOR_BOOTSTRAP.md",
+        "docs/research/LOCOMOTION_RESEARCH_SOURCES.md",
+        "sdk/release/quadruped_support_matrix.json",
+        "sdk/discovery/creature_comparison_component_v64.json",
+        "sdk/discovery/creature_cpu_landing_result_v1.json",
+        "sdk/discovery/creature_landing_transfer_result_v1.json"
+      ],
+      "source_commits": [
+        "4a3b58e90c357157c0595db44a76389f0f266e54"
+      ],
+      "external_artifact_ids": [],
+      "dependency_closure_complete": false
     }
   ],
   "local_files": [
@@ -15374,8 +15446,8 @@
     },
     {
       "path": "sdk/release/quadruped_support_matrix.json",
-      "sha256": "0fa1aa91890f76e0c9c231dded7a2815daaffc8a0ebb4776158c8f781a020437",
-      "byte_length": 3929944
+      "sha256": "89671184ed71b8ba986de3165cffcfac53c853f545baf2d6b4891e71bdd9aa48",
+      "byte_length": 3932849
     },
     {
       "path": "sdk/discovery/creature_righting_component_v1.json",
@@ -16169,18 +16241,18 @@
     },
     {
       "path": "docs/SDK_PRODUCT_AND_ADAPTATION_ROADMAP.md",
-      "sha256": "1e9a50faf634a5b37950020508f392b8da9d7e019202288dee002cec63d2c445",
-      "byte_length": 163550
+      "sha256": "208d90e753a73233203dea0fc62268be097853508475865cb30e555741ccda20",
+      "byte_length": 163294
     },
     {
       "path": "docs/ENGINE_NEUTRAL_LOCOMOTION_SDK_BOOTSTRAP.md",
-      "sha256": "7b89d908d8aaec9c7c868ac583c4bbe9a5a19cd8b236e4f0f427af2a54dc15bc",
-      "byte_length": 51109
+      "sha256": "e2c600e23221412cbe7df918d67d39d2094076d302e2d5e23585ec40a6b2513a",
+      "byte_length": 51118
     },
     {
       "path": "docs/SDK_PORTABLE_BALANCED_WAVE_SUCCESSOR_BOOTSTRAP.md",
-      "sha256": "aaf40546d9f8669a926c1cc10e0d5aac56156f118502e8ddb721fbc8cad19663",
-      "byte_length": 106758
+      "sha256": "5cdeedf9193eb64beb6f7a3c23ee4e75980c5ca203981d3a9781dccb71526298",
+      "byte_length": 107481
     },
     {
       "path": "sdk/explorer/studio/startup_native_validation_result_v1.json",
@@ -16549,8 +16621,8 @@
     },
     {
       "path": "docs/research/LOCOMOTION_RESEARCH_SOURCES.md",
-      "sha256": "08ed80a7e49d49b8debbc458b179f5f2acba7b56bb5013ebe2f571a50ff3559c",
-      "byte_length": 394811
+      "sha256": "1db12e984cb694a72ecd0da98a9e215932022a182d4a65258ad01b5c07d128c6",
+      "byte_length": 402625
     },
     {
       "path": "sdk/discovery/creature_challenge.py",
@@ -22723,6 +22795,21 @@
       "path": "sdk/discovery/test_creature_cpu_landing.py",
       "sha256": "30c352595a797df3f5a01f34062c184137d42eea57cd86bfb8e3ba428453002b",
       "byte_length": 40380
+    },
+    {
+      "path": "sdk/discovery/creature_comparison_component_v65.json",
+      "sha256": "9f18965299b2fc3a8112337823da5494363725abe775ccc92e99a0d01a70c514",
+      "byte_length": 560874
+    },
+    {
+      "path": "sdk/discovery/creature_cpu_landing_result_v1.json",
+      "sha256": "c3b52afd9f0d9b6c9840b06db2fe3572b2dba15f5d37df12f37c252b15a2da19",
+      "byte_length": 891748
+    },
+    {
+      "path": "sdk/discovery/creature_landing_transfer_result_v1.json",
+      "sha256": "3214028fea29381f7b0d6f4e0631a1ac730b1478dcd8fc8e84a76a352cf0cbdb",
+      "byte_length": 192000
     }
   ],
   "external_artifacts": [
