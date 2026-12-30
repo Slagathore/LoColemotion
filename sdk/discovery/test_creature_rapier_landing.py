@@ -122,11 +122,33 @@ class Fixture(unittest.TestCase):
 
 class Roster(Fixture):
     def test_agreement(self):
-        owner.validate_plan(self.cfg)
-        second.design(self.cfg)
+        # Comparison 68 bound every discovery module at b5266b49. Both
+        # validators must refuse that declaration against a larger checkout.
+        # Exercise packet construction on a separate, non-runnable fixture.
+        self.assertEqual(hashlib.sha256(owner.PLAN.read_bytes()).hexdigest(),
+                         "d337151c7afab5a2b60c700e8e5d0569d17f0a8462d2edc0c1c81cc75f9318be")
+        frozen = sorted(row["path"] for row in self.cfg["source_pins"]
+                        if Path(row["path"]).parent == Path("sdk/discovery") and row["path"].endswith(".py"))
+        self.assertEqual(hashlib.sha256("\n".join(frozen).encode()).hexdigest(),
+                         "584757212f113069459bf86f51275ac08ba541b02ea3390ca70a2f9f796c23b5")
+        current = {p.relative_to(owner.ROOT).as_posix(): p for p in owner.D.glob("*.py")}
+        self.assertTrue(set(frozen) <= current.keys())
+        added = sorted(current.keys() - set(frozen))
+        self.assertTrue(added)
+        with self.assertRaisesRegex(ValueError, "Incomplete files"):
+            owner.validate_plan(self.cfg)
+        with self.assertRaises(AssertionError):
+            second.design(self.cfg)
+
+        extra = [dict(path=k, sha256=hashlib.sha256(current[k].read_bytes()).hexdigest(),
+                      byte_length=current[k].stat().st_size) for k in added]
+        trial = dict(self.cfg, source_pins=sorted(self.cfg["source_pins"] + extra, key=lambda r: r["path"]),
+                     binding_digest="0"*64)
+        owner.validate_plan(trial)
+        second.design(trial)
         self.assertEqual(sum(n for _, _, n in owner.GATES), second.TOTAL)
         for route in (True, False):
-            issued = owner.fresh_packets(self.cfg, self.rev, route, self.attempt)
+            issued = owner.fresh_packets(trial, self.rev, route, self.attempt)
             received, _ = second.reconstruct(self.core, self.rev, route, self.attempt)
             self.assertEqual(encode(issued), identity(list(received.values())))
             self.assertEqual(list(owner.keys(route)), list(received))

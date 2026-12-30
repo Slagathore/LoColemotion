@@ -310,6 +310,17 @@ body 4 sign 1 returns later crossed the joint 7 angle boundary.
 Neither the delay nor the early distance gain establishes safe
 walking for twelve seconds.
 
+[Component 70](../sdk/discovery/creature_comparison_component_v70.json)
+freezes the [Jolt transfer](../sdk/discovery/creature_jolt_landing_v1.json)
+of three leg movements on two exposed bodies.
+The Jolt reader checks actual motor effort and records detection
+frames alongside solved contacts. It checks the impulse acting on
+the moving side once for each ground point.
+Both schedules passed 2,711 checks each without a physical start.
+A successful rehearsal is still required before scoring. The
+[earlier result](../sdk/discovery/creature_rapier_landing_result_v2.json)
+has its own measurements and remains unchanged.
+
 [Component 69](../sdk/discovery/creature_comparison_component_v69.json)
 records the [Rapier placements](../sdk/discovery/creature_rapier_landing_result_v2.json)
 and the [matched histories](../sdk/discovery/creature_rapier_comparison_result_v2.json).

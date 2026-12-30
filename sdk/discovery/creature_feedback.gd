@@ -370,6 +370,11 @@ func _begin_drain() -> bool:
 	return true
 
 
+func _at_terminal(delta: float) -> bool:
+	return not armed and tick_index == int(packet["decisions"]) \
+		and shutdown_frame == initial_tick + tick_index and absf(delta - DT) <= 1.0e-10
+
+
 func _finish_drain(delta: float) -> bool:
 	var frame := Engine.get_physics_frames()
 	var same := is_instance_valid(site) and site.get_instance_id() == viewport_id \
@@ -378,8 +383,7 @@ func _finish_drain(delta: float) -> bool:
 	for id in shutdown_nodes:
 		if is_instance_id_valid(id):
 			gone = false
-	var stopped := not armed and tick_index == int(packet["decisions"]) \
-		and shutdown_frame == initial_tick + tick_index and absf(delta - DT) <= 1.0e-10
+	var stopped := _at_terminal(delta)
 	var state := _drain_state(shutdown_frame, last_callback, frame, empty_frame, gone, same, stopped)
 	last_callback = frame
 	match state:
@@ -469,6 +473,10 @@ func _feedback_tests() -> bool:
 func _construct() -> void:
 	await super._construct()
 	ground.set_meta("feedback_floor", true)
+	_attach_observers()
+
+
+func _attach_observers() -> void:
 	for contact in packet["morphology"]["morphology_spec"]["contact_sites"]:
 		var foot: RigidBody3D = bodies[contact["body_id"]]
 		foot.set_script(Foot)

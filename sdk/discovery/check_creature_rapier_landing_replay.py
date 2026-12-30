@@ -48,7 +48,10 @@ def reset(p, row):
     q = p["reset"]["qpos"]
     x, y, z, w = unit(parts[0])
     assert math.dist(parts[0]["p"], [0., q[2], 0.]) < 1e-6
-    assert math.dist([w, x, -z, y], q[3:7]) < 1e-6
+    error = math.dist([w, x, -z, y], q[3:7])
+    if p["schema_version"] == "locolemotion_jolt_landing_input_v1":
+        error = min(error, math.dist([-w, -x, z, -y], q[3:7]))
+    assert error < 1e-6
     levels = []
     for i, (actor, spec) in enumerate(zip(parts, tree["bodies"], strict=True)):
         assert all(x == 0. for x in actor["omega"]+actor["v"])
@@ -200,7 +203,7 @@ class Independent(Replay):
         return self.from_pose(cmd, q, t, past, body, captured)
 
 
-def command(p, c, sample, q, k, old, entry, memory, ticket):
+def verify_command(p, c, sample, q, k, old, entry, memory, ticket):
     event = json.loads(entry)
     assert identity(event) + b"\n" == entry and sorted(event) == ["command", "reply"]
     cmd = event["command"]
@@ -223,6 +226,11 @@ def command(p, c, sample, q, k, old, entry, memory, ticket):
         assert item["maximum_speed_rad_s"] == 3.5 and item["observed_joint_limit_breach"] is breached
     target = cmd["native_targets"]
     assert speeds == target and all(abs(x) <= 3.5 for x in target)
+    return event, target
+
+
+def command(p, c, sample, q, k, old, entry, memory, ticket):
+    event, target = verify_command(p, c, sample, q, k, old, entry, memory, ticket)
     bits = [pack(v) for v in target]
     expected = dict(attempt=p["attempt_id"], cell_id=p["cell_id"], engine="rapier_parry", tick=k, sha256=ticket,
                     limits=dict(ids=p["morphology"]["ordered_actuator_ids"], step=k, mapped=[3.5]*8, resolved=[3.5]*8),

@@ -5,7 +5,9 @@ self-correcting locomotion in the SDK and live Studio. Detailed experiments
 stay in their result records and the [portable lineage](SDK_PORTABLE_BALANCED_WAVE_SUCCESSOR_BOOTSTRAP.md);
 earlier decisions stay in the [dated history](SDK_PRODUCT_AND_ADAPTATION_ROADMAP_HISTORY_2026-11-01.md).
 
-## Current execution order - 2026-12-29
+## Current execution order - 2026-12-30
+
+<a id="current-execution-order---2026-12-29"></a>
 
 <a id="current-execution-order---2026-12-26"></a>
 
@@ -19,23 +21,23 @@ earlier decisions stay in the [dated history](SDK_PRODUCT_AND_ADAPTATION_ROADMAP
 <a id="current-execution-order---2026-12-20"></a>
 <a id="current-execution-order---2026-12-19"></a>
 
-**Resume from [comparison 69](../sdk/discovery/creature_comparison_component_v69.json).**
+**Resume from [comparison 70](../sdk/discovery/creature_comparison_component_v70.json).**
 [Verify source, ownership, identities and receipts](#resume-and-close-a-decision).
 [Rapier](../sdk/discovery/creature_rapier_landing_result_v2.json)
-repeated all twelve alignment gains in the
-[matched comparison](../sdk/discovery/creature_rapier_comparison_result_v2.json).
-The strongest control left only 0.02071 of margin on body 1
-near side. Preserve the different first loads, the disagreement
-on stroke 222 and the [invalid slab pilot](../sdk/discovery/creature_rapier_floor_stop_result_v1.json).
-Standing and Jolt remain open.
+repeated all twelve prepared gains. Keep the
+[control gaps and vetoes](../sdk/discovery/creature_rapier_comparison_result_v2.json)
+and the invalid first pilot separate. The Jolt comparison
+will test the same movements on the same positions. Measure
+the loaded solids alongside the improvement in alignment.
 
-1. **Measure Jolt separately.** Repeat the same four positions
-   and seven programs on a metered build. Verify the prepared
-   state and actual motor delivery. Separate contact reports from
-   solved impulses. Require the pilot and its reader before
-   scoring. Check which solids carried load late in the drop.
-   Report each engine and the same twelve cases across CPU
-   MuJoCo, Rapier and Jolt. Keep all vetoes and misses.
+1. **Test the three movements in Jolt.** Follow the
+   [frozen plan](../sdk/discovery/creature_jolt_landing_v1.json).
+   Check all 16 ungraded starts, four replay partitions, the
+   serial comparison and the independent reader. Require the
+   verified pilot on the same source before the 56 scored
+   starts. Record the first change in motor commands, contact
+   and motion. Report the twelve cases individually, including
+   vetoes, and match them across Jolt, Rapier, CPU MuJoCo and Warp.
 2. **Keep the near miss separate.** Check which motion to slow
    on the six solves where program 1131 loaded all four feet.
    Preserve the opposite roll, the original controls, every

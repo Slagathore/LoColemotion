@@ -221,6 +221,10 @@ func _shape(spec: Dictionary) -> CollisionShape3D:
 	return node
 
 
+func _new_actor() -> RigidBody3D:
+	return RigidBody3D.new()
+
+
 func _construct() -> void:
 	site = SubViewport.new()
 	site.size = Vector2i(1, 1)
@@ -241,7 +245,7 @@ func _construct() -> void:
 	for j in spec.joints:
 		locations[j.child_body_id] = locations[j.parent_body_id] + _vec(j.anchor_parent_m) - _vec(j.anchor_child_m)
 	for v in spec.bodies:
-		var body := RigidBody3D.new()
+		var body := _new_actor()
 		body.name = v.body_id
 		body.mass = v.mass_kg
 		body.inertia = _vec(v.inertia_diagonal_kg_m2)

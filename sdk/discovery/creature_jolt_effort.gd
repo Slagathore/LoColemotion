@@ -76,6 +76,16 @@ func _capture(index: int, delta: float) -> Dictionary:
 	return state
 
 
+func _clock_ok() -> bool:
+	return (_valid(packet, _signed_mode()) and _setup_ok(packet) and Engine.physics_ticks_per_second == 120)
+
+
+func _checks_passed() -> int:
+	if not _gated_input() or not _feedback_tests() or not _replay_checks() or not _point_checks() or not _meter_checks():
+		return 0
+	return 101 if packet["schema_version"] == "locolemotion_stride_transfer_input_v1" else (93 if _signed_mode() else 63)
+
+
 func _initialize() -> void:
 	PhysicsServer3D.set_active(false)
 	var path := OS.get_environment("LOCO_ROUTE_INPUT")
@@ -96,14 +106,15 @@ func _initialize() -> void:
 	if ProjectSettings.get_setting("physics/3d/default_gravity") != 9.8 or ProjectSettings.get_setting("physics/3d/default_gravity_vector") != Vector3.DOWN:
 		quit(13)
 		return
-	if not _metered(packet) or not _valid(packet, _signed_mode()) or not _setup_ok(packet) or Engine.physics_ticks_per_second != 120 or ProjectSettings.get_setting("physics/3d/physics_engine") != "Jolt Physics":
+	if not _metered(packet) or not _clock_ok() or ProjectSettings.get_setting("physics/3d/physics_engine") != "Jolt Physics":
 		quit(3)
 		return
 	if packet["validate_only"]:
-		if not _gated_input() or not _feedback_tests() or not _replay_checks() or not _point_checks() or not _meter_checks():
+		var checks := _checks_passed()
+		if checks <= 0:
 			quit(4)
 			return
-		print("LOCO_ROUTE_CHECK ", Transport.stringify({"body":packet["name"],"controls":(101 if packet["schema_version"] == "locolemotion_stride_transfer_input_v1" else (93 if _signed_mode() else 63)),"worlds":0}))
+		print("LOCO_ROUTE_CHECK ", Transport.stringify({"body":packet["name"],"controls":checks,"worlds":0}))
 		quit(0)
 		return
 	var leaf := OS.get_environment("LOCO_ROUTE_LEAF")

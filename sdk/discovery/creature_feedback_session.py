@@ -449,7 +449,12 @@ def check_consumption(snapshot, expected):
 def conversation(folder, packet, core, child, limit, monitor=None):
     # Never advance from a partial message. The producer owns one file name at
     # each tick. Publish by exclusive create and a same-directory Windows rename.
-    if packet.get("schema_version") == "locolemotion_rapier_landing_input_v2":
+    if packet.get("schema_version") == "locolemotion_jolt_landing_input_v1":
+        from creature_jolt_landing import Session as MeteredLanding
+        from creature_jolt_landing_monitor import Monitor
+        require(type(monitor) is Monitor and monitor.p is packet, "Missing metered landing feedback")
+        policy = MeteredLanding(core, packet)
+    elif packet.get("schema_version") == "locolemotion_rapier_landing_input_v2":
         from creature_rapier_landing import Session as Landing
         require(monitor is None, "Unexpected prepared supervisor")
         policy = Landing(core, packet)
@@ -502,7 +507,9 @@ def conversation(folder, packet, core, child, limit, monitor=None):
                     monitor.accept(frame, tick, transaction["reply"] if tick else None, receipt)
                 # The prepared route retains its raw asks on disk and grades
                 # them independently at exit. The launcher needs the count.
-                observed.append(tick if packet.get("schema_version") == "locolemotion_rapier_landing_input_v2" else frame)
+                prepared = packet.get("schema_version") in ("locolemotion_rapier_landing_input_v2",
+                                                           "locolemotion_jolt_landing_input_v1")
+                observed.append(tick if prepared else frame)
                 if tick == packet["decisions"]:
                     break
                 begin = timer()

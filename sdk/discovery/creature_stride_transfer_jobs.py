@@ -15,6 +15,7 @@ from creature_feedback_replay import identity
 WIDTH = 4
 LIMIT = 900
 ENTRY = "from creature_stride_transfer_jobs import read_partition; read_partition()"
+METERED_DROP_ENTRY = "from creature_jolt_landing_jobs import read_partition; read_partition()"
 DROP_ENTRY = "from creature_rapier_landing_jobs import read_partition; read_partition()"
 TAIL_ENTRY = "from creature_wave_tail_jobs import read_partition; read_partition()"
 NEUTRAL_ENTRY = "from creature_neutral_return_jobs import read_partition; read_partition()"
@@ -192,13 +193,14 @@ class _Accounting(ctypes.Structure):
     ]
 
 
-def command(binding, sha, instance, *, lean=False, timed=False, plant=False, reach=False, neutral=False, tail=False, landing=False):
+def command(binding, sha, instance, *, lean=False, timed=False, plant=False, reach=False, neutral=False, tail=False, landing=False, metered=False):
+    assert type(metered) is bool and (not metered or landing is True)
     assert type(landing) is bool and (not landing or not (tail or lean or timed or plant or reach or neutral))
     assert type(tail) is bool and (not tail or lean and not (neutral or reach or plant or timed))
     assert type(neutral) is bool and (not neutral or lean and not (reach or plant or timed))
     assert type(reach) is bool and (not reach or plant and lean and not timed)
     assert type(plant) is bool and (not plant or lean and not timed)
-    entry = (DROP_ENTRY if landing else TAIL_ENTRY if tail else NEUTRAL_ENTRY if neutral else REACH_ENTRY if reach else PLANT_ENTRY if plant
+    entry = (METERED_DROP_ENTRY if metered else DROP_ENTRY if landing else TAIL_ENTRY if tail else NEUTRAL_ENTRY if neutral else REACH_ENTRY if reach else PLANT_ENTRY if plant
              else TIMED_ENTRY if timed else LEAN_ENTRY if lean else ENTRY)
     return [sys.executable, "-B", "-c", entry, str(binding), sha, str(instance)]
 
@@ -215,7 +217,8 @@ def account(leaf, deadline):
         time.sleep(.01)
 
 
-def execute(area, binding, sha, deadline, *, lean=False, timed=False, plant=False, reach=False, neutral=False, tail=False, landing=False):
+def execute(area, binding, sha, deadline, *, lean=False, timed=False, plant=False, reach=False, neutral=False, tail=False, landing=False, metered=False):
+    assert type(metered) is bool and (not metered or landing is True)
     assert type(landing) is bool and (not landing or not (tail or lean or timed or plant or reach or neutral))
     assert type(tail) is bool and (not tail or lean and not (neutral or reach or plant or timed))
     assert type(neutral) is bool and (not neutral or lean and not (reach or plant or timed))
@@ -234,7 +237,7 @@ def execute(area, binding, sha, deadline, *, lean=False, timed=False, plant=Fals
     def one(slot):
         folder = area / f"part-{slot}"
         folder.mkdir()
-        request = command(binding, sha, slot, lean=lean, timed=timed, plant=plant, reach=reach, neutral=neutral, tail=tail, landing=landing)
+        request = command(binding, sha, slot, lean=lean, timed=timed, plant=plant, reach=reach, neutral=neutral, tail=tail, landing=landing, metered=metered)
         child = OwnedChild(request, Path.cwd(), env, folder)
         try:
             remaining = deadline - time.monotonic()
@@ -295,7 +298,8 @@ def ready(owner, ids):
     assert owner["dispositions"] == {k: "observed" for k in ids}
 
 
-def run(home, packets, profiles, library, record, plan, route, *, lean=False, timed=False, plant=False, reach=False, neutral=False, tail=False, landing=False):
+def run(home, packets, profiles, library, record, plan, route, *, lean=False, timed=False, plant=False, reach=False, neutral=False, tail=False, landing=False, metered=False):
+    assert type(metered) is bool and (not metered or landing is True)
     assert type(landing) is bool and (not landing or not (tail or lean or timed or plant or reach or neutral))
     assert type(tail) is bool and (not tail or lean and not (neutral or reach or plant or timed))
     assert type(neutral) is bool and (not neutral or lean and not (reach or plant or timed))
@@ -308,7 +312,8 @@ def run(home, packets, profiles, library, record, plan, route, *, lean=False, ti
     assert reach == (plan.get("schema_version") in ("locolemotion_reach_return_design_v1",
                                                      "locolemotion_cycle_watch_design_v2"))
     assert (plant and not reach) == (plan.get("schema_version") == "locolemotion_plant_return_design_v1")
-    assert landing == (plan.get("schema_version") == "locolemotion_rapier_landing_design_v2")
+    assert metered == (plan.get("schema_version") == "locolemotion_jolt_landing_design_v1")
+    assert landing == (metered or plan.get("schema_version") == "locolemotion_rapier_landing_design_v2")
     assert tail == (plan.get("schema_version") == "locolemotion_wave_tail_design_v1")
     assert neutral == (plan.get("schema_version") == "locolemotion_neutral_return_design_v4")
     assert (lean and not timed and not plant and not neutral and not tail) == (
@@ -339,7 +344,7 @@ def run(home, packets, profiles, library, record, plan, route, *, lean=False, ti
         stream.write(encoded)
     started = time.perf_counter_ns()
     deadline = time.monotonic() + LIMIT
-    jobs = execute(area, binding, digest(encoded), deadline, lean=lean, timed=timed, plant=plant, reach=reach, neutral=neutral, tail=tail, landing=landing)
+    jobs = execute(area, binding, digest(encoded), deadline, lean=lean, timed=timed, plant=plant, reach=reach, neutral=neutral, tail=tail, landing=landing, metered=metered)
     merged = collect(ids, route, [x[1] for x in jobs], lean=lean, timed=timed, plant=plant, tail=tail, landing=landing)
     signature = ordered_digest(merged)
     elapsed = time.perf_counter_ns() - started
@@ -364,7 +369,8 @@ def verify_audit(audit, route, reader):
         assert last_sample(entry["jobs"]) == entry["cpu_100ns"]
 
 
-def recheck(proof, reader, *, lean=False, timed=False, plant=False, reach=False, neutral=False, tail=False, landing=False):
+def recheck(proof, reader, *, lean=False, timed=False, plant=False, reach=False, neutral=False, tail=False, landing=False, metered=False):
+    assert type(metered) is bool and (not metered or landing is True)
     assert type(landing) is bool and (not landing or not (tail or lean or timed or plant or reach or neutral))
     assert type(tail) is bool and (not tail or lean and not (neutral or reach or plant or timed))
     assert type(neutral) is bool and (not neutral or lean and not (reach or plant or timed))
@@ -394,23 +400,26 @@ def recheck(proof, reader, *, lean=False, timed=False, plant=False, reach=False,
     for slot, entry in enumerate(audit["jobs"]):
         child = area / f"part-{slot}"
         request = json.loads((child / "leaf.json").read_bytes())
-        assert request["command"] == command(binding, audit["inputs"], slot, lean=lean, timed=timed, plant=plant, reach=reach, neutral=neutral, tail=tail, landing=landing)
+        assert request["command"] == command(binding, audit["inputs"], slot, lean=lean, timed=timed, plant=plant, reach=reach, neutral=neutral, tail=tail, landing=landing, metered=metered)
         assert (child / "contained.permit").read_text().strip() == str(entry["pid"])
         assert not (child / "stderr.log").read_bytes()
         validate_cleanup(json.loads((child / "cleanup.json").read_bytes()))
         assert paths[f"part-{slot}/stdout.log"]["sha256"] == entry["output"]
         children.append(json.loads((child / "stdout.log").read_bytes()))
-    return verify_join(proof, record, payload, children, lean=lean, timed=timed, plant=plant, tail=tail, landing=landing)
+    return verify_join(proof, record, payload, children, lean=lean, timed=timed, plant=plant, tail=tail, landing=landing, metered=metered)
 
 
-def verify_join(proof, record, payload, children, *, lean, timed, plant, tail, landing=False):
+def verify_join(proof, record, payload, children, *, lean, timed, plant, tail, landing=False, metered=False):
+    assert type(metered) is bool and (not metered or landing is True)
     """Bind the retained worker outputs to the same command horizon used for the first read."""
     ids = payload["order"]
     audit = proof["partition"]
     route = proof["route"]
     assert all((payload["cells"][k]["request"]["schema_version"] == "locolemotion_wave_tail_input_v1") == tail
                for k in ids)
-    assert all((payload["cells"][k]["request"]["schema_version"] == "locolemotion_rapier_landing_input_v2") == landing
+    assert all((payload["cells"][k]["request"]["schema_version"] == "locolemotion_jolt_landing_input_v1") == metered
+               for k in ids)
+    assert all((payload["cells"][k]["request"]["schema_version"] == "locolemotion_rapier_landing_input_v2") == (landing and not metered)
                for k in ids)
     rebuilt = collect(ids, route, children, lean=lean, timed=timed, plant=plant, tail=tail, landing=landing)
     assert ordered_digest(rebuilt) == audit["outputs"]

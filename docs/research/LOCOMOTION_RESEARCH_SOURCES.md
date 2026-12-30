@@ -4327,6 +4327,89 @@ carries all four openings forward. Retain the earlier motor projection
 sources, licensing limits and distinction between Jolt images.
 These comparisons add no outside data, training authority or release claim.
 
+### 2026-12-30. Detection and solved contact in Jolt
+
+[Component 70](../../sdk/discovery/creature_comparison_component_v70.json)
+carries the same three leg placements, brake and three opening
+strokes to [Jolt](../../sdk/discovery/creature_jolt_landing_design_v1.json).
+Compare each program with its own unchanged stroke on the
+same observation and with the corresponding fresh start.
+Switch detection and the first changed motor target can occur
+on different commands. Preserve both times.
+
+The contact point in the [instrumented scene](../../sdk/discovery/creature_jolt_landing.gd)
+belongs to the frame where Jolt detected the contact. The
+body can have moved by the time a reader sees it. Reconstruct
+each point in its own recorded frame and match its clock to
+the solved impulse. Check axis lengths, orthogonality and
+handedness even when a point has a zero local coordinate. Preserve both sides and check that their
+impulses oppose each other. Sum the signed vertical component
+on the moving side for each body, including friction. Count
+only positive body totals as load. Keep zero and negative
+measurements in the record.
+
+Keep the space inactive until the first command. Start the eight
+motor clocks, nine body callbacks and space counter together.
+Require one complete sample per step, even on steps without
+contact. Record per-step effort and the difference between
+measured momentum change and the sum of gravity and ground
+impulse. Keep the timing differences, incomplete energy records
+and continuous collision detection activity visible. These
+diagnostics have no performance cutoff.
+
+On solves 1140 through 1320, retain separate sets for reported
+floor contact and positive vertical reaction on each solid.
+Count how often the torso or any upper link still carries a
+load. Check whether all four distal links carry load together
+and whether they alone do so. Keep controls separate from the
+three selected programs. Every repeat stays in these counts,
+including vetoes. These are observations within a drop. They
+cannot turn an alignment gain into standing.
+
+Record the metered Jolt binary, launcher, controller and isolated
+project separately. Check them against both earlier schedules.
+The identity probes run at 120 Hz without creating a robot.
+The planned drop uses one control command for five consecutive
+600 Hz solves. The shared Rapier checker has its own digest.
+
+Two local checks first failed during preparation. One test
+command used the stride build instead of the declared drop
+controller. The other compared a fixed Rapier declaration
+against a directory that had gained eleven Python modules.
+Both issues were resolved before either schedule started.
+
+The [Rapier test](../../sdk/discovery/test_creature_rapier_landing.py)
+checks the digest of the original declaration and the names
+of the 1,415 Python modules in the discovery directory at
+`b5266b49`. Both readers must refuse that declaration in the
+expanded checkout. A separate test fixture adds the new names
+and clears its runtime binding before constructing the packets.
+No recorded declaration or admission rule changed. All 305
+local checks passed on the revised sources.
+
+One start lasts 2.2 seconds. Each of 264 commands covers five
+steps. Solve 240 belongs to both earlier windows. The last
+floor is the lowest upright alignment from solve 1140 through
+1320, including both endpoints. Use the strongest brake on
+each earlier window and the best of eight controls for the
+last floor. Keep every control even if it fails a separate
+check. Apply the same strict margins and all joint limits.
+
+The [previous comparison](../../sdk/discovery/creature_rapier_landing_result_v2.json)
+supplies history for a comparison on the same cases. Its pilot
+cannot authorize a Jolt start. The new pilot uses all seven
+arms and one additional brake on each of two poses. Both
+brake pairs must repeat and all six switches must change a
+delivered command in time. The movement need not improve for
+the pilot to pass. Keep all pilot observations out of scoring.
+
+Score both fresh copies of each program on four prepared starts.
+The twelve pose and program combinations use only two bodies.
+A repeat checks consistency. It adds no new anatomy. Inspect
+the earliest disagreement before changing any movement. Equal
+outcomes on this panel would leave engine equivalence and
+unassisted standing unresolved.
+
 ### 2026-12-29. The prepared landing in Rapier and both MuJoCo implementations
 
 Rapier repeated all twelve improvements seen in CPU MuJoCo

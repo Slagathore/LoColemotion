@@ -306,8 +306,12 @@ def contrasts(a, b):
 
 
 def decision(packets, results, signals, route):
-    from creature_cpu_landing import declare, order
     from creature_rapier_landing import name
+    return paired(packets, results, signals, route, name)
+
+
+def paired(packets, results, signals, route, name):
+    from creature_cpu_landing import declare, order
     expected = [name(declare(route, *key)) for key in order(route)]
     require([p["cell_id"] for p in packets] == list(results) == list(signals) == expected, "Crossed landing panel")
     details = {}

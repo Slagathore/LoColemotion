@@ -43,6 +43,11 @@ def budget(limit):
 
 
 def read_motor(row, ordinal, joint, actuator, hinge, target, cap):
+    return read_budget(row, ordinal, joint, actuator, hinge, target, cap, STEP, 1, budget)
+
+
+def read_budget(row, ordinal, joint, actuator, hinge, target, cap, step, count, project):
+    require((step, count) in ((STEP, 1), (rounded(1/600), 5)) and type(count) is int, "Invalid hinge clock")
     label = joint["joint_id"]
     require(set(row) == {"ordinal", "joint_id", "telemetry", "words"} and type(row["ordinal"]) is int
             and row["ordinal"] == ordinal and label == row["joint_id"] == hinge["id"] == actuator["joint_id"]
@@ -64,11 +69,11 @@ def read_motor(row, ordinal, joint, actuator, hinge, target, cap):
                 "Changed telemetry field " + name)
     speed = target ^ 0x80000000
     maximum = actuator["maximum_impulse_nms"]
-    configured, torque, bound = budget(maximum)
-    require(cap == configured and words[:4] == [bits(STEP), speed, bits(-torque), bits(torque)],
+    configured, torque, bound = project(maximum)
+    require(cap == configured and words[:4] == [bits(step), speed, bits(-torque), bits(torque)],
             "Wrong solver step, target sign or signed torque limit")
     impulse, drive, absorb, net = (single(k) for k in words[4:])
-    require(abs(impulse) <= bound <= maximum and drive >= 0. and absorb >= 0. and net == rounded(drive-absorb),
+    require(abs(impulse) <= bound and count*bound <= maximum and drive >= 0. and absorb >= 0. and net == rounded(drive-absorb),
             "Motor impulse overrun or inconsistent work")
     return space, sequence, impulse, bound, drive, absorb, net
 
