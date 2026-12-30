@@ -113,6 +113,13 @@ class Score(Record):
             if vertical > 0.:
                 points.append((hit["position_m"], vertical))
         bearing = sorted(k for k, v in totals.items() if math.fsum(v) > 0.)
+        self.advance(row, bearing, points, phys["out"])
+
+    def advance(self, row, bearing, points, expected):
+        """Apply the same windows after each engine checks its own contact weights."""
+        step = self.steps+1
+        require(row["step"] == step <= 1320 and self.controls == 1 + self.steps//5
+                and self.last == (row["before_qpos"], row["before_qvel"]), "Discontinuous landing history")
         if not self.loads or self.loads[-1][1] != bearing:
             self.loads.append([step, bearing])
         if bearing and self.first is None:
@@ -121,7 +128,7 @@ class Score(Record):
             self.distal = step
         q = row["qpos"]
         crossing = violations(q)
-        require(crossing == phys["out"], "CPU and transfer joint test disagree")
+        require(crossing == expected, "Native and transfer joint test disagree")
         if crossing:
             self.total_breaches += 1
             if self.first_breach is None:

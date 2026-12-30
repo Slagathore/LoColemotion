@@ -449,7 +449,11 @@ def check_consumption(snapshot, expected):
 def conversation(folder, packet, core, child, limit, monitor=None):
     # Never advance from a partial message. The producer owns one file name at
     # each tick. Publish by exclusive create and a same-directory Windows rename.
-    if packet.get("schema_version") == "locolemotion_wave_tail_input_v1":
+    if packet.get("schema_version") == "locolemotion_rapier_landing_input_v1":
+        from creature_rapier_landing import Session as Landing
+        require(monitor is None, "Unexpected prepared supervisor")
+        policy = Landing(core, packet)
+    elif packet.get("schema_version") == "locolemotion_wave_tail_input_v1":
         from creature_wave_tail import TailSession
         policy = TailSession(core, packet, monitor)
     elif packet.get("schema_version") == "locolemotion_neutral_return_input_v1":
@@ -496,7 +500,9 @@ def conversation(folder, packet, core, child, limit, monitor=None):
                 check_consumption(frame, receipt)
                 if monitor is not None:
                     monitor.accept(frame, tick, transaction["reply"] if tick else None, receipt)
-                observed.append(frame)
+                # The prepared route retains its raw asks on disk and grades
+                # them independently at exit. The launcher needs the count.
+                observed.append(tick if packet.get("schema_version") == "locolemotion_rapier_landing_input_v1" else frame)
                 if tick == packet["decisions"]:
                     break
                 begin = timer()

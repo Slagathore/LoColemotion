@@ -284,7 +284,11 @@ def inputs(plan, rev, role, attempt):
 
 
 def inspect_feedback(name, effort=False, *, signed=False, warning=False, stride=False, lean=False, timed=False, plant=False, reach=False, cycle=False,
-                     neutral=False, tail=False):
+                     neutral=False, tail=False, landing=False):
+    assert type(landing) is bool and (not landing or effort and signed and not (warning or stride))
+    if landing:
+        import check_creature_rapier_landing_inputs as prepared
+        import creature_rapier_landing_jobs as prepared_jobs
     assert type(tail) is bool and (not tail or lean and not (neutral or cycle or reach or plant or timed))
     assert type(neutral) is bool and (not neutral or lean and not (cycle or reach or plant or timed))
     assert type(cycle) is bool and (not cycle or reach)
@@ -344,8 +348,10 @@ def inspect_feedback(name, effort=False, *, signed=False, warning=False, stride=
                  "creature_cycle_watch_v2.json" if cycle else "creature_reach_return_v1.json" if reach else
                  "creature_plant_return_v1.json" if plant else "creature_timed_return_v1.json" if timed else
                  "creature_lean_return_v3.json" if lean else "creature_stride_transfer_v1.json")
+    if landing:
+        f = D / "creature_rapier_landing_v1.json"
     plan = j(f)
-    prior = continuation.design(plan) if stride else review.design(plan) if warning else transfer.design(plan) if signed else meter.design(plan) if effort else plan
+    prior = prepared.design(plan) if landing else continuation.design(plan) if stride else review.design(plan) if warning else transfer.design(plan) if signed else meter.design(plan) if effort else plan
     r = j(d / "receipt.json")
     start = j(d / "declaration.json")
     live = r["physical_launch_requested"]
@@ -357,6 +363,9 @@ def inspect_feedback(name, effort=False, *, signed=False, warning=False, stride=
         if signed:
             s = j(D/("creature_comparison_component_v27.json" if warning else "creature_comparison_component_v23.json"))
             field = "rapier_warning" if warning else "signed_feedback"
+            if landing:
+                s = j(D / "creature_comparison_component_v66.json")
+                field = "rapier_landing"
             if stride:
                 s = j(D / ("creature_comparison_component_v62.json" if tail else
                            "creature_comparison_component_v60.json" if neutral else
@@ -416,6 +425,8 @@ def inspect_feedback(name, effort=False, *, signed=False, warning=False, stride=
                       "locolemotion_plant_return_attempt_v1" if plant else
                       "locolemotion_timed_return_attempt_v1" if timed else "locolemotion_lean_return_attempt_v1"
                       if lean else "locolemotion_stride_transfer_attempt_v1")
+        if landing:
+            schema = "locolemotion_rapier_landing_attempt_v1"
         assert r["schema_version"] == schema and r["ledger_scope"] == plan["ledger_scope"]
         if signed:
             assert r["world_limit"] == plan["route_worlds" if route else "main_worlds"]
@@ -456,7 +467,7 @@ def inspect_feedback(name, effort=False, *, signed=False, warning=False, stride=
         physical_acceptance_authority=False,
         release_authority=False,
     )
-    if plant or timed or neutral or tail:
+    if plant or timed or neutral or tail or landing:
         assert type(r["inventory_ns"]) is int and r["inventory_ns"] > 0
         out["inventory_ns"] = r["inventory_ns"]
     stages = list(r["wall_by_stage_s"])
@@ -481,7 +492,10 @@ def inspect_feedback(name, effort=False, *, signed=False, warning=False, stride=
         assert prev["success"] and prev["complete"] and prv["verification"] == r["review"]
         assert prev["archive_relative_path"] == prv["source"] == plan["route"]
         assert prev["worlds"] == plan["route_worlds" if signed else "worlds_per_role"]
-        assert prev["controls"] == (1560 if tail else 1200 if lean else 209 if stride else 145 if signed else 33) * prev["worlds"]
+        assert prev["controls"] == (264 if landing else 1560 if tail else 1200 if lean else 209 if stride else 145 if signed else 33) * prev["worlds"]
+        if landing:
+            assert prev["decision"]["route_ready"] and prev["decision"]["assessment"] is None
+            prepared_jobs.recheck(prev, prv["verification"])
         if stride:
             assert prev["decision"]["all_switched"]
             if lean:
@@ -494,7 +508,9 @@ def inspect_feedback(name, effort=False, *, signed=False, warning=False, stride=
         assert prev["decision"] == j(source / "receipt.json")["result"]
         assert not prev["decision"]["observed_before_response"] and prev["decision"]["all_delivered"]
     if signed:
-        if stride:
+        if landing:
+            packets, library, image = prepared.inputs(plan, rev, route, name)
+        elif stride:
             packets, library, image = continuation.inputs(plan, rev, route, name)
         elif warning:
             packets, library, image = review.inputs(prior,rev,route,name)
@@ -508,7 +524,7 @@ def inspect_feedback(name, effort=False, *, signed=False, warning=False, stride=
     ids = list(packets)
     assert (
         r["safety_controls"] == {k: n for k, _, n in plan["gates"]}
-        and sum(r["safety_controls"].values()) == (continuation.TOTAL if lean else 939 if stride else 755 if warning else 729 if signed else 379 if effort else 325)
+        and sum(r["safety_controls"].values()) == (prepared.TOTAL if landing else continuation.TOTAL if lean else 939 if stride else 755 if warning else 729 if signed else 379 if effort else 325)
         and r["safety_controls"]["feedback-witness"] == 32
     )
     if stride:
@@ -596,6 +612,8 @@ def inspect_feedback(name, effort=False, *, signed=False, warning=False, stride=
     )
     assert set(r["dispositions"]) == set(ids) and len(set(r["started_cells"])) == len(r["started_cells"])
     out["claim"] = pin(d / "consumed.json", d)
+    if landing:
+        return prepared_jobs.confirm(d, packets, library, image, r, plan, out, expected)
     core = bridge.LocomotionCore(image)
     logs, traces, histories = {}, {}, {}
     stopped = set()

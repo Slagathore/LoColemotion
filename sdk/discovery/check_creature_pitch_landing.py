@@ -78,7 +78,6 @@ class Replay:
         self.current = 0
 
     def changed(self, cmd, q, t, past, body):
-        res = cmd["resolution"]
         # The host builds its controller pose from the prepared torso matrix.
         # Keep the separate generalized position stream for motion scores.
         sensor = cmd["native_observation"]
@@ -88,6 +87,11 @@ class Replay:
         rotation = bridge._canonical_rotation(sensor["xmat"][1])
         require(strict(captured, bridge._quaternion_xyzw(rotation)) and pose["position_m"]["y"] == q[2],
                 "Changed landing torso observation")
+        return self.from_pose(cmd, q, t, past, body, captured)
+
+    def from_pose(self, cmd, q, t, past, body, captured):
+        """The caller has independently verified the engine-specific torso observation."""
+        res = cmd["resolution"]
         x, y, z, w = (captured[key] for key in "xyzw")
         up = 1-2*(x*x+z*z)/math.fsum(v*v for v in (w, x, y, z))
         require(type(t) is int and self.current == t and 0 <= t < 264

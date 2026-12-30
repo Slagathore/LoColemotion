@@ -4327,6 +4327,57 @@ carries all four openings forward. Retain the earlier motor projection
 sources, licensing limits and distinction between Jolt images.
 These comparisons add no outside data, training authority or release claim.
 
+### 2026-12-29. First load and actuator delivery in Rapier
+
+[Component 66](../../sdk/discovery/creature_comparison_component_v66.json)
+carries the three selected movements, brake and three unchanged
+opening strokes to [Rapier](../../sdk/discovery/creature_rapier_landing_design_v1.json).
+Compare each program with its own unchanged stroke on the
+same observation and with the corresponding fresh start.
+Switch detection and the first changed motor target can occur
+on different commands. Preserve both times.
+
+Rapier can keep a point after it stops carrying load. A total
+reported on a selected point can also include the multiplier
+it brought into the step. Counting that total every step could
+count an old contribution again. Keep the solver index, both
+witnesses, the incoming multiplier, the total and the last
+internal value. Subtract the incoming value once after widening
+the two measured numbers. The last internal value is already
+included. Record a positive separation separately because the solver can
+act before the surfaces meet.
+
+A corrected value of zero has zero weight in this comparison.
+Finite precision can hide an increment. Keep a count of those
+zero differences with a positive final multiplier. Report the
+vertical momentum discrepancy for each start without using it
+as a success test. The [native route](../../sdk/adapters/rapier/src/development/creature_prepared_drop.rs)
+retains a final internal motor sample. That sample is insufficient
+to infer work over a whole command.
+
+One start lasts 2.2 seconds. Each of 264 commands covers five
+steps. Solve 240 belongs to both earlier windows. The last
+floor is the lowest upright alignment from solve 1140 through
+1320, including both endpoints. Use the strongest brake on
+each earlier window and the best of eight controls for the
+last floor. Keep every control even if it fails a separate
+check. Apply the same strict margins and all joint limits.
+
+The [previous comparison](../../sdk/discovery/creature_cpu_landing_result_v1.json)
+supplies history for a comparison on the same cases. Its pilot
+cannot authorize a Rapier start. The new pilot uses all seven
+arms and one additional brake on each of two poses. Both
+brake pairs must repeat and all six switches must change a
+delivered command in time. The movement need not improve for
+the pilot to pass. Keep all pilot observations out of scoring.
+
+Score both fresh copies of each program on four prepared starts.
+The twelve pose and program combinations use only two bodies.
+A repeat checks consistency. It adds no new anatomy. Inspect
+the earliest disagreement before changing any movement. Equal
+outcomes on this panel would leave engine equivalence and
+unassisted standing unresolved.
+
 ### 2026-12-29. Two MuJoCo implementations on the same four placements
 
 All three selected movements repeated the late alignment gain

@@ -223,11 +223,19 @@ fn check_delivery(
         }
         assert!(check_frames(&compiled, &f).is_err());
     }
-    let caps = limits(&raw);
+    check_reply_transport(&raw);
+    println!(
+        "LOCO_ROUTE_CHECK {}",
+        json!({"body":compiled.morphology_id,"controls":controls,"worlds":0})
+    );
+}
+
+fn check_reply_transport(raw: &Value) {
+    let caps = limits(raw);
     let test = json!({"attempt":raw["attempt_id"],"engine":"rapier_parry","cell_id":raw["cell_id"],
       "limits":{"step":1,"ids":raw["morphology"]["ordered_actuator_ids"],"resolved":caps,"mapped":caps},
       "sha256":"test","tick":1,"targets":vec![0.0;8],"canonical":vec![0.0;8],"words":vec![0;8]});
-    assert!(approved(&raw, &test, "test", 1, &caps).is_some());
+    assert!(approved(raw, &test, "test", 1, &caps).is_some());
     for i in 0..8 {
         let mut bad = test.clone();
         match i {
@@ -240,13 +248,13 @@ fn check_delivery(
             6 => bad["sha256"] = json!("stale"),
             _ => bad["engine"] = json!("mujoco"),
         };
-        assert!(approved(&raw, &bad, "test", 1, &caps).is_none());
+        assert!(approved(raw, &bad, "test", 1, &caps).is_none());
     }
     let mut high = test.clone();
     high["targets"][5] = json!(3.5);
     high["canonical"][5] = json!(3.5);
     high["words"][5] = json!(3.5f32.to_bits());
-    assert!(approved(&raw, &high, "test", 1, &caps).is_some());
+    assert!(approved(raw, &high, "test", 1, &caps).is_some());
     for i in 0..6 {
         let mut bad = high.clone();
         let limits = &mut bad["limits"];
@@ -261,7 +269,7 @@ fn check_delivery(
             }
             _ => limits["resolved"][5] = json!(3.0),
         };
-        assert!(approved(&raw, &bad, "test", 1, &caps).is_none());
+        assert!(approved(raw, &bad, "test", 1, &caps).is_none());
     }
     assert_eq!(inward_cap(RAPIER_DT_S as f64), Some([1.0f32.to_bits(); 2]));
     for cap in [0.0, -1.0, f64::INFINITY, f64::NAN, 1e-22, 1e11] {
@@ -286,10 +294,6 @@ fn check_delivery(
     });
     assert_eq!(errors, vec![32]);
     assert_eq!(format!("{:x}", Sha256::digest(payload)), std::env::var("LOCO_ROUTE_SHA256").unwrap());
-    println!(
-        "LOCO_ROUTE_CHECK {}",
-        json!({"body":compiled.morphology_id,"controls":controls,"worlds":0})
-    );
 }
 
 fn advance(robot: &mut HostRobot, compiled: &CompiledQuadruped, values: [f32; 8]) -> Value {
@@ -375,14 +379,7 @@ fn feedback_walk() {
     walk(raw, compiled, steps, pairs, -0.001, false);
 }
 
-fn walk(
-    raw: Value,
-    compiled: CompiledQuadruped,
-    steps: u64,
-    pairs: Vec<[u32; 2]>,
-    start_z: f32,
-    signed_input: bool,
-) {
+fn claim_route(raw: &Value, compiled: &CompiledQuadruped) -> PathBuf {
     assert_eq!(raw["validate_only"], false);
     let directory = PathBuf::from(std::env::var_os("LOCO_ROUTE_LEAF").unwrap());
     assert!(directory.join("contained.permit").is_file());
@@ -404,6 +401,18 @@ fn walk(
     assert_eq!(claim["gate_complete"], true);
     let mut marker = std::fs::File::create_new(directory.join("world-claimed.txt")).unwrap();
     std::io::Write::write_all(&mut marker, compiled.morphology_id.as_bytes()).unwrap();
+    directory
+}
+
+fn walk(
+    raw: Value,
+    compiled: CompiledQuadruped,
+    steps: u64,
+    pairs: Vec<[u32; 2]>,
+    start_z: f32,
+    signed_input: bool,
+) {
+    let directory = claim_route(&raw, &compiled);
     let mut robot = build_bw19v_velocity_only_v4_robot(&compiled).unwrap();
     install_inward(&mut robot, &compiled, &pairs);
     let mut digest = String::new();
@@ -443,3 +452,6 @@ fn walk(
 
 #[path = "creature_signed_feedback.rs"]
 mod signed;
+
+#[path = "creature_prepared_drop.rs"]
+mod prepared;

@@ -60,11 +60,11 @@ def groups(route, rows):
         yield [p], [s["declaration"]["cell_id"] for s in active]
 
 
-def motor(cmd, native, role, tick, old, m, c, q):
+def motor(cmd, native, role, tick, old, m, c, q, *, replay=Replay):
     if not tick:
         case = placements()[role["pose"]]
         level = 1. - 2.*(q[4]**2 + q[5]**2)
-        m["study"] = dict(setup=case, change=Replay(case, role["code"]) if role["index"] >= 4 else None,
+        m["study"] = dict(setup=case, change=replay(case, role["code"]) if role["index"] >= 4 else None,
                           initial=level, acted=[], passive=[], guards=0, upright=[], ups=[], entry=None,
                           first_distal=None, load=[], closest=None, out=[])
     d = m["study"]
@@ -210,6 +210,12 @@ def trace(sample, body, m):
             points.append(pair["position_m"])
             forces.append(f)
     loaded = sorted(k for k in contributions if math.fsum(contributions[k]) > 0.)
+    evaluate(sample, body, m, loaded, points, forces)
+
+
+def evaluate(sample, body, m, loaded, points, forces):
+    d, step = m["study"], sample["step"]
+    require(step == len(d["ups"])+1 and step <= 1320)
     if not d["load"] or d["load"][-1][1] != loaded:
         d["load"].append([step, loaded])
     if loaded and d["entry"] is None:

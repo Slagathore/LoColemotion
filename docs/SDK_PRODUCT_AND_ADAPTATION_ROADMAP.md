@@ -19,37 +19,38 @@ earlier decisions stay in the [dated history](SDK_PRODUCT_AND_ADAPTATION_ROADMAP
 <a id="current-execution-order---2026-12-20"></a>
 <a id="current-execution-order---2026-12-19"></a>
 
-**Resume from [comparison 65](../sdk/discovery/creature_comparison_component_v65.json).**
+**Resume from [comparison 66](../sdk/discovery/creature_comparison_component_v66.json).**
 [Verify source, ownership, identities and receipts](#resume-and-close-a-decision).
-The [56 scored CPU starts](../sdk/discovery/creature_cpu_landing_result_v1.json)
-confirmed all twelve prepared landing gains on the two exposed
-bodies. Both repetitions passed every time. The
-[matched histories](../sdk/discovery/creature_landing_transfer_result_v1.json)
-separate agreement on the outcome from differences in motion.
-Better landing orientation leaves standing open.
+On CPU MuJoCo both fresh starts passed in each of the twelve
+prepared cases. All 24 improved their late minimum alignment
+over eight controls and their own alignment at solve 240.
+The original stroke 222 crossed a hip limit on body 1 only on Warp
+when the body started exactly on its side. Preserve that disagreement.
 
-1. **Refine by testing the same result in Rapier.** Keep all
-   four positions and seven arms. Check the measured reset, the
-   applied velocities and the first loaded solid. Measure impulse
-   at the step where the solver used it. Verify an ungraded
-   pilot before scoring any starts. Report differences from both
-   MuJoCo implementations on the same cases.
-2. **Check Jolt separately.** Use the metered build to verify
-   the same timing, delivery and loaded bodies. Retain every
-   host outcome and identify gains on the same cases across
-   the three target engines.
-3. **Separate the near miss.** Establish which motion to slow on
-   program 1131 before choosing a fresh intervention. Keep the
-   opposite roll, all controls, the full standing criteria and
-   twelve seconds. A prepared drop cannot establish recovery from
-   a disturbance.
-4. **Resume the walking question.** Compare a ramp
-   starting at the warning with the unchanged pause and ramp
-   and opening 7. A shorter wait also moves the ramp to another
-   phase. Check that actual motor words first differ on cue.
-   Require the same eighteen seconds, all delivery gates and
-   exact reproduction of the two retained arms. Preserve the
-   complete immediate-return failure as a separate result.
+1. **Test the three movements in Rapier.** Follow the
+   [frozen plan](../sdk/discovery/creature_rapier_landing_v1.json).
+   Check all 16 ungraded starts, four replay partitions, the
+   serial comparison and the independent reader. Require the
+   verified pilot on the same source before the 56 scored
+   starts. Record the first change in motor commands, contact
+   and motion. Report the twelve cases individually, including
+   vetoes, and match them across Rapier, CPU MuJoCo and Warp.
+2. **Measure Jolt separately.** Take the same programs to a
+   metered build. Match the prepared state, track actual motor
+   delivery, distinguish detected contacts from solved impulses
+   and report where the three target hosts agree on the same
+   cases. Preserve each result when a comparison is missing.
+3. **Keep the near miss separate.** Check which motion to slow
+   on the six solves where program 1131 loaded all four feet.
+   Preserve the opposite roll, the original controls, every
+   standing condition and a fresh twelve-second confirmation.
+   A prepared start cannot test entry after a disturbance.
+4. **Isolate the wait in the walk.** Start the same ramp on the
+   warning. Keep the pause and ramp and opening 7 unchanged.
+   Require a measured change in the motor command at the
+   warning and both original histories through eighteen
+   seconds. Keep the immediate-return failure in the record.
+
 Use one native child at a time. Four contained offline readers can
 reconstruct a complete panel only after native work exits. Keep the
 publication fixed across linked roles and both independent reads.

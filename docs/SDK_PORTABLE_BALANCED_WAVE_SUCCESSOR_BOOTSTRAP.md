@@ -310,6 +310,17 @@ body 4 sign 1 returns later crossed the joint 7 angle boundary.
 Neither the delay nor the early distance gain establishes safe
 walking for twelve seconds.
 
+[Component 66](../sdk/discovery/creature_comparison_component_v66.json)
+freezes the [Rapier transfer](../sdk/discovery/creature_rapier_landing_v1.json)
+of three leg movements on two exposed bodies.
+The Rapier reader distinguishes a tracked contact from a point
+the solver used during this step. It records the incoming normal
+multiplier and removes it once when estimating current impulse.
+Both schedules passed 2,576 checks each without a physical start.
+A successful rehearsal is still required before scoring. The
+[earlier result](../sdk/discovery/creature_cpu_landing_result_v1.json)
+has its own measurements and remains unchanged.
+
 [Component 65](../sdk/discovery/creature_comparison_component_v65.json)
 records the [CPU MuJoCo placements](../sdk/discovery/creature_cpu_landing_result_v1.json)
 and the [matched histories](../sdk/discovery/creature_landing_transfer_result_v1.json).

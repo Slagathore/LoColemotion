@@ -1,0 +1,140 @@
+{
+  "schema_version": "locolemotion_rapier_landing_design_v1",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "rapier",
+    "authority_mode": "development_discovery",
+    "question_class": "finite decision"
+  },
+  "step": "refine",
+  "seed": 1062571,
+  "question": "Do any of the three prepared movements that raised the last-cycle floor on Warp retain that result on the same four placements in Rapier? Compare each case, including negative or mixed evidence on CPU MuJoCo.",
+  "why": "Transfer the same measured movements without changing the policy. Keep the original timing, body descriptions, angular limits, target speeds and impulse budgets. The solver, contacts and numerical representation change together. A separate controlled comparison would be needed to identify their effects.",
+  "hosts": [
+    "rapier_parry"
+  ],
+  "route_steps": 264,
+  "steps": 264,
+  "frequency": 120,
+  "solver_hz": 600,
+  "route_worlds": 16,
+  "main_worlds": 56,
+  "route_controls": 4224,
+  "main_controls": 14784,
+  "gate_only_controls": {
+    "rapier_parry": 62
+  },
+  "storage_min_gib": 48,
+  "arms": [
+    null,
+    141,
+    135,
+    222,
+    1072,
+    1000,
+    1144
+  ],
+  "openings": [
+    135,
+    141,
+    222
+  ],
+  "selected": [
+    1072,
+    1000,
+    1144
+  ],
+  "rolls_rad": [
+    1.45,
+    1.5707963267948966
+  ],
+  "pitch_degrees": 80,
+  "tuck_rad": 0.67,
+  "clearance_m": 0.005,
+  "body_order": [
+    19,
+    1
+  ],
+  "panel": "Twelve units formed by four prepared starts and three controllers. Keep two fresh repeats per unit, one in each order. Use brake and all three unmodified strokes twice on each pose. No optimization, fitness search, challenge families, learned selection or hidden cases.",
+  "roles": "First test positions 4 and 7 with all seven arms and another brake, in opposing orders. Rehearse both contact targets, both signs of hip tuck and every opening. Use the full 264 commands and independent serial and split replay. No pilot outcome enters the graded panel. For scoring visit positions 4 to 7, then 7 to 4 from new starts. Use the declared arm order for even positions and reverse it for odd positions. Reverse again for the second copy of each pose. One complete reset per arm with no shared states.",
+  "reset": "Hold the double precision positions of the four prepared starts fixed. Check each against the geometry and the original CPU and Warp inputs. Project them once to binary32 and map world axes explicitly before the first integration. Construct all hinges at zero before placing the torso and each limb by forward kinematics. Require zero linear and angular velocity, the selected 0.67 rad tuck, and the unique intended lowest solid. Verify all nine poses and both ends of every hinge. Require center and floor error at most one micrometer, joint angle error at most two microradians and rotation matrix component error at most two millionths. Keep the measured joint and orientation readback. No pose write after setup.",
+  "clock": "Use five consecutive integrations of the Rapier development host at 600 Hz per 120 Hz controller observation. Keep sixteen solver iterations, the stock native stabilization, gravity, material interaction and zero native position stiffness. The original walking adapter still runs at 120 Hz. Repeat one set of targets across all five integrations. No retiming, upsampling of recorded trajectories or state reuse. Record each signed target as delivered, each post-step target and the measured poses, hinge readings and contacts on each completed integration. Observe the reset once. Commit the last reply on the final observation.",
+  "motors": "Use the original ordered eight motors on the nominal body. Retain the velocity-only path with damping ten. Project each ordinary impulse budget inward for both the stock force word and the five-step clock. Check the unrounded bound and the rounded cap across all eighty internal steps per command. Require readback of the selected word, target and final small-step motor impulse on every integration. This does not supply cumulative actuator work or equivalence of delivered effort.",
+  "measure": "Keep every command, observation and solver step. Score up as the vertical component of the body up axis. For each start retain the minimum improvement over its initial orientation at solves 120 through 240 and 240 through 1320 and the absolute minimum up at solves 1140 through 1320. Endpoints are inclusive. Compare this last floor with the same start at solve 240. A peak, a stance command or touching the ground once is insufficient.",
+  "contact_rule": "Inspect every ground manifold at every integration. Keep tracked points even if the solver omitted them. Require an awake dynamic body, the static floor, one CCD interval, no additional solver iterations or contact skin and a complete, enabled selection. Cross-check each selected point's identifier, slot, gap, friction 0.95 at native precision, zero restitution, and the midpoint of the two pre-integration witnesses. Allow 0.000002 times the larger of one and the absolute coordinates per midpoint component. Require a floor height and axis-normal discrepancy no greater than 0.00001. A selected contact can be predictive at positive separation. Count that separately. Keep unselected and zero points in the trace. For the pinned 16-iteration profile retain the reported normal total, incoming multiplier and outgoing final multiplier as native binary32 values widened without rounding. The reported total starts with the incoming multiplier. Subtract it exactly once from the total after widening, project the difference onto world up and count only positive results for the selected solver points. A total less than the incoming value invalidates the read. Equality carries zero weight even if reporting precision hides a small contribution. Count equal totals with a positive outgoing final multiplier separately. An unselected tracked point cannot supply a current load. This measurement estimates step impulse only. Use the horizontal coordinates of the fixed floor witness. Weight the transverse moment about the nominal mass center from the nine measured poses before that integration. Keep the original signed projection and rounding to ten decimal places. Body 19 must first load its torso alone within 0.00005 m of a projected box corner. Body 1 must first load the rear right upper alone within 0.00005 m of the intended hip. Require all positive points within the limit and signed arm over 1e-8 m. Report the native weights separately from force and retain every change of loaded solids.",
+  "delivery": "The original prepared controller uses its measured root orientation, height and hinge state. Keep the same control cell and seed for each host input, with separate Rapier run identities. Latch the first pre-command up component at least 0.04 for the variants and compare with the original stroke evaluated on that very input. Require a numerical target change after projection before command 48 for each credited variant. Compare with a separately reset original from the same copy. Require no earlier physical difference and exact application of the intended words in all five integrations. Keep signed zero distinct in the recorded history, with a separate test of numerical change.",
+  "vetoes": "As on Warp require the correct first load, no joint beyond its original inclusive limits on any solve, no safe fallback, a nonzero command for each active arm and an on-time change for the variant. Evaluate the initial 240 solves and the entire record separately. Include every measured control in the comparisons even on a veto. Record control vetoes separately. Technical errors, missing records and reader disagreement invalidate the comparison.",
+  "rule": "For each pose take the larger of the two brake minima separately on each initial and long window. Use the largest final floor of all eight controls, including both copies of every original stroke. Require each tested variant to be admissible on both windows with both gain minima positive and greater than their brake minima, then a last floor above the best control and above that start at solve 240. Every strict margin must exceed 0.00001. Require both copies of the same program on the same position. Report common successful cases, losses and vetoes against both the twelve confirmed Warp units and the CPU comparisons. A controller repeats across all cases only with four of four. Report attribution and repeat agreement separately.",
+  "route_rule": "Require the complete ungraded 16 starts on the two distinct poses, correct reset and full history for all arms, all four brakes on target, all twelve active starts actuated in the first 48 commands, all six variant switches demonstrated with the same input and a matched original, and both fresh brake pairs identical. Require the full serial replay to match the four-part reconstruction, all controls and the independent receipt on the same publication. Do not require an improvement to admit the scored panel. A missing route blocks all 56. Keep each technical failure and each ordinary miss. Retain a valid negative pilot as complete with ready false and withhold every scored start. Record the per-start command and applied onsets, matched comparisons, load checks and duplicates. A repeated brake must agree on full grade and measured history.",
+  "evaluator": "Use the existing contained feedback owner with its new prepared-drop entry point. First reconstruct the full native exchange and compare the recorded replies with fresh controller evaluations. Separately recompile both nominal bodies, verify setup and link every offer to its response and the next observation. Rebuild positions, commands, guards, latch and load from the native records. Use four disjoint readers only after the last native exit. Match all pilot rows against a serial read and recheck the binding and worker outputs before scoring. Compare all numerical histories and retained motor words across fresh copies. Preserve every discrepancy. At all 1321 samples separately reconstruct the relative Z component of the two body quaternions with hemisphere correction, relative angular velocity projected along the measured parent Z axis and world distance between transformed local anchors. The signed half-angle sine must agree within 0.00000125. Bound the absolute speed error by 0.000002 times the larger of one and the relative angular speed, and the distance error by 0.000002 times the larger of one and the largest absolute anchor coordinate. These are replay tolerances on binary32 measurements only. Any actual joint crossing remains a veto.",
+  "budget": "Exactly sixteen ungraded and fifty-six scored starts of 264 commands and 1320 integration steps. At most 19008 commands and 95040 integrations. Reserve 48 GiB on the evidence volume. Allow 900 seconds per physical child and per four-part replay block with the existing overall verification limit. Require both complete schedules to pass the zero-world checks on the intended source before publication, then repeat the corresponding checks before each role. Never run two simulators at once.",
+  "stop": "Require the full zero-world gate on each new role before any live execution. Refuse drift, an unavailable archive, a crossed model, the wrong pilot, missing containment, warning or incomplete history. Stop before scoring unless both pilot reads and the independent audit agree on a complete route. No resampling, changing the rule or replacing a consumed attempt. Record retained, invalid, missed and withheld starts separately.",
+  "limits": "These are brief prepared drops with a dedicated measurement clock. They test two exposed bodies. There is no fall entry, sustained recovery, learned correction, arbitrary-body, production walker, robustness, equivalence, qualification or release claim. Preserve the separate CPU and Warp findings, compare Jolt on the same schedule only after checking its own reset, effort and load evidence.",
+  "world_build_count": 0,
+  "solver_steps": 0,
+  "training_data_authority": false,
+  "physical_acceptance_authority": false,
+  "release_authority": false,
+  "automatic_adoption": false,
+  "equivalence_authority": false,
+  "qualification_authority": false,
+  "challenge_execution_authority": false,
+  "model_trained": false,
+  "diagnostic": "Record all nine native body masses with ordered body identifiers. Require absolute error within two millionths of the nominal mass, centered mass distributions, no linear or angular damping, unit gravity scale and one warm start coefficient. Reconstruct each vertical momentum change after subtracting the native gravity increment. Subtract the corrected ground impulse and report the peak absolute residual, earliest peak step, signed cumulative residual, raw and corrected totals, point counts and a digest of all 1320 rows. Retain the underlying witnesses and velocities for reconstruction. This diagnostic has no calibrated cutoff. The motor impulse at each outer boundary is a final internal sample and provides no integral of motor work.",
+  "revised_sources": [
+    "sdk/adapters/rapier/src/development/creature_feedback.rs",
+    "sdk/discovery/check_creature_feedback.py",
+    "sdk/discovery/check_creature_pitch_landing.py",
+    "sdk/discovery/creature_cpu_landing_grade.py",
+    "sdk/discovery/creature_cpu_landing_readback.py",
+    "sdk/discovery/creature_feedback_contract.py",
+    "sdk/discovery/creature_feedback_session.py",
+    "sdk/discovery/creature_stride_transfer_jobs.py",
+    "sdk/discovery/run_creature_feedback.py"
+  ],
+  "date": "2026-12-29",
+  "source_parent_commit": "cd96b0da805b9a25f2eaeb3313710c28fe30bbaf",
+  "predecessors": {
+    "checkpoint": {
+      "path": "sdk/discovery/creature_comparison_component_v65.json",
+      "sha256": "9f18965299b2fc3a8112337823da5494363725abe775ccc92e99a0d01a70c514",
+      "byte_length": 560874
+    },
+    "protocol": {
+      "path": "sdk/discovery/creature_cpu_landing_v1.json",
+      "sha256": "f197895459076878eada4f0528ef9a290d4b465a415200261bf985121680afba",
+      "byte_length": 563384
+    },
+    "cpu": {
+      "path": "sdk/discovery/creature_cpu_landing_result_v1.json",
+      "sha256": "c3b52afd9f0d9b6c9840b06db2fe3572b2dba15f5d37df12f37c252b15a2da19",
+      "byte_length": 891748
+    },
+    "history": {
+      "path": "sdk/discovery/creature_landing_transfer_result_v1.json",
+      "sha256": "3214028fea29381f7b0d6f4e0631a1ac730b1478dcd8fc8e84a76a352cf0cbdb",
+      "byte_length": 192000
+    },
+    "selected": {
+      "path": "sdk/discovery/creature_landing_repeat_result_v2.json",
+      "sha256": "f647b531a2cd7665b652256102e3e1fc8c7ac8346a4c380bf6b99b7c510fd2d0",
+      "byte_length": 259796
+    },
+    "base": {
+      "path": "sdk/discovery/creature_wave_tail_v1.json",
+      "sha256": "29140d1e8d1dc11e6ad79dee9b3de35797aa80fb55a87cea09fb4cc8a7de3a0c",
+      "byte_length": 567974
+    },
+    "signed": {
+      "path": "sdk/discovery/creature_signed_feedback_v2.json",
+      "sha256": "ba09f178a988c8e0802355045693dfc12b06e70b4e9a4a40c3599ac903ce421d",
+      "byte_length": 476383
+    },
+    "contracts": {
+      "path": "sdk/discovery/creature_comparison_component_v64.json",
+      "sha256": "ad67e30bbc7267f1c3028f9ef64df8a2f7172dbfcbab20b2a42f3a5949acbab8",
+      "byte_length": 587181
+    }
+  },
+  "archive_sha256": "dc11ebab43e9421a0e4acb83d4b022338cbdf7664c5688a245e666c4d4b0ab51"
+}
