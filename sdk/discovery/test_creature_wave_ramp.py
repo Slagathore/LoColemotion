@@ -420,6 +420,77 @@ for field,val in (("route_steps",1200),("steps",1440),("route_worlds",4),("main_
     setattr(Contract,"test_wrong_plan_"+field,reject_plan(field,val))
 
 
+class WindowReplay(unittest.TestCase):
+    """Use complete measured inputs where a dictionary with empty grades used to suffice."""
+
+    @classmethod
+    def setUpClass(cls):
+        import check_creature_wave_ramp_fixture as fixture
+
+        cls.fixture = fixture
+        cls.plan = load(study.PLAN)
+        cls.original, cls.owner, cls.binding, cls.payload, cls.previous, cls.prior = fixture.records(cls.plan)
+
+    def test_pilot_window_and_changed_grade(self):
+        cell = self.payload["order"][2]
+        self.assertIn("_ramp_", cell)
+        core = bridge.LocomotionCore(study.controller_image(self.plan))
+        row = self.fixture.serial_case(self.original, self.owner, self.plan, cell, core, probe=True)
+        self.assertEqual(row["count"], 1560)
+        self.assertEqual(set(row["grade"]["stride"]), {"route"})
+
+    def test_full_windows_with_veto(self):
+        cell = "rapier_parry_2_1_7_1_direct_0"
+        core = bridge.LocomotionCore(study.controller_image(self.plan))
+        row = self.fixture.serial_case(self.previous, self.prior, self.plan, cell, core,
+                                       fixture_main=True, probe=True)
+        marks = row["grade"]["stride"]
+        self.assertEqual({k: v["decisions"] for k, v in marks.items()},
+                         dict(screen=520, previous=1440, one_cycle=1800, full=2160))
+        self.assertEqual(marks["full"]["verdict"], "miss")
+        self.assertTrue(marks["full"]["delivery_failures"])
+
+    def test_reader_uses_existing_window_rule(self):
+        from check_creature_lean_return_replay import windows
+        self.assertIs(replay.windows, windows)
+
+    def test_serial_grade_change_refused(self):
+        from creature_stride_transfer_jobs import require_repetition
+        first = self.payload["order"][0]
+        scores = self.owner["observations"][first]["stride"]
+        rows = {first: {"grade": {"stride": scores}}}
+        other_rows = deepcopy(rows)
+        self.assertEqual(require_repetition(rows, other_rows), ordered_digest(rows))
+        other_rows[first]["grade"]["stride"]["route"]["decisions"] -= 1
+        with self.assertRaises(AssertionError):
+            require_repetition(rows, other_rows)
+
+    def test_interrupted_reader_rejected(self):
+        with self.assertRaises((AssertionError, ValueError)):
+            study.linked_route(self.plan, self.plan["source_parent_commit"], self.payload["reader"])
+
+    def test_new_route_required(self):
+        with self.assertRaises(ValueError):
+            study.validate_plan(dict(self.plan, route=self.original.name))
+        with self.assertRaises(AssertionError):
+            other.design(dict(self.plan, route=self.original.name))
+
+    def test_cannot_replace_old_declaration(self):
+        old = load(checked(study.ROOT, self.plan["predecessors"]["original_plan"]))
+        self.assertNotEqual(old["route"], self.plan["route"])
+        with self.assertRaises(ValueError):
+            study.validate_plan(old)
+        with self.assertRaises(AssertionError):
+            other.design(old)
+
+    def test_linked_failure_must_be_immutable(self):
+        refs = self.plan["predecessors"]
+        info = {k: load(checked(study.ROOT, path)) for k, path in refs.items()}
+        info["refusal"]["pilot_independently_verified"] = True
+        with self.assertRaises(ValueError):
+            study.preserve(info, refs)
+
+
 class WarningInventory(unittest.TestCase):
     """The new landing files must stay outside the earlier six-file inventory."""
 

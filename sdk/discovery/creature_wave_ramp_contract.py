@@ -15,14 +15,14 @@ from creature_wave_ramp_score import decision
 from run_creature_host_caps import ROOT, D, ARCHIVE, sha, load
 
 
-PLAN = D / "creature_wave_ramp_v1.json"
-DESIGN = D / "creature_wave_ramp_design_v1.json"
-COMPONENT = D / "creature_comparison_component_v77.json"
+PLAN = D / "creature_wave_ramp_v2.json"
+DESIGN = D / "creature_wave_ramp_design_v2.json"
+COMPONENT = D / "creature_comparison_component_v82.json"
 FIELD = "wave_ramp"
 READER = D / "check_creature_wave_ramp.py"
-ATTEMPT = "locolemotion_wave_ramp_attempt_v1"
-DESIGN_SHA = "646aa9b6f81e961f003e7eb8e99451ca62af2a2ed26cfac6d201c575e7e30201"
-REGISTRATION = ("stride-wave-ramp", "test_creature_wave_ramp", 106)
+ATTEMPT = "locolemotion_wave_ramp_attempt_v2"
+DESIGN_SHA = "b0b7a4a9e6432549a412f7c4bc14de63ea99d412ca34af250b16af5047d746eb"
+REGISTRATION = ("stride-wave-ramp", "test_creature_wave_ramp", 114)
 GATES = previous.GATES + [REGISTRATION]
 CHECKS = {HOST: 128}
 controller_image = previous.controller_image
@@ -34,7 +34,29 @@ def keys(route=True):
 
 
 def preserve(data, refs):
-    """Recheck the failed head-to-head decision before a fresh comparison."""
+    """Keep the refused pilot and both earlier controls bound to their original files."""
+    refused, replay = data["refusal"], data["diagnosis"]
+    seed = data["original_plan"]
+    require(data["original_freeze"]["wave_ramp"] == refs["original_plan"] == refused["declaration"]
+            and data["original_freeze"]["wave_design"] == refs["original_design"] == refused["design"]
+            and refused["previous_component"] == replay["previous_component"] == refs["original_freeze"]
+            and data["interruption"]["previous_component"] == refs["original_freeze"]
+            and data["interruption"]["closed_comparisons"] ==
+                dict(wave_ramp_failure=refs["refusal"], wave_ramp_replay_stop=refs["diagnosis"])
+            and replay["pilot"] == refs["refusal"] and replay["independent_agreement"] is True
+            and refused["source_commit"] == replay["source_commit"] == data["interruption"]["source_parent_commit"]
+            and refused["pilot_independently_verified"] is refused["launch_main"] is replay["original_reader_passed"] is False
+            and refused["pilot_worlds"] == refused["invalid_for_comparison"] == 6
+            and refused["withheld_worlds"] == 24 and refused["graded_worlds"] == 0 and refused["failed_parts"] == 4
+            and refused["completed_commands"] == 9360 and replay["decision"]["first_block"] == "missing_windows"
+            and seed["id"] == "sdk2-wave-ramp-v1" and seed["route"] == refused["artifacts"]["owner"]
+            and refused["receipt_digests"] == replay["input_receipts"], "Missing prior reader refusal")
+    for name, expected in refused["receipt_digests"].items():
+        folder = ARCHIVE.resolve(strict=True) / name
+        require(folder.resolve(strict=True) == folder and folder.parent == ARCHIVE.resolve()
+                and sha(folder / "receipt.json") == expected, "Changed refused input")
+    for ref in replay["attempts"].values():
+        checked(ARCHIVE.resolve(strict=True) / ref["archive_relative_path"], ref["receipt"])
     mark, run = data["failed_panel"], data["replication"]
     result, history = run["main"], data["histories"]
     old, pros = data["base"], data["comparison"]
@@ -81,6 +103,17 @@ def template():
     refs = spec["predecessors"]
     pre = {k: load(checked(ROOT, path)) for k, path in refs.items()}
     preserve(pre, refs)
+    unchanged = (
+        "ledger_scope", "step", "question", "why", "order",
+        "trigger", "measurement", "controls", "arms", "response",
+        "safety", "capture", "agreement", "route_rule", "rule",
+        "combined_rule", "route_steps", "steps", "route_worlds", "main_worlds",
+        "route_controls", "main_controls", "costs", "budget", "stop",
+        "evaluator", "split", "image_roles", "gate_only_controls",
+    )
+    require(spec["schema_version"] == "locolemotion_wave_ramp_design_v2"
+            and all(encode(spec[k]) == encode(pre["original_design"][k]) for k in unchanged),
+            "Changed restoration experiment during replay repair")
     old = pre["base"]
     expected = old["response"].copy()
     del expected["direct"]
@@ -96,7 +129,7 @@ def template():
             "Changed ramp clock or budget")
     baseline = {k:v for k,v in old.items() if k not in ("source_pins","binding_digest")}
     baseline.update(spec)
-    baseline.update(id="sdk2-wave-ramp-v1", route="sdk2-wave-ramp-route-v1", gates=[list(g) for g in GATES],
+    baseline.update(id="sdk2-wave-ramp-v2", route="sdk2-wave-ramp-route-v2", gates=[list(g) for g in GATES],
                     independent_reader=READER.relative_to(ROOT).as_posix())
     baseline["test_images"] = dict(old["test_images"], ramp=1, policy=spec["image_roles"])
     baseline["reader_schedule"] = dict(old["reader_schedule"], question=spec["question"])

@@ -4327,6 +4327,71 @@ carries all four openings forward. Retain the earlier motor projection
 sources, licensing limits and distinction between Jolt images.
 These comparisons add no outside data, training authority or release claim.
 
+### 2026-12-30. Repeating the timing comparison after a replay failure
+
+The [original reader](../../sdk/discovery/creature_wave_ramp_replay_stop_result_v1.json)
+stopped when the first partition reached the window score.
+Both callers now use the same exported function that scored
+the earlier eighteen-second comparison. The [new design](../../sdk/discovery/creature_wave_ramp_design_v2.json)
+changes the replay path and the attempt identities. The
+host packet format, controller image, clocks, starting
+conditions, intervention, comparisons and vetoes remain
+fixed. The six original pilot starts have no grade.
+
+**Testing the repair on recorded inputs**
+
+A contained diagnostic read all six recordings in four
+partitions and again in serial. The partition test used
+the production reader inside this diagnostic. Each pass
+reconstructed 9,360 commands. The grades, measured signals
+and their order agreed. Removing a grade caused rejection.
+The check reached the final journal comparison, including
+the last consumed reply.
+
+The test used three [older scored walks](../../sdk/discovery/creature_wave_tail_result_v1.json)
+on the positive start of body 2. Opening 7, wait and ramp,
+and the immediate return include two eligible controls and
+an earlier fall. Their original packets and controllers
+replayed under the earlier rules. Only the in-memory
+window call used the new packet type to test selection
+of the 520, 1,440, 1,800 and 2,160 command boundaries.
+Reducing the recorded duration by one in turn at each
+window gave twelve refusals. Changing the pilot window
+gave six more. Neither earlier pilot can open scoring.
+
+The control check also matched 17,280 earlier command
+replies. The two ramp proposals differed numerically
+on the four recorded warning inputs. Each role passed
+1,579 checks across 63 suites and 128 adapter checks per
+start. These checks establish readiness for a new pilot.
+
+**Decision on the fresh starts**
+
+Keep the [warning, two responses and earlier control](../../sdk/discovery/creature_wave_ramp_design_v1.json).
+At the same warning either begin the 64-command ramp or
+hold zero amplitude for 32 commands before starting it.
+Opening 7 stays unchanged. Require equality until the
+declared change and actual delivery of different commands.
+Keep both repetitions, both signs and both exposed bodies.
+A shorter wait also changes the wave phase at ramp onset.
+
+Use the [fresh pilot](../../sdk/discovery/creature_wave_ramp_v2.json) first.
+Require serial agreement with four workers after the native
+owner exits. Only that independently verified receipt from
+the unchanged publication can admit the scored panel.
+Compare the two unchanged arms over all eighteen seconds
+and the old immediate returns through the common cue.
+Keep twelve-second travel, both further cycles, late speed,
+signed progress, joint limits and the full delivery test.
+Each comparison remains limited to these development starts.
+
+The [warning replay](../../sdk/discovery/creature_transfer_warning_result_v3.json)
+found time to intervene on these Rapier histories. Jolt
+showed much earlier losses. Measure the response to its
+earlier cue under a separate design. The new Rapier test
+cannot decide that question or reopen the
+[front hip pilot](../../sdk/discovery/creature_front_response_failure_v1.json).
+
 ### 2026-12-30. The front hip pilot and the five-millisecond replay error
 
 The [pilot](../../sdk/discovery/creature_front_response_failure_v1.json)

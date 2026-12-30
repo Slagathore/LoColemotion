@@ -5,6 +5,8 @@ from collections import Counter
 from check_creature_cycle_watch_replay import trace
 from check_creature_wave_ramp_inputs import Cell, binding
 import check_creature_lean_return_replay as original
+# Both the serial audit and the four workers call windows on the selected module.
+from check_creature_lean_return_replay import windows as windows
 from check_creature_wave_tail_replay import annotate, persistence, reconstruct_match
 import check_creature_stride_transfer_replay as prior
 from creature_feedback_replay import identity

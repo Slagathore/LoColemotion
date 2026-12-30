@@ -17,7 +17,7 @@ from creature_stride_repeat_action import Cell as Earlier
 
 D = Path("sdk/discovery")
 E = Path("../SporeSpore_Evidence")
-TEST = ["stride-wave-ramp", "test_creature_wave_ramp", 106]
+TEST = ["stride-wave-ramp", "test_creature_wave_ramp", 114]
 TOTAL = earlier.TOTAL + TEST[2]
 
 
@@ -116,7 +116,40 @@ def launch_evidence(plan, folder):
 def keep_failure(plan, previous_plan):
     refs = plan["predecessors"]
     docs = {k: previous.read(Path("."), ref) for k,ref in refs.items()}
-    assert set(docs) == {"checkpoint","comparison","base","failed_panel","replication","histories","earlier"}
+    assert set(docs) == {
+        "checkpoint", "comparison", "base", "failed_panel", "replication", "histories", "earlier",
+        "original_plan", "original_design", "original_freeze", "refusal", "diagnosis", "interruption",
+    }
+    broken = docs["refusal"]
+    audit = docs["diagnosis"]
+    log = docs["interruption"]
+    assert broken["declaration"] == refs["original_plan"] == docs["original_freeze"]["wave_ramp"]
+    assert broken["design"] == refs["original_design"] == docs["original_freeze"]["wave_design"]
+    assert broken["previous_component"] == log["previous_component"] == audit["previous_component"] == refs["original_freeze"]
+    assert broken["source_commit"] == audit["source_commit"] == log["source_parent_commit"]
+    assert log["closed_comparisons"] == dict(wave_ramp_failure=refs["refusal"], wave_ramp_replay_stop=refs["diagnosis"])
+    assert audit["pilot"] == refs["refusal"] and audit["independent_agreement"] and audit["controls"] == 1047
+    assert broken["pilot_independently_verified"] is broken["launch_main"] is audit["original_reader_passed"] is False
+    assert (broken["invalid_for_comparison"], broken["failed_parts"], broken["graded_worlds"], broken["withheld_worlds"]) == (6, 4, 0, 24)
+    assert audit["decision"] == log["disposition"] and audit["decision"]["first_block"] == "missing_windows"
+    roles = broken["artifacts"]
+    assert roles["owner"] == docs["original_plan"]["route"] == "sdk2-wave-ramp-route-v1"
+    assert docs["original_plan"]["id"] == "sdk2-wave-ramp-v1"
+    old = previous.read(E.resolve() / roles["owner"], roles["owner_receipt"])
+    failed_read = previous.read(E.resolve() / roles["reader"], roles["independent_receipt"])
+    assert old["ok"] and old["source_commit"] == broken["source_commit"] == failed_read["source_commit"]
+    assert not failed_read["ok"] and failed_read["exit_code"] == 1 and failed_read["stdout"]["byte_length"] == 0
+    assert broken["reader_error"] in failed_read["error"] and old["started_cells"] == audit["observations"]["diagnosis"]["claims"]
+    fixed = (
+        "ledger_scope", "step", "question", "why", "order",
+        "trigger", "measurement", "controls", "arms", "response",
+        "safety", "capture", "agreement", "route_rule", "rule",
+        "combined_rule", "route_steps", "steps", "route_worlds", "main_worlds",
+        "route_controls", "main_controls", "costs", "budget", "stop",
+        "evaluator", "split", "image_roles", "gate_only_controls",
+    )
+    for field in fixed:
+        assert identity(plan[field]) == identity(docs["original_plan"][field]) == identity(docs["original_design"][field])
     assert previous_plan == docs["base"] and previous_plan["id"] == "sdk2-wave-tail-v1"
     failed = docs["failed_panel"]
     trial, history = docs["replication"], docs["histories"]
@@ -160,16 +193,16 @@ def keep_failure(plan, previous_plan):
 
 
 def design(plan):
-    src = D/"creature_wave_ramp_design_v1.json"
-    assert previous.digest(src) == "646aa9b6f81e961f003e7eb8e99451ca62af2a2ed26cfac6d201c575e7e30201"
+    src = D/"creature_wave_ramp_design_v2.json"
+    assert previous.digest(src) == "b0b7a4a9e6432549a412f7c4bc14de63ea99d412ca34af250b16af5047d746eb"
     spec = json.loads(src.read_bytes())
-    assert identity(spec) == identity({k:plan[k] for k in spec})
+    assert spec.keys() <= plan.keys() and identity(spec) == identity({k:plan[k] for k in spec})
     neutral = reference(plan)
     prior = earlier.design(neutral)
-    assert plan["schema_version"] == "locolemotion_wave_ramp_design_v1"
+    assert plan["schema_version"] == "locolemotion_wave_ramp_design_v2"
     assert plan["step"] == "refine" and plan["ledger_scope"] == neutral["ledger_scope"]
     assert plan["gates"] == neutral["gates"]+[TEST] and sum(t[2] for t in plan["gates"]) == TOTAL
-    assert (plan["id"], plan["route"]) == ("sdk2-wave-ramp-v1", "sdk2-wave-ramp-route-v1")
+    assert (plan["id"], plan["route"]) == ("sdk2-wave-ramp-v2", "sdk2-wave-ramp-route-v2")
     assert plan["independent_reader"] == (D/"check_creature_wave_ramp.py").as_posix()
     assert plan["trigger"] == neutral["trigger"]
     response = {k:v for k,v in neutral["response"].items() if k != "direct"}
@@ -205,7 +238,8 @@ training_data_authority witness_policy worker_limit_s world_build_count""".split
     prior_sources = {v["path"]:v["sha256"] for v in record["source_pins"]}
     assert sorted(k for k,v in prior_sources.items() if public.get(k) != v) == spec["revised_sources"]
     assert "sdk/discovery/creature_wave_tail.py" not in spec["revised_sources"]
-    assert "sdk/adapters/rapier/src/development/creature_signed_feedback.rs" in spec["revised_sources"]
+    assert "sdk/adapters/rapier/src/development/creature_signed_feedback.rs" not in spec["revised_sources"]
+    assert "sdk/discovery/check_creature_wave_ramp_replay.py" in spec["revised_sources"]
     assert set(public) == (set(prior_sources) | {v["path"] for v in refs.values()} |
                            {src.as_posix()} | {item.as_posix() for item in D.glob("*.py")})
     role = retained

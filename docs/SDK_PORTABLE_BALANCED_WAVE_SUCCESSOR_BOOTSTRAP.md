@@ -310,6 +310,15 @@ body 4 sign 1 returns later crossed the joint 7 angle boundary.
 Neither the delay nor the early distance gain establishes safe
 walking for twelve seconds.
 
+[Component 82](../sdk/discovery/creature_comparison_component_v82.json)
+retains the [failed pilot](../sdk/discovery/creature_wave_ramp_failure_v1.json)
+and binds [two new roles](../sdk/discovery/creature_wave_ramp_v2.json).
+A contained diagnostic compared the six original recordings
+in serial and in four partitions and rejected a changed grade.
+The new comparison keeps both ramp schedules, all thresholds
+and the eighteen-second duration. No fresh motion is reported
+at this checkpoint.
+
 [Component 81](../sdk/discovery/creature_comparison_component_v81.json)
 retains [forty complete starts](../sdk/discovery/creature_front_response_failure_v1.json)
 and the first failed review. The [repaired reader](../sdk/discovery/creature_front_response_clock_result_v1.json)

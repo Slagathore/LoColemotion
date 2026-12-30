@@ -98,11 +98,19 @@ def reconstruct_delivery(packet, samples, case, experiment, meter, plant, timed,
 
 
 def read_partition(*, lean=False, timed=False, plant=False, reach=False, neutral=False, tail=False, ramp=False):
+    path, expected, part = sys.argv[1:]
+    rows = partition_rows(Path(path), expected, int(part), lean=lean, timed=timed, plant=plant,
+                          reach=reach, neutral=neutral, tail=tail, ramp=ramp)
+    sys.stdout.buffer.write(identity(rows))
+
+
+def partition_rows(binding, expected, part, *, lean=False, timed=False, plant=False, reach=False,
+                   neutral=False, tail=False, ramp=False):
+    """Use the same contained reader on a new panel or an immutable regression fixture."""
     assert type(ramp) is bool and (not ramp or tail)
     assert type(tail) is bool and (not tail or lean and not (neutral or reach or plant or timed))
     assert type(neutral) is bool and (not neutral or lean and not (reach or plant or timed))
     assert type(reach) is bool and (not reach or plant and lean and not timed)
-    """Each job can replay controller inputs. It has no native world entry point."""
     from r10v_windows_job import current_in_job
     from check_creature_feedback import marker, reconstruct_shutdown
     from creature_batch import bridge
@@ -124,10 +132,7 @@ def read_partition(*, lean=False, timed=False, plant=False, reach=False, neutral
         import check_creature_stride_transfer_replay as check
 
     assert not sys.flags.optimize and current_in_job()
-    path, expected, part = sys.argv[1:]
-    part = int(part)
-    binding = Path(path)
-    assert 0 <= part < WIDTH and binding.name == "bindings.json"
+    assert type(part) is int and 0 <= part < WIDTH and binding.name == "bindings.json"
     assert binding.resolve(strict=True) == binding and binding.parent.parent == directory()
     raw_input = binding.read_bytes()
     assert digest(raw_input) == expected
@@ -191,7 +196,7 @@ def read_partition(*, lean=False, timed=False, plant=False, reach=False, neutral
         signals = [{f: view[f] for f in fields if f in view} for view in views]
         results[k] = dict(grade=grade, signals=signals, count=len(codes), trace=trace)
         del raw, views
-    sys.stdout.buffer.write(identity(results))
+    return results
 
 
 class _Accounting(ctypes.Structure):
@@ -324,8 +329,8 @@ def run(home, packets, profiles, library, record, plan, route, *, lean=False, ti
     assert (plant and not reach) == (plan.get("schema_version") == "locolemotion_plant_return_design_v1")
     assert metered == (plan.get("schema_version") == "locolemotion_jolt_landing_design_v3")
     assert landing == (metered or plan.get("schema_version") == "locolemotion_rapier_landing_design_v2")
-    assert ramp == (plan.get("schema_version") == "locolemotion_wave_ramp_design_v1")
-    assert tail == (plan.get("schema_version") in ("locolemotion_wave_tail_design_v1", "locolemotion_wave_ramp_design_v1"))
+    assert ramp == (plan.get("schema_version") == "locolemotion_wave_ramp_design_v2")
+    assert tail == (plan.get("schema_version") in ("locolemotion_wave_tail_design_v1", "locolemotion_wave_ramp_design_v2"))
     assert neutral == (plan.get("schema_version") == "locolemotion_neutral_return_design_v4")
     assert (lean and not timed and not plant and not neutral and not tail) == (
         plan.get("schema_version") == "locolemotion_lean_return_design_v1")

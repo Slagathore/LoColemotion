@@ -21,32 +21,36 @@ earlier decisions stay in the [dated history](SDK_PRODUCT_AND_ADAPTATION_ROADMAP
 <a id="current-execution-order---2026-12-20"></a>
 <a id="current-execution-order---2026-12-19"></a>
 
-**Resume from [comparison 81](../sdk/discovery/creature_comparison_component_v81.json).**
+**Resume from [comparison 82](../sdk/discovery/creature_comparison_component_v82.json).**
 [Verify source, ownership, identities and receipts](#resume-and-close-a-decision).
-The [front hip pilot](../sdk/discovery/creature_front_response_failure_v1.json)
-completed forty starts. The [reader repair](../sdk/discovery/creature_front_response_clock_result_v1.json)
-reconstructed all forty records. The original refusal still
-holds. Neither group of eighty ran.
+The [repaired front hip reader](../sdk/discovery/creature_front_response_clock_result_v1.json)
+matched forty records. The [refused pilot](../sdk/discovery/creature_front_response_failure_v1.json)
+remains ungraded. Keep that question separate from walking.
+The [first restoration pilot](../sdk/discovery/creature_wave_ramp_failure_v1.json)
+stopped at replay and remains ungraded. The repaired reader
+checked all six earlier recordings under a separate
+diagnostic. That check leaves the new pilot unopened.
 
-1. **Resume the walking comparison.** Test the repaired
-   scoring call on the [six retained walks](../sdk/discovery/creature_wave_ramp_failure_v1.json)
-   and on the full horizon. Require serial and four-part
-   reconstruction to agree. Keep the same wait, ramp and
-   grading rules. Require six new pilot walks on a fresh
-   declaration before the 24 scored walks.
-2. **Check the early Jolt warning.** A [speed alarm](../sdk/discovery/creature_transfer_warning_result_v3.json)
-   came too late for the early losses. Test the
-   [two proposed responses](../sdk/discovery/creature_return_diagnostics_result_v1.json)
-   at the earlier [angle cue](../sdk/discovery/creature_jolt_following_result_v2.json).
-   Protect the cases that stayed below the cue. Compare
-   the two builds and keep stock effort unknown.
-3. **Reopen the front hip comparison on fresh starts.**
-   Preserve the [original question and stop rules](../sdk/discovery/creature_front_response_design_v1.json).
-   Check the changing synthetic pose and the forty retained
-   histories again on the successor. Give each of the three
-   roles a new identity. Require a complete pilot and
-   independent agreement on that publication before scoring.
-   Keep the landing gains separate from terminal standing.
+1. **Verify the new pilot.** Run the six ungraded starts in
+   the [new declaration](../sdk/discovery/creature_wave_ramp_v2.json) on body 2. Require
+   the warning and a numerical change in motor targets on
+   that command. Compare all six complete reads in serial
+   and across four workers. Stop on any failure.
+2. **Repeat the timing comparison.** Only with the verified
+   receipt on this same publication, run all 24 fresh
+   eighteen-second starts. Keep both copies and both signs
+   on each body. Test whether both unchanged responses
+   reproduced every earlier command and whether moving the
+   ramp changes the later lead. Preserve every veto.
+3. **Test early responses on Jolt.** Compare the
+   [two changes](../sdk/discovery/creature_return_diagnostics_result_v1.json)
+   on both builds at the [angle cue](../sdk/discovery/creature_jolt_following_result_v2.json).
+   Protect unaffected histories. Require a fresh ungraded
+   pilot before any score. Keep stock effort unknown.
+4. **Reopen front hip placement on new identities.** Verify
+   the changing-pose fixture and all forty earlier histories
+   before new starts. Keep the [earlier rules](../sdk/discovery/creature_front_response_design_v1.json).
+   Neither scored role can use the refused pilot.
 
 Use one native child at a time. Four contained offline readers can
 reconstruct a complete panel only after native work exits. Keep the

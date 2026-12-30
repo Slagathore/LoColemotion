@@ -297,7 +297,7 @@ def inputs(plan, run, successor=None):
         import creature_rapier_landing_contract as landing
         require(successor is landing and sha(tools["core"]) == plan["controller_sha256"], "Wrong drop compiler")
         tools["feedback"] = tools["core"]
-    elif plan.get("schema_version") == "locolemotion_wave_ramp_design_v1":
+    elif plan.get("schema_version") == "locolemotion_wave_ramp_design_v2":
         import creature_wave_ramp_contract as ramp
         require(successor is ramp, "Wrong restoration owner")
         tools["feedback"] = ramp.controller_image(plan)
@@ -440,7 +440,7 @@ def linked_route(plan, rev, review, successor=None):
     if getattr(successor, "ATTEMPT", None) == "locolemotion_rapier_landing_attempt_v2":
         import creature_rapier_landing_jobs
         creature_rapier_landing_jobs.recheck(data, review)
-    if getattr(successor, "ATTEMPT", None) == "locolemotion_wave_ramp_attempt_v1":
+    if getattr(successor, "ATTEMPT", None) == "locolemotion_wave_ramp_attempt_v2":
         import creature_wave_ramp_jobs
         creature_wave_ramp_jobs.recheck(data, review)
     elif getattr(successor, "ATTEMPT", None) == "locolemotion_wave_tail_attempt_v1":
