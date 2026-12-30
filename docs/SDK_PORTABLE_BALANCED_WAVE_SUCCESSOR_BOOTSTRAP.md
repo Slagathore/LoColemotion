@@ -310,6 +310,17 @@ body 4 sign 1 returns later crossed the joint 7 angle boundary.
 Neither the delay nor the early distance gain establishes safe
 walking for twelve seconds.
 
+[Component 63](../sdk/discovery/creature_comparison_component_v63.json)
+closes the [18-second Rapier panel](../sdk/discovery/creature_wave_tail_result_v1.json).
+The pause and ramp advanced in both extra periods and beat opening 7
+on four exposed body and sign cases. Mean leads at twelve, fifteen
+and eighteen seconds were 0.19535, 0.19507 and 0.19855 m.
+All immediate returns tipped and touched down on the torso.
+Six later crossed a rear knee limit. Only 18 of 24 passed delivery.
+The [ordering of events](../sdk/discovery/creature_wave_persistence_result_v1.json)
+leaves the case gains intact. Neither arm passed the panel rule.
+Keep the failed comparison and test ramp timing separately.
+
 [Component 62](../sdk/discovery/creature_comparison_component_v62.json)
 compares [two ways to leave the fast stride](../sdk/discovery/creature_wave_tail_v1.json).
 At the same speed warning, return immediately to the ordinary wave

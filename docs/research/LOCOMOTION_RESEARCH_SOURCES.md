@@ -4327,6 +4327,181 @@ carries all four openings forward. Retain the earlier motor projection
 sources, licensing limits and distinction between Jolt images.
 These comparisons add no outside data, training authority or release claim.
 
+### 2026-12-29. Two responses through the 18-second boundary
+
+[Comparison 63](../../sdk/discovery/creature_comparison_component_v63.json)
+retains both the [individual gains](../../sdk/discovery/creature_wave_tail_result_v1.json)
+and the [failed panel decision](../../sdk/discovery/creature_wave_persistence_result_v1.json).
+The pause and ramp passed both copies of every case. Immediate
+full amplitude led to tilt and torso contact in all eight starts.
+Six of those starts also failed delivery later. Both responses
+therefore missed the rule for the panel as a whole.
+
+Four cases pair bodies 2 and 4 with two small signed lateral
+speeds. The unit is a body and speed, with two starts of each
+program. Six ungraded starts on body 2 tested the full switch
+before all 24 fresh scored starts. No pilot contributes to a
+score. The two copies check repeatability on this build.
+
+Opening 7 keeps its 360-command wave. The other two arms use
+stride 187 from command 181. They share the same speed warning,
+triggered by three consecutive losses greater than 0.2 m/s
+against the corresponding phase one stride earlier. From that
+warning, one immediately restores the full wave. The other sets
+amplitude to zero for 32 commands and restores it over 64 with
+the phase clock still running. The comparison isolates that
+combination. It cannot separate the pause from the ramp.
+
+The [plan](../../sdk/discovery/creature_wave_tail_v1.json)
+retains the earlier split description of 1200 and 1440 commands.
+Those counts regenerate the old preparation. The numeric plan
+and [design](../../sdk/discovery/creature_wave_tail_design_v1.json)
+require 1560 pilot and 2160 scored commands at 120 Hz. The native
+entry rejects both old lengths for this study. The journals and
+independent readings verify 9360 pilot commands, 51,840 scored
+commands and all 30 terminal states. The declaration is unchanged.
+
+#### Travel and eligibility
+
+The two offline readings checked 48 scored histories,
+86,400 signed replies and 86,448 states, including the terminal
+boundaries. For opening 7 and the pause and ramp, compare the
+entire first twelve seconds with the previous panel. Compare
+the new immediate branch with the earlier uninterrupted stride
+through the warning state, before the first changed command.
+Travel measures torso motion along world X from boundary 240
+at two seconds. A lead uses the matching opening. Means include both
+copies even on a veto. Times use the start of the walk.
+
+| Program | Eligible at 18 s | Lead at 12 s (m) | Advance from 12 to 15 s (m) | Advance from 15 to 18 s (m) | Lead at 18 s (m) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Opening 7 | 8 of 8 | 0.0000 | 0.3598 | 0.3582 | 0.0000 |
+| Immediate return | 0 of 8 | -0.3823 | -0.0016 | -0.0021 | -1.1041 |
+| Pause and ramp | 8 of 8 | 0.1954 | 0.3595 | 0.3617 | 0.1985 |
+
+The pause and ramp averaged 2.10383 m from two to eighteen
+seconds. Opening 7 averaged 1.90528 m. The mean lead changed
+by only 0.00319 m over the last six seconds. Almost all of the
+final advantage was already present at twelve seconds. Distance
+on the fallen immediate branch remains descriptive.
+
+Each row uses the corresponding opening. The alarm is a zero-based
+command number. The last column records whether the arm held its
+lead at every sampled boundary from 12 through 18 seconds. The
+immediate arm was already behind at the start of that interval.
+
+| Body | Initial lateral speed (m/s) | Alarm | Response | Lead at 12 s (m) | Lead at 15 s (m) | Lead at 18 s (m) | Held lead throughout |
+| --- | ---: | ---: | --- | ---: | ---: | ---: | ---: |
+| 2 | -0.0045 | 1098 | Immediate | -0.2472 | -0.6072 | -0.9658 | No |
+| 2 | -0.0045 | 1098 | Pause and ramp | 0.1466 | 0.1440 | 0.1500 | Yes |
+| 2 | +0.0045 | 1098 | Immediate | -0.3671 | -0.7473 | -1.1081 | No |
+| 2 | +0.0045 | 1098 | Pause and ramp | 0.1519 | 0.1496 | 0.1554 | Yes |
+| 4 | -0.0045 | 1096 | Immediate | -0.4579 | -0.8121 | -1.1729 | No |
+| 4 | -0.0045 | 1096 | Pause and ramp | 0.2309 | 0.2320 | 0.2326 | Yes |
+| 4 | +0.0045 | 1096 | Immediate | -0.4571 | -0.8085 | -1.1694 | No |
+| 4 | +0.0045 | 1096 | Pause and ramp | 0.2520 | 0.2547 | 0.2562 | Yes |
+
+On every measured boundary from 1440 through 2160 the pause
+and ramp stayed ahead of the opening. The smallest lead was
+0.12302 m on body 2 with the negative start at boundary 1905
+(15.875 s). The smaller of the two added advances was at least
+0.35551 m on each buffered start. On every one, mass center
+velocity along X also turned negative at least once between
+twelve and eighteen seconds. Positive progress over a period
+can include that reversal.
+
+#### What changed at the switch
+
+The [earlier replication](../../sdk/discovery/creature_neutral_return_result_v4.json)
+matched all 24 prescribed histories. For the two unchanged
+arms each match covered 1441 states and 1440 replies. The new
+immediate branch matched the earlier stride up to the warning,
+including the pre-command state. All eight comparisons of the
+two active responses shared the same warning within the pair.
+
+The table gives the first observed differences after the alarm
+between the immediate return and the pause and ramp. Entries
+after the cue column count completed commands from that cue.
+Motor refers to the boundary reporting the preceding command.
+Hinge means a position difference. A contact set records presence
+without measuring load. Numeric comparisons use the declared
+absolute tolerance of 0.0000001.
+
+| Body | Start sign | Cue | Motor | Speed | Torso X | Tilt | Hinge | Foot set | Ground set |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2 | Negative | 1098 | 1 | 1 | 1 | 1 | 1 | 4 | 4 |
+| 2 | Positive | 1098 | 1 | 1 | 1 | 1 | 1 | 4 | 4 |
+| 4 | Negative | 1096 | 1 | 1 | 1 | 1 | 1 | 3 | 3 |
+| 4 | Positive | 1096 | 1 | 1 | 1 | 1 | 1 | 4 | 4 |
+
+The first changed word was issued on the alarm. Its readback,
+mass center X velocity, torso X, tilt and hinge positions first
+differed at the next measured boundary. The observed foot and
+ground sets changed relative to the other response three or four
+boundaries after the alarm. These observations give the order of
+the events. They cannot identify which foot carried the load.
+
+The opening uses the alarm time from the matched pair. The first
+two intervals together last 0.8 s. The third starts at the same
+boundary for all three programs, when the ramp has finished. These entries are signed changes in torso X in
+meters. An advance in an interval and an advantage over the
+opening answer different questions.
+
+| Program | First 32 commands | Next 64 | End of ramp to 12 s |
+| --- | ---: | ---: | ---: |
+| Opening 7 | 0.0458 | 0.0713 | 0.2232 |
+| Immediate return | -0.0554 | -0.2643 | -0.1797 |
+| Pause and ramp | -0.0173 | -0.0467 | 0.1423 |
+
+Velocity uses the mass-weighted world X velocity of all nine
+bodies. Each start averages 720 observations from boundary 1440
+through 2159. The last two columns bound these start averages
+in m/s. Travel uses the torso and includes the final state.
+
+| Program | Travel after 12 s (m) | Mean X velocity (m/s) | Smallest average | Largest average |
+| --- | ---: | ---: | ---: | ---: |
+| Opening 7 | 0.71800 | 0.11989 | 0.11948 | 0.12026 |
+| Immediate return | -0.00373 | -0.00083 | -0.00403 | 0.00103 |
+| Pause and ramp | 0.72119 | 0.12036 | 0.12000 | 0.12089 |
+
+#### Why the panel failed
+
+The immediate arm exceeded 0.6 rad of tilt 67 to 80 commands after
+the alarm. The torso then touched the ground on each start.
+Both copies on body 2 with the negative start also failed the
+height check. In three cases both copies later crossed the
+upper rear knee limit of 1.10 rad.
+These are observed boundary indices at 120 Hz. The initial
+state is zero. The two copies agree on every listed event.
+
+| Body | Start sign | Alarm | Tilt over 0.6 rad | Torso contact | First knee crossing | Flagged samples per copy | Worst joint margin (rad) |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2 | Negative | 1098 | 1165 | 1186 | none | 0 | 0.009927 |
+| 2 | Positive | 1098 | 1168 | 1190 | 1673 | 11 | -0.000977 |
+| 4 | Negative | 1096 | 1168 | 1194 | 1310 | 42 | -0.001066 |
+| 4 | Positive | 1096 | 1176 | 1202 | 1305 | 33 | -0.001139 |
+
+The owner and independent replay checked every boundary. A separate
+read of the 172 flagged positions found 100 right and 72 left
+rear knee samples. The largest excess was 0.00113943 rad. The
+crossings came after the tilt veto and torso contact. Their
+timing cannot explain the initial loss of balance.
+
+All 24 starts completed. Delivery passed on 18. Each of the
+eight matched comparisons favored the pause and ramp by veto.
+The rule leaves the direct comparison of final distances
+undefined on a veto. Keep the measured margins against the
+opening. The same rule requires delivery on the entire panel
+for either response to earn persistence. Both flags are false
+and there is no overall preference.
+
+Keep this comparison closed. On fresh starts, compare the same
+ramp beginning at the alarm with the unchanged pause and ramp
+and opening 7. Removing the hold also changes the phase at
+which the ramp begins. Require a change in the applied targets,
+the same motion and delivery checks and the same duration.
+This remains development evidence on two exposed bodies.
+
 ### 2026-12-29. Separating the pause and testing two further periods
 
 [Component 62](../../sdk/discovery/creature_comparison_component_v62.json)

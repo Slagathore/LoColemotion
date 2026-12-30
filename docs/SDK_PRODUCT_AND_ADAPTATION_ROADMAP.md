@@ -19,40 +19,24 @@ earlier decisions stay in the [dated history](SDK_PRODUCT_AND_ADAPTATION_ROADMAP
 <a id="current-execution-order---2026-12-20"></a>
 <a id="current-execution-order---2026-12-19"></a>
 
-**Resume from [comparison 62](../sdk/discovery/creature_comparison_component_v62.json).**
+**Resume from [comparison 63](../sdk/discovery/creature_comparison_component_v63.json).**
 [Verify source, ownership, identities and receipts](#resume-and-close-a-decision).
-The [repeated gain](../sdk/discovery/creature_neutral_return_result_v4.json)
-survived a change in acquisition order on all four exposed
-Rapier cases. The advantage shrank from 0.45743 m at the alarm
-to 0.19535 m at twelve seconds. The [new comparison](../sdk/discovery/creature_wave_tail_design_v1.json)
-isolates the pause and ramp together and measures two more
-periods at full amplitude.
+The [pause and ramp](../sdk/discovery/creature_wave_tail_result_v1.json)
+kept a mean lead of 0.19855 m over opening 7 at eighteen seconds
+on four exposed Rapier cases. Each immediate return tipped.
+Six later crossed a rear knee limit. The all-start delivery rule
+withheld persistence for both responses and left the overall
+preference open. Keep the [recorded sequence](../sdk/discovery/creature_wave_persistence_result_v1.json)
+with that decision.
 
-1. **Rehearse the entire return.** Use the [frozen plan](../sdk/discovery/creature_wave_tail_v1.json)
-   with the [Rapier owner](../sdk/discovery/run_creature_wave_tail.py).
-   Complete all six ungraded starts on body 2 through thirteen
-   seconds. Require the same pre-command warning, distinct
-   delivered motor targets and a return to the ordinary wave.
-   Require agreement between serial and partitioned replay
-   and the new pilot verification.
-2. **Compare both responses through eighteen seconds.** Run
-   24 fresh starts on the unchanged publication. Keep opening 7
-   throughout on the controls. At the warning return to full
-   amplitude directly or pause for 32 commands and restore it
-   over 64. Compare with both opening controls at 520, 1440,
-   1800 and 2160 commands. Check forward travel in each added
-   period. Reconstruct the first measured difference before
-   giving either response credit. Preserve the earlier result
-   and distinguish a lost lead from a motion veto.
-
-3. **Compare the prepared movements across engines.** Carry
+1. **Compare the prepared movements across engines.** Carry
    1072, 1000 and 1144 and all four controls to targeted
    CPU MuJoCo, Rapier and Jolt trials on the same exposed
    cases. Match the initial state, input order, limits and
    windows. Report differences in support and delivery
    alongside agreement by engine and across common cases.
    A missing reset or measurement blocks that comparison.
-4. **Separate the near miss from the repeated gains.** On
+2. **Separate the near miss from the repeated gains.** On
    body 1 at the exact side, program 1131 rotated too fast
    on the six solves that loaded all four feet. Both rear
    feet then lost contact. Check which motion to slow and
@@ -60,6 +44,13 @@ periods at full amplitude.
    original controls, full standing conditions and twelve
    seconds for confirmation. A prepared drop cannot test
    entry after an actual disturbance.
+3. **Isolate the wait during the return.** Compare a ramp
+   starting at the warning with the unchanged pause and ramp
+   and opening 7. A shorter wait also moves the ramp to another
+   phase. Check that actual motor words first differ on cue.
+   Require the same eighteen seconds, all delivery gates and
+   exact reproduction of the two retained arms. Preserve the
+   complete immediate-return failure as a separate result.
 
 Use one native child at a time. Four contained offline readers can
 reconstruct a complete panel only after native work exits. Keep the
