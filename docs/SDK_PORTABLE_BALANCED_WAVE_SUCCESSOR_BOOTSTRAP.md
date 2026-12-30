@@ -310,6 +310,16 @@ body 4 sign 1 returns later crossed the joint 7 angle boundary.
 Neither the delay nor the early distance gain establishes safe
 walking for twelve seconds.
 
+[Component 71](../sdk/discovery/creature_comparison_component_v71.json)
+records one [invalid Jolt start](../sdk/discovery/creature_jolt_floor_stop_result_v1.json).
+Two readers verified four brake commands and 160 measured motor
+applications. The first positive impulse was on the torso at solve
+19. A different contact, on the upper front left leg, failed the
+direction check one step later. All 52 reported points count even
+when their impulse is zero. Neither the pilot nor the scored panel
+can be reused. Test an analytical plane under fresh identities and
+keep the complete contact check.
+
 [Component 70](../sdk/discovery/creature_comparison_component_v70.json)
 freezes the [Jolt transfer](../sdk/discovery/creature_jolt_landing_v1.json)
 of three leg movements on two exposed bodies.

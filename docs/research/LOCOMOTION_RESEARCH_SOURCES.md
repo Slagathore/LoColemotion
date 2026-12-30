@@ -4327,6 +4327,43 @@ carries all four openings forward. Retain the earlier motor projection
 sources, licensing limits and distinction between Jolt images.
 These comparisons add no outside data, training authority or release claim.
 
+### 2026-12-30. Why the first Jolt pilot stopped at the floor check
+
+The [first metered pilot](../../sdk/discovery/creature_jolt_floor_stop_result_v1.json)
+passed 2,711 safety checks and 960 adapter checks. The brake
+on body 19 consumed four replies. Evaluation stopped during
+the fifth request, before a fifth command. All 160 motor
+applications through solve 20 matched the commanded brake.
+
+| Measurement on the retained start | Result |
+| --- | --- |
+| Reported points | 40 on the torso and 12 on the upper front left leg |
+| Positive vertical impulse | Two torso points, 0.35133 N s on solve 19 and 0.82108 N s on solve 20 |
+| First loaded footprint | 0.0000004979 m from a projected torso corner, signed arm 0.006216021 m |
+| Largest absolute floor height | 0.0000004843 m, below the 0.00001 m limit |
+| Direction failures | One unloaded point on the upper front left leg, solve 20 |
+
+At the failed point the moving witness was 0.015777 m above
+the floor and its partner was about 0.000000142 m below it.
+The measured normal on the moving side was about
+(0.00008051, 0.99999988, 0.00042630). Its Euclidean distance
+from up was 0.00043384, above the
+[original limit](../../sdk/discovery/creature_jolt_landing_design_v1.json)
+of 0.00001. Zero impulse removes this point from positive load.
+It still counts in the check on every reported direction.
+
+After 1,171 synthetic checks, both retrospective reads agreed on
+the first refusal and the full point record. This locates the
+failed measurement. The cause remains open. The original start
+is invalid and cannot be graded. [Component 71](../../sdk/discovery/creature_comparison_component_v71.json)
+preserves that start, 15 unstarted pilot entries and 56 withheld
+scored starts.
+
+Use a level plane under fresh identities, keep every limit and
+check its transform in both readers. A plane changes collision
+geometry and can change contact times, impulses and movement.
+Repeat the pilot before any comparison.
+
 ### 2026-12-30. Detection and solved contact in Jolt
 
 [Component 70](../../sdk/discovery/creature_comparison_component_v70.json)
