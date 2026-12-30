@@ -4327,6 +4327,222 @@ carries all four openings forward. Retain the earlier motor projection
 sources, licensing limits and distinction between Jolt images.
 These comparisons add no outside data, training authority or release claim.
 
+### 2026-12-29. The prepared landing in Rapier and both MuJoCo implementations
+
+Rapier repeated all twelve improvements seen in CPU MuJoCo
+and Warp. All three movements passed twice on each of four
+starting positions. The smallest lead over the best control
+was 0.02071 on body 1 near side. A minimum near 0.45 on a
+scale where one means upright still leaves a large tilt.
+
+The [design](../../sdk/discovery/creature_rapier_landing_design_v2.json)
+kept two bodies, four starting positions and three variants.
+The three variants use the same held leg targets after the
+switch. Count these as three versions of one strategy. The [comparison](../../sdk/discovery/creature_rapier_landing_result_v2.json)
+retains both fresh starts for every movement, including the
+brake and each of the three unchanged strokes.
+
+**Delivery before scoring**
+
+Both roles ran the 2,579 checks on the
+[same source](../../sdk/discovery/creature_comparison_component_v68.json) before simulation. Each role also tested every native packet with 74 checks before simulation.
+All 16 pilot starts completed. The four brakes first loaded the
+intended target, both repeated pairs matched, and all twelve
+active starts moved their targets on time. The partitioned and
+serial reconstructions agreed. Independent verification of the
+pilot admitted the 56 scored starts. All completed.
+
+| Pilot pose | Program | Switch command | First changed target | First differing solve | Matched |
+| --- | ---: | ---: | ---: | ---: | --- |
+| 19 near | 1072 | 13 | 13 | 66 | Yes |
+| 19 near | 1000 | 15 | 15 | 76 | Yes |
+| 19 near | 1144 | 18 | 18 | 91 | Yes |
+| 1 side | 1072 | 21 | 21 | 106 | Yes |
+| 1 side | 1000 | 18 | 18 | 91 | Yes |
+| 1 side | 1144 | 20 | 24 | 121 | Yes |
+
+Commands start at zero. The first changed target is the first
+different numerical velocity at float32 precision on the same
+input. A signed zero alone does not count. The solve column
+compares applied controls with the separately started original
+stroke. Command k first applies on solve 5k + 1. These pilot
+measurements check delivery and receive no score.
+
+**Late alignment**
+
+All 28 pairs repeated exactly. The selected starts cleared
+every joint limit check. Eighteen of 32 controls crossed a
+limit, for 162 solves in total. We kept all eight controls
+per position. Both brake copies tied for best control on
+every position, in both CPU MuJoCo and Rapier.
+
+The lead depended heavily on the brake. On body 1 near side,
+the brake in Rapier finished 0.19298 higher than in CPU
+MuJoCo. The three selected movements finished only 0.02322
+to 0.02392 higher. The table compares the smallest lead among
+the three programs in each host. It describes the recorded
+scores after the decision.
+
+| Placement | CPU brake | Rapier brake | CPU smallest lead | Rapier smallest lead |
+| --- | ---: | ---: | ---: | ---: |
+| 19 near | 0.11405 | 0.10746 | 0.36151 | 0.37998 |
+| 19 side | 0.06872 | 0.09315 | 0.40685 | 0.39418 |
+| 1 near | 0.23778 | 0.43076 | 0.19047 | 0.02071 |
+| 1 side | 0.14222 | 0.33279 | 0.28603 | 0.11552 |
+
+The next table gives the full result by program.
+
+| Pose | Program | Warp minimum | CPU minimum | Rapier minimum | Best control | Lead | Change from solve 240 | Clear | Pass | Credited |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| 19 near | 1072 | 0.47557 | 0.47557 | 0.48754 | 0.10746 | 0.38009 | 0.26778 | 2 | 2 | Yes |
+| 19 near | 1000 | 0.47557 | 0.47557 | 0.48744 | 0.10746 | 0.37998 | 0.27164 | 2 | 2 | Yes |
+| 19 near | 1144 | 0.47557 | 0.47557 | 0.48747 | 0.10746 | 0.38001 | 0.25875 | 2 | 2 | Yes |
+| 19 side | 1072 | 0.47557 | 0.47557 | 0.48744 | 0.09315 | 0.39428 | 0.32728 | 2 | 2 | Yes |
+| 19 side | 1000 | 0.47557 | 0.47557 | 0.48734 | 0.09315 | 0.39418 | 0.33066 | 2 | 2 | Yes |
+| 19 side | 1144 | 0.47557 | 0.47557 | 0.48738 | 0.09315 | 0.39423 | 0.29219 | 2 | 2 | Yes |
+| 1 near | 1072 | 0.42825 | 0.42825 | 0.45147 | 0.43076 | 0.02071 | 0.21203 | 2 | 2 | Yes |
+| 1 near | 1000 | 0.42825 | 0.42825 | 0.45217 | 0.43076 | 0.02141 | 0.21225 | 2 | 2 | Yes |
+| 1 near | 1144 | 0.42825 | 0.42825 | 0.45199 | 0.43076 | 0.02123 | 0.20462 | 2 | 2 | Yes |
+| 1 side | 1072 | 0.42825 | 0.42825 | 0.44831 | 0.33279 | 0.11552 | 0.25475 | 2 | 2 | Yes |
+| 1 side | 1000 | 0.42825 | 0.42825 | 0.44967 | 0.33279 | 0.11688 | 0.23921 | 2 | 2 | Yes |
+| 1 side | 1144 | 0.42825 | 0.42825 | 0.44851 | 0.33279 | 0.11572 | 0.23585 | 2 | 2 | Yes |
+
+The final minimum is the lowest vertical component of the torso
+up axis on solves 1140 through 1320. One means upright.
+The Warp column uses four starts. CPU and Rapier use two each.
+The remaining columns describe Rapier. Lead and change show the smaller value on two starts.
+Lead uses the highest final minimum of the eight same-pose
+controls, including those with vetoes. Change compares each
+start's final minimum with its alignment at solve 240.
+
+Clear counts starts without a veto. For Pass, the minimum gain
+from the starting orientation must be positive and beat the
+better brake on each of two windows, solves 120 to 240 and
+240 to 1320 inclusive. Lead and change must both be positive.
+A credited case needs both starts to pass, matching repeats
+on all seven arms at that pose and both interventions
+identified. The unrounded margin must exceed 0.00001.
+Near and side denote the 1.45 radian and exact side starts on
+the indicated body. The number in the Pose column identifies the body.
+
+**When the histories separated**
+
+The [Rapier, CPU and Warp comparison](../../sdk/discovery/creature_rapier_comparison_result_v2.json)
+passed 5,575 checks. Two readings reconstructed
+63,360 commands and 316,800 solves each. The pilots are excluded.
+
+On body 1 near side, both brake targets stayed identical
+across the builds. Rapier reported a floor point on the rear
+right upper link at solve 16. CPU first reported contact at
+20. Both first carried positive load at 20. On solve 87
+Rapier also loaded the rear left distal link while CPU still
+loaded only the rear right upper link. The gap in their late
+brake minima was larger than any gap for the selected programs.
+
+All 48 active Rapier and CPU pairs first differed in their
+motor targets at solve 6, before either build reported floor
+contact. At that solve the largest absolute difference across
+eight motors ranged from 0.00182 to 0.00200 rad/s across the
+pairs. The first positive load differed in 10 of 24 selected
+CPU pairs and 40 of 96 selected Warp pairs. Every selected
+pair still agreed on the switch and the command where its
+effect began. No timing comparison isolates a cause.
+
+The new floor also passed the original contact checks. On the
+same ungraded body 19 brake, the
+[earlier slab](../../sdk/discovery/creature_rapier_floor_stop_result_v1.json)
+failed the normal check on 83 of 5,812 selected points. The
+half-space passed on all 4,680. The first recorded points
+differed at solve 16. Body, joint and motor readings first
+differed at 20. This retrospective check adds no score. The
+earlier pilot remains invalid and its 56 starts stayed withheld.
+
+| First disagreement | Warp (256) | CPU MuJoCo (56) |
+| --- | ---: | ---: |
+| Motor target value | 192 (6) | 48 (6) |
+| Motor target over 0.001 rad/s | 192 (6) | 48 (6) |
+| Floor contact set | 256 (16 to 17) | 56 (16 to 17) |
+| Bodies with positive vertical load | 256 (19 to 347) | 56 (19 to 347) |
+| Joint angle over 0.001 rad | 256 (20 to 21) | 56 (20 to 21) |
+| Torso up component over 0.00001 | 256 (2 to 20) | 56 (2 to 20) |
+| Joints beyond their limits | 72 (282 to 607) | 18 (282 to 661) |
+
+Each column compares Rapier with the named host on matching
+inputs. Each entry gives the number of pairs that differed
+and, in parentheses, the earliest and latest first disagreement.
+A single step means every first disagreement fell on that
+step. Each step lasts 1/600 second. The two target rows use
+binary32 values and ignore the sign of zero. The thresholds
+use strict absolute differences. The load row compares which
+solids carried positive vertical load in each host's own reading.
+Impulse and force magnitudes stay separate.
+
+Each earlier Warp repetition contributes a pair for each matching
+new start. For each target engine, pair the same copy of each
+assignment. Reusing histories in these comparisons leaves the
+decision at twelve cases.
+
+Each pair of implementations uses the same twelve cases. A case
+needs both fresh starts to pass, matched onsets and repeat
+agreement on every arm. Warp's count uses the four earlier
+finishes for each selected movement.
+All twelve were selected for that result.
+
+| Left | Right | Both | Left only | Right only | Neither |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Warp | CPU MuJoCo | 12 | 0 | 0 | 0 |
+| Warp | Rapier | 12 | 0 | 0 | 0 |
+| CPU MuJoCo | Rapier | 12 | 0 | 0 | 0 |
+
+**Joint limits on the scored starts**
+
+| Host | Controls with a crossing | Selected starts with a crossing |
+| --- | ---: | ---: |
+| Warp | 36/80 | 0/48 |
+| CPU MuJoCo | 16/32 | 0/24 |
+| Rapier | 18/32 | 0/24 |
+
+The table below lists every placement and program where the
+hosts differed on whether a joint crossed a limit, or repeats
+split. The number after each fraction is the first offending
+solve. Different first solves are shown together. Earlier
+and later crossings count once per start in these fractions.
+
+| Placement | Program | Warp | CPU MuJoCo | Rapier |
+| --- | --- | --- | --- | --- |
+| 1 side | 222 | 4/4 at 607 | 0/2 | 2/2 at 661 |
+
+**Vertical impulse check in Rapier**
+
+Subtract gravity from the change in vertical momentum, then
+subtract the recorded ground impulse. A signed sum can hide
+opposing errors. The peak column shows the largest absolute
+difference in one solve. All three measurements use N s.
+They have no performance cutoff.
+
+| Starts | Solves | Ground impulse | Signed difference | Peak | Solve |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 16 pilot | 21,120 | 1623.57 | 0.00111509 | 1.358e-5 | 1040 |
+| 56 scored | 73,920 | 5683.83 | 0.00410384 | 1.358e-5 | 1040 |
+
+Across the scored starts the solver selected 223,740
+of 223,740 reported points. Subtracting the incoming
+multiplier left a positive weight on 197,986 points,
+including 1,354 with a positive gap. No positive last
+multiplier was hidden by equal accumulated and incoming
+values at the reporting precision.
+Adding the last multiplier again
+would count the same contribution twice.
+
+**Interpretation**
+
+The landing gain held across these three implementations.
+The motions differed before impact and the control margins
+varied by body. Measure the same cases on metered Jolt and
+check whether any late improvement still relies on the torso
+or upper links bearing weight. Keep standing and entry after
+a disturbance separate.
+
 ### 2026-12-29. A level plane for the second Rapier landing pilot
 
 The [first pilot](../../sdk/discovery/creature_rapier_floor_stop_result_v1.json)

@@ -310,6 +310,22 @@ body 4 sign 1 returns later crossed the joint 7 angle boundary.
 Neither the delay nor the early distance gain establishes safe
 walking for twelve seconds.
 
+[Component 69](../sdk/discovery/creature_comparison_component_v69.json)
+records the [Rapier placements](../sdk/discovery/creature_rapier_landing_result_v2.json)
+and the [matched histories](../sdk/discovery/creature_rapier_comparison_result_v2.json).
+Rapier repeated all twelve improvements seen in CPU MuJoCo
+and Warp. All three movements passed twice on each of four
+starting positions. The smallest lead over the best control
+was 0.02071 on body 1 near side. A minimum near 0.45 on a
+scale where one means upright still leaves a large tilt.
+
+The landing gain held across these three implementations.
+The motions differed before impact and the control margins
+varied by body. Measure the same cases on metered Jolt and
+check whether any late improvement still relies on the torso
+or upper links bearing weight. Keep standing and entry after
+a disturbance separate.
+
 [Component 68](../sdk/discovery/creature_comparison_component_v68.json)
 fixes the [second Rapier pilot](../sdk/discovery/creature_rapier_landing_v2.json)
 to a level half-space. Both schedules passed the static checks.

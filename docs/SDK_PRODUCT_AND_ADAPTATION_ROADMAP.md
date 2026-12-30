@@ -19,30 +19,29 @@ earlier decisions stay in the [dated history](SDK_PRODUCT_AND_ADAPTATION_ROADMAP
 <a id="current-execution-order---2026-12-20"></a>
 <a id="current-execution-order---2026-12-19"></a>
 
-**Resume from [comparison 68](../sdk/discovery/creature_comparison_component_v68.json).**
+**Resume from [comparison 69](../sdk/discovery/creature_comparison_component_v69.json).**
 [Verify source, ownership, identities and receipts](#resume-and-close-a-decision).
-Both safety gates passed for the [second Rapier pilot](../sdk/discovery/creature_rapier_landing_v2.json).
-The level half-space passed the static checks. Keep the
-[invalid first pilot](../sdk/discovery/creature_rapier_floor_stop_result_v1.json)
-and its 56 withheld entries separate.
+[Rapier](../sdk/discovery/creature_rapier_landing_result_v2.json)
+repeated all twelve alignment gains in the
+[matched comparison](../sdk/discovery/creature_rapier_comparison_result_v2.json).
+The strongest control left only 0.02071 of margin on body 1
+near side. Preserve the different first loads, the disagreement
+on stroke 222 and the [invalid slab pilot](../sdk/discovery/creature_rapier_floor_stop_result_v1.json).
+Standing and Jolt remain open.
 
-1. **Test the new floor through motion.** On this exact
-   publication, repeat the gate and run the 16 ungraded
-   starts. Require each reset, contact, target, switch and
-   repeat check and the independent reader. Only then run
-   the 56 starts on that source. Reconstruct all twelve cases
-   against CPU MuJoCo and Warp. Count vetoes separately.
-2. **Measure Jolt separately.** Take the same programs to a
-   metered build. Match the prepared state, track actual motor
-   delivery, distinguish detected contacts from solved impulses
-   and report where the three target hosts agree on the same
-   cases. Preserve each result when a comparison is missing.
-3. **Keep the near miss separate.** Check which motion to slow
+1. **Measure Jolt separately.** Repeat the same four positions
+   and seven programs on a metered build. Verify the prepared
+   state and actual motor delivery. Separate contact reports from
+   solved impulses. Require the pilot and its reader before
+   scoring. Check which solids carried load late in the drop.
+   Report each engine and the same twelve cases across CPU
+   MuJoCo, Rapier and Jolt. Keep all vetoes and misses.
+2. **Keep the near miss separate.** Check which motion to slow
    on the six solves where program 1131 loaded all four feet.
    Preserve the opposite roll, the original controls, every
    standing condition and a fresh twelve-second confirmation.
    A prepared start cannot test entry after a disturbance.
-4. **Isolate the wait in the walk.** Start the same ramp on the
+3. **Isolate the wait in the walk.** Start the same ramp on the
    warning. Keep the pause and ramp and opening 7 unchanged.
    Require a measured change in the motor command at the
    warning and both original histories through eighteen
