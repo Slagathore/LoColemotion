@@ -15,14 +15,14 @@ from creature_wave_ramp_score import decision
 from run_creature_host_caps import ROOT, D, ARCHIVE, sha, load
 
 
-PLAN = D / "creature_wave_ramp_v2.json"
-DESIGN = D / "creature_wave_ramp_design_v2.json"
-COMPONENT = D / "creature_comparison_component_v82.json"
+PLAN = D / "creature_wave_ramp_v3.json"
+DESIGN = D / "creature_wave_ramp_design_v3.json"
+COMPONENT = D / "creature_comparison_component_v88.json"
 FIELD = "wave_ramp"
 READER = D / "check_creature_wave_ramp.py"
-ATTEMPT = "locolemotion_wave_ramp_attempt_v2"
-DESIGN_SHA = "b0b7a4a9e6432549a412f7c4bc14de63ea99d412ca34af250b16af5047d746eb"
-REGISTRATION = ("stride-wave-ramp", "test_creature_wave_ramp", 114)
+ATTEMPT = "locolemotion_wave_ramp_attempt_v3"
+DESIGN_SHA = "9f883055b9f5e438508ef61524f0636a71b15fd1e1d0394b291e01da672bfe69"
+REGISTRATION = ("stride-wave-ramp", "test_creature_wave_ramp", 124)
 GATES = previous.GATES + [REGISTRATION]
 CHECKS = {HOST: 128}
 controller_image = previous.controller_image
@@ -97,23 +97,75 @@ def preserve(data, refs):
             require(row["status"] == "eligible" and delivery["eligible"], "Changed earlier controls")
 
 
+def preserve_lead(data, refs):
+    """Check the lead as recorded. Earlier launches cannot authorize a new role."""
+    published = data["lead_release"]
+    trial, audit = data["lead_result"], data["lead_history"]
+    rule = data["lead_plan"]
+    snapshot = data["lead_freeze"]
+    require(snapshot["wave_ramp"] == trial["declaration"] == refs["lead_plan"]
+            and snapshot["wave_design"] == trial["design"] == refs["lead_design"]
+            and trial["component"] == audit["component"] == published["previous_component"] == refs["lead_freeze"]
+            and published["closed_comparisons"] == dict(wave_ramp=refs["lead_result"], wave_timing=refs["lead_history"])
+            and audit["source_result"] == refs["lead_result"]
+            and trial["source_commit"] == audit["source_commit"] == published["source_parent_commit"]
+            and trial["source_runtime_sha256"] == rule["binding_digest"]
+            and trial["controller_sha256"] == rule["controller_sha256"] == IMAGE
+            and trial["refused_pilot"] == refs["refusal"]
+            and rule["route"] == "sdk2-wave-ramp-route-v2" and rule["id"] == "sdk2-wave-ramp-v2",
+            "Wrong source for timing confirmation")
+    previous_main, previous_pilot = trial["main"], trial["route"]
+    matched = previous_main["decision"]
+    score = matched["assessment"]
+    require(matched["all_delivered"] is matched["coverage"] is matched["copies_agree"] is True
+            and published["combined_success"] is published["delivery_review"] is True
+            and audit["independent_agreement"] is audit["decision"]["history_ok"] is True
+            and trial["history_agreement"] is published["historical_match"] is True
+            and score == audit["decision"]["decision"] == published["assessment"]
+            and score["counts"] == {"ramp": {"gain":4}, "neutral": {"gain":4}}
+            and score["uniform_preference"] == trial["uniform_preference"] == "ramp"
+            and score["persists"] == trial["persistence"] == {"ramp":True, "neutral":True}
+            and len(score["cases"]) == 4 and all(c["preference"] == "ramp" for c in score["cases"]),
+            "Changed selected lead")
+    confirm_pilot(previous_pilot["decision"])
+    require(previous_main["prior"] == dict(source=rule["route"], owner_sha256=previous_pilot["receipt"]["sha256"],
+                verification=previous_pilot["reader"]["archive_relative_path"],
+                verification_sha256=previous_pilot["reader"]["receipt"]["sha256"]), "Lost prior pilot link")
+    for role, launch, route, cells, commands in (
+            (previous_pilot, rule["route"], True, 6, 9360), (previous_main, rule["id"], False, 24, 51840)):
+        require(role["archive_relative_path"] == launch and role["route"] is route
+                and role["complete"] is role["success"] is role["delivery_review"] is True
+                and role["source_commit"] == trial["source_commit"] and role["controls"] == commands
+                and role["technical_invalid"] == role["withheld"] == 0 and role["worlds"] == cells
+                and role["graded"] == (0 if route else 24) and set(role["outcomes"]) == set(keys(route)),
+                "Changed prior timing population")
+        for saved in (role, role["reader"]):
+            name = saved["archive_relative_path"]
+            folder = ARCHIVE.resolve(strict=True) / name
+            require(folder.resolve(strict=True) == folder and folder.parent == ARCHIVE.resolve()
+                    and published["receipt_digests"][name] == saved["receipt"]["sha256"], "Earlier binding changed")
+            checked(folder, saved["receipt"])
+
+
 def template():
     require(sha(DESIGN) == DESIGN_SHA, "Wrong restoration design")
     spec = load(DESIGN)
     refs = spec["predecessors"]
     pre = {k: load(checked(ROOT, path)) for k, path in refs.items()}
     preserve(pre, refs)
+    preserve_lead(pre, refs)
     unchanged = (
-        "ledger_scope", "step", "question", "why", "order",
+        "ledger_scope", "step", "order",
         "trigger", "measurement", "controls", "arms", "response",
         "safety", "capture", "agreement", "route_rule", "rule",
         "combined_rule", "route_steps", "steps", "route_worlds", "main_worlds",
         "route_controls", "main_controls", "costs", "budget", "stop",
-        "evaluator", "split", "image_roles", "gate_only_controls",
+        "split", "image_roles", "gate_only_controls",
     )
-    require(spec["schema_version"] == "locolemotion_wave_ramp_design_v2"
-            and all(encode(spec[k]) == encode(pre["original_design"][k]) for k in unchanged),
-            "Changed restoration experiment during replay repair")
+    require(spec["schema_version"] == "locolemotion_wave_ramp_design_v3"
+            and all(encode(spec[k]) == encode(pre["original_design"][k]) == encode(pre["lead_design"][k])
+                    == encode(pre["lead_plan"][k]) for k in unchanged),
+            "Changed restoration experiment during confirmation")
     old = pre["base"]
     expected = old["response"].copy()
     del expected["direct"]
@@ -129,7 +181,7 @@ def template():
             "Changed ramp clock or budget")
     baseline = {k:v for k,v in old.items() if k not in ("source_pins","binding_digest")}
     baseline.update(spec)
-    baseline.update(id="sdk2-wave-ramp-v2", route="sdk2-wave-ramp-route-v2", gates=[list(g) for g in GATES],
+    baseline.update(id="sdk2-wave-ramp-v3", route="sdk2-wave-ramp-route-v3", gates=[list(g) for g in GATES],
                     independent_reader=READER.relative_to(ROOT).as_posix())
     baseline["test_images"] = dict(old["test_images"], ramp=1, policy=spec["image_roles"])
     baseline["reader_schedule"] = dict(old["reader_schedule"], question=spec["question"])

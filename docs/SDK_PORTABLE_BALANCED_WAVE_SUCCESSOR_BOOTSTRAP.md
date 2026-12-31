@@ -310,6 +310,15 @@ body 4 sign 1 returns later crossed the joint 7 angle boundary.
 Neither the delay nor the early distance gain establishes safe
 walking for twelve seconds.
 
+[Component 88](../sdk/discovery/creature_comparison_component_v88.json)
+requires a [new Rapier pilot and panel](../sdk/discovery/creature_wave_ramp_v3.json)
+on the same four exposed conditions as the
+[first comparison](../sdk/discovery/creature_wave_ramp_result_v2.json).
+Use the original scoring rule and compare every input,
+command, monitor and measured state across the two panels.
+A repeated preference and an exact trajectory match have
+separate decisions. No physical result is added here.
+
 [Component 87](../sdk/discovery/creature_comparison_component_v87.json)
 records [32 terminal stands](../sdk/discovery/creature_front_response_result_v2.json)
 on two prepared rear rolls. Both unchanged copies of 1131

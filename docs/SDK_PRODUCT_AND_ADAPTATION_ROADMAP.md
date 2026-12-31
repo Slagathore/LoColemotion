@@ -23,28 +23,30 @@ earlier decisions stay in the [dated history](SDK_PRODUCT_AND_ADAPTATION_ROADMAP
 <a id="current-execution-order---2026-12-20"></a>
 <a id="current-execution-order---2026-12-19"></a>
 
-**Resume from [comparison 87](../sdk/discovery/creature_comparison_component_v87.json).**
+**Resume from [comparison 88](../sdk/discovery/creature_comparison_component_v88.json).**
 [Verify source, ownership, identities and receipts](#resume-and-close-a-decision).
-The unchanged program [stood on both prepared rear rolls](../sdk/discovery/creature_front_response_result_v2.json).
-Neither hip change earned a gain. Three placements still missed.
+The [Rapier confirmation](../sdk/discovery/creature_wave_ramp_design_v3.json)
+uses both signs, both bodies and all three programs.
 
-1. **Check the Rapier timing lead on fresh starts.**
-   Retain the [same comparison](../sdk/discovery/creature_wave_ramp_result_v2.json),
-   both controls, both copies and the original rule.
-   Check all eighteen seconds against the earlier
-   [command and state records](../sdk/discovery/creature_wave_timing_result_v1.json).
-   Keep repeated preference separate from exact replay.
-2. **Look earlier on Jolt.** Compare support and motion
-   before the [angle warning](../sdk/discovery/creature_jolt_lean_result_v1.json)
-   across signs, copies and builds. Keep the later rear
-   hip crossing on body 4 separate. Stock effort stays
-   unknown. Select any earlier cue before a new trial.
-3. **Confirm standing with unchanged 1131.** Require
-   fresh twelve-second starts on both exact rear rolls,
-   the original controls and full joint and contact
-   checks. Retain the three other placements separately.
-   Establish a repeat before studying pose changes or
-   a return to walking.
+1. **Check six fresh pilot starts.** Run the
+   [registered pilot](../sdk/discovery/creature_wave_ramp_v3.json)
+   on clean published source. Require serial and
+   partitioned agreement through 1,560 commands.
+   Keep every earlier pilot closed.
+2. **Repeat the 24 eighteen-second walks.** Require
+   the new pilot and its independent reader on the
+   same publication. Retain all vetoes. Compare
+   every command and measured boundary with the
+   [earlier panel](../sdk/discovery/creature_wave_ramp_result_v2.json).
+   Report the timing decision and exact agreement separately.
+3. **Measure support before the Jolt warning.** Use
+   [both builds and both signs](../sdk/discovery/creature_jolt_lean_result_v1.json).
+   Keep the later rear hip crossing on body 4 separate.
+   Stock effort remains unknown.
+4. **Confirm unchanged standing.** Preserve the
+   [two exact rear rolls](../sdk/discovery/creature_front_response_result_v2.json)
+   and all controls. Check the full twelve seconds on
+   new starts before changing a pose or adding walking.
 
 Use one native child at a time. Four contained offline readers can
 reconstruct a complete panel only after native work exits. Keep the

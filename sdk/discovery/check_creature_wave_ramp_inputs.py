@@ -17,7 +17,7 @@ from creature_stride_repeat_action import Cell as Earlier
 
 D = Path("sdk/discovery")
 E = Path("../SporeSpore_Evidence")
-TEST = ["stride-wave-ramp", "test_creature_wave_ramp", 114]
+TEST = ["stride-wave-ramp", "test_creature_wave_ramp", 124]
 TOTAL = earlier.TOTAL + TEST[2]
 
 
@@ -113,13 +113,66 @@ def launch_evidence(plan, folder):
     assert "LOCO_STRIDE_FIXTURE_CORE" not in env
 
 
+def confirm_reference(plan, docs):
+    refs = plan["predecessors"]
+    before = docs["lead_plan"]
+    proof = docs["lead_result"]
+    matched = docs["lead_history"]
+    tag = docs["lead_release"]
+    assert docs["lead_freeze"]["wave_ramp"] == proof["declaration"] == refs["lead_plan"]
+    assert docs["lead_freeze"]["wave_design"] == proof["design"] == refs["lead_design"]
+    assert proof["component"] == matched["component"] == tag["previous_component"] == refs["lead_freeze"]
+    assert tag["closed_comparisons"] == {"wave_ramp":refs["lead_result"], "wave_timing":refs["lead_history"]}
+    assert tag["source_parent_commit"] == proof["source_commit"] == matched["source_commit"]
+    assert matched["source_result"] == refs["lead_result"] and matched["independent_agreement"] is True
+    assert proof["history_agreement"] is matched["decision"]["history_ok"] is tag["historical_match"] is True
+    assert tag["combined_success"] is tag["delivery_review"] is True
+    assert proof["controller_sha256"] == before["controller_sha256"] == plan["controller_sha256"] == IMAGE
+    assert proof["source_runtime_sha256"] == before["binding_digest"] and proof["refused_pilot"] == refs["refusal"]
+    assert before["id"] == "sdk2-wave-ramp-v2" and before["route"] == "sdk2-wave-ramp-route-v2"
+    assert {plan["id"],plan["route"]}.isdisjoint({before["id"],before["route"]})
+    pilot, full = proof["route"], proof["main"]
+    for slot, field, worlds, commands in [(pilot, "route", 6, 9360), (full, "id", 24, 51840)]:
+        assert slot["worlds"] == len(slot["outcomes"]) == worlds and slot["controls"] == commands
+        assert slot["source_commit"] == proof["source_commit"] and slot["archive_relative_path"] == before[field]
+        assert slot["route"] is (field == "route") and slot["graded"] == (0 if field == "route" else 24)
+        assert slot["complete"] is slot["success"] is slot["delivery_review"] is True
+        assert not slot["technical_invalid"] and not slot["withheld"]
+        for item in [slot, slot["reader"]]:
+            name = item["archive_relative_path"]
+            folder = E.resolve(strict=True) / name
+            assert folder.parent == E.resolve() and folder.resolve(strict=True) == folder
+            assert item["receipt"]["sha256"] == tag["receipt_digests"][name]
+            assert previous.digest(folder / "receipt.json") == item["receipt"]["sha256"]
+    assert full["prior"] == dict(source=before["route"], verification=pilot["reader"]["archive_relative_path"],
+            verification_sha256=pilot["reader"]["receipt"]["sha256"], owner_sha256=pilot["receipt"]["sha256"])
+    verdict = full["decision"]
+    assert verdict["all_delivered"] and verdict["copies_agree"] and verdict["coverage"]
+    score = matched["decision"]["decision"]
+    assert identity(tag["assessment"]) == identity(score) == identity(verdict["assessment"])
+    assert score["uniform_preference"] == proof["uniform_preference"] == "ramp"
+    assert score["persists"] == proof["persistence"] == dict(neutral=True, ramp=True)
+    assert score["counts"] == dict(neutral={"gain":4}, ramp={"gain":4})
+    assert sorted((x["body"],x["sign"]) for x in score["cases"]) == [(2,0),(2,1),(4,0),(4,1)]
+    assert all(c["preference"] == "ramp" for c in score["cases"])
+    deliveries = proof["delivery_audit"]["starts"]
+    assert set(deliveries) == set(full["outcomes"]) == {
+        f"rapier_parry_{b}_1_7_{s}_{a}_{r}" for b in (2,4) for s in (0,1)
+        for a in ("r7","ramp","neutral") for r in (0,1)}
+    for k, grade in full["outcomes"].items():
+        assert grade["delivery"] and deliveries[k]["eligible"] and not deliveries[k]["crossings"]
+        assert not grade["failure"] and grade["status"] == "eligible"
+
+
 def keep_failure(plan, previous_plan):
     refs = plan["predecessors"]
     docs = {k: previous.read(Path("."), ref) for k,ref in refs.items()}
     assert set(docs) == {
         "checkpoint", "comparison", "base", "failed_panel", "replication", "histories", "earlier",
         "original_plan", "original_design", "original_freeze", "refusal", "diagnosis", "interruption",
+        "lead_freeze", "lead_plan", "lead_design", "lead_result", "lead_history", "lead_release",
     }
+    confirm_reference(plan, docs)
     broken = docs["refusal"]
     audit = docs["diagnosis"]
     log = docs["interruption"]
@@ -141,15 +194,16 @@ def keep_failure(plan, previous_plan):
     assert not failed_read["ok"] and failed_read["exit_code"] == 1 and failed_read["stdout"]["byte_length"] == 0
     assert broken["reader_error"] in failed_read["error"] and old["started_cells"] == audit["observations"]["diagnosis"]["claims"]
     fixed = (
-        "ledger_scope", "step", "question", "why", "order",
+        "ledger_scope", "step", "order",
         "trigger", "measurement", "controls", "arms", "response",
         "safety", "capture", "agreement", "route_rule", "rule",
         "combined_rule", "route_steps", "steps", "route_worlds", "main_worlds",
         "route_controls", "main_controls", "costs", "budget", "stop",
-        "evaluator", "split", "image_roles", "gate_only_controls",
+        "split", "image_roles", "gate_only_controls",
     )
     for field in fixed:
         assert identity(plan[field]) == identity(docs["original_plan"][field]) == identity(docs["original_design"][field])
+        assert identity(plan[field]) == identity(docs["lead_plan"][field]) == identity(docs["lead_design"][field])
     assert previous_plan == docs["base"] and previous_plan["id"] == "sdk2-wave-tail-v1"
     failed = docs["failed_panel"]
     trial, history = docs["replication"], docs["histories"]
@@ -193,16 +247,16 @@ def keep_failure(plan, previous_plan):
 
 
 def design(plan):
-    src = D/"creature_wave_ramp_design_v2.json"
-    assert previous.digest(src) == "b0b7a4a9e6432549a412f7c4bc14de63ea99d412ca34af250b16af5047d746eb"
+    src = D/"creature_wave_ramp_design_v3.json"
+    assert previous.digest(src) == "9f883055b9f5e438508ef61524f0636a71b15fd1e1d0394b291e01da672bfe69"
     spec = json.loads(src.read_bytes())
     assert spec.keys() <= plan.keys() and identity(spec) == identity({k:plan[k] for k in spec})
     neutral = reference(plan)
     prior = earlier.design(neutral)
-    assert plan["schema_version"] == "locolemotion_wave_ramp_design_v2"
+    assert plan["schema_version"] == "locolemotion_wave_ramp_design_v3"
     assert plan["step"] == "refine" and plan["ledger_scope"] == neutral["ledger_scope"]
     assert plan["gates"] == neutral["gates"]+[TEST] and sum(t[2] for t in plan["gates"]) == TOTAL
-    assert (plan["id"], plan["route"]) == ("sdk2-wave-ramp-v2", "sdk2-wave-ramp-route-v2")
+    assert (plan["id"], plan["route"]) == ("sdk2-wave-ramp-v3", "sdk2-wave-ramp-route-v3")
     assert plan["independent_reader"] == (D/"check_creature_wave_ramp.py").as_posix()
     assert plan["trigger"] == neutral["trigger"]
     response = {k:v for k,v in neutral["response"].items() if k != "direct"}
@@ -239,7 +293,9 @@ training_data_authority witness_policy worker_limit_s world_build_count""".split
     assert sorted(k for k,v in prior_sources.items() if public.get(k) != v) == spec["revised_sources"]
     assert "sdk/discovery/creature_wave_tail.py" not in spec["revised_sources"]
     assert "sdk/adapters/rapier/src/development/creature_signed_feedback.rs" not in spec["revised_sources"]
-    assert "sdk/discovery/check_creature_wave_ramp_replay.py" in spec["revised_sources"]
+    assert "sdk/discovery/check_creature_wave_ramp_replay.py" not in spec["revised_sources"]
+    assert "sdk/discovery/creature_wave_ramp.py" not in spec["revised_sources"]
+    assert "sdk/discovery/creature_wave_ramp_score.py" not in spec["revised_sources"]
     assert set(public) == (set(prior_sources) | {v["path"] for v in refs.values()} |
                            {src.as_posix()} | {item.as_posix() for item in D.glob("*.py")})
     role = retained

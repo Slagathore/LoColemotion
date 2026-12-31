@@ -70,6 +70,20 @@ def launch_evidence(plan, folder):
 
 
 
+def check_reader_versions(source, recorded):
+    """Check the two fixed versions without relying on the launcher's projection."""
+    import hashlib
+
+    assert len(source) == 16187
+    assert hashlib.sha256(source).hexdigest() == "019235dfb202bced2e9e9b0cb43b76107b62d26b160f8912fd63b78a89182dd4"
+    assert recorded == "3bb7aa282512645f7187fa32a98055cfb46b283188a7305801386e73feb9e0c2"
+    # Lines 61 through 65 implement the later Jolt-only horizon.
+    lines = source.splitlines(keepends=True)
+    assert len(lines) == 296
+    prior = b"".join(lines[:60] + lines[65:])
+    assert len(prior) == 15961 and hashlib.sha256(prior).hexdigest() == recorded
+
+
 def correction(root, design):
     old = previous.read(root, design["previous_design"])
     book = previous.read(root, design["component"])
@@ -101,7 +115,7 @@ def correction(root, design):
     data = proof["result"]
     assert proof["agreement"] and data["downstream_exact"] and data["unscored"] and not data["can_authorize"]
     assert [data[k] for k in ("original_refusals","streams","commands","observations","main_withheld")] == [6,6,7200,7206,24]
-    assert proof["controls"]["script"] == previous.digest(D / "creature_jolt_reconstruction.py")
+    check_reader_versions((D / "creature_jolt_reconstruction.py").read_bytes(), proof["controls"]["script"])
     spec = design["reader_repair"]
     assert spec["worker_count"] == 4 and spec["serial_required"]
     assert not any(spec[k] for k in ("old_pilot_authority", "old_main_permission", "transfer_of_grade"))

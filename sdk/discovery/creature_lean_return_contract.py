@@ -92,6 +92,26 @@ def reconcile(d, earlier):
 
 
 
+def verify_reader_history(source, recorded):
+    """The later Jolt pilot added one schema branch after the Rapier repair."""
+    import hashlib
+
+    # Bind the live file first. Only the exact added branch can be removed
+    # when comparing with the reader measured by the older offline study.
+    require(hashlib.sha256(source).hexdigest() ==
+            "019235dfb202bced2e9e9b0cb43b76107b62d26b160f8912fd63b78a89182dd4",
+            "Unreviewed reconstruction source")
+    added = b'''    elif schema == "locolemotion_jolt_lean_input_v1":
+        from check_creature_jolt_lean_inputs import binding
+        assert signed and p["host"] == "godot_jolt" and type(n) is int
+        binding(p)
+        horizon = 300
+'''
+    require(source.count(added) == 1
+            and hashlib.sha256(source.replace(added, b"")).hexdigest() == recorded,
+            "Changed historical reader")
+
+
 def original_design(d):
     # A technical failure consumes the old pilot, while its behavioral question stays open.
     previous = load(checked(ROOT, d["previous_design"]))
@@ -125,9 +145,9 @@ def original_design(d):
                 [failed["archive_relative_path"], failed["receipt"]["sha256"]]]
             and proof["streams"] == proof["original_refusals"] == 6 and proof["downstream_exact"]
             and proof["unscored"] and proof["main_withheld"] == 24 and not proof["can_authorize"]
-            and proof["commands"] == 7200 and proof["observations"] == 7206
-            and sha(D / "creature_jolt_reconstruction.py") == check["summary"]["controls"]["script"],
+            and proof["commands"] == 7200 and proof["observations"] == 7206,
             "Reader repair did not match the offline comparison")
+    verify_reader_history((D / "creature_jolt_reconstruction.py").read_bytes(), check["summary"]["controls"]["script"])
     fix = d["reader_repair"]
     require(fix["worker_count"] == 4 and fix["serial_required"] and not fix["old_pilot_authority"]
             and not fix["old_main_permission"] and not fix["transfer_of_grade"], "Rehearsal cannot grant a start")

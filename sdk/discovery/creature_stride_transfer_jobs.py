@@ -341,8 +341,8 @@ def run(home, packets, profiles, library, record, plan, route, *, lean=False, ti
     assert metered == (plan.get("schema_version") == "locolemotion_jolt_landing_design_v3")
     assert landing == (metered or plan.get("schema_version") == "locolemotion_rapier_landing_design_v2")
     assert early == (plan.get("schema_version") == "locolemotion_jolt_lean_design_v1")
-    assert ramp == (plan.get("schema_version") == "locolemotion_wave_ramp_design_v2")
-    assert tail == (plan.get("schema_version") in ("locolemotion_wave_tail_design_v1", "locolemotion_wave_ramp_design_v2"))
+    assert ramp == (plan.get("schema_version") == "locolemotion_wave_ramp_design_v3")
+    assert tail == (plan.get("schema_version") in ("locolemotion_wave_tail_design_v1", "locolemotion_wave_ramp_design_v3"))
     assert neutral == (plan.get("schema_version") == "locolemotion_neutral_return_design_v4")
     assert (lean and not timed and not plant and not neutral and not tail) == (
         plan.get("schema_version") == "locolemotion_lean_return_design_v1")

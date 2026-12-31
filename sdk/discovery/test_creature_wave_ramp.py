@@ -491,6 +491,95 @@ class WindowReplay(unittest.TestCase):
             study.preserve(info, refs)
 
 
+class TimingReference(unittest.TestCase):
+    """The winner is a historical comparator. Only a fresh pilot admits this main."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.plan = load(study.PLAN)
+        cls.refs = cls.plan["predecessors"]
+        cls.rows = {k:load(checked(study.ROOT,p)) for k,p in cls.refs.items()}
+
+    def test_linked_timing_result(self):
+        study.preserve_lead(self.rows, self.refs)
+        other.confirm_reference(self.plan, self.rows)
+
+    def reject_change(self, key, path, bad):
+        change = deepcopy(self.rows[key])
+        target = change
+        for field in path[:-1]:
+            target = target[field]
+        self.assertNotEqual(target[path[-1]], bad)
+        target[path[-1]] = bad
+        inputs = dict(self.rows, **{key:change})
+        with self.assertRaises(ValueError):
+            study.preserve_lead(inputs, self.refs)
+        with self.assertRaises(AssertionError):
+            other.confirm_reference(self.plan, inputs)
+
+    def test_selected_arm_must_match(self):
+        self.reject_change("lead_result", ["uniform_preference"], "neutral")
+
+    def test_history_must_be_independent(self):
+        self.reject_change("lead_history", ["independent_agreement"], False)
+
+    def test_all_starts_required(self):
+        self.reject_change("lead_result", ["main", "graded"], 23)
+
+    def test_historical_pilot_pair(self):
+        self.reject_change("lead_result", ["main", "prior", "owner_sha256"], "0"*64)
+
+    def test_old_reader_must_be_bound(self):
+        self.reject_change("lead_result", ["main", "reader", "receipt", "sha256"], "1"*64)
+
+    def test_unchanged_warning_required(self):
+        self.reject_change("lead_history", ["decision", "history_ok"], False)
+
+    def test_previous_pilot_cannot_authorize(self):
+        original = self.rows["lead_result"]["route"]["reader"]["archive_relative_path"]
+        self.assertFalse(original.startswith(self.plan["route"]+"-verification-"))
+        with self.assertRaises((AssertionError, ValueError)):
+            study.linked_route(self.plan, self.plan["source_parent_commit"], original)
+
+
+class ReconstructionHistory(unittest.TestCase):
+    """An earlier review certifies the old bytes, while a fresh run uses the live file."""
+
+    @classmethod
+    def setUpClass(cls):
+        from pathlib import Path
+        from creature_lean_return_contract import verify_reader_history
+        from check_creature_lean_return_inputs import check_reader_versions
+
+        cls.checks = [(verify_reader_history, ValueError), (check_reader_versions, AssertionError)]
+        folder = Path(__file__).resolve().parent
+        receipt = load(folder / "creature_lean_reader_check_result_v1.json")
+        cls.recorded = receipt["summary"]["controls"]["script"]
+        cls.source = (folder / "creature_jolt_reconstruction.py").read_bytes()
+
+    def test_earlier_reconstruction_digest(self):
+        import hashlib
+
+        for verify, error in self.checks:
+            with self.subTest(check=verify.__name__):
+                verify(self.source, self.recorded)
+                for digest in (hashlib.sha256(self.source).hexdigest(), "0" * 64):
+                    with self.assertRaises(error):
+                        verify(self.source, digest)
+
+    def test_only_registered_reader_extension(self):
+        lines = self.source.splitlines(keepends=True)
+        variants = (self.source + b"\n", b"".join(lines[:60] + lines[65:]),
+                    self.source.replace(b"horizon = 300", b"horizon = 301"),
+                    self.source.replace(b"horizon = 1200", b"horizon = 1199"))
+        for verify, error in self.checks:
+            for i, bad in enumerate(variants):
+                with self.subTest(check=verify.__name__, mutation=i):
+                    self.assertNotEqual(bad, self.source)
+                    with self.assertRaises(error):
+                        verify(bad, self.recorded)
+
+
 class WarningInventory(unittest.TestCase):
     """The new landing files must stay outside the earlier six-file inventory."""
 

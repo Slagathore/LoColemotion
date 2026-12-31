@@ -4327,6 +4327,66 @@ carries all four openings forward. Retain the earlier motor projection
 sources, licensing limits and distinction between Jolt images.
 These comparisons add no outside data, training authority or release claim.
 
+### 2026-12-31. Checking the earlier restoration lead on fresh starts
+
+**A fresh comparison on the same cases**
+
+In the [earlier Rapier panel](../../sdk/discovery/creature_wave_ramp_result_v2.json)
+the immediate rise gained 15.2 to 17.5 cm over the delayed
+rise at eighteen seconds. Both schedules stayed ahead of
+opening 7. Those observations informed the choice of lead.
+The [confirmation design](../../sdk/discovery/creature_wave_ramp_design_v3.json)
+keeps the same two exposed bodies and two signed starts.
+Use two fresh copies of each program per condition.
+
+Both responses use the same 64-command rise. One starts
+on the measured warning. The other waits at zero amplitude
+for 32 commands first. This changes both the start time
+and the wave phase at onset. Keep opening 7 as a third
+program. Retain every miss, late loss, reversal and veto.
+
+**Reconcile the historical reader**
+
+Preparing the declaration stopped before any new launch.
+The [older reader check](../../sdk/discovery/creature_lean_reader_check_result_v1.json)
+certifies the file used in that study. A later
+[Jolt declaration](../../sdk/discovery/creature_comparison_component_v84.json)
+added a branch for its 300-command pilot. The current
+file has 16,187 bytes. Removing just those five lines
+reproduces all 15,961 bytes of the earlier file.
+
+The owner verifies the current digest and removes the
+specific branch in memory to check the earlier digest.
+The independent reader checks the current file, projects
+the original line ranges and checks the earlier digest.
+Tests reject changes inside and outside the added branch,
+a missing branch and substitution of the live digest for
+the historical one. No old declaration or receipt changed.
+No new simulation had started at this stop.
+
+**What must agree**
+
+Each role passed 1,589 checks in 63 suites and 128
+adapter checks per assignment. The contained fixture
+checked the six previously refused pilot histories in
+serial and in four partitions. The earlier pilot stays
+ungraded. Only a [new pilot](../../sdk/discovery/creature_wave_ramp_v3.json)
+with all 9,360 commands, independent replay and both
+signed responses can admit the 24 scored starts.
+
+At 520, 1,440, 1,800 and 2,160 commands use the same
+joint, delivery and distance rules. Both responses must
+retain the earlier gains. The earlier rise must win on
+every corresponding pair for the decision to repeat.
+A second question concerns exact agreement with the
+[earlier trajectories](../../sdk/discovery/creature_wave_timing_result_v1.json).
+After the new panel, reconstruct 103,728 measured
+boundaries, 103,680 replies and 48 journals across
+both panels. Report the first difference on each
+channel. Exact repetition requires all 24 matched
+histories. Neither result can establish transfer,
+general walking ability or release readiness.
+
 ### 2026-12-31. Front hip motion after the clock repair
 
 **Standing lasted beyond the old observation window**
