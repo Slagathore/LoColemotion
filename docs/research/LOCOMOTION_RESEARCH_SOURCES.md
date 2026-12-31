@@ -4327,6 +4327,74 @@ carries all four openings forward. Retain the earlier motor projection
 sources, licensing limits and distinction between Jolt images.
 These comparisons add no outside data, training authority or release claim.
 
+### 2026-12-30. Rechecking the front hips on new starts
+
+**Restore the comparison**
+
+The [first pilot](../../sdk/discovery/creature_front_response_failure_v1.json)
+recorded forty starts. Its reader took the alignment gain
+at solve 82 for the gain at solve 79. That three-solve
+difference amounts to five milliseconds. The
+[diagnosis](../../sdk/discovery/creature_front_response_clock_result_v1.json)
+found 120 differences, one per history in each of three
+views. The corrected reader matched all forty recordings.
+The [regression case](../../sdk/discovery/check_creature_front_response_fixture.py)
+checks the previous starts and the changing-pose case
+before any fresh simulation. None can enter the score.
+
+The first archive check also counted 101 compiler cache
+files that the original recorder excluded. It stopped
+with all 4,626 listed artifacts present. Its receipt
+did not attest to unchanged inputs after that failure.
+A separate check verified all five input receipts.
+Preserve the stopped attempt and its source. The new
+check requires every listed file, counts only known
+compiler outputs under the original cache directory
+separately and rejects all six inventory mutations.
+That repair changes only the archive reader.
+
+**The physical question**
+
+The [earlier approach](../../sdk/discovery/creature_front_approach_result_v1.json)
+left a short interval for changing the feet before contact.
+The [new declaration](../../sdk/discovery/creature_front_response_design_v2.json)
+keeps the two responses and all original controls. At the
+first qualifying stance command with both rear feet present
+and both front feet absent, program 3001 adds 1.2 rad/s to
+each front hip velocity proposal. Program 3002 subtracts
+the same amount. Stop the change when the cue is lost.
+Keep speed, slew, position and force limits in place.
+The effect can involve both placement and approach speed.
+
+At 120 commands per second, each command covers five
+solves. Count a change only if a different numerical
+velocity reaches all five. Preserve a missed trigger
+and any adjustment masked by a limit. A terminal stand
+requires all 300 final solves to meet the original
+alignment, height, angular speed, joint, foot and torso
+conditions. A joint violation anywhere vetoes credit.
+A hold that ends before solve 7,200 remains visible.
+
+**How to decide**
+
+All three schedules passed 983 checks in 40 suites each.
+Use one contained MuJoCo Warp batch of four at a time.
+The forty ungraded pilot starts must cover the five quiet
+brakes, 35 timely active programs, twenty timely landing
+switches and a delivered change in each direction on the
+exact rear pair. Only one new pilot and its independent
+review can admit both groups of eighty.
+
+Evaluate the five poses separately on two nominal bodies.
+The four turns rotate the slots and order. To earn a lead,
+one direction must beat both unchanged copies in all
+eight comparisons on poses 7 and 8. The other direction
+must deliver a change but miss each hold. Require matched
+histories through the relevant decisions and check all
+twenty groups for a lost stand. No direction can receive
+credit for an ineligible control. A lead needs fresh
+confirmation before further use.
+
 ### 2026-12-30. Two command changes at the Jolt angle cue
 
 **The warning worked. Both responses missed.**

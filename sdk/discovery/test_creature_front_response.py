@@ -213,3 +213,38 @@ class BoundInputs(TestCase):
         c = grid("second")
         with self.assertRaises(ValueError):
             study.Cell(None,c["cells"][0],1062571)
+
+class Restart(TestCase):
+    def history(self):
+        import json
+        d = study.design()
+        old = {k:json.loads((study.ROOT/p["path"]).read_bytes()) for k,p in d["restart"]["pins"].items()}
+        return d,old["design"],old["refusal"],old["repair"]
+
+    def test_fresh_roles(self):
+        self.assertEqual(study.STUDY,"front_response_v2")
+        for role in study.ROLES:
+            self.assertEqual(study.file(role),f"creature_front_response_{role}_v2.json")
+        self.assertFalse(Path("sdk2-front-response-review-route-v1-verification-x").match(study.REVIEW_GLOB))
+        self.assertTrue(Path("sdk2-front-response-review-route-v2-verification-x").match(study.REVIEW_GLOB))
+
+    def test_earlier_pilot_is_ungraded(self):
+        d,old,failure,repair = self.history()
+        study.restart_identity(d,old,failure,repair)
+        for flag in ("pilot_verified","delivery_admission"):
+            f = deepcopy(failure)
+            f["dispositions"][flag] = True
+            with self.assertRaises((ValueError,RuntimeError)):
+                study.restart_identity(d,old,f,repair)
+
+    def test_missing_clock_proof(self):
+        d,old,failure,repair = self.history()
+        repair["verification"]["retained_histories"] = 39
+        with self.assertRaises((ValueError,RuntimeError)):
+            study.restart_identity(d,old,failure,repair)
+
+    def test_fixed_policy_and_schedule(self):
+        d,old,failure,repair = self.history()
+        for key in ("seed","standing","trigger","delivery","rule","combined_rule","budget","slots"):
+            with self.assertRaises((ValueError,RuntimeError)):
+                study.restart_identity(dict(d,**{key:None}),old,failure,repair)

@@ -21,23 +21,28 @@ earlier decisions stay in the [dated history](SDK_PRODUCT_AND_ADAPTATION_ROADMAP
 <a id="current-execution-order---2026-12-20"></a>
 <a id="current-execution-order---2026-12-19"></a>
 
-**Resume from [comparison 85](../sdk/discovery/creature_comparison_component_v85.json).**
+**Resume from [comparison 86](../sdk/discovery/creature_comparison_component_v86.json).**
 [Verify source, ownership, identities and receipts](#resume-and-close-a-decision).
-[Both Jolt changes](../sdk/discovery/creature_jolt_lean_result_v1.json)
-reached the motors at the warning. Neither prevented
-a single tilt loss. The 48 protected comparisons matched
-their controls. Keep the late rear hip failure separate.
+The [earlier pilot](../sdk/discovery/creature_front_response_failure_v1.json)
+remains ungraded. The [clock correction](../sdk/discovery/creature_front_response_clock_result_v1.json)
+matched its forty records. Require new starts for standing.
 
-1. **Reopen front hip placement on new identities.** Verify
-   the [clock repair on all forty histories](../sdk/discovery/creature_front_response_clock_result_v1.json)
-   before new starts. Preserve the [standing rule](../sdk/discovery/creature_front_response_design_v1.json)
-   and the [refused pilot](../sdk/discovery/creature_front_response_failure_v1.json).
-   Only a fresh verified pilot can open the two scored roles.
-2. **Check the Rapier lead independently.** Repeat the
+1. **Run the [new front hip pilot](../sdk/discovery/creature_front_response_route_v2.json).**
+   Check all forty starts, including brakes and both
+   unchanged copies. Require both directions to reach
+   the motors on the intended side cases. Stop on
+   incomplete coverage or a failed independent read.
+2. **Check the two scored roles on the same publication.**
+   Use the same approved pilot for the [first eighty](../sdk/discovery/creature_front_response_first_v2.json)
+   and the [second eighty](../sdk/discovery/creature_front_response_second_v2.json).
+   Reconstruct all groups and retain each violation,
+   temporary hold and final stand. Apply the
+   [unchanged rule](../sdk/discovery/creature_front_response_design_v2.json).
+3. **Check the Rapier lead independently.** Repeat the
    [earlier timing comparison](../sdk/discovery/creature_wave_ramp_result_v2.json)
    on fresh starts. Keep both controls, both copies, the
    original rule and every command through eighteen seconds.
-3. **Look earlier on Jolt.** Compare support and motion
+4. **Look earlier on Jolt.** Compare support and motion
    before the [angle warning](../sdk/discovery/creature_jolt_following_result_v2.json)
    on both signs and both builds. Locate the first useful
    opportunity to change preparation or foot support.

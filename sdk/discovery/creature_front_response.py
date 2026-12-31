@@ -17,21 +17,22 @@ from creature_tuck_motion import admit as previous_owners, HERE, ROOT, same
 from creature_tuck_outcomes import NAMES, RANGES
 
 
-STUDY = "front_response_v1"
-ROUTE = "creature_front_response_route_v1.json"
-PLAN = HERE/"creature_front_response_design_v1.json"
-PLAN_SHA = "c26f57855ad19dbe5584c55804f925c7c8ef7340dbf97b71d7f1fb354b2254cb"
+STUDY = "front_response_v2"
+ROUTE = "creature_front_response_route_v2.json"
+PLAN = HERE/"creature_front_response_design_v2.json"
+PLAN_SHA = "c6171e8bbee8185fbd7a2bbe0fcc523be284f3b0fc8ca18ecf5866f13697f9c1"
 REVIEW = "from check_creature_front_response import retained_review\nretained_review()"
-REVIEW_GLOB = "sdk2-front-response-review-route-v1-verification-*"
+REVIEW_GLOB = "sdk2-front-response-review-route-v2-verification-*"
 GATES = previous.GATES + [
     ("response-stance","test_creature_catch_standing",11),
     ("response-delivery","test_creature_catch_action",14),
     ("response-clock","test_creature_catch_clock",4),
     ("response-stream","test_creature_catch_motion",3),
     ("response-score","test_creature_catch_score",14),
-    ("front-response","test_creature_front_response",16),
+    ("front-response","test_creature_front_response",20),
 ]
-PROGRAMS = ("creature_front_response", "check_creature_front_response", "creature_catch_roster",
+PROGRAMS = ("creature_front_response", "check_creature_front_response", "check_creature_front_response_fixture",
+            "creature_catch_roster",
             "check_creature_catch_roster", "creature_catch_action", "check_creature_catch_action",
             "creature_catch_standing", "check_creature_catch_standing", "creature_catch_outcomes",
             "check_creature_catch_motion", "creature_catch_clock", "check_creature_catch_clock",
@@ -69,6 +70,58 @@ def predecessor(parent,result,ref):
     require(d["simultaneous"]==sorted(common), "Missing common pre-touchdown command")
 
 
+def restart_identity(d, original, failure, repair):
+    # Only registration metadata and the identities change. In particular,
+    # the solve clock, hold duration, vetoes and slot order stay fixed.
+    exceptions = {"schema_version", "source_parent_commit", "date", "revised_sources"}
+    require(set(d)==set(original)|{"restart"}
+            and all(same(d[k],original[k]) for k in set(original)-exceptions)
+            and original["schema_version"]=="locolemotion_creature_front_response_design_v1"
+            and d["schema_version"]=="locolemotion_creature_front_response_design_v2"
+            and d["source_parent_commit"]!=original["source_parent_commit"],
+            "Changed front hip comparison")
+    require(failure["status"]=="invalid_pilot_comparison_withheld" and failure["decision"] is None
+            and failure["dispositions"]==dict(completed=40,ungraded=40,graded=0,invalid_for_comparison=40,
+                withheld=160,scored_runs=0,commands=57600,solves=288000,all_retained=True,
+                pilot_verified=False,delivery_admission=False)
+            and not failure["independent_agreement"]
+            and repair["failure"]==d["restart"]["pins"]["refusal"]
+            and repair["record_hashes"]["diagnostic"]==repair["record_hashes"]["original"]
+            and repair["verification"]["independent_reconstruction_matches"]
+            and repair["verification"]["negative_control_rejected"]
+            and repair["verification"]["retained_histories"]==40 and repair["verification"]["observations_checked"]==288000,
+            "Missing historical refusal or repaired clock")
+
+
+def checked_restart(d):
+    def checked_document(pin):
+        path = (ROOT / pin["path"]).resolve(strict=True)
+        raw = path.read_bytes()
+        require(path.is_relative_to(ROOT) and hashlib.sha256(raw).hexdigest()==pin["sha256"]
+                and len(raw)==pin["byte_length"], "Changed response history")
+        return json.loads(raw)
+
+    refs = d["restart"]["pins"]
+    history = {key:checked_document(pin) for key,pin in refs.items()}
+    require(history["checkpoint"]["world_build_count"]==history["checkpoint"]["solver_steps"]==0
+            and history["repair"]["component"]==history["refusal"]["component"]
+            and history["refusal"]["design"]==refs["design"]
+            and history["closure"]["receipt_digests"]==history["repair"]["receipt_digests"]
+            and history["closure"]["previous_main_withheld"]==160,
+            "Changed earlier closure")
+    restart_identity(d, history["design"], history["refusal"], history["repair"])
+    for role in ROLES:
+        old = history[role]
+        require(old["study"]=="front_response_v1" and old["tuck_role"]==role
+                and old["campaign_id"]==f"creature_front_response_{role}_v1"
+                and old["decision"]==history["design"] and file(role)!=old["campaign_id"]+".json",
+                "Reused response identity")
+    for pin in history["repair"]["successor"].values():
+        path = ROOT / pin["path"]
+        require(path.is_file() and hashlib.sha256(path.read_bytes()).hexdigest()==pin["sha256"],
+                "Repaired clock fixture changed")
+
+
 def design():
     raw = PLAN.read_bytes()
     require(hashlib.sha256(raw).hexdigest()==PLAN_SHA, "Unbound response design")
@@ -80,23 +133,25 @@ def design():
         require(hashlib.sha256(blob).hexdigest()==pin["sha256"] and len(blob)==pin["byte_length"],
                 "Changed front response source")
         prior.append(json.loads(blob))
-    require(d["schema_version"]=="locolemotion_creature_front_response_design_v1"
+    require(d["schema_version"]=="locolemotion_creature_front_response_design_v2"
             and d["poses"]==list(POSES) and d["seed"]==SEED and d["sequence"]==list(ROLES)
             and d["slots"]=={k:[list(v)for v in assignments(k)]for k in ROLES}
             and d["controls"]==[None,141,135,222] and d["test_batch"]==[1131,3001,1131,3002]
             and d["budget"]["worlds"]==[40,80,80] and d["budget"]["commands_per_world"]==1440,
             "Changed response design")
     predecessor(*prior,files[1])
+    checked_restart(d)
     return d
 
 
 def file(role):
     require(role in ROLES,"Unknown front response role")
-    return f"creature_front_response_{role}_v1.json"
+    return f"creature_front_response_{role}_v2.json"
 
 
 def dependencies():
     source = [PLAN,*(HERE/file(k)for k in ROLES),*(ROOT/p["path"] for p in design()["antecedents"])]
+    source += [ROOT/p["path"] for p in design()["restart"]["pins"].values()]
     source += [HERE/(name+".py") for name in (*PROGRAMS,*(g[1] for g in GATES[-6:]))]
     return list(dict.fromkeys([*previous.dependencies(),*source]))
 

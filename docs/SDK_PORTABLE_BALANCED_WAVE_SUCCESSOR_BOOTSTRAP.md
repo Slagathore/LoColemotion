@@ -310,6 +310,15 @@ body 4 sign 1 returns later crossed the joint 7 angle boundary.
 Neither the delay nor the early distance gain establishes safe
 walking for twelve seconds.
 
+[Component 86](../sdk/discovery/creature_comparison_component_v86.json)
+binds [three new roles](../sdk/discovery/creature_front_response_design_v2.json)
+for front hip placement. The [earlier pilot](../sdk/discovery/creature_front_response_failure_v1.json)
+remains ungraded. Its forty records agreed under the
+repaired reader on this source. Preserve the original
+five poses and all controls. Require both directions
+to reach the motors in the new pilot before comparing
+standing outcomes.
+
 [Component 85](../sdk/discovery/creature_comparison_component_v85.json)
 records [two unsuccessful Jolt responses](../sdk/discovery/creature_jolt_lean_result_v1.json).
 The warning gave 39 or 42 commands of notice. Changing
