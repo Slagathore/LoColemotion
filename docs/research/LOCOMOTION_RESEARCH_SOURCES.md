@@ -4327,6 +4327,79 @@ carries all four openings forward. Retain the earlier motor projection
 sources, licensing limits and distinction between Jolt images.
 These comparisons add no outside data, training authority or release claim.
 
+### 2026-12-31. Front hip motion after the clock repair
+
+**Standing lasted beyond the old observation window**
+
+The [new comparison](../../sdk/discovery/creature_front_response_result_v2.json)
+found a sustained stand on both prepared rear rolls.
+Program 1131 stood on all sixteen unchanged starts there.
+It kept all standing conditions for at least the last
+9.48 seconds of every one. The other three placements
+produced no stands in 96 scored starts across all programs.
+
+The earlier screen ended at solve 1,320, or 2.20 seconds.
+On those sixteen starts all four feet carried positive
+reaction for a run of six solves inside that window.
+The angular speed condition still failed during that
+brief load. The first solve meeting all standing conditions
+came 96 to 101 solves after the screen ended. Extending
+the observation through twelve seconds exposed the later
+hold. No earlier grade changes.
+
+| Program on poses 7 and 8 | Valid stands | First complete standing sample | First completed 300-solve hold | Final continuous hold in solves |
+| --- | ---: | ---: | ---: | ---: |
+| Unchanged 1131 | 16/16 | 1,416 to 1,421 | 1,804 to 1,812 | 5,688 to 5,696 |
+| Add 1.2 rad/s at both front hips | 8/8 | 1,363 | 1,710 | 5,790 |
+| Subtract 1.2 rad/s at both front hips | 8/8 | 1,482 | 1,953 | 5,547 |
+| Four earlier controls together | 0/32 | None | None | 0 |
+
+At 600 solves per second the required terminal hold lasts
+half a second. It checks alignment, height, angular speed,
+joint limits, four distal contacts and a clear torso on
+every solve from 6,901 through 7,200. All 32 holds also
+retained positive reaction at each foot throughout their
+final run. No joint crossed a limit anywhere on these starts.
+
+**Why neither direction earns credit**
+
+The [rule](../../sdk/discovery/creature_front_response_design_v2.json)
+required both unchanged copies to miss for a paired win.
+Both copies stood every time on the two rear rolls. The
+changed programs each delivered on all eight opportunities
+at command 229. On the other three placements the cue
+never fired. Those 24 missing responses stay in the counts.
+
+Across the 32 comparisons of a changed rear approach with
+an unchanged copy, the first numerical motor differences
+came at commands 52 to 57. The first state differences
+came at solves 256 to 276. Even the two unchanged copies
+had their first motor difference at command 52 in all
+eight rear comparisons. The histories had already diverged
+before the intended change. The apparent difference in
+settling time cannot identify a benefit of foot placement.
+
+**Scope and checks**
+
+The forty new pilot starts covered five brakes and 35 active
+programs. Independent replay verified 57,600 commands and
+288,000 solves. None entered the score. Both groups of
+eighty used the same pilot receipt. Their independent reader
+reconstructed 230,400 commands and 1,152,000 solves.
+All 160 starts reached the intended target. The 64 joint
+vetoes comprised twenty each on the brake, 141 and 222,
+and four on 135. The brake reached a 300-solve four-foot
+load on eight starts. Loading alone did not satisfy the
+stand. The 24 missing responses and 64 joint vetoes left
+72 eligible starts, of which 32 met the terminal rule.
+
+The five placements cover two nominal bodies. Four turns
+rotate the slots and order. These are dependent repetitions
+on exposed starts. The result warrants fresh confirmation of
+unchanged 1131. It establishes no recovery from a disturbance,
+resumed walk, transfer to another engine, training, adoption,
+qualification or release.
+
 ### 2026-12-30. Rechecking the front hips on new starts
 
 **Restore the comparison**

@@ -5,7 +5,9 @@ self-correcting locomotion in the SDK and live Studio. Detailed experiments
 stay in their result records and the [portable lineage](SDK_PORTABLE_BALANCED_WAVE_SUCCESSOR_BOOTSTRAP.md);
 earlier decisions stay in the [dated history](SDK_PRODUCT_AND_ADAPTATION_ROADMAP_HISTORY_2026-11-01.md).
 
-## Current execution order - 2026-12-30
+## Current execution order - 2026-12-31
+
+<a id="current-execution-order---2026-12-30"></a>
 
 <a id="current-execution-order---2026-12-29"></a>
 
@@ -21,33 +23,28 @@ earlier decisions stay in the [dated history](SDK_PRODUCT_AND_ADAPTATION_ROADMAP
 <a id="current-execution-order---2026-12-20"></a>
 <a id="current-execution-order---2026-12-19"></a>
 
-**Resume from [comparison 86](../sdk/discovery/creature_comparison_component_v86.json).**
+**Resume from [comparison 87](../sdk/discovery/creature_comparison_component_v87.json).**
 [Verify source, ownership, identities and receipts](#resume-and-close-a-decision).
-The [earlier pilot](../sdk/discovery/creature_front_response_failure_v1.json)
-remains ungraded. The [clock correction](../sdk/discovery/creature_front_response_clock_result_v1.json)
-matched its forty records. Require new starts for standing.
+The unchanged program [stood on both prepared rear rolls](../sdk/discovery/creature_front_response_result_v2.json).
+Neither hip change earned a gain. Three placements still missed.
 
-1. **Run the [new front hip pilot](../sdk/discovery/creature_front_response_route_v2.json).**
-   Check all forty starts, including brakes and both
-   unchanged copies. Require both directions to reach
-   the motors on the intended side cases. Stop on
-   incomplete coverage or a failed independent read.
-2. **Check the two scored roles on the same publication.**
-   Use the same approved pilot for the [first eighty](../sdk/discovery/creature_front_response_first_v2.json)
-   and the [second eighty](../sdk/discovery/creature_front_response_second_v2.json).
-   Reconstruct all groups and retain each violation,
-   temporary hold and final stand. Apply the
-   [unchanged rule](../sdk/discovery/creature_front_response_design_v2.json).
-3. **Check the Rapier lead independently.** Repeat the
-   [earlier timing comparison](../sdk/discovery/creature_wave_ramp_result_v2.json)
-   on fresh starts. Keep both controls, both copies, the
-   original rule and every command through eighteen seconds.
-4. **Look earlier on Jolt.** Compare support and motion
-   before the [angle warning](../sdk/discovery/creature_jolt_following_result_v2.json)
-   on both signs and both builds. Locate the first useful
-   opportunity to change preparation or foot support.
-   Separate the rear hip crossing on body 4. Preserve
-   stock effort as unknown.
+1. **Check the Rapier timing lead on fresh starts.**
+   Retain the [same comparison](../sdk/discovery/creature_wave_ramp_result_v2.json),
+   both controls, both copies and the original rule.
+   Check all eighteen seconds against the earlier
+   [command and state records](../sdk/discovery/creature_wave_timing_result_v1.json).
+   Keep repeated preference separate from exact replay.
+2. **Look earlier on Jolt.** Compare support and motion
+   before the [angle warning](../sdk/discovery/creature_jolt_lean_result_v1.json)
+   across signs, copies and builds. Keep the later rear
+   hip crossing on body 4 separate. Stock effort stays
+   unknown. Select any earlier cue before a new trial.
+3. **Confirm standing with unchanged 1131.** Require
+   fresh twelve-second starts on both exact rear rolls,
+   the original controls and full joint and contact
+   checks. Retain the three other placements separately.
+   Establish a repeat before studying pose changes or
+   a return to walking.
 
 Use one native child at a time. Four contained offline readers can
 reconstruct a complete panel only after native work exits. Keep the

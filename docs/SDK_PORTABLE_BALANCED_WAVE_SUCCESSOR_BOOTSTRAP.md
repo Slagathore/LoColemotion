@@ -310,6 +310,17 @@ body 4 sign 1 returns later crossed the joint 7 angle boundary.
 Neither the delay nor the early distance gain establishes safe
 walking for twelve seconds.
 
+[Component 87](../sdk/discovery/creature_comparison_component_v87.json)
+records [32 terminal stands](../sdk/discovery/creature_front_response_result_v2.json)
+on two prepared rear rolls. Both unchanged copies of 1131
+stood in every turn. Each front hip direction also stood.
+The first standing sample for 1131 came at solve 1,416
+to 1,421, beyond the earlier 1,320-solve screen.
+Each changed comparison already differed before the
+trigger on those rolls. Keep the unchanged controller
+for fresh confirmation. Three other placements missed.
+There is no isolated gain or general recovery claim.
+
 [Component 86](../sdk/discovery/creature_comparison_component_v86.json)
 binds [three new roles](../sdk/discovery/creature_front_response_design_v2.json)
 for front hip placement. The [earlier pilot](../sdk/discovery/creature_front_response_failure_v1.json)
