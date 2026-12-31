@@ -4327,6 +4327,102 @@ carries all four openings forward. Retain the earlier motor projection
 sources, licensing limits and distinction between Jolt images.
 These comparisons add no outside data, training authority or release claim.
 
+### 2026-12-30. Two command changes at the Jolt angle cue
+
+**The warning worked. Both responses missed.**
+
+In the [two-build comparison](../../sdk/discovery/creature_jolt_lean_result_v1.json)
+the first different motor target reached Jolt on the
+warning command in all 16 affected comparisons. The first
+change in motion followed one boundary later. The native
+contact record changed two boundaries after the cue.
+Every altered walk crossed the tilt limit. Both responses
+ended with negative travel from launch and from boundary
+240 at both 520 and 1,440 commands.
+
+The table covers body 2 with a lateral start of -0.0045 m/s.
+Each row represents both copies on each build. The event
+clocks matched across those four starts. Command zero
+sees the initial observation. Tilt and torso contact give
+the number of completed commands at 120 Hz. The change
+column measures the shift in the first tilt compared with
+keeping that row's starting program.
+
+| Start | Response | Cue | Tilt | Change | Torso contact | First joint violation |
+| --- | --- | ---: | ---: | ---: | ---: | --- |
+| Opening 7 | Keep | 242 | 284 | 0 | 310 | 412, rear left knee |
+| Opening 7 | Switch to 187 | 242 | 277 | -7 | 301 | None |
+| Opening 7 | Switch to 109 | 242 | 286 | +2 | 320 | None |
+| Stride 187 | Keep | 238 | 277 | 0 | 301 | None |
+| Stride 187 | Switch to 7 | 238 | 282 | +5 | 308 | 410, rear left knee |
+| Stride 187 | Switch to 109 | 238 | 285 | +8 | 307 | None |
+
+The original [angle cue](../../sdk/discovery/creature_jolt_following_result_v2.json)
+gave 42 commands of notice on opening 7 and 39 on stride
+187. Even the longest extension was only eight commands,
+or 67 ms. Changing the stride family after the cue
+left the torso on a failing path. Examine the earlier
+support history before choosing another intervention.
+
+**What stayed the same**
+
+The [design](../../sdk/discovery/creature_jolt_lean_design_v1.json)
+required each change to preserve six other combinations
+of body, sign and program on two copies of both builds.
+All 24 comparisons per response had no cue and matched
+the corresponding control. This preserved a later failure
+as well. On the negative sign of body 4, opening 7 crossed
+the rear left hip limit at boundary 876, then tilted at
+879 and touched the torso at 925. All twelve histories
+of that combination showed the same order. The unchanged
+stride 187 on the same signed body avoided that loss.
+
+The two failure orders matter. Eight body 2 histories
+showed a joint violation only after torso contact. Twelve
+body 4 histories crossed a joint limit before the first
+tilt veto. The other sixteen misses had no joint violation.
+The 1,488 flagged joint samples comprised 336 at the rear
+left hip, 464 at the rear left knee and 688 at the rear
+right knee. The sample count gives the number of flagged
+measurements across all starts. It cannot establish which
+force caused the initial loss.
+
+| Endpoint | Miss | Measured and eligible | Effort unknown only | Total |
+| --- | ---: | ---: | ---: | ---: |
+| 520 commands | 24 | 36 | 36 | 96 |
+| 1,440 commands | 36 | 30 | 30 | 96 |
+
+The two builds differed in recorded motion on all 48
+matched starts, beginning between boundaries 3 and 202.
+Contact and parameter records agreed across builds.
+The shifts in tilt therefore repeat across these builds
+without establishing identical physics. Both builds run
+Jolt. The stock build cannot certify effort.
+
+**Coverage and cost**
+
+The 24 ungraded starts on body 2 covered both signs,
+both programs and all three assignments. Serial and
+four-worker replay agreed on 7,200 commands. Each role
+passed 991 checks in 56 suites. The complete comparison
+retained 138,240 commands and 96 terminal boundaries.
+Independent replay agreed on all 64 within-build
+comparisons. All 120 starts recorded one shutdown wait
+and two empty callbacks. The instrumented starts supplied
+581,760 motor readbacks across both roles.
+
+| Role | Files | Acquisition, s | Inventory, s | Independent read, s | Four workers within read, s |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Pilot | 18,139 | 1,629.39 | 13.70 | 241.78 | 73.29 |
+| Full | 281,566 | 8,693.86 | 3,565.64 | 1,934.70 | 1,430.56 |
+
+The inventory alone took almost an hour on this host.
+Its timer starts after acquisition and precedes independent
+replay. Keep all measured stages when estimating cost.
+The times do not isolate the effects of storage, load or
+the controller. This comparison adds no training, adoption,
+qualification or release authority.
+
 ### 2026-12-30. Changing the Jolt command at the first sustained lean
 
 **Why test the angle cue**

@@ -310,6 +310,16 @@ body 4 sign 1 returns later crossed the joint 7 angle boundary.
 Neither the delay nor the early distance gain establishes safe
 walking for twelve seconds.
 
+[Component 85](../sdk/discovery/creature_comparison_component_v85.json)
+records [two unsuccessful Jolt responses](../sdk/discovery/creature_jolt_lean_result_v1.json).
+The warning gave 39 or 42 commands of notice. Changing
+the program then moved the first tilt by seven commands
+earlier to eight later. All 16 affected comparisons still
+failed. All 48 protected comparisons matched their
+controls, including the body 4 failure that began with
+the rear left hip. Keep the builds separate. The stock
+build lacked measured effort.
+
 [Component 84](../sdk/discovery/creature_comparison_component_v84.json)
 binds a [new Jolt comparison](../sdk/discovery/creature_jolt_lean_v1.json) on the
 [two earlier signed bodies](../sdk/discovery/creature_stride_transfer_result_v1.json). Check
