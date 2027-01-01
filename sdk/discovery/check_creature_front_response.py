@@ -36,7 +36,8 @@ def pilot_review(evidence, identity, source, owner, observed, coverage):
     validate_cleanup(json.loads(raw["cleanup"]))
     inv = json.loads(raw["invocation"])
     v = json.loads(raw["stdout"])
-    require(inv["input_receipts"]==receipt["input_receipts"] and inv["program"]==trial.REVIEW
+    require(inv["limit_seconds"]==trial.design()["budget"]["independent_s"]==14400
+            and inv["input_receipts"]==receipt["input_receipts"] and inv["program"]==trial.REVIEW
             and inv["source_commit"]==v["source_commit"]==source and v["ok"] is v["independent_agreement"] is True
             and v["decision"] is None and strict(v["observations"],dict(route=observed))
             and strict(v["owners"]["route"]["coverage"],coverage) and v["owners"]["route"]["receipt_sha256"]==owner[1],
@@ -129,7 +130,8 @@ def retained_review():
     invocation = json.loads((folder/"invocation.json").read_bytes())
     args = invocation["additional_bindings"]
     owners = args["owners"]
-    require(digest(trial.PLAN)==args["plan"]==trial.PLAN_SHA and invocation["program"]==trial.REVIEW
+    require(invocation["limit_seconds"]==trial.design()["budget"]["independent_s"]==14400
+            and digest(trial.PLAN)==args["plan"]==trial.PLAN_SHA and invocation["program"]==trial.REVIEW
             and invocation["ledger_scope"]["authority_mode"]=="archive_only"
             and args["programs"]==programs() and invocation["input_receipts"]==dict(owners.values())
             and len(invocation["input_receipts"])==len(owners), "Unbound response replay")

@@ -310,6 +310,15 @@ body 4 sign 1 returns later crossed the joint 7 angle boundary.
 Neither the delay nor the early distance gain establishes safe
 walking for twelve seconds.
 
+[Component 96](../sdk/discovery/creature_comparison_component_v96.json)
+allows [longer recording and replay](../sdk/discovery/creature_front_response_design_v4.json)
+after the [interrupted second group](../sdk/discovery/creature_front_response_failure_v3.json).
+The new pilot must clear the original checks. Keep both
+unchanged 1131 copies in their original slots, both
+front hip changes and all other controls. Require all
+sixteen rear stands across the two complete groups.
+The interrupted comparison contributes no grades.
+
 [Component 95](../sdk/discovery/creature_comparison_component_v95.json)
 accounts for [two full Rapier cycles](../sdk/discovery/creature_wave_speed_result_v1.json)
 after the opening. Slow forward travel cost the immediate

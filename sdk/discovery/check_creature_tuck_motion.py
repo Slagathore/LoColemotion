@@ -70,7 +70,7 @@ def policy(case, code):
 
 
 def crosscheck_schedule(c, bindings):
-    if c.get("study") == "front_response_v3":
+    if c.get("study") == "front_response_v4":
         from check_creature_catch_roster import crosscheck
         return crosscheck(c, bindings)
     if c.get("study") == "landing_repeat_v2":

@@ -33,6 +33,7 @@ def capture():
     return dict(grid("route"),seed=study.SEED,timestep_s=1/600,internal_steps_per_outer=5,mode="route_ghost",
          campaign_id=Path(study.ROUTE).stem,outer_steps=1440,capture_mode="full",tuck_reactions=study.POLICY,
          readback=dict(mode="shared_snapshot",reference_check=True),maximum_trace_bytes_per_stream=2**28,
+         maximum_worker_wall_seconds=10800,maximum_reader_wall_seconds=10800,
          minimum_free_storage_bytes=64*2**30)
 
 
@@ -222,11 +223,11 @@ class Restart(TestCase):
         return d,old["design"],old["refusal"],old["repair"]
 
     def test_fresh_roles(self):
-        self.assertEqual(study.STUDY,"front_response_v3")
+        self.assertEqual(study.STUDY,"front_response_v4")
         for role in study.ROLES:
-            self.assertEqual(study.file(role),f"creature_front_response_{role}_v3.json")
+            self.assertEqual(study.file(role),f"creature_front_response_{role}_v4.json")
         self.assertFalse(Path("sdk2-front-response-review-route-v1-verification-x").match(study.REVIEW_GLOB))
-        self.assertTrue(Path("sdk2-front-response-review-route-v3-verification-x").match(study.REVIEW_GLOB))
+        self.assertTrue(Path("sdk2-front-response-review-route-v4-verification-x").match(study.REVIEW_GLOB))
 
     def test_earlier_pilot_is_ungraded(self):
         d,old,failure,repair = self.history()
@@ -304,3 +305,53 @@ class RepeatedStanding(TestCase):
         with self.assertRaises((ValueError,RuntimeError)):
             study.keep_standing_question(dict(d,confirmation=dict(d["confirmation"],required=15)),self.history)
         self.assertFalse(Path("sdk2-front-response-review-route-v2-verification-x").match(study.REVIEW_GLOB))
+
+    def test_censored_comparison_cannot_count(self):
+        d = study.design()
+        study.require_interruption(d, self.history)
+        f = self.history["expired_failure"]
+        for k,v in (("graded",80),("timeout",False),("complete_captures",172),("scientific_miss",True)):
+            altered = dict(self.history, expired_failure=dict(f, decision=dict(f["decision"], **{k:v})))
+            with self.assertRaises((ValueError,RuntimeError)):
+                study.require_interruption(d, altered)
+        for k in ("confirmed_gain","count_as_scientific_miss"):
+            altered = dict(self.history, expired_failure=dict(f, **{k:True}))
+            with self.assertRaises((ValueError,RuntimeError)):
+                study.require_interruption(d, altered)
+
+    def test_changed_time_limits_only(self):
+        d = study.design()
+        before = self.history["expired_design"]["budget"]
+        study.fixed_budget(d["budget"], before)
+        for name in d["budget"]:
+            with self.assertRaises((ValueError,RuntimeError)):
+                study.fixed_budget(dict(d["budget"], **{name:None}), before)
+        with self.assertRaises((ValueError,RuntimeError)):
+            study.fixed_budget(before, before)
+        for key in ("poses","confirmation","standing","slots","seed","trigger","delivery","vetoes","action","rule"):
+            with self.assertRaises((ValueError,RuntimeError)):
+                study.require_interruption(dict(d, **{key:None}), self.history)
+
+    def test_worker_and_reader_ceilings(self):
+        for role in study.ROLES:
+            c = study.declaration(role)
+            for key in ("maximum_worker_wall_seconds","maximum_reader_wall_seconds"):
+                self.assertEqual(c[key],10800)
+                without = c.copy()
+                del without[key]
+                with self.assertRaises((ValueError,RuntimeError)):
+                    study.validates_capture(without)
+                for changed in (False,3600,7200,10799,10800.0,10801,14400):
+                    with self.assertRaises((ValueError,RuntimeError)):
+                        study.validates_capture(dict(c, **{key:changed}))
+            self.assertEqual(c["decision"]["budget"]["independent_s"],14400)
+
+    def test_refuse_interrupted_identities(self):
+        d = study.design()
+        self.assertFalse(Path("sdk2-front-response-review-route-v3-verification-x").match(study.REVIEW_GLOB))
+        for role in study.ROLES:
+            k = "expired_" + role
+            with self.assertRaises((ValueError,RuntimeError)):
+                study.require_interruption(d, dict(self.history, **{k:study.declaration(role)}))
+            with self.assertRaises((ValueError,RuntimeError)):
+                study.validate(self.history[k])

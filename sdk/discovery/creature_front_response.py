@@ -17,19 +17,19 @@ from creature_tuck_motion import admit as previous_owners, HERE, ROOT, same
 from creature_tuck_outcomes import NAMES, RANGES
 
 
-STUDY = "front_response_v3"
-ROUTE = "creature_front_response_route_v3.json"
-PLAN = HERE/"creature_front_response_design_v3.json"
-PLAN_SHA = "f7ff1b836e682e249dc4550993821fa57b4bc0eff93b395cb9acc14f5ef820ac"
+STUDY = "front_response_v4"
+ROUTE = "creature_front_response_route_v4.json"
+PLAN = HERE/"creature_front_response_design_v4.json"
+PLAN_SHA = "d28f5ff0b6f1f3005d505f4af48ce0f1e60fce31d0ebdb43ac5d2b91199607e7"
 REVIEW = "from check_creature_front_response import retained_review\nretained_review()"
-REVIEW_GLOB = "sdk2-front-response-review-route-v3-verification-*"
+REVIEW_GLOB = "sdk2-front-response-review-route-v4-verification-*"
 GATES = previous.GATES + [
     ("response-stance","test_creature_catch_standing",11),
     ("response-delivery","test_creature_catch_action",14),
     ("response-clock","test_creature_catch_clock",4),
     ("response-stream","test_creature_catch_motion",3),
     ("response-score","test_creature_catch_score",14),
-    ("front-response","test_creature_front_response",24),
+    ("front-response","test_creature_front_response",28),
 ]
 PROGRAMS = ("creature_front_response", "check_creature_front_response", "check_creature_front_response_fixture",
             "creature_catch_roster",
@@ -91,11 +91,59 @@ def unchanged_standing(turns):
     return dict(by_pose=levels, rear_starts=16, rear_stands=n, repeated=n==16)
 
 
+def fixed_budget(value, original):
+    # Wall time is an operational limit. Compare every other cost field,
+    # including the 120 Hz control clock and the unchanged solver count.
+    fields = dict(worker_s=10800, reader_s=10800, independent_s=14400)
+    require(isinstance(value, dict) and isinstance(original, dict)
+            and same({k:original[k] for k in fields}, dict(worker_s=3600, reader_s=3600, independent_s=7200))
+            and same(value, dict(original, **fields)), "Changed recording or timing budget")
+
+
+def require_interruption(d, history):
+    # The previous comparison was censored. Its partial records cannot
+    # supply a pilot or contribute to the fresh panel.
+    pins = d["restart"]["pins"]
+    former = history["expired_design"]
+    reg = history["expired_plan"]
+    stop = history["expired_close"]
+    record = history["expired_failure"]
+    counts = record["decision"]
+    require(record["component"] == stop["previous_component"] == pins["expired_plan"]
+            and record["design"] == reg["design"] == pins["expired_design"]
+            and stop["closed_comparisons"] == {"front_response_failure":pins["expired_failure"]}
+            and record["receipt_digests"] == stop["receipt_digests"] and len(record["receipt_digests"]) == 9
+            and record["source_commit"] == stop["source_parent_commit"] != d["source_parent_commit"]
+            and record["independent_agreement"] is True and counts == stop["decision"]
+            and counts["timeout"] and counts["invalid"] and counts["graded"] == 0
+            and counts["opened"] == 172 and counts["complete_captures"] == 168
+            and counts["partial_captures"] == 4 and counts["withheld"] == 28
+            and counts["comparison_excluded"] == 160 and not counts["scientific_miss"]
+            and record["confirmed_gain"] is record["count_as_scientific_miss"] is False,
+            "Missing ungraded interruption")
+    mutable = {"schema_version", "source_parent_commit", "date", "revised_sources", "restart", "budget"}
+    require(former["schema_version"] == "locolemotion_creature_front_response_design_v3"
+            and set(former) == set(d)
+            and all(same(former[k], d[k]) for k in set(d)-mutable)
+            and d["restart"]["controls_per_role"] == 991 and d["restart"]["focused_checks"] == 74,
+            "Changed confirmation after timeout")
+    fixed_budget(d["budget"], former["budget"])
+    for role in ROLES:
+        key = "expired_" + role
+        earlier = history[key]
+        require(reg["contracts"][role] == pins[key] == record["declarations"][role]
+                and earlier["campaign_id"] == f"creature_front_response_{role}_v3"
+                and earlier["decision"] == former and earlier["study"] == "front_response_v3"
+                and earlier["campaign_id"] + ".json" != file(role),
+                "Reused interrupted owner")
+
+
 def keep_standing_question(d, history):
     prior = history["lead_design"]
     old = history["lead_release"]
     refs = d["restart"]["pins"]
-    exemptions = {"schema_version", "source_parent_commit", "date", "revised_sources",
+    fixed_budget(d["budget"], prior["budget"])
+    exemptions = {"budget", "schema_version", "source_parent_commit", "date", "revised_sources",
                   "step", "question", "why", "restart"}
     require(set(d) == set(prior) | {"confirmation"}
             and all(same(d[k], prior[k]) for k in set(prior)-exemptions)
@@ -124,13 +172,12 @@ def keep_standing_question(d, history):
 
 
 def restart_identity(d, original, failure, repair):
-    # Only registration metadata and the identities change. In particular,
-    # the solve clock, hold duration, vetoes and slot order stay fixed.
-    exceptions = {"schema_version", "source_parent_commit", "date", "revised_sources", "step", "question", "why"}
+    fixed_budget(d["budget"], original["budget"])
+    exceptions = {"budget", "schema_version", "source_parent_commit", "date", "revised_sources", "step", "question", "why"}
     require(set(d)==set(original)|{"restart","confirmation"}
             and all(same(d[k],original[k]) for k in set(original)-exceptions)
             and original["schema_version"]=="locolemotion_creature_front_response_design_v1"
-            and d["schema_version"]=="locolemotion_creature_front_response_design_v3"
+            and d["schema_version"]=="locolemotion_creature_front_response_design_v4"
             and d["source_parent_commit"]!=original["source_parent_commit"],
             "Changed front hip comparison")
     require(failure["status"]=="invalid_pilot_comparison_withheld" and failure["decision"] is None
@@ -164,6 +211,7 @@ def checked_restart(d):
             "Changed earlier closure")
     restart_identity(d, history["design"], history["refusal"], history["repair"])
     keep_standing_question(d, history)
+    require_interruption(d, history)
     for role in ROLES:
         old = history[role]
         require(old["study"]=="front_response_v1" and old["tuck_role"]==role
@@ -187,7 +235,7 @@ def design():
         require(hashlib.sha256(blob).hexdigest()==pin["sha256"] and len(blob)==pin["byte_length"],
                 "Changed front response source")
         prior.append(json.loads(blob))
-    require(d["schema_version"]=="locolemotion_creature_front_response_design_v3"
+    require(d["schema_version"]=="locolemotion_creature_front_response_design_v4"
             and d["poses"]==list(POSES) and d["seed"]==SEED and d["sequence"]==list(ROLES)
             and d["slots"]=={k:[list(v)for v in assignments(k)]for k in ROLES}
             and d["controls"]==[None,141,135,222] and d["test_batch"]==[1131,3001,1131,3002]
@@ -200,7 +248,7 @@ def design():
 
 def file(role):
     require(role in ROLES,"Unknown front response role")
-    return f"creature_front_response_{role}_v3.json"
+    return f"creature_front_response_{role}_v4.json"
 
 
 def dependencies():
@@ -221,6 +269,8 @@ def declaration(role):
     base.update(study=STUDY,seed=SEED,campaign_id=Path(file(role)).stem,purpose=spec["question"]+" Group "+role,
                 decision=spec,predecessor=spec["antecedents"][0],tuck_role=role,outer_steps=1440,
                 minimum_free_storage_bytes=64*2**30,
+                maximum_worker_wall_seconds=spec["budget"]["worker_s"],
+                maximum_reader_wall_seconds=spec["budget"]["reader_s"],
                 coverage=["two original bodies across five placements", "one reflected exact side",
                           "two copies of 1131 alongside both directions", "one brake and three original controls",
                           "ten four-slot pilot groups" if pilot else "twenty four-slot scored groups"],
@@ -238,6 +288,8 @@ def validates_capture(c):
     require(c["study"]==STUDY and c["seed"]==SEED and c["campaign_id"]+".json"==file(role)
             and c["mode"]==("route_ghost" if pilot else "development_discovery")
             and c["capture_mode"]=="full" and c["maximum_worlds_per_batch"]==4 and c["outer_steps"]==1440
+            and all(type(c.get(key)) is int and c[key]==10800
+                    for key in ("maximum_worker_wall_seconds","maximum_reader_wall_seconds"))
             and c["internal_steps_per_outer"]==5 and c["timestep_s"]==1/600
             and c["batch_partition"]in ("single","body_shape") and same(c["tuck_reactions"],POLICY)
             and c["readback"]==dict(mode="shared_snapshot",reference_check=pilot)

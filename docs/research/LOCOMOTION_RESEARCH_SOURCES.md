@@ -4327,6 +4327,64 @@ carries all four openings forward. Retain the earlier motor projection
 sources, licensing limits and distinction between Jolt images.
 These comparisons add no outside data, training authority or release claim.
 
+### 2027-01-01. Reopening the standing repeat under a longer wall limit
+
+**Why the earlier runs cannot answer the question**
+
+Both unchanged copies of program 1131 stood in all
+four turns on each rear roll in the [original comparison](../../sdk/discovery/creature_front_response_result_v2.json).
+The [attempt to repeat that observation](../../sdk/discovery/creature_front_response_failure_v3.json)
+reached the one-hour limit during the second scored
+group. It left four starts incomplete and 28 unopened.
+All 160 grades remain withheld. The acquisition failure
+says nothing about whether the standing result repeats.
+
+**What changes**
+
+The [new plan](../../sdk/discovery/creature_front_response_design_v4.json)
+allows three hours per worker or reader and four hours
+per independent reconstruction. These are whole-stage
+limits. A change to either required limit or a missing
+value prevents launch. Keep the complete motor, state,
+reaction and timing records. Each simulation still
+covers 1,440 commands and 7,200 solves in twelve seconds.
+
+In an initial local check two tests used a sample
+recording without the new time limits. Correct the
+sample and check rejection of each omission. All 74
+focused checks then passed. A separate reading of the
+[early ungraded pilot](../../sdk/discovery/creature_front_response_failure_v1.json)
+recovered its corrected clock over 57,600 commands
+and 288,000 solves. Each fresh schedule passed 991
+controls across 40 suites. Independent review checked
+all three schedules without opening any world.
+
+**How the new starts count**
+
+Require all 40 ungraded pilot starts and independent
+coverage before the two groups of 80. Use the same
+pilot and revision throughout. The seed, four-slot
+order and neighboring programs stay fixed. A change
+of neighbors on Warp could change a history.
+
+| Scored starts | Count | Question |
+| --- | ---: | --- |
+| Unchanged 1131 on each rear roll | 8 per roll | Do both copies stand in every turn? |
+| Unchanged 1131 on the other three placements | 24 | Which other placements stand? |
+| Both front hip changes | 40 | Does either direction win under the original paired rule? |
+| Brake and programs 141, 135 and 222 | 80 | Does any earlier control earn a stand? |
+
+Preserve height, alignment, angular speed, joint limits,
+four-foot contact and torso clearance over the final
+300 solves. A joint violation anywhere in the recording
+still vetoes a start. Require eligible motion on every
+credited active start. A single miss on either rear
+roll defeats the repeat. Report both copies, first
+holds, lost holds and terminal runs separately. These
+dependent starts concern exposed placements only.
+They cannot establish recovery after a push or a
+return to walking.
+
 ### 2027-01-01. Accounting for speed over the last two Rapier cycles
 
 **Why the early advantage levels off**
