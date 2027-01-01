@@ -4327,6 +4327,69 @@ carries all four openings forward. Retain the earlier motor projection
 sources, licensing limits and distinction between Jolt images.
 These comparisons add no outside data, training authority or release claim.
 
+### 2027-01-01. Fresh starts with the original standing controller
+
+**A valid pilot and an interrupted comparison**
+
+The [standing repeat](../../sdk/discovery/creature_front_response_failure_v3.json)
+used the [published design](../../sdk/discovery/creature_front_response_design_v3.json).
+Each role passed 987 checks. The pilot review agreed
+on all forty starts, 57,600 commands and 288,000
+solves. Both hip changes reached their intended sides.
+All twenty deliveries were present. Both comparison
+groups used that pilot and its independent review.
+
+| Group | Complete captures | Partial | Unopened | Logged commands | Logged solves |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Pilot | 40 | 0 | 0 | 57,600 | 288,000 |
+| First | 80 | 0 | 0 | 115,200 | 576,000 |
+| Second | 48 | 4 | 28 | 72,188 | 360,940 |
+| Total | 168 | 4 | 28 | 244,988 | 1,224,940 |
+
+The second worker reached its 3,600 second limit.
+It left no combined result, final runtime comparison
+or reader. Its start field stayed empty. Model records
+and synchronized streams establish four starts in
+group 012 through command index 766 and solve 3,835.
+The totals count only recorded intervals. Further
+execution before shutdown is unknown. Containment
+cleanup passed.
+
+**Where the time went**
+
+| Second role | Worker time | Capture and validation | Observation readback | Integration |
+| --- | ---: | ---: | ---: | ---: |
+| Group 005 | 571.3 s | 306.7 s | 154.6 s | 7.2 s |
+| Group 006 | 570.5 s | 287.4 s | 164.9 s | 6.6 s |
+
+These were the two slowest completed groups in that
+role. Recording, validation and readback together took
+80.9 percent of the measured command time in those
+two groups. The median of the twelve closed groups was
+169.8 seconds. Twenty groups at their mean would
+take about 4,693 seconds before setup. The calculation
+shows why the original wall limit was tight. It cannot
+identify the cause or predict a new run.
+
+**Checking the interruption**
+
+The first archive reader compared a compact plan with
+its expanded copy and stopped. Preserve that refusal.
+The corrected check expands the plan through production
+code and compares both versions with their recorded
+fields. It passed 387 constructed cases. Two readings
+verified all 14,281 inventoried files and rechecked the
+source and runtime pins. The second aligned all six
+streams for every observed interval. The independent
+counts agreed.
+
+The pilot has no grade. Withhold all 160 comparison
+grades including the completed first group. The earlier
+sixteen stands still need a fresh repeat. Change only
+the time allowance and recording identities in that
+repeat. Preserve the original simulation period,
+movement and decision rule.
+
 ### 2026-12-31. Confirming unchanged standing on the two rear rolls
 
 **Repeat the original motion**

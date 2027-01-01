@@ -310,6 +310,15 @@ body 4 sign 1 returns later crossed the joint 7 angle boundary.
 Neither the delay nor the early distance gain establishes safe
 walking for twelve seconds.
 
+[Component 92](../sdk/discovery/creature_comparison_component_v92.json)
+retains the [standing repeat](../sdk/discovery/creature_front_response_failure_v3.json)
+through a timeout in the second group. Both readings
+found 168 full captures including the forty ungraded
+pilot starts. Four more have 767 commands each and
+28 never opened. The missing final audit prevents a
+decision on either group. Preserve the earlier observation
+of sixteen stands. Any repeat needs new starts throughout.
+
 [Component 91](../sdk/discovery/creature_comparison_component_v91.json)
 requires [fresh starts on both rear rolls](../sdk/discovery/creature_front_response_design_v3.json)
 after the [earlier standing observation](../sdk/discovery/creature_front_response_result_v2.json).
