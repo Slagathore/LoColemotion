@@ -310,6 +310,16 @@ body 4 sign 1 returns later crossed the joint 7 angle boundary.
 Neither the delay nor the early distance gain establishes safe
 walking for twelve seconds.
 
+[Component 94](../sdk/discovery/creature_comparison_component_v94.json)
+records the [pause and gradual return on Jolt](../sdk/discovery/creature_jolt_lean_result_v2.json).
+On the negative offset of body 2, both programs
+recovered on both copies and builds. All eight pairs
+met the rule at 520 and 1,440 commands. The extra
+knee correction lost four opening 7 starts at boundary
+1,214. Each response preserved the other 24 pairs.
+Keep the later body 4 hip crossing separate. This lead
+needs fresh confirmation. Stock effort is unknown.
+
 [Component 93](../sdk/discovery/creature_comparison_component_v93.json)
 registers [two brief Jolt responses](../sdk/discovery/creature_jolt_lean_design_v2.json).
 The earlier projection gave half a second of notice

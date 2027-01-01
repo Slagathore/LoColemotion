@@ -25,30 +25,27 @@ earlier decisions stay in the [dated history](SDK_PRODUCT_AND_ADAPTATION_ROADMAP
 <a id="current-execution-order---2026-12-20"></a>
 <a id="current-execution-order---2026-12-19"></a>
 
-**Resume from [comparison 93](../sdk/discovery/creature_comparison_component_v93.json).**
+**Resume from [comparison 94](../sdk/discovery/creature_comparison_component_v94.json).**
 [Verify source, ownership, identities and receipts](#resume-and-close-a-decision).
-The [Jolt plan](../sdk/discovery/creature_jolt_lean_v2.json)
-uses the [earlier warning](../sdk/discovery/creature_jolt_support_result_v1.json)
-to test two ways of changing support.
+The [Jolt wave pause](../sdk/discovery/creature_jolt_lean_result_v2.json)
+met both windows on all eight early losses. Preserve
+the extra knee variant and the late body 4 hip crossing.
 
-1. **Check the new Jolt response.** Run the 24 ungraded
-   starts. Verify the first changed motor command and
-   the extra knee correction. Require matching serial
-   and partitioned readings. Withhold the long group
-   after any failed check.
-2. **Check both windows.** On the same publication and
-   verified pilot, compare all 96 starts through 520
-   and 1,440 commands. Keep the first veto, travel,
-   support and measured effort. A delay alone cannot
-   establish a rescue.
-3. **Separate continuing speed on Rapier.** Compare
-   whole cycles after the [earlier rise](../sdk/discovery/creature_wave_ramp_result_v3.json).
-   Identify how much travel is lost during reversals.
-4. **Repeat standing on Warp.** The [interrupted
-   repeat](../sdk/discovery/creature_front_response_failure_v3.json)
-   remains ungraded. Change the wall allowance in a new
-   declaration. Require a fresh pilot and both groups.
-   Keep all simulation clocks, slots and rules fixed.
+1. **Measure continuing travel on Rapier.** Read the
+   last two cycles of the [restoration repeat](../sdk/discovery/creature_wave_ramp_result_v3.json).
+   Separate travel lost in reverse from slow forward
+   travel before choosing the next stride test.
+2. **Retry the interrupted standing comparison.**
+   Use a new operating budget after the [Warp timeout](../sdk/discovery/creature_front_response_failure_v3.json).
+   Keep the same twelve seconds, five placements,
+   seed, arms and rules. Rebuild the pilot and both
+   comparison groups from fresh starts.
+3. **Confirm the Jolt lead.** Repeat the projected
+   warning, 48 commands at zero wave amplitude and
+   64-command rise against unchanged motion. Keep
+   both builds, programs, signs and copies and the
+   knee variant. Check the complete twelve seconds
+   before isolating any part of the response.
 
 Use one native child at a time. Four contained offline readers can
 reconstruct a complete panel only after native work exits. Keep the

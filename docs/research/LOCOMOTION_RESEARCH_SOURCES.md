@@ -4327,6 +4327,75 @@ carries all four openings forward. Retain the earlier motor projection
 sources, licensing limits and distinction between Jolt images.
 These comparisons add no outside data, training authority or release claim.
 
+### 2027-01-01. Foot support after the projected Jolt warning
+
+**A pause kept both programs moving**
+
+At the negative lateral offset on body 2 the unchanged
+opening 7 exceeded the tilt limit at boundary 284.
+Stride 187 reached it at 277. The [projected warning](../../sdk/discovery/creature_jolt_support_result_v1.json)
+came sixty commands earlier in each case. In the
+[fresh Jolt comparison](../../sdk/discovery/creature_jolt_lean_result_v2.json)
+the controller set the standard wave amplitude to zero
+for 48 commands, raised it over 64 and returned to the
+original program on its continuing clock.
+
+| Response on body 2 | Met the travel and motion rule at 520 | At 1,440 | Other pairs unchanged |
+| --- | ---: | ---: | ---: |
+| Pause and rise | 8 of 8 | 8 of 8 | 24 of 24 |
+| Same response plus knee correction | 8 of 8 | 4 of 8 | 24 of 24 |
+
+The extra request reached knees on the warning command.
+All four opening 7 starts with that correction then
+failed on tilt at boundary 1,214, just over ten seconds
+in. They had already passed the short window. Stride
+187 retained forward travel on all four knee trials.
+
+**Net forward travel after twelve seconds**
+
+| Program | Unchanged | Pause and rise | With the knee correction |
+| --- | ---: | ---: | ---: |
+| Opening 7 | -0.246 m | +1.128 m | +0.536 m with a tilt failure |
+| Stride 187 | -0.164 m | +1.905 m | +1.912 m |
+
+These distances matched across both copies and both
+builds for each program on the target offset. The two
+builds differed in raw motion on all 48 paired histories.
+Treat them as two views of Jolt. Only the instrumented
+build measured effort. The four stock successes for
+the pause lack that reading and retain an unknown
+overall grade. The four measured starts were eligible.
+
+**The first half second after the cue**
+
+On opening 7 the rear right foot first reported contact
+four observations after the cue, down from 29. It had
+contact in 57 of 60 observations, up from 32. Tilt at
+the end of the window fell from 0.609 to 0.080 rad.
+On stride 187 that foot stayed in contact for all 60,
+up from 33. All four feet reported contact together
+in 30 observations, up from zero. End tilt fell from
+0.609 to 0.001 rad. The records establish timing and
+contact. They cannot measure how much load each foot
+carried or isolate the cause of recovery.
+
+**What remains open**
+
+The 24 ungraded starts passed the delivery check and
+matched serial and partitioned readings. The 96 new
+long starts produced 36 eligible histories, 36 with
+unknown effort and 24 misses. Twelve missed first on
+tilt. The other twelve repeated the rear left hip
+crossing on body 4 at boundary 876. All remain in the
+record. The two groups together covered 145,440
+commands and 581,760 measured motor readings.
+
+Repeat the [declared comparison](../../sdk/discovery/creature_jolt_lean_design_v2.json)
+on fresh starts. Keep the extra knee variant as a
+check on late failures. Only a repeat can justify
+isolating the trigger, pause or rise. This observation
+grants no broader transfer or release claim.
+
 ### 2027-01-01. Testing a brief return toward neutral on Jolt
 
 **Change support before the early loss**
