@@ -310,6 +310,14 @@ body 4 sign 1 returns later crossed the joint 7 angle boundary.
 Neither the delay nor the early distance gain establishes safe
 walking for twelve seconds.
 
+[Component 91](../sdk/discovery/creature_comparison_component_v91.json)
+requires [fresh starts on both rear rolls](../sdk/discovery/creature_front_response_design_v3.json)
+after the [earlier standing observation](../sdk/discovery/creature_front_response_result_v2.json).
+Program 1131 must stand on all sixteen unchanged starts
+there. Keep all five placements, every slot, both hip
+changes and the earlier directional test. A regression read
+of an older pilot cannot admit a new scored start.
+
 [Component 90](../sdk/discovery/creature_comparison_component_v90.json)
 uses [12,496 archived observations](../sdk/discovery/creature_jolt_support_result_v1.json).
 A 24-command tilt projection gave 60 commands of notice

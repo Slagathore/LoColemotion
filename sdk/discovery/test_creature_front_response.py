@@ -222,11 +222,11 @@ class Restart(TestCase):
         return d,old["design"],old["refusal"],old["repair"]
 
     def test_fresh_roles(self):
-        self.assertEqual(study.STUDY,"front_response_v2")
+        self.assertEqual(study.STUDY,"front_response_v3")
         for role in study.ROLES:
-            self.assertEqual(study.file(role),f"creature_front_response_{role}_v2.json")
+            self.assertEqual(study.file(role),f"creature_front_response_{role}_v3.json")
         self.assertFalse(Path("sdk2-front-response-review-route-v1-verification-x").match(study.REVIEW_GLOB))
-        self.assertTrue(Path("sdk2-front-response-review-route-v2-verification-x").match(study.REVIEW_GLOB))
+        self.assertTrue(Path("sdk2-front-response-review-route-v3-verification-x").match(study.REVIEW_GLOB))
 
     def test_earlier_pilot_is_ungraded(self):
         d,old,failure,repair = self.history()
@@ -248,3 +248,59 @@ class Restart(TestCase):
         for key in ("seed","standing","trigger","delivery","rule","combined_rule","budget","slots"):
             with self.assertRaises((ValueError,RuntimeError)):
                 study.restart_identity(dict(d,**{key:None}),old,failure,repair)
+
+class RepeatedStanding(TestCase):
+    @classmethod
+    def setUpClass(cls):
+        import json
+        pins = study.design()["restart"]["pins"]
+        cls.history = {k:json.loads((study.ROOT/p["path"]).read_bytes()) for k,p in pins.items()}
+        cls.turns = cls.history["lead_result"]["decision"]["turns"]
+        records = cls.history["lead_result"]["observations"]
+        cls.records = {role:records[role] for role in ("first","second")}
+
+    def test_two_ways_to_count_prior_stands(self):
+        from check_creature_front_response import count_unchanged
+        d = study.unchanged_standing(self.turns)
+        self.assertEqual(d, count_unchanged(self.records))
+        self.assertTrue(d["repeated"])
+        self.assertEqual([r["stood"] for r in d["by_pose"]], [0,0,0,8,8])
+
+    def test_both_unchanged_copies_required(self):
+        from check_creature_front_response import count_unchanged
+        for pose in (7,8):
+            turns = deepcopy(self.turns)
+            record = next(q for q in turns if q["pose"]==pose)
+            label = record["unchanged"].pop()
+            rows = deepcopy(self.records)
+            entry, = [q for v in rows.values() for q in v if q["cell_id"]==label]
+            entry["vetoes"] = ["joint"]
+            decision = study.unchanged_standing(turns)
+            self.assertFalse(decision["repeated"])
+            self.assertEqual(decision["rear_stands"],15)
+            self.assertEqual(decision, count_unchanged(rows))
+            entry["vetoes"] = []
+            entry["standing"]["windows"]["7200"]["supported"]["terminal"] = 299
+            self.assertEqual(decision, count_unchanged(rows))
+
+    def test_incomplete_and_duplicated_standing_orders(self):
+        from check_creature_front_response import count_unchanged
+        with self.assertRaises((ValueError,RuntimeError)):
+            count_unchanged({"first":self.records["first"]})
+        for entries in (self.turns[1:], [self.turns[0],*self.turns[:-1]]):
+            with self.assertRaises((ValueError,RuntimeError)):
+                study.unchanged_standing(entries)
+        entries = deepcopy(self.turns)
+        row = next(q for q in entries if q["pose"]==8)
+        row["unchanged"][1] = row["unchanged"][0]
+        with self.assertRaises((ValueError,RuntimeError)):
+            study.unchanged_standing(entries)
+
+    def test_confirmation_keeps_its_arms_and_rule(self):
+        d = study.design()
+        for key in ("standing","slots","seed","action","budget","delivery","prefix","test_batch"):
+            with self.assertRaises((ValueError,RuntimeError)):
+                study.keep_standing_question(dict(d,**{key:None}),self.history)
+        with self.assertRaises((ValueError,RuntimeError)):
+            study.keep_standing_question(dict(d,confirmation=dict(d["confirmation"],required=15)),self.history)
+        self.assertFalse(Path("sdk2-front-response-review-route-v2-verification-x").match(study.REVIEW_GLOB))

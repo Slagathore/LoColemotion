@@ -44,6 +44,23 @@ def pilot_review(evidence, identity, source, owner, observed, coverage):
     trial.ready(coverage)
 
 
+def count_unchanged(panels):
+    """Count the independently reconstructed terminal histories at each placement."""
+    require(list(panels)==["first","second"], "Missing scored role")
+    scores = []
+    for pose in range(4,9):
+        controls = [x for cells in panels.values() for x in cells if x["pose"]==pose and x["code"]==1131]
+        require(len(controls)==8 and len({x["slot"] for x in controls})==8
+                and sorted(x["slot"]//8 for x in controls)==[0,0,1,1,2,2,3,3], "Missing original copy")
+        total = 0
+        for row in controls:
+            end = row["standing"]["windows"]["7200"]
+            total += int(not row["vetoes"] and end["joint_first"] is None and end["supported"]["terminal"]>=300)
+        scores.append(dict(pose=pose,starts=len(controls),stood=total))
+    n = scores[3]["stood"] + scores[4]["stood"]
+    return dict(by_pose=scores, rear_starts=16, rear_stands=n, repeated=all(q["stood"]==8 for q in scores[3:]))
+
+
 def review(evidence,owners,source,core_path,synthetic=False,status=None):
     roles = tuple(owners)
     require(roles==trial.ROLES or (roles==("route",) and not synthetic), "Incomplete response owner sequence")
@@ -85,6 +102,9 @@ def review(evidence,owners,source,core_path,synthetic=False,status=None):
     if regraded:
         decision = trial.assess({k:notes[k] for k in trial.ROLES[1:]})
         require(strict(decision,independent_assessment(regraded)), "Independent response comparison differs")
+        original = trial.unchanged_standing(decision["turns"])
+        require(strict(original, count_unchanged(regraded)), "Original standings disagree")
+        decision["original_standing"] = original
     return dict(ok=True,source_commit=source,ledger_scope=trial.design()["ledger_scope"],
                 synthetic=synthetic,owners=plans,observations=notes,decision=decision,
                 independent_agreement=True,world_build_count=0,solver_steps=0,

@@ -17,19 +17,19 @@ from creature_tuck_motion import admit as previous_owners, HERE, ROOT, same
 from creature_tuck_outcomes import NAMES, RANGES
 
 
-STUDY = "front_response_v2"
-ROUTE = "creature_front_response_route_v2.json"
-PLAN = HERE/"creature_front_response_design_v2.json"
-PLAN_SHA = "c6171e8bbee8185fbd7a2bbe0fcc523be284f3b0fc8ca18ecf5866f13697f9c1"
+STUDY = "front_response_v3"
+ROUTE = "creature_front_response_route_v3.json"
+PLAN = HERE/"creature_front_response_design_v3.json"
+PLAN_SHA = "f7ff1b836e682e249dc4550993821fa57b4bc0eff93b395cb9acc14f5ef820ac"
 REVIEW = "from check_creature_front_response import retained_review\nretained_review()"
-REVIEW_GLOB = "sdk2-front-response-review-route-v2-verification-*"
+REVIEW_GLOB = "sdk2-front-response-review-route-v3-verification-*"
 GATES = previous.GATES + [
     ("response-stance","test_creature_catch_standing",11),
     ("response-delivery","test_creature_catch_action",14),
     ("response-clock","test_creature_catch_clock",4),
     ("response-stream","test_creature_catch_motion",3),
     ("response-score","test_creature_catch_score",14),
-    ("front-response","test_creature_front_response",20),
+    ("front-response","test_creature_front_response",24),
 ]
 PROGRAMS = ("creature_front_response", "check_creature_front_response", "check_creature_front_response_fixture",
             "creature_catch_roster",
@@ -70,14 +70,67 @@ def predecessor(parent,result,ref):
     require(d["simultaneous"]==sorted(common), "Missing common pre-touchdown command")
 
 
+def unchanged_standing(turns):
+    """Classify both original copies. No choice of the better copy or turn."""
+    levels = []
+    require(len(turns) == 20, "Missing paired standing trials")
+    seen = set()
+    for pose in POSES:
+        records = [v for v in turns if v["pose"] == pose]
+        require(sorted(v["turn"] for v in records) == list(range(4)), "Missing turn")
+        hits = 0
+        for v in records:
+            names = v["unchanged"]
+            require(len(names) <= 2 and len(set(names)) == len(names)
+                    and not seen.intersection(names) and set(names) <= set(v["successful"]),
+                    "Duplicate or ineligible unchanged stand")
+            seen.update(names)
+            hits += len(names)
+        levels.append(dict(pose=pose, starts=8, stood=hits))
+    n = sum(r["stood"] for r in levels if r["pose"] in (7,8))
+    return dict(by_pose=levels, rear_starts=16, rear_stands=n, repeated=n==16)
+
+
+def keep_standing_question(d, history):
+    prior = history["lead_design"]
+    old = history["lead_release"]
+    refs = d["restart"]["pins"]
+    exemptions = {"schema_version", "source_parent_commit", "date", "revised_sources",
+                  "step", "question", "why", "restart"}
+    require(set(d) == set(prior) | {"confirmation"}
+            and all(same(d[k], prior[k]) for k in set(prior)-exemptions)
+            and d["step"] == "refine" and d["confirmation"]["program"] == 1131
+            and d["confirmation"]["poses"] == [7,8] and d["confirmation"]["required"] == 16
+            and d["source_parent_commit"] != prior["source_parent_commit"]
+            and history["lead_plan"]["design"] == refs["lead_design"]
+            and old["previous_component"] == refs["lead_plan"]
+            and old["closed_comparisons"] == {"front_response": refs["lead_result"]}
+            and old["previous_graded"] == 160 and len(old["receipt_digests"]) == 5
+            and unchanged_standing(old["decision"]["turns"])["repeated"]
+            and len(old["decision"]["signs"]) == 2
+            and not any(v["isolated_gain"] for v in old["decision"]["signs"]),
+            "Missing or changed standing lead")
+    prior_result = history["lead_result"]
+    require(prior_result["component"] == refs["lead_plan"] and prior_result["design"] == refs["lead_design"]
+            and prior_result["receipt_digests"] == old["receipt_digests"]
+            and prior_result["independent_agreement"] and same(prior_result["decision"], old["decision"]),
+            "Unverified standing comparison")
+    for role in ROLES:
+        label = "lead_" + role
+        require(history[label]["campaign_id"] == f"creature_front_response_{role}_v2"
+                and history[label]["decision"] == prior
+                and history["lead_plan"]["contracts"][role] == prior_result["declarations"][role] == refs[label]
+                and history[label]["campaign_id"] + ".json" != file(role), "Reused standing study")
+
+
 def restart_identity(d, original, failure, repair):
     # Only registration metadata and the identities change. In particular,
     # the solve clock, hold duration, vetoes and slot order stay fixed.
-    exceptions = {"schema_version", "source_parent_commit", "date", "revised_sources"}
-    require(set(d)==set(original)|{"restart"}
+    exceptions = {"schema_version", "source_parent_commit", "date", "revised_sources", "step", "question", "why"}
+    require(set(d)==set(original)|{"restart","confirmation"}
             and all(same(d[k],original[k]) for k in set(original)-exceptions)
             and original["schema_version"]=="locolemotion_creature_front_response_design_v1"
-            and d["schema_version"]=="locolemotion_creature_front_response_design_v2"
+            and d["schema_version"]=="locolemotion_creature_front_response_design_v3"
             and d["source_parent_commit"]!=original["source_parent_commit"],
             "Changed front hip comparison")
     require(failure["status"]=="invalid_pilot_comparison_withheld" and failure["decision"] is None
@@ -110,6 +163,7 @@ def checked_restart(d):
             and history["closure"]["previous_main_withheld"]==160,
             "Changed earlier closure")
     restart_identity(d, history["design"], history["refusal"], history["repair"])
+    keep_standing_question(d, history)
     for role in ROLES:
         old = history[role]
         require(old["study"]=="front_response_v1" and old["tuck_role"]==role
@@ -133,7 +187,7 @@ def design():
         require(hashlib.sha256(blob).hexdigest()==pin["sha256"] and len(blob)==pin["byte_length"],
                 "Changed front response source")
         prior.append(json.loads(blob))
-    require(d["schema_version"]=="locolemotion_creature_front_response_design_v2"
+    require(d["schema_version"]=="locolemotion_creature_front_response_design_v3"
             and d["poses"]==list(POSES) and d["seed"]==SEED and d["sequence"]==list(ROLES)
             and d["slots"]=={k:[list(v)for v in assignments(k)]for k in ROLES}
             and d["controls"]==[None,141,135,222] and d["test_batch"]==[1131,3001,1131,3002]
@@ -146,7 +200,7 @@ def design():
 
 def file(role):
     require(role in ROLES,"Unknown front response role")
-    return f"creature_front_response_{role}_v2.json"
+    return f"creature_front_response_{role}_v3.json"
 
 
 def dependencies():

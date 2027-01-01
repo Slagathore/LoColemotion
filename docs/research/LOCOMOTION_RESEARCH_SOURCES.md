@@ -4327,6 +4327,68 @@ carries all four openings forward. Retain the earlier motor projection
 sources, licensing limits and distinction between Jolt images.
 These comparisons add no outside data, training authority or release claim.
 
+### 2026-12-31. Confirming unchanged standing on the two rear rolls
+
+**Repeat the original motion**
+
+In the [first complete comparison](../../sdk/discovery/creature_front_response_result_v2.json)
+both unchanged copies of 1131 stood on each rear roll
+in all four turns. Neither change to the front hip
+velocity earned a gain. No placement stood at the
+earlier 2.20 second screen. The new question is whether
+the unchanged program will repeat the sustained hold
+across sixteen fresh rear starts.
+
+The [new declaration](../../sdk/discovery/creature_front_response_design_v3.json)
+keeps all five placements, both nominal bodies, the
+seed, four-slot width and order. Changing neighboring
+programs could change a Warp history. Keep both hip
+directions and the earlier controls in the same slots.
+Each turn has eight starts per placement. The two
+copies are dependent. No single best copy can decide
+a turn.
+
+**Conditions for a repeat**
+
+| Scored group | Starts | Decision |
+| --- | ---: | --- |
+| Original 1131 on pose 7 | 8 | Require all eight valid terminal stands |
+| Original 1131 on pose 8 | 8 | Require all eight valid terminal stands |
+| Original 1131 on the other three placements | 24 | Keep every outcome separate by placement |
+| Both front hip changes | 40 | Preserve the paired directional test and every missed trigger |
+| Brake and programs 141, 135 and 222 | 80 | Retain all earlier comparisons and vetoes |
+
+Every terminal stand requires 300 consecutive solves at
+the end of twelve seconds. Check height, alignment, angular
+speed, all joint limits, contact at every foot and a clear
+torso. Keep any joint violation over the whole history as
+a veto. Count the original copies once from each group of
+eight and independently from the reconstructed holds and
+vetoes. Preserve the timing of first support, any lost
+hold and the final run. Timing changes have no vote on
+the repeat.
+
+**Before the fresh starts**
+
+Seventy focused checks covered the measurement and
+decision paths. The two counts agreed on the published
+result. A missing role, duplicate winner and repeated
+turn were rejected. A single joint veto or a hold of
+299 solves defeated a repeat in the constructed cases.
+The [earlier invalid pilot](../../sdk/discovery/creature_front_response_failure_v1.json)
+still has no grade. Its 40 records, 57,600 commands
+and 288,000 solves reproduced the recorded digest
+under the corrected reader.
+
+Each of the three new roles passed 987 controls across
+40 suites without opening a physical world. Require a
+new 40-start pilot and its independent review before
+either scored role. The 160 scored starts require one
+publication, matching runtime, full acquisition and
+independent reconstruction. A repeat would cover these
+prepared starts only. It could not establish recovery
+after a push, resumed walking or another engine.
+
 ### 2026-12-31. Foot support before the Jolt angle warning
 
 **An earlier cue on the same eight losses**

@@ -99,7 +99,7 @@ def gates(c):
             + ([("creature-readback", "test_creature_readback", 12)]
                if "readback" in c or "maximum_worlds_per_batch" in c else [])
             + ([("creature-confirmation", "test_creature_confirmation", 10)] if "confirmation_spec" in c else [])
-            + ([("creature-righting", "test_creature_righting", 12)] if "righting_spec" in c or c.get("study") in ("tuck_motion_v1", "tuck_repeat_v1", "end_pitch_v1", "pitch_duration_v1", "pitch_landing_v1", "landing_repeat_v2", "front_response_v2") else [])
+            + ([("creature-righting", "test_creature_righting", 12)] if "righting_spec" in c or c.get("study") in ("tuck_motion_v1", "tuck_repeat_v1", "end_pitch_v1", "pitch_duration_v1", "pitch_landing_v1", "landing_repeat_v2", "front_response_v3") else [])
             + ([("creature-righting-sequence", "test_creature_righting_sequence", 9)] if work_enabled(c) else [])
             + ([("creature-capture", "test_creature_capture", 10)] if "compact_capture" in c else [])
             + ([("creature-trajectory", "test_creature_trajectory_search", 6)]
@@ -162,7 +162,7 @@ def declaration(path):
     require(path.resolve().is_relative_to(ROOT), "Creature declaration outside repository")
     c = json.loads(path.read_text(encoding="utf-8"))
     comparison.validate(c,path)
-    if c.get("study") in ("tuck_motion_v1", "tuck_repeat_v1", "end_pitch_v1", "pitch_duration_v1", "pitch_landing_v1", "landing_repeat_v2", "front_response_v2"):
+    if c.get("study") in ("tuck_motion_v1", "tuck_repeat_v1", "end_pitch_v1", "pitch_duration_v1", "pitch_landing_v1", "landing_repeat_v2", "front_response_v3"):
         comparison.lane(c).expand(c)
     if c.get("study") in ("support_sweep_v3", "stride_sweep_v1", "stride_repeat_v1", "stride_breadth_v1", "stride_duration_v1", "stride_duration_v2"):
         comparison.lane(c).expand(c)
@@ -222,7 +222,7 @@ def declaration(path):
     require(c["runtime"] == {"mujoco": "3.11.0", "mujoco-warp": "3.11.0", "warp-lang": "1.16.0", "numpy": "2.4.6"}
             and c["ledger_scope"] == dict(subsystem="discovery", engine_scope="mujoco_warp",
                 authority_mode="development_route_ghost" if c["mode"] == "route_ghost" else c["mode"],
-                question_class="finite decision" if confirming or ((response_confirmation.enabled(c) or selector.confirming(c) or c.get("study") in ("pair_clock_v1","amplitude_repeat_v2","opening_amplitude_v1","stride_repeat_v1","stride_breadth_v1","stride_duration_v1","stride_duration_v2","stand_entry_v1","prepared_repeat_v1","wider_repeat_v1","loaded_repeat_v1","loaded_hold_v1","reaction_timing_v1","loaded_reach_v1","seek_window_v1","prepared_turn_v1","grounded_action_v1","knee_phase_v1","knee_transfer_v1","rear_arrival_v1","front_response_v2"))
+                question_class="finite decision" if confirming or ((response_confirmation.enabled(c) or selector.confirming(c) or c.get("study") in ("pair_clock_v1","amplitude_repeat_v2","opening_amplitude_v1","stride_repeat_v1","stride_breadth_v1","stride_duration_v1","stride_duration_v2","stand_entry_v1","prepared_repeat_v1","wider_repeat_v1","loaded_repeat_v1","loaded_hold_v1","reaction_timing_v1","loaded_reach_v1","seek_window_v1","prepared_turn_v1","grounded_action_v1","knee_phase_v1","knee_transfer_v1","rear_arrival_v1","front_response_v3"))
                     and c["mode"] != "route_ghost") else "development"), "Creature runtime or ledger scope")
     require(len(c["initial_lateral_velocities_m_s"]) == len(c["cells"])
             and all(type(v) in (int, float) and math.isfinite(v) and abs(v) <= .005
@@ -245,7 +245,7 @@ def declaration(path):
 
 
 def initial_arrays(creatures, c):
-    if c.get("study") in ("tuck_motion_v1", "tuck_repeat_v1", "end_pitch_v1", "pitch_duration_v1", "pitch_landing_v1", "landing_repeat_v2", "front_response_v2"):
+    if c.get("study") in ("tuck_motion_v1", "tuck_repeat_v1", "end_pitch_v1", "pitch_duration_v1", "pitch_landing_v1", "landing_repeat_v2", "front_response_v3"):
         return comparison.lane(c).initial_arrays(creatures, c)
     if c.get("study") in ("stand_v1","stand_entry_v1","spread_v1","prepared_repeat_v1","wider_v1","distal_loading_v1","wider_repeat_v1","loaded_repeat_v1","loaded_hold_v1","reaction_timing_v1","loaded_reach_v1","seek_window_v1","prepared_turn_v1"):
         return comparison.lane(c).initial_arrays(creatures,c)
@@ -260,7 +260,7 @@ def initial_arrays(creatures, c):
 
 
 def controller_types(c):
-    if c.get("study") in ("tuck_motion_v1", "tuck_repeat_v1", "end_pitch_v1", "pitch_duration_v1", "pitch_landing_v1", "landing_repeat_v2", "front_response_v2"):
+    if c.get("study") in ("tuck_motion_v1", "tuck_repeat_v1", "end_pitch_v1", "pitch_duration_v1", "pitch_landing_v1", "landing_repeat_v2", "front_response_v3"):
         module = comparison.lane(c)
         return module.Batch, module.Cell
     if c.get("study") in ("pair_clock_v1","amplitude_repeat_v2","opening_amplitude_v1","support_sweep_v3","stride_sweep_v1","stride_repeat_v1","stride_breadth_v1","stride_duration_v1","stride_duration_v2","first_stance_v1","pulse_return_v1","grounded_action_v1","knee_phase_v1","knee_transfer_v1","rear_arrival_v1"):
@@ -316,7 +316,7 @@ def preflight(c, core_path):
         if c.get("study") in ("tuck_motion_v1", "tuck_repeat_v1", "end_pitch_v1", "pitch_duration_v1", "pitch_landing_v1", "landing_repeat_v2"):
             from creature_tuck_outcomes import rehearsal
             rehearsal(c, creatures, bindings)
-        if c.get("study") == "front_response_v2":
+        if c.get("study") == "front_response_v3":
             comparison.lane(c).rehearsal(c,creatures,bindings)
         if c.get("study") == "support_sweep_v3":
             # Check the exact ranker input that will be retained for this role.
@@ -390,7 +390,7 @@ def partition(c, bindings):
         key = binding["body_shape_sha256"] if c["batch_partition"] == "body_shape" else "single"
         groups.setdefault(key, []).append(index)
     chunks = [indices[start:start+limit] for indices in groups.values() for start in range(0, len(indices), limit)]
-    if c.get("study") == "front_response_v2":
+    if c.get("study") == "front_response_v3":
         chunks = comparison.lane(c).partitions(c,bindings)
     if c.get("study") == "seek_window_v1":
         chunks = comparison.lane(c).batches(groups, c["righting_metadata"])
@@ -579,7 +579,7 @@ def run_batch(folder, c, core_path, *, cache=None):
                 streams = {name: output.enter_context((folder / (name + ".jsonl")).open("x", encoding="utf-8", newline="\n"))
                            for name in stream_names}
                 pair_writer = None
-                if c.get("study") in ("pair_clock_v1","front_response_v2"):
+                if c.get("study") in ("pair_clock_v1","front_response_v3"):
                     import creature_pair_capture as pairs
                     if pairs.enabled(c):
                         pair_writer = pairs.PairWriter({k: streams[k] for k in pairs.STREAMS}, c["outer_steps"])
@@ -943,13 +943,13 @@ def audit_batch(folder, c, core_path, *, synthetic=False):
                     and {p.stem for p in folder.glob("*.jsonl")} == set(capture.streams(c, shared)),
                     "Creature stream binding population")
             for name, digest in result["stream_sha256"].items():
-                if c.get("study") == "front_response_v2":
+                if c.get("study") == "front_response_v3":
                     require(0 < (folder/(name+".jsonl")).stat().st_size <= 2**28, "Response capture size")
                 require(sha(folder / (name + ".jsonl")) == digest, "Creature original stream changed")
             compact_reader = capture.Reader(c, creatures, *initial_arrays(creatures, c)) if recording["active"] else None
             with ExitStack() as inputs:
                 split = False
-                if c.get("study") in ("pair_clock_v1","front_response_v2"):
+                if c.get("study") in ("pair_clock_v1","front_response_v3"):
                     import creature_pair_capture as pairs
                     split = pairs.enabled(c)
                 if split:

@@ -23,26 +23,32 @@ earlier decisions stay in the [dated history](SDK_PRODUCT_AND_ADAPTATION_ROADMAP
 <a id="current-execution-order---2026-12-20"></a>
 <a id="current-execution-order---2026-12-19"></a>
 
-**Resume from [comparison 90](../sdk/discovery/creature_comparison_component_v90.json).**
+**Resume from [comparison 91](../sdk/discovery/creature_comparison_component_v91.json).**
 [Verify source, ownership, identities and receipts](#resume-and-close-a-decision).
-The [projected Jolt warning](../sdk/discovery/creature_jolt_support_result_v1.json)
-gave half a second of notice in the recorded early losses.
+The [confirmation](../sdk/discovery/creature_front_response_design_v3.json)
+tests whether the unchanged standing result repeats.
 
-1. **Confirm standing on the two exact rear rolls.**
-   Repeat the [unchanged 1131 copies](../sdk/discovery/creature_front_response_result_v2.json)
-   across four turns and five placements with fresh starts.
-   Keep both hip changes and the four original controls in
-   their assigned slots. Require all sixteen unchanged stands
-   on the two rear rolls. Keep every other outcome separate.
-2. **Check a different response on Jolt.** Use the earlier
-   warning to change foot support directly. Compare with
-   unchanged motion and a contrasting action. Keep both signs,
-   copies, programs and builds. Check the late hip crossing on
-   body 4 separately. Stock effort stays unknown.
-3. **Measure speed beyond the transition.** Preserve the
-   [repeated Rapier result](../sdk/discovery/creature_wave_ramp_result_v3.json)
-   as the control. Keep continuing speed distinct from the
-   lead earned during the rise.
+1. **Check forty new starts.** Run the
+   [standing pilot](../sdk/discovery/creature_front_response_route_v3.json)
+   on clean published source. Require both hip changes
+   on the intended rear cases and agreement on every
+   measurement. Keep all earlier pilots ungraded.
+2. **Check the full twelve seconds.** Require the
+   same new pilot for the [first eighty](../sdk/discovery/creature_front_response_first_v3.json)
+   and [second eighty](../sdk/discovery/creature_front_response_second_v3.json).
+   Retain the joint and delivery vetoes, timing and
+   other placements. A full repeat requires all
+   sixteen unchanged rear stands.
+3. **Change foot support on Jolt.** Compare a brief
+   response at the [projected tilt warning](../sdk/discovery/creature_jolt_support_result_v1.json)
+   against unchanged motion and a contrasting response.
+   Check both signs, copies, programs and builds.
+   Keep stock effort unknown and the late body 4 hip
+   crossing separate.
+4. **Test continuing speed separately on Rapier.**
+   Keep the [repeated earlier rise](../sdk/discovery/creature_wave_ramp_result_v3.json)
+   as a reference. Report travel gained in transition
+   separately from subsequent progress.
 
 Use one native child at a time. Four contained offline readers can
 reconstruct a complete panel only after native work exits. Keep the
