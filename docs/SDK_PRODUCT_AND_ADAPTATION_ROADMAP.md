@@ -25,27 +25,27 @@ earlier decisions stay in the [dated history](SDK_PRODUCT_AND_ADAPTATION_ROADMAP
 <a id="current-execution-order---2026-12-20"></a>
 <a id="current-execution-order---2026-12-19"></a>
 
-**Resume from [comparison 94](../sdk/discovery/creature_comparison_component_v94.json).**
+**Resume from [comparison 95](../sdk/discovery/creature_comparison_component_v95.json).**
 [Verify source, ownership, identities and receipts](#resume-and-close-a-decision).
-The [Jolt wave pause](../sdk/discovery/creature_jolt_lean_result_v2.json)
-met both windows on all eight early losses. Preserve
-the extra knee variant and the late body 4 hip crossing.
+The [continuing speed analysis](../sdk/discovery/creature_wave_speed_result_v1.json)
+locates the largest Rapier deficit in the final quarter
+of all 48 cycles. The next walking question concerns the
+stride after the rise.
 
-1. **Measure continuing travel on Rapier.** Read the
-   last two cycles of the [restoration repeat](../sdk/discovery/creature_wave_ramp_result_v3.json).
-   Separate travel lost in reverse from slow forward
-   travel before choosing the next stride test.
-2. **Retry the interrupted standing comparison.**
-   Use a new operating budget after the [Warp timeout](../sdk/discovery/creature_front_response_failure_v3.json).
-   Keep the same twelve seconds, five placements,
-   seed, arms and rules. Rebuild the pilot and both
-   comparison groups from fresh starts.
-3. **Confirm the Jolt lead.** Repeat the projected
-   warning, 48 commands at zero wave amplitude and
-   64-command rise against unchanged motion. Keep
-   both builds, programs, signs and copies and the
-   knee variant. Check the complete twelve seconds
-   before isolating any part of the response.
+1. **Reopen the interrupted Warp repeat.** Use a new
+   declaration after the [incomplete comparison](../sdk/discovery/creature_front_response_failure_v3.json).
+   Allow more wall time. Keep both unchanged copies of
+   1131 in the original slots. Rebuild the pilot and
+   both groups. Require all sixteen rear stands and
+   preserve every other placement and veto.
+2. **Repeat the Jolt pause.** Use the [same intervention](../sdk/discovery/creature_jolt_lean_result_v2.json)
+   and the full twelve seconds. Retain both programs,
+   builds, signs, copies and the knee correction.
+   Separate the late hip crossing from the early tilt.
+3. **Change the continuing stride on Rapier.** Check
+   identical motion through the [earlier restoration](../sdk/discovery/creature_wave_ramp_result_v3.json).
+   Measure travel over complete cycles after step 1,440.
+   Retain all guard cases and measure late stability.
 
 Use one native child at a time. Four contained offline readers can
 reconstruct a complete panel only after native work exits. Keep the

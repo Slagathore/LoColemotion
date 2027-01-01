@@ -4327,6 +4327,67 @@ carries all four openings forward. Retain the earlier motor projection
 sources, licensing limits and distinction between Jolt images.
 These comparisons add no outside data, training authority or release claim.
 
+### 2027-01-01. Accounting for speed over the last two Rapier cycles
+
+**Why the early advantage levels off**
+
+In the [second timing comparison](../../sdk/discovery/creature_wave_ramp_result_v3.json)
+the immediate rise gained 15.93 cm over waiting by
+twelve seconds. After eighteen seconds the gain was
+16.21 cm. The [cycle analysis](../../sdk/discovery/creature_wave_speed_result_v1.json)
+asks how much of the remaining shortfall comes from
+travel in reverse.
+
+Reopen the two three-second cycles beginning at command
+1,440 and 1,800 on all 24 recorded walks. Integrate
+the forward velocity of the center of mass at 120 Hz.
+Keep torso displacement separate. For each interval
+compare its velocity with the 0.20 m/s request.
+Preserve the two copies of each signed start. The
+copies are dependent.
+
+**Mean velocity over sixteen cycles per program**
+
+| Opening or restoration | Recorded | Set negative samples to zero | Give them 0.20 m/s |
+| --- | ---: | ---: | ---: |
+| Opening 7 | 0.11989 m/s | 0.12088 m/s | 0.13400 m/s |
+| Immediate rise | 0.12084 m/s | 0.12177 m/s | 0.13323 m/s |
+| Wait 32 commands | 0.12036 m/s | 0.12153 m/s | 0.13528 m/s |
+
+No single cycle reached the request under either
+substitution. The arithmetic keeps every other velocity
+fixed. A physical intervention could change those
+other intervals too.
+
+**Distance lost with the immediate rise**
+
+The average three-second cycle fell 23.75 cm short
+of the requested 60 cm. Moving forward below the
+request, including any stationary intervals, cost
+20.59 cm. The reverse intervals cost another 3.72 cm
+including 0.28 cm of actual backward travel. Faster
+intervals recovered 0.56 cm.
+
+| Quarter | Mean speed | Mean distance short | Reverse samples across 16 cycles |
+| --- | ---: | ---: | ---: |
+| First | 0.1520 m/s | 3.60 cm | 0 |
+| Second | 0.1140 m/s | 6.45 cm | 6 |
+| Third | 0.1536 m/s | 3.48 cm | 0 |
+| Fourth | 0.0638 m/s | 10.21 cm | 324 |
+
+The last quarter lost the most distance in all 48
+cycles across the three programs. Even the second
+quarter, with few reversals, fell well short. In the
+next physical comparison keep the first 1,440 commands
+and test a continuing stride change against the same
+immediate rise. Preserve the terminal vetoes, measured
+effort and complete cycles.
+
+Two readings agreed on 17,280 commands and 17,304
+states after 258 constructed checks. They opened no
+world and changed no grade. These observations concern
+the two exposed bodies and the original signed starts.
+
 ### 2027-01-01. Foot support after the projected Jolt warning
 
 **A pause kept both programs moving**

@@ -310,6 +310,15 @@ body 4 sign 1 returns later crossed the joint 7 angle boundary.
 Neither the delay nor the early distance gain establishes safe
 walking for twelve seconds.
 
+[Component 95](../sdk/discovery/creature_comparison_component_v95.json)
+accounts for [two full Rapier cycles](../sdk/discovery/creature_wave_speed_result_v1.json)
+after the opening. Slow forward travel cost the immediate
+rise about 20.6 cm per cycle. Replacing reverse samples
+with command speed still left all sixteen cycles short.
+The last quarter accounted for the largest loss under
+all three schedules. Keep the opening fixed and test
+the continuing stride on fresh starts.
+
 [Component 94](../sdk/discovery/creature_comparison_component_v94.json)
 records the [pause and gradual return on Jolt](../sdk/discovery/creature_jolt_lean_result_v2.json).
 On the negative offset of body 2, both programs
