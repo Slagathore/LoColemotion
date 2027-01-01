@@ -4327,6 +4327,73 @@ carries all four openings forward. Retain the earlier motor projection
 sources, licensing limits and distinction between Jolt images.
 These comparisons add no outside data, training authority or release claim.
 
+### 2026-12-31. The earlier ramp and its fresh comparison over eighteen seconds
+
+**What repeated**
+
+All 24 [new Rapier walks](../../sdk/discovery/creature_wave_ramp_result_v3.json)
+completed eighteen seconds and passed the motion and
+delivery checks. Opening 7 was eligible throughout.
+Both gradual responses stayed ahead of it through the
+final six seconds on every paired start. Starting the
+rise at the warning beat holding zero amplitude for
+32 commands and then making the same rise. This was the
+[registered comparison](../../sdk/discovery/creature_wave_ramp_design_v3.json).
+
+Each row covers two fresh repetitions of three programs.
+The advantage columns give the earlier rise minus the
+delayed rise in centimeters. The final column compares
+the earlier rise with opening 7 using displacement from
+the registered two-second boundary. The two copies
+gave the same measurements.
+
+| Body | Signed start in m/s | Cue command | Advantage at 12 s | At 15 s | At 18 s | Lead over opening at 18 s |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2 | -0.0045 | 1,098 | 15.99 | 16.34 | 15.81 | 30.80 |
+| 2 | +0.0045 | 1,098 | 16.12 | 17.27 | 17.48 | 33.02 |
+| 4 | -0.0045 | 1,096 | 15.25 | 14.87 | 15.17 | 38.43 |
+| 4 | +0.0045 | 1,096 | 16.36 | 15.82 | 16.38 | 42.00 |
+
+**Where the distance came from**
+
+The mean advantage over the delayed rise was already
+15.93 cm at twelve seconds. It grew by another 0.28 cm
+in the last six seconds, ending at 16.21 cm. The gap
+shrank slightly on both negative starts and grew on
+both positive starts. All programs briefly moved
+backward during the final six seconds. Every response
+made positive net progress in each three-second interval.
+
+Mean mass center speed along world X over the last
+six seconds was 0.12084 m/s for the earlier rise,
+0.12036 m/s for the delayed rise and 0.11989 m/s for
+opening 7. The timing result gives a repeatable distance
+advantage on these cases. Higher sustained speed needs
+its own comparison.
+
+**How exact was the repeat**
+
+The [two archive analyses](../../sdk/discovery/creature_wave_timing_result_v2.json)
+checked the original and fresh panels after 1,207
+controls. The comparison covered all 48 journals,
+103,728 measured boundaries and 103,680 command
+replies. The first motor difference between schedules
+came on the warning command, with the first measured
+motion change one boundary later. All 24 corresponding
+histories matched the [previous panel](../../sdk/discovery/creature_wave_ramp_result_v2.json)
+on every compared channel, including warning times.
+The two publications and their attempt identities remain
+distinct.
+
+The six new pilot starts supplied 9,360 commands. Serial
+and four-worker replay agreed. Both roles passed 1,589
+checks in 63 suites and all adapter checks. The pilot
+did not contribute to the score. The main role supplied
+51,840 commands. There were no invalid or withheld starts.
+Four exposed body and sign conditions remain four. This
+result gives no evidence on a new body or another engine
+and grants no automatic adoption, training or release.
+
 ### 2026-12-31. Checking the earlier restoration lead on fresh starts
 
 **A fresh comparison on the same cases**

@@ -310,6 +310,15 @@ body 4 sign 1 returns later crossed the joint 7 angle boundary.
 Neither the delay nor the early distance gain establishes safe
 walking for twelve seconds.
 
+[Component 89](../sdk/discovery/creature_comparison_component_v89.json)
+closes the [fresh Rapier comparison](../sdk/discovery/creature_wave_ramp_result_v3.json).
+Both gradual rises retained their gains in every exposed
+condition. Starting at the warning won all eight pairs
+again. The [two archive reads](../sdk/discovery/creature_wave_timing_result_v2.json)
+found complete agreement on all 24 histories. The mean
+advantage over waiting grew from 15.93 cm to 16.21 cm
+between 12 and 18 seconds. Continuing speed is still open.
+
 [Component 88](../sdk/discovery/creature_comparison_component_v88.json)
 requires a [new Rapier pilot and panel](../sdk/discovery/creature_wave_ramp_v3.json)
 on the same four exposed conditions as the

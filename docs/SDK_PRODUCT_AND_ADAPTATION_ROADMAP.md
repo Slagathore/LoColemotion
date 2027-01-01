@@ -23,30 +23,28 @@ earlier decisions stay in the [dated history](SDK_PRODUCT_AND_ADAPTATION_ROADMAP
 <a id="current-execution-order---2026-12-20"></a>
 <a id="current-execution-order---2026-12-19"></a>
 
-**Resume from [comparison 88](../sdk/discovery/creature_comparison_component_v88.json).**
+**Resume from [comparison 89](../sdk/discovery/creature_comparison_component_v89.json).**
 [Verify source, ownership, identities and receipts](#resume-and-close-a-decision).
-The [Rapier confirmation](../sdk/discovery/creature_wave_ramp_design_v3.json)
-uses both signs, both bodies and all three programs.
+The [earlier Rapier rise](../sdk/discovery/creature_wave_ramp_result_v3.json)
+won again and [all 24 trajectories matched](../sdk/discovery/creature_wave_timing_result_v2.json).
+Keep this result limited to the exposed starts.
 
-1. **Check six fresh pilot starts.** Run the
-   [registered pilot](../sdk/discovery/creature_wave_ramp_v3.json)
-   on clean published source. Require serial and
-   partitioned agreement through 1,560 commands.
-   Keep every earlier pilot closed.
-2. **Repeat the 24 eighteen-second walks.** Require
-   the new pilot and its independent reader on the
-   same publication. Retain all vetoes. Compare
-   every command and measured boundary with the
-   [earlier panel](../sdk/discovery/creature_wave_ramp_result_v2.json).
-   Report the timing decision and exact agreement separately.
-3. **Measure support before the Jolt warning.** Use
-   [both builds and both signs](../sdk/discovery/creature_jolt_lean_result_v1.json).
-   Keep the later rear hip crossing on body 4 separate.
-   Stock effort remains unknown.
-4. **Confirm unchanged standing.** Preserve the
-   [two exact rear rolls](../sdk/discovery/creature_front_response_result_v2.json)
-   and all controls. Check the full twelve seconds on
-   new starts before changing a pose or adding walking.
+1. **Check support before the Jolt warning.** Use the
+   [unchanged programs](../sdk/discovery/creature_jolt_lean_result_v1.json)
+   on both signed starts, both bodies, both copies and both
+   builds. Compare earlier tilt, its trend and available
+   foot support without changing the old grades. Keep the
+   late hip crossing on body 4 separate and stock effort unknown.
+2. **Confirm standing on the original rear rolls.** Require
+   both unchanged copies of 1131 in all four turns on the
+   [two exact starts](../sdk/discovery/creature_front_response_result_v2.json).
+   Retain the controls, other three placements and all
+   twelve seconds before extending to other starts.
+3. **Change the next mechanism to match the loss.**
+   Use the Jolt support result to select preparation
+   or foot placement. On Rapier keep the earlier rise
+   as a control and measure speed after settling apart
+   from distance earned in transition.
 
 Use one native child at a time. Four contained offline readers can
 reconstruct a complete panel only after native work exits. Keep the
