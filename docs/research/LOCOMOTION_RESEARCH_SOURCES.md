@@ -4327,6 +4327,89 @@ carries all four openings forward. Retain the earlier motor projection
 sources, licensing limits and distinction between Jolt images.
 These comparisons add no outside data, training authority or release claim.
 
+### 2027-01-01. Testing a brief return toward neutral on Jolt
+
+**Change support before the early loss**
+
+Changing gait after the [original tilt warning](../../sdk/discovery/creature_jolt_lean_result_v1.json)
+delayed the first loss by at most eight commands.
+The [earlier projection](../../sdk/discovery/creature_jolt_support_result_v1.json)
+gave sixty commands of notice on all eight affected
+controls. None of the other 24 controls triggered it.
+That gives the feet time to move before the tilt veto.
+Changing the opening would also disturb the starts
+that have no early problem.
+
+The [new comparison](../../sdk/discovery/creature_jolt_lean_design_v2.json)
+keeps both programs, both lateral offsets and both Jolt
+builds. Check the current tilt and its change over the
+last twelve commands. Add twice that change to the
+current tilt. On commands 182 through 299, require
+tilt above 0.05 rad and projected tilt above 0.20 rad
+on three consecutive observations. Act on the third.
+Keep the clock running. Never trigger twice.
+
+| Response | First 48 commands after the warning, including the cue | Next 64 commands |
+| --- | --- | --- |
+| Keep | Continue the same program | Keep going |
+| Plant | Set the standard lateral wave amplitude to zero | Raise amplitude smoothly to one |
+| Brace | Use the same zero wave and request opposite knee corrections | Remove the extra request and use the same rise |
+
+Stride 187 accepts only unit amplitude. Both changes
+therefore use the standard wave during the intervention.
+For the rise use three times the squared fraction minus
+twice the cubed fraction, with fractions from 1/64 to one.
+Restore the original program at its current tick.
+The knee requests are +0.25 rad/s on the left and
+-0.25 on the right. Keep the normal hip proposals,
+the absolute bound of 0.25 and the change limit of
+0.02 rad/s per command. Verify numerical changes in the
+delivered velocities, including a knee difference between
+the two responses during the initial 48 commands.
+
+**Check delivery separately from motion**
+
+The first offline replay reached its 1,800 second
+limit. It opened no world and gave no decision.
+A fresh identity used the same staged source and
+program under a 7,200 second ceiling. The complete
+check covered the 32 unchanged recordings and eight
+short prefixes. In 48,480 recorded command intervals
+the two readers agreed on every original history.
+On each of the eight affected histories both changes
+reached the command path and the knee change separated
+on the intended joints. These are calculations using
+earlier observations. Only new motion can show what
+follows a changed command.
+
+Both new schedules passed 1,009 checks across 56
+suites. Each stock input passed 99 adapter controls
+and each measured input passed 107. The 24 ungraded
+starts last 300 commands. They cover the early change
+on body 2. Require agreement between the serial reader
+and four partitions before the 96 longer starts.
+The longer reader partitions have 5,400 seconds to
+allow for variable recording costs. Keep 900 seconds
+for each physical child and the pilot partitions.
+
+**What would count as a rescue**
+
+For each change require all eight pairs at the negative
+offset of body 2 to preserve the history through the
+cue observation, change the command there, and finish
+both windows without a motion veto. Check forward travel
+from the start and from step 240 through the ends of
+the 520 and 1,440 command windows. Require eligibility
+on the measured build. The stock build must lack only
+the effort reading. Keep every other pair identical,
+including any late hip crossing on body 4.
+
+Record contact at each foot for the next sixty samples
+and retain tilt and veto timing. Contact alone does
+not measure load. Credit any improvement only to the
+combination tested. These exposed starts cannot support
+claims about new bodies, engines or release readiness.
+
 ### 2027-01-01. Fresh starts with the original standing controller
 
 **A valid pilot and an interrupted comparison**

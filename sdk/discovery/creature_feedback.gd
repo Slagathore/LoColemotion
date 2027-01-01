@@ -191,7 +191,7 @@ func _gated_input() -> bool:
 			match probe:
 				0: frozen["continuation"].erase("action")
 				1: frozen["continuation"]["action"] = "v187"
-				2: frozen["continuation"]["action"] = "swap" if packet["continuation"]["action"] == "keep" else "keep"
+				2: frozen["continuation"]["action"] = "plant" if packet["continuation"]["action"] == "keep" else "keep"
 				3: frozen["decisions"] = 209
 				4: frozen["cell_id"] = str(packet["cell_id"]) + "_other"
 				_: frozen["schema_version"] = "locolemotion_stride_transfer_input_v1"

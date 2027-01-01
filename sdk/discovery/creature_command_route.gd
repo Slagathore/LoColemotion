@@ -99,7 +99,7 @@ static func _signed_role(doc: Dictionary) -> bool:
 			return false
 		external += "_%s_%d" % [spec["program"], int(spec["repetition"])]
 		if early:
-			if spec.get("action") not in ["keep", "swap", "v109"]:
+			if spec.get("action") not in ["keep", "plant", "brace"]:
 				return false
 			external += "_" + str(spec["action"])
 	var profile := "joint_population_27"

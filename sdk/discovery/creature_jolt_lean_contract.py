@@ -14,14 +14,14 @@ import creature_stride_transfer_contract as transfer
 from creature_stride_transfer_contract import controller_image, IMAGE
 from run_creature_host_caps import ROOT, D, ARCHIVE, sha, load
 
-PLAN = D / "creature_jolt_lean_v1.json"
-DESIGN = D / "creature_jolt_lean_design_v1.json"
-COMPONENT = D / "creature_comparison_component_v84.json"
+PLAN = D / "creature_jolt_lean_v2.json"
+DESIGN = D / "creature_jolt_lean_design_v2.json"
+COMPONENT = D / "creature_comparison_component_v93.json"
 FIELD = "jolt_lean"
 READER = D / "check_creature_jolt_lean.py"
 ATTEMPT = "locolemotion_jolt_lean_attempt_v1"
-DESIGN_SHA = "1f33dabe5fb0232d5856b9f00fada68cb886bd1e8c1d29b9d6562c736adb90ce"
-EXTRA = ("stride-jolt-lean","test_creature_jolt_lean",52)
+DESIGN_SHA = "533d47744cb1b205f08b6546e288f8c3028b5797c9377849e26bd8a0a06fbbb0"
+EXTRA = ("stride-jolt-lean","test_creature_jolt_lean",70)
 GATES = transfer.GATES + [EXTRA]
 CHECKS = dict(zip(PROJECTS, (99,107), strict=True))
 
@@ -31,7 +31,7 @@ def keys(route=True):
 
 
 def template():
-    require(sha(DESIGN)==DESIGN_SHA, "Changed early angle comparison")
+    require(sha(DESIGN)==DESIGN_SHA, "Changed projected tilt comparison")
     d = load(DESIGN)
     refs = d["predecessors"]
     history = {k:load(checked(ROOT,f)) for k,f in refs.items()}
@@ -42,18 +42,23 @@ def template():
             and history["angles"]["summary"]["agreement"] is True
             and "jolt-action" in history["actions"]["studies"]
             and history["warning"]["independent_agreement"] is True
-            and history["checkpoint"]["world_build_count"]==0, "Unconfirmed predecessors")
+            and history["checkpoint"]["source_pins"]
+            and history["earlier_result"]["declaration"] == refs["earlier_plan"]
+            and history["earlier_result"]["accounting_agreement"] is True
+            and history["projection"]["observations"]["independent_agreement"] is True
+            and history["projection"]["observations"]["decision"]["selected"] == "project",
+            "Unconfirmed predecessors")
     require(d["schema_version"]=="locolemotion_jolt_lean_design_v1"
-            and (d["id"],d["route"])==("sdk2-jolt-lean-v1","sdk2-jolt-lean-route-v1")
+            and (d["id"],d["route"])==("sdk2-jolt-lean-v2","sdk2-jolt-lean-route-v2")
             and d["hosts"]==list(PROJECTS) and d["measured_hosts"]==[PROJECTS[1]]
-            and d["programs"]==["r7","v187"] and d["changes"]==["keep","swap","v109"]
+            and d["programs"]==["r7","v187"] and d["changes"]==["keep","plant","brace"]
             and (d["route_steps"],d["steps"],d["route_controls"],d["main_controls"])==(300,1440,7200,138240)
             and (d["route_worlds"],d["main_worlds"])==(24,96)
             and d["gate_only_controls"]==CHECKS and d["reader_schedule"]["width"]==4
-            and d["reader_schedule"]["limit_s"]==2400 and d["reader_schedule"]["route_limit_s"]==900 and d["reader_schedule"]["reference"]==base["reader_schedule"]["reference"]
+            and d["reader_schedule"]["limit_s"]==5400 and d["reader_schedule"]["route_limit_s"]==900 and d["reader_schedule"]["reference"]==base["reader_schedule"]["reference"]
             and d["test_images"]["sweep"]==base["test_images"]["sweep"]
             and d["test_images"]["discovery"]==9 and len(GATES)==56
-            and sum(t[-1] for t in GATES)==991
+            and sum(t[-1] for t in GATES)==1009
             and not any(d[k] for k in ("physical_acceptance_authority","model_trained","automatic_adoption",
                 "release_authority","training_data_authority","challenge_execution_authority","qualification_authority",
                 "equivalence_authority","world_build_count","solver_steps")), "Crossed Jolt schedule")
@@ -143,6 +148,12 @@ def confirm_pilot(result):
             require(pair["identified"] is True and pair["windows"]["route"]["early_tilt_repeated"] is True
                     and pair["joints"] and 184<=pair["cue"]==pair["response_cue"]==pair["numerical"]<300,
                     "Unmeasured Jolt response")
+            if name.endswith("_brace"):
+                extra = pair["knee"]
+                require(extra["separated"] is True and extra["joints"]
+                        and set(extra["joints"]) <= {1,3,5,7}
+                        and pair["cue"] <= extra["tick"] < min(300,pair["cue"]+48),
+                        "Unmeasured knee response")
         else:
             require(pair["protected"] is True and pair["cue"] is pair["response_cue"] is pair["numerical"] is None,
                     "Changed guard during pilot")

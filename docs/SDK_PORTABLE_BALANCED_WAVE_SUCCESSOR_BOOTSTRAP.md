@@ -310,6 +310,16 @@ body 4 sign 1 returns later crossed the joint 7 angle boundary.
 Neither the delay nor the early distance gain establishes safe
 walking for twelve seconds.
 
+[Component 93](../sdk/discovery/creature_comparison_component_v93.json)
+registers [two brief Jolt responses](../sdk/discovery/creature_jolt_lean_design_v2.json).
+The earlier projection gave half a second of notice
+on eight recorded losses. Compare a pause in the
+wave with the same pause and a knee correction.
+Check both against unchanged motion. Require the
+correction to reach a knee first. The other starts
+must remain identical on each build. Stock effort
+remains unknown.
+
 [Component 92](../sdk/discovery/creature_comparison_component_v92.json)
 retains the [standing repeat](../sdk/discovery/creature_front_response_failure_v3.json)
 through a timeout in the second group. Both readings

@@ -21,21 +21,28 @@ PLUS = [0x3f800000]+ZERO[1:]
 NATIVE = ("motion","parameter","contact","command","observation","result")
 
 
-def schedule(cue=238, n=300, change="swap", program="r7"):
+def schedule(cue=238, n=300, change="plant", program="r7"):
     spec = dict(program=program,action=change)
     frames, commands = [], []
     for k in range(n+1):
         turn = cue is not None and cue-2<=k<=cue
         q = [math.sin(.16),0.,0.,math.cos(.16)] if turn else [0.,0.,0.,1.]
-        frames.append(dict(tick=k,segments=[dict(id="torso",q=q)]))
+        feedback = [dict(controller=dict(bears_support=i in (1,2)), contact=dict(bears_support=i in (1,2)))
+                    for i in range(4)]
+        frames.append(dict(tick=k,segments=[dict(id="torso",q=q)],feedback=feedback))
         if k==n:
             break
-        mode = program
-        if cue is not None and k>=cue:
-            mode = program if change=="keep" else ("v109" if change=="v109" else ("r7" if program=="v187" else "v187"))
-        start = "lateral_wave" if k<181 else live.FAMILY[mode]
-        request = dict(state=dict(semantic_step=k),command=dict(gait_family_id=start))
-        commands.append(dict(command=dict(request=request),reply=dict(tick=k)))
+        initial, level = live.Cell.select_command(7,187 if program=="v187" else None,k)
+        start = cue if cue is not None and k >= cue else None
+        amplitude, signed = live.response(change,start,k)
+        if amplitude is not None:
+            initial,level = "lateral_wave",amplitude
+        request = dict(state=dict(semantic_step=k),command=dict(gait_family_id=initial,gait_amplitude=level))
+        provider = dict(expected_provider_version=live.VERSION if signed else live.PROVIDER_VERSION,
+                        expected_model_id=live.MODEL if signed else "joint_population_27")
+        values = [dict(actuator_id=x,canonical_velocity_delta_rad_s=live.KNEES.get(x,0.)) for x in live.MOTORS]
+        packet = dict(provider_request=provider,provider_response=dict(ordered_corrections=values))
+        commands.append(dict(command=dict(request=request,resolution_request=packet),reply=dict(tick=k)))
     return dict(decisions=n,continuation=spec), frames, commands
 
 
@@ -48,7 +55,7 @@ def sample_panel(route, single=False):
     outputs["host_words"] = ZERO
     timeline = dict.fromkeys(NATIVE,"a")
     terminal = {k:"a" for k in NATIVE if k not in ("command","observation")}
-    order = [(*SAMPLE,"keep"),(*SAMPLE,"swap")] if single else live.schedule(route)
+    order = [(*SAMPLE,"keep"),(*SAMPLE,"plant")] if single else live.schedule(route)
     for case in order:
         engine,body,side,code,rep,change = case
         name = live.label(*case)
@@ -61,7 +68,7 @@ def sample_panel(route, single=False):
         target = affected and change!="keep"
         cue = 238 if affected else None
         status = "eligible" if measured else "unknown"
-        switched = ("v109" if change=="v109" else ("r7" if code=="v187" else "v187")) if target else code
+        switched = "lateral_wave" if target and route else live.FAMILY[code]
         phase = dict(cue=cue,first=cue if target else None,initial=code,action=change,terminal=switched)
         bad = affected and not target
         result = dict(first_at_600hz=1385 if bad else None,ties=[["tilt",None]] if bad else [],
@@ -69,7 +76,8 @@ def sample_panel(route, single=False):
         if not route:
             result.update(positive=target)
         stride = dict(route=result) if route else dict(screen=result,full=deepcopy(result))
-        outputs_now = dict(outputs,schedule="b",host_words=PLUS)
+        words = PLUS if change != "brace" else PLUS[:1]+[0xbf800000]+ZERO[2:]
+        outputs_now = dict(outputs,schedule="b",host_words=words)
         track = {key:[val]*(count+1) for key,val in state.items()}
         track.update({k:[val]*count for k,val in outputs.items()})
         for k in COMMAND[:-1]:
@@ -82,7 +90,7 @@ def sample_panel(route, single=False):
         rows[name] = dict(activation=phase,stride=stride,delivery=True)
         traces[name] = {k:["a"]*(count+(k in terminal)) for k in NATIVE}
         if target:
-            track["host_words"][cue] = PLUS
+            track["host_words"][cue] = words
             track["schedule"][cue] = "b"
             track["timeline"][cue] = dict(timeline,command="b")
             logs[name][cue] = dict(state,**outputs_now)
@@ -121,28 +129,29 @@ class Response(unittest.TestCase):
 
     def test_order(self):
         cases = list(live.schedule(False))
-        self.assertEqual(cases[:3],[(*SAMPLE,k) for k in ("keep","swap","v109")])
-        self.assertEqual(cases[24:27],[(STOCK,2,0,"v187",1,k) for k in ("v109","swap","keep")])
+        self.assertEqual(cases[:3],[(*SAMPLE,k) for k in ("keep","plant","brace")])
+        self.assertEqual(cases[24:27],[(STOCK,2,0,"v187",1,k) for k in ("brace","plant","keep")])
         self.assertTrue(all(t[0]==METER for t in cases[48:]))
 
     def test_bad_role(self):
         self.refused(list,live.schedule(1))
 
-    def test_swap(self):
-        for start,end in [("r7","v187"),("v187","r7")]:
-            self.assertEqual(live.variant(start,"swap",True),end)
-            self.assertEqual(live.variant(start,"swap",False),start)
+    def test_transient(self):
+        for tag in ("plant","brace"):
+            self.assertEqual(live.response(tag,None,217),(None,False))
+            for d in range(48):
+                self.assertEqual(live.response(tag,217,217+d),(0.,tag=="brace"))
+            self.assertEqual(live.response(tag,217,217+112),(None,False))
 
-    def test_fast(self):
-        for start in ("v187","r7"):
-            self.assertEqual(live.variant(start,"v109",True),"v109")
-            self.assertEqual(live.variant(start,"v109",False),start)
-            self.assertEqual(live.variant(start,"keep",True),start)
+    def test_rise(self):
+        for j in range(1,65):
+            self.assertEqual(live.response("brace",224,224+47+j),((192-2*j)*j*j/262144, False))
+        self.assertEqual(live.response("keep",224,224),(None,False))
 
-    def test_bad_family(self):
-        self.refused(live.variant,"v109","swap",True)
-        self.refused(live.variant,"r7","other",True)
-        self.refused(live.variant,"r7","swap",1)
+    def test_bad_response(self):
+        for args in (("other",217,220),("plant",True,225),("brace",225,224),("brace",300,301),
+                     ("keep",None,True),("plant",183,200),("brace",217,1440)):
+            self.refused(live.response,*args)
 
     def test_clock(self):
         watch = live.Watch()
@@ -211,8 +220,8 @@ class Response(unittest.TestCase):
                 self.assertEqual(v["cue"],238)
 
     def test_long_hold(self):
-        p,frames,commands = schedule(299,1440,"v109")
-        self.assertEqual(live.activation(p,frames,commands)["terminal"],"v109")
+        p,frames,commands = schedule(299,1440,"brace","v187")
+        self.assertEqual(live.activation(p,frames,commands)["terminal"],live.FAMILY["v187"])
         commands[-1]["command"]["request"]["command"]["gait_family_id"] = "lateral_wave"
         self.refused(live.activation,p,frames,commands)
 
@@ -238,7 +247,7 @@ class Response(unittest.TestCase):
 
     def test_wait(self):
         p,frames,c = schedule()
-        c[238]["command"]["request"]["command"]["gait_family_id"] = live.FAMILY["r7"]
+        c[238]["command"]["request"]["command"]["gait_amplitude"] = 1.
         self.refused(live.activation,p,frames,c)
 
     def test_no_response(self):
@@ -246,7 +255,7 @@ class Response(unittest.TestCase):
         w = live.activation(p,frames,c)
         self.assertIsNone(w["cue"])
         self.assertIsNone(w["first"])
-        self.assertEqual(w["terminal"],"r7")
+        self.assertEqual(w["terminal"],live.FAMILY["r7"])
 
     def test_positive_words(self):
         self.assertEqual(marks.numeric(ZERO,PLUS),[0])
@@ -368,7 +377,7 @@ class Response(unittest.TestCase):
     def test_unchanged_guard(self):
         p,r,s,*_ = sample_panel(True)
         # A new native contact at the terminal state invalidates a protected pair.
-        key = live.label(STOCK,2,1,"r7",0,"v109")
+        key = live.label(STOCK,2,1,"r7",0,"brace")
         s[key]["timeline"][-1] = dict(s[key]["timeline"][-1],contact="new")
         z = marks.evaluate(list(p.values()),r,s,True)
         self.assertTrue(z["all_switched"])
@@ -381,12 +390,12 @@ class Response(unittest.TestCase):
 
     def test_no_shared_success(self):
         p,r,s,*_ = sample_panel(False)
-        key = live.label(METER,4,1,"r7",1,"swap")
+        key = live.label(METER,4,1,"r7",1,"plant")
         s[key]["timeline"][-1] = dict(s[key]["timeline"][-1],motion="other")
         z = marks.evaluate(list(p.values()),r,s,False)["assessment"]["alternatives"]
-        self.assertEqual(z["swap"]["preserved"],23)
-        self.assertFalse(z["swap"]["lead"])
-        self.assertTrue(z["v109"]["lead"])
+        self.assertEqual(z["plant"]["preserved"],23)
+        self.assertFalse(z["plant"]["lead"])
+        self.assertTrue(z["brace"]["lead"])
 
     def test_job_order(self):
         for role in (True,False):
@@ -395,12 +404,12 @@ class Response(unittest.TestCase):
             self.refused(jobs.divide,ids,role)
 
     def test_wrong_packet(self):
-        original = dict(program="v187",first_tick=181,family=live.FAMILY["v187"],repetition=0,action="swap")
-        p = dict(host=STOCK,cell_id=live.label(STOCK,2,0,"v187",0,"swap"),decisions=300,
+        original = dict(program="v187",first_tick=181,family=live.FAMILY["v187"],repetition=0,action="plant")
+        p = dict(host=STOCK,cell_id=live.label(STOCK,2,0,"v187",0,"plant"),decisions=300,
                  schema_version=live.SCHEMA,continuation=original)
         self.assertEqual(live.previous(p)["decisions"],209)
         for change in (dict(host="mujoco"),dict(schema_version=live.base.SCHEMA),dict(decisions=209),
-                       dict(cell_id=p["cell_id"]+"_keep"),dict(continuation=dict(original,action="v109"))):
+                       dict(cell_id=p["cell_id"]+"_keep"),dict(continuation=dict(original,action="brace"))):
             self.refused(live.previous,dict(p,**change))
 
     def test_signed_declaration(self):
@@ -424,10 +433,152 @@ class Response(unittest.TestCase):
         jobs.verify_audit(audit, route, "reader", early=early)
 
     def test_main_budget(self):
-        self.replay_clock(False,2400*10**9,True)
-        self.refused(self.replay_clock,False,2400*10**9+1,True)
+        self.replay_clock(False,5400*10**9,True)
+        self.refused(self.replay_clock,False,5400*10**9+1,True)
 
     def test_no_budget_transfer(self):
         for route,early in ((False,False),(True,False),(True,True)):
             self.replay_clock(route,900*10**9,early)
             self.refused(self.replay_clock,route,900*10**9+1,early)
+
+    def check_projection(self, past, now, wanted):
+        series = [0.]*300
+        series[170:173] = [past]*3
+        series[182:185] = [now]*3
+        detector = live.Watch()
+        for k,v in enumerate(series):
+            detector.accept(k,v)
+        self.assertEqual(wanted,detector.cue)
+        self.assertEqual(wanted,review.first_warning(series))
+
+    def test_projection_only(self):
+        self.check_projection(.06,.11,184)
+
+    def test_falling_angle(self):
+        self.check_projection(.25,.21,None)
+
+    def test_threshold_order(self):
+        self.check_projection(.05,.10,None)
+        self.check_projection(.05,math.nextafter(.10,1.),184)
+
+    def test_strict_current_angle(self):
+        self.check_projection(0.,.05,None)
+
+    def test_past_age(self):
+        # A one-command shift of the history window would create a third hit.
+        row = [0.] * 300
+        row[170] = .12
+        row[182:185] = [.11]*3
+        detector = live.Watch()
+        self.assertEqual([detector.accept(i,v) for i,v in enumerate(row)],[None]*300)
+        self.assertIsNone(review.first_warning(row))
+
+    def test_active_counts(self):
+        for code in ("r7","v187"):
+            for tag in live.ACTIONS:
+                p,f,c = schedule(217,1440,tag,code)
+                got = live.activation(p,f,c)
+                self.assertEqual(got["terminal"],live.FAMILY[code])
+                self.assertEqual((got["neutral"],got["rise"]),(0,0) if tag=="keep" else (48,64))
+                self.assertEqual(got["braced"],48 if tag=="brace" else 0)
+                self.assertEqual(got["support"],review.support(f,217))
+                self.assertEqual(got["support"]["feet"],[0,60,60,0])
+
+    def test_truncated_pilot(self):
+        p,f,c = schedule(299,300,"brace","v187")
+        got = live.activation(p,f,c)
+        self.assertEqual((got["neutral"],got["braced"],got["rise"]),(1,1,0))
+        self.assertEqual(got["support"]["masks"],[6])
+        self.assertEqual(got["terminal"],"lateral_wave")
+
+    def test_clock_restoration(self):
+        p,f,c = schedule(217,1440,"brace","v187")
+        c[328]["command"]["request"]["command"]["gait_family_id"]=live.FAMILY["v187"]
+        self.refused(live.activation,p,f,c)
+
+    def test_semantic_feet(self):
+        p,f,c = schedule(217,300,"plant")
+        f[217]["feedback"][3]["controller"]["bears_support"]=True
+        f[218]["feedback"][0]["controller"]["bears_support"]=True
+        f[277]["feedback"][3]["controller"]["bears_support"]=True
+        f[278]["feedback"][3]["controller"]["bears_support"]=True
+        summary = live.activation(p,f,c)["support"]
+        self.assertEqual(summary["masks"],[7]+[6]*58+[14])
+        self.assertNotEqual(summary,review.support(f,217))
+
+    def test_missing_support(self):
+        p,f,c = schedule(217)
+        f[234]["feedback"].pop()
+        self.refused(live.activation,p,f,c)
+        self.refused(review.support,f,217)
+
+    def test_wrong_knee_sign(self):
+        p,f,c = schedule(217,300,"brace")
+        rr = c[237]["command"]["resolution_request"]["provider_response"]["ordered_corrections"][7]
+        rr["canonical_velocity_delta_rad_s"]=.25
+        self.refused(live.activation,p,f,c)
+
+    def test_crossed_provider(self):
+        p,f,c = schedule(217,300,"brace")
+        for j in (216,217,264,265):
+            model = c[j]["command"]["resolution_request"]["provider_request"]
+            good = model["expected_model_id"]
+            model["expected_model_id"] = "other"
+            self.refused(live.activation,p,f,c)
+            model["expected_model_id"] = good
+
+    def test_brace_binding(self):
+        class Hash:
+            def canonicalize_json(self,item):
+                return dict(sha256=identity(item).hex())
+        limits = [dict(actuator_id=k,maximum_absolute_correction_rad_s=.25,
+                       maximum_slew_per_step_rad_s=.02) for k in live.MOTORS]
+        packet = dict(expected_model_id="joint_population_27",expected_model_sha256="1"*64,
+                      expected_provider_version=live.PROVIDER_VERSION,
+                      safety_envelope=dict(ordered_actuator_limits=limits))
+        old = deepcopy(packet)
+        model = live.brace_packet(Hash(),packet)
+        self.assertEqual(old,packet)
+        self.assertNotEqual(packet["expected_model_sha256"],model["expected_model_sha256"])
+        self.assertEqual(model["expected_provider_version"],live.VERSION)
+        self.refused(live.brace_packet,Hash(),model)
+        for field in ("maximum_absolute_correction_rad_s","maximum_slew_per_step_rad_s","actuator_id"):
+            bad = deepcopy(packet)
+            bad["safety_envelope"]["ordered_actuator_limits"][2][field]=.4
+            self.refused(live.brace_packet,Hash(),bad)
+
+    def test_separation(self):
+        for t in (216,217,264,265):
+            for joint in range(8):
+                other = [ZERO]*300
+                other[t] = ZERO.copy()
+                other[t][joint] = 0xbf800000
+                got = marks.extra_action([ZERO]*300,other,217)
+                self.assertEqual(got["separated"],217<=t<=264 and joint%2==1)
+                self.assertEqual(got["joints"],[joint])
+        self.assertFalse(marks.extra_action([ZERO],[[0x80000000]*8],None)["separated"])
+
+    def test_masked_brace(self):
+        p,r,s,*_ = sample_panel(True)
+        s[live.label(*SAMPLE,"brace")]["host_words"][238] = PLUS
+        self.assertFalse(marks.evaluate(list(p.values()),r,s,True)["route_ready"])
+
+    def test_arm_specific_loss(self):
+        p,r,s,*_ = sample_panel(False)
+        s[live.label(*SAMPLE,"brace")]["host_words"][238] = PLUS
+        a = marks.evaluate(list(p.values()),r,s,False)["assessment"]["alternatives"]
+        self.assertTrue(a["plant"]["lead"])
+        self.assertFalse(a["brace"]["lead"])
+        self.assertEqual(a["brace"]["identified"],7)
+
+    def test_forged_separation(self):
+        z = full_check(True)
+        next(v for v in z["comparisons"] if "knee" in v)["knee"]["joints"]=[0]
+        self.refused(gate.confirm_pilot,z)
+
+    def test_without_lookahead(self):
+        a = [0.]*300
+        a[213:216] = [.11]*3
+        self.assertEqual(review.first_warning(a),215)
+        a[216:] = [math.pi]*(300-216)
+        self.assertEqual(review.first_warning(a),215)

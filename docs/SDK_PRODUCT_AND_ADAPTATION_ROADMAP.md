@@ -25,27 +25,30 @@ earlier decisions stay in the [dated history](SDK_PRODUCT_AND_ADAPTATION_ROADMAP
 <a id="current-execution-order---2026-12-20"></a>
 <a id="current-execution-order---2026-12-19"></a>
 
-**Resume from [comparison 92](../sdk/discovery/creature_comparison_component_v92.json).**
+**Resume from [comparison 93](../sdk/discovery/creature_comparison_component_v93.json).**
 [Verify source, ownership, identities and receipts](#resume-and-close-a-decision).
-The [standing repeat](../sdk/discovery/creature_front_response_failure_v3.json)
-ended at the second worker's time limit. Keep all 160
-comparison grades withheld. No movement decision changed.
+The [Jolt plan](../sdk/discovery/creature_jolt_lean_v2.json)
+uses the [earlier warning](../sdk/discovery/creature_jolt_support_result_v1.json)
+to test two ways of changing support.
 
-1. **Change foot support on Jolt.** Compare brief
-   responses to the [earlier tilt warning](../sdk/discovery/creature_jolt_support_result_v1.json)
-   with unchanged motion. Check both signs, copies,
-   programs and builds. Keep stock effort unknown.
-   Separate the later body 4 hip crossing.
-2. **Measure continuing travel on Rapier.** Use the
-   [repeated earlier rise](../sdk/discovery/creature_wave_ramp_result_v3.json)
-   as a reference. Distinguish travel gained during the
-   transition from speed over subsequent whole cycles.
-3. **Repeat standing under a new time budget.** Keep
-   both rear rolls, three other placements, all slots,
-   joint vetoes, full capture and the twelve second
-   horizon fixed. Require a fresh pilot and both complete
-   groups. Keep the [original observation](../sdk/discovery/creature_front_response_result_v2.json)
-   separate. Never fill in the unfinished group.
+1. **Check the new Jolt response.** Run the 24 ungraded
+   starts. Verify the first changed motor command and
+   the extra knee correction. Require matching serial
+   and partitioned readings. Withhold the long group
+   after any failed check.
+2. **Check both windows.** On the same publication and
+   verified pilot, compare all 96 starts through 520
+   and 1,440 commands. Keep the first veto, travel,
+   support and measured effort. A delay alone cannot
+   establish a rescue.
+3. **Separate continuing speed on Rapier.** Compare
+   whole cycles after the [earlier rise](../sdk/discovery/creature_wave_ramp_result_v3.json).
+   Identify how much travel is lost during reversals.
+4. **Repeat standing on Warp.** The [interrupted
+   repeat](../sdk/discovery/creature_front_response_failure_v3.json)
+   remains ungraded. Change the wall allowance in a new
+   declaration. Require a fresh pilot and both groups.
+   Keep all simulation clocks, slots and rules fixed.
 
 Use one native child at a time. Four contained offline readers can
 reconstruct a complete panel only after native work exits. Keep the

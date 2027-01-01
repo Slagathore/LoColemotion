@@ -61,6 +61,17 @@ def compare(a, b, signals, left, right, target, metered, route):
                 protected=guard, windows=windows)
 
 
+def extra_action(plant, brace, cue):
+    # A different program name cannot identify an extra knee response. Only
+    # the first numerical motor change counts, before feedback can compound it.
+    for t, (left, right) in enumerate(zip(plant, brace, strict=True)):
+        joints = numeric(left, right)
+        if joints:
+            return dict(tick=t, joints=joints, separated=cue is not None and cue <= t < cue+48
+                        and all(j % 2 == 1 for j in joints))
+    return dict(tick=None, joints=[], separated=False)
+
+
 def evaluate(packets, observed, signals, route):
     order = list(schedule(route))
     names = [label(*q) for q in order]
@@ -74,7 +85,15 @@ def evaluate(packets, observed, signals, route):
         if action=="keep":
             continue
         a,b = [label(image,body,side,program,copy,x) for x in ("keep",action)]
-        links.append(compare(a,b,signals,observed[a],observed[b],body==2 and side==0,image==PROJECTS[1],route))
+        pair = compare(a,b,signals,observed[a],observed[b],body==2 and side==0,image==PROJECTS[1],route)
+        if action == "brace" and pair["affected"]:
+            other = label(image,body,side,program,copy,"plant")
+            pair["knee"] = extra_action(signals[other]["host_words"], signals[b]["host_words"], pair["cue"])
+            if not pair["knee"]["separated"]:
+                pair["identified"] = False
+                for window in pair["windows"].values():
+                    window.update(early_tilt_repeated=False, no_new_veto=False, forward=False)
+        links.append(pair)
     target = [v for v in links if v["affected"]]
     protection = [v for v in links if not v["affected"]]
     require(len(target)==(8 if route else 16) and len(protection)==(8 if route else 48), "Missing Jolt pairs")
@@ -88,7 +107,7 @@ def evaluate(packets, observed, signals, route):
                  and all(v["protected"] for v in protection))
     else:
         alternatives = {}
-        for role in ("swap","v109"):
+        for role in ("plant","brace"):
             acted = [v for v in target if v["response"].endswith("_"+role)]
             other = [v for v in protection if v["response"].endswith("_"+role)]
             require(len(acted)==8 and len(other)==24, "Incomplete response")

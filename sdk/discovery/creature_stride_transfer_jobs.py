@@ -14,7 +14,9 @@ from creature_feedback_replay import identity
 
 WIDTH = 4
 LIMIT = 900
-EARLY_MAIN_LIMIT = 2400
+# Only the long early-response reader uses this allowance. The pilot and
+# all other schedules retain their existing 900 second partition limit.
+EARLY_MAIN_LIMIT = 5400
 ENTRY = "from creature_stride_transfer_jobs import read_partition; read_partition()"
 METERED_DROP_ENTRY = "from creature_jolt_landing_jobs import read_partition; read_partition()"
 DROP_ENTRY = "from creature_rapier_landing_jobs import read_partition; read_partition()"

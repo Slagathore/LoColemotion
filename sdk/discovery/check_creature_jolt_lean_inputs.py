@@ -8,12 +8,12 @@ from creature_feedback_replay import identity
 
 D = Path("sdk/discovery")
 IMAGE = source.IMAGE
-TOTAL = 991
+TOTAL = 1009
 
 
 def binding(p):
     assert p["schema_version"]=="locolemotion_jolt_lean_input_v1" and p["host"]=="godot_jolt"
-    match = re.fullmatch(r"(godot_jolt(?:_metered)?_[24]_1_7_[01]_(r7|v187)_([01]))_(keep|swap|v109)",p["cell_id"])
+    match = re.fullmatch(r"(godot_jolt(?:_metered)?_[24]_1_7_[01]_(r7|v187)_([01]))_(keep|plant|brace)",p["cell_id"])
     assert match
     old, code, repeat, action = match.groups()
     n = p["decisions"]
@@ -32,7 +32,7 @@ def inputs(plan, rev, route, name):
         if p["host"]!="godot_jolt":
             continue
         assert k.startswith("godot_jolt_") and p["decisions"]==(209 if route else 1440)
-        for role in (["v109","swap","keep"] if k.endswith("_1") else ["keep","swap","v109"]):
+        for role in (["brace","plant","keep"] if k.endswith("_1") else ["keep","plant","brace"]):
             new = k + "_" + role
             q = dict(p,cell_id=new,schema_version="locolemotion_jolt_lean_input_v1",
                      continuation=dict(p["continuation"],action=role),decisions=300 if route else 1440)
@@ -44,28 +44,34 @@ def inputs(plan, rev, route, name):
 
 def design(plan):
     import json
-    path = D/"creature_jolt_lean_design_v1.json"
+    path = D/"creature_jolt_lean_design_v2.json"
     prior = source.previous
-    assert prior.digest(path)=="1f33dabe5fb0232d5856b9f00fada68cb886bd1e8c1d29b9d6562c736adb90ce"
+    assert prior.digest(path)=="533d47744cb1b205f08b6546e288f8c3028b5797c9377849e26bd8a0a06fbbb0"
     raw = json.loads(path.read_bytes())
     assert raw["schema_version"]=="locolemotion_jolt_lean_design_v1"
     refs = raw["predecessors"]
     history = {key:prior.read(Path("."),v) for key,v in refs.items()}
     old = history["source_protocol"]
     root = source.design(old)
-    assert (raw["id"],raw["route"])==("sdk2-jolt-lean-v1","sdk2-jolt-lean-route-v1")
+    assert (raw["id"],raw["route"])==("sdk2-jolt-lean-v2","sdk2-jolt-lean-route-v2")
     assert history["transfer"]["protocol"]==refs["source_protocol"]
     assert history["transfer"]["accounting_agreement"] and history["angles"]["summary"]["agreement"]
     assert history["warning"]["independent_agreement"] and history["actions"]["studies"]["jolt-action"]
+    assert history["earlier_result"]["declaration"] == refs["earlier_plan"]
+    assert history["earlier_result"]["accounting_agreement"] and history["earlier_plan"]["id"]=="sdk2-jolt-lean-v1"
+    projection = history["projection"]["observations"]
+    assert projection["independent_agreement"] and projection["decision"]["selected"] == "project"
+    assert projection["decision"]["scores"]["project"]["hits"] == 8
+    assert projection["decision"]["scores"]["project"]["guard_alerts"] == 0
     assert raw["hosts"]==["godot_jolt","godot_jolt_metered"]
     assert raw["gate_only_controls"]=={"godot_jolt":99,"godot_jolt_metered":107}
     assert (raw["pilot_repetitions"],raw["repetitions"],raw["programs"])==(1,2,["r7","v187"])
-    assert raw["changes"]==["keep","swap","v109"]
+    assert raw["changes"]==["keep","plant","brace"]
     for role, count, steps in (("route",24,300),("main",96,1440)):
         assert raw[role+"_worlds"]==count and raw[role+"_controls"]==count*steps
         assert raw["steps" if role=="main" else "route_steps"]==steps
     assert [raw["shutdown"][k] for k in ("route_starts","main_starts","added_frame_limit")]==[24,96,1200]
-    assert raw["reader_schedule"]["limit_s"]==2400 and raw["reader_schedule"]["route_limit_s"]==900 and raw["reader_schedule"]["width"]==4
+    assert raw["reader_schedule"]["limit_s"]==5400 and raw["reader_schedule"]["route_limit_s"]==900 and raw["reader_schedule"]["width"]==4
     assert raw["test_images"]["discovery"]==9 and raw["test_images"]["sweep"]==old["test_images"]["sweep"]
     assert not any(raw[k] for k in (
         "physical_acceptance_authority","training_data_authority","release_authority","automatic_adoption",
@@ -77,7 +83,7 @@ def design(plan):
             "experiment instrumented_version godot_version").split()
     assert not set(raw).intersection(keys)
     expected = dict(raw,**{k:old[k] for k in keys})
-    expected.update(gates=old["gates"]+[["stride-jolt-lean","test_creature_jolt_lean",52]],
+    expected.update(gates=old["gates"]+[["stride-jolt-lean","test_creature_jolt_lean",70]],
                     independent_reader="sdk/discovery/check_creature_jolt_lean.py")
     assert identity(expected)==identity({k:v for k,v in plan.items() if k not in ("source_pins","binding_digest")})
     assert len(plan["gates"])==56 and sum(row[2] for row in plan["gates"])==TOTAL
@@ -96,7 +102,7 @@ def launch_evidence(plan, folder):
 
     # Keep the inherited eight stride suites on their original discovery image.
     source.launch_evidence(dict(plan,gates=plan["gates"][:-1]),folder)
-    assert plan["gates"][-1]==["stride-jolt-lean","test_creature_jolt_lean",52]
+    assert plan["gates"][-1]==["stride-jolt-lean","test_creature_jolt_lean",70]
     launch = json.loads((folder/"stride-jolt-lean-gate"/"leaf.json").read_bytes())
     assert launch["command"]==[sys.executable,"-B","-m","unittest","-v","test_creature_jolt_lean"]
     env = launch["env"]

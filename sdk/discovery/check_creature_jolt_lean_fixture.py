@@ -1,9 +1,8 @@
-"""Exercise the new Jolt readers on immutable family-7 and stride recordings.
+"""Reconstruct all unchanged starts of the earlier Jolt response panel.
 
-Only the envelopes of the unchanged program are re-created in memory. These
-objects cannot launch a host, write a file, claim an attempt or admit a pilot.
-The two other programs stop on their first proposed correction to avoid
-treating an original future as the consequence of a different action.
+After the historical warning, feed recorded observations to both controller
+paths through the return. No later observation is evidence of what a different
+action would have done. Never grade these artificial command sequences.
 """
 
 import hashlib
@@ -92,13 +91,13 @@ def project(archived, p, core):
 
 
 def branch(p, samples, views, logs, core, cue):
-    # A one-command exercise on the unchanged history ends at the cue, inclusive.
-    assert p["continuation"]["action"]!="keep" and p["decisions"]==300
+    assert p["continuation"]["action"] in ("plant","brace") and p["decisions"]==1440
     policy = live.LeanSession(core,p)
-    copy = [{} for _ in range(301)]
+    copy = [{} for _ in range(1441)]
     rebuilt = review.annotate(p,samples,copy,core)
     try:
-        for k in range(cue+1):
+        words = []
+        for k in range(cue+113):
             sample = samples[k]
             event = policy.respond(sample,stamp(identity(sample)))
             cmd = event["command"]
@@ -112,11 +111,14 @@ def branch(p, samples, views, logs, core, cue):
             if k<cue:
                 assert identity(cmd)==identity(logs[k]["command"])
                 assert copy[k]["schedule"]==views[k]["schedule"]
-            else:
-                assert copy[k]["schedule"]!=views[k]["schedule"]
-        changed = score.numeric(event["reply"]["words"],logs[cue]["reply"]["words"])
-        assert changed and policy.watch.cue==cue
-        return changed
+            elif k == cue:
+                assert copy[k]["schedule"] != views[k]["schedule"]
+            elif k == cue+112:
+                assert copy[k]["schedule"] == views[k]["schedule"]
+            words.append(event["reply"]["words"])
+        changed = score.numeric(words[cue], logs[cue]["reply"]["words"])
+        assert changed and policy.watch.cue == cue
+        return changed, words
     finally:
         policy.close()
         rebuilt.close()
@@ -139,7 +141,7 @@ def exercise(archived,p,plan,profile,core,packets):
         assert identity(record)==identity(archived["stride"])
     switch = review.switches(views,report)
     cue = switch["cue"]
-    assert cue==((242 if switch["initial"]=="r7" else 238) if "_2_1_7_0_" in key else None)
+    assert cue==((224 if switch["initial"]=="r7" else 217) if "_2_1_7_0_" in key else None)
     trace = meter.streams(directory,raw,report)
     assert set(trace)==set(signals["timeline"][0])
     for name,ticks in trace.items():
@@ -150,12 +152,16 @@ def exercise(archived,p,plan,profile,core,packets):
     assert set(empty)==set(fields) and all(t is None for t in [*empty.values(),*native.values(),numerical])
     assert not joints
     changes = {}
-    if route and cue is not None:
+    extra = None
+    if not route and cue is not None:
         logs = list(map(json.loads,(directory/"control.jsonl").read_bytes().splitlines()))
-        for name in ("swap","v109"):
+        histories = {}
+        for name in ("plant","brace"):
             alt = packets[key.removesuffix("_keep")+"_"+name]
-            changes[name] = branch(alt,raw["samples"],views,logs,core,cue)
-    return dict(name=key,commands=n,cue=cue,complete=True,changed_joints=changes,
+            changes[name], histories[name] = branch(alt,raw["samples"],views,logs,core,cue)
+        extra = score.extra_action(histories["plant"], histories["brace"], cue)
+        assert extra["separated"]
+    return dict(name=key,commands=n,cue=cue,complete=True,changed_joints=changes,extra_knee=extra,
                 owner_and_reader_agree=True,windows=list(record),measured=solved is not None,
                 history=stamp(identity(history)),native=stamp(identity(trace)),scores=stamp(identity(record)))
 
@@ -183,16 +189,22 @@ def check():
     gate.validate_plan(plan)
     audit.design(plan)
     fixed = plan["predecessors"]
-    old = load(checked(ROOT,fixed["source_protocol"]))
-    prior = load(checked(ROOT,fixed["transfer"]))
-    job, = [v for v in prior["jobs"] if v["owner"]==old["id"]]
+    old = load(checked(ROOT,fixed["earlier_plan"]))
+    prior = load(checked(ROOT,fixed["earlier_result"]))
+    study = load(checked(ROOT,fixed["projection"]))["observations"]
+    assert study["independent_agreement"] and study["decision"]["selected"] == "project"
+    assert prior["declaration"] == fixed["earlier_plan"]
+    job = dict(prior["main"],owner=prior["main"]["archive_relative_path"])
+    assert job["owner"] == old["id"] == "sdk2-jolt-lean-v1"
     directory = ARCHIVE.resolve(strict=True)/job["owner"]
     receipt = checked(directory,job["receipt"])
     owner = load(receipt)
     assert owner["ok"] and owner["source_runtime_unchanged"] and owner["source_commit"]==prior["source_commit"]
-    assert owner["physical_started"] and len(owner["started_cells"])==64
-    originals,profiles,library = audit.source.inputs(old,prior["source_commit"],False,job["owner"])
-    assert list(originals)==owner["started_cells"] and gate.controller_image(plan)==library.resolve(strict=True)
+    assert owner["physical_started"] and len(owner["started_cells"]) == 96
+    originals,profiles,library = audit.inputs(old,prior["source_commit"],False,job["owner"])
+    originals = {k:p for k,p in originals.items() if k.endswith("_keep")}
+    assert list(originals) == [k for k in owner["started_cells"] if k.endswith("_keep")]
+    assert len(originals)==32 and gate.controller_image(plan) == library.resolve(strict=True)
     core = bridge.LocomotionCore(library)
     index = {item["path"]:item for item in owner["artifacts"]}
     assert len(index)==len(owner["artifacts"])
@@ -204,32 +216,24 @@ def check():
         assert list(gate.keys(role))==list(packets) and file==library and prof==profiles
         panels[role] = packets
 
-    # All eight original body-2 cases at the new pilot clock. Exercise the
-    # long path on both programs, builds and signs and a repeated body-4 guard.
     output = []
-    for k,p in originals.items():
-        if p["host"]!="godot_jolt":
-            continue
-        if not (("_2_1_7_" in k and k.endswith("_0")) or k.endswith("_4_1_7_0_r7_1")):
-            continue
+    for name,p in originals.items():
         source = native_source(p,job,owner,index)
         for role,panel in panels.items():
-            name = k+"_keep"
             if name not in panel:
-                assert role and "_4_1_7_0_r7_1" in k
+                assert role and ("_4_1_7_" in name or name.endswith("_1_keep"))
                 continue
-            recovered = live.previous(panel[name])
-            assert identity(dict(recovered,decisions=1440,source_commit=prior["source_commit"],
-                                 attempt_id=job["owner"]))==identity(p)
+            recovered = dict(panel[name],decisions=1440,source_commit=prior["source_commit"],attempt_id=job["owner"])
+            assert identity(recovered)==identity(p)
             row = exercise(source,panel[name],plan,profiles[p["arm"]],core,panel)
             output.append(row)
-    assert sum(x["commands"]==300 for x in output)==8 and sum(x["commands"]==1440 for x in output)==10
-    assert sum(len(x["changed_joints"]) for x in output)==8 and sum(x["measured"] for x in output)==9
-    assert sum(x["cue"] is not None for x in output)==8 and sum(x["commands"] for x in output)==16800
+    assert sum(x["commands"]==300 for x in output)==8 and sum(x["commands"]==1440 for x in output)==32
+    assert sum(len(x["changed_joints"]) for x in output)==16 and sum(x["measured"] for x in output)==20
+    assert sum(x["cue"] is not None for x in output)==12 and sum(x["commands"] for x in output)==48480
     assert checked(directory,job["receipt"])==receipt and sha(library)==plan["controller_sha256"]
-    return dict(schema_version="locolemotion_jolt_lean_fixture_v1",ledger_scope=plan["ledger_scope"],
+    return dict(schema_version="locolemotion_jolt_lean_fixture_v2",ledger_scope=plan["ledger_scope"],
                 plan=sha(gate.PLAN),source=prior["source_commit"],owner=job["owner"],receipt=job["receipt"],
-                entries=output,recorded_intervals_checked=16800,first_actions=8,original_motion_only=True,synthetic_envelopes=True,
+                entries=output,recorded_intervals_checked=48480,first_actions=16,original_motion_only=True,synthetic_envelopes=True,
                 route_authority=False,world_build_count=0,solver_steps=0,physical_acceptance_authority=False,
                 training_data_authority=False,automatic_adoption=False,release_authority=False)
 

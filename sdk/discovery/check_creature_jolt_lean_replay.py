@@ -1,4 +1,4 @@
-"""Independent reading of the early angle cue and first command on its new family."""
+"""Independently replay the projection, transient response and contact history."""
 
 import hashlib
 import math
@@ -12,7 +12,72 @@ from creature_stride_repeat_action import Cell
 
 def first_warning(angles):
     assert len(angles) == 300 and all(type(v) is float and 0 <= v <= math.pi for v in angles)
-    return next((t for t in range(184,300) if min(angles[t-2:t+1]) > .2), None)
+    high = {j for j in range(182, 300) if angles[j] > .05
+            and angles[j] + 2 * (angles[j] - angles[j-12]) > .20}
+    return next((t for t in range(184, 300) if {t, t-1, t-2} <= high), None)
+
+
+def inclination(frame):
+    q, = [v["q"] for v in frame["segments"] if v["id"] == "torso"]
+    if isinstance(q, dict):
+        q = [q[k] for k in "xyzw"]
+    assert len(q) == 4 and math.isfinite(math.hypot(*q)) and abs(sum(t*t for t in q) - 1.) < 1.e-4
+    return math.acos(max(-1., min(1., 1. - 2.*(q[0]*q[0] + q[2]*q[2]))))
+
+
+def support(frames, start):
+    if start is None:
+        return None
+    masks, angles = [], []
+    for frame in frames[start+1:min(len(frames), start+61)]:
+        # observed() separately checks these contacts against each native body.
+        contacts = [f["contact"]["bears_support"] for f in frame["feedback"]]
+        assert len(contacts) == 4 and all(type(x) is bool for x in contacts)
+        masks.append(int("".join("1" if x else "0" for x in reversed(contacts)), 2))
+        angles.append(inclination(frame))
+    return dict(masks=masks, count=len(masks), feet=[sum((m >> i) & 1 for m in masks) for i in range(4)],
+                cue_tilt=inclination(frames[start]), peak_tilt=max(angles), end_tilt=angles[-1])
+
+
+class Replay(Cell):
+    def check_observation(self, observation):
+        x = super().check_observation(observation)
+        if self.amplitude is not None:
+            x["command"]["gait_family_id"] = "lateral_wave"
+            x["command"]["gait_amplitude"] = self.amplitude
+        return x
+
+    def proposal_input(self, core, request, baseline):
+        original = super().proposal_input(core, request, baseline)
+        if not self.pulse:
+            return original
+        assert original["expected_model_id"] == "joint_population_27"
+        limits = original["safety_envelope"]["ordered_actuator_limits"]
+        assert len(limits) == 8
+        assert all((r["maximum_absolute_correction_rad_s"], r["maximum_slew_per_step_rad_s"]) == (.25,.02)
+                   for r in limits)
+        self.before = original
+        targets = {p + "_" + s + "_knee_motor": .25 if s == "left" else -.25
+                   for p in ("front", "rear") for s in ("left", "right")}
+        definition = dict(trained=False, kind="bounded_knee_brace_v1", knee_rad_s=targets,
+                          base_sha256=original["expected_model_sha256"])
+        return {**original, "expected_model_id":"support_brace_27",
+                "expected_model_sha256":core.canonicalize_json(definition)["sha256"],
+                "expected_provider_version":"untrained_knee_brace_v1"}
+
+    def proposal_output(self, core, packet):
+        proposal = super().proposal_output(core, self.before if self.pulse else packet)
+        if self.pulse:
+            # Preserve the hip entries and verify the semantic order independently.
+            for i, name in enumerate(("front_left", "front_right", "rear_left", "rear_right")):
+                entry = proposal["ordered_corrections"][2*i + 1]
+                assert entry["actuator_id"] == name + "_knee_motor"
+                entry["canonical_velocity_delta_rad_s"] = (-1)**i / 4.
+            proposal.update(request_sha256=core.canonicalize_json(packet)["sha256"],
+                            diagnostics=["untrained signed knee brace on the neutral wave"])
+            for field in ("model_sha256", "model_id", "provider_version"):
+                proposal["provenance"][field] = packet["expected_" + field]
+        return proposal
 
 
 def annotate(p, frames, views, core):
@@ -20,44 +85,54 @@ def annotate(p, frames, views, core):
     assert len(frames) == len(views) == n+1 and n in (300,1440)
     assert [f["tick"] for f in frames] == list(range(n+1))
     spec = p["continuation"]
-    # Recompute from boundary samples only. Mark no row before the third high sample.
-    angles = []
-    for frame in frames[:300]:
-        q, = [v["q"] for v in frame["segments"] if v["id"]=="torso"]
-        if isinstance(q, dict):
-            q = [q[k]for k in "xyzw"]
-        assert len(q)==4 and math.isfinite(math.hypot(*q)) and abs(sum(t*t for t in q)-1)<1.e-4
-        angles.append(math.acos(max(-1., min(1., 1.-2.*(q[0]*q[0]+q[2]*q[2])))))
-    start = first_warning(angles)
+    start = first_warning([inclination(f) for f in frames[:300]])
     initial, change = spec["program"], spec["action"]
-    branch = {"keep": initial, "v109":"v109", "swap":{"r7":"v187","v187":"r7"}[initial]}[change]
+    assert initial in ("v187","r7") and change in ("keep","plant","brace")
     for tick, dst in enumerate(views[:-1]):
-        cue = start if start is not None and tick>=start else None
-        dst["early_lean"] = [cue, initial if cue is None else branch, initial, change]
-    return Cell(core, binding(p), seed=1062259)
+        cue = start if start is not None and tick >= start else None
+        dst["early_lean"] = (cue,initial,change)
+    # Summarize measured outcomes separately. The policy reads no future frames.
+    views[-1]["support_window"] = support(frames, start)
+    return Replay(core, binding(p), seed=1062259)
 
 
 def reenact(ctrl, event, k, state, support, kin, view):
-    cue, name, initial, rule = view["early_lean"]
+    cue, initial, rule = view["early_lean"]
     assert state["semantic_step"] == k and (cue is None or 184 <= cue <= min(k,299))
-    ctrl.variant = {"r7":None,"v187":187,"v109":109}[name]
-    expected = {None:"lateral_wave", 109:"discovery_stride_180_300_9",
-                187:"discovery_stride_260_420_9"}[ctrl.variant if k>=181 else None]
+    assert ctrl.variant == (None if initial == "r7" else 187)
+    expected = "lateral_wave" if k < 181 or initial == "r7" else "discovery_stride_260_420_9"
+    ctrl.amplitude, ctrl.pulse = None, False
+    if rule != "keep" and cue is not None and k < cue+112:
+        expected = "lateral_wave"
+        if k < cue+48:
+            ctrl.amplitude, ctrl.pulse = 0., rule == "brace"
+        else:
+            # Fractions over 64 are exact, including the final unit command.
+            step = k - cue - 47
+            ctrl.amplitude = (192 - 2*step) * step**2 / 262144
     command = event["command"]["request"]["command"]
     assert command["gait_family_id"] == expected
+    if ctrl.amplitude is not None:
+        assert command["gait_amplitude"] == ctrl.amplitude
     view["schedule"] = hashlib.sha256(identity([command])).hexdigest()
     view["observed_input"] = hashlib.sha256(identity([state,support,kin])).hexdigest()
 
 
 def switches(views, case):
     series = [x["early_lean"] for x in views[:-1]]
-    cue, last, start, change = series[-1]
-    assert len(series) in (300,1440) and "early_lean" not in views[-1]
-    for t, (stamp, mode, original, rule) in enumerate(series):
-        assert (original, rule)==(start, change)
-        assert (stamp, mode)==((None,start) if cue is None or t<cue else (cue,last))
-    changed = next((t for t,x in enumerate(series) if x[1]!=start), None)
-    expected = dict(cue=cue, first=changed, initial=start, action=change, terminal=last)
+    cue, start, change = series[-1]
+    n = len(series)
+    assert n in (300,1440) and "early_lean" not in views[-1]
+    for t, (stamp, original, rule) in enumerate(series):
+        assert (original,rule) == (start,change)
+        assert stamp == (None if cue is None or t < cue else cue)
+    first = None if change == "keep" else cue
+    total = 0 if first is None else n - first
+    held = min(48,total)
+    end = "lateral_wave" if start == "r7" or 0 < total <= 112 else "discovery_stride_260_420_9"
+    expected = dict(cue=cue, first=first, initial=start, action=change, terminal=end,
+                    neutral=held, rise=min(64,total-held), braced=held if change == "brace" else 0,
+                    support=views[-1]["support_window"])
     assert identity(expected) == identity(case["activation"])
     return expected
 
@@ -144,13 +219,25 @@ def certify(directory, packets, logs, rows, owner, route, traces):
         if b.endswith("_keep"):
             continue
         prefix, change = b.rsplit("_",1)
-        assert change in ("v109","swap") and p["continuation"]["action"]==change
+        assert change in ("brace","plant") and p["continuation"]["action"]==change
         a = prefix+"_keep"
         # The paired names and treatment labels must be the only packet changes.
         keep = dict(p,cell_id=a,continuation=dict(p["continuation"],action="keep"))
         assert identity(keep)==identity(packets[a])
         affected = "_2_1_7_0_" in b
-        links.append(verify_link(a,b,logs,rows,traces,route,affected,"jolt_meter" in p))
+        pair = verify_link(a,b,logs,rows,traces,route,affected,"jolt_meter" in p)
+        if change == "brace" and affected:
+            other = prefix + "_plant"
+            _, _, first, indexes = histories(logs[other],logs[b],traces[other],traces[b],p["decisions"])
+            cue = pair["cue"]
+            distinct = (cue is not None and first in range(cue, cue+48)
+                        and bool(indexes) and set(indexes) <= {1,3,5,7})
+            pair["knee"] = dict(tick=first, joints=indexes, separated=distinct)
+            pair["identified"] = pair["identified"] and distinct
+            for phase in pair["windows"].values():
+                for field in ("early_tilt_repeated","no_new_veto","forward"):
+                    phase[field] = phase[field] and distinct
+        links.append(pair)
     selected = [x for x in links if x["affected"]]
     restored = [x for x in links if not x["affected"]]
     assert len(selected)==(8 if route else 16) and len(restored)==(8 if route else 48)
@@ -159,11 +246,11 @@ def certify(directory, packets, logs, rows, owner, route, traces):
     conflict = any(y["earlier"] for y in selected)
     ready = result = None
     if route:
-        ready = (delivered and all(y["windows"]["route"]["early_tilt_repeated"] for y in selected)
+        ready = (delivered and switched and not conflict and all(y["windows"]["route"]["early_tilt_repeated"] for y in selected)
                  and all(y["protected"] for y in restored))
     else:
         alternatives = {}
-        for mode in ("v109","swap"):
+        for mode in ("brace","plant"):
             chosen = [y for y in selected if y["response"].endswith("_"+mode)]
             guards = [y for y in restored if y["response"].endswith("_"+mode)]
             assert (len(chosen),len(guards))==(8,24)
