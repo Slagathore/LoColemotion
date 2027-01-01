@@ -310,6 +310,16 @@ body 4 sign 1 returns later crossed the joint 7 angle boundary.
 Neither the delay nor the early distance gain establishes safe
 walking for twelve seconds.
 
+[Component 90](../sdk/discovery/creature_comparison_component_v90.json)
+uses [12,496 archived observations](../sdk/discovery/creature_jolt_support_result_v1.json).
+A 24-command tilt projection gave 60 commands of notice
+before each early tilt on body 2. It stayed quiet on all
+24 other starts in the early window. The angle and support
+cue triggered on twelve of them. The two builds still give
+separate measurements. Stock effort remains unknown.
+This selects a warning for a new comparison. No intervention
+or change of grade follows from the archive read.
+
 [Component 89](../sdk/discovery/creature_comparison_component_v89.json)
 closes the [fresh Rapier comparison](../sdk/discovery/creature_wave_ramp_result_v3.json).
 Both gradual rises retained their gains in every exposed

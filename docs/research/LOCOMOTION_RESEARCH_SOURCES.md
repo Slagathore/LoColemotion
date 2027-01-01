@@ -4327,6 +4327,85 @@ carries all four openings forward. Retain the earlier motor projection
 sources, licensing limits and distinction between Jolt images.
 These comparisons add no outside data, training authority or release claim.
 
+### 2026-12-31. Foot support before the Jolt angle warning
+
+**An earlier cue on the same eight losses**
+
+In the [earlier trial](../../sdk/discovery/creature_jolt_lean_result_v1.json)
+changing the stride family on the angle warning bought
+at most eight commands before the first tilt veto.
+The [archive study](../../sdk/discovery/creature_jolt_support_result_v1.json)
+checked when the unchanged motion would have allowed a
+different response. It used two bodies, two lateral
+starts, two programs and two copies on each of the
+stock and instrumented builds. Both builds run Jolt.
+
+All candidates examined commands 182 through 299 at
+120 Hz. Each required three consecutive observations.
+Selection required at least twelve extra commands of
+notice on every early loss and no alert on the other
+24 starts. Among qualifying signals the largest minimum
+gain won. The declared order resolves a tie.
+
+| Cue | Early losses detected | Other alerts | Extra commands before the tilt |
+| --- | ---: | ---: | ---: |
+| Original angle above 0.20 rad | 8/8 | 0/24 | 0 |
+| Angle above 0.10 rad | 8/8 | 0/24 | 15 to 16 |
+| Project current tilt forward | 8/8 | 0/24 | 18 to 21 |
+| Lower angle and limited foot support | 8/8 | 12/24 | 13 to 19 |
+
+The selected rule takes the change in tilt over the last
+twelve commands, doubles it and adds it to current tilt.
+Current tilt must exceed 0.05 rad and the projection
+must exceed 0.20 rad. This uses only observations
+available when deciding the command. The projection
+looks 24 commands ahead. The measured veto followed
+the alert 60 commands later on both programs.
+
+| Negative start of body 2 | Projected alert | Original alert | Tilt veto | Extra time |
+| --- | ---: | ---: | ---: | ---: |
+| Opening 7 | 224 | 242 | 284 | 150 ms |
+| Stride 187 | 217 | 238 | 277 | 175 ms |
+
+**What the feet were doing**
+
+In the 24 observations immediately before the original
+cue, front right and rear left reported support at every
+boundary. Front left reported none. Rear right reported
+support three times on opening 7 and nine times on
+stride 187. The remaining 21 and 15 observations had
+just the diagonal pair. Both copies on each build
+showed those counts. At the new alert, rear right
+was absent on opening 7 and present on stride 187.
+
+The support test used the larger horizontal component
+of the torso up vector to pick a direction. It required
+fewer than two supporting distal centers ahead of the
+torso in that direction, with tilt above 0.05 rad.
+The twelve unwanted alerts came on stride 187, on
+positive body 2 and both starts of body 4. The flags
+and geometry describe support. They cannot establish
+the magnitude of the force on a foot.
+
+Body 4 needs a separate diagnosis. On its negative
+opening 7 start the rear left hip crossed its limit
+at boundary 876, before the tilt veto at 879. The
+earlier cue stayed quiet on this start. The test
+window ends at 299 and cannot address the later loss.
+
+**Evidence boundary**
+
+After 182 synthetic checks, two readers checked the
+same 12,496 observation files. They covered boundaries
+0 through 299 on all 32 unchanged starts and 720 through
+900 on the 16 body 4 starts. They agreed on event times,
+support and selection, with absolute tolerance of
+0.0000001 on calculated measurements. The stored trace
+preserves all observed support masks and motion values.
+No new command was sent. This identifies time to test
+a foot response. It gives no rescue, equivalence or
+generalization result. Stock effort stays unknown.
+
 ### 2026-12-31. The earlier ramp and its fresh comparison over eighteen seconds
 
 **What repeated**
