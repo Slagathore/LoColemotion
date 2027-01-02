@@ -4327,6 +4327,59 @@ carries all four openings forward. Retain the earlier motor projection
 sources, licensing limits and distinction between Jolt images.
 These comparisons add no outside data, training authority or release claim.
 
+### 2027-01-01. Fresh standing under the revised recording budget
+
+**Did the rear stands repeat?**
+
+Yes. In the [fresh panel](../../sdk/discovery/creature_front_response_result_v4.json),
+unchanged program 1131 stood on both rear rolls in all
+four turns with both copies. This repeated the count
+in the [earlier panel](../../sdk/discovery/creature_front_response_result_v2.json).
+The comparison used the original seed, placements and
+four-slot order. Turns in this design are dependent.
+
+| Scored program | Rear roll 7 | Rear roll 8 | Other three placements |
+| --- | ---: | ---: | ---: |
+| Unchanged 1131, two copies | 8/8 | 8/8 | 0/24 |
+| Hip change 3001 | 4/4 | 4/4 | 0/12 |
+| Hip change 3002 | 4/4 | 4/4 | 0/12 |
+| Brake, 141, 135 and 222 | 0/16 | 0/16 | 0/48 |
+
+On the sixteen unchanged rear starts, the first sample
+meeting every standing condition occurred at solves
+1,416 to 1,421. The first uninterrupted run of 300
+samples ended at solves 1,804 to 1,812. The terminal
+run lasted 5,688 to 5,696 solves. Twelve of sixteen
+terminal durations matched the earlier slot. The
+count repeated even where the timing differed.
+
+**Can the hip changes explain earlier settlement?**
+
+Neither direction won a stand. Program 3001 first
+completed its hold at solve 1,710 and 3002 at 1,952
+or 1,953. Both adjustments reached the rear motors at
+command 229. In all 32 comparisons with unchanged rear
+starts the first numerical motor difference came at
+commands 52 to 58. Even the two unchanged copies first
+differed at commands 52 or 53. The design cannot
+attribute the timing differences to either adjustment.
+
+**What counted**
+
+Each role passed 991 controls in 40 suites. The new
+40-start pilot covered both directions. Both groups
+of 80 used that same pilot and revision. Independent
+reconstruction agreed across all three roles over
+288,000 commands and 1,440,000 solves. The pilot and
+the [interrupted attempt](../../sdk/discovery/creature_front_response_failure_v3.json)
+contributed no grades. Among the 160 scored starts,
+64 drew joint vetoes and 24 lacked the required
+response. Every start remained in the accounting.
+
+Test nearby exposed placements before linking a stand
+to walking. Neither recovery after a disturbance nor
+transfer to a new body follows from these results.
+
 ### 2027-01-01. Reopening the standing repeat under a longer wall limit
 
 **Why the earlier runs cannot answer the question**

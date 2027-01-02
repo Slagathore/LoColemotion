@@ -310,6 +310,18 @@ body 4 sign 1 returns later crossed the joint 7 angle boundary.
 Neither the delay nor the early distance gain establishes safe
 walking for twelve seconds.
 
+[Component 97](../sdk/discovery/creature_comparison_component_v97.json)
+records an [independent repeat](../sdk/discovery/creature_front_response_result_v4.json)
+of the [earlier rear stands](../sdk/discovery/creature_front_response_result_v2.json).
+Both unchanged copies of 1131 stood in all four turns on
+each rear roll. Neither copy stood on any of the other
+three placements. The two hip changes tied the stand
+count. Their motor values differed from both copies
+well before the intervention. Preserve the 160 grades
+from this panel separately from the ungraded pilot and
+the [earlier interruption](../sdk/discovery/creature_front_response_failure_v3.json).
+This result covers the two prepared rear rolls only.
+
 [Component 96](../sdk/discovery/creature_comparison_component_v96.json)
 allows [longer recording and replay](../sdk/discovery/creature_front_response_design_v4.json)
 after the [interrupted second group](../sdk/discovery/creature_front_response_failure_v3.json).

@@ -25,31 +25,26 @@ earlier decisions stay in the [dated history](SDK_PRODUCT_AND_ADAPTATION_ROADMAP
 <a id="current-execution-order---2026-12-20"></a>
 <a id="current-execution-order---2026-12-19"></a>
 
-**Resume from [comparison 96](../sdk/discovery/creature_comparison_component_v96.json).**
+**Resume from [comparison 97](../sdk/discovery/creature_comparison_component_v97.json).**
 [Verify source, ownership, identities and receipts](#resume-and-close-a-decision).
-The [new standing plan](../sdk/discovery/creature_front_response_design_v4.json)
-changes the time available to record and read the
-runs. The simulated time remains twelve seconds.
+The [fresh standing panel](../sdk/discovery/creature_front_response_result_v4.json)
+confirmed eight of eight unchanged stands per rear roll.
+The other three placements had no valid stand. Neither
+front hip change improved the outcome.
 
-1. **Run forty new starts.** Require the [new pilot](../sdk/discovery/creature_front_response_route_v4.json)
-   to cover both directions on the rear placements.
-   Verify the full recording independently. Keep the
-   [interrupted comparison](../sdk/discovery/creature_front_response_failure_v3.json)
-   outside the count.
-2. **Repeat the standing comparison.** Use that same
-   pilot for the [first eighty](../sdk/discovery/creature_front_response_first_v4.json)
-   and [second eighty](../sdk/discovery/creature_front_response_second_v4.json)
-   on one revision. Require both unchanged copies to
-   stand in every turn on each rear roll. Preserve
-   all five placements, the hip tests and every veto.
-3. **Repeat the Jolt pause.** Use the [same intervention](../sdk/discovery/creature_jolt_lean_result_v2.json)
-   and the full twelve seconds. Retain both programs,
-   builds, signs, copies and the knee correction.
-   Separate the late hip crossing from the early tilt.
-4. **Change the continuing stride on Rapier.** Check
-   identical motion through the [earlier restoration](../sdk/discovery/creature_wave_ramp_result_v3.json).
-   Measure travel over complete cycles after step 1,440.
-   Retain all guard cases and measure late stability.
+1. **Repeat the Jolt pause.** Retain the [two programs and both corrections](../sdk/discovery/creature_jolt_lean_result_v2.json).
+   Use new signed starts, copies and both builds for the
+   full twelve seconds. Check the early tilt separately
+   from the later hip crossing and preserve every guard.
+2. **Test continuing speed on Rapier.** Preserve the
+   [earlier rise](../sdk/discovery/creature_wave_ramp_result_v3.json)
+   through command 1,439. Measure the [remaining speed deficit](../sdk/discovery/creature_wave_speed_result_v1.json)
+   over complete cycles. Require delivery, stable motion
+   and forward travel on both cycles of every signed case.
+3. **Check nearby rear placements.** Hold program 1131
+   fixed and vary placement on exposed bodies. Retain
+   the original rolls, both copies and every veto. Keep
+   disturbance recovery and a return to walking separate.
 
 Use one native child at a time. Four contained offline readers can
 reconstruct a complete panel only after native work exits. Keep the
