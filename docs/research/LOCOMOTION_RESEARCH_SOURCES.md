@@ -4327,6 +4327,67 @@ carries all four openings forward. Retain the earlier motor projection
 sources, licensing limits and distinction between Jolt images.
 These comparisons add no outside data, training authority or release claim.
 
+### 2027-01-02. A second test of the pause at the projected tilt warning
+
+**The pause repeated through twelve seconds**
+
+The [second comparison](../../sdk/discovery/creature_jolt_lean_result_v3.json)
+used fresh starts on the same cases as the [first](../../sdk/discovery/creature_jolt_lean_result_v2.json).
+At the negative offset on body 2, both programs
+changed the motors on the warning command. Opening 7
+received the cue at 224 and stride 187 at 217. The
+wave stopped for 48 commands and rose over 64 while
+the original clock continued.
+
+| Response | Met the rule at 520 commands | At 1,440 | Other pairs preserved |
+| --- | ---: | ---: | ---: |
+| Pause and gradual return | 8 of 8 | 8 of 8 | 24 of 24 |
+| With the extra knee action | 8 of 8 | 4 of 8 | 24 of 24 |
+
+| Twelve-second travel on the target | Unchanged | Pause and return | With the knee action |
+| --- | ---: | ---: | ---: |
+| Opening 7 | -0.246 m | +1.128 m | +0.536 m with a tilt failure |
+| Stride 187 | -0.164 m | +1.905 m | +1.912 m |
+
+The short test missed a repeatable failure. All four
+opening 7 targets with the extra knee action crossed
+the tilt limit at boundary 1,214 despite positive
+net travel. Unchanged opening 7 crossed at 284 and
+unchanged stride 187 at 277. Twelve other starts
+first crossed the rear left hip limit on body 4 at
+876. Preserving a comparison also preserves its
+existing failures.
+
+**What matched**
+
+The eight targets cover two situations at the same
+offset. Each program ran twice on each of two builds.
+All 64 pair summaries matched the earlier study.
+A separate check of the two reader outputs found the
+same metrics and stride outcomes on all 96 starts.
+The 48 measured motor summaries also matched after
+excluding the trace digest. All 48 digests differed.
+They include replies bound to each attempt. These
+checks cannot establish identical raw trajectories.
+
+The four targeted pauses on the instrumented build
+were eligible. The four on stock Jolt had positive
+travel and no observed veto. Their overall grades
+remain unknown because stock lacks effort readings.
+Both builds use Jolt. Keep the copies separate.
+
+The 24 ungraded starts agreed under serial and
+four-part checks. The independent reader retained
+all 96 long starts, including 36 eligible, 36 unknown
+and 24 misses. Together the two groups covered
+145,440 commands and 581,760 motor readings.
+
+The [declared repeat](../../sdk/discovery/creature_jolt_lean_design_v3.json)
+supports the combined response on these exposed cases.
+Test nearby signed offsets with the response held
+fixed and the originals as controls. This result
+grants no transfer or release authority.
+
 ### 2027-01-01. Repeating the Jolt pause through twelve seconds
 
 **The question left by the first comparison**
