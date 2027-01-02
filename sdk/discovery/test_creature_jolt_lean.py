@@ -582,3 +582,43 @@ class Response(unittest.TestCase):
         self.assertEqual(review.first_warning(a),215)
         a[216:] = [math.pi]*(300-216)
         self.assertEqual(review.first_warning(a),215)
+
+    def repeat_data(self):
+        before = gate.load(Path(__file__).with_name("creature_jolt_lean_design_v2.json"))
+        now = gate.load(gate.DESIGN)
+        prior = dict(accounting_agreement=True, confirmed_gain=False,
+                     pilot=dict(complete=True, archive_relative_path=before["route"]),
+                     main=dict(complete=True, archive_relative_path=before["id"]),
+                     review=dict(assessments=dict(plant=dict(lead=True))))
+        return now, before, prior
+
+    def test_same_jolt_motion(self):
+        gate.require_repeat(*self.repeat_data())
+
+    def test_refuse_earlier_owner(self):
+        now, before, prior = self.repeat_data()
+        for k in ("route", "id", "source_parent_commit"):
+            with self.subTest(field=k):
+                self.refused(gate.require_repeat, dict(now, **{k:before[k]}), before, prior)
+
+    def test_refuse_shifted_rule(self):
+        now, before, prior = self.repeat_data()
+        for k in ("monitor", "rule", "coverage", "protection", "intervention", "sequence", "measurement"):
+            with self.subTest(field=k):
+                self.refused(gate.require_repeat, dict(now, **{k:now[k]+"!"}), before, prior)
+
+    def test_refuse_partial_repeat(self):
+        now, before, prior = self.repeat_data()
+        for k,v in [("steps",520), ("repetitions",1), ("programs",["r7"]), ("changes",["keep","plant"]),
+                    ("reader_schedule",dict(now["reader_schedule"],width=1)), ("extra",True)]:
+            with self.subTest(field=k):
+                self.refused(gate.require_repeat, dict(now, **{k:v}), before, prior)
+
+    def test_require_original_lead(self):
+        now, before, prior = self.repeat_data()
+        for k in ("pilot", "main"):
+            self.refused(gate.require_repeat, now, before, dict(prior, **{k:dict(prior[k],complete=False)}))
+        self.refused(gate.require_repeat, now, before, dict(prior,accounting_agreement=False))
+        self.refused(gate.require_repeat, now, before, dict(prior,confirmed_gain=True))
+        prior["review"]["assessments"]["plant"]["lead"] = False
+        self.refused(gate.require_repeat, now, before, prior)

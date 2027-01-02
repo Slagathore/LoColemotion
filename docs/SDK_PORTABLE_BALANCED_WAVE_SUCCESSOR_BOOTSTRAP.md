@@ -310,6 +310,15 @@ body 4 sign 1 returns later crossed the joint 7 angle boundary.
 Neither the delay nor the early distance gain establishes safe
 walking for twelve seconds.
 
+[Component 98](../sdk/discovery/creature_comparison_component_v98.json)
+registers [fresh Jolt starts](../sdk/discovery/creature_jolt_lean_design_v3.json)
+after the [pause protected forward travel](../sdk/discovery/creature_jolt_lean_result_v2.json)
+on both negative body 2 cases. Require the original
+warning, pause, rise, measured eligibility and forward
+travel in both windows. Keep all 24 guard pairs for each
+change. Only the pause without a knee change can repeat
+the earlier lead. The earlier starts supply no grades.
+
 [Component 97](../sdk/discovery/creature_comparison_component_v97.json)
 records an [independent repeat](../sdk/discovery/creature_front_response_result_v4.json)
 of the [earlier rear stands](../sdk/discovery/creature_front_response_result_v2.json).

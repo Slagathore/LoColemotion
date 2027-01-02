@@ -4327,6 +4327,69 @@ carries all four openings forward. Retain the earlier motor projection
 sources, licensing limits and distinction between Jolt images.
 These comparisons add no outside data, training authority or release claim.
 
+### 2027-01-01. Repeating the Jolt pause through twelve seconds
+
+**The question left by the first comparison**
+
+On the negative offset of body 2, the [pause](../../sdk/discovery/creature_jolt_lean_result_v2.json)
+kept both opening 7 and stride 187 moving forward for
+twelve seconds. All eight target pairs met the rule.
+Adding a signed knee correction also passed the
+520-command screen, then lost all four opening 7
+starts at boundary 1,214. A shorter trial would have
+missed the difference.
+
+The [new design](../../sdk/discovery/creature_jolt_lean_design_v3.json)
+tests the pause at the same starts. It keeps the
+projected tilt warning, continuous clock, 48 commands
+at zero amplitude on the lateral wave and 64 commands
+of gradual return. Compare with uninterrupted motion
+and the same pause with the signed knee action. Both
+responses must still change the motor on the warning
+for credit. The knee action must also separate from
+the simple pause on the knees during those first 48
+commands.
+
+**What would count as a repeat**
+
+Keep both copies of each program on both builds. The
+two builds are views of one engine. For the simple
+pause require the following in each of the eight
+target pairs.
+
+- Match the control before the cue and on its current
+  observation. The original must reach a tilt veto
+  after the warning by step 300.
+- Require positive net forward travel measured both
+  from the start and from step 240, at 520 and 1,440
+  commands. Keep the first veto with all ties.
+- Require eligibility on instrumented Jolt. Accept
+  stock as a guard only when effort is the sole unknown
+  and no veto appears.
+
+Keep all 24 other pairs unchanged for each response.
+The rear left hip crossing on body 4 remains a loss.
+The knee response cannot substitute for a missed
+pause. Even a full repeat would concern only these
+starts and the complete intervention. The warning,
+duration and return have yet to be tested separately.
+
+**Before the comparison**
+
+Reopen both prior owners and independent decisions.
+Recount the 64 scored comparisons from the recorded
+outcomes. Check the earlier 40-history regression
+receipt and the eleven unchanged source files. Keep
+that regression separate from any new motion.
+
+All 75 focused checks passed. Each new schedule
+passed 1,014 controls in 56 suites and 99 stock or
+107 instrumented checks per input. The [new pilot](../../sdk/discovery/creature_jolt_lean_v3.json)
+requires 24 complete ungraded starts and identical
+serial and four-part readings. Use its independently
+approved receipt to open 96 full starts on one revision.
+Keep all 145,440 controller intervals across both roles.
+
 ### 2027-01-01. Fresh standing under the revised recording budget
 
 **Did the rear stands repeat?**

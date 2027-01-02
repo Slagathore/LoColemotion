@@ -315,7 +315,7 @@ def case(folder, p, metadata, plan, route, *, stride_core=None):
     if early:
         from creature_jolt_lean import previous, activation as early_measure
         previous(p)
-        require(plan["id"] == "sdk2-jolt-lean-v2" and plan["route"] == "sdk2-jolt-lean-route-v2"
+        require(plan["id"] == "sdk2-jolt-lean-v3" and plan["route"] == "sdk2-jolt-lean-route-v3"
                 and p["decisions"] == (300 if route else 1440) and not p["validate_only"]
                 and p["controller_sha256"] == plan["controller_sha256"], "Unbound Jolt response")
     stride = early or lean or plan.get("schema_version") == "locolemotion_stride_transfer_design_v1"

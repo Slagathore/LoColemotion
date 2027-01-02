@@ -362,7 +362,7 @@ def inspect_feedback(name, effort=False, *, signed=False, warning=False, stride=
     if signed:
         f = D / ("creature_rapier_warning_v1.json" if warning else "creature_signed_feedback_v2.json")
     if stride:
-        f = D / ("creature_jolt_lean_v2.json" if early else
+        f = D / ("creature_jolt_lean_v3.json" if early else
                  "creature_wave_ramp_v3.json" if ramp else "creature_wave_tail_v1.json" if tail else "creature_neutral_return_v4.json" if neutral else
                  "creature_cycle_watch_v2.json" if cycle else "creature_reach_return_v1.json" if reach else
                  "creature_plant_return_v1.json" if plant else "creature_timed_return_v1.json" if timed else
@@ -386,7 +386,7 @@ def inspect_feedback(name, effort=False, *, signed=False, warning=False, stride=
                 s = j(D / ("creature_comparison_component_v74.json" if metered_drop else "creature_comparison_component_v68.json"))
                 field = "jolt_landing" if metered_drop else "rapier_landing"
             if stride:
-                s = j(D / ("creature_comparison_component_v93.json" if early else
+                s = j(D / ("creature_comparison_component_v98.json" if early else
                            "creature_comparison_component_v88.json" if ramp else
                            "creature_comparison_component_v62.json" if tail else
                            "creature_comparison_component_v60.json" if neutral else

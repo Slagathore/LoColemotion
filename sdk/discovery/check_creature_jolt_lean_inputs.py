@@ -8,7 +8,7 @@ from creature_feedback_replay import identity
 
 D = Path("sdk/discovery")
 IMAGE = source.IMAGE
-TOTAL = 1009
+TOTAL = 1014
 
 
 def binding(p):
@@ -44,16 +44,34 @@ def inputs(plan, rev, route, name):
 
 def design(plan):
     import json
-    path = D/"creature_jolt_lean_design_v2.json"
+    path = D/"creature_jolt_lean_design_v3.json"
     prior = source.previous
-    assert prior.digest(path)=="533d47744cb1b205f08b6546e288f8c3028b5797c9377849e26bd8a0a06fbbb0"
+    assert prior.digest(path)=="4d15e2343e0c32d024445391b0d1b3652ea05a070a871dae4f9e82dfbdac14e5"
     raw = json.loads(path.read_bytes())
     assert raw["schema_version"]=="locolemotion_jolt_lean_design_v1"
     refs = raw["predecessors"]
     history = {key:prior.read(Path("."),v) for key,v in refs.items()}
+    prior_design = history["lead_design"]
+    previous = history["lead_result"]
+    assert previous["design"] == refs["lead_design"] and previous["declaration"] == refs["lead_plan"]
+    assert prior_design["id"] == previous["main"]["archive_relative_path"] == "sdk2-jolt-lean-v2"
+    assert prior_design["route"] == previous["pilot"]["archive_relative_path"] == "sdk2-jolt-lean-route-v2"
+    assert previous["accounting_agreement"] is True and previous["confirmed_gain"] is False
+    assert all(previous[k]["complete"] is True for k in ("pilot", "main"))
+    lead = previous["review"]["assessments"]["plant"]
+    assert lead["lead"] is True and lead["targets"]==lead["identified"]==8 and lead["preserved"]==24
+    assert lead["forward_without_observed_veto"] == {"screen":8,"full":8}
+    assert raw["step"]=="refine" and raw["source_parent_commit"]!=prior_design["source_parent_commit"]
+    different = {k for k in set(prior_design)|set(raw)
+                 if k not in raw or k not in prior_design or identity(raw[k])!=identity(prior_design[k])}
+    assert different <= set(("id route date source_parent_commit predecessors archive_sha256 revised_sources "
+                             "step question why rationale timing limits validation confirmation").split())
+    assert set(raw["revised_sources"]) == {
+        (D / name).as_posix() for name in ("creature_jolt_lean_contract.py", "check_creature_jolt_lean_inputs.py",
+            "creature_feedback_observation.py", "check_creature_feedback.py", "test_creature_jolt_lean.py")}
     old = history["source_protocol"]
     root = source.design(old)
-    assert (raw["id"],raw["route"])==("sdk2-jolt-lean-v2","sdk2-jolt-lean-route-v2")
+    assert (raw["id"],raw["route"])==("sdk2-jolt-lean-v3","sdk2-jolt-lean-route-v3")
     assert history["transfer"]["protocol"]==refs["source_protocol"]
     assert history["transfer"]["accounting_agreement"] and history["angles"]["summary"]["agreement"]
     assert history["warning"]["independent_agreement"] and history["actions"]["studies"]["jolt-action"]
@@ -83,7 +101,7 @@ def design(plan):
             "experiment instrumented_version godot_version").split()
     assert not set(raw).intersection(keys)
     expected = dict(raw,**{k:old[k] for k in keys})
-    expected.update(gates=old["gates"]+[["stride-jolt-lean","test_creature_jolt_lean",70]],
+    expected.update(gates=old["gates"]+[["stride-jolt-lean","test_creature_jolt_lean",75]],
                     independent_reader="sdk/discovery/check_creature_jolt_lean.py")
     assert identity(expected)==identity({k:v for k,v in plan.items() if k not in ("source_pins","binding_digest")})
     assert len(plan["gates"])==56 and sum(row[2] for row in plan["gates"])==TOTAL
@@ -102,7 +120,7 @@ def launch_evidence(plan, folder):
 
     # Keep the inherited eight stride suites on their original discovery image.
     source.launch_evidence(dict(plan,gates=plan["gates"][:-1]),folder)
-    assert plan["gates"][-1]==["stride-jolt-lean","test_creature_jolt_lean",70]
+    assert plan["gates"][-1]==["stride-jolt-lean","test_creature_jolt_lean",75]
     launch = json.loads((folder/"stride-jolt-lean-gate"/"leaf.json").read_bytes())
     assert launch["command"]==[sys.executable,"-B","-m","unittest","-v","test_creature_jolt_lean"]
     env = launch["env"]

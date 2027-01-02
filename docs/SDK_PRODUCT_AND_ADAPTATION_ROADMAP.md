@@ -25,26 +25,30 @@ earlier decisions stay in the [dated history](SDK_PRODUCT_AND_ADAPTATION_ROADMAP
 <a id="current-execution-order---2026-12-20"></a>
 <a id="current-execution-order---2026-12-19"></a>
 
-**Resume from [comparison 97](../sdk/discovery/creature_comparison_component_v97.json).**
+**Resume from [comparison 98](../sdk/discovery/creature_comparison_component_v98.json).**
 [Verify source, ownership, identities and receipts](#resume-and-close-a-decision).
-The [fresh standing panel](../sdk/discovery/creature_front_response_result_v4.json)
-confirmed eight of eight unchanged stands per rear roll.
-The other three placements had no valid stand. Neither
-front hip change improved the outcome.
+The [new Jolt plan](../sdk/discovery/creature_jolt_lean_design_v3.json)
+keeps both programs, responses, offsets and builds.
 
-1. **Repeat the Jolt pause.** Retain the [two programs and both corrections](../sdk/discovery/creature_jolt_lean_result_v2.json).
-   Use new signed starts, copies and both builds for the
-   full twelve seconds. Check the early tilt separately
-   from the later hip crossing and preserve every guard.
-2. **Test continuing speed on Rapier.** Preserve the
-   [earlier rise](../sdk/discovery/creature_wave_ramp_result_v3.json)
-   through command 1,439. Measure the [remaining speed deficit](../sdk/discovery/creature_wave_speed_result_v1.json)
-   over complete cycles. Require delivery, stable motion
-   and forward travel on both cycles of every signed case.
-3. **Check nearby rear placements.** Hold program 1131
-   fixed and vary placement on exposed bodies. Retain
-   the original rolls, both copies and every veto. Keep
-   disturbance recovery and a return to walking separate.
+1. **Check 24 fresh starts on body 2.** Verify a motor
+   change on the warning, the separate knee action and
+   unchanged behavior on the other offset. Require
+   serial and four-part reconstructions to match.
+2. **Compare all 96 starts.** Use only the [new pilot](../sdk/discovery/creature_jolt_lean_v3.json)
+   on one revision. The [earlier pause](../sdk/discovery/creature_jolt_lean_result_v2.json)
+   must meet the full rule on eight comparisons and
+   preserve all 24 others. Keep every late failure and
+   the missing effort measurement on stock Jolt.
+3. **Change the continuing stride on Rapier.** Keep
+   the opening through command 1,439. Use the [two
+   complete cycles](../sdk/discovery/creature_wave_speed_result_v1.json)
+   to check progress from command 1,440 to the end.
+   Keep the guard cases and late stability checks.
+4. **Vary the rear placement on Warp.** Reuse the
+   [standing rule](../sdk/discovery/creature_front_response_result_v4.json)
+   with unchanged 1131 on nearby exposed starts. Keep
+   both original sides as controls. Reserve the return
+   to walking for a separate decision.
 
 Use one native child at a time. Four contained offline readers can
 reconstruct a complete panel only after native work exits. Keep the

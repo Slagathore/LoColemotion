@@ -14,14 +14,14 @@ import creature_stride_transfer_contract as transfer
 from creature_stride_transfer_contract import controller_image, IMAGE
 from run_creature_host_caps import ROOT, D, ARCHIVE, sha, load
 
-PLAN = D / "creature_jolt_lean_v2.json"
-DESIGN = D / "creature_jolt_lean_design_v2.json"
-COMPONENT = D / "creature_comparison_component_v93.json"
+PLAN = D / "creature_jolt_lean_v3.json"
+DESIGN = D / "creature_jolt_lean_design_v3.json"
+COMPONENT = D / "creature_comparison_component_v98.json"
 FIELD = "jolt_lean"
 READER = D / "check_creature_jolt_lean.py"
 ATTEMPT = "locolemotion_jolt_lean_attempt_v1"
-DESIGN_SHA = "533d47744cb1b205f08b6546e288f8c3028b5797c9377849e26bd8a0a06fbbb0"
-EXTRA = ("stride-jolt-lean","test_creature_jolt_lean",70)
+DESIGN_SHA = "4d15e2343e0c32d024445391b0d1b3652ea05a070a871dae4f9e82dfbdac14e5"
+EXTRA = ("stride-jolt-lean","test_creature_jolt_lean",75)
 GATES = transfer.GATES + [EXTRA]
 CHECKS = dict(zip(PROJECTS, (99,107), strict=True))
 
@@ -30,11 +30,35 @@ def keys(route=True):
     return {label(*v):CHECKS[v[0]] for v in schedule(route)}
 
 
+def require_repeat(new, original, observation):
+    # Freeze every experimental field, including unknown fields introduced later.
+    # A repeat gets new provenance, owners and wording, never a different motion.
+    metadata = {"id", "route", "date", "source_parent_commit", "predecessors", "archive_sha256",
+                "revised_sources", "step", "question", "why", "rationale", "timing", "limits",
+                "validation", "confirmation"}
+    stable = lambda plan: {k:v for k,v in plan.items() if k not in metadata}
+    require((original["id"],original["route"])==("sdk2-jolt-lean-v2","sdk2-jolt-lean-route-v2")
+            and (new["id"],new["route"])==("sdk2-jolt-lean-v3","sdk2-jolt-lean-route-v3")
+            and new["source_parent_commit"]!=original["source_parent_commit"]
+            and new["step"]=="refine" and encode(stable(new))==encode(stable(original)),
+            "Changed motion or reused the earlier Jolt study")
+    require(observation["accounting_agreement"] is True
+            and observation["confirmed_gain"] is False
+            and observation["pilot"]["archive_relative_path"]==original["route"]
+            and observation["main"]["archive_relative_path"]==original["id"]
+            and observation["pilot"]["complete"] is True and observation["main"]["complete"] is True
+            and observation["review"]["assessments"]["plant"]["lead"] is True,
+            "Missing original Jolt lead")
+
+
 def template():
     require(sha(DESIGN)==DESIGN_SHA, "Changed projected tilt comparison")
     d = load(DESIGN)
     refs = d["predecessors"]
     history = {k:load(checked(ROOT,f)) for k,f in refs.items()}
+    require_repeat(d, history["lead_design"], history["lead_result"])
+    require(history["lead_result"]["design"] == refs["lead_design"]
+            and history["lead_result"]["declaration"] == refs["lead_plan"], "Crossed prior Jolt study")
     base = history["source_protocol"]
     transfer.validate_plan(base)
     require(history["transfer"]["protocol"]==refs["source_protocol"]
@@ -49,7 +73,7 @@ def template():
             and history["projection"]["observations"]["decision"]["selected"] == "project",
             "Unconfirmed predecessors")
     require(d["schema_version"]=="locolemotion_jolt_lean_design_v1"
-            and (d["id"],d["route"])==("sdk2-jolt-lean-v2","sdk2-jolt-lean-route-v2")
+            and (d["id"],d["route"])==("sdk2-jolt-lean-v3","sdk2-jolt-lean-route-v3")
             and d["hosts"]==list(PROJECTS) and d["measured_hosts"]==[PROJECTS[1]]
             and d["programs"]==["r7","v187"] and d["changes"]==["keep","plant","brace"]
             and (d["route_steps"],d["steps"],d["route_controls"],d["main_controls"])==(300,1440,7200,138240)
@@ -58,7 +82,7 @@ def template():
             and d["reader_schedule"]["limit_s"]==5400 and d["reader_schedule"]["route_limit_s"]==900 and d["reader_schedule"]["reference"]==base["reader_schedule"]["reference"]
             and d["test_images"]["sweep"]==base["test_images"]["sweep"]
             and d["test_images"]["discovery"]==9 and len(GATES)==56
-            and sum(t[-1] for t in GATES)==1009
+            and sum(t[-1] for t in GATES)==1014
             and not any(d[k] for k in ("physical_acceptance_authority","model_trained","automatic_adoption",
                 "release_authority","training_data_authority","challenge_execution_authority","qualification_authority",
                 "equivalence_authority","world_build_count","solver_steps")), "Crossed Jolt schedule")
