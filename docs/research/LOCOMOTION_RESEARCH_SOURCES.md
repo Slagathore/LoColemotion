@@ -4327,6 +4327,83 @@ carries all four openings forward. Retain the earlier motor projection
 sources, licensing limits and distinction between Jolt images.
 These comparisons add no outside data, training authority or release claim.
 
+### 2027-01-02. The rear stand held at every pitch we tried
+
+**Did tilting the start break the stand?**
+
+No. In the [scored panel](../../sdk/discovery/creature_rear_start_result_v2.json)
+unchanged program 1131 stood in all 48 starts at 77, 80
+and 83 degrees of pitch. The rule asked for all 48, so
+the nearby finding holds. It also stood in all 16 starts
+at 70 degrees, so the test found no edge.
+
+Program 1131 is the unchanged standing controller. A
+stand means upright and nearly still on all four feet,
+with the torso high enough and clear of the floor for the last 300
+solves, and no joint past its limit at any time. Each run
+lasts 7,200 solves, or twelve seconds.
+
+| Starting pitch | Stands of 1131 | First 300 solve hold ended at solve | Final hold lasted, in solves |
+| --- | ---: | ---: | ---: |
+| 70 degrees | 16 of 16 | 1,678 | 5,822 |
+| 77 degrees | 16 of 16 | 1,642 | 5,858 |
+| 80 degrees | 16 of 16 | 1,804 to 1,812 | 5,688 to 5,696 |
+| 83 degrees | 16 of 16 | 2,512 to 2,518 | 4,982 to 4,988 |
+
+Once a start of 1131 had held for 300 solves it never
+lost the stand. No joint crossed a limit in those 64
+starts.
+
+**Where an edge could be**
+
+On either side. For a start to count, the controller must
+change its motors for the landing by command 47. That switch came at command 41
+from 83 degrees, 43 from 80, 45 from 77 and 46 from 70.
+The shallowest start had one command to spare. The start
+at 83 degrees settled last instead. Its final hold began
+about 3.7 seconds in, against 2.2 to 2.5 seconds at the
+other three angles. This test tried nothing steeper than
+83 degrees or shallower than 70.
+
+**How much the copies add**
+
+Little. All starts used one seed and the four turns are
+dependent at every angle. All sixteen copies at 77
+degrees gave the same timings and so did all sixteen at
+70. At 80 and 83 degrees they differed by at most eight
+solves. The copies show that the run repeats. The plan
+judged eight prepared placements, which are four angles
+on two mirrored sides of one body.
+
+**What the other programs did**
+
+| Scored program | 70 degrees | 77, 80 and 83 degrees |
+| --- | ---: | ---: |
+| Hip change 3001 | 8 of 8 | 24 of 24 |
+| Hip change 3002 | 8 of 8 | 24 of 24 |
+| Brake, 141, 135 and 222 | 0 of 16 | 0 of 48 |
+
+Both hip changes stood wherever 1131 stood. The plan
+draws no gain from them. The brake keeps its motors
+still. All 48 joint vetoes in the scored starts belong
+to the brake, 141 and 222. Program 135 kept its joints
+inside their limits and never stood.
+
+**What counted**
+
+The pilot ran 64 ungraded starts. All eight of its brake
+starts hit the intended hip and all 32 landing switches
+came in time. Two scored groups of 96 then used that
+same pilot and revision. Each role passed 1,053 controls
+in 41 suites. An independent reconstruction agreed on
+all 256 starts over 368,640 commands and 1,843,200
+solves. No capture was invalid and no start was left out.
+
+This covers one nominal body in prepared starts on one
+engine. It does not show recovery from a fall or a push,
+standing on another body or a step away from the stand.
+Small changes of roll also remain untested.
+
 ### 2027-01-02. Tilting the rear start a few degrees
 
 **Why this comes before walking away from a stand**

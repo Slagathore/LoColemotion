@@ -310,6 +310,20 @@ body 4 sign 1 returns later crossed the joint 7 angle boundary.
 Neither the delay nor the early distance gain establishes safe
 walking for twelve seconds.
 
+[Component 101](../sdk/discovery/creature_comparison_component_v101.json)
+closes the [rear placement test](../sdk/discovery/creature_rear_start_result_v2.json).
+Unchanged 1131 stood in all 48 scored starts at 77, 80
+and 83 degrees of pitch, so the nearby finding holds. It
+also stood in all 16 starts at 70 degrees. None of those
+64 starts crossed a joint limit or switched late. The
+steepest start took the longest to settle. The shallowest
+switched at command 46, one before the last allowed. An
+edge could lie on either side. Both hip variants stood as
+well and stay descriptive. The brake and programs 141,
+135 and 222 never stood. Copies at one placement are
+dependent repeats and not separate samples. Small roll
+changes and walking away from the stand remain untested.
+
 [Component 100](../sdk/discovery/creature_comparison_component_v100.json)
 registers the [rear placement test](../sdk/discovery/creature_rear_start_design_v2.json)
 after the [second set of rear stands](../sdk/discovery/creature_front_response_result_v4.json).

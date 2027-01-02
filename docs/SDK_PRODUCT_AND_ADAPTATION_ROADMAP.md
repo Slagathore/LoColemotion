@@ -27,31 +27,31 @@ earlier decisions stay in the [dated history](SDK_PRODUCT_AND_ADAPTATION_ROADMAP
 <a id="current-execution-order---2026-12-20"></a>
 <a id="current-execution-order---2026-12-19"></a>
 
-**Resume from [comparison 100](../sdk/discovery/creature_comparison_component_v100.json).**
+**Resume from [comparison 101](../sdk/discovery/creature_comparison_component_v101.json).**
 [Verify source, ownership, identities and receipts](#resume-and-close-a-decision).
-The [rear placement plan](../sdk/discovery/creature_rear_start_design_v2.json)
-is registered and has not opened a world. It goes first
-because the standing controller and scoring are ready
-and the independent Rapier test needs a new build.
+The [rear placement test](../sdk/discovery/creature_rear_start_result_v2.json)
+is closed. Unchanged 1131 stood in all 48 scored starts
+at 77, 80 and 83 degrees and in all 16 at 70 degrees.
+The rear stand does not depend on one exact pitch.
 
-1. **Run the rear placement test on Warp.** Start with
-   the [64 ungraded starts](../sdk/discovery/creature_rear_start_route_v2.json)
-   and read them independently. Use that same pilot for
-   the [first 96](../sdk/discovery/creature_rear_start_first_v2.json)
-   and [second 96](../sdk/discovery/creature_rear_start_second_v2.json)
-   scored starts. Require program 1131 to stand in all
-   48 starts at 77, 80 and 83 degrees. Report the 16 at
-   70 degrees either way. Keep walking separate.
-2. **Change the continuing stride on Rapier.** Keep
+1. **Change the continuing stride on Rapier.** Keep
    the opening through command 1,439. Use the [two
    complete cycles](../sdk/discovery/creature_wave_speed_result_v1.json)
    to check progress from command 1,440 to the end.
-   Keep the guard cases and late stability checks.
-3. **Vary the signed offset on Jolt.** Keep the
+   Keep the guard cases and late stability checks. The
+   new programs need their own build first.
+2. **Vary the signed offset on Jolt.** Keep the
    [warning, pause and gradual return](../sdk/discovery/creature_jolt_lean_result_v3.json)
    fixed. Use both programs and builds, fresh original
    controls and nearby offsets. Retain the late knee
    failures and keep the body 4 hip crossing separate.
+3. **Plan a first step from the rear stand.** Make it a
+   separate study with the unchanged stand as its
+   control. Include the steep start because it settles
+   last. This goes before small roll changes at 80
+   degrees because a step tests walking directly. Those
+   roll changes stay open. Keep recovery from a push or
+   a fall separate.
 
 Use one native child at a time. Four contained offline readers can
 reconstruct a complete panel only after native work exits. Keep the
