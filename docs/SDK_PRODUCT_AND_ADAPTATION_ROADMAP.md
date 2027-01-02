@@ -27,30 +27,31 @@ earlier decisions stay in the [dated history](SDK_PRODUCT_AND_ADAPTATION_ROADMAP
 <a id="current-execution-order---2026-12-20"></a>
 <a id="current-execution-order---2026-12-19"></a>
 
-**Resume from [comparison 99](../sdk/discovery/creature_comparison_component_v99.json).**
+**Resume from [comparison 100](../sdk/discovery/creature_comparison_component_v100.json).**
 [Verify source, ownership, identities and receipts](#resume-and-close-a-decision).
-The [Jolt repeat](../sdk/discovery/creature_jolt_lean_result_v3.json)
-met the declared pause rule on all eight targets.
-Stock effort remains unknown. Test placement first
+The [rear placement plan](../sdk/discovery/creature_rear_start_design_v2.json)
+is registered and has not opened a world. It goes first
 because the standing controller and scoring are ready
 and the independent Rapier test needs a new build.
 
-1. **Vary the rear placement on Warp.** Keep program
-   1131 and the [standing rule](../sdk/discovery/creature_front_response_result_v4.json).
-   Test nearby prepared pitches in reflected pairs on
-   the same exposed body. Repeat both original sides
-   as controls. Freeze the geometry checks and stop
-   rule before new starts. Keep walking separate.
+1. **Run the rear placement test on Warp.** Start with
+   the [64 ungraded starts](../sdk/discovery/creature_rear_start_route_v2.json)
+   and read them independently. Use that same pilot for
+   the [first 96](../sdk/discovery/creature_rear_start_first_v2.json)
+   and [second 96](../sdk/discovery/creature_rear_start_second_v2.json)
+   scored starts. Require program 1131 to stand in all
+   48 starts at 77, 80 and 83 degrees. Report the 16 at
+   70 degrees either way. Keep walking separate.
 2. **Change the continuing stride on Rapier.** Keep
    the opening through command 1,439. Use the [two
    complete cycles](../sdk/discovery/creature_wave_speed_result_v1.json)
    to check progress from command 1,440 to the end.
    Keep the guard cases and late stability checks.
 3. **Vary the signed offset on Jolt.** Keep the
-   warning, pause and gradual return fixed. Use both
-   programs and builds, fresh original controls and
-   nearby offsets. Retain the late knee failures and
-   keep the body 4 hip crossing separate.
+   [warning, pause and gradual return](../sdk/discovery/creature_jolt_lean_result_v3.json)
+   fixed. Use both programs and builds, fresh original
+   controls and nearby offsets. Retain the late knee
+   failures and keep the body 4 hip crossing separate.
 
 Use one native child at a time. Four contained offline readers can
 reconstruct a complete panel only after native work exits. Keep the

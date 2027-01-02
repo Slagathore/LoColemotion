@@ -310,6 +310,18 @@ body 4 sign 1 returns later crossed the joint 7 angle boundary.
 Neither the delay nor the early distance gain establishes safe
 walking for twelve seconds.
 
+[Component 100](../sdk/discovery/creature_comparison_component_v100.json)
+registers the [rear placement test](../sdk/discovery/creature_rear_start_design_v2.json)
+after the [second set of rear stands](../sdk/discovery/creature_front_response_result_v4.json).
+Keep program 1131, the body, the roll and the standing
+rule. Change only the starting pitch. Starts at 77, 80
+and 83 degrees on both sides must all stand for the
+nearby finding. Starts at 70 degrees look for an edge
+and never change that finding. An ungraded pilot runs
+first. Its two original sides must land and switch on
+time. A late switch at a new pitch is recorded and does
+not stop the test. No earlier start supplies a grade.
+
 [Component 99](../sdk/discovery/creature_comparison_component_v99.json)
 records a [second Jolt comparison](../sdk/discovery/creature_jolt_lean_result_v3.json).
 The pause and gradual return met the rule on all

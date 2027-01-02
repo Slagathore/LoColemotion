@@ -1,0 +1,1905 @@
+{
+  "schema_version": "locolemotion_creature_native_v1",
+  "campaign_id": "creature_rear_start_second_v2",
+  "ledger_scope": {
+    "subsystem": "discovery",
+    "engine_scope": "mujoco_warp",
+    "authority_mode": "development_discovery",
+    "question_class": "finite decision"
+  },
+  "mode": "development_discovery",
+  "purpose": "On fresh twelve-second runs, will unchanged 1131 stand from both original rear starts and from rear starts pitched three degrees to either side? Group second",
+  "controller_component": {
+    "path": "sdk/discovery/creature_batch_component_v1.json",
+    "sha256": "48641c186f4e33e3386f71d24af522309d567ae2cbdd49fa30c26deb7835bdbc"
+  },
+  "core_sha256": "f88cb47a720802ac95d3f4553bd238f5812a6e9b291b17f5e2717708aa3d5b99",
+  "baseline_core_sha256": "5fafe9a27578e4fbd642d7dd83599ff221853b095ab628e54a9c4f1e09d5f977",
+  "runtime": {
+    "mujoco": "3.11.0",
+    "mujoco-warp": "3.11.0",
+    "warp-lang": "1.16.0",
+    "numpy": "2.4.6"
+  },
+  "device": "cuda:0",
+  "seed": 1062602,
+  "outer_steps": 1440,
+  "internal_steps_per_outer": 5,
+  "timestep_s": 0.0016666666666666668,
+  "naconmax_per_world": 64,
+  "njmax": 128,
+  "njmax_nnz": 1792,
+  "nvmax": 14,
+  "cpu_warning_count": 7,
+  "capture_mode": "full",
+  "native_reads_reduced": true,
+  "maximum_trace_bytes_per_stream": 268435456,
+  "minimum_free_storage_bytes": 68719476736,
+  "maximum_worker_wall_seconds": 10800,
+  "maximum_reader_wall_seconds": 10800,
+  "coverage": [
+    "one original body on two rear sides",
+    "four pitches per side",
+    "two copies of 1131 alongside both hip variants",
+    "one brake and three older controls once per placement",
+    "24 four-slot scored groups"
+  ],
+  "not_covered": [
+    "fresh disturbances",
+    "other rolls or bodies",
+    "later walking",
+    "transfer",
+    "learning",
+    "release"
+  ],
+  "physical_acceptance_authority": false,
+  "release_authority": false,
+  "equivalence_authority": false,
+  "training_data_authority": false,
+  "safety_controls": [
+    {
+      "name": "measurement",
+      "module": "test_actuation_measurement",
+      "count": 7
+    },
+    {
+      "name": "quadruped",
+      "module": "test_gpu_quadruped_probe",
+      "count": 10
+    },
+    {
+      "name": "portable",
+      "module": "test_portable_search",
+      "count": 11
+    },
+    {
+      "name": "host-batch",
+      "module": "test_portable_batch",
+      "count": 7
+    },
+    {
+      "name": "graph-execution",
+      "module": "test_gpu_batch_execution",
+      "count": 7
+    },
+    {
+      "name": "motor-task",
+      "module": "test_motor_effectiveness_task",
+      "count": 7
+    },
+    {
+      "name": "motor-route",
+      "module": "test_gpu_motor_effectiveness",
+      "count": 5
+    },
+    {
+      "name": "stage-lifecycle",
+      "module": "test_contained_stage_owner_v2",
+      "count": 17
+    },
+    {
+      "name": "containment",
+      "module": "test_contact_sequence_containment_v2",
+      "count": 1
+    },
+    {
+      "name": "provider",
+      "module": "adaptation_provider.test_conformance",
+      "count": 2
+    },
+    {
+      "name": "creature-controller",
+      "module": "test_creature_batch",
+      "count": 14
+    },
+    {
+      "name": "creature-native",
+      "module": "test_creature_native",
+      "count": 22
+    },
+    {
+      "name": "creature-readback",
+      "module": "test_creature_readback",
+      "count": 12
+    },
+    {
+      "name": "creature-righting",
+      "module": "test_creature_righting",
+      "count": 12
+    },
+    {
+      "name": "creature-contact-reactions",
+      "module": "test_creature_contact_reactions",
+      "count": 8
+    },
+    {
+      "name": "comparison",
+      "module": "test_creature_comparison",
+      "count": 11
+    },
+    {
+      "name": "stand-map",
+      "module": "test_creature_stand",
+      "count": 10
+    },
+    {
+      "name": "spread",
+      "module": "test_creature_spread",
+      "count": 17
+    },
+    {
+      "name": "synthetic-schedule",
+      "module": "test_creature_gate_schedule",
+      "count": 11
+    },
+    {
+      "name": "paired-replay",
+      "module": "test_creature_post_worker",
+      "count": 18
+    },
+    {
+      "name": "distal-loading",
+      "module": "test_creature_distal_loading",
+      "count": 20
+    },
+    {
+      "name": "capture-projection",
+      "module": "test_creature_capture_projection",
+      "count": 20
+    },
+    {
+      "name": "loaded-repeat",
+      "module": "test_creature_loaded_repeat",
+      "count": 25
+    },
+    {
+      "name": "loaded-hold",
+      "module": "test_creature_loaded_hold",
+      "count": 22
+    },
+    {
+      "name": "loaded-reach",
+      "module": "test_creature_loaded_reach",
+      "count": 34
+    },
+    {
+      "name": "prepared-turn",
+      "module": "test_creature_prepared_turn",
+      "count": 64
+    },
+    {
+      "name": "cpu-impact",
+      "module": "test_creature_cpu_impact",
+      "count": 36
+    },
+    {
+      "name": "tuck-motion",
+      "module": "test_creature_tuck_motion",
+      "count": 56
+    },
+    {
+      "name": "tuck-outcomes",
+      "module": "test_creature_tuck_outcomes",
+      "count": 32
+    },
+    {
+      "name": "tuck-repeat",
+      "module": "test_creature_tuck_repeat",
+      "count": 68
+    },
+    {
+      "name": "end-pitch",
+      "module": "test_creature_end_pitch",
+      "count": 80
+    },
+    {
+      "name": "pitch-duration",
+      "module": "test_creature_pitch_duration",
+      "count": 81
+    },
+    {
+      "name": "pitch-landing",
+      "module": "test_creature_pitch_landing",
+      "count": 95
+    },
+    {
+      "name": "landing-repeat",
+      "module": "test_creature_landing_repeat",
+      "count": 75
+    },
+    {
+      "name": "response-stance",
+      "module": "test_creature_catch_standing",
+      "count": 11
+    },
+    {
+      "name": "response-delivery",
+      "module": "test_creature_catch_action",
+      "count": 14
+    },
+    {
+      "name": "response-clock",
+      "module": "test_creature_catch_clock",
+      "count": 4
+    },
+    {
+      "name": "response-stream",
+      "module": "test_creature_catch_motion",
+      "count": 3
+    },
+    {
+      "name": "response-score",
+      "module": "test_creature_catch_score",
+      "count": 14
+    },
+    {
+      "name": "front-response",
+      "module": "test_creature_front_response",
+      "count": 28
+    },
+    {
+      "name": "rear-start",
+      "module": "test_creature_rear_start",
+      "count": 62
+    }
+  ],
+  "batch_partition": "body_shape",
+  "production_entrypoints": [
+    "sdk/discovery/run_creature_native.py",
+    "sdk/discovery/creature_native.py",
+    "sdk/discovery/creature_comparison.py",
+    "sdk/discovery/creature_righting.py",
+    "sdk/discovery/creature_cpu_impact.py",
+    "sdk/discovery/creature_contact_reactions.py",
+    "sdk/discovery/creature_tuck_motion.py",
+    "sdk/discovery/creature_tuck_outcomes.py",
+    "sdk/discovery/check_creature_tuck_motion.py",
+    "sdk/discovery/creature_tuck_repeat.py",
+    "sdk/discovery/check_creature_tuck_repeat.py",
+    "sdk/discovery/creature_end_pitch.py",
+    "sdk/discovery/check_creature_end_pitch.py",
+    "sdk/discovery/creature_pitch_duration.py",
+    "sdk/discovery/check_creature_pitch_duration.py",
+    "sdk/discovery/creature_pitch_landing.py",
+    "sdk/discovery/check_creature_pitch_landing.py",
+    "sdk/discovery/creature_landing_repeat.py",
+    "sdk/discovery/check_creature_landing_repeat.py",
+    "sdk/discovery/creature_front_response.py",
+    "sdk/discovery/check_creature_front_response.py",
+    "sdk/discovery/check_creature_front_response_fixture.py",
+    "sdk/discovery/creature_catch_roster.py",
+    "sdk/discovery/check_creature_catch_roster.py",
+    "sdk/discovery/creature_catch_action.py",
+    "sdk/discovery/check_creature_catch_action.py",
+    "sdk/discovery/creature_catch_standing.py",
+    "sdk/discovery/check_creature_catch_standing.py",
+    "sdk/discovery/creature_catch_outcomes.py",
+    "sdk/discovery/check_creature_catch_motion.py",
+    "sdk/discovery/creature_catch_clock.py",
+    "sdk/discovery/check_creature_catch_clock.py",
+    "sdk/discovery/creature_catch_score.py",
+    "sdk/discovery/check_creature_catch_score.py",
+    "sdk/discovery/creature_pair_capture.py",
+    "sdk/discovery/creature_capture.py",
+    "sdk/discovery/creature_rear_start.py",
+    "sdk/discovery/creature_rear_start_score.py",
+    "sdk/discovery/check_creature_rear_start.py",
+    "sdk/discovery/check_creature_rear_start_fixture.py"
+  ],
+  "maximum_worlds_per_batch": 4,
+  "covered_code_path_risks": [
+    "original reset beside three new pitches",
+    "reflected hip contact",
+    "one control block per group",
+    "uninterrupted solve clocks",
+    "earlier joint violations and all six final standing conditions",
+    "physical misses kept apart from capture faults"
+  ],
+  "study": "rear_start_v2",
+  "readback": {
+    "mode": "shared_snapshot",
+    "reference_check": false
+  },
+  "predecessor": {
+    "path": "sdk/discovery/creature_comparison_component_v99.json",
+    "sha256": "53f21c0434750064547985d3b078e9e7b47dc5912892117e3d0ca556f4b5f12c",
+    "byte_length": 582803
+  },
+  "decision": {
+    "schema_version": "locolemotion_creature_rear_start_design_v2",
+    "ledger_scope": {
+      "subsystem": "discovery",
+      "engine_scope": "mujoco_warp",
+      "authority_mode": "development_discovery",
+      "question_class": "finite decision"
+    },
+    "step": "refine",
+    "question": "On fresh twelve-second runs, will unchanged 1131 stand from both original rear starts and from rear starts pitched three degrees to either side?",
+    "why": "Unchanged 1131 stood in all sixteen rear starts of each of the last two standing comparisons at 80 degrees of pitch and in none of the other placements. Change only the pitch of the same body before any work on walking away from a stand. Keep the original pair as controls and add one reflected pair ten degrees shallower to look for an edge.",
+    "date": "2027-01-02",
+    "source_parent_commit": "d6b36cb8ec36d6fc7935d85892222e3457ae718a",
+    "seed": 1062602,
+    "sequence": [
+      "route",
+      "first",
+      "second"
+    ],
+    "poses": [
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+    ],
+    "placements": [
+      {
+        "pose": 7,
+        "pitch_degrees": -80,
+        "side": "right"
+      },
+      {
+        "pose": 8,
+        "pitch_degrees": -80,
+        "side": "left"
+      },
+      {
+        "pose": 9,
+        "pitch_degrees": -77,
+        "side": "right"
+      },
+      {
+        "pose": 10,
+        "pitch_degrees": -77,
+        "side": "left"
+      },
+      {
+        "pose": 11,
+        "pitch_degrees": -83,
+        "side": "right"
+      },
+      {
+        "pose": 12,
+        "pitch_degrees": -83,
+        "side": "left"
+      },
+      {
+        "pose": 13,
+        "pitch_degrees": -70,
+        "side": "right"
+      },
+      {
+        "pose": 14,
+        "pitch_degrees": -70,
+        "side": "left"
+      }
+    ],
+    "near": {
+      "program": 1131,
+      "poses": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "originals": [
+        7,
+        8
+      ],
+      "required": 48
+    },
+    "wide": {
+      "program": 1131,
+      "poses": [
+        13,
+        14
+      ],
+      "starts": 16,
+      "always_reported": true,
+      "affects_near": false
+    },
+    "controls": [
+      null,
+      141,
+      135,
+      222
+    ],
+    "test_batch": [
+      1131,
+      3001,
+      1131,
+      3002
+    ],
+    "positions": "Use nominal body 1 with the rear hip tuck, zero velocity, the original roll of 90 degrees to either side and the lowest solid 5 mm above the ground. Poses 7 and 8 keep the exact earlier reset at 80 degrees. Poses 9 through 14 use one separate reset limited to 77, 83 and 70 degrees with the same rotation order and height rule. At 80 degrees that reset must reproduce the earlier words. Independently check the rotation, all nine solids, the single lowest upper leg, the gap to the next solid, separation between parts and the stored single precision values before any world.",
+    "reset_check": {
+      "clearance_m": 0.005,
+      "minimum_next_solid_margin_m": 0.005,
+      "maximum_rounding": 1e-07,
+      "maximum_quaternion_norm_error": 1e-06,
+      "next_solid_margin_mm": {
+        "70": 25.326,
+        "77": 22.5771,
+        "80": 21.3962,
+        "83": 20.2184
+      },
+      "part_separation_mm": 85.682,
+      "scope": "Derived from the nominal model before registration. Both sides give the same values. A reset outside these limits is a refused geometry and never a shifted start."
+    },
+    "arrangement": "Use four-slot groups of one placement. Each group with 1131 holds both unchanged copies beside both hip variants, so its neighbors match the last comparison. One group of the brake and three older controls per placement runs in turn 0 and one in turn 3. Turns 1 and 2 hold only the groups with 1131. Slot numbers keep the earlier half even when a group runs second or alone. Execution order alternates separately. A width, ordering or neighbor change on Warp can change the path.",
+    "independent_unit": "One nominal body. Evaluate eight prepared placements separately. Four dependent turns rotate host slots and reverse the placement order. Count both unchanged copies of every turn. Never choose the better copy. Avoid inference to other poses, bodies or populations.",
+    "trigger": "Keep the original landing and upright stance. At the first upright stance command with both rear feet present, both fronts absent, up at least 0.985, body pitch rate below -0.5 rad/s and a positive pitch contribution to the rate of alignment, modify only the proposals of front hips 0 and 2. Add 1.2 rad/s for the forward placement or subtract 1.2 rad/s for the backward placement. Preserve the original speed, slew, joint and force limits. Stop on the first loss of the cue with no re-entry. Use the observation and previous proposed history for each arm. Neither solved contact loads nor future states enter the command.",
+    "action": "On program 3001 add 1.2 rad/s to the unbounded velocity proposals of both front hips. On program 3002 subtract 1.2 rad/s instead. Keep each original nominal target angle, landing latch, speed clamp, slew, position guard, stance transition and the six other channels. A command at t uses the boundary after 5t solves and first acts on solve 5t+1. Never use a later solved force as a cue. Retain the same-input alternative at the actually observed velocity history on every command.",
+    "delivery": "Count a different numerical binary32 velocity as delivered only if the target matches all five applied words. Ignore a changed sign of zero for motion. Require the original switch before command 48 and a delivered adjustment for any variant credit. No trigger, masking, veto, failed start or late action can be dropped.",
+    "prefix": "Initialization must match exactly. Require identical binary32 positions and velocities and applied motor words before the possible effect. Require equal controller observations through its command. Use 0.00001 for absolute alignment and 0.00001 m on each horizontal coordinate of the relative center, matching defined centers and loaded body sets. Only exact input and state matches inside that envelope with the first numerical motor difference at delivery count as identified. A tolerance-only comparison is descriptive.",
+    "standing": "Keep earlier measurements at solves 240 and 1320. Complete all 7200 solves. Require every solve from 6901 through 7200 to maintain up at least 0.95, height at least 75 percent of the compiled reference, angular speed at most 0.5 rad/s, all joint positions inside limits, all four distal contacts and no torso contact. Any joint violation during all 7200 solves vetoes the start. Record loaded feet independently of presence. Count longest and terminal runs, first loss and first 300-solve hold, including holds later lost.",
+    "vetoes": "Retain all six physical conditions separately from eligibility. Require target impact under the original bounds for the box or selected hip, positive signed arm above 1e-8 m, maximum horizontal offset at most 0.00005 m, no fallback and motion for active programs. Keep all vetoes, including no timely switch for 1131 and either variant, or an undelivered added response for a variant. Vetoes withhold credit without rewriting the physical ending.",
+    "contact_measurement": "Report the measured landing and stance contacts separately from the simulated reaction forces. A motor change does not guarantee a different effort or a new support point. The observed first state, first load, earlier windows, mid-run hold and final standing counts are distinct. Compare after every completed solve, not just the last solve of each command.",
+    "evaluator": "Replay the controller and reaction sensor on every sample, then independently recover the arrangement, switch and correction timing, applied words, constraints, contact grade, earlier windows, terminal holds and paired decisions. Check every file against its receipt. Keep derived clock indices and categorical grades exact. Use the original prepared movement tolerances for force, arm and offset readback.",
+    "pilot": {
+      "starts": 64,
+      "every_placement": [
+        "complete_record",
+        "quiet_brakes",
+        "motion_before_48"
+      ],
+      "original_sides": [
+        "brakes_on_target",
+        "switches_before_48",
+        "both_hip_variants_exercised"
+      ],
+      "new_placement_outcome_refuses": false
+    },
+    "route_rule": "Use all 64 ungraded starts. On every placement require a complete record, a quiet brake and every active program acting before command 48. On the two original sides also require both brakes to hit the intended hip, all eight landing switches to be delivered before command 48 and both hip variants to change a controlled velocity at least once. Those sides test the run because all forty of their switches came at command 43 in the last comparison and the last allowed command is 47. A late switch or another first contact on a new placement is a physical outcome. Record each switch and brake contact per placement with the reason for any miss, then open the scored starts anyway. The same outcome in a scored start of 1131 is a counted miss. A wrong reset, a missing or inconsistent record, a changed motor word or any disagreement with the independent reconstruction stays fatal on every placement. If the pilot refuses, retain it and withhold every scored start. Require the same independently approved pilot for both scored owners.",
+    "rule": "Only unchanged 1131 answers the question. The originals require 16 valid stands in 16 starts. The nearby finding requires all 48 starts on poses 7 through 12. One miss on any of them defeats the nearby finding. Count a late switch, a veto or a lost stand as a physical miss with its cause. A malformed, missing or duplicated record is an invalid capture and never a miss.",
+    "wide_rule": "Report all 16 starts of 1131 at 70 degrees whether or not the nearby finding holds. A miss there bounds the finding and does not change it. A success there does not repair a nearby miss.",
+    "comparators": "The brake, programs 141, 135 and 222 and hip variants 3001 and 3002 are descriptive. Report every one of their starts. Draw no directional gain from them here.",
+    "budget": {
+      "worlds": [
+        64,
+        96,
+        96
+      ],
+      "batches": [
+        16,
+        24,
+        24
+      ],
+      "commands_per_world": 1440,
+      "solves_per_world": 7200,
+      "total_commands": 368640,
+      "total_solves": 1843200,
+      "worker_s": 10800,
+      "reader_s": 10800,
+      "independent_s": 14400,
+      "maximum_bytes_per_stream": 268435456,
+      "minimum_free_gib": 64,
+      "reference": "Use paired controller streams 01 and 23, the single full trace, reactions, timing and shared readback per group. Require a reference read on every pilot command. Keep all archived samples. No restart and no concurrent physical work."
+    },
+    "regression": "Before registration replay the twenty retained groups of the two original rear starts in the last comparison through both extended readers. Require every published record exactly. Keep the receipts, source commit and contracts of those old runs separate from the new reader. Build no world.",
+    "stop": "Stop on a changed source or runtime, failed guard, exhausted budget, bad order, missing pilot coverage, broken containment, missing record or failed audit. Freeze all prior starts and withhold the rest. Never use a partial scored panel for a movement decision.",
+    "after": "If the nearby finding holds, test small roll changes at 80 degrees or a first step away from the stand. If it fails, find the first divergence and first veto of each miss and stop extending.",
+    "limits": "Exposed prepared starts only. No disturbance, resumed walking, other body, training, adoption, equivalence, challenge, qualification or release claim.",
+    "antecedents": {
+      "checkpoint": {
+        "path": "sdk/discovery/creature_comparison_component_v99.json",
+        "sha256": "53f21c0434750064547985d3b078e9e7b47dc5912892117e3d0ca556f4b5f12c",
+        "byte_length": 582803
+      },
+      "closure": {
+        "path": "sdk/discovery/creature_comparison_component_v97.json",
+        "sha256": "5102ee7b88454a2ba366b3884b2e20ff83025de161c3000f0d00023ddb58183d",
+        "byte_length": 597853
+      },
+      "result": {
+        "path": "sdk/discovery/creature_front_response_result_v4.json",
+        "sha256": "3899ece30f4b68411d7b374b552eb2a1e580badcc3445e369e66f334ea945bfb",
+        "byte_length": 4477204
+      },
+      "design": {
+        "path": "sdk/discovery/creature_front_response_design_v4.json",
+        "sha256": "d28f5ff0b6f1f3005d505f4af48ce0f1e60fce31d0ebdb43ac5d2b91199607e7",
+        "byte_length": 27521
+      },
+      "route": {
+        "path": "sdk/discovery/creature_front_response_route_v4.json",
+        "sha256": "ecfc89c2e2ebc4627ad48ac495b55e97e642a849964eb24e2b559d1a46ba9442",
+        "byte_length": 39236
+      },
+      "first": {
+        "path": "sdk/discovery/creature_front_response_first_v4.json",
+        "sha256": "4c8e820cc2f95ba2131b4e00da322c1725303f25244b11b5fbc2860ca55bd1a5",
+        "byte_length": 39206
+      },
+      "second": {
+        "path": "sdk/discovery/creature_front_response_second_v4.json",
+        "sha256": "61a511a6aaaf0cc0cfcafdefda96c4e7602f8456ec2e4e75ab693cf716f77fad",
+        "byte_length": 39209
+      }
+    },
+    "revised_sources": [
+      "sdk/discovery/check_creature_catch_action.py",
+      "sdk/discovery/check_creature_front_response.py",
+      "sdk/discovery/check_creature_tuck_motion.py",
+      "sdk/discovery/creature_capture.py",
+      "sdk/discovery/creature_catch_outcomes.py",
+      "sdk/discovery/creature_comparison.py",
+      "sdk/discovery/creature_contact_reactions.py",
+      "sdk/discovery/creature_native.py",
+      "sdk/discovery/creature_pair_capture.py",
+      "sdk/discovery/run_creature_native.py"
+    ],
+    "supersedes": {
+      "files": {
+        "design": {
+          "path": "sdk/discovery/creature_rear_start_design_v1.json",
+          "sha256": "8fffa592944c45b3b9f857fda37be787aaf44736087ee04ed0adba2a48602d12",
+          "byte_length": 26579
+        },
+        "route": {
+          "path": "sdk/discovery/creature_rear_start_route_v1.json",
+          "sha256": "a2ddb7f65082ea150d02cc61c9459e92a477bde4d1da2cb9c4a87000e916cd99",
+          "byte_length": 39113
+        },
+        "first": {
+          "path": "sdk/discovery/creature_rear_start_first_v1.json",
+          "sha256": "8bd8af0b80dc416e93f93af71698a1d2bc39e3762440b2655395ae19098e0469",
+          "byte_length": 39104
+        },
+        "second": {
+          "path": "sdk/discovery/creature_rear_start_second_v1.json",
+          "sha256": "e850ac952d182bbd935bb0887ccdfc589ee460986424e7c9c87720fe0b2f04fe",
+          "byte_length": 39107
+        }
+      },
+      "archive": {
+        "archive_relative_path": "sdk2-rear-start-superseded-v1-ecac057974a24904a3a4edfb3bb3f06c",
+        "sha256": "5468ab21024528eb4f6294a22f930f50454d507f505d4787466ec32bf9546d04"
+      },
+      "receipts": {
+        "sdk2-rear-start-focused-v1-verification-7be6c979ed3c4680bcca09051d30dc63": "21720a05cb61d7b0992c2139be7aeccb64fb7e960450f0de50945b54bbde6039",
+        "sdk2-rear-start-fixture-v1-verification-f24e4e42350a4bc49b5748056194b31e": "dd07bd77ae038cf6ed7aceb78335702762f4f43e8d6213635aedff081a2fae02",
+        "sdk2-creature-rear-start-route-v1-21defa3ea49945c9b04e8bcf0d3c8983": "b124eaf096295be803dfedbd6be1431600354fc609336f17c2ec7856a22a593b",
+        "sdk2-creature-rear-start-first-v1-73158158795643e58656c6728266039f": "ed122a9f89037710e2bdf356e2c35b3e8368346eb046df0d9626e7675fabb524",
+        "sdk2-creature-rear-start-second-v1-3179da00a59a428ea2e19efb06dabd5b": "2bbf67b17ec613e9d18fe52b5ce5357e2a91e871f8e104e6c88ad5a17884704a",
+        "sdk2-rear-start-review-preflight-v1-verification-00a9a406b941415a8616a2ddc5acba2f": "aa8a4f3cb77721f9bc66d724952dff2b325787ff34e7c01ddb51bd3ed7e38df7"
+      },
+      "physical_observations": 0,
+      "reason": "The first plan required every switch and first contact on all eight placements before any scored start could open. One late switch at a new pitch would have withheld the whole question, although the same plan calls that outcome a physical miss. The rule changed before publication and before any world. The scored rule, the vetoes and the 48 command limit did not change."
+    },
+    "slots": {
+      "route": [
+        [
+          7,
+          4,
+          141
+        ],
+        [
+          7,
+          5,
+          135
+        ],
+        [
+          7,
+          6,
+          222
+        ],
+        [
+          7,
+          7,
+          null
+        ],
+        [
+          7,
+          0,
+          3001
+        ],
+        [
+          7,
+          1,
+          1131
+        ],
+        [
+          7,
+          2,
+          3002
+        ],
+        [
+          7,
+          3,
+          1131
+        ],
+        [
+          8,
+          4,
+          141
+        ],
+        [
+          8,
+          5,
+          135
+        ],
+        [
+          8,
+          6,
+          222
+        ],
+        [
+          8,
+          7,
+          null
+        ],
+        [
+          8,
+          0,
+          3001
+        ],
+        [
+          8,
+          1,
+          1131
+        ],
+        [
+          8,
+          2,
+          3002
+        ],
+        [
+          8,
+          3,
+          1131
+        ],
+        [
+          9,
+          4,
+          141
+        ],
+        [
+          9,
+          5,
+          135
+        ],
+        [
+          9,
+          6,
+          222
+        ],
+        [
+          9,
+          7,
+          null
+        ],
+        [
+          9,
+          0,
+          3001
+        ],
+        [
+          9,
+          1,
+          1131
+        ],
+        [
+          9,
+          2,
+          3002
+        ],
+        [
+          9,
+          3,
+          1131
+        ],
+        [
+          10,
+          4,
+          141
+        ],
+        [
+          10,
+          5,
+          135
+        ],
+        [
+          10,
+          6,
+          222
+        ],
+        [
+          10,
+          7,
+          null
+        ],
+        [
+          10,
+          0,
+          3001
+        ],
+        [
+          10,
+          1,
+          1131
+        ],
+        [
+          10,
+          2,
+          3002
+        ],
+        [
+          10,
+          3,
+          1131
+        ],
+        [
+          11,
+          4,
+          141
+        ],
+        [
+          11,
+          5,
+          135
+        ],
+        [
+          11,
+          6,
+          222
+        ],
+        [
+          11,
+          7,
+          null
+        ],
+        [
+          11,
+          0,
+          3001
+        ],
+        [
+          11,
+          1,
+          1131
+        ],
+        [
+          11,
+          2,
+          3002
+        ],
+        [
+          11,
+          3,
+          1131
+        ],
+        [
+          12,
+          4,
+          141
+        ],
+        [
+          12,
+          5,
+          135
+        ],
+        [
+          12,
+          6,
+          222
+        ],
+        [
+          12,
+          7,
+          null
+        ],
+        [
+          12,
+          0,
+          3001
+        ],
+        [
+          12,
+          1,
+          1131
+        ],
+        [
+          12,
+          2,
+          3002
+        ],
+        [
+          12,
+          3,
+          1131
+        ],
+        [
+          13,
+          4,
+          141
+        ],
+        [
+          13,
+          5,
+          135
+        ],
+        [
+          13,
+          6,
+          222
+        ],
+        [
+          13,
+          7,
+          null
+        ],
+        [
+          13,
+          0,
+          3001
+        ],
+        [
+          13,
+          1,
+          1131
+        ],
+        [
+          13,
+          2,
+          3002
+        ],
+        [
+          13,
+          3,
+          1131
+        ],
+        [
+          14,
+          4,
+          141
+        ],
+        [
+          14,
+          5,
+          135
+        ],
+        [
+          14,
+          6,
+          222
+        ],
+        [
+          14,
+          7,
+          null
+        ],
+        [
+          14,
+          0,
+          3001
+        ],
+        [
+          14,
+          1,
+          1131
+        ],
+        [
+          14,
+          2,
+          3002
+        ],
+        [
+          14,
+          3,
+          1131
+        ]
+      ],
+      "first": [
+        [
+          7,
+          4,
+          141
+        ],
+        [
+          7,
+          5,
+          135
+        ],
+        [
+          7,
+          6,
+          222
+        ],
+        [
+          7,
+          7,
+          null
+        ],
+        [
+          7,
+          0,
+          3001
+        ],
+        [
+          7,
+          1,
+          1131
+        ],
+        [
+          7,
+          2,
+          3002
+        ],
+        [
+          7,
+          3,
+          1131
+        ],
+        [
+          8,
+          4,
+          141
+        ],
+        [
+          8,
+          5,
+          135
+        ],
+        [
+          8,
+          6,
+          222
+        ],
+        [
+          8,
+          7,
+          null
+        ],
+        [
+          8,
+          0,
+          3001
+        ],
+        [
+          8,
+          1,
+          1131
+        ],
+        [
+          8,
+          2,
+          3002
+        ],
+        [
+          8,
+          3,
+          1131
+        ],
+        [
+          9,
+          4,
+          141
+        ],
+        [
+          9,
+          5,
+          135
+        ],
+        [
+          9,
+          6,
+          222
+        ],
+        [
+          9,
+          7,
+          null
+        ],
+        [
+          9,
+          0,
+          3001
+        ],
+        [
+          9,
+          1,
+          1131
+        ],
+        [
+          9,
+          2,
+          3002
+        ],
+        [
+          9,
+          3,
+          1131
+        ],
+        [
+          10,
+          4,
+          141
+        ],
+        [
+          10,
+          5,
+          135
+        ],
+        [
+          10,
+          6,
+          222
+        ],
+        [
+          10,
+          7,
+          null
+        ],
+        [
+          10,
+          0,
+          3001
+        ],
+        [
+          10,
+          1,
+          1131
+        ],
+        [
+          10,
+          2,
+          3002
+        ],
+        [
+          10,
+          3,
+          1131
+        ],
+        [
+          11,
+          4,
+          141
+        ],
+        [
+          11,
+          5,
+          135
+        ],
+        [
+          11,
+          6,
+          222
+        ],
+        [
+          11,
+          7,
+          null
+        ],
+        [
+          11,
+          0,
+          3001
+        ],
+        [
+          11,
+          1,
+          1131
+        ],
+        [
+          11,
+          2,
+          3002
+        ],
+        [
+          11,
+          3,
+          1131
+        ],
+        [
+          12,
+          4,
+          141
+        ],
+        [
+          12,
+          5,
+          135
+        ],
+        [
+          12,
+          6,
+          222
+        ],
+        [
+          12,
+          7,
+          null
+        ],
+        [
+          12,
+          0,
+          3001
+        ],
+        [
+          12,
+          1,
+          1131
+        ],
+        [
+          12,
+          2,
+          3002
+        ],
+        [
+          12,
+          3,
+          1131
+        ],
+        [
+          13,
+          4,
+          141
+        ],
+        [
+          13,
+          5,
+          135
+        ],
+        [
+          13,
+          6,
+          222
+        ],
+        [
+          13,
+          7,
+          null
+        ],
+        [
+          13,
+          0,
+          3001
+        ],
+        [
+          13,
+          1,
+          1131
+        ],
+        [
+          13,
+          2,
+          3002
+        ],
+        [
+          13,
+          3,
+          1131
+        ],
+        [
+          14,
+          4,
+          141
+        ],
+        [
+          14,
+          5,
+          135
+        ],
+        [
+          14,
+          6,
+          222
+        ],
+        [
+          14,
+          7,
+          null
+        ],
+        [
+          14,
+          0,
+          3001
+        ],
+        [
+          14,
+          1,
+          1131
+        ],
+        [
+          14,
+          2,
+          3002
+        ],
+        [
+          14,
+          3,
+          1131
+        ],
+        [
+          14,
+          12,
+          1131
+        ],
+        [
+          14,
+          13,
+          3001
+        ],
+        [
+          14,
+          14,
+          1131
+        ],
+        [
+          14,
+          15,
+          3002
+        ],
+        [
+          13,
+          12,
+          1131
+        ],
+        [
+          13,
+          13,
+          3001
+        ],
+        [
+          13,
+          14,
+          1131
+        ],
+        [
+          13,
+          15,
+          3002
+        ],
+        [
+          12,
+          12,
+          1131
+        ],
+        [
+          12,
+          13,
+          3001
+        ],
+        [
+          12,
+          14,
+          1131
+        ],
+        [
+          12,
+          15,
+          3002
+        ],
+        [
+          11,
+          12,
+          1131
+        ],
+        [
+          11,
+          13,
+          3001
+        ],
+        [
+          11,
+          14,
+          1131
+        ],
+        [
+          11,
+          15,
+          3002
+        ],
+        [
+          10,
+          12,
+          1131
+        ],
+        [
+          10,
+          13,
+          3001
+        ],
+        [
+          10,
+          14,
+          1131
+        ],
+        [
+          10,
+          15,
+          3002
+        ],
+        [
+          9,
+          12,
+          1131
+        ],
+        [
+          9,
+          13,
+          3001
+        ],
+        [
+          9,
+          14,
+          1131
+        ],
+        [
+          9,
+          15,
+          3002
+        ],
+        [
+          8,
+          12,
+          1131
+        ],
+        [
+          8,
+          13,
+          3001
+        ],
+        [
+          8,
+          14,
+          1131
+        ],
+        [
+          8,
+          15,
+          3002
+        ],
+        [
+          7,
+          12,
+          1131
+        ],
+        [
+          7,
+          13,
+          3001
+        ],
+        [
+          7,
+          14,
+          1131
+        ],
+        [
+          7,
+          15,
+          3002
+        ]
+      ],
+      "second": [
+        [
+          7,
+          16,
+          3002
+        ],
+        [
+          7,
+          17,
+          1131
+        ],
+        [
+          7,
+          18,
+          3001
+        ],
+        [
+          7,
+          19,
+          1131
+        ],
+        [
+          8,
+          16,
+          3002
+        ],
+        [
+          8,
+          17,
+          1131
+        ],
+        [
+          8,
+          18,
+          3001
+        ],
+        [
+          8,
+          19,
+          1131
+        ],
+        [
+          9,
+          16,
+          3002
+        ],
+        [
+          9,
+          17,
+          1131
+        ],
+        [
+          9,
+          18,
+          3001
+        ],
+        [
+          9,
+          19,
+          1131
+        ],
+        [
+          10,
+          16,
+          3002
+        ],
+        [
+          10,
+          17,
+          1131
+        ],
+        [
+          10,
+          18,
+          3001
+        ],
+        [
+          10,
+          19,
+          1131
+        ],
+        [
+          11,
+          16,
+          3002
+        ],
+        [
+          11,
+          17,
+          1131
+        ],
+        [
+          11,
+          18,
+          3001
+        ],
+        [
+          11,
+          19,
+          1131
+        ],
+        [
+          12,
+          16,
+          3002
+        ],
+        [
+          12,
+          17,
+          1131
+        ],
+        [
+          12,
+          18,
+          3001
+        ],
+        [
+          12,
+          19,
+          1131
+        ],
+        [
+          13,
+          16,
+          3002
+        ],
+        [
+          13,
+          17,
+          1131
+        ],
+        [
+          13,
+          18,
+          3001
+        ],
+        [
+          13,
+          19,
+          1131
+        ],
+        [
+          14,
+          16,
+          3002
+        ],
+        [
+          14,
+          17,
+          1131
+        ],
+        [
+          14,
+          18,
+          3001
+        ],
+        [
+          14,
+          19,
+          1131
+        ],
+        [
+          14,
+          28,
+          1131
+        ],
+        [
+          14,
+          29,
+          3002
+        ],
+        [
+          14,
+          30,
+          1131
+        ],
+        [
+          14,
+          31,
+          3001
+        ],
+        [
+          14,
+          24,
+          135
+        ],
+        [
+          14,
+          25,
+          222
+        ],
+        [
+          14,
+          26,
+          null
+        ],
+        [
+          14,
+          27,
+          141
+        ],
+        [
+          13,
+          28,
+          1131
+        ],
+        [
+          13,
+          29,
+          3002
+        ],
+        [
+          13,
+          30,
+          1131
+        ],
+        [
+          13,
+          31,
+          3001
+        ],
+        [
+          13,
+          24,
+          135
+        ],
+        [
+          13,
+          25,
+          222
+        ],
+        [
+          13,
+          26,
+          null
+        ],
+        [
+          13,
+          27,
+          141
+        ],
+        [
+          12,
+          28,
+          1131
+        ],
+        [
+          12,
+          29,
+          3002
+        ],
+        [
+          12,
+          30,
+          1131
+        ],
+        [
+          12,
+          31,
+          3001
+        ],
+        [
+          12,
+          24,
+          135
+        ],
+        [
+          12,
+          25,
+          222
+        ],
+        [
+          12,
+          26,
+          null
+        ],
+        [
+          12,
+          27,
+          141
+        ],
+        [
+          11,
+          28,
+          1131
+        ],
+        [
+          11,
+          29,
+          3002
+        ],
+        [
+          11,
+          30,
+          1131
+        ],
+        [
+          11,
+          31,
+          3001
+        ],
+        [
+          11,
+          24,
+          135
+        ],
+        [
+          11,
+          25,
+          222
+        ],
+        [
+          11,
+          26,
+          null
+        ],
+        [
+          11,
+          27,
+          141
+        ],
+        [
+          10,
+          28,
+          1131
+        ],
+        [
+          10,
+          29,
+          3002
+        ],
+        [
+          10,
+          30,
+          1131
+        ],
+        [
+          10,
+          31,
+          3001
+        ],
+        [
+          10,
+          24,
+          135
+        ],
+        [
+          10,
+          25,
+          222
+        ],
+        [
+          10,
+          26,
+          null
+        ],
+        [
+          10,
+          27,
+          141
+        ],
+        [
+          9,
+          28,
+          1131
+        ],
+        [
+          9,
+          29,
+          3002
+        ],
+        [
+          9,
+          30,
+          1131
+        ],
+        [
+          9,
+          31,
+          3001
+        ],
+        [
+          9,
+          24,
+          135
+        ],
+        [
+          9,
+          25,
+          222
+        ],
+        [
+          9,
+          26,
+          null
+        ],
+        [
+          9,
+          27,
+          141
+        ],
+        [
+          8,
+          28,
+          1131
+        ],
+        [
+          8,
+          29,
+          3002
+        ],
+        [
+          8,
+          30,
+          1131
+        ],
+        [
+          8,
+          31,
+          3001
+        ],
+        [
+          8,
+          24,
+          135
+        ],
+        [
+          8,
+          25,
+          222
+        ],
+        [
+          8,
+          26,
+          null
+        ],
+        [
+          8,
+          27,
+          141
+        ],
+        [
+          7,
+          28,
+          1131
+        ],
+        [
+          7,
+          29,
+          3002
+        ],
+        [
+          7,
+          30,
+          1131
+        ],
+        [
+          7,
+          31,
+          3001
+        ],
+        [
+          7,
+          24,
+          135
+        ],
+        [
+          7,
+          25,
+          222
+        ],
+        [
+          7,
+          26,
+          null
+        ],
+        [
+          7,
+          27,
+          141
+        ]
+      ]
+    },
+    "world_build_count": 0,
+    "solver_steps": 0,
+    "physical_acceptance_authority": false,
+    "training_data_authority": false,
+    "automatic_adoption": false,
+    "release_authority": false,
+    "equivalence_authority": false,
+    "model_trained": false,
+    "challenge_execution_authority": false,
+    "qualification_authority": false
+  },
+  "tuck_role": "second",
+  "tuck_reactions": {
+    "schema_version": "locolemotion_contact_reactions_v1",
+    "sampling_stage": "completed_step_before_next_prepare",
+    "every_internal_step": true,
+    "coordinate_frame": "mujoco_world_z_up",
+    "ground_geom": 0,
+    "force_on": "geom_1",
+    "decode_float32_ulps": 32,
+    "root_balance_float32_ulps": 128,
+    "controller_input": false,
+    "recovery_authority": false
+  }
+}

@@ -4327,6 +4327,78 @@ carries all four openings forward. Retain the earlier motor projection
 sources, licensing limits and distinction between Jolt images.
 These comparisons add no outside data, training authority or release claim.
 
+### 2027-01-02. Tilting the rear start a few degrees
+
+**Why this comes before walking away from a stand**
+
+Unchanged 1131 stood in all sixteen rear starts of the
+[first comparison](../../sdk/discovery/creature_front_response_result_v2.json)
+and all sixteen of the [repeat](../../sdk/discovery/creature_front_response_result_v4.json).
+Every one of those starts used the same pitch of 80
+degrees. It never stood from the other placements. A
+stand that needs one exact angle is a poor base for a
+first step. The [new plan](../../sdk/discovery/creature_rear_start_design_v2.json)
+tilts the start and asks whether it still stands.
+
+**What changes**
+
+Only the starting pitch. The body, the 90 degree roll to
+either side, the rear hip tuck, the zero velocity and the
+5 mm gap under the lowest solid stay fixed. So do the
+controller and every standing rule.
+
+| Starting pitch | Scored starts of 1131 | What it decides |
+| --- | ---: | --- |
+| 80 degrees | 16 | The original controls. All must stand |
+| 77 and 83 degrees | 32 | The nearby starts. All must stand |
+| 70 degrees | 16 | Looks for an edge. Always reported |
+
+Each angle runs on both sides. Every group with 1131
+keeps the neighbors it had last time because a change of
+neighbors on Warp can change a path. The brake, programs
+141, 135 and 222 and the two hip variants fill the other
+128 scored starts and stay descriptive.
+
+**How it counts**
+
+One miss in the 48 starts at 77, 80 and 83 degrees
+defeats the nearby finding. A late switch, a joint
+violation or a lost stand is a miss with its cause kept.
+A damaged or missing record is an invalid capture and
+not a miss. A result at 70 degrees cannot repair or
+defeat the nearby finding.
+
+Sixty-four ungraded pilot starts run first. Every one
+needs a complete and consistent record. The two original
+sides must also land on the intended hip and switch in
+time, which shows that the test itself works. If they do
+not, every scored start stays closed. A late switch at a
+new pitch is a result, so the pilot records it with its
+reason and the scored starts still open.
+
+The [first version of this plan](../../sdk/discovery/creature_rear_start_design_v1.json)
+asked all eight placements to switch in time. One late
+switch at 70 degrees would have closed the whole test
+without an answer. We replaced that rule before
+publication and before any world opened. The scored rule
+did not change. Both versions are kept.
+
+**What was checked before any new start**
+
+At 80 degrees the new placement code gives the same
+stored starting values as the earlier code. At the other
+angles the same upper leg is lowest and the next solid
+clears it by at least 20 mm. Both extended readers
+rebuilt the 80 starts that the repeat kept from the two
+original rear placements without changing a published
+record. The 136 focused checks passed. Each schedule then
+passed 1,053 controls in 41 suites. A separate reading checked all
+three schedules. None of this opened a world.
+
+This covers one nominal body in prepared starts. It
+cannot show recovery from a fall or a push or a return
+to walking.
+
 ### 2027-01-02. A second test of the pause at the projected tilt warning
 
 **The pause repeated through twelve seconds**

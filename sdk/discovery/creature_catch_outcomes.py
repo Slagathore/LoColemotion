@@ -25,6 +25,7 @@ def changes(old, new):
 
 class Record(LongHistory):
     commands = 1440
+    contact_anchor = staticmethod(anchor)
 
     def __init__(self, cell, i, family, model):
         super().__init__(cell, i, family)
@@ -86,7 +87,7 @@ class Record(LongHistory):
             # The historical rear contact uses the right anchor. Reflect it
             # before evaluating any window that includes this first hit.
             q = row["before_qpos"]
-            pos = quat_vector(q[3:7],anchor(self.role))+q[:3]
+            pos = quat_vector(q[3:7],self.contact_anchor(self.role))+q[:3]
             self.first["error_m"] = round(max(math.dist(p[:2],pos[:2]) for p,_ in points),10)
             if self.steps == 240:
                 self.prefix = deepcopy(self.measured(120))
@@ -141,7 +142,7 @@ def batch_report(states):
     return reports
 
 
-def open_batch(path, group, family):
+def open_batch(path, group, family, record=Record):
     names = ("controller_01","controller_23","trace","reactions","readback","timing")
     meta = json.loads((path/"worker-result.json").read_bytes())
     require(meta["ok"] is True and meta["synthetic"] is False and meta["model_unchanged"] is True
@@ -156,7 +157,7 @@ def open_batch(path, group, family):
         stamp = json.loads((folder/"native-model.json").read_bytes())
         require(stamp["binding"]==model["binding"] and tuple(stamp["ordered_geoms"]) == NAMES,
                 "Changed catch model")
-        states.append(Record(cell,i,family,model))
+        states.append(record(cell,i,family,model))
     with ExitStack() as stack:
         def read(key,n):
             lines = verified_stream(path/(key+".jsonl"),meta["stream_sha256"][key],n)
@@ -177,8 +178,9 @@ def open_batch(path, group, family):
     return batch_report(states)
 
 
-def inspect_role(folder,c,audit):
-    import creature_front_response as family
+def inspect_role(folder,c,audit,*,family=None,record=Record):
+    if family is None:
+        import creature_front_response as family
     role = c["tuck_role"]
     order = family.assignments(role)
     count = len(order)
@@ -197,5 +199,5 @@ def inspect_role(folder,c,audit):
                 and block["audit"]["ok"] is True and block["audit"]["contact_reactions"]["samples_verified"]==28800
                 and all(same(family.declaration_for(role,*order[j]),cell)for j,cell in enumerate(group,4*i)),
                 "Incomplete catch group")
-        rows.extend(open_batch(Path(folder)/"native"/block["batch_id"],group,family))
+        rows.extend(open_batch(Path(folder)/"native"/block["batch_id"],group,family,record))
     return dict(coverage=family.coverage_metrics(rows,role),observations=rows)

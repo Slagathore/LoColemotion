@@ -56,11 +56,11 @@ def adjusted(state, status, invocation, t, ready, up, case, arm):
 
 
 class ControlReader:
-    def __init__(self, cell):
+    def __init__(self, cell, placements=originals, movement=stroke):
         self.p = cell["pose"]
         self.arm = cell["code"]
-        self.program = stroke(self.p,self.arm)
-        self.binding = dict(originals()[self.p]["binding"],cell_id=cell["cell_id"],candidate_id=self.program["id"])
+        self.program = movement(self.p,self.arm)
+        self.binding = dict(placements()[self.p]["binding"],cell_id=cell["cell_id"],candidate_id=self.program["id"])
         self.velocities = [0.]*8
         self.latch = self.first_switch = self.first_effect = self.first_motion = None
         self.switches = self.effects = self.guards = self.t = 0

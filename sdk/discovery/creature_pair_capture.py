@@ -90,9 +90,9 @@ def controller_rows(inputs, horizon):
 
 
 def enabled(c):
-    if c.get("study") == "front_response_v4":
-        from creature_front_response import validates_capture
-        if (not validates_capture(c) or c["maximum_trace_bytes_per_stream"] != MAXIMUM_BYTES
+    if c.get("study") in ("front_response_v4", "rear_start_v2"):
+        from creature_comparison import lane
+        if (not lane(c).validates_capture(c) or c["maximum_trace_bytes_per_stream"] != MAXIMUM_BYTES
                 or c["batch_partition"] == "single" and len(c["cells"]) != 4):
             raise ValueError("Unbound response partition")
         return True

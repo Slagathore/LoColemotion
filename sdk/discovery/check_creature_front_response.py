@@ -15,7 +15,7 @@ import creature_front_response as trial
 from run_contact_sequence_native_v2 import validate_cleanup
 
 
-def pilot_review(evidence, identity, source, owner, observed, coverage):
+def pilot_review(evidence, identity, source, owner, observed, coverage, trial=trial):
     path = evidence/identity["archive_relative_path"]
     require(path.resolve(strict=True)==path and path.parent==evidence and path.match(trial.REVIEW_GLOB)
             and digest(path/"receipt.json")==identity["sha256"], "Wrong independent response pilot")
